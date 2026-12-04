@@ -1,0 +1,143 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: isOrderingShiftInvariant</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: isOrderingShiftInvariant">
+<META NAME="keywords" CONTENT="Singular Manual: isOrderingShiftInvariant">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC940"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_885.htm#SEC939"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: lpGBPres2Poly" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_887.htm#SEC941"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: makeLetterplaceRing" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_879.htm#SEC933"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: freegb_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H4> 7.10.4.7 isOrderingShiftInvariant </H4>
+<!--docid::SEC940::-->
+Procedure from library <CODE>freegb.lib</CODE> (see  <A HREF="sing_879.htm#SEC933">freegb_lib</A>).
+<P>
+
+<DL COMPACT>
+<DT><STRONG>Usage:</STRONG>
+<DD>isOrderingShiftInvariant(b); b an integer interpreted as a boolean
+<P>
+
+<DT><STRONG>Return:</STRONG>
+<DD>int
+<P>
+
+<DT><STRONG>Note:</STRONG>
+<DD>Tests whether the ordering of the current ring is shift invariant, which is the case, when LM(p) &gt; LM(p') for all p and p' where p' is p shifted by any number of places.
+<P>
+
+If withHoles != 0 even Letterplace polynomials with holes (eg. x(1)*y(4)) are considered.
+</P><P>
+
+<DT><STRONG>Assume:</STRONG>
+<DD>- basering is a Letterplace ring.
+<P>
+
+</DL>
+<STRONG>Example:</STRONG>
+<TABLE><tr><td>&nbsp;</td><td class=smallexample><FONT SIZE=-1><pre>LIB "freegb.lib";
+ring r = 0,(x,y,z),dp;
+def R = freeAlgebra(r, 5);
+setring R;
+isOrderingShiftInvariant(0);// should be 1
+==> 1
+ring r2 = 0,(x,y,z),dp;
+def R2 = freeAlgebra(r2, 5);
+list RL = ringlist(R2);
+RL[3][1][1] = "wp";
+intvec weights = 1,1,1,1,1,1,1,2,3,1,1,1,1,1,1;
+RL[3][1][2] = weights;
+attrib(RL,"isLetterplaceRing",3);
+attrib(RL,"maxExp",1);
+def Rw = setLetterplaceAttributes(ring(RL),5,3);
+setring Rw;
+/* printlevel = voice + 1; */
+isOrderingShiftInvariant(0);
+==> 0
+isOrderingShiftInvariant(1);
+==> 0
+</FONT></pre></td></tr></table><P>
+
+<A NAME="makeLetterplaceRing"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_885.htm#SEC939"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: lpGBPres2Poly" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_887.htm#SEC941"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: makeLetterplaceRing" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_879.htm#SEC933"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: freegb_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

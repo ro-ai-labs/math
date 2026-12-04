@@ -1,0 +1,226 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: difformListSort</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: difformListSort">
+<META NAME="keywords" CONTENT="Singular Manual: difformListSort">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC2913"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2831.htm#SEC2912"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: difformListCont" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2833.htm#SEC2914"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: difformUnivDer" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2805.htm#SEC2886"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: difform_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H4> D.15.4.27 difformListSort </H4>
+<!--docid::SEC2913::-->
+Procedure from library <CODE>difform.lib</CODE> (see  <A HREF="sing_2805.htm#SEC2886">difform_lib</A>).
+<P>
+
+<DL COMPACT>
+<DT><STRONG>Return:</STRONG>
+<DD>the sorted list L in ascending order, depending on the optional monomial ordering given
+<P>
+
+<DT><STRONG>Remarks:</STRONG>
+<DD>Classical insertion sort is used to sort the list
+<P>
+
+<DT><STRONG>Note:</STRONG>
+<DD>- the procedure uses difformIsBigger to compare list elements, therefore
+an optional ordering is defined via the pattern in difformIsBigger
+- the standard ordering is the ordering on the differential algebra
+- the procedure can also handle special lists of lists by using the optional input
+"Dlist" or "Llist":
+<BR>- "Dlist" is used for lists with structure:
+<BR>L[1] is a list of differential forms
+<BR>L[2] is a list of polynomials of same size,
+<BR>The list gets sorted by the elements in L[1]. This is mainly used for the
+structure of derivations.
+<BR>- "Llist" allows the structure: L[i] is a list with two entries:
+L[i][1] is a differential form
+<BR>L[i][2] is a polynomial
+<BR>The list gets sorted by the elements L[i][1]. This is used to sort
+coefficient lists.
+<P>
+
+<A NAME="IDX1211"></A>
+<A NAME="IDX1212"></A>
+</DL>
+<STRONG>Example:</STRONG>
+<TABLE><tr><td>&nbsp;</td><td class=smallexample><FONT SIZE=-1><pre>LIB "difform.lib";
+ring R = 0,(x,y,z,t),dp;
+diffAlgebra();
+==> // The differential algebra Omega_R was constructed and the differential \
+   forms dDx, dDy, dDz, dDt, dx, dy, dz, dt are available.
+/////////////////////////
+// Sortation of a list //
+/////////////////////////
+list L = dx*x, x2 - y*t, 12, dt*dy*dx*dz;
+// Sort list with standard ordering
+difformListSort(L);
+==> [1]:
+==>    12
+==> 
+==> [2]:
+==>    x2-yt
+==> 
+==> [3]:
+==>    x*dx
+==> 
+==> [4]:
+==>    dx*dy*dz*dt
+==> 
+// Sort list with changed ordering
+difformListSort(L,"gen","ls","ringvar","wp",intvec(-1,1,1,1));
+==> [1]:
+==>    dx*dy*dz*dt
+==> 
+==> [2]:
+==>    x*dx
+==> 
+==> [3]:
+==>    12
+==> 
+==> [4]:
+==>    x2-yt
+==> 
+/////////////////////////////////////////////
+// Sortation of list with structure "Dlist" //
+/////////////////////////////////////////////
+list DL;
+DL[1] = list(dx,x,t,dt); DL[2] = list(y,t*z,4,x);
+// This list has the structure described by "Dlist"
+difformListSort(DL,"Dlist","ringvar","ls");
+==> [1]:
+==>    [1]:
+==>       x
+==> 
+==>    [2]:
+==>       t
+==> 
+==>    [3]:
+==>       dt
+==> 
+==>    [4]:
+==>       dx
+==> 
+==> [2]:
+==>    [1]:
+==>       zt
+==>    [2]:
+==>       4
+==>    [3]:
+==>       x
+==>    [4]:
+==>       y
+/////////////////////////////////////////////
+// Sortation of list with structure "Llist" //
+/////////////////////////////////////////////
+list LL;
+LL[1] = list(dx,x); LL[2] = list(t*dt,y); LL[3] = list(x,2);
+// This list has the structure described by "Llist"
+difformListSort(LL,"Llist");
+==> [1]:
+==>    [1]:
+==>       x
+==> 
+==>    [2]:
+==>       2
+==> [2]:
+==>    [1]:
+==>       t*dt
+==> 
+==>    [2]:
+==>       y
+==> [3]:
+==>    [1]:
+==>       dx
+==> 
+==>    [2]:
+==>       x
+kill Omega_R,dx,dy,dz,dt,L,DL,LL;
+</FONT></pre></td></tr></table>See also:
+ <A HREF="sing_2826.htm#SEC2907">difformIsBigger</A>;
+ <A HREF="sing_2827.htm#SEC2908">difformIsSmaller</A>.
+<P>
+
+<A NAME="difformUnivDer"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2831.htm#SEC2912"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: difformListCont" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2833.htm#SEC2914"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: difformUnivDer" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2805.htm#SEC2886"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: difform_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

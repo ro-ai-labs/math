@@ -1,0 +1,153 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: maxPoints</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: maxPoints">
+<META NAME="keywords" CONTENT="Singular Manual: maxPoints">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC3012"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2930.htm#SEC3011"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: getMaxPoints" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2932.htm#SEC3013"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: maxPointsProb" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2927.htm#SEC3008"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: maxlike_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H4> D.15.11.4 maxPoints </H4>
+<!--docid::SEC3012::-->
+Procedure from library <CODE>maxlike.lib</CODE> (see  <A HREF="sing_2927.htm#SEC3008">maxlike_lib</A>).
+<P>
+
+<DL COMPACT>
+<DT><STRONG>Usage:</STRONG>
+<DD>maxPoints(I,u,prec [, "nodisplay"]); ideal I, intvec u, int prec
+I represents the algebraic statistical model, u is the data vector under
+considerarion, and prec is the precision to be used in the computations
+<P>
+
+<DT><STRONG>Return:</STRONG>
+<DD>ring: a complex ring R in which you can find the following two lists:
+- MPOINTS, points in which the loglikelihood function has a local maximum, and
+- LHESSIANS, the (modified) Hessians at those points
+<BR>also prints out the points in MPOINTS, unless a fourth argument is given
+<P>
+
+<DT><STRONG>Note:</STRONG>
+<DD>Just uses likeideal, loghessian and getmaxpoints.
+<P>
+
+</DL>
+<STRONG>Example:</STRONG>
+<TABLE><tr><td>&nbsp;</td><td class=smallexample><FONT SIZE=-1><pre>LIB "maxlike.lib";
+ring r = 0,(x,y),dp;
+poly pA = -10x+2y+25;
+poly pC = 8x-y+25;
+poly pG = 11x-2y+25;
+poly pT = -9x+y+25;
+intvec u = 10,14,15,10;
+ideal I = pA,pC,pG,pT;
+def R = maxPoints(I, u, 50);
+==> [1]:
+==>    [1]:
+==> 0.51912639453217837465463128685404418932771758896637
+==>    [2]:
+==> 0.21725133256396491722887792998009835426225610459149
+==> 
+==> // In the ring created by getmaxpoints you can find the lists
+==> //   MPOINTS, containing points in which the loglikelihood function has a\
+    local maximum, and
+==> //   LHESSIANS, containing the (modified) Hessians at those points.
+==> 
+setring R;
+MPOINTS;
+==> [1]:
+==>    [1]:
+==> 0.51912639453217837465463128685404418932771758896637
+==>    [2]:
+==> 0.21725133256396491722887792998009835426225610459149
+LHESSIANS;
+==> [1]:
+==>    _[1,1]=-65487950.391931360088969690060635799847590217779318
+==>    _[1,2]=10577428.579689959415257134363650588464921754723022
+==>    _[2,1]=10577428.579689959415257134363650588464921754723022
+==>    _[2,2]=-1795635.2877514452321365400508526832132830781483598
+</FONT></pre></td></tr></table><P>
+
+<A NAME="maxPointsProb"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2930.htm#SEC3011"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: getMaxPoints" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2932.htm#SEC3013"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: maxPointsProb" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2927.htm#SEC3008"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: maxlike_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

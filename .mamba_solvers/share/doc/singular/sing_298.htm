@@ -1,0 +1,158 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: luinverse</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: luinverse">
+<META NAME="keywords" CONTENT="Singular Manual: luinverse">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC338"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_297.htm#SEC337"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: ludecomp" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_299.htm#SEC339"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: lusolve" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_212.htm#SEC252"><IMG SRC="a_leftdouble.gif" BORDER="0" ALT="FastBack: Functions and system variables" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_388.htm#SEC428"><IMG SRC="a_rightdouble.gif" BORDER="0" ALT="FastForward: Control structures" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_213.htm#SEC253"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: Functions" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H3> 5.1.85 luinverse </H3>
+<!--docid::SEC338::-->
+qcindex Gauss
+<P>
+
+<DL COMPACT>
+<DT><CODE><STRONG>Syntax:</STRONG></CODE>
+<DD><CODE>luinverse (</CODE> matrix_expression <CODE>)</CODE>
+<DT><CODE><STRONG>Type:</STRONG></CODE>
+<DD>matrix
+<DT><CODE><STRONG>Syntax:</STRONG></CODE>
+<DD><CODE>luinverse (</CODE> matrix_expression<CODE>,</CODE> matrix_expression<CODE>,</CODE> matrix_expression <CODE>)</CODE>
+<DT><CODE><STRONG>Type:</STRONG></CODE>
+<DD>matrix
+<DT><CODE><STRONG>Purpose:</STRONG></CODE>
+<DD>Computes the inverse of a matrix A, if A is invertible.
+<P>
+
+The matrix A must be given either directly, or by its LU-decomposition.
+In the latter case, three matrices P, L, and U are expected, in this order,
+which satisfy
+<BR>- P * A = L * U,
+<BR>- P is an (m x m) permutation matrix, i.e., its rows/columns form the
+standard basis of K^m,
+<BR>- L is an (m x m) matrix in lower triangular form with all diagonal
+entries equal to 1, and
+<BR>- U is an (m x m) matrix in upper row echelon form.
+<BR>Then, the inverse of A exists if and only if U is invertible, and one has
+<!-- l2h_replace sing_l2h 145 -->since P is self-inverse.
+<BR>In the case of A being given directly, <CODE>luinverse</CODE> first computes its
+LU-decomposition, and then proceeds as in the case when P, L, and U are
+provided.
+</P><P>
+
+<CODE>list L=luinverse(A);</CODE> fills the list L with either one entry = 0
+(signaling that A is not invertible), or with the two entries
+<!-- l2h_replace sing_l2h 146 -->Thus, in either case the user may first check the condition
+<CODE>L[1]==1</CODE> to find out whether A is invertible.
+<DT><CODE><STRONG>Note:</STRONG></CODE>
+<DD>The method will give a warning for any non-quadratic matrix A.
+<P>
+
+<DT><CODE><STRONG>Example:</STRONG></CODE>
+<DD><TABLE><tr><td>&nbsp;</td><td class=smallexample><FONT SIZE=-1><pre>  ring r=0,(x),dp;
+  matrix A[3][3]=1,2,3,1,1,1,2,2,1;
+  list L = luinverse(A);
+  if (L[1] == 1)
+  {
+    print(L[2]);
+    "----- next should be the (3 x 3)-unit matrix:";
+    print(A*L[2]);
+  }
+==> -1,4, -1,
+==> 1, -5,2, 
+==> 0, 2, -1 
+==> ----- next should be the (3 x 3)-unit matrix:
+==> 1,0,0,
+==> 0,1,0,
+==> 0,0,1 
+</FONT></pre></td></tr></table></DL>
+See <CODE>system("rref",A);</CODE>.
+See
+ <A HREF="sing_297.htm#SEC337">ludecomp</A>;
+ <A HREF="sing_299.htm#SEC339">lusolve</A>;
+ <A HREF="sing_368.htm#SEC408">system</A>.
+<A NAME="lusolve"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_297.htm#SEC337"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: ludecomp" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_299.htm#SEC339"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: lusolve" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_212.htm#SEC252"><IMG SRC="a_leftdouble.gif" BORDER="0" ALT="FastBack: Functions and system variables" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_388.htm#SEC428"><IMG SRC="a_rightdouble.gif" BORDER="0" ALT="FastForward: Control structures" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_213.htm#SEC253"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: Functions" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

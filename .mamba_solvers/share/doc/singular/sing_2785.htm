@@ -1,0 +1,136 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: germWithNNB</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: germWithNNB">
+<META NAME="keywords" CONTENT="Singular Manual: germWithNNB">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC2866"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2784.htm#SEC2865"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: nondegeneratePart" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2786.htm#SEC2867"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: determineGermWithSemiNormalizedNNB" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2762.htm#SEC2843"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: arnold_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H4> D.15.2.23 germWithNNB </H4>
+<!--docid::SEC2866::-->
+Procedure from library <CODE>arnold.lib</CODE> (see  <A HREF="sing_2762.htm#SEC2843">arnold_lib</A>).
+<P>
+
+<DL COMPACT>
+<DT><STRONG>Usage:</STRONG>
+<DD>germWithNNB(N); N NormalForm as given by @ref(determineNormalForm)
+<P>
+
+<DT><STRONG>Return:</STRONG>
+<DD>a germ with a nondegenerate Newton boundary, returned as type Poly, that is stable equivalent to N.phi.sourcegerm.value, if possible, or an ERROR message otherwise
+<P>
+
+</DL>
+<STRONG>Example:</STRONG>
+<TABLE><tr><td>&nbsp;</td><td class=smallexample><FONT SIZE=-1><pre>LIB "arnold.lib";
+ring R = 0,(x,y),ds;
+poly g = (x^2+y^2)^2+5*x^(10)+y^(11);
+poly phix = x+y^2+x^2+x*y+x^2*y+x*y^3;
+poly phiy = y+y^2+2*x^2+x*y+y*x^2+y^2*x+x*y^4;
+map phi = R,phix,phiy;
+g = phi(g);
+Poly F = makePoly(g);
+NormalForm N = determineNormalForm(F);
+germWithNNB(N);
+==> x^2*y^2+(3*a+5/2)*x^3*y^2+(-3*a+5/2)*x^2*y^3+(13/4*a-15/16)*x^4*y^2+27/2*\
+   x^3*y^3+(-13/4*a-15/16)*x^2*y^4+(-19/8*a-65/32)*x^6*y+(5/8*a-9/8)*x^5*y^2\
+   +(169/16*a+231/32)*x^4*y^3+(-63/8*a+163/32)*x^3*y^4+(5/16*a-21/32)*x^2*y^\
+   5+(19/8*a-65/32)*x*y^6+(-399/64*a+53/64)*x^7*y+(61/64*a-2455/128)*x^6*y^2\
+   +(487/64*a-53/32)*x^5*y^3+(55/64*a+1513/256)*x^4*y^4+(5/4*a-155/64)*x^3*y\
+   ^5+(-51/64*a-1295/64)*x^2*y^6+(419/64*a+19/32)*x*y^7+(271/256*a-157/512)*\
+   x^8*y+(-2693/128*a-2497/128)*x^7*y^2+(5849/256*a-3421/256)*x^6*y^3+(543/2\
+   56*a-1649/256)*x^5*y^4+(301/16*a-8633/512)*x^4*y^5+(-6193/256*a-2255/128)\
+   *x^3*y^6+(4891/256*a-653/32)*x^2*y^7+(-13/8*a-327/512)*x*y^8+(1235/512*a-\
+   1531/4096)*x^10+(329/1024*a+1381/256)*x^9*y+(-6803/1024*a+14159/2048)*x^8\
+   *y^2+(3909/512*a-13727/512)*x^7*y^3+(12109/512*a+27775/2048)*x^6*y^4+(108\
+   87/1024*a+1101/256)*x^5*y^5+(-755/256*a+19387/2048)*x^4*y^6+(-3623/512*a-\
+   8933/256)*x^3*y^7+(-10135/1024*a+30775/4096)*x^2*y^8+(-1287/1024*a+1905/5\
+   12)*x*y^9+(-1235/512*a-1531/4096)*y^10
+==> 
+</FONT></pre></td></tr></table><P>
+
+<A NAME="determineGermWithSemiNormalizedNNB"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2784.htm#SEC2865"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: nondegeneratePart" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2786.htm#SEC2867"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: determineGermWithSemiNormalizedNNB" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2762.htm#SEC2843"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: arnold_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

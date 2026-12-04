@@ -1,0 +1,175 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: makedistinguished</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: makedistinguished">
+<META NAME="keywords" CONTENT="Singular Manual: makedistinguished">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC1367"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1285.htm#SEC1366"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: compose" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1287.htm#SEC1368"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: elim_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1280.htm#SEC1361"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: decomp_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H4> D.4.6.6 makedistinguished </H4>
+<!--docid::SEC1367::-->
+Procedure from library <CODE>decomp.lib</CODE> (see  <A HREF="sing_1280.htm#SEC1361">decomp_lib</A>).
+<P>
+
+<DL COMPACT>
+<DT><STRONG>Usage:</STRONG>
+<DD>makedistinguished(f,vvar); f, vvar poly; where vvar is a ring variable
+<P>
+
+<DT><STRONG>Return:</STRONG>
+<DD>(poly, ideal): the transformed polynomial and an ideal defining
+the map which reverses the transformation.
+<P>
+
+<DT><STRONG>Purpose:</STRONG>
+<DD>let vvar = var(1). Then f is transformed by a random linear
+coordinate change
+<BR>phi = (var(1), var(2)+c_2*vvar,...,var(n)+c_n*vvar) <BR>
+such that phi(f) = f o phi becomes distinguished with respect
+to vvar. That is, the new polynomial contains the monomial vvar^d,
+where d is the degree of f. <BR>
+If already f is distinguished w.r.t. vvar, then f is left unchanged
+and the re-transformation is the identity.
+<P>
+
+<DT><STRONG>Note 1:</STRONG>
+<DD>(this proc correctly works independent of the term ordering.)
+to apply the reverse transformation, either define a map
+or use substitute (to be loaded from poly.lib).
+<P>
+
+<DT><STRONG>Note 2:</STRONG>
+<DD>If p=char(basering) &gt; 0, then there exist polynomials of degree d&gt;=p,
+e.g. 
+<!-- l2h_replace sing_l2h 635 -->, that cannot be transformed to a
+vvar-distinguished polynomial. <BR>
+In this case, *p random trials will be made and the proc
+may leave with an ERROR message.
+<P>
+
+</DL>
+<STRONG>Example:</STRONG>
+<TABLE><tr><td>&nbsp;</td><td class=smallexample><FONT SIZE=-1><pre>LIB "decomp.lib";
+int randval = system("--random");  // store initial value
+system("--random",0815);
+ring r = 0,(x,y),dp;
+poly g;
+map phi;
+// -----------------------------------------------------------------------
+// Example 1:
+poly f = 3xy4 + 2xy2 + x5y3 + x + y6;    // degree 8
+// make the polynomial y-distinguished
+g, phi = makedistinguished(f,y);
+g;
+==> x5y3+5x4y4+10x3y5+10x2y6+5xy7+y8+y6+3xy4+3y5+2xy2+2y3+x+y
+phi;
+==> phi[1]=x-y
+==> phi[2]=y
+// to reverse the transformation apply the map
+f == phi(g);
+==> 1
+//  -----------------------------------------------------------------------
+// Example 2:
+// The following polynomial is already x-distinguished
+f = x6+y4+xy;
+g,phi = makedistinguished(f,x);
+g;                         // f is left unchanged
+==> x6+y4+xy
+phi;                       // the transformation is the identity.
+==> phi[1]=x
+==> phi[2]=y
+system("--random",randval);      // reset random generator
+// -----------------------------------------------------------------------
+// Example 3:    // polynomials which cannot be transformed
+// If p=char(basering)&gt;0, then (p-1)*x^p*y + x*y^p factorizes completely
+// in linear factors, since (p-1)*x^p+x equiv 0 on F_p. Hence,
+// such polynomials cannot be transformed to a distinguished polynomial.
+ring r3 = 3,(x,y),dp;
+makedistinguished(2x3y+xy3,y);
+==>    ? it could not be transform to a y-distinguished polynomial.
+==>    ? leaving decomp.lib::makedistinguished (0)
+</FONT></pre></td></tr></table><A NAME="elim_lib"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1285.htm#SEC1366"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: compose" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1287.htm#SEC1368"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: elim_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1280.htm#SEC1361"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: decomp_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

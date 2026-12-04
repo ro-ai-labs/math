@@ -1,0 +1,15 @@
+import TraceCriterion.TraceResidue
+
+open TraceCriterion.Results
+
+#check quotient_character_trace_eq_card_iff_pow_eq_one
+#check quintic_cubic_trace_eq_five_iff_pow_eq_one
+#check quintic_cubic_trace_eq_five_iff_remainder_eq_one
+#check quintic_cubic_trace_eq_five_iff_remainder_coeffs
+
+#print axioms quotient_character_trace_eq_card_iff_pow_eq_one
+#print axioms adjoinRoot_mk_eq_one_iff_remainder_eq_one
+#print axioms quintic_remainder_eq_one_iff_coeffs
+#print axioms quintic_cubic_trace_eq_five_iff_pow_eq_one
+#print axioms quintic_cubic_trace_eq_five_iff_remainder_eq_one
+#print axioms quintic_cubic_trace_eq_five_iff_remainder_coeffs

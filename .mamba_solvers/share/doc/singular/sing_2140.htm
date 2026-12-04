@@ -1,0 +1,152 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: finiterep</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: finiterep">
+<META NAME="keywords" CONTENT="Singular Manual: finiterep">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC2221"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2139.htm#SEC2220"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: torusrep" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2141.htm#SEC2222"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: sympower" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2136.htm#SEC2217"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: invar_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H4> D.7.4.4 finiterep </H4>
+<!--docid::SEC2221::-->
+Procedure from library <CODE>invar.lib</CODE> (see  <A HREF="sing_2136.htm#SEC2217">invar_lib</A>).
+<P>
+
+<DL COMPACT>
+<DT><STRONG>Usage:</STRONG>
+<DD>finiterep(&lt;list&gt;), &lt;list&gt; must be a list of matrices
+<P>
+
+<DT><STRONG>Returns:</STRONG>
+<DD>finiterep(m) gives a matrix with coefficients in the ring 'group'
+which represents the action of the finite group where the elements
+of the finite group act as m[1],m[2],...m[size(m)].
+<P>
+
+</DL>
+<STRONG>Example:</STRONG>
+<TABLE><tr><td>&nbsp;</td><td class=smallexample><FONT SIZE=-1><pre>LIB "invar.lib";
+finite(6);                              // The symmetric group S_3
+matrix id=unitmat(3);                   // identity matrix
+matrix m3[3][3]=0,1,0,0,0,1,1,0,0;      // corresponds with (1 2 3)
+matrix m2[3][3]=0,1,0,1,0,0,0,0,1;      // corresponds with (1 2)
+list a=id,m3,m3*m3,m2,m2*m3,m2*m3*m3;   // all elements of S_3
+matrix rep=finiterep(a);                // compute matrix of standard repr.
+invar(rep);                             // compute the invariant ring
+==> 
+==> Ideal B:
+==> x(1)+x(2)+x(3)-y(1)-y(2)-y(3),
+==> 900*x(2)^2-1496*x(1)*x(3)-596*x(2)*x(3)-596*x(3)^2-900*x(2)*y(1)+596*x(3)\
+   *y(1)+2076*x(1)*y(2)+1176*x(2)*y(2)+2672*x(3)*y(2)-1176*y(1)*y(2)-2076*y(\
+   2)^2-187*x(1)*y(3)-1087*x(2)*y(3)+409*x(3)*y(3)+1087*y(1)*y(3)-989*y(2)*y\
+   (3)+187*y(3)^2,
+==> 28800*x(3)^3-25200*x(1)^2*y(1)+61920*x(1)*x(2)*y(1)+130320*x(2)^2*y(1)-11\
+   7360*x(1)*x(3)*y(1)+38160*x(2)*x(3)*y(1)-77760*x(3)^2*y(1)+25200*x(1)*y(1\
+   )^2-130320*x(2)*y(1)^2+48960*x(3)*y(1)^2+187965*x(1)^2*y(2)+171390*x(1)*x\
+   (2)*y(2)-54375*x(2)^2*y(2)+686997*x(1)*x(3)*y(2)+444657*x(2)*x(3)*y(2)+43\
+   2432*x(3)^2*y(2)-164205*x(1)*y(1)*y(2)-77385*x(2)*y(1)*y(2)-384912*x(3)*y\
+   (1)*y(2)+44640*y(1)^2*y(2)-427905*x(1)*y(2)^2-185565*x(2)*y(2)^2-701172*x\
+   (3)*y(2)^2+203580*y(1)*y(2)^2+239940*y(2)^3-147165*x(1)^2*y(3)-229950*x(1\
+   )*x(2)*y(3)-59385*x(2)^2*y(3)-428789*x(1)*x(3)*y(3)-341009*x(2)*x(3)*y(3)\
+   -287024*x(3)^2*y(3)+204045*x(1)*y(1)*y(3)-39255*x(2)*y(1)*y(3)+367664*x(3\
+   )*y(1)*y(3)+11520*y(1)^2*y(3)-163470*x(1)*y(2)*y(3)-8910*x(2)*y(2)*y(3)-2\
+   96878*x(3)*y(2)*y(3)+92430*y(1)*y(2)*y(3)+324810*y(2)^2*y(3)+445455*x(1)*\
+   y(3)^2+357675*x(2)*y(3)^2+556514*x(3)*y(3)^2-306570*y(1)*y(3)^2-152220*y(\
+   2)*y(3)^2-298290*y(3)^3
+==> 
+==> Zero Fiber Ideal:
+==> x(1)+x(2)+x(3),
+==> 225*x(2)^2-374*x(1)*x(3)-149*x(2)*x(3)-149*x(3)^2,
+==> x(3)^3
+==> 
+==> Generating Invariants:
+==> x(1)+x(2)+x(3),
+==> 76/3*x(1)^2-523/3*x(1)*x(2)+76/3*x(2)^2-523/3*x(1)*x(3)-523/3*x(2)*x(3)+7\
+   6/3*x(3)^2,
+==> 1/3*x(1)^3+1/3*x(2)^3+1/3*x(3)^3
+</FONT></pre></td></tr></table><P>
+
+<A NAME="sympower"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2139.htm#SEC2220"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: torusrep" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2141.htm#SEC2222"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: sympower" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2136.htm#SEC2217"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: invar_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

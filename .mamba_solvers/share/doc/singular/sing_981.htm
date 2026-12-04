@@ -1,0 +1,212 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: Representation of mathematical objects</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: Representation of mathematical objects">
+<META NAME="keywords" CONTENT="Singular Manual: Representation of mathematical objects">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC1038"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_980.htm#SEC1037"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: Polynomial data" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_982.htm#SEC1039"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: Monomial orderings" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_980.htm#SEC1037"><IMG SRC="a_leftdouble.gif" BORDER="0" ALT="FastBack: Polynomial data" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_992.htm#SEC1049"><IMG SRC="a_rightdouble.gif" BORDER="0" ALT="FastForward: Mathematical background" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_980.htm#SEC1037"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: Polynomial data" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H2> B.1 Representation of mathematical objects </H2>
+<!--docid::SEC1038::-->
+<P>
+
+<!-- l2h_replace sing_l2h 659 --> distinguishes between objects which do not belong to a ring
+and those which belong to a specific ring (see  <A HREF="sing_28.htm#SEC39">Rings and orderings</A>).
+We comment only on the latter ones.
+</P><P>
+
+Internally all ring-dependent objects are polynomials or structures built from
+polynomials (and some additional information).
+Note that <!-- l2h_replace sing_l2h 659 --> stores (and hence prints) a polynomial automatically
+w.r.t. the monomial ordering.
+</P><P>
+
+The definition of ideals and matrices, respectively, is straight forward:
+The user gives a list of polynomials
+which generate the ideal, resp. which are the entries of the matrix.
+(The number of rows and columns need to be provided when creating the matrix.)
+</P><P>
+
+A vector  in <!-- l2h_replace sing_l2h 659 --> is always an element of a free module over the
+basering. It is given as a list of polynomials in one of the following
+formats
+<!-- l2h_replace sing_l2h 440 -->denotes the i-th canonical generator of a free module (with 1 at index i and
+0 everywhere else).
+Both forms are equivalent. A vector is internally represented in
+the second form with the
+<!-- l2h_replace sing_l2h 441 -->being "special" ring variables, ordered accordingly to the monomial ordering.
+Therefore, the form
+<!-- l2h_replace sing_l2h 442 -->serves as output only if the monomial ordering gives priority to the
+component, i.e., is of the form <CODE>(c,...)</CODE> (see  <A HREF="sing_987.htm#SEC1044">Module orderings</A>).  However, in any case the procedure <CODE>show</CODE> from the
+library <CODE>inout.lib</CODE> displays the bracket format.
+</P><P>
+
+A vector
+<!-- l2h_replace sing_l2h 443 -->should always be considered as a column vector in a free module
+of rank equal to
+<!-- l2h_replace sing_l2h 444 -->where
+<!-- l2h_replace sing_l2h 444 -->is equal to the maximal index
+<!-- l2h_replace sing_l2h 249 -->such that
+<!-- l2h_replace sing_l2h 445 -->This is due to the fact, that internally
+<!-- l2h_replace sing_l2h 285 -->is a polynomial in a sparse representation, i.e.,
+<!-- l2h_replace sing_l2h 446 -->is not stored if
+<!-- l2h_replace sing_l2h 447 -->(for reasons of efficiency), hence the last 0-entries of
+<!-- l2h_replace sing_l2h 285 -->are lost.
+Only more complex structures are able to keep the rank.
+</P><P>
+
+A module
+<!-- l2h_replace sing_l2h 90 -->in <!-- l2h_replace sing_l2h 659 --> is given by a list of vectors
+<!-- l2h_replace sing_l2h 448 -->which generate the module as a submodule of the free module of rank
+equal to
+<!-- l2h_replace sing_l2h 449 -->which is the maximum of
+<!-- l2h_replace sing_l2h 450 --></P><P>
+
+If one wants to create a module with a larger rank than given by its
+generators, one has to use the command <CODE>attrib(M,"rank",r)</CODE> (see
+ <A HREF="sing_215.htm#SEC255">attrib</A>,  <A HREF="sing_320.htm#SEC360">nrows</A>) or to define a matrix first, then converting it
+into a module.  Modules in <!-- l2h_replace sing_l2h 659 --> are almost the same as
+matrices, they may be considered as sparse representations of matrices.
+A module of a matrix is generated by the columns of the matrix and a
+matrix of a module has as columns the generators of the module.  These
+conversions preserve the rank and the number of generators, resp. the
+number of rows and columns.
+</P><P>
+
+By the above remarks it might appear that <!-- l2h_replace sing_l2h 659 --> is only able to handle
+submodules of a free module. However, this is not true. <!-- l2h_replace sing_l2h 659 -->
+can compute with any finitely generated module over the basering
+<!-- l2h_replace sing_l2h 451 -->Such a module, say
+<!-- l2h_replace sing_l2h 452 -->is not represented by its generators but by its
+(generators and) relations. This means that
+<!-- l2h_replace sing_l2h 453 -->is the number of generators of
+<!-- l2h_replace sing_l2h 454 -->is the module of relations.
+In other words, defining  a module
+<!-- l2h_replace sing_l2h 90 -->as a submodule of a free module
+<!-- l2h_replace sing_l2h 91 -->can also be considered as the definition of
+<!-- l2h_replace sing_l2h 455 --></P><P>
+
+Note that most functions, when applied to a module
+<!-- l2h_replace sing_l2h 456 -->really deal with
+<!-- l2h_replace sing_l2h 14 -->However, there are some functions which deal with
+<!-- l2h_replace sing_l2h 457 --></P><P>
+
+For example, <CODE>std(M)</CODE> computes a standard basis of
+<!-- l2h_replace sing_l2h 90 -->(and thus gives another representation of
+<!-- l2h_replace sing_l2h 458 -->However, <CODE>dim(M)</CODE>, resp. <CODE>vdim(M)</CODE>, return
+<!-- l2h_replace sing_l2h 459 -->(if M is given by a standard basis).
+</P><P>
+
+The function <CODE>syz(M)</CODE>  returns the first syzygy module of
+<!-- l2h_replace sing_l2h 456 -->i.e., the module
+of relations of the given generators of
+<!-- l2h_replace sing_l2h 90 -->which is equal to the second syzygy module of
+<!-- l2h_replace sing_l2h 460 -->Refer to the description of each function in
+ <A HREF="sing_213.htm#SEC253">Functions</A> to get information which module the function deals with.
+</P><P>
+
+The numbering in <CODE>res</CODE> and other commands for computing resolutions
+refers to a resolution of
+<!-- l2h_replace sing_l2h 461 -->(see  <A HREF="sing_347.htm#SEC387">res</A>;  <A HREF="sing_995.htm#SEC1054">Syzygies and resolutions</A>).
+</P><P>
+
+It is possible to compute in any field which is a valid ground field in
+<!-- l2h_replace sing_l2h 659 -->.  For doing so, one has to define a ring with the desired
+ground field and at least one variable. The elements of the field are of
+type number, but may also be considered as polynomials (of degree
+0). Large computations should be faster if the elements of the field are
+defined as numbers.
+</P><P>
+
+The above remarks do also apply to quotient rings. Polynomial data are
+stored internally in the same manner, the only difference is that this
+polynomial representation is in general not unique. <CODE>reduce(f,std(0))</CODE>
+computes a normal form of a polynomial f in a quotient ring (cf.
+ <A HREF="sing_344.htm#SEC384">reduce</A>).
+</P><P>
+
+<A NAME="Monomial orderings"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_980.htm#SEC1037"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: Polynomial data" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_982.htm#SEC1039"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: Monomial orderings" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_980.htm#SEC1037"><IMG SRC="a_leftdouble.gif" BORDER="0" ALT="FastBack: Polynomial data" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_992.htm#SEC1049"><IMG SRC="a_rightdouble.gif" BORDER="0" ALT="FastForward: Mathematical background" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_980.htm#SEC1037"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: Polynomial data" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

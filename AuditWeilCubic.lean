@@ -1,0 +1,15 @@
+import TraceCriterion.WeilCubic
+
+open TraceCriterion.Results
+
+#check shortWeierstrass_discriminant
+#check four_point_cubic_uniqueness
+#check weil_cubic_relation_soundness
+#check weil_cubic_relation_converse
+
+#print axioms shortWeierstrass_discriminant
+#print axioms shortWeierstrass_nonsingular
+#print axioms shortWeierstrass_point_neg
+#print axioms four_point_cubic_uniqueness
+#print axioms weil_cubic_relation_soundness
+#print axioms weil_cubic_relation_converse

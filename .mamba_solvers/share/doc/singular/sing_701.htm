@@ -1,0 +1,174 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: ncfrac_lib</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: ncfrac_lib">
+<META NAME="keywords" CONTENT="Singular Manual: ncfrac_lib">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC755"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_700.htm#SEC754"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: rightNFWeyl" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_702.htm#SEC756"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: hasLeftDenom" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H3> 7.5.15 ncfrac_lib </H3>
+<!--docid::SEC755::-->
+<DL COMPACT>
+<DT><STRONG>Library:</STRONG>
+<DD>ncfrac.lib
+<DT><STRONG>Purpose:</STRONG>
+<DD>  object-oriented interface for olga.lib
+<DT><STRONG>Author:</STRONG>
+<DD>Johannes Hoffmann, email: johannes.hoffmann at math.rwth-aachen.de
+<P>
+
+<DT><STRONG>Overview:</STRONG>
+<DD>This library introduces a new type: ncfrac.
+<BR>This type wraps the data defining a (non-commutative) fraction in an Ore
+localization of a G-algebra as in olga.lib.
+<BR>An element of type ncfrac has five members:
+<BR>- polys lnum, lden, rnum, rden
+<BR>- ncloc loc
+<P>
+
+<DT><STRONG>Operations:</STRONG>
+<DD>string(ncfrac);
+<BR>give a string representation of the data describing the fraction
+print(ncfrac);
+<BR>prints the string representation of the fraction
+<BR>status(ncfrac);
+<BR>report on the status/validity of the fraction
+<BR>test(ncfrac);
+<BR>check if the fraction is valid
+<P>
+
+<DT><STRONG>Infix operations:</STRONG>
+<DD>ncfrac == ncfrac;
+<BR>compare two fractions
+<BR>ncfrac != ncfrac;
+<BR>compare two fractions
+<BR>ncfrac + ncfrac;
+<BR>add two fractions
+<BR>ncfrac - ncfrac
+<BR>subtract two fractions
+<BR>ncfrac * ncfrac
+<BR>multiply two fractions
+<BR>ncfrac / ncfrac
+<BR>divide two fractions
+<BR>ncfrac = int/number/poly
+<BR>create a fraction with:
+<BR>- left and right denominator equal to 1
+<BR>- left and right numerator determined by the input
+- localization data describing the trivial monoidal localization at 1
+ncfrac = vector
+<BR>create a fraction from a vector v with unspecified localization such that
+lden,lnum,rnum,rden = v[1],v[2],v[3],v[4]
+<BR>(note: without specifying a localization afterwards this results is an
+invalid fraction)
+<BR>ncfrac = list
+<BR>create a fraction from a list L as follows:
+- try to create a fraction from L[1] as above
+- if L[2] is of type ncloc set the localization of the fraction to L[2]
+<P>
+
+</DL>
+<P>
+
+<STRONG>Procedures:</STRONG>
+<BLOCKQUOTE><TABLE BORDER=0 CELLSPACING=0> 
+<TR><TD ALIGN="left" VALIGN="TOP"><A HREF="sing_702.htm#SEC756">7.5.15.0. hasLeftDenom</A></TD><TD>&nbsp;&nbsp;</TD><TD ALIGN="left" VALIGN="TOP">check if the given fraction has a left representation</TD></TR>
+<TR><TD ALIGN="left" VALIGN="TOP"><A HREF="sing_703.htm#SEC757">7.5.15.0. hasRightDenom</A></TD><TD>&nbsp;&nbsp;</TD><TD ALIGN="left" VALIGN="TOP">check if the given fraction has a right representation</TD></TR>
+<TR><TD ALIGN="left" VALIGN="TOP"><A HREF="sing_704.htm#SEC758">7.5.15.0. isZeroNcfrac</A></TD><TD>&nbsp;&nbsp;</TD><TD ALIGN="left" VALIGN="TOP">check if the given fraction is equal to zero</TD></TR>
+<TR><TD ALIGN="left" VALIGN="TOP"><A HREF="sing_705.htm#SEC759">7.5.15.0. isOneNcfrac</A></TD><TD>&nbsp;&nbsp;</TD><TD ALIGN="left" VALIGN="TOP">check if the given fraction is equal to one</TD></TR>
+<TR><TD ALIGN="left" VALIGN="TOP"><A HREF="sing_706.htm#SEC760">7.5.15.0. zeroNcfrac</A></TD><TD>&nbsp;&nbsp;</TD><TD ALIGN="left" VALIGN="TOP">create the fraction equal to zero in the given localization</TD></TR>
+<TR><TD ALIGN="left" VALIGN="TOP"><A HREF="sing_707.htm#SEC761">7.5.15.0. oneNcfrac</A></TD><TD>&nbsp;&nbsp;</TD><TD ALIGN="left" VALIGN="TOP">create the fraction equal to one in the given localization</TD></TR>
+<TR><TD ALIGN="left" VALIGN="TOP"><A HREF="sing_708.htm#SEC762">7.5.15.0. ensureLeftNcfrac</A></TD><TD>&nbsp;&nbsp;</TD><TD ALIGN="left" VALIGN="TOP">compute a left representation of the given fraction if it does not have one</TD></TR>
+<TR><TD ALIGN="left" VALIGN="TOP"><A HREF="sing_709.htm#SEC763">7.5.15.0. ensureRightNcfrac</A></TD><TD>&nbsp;&nbsp;</TD><TD ALIGN="left" VALIGN="TOP">compute a right representation of the given fraction if it does not have one</TD></TR>
+<TR><TD ALIGN="left" VALIGN="TOP"><A HREF="sing_710.htm#SEC764">7.5.15.0. negateNcfrac</A></TD><TD>&nbsp;&nbsp;</TD><TD ALIGN="left" VALIGN="TOP">compute the additive inverse of the given fraction</TD></TR>
+<TR><TD ALIGN="left" VALIGN="TOP"><A HREF="sing_711.htm#SEC765">7.5.15.0. isInvertibleNcfrac</A></TD><TD>&nbsp;&nbsp;</TD><TD ALIGN="left" VALIGN="TOP">check if the given fraction is invertible (note: see the description of isInvertibleLeftFraction from olga.lib for specific behaviour)</TD></TR>
+<TR><TD ALIGN="left" VALIGN="TOP"><A HREF="sing_712.htm#SEC766">7.5.15.0. invertNcfrac</A></TD><TD>&nbsp;&nbsp;</TD><TD ALIGN="left" VALIGN="TOP">compute the multiplicative inverse of the given fraction (note: see the description of invertLeftFraction from olga.lib for specific behaviour)</TD></TR>
+<TR><TD ALIGN="left" VALIGN="TOP"><A HREF="sing_713.htm#SEC767">7.5.15.0. testNcfrac</A></TD><TD>&nbsp;&nbsp;</TD><TD ALIGN="left" VALIGN="TOP">execute a series of internal testing procedures</TD></TR>
+<TR><TD ALIGN="left" VALIGN="TOP"><A HREF="sing_714.htm#SEC768">7.5.15.0. testNcfracExamples</A></TD><TD>&nbsp;&nbsp;</TD><TD ALIGN="left" VALIGN="TOP">execute the examples of all procedures in this library</TD></TR>
+</TABLE></BLOCKQUOTE>
+<P>
+
+<A NAME="hasLeftDenom"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_700.htm#SEC754"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: rightNFWeyl" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_702.htm#SEC756"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: hasLeftDenom" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

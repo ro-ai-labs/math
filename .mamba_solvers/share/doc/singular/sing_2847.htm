@@ -1,0 +1,191 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: derivationEval</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: derivationEval">
+<META NAME="keywords" CONTENT="Singular Manual: derivationEval">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC2928"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2846.htm#SEC2927"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: derivationNeq" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2848.htm#SEC2929"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: derivationContractionGen" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2805.htm#SEC2886"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: difform_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H4> D.15.4.42 derivationEval </H4>
+<!--docid::SEC2928::-->
+Procedure from library <CODE>difform.lib</CODE> (see  <A HREF="sing_2805.htm#SEC2886">difform_lib</A>).
+<P>
+
+<DL COMPACT>
+<DT><STRONG>Usage:</STRONG>
+<DD>phi(df); phi derivation, df difform
+<P>
+
+<DT><STRONG>Return:</STRONG>
+<DD>the polynomial phi(df), the derivation phi evaluated at df
+<P>
+
+<DT><STRONG>Remarks:</STRONG>
+<DD>- By linearity it is enough to compute the sum of all differential forms:
+(coefficient of dx_i)*(image of dx_i)
+<BR>- The coefficient list of df is computed via difformCoef
+- To avoid searching generators in lists, the coefficient list of df and the
+structure list of phi are sorted the same way
+<P>
+
+<DT><STRONG>Note:</STRONG>
+<DD>- the differential form 0 is allowed as input
+<BR>- an error will occur if the given differential form is not of degree 1 or -1
+<P>
+
+<A NAME="IDX1245"></A>
+<A NAME="IDX1246"></A>
+<A NAME="IDX1247"></A>
+</DL>
+<STRONG>Example:</STRONG>
+<TABLE><tr><td>&nbsp;</td><td class=smallexample><FONT SIZE=-1><pre>LIB "difform.lib";
+ring R = 13,(x,y,z,t),dp;
+diffAlgebra();
+==> // The differential algebra Omega_R was constructed and the differential \
+   forms dDx, dDy, dDz, dDt, dx, dy, dz, dt are available.
+/////////////////////////////////
+// Construction of derivations //
+/////////////////////////////////
+list L_1; L_1[1] = list(dx,dt,dz,dy); L_1[2] = list(x,y,z,t);
+derivation phi_1 = L_1; phi_1;
+==>  Omega_R^1 --&gt; R
+==>        dx |--&gt; x
+==>        dy |--&gt; t
+==>        dz |--&gt; z
+==>        dt |--&gt; y
+==> 
+==> 
+list L_2; L_2[1] = list(dx,dy,dz,dt); L_2[2] = list(y2x-zt,zt + y, t3-x, y4-y5);
+derivation phi_2 = L_2; phi_2;
+==>  Omega_R^1 --&gt; R
+==>        dx |--&gt; xy2-zt
+==>        dy |--&gt; zt+y
+==>        dz |--&gt; t3-x
+==>        dt |--&gt; -y5+y4
+==> 
+==> 
+list L_3; L_3[1] = list(dx,dy,dz,dt); L_3[2] = list(0,0,0,0);
+derivation phi_3 = L_3; phi_3;
+==>  Omega_R^1 --&gt; R
+==>        dx |--&gt; 0
+==>        dy |--&gt; 0
+==>        dz |--&gt; 0
+==>        dt |--&gt; 0
+==> 
+==> 
+///////////////////////////////
+// Evaluation of derivations //
+///////////////////////////////
+phi_1(0);
+==> 0
+phi_1(dx+dy+dz+dt);
+==>    ? Cannot apply derivation to non-homogeneous element!
+==>    ? leaving difform.lib::derivationEval (0)
+phi_1(3*dx - dt);
+==>    ? Cannot apply derivation to non-homogeneous element!
+==>    ? leaving difform.lib::derivationEval (0)
+phi_2(dt);
+==> -y5+y4
+phi_2(dx+dt);
+==>    ? Cannot apply derivation to non-homogeneous element!
+==>    ? leaving difform.lib::derivationEval (0)
+phi_2(dx - dy + (x3-y2)*dz + 12*dt);
+==>    ? Cannot apply derivation to non-homogeneous element!
+==>    ? leaving difform.lib::derivationEval (0)
+phi_3(dx);
+==> 0
+phi_3(dy);
+==> 0
+phi_3(dx - 24*(dx + dz) - x4*dy);
+==> 0
+kill Omega_R,dx,dy,dz,dt,L_1,L_2,L_3,phi_1,phi_2,phi_3;
+</FONT></pre></td></tr></table>See also:
+ <A HREF="sing_2813.htm#SEC2894">difformCoef</A>;
+ <A HREF="sing_2832.htm#SEC2913">difformListSort</A>.
+<P>
+
+<A NAME="derivationContractionGen"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2846.htm#SEC2927"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: derivationNeq" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2848.htm#SEC2929"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: derivationContractionGen" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2805.htm#SEC2886"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: difform_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

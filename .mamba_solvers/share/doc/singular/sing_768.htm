@@ -1,0 +1,174 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: leftOre</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: leftOre">
+<META NAME="keywords" CONTENT="Singular Manual: leftOre">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC822"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_767.htm#SEC821"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: testFraction" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_769.htm#SEC823"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: rightOre" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_762.htm#SEC816"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: olga_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H5> 7.5.21.0. leftOre </H5>
+<!--docid::SEC822::-->
+Procedure from library <CODE>olga.lib</CODE> (see  <A HREF="sing_762.htm#SEC816">olga_lib</A>).
+<P>
+
+<DL COMPACT>
+<DT><STRONG>Usage:</STRONG>
+<DD>leftOre(s, r, locType, locData), poly s, r, int locType,
+list/vector/intvec locData
+<P>
+
+<DT><STRONG>Purpose:</STRONG>
+<DD>compute left Ore data for a given tuple (s,r)
+<P>
+
+<DT><STRONG>Assume:</STRONG>
+<DD>s is in the denominator set determined via locType and locData
+<P>
+
+<DT><STRONG>Return:</STRONG>
+<DD>list
+<P>
+
+<DT><STRONG>Note:</STRONG>
+<DD>- the first entry of the list is a vector [ts,tr] such that ts*r=tr*s
+- the second entry of the list is a description of all choices for ts
+<P>
+
+</DL>
+<STRONG>Example:</STRONG>
+<TABLE><tr><td>&nbsp;</td><td class=smallexample><FONT SIZE=-1><pre>LIB "olga.lib";
+ring R = 0,(x,y,Dx,Dy),dp;
+def S = Weyl();
+setring S; S;
+==> // coefficients: QQ considered as a field
+==> // number of vars : 4
+==> //        block   1 : ordering dp
+==> //                  : names    x y Dx Dy
+==> //        block   2 : ordering C
+==> // noncommutative relations:
+==> //    Dxx=x*Dx+1
+==> //    Dyy=y*Dy+1
+// left Ore
+// monoidal localization
+poly g1 = x+3;
+poly g2 = x*y;
+list L = g1,g2;
+poly g = g1^2*g2;
+poly f = Dx;
+list rm = leftOre(g, f, 0, L);
+print(rm[1]);
+==> [x^8*y^4+12*x^7*y^4+54*x^6*y^4+108*x^5*y^4+81*x^4*y^4,x^5*y^3*Dx+6*x^4*y^\
+   3*Dx-3*x^4*y^3+9*x^3*y^3*Dx-12*x^3*y^3-9*x^2*y^3]
+rm[2];
+==> _[1]=x^8*y^4+12*x^7*y^4+54*x^6*y^4+108*x^5*y^4+81*x^4*y^4
+rm[1][2]*g-rm[1][1]*f;
+==> 0
+// geometric localization
+ideal p = x-1, y-3;
+f = Dx;
+g = x^2+y;
+list rg = leftOre(g, f, 1, p);
+print(rg[1]);
+==> [x^4+2*x^2*y+y^2,x^2*Dx+y*Dx-2*x]
+rg[2];
+==> _[1]=x^4+2*x^2*y+y^2
+rg[1][2]*g-rg[1][1]*f;
+==> 0
+// rational localization
+intvec rat = 1;
+f = Dx+Dy;
+g = x;
+list rr = leftOre(g, f, 2, rat);
+print(rr[1]);
+==> [x^2,x*Dx+x*Dy-1]
+rr[2];
+==> _[1]=x^2
+rr[1][2]*g-rr[1][1]*f;
+==> 0
+</FONT></pre></td></tr></table><P>
+
+<A NAME="rightOre"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_767.htm#SEC821"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: testFraction" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_769.htm#SEC823"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: rightOre" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_762.htm#SEC816"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: olga_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

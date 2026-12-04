@@ -1,0 +1,334 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: FamElemsAtEnvCompPoints</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: FamElemsAtEnvCompPoints">
+<META NAME="keywords" CONTENT="Singular Manual: FamElemsAtEnvCompPoints">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC1146"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1064.htm#SEC1145"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: AssocTanToEnv" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1066.htm#SEC1147"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: discrim" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1049.htm#SEC1130"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: grobcov_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H4> D.2.4.16 FamElemsAtEnvCompPoints </H4>
+<!--docid::SEC1146::-->
+Procedure from library <CODE>grobcov.lib</CODE> (see  <A HREF="sing_1049.htm#SEC1130">grobcov_lib</A>).
+<P>
+
+<DL COMPACT>
+<DT><STRONG>Usage:</STRONG>
+<DD>FamElemsAtEnvCompPoints(poly F,ideal C,poly E);
+<BR>poly F must be the family of hyper-surfaces whose
+<BR>envelope is analyzed. It must be defined in the ring
+<BR>R=Q[x_1.,,x_n][u_1,..,u_m],
+<BR>ideal C must be the ideal of restrictions on the
+<BR>variables u1,..um.
+<BR>Must contain less polynomials than m.
+<BR>ideal E must be a component of
+<BR>envelop(F,C), previously computed.
+<BR>After computing the envelop of a family of
+<BR>hyper-surfaces F, with constraints C,
+<BR>Consider a component with top E. The call to
+<BR>FamElemsAtEnvCompPoints(F,C,E)
+<BR>returns the parameter values of the
+<BR>set of all hyper-surfaces of the family passing at
+<BR>one point of the envelop component E.
+<BR>Calling sequence:
+<BR>ring R=(0,x_1,..,x_n),(u_1,..,u_m),lp;
+<BR>poly F=F(x_1,..,x_n,u_1,..,u_m);
+<BR>ideal C=g_1(u_1,..u_m),..,g_s(u_1,..u_m);
+<BR>poly E(x_1,..,x_n);
+<BR>FamElemsAtEnvCompPoints(F,C,E[,options]);
+<P>
+
+<DT><STRONG>Return:</STRONG>
+<DD>list [lpp,basis,segment]. The basis determines
+<BR>the parameter values of the of hyper-surfaces that
+<BR>pass at a fixed point of the envelop component E.
+<BR>The lpp determines the dimension of the set.
+<BR>The segment is the component and is given in Prep.
+<BR>Fixing the values of (x_1,..,x_n) inside E, the basis
+allows to detemine the values of the parameters
+<BR>(u_1,..u_m), of the hyper-surfaces passing at a point
+of E. See the book
+<BR>A. Montes. "The Groebner Cover" (Discussing
+<BR>Parametric Polynomial Systems).
+<P>
+
+<DT><STRONG>Options:</STRONG>
+<DD>"moreinfo",n n=0 is the default option, and
+<BR>only the segment of the top of the component is shown.
+n=1 makes the result to shown all the segments.
+<P>
+
+<DT><STRONG>Note:</STRONG>
+<DD>grobcov is called internally.
+<BR>The basering R, must be of the form Q[a][x]
+<BR>(a=parameters, x=variables).
+<P>
+
+<A NAME="IDX535"></A>
+<A NAME="IDX536"></A>
+<A NAME="IDX537"></A>
+<A NAME="IDX538"></A>
+</DL>
+<STRONG>Example:</STRONG>
+<TABLE><tr><td>&nbsp;</td><td class=smallexample><FONT SIZE=-1><pre>LIB "grobcov.lib";
+if(defined(R)){kill R;}
+ring R=(0,x,y),(t),dp;
+short=0;
+poly F=(x-5*t)^2+y^2-9*t^2;
+ideal C;
+def Env=envelop(F,C);
+Env;
+==> [1]:
+==>    [1]:
+==>       _[1]=(3*x+4*y)
+==>    [2]:
+==>       [1]:
+==>          _[1]=1
+==>    [3]:
+==>       [1]:
+==>          1
+==>       [2]:
+==>          Normal
+==>       [3]:
+==>          _[1]=0
+==> [2]:
+==>    [1]:
+==>       _[1]=(3*x-4*y)
+==>    [2]:
+==>       [1]:
+==>          _[1]=1
+==>    [3]:
+==>       [1]:
+==>          1
+==>       [2]:
+==>          Normal
+==>       [3]:
+==>          _[1]=0
+// E is a component of the envelope:
+def E=Env[1][1][1];
+E;
+==> (3*x+4*y)
+def A=AssocTanToEnv(F,C,E);
+A;
+==> [1]:
+==>    _[1]=t
+==> [2]:
+==>    _[1]=12*t+(5*y)
+==> [3]:
+==>    [1]:
+==>       [1]:
+==>          _[1]=(3*x+4*y)
+==>       [2]:
+==>          [1]:
+==>             _[1]=1
+// The basis of the parameter values of the associated
+//    tangent component is
+A[2][1];
+==> 12*t+(5*y)
+// Thus t=-(5/12)*y, and  the associated tangent family
+//    element at (x,y) is
+subst(F,t,-(5/12)*y);
+==> (18*x^2+75*x*y+68*y^2)/18
+def FE=FamElemsAtEnvCompPoints(F,C,E);
+FE;
+==> [1]:
+==>    _[1]=t^2
+==> [2]:
+==>    _[1]=144*t^2+(120*y)*t+(25*y^2)
+==> [3]:
+==>    [1]:
+==>       [1]:
+==>          _[1]=(3*x+4*y)
+==>       [2]:
+==>          [1]:
+==>             _[1]=1
+factorize(FE[2][1]);
+==> [1]:
+==>    _[1]=1
+==>    _[2]=12*t+(5*y)
+==> [2]:
+==>    1,2
+// Thus the unique family element passing through the envelope point (x,y)
+// corresponds to the value of t of the Associated Tangent
+// EXAMPLE:
+if(defined(R)){kill R;}
+ring R=(0,x,y),(r,s,y1,x1),lp;
+poly F=(x-x1)^2+(y-y1)^2-r;
+ideal g=(x1-2*(s+r))^2+(y1-s)^2-s;
+def E=envelop(F,g);
+E;
+==> [1]:
+==>    [1]:
+==>       _[1]=(512*x^3-1024*x^2*y^2-2560*x^2*y-640*x^2+4096*x*y^3+4864*x*y^2\
+   -704*x*y+984*x-4096*y^4+1536*y^3-16*y^2+144*y+289)
+==>    [2]:
+==>       [1]:
+==>          _[1]=1
+==>    [3]:
+==>       [1]:
+==>          1
+==>       [2]:
+==>          Normal
+==>       [3]:
+==>          _[1]=1024*y1^4-1024*y1^3*x1+896*y1^3+256*y1^2*x1^2-1344*y1^2*x1+\
+   132*y1^2+128*y1*x1^2-560*y1*x1-28*y1+16*x1^2-72*x1+1
+def A=AssocTanToEnv(F,g,E[1][1][1]);
+A;
+==> [1]:
+==>    _[1]=x1
+==>    _[2]=y1
+==>    _[3]=s
+==>    _[4]=r
+==> [2]:
+==>    _[1]=4*x1+(-4*x-1)
+==>    _[2]=(1024*y^3-768*y^2+192*y-556)*y1+(192*x^2+128*x*y^2-832*x*y-136*x-\
+   1024*y^4+1024*y^3+272*y^2+48*y-29)
+==>    _[3]=(5120*y^3-3840*y^2+960*y-2780)*s+(1024*x^2*y+704*x^2-2048*x*y^3-1\
+   920*x*y^2-4288*x*y+984*x-1024*y^4+4352*y^3-816*y^2-880*y+357)
+==>    _[4]=(2048*y^3-1536*y^2+384*y-1112)*r+(-512*x^2*y-256*x^2+1792*x*y^2+1\
+   536*x*y-4*x-2176*y^3+928*y^2+368*y+85)
+==> [3]:
+==>    [1]:
+==>       [1]:
+==>          _[1]=(512*x^3-1024*x^2*y^2-2560*x^2*y-640*x^2+4096*x*y^3+4864*x*\
+   y^2-704*x*y+984*x-4096*y^4+1536*y^3-16*y^2+144*y+289)
+==>       [2]:
+==>          [1]:
+==>             _[1]=(256*y^3-192*y^2+48*y-139)
+==>             _[2]=(24*x-64*y^2-16*y-13)
+def M1=coef(A[2][1],x1);
+def M2=coef(A[2][2],y1);
+def M3=coef(A[2][3],s);
+def M4=coef(A[2][4],r);
+// The parameter values corresponding to the family
+//    element tangent at point (x,y) of the envelope are:
+"x1=";-M1[2,2]/M1[2,1];
+==> x1=
+==> (4*x+1)/4
+"y1=";-M2[2,2]/M2[2,1];
+==> y1=
+==> (-192*x^2-128*x*y^2+832*x*y+136*x+1024*y^4-1024*y^3-272*y^2-48*y+29)/(102\
+   4*y^3-768*y^2+192*y-556)
+"s=";-M3[2,2]/M3[2,1];
+==> s=
+==> (-1024*x^2*y-704*x^2+2048*x*y^3+1920*x*y^2+4288*x*y-984*x+1024*y^4-4352*y\
+   ^3+816*y^2+880*y-357)/(5120*y^3-3840*y^2+960*y-2780)
+"r=";-M4[2,2]/M4[2,1];
+==> r=
+==> (512*x^2*y+256*x^2-1792*x*y^2-1536*x*y+4*x+2176*y^3-928*y^2-368*y-85)/(20\
+   48*y^3-1536*y^2+384*y-1112)
+// Now detect if there are other family elements passing at this point:
+def FE=FamElemsAtEnvCompPoints(F,g,E[1][1][1]);
+FE;
+==> [1]:
+==>    _[1]=s^2
+==>    _[2]=r
+==> [2]:
+==>    _[1]=2560*s^2+4096*s*y1^2+(-8192*y-1024)*s*y1+4096*s*x1^2+(-8192*x-204\
+   8)*s*x1+(4096*x^2+4096*y^2-512)*s+2048*y1^4+(-8192*y)*y1^3+4096*y1^2*x1^2\
+   +(-8192*x-2048)*y1^2*x1+(4096*x^2+12288*y^2+512)*y1^2+(-8192*y)*y1*x1^2+(\
+   16384*x*y+4096*y)*y1*x1+(-8192*x^2*y-8192*y^3)*y1+2048*x1^4+(-8192*x-2048\
+   )*x1^3+(12288*x^2+4096*x+4096*y^2+512)*x1^2+(-16384*x^2*y^2-40960*x^2*y-1\
+   2288*x^2+65536*x*y^3+69632*x*y^2-11264*x*y+15744*x-65536*y^4+24576*y^3-23\
+   04*y^2+2304*y+4624)*x1+(8192*x^2*y^4+24576*x^2*y^3+46080*x^2*y^2+28416*x^\
+   2*y-736*x^2-32768*x*y^5-104448*x*y^4-118272*x*y^3-18048*x*y^2-16736*x*y-6\
+   076*x+32768*y^6+69632*y^5-8064*y^4-8512*y^3-5112*y^2-6500*y-1445)
+==>    _[2]=r-y1^2+(2*y)*y1-x1^2+(2*x)*x1+(-x^2-y^2)
+==> [3]:
+==>    [1]:
+==>       [1]:
+==>          _[1]=(512*x^3-1024*x^2*y^2-2560*x^2*y-640*x^2+4096*x*y^3+4864*x*\
+   y^2-704*x*y+984*x-4096*y^4+1536*y^3-16*y^2+144*y+289)
+==>       [2]:
+==>          [1]:
+==>             _[1]=1
+// FE[1] is the set of lpp. It has dimension 4-2=2.
+//     Thus there are points of the envelope at which
+//     they pass infinitely many circles of the family.
+//     To separe the points of the envelope further analysis must be done.
+</FONT></pre></td></tr></table><P>
+
+<A NAME="discrim"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1064.htm#SEC1145"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: AssocTanToEnv" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1066.htm#SEC1147"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: discrim" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1049.htm#SEC1130"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: grobcov_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

@@ -1,0 +1,22 @@
+import TraceCriterion.NormDescent
+
+open TraceCriterion.Results
+
+#check norm_incidences_of_roots
+#check norm_residual_incidences
+#check quintic_cubic_trace_from_remainder
+#check norm_quintic_coefficients_descend
+#check monic_divisor_descends_of_splits
+#check adjoinRoot_trace_map
+#check norm_quintic_coefficients_descend_ext
+
+#print axioms squarefree_mul_X_sub_C_of_eval_ne_zero
+#print axioms squarefree_norm_root_b_ne_zero
+#print axioms norm_root_signed_incidence
+#print axioms norm_incidences_of_roots
+#print axioms norm_residual_incidences
+#print axioms quintic_cubic_trace_from_remainder
+#print axioms norm_quintic_coefficients_descend
+#print axioms monic_divisor_descends_of_splits
+#print axioms adjoinRoot_trace_map
+#print axioms norm_quintic_coefficients_descend_ext

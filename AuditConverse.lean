@@ -1,0 +1,12 @@
+import TraceCriterion.RelationConverse
+
+open TraceCriterion.Results
+
+#check distinct_affine_relation_normalized_converse
+#print axioms affine_incidence_generator_of_sum_zero
+#print axioms conic_generator_degrees
+#print axioms normalize_conic_generator
+#print axioms normalize_conic_generator_incidence
+#print axioms short_curve_nonsingular
+#print axioms short_curve_point_neg
+#print axioms distinct_affine_relation_normalized_converse

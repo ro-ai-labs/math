@@ -1,0 +1,194 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: arnoldClassify</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: arnoldClassify">
+<META NAME="keywords" CONTENT="Singular Manual: arnoldClassify">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC1971"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1889.htm#SEC1970"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: arnoldNormalForm" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1891.htm#SEC1972"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: arnoldClassify_to_string" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1886.htm#SEC1967"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: arnoldclassify_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H4> D.6.3.4 arnoldClassify </H4>
+<!--docid::SEC1971::-->
+Procedure from library <CODE>arnoldclassify.lib</CODE> (see  <A HREF="sing_1886.htm#SEC1967">arnoldclassify_lib</A>).
+<P>
+
+<DL COMPACT>
+<DT><STRONG>Usage:</STRONG>
+<DD>arnoldClassify (f); f poly
+<P>
+
+<DT><STRONG>Assume:</STRONG>
+<DD>The basering is local of characteristic 0 and f defines an
+isolated singularity from Arnol'd's list of corank at most 2.
+<P>
+
+<DT><STRONG>Compute:</STRONG>
+<DD>singularity class with respect to right equivalence and
+invariants used in the process of classification
+<P>
+
+<DT><STRONG>Return:</STRONG>
+<DD>Singularity class of f of type singclass containing
+<BR> - name of singularity series as listed by arnoldListAllSeries(),
+<BR> - name of singularity class,
+<BR> - parameters k,r,s defining the singularity class, -1 if not used,
+<BR> - modality, corank, Milnor number, determinacy,
+<BR> - Tjurina number, -2 if not computed, -1 if infinite,
+<BR> - Milnor code, -1 if not computed,
+<BR> - normal form of the singularity series from Arnol'd's list,
+<BR> - restrictions on parameters as string in SINGULAR syntax.
+<P>
+
+</DL>
+<STRONG>Example:</STRONG>
+<TABLE><tr><td>&nbsp;</td><td class=smallexample><FONT SIZE=-1><pre>LIB "arnoldclassify.lib";
+ring r = 0,(x,y),ds;
+int k = random(3,10);
+poly g = x4 + x2*y^(2*k+1)+x*y^(3*k+1)+ y^(4*k +1);
+arnoldClassify(g);
+==> Series=W[12k]
+==> Class=W[60]
+==> k=5
+==> r=-1
+==> s=-1
+==> Modality=13
+==> Corank=2
+==> Milnor=60
+==> Determinacy=29
+==> Tjurina=-2
+==> MilnorCode=1,1,10,9,9
+==> NormalForm=x4+a(y)*x*y^(3*k+1)+c(y)*x^2*y^(2*k+1)+y^(4*k+1)
+==> Restrictions=(k&gt;=1)&amp;&amp;(k&gt;1||a==0)&amp;&amp;(deg(a)&lt;=(k-2))&amp;&amp;
+==>         (deg(c)&lt;=(2*k-2))
+map phi=r,y-x^2,x+y;
+phi(g);
+==> y4-4x2y3+6x4y2-4x6y+x8+x11y2+11x10y3+55x9y4+165x8y5+330x7y6+462x6y7+462x5\
+   y8+330x4y9+165x3y10+55x2y11+11xy12+y13-2x13y-22x12y2-110x11y3-330x10y4-66\
+   0x9y5-924x8y6-924x7y7-660x6y8-330x5y9-110x4y10-22x3y11-2x2y12+x15+11x14y+\
+   55x13y2+165x12y3+330x11y4+462x10y5+462x9y6+330x8y7+165x7y8+55x6y9+11x5y10\
+   +x4y11+x16y+16x15y2+120x14y3+560x13y4+1820x12y5+4368x11y6+8008x10y7+11440\
+   x9y8+12870x8y9+11440x7y10+8008x6y11+4368x5y12+1820x4y13+560x3y14+120x2y15\
+   +16xy16+y17-x18-16x17y-120x16y2-560x15y3-1820x14y4-4368x13y5-8008x12y6-11\
+   440x11y7-12870x10y8-11440x9y9-8008x8y10-4368x7y11-1820x6y12-560x5y13-120x\
+   4y14-16x3y15-x2y16+x21+21x20y+210x19y2+1330x18y3+5985x17y4+20349x16y5+542\
+   64x15y6+116280x14y7+203490x13y8+293930x12y9+352716x11y10+352716x10y11+293\
+   930x9y12+203490x8y13+116280x7y14+54264x6y15+20349x5y16+5985x4y17+1330x3y1\
+   8+210x2y19+21xy20+y21
+arnoldClassify(phi(g));
+==> Series=W[12k]
+==> Class=W[60]
+==> k=5
+==> r=-1
+==> s=-1
+==> Modality=13
+==> Corank=2
+==> Milnor=60
+==> Determinacy=29
+==> Tjurina=-2
+==> MilnorCode=1,1,10,9,9
+==> NormalForm=x4+a(y)*x*y^(3*k+1)+c(y)*x^2*y^(2*k+1)+y^(4*k+1)
+==> Restrictions=(k&gt;=1)&amp;&amp;(k&gt;1||a==0)&amp;&amp;(deg(a)&lt;=(k-2))&amp;&amp;
+==>         (deg(c)&lt;=(2*k-2))
+ring C = (0,i), (x,y), ds;
+minpoly = i2 + 1;
+poly f =(x2+y2)^2+x5;
+arnoldClassify(f);
+==> Series=Y[1,r,s]
+==> Class=Y[1,1,1]
+==> k=1
+==> r=1
+==> s=1
+==> Modality=1
+==> Corank=2
+==> Milnor=11
+==> Determinacy=5
+==> Tjurina=-2
+==> MilnorCode=1,1,1,2,1
+==> NormalForm= x^(4+r)+ a(y)*x2*y2 + y^(4+s)
+==> Restrictions=(deg(a)==0)&amp;&amp;(jet(a,0)!=0)&amp;&amp;(1&lt;=s)&amp;&amp;(s&lt;=r)
+</FONT></pre></td></tr></table><P>
+
+<A NAME="arnoldClassify_to_string"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1889.htm#SEC1970"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: arnoldNormalForm" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1891.htm#SEC1972"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: arnoldClassify_to_string" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1886.htm#SEC1967"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: arnoldclassify_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

@@ -1,0 +1,185 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: diffAlgebra</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: diffAlgebra">
+<META NAME="keywords" CONTENT="Singular Manual: diffAlgebra">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC2887"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2805.htm#SEC2886"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: difform_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2807.htm#SEC2888"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: diffAlgebraStructure" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2805.htm#SEC2886"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: difform_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H4> D.15.4.1 diffAlgebra </H4>
+<!--docid::SEC2887::-->
+Procedure from library <CODE>difform.lib</CODE> (see  <A HREF="sing_2805.htm#SEC2886">difform_lib</A>).
+<P>
+
+<DL COMPACT>
+<DT><STRONG>Side effects:</STRONG>
+<DD>If R is the basering, the differential algebra is constructed with name Omega_R
+and the differential forms dx_1,...,dx_n are available. The name of the differential
+algebra is stored in the attribute attrib(R,"diffAlgebra").
+<P>
+
+<DT><STRONG>Note:</STRONG>
+<DD>- computations with differential forms need the structure of the differential algebra,
+so this procedure should be executed first.
+<BR>- the variable names 'd' or 'D' should be avoided.
+<BR>- the procedure also works for quotient rings
+<P>
+
+<A NAME="IDX1158"></A>
+<A NAME="IDX1159"></A>
+<A NAME="IDX1160"></A>
+</DL>
+<STRONG>Example:</STRONG>
+<TABLE><tr><td>&nbsp;</td><td class=smallexample><FONT SIZE=-1><pre>LIB "difform.lib";
+///////////////////////////////////////////////////////////////
+// Example for a differential algebra over a polynomial ring //
+///////////////////////////////////////////////////////////////
+ring R = 0,(a,b,c),ds;
+diffAlgebra();
+==> // The differential algebra Omega_R was constructed and the differential \
+   forms dDa, dDb, dDc, da, db, dc are available.
+setring Omega_R;
+// The differential algebra is given by:
+basering;
+==> // coefficients: QQ considered as a field
+==> // number of vars : 6
+==> //        block   1 : ordering dp
+==> //                  : names    Da Db Dc
+==> //        block   2 : ordering ds
+==> //                  : names    a b c
+==> //        block   3 : ordering C
+==> // noncommutative relations:
+==> //    DbDa=-Da*Db
+==> //    DcDa=-Da*Dc
+==> //    DcDb=-Db*Dc
+==> // quotient ring from ideal
+==> _[1]=Da^2
+==> _[2]=Db^2
+==> _[3]=Dc^2
+kill R,Omega_R,da,db,dc;
+/////////////////////////////////////////////////////////////
+// Example for a differential algebra over a quotient ring //
+/////////////////////////////////////////////////////////////
+ring R = 0,(x,y,z),lp;
+ideal I = x+y+z,xyz;
+qring S = std(I);
+diffAlgebra();
+==> // The differential algebra Omega_R was constructed and the differential \
+   forms dDx, dDy, dDz, dx, dy, dz are available.
+setring Omega_R;
+// The differential algebra is given by:
+basering;
+==> // coefficients: QQ considered as a field
+==> // number of vars : 6
+==> //        block   1 : ordering dp
+==> //                  : names    Dx Dy Dz
+==> //        block   2 : ordering lp
+==> //                  : names    x y z
+==> //        block   3 : ordering C
+==> // noncommutative relations:
+==> //    DyDx=-Dx*Dy
+==> //    DzDx=-Dx*Dz
+==> //    DzDy=-Dy*Dz
+==> // quotient ring from ideal
+==> _[1]=y^2*z+y*z^2
+==> _[2]=x+y+z
+==> _[3]=Dz*y^4+3*Dz*y^3*z+2*Dz*y^2*z^2
+==> _[4]=Dy*z^3+2*Dz*y^3+5*Dz*y^2*z+2*Dz*y*z^2
+==> _[5]=2*Dy*y*z+Dy*z^2+Dz*y^2+2*Dz*y*z
+==> _[6]=Dx+Dy+Dz
+==> _[7]=Dy*Dz*y^2+2*Dy*Dz*y*z
+==> _[8]=Dz^2
+==> _[9]=Dy^2
+==> _[10]=Dx^2
+kill Omega_R,dx,dy,dz;
+</FONT></pre></td></tr></table>See also:
+ <A HREF="sing_2808.htm#SEC2889">diffAlgebraGens</A>;
+ <A HREF="sing_2807.htm#SEC2888">diffAlgebraStructure</A>;
+ <A HREF="sing_2809.htm#SEC2890">diffAlgebraUnivDerIdeal</A>.
+<P>
+
+<A NAME="diffAlgebraStructure"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2805.htm#SEC2886"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: difform_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2807.htm#SEC2888"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: diffAlgebraStructure" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_2805.htm#SEC2886"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: difform_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

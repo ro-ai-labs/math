@@ -1,0 +1,149 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: nfmodstd_lib</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: nfmodstd_lib">
+<META NAME="keywords" CONTENT="Singular Manual: nfmodstd_lib">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC1536"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1454.htm#SEC1535"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: is_nested" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1456.htm#SEC1537"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: chinrempoly" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H3> D.4.21 nfmodstd_lib </H3>
+<!--docid::SEC1536::-->
+<DL COMPACT>
+<DT><STRONG>Library:</STRONG>
+<DD>nfmodstd.lib
+<DT><STRONG>Purpose:</STRONG>
+<DD>  Groebner bases of ideals in polynomial rings
+                           over algebraic number fields
+<DT><STRONG>Authors:</STRONG>
+<DD>D.K. Boku boku@mathematik.uni-kl.de
+<BR> W. Decker decker@mathematik.uni-kl.de
+<BR> C. Fieker fieker@mathematik.uni-kl.de
+<P>
+
+<DT><STRONG>Overview:</STRONG>
+<DD>A library for computing the Groebner basis of an ideal in the polynomial
+ring over an algebraic number field Q(t) using the modular methods, where t is
+algebraic over the field of rational numbers Q. For the case Q(t) = Q, the
+procedure is inspired by Arnold [1]. This idea is then extended to the case
+t not in Q using factorization as follows:
+<BR>Let f be the minimal polynomial of t.
+<BR>For I, I' ideals in Q(t)[X], Q[X,t]/&lt;f&gt; respectively, we map I to I' via the
+map sending t to t + &lt;f&gt;. We first choose a prime p such that f has at least
+two factors in characteristic p and add each factor f_i to I' to obtain the
+ideal J'_i = I' + &lt;f_i&gt;. We then compute a standard basis G'_i of J'_i for each
+i and combine the G'_i to G_p (a standard basis of I'_p) using chinese remaindering
+for polynomials. The procedure is repeated for many primes p, where we compute the
+G_p in parallel until the number of primes is sufficiently large to recover the
+correct standard basis G' of I'. Finally, by mapping G' back to Q(t)[X], a standard
+basis G of I is obtained.
+<BR>The procedure also works if the input is a module. For this, we consider the
+rings A = Q(t)[X] and A' = (Q[t]/&lt;f&gt;)[X]. For submodules I, I' in A^m, A'^m,
+respectively, we map I to I' via the map sending t to t + &lt;f&gt;. As above, we first
+choose a prime p such that f has at least two factors in characteristic p. For each
+factor f_{i,p} of f_p := (f mod p), we set I'_{i,p} := (I'_p mod f_{i,p}). We then
+compute a standard basis G'_i of I'_{i,p} over F_p[t]/&lt;f_{i,p}&gt; for each i and
+combine the G'_i to G_p (a standard basis of I'_p) using chinese remaindering for
+polynomials. The procedure is repeated for many primes p as described above and we
+finally obtain a standard basis of I.
+<P>
+
+<DT><STRONG>References:</STRONG>
+<DD>[1] E. A. Arnold: Modular algorithms for computing Groebner bases.
+J. Symb. Comp. 35, 403-419 (2003).
+<P>
+
+</DL>
+<P>
+
+<STRONG>Procedures:</STRONG>
+<BLOCKQUOTE><TABLE BORDER=0 CELLSPACING=0> 
+<TR><TD ALIGN="left" VALIGN="TOP"><A HREF="sing_1456.htm#SEC1537">D.4.21.1 chinrempoly</A></TD><TD>&nbsp;&nbsp;</TD><TD ALIGN="left" VALIGN="TOP">chinese remaindering for polynomials</TD></TR>
+<TR><TD ALIGN="left" VALIGN="TOP"><A HREF="sing_1457.htm#SEC1538">D.4.21.2 nfmodStd</A></TD><TD>&nbsp;&nbsp;</TD><TD ALIGN="left" VALIGN="TOP">standard basis of I over algebraic number field using modular methods</TD></TR>
+</TABLE></BLOCKQUOTE>
+<P>
+
+<A NAME="chinrempoly"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1454.htm#SEC1535"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: is_nested" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1456.htm#SEC1537"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: chinrempoly" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

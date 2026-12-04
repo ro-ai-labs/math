@@ -1,0 +1,243 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: locStatus</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: locStatus">
+<META NAME="keywords" CONTENT="Singular Manual: locStatus">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC817"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_762.htm#SEC816"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: olga_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_764.htm#SEC818"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: testLocData" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_762.htm#SEC816"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: olga_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H5> 7.5.21.0. locStatus </H5>
+<!--docid::SEC817::-->
+Procedure from library <CODE>olga.lib</CODE> (see  <A HREF="sing_762.htm#SEC816">olga_lib</A>).
+<P>
+
+<DL COMPACT>
+<DT><STRONG>Usage:</STRONG>
+<DD>locStatus(locType, locData), int locType, list/vector/intvec locData
+<P>
+
+<DT><STRONG>Purpose:</STRONG>
+<DD>determine the status of a set of localization data
+<P>
+
+<DT><STRONG>Assume:</STRONG>
+<DD><P>
+
+<DT><STRONG>Return:</STRONG>
+<DD>list
+<P>
+
+<DT><STRONG>Note:</STRONG>
+<DD>- the first entry is 0 or 1, depending whether the input represents
+a valid localization
+<BR>- the second entry is a string with a status/error message
+<P>
+
+</DL>
+<STRONG>Example:</STRONG>
+<TABLE><tr><td>&nbsp;</td><td class=smallexample><FONT SIZE=-1><pre>LIB "olga.lib";
+locStatus(42, list(1));
+==> [1]:
+==>    0
+==> [2]:
+==>    invalid localization: type is 42, valid types are:
+==> 0 for a monoidal localization
+==> 1 for a geometric localization
+==> 2 for a rational localization
+def undef;
+locStatus(0, undef);
+==> [1]:
+==>    0
+==> [2]:
+==>    uninitialized or invalid localization: locData has to be defined
+string s;
+locStatus(0, s);
+==> [1]:
+==>    0
+==> [2]:
+==>    for a monoidal localization, locData has to be of type list, but is of\
+    type string
+list L;
+locStatus(0, L);
+==> [1]:
+==>    0
+==> [2]:
+==>    for a monoidal localization, locData has to be a non-empty list
+L = s;
+print(L);
+==> [1]:
+==>    
+locStatus(0, L);
+==> [1]:
+==>    0
+==> [2]:
+==>    for a monoidal localization, locData has to be a list of polys, ints o\
+   r numbers, but entry 1 is , which is of type string
+ring w = 0,(x,Dx,y,Dy),dp;
+def W = Weyl(1);
+setring W;
+W;
+==> // coefficients: QQ considered as a field
+==> // number of vars : 4
+==> //        block   1 : ordering dp
+==> //                  : names    x Dx y Dy
+==> //        block   2 : ordering C
+==> // noncommutative relations:
+==> //    Dxx=x*Dx+1
+==> //    Dyy=y*Dy+1
+locStatus(0, list(x, Dx));
+==> [1]:
+==>    0
+==> [2]:
+==>    for a monoidal localization, the variables occurring in the polys in l\
+   ocData have to induce a commutative polynomial subring of basering
+ring R;
+setring R;
+R;
+==> // coefficients: ZZ/32003 considered as a field
+==> // number of vars : 3
+==> //        block   1 : ordering dp
+==> //                  : names    x y z
+==> //        block   2 : ordering C
+locStatus(1, s);
+==> [1]:
+==>    0
+==> [2]:
+==>    for a geometric localization, basering has to have an even number of v\
+   ariables
+setring W;
+locStatus(1, s);
+==> [1]:
+==>    0
+==> [2]:
+==>    for a geometric localization, the first half of the variables of baser\
+   ing has to induce a commutative polynomial subring of basering
+ring t = 0,(x,y,Dx,Dy),dp;
+def T = Weyl();
+setring T;
+T;
+==> // coefficients: QQ considered as a field
+==> // number of vars : 4
+==> //        block   1 : ordering dp
+==> //                  : names    x y Dx Dy
+==> //        block   2 : ordering C
+==> // noncommutative relations:
+==> //    Dxx=x*Dx+1
+==> //    Dyy=y*Dy+1
+locStatus(1, s);
+==> [1]:
+==>    0
+==> [2]:
+==>    for a geometric localization, locData has to be of type ideal, but is \
+   of type string
+locStatus(1, ideal(Dx));
+==> [1]:
+==>    0
+==> [2]:
+==>    for a geometric localization, locData has to be an ideal generated by \
+   polynomials containing only variables from the first half of the variable\
+   s
+locStatus(2, s);
+==> [1]:
+==>    0
+==> [2]:
+==>    for a rational localization, locData has to be of type intvec, but is \
+   of type string
+intvec v;
+locStatus(2, v);
+==> [1]:
+==>    0
+==> [2]:
+==>    for a rational localization, locData has to be a non-zero intvec
+locStatus(2, intvec(1,2));
+==> [1]:
+==>    1
+==> [2]:
+==>    valid localization
+</FONT></pre></td></tr></table><P>
+
+<A NAME="testLocData"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_762.htm#SEC816"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: olga_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_764.htm#SEC818"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: testLocData" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_762.htm#SEC816"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: olga_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

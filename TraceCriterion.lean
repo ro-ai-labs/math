@@ -1,0 +1,6 @@
+import TraceCriterion.Newton
+import TraceCriterion.QuinticDescent
+import TraceCriterion.RelationSoundness
+import TraceCriterion.TraceResidue
+import TraceCriterion.RelationConverse
+import TraceCriterion.WeilCubic

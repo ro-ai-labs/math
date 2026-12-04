@@ -1,0 +1,23 @@
+import TraceCriterion.RelationSoundness
+
+open TraceCriterion.Results
+
+#check affine_incidence_ideal_factorization
+#check conic_affine_zero_ideal
+#check norm_residual_points_sum
+#check norm_residual_points_sum_target
+#check norm_quintic_relation_soundness
+#check norm_quintic_relation_soundness_ext
+
+#print axioms affine_norm_ne_zero_iff
+#print axioms affine_incidence_ideal_factorization
+#print axioms affine_incidence_points_sum_zero
+#print axioms shortWeierstrassSeven_discriminant
+#print axioms shortWeierstrassSeven_discriminant_ne_zero
+#print axioms short_curve_norm_eq
+#print axioms short_curve_norm
+#print axioms conic_affine_zero_ideal
+#print axioms norm_residual_points_sum
+#print axioms norm_residual_points_sum_target
+#print axioms norm_quintic_relation_soundness
+#print axioms norm_quintic_relation_soundness_ext

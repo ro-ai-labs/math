@@ -1,0 +1,346 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: ncfactor</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: ncfactor">
+<META NAME="keywords" CONTENT="Singular Manual: ncfactor">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC710"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_655.htm#SEC709"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: ncfactor_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_657.htm#SEC711"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: facWeyl" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_655.htm#SEC709"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: ncfactor_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H5> 7.5.12.0. ncfactor </H5>
+<!--docid::SEC710::-->
+Procedure from library <CODE>ncfactor.lib</CODE> (see  <A HREF="sing_655.htm#SEC709">ncfactor_lib</A>).
+<P>
+
+<DL COMPACT>
+<DT><STRONG>Usage:</STRONG>
+<DD>ncfactor(h); h is a polynomial in a non-commutative polynomial
+algebra over a field k.
+<P>
+
+<DT><STRONG>Return:</STRONG>
+<DD>list(list)
+<P>
+
+<DT><STRONG>Purpose:</STRONG>
+<DD>Compute all factorizations of h.
+<P>
+
+<DT><STRONG>Theory:</STRONG>
+<DD>Implements an ansatz-driven factorization method as outlined
+by Bell, Heinle and Levandovskyy in "On Noncommutative Finite
+Factorization Domains".
+<P>
+
+<DT><STRONG>Assume:</STRONG>
+<DD>- k is a ring, such that factorize can factor any univariate and
+multivariate commutative polynomial over k.
+<BR>- There exists at least one variable in the ring.
+<P>
+
+<DT><STRONG>Note:</STRONG>
+<DD>- works for both PLURAL and LETTERPLACE subsystems
+<BR>- Every entry of the output list is a list with factors for one possible factorization.
+The first factor is always a constant (1, if no nontrivial constant
+could be excluded).
+<P>
+
+</DL>
+<STRONG>Example:</STRONG>
+<TABLE><tr><td>&nbsp;</td><td class=smallexample><FONT SIZE=-1><pre>LIB "ncfactor.lib";
+// first, an example with PLURAL
+def R = makeUsl2();
+setring(R);
+poly p = e^3*f+e^2*f^2-e^3+e^2*f+2*e*f^2-3*e^2*h-2*e*f*h-8*e^2
++e*f+f^2-4*e*h-2*f*h-7*e+f-h;
+ncfactor(p);
+==> [1]:
+==>    [1]:
+==> 1
+==>    [2]:
+==>       e+1
+==>    [3]:
+==>       ef-e+f-2h-3
+==>    [4]:
+==>       e+f
+==> [2]:
+==>    [1]:
+==> 1
+==>    [2]:
+==>       e2f+ef2-e2+f2-2eh-3e-f-2h
+==>    [3]:
+==>       e+1
+kill R;
+// an example with LETTERPLACE
+LIB "freegb.lib";
+==> // ** redefining tstfreegb (LIB "freegb.lib";) ./examples/ncfactor.sing:1\
+   0
+==> // ** redefining tstfreegb (LIB "freegb.lib";) ./examples/ncfactor.sing:1\
+   0
+==> // ** redefining setLetterplaceAttributes (LIB "freegb.lib";) ./examples/\
+   ncfactor.sing:10
+==> // ** redefining setLetterplaceAttributes (LIB "freegb.lib";) ./examples/\
+   ncfactor.sing:10
+==> // ** redefining lst2str (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining mod2str (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining vct2str (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining isVar (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining letplaceGBasis (LIB "freegb.lib";) ./examples/ncfactor.s\
+   ing:10
+==> // ** redefining letplaceGBasis (LIB "freegb.lib";) ./examples/ncfactor.s\
+   ing:10
+==> // ** redefining lieBracket (LIB "freegb.lib";) ./examples/ncfactor.sing:\
+   10
+==> // ** redefining lieBracket (LIB "freegb.lib";) ./examples/ncfactor.sing:\
+   10
+==> // ** redefining lpPrint (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining lpPrint (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining freeGBasis (LIB "freegb.lib";) ./examples/ncfactor.sing:\
+   10
+==> // ** redefining freeGBasis (LIB "freegb.lib";) ./examples/ncfactor.sing:\
+   10
+==> // ** redefining crs (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining polylen (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining lpDegBound (LIB "freegb.lib";) ./examples/ncfactor.sing:\
+   10
+==> // ** redefining lpDegBound (LIB "freegb.lib";) ./examples/ncfactor.sing:\
+   10
+==> // ** redefining lpVarBlockSize (LIB "freegb.lib";) ./examples/ncfactor.s\
+   ing:10
+==> // ** redefining lpVarBlockSize (LIB "freegb.lib";) ./examples/ncfactor.s\
+   ing:10
+==> // ** redefining isFreeAlgebra (LIB "freegb.lib";) ./examples/ncfactor.si\
+   ng:10
+==> // ** redefining isFreeAlgebra (LIB "freegb.lib";) ./examples/ncfactor.si\
+   ng:10
+==> // ** redefining lpNcgenCount (LIB "freegb.lib";) ./examples/ncfactor.sin\
+   g:10
+==> // ** redefining lpNcgenCount (LIB "freegb.lib";) ./examples/ncfactor.sin\
+   g:10
+==> // ** redefining makeLetterplaceRing (LIB "freegb.lib";) ./examples/ncfac\
+   tor.sing:10
+==> // ** redefining makeLetterplaceRing (LIB "freegb.lib";) ./examples/ncfac\
+   tor.sing:10
+==> // ** redefining makeLetterplaceRing1 (LIB "freegb.lib";) ./examples/ncfa\
+   ctor.sing:10
+==> // ** redefining makeLetterplaceRing2 (LIB "freegb.lib";) ./examples/ncfa\
+   ctor.sing:10
+==> // ** redefining makeLetterplaceRing4 (LIB "freegb.lib";) ./examples/ncfa\
+   ctor.sing:10
+==> // ** redefining makeLetterplaceRing3 (LIB "freegb.lib";) ./examples/ncfa\
+   ctor.sing:10
+==> // ** redefining freegbold (LIB "freegb.lib";) ./examples/ncfactor.sing:1\
+   0
+==> // ** redefining stringpoly2lplace (LIB "freegb.lib";) ./examples/ncfacto\
+   r.sing:10
+==> // ** redefining addplaces (LIB "freegb.lib";) ./examples/ncfactor.sing:1\
+   0
+==> // ** redefining sent2lplace (LIB "freegb.lib";) ./examples/ncfactor.sing\
+   :10
+==> // ** redefining testnumber (LIB "freegb.lib";) ./examples/ncfactor.sing:\
+   10
+==> // ** redefining str2lplace (LIB "freegb.lib";) ./examples/ncfactor.sing:\
+   10
+==> // ** redefining strpower2rep (LIB "freegb.lib";) ./examples/ncfactor.sin\
+   g:10
+==> // ** redefining shiftPoly (LIB "freegb.lib";) ./examples/ncfactor.sing:1\
+   0
+==> // ** redefining lastBlock (LIB "freegb.lib";) ./examples/ncfactor.sing:1\
+   0
+==> // ** redefining test_shift (LIB "freegb.lib";) ./examples/ncfactor.sing:\
+   10
+==> // ** redefining lp2lstr (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining lp2lstr (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining strList2poly (LIB "freegb.lib";) ./examples/ncfactor.sin\
+   g:10
+==> // ** redefining file2lplace (LIB "freegb.lib";) ./examples/ncfactor.sing\
+   :10
+==> // ** redefining lpPower (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining lpNF (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining lpNF (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining lpDivision (LIB "freegb.lib";) ./examples/ncfactor.sing:\
+   10
+==> // ** redefining lpDivision (LIB "freegb.lib";) ./examples/ncfactor.sing:\
+   10
+==> // ** redefining lpGBPres2Poly (LIB "freegb.lib";) ./examples/ncfactor.si\
+   ng:10
+==> // ** redefining lpGBPres2Poly (LIB "freegb.lib";) ./examples/ncfactor.si\
+   ng:10
+==> // ** redefining getExpVecs (LIB "freegb.lib";) ./examples/ncfactor.sing:\
+   10
+==> // ** redefining delSupZero (LIB "freegb.lib";) ./examples/ncfactor.sing:\
+   10
+==> // ** redefining delSupZeroList (LIB "freegb.lib";) ./examples/ncfactor.s\
+   ing:10
+==> // ** redefining makeDVec (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining makeDVecL (LIB "freegb.lib";) ./examples/ncfactor.sing:1\
+   0
+==> // ** redefining makeDVecI (LIB "freegb.lib";) ./examples/ncfactor.sing:1\
+   0
+==> // ** redefining dShiftDiv (LIB "freegb.lib";) ./examples/ncfactor.sing:1\
+   0
+==> // ** redefining lpNormalForm1 (LIB "freegb.lib";) ./examples/ncfactor.si\
+   ng:10
+==> // ** redefining lpNormalForm2 (LIB "freegb.lib";) ./examples/ncfactor.si\
+   ng:10
+==> // ** redefining isOrderingShiftInvariant (LIB "freegb.lib";) ./examples/\
+   ncfactor.sing:10
+==> // ** redefining isOrderingShiftInvariant (LIB "freegb.lib";) ./examples/\
+   ncfactor.sing:10
+==> // ** redefining lpMonomialsWithHoles (LIB "freegb.lib";) ./examples/ncfa\
+   ctor.sing:10
+==> // ** redefining getlpCoeffs (LIB "freegb.lib";) ./examples/ncfactor.sing\
+   :10
+==> // ** redefining lpReduce (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining entryViolation (LIB "freegb.lib";) ./examples/ncfactor.s\
+   ing:10
+==> // ** redefining checkAssumptionsLPIV (LIB "freegb.lib";) ./examples/ncfa\
+   ctor.sing:10
+==> // ** redefining checkAssumptions (LIB "freegb.lib";) ./examples/ncfactor\
+   .sing:10
+==> // ** redefining checkLPRing (LIB "freegb.lib";) ./examples/ncfactor.sing\
+   :10
+==> // ** redefining checkAssumptionIdeal (LIB "freegb.lib";) ./examples/ncfa\
+   ctor.sing:10
+==> // ** redefining checkAssumptionPoly (LIB "freegb.lib";) ./examples/ncfac\
+   tor.sing:10
+==> // ** redefining isContainedInVp (LIB "freegb.lib";) ./examples/ncfactor.\
+   sing:10
+==> // ** redefining extractLinearPart (LIB "freegb.lib";) ./examples/ncfacto\
+   r.sing:10
+==> // ** redefining isLinearVector (LIB "freegb.lib";) ./examples/ncfactor.s\
+   ing:10
+==> // ** redefining lpAssumeViolation (LIB "freegb.lib";) ./examples/ncfacto\
+   r.sing:10
+==> // ** redefining skip0 (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining ivL2lpI (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining ivL2lpI (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining iv2lp (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining iv2lp (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining iv2lpList (LIB "freegb.lib";) ./examples/ncfactor.sing:1\
+   0
+==> // ** redefining iv2lpList (LIB "freegb.lib";) ./examples/ncfactor.sing:1\
+   0
+==> // ** redefining iv2lpMat (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining iv2lpMat (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining lpId2ivLi (LIB "freegb.lib";) ./examples/ncfactor.sing:1\
+   0
+==> // ** redefining lpId2ivLi (LIB "freegb.lib";) ./examples/ncfactor.sing:1\
+   0
+==> // ** redefining lp2iv (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining lp2iv (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining lp2ivId (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining lp2ivId (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining testLift (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining testLift (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining testSyz (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining testSyz (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+==> // ** redefining mod_init (LIB "freegb.lib";) ./examples/ncfactor.sing:10
+ring r = 0,(x,y),Dp;
+def R = freeAlgebra(r,5); setring(R);
+poly p = x*y*x - x;
+ncfactor(p);
+==> [1]:
+==>    [1]:
+==> 1
+==>    [2]:
+==>       x*y-1
+==>    [3]:
+==>       x
+==> [2]:
+==>    [1]:
+==> 1
+==>    [2]:
+==>       x
+==>    [3]:
+==>       y*x-1
+</FONT></pre></td></tr></table>See also:
+ <A HREF="sing_660.htm#SEC714">facSubWeyl</A>;
+ <A HREF="sing_657.htm#SEC711">facWeyl</A>;
+ <A HREF="sing_659.htm#SEC713">testNCfac</A>.
+<P>
+
+<A NAME="facWeyl"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_655.htm#SEC709"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: ncfactor_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_657.htm#SEC711"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: facWeyl" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_655.htm#SEC709"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: ncfactor_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

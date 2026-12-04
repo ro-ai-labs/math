@@ -1,0 +1,146 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: nfmodsyz_lib</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: nfmodsyz_lib">
+<META NAME="keywords" CONTENT="Singular Manual: nfmodsyz_lib">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC1539"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1457.htm#SEC1538"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: nfmodStd" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1459.htm#SEC1540"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: nfmodSyz" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H3> D.4.22 nfmodsyz_lib </H3>
+<!--docid::SEC1539::-->
+<DL COMPACT>
+<DT><STRONG>Library:</STRONG>
+<DD>nfmodsyz.lib
+<DT><STRONG>Purpose:</STRONG>
+<DD>    Syzygy modules of submodules of free modules over
+                           algebraic number fields
+<DT><STRONG>Authors:</STRONG>
+<DD>D.K. Boku boku@mathematik.uni-kl.de
+<BR> W. Decker decker@mathematik.uni-kl.de
+<BR> C. Fieker fieker@mathematik.uni-kl.de
+<P>
+
+<DT><STRONG>Overview:</STRONG>
+<DD>A library for computing the syzygy module of a given submodule I in a polynomial ring
+over an algebraic number field Q(t), where t is an algebraic number, using modular methods.
+For the case Q(t)=Q, that is, where t is an element of Q, we compute, following
+[1], the syzygy module of I as follows: For a submodule I of A^m with A = Q[X], we first
+choose a sufficiently large set of primes P and compute the reduced Groebner basis of the
+syzygy module of I_p, for each p in P, in parallel. We then use the Chinese remainder
+algorithm and rational reconstruction to obtain the syzygy module of I over Q.
+For the case where t is not in Q, we compute, following [2], the syzygy module of I as
+follows:
+<BR>Let f be the minimal polynomial of t. For a submodule I in A^m with A = Q(t)[X], we map I
+to a submodule I' in A^m with A = (Q[t]/&lt;f&gt;)[X] via the map sending t to t + &lt;f&gt;. We first
+choose a prime p such that f has at least two factors in characteristic p. For each
+factor f_{i,p} of f_p:= (f mod p), we set I'_{i,p} := (I'_p mod f_{i,p}). We then
+compute the reduced Groebner bases G'_i of the syzygy modules of I'_{i,p} over
+F_p[t]/&lt;f_{i,p}&gt; and combine the G'_i to G_p (the syzygy module of I'_p) using chinese
+remaindering for polynomials. As described in [2], the procedure is repeated for many primes
+p, where we compute the G_p in parallel until the number of primes is sufficiently large to
+recover the correct generating set for the syzygy module G' of I' which is, considered over
+Q(t), also a generating set for the syzygy module of I.
+<P>
+
+<DT><STRONG>References:</STRONG>
+<DD>[1] E. A. Arnold: Modular algorithms for computing Groebner bases.
+J. Symb. Comp. 35, 403-419 (2003).
+<BR>[2] D. Boku, W. Decker, C. Fieker, and A. Steenpass. Groebner bases over algebraic
+number fields. In: Proceedings of the 2015 International Workshop on Parallel
+Symb. Comp. PASCO'15, pages 16-24 (2015).
+<P>
+
+</DL>
+<P>
+
+<STRONG>Procedures:</STRONG>
+<BLOCKQUOTE><TABLE BORDER=0 CELLSPACING=0> 
+<TR><TD ALIGN="left" VALIGN="TOP"><A HREF="sing_1459.htm#SEC1540">D.4.22.1 nfmodSyz</A></TD><TD>&nbsp;&nbsp;</TD><TD ALIGN="left" VALIGN="TOP">syzygy module of I over algebraic number field using modular methods</TD></TR>
+</TABLE></BLOCKQUOTE>
+<P>
+
+<A NAME="nfmodSyz"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1457.htm#SEC1538"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: nfmodStd" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1459.htm#SEC1540"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: nfmodSyz" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>

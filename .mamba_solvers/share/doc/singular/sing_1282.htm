@@ -1,0 +1,167 @@
+<HTML>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- Created on November, 22  2026 by texi2html 1.65 -->
+<!--
+Written by: Lionel Cons <Lionel.Cons@cern.ch> (original author)
+            Karl Berry  <karl@freefriends.org>
+            Olaf Bachmann <obachman@mathematik.uni-kl.de>
+            and many others.
+Maintained by: Olaf Bachmann <obachman@mathematik.uni-kl.de>
+Send bugs and suggestions to <texi2html@mathematik.uni-kl.de>
+
+-->
+<HEAD>
+<TITLE>Singular Manual: decompose</TITLE>
+
+<META NAME="description" CONTENT="Singular Manual: decompose">
+<META NAME="keywords" CONTENT="Singular Manual: decompose">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META NAME="Generator" CONTENT="texi2html 1.65">
+
+</HEAD>
+
+<BODY LANG="EN"  BACKGROUND="Mybg.gif">
+
+<A NAME="SEC1363"></A>
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<TR VALIGN="TOP">
+<TD ALIGN="LEFT">
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1281.htm#SEC1362"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: decompopts" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1283.htm#SEC1364"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: is_composite" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1280.htm#SEC1361"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: decomp_lib" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+</TR>
+<TR VALIGN="TOP" ALIGN="LEFT">
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR>
+</TABLE>
+</TD>
+<TD ALIGN="LEFT">
+<H4> D.4.6.2 decompose </H4>
+<!--docid::SEC1363::-->
+Procedure from library <CODE>decomp.lib</CODE> (see  <A HREF="sing_1280.htm#SEC1361">decomp_lib</A>).
+<P>
+
+<DL COMPACT>
+<DT><STRONG>Usage:</STRONG>
+<DD>decompose(f); f poly
+<BR>decompose(f,1); f poly
+<P>
+
+<DT><STRONG>Return:</STRONG>
+<DD>poly, the input, if f is not a composite
+<BR>ideal, if the input is a composite
+<P>
+
+<DT><STRONG>Note:</STRONG>
+<DD>computes a full decomposition if called by the second variant
+<P>
+
+<DT><STRONG>See:</STRONG>
+<DD>compose
+<P>
+
+</DL>
+<STRONG>Example:</STRONG>
+<TABLE><tr><td>&nbsp;</td><td class=smallexample><FONT SIZE=-1><pre>LIB "decomp.lib";
+ring r2 = 0,(x,y),dp;
+decompose(((x3+2y)^6+x3+2y)^4);
+==> _[1]=x24+4x19+6x14+4x9+x4
+==> _[2]=x3+2y
+// complete decomposition
+decompose(((x3+2y)^6+x3+2y)^4,1);
+==> _[1]=x2
+==> _[2]=x2
+==> _[3]=x6+x
+==> _[4]=x3+2y
+// -----------------------------------------------------------------------
+// decompose over the integers
+ring rZ = integer,x,dp;
+decompose(compose(ideal(x3,x2+2x,x3+2)),1);
+==> _[1]=x3
+==> _[2]=x2-1
+==> _[3]=x3+3
+// -----------------------------------------------------------------------
+// prime characteristic
+ring r7 = 7,x,dp;
+decompose(compose(ideal(x2+x,x7)));   // tame case
+==> _[1]=x2+x
+==> _[2]=x7
+// -----------------------------------------------------------------------
+decompose(compose(ideal(x7+x,x2)));   // wild case
+==> x14+x2
+// -----------------------------------------------------------------------
+ring ry = (0,y),x,dp;     // y is now a parameter
+compose(x2+yx+5,x5-2yx3+x);
+==> x10+(-4y)*x8+(4y2+2)*x6+(y)*x5+(-4y)*x4+(-2y2)*x3+x2+(y)*x+5
+decompose(_);
+==> _[1]=1/4*x2+(-y2+20)/4
+==> _[2]=2*x5+(-4y)*x3+2*x+(y)
+// Usage of variable IMPROVE
+ideal J = x2+10x, 64x7-112x5+56x3-7x, 4x3-3x;
+decompose(compose(J),1);
+==> _[1]=x2+10*x
+==> _[2]=64*x7-112*x5+56*x3-7*x
+==> _[3]=4*x3-3*x
+int IMPROVE=0;
+exportto(Decomp,IMPROVE);
+decompose(compose(J),1);
+==> _[1]=1099511627776*x2+10485760*x
+==> _[2]=x7-7/64*x5+7/2048*x3-7/262144*x
+==> _[3]=x3-3/4*x
+</FONT></pre></td></tr></table><P>
+
+<A NAME="is_composite"></A>
+</TD>
+</TR>
+</TABLE>
+<HR SIZE=1>
+<TABLE CELLPADDING=1 CELLSPACING=1 BORDER=0>
+<TR><TD VALIGN="MIDDLE" ALIGN="LEFT">  <a href="index.htm"><img
+    src="singular-icon-transparent.gif" width="50"
+      border="0" ALT="Top"></a>
+</TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1281.htm#SEC1362"><IMG SRC="a_left.gif" BORDER="0" ALT="Back: decompopts" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1283.htm#SEC1364"><IMG SRC="a_right.gif" BORDER="0" ALT="Forward: is_composite" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_leftdouble_na.gif" BORDER="0" ALT="FastBack: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><IMG SRC="a_rightdouble_na.gif" BORDER="0" ALT="FastForward: " ALIGN="MIDDLE"></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_1280.htm#SEC1361"><IMG SRC="a_up.gif" BORDER="0" ALT="Up: decomp_lib" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="index.htm#SEC_Top"><IMG SRC="a_top.gif" BORDER="0" ALT="Top: Singular Manual" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_toc.htm#SEC_Contents"><IMG SRC="a_tableofcon.gif" BORDER="0" ALT="Contents: Table of Contents" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_3139.htm#SEC3244"><IMG SRC="a_index.gif" BORDER="0" ALT="Index: Index" ALIGN="MIDDLE"></A></TD>
+<TD VALIGN="MIDDLE" ALIGN="LEFT"><A HREF="sing_abt.htm#SEC_About"><IMG SRC="a_help.gif" BORDER="0" ALT="About: About this document" ALIGN="MIDDLE"></A></TD>
+</TR></TABLE>
+<FONT SIZE="-1">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; User manual for <A HREF="https://www.singular.uni-kl.de/"><I>Singular</I></A> version 4.4.1, 2025,
+generated by <I>texi2html</I>.
+</FONT>
+
+</BODY>
+</HTML>
