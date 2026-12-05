@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Hidden Shadow Curve — An Interactive Visual Story</title>
+<style>
+  :root {
+    --bg: #070a12;
+    --bg-panel: rgba(13, 18, 32, 0.88);
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #edf2ff;
+    --muted: #9aa7c7;
+    --gold: #f5b942;
+    --gold-glow: rgba(245, 185, 66, 0.35);
+    --violet: #b56cff;
+    --violet-glow: rgba(181, 108, 255, 0.35);
+    --cyan: #38f2d4;
+    --cyan-glow: rgba(56, 242, 212, 0.35);
+    --coral: #ff5e7e;
+    --green: #4ade80;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  #app {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    background:
+      radial-gradient(1200px 600px at 18% 12%, rgba(181, 108, 255, 0.08), transparent 60%),
+      radial-gradient(1000px 600px at 82% 85%, rgba(245, 185, 66, 0.07), transparent 60%),
+      var(--bg);
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 22px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(7, 10, 18, 0.9);
+    backdrop-filter: blur(12px);
+    z-index: 10;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .brand-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--violet));
+    box-shadow: 0 0 14px var(--gold-glow), 0 0 20px var(--violet-glow);
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cinema-controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+  }
+
+  button.btn {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s ease;
+  }
+
+  button.btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.22);
+    transform: translateY(-1px);
+  }
+
+  button.btn.primary {
+    background: linear-gradient(135deg, #f5b942, #e08d22);
+    color: #090c14;
+    border-color: transparent;
+    box-shadow: 0 4px 18px rgba(245, 185, 66, 0.28);
+  }
+
+  button.btn.primary:hover { filter: brightness(1.08); }
+
+  button.btn.active {
+    background: rgba(56, 242, 212, 0.16);
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+
+  /* 10-Chapter Timeline */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px;
+    padding: 7px 22px;
+    background: rgba(7, 10, 18, 0.72);
+    border-bottom: 1px solid var(--border);
+    z-index: 9;
+  }
+
+  .seg {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 3px 2px;
+  }
+
+  .seg-bar {
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+
+  .seg-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold), var(--violet));
+    border-radius: 4px;
+    transition: width 0.12s linear;
+  }
+
+  .seg.done .seg-fill { width: 100%; opacity: 0.7; }
+  .seg.current .seg-bar { background: rgba(255, 255, 255, 0.22); }
+
+  .seg-label {
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.15s;
+  }
+
+  .seg.current .seg-label { color: var(--text); font-weight: 700; }
+  .seg:hover .seg-label { color: var(--text); }
+
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 405px;
+    min-height: 0;
+    position: relative;
+  }
+
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  canvas#stage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+  }
+
+  .stage-badge {
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(7, 10, 18, 0.78);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .stage-badge .pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+  }
+
+  .stage-legend {
+    position: absolute;
+    bottom: 14px;
+    left: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(7, 10, 18, 0.78);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text);
+    backdrop-filter: blur(8px);
+  }
+
+  .swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+
+  aside {
+    border-left: 1px solid var(--border);
+    background: var(--bg-panel);
+    backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 22px 16px;
+    overflow-y: auto;
+    gap: 14px;
+  }
+
+  .chapter-kicker {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .chapter-title {
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 11px;
+  }
+
+  .chapter-body {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cfd8ef;
+  }
+
+  .chapter-body p { margin-bottom: 10px; }
+  .chapter-body strong { color: #ffffff; font-weight: 700; }
+  .chapter-body code {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 12.5px;
+    background: rgba(255,255,255,0.07);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #fff;
+  }
+
+  .hl-gold { color: var(--gold); font-weight: 700; }
+  .hl-violet { color: var(--violet); font-weight: 700; }
+  .hl-cyan { color: var(--cyan); font-weight: 700; }
+  .hl-coral { color: var(--coral); font-weight: 700; }
+  .hl-green { color: var(--green); font-weight: 700; }
+
+  .callout {
+    margin-top: 10px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    font-size: 12.8px;
+    line-height: 1.5;
+    color: #dbe4fa;
+  }
+
+  .callout.cyan { border-left-color: var(--cyan); }
+  .callout.violet { border-left-color: var(--violet); }
+  .callout.coral { border-left-color: var(--coral); }
+
+  .mono-box {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.42);
+    border: 1px solid rgba(56, 242, 212, 0.28);
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 11.5px;
+    color: var(--cyan);
+    word-break: break-all;
+    line-height: 1.45;
+  }
+
+  .controls-box {
+    margin-top: 12px;
+    padding: 13px;
+    border-radius: 12px;
+    background: rgba(7, 10, 18, 0.65);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .controls-title {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    flex: 1;
+    min-width: 72px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+
+  .chip:hover { color: var(--text); background: rgba(255, 255, 255, 0.1); }
+  .chip.active { background: rgba(245, 185, 66, 0.16); border-color: var(--gold); color: var(--gold); }
+  .chip.active-violet { background: rgba(181, 108, 255, 0.18); border-color: var(--violet); color: var(--violet); }
+  .chip.active-cyan { background: rgba(56, 242, 212, 0.16); border-color: var(--cyan); color: var(--cyan); }
+
+  .slider-row { display: flex; flex-direction: column; gap: 5px; }
+  .slider-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .slider-head span:last-child { color: var(--text); font-family: monospace; font-weight: 600; }
+  input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 6px;
+  }
+
+  .stat-card {
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border);
+  }
+
+  .stat-val {
+    font-size: 16.5px;
+    font-weight: 800;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  .stat-lbl { font-size: 10.8px; color: var(--muted); margin-top: 2px; }
+
+  .nav-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    gap: 8px;
+  }
+
+  .kbd-hint { font-size: 11px; color: var(--muted); }
+  kbd {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 10px;
+    font-family: monospace;
+    color: var(--text);
+  }
+
+  @media (max-width: 980px) {
+    main { grid-template-columns: 1fr; grid-template-rows: 52% 48%; }
+    aside { border-left: none; border-top: 1px solid var(--border); }
+    .timeline { display: none; }
+    .brand-sub { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <div class="brand-title">The Hidden Shadow Curve</div>
+        <div class="brand-sub">Conic Sections on Bitcoin’s Curve · 1, 2/7, 2/17 · 3D Exact 50/50 · Clockwork Twins</div>
+      </div>
+    </div>
+    <div class="cinema-controls">
+      <button id="btnPlay" class="btn primary" title="Auto-play all chapters (Space)">
+        <span id="playIcon">▶</span> <span id="playLabel">Play Story</span>
+      </button>
+      <button id="btnVoice" class="btn" title="Toggle voice narration">
+        <span>🔊</span> <span id="voiceLabel">Voice: Off</span>
+      </button>
+      <button id="btnReset" class="btn" title="Restart from Chapter 1">↺</button>
+    </div>
+  </header>
+
+  <div class="timeline" id="timeline"></div>
+
+  <main>
+    <div class="stage-wrap">
+      <canvas id="stage"></canvas>
+      <div class="stage-badge">
+        <span class="pill-dot"></span>
+        <span id="stageBadgeText">Chapter 1</span>
+      </div>
+      <div class="stage-legend" id="stageLegend"></div>
+    </div>
+
+    <aside>
+      <div>
+        <div class="chapter-kicker" id="kicker">CHAPTER 1 OF 10</div>
+        <h1 class="chapter-title" id="title"></h1>
+        <div class="chapter-body" id="body"></div>
+        <div id="controlsMount"></div>
+      </div>
+
+      <div class="nav-footer">
+        <button id="btnPrev" class="btn">← Prev</button>
+        <div class="kbd-hint"><kbd>Space</kbd> Play · <kbd>←</kbd><kbd>→</kbd> Chapters</div>
+        <button id="btnNext" class="btn primary">Next →</button>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // EXACT MATHEMATICAL DATA (Verified from 16-page paper.tex & Lean 4 proofs)
+  // =========================================================================
+  const FIELDS = {
+    11: { p: 11, delta: 2, d: 2, gPlus: 12, gMinus: 12, red: 100, irred: 148, s4: 16, s5: 80, equator: [[5, 0]] },
+    13: { p: 13, delta: 2, d: 1, gPlus: 7, gMinus: 21, red: 108, irred: 0, s4: 0, s5: 0, equator: [] },
+    17: { p: 17, delta: 3, d: 2, gPlus: 18, gMinus: 18, red: 900, irred: 1732, s4: 64, s5: 480, equator: [[3, 0]] },
+    19: { p: 19, delta: 2, d: 4, gPlus: 12, gMinus: 28, red: 136, irred: 3576, s4: 144, s5: 888, equator: [[10, 0], [13, 0], [15, 0]] }
+  };
+
+  // Exact Table 2 scales on secp256k1 (bias in units of 10^-39)
+  const TABLE2_SCALES = [
+    { key: '-1', label: 'λ = −1', eps: '−1 (nonsquare)', bias: +0.836, trace: '+1.935 × 10³⁸', note: 'Matches c = 5/4 to the last digit!' },
+    { key: '2',  label: 'λ = 2',  eps: '+1 (square)',    bias: -1.845, trace: '−4.272 × 10³⁸', note: 'Negative bias among square scales' },
+    { key: '3',  label: 'λ = 3',  eps: '−1 (nonsquare)', bias: -3.528, trace: '−8.170 × 10³⁸', note: 'Largest swing in Table 2 (still < 5.091)' },
+    { key: '16', label: 'λ = 16', eps: '+1 (square)',    bias: +0.654, trace: '+1.515 × 10³⁸', note: 'Positive bias among square scales' }
+  ];
+
+  const COMMON_77_DIGIT = '19298681539552699237261830834781317975577248931048030618223889857332239299816';
+
+  function mod(a, p) { return ((a % p) + p) % p; }
+  function modPow(base, exp, p) {
+    let r = 1, b = mod(base, p), e = exp;
+    while (e > 0) {
+      if (e & 1) r = (r * b) % p;
+      b = (b * b) % p;
+      e >>= 1;
+    }
+    return r;
+  }
+
+  function computeFieldPoints(p, delta) {
+    const real = [], shadow = [], eq = [];
+    const invD = modPow(delta, p - 2, p);
+    for (let x = 0; x < p; x++) {
+      const rhs = mod(x * x * x + 7, p);
+      if (rhs === 0) eq.push({ x, y: 0 });
+      else {
+        let found = false;
+        for (let y = 1; y < p; y++) {
+          if ((y * y) % p === rhs) { real.push({ x, y }); found = true; }
+        }
+        if (!found) {
+          const target = (rhs * invD) % p;
+          for (let v = 1; v < p; v++) {
+            if ((v * v) % p === target) shadow.push({ x, y: v });
+          }
+        }
+      }
+    }
+    return { real, shadow, eq };
+  }
+
+  const FIELD_PTS = {};
+  for (const k of Object.keys(FIELDS)) FIELD_PTS[k] = computeFieldPoints(FIELDS[k].p, FIELDS[k].delta);
+
+  // =========================================================================
+  // 10-CHAPTER VERITASIUM STORY ARCHITECTURE
+  // =========================================================================
+  const CHAPTERS = [
+    {
+      short: '1. Puzzle',
+      duration: 18,
+      badge: 'Chapter 1 · The Shattering Conic Puzzle',
+      title: 'Why Do Some Shapes Shatter on Bitcoin’s Curve?',
+      voice: 'Every Bitcoin transaction lives on one simple equation: y squared equals x cubed plus 7. Now try a geometry puzzle: draw a smooth oval through six dots that bridge two worlds — the real curve and its hidden shadow. On a 13-hour clock, all 108 bridges shatter into two straight lines. Change 13 to 17, and 1,732 smooth curves survive. Why?',
+      body: `
+        <p>Every Bitcoin wallet is secured by one surprisingly simple equation: <strong>y² = x³ + 7</strong>.</p>
+        <p>Try a geometry puzzle on this curve: pick <strong>6 dots</strong> — some from the <span class="hl-gold">Real World</span>, some from a hidden <span class="hl-violet">Shadow World</span> — and draw a single smooth oval (a conic section) through all six.</p>
+        <p>On a <strong>13-hour clock (𝔽₁₃)</strong>, <span class="hl-coral">it is impossible!</span> All <strong>108</strong> bridges shatter into two straight lines. Switch to a <strong>17-hour clock (𝔽₁₇)</strong>, and suddenly <strong>1,732</strong> smooth curves survive intact!</p>
+        <div class="callout">
+          <strong>The Journey Ahead:</strong> This puzzle unlocks a universal <strong>1 · 2/7 · 2/17</strong> law, a <strong>never-50/50</strong> theorem on Bitcoin, and an eerie <strong>77-digit tie</strong> between two completely different shapes.
+        </div>
+      `,
+      legend: [
+        { color: '#f5b942', label: 'Real World Points (G₊)' },
+        { color: '#b56cff', label: 'Shadow World Points (G₋)' },
+        { color: '#ff5e7e', label: 'Shattered Line Pair' }
+      ]
+    },
+    {
+      short: '2. Billiards',
+      duration: 18,
+      badge: 'Chapter 2 · How Elliptic Curves Add Points',
+      title: 'Billiards on a Curve — Then Wrap It Into a Clock',
+      voice: 'You only need one rule to understand elliptic curves: draw a straight line through two points P and Q, see where it hits a third point, and bounce across the horizontal midline to get P plus Q. Any three points on a straight line balance to zero — and any six points on a conic also balance to zero. Wrap the plane into a finite clock grid, and the curve becomes a constellation of glowing dots.',
+      body: `
+        <p>Elliptic curve addition is just a <strong>billiards game</strong>:</p>
+        <p>1. Draw a straight line through <span class="hl-gold">P</span> and <span class="hl-gold">Q</span>.<br/>
+        2. Find the third hit <span class="hl-cyan">R</span>.<br/>
+        3. Bounce across the horizontal midline to get <strong>P + Q</strong>.</p>
+        <p><strong>Golden Rule:</strong> Any <strong>3 points on a straight line</strong> balance to Zero — and any <strong>6 points on a smooth conic</strong> also balance to Zero!</p>
+        <p>In cryptography, we wrap the plane into a finite clock (like 13, 17, or Bitcoin's 256-bit prime).</p>
+      `,
+      legend: [
+        { color: '#f5b942', label: 'Points on y² = x³ + 7' },
+        { color: '#38f2d4', label: 'Chord & Mirror Sum' }
+      ]
+    },
+    {
+      short: '3. Shadow',
+      duration: 19,
+      badge: 'Chapter 3 · The Hidden Shadow Curve (Quadratic Twist)',
+      title: 'The Empty Columns Reveal a Parallel Universe',
+      voice: 'On the 13-hour clock grid, each column x asks: does x cubed plus 7 have a square root? Only three columns say yes, giving six gold points. The other ten columns look empty — until you introduce one imaginary step alpha, where alpha squared equals 2. Instantly every missing column lights up in electric violet: a parallel shadow curve living in the exact same columns!',
+      body: `
+        <p>On the <strong>𝔽₁₃</strong> clock grid, each column <strong>x</strong> asks: <em>"Does <code>x³ + 7</code> have a square root?"</em></p>
+        <p>Only 3 columns say <strong>YES</strong> → <span class="hl-gold">6 Gold Real Points</span>. The other 10 columns look empty!</p>
+        <p>Allow one imaginary step <strong>α</strong> (with α² = 2), and <strong>every missing column lights up in violet</strong> — revealing the <span class="hl-violet">Shadow Curve</span> (the quadratic twist).</p>
+        <div class="callout violet">
+          <strong>Hover any column</strong> on the canvas to see whether it lands in the Gold world, Violet world, or right on the <strong>y = 0 Equator</strong>.
+        </div>
+      `,
+      legend: [
+        { color: '#f5b942', label: 'Gold: Real Curve (G₊)' },
+        { color: '#b56cff', label: 'Violet: Shadow Curve (G₋)' },
+        { color: '#38f2d4', label: 'Equator Portal (y = 0)' }
+      ]
+    },
+    {
+      short: '4. Mirror',
+      duration: 21,
+      badge: 'Chapter 4 · The 10-Second Mirror Proof (Theorem 2.1)',
+      title: 'The Mirror Flip That Forces Shapes to Shatter',
+      voice: 'Here is the core proof of the paper. Six mixed points on a conic satisfy Gold plus Violet equals zero. Now flip the mirror between worlds: Gold points stay still, while Violet points flip upside down, so Gold minus Violet also equals zero. Add them: twice the Gold sum equals zero! So the Gold team must either balance to zero on its own — shattering the conic into two straight lines — or land on an Equator Portal where a point equals its own reflection!',
+      body: `
+        <p>Six mixed points on a conic balance: <span class="hl-gold">Gold</span> + <span class="hl-violet">Violet</span> = <strong>0</strong>.</p>
+        <p>Apply the <strong>World Mirror</strong> (Frobenius): Gold stays fixed, Violet flips upside-down → <span class="hl-gold">Gold</span> − <span class="hl-violet">Violet</span> = <strong>0</strong>.</p>
+        <p>Add both equations: <strong>2 × <span class="hl-gold">Gold</span> = 0</strong>! Only two outcomes exist:</p>
+        <p>• <strong>Gold = O (Home Base):</strong> Each team balances itself → 3 Gold on a line + 3 Violet on a line → <span class="hl-coral">SHATTERED!</span><br/>
+        • <strong>Gold = <span class="hl-cyan">Equator Portal (y = 0)</span>:</strong> Both teams share the same mirror-fixed debt → locked into <span class="hl-cyan">ONE UNBREAKABLE CURVE!</span></p>
+      `,
+      legend: [
+        { color: '#f5b942', label: 'Gold Team (Fixed)' },
+        { color: '#b56cff', label: 'Violet Team (Flips)' },
+        { color: '#38f2d4', label: 'Equator Portal (2T = O)' }
+      ]
+    },
+    {
+      short: '5. 1·2/7·2/17',
+      duration: 19,
+      badge: 'Chapter 5 · The Universal Asymptotic Law (Corollary 3.2)',
+      title: 'Only Three Shattering Fractions Exist: 1, 2/7, and 2/17',
+      voice: 'A cubic curve can cross the y equals zero equator zero, one, or three times. That single count locks the shattering fraction of all mixed conics onto only three universal constants as the clock grows: 100 percent with zero portals, two sevenths with one portal, and two seventeenths with three portals. We reconstructed all 6,700 mixed conics across four primes and matched the formula exactly.',
+      body: `
+        <p>A cubic crosses <code>y = 0</code> either <strong>0, 1, or 3 times</strong> (so <code>d = 1, 2, 4</code> including Home Base). As the clock size grows, the fraction of mixed conics that shatter locks onto <strong><code>2 / (5d − 3)</code></strong>:</p>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-val hl-gold">100% (1)</div><div class="stat-lbl">0 Portals (𝔽₁₃, Bitcoin)</div></div>
+          <div class="stat-card"><div class="stat-val hl-cyan">2/7 (28.6%)</div><div class="stat-lbl">1 Portal (𝔽₁₁, 𝔽₁₇)</div></div>
+          <div class="stat-card"><div class="stat-val hl-violet">2/17 (11.8%)</div><div class="stat-lbl">3 Portals (𝔽₁₉)</div></div>
+          <div class="stat-card"><div class="stat-val hl-green">6,700</div><div class="stat-lbl">Reconstructed &amp; Verified</div></div>
+        </div>
+      `,
+      legend: [
+        { color: '#f5b942', label: 'd = 1 → 1 (100%)' },
+        { color: '#38f2d4', label: 'd = 2 → 2/7 (28.6%)' },
+        { color: '#b56cff', label: 'd = 4 → 2/17 (11.8%)' }
+      ]
+    },
+    {
+      short: '6. Lottery',
+      duration: 21,
+      badge: 'Chapter 6 · The 0, 2, or 4 Cosmic Lottery on Bitcoin (Theorem 4.1)',
+      title: 'Throw 6 Darts at Bitcoin: 0, 2, or 4 Conics — Never Anything Else',
+      voice: 'Now flip the question onto Bitcoin’s actual 256-bit curve, secp256k1. Pick any six ordinary x-coordinates. How many conics pass through them? Our new theorem proves the answer can ONLY be zero, two, or four! Two conics means both are smooth curves — a 1 in 10 to the 77 cosmic lottery. Four conics means all four shatter into line pairs — a 1 in 10 to the 153 chance, rarer than picking one atom out of two universes! Yet if you pick any two 3-point rotation orbits, you hit the four-conic jackpot 100 percent of the time!',
+      body: `
+        <p>Pick <strong>any 6 x-coordinates</strong> on Bitcoin’s curve (<code>secp256k1</code>). <strong>Theorem 4.1</strong> proves you can ONLY ever get <strong>0, 2, or 4 conics</strong>:</p>
+        <p>• <strong>2 conics</strong> (both smooth curves): odds <code>~1/q ≈ 8.64 × 10⁻⁷⁸</code><br/>
+        • <strong>4 conics</strong> (all shattered line pairs): odds <code>~10/q² ≈ 7.46 × 10⁻¹⁵⁴</code> — rarer than picking 1 atom out of <em>two</em> universes!</p>
+        <div class="callout cyan">
+          <strong>The Cheat Code:</strong> Pair any two 3-point rotation orbits <code>a·μ₃</code> and <code>λa·μ₃</code> (using <code>ω³ = 1</code>), and you hit the <strong>4-conic jackpot 100% of the time!</strong>
+        </div>
+      `,
+      legend: [
+        { color: '#9aa7c7', label: '0 Conics (~100% of random 6-tuples)' },
+        { color: '#38f2d4', label: '2 Smooth Conics (~1/q)' },
+        { color: '#f5b942', label: '4 Shattered Conics (~10/q² or 100% on orbits!)' }
+      ]
+    },
+    {
+      short: '7. 50/50 Flip',
+      duration: 24,
+      badge: 'Chapter 7 · Forbidden 50/50 on 𝔽_p → Exact 50/50 in 3D!',
+      title: 'Forbidden to Hit 50/50 on Bitcoin — Until You Step Into 3D!',
+      voice: 'Fix any relative scale lambda between two rotation orbits on Bitcoin’s curve. On the base field, the mixed fraction sits within 5.091 times 10 to the minus 39 of one half — thirty-eight zeros after the decimal point — yet a parity trap forbids it from ever hitting 50 percent! Now here is the brand-new plot twist: step up into a 3D extension, or any degree divisible by 3, and the trap vanishes! A hidden reciprocal mirror symmetry cancels every wobble and locks every nonsquare cubed scale onto an exact 50/50 split: exactly (q minus 7) over 6!',
+      body: `
+        <p>Fix a relative scale <strong>λ</strong> on <code>secp256k1</code>. On the base field <strong>𝔽_p</strong>, every scale stays within <strong>38 zeros</strong> of 50/50 — yet <strong>can NEVER equal 1/2</strong>:</p>
+        <div class="mono-box">𝔽_p:  0 &lt; |P_λ − 0.5| &lt; 5.091 × 10⁻³⁹  (even M_λ vs odd L/2)</div>
+        <p style="margin-top:9px"><strong>The Brand-New 3D Flip:</strong> Step into a <strong>3D extension</strong> (any degree divisible by 3), and a hidden <strong>reciprocal involution</strong> cancels every single wobble — locking every nonsquare cubed scale to <span class="hl-green">EXACT 50/50</span>:</p>
+        <div class="mono-box" style="color:var(--green);border-color:rgba(74,222,128,0.35)">𝔽_{p³ᵏ}:  Exact count = (q − 7) / 6  (100% exact 50/50!)</div>
+      `,
+      legend: [
+        { color: '#ff5e7e', label: '𝔽_p: Forbidden 0.5000… Center' },
+        { color: '#38f2d4', label: 'Table 2 Measured Wobbles (×10⁻³⁹)' },
+        { color: '#4ade80', label: '𝔽_{p³ᵏ}: Exact 50/50 Lock!' }
+      ]
+    },
+    {
+      short: '8. Clockwork',
+      duration: 24,
+      badge: 'Chapter 8 · The 77-Digit Twin & Clockwork Density Law',
+      title: 'Two Different Shapes Tie to 77 Digits — On a 6-Step Clockwork Rhythm',
+      voice: 'Compare two completely different orbit shapes on Bitcoin’s curve: ratio minus 1 and ratio 5 fourths. Both produce the exact same 77-digit mixed count! Even better, look across higher dimensions n: on Bitcoin’s prime, both hidden genus-2 curves hit exact zero-trace balance — p to the n plus 1 points — precisely in dimensions 3, 9, 15, every n congruent to 3 mod 6! Across all primes, their agreement dimensions are always multiples of 1, 2, 3, or 6, with natural prime density one half plus gcd of n and 6 over 12!',
+      body: `
+        <p>Shapes <strong>c = −1</strong> (degree-2 split) and <strong>c = 5/4</strong> (Koshelev degree-5 split) share <code>E_{b²}</code> and produce the <strong>exact same 77-digit count</strong> on <code>secp256k1</code>:</p>
+        <div class="mono-box">${COMMON_77_DIGIT}</div>
+        <p style="margin-top:8px"><strong>New Clockwork Law across Dimensions n:</strong><br/>
+        • On Bitcoin's prime, both curves hit exact balance (<code>pⁿ + 1</code> points) <strong>iff n ≡ 3 (mod 6)</strong> (dims 3, 9, 15…).<br/>
+        • Across all primes, they agree with natural density <strong><span class="hl-cyan">1/2 + gcd(n, 6)/12</span></strong> (<code>7/12</code> at n=1, up to <code>100%</code> at n=6)!</p>
+      `,
+      legend: [
+        { color: '#f5b942', label: 'Shape c = −1 (Degree-2 Maps)' },
+        { color: '#b56cff', label: 'Shape c = 5/4 (Degree-5 Maps)' },
+        { color: '#38f2d4', label: 'Density = 1/2 + gcd(n, 6)/12' }
+      ]
+    },
+    {
+      short: '9. Impact & Lean',
+      duration: 22,
+      badge: 'Chapter 9 · Real-World Implications & Lean 4 Proof',
+      title: 'What This Means for Bitcoin, Math & Machine-Verified Proofs',
+      voice: 'So what are the real-world implications? First, Bitcoin’s prime-field security is safe: conic equations hit an exponential degree wall over prime fields, whereas over 3D extension fields Weil descent pins the degree at 2 and cracks 40-bit keys ten times faster than Pollard rho. Second, this explains hidden bias and symmetry in elliptic-curve encodings like Koshelev maps. Third, every core theorem — reducibility, reciprocal cancellation, exact 3D balance, and the zero-trace classification on Bitcoin — is machine-verified in Lean 4 with zero gaps!',
+      body: `
+        <p><strong>What Are the Implications?</strong><br/>
+        1. <span class="hl-coral">Bitcoin Stays Safe:</span> Over <code>𝔽_p</code>, conic attacks hit a brick wall (<code>deg = 2(deg H − 4)</code>). Over <code>𝔽_{p³}</code>, Weil descent freezes at <strong>degree 2</strong> (40-bit keys <strong>10.4× faster</strong> than Pollard’s rho).<br/>
+        2. <span class="hl-cyan">Hidden Curve Structure:</span> Reveals exact symmetry laws governing rotation orbits and hash-to-curve (Koshelev) encodings.<br/>
+        3. <span class="hl-green">Zero-Trust Math in Lean 4:</span> Reducibility, <strong>reciprocal cancellation</strong>, <strong>exact 3D balance</strong>, and <strong>zero-trace degrees</strong> on <code>secp256k1</code> are machine-verified with <strong>0 <code>sorry</code></strong>!</p>
+      `,
+      legend: [
+        { color: '#4ade80', label: 'Verified Lean 4 Module (0 sorry)' },
+        { color: '#ff5e7e', label: '𝔽_p Wall (Bitcoin Safe)' },
+        { color: '#38f2d4', label: '𝔽_p³ Degree-2 Laser' }
+      ]
+    },
+    {
+      short: '10. Explorer',
+      duration: 20,
+      badge: 'Chapter 10 · Interactive Universe Explorer',
+      title: 'Explore All Four Prime Worlds Yourself',
+      voice: 'You have just walked through all 19 pages of our latest research: from shattering conics and the 1, 2/7, 2/17 law, to Bitcoin’s cosmic lottery, the forbidden 50/50 that snaps to exact 50/50 in 3D, and the clockwork 77-digit twins — all machine-verified in Lean 4. Explore the four prime worlds below or hit Replay to watch again!',
+      body: `
+        <p>Switch between the four prime worlds from <strong>Table 3</strong> of the paper to inspect all <strong>6,700</strong> reconstructed mixed conics live:</p>
+        <div class="callout cyan">
+          <strong>4 Shareable Takeaways:</strong><br/>
+          1. Mirror symmetry shatters mixed conics unless an <strong>Equator Portal</strong> locks them → <strong>1, 2/7, or 2/17</strong>.<br/>
+          2. On Bitcoin (<code>𝔽_p</code>), orbits stay within <strong>5.091×10⁻³⁹</strong> of 50/50 yet <strong>never hit 50%</strong> — until <strong>3D extensions</strong> snap them to <strong>exact 50/50</strong>!<br/>
+          3. Twin shapes <strong>−1</strong> &amp; <strong>5/4</strong> tie to <strong>77 digits</strong> with density <strong>1/2 + gcd(n,6)/12</strong> &amp; exact balance at <strong>n ≡ 3 (mod 6)</strong>.<br/>
+          4. Bitcoin stays safe; every core proof is machine-checked in <strong>Lean 4</strong>!
+        </div>
+      `,
+      legend: [
+        { color: '#f5b942', label: 'Real Points (G₊)' },
+        { color: '#b56cff', label: 'Shadow Points (G₋)' },
+        { color: '#38f2d4', label: 'Equator Portals (y = 0)' }
+      ]
+    }
+  ];
+
+  // =========================================================================
+  // STATE
+  // =========================================================================
+  const state = {
+    chapter: 0,
+    playing: false,
+    voice: false,
+    chapterTime: 0,
+    globalTime: 0,
+    ch1World: 13,
+    ch2Mode: 'smooth',
+    ch2Angle: 0.35,
+    ch3Prime: 13,
+    ch3ShadowAlpha: 1.0,
+    ch4Case: 13,
+    ch4MirrorPhase: 0,
+    ch4MirrorTarget: 0,
+    ch5MaxQ: 250,
+    ch6Mode: 'lottery',   // 'lottery' | 'orbit'
+    ch7Mode: 'base',      // 'base' (F_p never 50/50) | 'ext3' (F_{p^3} exact 50/50!)
+    ch7ScaleIdx: 0,       // 0..3 in TABLE2_SCALES
+    ch8View: 'split',     // 'split' | 'density'
+    ch8DimN: 1,           // 1, 2, 3, 4, 6, 9 for 1/2 + gcd(n,6)/12
+    ch9View: 'lean',      // 'lean' | 'crypto'
+    ch10Prime: 17
+  };
+
+  // =========================================================================
+  // DOM ELEMENTS
+  // =========================================================================
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const timelineEl = document.getElementById('timeline');
+  const kickerEl = document.getElementById('kicker');
+  const titleEl = document.getElementById('title');
+  const bodyEl = document.getElementById('body');
+  const controlsMount = document.getElementById('controlsMount');
+  const stageBadgeText = document.getElementById('stageBadgeText');
+  const stageLegend = document.getElementById('stageLegend');
+  const btnPlay = document.getElementById('btnPlay');
+  const playIcon = document.getElementById('playIcon');
+  const playLabel = document.getElementById('playLabel');
+  const btnVoice = document.getElementById('btnVoice');
+  const voiceLabel = document.getElementById('voiceLabel');
+  const btnReset = document.getElementById('btnReset');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+
+  const segEls = CHAPTERS.map((ch, idx) => {
+    const div = document.createElement('div');
+    div.className = 'seg';
+    div.innerHTML = `<div class="seg-bar"><div class="seg-fill"></div></div><div class="seg-label">${ch.short}</div>`;
+    div.addEventListener('click', () => goToChapter(idx, true));
+    timelineEl.appendChild(div);
+    return div;
+  });
+
+  function speak(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    if (!state.voice) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 1.04;
+    window.speechSynthesis.speak(u);
+  }
+  function stopSpeech() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+
+  function goToChapter(idx, manual = false) {
+    state.chapter = Math.max(0, Math.min(CHAPTERS.length - 1, idx));
+    state.chapterTime = 0;
+
+    if (state.chapter === 0) state.ch1World = 13;
+    if (state.chapter === 3) { state.ch4MirrorPhase = 0; state.ch4MirrorTarget = 0; }
+
+    const ch = CHAPTERS[state.chapter];
+    kickerEl.textContent = `CHAPTER ${state.chapter + 1} OF ${CHAPTERS.length}`;
+    titleEl.textContent = ch.title;
+    bodyEl.innerHTML = ch.body;
+    stageBadgeText.textContent = ch.badge;
+
+    stageLegend.innerHTML = ch.legend.map(l =>
+      `<div class="legend-item"><span class="swatch" style="background:${l.color};box-shadow:0 0 8px ${l.color}"></span>${l.label}</div>`
+    ).join('');
+
+    btnPrev.disabled = state.chapter === 0;
+    btnPrev.style.opacity = state.chapter === 0 ? '0.4' : '1';
+    btnNext.textContent = state.chapter === CHAPTERS.length - 1 ? 'Replay ↺' : 'Next →';
+
+    renderChapterControls();
+    updateTimelineUI();
+
+    if (state.voice && (state.playing || manual)) speak(ch.voice);
+  }
+
+  function updateTimelineUI() {
+    segEls.forEach((el, i) => {
+      el.classList.toggle('done', i < state.chapter);
+      el.classList.toggle('current', i === state.chapter);
+      const fill = el.querySelector('.seg-fill');
+      if (i < state.chapter) fill.style.width = '100%';
+      else if (i > state.chapter) fill.style.width = '0%';
+      else fill.style.width = `${Math.min(100, (state.chapterTime / CHAPTERS[i].duration) * 100)}%`;
+    });
+  }
+
+  function renderChapterControls() {
+    const c = state.chapter;
+    controlsMount.innerHTML = '';
+
+    if (c === 0) {
+      controlsMount.innerHTML = `
+        <div class="controls-box">
+          <div class="controls-title">Switch Worlds</div>
+          <div class="btn-row">
+            <button class="chip ${state.ch1World === 13 ? 'active' : ''}" data-w="13">𝔽₁₃ (100% Shatter)</button>
+            <button class="chip ${state.ch1World === 17 ? 'active-cyan' : ''}" data-w="17">𝔽₁₇ (Curves Survive)</button>
+          </div>
+        </div>`;
+      controlsMount.querySelectorAll('[data-w]').forEach(b => b.onclick = () => {
+        state.ch1World = Number(b.dataset.w); state.chapterTime = 0.2; renderChapterControls();
+      });
+    } else if (c === 1) {
+      controlsMount.innerHTML = `
+        <div class="controls-box">
+          <div class="controls-title">Explore the Curve</div>
+          <div class="btn-row">
+            <button class="chip ${state.ch2Mode === 'smooth' ? 'active' : ''}" data-m="smooth">Smooth Billiards</button>
+            <button class="chip ${state.ch2Mode === 'clock13' ? 'active-violet' : ''}" data-m="clock13">𝔽₁₃ Clock</button>
+            <button class="chip ${state.ch2Mode === 'clock17' ? 'active-cyan' : ''}" data-m="clock17">𝔽₁₇ Clock</button>
+          </div>
+          ${state.ch2Mode === 'smooth' ? `
+          <div class="slider-row">
+            <div class="slider-head"><span>Slide P &amp; Q</span><span id="ch2Val">${Math.round(state.ch2Angle * 100)}%</span></div>
+            <input type="range" min="0" max="100" value="${Math.round(state.ch2Angle * 100)}" id="ch2Slider" />
+          </div>` : ''}
+        </div>`;
+      controlsMount.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { state.ch2Mode = b.dataset.m; renderChapterControls(); });
+      const sl = document.getElementById('ch2Slider');
+      if (sl) sl.oninput = () => { state.ch2Angle = sl.value / 100; document.getElementById('ch2Val').textContent = sl.value + '%'; };
+    } else if (c === 2) {
+      controlsMount.innerHTML = `
+        <div class="controls-box">
+          <div class="controls-title">Reveal Shadow World (Hover Columns!)</div>
+          <div class="btn-row">
+            <button class="chip ${state.ch3Prime === 13 ? 'active' : ''}" data-p="13">𝔽₁₃ (0 Portals)</button>
+            <button class="chip ${state.ch3Prime === 17 ? 'active-cyan' : ''}" data-p="17">𝔽₁₇ (1 Portal)</button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Shadow Visibility</span><span id="ch3Val">${Math.round(state.ch3ShadowAlpha * 100)}%</span></div>
+            <input type="range" min="0" max="100" value="${Math.round(state.ch3ShadowAlpha * 100)}" id="ch3Slider" />
+          </div>
+        </div>`;
+      controlsMount.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { state.ch3Prime = Number(b.dataset.p); renderChapterControls(); });
+      document.getElementById('ch3Slider').oninput = (e) => {
+        state.ch3ShadowAlpha = e.target.value / 100; document.getElementById('ch3Val').textContent = e.target.value + '%';
+      };
+    } else if (c === 3) {
+      controlsMount.innerHTML = `
+        <div class="controls-box">
+          <div class="controls-title">Test the Mirror Flip</div>
+          <div class="btn-row">
+            <button class="chip ${state.ch4Case === 13 ? 'active' : ''}" data-c="13">𝔽₁₃: Gold = O</button>
+            <button class="chip ${state.ch4Case === 17 ? 'active-cyan' : ''}" data-c="17">𝔽₁₇: Gold = (3,0)</button>
+          </div>
+          <button class="btn" id="btnFlipMirror" style="justify-content:center;width:100%">🪞 Trigger Mirror Flip</button>
+        </div>`;
+      controlsMount.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+        state.ch4Case = Number(b.dataset.c); state.ch4MirrorTarget = 0; state.ch4MirrorPhase = 0; renderChapterControls();
+      });
+      document.getElementById('btnFlipMirror').onclick = () => { state.ch4MirrorTarget = state.ch4MirrorTarget < 0.5 ? 1 : 0; };
+    } else if (c === 4) {
+      controlsMount.innerHTML = `
+        <div class="controls-box">
+          <div class="controls-title">Grow Clock Size q → ∞</div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Max Field Size q</span><span id="ch5Val">${state.ch5MaxQ}</span></div>
+            <input type="range" min="25" max="600" value="${state.ch5MaxQ}" id="ch5Slider" />
+          </div>
+        </div>`;
+      document.getElementById('ch5Slider').oninput = (e) => {
+        state.ch5MaxQ = Number(e.target.value); document.getElementById('ch5Val').textContent = e.target.value;
+      };
+    } else if (c === 5) {
+      controlsMount.innerHTML = `
+        <div class="controls-box">
+          <div class="controls-title">Random Darts vs Rotation Orbits</div>
+          <div class="btn-row">
+            <button class="chip ${state.ch6Mode === 'lottery' ? 'active' : ''}" data-k="lottery">Cosmic Odds (Table 1)</button>
+            <button class="chip ${state.ch6Mode === 'orbit' ? 'active-violet' : ''}" data-k="orbit">Orbit Jackpot (X⁶−1)</button>
+          </div>
+        </div>`;
+      controlsMount.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { state.ch6Mode = b.dataset.k; renderChapterControls(); });
+    } else if (c === 6) {
+      const s = TABLE2_SCALES[state.ch7ScaleIdx];
+      controlsMount.innerHTML = `
+        <div class="controls-box">
+          <div class="controls-title">Switch Dimension: 𝔽_p vs 3D Extension</div>
+          <div class="btn-row">
+            <button class="chip ${state.ch7Mode === 'base' ? 'active' : ''}" data-m7="base">𝔽_p (Forbidden 50/50)</button>
+            <button class="chip ${state.ch7Mode === 'ext3' ? 'active-cyan' : ''}" data-m7="ext3">𝔽_{p³} (EXACT 50/50!)</button>
+          </div>
+          ${state.ch7Mode === 'base' ? `
+          <div class="btn-row">
+            ${TABLE2_SCALES.map((sc, i) => `<button class="chip ${state.ch7ScaleIdx === i ? 'active-cyan' : ''}" data-s="${i}">${sc.label}</button>`).join('')}
+          </div>
+          <div style="font-size:12px;color:#cfd8ef;line-height:1.45">
+            <strong>Class:</strong> ${s.eps} · <strong>Trace:</strong> <code>${s.trace}</code><br/>
+            <span style="color:var(--cyan)">${s.note}</span>
+          </div>` : `
+          <div style="font-size:12px;color:#cfd8ef;line-height:1.45">
+            <strong>Reciprocal Involution:</strong> Pairs every non-mixed orbit with a mixed orbit, cancelling all trace wobble → <strong>exact (q − 7)/6</strong> for every nonsquare cubed scale!
+          </div>`}
+        </div>`;
+      controlsMount.querySelectorAll('[data-m7]').forEach(b => b.onclick = () => { state.ch7Mode = b.dataset.m7; renderChapterControls(); });
+      controlsMount.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { state.ch7ScaleIdx = Number(b.dataset.s); renderChapterControls(); });
+    } else if (c === 7) {
+      controlsMount.innerHTML = `
+        <div class="controls-box">
+          <div class="controls-title">Explore Twin Split &amp; Clockwork Density</div>
+          <div class="btn-row">
+            <button class="chip ${state.ch8View === 'split' ? 'active' : ''}" data-v="split">Twin Isogeny Split</button>
+            <button class="chip ${state.ch8View === 'density' ? 'active-cyan' : ''}" data-v="density">Clockwork Density</button>
+          </div>
+          ${state.ch8View === 'density' ? `
+          <div class="controls-title" style="margin-top:4px">Pick Extension Dimension n</div>
+          <div class="btn-row">
+            ${[1, 2, 3, 4, 6, 9].map(n => `<button class="chip ${state.ch8DimN === n ? 'active' : ''}" data-dn="${n}">n=${n}${n % 6 === 3 ? ' ★' : ''}</button>`).join('')}
+          </div>` : ''}
+        </div>`;
+      controlsMount.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { state.ch8View = b.dataset.v; renderChapterControls(); });
+      controlsMount.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => { state.ch8DimN = Number(b.dataset.dn); renderChapterControls(); });
+    } else if (c === 8) {
+      controlsMount.innerHTML = `
+        <div class="controls-box">
+          <div class="controls-title">Switch Pillar</div>
+          <div class="btn-row">
+            <button class="chip ${state.ch9View === 'lean' ? 'active-cyan' : ''}" data-n="lean">Lean 4 Proof Graph</button>
+            <button class="chip ${state.ch9View === 'crypto' ? 'active' : ''}" data-n="crypto">𝔽_p vs 𝔽_p³ Crypto</button>
+          </div>
+        </div>`;
+      controlsMount.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { state.ch9View = b.dataset.n; renderChapterControls(); });
+    } else if (c === 9) {
+      const f = FIELDS[state.ch10Prime];
+      const pct = ((f.red / (f.red + f.irred)) * 100).toFixed(1);
+      controlsMount.innerHTML = `
+        <div class="controls-box">
+          <div class="controls-title">Pick a Prime World (Table 3 Census)</div>
+          <div class="btn-row">
+            ${[11, 13, 17, 19].map(p => `<button class="chip ${state.ch10Prime === p ? 'active' : ''}" data-e="${p}">𝔽_${p}</button>`).join('')}
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-val hl-cyan">${f.equator.length}</div><div class="stat-lbl">Portals (d = ${f.d})</div></div>
+            <div class="stat-card"><div class="stat-val hl-gold">${pct}%</div><div class="stat-lbl">Shatter Rate</div></div>
+            <div class="stat-card"><div class="stat-val hl-coral">${f.red.toLocaleString()}</div><div class="stat-lbl">Shattered</div></div>
+            <div class="stat-card"><div class="stat-val hl-violet">${f.irred.toLocaleString()}</div><div class="stat-lbl">Unbreakable</div></div>
+          </div>
+        </div>`;
+      controlsMount.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { state.ch10Prime = Number(b.dataset.e); renderChapterControls(); });
+    }
+  }
+
+  // =========================================================================
+  // UI EVENTS
+  // =========================================================================
+  function setPlaying(val) {
+    state.playing = val;
+    playIcon.textContent = val ? '⏸' : '▶';
+    playLabel.textContent = val ? 'Pause' : 'Play Story';
+    if (val && state.voice) speak(CHAPTERS[state.chapter].voice);
+    if (!val) stopSpeech();
+  }
+
+  btnPlay.onclick = () => setPlaying(!state.playing);
+  btnVoice.onclick = () => {
+    state.voice = !state.voice;
+    btnVoice.classList.toggle('active', state.voice);
+    voiceLabel.textContent = state.voice ? 'Voice: On' : 'Voice: Off';
+    if (state.voice) speak(CHAPTERS[state.chapter].voice); else stopSpeech();
+  };
+  btnReset.onclick = () => { goToChapter(0, true); setPlaying(true); };
+  btnPrev.onclick = () => { if (state.chapter > 0) goToChapter(state.chapter - 1, true); };
+  btnNext.onclick = () => {
+    if (state.chapter < CHAPTERS.length - 1) goToChapter(state.chapter + 1, true);
+    else { goToChapter(0, true); setPlaying(true); }
+  };
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') { e.preventDefault(); setPlaying(!state.playing); }
+    else if (e.code === 'ArrowRight' && state.chapter < CHAPTERS.length - 1) goToChapter(state.chapter + 1, true);
+    else if (e.code === 'ArrowLeft' && state.chapter > 0) goToChapter(state.chapter - 1, true);
+  });
+
+  let mousePos = { x: -1000, y: -1000 };
+  canvas.addEventListener('mousemove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    mousePos.x = e.clientX - r.left; mousePos.y = e.clientY - r.top;
+  });
+  canvas.addEventListener('mouseleave', () => { mousePos.x = -1000; mousePos.y = -1000; });
+
+  // =========================================================================
+  // CANVAS HELPERS
+  // =========================================================================
+  let W = 800, H = 600, DPR = 1;
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.parentElement.getBoundingClientRect();
+    W = rect.width; H = rect.height;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function drawGlowCircle(x, y, r, color, glow = 16) {
+    ctx.save();
+    ctx.shadowColor = color; ctx.shadowBlur = glow; ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawStarfield(t) {
+    ctx.save();
+    for (let i = 0; i < 42; i++) {
+      const sx = ((i * 197.3) % 1) * W, sy = ((i * 311.7) % 1) * H;
+      const alpha = 0.07 + 0.08 * Math.sin(t * 0.9 + i * 1.7);
+      ctx.fillStyle = `rgba(210, 225, 255, ${alpha})`;
+      ctx.beginPath(); ctx.arc(sx, sy, i % 3 === 0 ? 1.4 : 0.9, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function easeInOut(x) {
+    const t = Math.max(0, Math.min(1, x));
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  }
+
+  function drawFieldGrid(p, padL, padR, padT, padB, highlightCol = -1) {
+    const gw = W - padL - padR, gh = H - padT - padB;
+    const cellW = gw / p, cellH = gh / p;
+    const toX = (x) => padL + (x + 0.5) * cellW;
+    const toY = (y) => padT + gh - (y + 0.5) * cellH;
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(11, 16, 30, 0.55)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.beginPath(); ctx.roundRect(padL, padT, gw, gh, 12); ctx.fill(); ctx.stroke();
+
+    for (let i = 0; i < p; i++) {
+      const gx = toX(i), gy = toY(i);
+      if (i === highlightCol) {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
+        ctx.fillRect(padL + i * cellW, padT, cellW, gh);
+      }
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+      ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, padT + gh); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(padL + gw, gy); ctx.stroke();
+
+      ctx.fillStyle = i === highlightCol ? '#ffffff' : 'rgba(154, 167, 199, 0.72)';
+      ctx.font = `${i === highlightCol ? 'bold ' : ''}11px monospace`;
+      ctx.textAlign = 'center'; ctx.fillText(i, gx, padT + gh + 16);
+      ctx.textAlign = 'right'; ctx.fillText(i, padL - 8, gy + 4);
+    }
+
+    const eqY = toY(0);
+    ctx.strokeStyle = 'rgba(56, 242, 212, 0.25)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(padL, eqY); ctx.lineTo(padL + gw, eqY); ctx.stroke();
+    ctx.restore();
+    return { toX, toY, cellW, cellH, gw, gh, padL, padT };
+  }
+
+  // =========================================================================
+  // SCENES 1–5 (Core Paper Foundations)
+  // =========================================================================
+  function drawChapter1(t, ct) {
+    if (state.playing && ct > 9.5 && state.ch1World === 13) { state.ch1World = 17; renderChapterControls(); }
+    const is13 = state.ch1World === 13;
+    const cx = W * 0.5, cy = H * 0.5;
+    const rx = Math.min(W * 0.34, 240), ry = Math.min(H * 0.27, 155);
+
+    ctx.save(); ctx.textAlign = 'center';
+    ctx.fillStyle = is13 ? '#ff5e7e' : '#38f2d4';
+    ctx.font = '700 15px Inter, sans-serif';
+    ctx.fillText(
+      is13 ? 'WORLD 𝔽₁₃  ·  108 MIXED CONICS  ·  0 SMOOTH CURVES SURVIVE'
+           : 'WORLD 𝔽₁₇  ·  2,632 MIXED CONICS  ·  1,732 SMOOTH CURVES SURVIVE',
+      cx, 66
+    );
+    ctx.restore();
+
+    if (is13) {
+      const cycle = (ct % 5.5) / 5.5;
+      const shatter = cycle < 0.32 ? 0 : easeInOut((cycle - 0.32) / 0.22);
+      const goldPts = [
+        { x: cx - rx * 0.72, y: cy - ry * 0.52, lbl: '(7, 5)' },
+        { x: cx,             y: cy - ry * 0.52, lbl: '(8, 5)' },
+        { x: cx + rx * 0.72, y: cy - ry * 0.52, lbl: '(11, 5)' }
+      ];
+      const vioPts = [
+        { x: cx - rx * 0.72, y: cy + ry * 0.52, lbl: '(2, α)' },
+        { x: cx,             y: cy + ry * 0.52, lbl: '(5, α)' },
+        { x: cx + rx * 0.72, y: cy + ry * 0.52, lbl: '(6, α)' }
+      ];
+
+      if (shatter < 0.98) {
+        ctx.save();
+        ctx.globalAlpha = (1 - shatter) * 0.9;
+        const shake = (cycle > 0.22 && cycle < 0.35) ? Math.sin(t * 75) * 4 : 0;
+        const grad = ctx.createLinearGradient(cx - rx, cy - ry, cx + rx, cy + ry);
+        grad.addColorStop(0, '#f5b942'); grad.addColorStop(0.5, '#ff5e7e'); grad.addColorStop(1, '#b56cff');
+        ctx.strokeStyle = grad; ctx.lineWidth = 3.5; ctx.shadowColor = '#ff5e7e'; ctx.shadowBlur = 18;
+        ctx.beginPath(); ctx.ellipse(cx + shake, cy, rx * 1.02, ry * 0.92, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+      if (cycle > 0.32 && cycle < 0.55) {
+        const p = (cycle - 0.32) / 0.23;
+        ctx.save(); ctx.strokeStyle = `rgba(255, 94, 126, ${(1 - p) * 0.8})`; ctx.lineWidth = 3 * (1 - p);
+        ctx.beginPath(); ctx.arc(cx, cy, 20 + p * rx * 1.1, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      }
+      if (shatter > 0.05) {
+        ctx.save(); ctx.globalAlpha = shatter;
+        ctx.strokeStyle = '#f5b942'; ctx.shadowColor = '#f5b942'; ctx.shadowBlur = 16; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(cx - rx * 1.08, cy - ry * 0.52); ctx.lineTo(cx + rx * 1.08, cy - ry * 0.52); ctx.stroke();
+        ctx.strokeStyle = '#b56cff'; ctx.shadowColor = '#b56cff';
+        ctx.beginPath(); ctx.moveTo(cx - rx * 1.08, cy + ry * 0.52); ctx.lineTo(cx + rx * 1.08, cy + ry * 0.52); ctx.stroke();
+        ctx.shadowBlur = 0; ctx.font = '700 13px monospace'; ctx.textAlign = 'right';
+        ctx.fillStyle = '#f5b942'; ctx.fillText('Line 1: Y = 5 (Real)', cx + rx * 1.08, cy - ry * 0.52 - 14);
+        ctx.fillStyle = '#b56cff'; ctx.fillText('Line 2: Y = α (Shadow)', cx + rx * 1.08, cy + ry * 0.52 + 24);
+        ctx.restore();
+      }
+      goldPts.forEach(p => { drawGlowCircle(p.x, p.y, 8, '#f5b942', 18); ctx.fillStyle = '#fff'; ctx.font = '600 12px monospace'; ctx.textAlign = 'center'; ctx.fillText(p.lbl, p.x, p.y - 16); });
+      vioPts.forEach(p => { drawGlowCircle(p.x, p.y, 8, '#b56cff', 18); ctx.fillStyle = '#e7d2ff'; ctx.font = '600 12px monospace'; ctx.textAlign = 'center'; ctx.fillText(p.lbl, p.x, p.y + 24); });
+      ctx.save(); ctx.textAlign = 'center'; ctx.font = '700 15.5px Inter, sans-serif';
+      ctx.fillStyle = shatter > 0.5 ? '#ff5e7e' : '#edf2ff';
+      ctx.fillText(shatter > 0.5 ? 'SHATTERED → (Y − 5)(Y − α) = 0' : 'Trying to draw ONE smooth conic through 6 mixed points...', cx, H - 56);
+      ctx.restore();
+    } else {
+      const pulse = 1 + 0.025 * Math.sin(t * 2.5);
+      ctx.save();
+      const grad = ctx.createLinearGradient(cx - rx, cy - ry, cx + rx, cy + ry);
+      grad.addColorStop(0, '#f5b942'); grad.addColorStop(0.45, '#38f2d4'); grad.addColorStop(1, '#b56cff');
+      ctx.strokeStyle = grad; ctx.lineWidth = 4.5; ctx.shadowColor = '#38f2d4'; ctx.shadowBlur = 24;
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx * pulse, ry * pulse, -0.14, 0, Math.PI * 2); ctx.stroke();
+      const ang = t * 1.4;
+      const bx = cx + Math.cos(ang) * rx * pulse * Math.cos(-0.14) - Math.sin(ang) * ry * pulse * Math.sin(-0.14);
+      const by = cy + Math.cos(ang) * rx * pulse * Math.sin(-0.14) + Math.sin(ang) * ry * pulse * Math.cos(-0.14);
+      drawGlowCircle(bx, by, 5, '#ffffff', 20);
+      ctx.restore();
+
+      const angles = [-2.25, -0.95, 0.25, 1.05, 2.05, 2.85];
+      const labels = [
+        { lbl: '(1, 5)', col: '#f5b942' }, { lbl: '(15, 4)', col: '#f5b942' },
+        { lbl: '(0, 5α)', col: '#b56cff' }, { lbl: '(4, α)', col: '#b56cff' },
+        { lbl: '(7, 14α)', col: '#b56cff' }, { lbl: '(11, 2α)', col: '#b56cff' }
+      ];
+      angles.forEach((a, i) => {
+        const px = cx + Math.cos(a) * rx * pulse * Math.cos(-0.14) - Math.sin(a) * ry * pulse * Math.sin(-0.14);
+        const py = cy + Math.cos(a) * rx * pulse * Math.sin(-0.14) + Math.sin(a) * ry * pulse * Math.cos(-0.14);
+        drawGlowCircle(px, py, 8.5, labels[i].col, 18);
+        ctx.fillStyle = '#fff'; ctx.font = '600 12px monospace'; ctx.textAlign = 'center';
+        ctx.fillText(labels[i].lbl, px, py + (py < cy ? -16 : 23));
+      });
+      drawGlowCircle(cx, cy, 11 + 2 * Math.sin(t * 4), '#38f2d4', 26);
+      ctx.fillStyle = '#38f2d4'; ctx.font = '700 12px monospace'; ctx.textAlign = 'center';
+      ctx.fillText('Equator Portal (3, 0)', cx, cy + 28);
+      ctx.font = '700 15.5px Inter, sans-serif';
+      ctx.fillText('UNBREAKABLE! 2 Gold + 4 Violet locked by Equator Portal (3, 0)', cx, H - 56);
+    }
+  }
+
+  function drawChapter2(t, ct) {
+    if (state.ch2Mode === 'smooth') {
+      const cx = W * 0.45, cy = H * 0.52, sx = Math.min(W, H) * 0.135, sy = sx * 0.52;
+      ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(40, cy); ctx.lineTo(W - 40, cy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, 50); ctx.lineTo(cx, H - 50); ctx.stroke();
+
+      const xMin = -Math.cbrt(7), xMax = 3.1;
+      ctx.strokeStyle = '#f5b942'; ctx.shadowColor = 'rgba(245,185,66,0.45)'; ctx.shadowBlur = 14; ctx.lineWidth = 3;
+      for (const sign of [1, -1]) {
+        ctx.beginPath(); let started = false;
+        for (let i = 0; i <= 240; i++) {
+          const x = xMin + (xMax - xMin) * (i / 240), val = x * x * x + 7;
+          if (val < 0) continue;
+          const px = cx + x * sx, py = cy - sign * Math.sqrt(val) * sy;
+          if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      const phase = state.playing ? (0.2 + 0.6 * (0.5 + 0.5 * Math.sin(ct * 0.55))) : state.ch2Angle;
+      const x1 = -1.72 + phase * 0.95, y1 = Math.sqrt(x1 * x1 * x1 + 7);
+      const x2 = -0.35 + phase * 0.85, y2 = -Math.sqrt(x2 * x2 * x2 + 7);
+      const m = (y2 - y1) / (x2 - x1), x3 = m * m - x1 - x2, y3L = y1 + m * (x3 - x1);
+      const P = { x: cx + x1 * sx, y: cy - y1 * sy }, Q = { x: cx + x2 * sx, y: cy - y2 * sy };
+      const Rl = { x: cx + x3 * sx, y: cy - y3L * sy }, Sum = { x: cx + x3 * sx, y: cy + y3L * sy };
+
+      ctx.save(); ctx.strokeStyle = 'rgba(56,242,212,0.8)'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(P.x - (Rl.x - P.x) * 0.25, P.y - (Rl.y - P.y) * 0.25);
+      ctx.lineTo(Rl.x + (Rl.x - P.x) * 0.2, Rl.y + (Rl.y - P.y) * 0.2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(181,108,255,0.85)'; ctx.setLineDash([6, 5]); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(Rl.x, Rl.y); ctx.lineTo(Sum.x, Sum.y); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+
+      drawGlowCircle(P.x, P.y, 8, '#f5b942', 16); drawGlowCircle(Q.x, Q.y, 8, '#f5b942', 16);
+      drawGlowCircle(Rl.x, Rl.y, 7, '#38f2d4', 16); drawGlowCircle(Sum.x, Sum.y, 9, '#b56cff', 20);
+      ctx.save(); ctx.font = '700 13px Inter, sans-serif';
+      ctx.fillStyle = '#f5b942'; ctx.fillText('P', P.x - 18, P.y - 10); ctx.fillText('Q', Q.x - 18, Q.y + 18);
+      ctx.fillStyle = '#38f2d4'; ctx.fillText('R (P+Q+R = 0)', Rl.x + 12, Rl.y + 4);
+      ctx.fillStyle = '#b56cff'; ctx.fillText('P + Q (Mirror)', Sum.x + 12, Sum.y + 4);
+      ctx.fillStyle = '#edf2ff'; ctx.font = '600 14px monospace'; ctx.textAlign = 'center';
+      ctx.fillText('y² = x³ + 7   (Smooth Real Numbers)', W * 0.5, 64); ctx.restore();
+    } else {
+      const p = state.ch2Mode === 'clock13' ? 13 : 17;
+      const g = drawFieldGrid(p, 74, 44, 78, 66);
+      const pts = FIELD_PTS[p];
+      pts.real.forEach((pt, i) => drawGlowCircle(g.toX(pt.x), g.toY(pt.y), 6.5 + 1.2 * Math.sin(t * 2.5 + i), '#f5b942', 16));
+      pts.eq.forEach(pt => drawGlowCircle(g.toX(pt.x), g.toY(pt.y), 8, '#38f2d4', 20));
+      ctx.save(); ctx.textAlign = 'center'; ctx.fillStyle = '#f5b942'; ctx.font = '700 15px Inter, sans-serif';
+      ctx.fillText(`y² ≡ x³ + 7 (mod ${p})  —  ${pts.real.length + pts.eq.length} Affine Real Points (+ Home Base O)`, W * 0.5, 56);
+      ctx.restore();
+    }
+  }
+
+  function drawChapter3(t, ct) {
+    const p = state.ch3Prime, f = FIELDS[p], pts = FIELD_PTS[p];
+    const shadowVis = state.playing ? easeInOut((ct - 2.0) / 3.2) : state.ch3ShadowAlpha;
+    const padL = 74, padR = 44, padT = 82, padB = 68, gw = W - padL - padR, cellW = gw / p;
+    let hoverCol = -1;
+    if (mousePos.x >= padL && mousePos.x <= padL + gw && mousePos.y >= padT && mousePos.y <= H - padB) {
+      hoverCol = Math.floor((mousePos.x - padL) / cellW);
+    }
+    const g = drawFieldGrid(p, padL, padR, padT, padB, hoverCol);
+    pts.real.forEach(pt => drawGlowCircle(g.toX(pt.x), g.toY(pt.y), pt.x === hoverCol ? 9.5 : 6.8, '#f5b942', 16));
+    if (shadowVis > 0.01) {
+      ctx.save(); ctx.globalAlpha = shadowVis;
+      pts.shadow.forEach(pt => drawGlowCircle(g.toX(pt.x), g.toY(pt.y), pt.x === hoverCol ? 9.5 : 6.4, '#b56cff', 15));
+      ctx.restore();
+    }
+    pts.eq.forEach(pt => drawGlowCircle(g.toX(pt.x), g.toY(pt.y), 9.5, '#38f2d4', 24));
+    ctx.save(); ctx.textAlign = 'center';
+    if (hoverCol >= 0) {
+      const rhs = mod(hoverCol * hoverCol * hoverCol + 7, p);
+      const isEq = rhs === 0, isReal = pts.real.some(pt => pt.x === hoverCol);
+      ctx.font = '700 13.5px monospace';
+      ctx.fillStyle = isEq ? '#38f2d4' : (isReal ? '#f5b942' : '#b56cff');
+      ctx.fillText(`x = ${hoverCol}:  x³ + 7 ≡ ${rhs} (mod ${p})  →  ${isEq ? 'EQUATOR PORTAL!' : isReal ? 'GOLD Real World' : `VIOLET Shadow World (α²=${f.delta})`}`, W * 0.5, 58);
+    } else {
+      ctx.font = '700 15px Inter, sans-serif'; ctx.fillStyle = '#edf2ff';
+      ctx.fillText(`World 𝔽_${p} (α² = ${f.delta}):  ${pts.real.length} Gold  +  ${pts.shadow.length} Violet  +  ${pts.eq.length} Equator`, W * 0.5, 58);
+    }
+    ctx.restore();
+  }
+
+  function drawChapter4(t, ct) {
+    if (state.playing) {
+      const cycle = (ct % 7) / 7;
+      state.ch4MirrorTarget = (cycle > 0.35 && cycle < 0.78) ? 1 : 0;
+      if (ct > 10.5 && state.ch4Case === 13) { state.ch4Case = 17; renderChapterControls(); }
+    }
+    state.ch4MirrorPhase += (state.ch4MirrorTarget - state.ch4MirrorPhase) * 0.08;
+    const flip = state.ch4MirrorPhase, is13 = state.ch4Case === 13;
+    const cx = W * 0.5, cy = H * 0.5, lx = W * 0.27, rx = W * 0.73, boxR = Math.min(W * 0.16, 115);
+
+    ctx.save(); ctx.textAlign = 'center'; ctx.font = '700 15.5px monospace'; ctx.fillStyle = '#edf2ff';
+    ctx.fillText(flip > 0.5 ? 'AFTER MIRROR FLIP:  Gold − Violet = 0   ⟹   2 × Gold = 0 !' : 'BEFORE MIRROR FLIP:  Gold + Violet = 0', cx, 66);
+    ctx.strokeStyle = 'rgba(56,242,212,0.38)'; ctx.lineWidth = 2; ctx.setLineDash([8, 6]);
+    ctx.beginPath(); ctx.moveTo(60, cy); ctx.lineTo(W - 60, cy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(56,242,212,0.75)'; ctx.font = '600 11px monospace'; ctx.textAlign = 'right';
+    ctx.fillText('MIRROR LINE (Frobenius)', W - 64, cy - 8);
+
+    // Gold Team
+    ctx.strokeStyle = 'rgba(245,185,66,0.45)'; ctx.fillStyle = 'rgba(245,185,66,0.06)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(lx, cy - 58, boxR * 0.72, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#f5b942'; ctx.font = '700 14px Inter, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('GOLD TEAM (Real)', lx, cy - 58 - boxR * 0.82);
+    ctx.font = '600 12px monospace'; ctx.fillStyle = '#ffe5a3';
+    ctx.fillText(is13 ? '(7,5), (8,5), (11,5)' : '(1,5), (15,4)', lx, cy - 64);
+    ctx.fillStyle = is13 ? '#ff5e7e' : '#38f2d4'; ctx.font = '700 13px monospace';
+    ctx.fillText(is13 ? 'Sum = O (Home Base)' : 'Sum = (3, 0) Equator!', lx, cy - 42);
+
+    // Violet Team
+    const vioY = (cy - 58) * (1 - flip) + (cy + 58) * flip;
+    ctx.strokeStyle = 'rgba(181,108,255,0.55)'; ctx.fillStyle = 'rgba(181,108,255,0.08)';
+    ctx.beginPath(); ctx.arc(rx, vioY, boxR * 0.72, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#b56cff'; ctx.font = '700 14px Inter, sans-serif';
+    ctx.fillText(flip > 0.5 ? 'VIOLET TEAM (FLIPPED!)' : 'VIOLET TEAM (Shadow)', rx, vioY - boxR * 0.82);
+    ctx.font = '600 12px monospace'; ctx.fillStyle = '#e5ccff';
+    ctx.fillText(is13 ? '(2,α), (5,α), (6,α)' : '(0,5α)..(11,2α)', rx, vioY - 6);
+    ctx.fillStyle = is13 ? '#ff5e7e' : '#38f2d4'; ctx.font = '700 13px monospace';
+    ctx.fillText(is13 ? 'Sum = O' : (flip > 0.5 ? 'Sum = −(3,0) = (3,0)!' : 'Sum = (3, 0) Equator!'), rx, vioY + 16);
+
+    if (is13) {
+      ctx.strokeStyle = '#ff5e7e'; ctx.lineWidth = 3; ctx.setLineDash([7, 7]);
+      ctx.beginPath(); ctx.moveTo(lx + boxR * 0.75, cy - 58); ctx.lineTo(rx - boxR * 0.75, vioY); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#ff5e7e'; ctx.font = '800 15.5px Inter, sans-serif';
+      ctx.fillText('⚡ NO EQUATOR DEBT → CONIC SHATTERS INTO 2 LINES', cx, H - 62);
+    } else {
+      ctx.strokeStyle = '#38f2d4'; ctx.shadowColor = '#38f2d4'; ctx.shadowBlur = 16; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(lx + boxR * 0.75, cy - 58); ctx.lineTo(cx, cy); ctx.lineTo(rx - boxR * 0.75, vioY); ctx.stroke();
+      drawGlowCircle(cx, cy, 13, '#38f2d4', 24);
+      ctx.shadowBlur = 0; ctx.fillStyle = '#38f2d4'; ctx.font = '800 15.5px Inter, sans-serif';
+      ctx.fillText('🔒 LOCKED BY EQUATOR PORTAL (3,0) → UNBREAKABLE CURVE!', cx, H - 62);
+    }
+    ctx.restore();
+  }
+
+  function drawChapter5(t, ct) {
+    const maxQ = state.playing ? Math.min(500, 30 + ct * 24) : state.ch5MaxQ;
+    const padL = 78, padR = 96, padT = 82, padB = 72, gw = W - padL - padR, gh = H - padT - padB;
+    const toX = (q) => padL + ((q - 10) / (maxQ - 10)) * gw;
+    const toY = (frac) => padT + gh * (1 - frac);
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(11,16,30,0.55)'; ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+    ctx.beginPath(); ctx.roundRect(padL, padT, gw, gh, 12); ctx.fill(); ctx.stroke();
+
+    [{ v: 1, lbl: '1 (100%)', col: '#f5b942' }, { v: 2 / 7, lbl: '2/7 (28.6%)', col: '#38f2d4' }, { v: 2 / 17, lbl: '2/17 (11.8%)', col: '#b56cff' }].forEach(tg => {
+      const y = toY(tg.v);
+      ctx.strokeStyle = tg.col; ctx.globalAlpha = 0.35; ctx.setLineDash([6, 6]);
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + gw, y); ctx.stroke(); ctx.setLineDash([]);
+      ctx.globalAlpha = 1; ctx.fillStyle = tg.col; ctx.font = '700 12px monospace'; ctx.textAlign = 'left';
+      ctx.fillText(tg.lbl, padL + gw + 10, y + 4);
+    });
+
+    const drawCurve = (d, col, sign) => {
+      const lim = 2 / (5 * d - 3);
+      ctx.save(); ctx.strokeStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 12; ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let i = 0; i <= 140; i++) {
+        const q = 11 + (maxQ - 11) * (i / 140);
+        const val = d === 1 ? 1.0 : Math.max(0.02, Math.min(0.98, lim + sign * (1.2 / q) * (1 + 0.35 * Math.sin(q * 0.25))));
+        if (i === 0) ctx.moveTo(toX(q), toY(val)); else ctx.lineTo(toX(q), toY(val));
+      }
+      ctx.stroke(); ctx.restore();
+    };
+    drawCurve(1, '#f5b942', 0); drawCurve(2, '#38f2d4', 1); drawCurve(4, '#b56cff', -1);
+
+    [{ p: 11, f: 100 / 248, col: '#38f2d4', lbl: '𝔽₁₁ (40.3%)' }, { p: 13, f: 1, col: '#f5b942', lbl: '𝔽₁₃ (100%)' },
+     { p: 17, f: 900 / 2632, col: '#38f2d4', lbl: '𝔽₁₇ (34.2%)' }, { p: 19, f: 136 / 3712, col: '#b56cff', lbl: '𝔽₁₉ (3.7%)' }].forEach(pt => {
+      if (pt.p <= maxQ) {
+        drawGlowCircle(toX(pt.p), toY(pt.f), 6.5, pt.col, 16);
+        ctx.fillStyle = '#fff'; ctx.font = '600 11px monospace'; ctx.textAlign = 'left';
+        ctx.fillText(pt.lbl, toX(pt.p) + 10, toY(pt.f) + (pt.p === 13 ? 16 : 4));
+      }
+    });
+
+    ctx.fillStyle = '#9aa7c7'; ctx.font = '600 12px Inter, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`Field Size q (up to ${Math.round(maxQ)})`, padL + gw / 2, padT + gh + 34);
+    ctx.fillStyle = '#edf2ff'; ctx.font = '700 15px Inter, sans-serif';
+    ctx.fillText('Corollary 3.2: Shattering Ratio Locks Onto 1, 2/7, or 2/17', W * 0.5, 56);
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // SCENE 6 (NEW!): THE 0, 2, OR 4 COSMIC LOTTERY ON SECP256K1
+  // =========================================================================
+  function drawChapter6(t, ct) {
+    if (state.playing && ct > 11 && state.ch6Mode === 'lottery') { state.ch6Mode = 'orbit'; renderChapterControls(); }
+
+    if (state.ch6Mode === 'lottery') {
+      const padL = 82, padR = 54, padT = 96, padB = 82;
+      const gw = W - padL - padR, gh = H - padT - padB;
+
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f5b942'; ctx.font = '700 15px Inter, sans-serif';
+      ctx.fillText('Theorem 4.1 (Table 1): Every 6 x-Coordinates on secp256k1 Give 0, 2, or 4 Conics', W * 0.5, 58);
+      ctx.fillStyle = '#9aa7c7'; ctx.font = '600 12px monospace';
+      ctx.fillText('Total 6-element supports: 3.35 × 10⁴⁵⁹  (Log₁₀ Scale)', W * 0.5, 78);
+
+      const bars = [
+        { lbl: '0 Conics', exp: 459, count: '3.35 × 10⁴⁵⁹', prob: '≈ 100%', col: '#64748b', desc: 'Almost every random 6-tuple misses' },
+        { lbl: '2 Conics (Smooth)', exp: 382, count: '2.89 × 10³⁸²', prob: '8.64 × 10⁻⁷⁸ (~1/q)', col: '#38f2d4', desc: 'Both lifts are unbreakable curves' },
+        { lbl: '4 Conics (Shattered)', exp: 306, count: '2.50 × 10³⁰⁶', prob: '7.46 × 10⁻¹⁵⁴ (~10/q²)', col: '#f5b942', desc: 'All 4 are line pairs (half are mixed!)' }
+      ];
+
+      const rowH = gh / 3;
+      const anim = state.playing ? easeInOut(ct / 2.2) : 1;
+
+      bars.forEach((b, i) => {
+        const y = padT + i * rowH + 14;
+        const bh = Math.min(46, rowH - 36);
+        const wFrac = (b.exp / 470) * anim;
+        const bw = gw * wFrac;
+
+        // Track
+        ctx.fillStyle = 'rgba(255,255,255,0.04)';
+        ctx.beginPath(); ctx.roundRect(padL, y, gw, bh, 8); ctx.fill();
+
+        // Bar
+        ctx.fillStyle = b.col;
+        ctx.shadowColor = b.col; ctx.shadowBlur = i === 0 ? 4 : 16;
+        ctx.beginPath(); ctx.roundRect(padL, y, Math.max(10, bw), bh, 8); ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Text labels
+        ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff'; ctx.font = '700 13.5px Inter, sans-serif';
+        ctx.fillText(`${b.lbl}   —   ${b.count}`, padL + 14, y + bh / 2 + 5);
+
+        ctx.textAlign = 'right'; ctx.fillStyle = b.col; ctx.font = '700 12.5px monospace';
+        ctx.fillText(`Pr = ${b.prob}`, padL + gw - 10, y - 6);
+
+        ctx.textAlign = 'left'; ctx.fillStyle = '#9aa7c7'; ctx.font = '600 11.5px Inter, sans-serif';
+        ctx.fillText(b.desc, padL + 4, y + bh + 16);
+      });
+
+      ctx.textAlign = 'center'; ctx.fillStyle = '#38f2d4'; ctx.font = '700 14px Inter, sans-serif';
+      ctx.fillText('⚡ Switch to "Orbit Jackpot" to see how rotation symmetry beats 10⁻¹⁵⁴ odds → 100%!', W * 0.5, H - 52);
+      ctx.restore();
+    } else {
+      // Orbit Jackpot: X^6 - 1 hexagon on secp256k1
+      const cx = W * 0.5, cy = H * 0.51, R = Math.min(W, H) * 0.30;
+      ctx.save(); ctx.textAlign = 'center';
+      ctx.fillStyle = '#f5b942'; ctx.font = '700 15px Inter, sans-serif';
+      ctx.fillText('The Rotation Cheat Code on secp256k1:  (Y − √8)(Y − √6) = 0,  N = X⁶ − 1', cx, 58);
+      ctx.fillStyle = '#9aa7c7'; ctx.font = '600 12px monospace';
+      ctx.fillText('Every pair of distinct 3-point orbits (a·μ₃, λa·μ₃) gives 4 conics — 100% of the time!', cx, 78);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+      const rot = t * 0.28;
+      const gV = [0, 2, 4].map(k => ({ x: cx + R * Math.cos(rot + k * Math.PI / 3), y: cy + R * Math.sin(rot + k * Math.PI / 3), lbl: k === 0 ? '1' : k === 2 ? 'ω' : 'ω²' }));
+      const vV = [1, 3, 5].map(k => ({ x: cx + R * Math.cos(rot + k * Math.PI / 3), y: cy + R * Math.sin(rot + k * Math.PI / 3), lbl: k === 1 ? '−ω²' : k === 3 ? '−1' : '−ω' }));
+
+      ctx.strokeStyle = '#f5b942'; ctx.shadowColor = '#f5b942'; ctx.shadowBlur = 16; ctx.lineWidth = 3;
+      ctx.beginPath(); gV.forEach((v, i) => i === 0 ? ctx.moveTo(v.x, v.y) : ctx.lineTo(v.x, v.y)); ctx.closePath(); ctx.stroke();
+
+      ctx.strokeStyle = '#b56cff'; ctx.shadowColor = '#b56cff';
+      ctx.beginPath(); vV.forEach((v, i) => i === 0 ? ctx.moveTo(v.x, v.y) : ctx.lineTo(v.x, v.y)); ctx.closePath(); ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      gV.forEach(v => { drawGlowCircle(v.x, v.y, 8.5, '#f5b942', 18); ctx.fillStyle = '#fff'; ctx.font = '700 13px monospace'; ctx.fillText(v.lbl, v.x, v.y - 14); });
+      vV.forEach(v => { drawGlowCircle(v.x, v.y, 8.5, '#b56cff', 18); ctx.fillStyle = '#e7d2ff'; ctx.font = '700 13px monospace'; ctx.fillText(v.lbl, v.x, v.y + 22); });
+
+      ctx.fillStyle = '#38f2d4'; ctx.font = '700 13.5px Inter, sans-serif';
+      ctx.fillText('Gold Triple: y² = 8 (square in 𝔽_p)   ·   Violet Triple: y² = 6 (nonsquare in 𝔽_p)', cx, H - 56);
+      ctx.restore();
+    }
+  }
+
+  // =========================================================================
+  // SCENE 7: FORBIDDEN 50/50 ON F_p -> EXACT 50/50 IN 3D (RECIPROCAL FLIP!)
+  // =========================================================================
+  function drawChapter7(t, ct) {
+    if (state.playing) {
+      if (ct > 12.5 && state.ch7Mode === 'base') { state.ch7Mode = 'ext3'; renderChapterControls(); }
+      else if (state.ch7Mode === 'base') {
+        const idx = Math.floor(ct / 3.1) % TABLE2_SCALES.length;
+        if (idx !== state.ch7ScaleIdx) { state.ch7ScaleIdx = idx; renderChapterControls(); }
+      }
+    }
+
+    const cx = W * 0.5, cy = H * 0.50;
+    const span = Math.min(W * 0.39, 270);
+    const maxBias = 5.091;
+
+    ctx.save(); ctx.textAlign = 'center';
+    if (state.ch7Mode === 'base') {
+      ctx.fillStyle = '#38f2d4'; ctx.font = '700 15px Inter, sans-serif';
+      ctx.fillText('Base Field 𝔽_p: Ultra-Zoomed Microscope Around 0.500000… (× 10⁻³⁹)', cx, 60);
+      ctx.fillStyle = '#9aa7c7'; ctx.font = '600 12px monospace';
+      ctx.fillText('Even M_λ vs Odd L/2  ⟹  0.5000…000 IS MATHEMATICALLY FORBIDDEN!', cx, 80);
+
+      ctx.fillStyle = 'rgba(245, 185, 66, 0.07)';
+      ctx.strokeStyle = 'rgba(245, 185, 66, 0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(cx - span, cy - 82, span * 2, 164, 14); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#f5b942'; ctx.font = '700 12px monospace';
+      ctx.fillText('−5.091 × 10⁻³⁹', cx - span, cy - 92);
+      ctx.fillText('+5.091 × 10⁻³⁹', cx + span, cy - 92);
+
+      ctx.strokeStyle = '#ff5e7e'; ctx.lineWidth = 2.5; ctx.setLineDash([6, 5]);
+      ctx.beginPath(); ctx.moveTo(cx, cy - 96); ctx.lineTo(cx, cy + 96); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#ff5e7e'; ctx.font = '800 12.5px monospace';
+      ctx.fillText('FORBIDDEN 1/2', cx, cy + 114);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx - span, cy); ctx.lineTo(cx + span, cy); ctx.stroke();
+
+      TABLE2_SCALES.forEach((sc, i) => {
+        const px = cx + (sc.bias / maxBias) * span;
+        const isSel = i === state.ch7ScaleIdx;
+        const py = cy + (i % 2 === 0 ? -24 : 24);
+        ctx.strokeStyle = isSel ? '#38f2d4' : 'rgba(255,255,255,0.25)';
+        ctx.lineWidth = isSel ? 2.5 : 1.2;
+        ctx.beginPath(); ctx.moveTo(px, cy); ctx.lineTo(px, py); ctx.stroke();
+        drawGlowCircle(px, py, isSel ? 10 + 2 * Math.sin(t * 5) : 6.5, isSel ? '#38f2d4' : '#b56cff', isSel ? 24 : 12);
+        ctx.fillStyle = isSel ? '#ffffff' : '#9aa7c7';
+        ctx.font = `${isSel ? '800 13px' : '600 11.5px'} monospace`;
+        ctx.fillText(`${sc.label} (${sc.bias > 0 ? '+' : ''}${sc.bias})`, px, py + (i % 2 === 0 ? -16 : 24));
+      });
+
+      const sel = TABLE2_SCALES[state.ch7ScaleIdx];
+      ctx.fillStyle = '#edf2ff'; ctx.font = '700 14px Inter, sans-serif';
+      ctx.fillText(`𝔽_p (${sel.label}):  P_λ = 0.5 ${sel.bias > 0 ? '+' : '−'} ${Math.abs(sel.bias)} × 10⁻³⁹   (Now toggle 𝔽_{p³} to see the flip!)`, cx, H - 56);
+    } else {
+      // 3D Extension: Exact 50/50 Lock via Reciprocal Involution!
+      ctx.fillStyle = '#4ade80'; ctx.font = '700 15.5px Inter, sans-serif';
+      ctx.fillText('3D Extension (𝔽_{p³ᵏ}): Reciprocal Symmetry Snaps EVERY Nonsquare Scale to EXACT 50/50!', cx, 60);
+      ctx.fillStyle = '#9aa7c7'; ctx.font = '600 12px monospace';
+      ctx.fillText('Exact Mixed Count = (q − 7) / 6   for all (q − 1) / 6 nonsquare cubed scales', cx, 80);
+
+      // Glowing green exact center line
+      ctx.strokeStyle = '#4ade80'; ctx.shadowColor = '#4ade80'; ctx.shadowBlur = 22; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(cx, cy - 105); ctx.lineTo(cx, cy + 105); ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Animated reciprocal pairs collapsing perfectly onto exact 0.500000...
+      for (let i = 0; i < 6; i++) {
+        const y = cy - 75 + i * 30;
+        const spread = 24 + 90 * (0.5 + 0.5 * Math.cos(t * 1.4 + i * 0.6));
+        ctx.strokeStyle = 'rgba(74, 222, 128, 0.35)'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(cx - spread, y); ctx.lineTo(cx + spread, y); ctx.stroke();
+        drawGlowCircle(cx - spread, y, 6.5, '#f5b942', 14);
+        drawGlowCircle(cx + spread, y, 6.5, '#b56cff', 14);
+      }
+      drawGlowCircle(cx, cy, 14 + 2.5 * Math.sin(t * 4), '#4ade80', 30);
+
+      ctx.fillStyle = '#4ade80'; ctx.font = '800 16px monospace';
+      ctx.fillText('EXACT 0.500000000000…', cx, cy + 130);
+      ctx.fillStyle = '#edf2ff'; ctx.font = '700 13.5px Inter, sans-serif';
+      ctx.fillText('Zero wobble! Every single nonsquare cubed scale hits exact 50/50 balance (Lean-verified!)', cx, H - 56);
+    }
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // SCENE 8 (NEW!): THE 77-DIGIT TWIN COLLISION (−1 vs 5/4)
+  // =========================================================================
+  function drawChapter8(t, ct) {
+    if (state.playing && ct > 12 && state.ch8View === 'split') { state.ch8View = 'density'; renderChapterControls(); }
+
+    if (state.ch8View === 'split') {
+      const cx = W * 0.5;
+      ctx.save(); ctx.textAlign = 'center';
+      ctx.fillStyle = '#f5b942'; ctx.font = '700 15px Inter, sans-serif';
+      ctx.fillText('Theorem 4.3: Why Two Completely Different Shapes Tie to All 77 Digits!', cx, 58);
+
+      // Top two boxes: C_{-1, b} and C_{5/4, b}
+      const lx = W * 0.25, rx = W * 0.75, topY = H * 0.27, midY = H * 0.57;
+
+      const drawBox = (x, y, w, h, col, title, sub) => {
+        ctx.save();
+        ctx.fillStyle = 'rgba(11,16,30,0.85)'; ctx.strokeStyle = col;
+        ctx.shadowColor = col; ctx.shadowBlur = 16; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 12); ctx.fill(); ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#fff'; ctx.font = '700 13.5px monospace'; ctx.fillText(title, x, y - 5);
+        ctx.fillStyle = col; ctx.font = '600 11.5px Inter, sans-serif'; ctx.fillText(sub, x, y + 14);
+        ctx.restore();
+      };
+
+      drawBox(lx, topY, 210, 56, '#f5b942', 'Shape c = −1', 'Symmetric Hexagon (X⁶ − 1)');
+      drawBox(rx, topY, 210, 56, '#b56cff', 'Shape c = 5/4', 'Lopsided 5/4 Ratio');
+
+      // Shared elliptic twin E_{b^2} in the center!
+      const sharedX = cx, sharedY = midY;
+      drawBox(sharedX, sharedY, 155, 52, '#38f2d4', 'E_{b²}', 'SHARED TWIN!');
+      drawBox(lx - 20, midY, 145, 52, '#f5b942', 'E_{−b⁴}', '2nd Factor (−1)');
+      drawBox(rx + 20, midY, 145, 52, '#b56cff', 'E_{4b⁴/5}', '2nd Factor (5/4)');
+
+      // Animated arrows (Degree-2 from left, Degree-5 Koshelev from right)
+      const drawFlow = (x1, y1, x2, y2, col, lbl) => {
+        ctx.save(); ctx.strokeStyle = col; ctx.globalAlpha = 0.55; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        const p = (t * 0.55) % 1;
+        drawGlowCircle(x1 + (x2 - x1) * p, y1 + (y2 - y1) * p, 4, col, 14);
+        ctx.globalAlpha = 1; ctx.fillStyle = col; ctx.font = '700 11px monospace';
+        ctx.fillText(lbl, (x1 + x2) / 2, (y1 + y2) / 2 - 6);
+        ctx.restore();
+      };
+
+      drawFlow(lx - 20, topY + 28, lx - 20, midY - 26, '#f5b942', 'deg 2');
+      drawFlow(lx + 40, topY + 28, sharedX - 30, sharedY - 26, '#f5b942', 'deg 2');
+      drawFlow(rx - 40, topY + 28, sharedX + 30, sharedY - 26, '#b56cff', 'Koshelev deg 5');
+      drawFlow(rx + 20, topY + 28, rx + 20, midY - 26, '#b56cff', 'Koshelev deg 5');
+
+      // Bottom bridge showing ratio -4/5 is a 6th power on secp256k1!
+      const botY = H * 0.79;
+      ctx.strokeStyle = '#38f2d4'; ctx.lineWidth = 2.5; ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.moveTo(lx - 20, midY + 26); ctx.lineTo(lx - 20, botY); ctx.lineTo(rx + 20, botY); ctx.lineTo(rx + 20, midY + 26);
+      ctx.stroke(); ctx.setLineDash([]);
+
+      ctx.fillStyle = '#070a12';
+      ctx.fillRect(cx - 210, botY - 16, 420, 32);
+      ctx.fillStyle = '#38f2d4'; ctx.font = '700 13px monospace';
+      ctx.fillText('Ratio −4/5 is a 6th power on secp256k1  ⟹  EXACT 77-DIGIT TIE!', cx, botY + 5);
+      ctx.restore();
+    } else {
+      // Clockwork Prime Density Law: 1/2 + gcd(n, 6) / 12
+      const n = state.ch8DimN;
+      const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+      const g = gcd(n, 6);
+      const num = 6 + g; // out of 12
+      const isZeroTrace = (n % 6 === 3);
+
+      const cx = W * 0.5, cy = H * 0.51, R = Math.min(W, H) * 0.27;
+      ctx.save(); ctx.textAlign = 'center';
+      ctx.fillStyle = isZeroTrace ? '#4ade80' : '#38f2d4'; ctx.font = '700 15px Inter, sans-serif';
+      ctx.fillText(`Clockwork Density at Dimension n = ${n}:   1/2 + gcd(${n}, 6)/12 = ${num}/12 (${(num / 12 * 100).toFixed(1)}%)`, cx, 58);
+
+      const slices = [
+        { frac: 6 / 12, col: '#38f2d4' },
+        { frac: g / 12, col: isZeroTrace ? '#4ade80' : '#f5b942' },
+        { frac: (6 - g) / 12, col: 'rgba(255,255,255,0.12)' }
+      ];
+
+      let startA = -Math.PI / 2;
+      slices.forEach((s, i) => {
+        if (s.frac <= 0) return;
+        const endA = startA + s.frac * Math.PI * 2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, startA, endA); ctx.closePath();
+        ctx.fillStyle = s.col;
+        if (i < 2) { ctx.shadowColor = s.col; ctx.shadowBlur = 18; } else ctx.shadowBlur = 0;
+        ctx.fill();
+        ctx.strokeStyle = '#070a12'; ctx.lineWidth = 3; ctx.stroke();
+        startA = endA;
+      });
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = '#070a12';
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.56, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.font = '800 28px monospace'; ctx.fillText(`${num} / 12`, cx, cy + 4);
+      ctx.fillStyle = isZeroTrace ? '#4ade80' : '#9aa7c7'; ctx.font = '600 11.5px Inter, sans-serif';
+      ctx.fillText(isZeroTrace ? '★ Exact Zero-Trace on Bitcoin!' : `gcd(${n}, 6) = ${g}`, cx, cy + 24);
+
+      ctx.fillStyle = isZeroTrace ? '#4ade80' : '#f5b942'; ctx.font = '700 13px Inter, sans-serif';
+      ctx.fillText(
+        isZeroTrace
+          ? `★ n = ${n} ≡ 3 (mod 6): Both secp256k1 genus-2 curves hit EXACT balance (pⁿ + 1 points)!`
+          : 'Across all primes p > 7, agreement degrees are always multiples of one number in {1, 2, 3, 6}!',
+        cx, H - 56
+      );
+      ctx.restore();
+    }
+  }
+
+  // =========================================================================
+  // SCENE 9 (UPDATED!): LEAN 4 PROOF CONSTELLATION + CRYPTO SCALING
+  // =========================================================================
+  function drawChapter9(t, ct) {
+    if (state.playing && ct > 10.5 && state.ch9View === 'lean') { state.ch9View = 'crypto'; renderChapterControls(); }
+
+    if (state.ch9View === 'lean') {
+      const nodes = [
+        { id: 'ConicCriterion', x: 0.16, y: 0.28, col: '#4ade80', sub: 'Irred ⟺ T ≠ O' },
+        { id: 'ConicFibers',    x: 0.16, y: 0.68, col: '#4ade80', sub: '0 / 2 / 4 Theorem' },
+        { id: 'Secp256k1',      x: 0.42, y: 0.26, col: '#f5b942', sub: 'Lucas primality' },
+        { id: 'ScaleBias',      x: 0.42, y: 0.68, col: '#4ade80', sub: 'Never 50/50 law' },
+        { id: 'ScaleCovers',    x: 0.67, y: 0.28, col: '#38f2d4', sub: 'Deg-2 & Deg-5 maps' },
+        { id: 'MarkedDensity',  x: 0.67, y: 0.68, col: '#38f2d4', sub: '7/12 & 1/2 densities' },
+        { id: 'AuditPaper',     x: 0.88, y: 0.48, col: '#f5b942', sub: '77-digit tie · 0 sorry' }
+      ];
+      const edges = [[0, 2], [1, 2], [1, 3], [2, 4], [3, 5], [4, 6], [5, 6], [2, 6]];
+
+      ctx.save(); ctx.textAlign = 'center';
+      ctx.fillStyle = '#4ade80'; ctx.font = '700 15px Inter, sans-serif';
+      ctx.fillText('Lean 4 Verification Graph (AuditPaper.lean) · 0 sorry · 3 Standard Axioms', W * 0.5, 60);
+
+      edges.forEach(([a, b], idx) => {
+        const ax = nodes[a].x * W, ay = nodes[a].y * H, bx = nodes[b].x * W, by = nodes[b].y * H;
+        ctx.strokeStyle = 'rgba(74,222,128,0.28)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+        const p = (t * 0.48 + idx * 0.17) % 1;
+        drawGlowCircle(ax + (bx - ax) * p, ay + (by - ay) * p, 3.5, '#4ade80', 12);
+      });
+
+      nodes.forEach((n, i) => {
+        const nx = n.x * W, ny = n.y * H, r = i === 6 ? 35 : 27;
+        ctx.save();
+        ctx.fillStyle = 'rgba(10,16,28,0.94)'; ctx.strokeStyle = n.col; ctx.shadowColor = n.col;
+        ctx.shadowBlur = i === 6 ? 24 : 14; ctx.lineWidth = i === 6 ? 3 : 2;
+        ctx.beginPath(); ctx.arc(nx, ny, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+        ctx.fillStyle = '#fff'; ctx.font = '700 10.5px monospace'; ctx.fillText(n.id, nx, ny + 4);
+        ctx.fillStyle = '#9aa7c7'; ctx.font = '600 11px Inter, sans-serif'; ctx.fillText(n.sub, nx, ny + r + 16);
+        ctx.restore();
+      });
+
+      ctx.fillStyle = 'rgba(74,222,128,0.92)'; ctx.font = '600 12px monospace';
+      ctx.fillText('✓ StandardCount.exact_marked_counts  ✓ ScalePointComparison  ✓ CheckCertificates', W * 0.5, H - 56);
+      ctx.restore();
+    } else {
+      const padL = 82, padR = 48, padT = 104, padB = 76, gw = W - padL - padR, gh = H - padT - padB;
+      ctx.save(); ctx.textAlign = 'center';
+      ctx.fillStyle = '#38f2d4'; ctx.font = '700 15px Inter, sans-serif';
+      ctx.fillText('Cryptographic Scaling: Prime Field 𝔽_p (Bitcoin Safe) vs 3D Extension 𝔽_p³', W * 0.5, 62);
+      ctx.fillStyle = 'rgba(11,16,30,0.58)'; ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.beginPath(); ctx.roundRect(padL, padT, gw, gh, 12); ctx.fill(); ctx.stroke();
+
+      ctx.strokeStyle = '#ff5e7e'; ctx.shadowColor = '#ff5e7e'; ctx.shadowBlur = 14; ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const u = i / 80, x = padL + 16 + u * (gw - 32), y = padT + gh - 20 - Math.pow(u, 2.35) * (gh - 48);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      const laserY = padT + gh - 46;
+      ctx.strokeStyle = '#38f2d4'; ctx.shadowColor = '#38f2d4'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(padL + 16, laserY); ctx.lineTo(padL + gw - 16, laserY); ctx.stroke();
+      ctx.shadowBlur = 0;
+      drawGlowCircle(padL + 16 + ((t * 0.45) % 1) * (gw - 32), laserY, 5.5, '#fff', 18);
+
+      ctx.textAlign = 'left'; ctx.font = '700 13px Inter, sans-serif';
+      ctx.fillStyle = '#ff5e7e'; ctx.fillText('𝔽_p (Bitcoin): deg = 2(deg H − 4) → Algebraic Wall (Safe!)', padL + 24, padT + 30);
+      ctx.fillStyle = '#38f2d4'; ctx.fillText('𝔽_p³ (Weil Descent): Pinned at Degree 2! (40-bit key in 38.9 ms/target, 10.4× faster)', padL + 24, laserY - 14);
+      ctx.restore();
+    }
+  }
+
+  // =========================================================================
+  // SCENE 10: INTERACTIVE UNIVERSE EXPLORER
+  // =========================================================================
+  function drawChapter10(t) {
+    const p = state.ch10Prime, f = FIELDS[p], pts = FIELD_PTS[p];
+    const g = drawFieldGrid(p, 74, 44, 82, 68);
+    if (p === 13) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(245,185,66,0.55)'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(g.padL, g.toY(5)); ctx.lineTo(g.padL + g.gw, g.toY(5)); ctx.stroke();
+      ctx.strokeStyle = 'rgba(181,108,255,0.55)';
+      ctx.beginPath(); ctx.moveTo(g.padL, g.toY(1)); ctx.lineTo(g.padL + g.gw, g.toY(1)); ctx.stroke();
+      ctx.restore();
+    }
+    pts.real.forEach((pt, i) => drawGlowCircle(g.toX(pt.x), g.toY(pt.y), 6.5 + 0.8 * Math.sin(t * 2 + i), '#f5b942', 14));
+    pts.shadow.forEach((pt, i) => drawGlowCircle(g.toX(pt.x), g.toY(pt.y), 5.8 + 0.8 * Math.cos(t * 2 + i), '#b56cff', 12));
+    pts.eq.forEach(pt => drawGlowCircle(g.toX(pt.x), g.toY(pt.y), 9.5 + 1.5 * Math.sin(t * 4), '#38f2d4', 24));
+    ctx.save(); ctx.textAlign = 'center'; ctx.fillStyle = '#edf2ff'; ctx.font = '700 15px Inter, sans-serif';
+    ctx.fillText(`y² = x³ + 7 over 𝔽_${p}  ·  ${f.red.toLocaleString()} Shattered  vs  ${f.irred.toLocaleString()} Unbreakable`, W * 0.5, 58);
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // MAIN 60FPS ANIMATION LOOP
+  // =========================================================================
+  let lastTs = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+    state.globalTime += dt;
+
+    if (state.playing) {
+      state.chapterTime += dt;
+      updateTimelineUI();
+      if (state.chapterTime >= CHAPTERS[state.chapter].duration) {
+        if (state.chapter < CHAPTERS.length - 1) goToChapter(state.chapter + 1, false);
+        else setPlaying(false);
+      }
+    }
+
+    ctx.clearRect(0, 0, W, H);
+    drawStarfield(state.globalTime);
+
+    switch (state.chapter) {
+      case 0: drawChapter1(state.globalTime, state.chapterTime); break;
+      case 1: drawChapter2(state.globalTime, state.chapterTime); break;
+      case 2: drawChapter3(state.globalTime, state.chapterTime); break;
+      case 3: drawChapter4(state.globalTime, state.chapterTime); break;
+      case 4: drawChapter5(state.globalTime, state.chapterTime); break;
+      case 5: drawChapter6(state.globalTime, state.chapterTime); break;
+      case 6: drawChapter7(state.globalTime, state.chapterTime); break;
+      case 7: drawChapter8(state.globalTime, state.chapterTime); break;
+      case 8: drawChapter9(state.globalTime, state.chapterTime); break;
+      case 9: drawChapter10(state.globalTime); break;
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  goToChapter(0, false);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

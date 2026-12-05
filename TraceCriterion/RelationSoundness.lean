@@ -153,7 +153,9 @@ private theorem split_projective_incidence_sum [DecidableEq K]
   simp only [hhead, htail] at hz
   exact eq_neg_of_add_eq_zero_right hz
 
-private theorem norm_residual_points_sum_of_roots [DecidableEq K]
+/-- For a supplied ordering of the five residual roots, their conic-signed points
+sum to the negative signed anchor. -/
+theorem norm_residual_points_sum_of_roots [DecidableEq K]
     (hΔ : (shortWeierstrassSeven K).Δ ≠ 0) (c : Fin 5 → K) (f : K[X])
     (hm : f.Monic) (hsq : Squarefree f) (hdeg : f.natDegree = 5)
     (x : Fin 5 → K) (hx : Function.Injective x) (hfactor : f = Targets.splitPoly x)

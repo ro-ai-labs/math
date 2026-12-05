@@ -12,19 +12,11 @@ open WeierstrassCurve.Affine
 
 variable {K : Type*} [Field K]
 
-/-- A degree-six norm forces the `a` term to have degree three and the `b` term
-to have degree at most one. A nonzero `b` contributes an odd weighted degree. -/
-theorem conic_generator_degrees (a b : K[X])
-    (hN : a ^ 2 - (X ^ 3 + C (7 : K)) * b ^ 2 ≠ 0)
-    (hdeg : (a ^ 2 - (X ^ 3 + C (7 : K)) * b ^ 2).natDegree = 6) :
+/-- The weighted degree of an affine coordinate-ring element determines the
+ordinary degrees when its norm has degree six. -/
+theorem conic_degrees_of_weighted_six (a b : K[X])
+    (hweighted : max (2 • a.degree) (2 • b.degree + 3) = (6 : WithBot ℕ)) :
     a.natDegree = 3 ∧ b.natDegree ≤ 1 := by
-  let W : WeierstrassCurve.Affine K := ⟨0, 0, 0, 0, 7⟩
-  have hnorm := CoordinateRing.degree_norm_smul_basis (W' := W) a b
-  rw [CoordinateRing.norm_smul_basis] at hnorm
-  simp only [W, map_zero, zero_mul, add_zero, mul_zero, sub_zero, mul_comm (b ^ 2)] at hnorm
-  have hweighted : max (2 • a.degree) (2 • b.degree + 3) = (6 : WithBot ℕ) := by
-    rw [← hnorm, degree_eq_natDegree hN, hdeg]
-    rfl
   have hbweighted : b.natDegree ≤ 1 ∧ 2 • b.degree + 3 < (6 : WithBot ℕ) := by
     by_cases hb : b = 0
     · simpa [hb] using WithBot.bot_lt_coe (6 : ℕ)
@@ -49,15 +41,26 @@ theorem conic_generator_degrees (a b : K[X])
   have ha_nat : a.natDegree + a.natDegree = 6 := WithBot.coe_injective hweighted
   exact ⟨by omega, hbweighted.1⟩
 
-/-- Scaling both components by the inverse of the leading coefficient of `a`
-gives the normalized cubic and linear polynomials represented by `c`. -/
-theorem normalize_conic_generator (a b : K[X])
+/-- A degree-six norm forces the `a` term to have degree three and the `b` term
+to have degree at most one. A nonzero `b` contributes an odd weighted degree. -/
+theorem conic_generator_degrees (a b : K[X])
     (hN : a ^ 2 - (X ^ 3 + C (7 : K)) * b ^ 2 ≠ 0)
     (hdeg : (a ^ 2 - (X ^ 3 + C (7 : K)) * b ^ 2).natDegree = 6) :
-    ∃ c : Fin 5 → K,
-      Targets.conicA c = C a.leadingCoeff⁻¹ * a ∧
+    a.natDegree = 3 ∧ b.natDegree ≤ 1 := by
+  let W : WeierstrassCurve.Affine K := ⟨0, 0, 0, 0, 7⟩
+  have hnorm := CoordinateRing.degree_norm_smul_basis (W' := W) a b
+  rw [CoordinateRing.norm_smul_basis] at hnorm
+  simp only [W, map_zero, zero_mul, add_zero, mul_zero, sub_zero, mul_comm (b ^ 2)] at hnorm
+  have hweighted : max (2 • a.degree) (2 • b.degree + 3) = (6 : WithBot ℕ) := by
+    rw [← hnorm, degree_eq_natDegree hN, hdeg]
+    rfl
+  exact conic_degrees_of_weighted_six a b hweighted
+
+/-- A cubic polynomial and a polynomial of degree at most one have a
+canonical normalized coefficient tuple after a common scaling. -/
+theorem normalize_conic_of_degrees (a b : K[X]) (ha : a.natDegree = 3) (hb : b.natDegree ≤ 1) :
+    ∃ c : Fin 5 → K, Targets.conicA c = C a.leadingCoeff⁻¹ * a ∧
       Targets.conicB c = C a.leadingCoeff⁻¹ * b := by
-  obtain ⟨ha, hb⟩ := conic_generator_degrees a b hN hdeg
   have hlead : a.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.mpr (by
     intro h
     simp [h] at ha)
@@ -78,6 +81,17 @@ theorem normalize_conic_generator (a b : K[X])
       _ = A := (A.as_sum_range_C_mul_X_pow' hA).symm
   · change Targets.conicB c = B
     simpa [Targets.conicB, c] using (eq_X_add_C_of_natDegree_le_one hB).symm
+
+/-- Scaling both components by the inverse of the leading coefficient of `a`
+gives the normalized cubic and linear polynomials represented by `c`. -/
+theorem normalize_conic_generator (a b : K[X])
+    (hN : a ^ 2 - (X ^ 3 + C (7 : K)) * b ^ 2 ≠ 0)
+    (hdeg : (a ^ 2 - (X ^ 3 + C (7 : K)) * b ^ 2).natDegree = 6) :
+    ∃ c : Fin 5 → K,
+      Targets.conicA c = C a.leadingCoeff⁻¹ * a ∧
+      Targets.conicB c = C a.leadingCoeff⁻¹ * b := by
+  obtain ⟨ha, hb⟩ := conic_generator_degrees a b hN hdeg
+  exact normalize_conic_of_degrees a b ha hb
 
 /-- The same normalization preserves all six signed incidence equations. -/
 theorem normalize_conic_generator_incidence (a b : K[X])

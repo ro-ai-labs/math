@@ -10,7 +10,8 @@ open WeierstrassCurve.Affine
 
 variable {K : Type*} [Field K]
 
-private theorem conic_norm_eq_splitPoly_of_incidence (c : Fin 5 → K) (x y : Fin 6 → K)
+/-- Six distinct signed incidences determine the entire monic norm polynomial. -/
+theorem conic_norm_eq_splitPoly_of_incidence (c : Fin 5 → K) (x y : Fin 6 → K)
     (hx : Function.Injective x) (hpts : ∀ i, y i ^ 2 = x i ^ 3 + 7)
     (hinc : ∀ i, (Targets.conicA c).eval (x i) + (Targets.conicB c).eval (x i) * y i = 0) :
     conicNorm c = Targets.splitPoly x := by

@@ -1,0 +1,74 @@
+import TraceCriterion.Secp256k1Torsion
+import TraceCriterion.HistogramAsymptotics
+
+/-! Exact secp256k1 evaluations for the support counts in Table 1. -/
+
+namespace TraceCriterion.Secp256k1
+
+open SectionCounts SupportHistogram HistogramAsymptotics
+
+private theorem component_counts {G : Type*} [AddCommGroup G] [Fintype G] [DecidableEq G]
+    {h t₃ t₅ : ℕ} (hc : Fintype.card G=h) (ho : Odd h) (hs : 5 ≤ h)
+    (h3 : (multipleFiber 3 (0:G)).card=t₃) (h5 : (multipleFiber 5 (0:G)).card=t₅) :
+    let l := (h^2+3+2*t₃-6*h)/12
+    let v := (h-1)/2
+    let f := (t₃-1)/2
+    let b := (h-5)/2
+    (unsignedTriples G).card=l ∧ (disjointPairs Finset.univ (unsignedTriples G)).card =
+      l.choose 2+v.choose 2+(t₅-1)/4-(f*((b+1).choose 2)+(v-f)*(b.choose 2)+(v-f)) := by
+  have ho' : Odd (Fintype.card G) := hc ▸ ho
+  have free (x : G) (hx : 2 • x=0) : x=0 := by
+    obtain ⟨k,hk⟩ := ho'
+    have H : Fintype.card G • x=0 := card_nsmul_eq_zero
+    rwa [hk,add_nsmul,mul_nsmul,hx,smul_zero,one_nsmul,zero_add] at H
+  have hl := unsigned_triple_count free (hc ▸ hs)
+  have hd := unsigned_disjoint_pair_formula ho'
+  dsimp only at hl hd ⊢
+  change (Finset.univ.filter fun x : G => 3 • x=0).card=t₃ at h3
+  change (Finset.univ.filter fun x : G => 5 • x=0).card=t₅ at h5
+  exact ⟨by simpa only [hc,h3] using hl,by simpa only [hc,h3,h5] using hd⟩
+
+theorem base_triple_and_disjoint_counts :
+    (unsignedTriples curve.Point).card =
+      1117317327495216424964502083183820510614935341717825176761410591421523750219599714822996123317129060063133029390213854489603558324946443801699870326175296 ∧
+    (disjointPairs Finset.univ (unsignedTriples curve.Point)).card =
+      624199005160526356850453191246189143608028944443539045572204937908066660678665198984296339776755679629251743286024019819893463084733691642176268322624275034837681514058002963790973687239968374352067844854446827303110272051930507583607974359895999650091866322398128366787936661205416891328207307255978591760 := by
+  have H := component_counts (Nat.card_eq_fintype_card.symm.trans curve_order)
+    (by decide : Odd n) (by decide : 5 ≤ n) base_torsion_counts.1 base_torsion_counts.2
+  dsimp only at H
+  simp only [Nat.choose_two_right] at H
+  exact ⟨H.1.trans (by decide),H.2.trans (by decide)⟩
+
+theorem twist_triple_and_disjoint_counts :
+    (unsignedTriples twist.Point).card =
+      1117317327495216424964502083183820510631625628380907052859182982531937813676099198540606546276520818430595077189335155953003340341780064740552451551052013 ∧
+    (disjointPairs Finset.univ (unsignedTriples twist.Point)).card =
+      624199005160526356850453191246189143626677290933062741048837292353780587527424246061686610200243628001598639567079119683391552953743878112626409842701966575204053183280065781512601763688864317125363605664382284101490425655719004040334889924104042570311472881362735459814938511811609146135695803943732013270 := by
+  have H := component_counts (Nat.card_eq_fintype_card.symm.trans twist_order)
+    (by decide : Odd m) (by decide : 5 ≤ m) twist_three_torsion twist_five_torsion
+  dsimp only at H
+  simp only [Nat.choose_two_right] at H
+  exact ⟨H.1.trans (by decide),H.2.trans (by decide)⟩
+
+/-- The denominator of Table 1 counts all six-element subsets of the ground field. -/
+theorem six_abscissa_supports :
+    (Finset.univ.powersetCard 6 : Finset (Finset F)).card =
+      3347656148501434150805717508372658490155685066591234654666215332034334681567677133966626862937946035944905160697586839976593318172790782267396771848319969984222209986377583306730094050309588865870610137628930114836506999876488068353494289054213256261312747160405764031418809969615754362695112384610048635302689510312367250707349241870939614454570988683027715453009174994830104357282349893661010228279696474427640016058500428291951401310318259416066838903919781 := by
+  rw [Finset.card_powersetCard,Finset.card_univ,ZMod.card]
+  rw [Nat.choose_eq_descFactorial_div_factorial]
+  decide
+
+/-- Exact values of the two- and four-lift histogram expressions and their mixed term. -/
+theorem table_one_counts :
+    H₂ (G:=curve.Point) twist.Point =
+      28910922762956664116459000909344682051709061797963068903664200973337993891462279567665631637661767754702977877528691167764961818719949031596566838948171997491467874613596425501895824155971059865044134505651303036561792676260651700979614781325723905695230501173051902844111863200844427659669631587777751713243328224959844350928344170511027669421767285553035832212054082348424965620968 ∧
+    H₄ (G:=curve.Point) twist.Point =
+      2496796020642105427401812764984756574469412470753203573242084460523694496412233672019055564197565065322551121704823464251367748410806420970271510257678077390722263132624849745634628112653596422777484884612991958773688645981800847161535178680883504683058299276831699532486165540793478685779176639559162275878 ∧
+    L curve.Point * L twist.Point =
+      1248398010321052713700906382492378287234706235376601786621042230261847248206144226973072614220565757691700738851720324748082732372328851215468832092351835780680528435286781000331052661724763731300053434094162847369087948274151335537592314396883462462654960073070835705883290367776452648315273528359451670848 := by
+  unfold H₂ H₄ L D Z
+  rw [signed_six_counts.1,signed_six_counts.2,base_triple_and_disjoint_counts.1,
+    base_triple_and_disjoint_counts.2,twist_triple_and_disjoint_counts.1,twist_triple_and_disjoint_counts.2]
+  norm_num
+
+end TraceCriterion.Secp256k1

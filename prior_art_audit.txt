@@ -1,0 +1,267 @@
+Priority check for the two rotation-orbit counts on secp256k1
+5 December 2026
+
+Finding
+
+I found no earlier public report of the equality of the marked mixed-orbit
+counts at cubed-abscissa ratios −1 and 5/4 on the specified SEC 2 curve. I
+also found no earlier statement of the relative density 1/2 for those same
+counts under the three prime conditions in Corollary 4.4. The elliptic covers
+and the trace comparison that explain the equality have identifiable
+precedents. An explicit application to mixed conic sections and its verified
+count at the standardized prime are the defensible claims.
+
+What to compare
+
+For p = 2^256 − 2^32 − 977, mark the starting triple a·μ₃ and pair it with
+λa·μ₃, where c = λ³. The pair is mixed precisely when 7+a³ and 7+ca³ have
+opposite quadratic characters. Both c = −1 and c = 5/4 give exactly
+
+    19298681539552699237261830834781317975577248931048030618223889857332239299816
+
+mixed starting triples. Forgetting the starting triple divides this number
+by two for c = −1 and leaves it unchanged for c = 5/4. The record in
+secp256k1_scale_counts.json distinguishes both counting conventions.
+The shared trace is 193508920647619669885755136084601127234. PARI/GP
+recomputed the three elliptic traces at p. A separate calculation used the
+SEC 2 group order to obtain the trace of y²=x³+7, scaled its residue modulo p
+by the appropriate sixth-power characters, and selected the Hasse lifts.
+Both computations give the displayed marked count using
+M(c) = (p + χ(c) + trace)/6.
+
+Over varying primes, compare the reductions of the rational models with
+b = 7. Both shapes have nonbranch triples for p > 7, p ≡ 1 mod 3, 5/4 a
+cube and 7 a noncube. At primes in this set with −5 a square, the marked
+counts agree. Outside the square condition exceptional equalities can occur.
+At p = 37 the two marked counts are both 8 and the curve point counts are
+28 and 26. The relative density 1/2 concerns the marked counts within the
+eligible set, which itself has density 1/9. Across all primes the marked
+equality subject to these hypotheses has density 1/18.
+
+Closest earlier results
+
+1. Koshelev (2021 preprint, 2022 journal), §3.2 immediately after Lemma 5,
+   gives both degree-five elliptic covers on w² = 5(2z⁶−45z³+250). Choose
+   α³=−25/(2b) and r²=2. Then z=αx, w=25rv/b identify the second genus-two
+   model with his over an extension. With (X₁,Y₁),(X₂,Y₂) as in our paper,
+   his φ′ is ((2α²/5)X₁,(r/b)Y₁), and his φ is
+   ((25/(2α²b²))X₂,−(5r/(2b²))Y₂). The ancillary PARI/GP script checks
+   all four coordinate identities. At the SEC 2 prime the models differ:
+   Koshelev's sextic is 10(z³−10)(z³−25/2) and both radicands are cubes.
+   It has six rational Weierstrass points. Our sextic has zero, since
+   −7 and −28/5 are noncubes. This proves the two curves are not isomorphic
+   over that prime field, even though they are geometrically isomorphic.
+   Vidunas and He give the rational-function
+   identity itself in (2.10). An earlier equivalent quotient map appears in
+   Vidunas and Filipuk, case P25 (H₃₀). The number 5/4 already occurs in that
+   case.
+   Cremona and Freitas, Theorem 1.2, also give the same rational elliptic
+   factors via the 5-torsion congruence between E_D and E_{4/(5D)}.
+   Taking D=b² recovers the targets up to rational scaling.
+   https://arxiv.org/abs/1910.12290
+   https://doi.org/10.1137/21M1441602
+   https://eprint.iacr.org/2021/1034
+   https://arxiv.org/pdf/1610.08075#page=10
+   https://doi.org/10.1619/fesi.56.271
+
+2. Niitsuma (2008), §2, computes point counts and zeta functions for
+   w²=u⁶+A. Taking (u,w)=(b/x,b²v/x³) and A=−b⁴ gives the c=−1 curve.
+   Sadek (2016), §§4 and 6, treats the broader character sums for both shapes.
+   In his notation the sum over x is χ(c)ψ_(3,3)(7,7/c). At the eligible
+   primes the marked count is (p minus this sum)/6. These results thus
+   encompass inputs to the computation for b=7.
+   https://doi.org/10.3836/tjm/1219844824
+   https://arxiv.org/abs/1507.00914
+
+3. Serre, Lectures on N_X(p), §8.5.4(d), Exercise 2, treats pairs of elliptic
+   curves y²=x³+d_i using the sixth root of d₁/d₂. The two Jacobians share
+   one elliptic factor. For the remaining factors the ratio −4/5 gives the
+   degree-twelve field in our proof. All six inert components and the identity
+   component contribute to equal traces, giving 7/12. Silverberg's Theorem
+   2.5 gives the classical sextic-residue formula at split primes.
+   Fité and Sutherland's Proposition 4.9 and Tables 3 and 6 also imply a
+   7/12 zeta-matching density for the different pair y²=x⁶+1 and y²=x⁶+2.
+   This last fraction is a deduction from their work.
+   https://www.college-de-france.fr/media/jean-pierre-serre/UPL9140953003901187132_14___Lectures_on_N_X.pdf#page=127
+   https://www.math.uci.edu/~asilverb/bibliography/silverbergagct.pdf#page=2
+   https://msp.org/ant/2014/8-3/ant-v8-n3-p02-s.pdf#page=28
+
+4. An existing secp256k1 Lean development by KeyAIGit records the order of
+   the full point group and proves that the cubic rotation has three distinct
+   points in each nontrivial orbit. StarkWare's Cairo project verifies
+   secp256k1 arithmetic used in signature validation. These are precedents
+   for formal curve arithmetic. I found no statement in either project's
+   published theorem index or overview comparing our two mixed-orbit counts.
+   https://github.com/KeyAIGit/ecdlp-lean-verification/blob/main/VERIFIED.md
+   https://github.com/starkware-libs/formal-proofs/blob/master/lean3/README.md
+
+5. For the quadratic-field comparison, the Hasse–Witt congruence determining
+   the zeta numerator modulo the characteristic is classical. Harvey and
+   Sutherland give the coefficient matrix and its relation to the numerator
+   in their introduction. Here the cubic rotations,
+   conjugate abscissae and branch fibers give an additional congruence modulo
+   twelve for the two specified sextics. Combining it with the characteristic
+   residue gives a unique integer in the genus-two Weil interval. The older
+   elliptic decompositions also imply the quadratic comparison. Searches
+   for these parameters, secp256k1, and quadratic-extension point counts did
+   not locate a separate formal verification of this calculation.
+   https://doi.org/10.1090/conm/663/13352
+
+6. Extension-degree agreement. Serre's exercise cited above already
+   identifies the sixth-root field for the two varying j=0 factors. Its
+   cyclic group over the Eisenstein field gives the divisibility law and the
+   count gcd(n,6) after the two covers have been identified. These are
+   consequences of classical twist and Frobenius theory. The present paper
+   identifies the two marked conic shapes, proves the obstruction on their
+   coordinate counts in every degree, and evaluates the secp256k1 case.
+
+7. Balance and zero trace. Dividing the sextic polynomial by its leading
+   coefficient gives a monic quadratic twist of x^6+A x^3+B with B=b²/c.
+   When b and c are cubes and c is nonsquare, B is a nonsquare cube. That
+   case already occurs in Guillevic and Vergnaud, Theorem 2(3).
+   Freeman and Satoh describe reciprocal elliptic quotients of this family.
+   Sadek studies the same family of character sums over finite extensions.
+   The conic count works directly on the subgroup of cubed starting
+   abscissae, including the two excluded branch starts. Related correlation
+   questions also occur for Sidelnikov sequences, where evaluating a
+   shifted quadratic character commonly uses the full multiplicative group.
+   Our specialization proves exactly which degrees at secp256k1 have zero
+   integer trace at both fixed scales. I found no earlier account of this
+   marked-orbit balance theorem for secp256k1, its exact degree criterion,
+   or a Lean verification of either assertion in the sources searched.
+   https://eprint.iacr.org/2011/604
+   https://theory.stanford.edu/~dfreeman/papers/weil.pdf
+   https://arxiv.org/abs/1507.00914
+   https://cacr.uwaterloo.ca/techreports/2013/cacr2013-04.pdf
+
+8. Reconstruction from a single coefficient. Guillevic–Vergnaud, Theorem 2
+   and Appendix A.2, treat y²=x⁶+a x³+d via elliptic quotients and give
+   Jacobian-order formulas, with ambiguity in some cases. Scaling our
+   leading coefficient to one gives a quadratic twist of that family.
+   Their formulas, the underlying elliptic covers, and sparse
+   Cartier–Manin matrices precede this work. Novoselov describes
+   Cartier–Manin coefficients of related sparse hyperelliptic models.
+   Harvey–Sutherland give general Hasse–Witt reconstruction bounds and
+   algorithms. Costa et al., Proposition 2.4 (arXiv version), determine
+   the Weil polynomial modulo two from the Frobenius orbits of the
+   branch points. Via Newton this already constrains the second trace
+   modulo four. Asif–Fité–Pentland use Cartier–Manin and splitting data
+   for Picard curves. I found no statement in these sources of the
+   all-parameter marked-sextic lift using H at floor(p/3) and the two
+   branch indicators with residues 10, 1, 4 modulo 12, or its Lean proof.
+   This is a finite-field reconstruction in the specified coordinates.
+   Literature searches cannot certify priority.
+   https://eprint.iacr.org/2011/604
+   https://doi.org/10.17223/20710410/37/2
+   https://math.mit.edu/~drew/conm13352.pdf
+   https://arxiv.org/abs/2002.02067
+   https://doi.org/10.1090/mcom/3675
+
+9. One ground count at every marked secp256k1 scale. Both middle-coefficient
+   formulas s²-p and p+s²/3 already occur in Guillevic–Vergnaud, Appendix
+   A.2 (including its discussion of extra possibilities in CM cases).
+   Dividing by the leading coefficient gives constant term 49/c, which is
+   a noncube at every marked scale c=lambda³ since 7 is a noncube.
+   The contribution here is to select the formula from the signed ground
+   count alone for all those marked models, with cube-branch counts and a
+   Lean proof. The nonzero trace residue over Fp also yields an exact
+   classification of every degree with p^n+1 points for every such scale.
+   The coefficient patterns themselves are established prior results.
+   I located no prior statement for this secp256k1 marked family or a
+   Lean verification in the searched primary sources.
+   https://eprint.iacr.org/2011/604
+   https://theory.stanford.edu/~dfreeman/papers/weil.pdf
+
+The split-prime extension of Corollary 4.10 uses the hypothesis that c/b²
+is a noncube. Dividing the sextic by its leading coefficient gives monic
+constant b²/c, the reciprocal of this ratio. Thus the relevant classical
+comparison is with the noncube constant in cases (2) and (4) of
+Guillevic–Vergnaud, Theorem 2 and Appendix A.2, including their discussion
+of exceptional square tests. Their theorem uses traces of elliptic quotients.
+Here the input is the ground count of the genus-two curve itself. Its parity
+and residue modulo three select both congruences for the second trace, even
+when the starting parameter varies. A pair over F31 shows that allowing all
+cube ratios would invalidate that implication. The older coefficient patterns
+and elliptic quotients should not be claimed as discoveries. I found no
+statement of this residue criterion or prior Lean verification in the cited
+sources. This comparison does not establish absolute priority.
+https://eprint.iacr.org/2011/604
+
+Corollary 4.11 compares known models at one fixed scale. Holding c fixed
+and varying b gives cubic twists, with at most three ground-field isomorphism
+classes at a split prime. Novoselov studies sparse Cartier–Manin matrices in
+the family y²=x^(2g+2)+a x^(g+1)+b, and Guillevic–Vergnaud compute genus-two
+Jacobians in the monic sextic family via elliptic quotients. The transfer here
+is an inversion of the linear trace formula in Theorem 4.9. Its specific
+content is the exact vanishing condition for the multiplier, the uniform
+reference a=u/c, and certified reconstruction including the zero-trace
+targets. I found no statement with this input and reference choice or
+earlier Lean verification in the sources checked. Computing the first
+point count and the classical twist and Cartier formulas precede this work.
+https://doi.org/10.17223/20710410/37/2
+https://eprint.iacr.org/2011/604
+
+The numerical multiplicity bound in Section 4.5 counts distinct nonidentity
+sixth-power parameters. It follows by applying the pigeonhole principle to
+the square-scale trace bound and the residue modulo twelve, then using
+Corollary 4.10. The count of at least 2^126+1 geometric classes in one
+zeta fiber uses the absolute parameter of Cardona and Quer, Proposition
+2.2 in the published version (including its exceptional value −1/50).
+Booher, Howe, Sutherland and Voloch, Proposition 6.1, already give
+asymptotic bounds for the total number of isogenous pairs in a rational
+dihedral family. Their proposition counts pairs over the whole family.
+The present calculation gives a numerical lower bound for a single
+fiber within the specified sixth-power subfamily. The occurrence of
+many isogenous pairs in dihedral families is established prior work.
+https://doi.org/10.1090/S0002-9947-07-04111-6
+https://arxiv.org/abs/2402.08853
+
+Cubic twists and coprime extension degrees
+
+Goldstein, Guralnick, Howe and Zieve, Theorem 1.8 and Examples 9.3 and
+9.5, give genus-two twists that become isomorphic over quadratic and
+cubic extensions. Example 9.3 uses the two order-three twist classes of
+a dihedral curve. Example 9.5 gives a binomial sextic and its quadratic
+twist when the characteristic exceeds five and q is 1 modulo 3. Such
+isomorphisms already imply equality of zeta functions over multiples
+of those degrees. Isomorphism criteria alone do not rule out equal point
+counts for nonisomorphic curves. The corollary at the end of Section 4.5
+uses a trace congruent to 6 modulo 12 to exclude any other agreement
+degree for every nonsquare cubed scale and every noncube base when
+q is 7 modulo 12. Its certified example over F13 shows the base-field
+point counts can coincide outside that residue class. Sadek, Lemma 4.5,
+gives the character expansion behind the zero sum of the three traces.
+These sources provide prior art for the twist construction and character
+sum. A first occurrence of the numerical criterion has not been established.
+https://arxiv.org/abs/0801.4614
+https://arxiv.org/abs/1507.00914
+
+For split prime fields the added corollary asks whether a single count
+can agree at any degree coprime to six. For a noncube base and a
+nonsquare cubed scale, simultaneous vanishing of the cubic and degree-n
+Cartier power sums forces the integer ground trace to vanish. The
+result identifies the zero case by the common coefficient and selects
+the numerator by the base's cube class. Earlier work supplies sextic
+zeta formulas and examples of coprime-degree twist isomorphism. The
+manuscript makes no priority claim for the two quartic polynomials or
+for the existence of such twists. An exhaustive priority claim for the
+combined criterion would require a wider independent review.
+
+Search scope and limits
+
+The search used the curve name and SEC 2 parameters, both exact decimal
+outputs above, mixed conics and six-abscissa supports, cubic rotation orbits,
+character sums and autocorrelations on cubes, elliptic subcovers, isogenous
+Jacobians and sextic twists. Equivalent coordinate models were compared
+symbolically because an exact-equation keyword search misses Koshelev's
+maps. Sources included public preprints, journal articles, cited literature
+and indexed computational records. Earlier unpublished calculations and
+unindexed code cannot be ruled out. This audit covers the two-scale comparison
+and the extension results in Section 4. A supplementary comparison for
+Sections 2–3 found that Kaplan and Matei, Section 5, count rational
+intersection points of variable plane conics and cubics over the ground
+field, while our conics meet a fixed elliptic curve in points with rational
+abscissae and mixed ordinate types. The manuscript also cites Semaev for
+the two-torsion subtotal and Padmanabhan and Shukla for trisecants. These
+checks do not establish exhaustive priority for the other sections.
+https://arxiv.org/abs/2003.13944

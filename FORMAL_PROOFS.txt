@@ -1,0 +1,355 @@
+Lean proof index for “Conic sections of elliptic curves with rational abscissae”
+
+Build with the pinned Lean and mathlib versions in the ancillary directory.
+Run lake build, then lake env lean AuditPaper.lean to check every theorem in
+the imported project modules, including auxiliary theorems, for undeclared
+logical assumptions. The audit accepts propext, Classical.choice and
+Quot.sound. The other Audit*.lean files print the transitive dependencies of
+named results. The README gives the certificate-replay and census commands.
+
+Section 2. Classification
+  TraceCriterion.Results.mixed_six_conic_irreducible_iff proves the geometric
+  criterion after taking an algebraic closure as the ordinate extension.
+  six_zero_subtotal_iff_collinear_triples gives the line partition.
+  FrobeniusBlocks and SignedNorm treat the two Frobenius signs, their
+  subtotals, and signed norm identities. F13Example constructs the quadratic
+  extension and its six signed points in mathlib's elliptic-curve group.
+  F17Example.six_points and rational_ordinates check the contrasting example
+  with two rational ordinates. conic_irreducible proves its irreducibility
+  over every field extension. pair_subtotals and four_point_subtotal check
+  both sums to (3,0) in the elliptic-curve group.
+
+Section 3. Exact group counts and their limits
+  SectionCounts.configurations is a finite set of signed subsets avoiding
+  two-torsion and opposite pairs. pair_count, triple_count, signedProduct_coeff
+  and four_count_newton prove the group counts and the Newton identity.
+  mixed_four_count, mixed_five_count, mixed_six_count, mixed_six_zero_count
+  and the subtotal variants count the ordered curve and twist blocks for
+  specified subtotal maps. QuarticCounts.quartic_coefficients proves the
+  five entries for a nonzero two-torsion subtotal in the quartic formula;
+  four_count_scalar identifies its value with the actual configuration count.
+  SectionAsymptotics.count_errors and fraction_tendsto prove uniform error
+  bounds and limits for the scalar formulas with the stated Hasse and
+  torsion bounds as hypotheses. limiting_constants evaluates 1, 2/7 and 2/17.
+  FrobeniusSections.geometric_total identifies the actual mixed conics with
+  the two point blocks and their common subtotal. frobenius_geometric_total
+  applies to ordinate extensions. reducible_mixed_count and irreducible_mixed_count
+  count normalized coefficient tuples; plusEquiv and twist_equation identify
+  the two coordinate types. The general elliptic
+  Hasse and torsion bounds used by the limit are inputs to the formal proof.
+
+Section 4.1. Signs above a fixed support
+  Results.six_signFlip_card counts all zero-sum signings relative to a first
+  one under the signed-subset hypotheses. ConicFibers.six_zero_sum_unique_conic
+  proves existence and uniqueness of the normalized coefficient tuple for a
+  signed zero sum. conic_fiber_zero_two_four, irreducible_iff_card_two and
+  four_conics_unique_partition prove the full fixed-support classification for
+  actual conics over arbitrary ordinate extensions of the finite base field.
+  SupportHistogram supplies the disjoint-triple inclusion-exclusion.
+  In UnsignedTriples, SupportHistogram.unsigned_disjoint_pair_formula
+  evaluates D_G for actual unsigned supports in every finite abelian group
+  of odd order. SixSubsetCounts.six_count evaluates the actual signed
+  six-point count as a polynomial of the group order and the three- and
+  five-torsion cardinalities. six_count_error bounds its leading error.
+  HistogramAsymptotics.sampling_errors proves both limiting sampling rates
+  from the group formulas under the order and Hasse hypotheses.
+  Secp256k1.table_one_counts in Secp256k1Histogram evaluates H2, H4
+  and the mixed term, and six_abscissa_supports proves the exact denominator.
+  Secp256k1Torsion establishes the twist order, the torsion sizes (1,1)
+  and (9,1), and both standard-field signed six-point counts. In
+  HistogramSupports, four_support_histogram and two_support_histogram prove
+  the two support formulas from all signed lifts. HistogramConics proves
+  four_conic_histogram and two_conic_histogram for normalized coefficient
+  tuples. Its fieldAbscissaEquiv identifies the signed-pair labels with the
+  base-field abscissae. field_four_histogram, field_two_histogram and
+  field_zero_two_four_total count actual six-element subsets of that field.
+  Secp256k1.twistEquivMinus identifies the concrete twist with the
+  Frobenius-negated subgroup. table_one_field_supports proves the exact
+  decimal counts of actual secp256k1 field supports with zero, two and
+  four lifts, and table_one_mixed_field_supports the mixed four-lift count.
+
+Sections 4.2 and 4.3. The standard curve, markings and the mean
+  Secp256k1.prime and order_prime verify primality using Lucas certificates.
+  generator_nsmul and generator_order check the public SEC 2 generator in
+  mathlib's elliptic-curve group. curve_order proves the whole group order.
+  Secp256k1PointDivision contains generator_coefficients_bijective (unique
+  coefficient modulo n), inverse_scalar_action (known inverse scalars) and
+  half_point_iff (the unique rational half). These are group-theoretic
+  consequences of the certified order and generator. In the same module
+  generator_label_constant_or_injective shows that a label with an exact
+  update rule under addition of G is constant or injective. This is the
+  elementary prime-period argument specialized to the certified generator.
+  Secp256k1PointExpressions.fixed_point_formula_iff characterizes formulas
+  built from one point, constants, point addition and fixed additive
+  endomorphisms. Exactly the maps P ↦ aP+B are expressible. On input kG,
+  fixed_formula_square_agreement shows that a formula returns (k²)G on at
+  most two residues modulo n. fixed_formula_square_agreement_sharp proves
+  equality for the identity formula. finite_formula_square_agreement bounds
+  the union of the agreement sets of r fixed formulas by 2r, even if the
+  choice among them depends on the input. This is a count of distinct
+  formulas and uses the ordinary quadratic root bound over the scalar field.
+  Secp256k1ReferencePoints.reference_x_eq_iff characterizes reflection about
+  one reference point. two_reference_x_injective distinguishes every point
+  using two distinct references. relative_x_eq_iff_equal_distance proves
+  that one relative abscissa and unsigned cycle distance have exactly the
+  same fibers. In the ±G cycle, backward_neighbor_closer
+  and negation_invariant_direction_count prove that a binary move choice
+  unchanged by reflection about the target is correct on exactly half the
+  other points. one_reference_direction_count specializes this to any
+  binary function of x(P-S) when S is the target. reference_record_eq_iff
+  and reference_record_count extend the
+  classification to every finite set of rational references. For each S the
+  reading of P is x(P-S), with infinity included. There are exactly 1,
+  (n+1)/2, or n distinct records for zero, one, or at least two references.
+  At a single reference the reflection P ↔ 2S-P fixes only S. With S as
+  target, one reading distinguishes the unsigned distances as abstract
+  classes. The distance comparison theorem takes two indices as input.
+  Computing a distance or a generator coefficient from a reading is a
+  separate computational question. For related coordinate-recovery work
+  see Okeya and Sakurai, IEICE Trans. Fundamentals E85-A (2002), 84–93.
+  reference_agreement_iff_midpoint and reference_disagreement_count give
+  the Hamming distance of two different points' records on m landmarks.
+  It equals m−1 if their unique midpoint is included and m otherwise.
+  reference_agreement_start_count fixes any nonzero displacement D. As
+  P runs through the entire group, exactly m starts have an agreement
+  between P and P+D. The distribution is over the starting point.
+  The underlying pairs {S+R,S−R} are translates of the classical
+  patterned starter. See Gross and Leonard (1976), doi:10.1017/S144678870001778X.
+  RotationConics.orbit_pair_four proves four actual normalized conics on any
+  pair of distinct rotation orbits; orbit_pair_four_quadratic proves all four
+  are already defined over the quadratic field. geometric_marked_collision
+  gives the exact common count using mixed incidences on these conics.
+  Secp256k1.quadratic_characters, seven_noncube and two_scale_residues prove
+  the residue tests. koshelev_branch_card and five_fourths_branch_empty
+  certify the six and zero rational branch abscissae on the two models.
+  MarkedScales.marked counts actual starting orbits through their cubed
+  abscissae. six_mul_marked derives the trace formula using both ordinate
+  charts. marked_even and marked_ne_half give the strict lower bias bound;
+  sum_marked proves the numerator of the average over relative scales.
+  MarkedCoefficient.marked_eq_val and trace_eq_val recover the full integer
+  count and signed trace at every nonbranch cubed scale from two polynomial
+  coefficients using the size of the starting set.
+  ScaleMean.rational_orbits, mean_excess and rounded_mean certify the exact
+  average bias and its quoted decimal rounding. ScaleClassBias.signed_class_totals
+  gives both exact sums of the centered counts over the nonidentity square
+  and nonsquare scales. both_signs proves the two signs occur within each
+  class, using the two certified elliptic traces and integer parity.
+  ScaleBias.bias_upper_of_trace_bound proves the numerical upper endpoint of
+  Theorem 4.2 conditional on the trace bound t^2 <= 12p. The all-scale trace
+  bound itself uses the elliptic-quotient argument and Hasse in the paper.
+  RelativeQuotient.normalize_scale, reciprocal_involution and elliptic_quotient
+  verify the explicit affine elliptic quotient used for a general scale.
+  Table 2 entries away from the two colliding shapes and the Jacobian sign
+  witnesses use the PARI/GP and Python files.
+
+Section 4.4. The two shapes
+  ScaleCovers checks both affine elliptic maps for each shape, their
+  differential pullbacks and the coordinate changes to Koshelev's model and
+  targets. firstAbscissa_degree, secondAbscissa_degree and
+  minus_one_abscissa_degrees are degrees of actual rational-function field
+  extensions. CoverProjection constructs the quadratic sextic function field
+  and proves its radicand is nonsquare. CoverFunctionFields.minus_one_degrees
+  and five_fourths_degrees compute the actual degrees 2, 2, 5 and 5 over the
+  coordinate fields generated by both displayed functions, X' and Y'.
+  SexticTraceCoefficients.sexticTrace_eq_coefficients and
+  CartierCoefficient.high_coeff prove the characteristic-p coefficient
+  identities. ScaleCoverCoefficients supplies the four individual charts.
+  StandardCollision.reduced_trace_formulas applies them to the two shapes.
+  ScalePointComparison.collision_points_iff proves equality of the integer
+  ground-field point counts exactly under the residue criterion, for every
+  prime p > 7 and every nonzero b. It includes rational branch fibers.
+  StandardCount.exact_marked_counts and exact_sextic_traces give the exact
+  common count and trace for secp256k1, starting from the proved group order.
+  ScaleSupports.standard_supports proves the factor of two for unordered
+  field-abscissa supports; support_card_six proves each has six elements.
+  ScaleSupports.exact_supports evaluates the two integer support counts.
+  TraceEvaluations.standard_elliptic_traces evaluates the two elliptic traces
+  at the standard prime. small_point_counts includes 13, 37 and 79.
+  finite_marked_exceptions establishes the actual counts at 37 and 2791.
+  quadratic_points_79 counts 6100 points on each sextic over F_(79^2).
+  ThinTracePrimes.trace_norm_form proves 4p = a^2 + 3r^2 for the j=0
+  elliptic traces at split primes via two character moments.
+  marked_exceptions_density_zero proves natural density zero for the actual
+  exceptional marked equalities. PrimeDensities.inert_density proves
+  natural prime density 1/2 for p = 2 modulo 3.
+  DensityFields.rational_splitting_degrees computes degrees 6, 12, 18 and
+  36 for the actual rational splitting fields used in the paper.
+  MarkedDensity.count_agreement gives the exact finite-bound decomposition
+  of the marked count. marked_densities_of_splitting yields 1/18 and
+  relative 1/2 from the two required splitting densities. For ground-field
+  point counts, point_density_of_splitting yields 7/12 given the density
+  1/12 of the good split primes.
+  DensityReductions.prime_predicates identifies the finite-field tests with
+  splitting of the reductions of four explicit integer polynomials.
+  densities_of_complete_splitting deduces all three density conclusions
+  from the four indicated natural densities of complete splitting.
+  For the quadratic extension, QuadraticTraceResidue computes the second
+  trace modulo p at both split and inert primes. StandardCartierPair proves
+  the cube criterion for the split coefficient squares, and InertCartier
+  proves the vanishing needed at inert primes. QuadraticOrbitCount proves
+  the point-count congruences modulo 12, including the six branch points
+  when the base parameter is a cube. These finite-field facts have no Weil
+  bound as a hypothesis. QuadraticScaleComparison.quadratic_points_iff_cube
+  combines them with the genus-two Hasse–Weil bound to compare the actual
+  quadratic counts at every good prime and every nonzero base parameter.
+  newton_numerators_iff compares the corresponding reciprocal polynomials.
+  QuadraticTraceLift.standard_quadratic_count and standard_newton_numerator
+  specialize this calculation to the exact second count and both factors of
+  the standard-prime numerator. QuadraticScaleComparison.quadratic_agreement_densities
+  gives 2/3 and 1/12 for the point-count predicates under the stated Weil
+  bounds and the degree-six and degree-twelve complete-splitting densities.
+  The chart-count Hasse–Weil bound, the identification of the reciprocal
+  Newton polynomial with the geometric zeta numerator, the projective
+  Jacobian isogenies and the natural Chebotarev inputs use the manuscript's
+  classical arguments. The quadratic-count proof does not need the isogenies.
+
+  In all positive degrees ExtensionTraceResidue.sexticTrace_eq_sum_powers
+  proves the residue of the actual split-prime count, by base-p coefficient
+  extraction and two-chart counting. StandardCartierPair.lower_coefficient_ratio
+  and ExtensionScaleComparison.split_order_dvd_of_points_eq yield the
+  necessary divisibility condition without any geometric trace comparison.
+  ExtensionTwistOrder proves the finite-field root criterion, the full
+  equivalence for the two elliptic point counts at split primes, their
+  equality at inert primes, and the actual genus-two counts in odd inert
+  degrees. MinusOneDecomposition.trace_eq_two_sums gives the integer trace
+  decomposition of the minus-one sextic by a change of summation variables.
+  DegreeFiveWeilBridge.goodDegreeFiveFormula now derives the input
+  FiveFourthsTraceFormula for the entire tower from the separate standard
+  Weil statements for the individual curves. The trace equality between
+  the curves is proved in the project. ExtensionAgreement gives the least
+  agreement degree and equality of formal zeta series in Q[[T]]. The
+  density statements at b=7 additionally require four
+  splitting densities: degree twelve (1/12), degree six (1/6), split with
+  -5 square (1/4), and all good split primes (1/2). ExtensionPrimeDensity
+  proves the density law for the explicit residue predicates under just
+  those four density inputs.
+
+  SexticAtlas.standard_smooth_charts and integral_charts give smooth integral
+  affine charts of dimension one. finite_double_cover gives free rank two,
+  six_branch_roots gives the geometric branch count, and weighted_point_count
+  identifies the weighted-projective coordinate quotient with the chart
+  count. Gluing these charts into a proper curve, determining the genus
+  in cohomology and applying a sharp Weil bound are still classical steps.
+
+  ExtensionMarkedCounts.six_mul_mixedStarts counts only nonbranch starts
+  with opposite nonzero characters. It proves the correction when a branch
+  start occurs. ReciprocalTrace.sexticTrace_eq_zero,
+  ExtensionMarkedCounts.balanced_nonsquare_scale and nonsquare_scale_card
+  prove exact balance and the number of eligible nonsquare scales. In
+  Secp256k1ExtensionCounts, branch_iff_three_dvd, marked_trace_identity,
+  mixed_residue, all_nonsquare_scales_balanced and
+  standard_points_eq_card_add_one_iff hold unconditionally. The last theorem
+  uses Secp256k1ZeroResidue for necessity. It gives exact integer counts on
+  both designated models, with zero trace exactly in degrees 3 modulo 6.
+  The input to standard_marked_agree in all other degrees follows from
+  DegreeFiveWeilBridge.extended_trace using the individual Weil data.
+  The explicit recurrence evaluation of the common numerator additionally
+  uses the classical elliptic Frobenius power traces explained in the paper.
+
+Section 4.5. Recovering every scale from one coefficient
+  SingleCartierCoefficient.entries computes both sparse entries from one
+  normalized coefficient. CartierCoefficientRecurrence.coefficient_eq_H
+  proves correctness of the factorial-scaled coefficient recurrence.
+  QuadraticBranchResidue.trace_congruences counts the two cubic branches
+  separately; ArbitraryScaleReconstruction.second_mod_twelve and
+  second_mod_p include split and inert primes. ground_candidate_iff proves
+  the ground reconstruction unconditionally. candidate_iff recovers both
+  traces given the genus-two quadratic Weil bound. numerator_of_candidate
+  identifies the reciprocal quartic under the usual genus-two Weil form.
+  The Python reference implementation and independent small-field enumerator
+  are included in sextic_zeta_reconstruction.py.
+
+  GroundTraceDecomposition.trace_five_fourths and trace_minus_one prove
+  the ground integer trace sums directly. QuadraticTraceDecomposition.
+  elliptic_square_mod_four identifies the contribution of the rational
+  2-torsion fibers. second_trace proves the two designated integer trace
+  sums in degree two using the individual genus-two bound. In
+  WeilTraceReconstruction, GenusTwoWeilRoots.form_and_bound gives that bound
+  and the standard degree-four reciprocal form from the individual Weil
+  data. trace_eq_add_of_first_two then deduces the full tower using Newton
+  identities over integer power series. DegreeFiveWeilBridge.extended_trace
+  gives the result in any finite field of the specified positive degree.
+
+  NoncubeGroundRigidity.second_from_ground_iff recovers the quadratic
+  trace when p > 7 is split and c/b² is a noncube. Only the measured ground
+  trace enters the two congruences. eligible_count gives exactly two thirds
+  of the nonzero starting parameters at each scale. zeta_iff_ground compares zeta series
+  even for distinct starting parameters under the individual genus-two
+  Weil data. CubeBaseCounterexample.ground_counts and quadratic_counts_ne
+  certify the common ground count and unequal quadratic counts at p=31,
+  b=1, c=29 and 30 without a Weil hypothesis. quadratic_counts gives
+  the two integer quadratic counts under their usual Weil bounds.
+
+  FixedScaleTransfer.multiplier_zero_iff and trace_zero_of_multiplier_zero
+  characterize the unusable references. reference_count counts usable ones.
+  points_mul_cube proves invariance under cubic rescaling. reference_ne_zero and
+  recover_coefficient give the uniform reference u/c and recover H from its
+  ground trace, without a Weil hypothesis. candidate_iff_from_reference gives
+  both target traces using just the target quadratic Weil bound.
+  numerator_from_reference gives the reciprocal numerator for the target
+  chart-count sequence under its individual genus-two Weil data.
+  secp_reference works at every scale of the standard prime.
+  minus_one_coefficient computes H from StandardCount.exact_sextic_traces;
+  minus_one_target certifies the zero ground trace and exact quadratic trace
+  at b=1 under the quadratic Weil bound. CubeBaseCounterexample.reference_counts
+  verifies the two F31 reference inputs. nonzero_collision checks the nonzero
+  ground-trace example at F13, with the two quadratic Weil bounds.
+  Replay the second F31 transfer at b=1 with
+    python3 sextic_zeta_reconstruction.py --model 31 1 30 --reference-count 28 50
+
+  Corollary on cubic twists and extension degrees. CubicTwistTraces.sum_traces
+  proves the first moment at fixed scale, reciprocal proves the signed trace
+  identity under b ↦ c/b, and trace_table gives the three labelled integer
+  traces. counts_agree_iff gives the exact comparison of b and b² in every
+  extension of a field of order 7 modulo 12. zeta_agree_iff gives the
+  equivalence for the zeta series of the full tower. secp_parameters and
+  secp_zeta_agreement specialize these results to b=7 at the standard prime.
+  The proof uses the parity of the marked count and actual finite-field
+  chart counts throughout. CubeBaseCounterexample.twist_agreement_at_thirteen
+  checks the order-13 boundary example and its two ground counts.
+
+  Corollary on agreement at all split primes p > 7. In
+  SplitPrimeTwistAgreement, nonzero_agreement and zero_iff_coefficient use
+  finite-field arithmetic alone. For a noncube base b and a nonsquare
+  cubed scale c, count_agreement and zeta_agreement give the criterion
+  s = 0 or 2 | n or 3 | n. They take the usual reciprocal genus-two Weil
+  forms for the two individual curves as hypotheses. At H = 0,
+  exceptional_numerator determines the numerator for every nonzero base
+  using its individual Weil roots (hence the quadratic trace bound).
+  CubeBaseCounterexample.twist_ground_at_thirty_seven verifies both ground
+  counts at all six nonsquare cubed scales. exceptional_counts_at_thirteen
+  proves the displayed quadratic counts from the usual Weil bounds.
+  The census independently enumerates the ground and quadratic counts.
+  Its higher-degree comparisons apply Newton recurrence to those counts.
+
+  Secp256k1MarkedReconstruction.residues eliminates the coefficient H
+  at every marked secp256k1 scale. Secp256k1ScaleRigidity.zeta_iff_ground
+  proves that two cubed scales have the same zeta series iff they have the
+  same ground count, given ordinary genus-two Weil data alone.
+  Secp256k1ScaleMultiplicity.many_equal_zeta_series gives more than 2^127
+  distinct nonidentity sixth-power parameters with the same zeta series.
+  It uses the square-scale elliptic quotient bound and ordinary genus-two
+  Weil data; the parameter count and trace residues are proved in Lean.
+  Secp256k1GeometricScales.normal_form verifies the change-of-variable
+  identity, parameter_admissible excludes the three exceptional parameters,
+  and parameter_eq_iff identifies the reciprocal pairs. many_geometric_parameters
+  gives more than 2^126 distinct parameter values in one zeta fiber, under
+  the same two geometric inputs. The identification of these parameters
+  with geometric isomorphism classes uses the published Cardona–Quer
+  classification (Prop. 2.2) in the manuscript.
+  Secp256k1MarkedNumerator.numerator_eq_marked gives the explicit middle
+  coefficient from the number of mixed starting orbits. Its two size inputs
+  are the quadratic Weil bound and the sharp ground trace bound from the
+  elliptic quotients of Section 4.3. The latter is proved in the manuscript.
+  Secp256k1AllScaleZero.trace_zero_iff proves the integer zero-trace classification
+  at every nonzero nonidentity cubed scale, for every positive degree.
+  This classification requires no Weil or elliptic-quotient hypotheses.
+
+Sections 5 and 6. Certificates, descent and numerical experiments
+  SignedNorm and FrobeniusBlocks prove the forward and converse signed norm
+  identities, quartic normalization and descent results. The modules named
+  in AuditConicSections.lean also prove the F13 trace and its nonliftability
+  example. CertificateCheck.check_sound proves the Boolean checker's
+  soundness for decoded instances. CheckCertificates.lean replays the
+  supplied examples. The exhaustive census, target-sampling experiments
+  and large support tables have separate computational replay scripts.
