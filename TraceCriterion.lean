@@ -20,6 +20,12 @@ import TraceCriterion.CoverFunctionFields
 import TraceCriterion.CoverProjection
 import TraceCriterion.CubicTwistTraces
 import TraceCriterion.SplitPrimeTwistAgreement
+import TraceCriterion.SplitCubicCharacterSeries
+import TraceCriterion.SplitCubicEuler
+import TraceCriterion.ExplicitFiberExtensions
+import TraceCriterion.ExplicitTraceFiber
+import TraceCriterion.OrdinaryTraceMultiplicity
+import TraceCriterion.ExceptionalScaleCount
 import TraceCriterion.DegreeFiveWeilBridge
 import TraceCriterion.DensityFields
 import TraceCriterion.DensityReductions
@@ -85,10 +91,12 @@ import TraceCriterion.SexticTraceCoefficients
 import TraceCriterion.SexticTwistTrace
 import TraceCriterion.SingleCartierCoefficient
 import TraceCriterion.SixSubsetCounts
+import TraceCriterion.SplitPrimeTraceOrbits
 import TraceCriterion.StandardCartierPair
 import TraceCriterion.StandardCollision
 import TraceCriterion.StandardCount
 import TraceCriterion.SupportHistogram
+import TraceCriterion.TargetHistogramSymmetry
 import TraceCriterion.ThinTracePrimes
 import TraceCriterion.TraceEvaluations
 import TraceCriterion.UnsignedTriples

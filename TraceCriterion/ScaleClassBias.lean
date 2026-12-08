@@ -117,6 +117,25 @@ private theorem sum_scale_sign : ∑ u : G, scaleSign u = 0 := by
   simp only [scale_mul,hc,neg_one_mul,sum_neg_distrib] at e
   omega
 
+/-- Signed imbalance on the three abscissae of each rational rotation orbit. -/
+theorem public_abscissa_imbalance :
+    3*(∑ u : CubeOrbit F, if color 7 u = 1 then scaleSign u else 0) =
+      119455732959019993483332865153036025046 := by
+  have term (u : G) : 2*(if color 7 u = 1 then scaleSign u else 0) =
+      scaleSign u + scaleSign u * color 7 u := by
+    have hn : (7:F)+(u.val:F) ≠ 0 := by
+      obtain ⟨z,hz⟩ := u.property
+      change z^3 = u.val at hz
+      rw [← hz, Units.val_pow_eq_pow_val]
+      intro h; apply seven_noncube (-(z:F)); linear_combination -h
+    rcases quadraticChar_dichotomy hn with h | h <;> change color 7 u = _ at h <;> simp [h] <;> ring
+  have eq := Finset.sum_congr (s₁ := Finset.univ) rfl (fun u _ => term u)
+  rw [← Finset.mul_sum, Finset.sum_add_distrib, sum_scale_sign, zero_add] at eq
+  have mass := totals.2
+  dsimp only [τ₄₉] at mass
+  rw [← eq] at mass
+  linarith only [mass]
+
 /-- Deviation of the marked count from half the starting orbits, in integer units. -/
 noncomputable def delta (c : G) : ℤ := (marked 7 c : ℤ) - (L/2 : ℕ)
 
