@@ -322,6 +322,24 @@ Section 4.5. Recovering every scale from one coefficient
   The census independently enumerates the ground and quadratic counts.
   Its higher-degree comparisons apply Newton recurrence to those counts.
 
+  Exceptional scales and class numbers. ExceptionalScaleCount.coefficient_eq_iko
+  identifies the Cartier coefficient with the evaluation of the classical
+  polynomial g_p. root_class proves that every prime-field root is a
+  nonsquare cube. exceptionalScales_eq_roots identifies the entire root set
+  with the admissible scales where the two ground counts agree.
+  zeta_agreement_iko gives equality of the zetas in each degree under the
+  standard individual Weil forms. no_root_of_seven_mod_twelve and
+  secp_coefficient_nonzero require only finite-field arithmetic.
+  chartMatrix_diagonal and chartMatrix_dichotomy compute the 2-by-2
+  coefficient matrix. secp_chartMatrix_det_ne_zero proves invertibility at
+  the standard field prime. The geometric interpretation uses the classical
+  Cartier criterion in Ibukiyama–Katsura–Oort, Lemma 1.1.
+  exceptional_count accepts the numerical rational-root theorem of Karl and
+  Morton as its input when p = 1 mod 12. Its positive class-number
+  evaluation is external to this Lean project. To reproduce the larger
+  comparison of polynomial roots, direct counts and reduced forms, run
+    python3 sextic_zeta_reconstruction.py --exceptional-scales 1009
+
   Secp256k1MarkedReconstruction.residues eliminates the coefficient H
   at every marked secp256k1 scale. Secp256k1ScaleRigidity.zeta_iff_ground
   proves that two cubed scales have the same zeta series iff they have the
@@ -335,8 +353,8 @@ Section 4.5. Recovering every scale from one coefficient
   and parameter_eq_iff identifies the reciprocal pairs. many_geometric_parameters
   gives more than 2^126 distinct parameter values in one zeta fiber, under
   the same two geometric inputs. The identification of these parameters
-  with geometric isomorphism classes uses the published Cardona–Quer
-  classification (Prop. 2.2) in the manuscript.
+  with geometric isomorphism classes follows from the branch-set argument
+  in the manuscript, also from Cardona–Quer (Prop. 2.2) at this prime.
   Secp256k1MarkedNumerator.numerator_eq_marked gives the explicit middle
   coefficient from the number of mixed starting orbits. Its two size inputs
   are the quadratic Weil bound and the sharp ground trace bound from the
@@ -344,6 +362,104 @@ Section 4.5. Recovering every scale from one coefficient
   Secp256k1AllScaleZero.trace_zero_iff proves the integer zero-trace classification
   at every nonzero nonidentity cubed scale, for every positive degree.
   This classification requires no Weil or elliptic-quotient hypotheses.
+
+Section 4. Multiplicity of a prescribed trace at sixth-power scales
+  OrdinaryTraceMultiplicity.flex_normal_form, origin_three_torsion_iff and
+  normalized_discriminant give the translation to the marked Weierstrass
+  model, its flex test in mathlib's point group, and its discriminant.
+  marked_change_iff, unique_normalized_parameter and cube_scaling_fixes_iff
+  check the admissible coordinate changes, uniqueness of A and the excluded
+  flexes fixed by a nontrivial cube-root scaling.
+  quotient_branch and splitBranch_iff characterize the split cubic by
+  A=r³+r⁻³. parameter_fiber identifies the signs over each reciprocal
+  orbit. parameter_ne_zero separates them when -1 is a nonsquare. full_three_index tests divisibility of β by three
+  in an integral order basis. sum_positive_iff proves the support of the
+  class sum given positivity of the index-one order class number.
+  secp_no_boundary, secp_hasse_indices and secp_index_count establish the
+  standard-prime interval, its cardinality and the exclusion of n=3.
+  cm_prime_divisors and secp_cm_evaluation certify the five primes, the norm
+  identity, and the sum of all 31 ring-class terms at the specified trace.
+  The manuscript proves the marked-model correspondence and the count per
+  endomorphism order using Waterhouse's classification and the unit actions.
+  These geometric identifications and the classical ring class formula are
+  mathematical inputs outside the Lean development. The class number count
+  of the genus-two fibers as a whole has a paper proof.
+  markedSum_hurwitz proves the regrouping of the order sum at indices divisible
+  by three and the single correction when n = 3a². Its input h is an arbitrary
+  function with h(3) = 1. Its specialization uses proper order class numbers
+  and the Hurwitz normalization of Kaplan and Petrow, (27)–(28). Their Lemmas
+  3 and 4 identify the resulting terms with weighted elliptic counts.
+  SquareScaleQuotients.noncube_base_trace_eq proves equality of the two
+  noncube traces over every extension. cube_base_ground_trace proves the
+  factor of -2 for a cube base over the ground field.
+  splitMarkedSum_hurwitz gives the uniform sixfold Hurwitz identity, also
+  for even discriminants. It proves that index f is divisible by three
+  when d=-4. The proper class number function is extended by zero off order
+  discriminants. The formal hypotheses on this function are just h(3)=1.
+  In SplitPrimeTraceOrbits, zero_parameter_iff and minus_one_sixth_iff
+  identify the singleton and its prime congruence. signed_parameter_count
+  counts the image under squaring of a finite set closed under negation.
+  exceptional_trace_unique proves uniqueness of x in p=x²+3y² under the
+  trace congruence. zero_quotient_map checks the affine map to Y²=Z³+64.
+  The isogeny interpretation and ordinary CM description are in the text.
+  trace_orbit_mass combines the exact signed count and the class sum given
+  the two geometric inputs: the signed parameter count by elliptic orders
+  and the identification of the trace at zero.
+  three_fixed_points proves three-point rigidity in Möbius coordinates.
+  triple_action_order uses freeness on ordered triples of six points.
+  rotations_conjugate proves conjugacy under the resulting order bound.
+  rotation_normalizer and unordered_ratio check the remaining coordinate
+  argument. The application to branch divisors of hyperelliptic curves
+  and identification of their projective stabilizer are in the paper.
+  The saved census verifies both class sums, the fixed trace and direct
+  character sums for all three cube classes at 81 primes: the 80 primes
+  7 < p ≤ 1009 with p ≡ 1 mod 3 and p=5011. Independently normalizing
+  ordered branch triples recovers all 3,528 geometric classes. Replay with
+    python3 sextic_zeta_reconstruction.py --ordinary-traces
+
+Section 4. Four explicit geometric classes at the prescribed trace
+  SquareScaleQuotients.twice_ground_trace proves twice the actual projective
+  genus-two trace equals minus the sum of the two elliptic traces, by
+  finite-field character sums at every smooth sixth power and noncube base.
+  ExplicitTraceFiber.parameters, rational_scale, witness_roots, invariant_fiber
+  and distinct_invariants verify the four reciprocal pairs. For both signs
+  of each parameter, certified_orders checks the prime orders of the
+  displayed points on the short quotient and its twist. complementary_orders
+  and quotient_orders determine the actual group cardinalities by congruences.
+  listed_iff and listed_card identify the entire polynomial locus with
+  eight scales. listed_ground_trace proves the actual integer genus-two
+  trace for every listed scale with no geometric or point-count hypotheses.
+  ExplicitFiberExtensions.quadratic_trace also proves the exact integer
+  degree-two trace from the original point counts. Its inputs are field
+  cardinality and membership in the eight-scale list. The proof uses
+  subgroup embeddings for the quotient and its twist, the characteristic
+  residue and the trivial bound for a quadratic character.
+  SquareScaleQuotients.extension_trace gives the actual signed quotient
+  identity in every finite extension of a field of order 1 modulo 3.
+  ExplicitFiberExtensions.trace_from_elliptic then needs only the classical
+  elliptic Frobenius recurrence. Alternatively, zeta_of_reciprocity uses
+  only the reciprocal quartic form of the genus-two zeta numerators.
+  listed_mixed_starts gives the common marked conic count on the eight scales.
+  Geometric nonisomorphism uses the branch-set classification in the paper.
+  SplitCubicCharacterSeries.characterSeries_eq sums the signed resultant
+  character over actual monic polynomials of every degree. Its polynomial
+  is 1-A T+q T^2 for a split cubic with distinct roots in odd characteristic.
+  certified_series verifies the three roots and the common series for all
+  eight elliptic quotients. element_weight and orbit_contribution identify
+  the character and the number of occurrences of each irreducible in every
+  extension. dickson_of_log_derivative extracts the elliptic recurrence
+  from the formal logarithmic derivative. SplitCubicEuler.split_cubic_numerator
+  proves that derivative identity by grouping the field elements by minimal
+  polynomial and counting irreducible powers in each monic polynomial.
+  certified_numerator applies it to all eight elliptic quotients.
+  listed_trace and listed_count prove the common genus-two trace and the
+  projective count in every positive degree. listed_numerator proves
+  the displayed reciprocal quartic for the actual traces. listed_zeta proves equality
+  of the zeta series after every finite base extension. These results
+  require only the positive degree and membership in the explicit list.
+  The Python replay outputs the parameters, the abscissae used to generate
+  the certificates, and all sixteen pairs of torsion coordinates.
+    python3 sextic_zeta_reconstruction.py --secp-fiber
 
 Sections 5 and 6. Certificates, descent and numerical experiments
   SignedNorm and FrobeniusBlocks prove the forward and converse signed norm
@@ -353,3 +469,37 @@ Sections 5 and 6. Certificates, descent and numerical experiments
   soundness for decoded instances. CheckCertificates.lean replays the
   supplied examples. The exhaustive census, target-sampling experiments
   and large support tables have separate computational replay scripts.
+
+Section 6. Target symmetry of complete rational support histograms
+  TargetHistogramSymmetry.signCount_scale preserves the number of sign
+  assignments under nonzero scaling. equal_bins gives a bijection on each
+  multiplicity bin for two nonzero targets in scalar coordinates. Section 6
+  passes from ordered representatives to unordered elliptic abscissae.
+  marked_incidence proves the finite incidence double count from uniform
+  degrees and support sizes. five_bin_polynomials verifies the three factored
+  formulas algebraically. The signed marked-support bijection is in Section 6.
+  signCount_neg verifies target-sign symmetry for each labeled support.
+  avoiding_slices proves existence outside at most 75 subsets of size at most
+  n³ in an n⁴-element space. The affine slice count and its application to
+  five-point supports in the separation theorem are proved in the manuscript.
+  sparse_separation_bound gives the lower bound for distinct binary response
+  sets under a per-test capacity. Opposite signings give capacity sixteen
+  for the one-bit five-point observation, as shown in the paper.
+  adaptive_count_bound proves the correct-class bound k*d+1 by induction
+  on binary response trees. The paper applies the per-query capacity 16 and
+  averages over seeds for a uniform target independent of the randomness.
+  The base-field decision-tree lower bound in Section 6 has a paper proof
+  using divisors and translation; it is separate from adaptive_count_bound.
+  cleared_factor_degree and six_coordinate_root_bound verify the degree
+  and root-count inequalities for a supplied polynomial expansion. The
+  summation-polynomial characterization is Semaev, Theorem 1. Its
+  specialization to rational supports, the adaptive path and the terminal
+  pole-degree argument are given in the paper.
+  TargetHistogramSymmetry.public_bit_templates checks the signed coefficient
+  claims. ScaleClassBias.public_abscissa_imbalance evaluates three times
+  the signed sum over the actual rational rotation orbits. The selector and
+  the interpretation of these orbit weights as abscissae are in the paper.
+  TargetHistogramSymmetry.support_run_inline checks equality of output and
+  total cost on a finite adaptive run given pointwise equality of the test
+  answer and charge. The polynomial implementation and optimal-cost
+  comparison between the two algorithm models are justified in the paper.
