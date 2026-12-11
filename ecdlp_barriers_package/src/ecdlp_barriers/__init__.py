@@ -1,0 +1,49 @@
+"""ecdlp_barriers: Classical ECDLP Barrier Closures & p-Adic Elliptic-Unit Cross-Trace Suite.
+
+Strictly for synthetic toy curves and mathematical scope audits of secp256k1-class
+prime-field elliptic curves (E_7: y^2 = x^3 + 7 and class-number-1 CM curves).
+"""
+from __future__ import annotations
+
+__version__ = "1.0.0"
+
+from .arithmetic import (
+    HEEGNER_LIST,
+    canonical_lift_point,
+    ec_add_proj_mod_M,
+    ec_mul_proj_mod_M,
+    eisenstein_mul,
+    eisenstein_norm,
+    find_e7_curves,
+    find_pi_for_e7,
+)
+from .barriers import (
+    verify_algebraic_closure_identities,
+    verify_mellin_thermalization,
+    verify_secp256k1_invariants,
+    verify_two_isogeny_su2_collapse,
+)
+from .cross_trace import (
+    fft_all_mk,
+    run_mk_spectrum_census,
+    verify_all_heegner_cross_traces,
+)
+
+__all__ = [
+    "__version__",
+    "HEEGNER_LIST",
+    "canonical_lift_point",
+    "ec_add_proj_mod_M",
+    "ec_mul_proj_mod_M",
+    "eisenstein_mul",
+    "eisenstein_norm",
+    "find_e7_curves",
+    "find_pi_for_e7",
+    "fft_all_mk",
+    "run_mk_spectrum_census",
+    "verify_all_heegner_cross_traces",
+    "verify_algebraic_closure_identities",
+    "verify_mellin_thermalization",
+    "verify_secp256k1_invariants",
+    "verify_two_isogeny_su2_collapse",
+]
