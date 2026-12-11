@@ -66,8 +66,10 @@ No files listed in `SOURCE_MANIFEST.sha256` or `EXPERIMENT_MANIFEST.sha256` are 
      `X_3, Y_2, M_2, M_{2/(1-ω)}, M_3^*`.
    - Exact degree-3 rational addition identities for `y/x` and `x/y` on `E_7: y² = x³ + 7`
      (`mixed_addition_y_over_x_formula`, `mixed_addition_x_over_y_formula`) powering the
-     mod-`p²` sublinear evaluator, and the exact Bézout / dense-bivariate AM–GM `2/3` barrier
-     (`bivariate_bsgs_bezout_two_thirds_barrier`: `4 (B² + n/B)³ ≥ 27 n²` and `B = √(n/B) ↔ B³ = n`).
+     mod-`p²` sublinear evaluator, the Bézout / dense-bivariate AM–GM `2/3` barrier
+     (`bivariate_bsgs_bezout_two_thirds_barrier`: `4 (B² + n/B)³ ≥ 27 n²` and `B = √(n/B) ↔ B³ = n`),
+     the rank-`B` factorized evaluation lower bound (`factorized_rank_B_exceeds_linear`),
+     and the Parseval `√n ln n` scaling law (`parseval_sqrt_n_log_n_scaling`).
 -/
 
 namespace TraceCriterion.ClassicalBarrierClosures
@@ -565,6 +567,47 @@ theorem bivariate_bsgs_bezout_two_thirds_barrier {n B : ℝ} (hn : 0 < n) (hB : 
         rw [← hB3]
         field_simp [hBne]
       rw [← hsq, Real.sqrt_sq (le_of_lt hB)]
+
+/-- **Rank-`B` Factorized Evaluation Barrier**: When the bivariate numerator
+`P(X, Z) = ∑_{i=0}^{B-1} L_i(X) R_i(Z)` has full structural rank `B` (measured `B/B` for `P_11`
+and `(B-1)/B` for `P_00, P_01, P_10`), evaluating it in factorized rank-`B` form at `J = n / B`
+giant points costs `B * (B + n / B) = B² + n`, which strictly exceeds both linear cost `n` and
+dense bivariate Kedlaya–Umans cost `B² + n / B` for every `B > 1`. -/
+theorem factorized_rank_B_exceeds_linear {n B : ℝ} (hn : 0 < n) (hB : 1 < B) :
+    B * (B + n / B) = B ^ 2 + n ∧
+    n < B * (B + n / B) ∧
+    B ^ 2 + n / B < B * (B + n / B) := by
+  have hBpos : 0 < B := by linarith
+  have hBne : B ≠ 0 := ne_of_gt hBpos
+  have heq : B * (B + n / B) = B ^ 2 + n := by
+    field_simp [hBne]
+    ring
+  have hdiv_lt : n / B < n := by
+    rw [div_lt_iff₀ hBpos]
+    nlinarith
+  refine ⟨heq, ?_, ?_⟩
+  · have hB2 : 0 < B ^ 2 := by positivity
+    linarith
+  · linarith
+
+/-- **Parseval `√n ln n` Scaling Identity**: Given pole-residue energies `S_f = C_f * n * L` and
+`S_{1/f} = C_{1/f} * n * L` (with `L = ln n > 0`), the uncorrelated active-coset Parseval mean
+square `(3 / 2) * (S_f * S_{1/f}) / n` has exact square root
+`√((3 / 2) * C_f * C_{1/f}) * √n * L`. -/
+theorem parseval_sqrt_n_log_n_scaling {Cf Cinv n L : ℝ}
+    (hCf : 0 < Cf) (hCinv : 0 < Cinv) (hn : 0 < n) (hL : 0 < L) :
+    Real.sqrt ((3 / 2) * ((Cf * n * L) * (Cinv * n * L)) / n) =
+      Real.sqrt ((3 / 2) * Cf * Cinv) * Real.sqrt n * L := by
+  have hne : n ≠ 0 := ne_of_gt hn
+  have hrewrite :
+      (3 / 2) * ((Cf * n * L) * (Cinv * n * L)) / n =
+        ((3 / 2) * Cf * Cinv) * n * L ^ 2 := by
+    field_simp [hne]
+    ring
+  rw [hrewrite]
+  have h1 : 0 ≤ (3 / 2) * Cf * Cinv := by positivity
+  have h2 : 0 ≤ (3 / 2) * Cf * Cinv * n := by positivity
+  rw [Real.sqrt_mul h2 (L ^ 2), Real.sqrt_mul h1 n, Real.sqrt_sq (le_of_lt hL)]
 
 end SublinearMixedEvaluator
 

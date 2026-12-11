@@ -1,0 +1,37 @@
+name: Verify Python Suite & Lean 4 Formalization
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package and dependencies
+        run: pip install -e ".[dev]"
+      - name: Verify certified results checksums
+        run: cd results && sha256sum --quiet -c SHA256SUMS
+      - name: Run unit tests
+        run: pytest -v
+      - name: Run full end-to-end verification
+        run: ecdlp-barriers verify --full
+
+  lean4-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (Lean 4.36.0)
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Fetch Mathlib cache & build TraceCriterion
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build TraceCriterion

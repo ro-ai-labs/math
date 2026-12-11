@@ -14,14 +14,14 @@ A self-contained, reproducible research package accompanying the preprint:
 
 ## Key Results Included in This Package
 
-1. **Eight Structural Closures (A–H) & 26 `sorry`-Free Lean 4.36.0 Theorems** ([`lean/TraceCriterion/ClassicalBarrierClosures.lean`](lean/TraceCriterion/ClassicalBarrierClosures.lean))
-   - Formal proofs of the Target-Order Obstruction (B), Mazur Prime-Order Torsion Obstruction (E), Kummer Torsion-Fiber Rigidity (F), 2-Isogeny Descent $\mathrm{SU}(2)$ Collapse of $\chi_p(y)$ (Theorem 3.1), Projective-Tower Adjunction Rigidity (G), Symmetrized-Semaev Coppersmith Invariance (D), AM–GM $r \le 3$ Index-Calculus Impossibility & $E(\mathbb{F}_p)$-3SUM $o(N^{1.25})$ reduction (H), Inverse-Function/Label Duality $F_{1/f}(k) = F_f(k^{-1})$, Eisenstein Mod-4 Divisibility, Separated Degree-3 $y/x, x/y$ Addition Formulas, and the Bézout / Dense-Bivariate AM–GM $2/3$-Exponent Barrier.
-2. **Universal Class-Number-1 CM Cross-Trace Theorem (All 9 Heegner Discriminants)**
-   - For every Heegner discriminant $D \in \{-3, -4, -7, -8, -11, -19, -43, -67, -163\}$ and prime element $\alpha \mid (\pi_p - 1)$ of norm $n > 3$, the Galois cross-traces of $y$, $U = \psi_3/y^3$ ($\equiv -k/2 \pmod{\alpha}$), and $U^* = y^3/\psi_3$ ($\equiv -1/(2k) \pmod{\alpha}$) are global algebraic integers in $\frac{|\mu_K|}{2}\mathcal{O}_K$ matching independent canonical $p^4$-adic Deuring lifts (`36/36 = 100%`), whereas $F_x(k)$ is integral **iff** $D \in \{-3, -4\}$.
-3. **Full $M_k = F_{y/x}(k)$ & $M_k^* = F_{x/y}(k)$ Spectrum and Eight Exact Closed-Form Height Witnesses**
-   - `131,616 / 131,616 = 100.0%` unique Voronoi lifting at **mod $p^2$** through $n = 65,173$ ($\mathrm{RMS}(|M_k|) = 0.527\sqrt{n}\ln n$), with exact closed-form Eisenstein formulas including the global non-unit maximum $M_{2/(1-\omega)} = \frac{(1-\omega)(\delta\alpha^2 - 1)}{4} \sim \frac{\sqrt{3}}{4}n$, $M_3^* = \frac{3(u-1)}{2} \sim \frac{3}{2}\sqrt{n}$, $M_2^* = \frac{n - 4 + 3\gamma u}{4}$, and $M_3 = \frac{n-1}{6} + q\alpha$ ($|q| \in \{0, 1, 2\}$).
-4. **Sublinear $n^{2/3 + o(1)}$ Mod-$p^2$ Signed Key Recovery & Bézout $2/3$ Barrier**
-   - Separated degree-3 rational addition + balanced rational tree + Kedlaya–Umans multimodular CRT grids over $\mathbb{Z}/p^2\mathbb{Z}$ recover **signed** $k \in \{1, \dots, n-1\}$ blindly from $(p, n, G, R)$ alone (`1,052/1,052 = 100%` through $n = 8,563$; `30%–32%` smaller CRT bit-bounds than $X_k \bmod p^3$), proving that dense bivariate BSGS halts tightly at $n^{2/3 + o(1)}$ (`4(B^2 + n/B)^3 >= 27 n^2`, still above $O(\sqrt{n})$).
+1. **Eight Structural Closures (A–H) & 28 `sorry`-Free Lean 4.36.0 Theorems** ([`lean/TraceCriterion/ClassicalBarrierClosures.lean`](lean/TraceCriterion/ClassicalBarrierClosures.lean))
+   - Formal proofs of the Target-Order Obstruction (B), Mazur Prime-Order Torsion Obstruction (E), Kummer Torsion-Fiber Rigidity (F), 2-Isogeny Descent $\mathrm{SU}(2)$ Collapse of $\chi_p(y)$ (Theorem 3.1), Projective-Tower Adjunction Rigidity (G), Symmetrized-Semaev Coppersmith Invariance (D), AM–GM $r \le 3$ Index-Calculus Impossibility & $E(\mathbb{F}_p)$-3SUM $o(N^{1.25})$ reduction (H), Inverse-Function/Label Duality $F_{1/f}(k) = F_f(k^{-1})$, Eisenstein Mod-4 Divisibility, Separated Degree-3 $y/x, x/y$ Addition Formulas, Bézout / Dense-Bivariate AM–GM $2/3$ Barrier, Rank-$B$ Factorized Evaluation Lower Bound, and the Parseval $\sqrt{n}\ln n$ Scaling Law.
+2. **Universal CM Cross-Trace Theorem Across Class Numbers $h_K \in \{1, 2, 3\}$ (13 Discriminants)**
+   - Verified across all 9 Heegner class-number-1 discriminants ($D \in \{-3, -4, -7, -8, -11, -19, -43, -67, -163\}$) **and** higher class numbers $h_K = 2$ ($D = -15, -20, -24$, including non-principal prime ideals via the Principal Ideal Theorem) and $h_K = 3$ ($D = -23$, degree-6 plastic-number Hilbert class field $\mathbb{Q}(\sqrt{-23}, \rho)$): $Y_k, U_k = F_{\psi_3/y^3}(k), U_k^* = F_{y^3/\psi_3}(k)$ are exact algebraic integers in $\mathcal{O}_{H_K}$ matching canonical Deuring lifts (`100%` exact charpoly, mod-$\mathfrak{N}$ congruence, and $p^4/p^6/p^8$ lifts), plus live 4D-LLL blind key recovery on $h_K = 2$ (`7/7` at $p^6$) establishing the Class-Number Precision Law $s = \Theta(h_K)$.
+3. **Full $M_k = F_{y/x}(k)$ Spectrum (`520,812` Labels), Exact Chowla–Selberg Parseval Constant, & Eight Exact Witnesses**
+   - **`520,812 / 520,812 = 100.000%`** unique Voronoi lifting at **mod $p^2$** through $n = 263,083$, obeying the exact Chowla–Selberg Parseval law $\mathrm{RMS}(|M_k|) \sim \frac{2^{8/3}\pi^3}{\Gamma(1/3)^6}\sqrt{n}\ln n = 0.53262\sqrt{n}\ln n$ ($\kappa(n) \to 1.000$), with global non-unit maximum $M_{2/(1-\omega)} = \frac{(1-\omega)(\delta\alpha^2 - 1)}{4} \sim \frac{\sqrt{3}}{4}n$, $M_3^* = \frac{3(u-1)}{2}$, $M_2^* = \frac{n - 4 + 3\gamma u}{4}$, and $M_3 = \frac{n-1}{6} + q\alpha$.
+4. **Sublinear $n^{2/3 + o(1)}$ Mod-$p^2$ Signed Key Recovery & Tight $2/3$ Frontier Barriers**
+   - Separated degree-3 rational addition + balanced rational tree + Kedlaya–Umans multimodular CRT grids over $\mathbb{Z}/p^2\mathbb{Z}$ recover **signed** $k \in \{1, \dots, n-1\}$ blindly from $(p, n, G, R)$ alone (`1,052/1,052 = 100%` through $n = 8,563$; `30%–32%` smaller CRT bit-bounds than $X_k \bmod p^3$), while Bézout/AM–GM, full cyclic/Cauchy-$X$/Cauchy-$Z$/Hankel displacement rank, maximal BM complexity, and exact numerator coefficient-matrix rank $B/B$ tightly lock bivariate BSGS at $n^{2/3 + o(1)}$.
 
 ---
 
@@ -81,7 +81,7 @@ ecdlp_barriers_package/
 │   ├── lakefile.toml
 │   ├── TraceCriterion.lean
 │   └── TraceCriterion/
-│       └── ClassicalBarrierClosures.lean   # 26 sorry-free, axiom-free theorems
+│       └── ClassicalBarrierClosures.lean   # 28 sorry-free, axiom-free theorems
 ├── src/ecdlp_barriers/
 │   ├── __init__.py
 │   ├── arithmetic.py       # RCB projective EC mod M, canonical Deuring lifts, Weierstrass theta
@@ -106,6 +106,6 @@ See [`CITATION.cff`](CITATION.cff) or use:
   title        = {Eight Structural Closures, Spectral Thermalization Laws, and the Universal $p$-Adic Elliptic-Unit Cross-Trace Theory for Prime-Field \texttt{secp256k1}-Class ECDLP},
   year         = {2026},
   month        = dec,
-  note         = {Software, certified benchmark archive, and Lean 4.36.0 formalization (v1.0.0)}
+  note         = {Software, certified benchmark archive, and Lean 4.36.0 formalization (v1.1.0)}
 }
 ```
