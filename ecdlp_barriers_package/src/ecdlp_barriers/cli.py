@@ -14,6 +14,7 @@ from .barriers import (
     verify_two_isogeny_su2_collapse,
 )
 from .cross_trace import run_mk_spectrum_census, verify_all_heegner_cross_traces
+from .reciprocity import run_e7_reciprocity_census, verify_modular_rigidity_i3
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -36,6 +37,9 @@ def main(argv: list[str] | None = None) -> int:
 
     p_rec = sub.add_parser("recover", help="Run mod-p^2 n^{2/3+o(1)} blocked + CRT blind signed-k recovery")
     p_rec.add_argument("--full", action="store_true", help="Run full 7-curve + 2-curve CRT benchmark")
+
+    p_hol = sub.add_parser("reciprocity", help="Verify Holomorphic Eisenstein Reciprocity J_{-3} (mod-p^1, involution) & Modular Rigidity I_3")
+    p_hol.add_argument("--full", action="store_true", help="Run full 9-curve census through n=64,879 (109,638 labels)")
 
     args = parser.parse_args(argv)
     t0 = time.perf_counter()
@@ -75,18 +79,35 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[PASS] {out['total_blind_recoveries']} blind signed recoveries + {len(out['crt'])} CRT runs OK in {out['elapsed_s']}s.")
         return 0
 
+    if args.cmd == "reciprocity":
+        targets = (
+            [31, 67, 139, 199, 829, 2089, 8467, 32503, 64879]
+            if args.full
+            else [31, 67, 139, 199, 829, 2089]
+        )
+        print("Verifying Holomorphic Eisenstein Reciprocity J_{-3}(a, c) & Modular Rigidity I_3(a, c)...")
+        e7_res = run_e7_reciprocity_census(targets=targets, verbose=True)
+        rig_res = verify_modular_rigidity_i3()
+        print(
+            f"[PASS] mod-p^1={e7_res['total_p1_unique']}/{e7_res['total_labels']} | "
+            f"involution={e7_res['total_involution_exact']}/{e7_res['total_labels']} | "
+            f"pure-F_p={e7_res['pure_fp_exact']}/{e7_res['pure_fp_total']} | "
+            f"I_3 rigidity max_diff={rig_res['max_diff']:.2e} in {time.perf_counter() - t0:.2f}s."
+        )
+        return 0
+
     if args.cmd == "verify":
-        print("=== 1/4 Classical Barriers & secp256k1 Invariants ===")
+        print("=== 1/5 Classical Barriers & secp256k1 Invariants ===")
         inv = verify_secp256k1_invariants()
         su2 = verify_two_isogeny_su2_collapse()
         mel = verify_mellin_thermalization()
         alg = verify_algebraic_closure_identities()
         print(f"  [OK] secp256k1 Hasse={inv['hasse_ratio']}, SU(2) chi_y max={su2['chi_y']['max_over_sqrtp']} vs U(4) {su2['chi_y_plus_1']['max_over_sqrtp']}, Mellin={mel['mellin_even_moments_2_4_6']}")
 
-        print("\n=== 2/4 Universal Class-Number-1 Heegner Cross-Trace (All 9 D) ===")
+        print("\n=== 2/5 Universal Class-Number-1 Heegner Cross-Trace (All 9 D) ===")
         heeg = verify_all_heegner_cross_traces(dps=100, verbose=True)
 
-        print("\n=== 3/4 E_7 M_k/M_k* Full-Spectrum Census & Exact Witnesses ===")
+        print("\n=== 3/5 E_7 M_k/M_k* Full-Spectrum Census & Exact Witnesses ===")
         targets = (
             [31, 79, 139, 199, 439, 829, 2000, 4100, 8560, 16500, 32500, 65500]
             if args.full
@@ -94,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         spec = run_mk_spectrum_census(targets=targets, verbose=True)
 
-        print("\n=== 4/4 Mod-p^2 Sublinear n^{2/3+o(1)} Blocked + CRT Blind Recovery ===")
+        print("\n=== 4/5 Mod-p^2 Sublinear n^{2/3+o(1)} Blocked + CRT Blind Recovery ===")
         try:
             from .sublinear_eval import run_sublinear_blind_benchmark
         except ImportError as exc:
@@ -102,6 +123,21 @@ def main(argv: list[str] | None = None) -> int:
             sub_out = {"skipped": str(exc)}
         else:
             sub_out = run_sublinear_blind_benchmark(full=args.full, verbose=True)
+
+        print("\n=== 5/5 Holomorphic Elliptic-Unit Reciprocity J_{-3} & Modular Rigidity I_3 ===")
+        hol_targets = (
+            [31, 67, 139, 199, 829, 2089, 8467, 32503, 64879]
+            if args.full
+            else [31, 67, 139, 199, 829, 2089]
+        )
+        hol_e7 = run_e7_reciprocity_census(targets=hol_targets, verbose=True)
+        hol_rig = verify_modular_rigidity_i3()
+        print(
+            f"  [OK] mod-p^1={hol_e7['total_p1_unique']}/{hol_e7['total_labels']}, "
+            f"involution={hol_e7['total_involution_exact']}/{hol_e7['total_labels']}, "
+            f"pure-F_p={hol_e7['pure_fp_exact']}/{hol_e7['pure_fp_total']}, "
+            f"I_3 max_diff={hol_rig['max_diff']:.2e}"
+        )
 
         report = {
             "version": __version__,
@@ -114,6 +150,7 @@ def main(argv: list[str] | None = None) -> int:
             "heegner_count": len(heeg),
             "spectrum": spec,
             "sublinear_mod_p2": sub_out,
+            "holomorphic_reciprocity": {"e7": hol_e7, "modular_rigidity_i3": hol_rig},
         }
         if args.json_out:
             with open(args.json_out, "w", encoding="utf-8") as fh:

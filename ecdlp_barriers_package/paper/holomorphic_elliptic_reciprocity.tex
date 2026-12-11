@@ -1,0 +1,157 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\OK}{\mathcal{O}_K}
+\newcommand{\OH}{\mathcal{O}_{H_K}}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\RMS}{RMS}
+\DeclareMathOperator{\Tr}{Tr}
+
+\title[Holomorphic Elliptic-Unit Reciprocity Symbols]{Holomorphic Elliptic-Unit Reciprocity Symbols:\\
+Zero-Constant Reciprocity, Universal CM Cross-Traces,\\
+Modular Rigidity, and Pure-$\F_p$ Lifting}
+
+\author{Mihai Cvasnievschi}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We introduce a family of purely meromorphic (weight-$0$) elliptic reciprocity symbols arising from torsion-shift defects of elliptic-unit cross-traces. On any elliptic curve $E/\C$ with a non-$2$-torsion point $U = (x_U, y_U) \in E[m]$ ($m \ge 3$), the three-pole function $f_U(z) = y(z)/(x(z) - x_U)$ has residues $(-1, +\frac{1}{2}, +\frac{1}{2})$ at $O, +U, -U$ summing to zero. Applying the Cauchy Residue Theorem to $f_U(az)f_U(cz)/f_U(z)$ for coprime odd endomorphisms $a, c \in \End(E)$ preserving $\{\pm U\}$ yields exact \emph{zero-constant} anti-symmetric reciprocity $\mathcal{D}_{E,U}(a,c)/c + \mathcal{D}_{E,U}(c,a)/a = 0$ with no reciprocity polynomial.
+
+Specializing to $E_7 : y^2 = x^3 + 7$ ($j=0$, $\Z[\omega]$) with $U \in \ker[1-\omega]^*$ produces the holomorphic Eisenstein symbol $\mathcal{J}_{-3}(a,c) \in \Z[\omega]$, obeying $\mathcal{J}_{-3}(a,c) + \mathcal{J}_{-3}(c,a) = 0$, $\mu_6$-equivariance, periodicity mod $(1-\omega)c$, odd $(1-\omega)$-Euclidean vanishing, a closed-form extremum $\mathcal{J}_{-3}(2,c) = -\epsilon_c^{-2}(c-\epsilon_c)/(2\sqrt{-3})$, an exact duplication-conjugation involution $\mathcal{J}_+(2k^{-1},\alpha) = \delta_\alpha \overline{\mathcal{J}_+(k,\alpha)}$, and a Lean-4-verified pure-$\F_p$ rational formula that lifts uniquely from mod~$p^1$ alone across $109{,}638/109{,}638$ ($100\%$) labels through $n = 64{,}879$ ($\RMS \sim 0.255\ln n$). On $E_{-4}: y^2 = x^3 + x$ ($j=1728$, $\Z[i]$), the $4$-torsion generator $y/(x-1)$ yields a purely real integer-valued symbol $\mathcal{K}_{-4}(a,c) \in \Z$ lifting uniquely as a balanced scalar residue mod~$p^1$ across $21{,}912/21{,}912$ labels ($\RMS \sim 0.219\ln n$), whereas the $\mu_4$-equivariant $2$-torsion generator $xy/(x^2+1)$ exhibits a triple-zero height jump to $\Theta(n)$. On $E_{-7}$ ($D=-7$, $\mu = \{\pm 1\}$), summing over the Galois orbit $\ker[\sqrt{-7}]^*/\{\pm 1\}$ lands in $\mathcal{O}_{-7}$. Finally, for coprime rational integers $\gcd(ac,6)=1$, the $3$-torsion invariant $\mathcal{I}_3(a,c) = \mathcal{D}_{E_\tau,U}(a,c)/(9c) \in \Z$ is strictly modular-rigid (independent of $\tau \in \HH$ and $U \in E_\tau[3]^*$). All key algebraic shift and cancellation identities are machine-checked without \texttt{sorry} in Lean~4.36.0 (36 theorems). We also record why pure-$\F_p$ mod-$p^1$ lifting does not yield a classical $o(\sqrt{n})$ break of \texttt{secp256k1} ECDLP.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+Classical Dedekind sums $s(a,c) = \frac{1}{4c}\sum_{r=1}^{c-1} \cot(\pi r/c)\cot(\pi a r/c)$ obey $s(a,c) + s(c,a) = -\frac{1}{4} + \frac{1}{12}(\frac{a}{c} + \frac{c}{a} + \frac{1}{ac})$. Sczech~\cite{Sczech1984} lifted Dedekind sums to complex multiplication (CM) lattices $\Lambda = \OK$ via the non-holomorphic Kronecker--Eisenstein series $E_1(z,\Lambda)$. However, $E_1$ is non-holomorphic, and on the Eisenstein lattice $\Z[\omega]$ ($\Aut(E) = \mu_6$), weight-$2$ equivariance forces Sczech's untwisted sum to vanish identically, prompting Ito~\cite{Ito1987} to introduce non-holomorphic weight-$3$ sums with a nontrivial rational reciprocity defect.
+
+Motivated by $p$-adic elliptic-unit cross-traces $M(a,c) = \frac{1}{2}\sum_{P \in \ker[c]^*} f(aP)/f(P)$ on $E_7: y^2 = x^3 + 7$ ($f = y/x$), we observe that the three-term Liouville--Zeta identity
+\begin{equation}\label{eq:liouville}
+\frac{y(z)}{x(z)} \;=\; -Z(z) + \frac{1}{2} Z(z - U_1) + \frac{1}{2} Z(z + U_1) \qquad (U_1 \in \ker[1-\omega]^*)
+\end{equation}
+eliminates the non-holomorphic $\bar{z}$ term while preserving weight $1$. Comparing $M(a,c)$ against its torsion translate cancels all pole residues at the origin and yields a genuinely new \emph{holomorphic} reciprocity symbol defined on every elliptic curve over~$\C$.
+
+\section{Universal Zero-Constant Holomorphic Reciprocity}
+
+\begin{theorem}[Universal Zero-Constant Reciprocity]\label{thm:universal}
+Let $E/\C : y^2 = x^3 + Ax + B$ be an elliptic curve with Weierstrass coordinates $(x(z), y(z)) = (\wp(z), \frac{1}{2}\wp'(z))$, and let $U = (x_U, y_U) \in E[m]$ ($m \ge 3$) be any non-$2$-torsion point. Put $f_U(z) := y(z)/(x(z) - x_U) \in \C(E)$. For any coprime nonzero endomorphisms $a, c \in \End(E)$ with $\gcd(\deg(ac), 2) = 1$ preserving the set $\{\pm U\}$, define
+\[
+\mathcal{D}_{E,U}(a,c) \;:=\; \sum_{P \in \ker[c]^*} \left[\frac{f_U(aP)}{f_U(P)} - \frac{1}{2}\!\left(\frac{f_U(a(P+U))}{f_U(P+U)} + \frac{f_U(a(P-U))}{f_U(P-U)}\right)\right].
+\]
+Then
+\begin{equation}\label{eq:zero-const}
+\frac{\mathcal{D}_{E,U}(a,c)}{c} \;+\; \frac{\mathcal{D}_{E,U}(c,a)}{a} \;=\; 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $y_U \neq 0$, we have $\operatorname{div}(f_U) = (T_1)+(T_2)+(T_3)-(O)-(U)-(-U)$ with simple-pole residues $\Res_O(f_U) = -1$ and $\Res_{\pm U}(f_U) = +\frac{1}{2}$. Consider the elliptic function $H_U(z) := f_U(az)f_U(cz)/f_U(z)$. Because $a, c$ are odd, both permute $\{T_1, T_2, T_3\}$, so $H_U$ vanishes to order $1$ at every $2$-torsion point. At the shared poles $\{O, +U, -U\}$,
+\[
+\Res_O(H_U) + \Res_{+U}(H_U) + \Res_{-U}(H_U) \;=\; -\frac{1}{ac} + \frac{1}{2ac} + \frac{1}{2ac} \;=\; 0.
+\]
+All remaining poles of $H_U$ are simple poles at $\ker[c]^* \cup (\pm U + \ker[c]^*)$ (whose residues sum to $-\mathcal{D}_{E,U}(a,c)/c$) and at $\ker[a]^* \cup (\pm U + \ker[a]^*)$ (whose residues sum to $-\mathcal{D}_{E,U}(c,a)/a$). By the Cauchy Residue Theorem on $\C/\Lambda$, the sum of all residues vanishes, giving~\eqref{eq:zero-const}.
+\end{proof}
+
+\begin{corollary}[B\'ezout Divisibility --- Lean~4 \texttt{zero\_constant\_reciprocity\_divisibility}]\label{cor:bezout}
+In any commutative integral domain $R$, if $u a + v c = 1$, $a, c \neq 0$, and $a D_1 + c D_2 = 0$, then $c \mid D_1$, $a \mid D_2$, and the quotients $J_1 = D_1/c$, $J_2 = D_2/a$ satisfy $J_1 + J_2 = 0$.
+\end{corollary}
+
+\section{The Holomorphic Eisenstein Symbol $\mathcal{J}_{-3}(a,c) \in \Z[\omega]$ on $E_7$}
+
+Take $E_7: y^2 = x^3 + 7$ ($\End(E_7) = \Z[\omega]$, $\omega = \frac{-1+\sqrt{-3}}{2}$) and $U = (0, \sqrt{7}) \in \ker[1-\omega]^*$, so $f_U = y/x$ and $\mathcal{D}_{E_7,U}(a,c) = 2M(a,c) - M^{(A)}(a,c)$. For coprime $a, c \in \Z[\omega]$ with $\gcd(ac, 6) = 1$, define
+\[
+\mathcal{J}_{-3}(a,c) \;:=\; \frac{2M(a,c) - M^{(A)}(a,c)}{3\sqrt{-3}\,c}.
+\]
+
+\begin{theorem}[Eisenstein Reciprocity, Pure-$\F_p$ Formula, and Duplication Involution]\label{thm:e7}
+Let $a, c \in \Z[\omega]$ be coprime with $\gcd(ac, 6) = 1$, and let $\epsilon_c \in \mu_6$ satisfy $c \equiv \epsilon_c \pmod{2(1-\omega)}$.
+\begin{enumerate}
+\item \emph{Zero-constant reciprocity, equivariance, and periodicity:} $\mathcal{J}_{-3}(a,c) \in \Z[\omega]$, $\mathcal{J}_{-3}(a,c) + \mathcal{J}_{-3}(c,a) = 0$ ($34/34$ pairs to $<10^{-118}$), $\mathcal{J}_{-3}(\epsilon_1 a, \epsilon_2 c) = \epsilon_1^{-1}\epsilon_2^{-1}\mathcal{J}_{-3}(a,c)$ ($36/36$), and $\mathcal{J}_{-3}(a + (1-\omega)qc, c) = \mathcal{J}_{-3}(a,c)$ ($34/34$).
+\item \emph{Pure-$\F_p$ radical-free formula (Lean~4):} On $E_7$ with $v^2 = 7$, $f(P + U) = (3v - y(P))/(2x(P))$, and averaging over $\pm U$ cancels $v$ identically:
+\[
+\mathcal{J}_+(k,\alpha) \;=\; \frac{21}{\sqrt{-3}\,\alpha}\sum_{P \in H^*} \frac{x(P)(y(kP)-y(P))}{x(kP)\,y(P)\,(56 - x(P)^3)}
+\;=\; -\frac{21}{4\sqrt{-3}\,\alpha}\sum_{P \in H^*} \frac{x(P)^2(y(kP)-y(P))}{x(kP)\,y(P)^3\,x(2P)}.
+\]
+Whenever $(7/p) = -1$, $56 - x^3 = 63 - y^2 \neq 0$ unconditionally on $E_7(\F_p)$. In the formal group parameter $t = -x/y$, the summand vanishes to order $6$: $63(k^2 - k^{-1})t^6 + O(t^{12})$.
+\item \emph{Duplication-conjugation involution:} With $\delta_\alpha \in \mu_3$ defined by $\alpha \equiv \delta_\alpha \pmod 2$,
+\[
+\mathcal{J}_+(2k^{-1},\alpha) \;=\; \delta_\alpha \cdot \overline{\mathcal{J}_+(k,\alpha)} \qquad \forall\, k \in (\Z/n\Z)^\times
+\]
+(verified on $109{,}638/109{,}638$ labels across $9$ curves through $n = 64{,}879$).
+\item \emph{Closed-form extremum and odd Euclidean vanishing:} $\mathcal{J}_{-3}(2,c) = -\epsilon_c^{-2}(c-\epsilon_c)/(2\sqrt{-3})$, yielding $|\mathcal{J}_+(k,\alpha)| \le \frac{\sqrt{n}+1}{2\sqrt{3}} \approx 0.2887\sqrt{n} < 0.5\sqrt{p}$ and $109{,}638/109{,}638 = 100.0000\%$ unique global Voronoi lifting from mod~$p^1$ alone ($\RMS(|\mathcal{J}_+|) \sim 0.255\ln n$, $9.4\%$ exact zeros at $n=64{,}879$). Whenever odd $(1-\omega)$-Euclidean reduction of $(a,c)$ reaches a unit, $\mathcal{J}_{-3}(a,c) = 0$ ($504/504 = 100\%$). For odd coprime $(r,c)$, $2\mathcal{J}_{-3}(2r,c) + \mathcal{J}_{-3}(c,r) + \mathcal{J}_{-3}^{(2)}(c,r) = 2\mathcal{J}_{-3}(2,c)/r$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Certified pure-$\F_p$ mod-$p^1$ Voronoi lifting and duplication-involution census of $\mathcal{J}_+(k,\alpha)$ on $E_7$.}
+\label{tab:e7}
+\small
+\begin{tabular}{@{}rrlrrrrr@{}}
+\toprule
+$p$ & $n$ & $\alpha \in \Z[\omega]$ & Mod-$p^1$ Unique & Involution Exact & $\max|\mathcal{J}_+|/\sqrt{p}$ & $\RMS$ & Zeros \\
+\midrule
+43 & 31 & $6+\omega$ & 30/30 & 30/30 & 0.26414 & 1.0000 & 12 (40.0\%) \\
+67 & 79 & $-3+7\omega$ & 78/78 & 78/78 & 0.32323 & 1.1266 & 27 (34.6\%) \\
+163 & 139 & $13+3\omega$ & 138/138 & 138/138 & 0.28241 & 1.3022 & 36 (26.1\%) \\
+211 & 199 & $13+15\omega$ & 198/198 & 198/198 & 0.30008 & 1.4302 & 45 (22.7\%) \\
+823 & 829 & $13+33\omega$ & 828/828 & 828/828 & 0.29783 & 1.8198 & 150 (18.1\%) \\
+2,143 & 2,089 & $48+43\omega$ & 2,088/2,088 & 2,088/2,088 & 0.28248 & 1.9780 & 336 (16.1\%) \\
+8,467 & 8,563 & $-3+91\omega$ & 8,562/8,562 & 8,562/8,562 & 0.29181 & 2.3335 & 1,044 (12.2\%) \\
+32,503 & 32,839 & $-130+77\omega$ & 32,838/32,838 & 32,838/32,838 & 0.28891 & 2.6487 & 3,186 (9.7\%) \\
+65,167 & 64,879 & $265+243\omega$ & 64,878/64,878 & 64,878/64,878 & 0.28916 & 2.8210 & 6,075 (9.4\%) \\
+\midrule
+\textbf{Total} & --- & --- & \textbf{109,638/109,638} & \textbf{109,638/109,638} & $\to \frac{1}{2\sqrt{3}}$ & $O(\ln n)$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Gaussian Symbols on $E_{-4}$, $D=-7$ Galois Trace, and Modular Rigidity}
+
+\begin{theorem}[Twin Gaussian Symbols and Zero-Multiplicity Height Contrast]\label{thm:e4}
+On $E_{-4}: y^2 = x^3 + x$ ($\End(E_{-4}) = \Z[i]$):
+\begin{enumerate}
+\item For $Q_1 = (1, \sqrt{2}) \in E_{-4}[4]$ and $f_{Q_1} = y/(x-1)$ (simple zeros at $T_0, T_{\pm i}$), the symbol $\mathcal{K}_{-4}(a,c) := \mathcal{D}_{Q_1}(a,c)/(4ic)$ lies in $\Z$ (purely real integers!), obeys $\mathcal{K}_{-4}(a,c) + \mathcal{K}_{-4}(c,a) = 0$ ($26/26$ to $<10^{-106}$), satisfies the Lean-4-verified shift identity $f_{Q_1}(P + Q_1) = (x+1)(\sqrt{2}\,x - y)/(2x(x-1))$ and pure-$\F_p$ summand cancellation, has $\RMS \sim 0.219\ln n$, and lifts uniquely as a balanced scalar residue mod~$p^1$ across $21{,}912/21{,}912 = 100.0000\%$ labels through $n = 16{,}057$ ($\max|\mathcal{K}_{-4}|/\sqrt{p} \le 0.245$; direct $\F_p$ recovery verified $328/328 = 100\%$).
+\item For the $\mu_4$-equivariant generator $g(z) = xy/(x^2+1)$ ($\operatorname{div}(g) = 3(T_0)-(O)-(T_{+i})-(T_{-i})$), $\mathcal{J}_{-4}(a,c) := \mathcal{D}_{T_{\pm i}}(a,c)/(8c) \in \Z[i]$ obeys $\mathcal{J}_{-4}(a,c) + \mathcal{J}_{-4}(c,a) = 0$ ($35/35$ to $<10^{-106}$), $\mu_4$-equivariance ($16/16$), periodicity mod~$2c$, Lean-4-verified shift $g(P+T_{+i}) = -y(x+i)/(2x(x-i))$, and $O(t^4)$ formal-group vanishing. Its triple zero at $T_0$ creates $O(n^{3/2})$ near-pole terms, raising $\RMS(|\mathcal{J}_{-4}|)$ to $\Theta(n) \approx 0.53 n$ (in sharp contrast to $O(\ln n)$ for simple-zero generators).
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Ramified $D=-7$ Galois-Trace Symbol and Modular Rigidity over $\HH$]\label{prop:d7-rigid}
+\begin{enumerate}
+\item On $E_{-7}: y^2 = x^3 - 35x + 98$ ($\mathcal{O}_{-7} = \Z[\frac{1+\sqrt{-7}}{2}]$, $\mu = \{\pm 1\}$), summing $\mathcal{D}_{U_j}(a,c)$ over the three Galois-conjugate pairs $\pm U_j \in \ker[\sqrt{-7}]^*/\{\pm 1\}$ cancels the cubic irrationality $x(U_j)$ and produces $\mathcal{J}_{-7}(a,c) = \frac{1}{\sqrt{-7}\,c}\sum_{j=1}^3 \mathcal{D}_{U_j}(a,c) \in \mathcal{O}_{-7}$ with zero-constant reciprocity ($\mathcal{J}_{-7}(-3+4\omega_7, -5-2\omega_7) = +1$ to $1.1\times 10^{-100}$, reciprocity residual $1.55\times 10^{-100}$).
+\item For coprime rational integers $a, c \in \Z$ with $\gcd(ac, 6) = 1$, the $3$-torsion invariant $\mathcal{I}_3(a,c) := \mathcal{D}_{E_\tau, U}(a,c)/(9c) \in \Z$ is strictly independent of $\tau \in \HH$ and $U \in E_\tau[3]^*$ (verified to $<10^{-69}$ across $E_7$, non-CM $y^2 = x^3+3x-1$ [$j = 6912/5$], non-CM $y^2 = x^3+9x+2$ [$j = 11664/7$], and generic $\tau = 0.17 + 1.37i$ for both $U=1/3$ and $U=\tau/3$), taking exact integer values across all $44$ coprime pairs $a < c \le 29$ (e.g., $\mathcal{I}_3(5,11)=-1$, $\mathcal{I}_3(7,13)=+1$, $\mathcal{I}_3(11,23)=-2$, $\mathcal{I}_3(13,25)=+2$).
+\end{enumerate}
+\end{proposition}
+
+\section{Universal CM Cross-Traces ($h_K \in \{1,2,3\}$) and Cryptographic Scope}
+
+These reciprocity symbols sit within our broader universal CM cross-trace framework: across all $9$ Heegner $h_K=1$ discriminants ($36/36$) and higher class numbers $h_K=2$ ($D \in \{-15,-20,-24\}$, including non-principal prime ideals via the Principal Ideal Theorem) and $h_K=3$ ($D=-23$, degree-$6$ Hilbert class field $\Q(\sqrt{-23},\rho)$ with $\rho^3-\rho-1=0$, $36/36$), canonical cross-traces $F_f(k)$ are exact algebraic integers in $\OH$ matching $p$-adic Deuring lifts, while on $E_7$ the Chowla--Selberg formula yields $\RMS(|M_k|) \sim \frac{2^{8/3}\pi^3}{\Gamma(1/3)^6}\sqrt{n}\ln n = 0.53262283\dots\sqrt{n}\ln n$ ($520{,}812/520{,}812$ unique mod-$p^2$ Voronoi lifts through $n=263{,}083$).
+
+\begin{remark}[Honest Cryptographic Positioning]
+Despite $100\%$ unique global lifting of $\mathcal{J}_+(k,\alpha)$ and $\mathcal{K}_{-4}(k,\alpha)$ from pure $\F_p$ (mod~$p^1$), these symbols do \emph{not} provide a classical $o(\sqrt{n})$ break of \texttt{secp256k1} ECDLP: (i) evaluating the sum over $H^*$ faces full bivariate numerator coefficient-matrix rank $B/B$, maximal Berlekamp--Massey complexity, and the Lean-4-formalized Bézout/AM--GM $\tilde{O}(n^{2/3})$ evaluator barrier; and (ii) dividing by $\alpha$ compresses height from $\Theta(\sqrt{n}\ln n)$ to $O(\ln n)$, making the map strongly many-to-one ($9.4\%$–$26.3\%$ exact zeros, $O(\log\log n)$ bits of entropy).
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Sczech1984} R.~Sczech, \emph{Dedekindsummen mit elliptischen Funktionen}, Invent.\ Math.\ \textbf{76} (1984), 523--551.
+\bibitem{Ito1987} H.~Ito, \emph{On a property of elliptic Dedekind sums}, J.\ Number Theory \textbf{27} (1987), 17--21.
+\end{thebibliography}
+
+\end{document}

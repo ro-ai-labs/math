@@ -13,6 +13,11 @@ from ecdlp_barriers.cross_trace import (
     run_mk_spectrum_census,
     verify_all_heegner_cross_traces,
 )
+from ecdlp_barriers.reciprocity import (
+    j2_closed_form_eisenstein,
+    run_e7_reciprocity_census,
+    verify_modular_rigidity_i3,
+)
 
 
 class TestEcdlpBarriers(unittest.TestCase):
@@ -64,6 +69,25 @@ class TestEcdlpBarriers(unittest.TestCase):
         res = run_sublinear_blind_benchmark(full=False, verbose=False)
         self.assertEqual(res["total_blind_recoveries"], 42)
         self.assertEqual(len(res["crt"]), 4)
+
+    def test_holomorphic_eisenstein_reciprocity_and_mod_p1_lifting(self):
+        res = run_e7_reciprocity_census(
+            targets=[31, 67, 139, 199],
+            verify_pure_fp_targets=[31, 79],
+            verbose=False,
+        )
+        self.assertEqual(res["total_p1_unique"], res["total_labels"])
+        self.assertEqual(res["total_involution_exact"], res["total_labels"])
+        self.assertEqual(res["pure_fp_exact"], res["pure_fp_total"])
+        self.assertEqual(res["pure_fp_total"], 108)
+        self.assertEqual(j2_closed_form_eisenstein((6, 1)), (-2, -1))
+
+    def test_modular_rigidity_i3_over_upper_half_plane(self):
+        res = verify_modular_rigidity_i3()
+        self.assertLess(res["max_diff"], 1e-8)
+        self.assertEqual(res["values"]["(5,7)"], 0)
+        self.assertEqual(res["values"]["(5,11)"], -1)
+        self.assertEqual(res["values"]["(7,13)"], 1)
 
 
 if __name__ == "__main__":

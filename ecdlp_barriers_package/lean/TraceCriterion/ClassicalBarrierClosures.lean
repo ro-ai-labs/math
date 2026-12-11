@@ -150,11 +150,14 @@ theorem nsmul_bijective_of_coprime {G : Type*} [AddCommGroup G] [Fintype G] {m :
       rw [natCast_zsmul, card_nsmul_eq_zero]
     have h1 : (1 : ℤ) • x = ((m : ℤ) * a + (Fintype.card G : ℤ) * b) • x := by
       rw [← hbez]
-    rw [one_zsmul, add_zsmul, mul_comm (Fintype.card G : ℤ) b, mul_zsmul, hcard, zsmul_zero,
-      add_zero] at h1
+    rw [one_zsmul, add_zsmul, mul_comm (Fintype.card G : ℤ) b] at h1
+    have hzero : (b * (Fintype.card G : ℤ)) • x = 0 := by
+      rw [mul_zsmul, hcard, zsmul_zero]
+    rw [hzero, add_zero] at h1
     exact h1.symm
   refine ⟨?_, ?_⟩
   · intro x y hxy
+    dsimp only at hxy
     have hx : a • (m • x) = x := by
       rw [← natCast_zsmul, ← mul_zsmul, mul_comm a (m : ℤ)]
       exact hcancel x
@@ -164,6 +167,7 @@ theorem nsmul_bijective_of_coprime {G : Type*} [AddCommGroup G] [Fintype G] {m :
     rw [← hx, ← hy, hxy]
   · intro y
     refine ⟨a • y, ?_⟩
+    dsimp only
     rw [← natCast_zsmul, ← mul_zsmul]
     exact hcancel y
 
@@ -255,19 +259,42 @@ theorem adjunction_complete_intersection_classification (L : List ℕ)
     simp
   | [a] =>
     have ha : 2 ≤ a := hge a (by simp)
-    simp
-    omega
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+    constructor
+    · intro h
+      left
+      congr 1
+      omega
+    · rintro (h | h)
+      · injection h with ha3
+        omega
+      · cases h
   | [a, b] =>
     have ha : 2 ≤ a := hge a (by simp)
     have hb : 2 ≤ b := hge b (by simp)
-    simp
-    omega
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+    constructor
+    · intro h
+      right
+      have ha2 : a = 2 := by omega
+      have hb2 : b = 2 := by omega
+      simp [ha2, hb2]
+    · rintro (h | h)
+      · cases h
+      · injection h with ha2 hrest
+        injection hrest with hb2 _
+        omega
   | a :: b :: c :: rest =>
     have ha : 2 ≤ a := hge a (by simp)
     have hb : 2 ≤ b := hge b (by simp)
     have hc : 2 ≤ c := hge c (by simp)
-    simp only [List.map_cons, List.sum_cons, List.cons.injEq, reduceCtorEq, or_self, iff_false]
-    omega
+    simp only [List.map_cons, List.sum_cons]
+    constructor
+    · intro h
+      omega
+    · rintro (h | h)
+      · cases h
+      · cases h
 
 end ClosureG
 
@@ -345,7 +372,6 @@ theorem r4_3sum_exponent_balance {p M : ℝ} (hp : 0 < p) (hM : 0 < M) (hbal : p
   · change p / M ^ 3 = M ^ 2
     rw [hbal]
     field_simp [hM3]
-    ring
   · have hpsq : Real.sqrt p ^ 2 = p := Real.sq_sqrt (le_of_lt hp)
     calc
       Real.sqrt p ^ 4 = (Real.sqrt p ^ 2) ^ 2 := by ring
@@ -378,7 +404,6 @@ theorem sign_free_cross_trace_ratio {K : Type*} [Field K] {k Tx Ty : K}
     Tx / Ty = k := by
   rw [hTx, hTy]
   field_simp [h2, hk]
-  ring
 
 /-- **Single-Trace Signed Key Recovery (`M_k = F_{y/x}(k)`)**: Because `y/x` has order `-1` at `O`,
 its single cross-trace satisfies `M = -(2 * k)⁻¹ (mod α)`, recovering signed `k` directly via
@@ -399,8 +424,12 @@ theorem mixed_star_linear_recovery_and_checksum {K : Type*} [Field K] {k M Mstar
   · rw [hMs]
     field_simp [h2]
   · rw [hM, hMs]
-    field_simp [h2, hk]
-    ring
+    have h4 : (4 : K) ≠ 0 := by
+      have h4eq : (4 : K) = 2 * 2 := by ring
+      rw [h4eq]
+      exact mul_ne_zero h2 h2
+    field_simp [h2, h4, hk]
+    norm_num
 
 /-- **Universal Inverse-Function / Label Duality (`F_{1/f}(k) = F_f(k⁻¹)`)**: For any finite index
 set `S`, bijection `σ : S ≃ S` (multiplication by `k` on `H*/±`), and function `f : S → K`,
@@ -495,9 +524,7 @@ theorem mixed_addition_y_over_x_formula {K : Type*} [Field K] {X Y u v : K}
       (v * (X ^ 3 + 3 * X ^ 2 * u + 28) - Y * (3 * X * u ^ 2 + u ^ 3 + 28)) /
         ((X - u) * (X ^ 2 * u + X * u ^ 2 + 14 - 2 * v * Y)) := by
     field_simp [hne, hNx]
-    ring
-  rw [hred]
-  field_simp [hne, hNx, hDf]
+  rw [hred, div_eq_div_iff (mul_ne_zero hne hNx) hDf]
   linear_combination
     2 * v * (-X + u) * (X * u ^ 3 - 14 * X - 42 * u) * hP -
     2 * Y * (-X + u) * (X ^ 3 * u - 42 * X - 14 * u) * hA
@@ -520,9 +547,7 @@ theorem mixed_addition_x_over_y_formula {K : Type*} [Field K] {X Y u v : K}
       ((X - u) * (X ^ 2 * u + X * u ^ 2 + 14 - 2 * v * Y)) /
         (v * (X ^ 3 + 3 * X ^ 2 * u + 28) - Y * (3 * X * u ^ 2 + u ^ 3 + 28)) := by
     field_simp [hne, hNy]
-    ring
-  rw [hred]
-  field_simp [hne, hNy, hDinv]
+  rw [hred, div_eq_div_iff hNy hDinv]
   linear_combination
     (3 * X * u ^ 2 + u ^ 3 + 28) * (X * u ^ 3 - 14 * X - 42 * u) * hP -
     (X ^ 3 + 3 * X ^ 2 * u + 28) * (X ^ 3 * u - 42 * X - 14 * u) * hA
@@ -581,7 +606,6 @@ theorem factorized_rank_B_exceeds_linear {n B : ℝ} (hn : 0 < n) (hB : 1 < B) :
   have hBne : B ≠ 0 := ne_of_gt hBpos
   have heq : B * (B + n / B) = B ^ 2 + n := by
     field_simp [hBne]
-    ring
   have hdiv_lt : n / B < n := by
     rw [div_lt_iff₀ hBpos]
     nlinarith
@@ -603,12 +627,300 @@ theorem parseval_sqrt_n_log_n_scaling {Cf Cinv n L : ℝ}
       (3 / 2) * ((Cf * n * L) * (Cinv * n * L)) / n =
         ((3 / 2) * Cf * Cinv) * n * L ^ 2 := by
     field_simp [hne]
-    ring
   rw [hrewrite]
   have h1 : 0 ≤ (3 / 2) * Cf * Cinv := by positivity
   have h2 : 0 ≤ (3 / 2) * Cf * Cinv * n := by positivity
   rw [Real.sqrt_mul h2 (L ^ 2), Real.sqrt_mul h1 n, Real.sqrt_sq (le_of_lt hL)]
 
 end SublinearMixedEvaluator
+
+/-! ## Section 10: Holomorphic Elliptic-Unit Reciprocity Identities (Wave 4)
+
+Formalizes the exact algebraic shift identities, radical-free pure-`𝔽_p` summand
+cancellations, unconditional non-vanishing of `56 - x³` on `E_7(𝔽_p)` when `(7/p) = -1`,
+and the zero-constant reciprocity divisibility mechanism for `E_7: y² = x³ + 7` (`j = 0`)
+and `E_{-4}: y² = x³ + x` (`j = 1728`). -/
+
+section HolomorphicReciprocityIdentities
+
+/-- **Zero-Constant Reciprocity Divisibility**: In any commutative integral domain `R`,
+if `a` and `c` are coprime (`IsCoprime a c`) and nonzero, and `a * D1 + c * D2 = 0`
+(the Cauchy residue zero-constant reciprocity relation), then `c ∣ D1`, `a ∣ D2`, and
+the integral quotients `J1 = D1 / c` and `J2 = D2 / a` obey exact anti-symmetric
+reciprocity `J1 + J2 = 0`. -/
+theorem zero_constant_reciprocity_divisibility {R : Type*} [CommRing R] [IsDomain R]
+    {a c D1 D2 : R} (hcop : ∃ u v : R, u * a + v * c = 1) (ha : a ≠ 0) (hc : c ≠ 0)
+    (hrec : a * D1 + c * D2 = 0) :
+    (c ∣ D1 ∧ a ∣ D2) ∧
+    (∀ J1 J2 : R, D1 = c * J1 → D2 = a * J2 → J1 + J2 = 0) := by
+  rcases hcop with ⟨u, v, huv⟩
+  have hcD1 : c ∣ D1 := by
+    refine ⟨v * D1 - u * D2, ?_⟩
+    calc
+      D1 = (u * a + v * c) * D1 := by rw [huv, one_mul]
+      _ = u * (a * D1 + c * D2) + c * (v * D1 - u * D2) := by ring
+      _ = c * (v * D1 - u * D2) := by rw [hrec, mul_zero, zero_add]
+  have haD2 : a ∣ D2 := by
+    refine ⟨u * D2 - v * D1, ?_⟩
+    calc
+      D2 = (u * a + v * c) * D2 := by rw [huv, one_mul]
+      _ = v * (a * D1 + c * D2) + a * (u * D2 - v * D1) := by ring
+      _ = a * (u * D2 - v * D1) := by rw [hrec, mul_zero, zero_add]
+  refine ⟨⟨hcD1, haD2⟩, ?_⟩
+  intro J1 J2 hD1 hD2
+  have hprod : (a * c) * (J1 + J2) = 0 := by
+    calc
+      (a * c) * (J1 + J2) = a * (c * J1) + c * (a * J2) := by ring
+      _ = a * D1 + c * D2 := by rw [← hD1, ← hD2]
+      _ = 0 := hrec
+  rcases mul_eq_zero.mp hprod with hac | hsum
+  · exact absurd hac (mul_ne_zero ha hc)
+  · exact hsum
+
+/-- **`E_7` 3-Torsion Shift Identity (`y / x`)**: On `E_7: y² = x³ + 7` over any field `K`
+with `char(K) ≠ 2`, let `U = (0, v)` with `v² = 7` be a non-trivial `ker[1 - ω]` 3-torsion
+point and `P = (x, y)` with `x ≠ 0` and `v * y ≠ 7`. For the chord point `P + U = (x', y')`
+with slope `λ = (y - v) / x`, `x' = λ² - x`, `y' = -λ * x' - v`, we have `x' ≠ 0` and
+`f(P + U) = y' / x' = (3 * v - y) / (2 * x)`. -/
+theorem e7_three_torsion_shift_y_over_x {K : Type*} [Field K]
+    {x y v : K} (h2 : (2 : K) ≠ 0) (hP : y ^ 2 = x ^ 3 + 7) (hv : v ^ 2 = 7)
+    (hx : x ≠ 0) (hvy : 7 - v * y ≠ 0) :
+    let lam := (y - v) / x
+    let xp := lam ^ 2 - x
+    let yp := -lam * xp - v
+    xp ≠ 0 ∧ yp / xp = (3 * v - y) / (2 * x) := by
+  intro lam xp yp
+  have hxp : xp = 2 * (7 - v * y) / x ^ 2 := by
+    dsimp only [xp, lam]
+    field_simp [hx]
+    linear_combination hP + hv
+  have hxp_ne : xp ≠ 0 := by
+    rw [hxp]
+    exact div_ne_zero (mul_ne_zero h2 hvy) (pow_ne_zero 2 hx)
+  refine ⟨hxp_ne, ?_⟩
+  rw [div_eq_div_iff hxp_ne (mul_ne_zero h2 hx)]
+  have hmul : 2 * x * yp - (3 * v - y) * xp =
+      (-2 * (y + v) * (7 - v * y) - 2 * x ^ 3 * v) / x ^ 2 := by
+    dsimp only [yp, lam]
+    rw [hxp]
+    field_simp [hx]
+    ring
+  have hnum : -2 * (y + v) * (7 - v * y) - 2 * x ^ 3 * v = 0 := by
+    linear_combination 2 * v * hP + 2 * y * hv
+  have hdiff : 2 * x * yp - (3 * v - y) * xp = 0 := by
+    rw [hmul, hnum, zero_div]
+  linear_combination hdiff
+
+/-- **`E_7` Holomorphic Reciprocity Radical-Free Summand Cancellation**: On `E_7: y² = x³ + 7`
+with `v² = 7`, averaging the `+U` and `-U` 3-torsion shifts of `f = y / x` cancels `v`
+identically and produces the pure-`𝔽_p` rational summand
+`63 * x * (y_k - y) / (x_k * y * (56 - x³))`. -/
+theorem e7_holomorphic_reciprocity_summand_cancellation {K : Type*} [Field K]
+    {x y xk yk v : K} (h2 : (2 : K) ≠ 0) (hP : y ^ 2 = x ^ 3 + 7) (hv : v ^ 2 = 7)
+    (hx : x ≠ 0) (hxk : xk ≠ 0) (hy : y ≠ 0)
+    (hp : 3 * v - y ≠ 0) (hm : -3 * v - y ≠ 0) (h56 : 56 - x ^ 3 ≠ 0) :
+    (yk * x) / (xk * y) -
+      (1 / 2 : K) * (((3 * v - yk) / (2 * xk)) / ((3 * v - y) / (2 * x)) +
+        ((-3 * v - yk) / (2 * xk)) / ((-3 * v - y) / (2 * x))) =
+      (63 * x * (yk - y)) / (xk * y * (56 - x ^ 3)) := by
+  have hprod : (3 * v - y) * (-3 * v - y) = -(56 - x ^ 3) := by
+    linear_combination hP - 9 * hv
+  have hr1 : ((3 * v - yk) / (2 * xk)) / ((3 * v - y) / (2 * x)) =
+      (x * (3 * v - yk)) / (xk * (3 * v - y)) := by
+    field_simp [h2, hx, hxk, hp]
+  have hr2 : ((-3 * v - yk) / (2 * xk)) / ((-3 * v - y) / (2 * x)) =
+      (x * (-3 * v - yk)) / (xk * (-3 * v - y)) := by
+    field_simp [h2, hx, hxk, hm]
+  rw [hr1, hr2]
+  have hsum :
+      (x * (3 * v - yk)) / (xk * (3 * v - y)) + (x * (-3 * v - yk)) / (xk * (-3 * v - y)) =
+        (x * ((3 * v - yk) * (-3 * v - y) + (-3 * v - yk) * (3 * v - y))) /
+          (xk * ((3 * v - y) * (-3 * v - y))) := by
+    rw [div_add_div _ _ (mul_ne_zero hxk hp) (mul_ne_zero hxk hm),
+      div_eq_div_iff (mul_ne_zero (mul_ne_zero hxk hp) (mul_ne_zero hxk hm))
+        (mul_ne_zero hxk (mul_ne_zero hp hm))]
+    ring
+  rw [hsum, hprod]
+  field_simp [h2, hxk, hy, h56]
+  linear_combination 2 * yk * hP - 18 * y * hv
+
+/-- **Unconditional Non-Vanishing of `56 - x³` on `E_7(𝔽_p)` when `(7/p) = -1`**:
+Over any field `K` with `char(K) ≠ 3` in which `7` is not a square (including `secp256k1`
+and every prime `p` with `(7/p) = -1`), every affine point `(x, y)` on `y² = x³ + 7`
+satisfies `56 - x³ ≠ 0`, guaranteeing zero denominator poles for pure-`𝔽_p` evaluation of
+the holomorphic Eisenstein reciprocity symbol `𝒥_+(k, α)`. -/
+theorem e7_56_sub_x3_nonzero_of_nonsquare_seven {K : Type*} [Field K]
+    {x y : K} (h3 : (3 : K) ≠ 0) (hns : ∀ r : K, r ^ 2 ≠ 7)
+    (hP : y ^ 2 = x ^ 3 + 7) :
+    56 - x ^ 3 ≠ 0 := by
+  intro hzero
+  have hy2 : y ^ 2 = 63 := by linear_combination hP - hzero
+  have hsq : (y / 3) ^ 2 = 7 := by
+    field_simp [h3]
+    linear_combination hy2
+  exact hns (y / 3) hsq
+
+/-- **`E_{-4}` 4-Torsion Shift Identity (`y / (x - 1)`)**: On `E_{-4}: y² = x³ + x`
+over any field `K` with `char(K) ≠ 2`, let `Q₁ = (1, v)` with `v² = 2` be a 4-torsion point
+and `P = (x, y)` with `x ≠ 0`, `x - 1 ≠ 0`, and `2 * x - v * y ≠ 0`. For the chord point
+`P + Q₁ = (x', y')` with `λ = (y - v) / (x - 1)`, `x' = λ² - x - 1`, `y' = λ * (1 - x') - v`,
+we have `x' - 1 ≠ 0` and `f_{Q₁}(P + Q₁) = y' / (x' - 1) = (x + 1) * (v * x - y) / (2 * x * (x - 1))`. -/
+theorem e4_four_torsion_shift_fQ1 {K : Type*} [Field K]
+    {x y v : K} (h2 : (2 : K) ≠ 0) (hP : y ^ 2 = x ^ 3 + x) (hv : v ^ 2 = 2)
+    (hx : x ≠ 0) (hx1 : x - 1 ≠ 0) (hden : 2 * x - v * y ≠ 0) :
+    let lam := (y - v) / (x - 1)
+    let xp := lam ^ 2 - x - 1
+    let yp := lam * (1 - xp) - v
+    xp - 1 ≠ 0 ∧ yp / (xp - 1) = ((x + 1) * (v * x - y)) / (2 * x * (x - 1)) := by
+  intro lam xp yp
+  have hxp1 : xp - 1 = 2 * (2 * x - v * y) / (x - 1) ^ 2 := by
+    dsimp only [xp, lam]
+    field_simp [hx1]
+    linear_combination hP + hv
+  have hxp1_ne : xp - 1 ≠ 0 := by
+    rw [hxp1]
+    exact div_ne_zero (mul_ne_zero h2 hden) (pow_ne_zero 2 hx1)
+  refine ⟨hxp1_ne, ?_⟩
+  rw [div_eq_div_iff hxp1_ne (mul_ne_zero (mul_ne_zero h2 hx) hx1)]
+  have hmul : 2 * x * (x - 1) * yp - (x + 1) * (v * x - y) * (xp - 1) =
+      ((-2 * x * (y - v) - (x + 1) * (v * x - y)) * (2 * (2 * x - v * y)) -
+        2 * x * v * (x - 1) ^ 3) / (x - 1) ^ 2 := by
+    dsimp only [yp, lam]
+    have h1x : 1 - xp = -(xp - 1) := by ring
+    rw [h1x, hxp1]
+    field_simp [hx1]
+    ring
+  have hnum :
+      (-2 * x * (y - v) - (x + 1) * (v * x - y)) * (2 * (2 * x - v * y)) -
+        2 * x * v * (x - 1) ^ 3 = 0 := by
+    linear_combination 2 * v * (x - 1) * hP + 2 * x * y * (x - 1) * hv
+  have hdiff : 2 * x * (x - 1) * yp - (x + 1) * (v * x - y) * (xp - 1) = 0 := by
+    rw [hmul, hnum, zero_div]
+  linear_combination hdiff
+
+/-- **`E_{-4}` 4-Torsion Radical-Free Summand Cancellation**: Averaging the `+Q₁` and `-Q₁`
+shifts of `f_{Q₁} = y / (x - 1)` on `E_{-4}: y² = x³ + x` (`v² = 2`) cancels `v = √2`
+identically, producing a pure-`ℚ` (pure-`𝔽_p`) rational summand for the integer-valued
+Gaussian reciprocity symbol `𝒦_{-4}(a, c) ∈ ℤ`. -/
+theorem e4_four_torsion_summand_cancellation {K : Type*} [Field K]
+    {x y xk yk v : K} (h2 : (2 : K) ≠ 0) (hP : y ^ 2 = x ^ 3 + x) (hv : v ^ 2 = 2)
+    (hx : x ≠ 0) (hxk : xk ≠ 0) (hy : y ≠ 0)
+    (hx1 : x - 1 ≠ 0) (hxp1 : x + 1 ≠ 0) (hxk1 : xk - 1 ≠ 0)
+    (hvp : v * x - y ≠ 0) (hvm : -v * x - y ≠ 0) :
+    (yk / (xk - 1)) / (y / (x - 1)) -
+      (1 / 2 : K) *
+        ((((xk + 1) * (v * xk - yk)) / (2 * xk * (xk - 1))) /
+            (((x + 1) * (v * x - y)) / (2 * x * (x - 1))) +
+          (((xk + 1) * (-v * xk - yk)) / (2 * xk * (xk - 1))) /
+            (((x + 1) * (-v * x - y)) / (2 * x * (x - 1)))) =
+      -(x ^ 3 * yk + x ^ 2 * xk * yk - 2 * x * xk ^ 2 * y - 2 * x * xk * y +
+        2 * x * xk * yk + x * yk - xk * yk) /
+        (xk * y * (x - 1) * (x + 1) * (xk - 1)) := by
+  have hprod : (v * x - y) * (-v * x - y) = x * (x - 1) ^ 2 := by
+    linear_combination hP - x ^ 2 * hv
+  have hr1 :
+      (((xk + 1) * (v * xk - yk)) / (2 * xk * (xk - 1))) /
+          (((x + 1) * (v * x - y)) / (2 * x * (x - 1))) =
+        (x * (x - 1) * (xk + 1) * (v * xk - yk)) /
+          (xk * (xk - 1) * (x + 1) * (v * x - y)) := by
+    field_simp [h2, hx, hxk, hx1, hxp1, hxk1, hvp]
+  have hr2 :
+      (((xk + 1) * (-v * xk - yk)) / (2 * xk * (xk - 1))) /
+          (((x + 1) * (-v * x - y)) / (2 * x * (x - 1))) =
+        (x * (x - 1) * (xk + 1) * (-v * xk - yk)) /
+          (xk * (xk - 1) * (x + 1) * (-v * x - y)) := by
+    field_simp [h2, hx, hxk, hx1, hxp1, hxk1, hvm]
+  rw [hr1, hr2]
+  have hsum :
+      (x * (x - 1) * (xk + 1) * (v * xk - yk)) / (xk * (xk - 1) * (x + 1) * (v * x - y)) +
+        (x * (x - 1) * (xk + 1) * (-v * xk - yk)) / (xk * (xk - 1) * (x + 1) * (-v * x - y)) =
+        (x * (x - 1) * (xk + 1) *
+          ((v * xk - yk) * (-v * x - y) + (-v * xk - yk) * (v * x - y))) /
+          (xk * (xk - 1) * (x + 1) * ((v * x - y) * (-v * x - y))) := by
+    have hd1 : xk * (xk - 1) * (x + 1) * (v * x - y) ≠ 0 :=
+      mul_ne_zero (mul_ne_zero (mul_ne_zero hxk hxk1) hxp1) hvp
+    have hd2 : xk * (xk - 1) * (x + 1) * (-v * x - y) ≠ 0 :=
+      mul_ne_zero (mul_ne_zero (mul_ne_zero hxk hxk1) hxp1) hvm
+    have hd3 : xk * (xk - 1) * (x + 1) * ((v * x - y) * (-v * x - y)) ≠ 0 :=
+      mul_ne_zero (mul_ne_zero (mul_ne_zero hxk hxk1) hxp1) (mul_ne_zero hvp hvm)
+    rw [div_add_div _ _ hd1 hd2, div_eq_div_iff (mul_ne_zero hd1 hd2) hd3]
+    ring
+  rw [hsum, hprod]
+  field_simp [h2, hx, hxk, hy, hx1, hxp1, hxk1]
+  linear_combination (-2 * yk * (xk + 1)) * hP + (2 * x * xk * y * (xk + 1)) * hv
+
+/-- **`E_{-4}` 2-Torsion Shift Identity (`g = x * y / (x² + 1)`)**: On `E_{-4}: y² = x³ + x`
+over any field `K` (`char(K) ≠ 2`) containing `i` with `i² = -1`, for `T_{+i} = (i, 0)` and
+`P = (x, y)` with `x ≠ 0` and `x - i ≠ 0`, the chord point `P + T_{+i} = (x', y')` obeys
+`x'² + 1 ≠ 0` and `g(P + T_{+i}) = x' * y' / (x'² + 1) = -y * (x + i) / (2 * x * (x - i))`. -/
+theorem e4_two_torsion_shift_g {K : Type*} [Field K]
+    {x y i : K} (h2 : (2 : K) ≠ 0) (hP : y ^ 2 = x ^ 3 + x) (hi : i ^ 2 = -1)
+    (hx : x ≠ 0) (hxi : x - i ≠ 0) :
+    let lam := y / (x - i)
+    let xp := lam ^ 2 - x - i
+    let yp := lam * (i - xp)
+    xp ^ 2 + 1 ≠ 0 ∧ (xp * yp) / (xp ^ 2 + 1) = -(y * (x + i)) / (2 * x * (x - i)) := by
+  intro lam xp yp
+  have hi_ne : i ≠ 0 := by
+    intro h0
+    rw [h0] at hi
+    norm_num at hi
+  have hxp : xp = (i * x - 1) / (x - i) := by
+    dsimp only [xp, lam]
+    field_simp [hxi]
+    linear_combination hP + (-i + 2 * x) * hi
+  have hyp : yp = 2 * y / (x - i) ^ 2 := by
+    dsimp only [yp, lam]
+    rw [hxp]
+    field_simp [hxi]
+    linear_combination -y * hi
+  have hden : xp ^ 2 + 1 = (-4 * i * x) / (x - i) ^ 2 := by
+    rw [hxp]
+    field_simp [hxi]
+    linear_combination (x ^ 2 + 1) * hi
+  have h4 : (-4 : K) ≠ 0 := by
+    have : (-4 : K) = -(2 * 2) := by ring
+    rw [this]
+    exact neg_ne_zero.mpr (mul_ne_zero h2 h2)
+  have hden_ne : xp ^ 2 + 1 ≠ 0 := by
+    rw [hden]
+    exact div_ne_zero (mul_ne_zero (mul_ne_zero h4 hi_ne) hx) (pow_ne_zero 2 hxi)
+  refine ⟨hden_ne, ?_⟩
+  rw [hden, hxp, hyp]
+  have h4p : (4 : K) ≠ 0 := by
+    have h4eq : (4 : K) = 2 * 2 := by ring
+    rw [h4eq]
+    exact mul_ne_zero h2 h2
+  field_simp [h2, h4p, hx, hxi, hi_ne]
+  linear_combination 4 * y * hi
+
+/-- **`E_{-4}` 2-Torsion Pure-`ℚ` Summand Cancellation**: Averaging the `+T_{+i}` and `+T_{-i}`
+shifts of `g = x * y / (x² + 1)` cancels `i` identically and factors out `(x - x_k)`, yielding
+`y_k * (x - x_k) * (x³ - 3 * x² * x_k - x - x_k) / (x * x_k * y * (x² + 1) * (x_k² + 1))`. -/
+theorem e4_two_torsion_summand_cancellation {K : Type*} [Field K]
+    {x y xk yk i : K} (h2 : (2 : K) ≠ 0) (hi : i ^ 2 = -1)
+    (hx : x ≠ 0) (hxk : xk ≠ 0) (hy : y ≠ 0)
+    (hxpi : x + i ≠ 0) (hxmi : x - i ≠ 0) (hxkpi : xk + i ≠ 0) (hxkmi : xk - i ≠ 0)
+    (hx2 : x ^ 2 + 1 ≠ 0) (hxk2 : xk ^ 2 + 1 ≠ 0) :
+    (xk * yk * (x ^ 2 + 1)) / (x * y * (xk ^ 2 + 1)) -
+      (1 / 2 : K) *
+        ((yk * x * (xk + i) * (x - i)) / (xk * y * (xk - i) * (x + i)) +
+          (yk * x * (xk - i) * (x + i)) / (xk * y * (xk + i) * (x - i))) =
+      (yk * (x - xk) * (x ^ 3 - 3 * x ^ 2 * xk - x - xk)) /
+        (x * xk * y * (x ^ 2 + 1) * (xk ^ 2 + 1)) := by
+  have hpx : (x + i) * (x - i) = x ^ 2 + 1 := by linear_combination -hi
+  have hpxk : (xk + i) * (xk - i) = xk ^ 2 + 1 := by linear_combination -hi
+  have hsum :
+      (yk * x * (xk + i) * (x - i)) / (xk * y * (xk - i) * (x + i)) +
+        (yk * x * (xk - i) * (x + i)) / (xk * y * (xk + i) * (x - i)) =
+        (yk * x * (((xk + i) * (x - i)) ^ 2 + ((xk - i) * (x + i)) ^ 2)) /
+          (xk * y * (((x + i) * (x - i)) * ((xk + i) * (xk - i)))) := by
+    field_simp [hxk, hy, hxpi, hxmi, hxkpi, hxkmi]
+  rw [hsum, hpx, hpxk]
+  field_simp [h2, hx, hxk, hy, hx2, hxk2]
+  linear_combination
+    (2 * x ^ 2 * yk * (-x ^ 2 + 4 * x * xk - xk ^ 2 + 1 - i ^ 2)) * hi
+
+end HolomorphicReciprocityIdentities
 
 end TraceCriterion.ClassicalBarrierClosures
