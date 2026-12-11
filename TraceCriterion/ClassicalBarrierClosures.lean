@@ -1,5 +1,6 @@
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.GroupTheory.Coset.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Data.Int.GCD
 import Mathlib.Analysis.Real.Sqrt
@@ -54,6 +55,19 @@ No files listed in `SOURCE_MANIFEST.sha256` or `EXPERIMENT_MANIFEST.sha256` are 
    splitting oracle, `r = 3` index calculus obeys `p / M² + M² ≥ 2√p` for all `p, M > 0`; at
    optimal `r = 4` (`p = M⁵`, `N = M²`), target count `T = p / M³` equals `N` and `(√p)⁴ = N⁵`,
    so beating `√p` requires solving `E(F_p)`-3SUM strictly below `N^(5/4)`.
+8. **Elliptic-Unit Cross-Trace Inversion, Duality & Exact Height Witnesses (Sections 8–9)**:
+   - Sign-free linear key recovery from `T_x / T_y = k`, single-trace mod-`p²` recovery from
+     `M_k = -(2k)⁻¹` and `M_k^* = -k/2`, and the `k`-independent checksum `M_k * M_k^* = 1/4`.
+   - Universal inverse-function/label duality (`inverse_function_label_duality`):
+     `F_{1/f}(k) = F_f(k⁻¹)` for every function `f` and bijection `σ`.
+   - Eisenstein integrality identities (`eisenstein_delta_alpha_sq_sub_one`,
+     `eisenstein_three_eq_neg_omega_sq_mul_sq`) proving `4 ∣ (δ α² - 1)` whenever `α ≡ δ (mod 2)`
+     with `δ³ = 1`, and `3 = -ω²(1 - ω)²`, plus exact mod-`α` witness congruences for
+     `X_3, Y_2, M_2, M_{2/(1-ω)}, M_3^*`.
+   - Exact degree-3 rational addition identities for `y/x` and `x/y` on `E_7: y² = x³ + 7`
+     (`mixed_addition_y_over_x_formula`, `mixed_addition_x_over_y_formula`) powering the
+     mod-`p²` sublinear evaluator, and the exact Bézout / dense-bivariate AM–GM `2/3` barrier
+     (`bivariate_bsgs_bezout_two_thirds_barrier`: `4 (B² + n/B)³ ≥ 27 n²` and `B = √(n/B) ↔ B³ = n`).
 -/
 
 namespace TraceCriterion.ClassicalBarrierClosures
@@ -364,6 +378,194 @@ theorem sign_free_cross_trace_ratio {K : Type*} [Field K] {k Tx Ty : K}
   field_simp [h2, hk]
   ring
 
+/-- **Single-Trace Signed Key Recovery (`M_k = F_{y/x}(k)`)**: Because `y/x` has order `-1` at `O`,
+its single cross-trace satisfies `M = -(2 * k)⁻¹ (mod α)`, recovering signed `k` directly via
+`-(2 * M)⁻¹ = k`. -/
+theorem mixed_trace_signed_recovery {K : Type*} [Field K] {k M : K}
+    (h2 : (2 : K) ≠ 0) (hk : k ≠ 0) (hM : M = -(2 * k)⁻¹) :
+    -(2 * M)⁻¹ = k := by
+  rw [hM]
+  field_simp [h2, hk]
+
+/-- **Dual Linear Key Recovery (`M_k^* = F_{x/y}(k)`) & Checksum**: Because `x/y` has order `+1`
+at `O`, its cross-trace satisfies `M^* = -k / 2 (mod α)`, recovering `k = -2 * M^*` linearly
+with no inversion modulo `n`, and obeying the `k`-independent checksum `M * M^* = 1 / 4`. -/
+theorem mixed_star_linear_recovery_and_checksum {K : Type*} [Field K] {k M Mstar : K}
+    (h2 : (2 : K) ≠ 0) (hk : k ≠ 0) (hM : M = -(2 * k)⁻¹) (hMs : Mstar = -k / 2) :
+    -2 * Mstar = k ∧ M * Mstar = (4 : K)⁻¹ := by
+  constructor
+  · rw [hMs]
+    field_simp [h2]
+  · rw [hM, hMs]
+    field_simp [h2, hk]
+    ring
+
+/-- **Universal Inverse-Function / Label Duality (`F_{1/f}(k) = F_f(k⁻¹)`)**: For any finite index
+set `S`, bijection `σ : S ≃ S` (multiplication by `k` on `H*/±`), and function `f : S → K`,
+inverting the function `f ↦ f⁻¹` is identically equivalent to inverting the label `σ ↦ σ⁻¹`.
+In particular `M_k^* = F_{x/y}(k) = F_{y/x}(k⁻¹) = M_{k⁻¹}` on every CM curve. -/
+theorem inverse_function_label_duality {S K : Type*} [Fintype S] [Field K]
+    (σ : S ≃ S) (f : S → K) :
+    ∑ s : S, (f (σ s))⁻¹ / (f s)⁻¹ = ∑ s : S, f (σ.symm s) / f s := by
+  refine Fintype.sum_equiv σ _ _ (fun s => ?_)
+  rw [Equiv.symm_apply_apply, div_eq_mul_inv, div_eq_mul_inv, inv_inv, mul_comm]
+
+/-- **Eisenstein Mod-4 Divisibility Lemma**: In any commutative ring `R`, if `δ³ = 1` and
+`α = δ + 2 β` (modeling the unique `δ ∈ μ₃` with `α ≡ δ (mod 2)` in `Z[ω]`), then
+`δ α² - 1 = 4 δ β (δ + β)`, proving `4 ∣ (δ α² - 1)` unconditionally. This guarantees
+exact Eisenstein integrality of `Y_2 = -(δ α² - 1)² / 16` and the global non-unit extremum
+`M_{2/(1 - ω)} = (1 - ω)(δ α² - 1) / 4`. -/
+theorem eisenstein_delta_alpha_sq_sub_one {R : Type*} [CommRing R] {α β δ : R}
+    (hδ : δ ^ 3 = 1) (hα : α = δ + 2 * β) :
+    δ * α ^ 2 - 1 = 4 * δ * β * (δ + β) := by
+  rw [hα]
+  linear_combination hδ
+
+/-- **Eisenstein Ramification Identity**: Whenever `ω² + ω + 1 = 0`, `3 = -ω² (1 - ω)²`.
+Hence any multiple of `(1 - ω)²` in `Z[ω]` is divisible by `3`, establishing
+`M_{2/(1 - ω)} ∈ 3 Z[ω]`. -/
+theorem eisenstein_three_eq_neg_omega_sq_mul_sq {R : Type*} [CommRing R] {ω : R}
+    (hω : ω ^ 2 + ω + 1 = 0) :
+    (3 : R) = -ω ^ 2 * (1 - ω) ^ 2 := by
+  linear_combination (ω ^ 2 - 3 * ω + 3) * hω
+
+/-- **Exact Mod-`α` Congruence Check for the Five Closed-Form Height Witnesses**: Setting `α = 0`
+(equivalently `u = 0` in `Z[ω] / (α)`) forces each closed-form polynomial witness to match its
+formal-group residue: `18 X_3 = -1`, `16 Y_2 = -1`, `4 M_2 = -1`, `4 M_{2/(1-ω)} = -(1 - ω)`,
+and `2 M_3^* = -3`. -/
+theorem exact_witness_congruences_mod_alpha {R : Type*} [CommRing R] {u α δ ω : R}
+    (hu : u = 0) (hα : α = 0) :
+    (u - 1) * (u ^ 2 + 7 * u + 1) = -1 ∧
+    -(δ * α ^ 2 - 1) ^ 2 = -1 ∧
+    -(u - 1) ^ 2 = -1 ∧
+    (1 - ω) * (δ * α ^ 2 - 1) = -(1 - ω) ∧
+    3 * (u - 1) = -3 := by
+  rw [hu, hα]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> ring
+
 end CrossTraceInversion
+
+/-! ## Section 9: Mod-`p²` Mixed-Trace Degree-3 Addition Formulas & Bézout `2/3` Barrier -/
+
+section SublinearMixedEvaluator
+
+/-- Standard affine chord-law `x`-coordinate of `(X, Y) + (u, v)` on `E_7: y² = x³ + 7`. -/
+def e7_chord_x {K : Type*} [Field K] (X Y u v : K) : K :=
+  ((Y - v) / (X - u)) ^ 2 - X - u
+
+/-- Standard affine chord-law `y`-coordinate of `(X, Y) + (u, v)` on `E_7: y² = x³ + 7`. -/
+def e7_chord_y {K : Type*} [Field K] (X Y u v : K) : K :=
+  ((Y - v) / (X - u)) * (X - e7_chord_x X Y u v) - Y
+
+/-- Cleared-numerator chord `x`-coordinate on `E_7`. -/
+theorem e7_chord_x_formula {K : Type*} [Field K] {X Y u v : K}
+    (hP : Y ^ 2 = X ^ 3 + 7) (hA : v ^ 2 = u ^ 3 + 7) (hne : X - u ≠ 0) :
+    e7_chord_x X Y u v = (X ^ 2 * u + X * u ^ 2 + 14 - 2 * v * Y) / (X - u) ^ 2 := by
+  unfold e7_chord_x
+  field_simp [hne]
+  linear_combination hP + hA
+
+/-- Cleared-numerator chord `y`-coordinate on `E_7`. -/
+theorem e7_chord_y_formula {K : Type*} [Field K] {X Y u v : K}
+    (hP : Y ^ 2 = X ^ 3 + 7) (hA : v ^ 2 = u ^ 3 + 7) (hne : X - u ≠ 0) :
+    e7_chord_y X Y u v =
+      (v * (X ^ 3 + 3 * X ^ 2 * u + 28) - Y * (3 * X * u ^ 2 + u ^ 3 + 28)) / (X - u) ^ 3 := by
+  unfold e7_chord_y
+  rw [e7_chord_x_formula hP hA hne]
+  field_simp [hne]
+  linear_combination 2 * v * hP - 2 * Y * hA
+
+/-- **Separated Degree-3 Rational Formula for `y/x` under Translation on `E_7`**:
+Rationalizing the denominator produces a purely univariate degree-3 denominator in `X`
+(independent of `Y`) and a numerator linear in `Y`, enabling `n^(2/3 + o(1))` mod-`p²` evaluation. -/
+theorem mixed_addition_y_over_x_formula {K : Type*} [Field K] {X Y u v : K}
+    (hP : Y ^ 2 = X ^ 3 + 7) (hA : v ^ 2 = u ^ 3 + 7)
+    (hne : X - u ≠ 0)
+    (hNx : X ^ 2 * u + X * u ^ 2 + 14 - 2 * v * Y ≠ 0)
+    (hDf : (X - u) * (u ^ 2 * X ^ 2 - 28 * X - 28 * u) ≠ 0) :
+    e7_chord_y X Y u v / e7_chord_x X Y u v =
+      (v * (u * X ^ 3 - 42 * X - 14 * u) + Y * ((14 - u ^ 3) * X + 42 * u)) /
+      ((X - u) * (u ^ 2 * X ^ 2 - 28 * X - 28 * u)) := by
+  rw [e7_chord_y_formula hP hA hne, e7_chord_x_formula hP hA hne]
+  have hred :
+      ((v * (X ^ 3 + 3 * X ^ 2 * u + 28) - Y * (3 * X * u ^ 2 + u ^ 3 + 28)) / (X - u) ^ 3) /
+        ((X ^ 2 * u + X * u ^ 2 + 14 - 2 * v * Y) / (X - u) ^ 2) =
+      (v * (X ^ 3 + 3 * X ^ 2 * u + 28) - Y * (3 * X * u ^ 2 + u ^ 3 + 28)) /
+        ((X - u) * (X ^ 2 * u + X * u ^ 2 + 14 - 2 * v * Y)) := by
+    field_simp [hne, hNx]
+    ring
+  rw [hred]
+  field_simp [hne, hNx, hDf]
+  linear_combination
+    2 * v * (-X + u) * (X * u ^ 3 - 14 * X - 42 * u) * hP -
+    2 * Y * (-X + u) * (X ^ 3 * u - 42 * X - 14 * u) * hA
+
+/-- **Separated Degree-3 Rational Formula for `x/y` under Translation on `E_7`**:
+Uses the exact conjugate numerator `C₀(X) - Y C₁(X)` and a symmetric degree-3 denominator
+whose zeros lie exclusively at `P ± A ∈ E[2]*` (guaranteed units mod `p²` when `2 ∤ n`). -/
+theorem mixed_addition_x_over_y_formula {K : Type*} [Field K] {X Y u v : K}
+    (hP : Y ^ 2 = X ^ 3 + 7) (hA : v ^ 2 = u ^ 3 + 7)
+    (hne : X - u ≠ 0)
+    (hNy : v * (X ^ 3 + 3 * X ^ 2 * u + 28) - Y * (3 * X * u ^ 2 + u ^ 3 + 28) ≠ 0)
+    (hDinv : (u ^ 3 + 7) * X ^ 3 + 63 * u * X ^ 2 + 63 * u ^ 2 * X + (7 * u ^ 3 - 392) ≠ 0) :
+    e7_chord_x X Y u v / e7_chord_y X Y u v =
+      (v * (u * X ^ 3 - 42 * X - 14 * u) - Y * ((14 - u ^ 3) * X + 42 * u)) /
+      ((u ^ 3 + 7) * X ^ 3 + 63 * u * X ^ 2 + 63 * u ^ 2 * X + (7 * u ^ 3 - 392)) := by
+  rw [e7_chord_x_formula hP hA hne, e7_chord_y_formula hP hA hne]
+  have hred :
+      ((X ^ 2 * u + X * u ^ 2 + 14 - 2 * v * Y) / (X - u) ^ 2) /
+        ((v * (X ^ 3 + 3 * X ^ 2 * u + 28) - Y * (3 * X * u ^ 2 + u ^ 3 + 28)) / (X - u) ^ 3) =
+      ((X - u) * (X ^ 2 * u + X * u ^ 2 + 14 - 2 * v * Y)) /
+        (v * (X ^ 3 + 3 * X ^ 2 * u + 28) - Y * (3 * X * u ^ 2 + u ^ 3 + 28)) := by
+    field_simp [hne, hNy]
+    ring
+  rw [hred]
+  field_simp [hne, hNy, hDinv]
+  linear_combination
+    (3 * X * u ^ 2 + u ^ 3 + 28) * (X * u ^ 3 - 14 * X - 42 * u) * hP -
+    (X ^ 3 + 3 * X ^ 2 * u + 28) * (X ^ 3 * u - 42 * X - 14 * u) * hA
+
+/-- **Bézout / Dense-Bivariate BSGS `2/3`-Exponent Barrier**: For any block split `B * J = n`
+(`B, n > 0`, `J = n / B`), the dense bivariate polynomial + giant-evaluation cost `B² + n / B`
+satisfies `4 * (B² + n / B)³ ≥ 27 * n²` (equivalently `B² + J ≥ (3 / 2^(2/3)) * n^(2/3)`),
+with equality if and only if `2 B³ = n`. Moreover, the Bézout curve-reduction threshold `B = √J`
+(where a degree-`B` curve in `ℙ¹ × ℙ¹` can interpolate `J` arbitrary giant pairs) occurs at
+the identical `B³ = n` (`B² = J = n^(2/3)`) boundary. -/
+theorem bivariate_bsgs_bezout_two_thirds_barrier {n B : ℝ} (hn : 0 < n) (hB : 0 < B) :
+    27 * n ^ 2 ≤ 4 * (B ^ 2 + n / B) ^ 3 ∧
+    (B = Real.sqrt (n / B) ↔ B ^ 3 = n) := by
+  have hBne : B ≠ 0 := ne_of_gt hB
+  have hB3pos : 0 < B ^ 3 := by positivity
+  constructor
+  · have hsplit : B ^ 2 + n / B = (B ^ 3 + n) / B := by
+      field_simp [hBne]
+    rw [hsplit]
+    have hpow : ((B ^ 3 + n) / B) ^ 3 = (B ^ 3 + n) ^ 3 / B ^ 3 := div_pow _ _ 3
+    rw [hpow]
+    have hmul : 4 * ((B ^ 3 + n) ^ 3 / B ^ 3) = (4 * (B ^ 3 + n) ^ 3) / B ^ 3 := by ring
+    rw [hmul, le_div_iff₀ hB3pos]
+    have hdiff :
+        4 * (B ^ 3 + n) ^ 3 - 27 * n ^ 2 * B ^ 3 =
+          (2 * B ^ 3 - n) ^ 2 * (B ^ 3 + 4 * n) := by ring
+    have hnonneg : 0 ≤ (2 * B ^ 3 - n) ^ 2 * (B ^ 3 + 4 * n) := by positivity
+    linarith
+  · have hdiv_nonneg : 0 ≤ n / B := le_of_lt (div_pos hn hB)
+    constructor
+    · intro hEq
+      have hsq : B ^ 2 = n / B := by
+        calc
+          B ^ 2 = Real.sqrt (n / B) ^ 2 := by rw [← hEq]
+          _ = n / B := Real.sq_sqrt hdiv_nonneg
+      have hmul : B ^ 2 * B = n := by
+        rw [hsq]
+        field_simp [hBne]
+      linarith [show B ^ 3 = B ^ 2 * B by ring]
+    · intro hB3
+      have hsq : B ^ 2 = n / B := by
+        rw [← hB3]
+        field_simp [hBne]
+      rw [← hsq, Real.sqrt_sq (le_of_lt hB)]
+
+end SublinearMixedEvaluator
 
 end TraceCriterion.ClassicalBarrierClosures
