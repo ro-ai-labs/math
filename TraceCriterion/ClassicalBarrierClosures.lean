@@ -1766,12 +1766,15 @@ theorem e1_involution_phase_and_branch_closure {R : Type*} [CommRing R]
 end UnconditionalIntegralityAndBranch
 
 /-!
-## Wave 9: Unconditional Fourier-Kloosterman Asymptotics, Sharp L⁴ Moments & Real Projection
+## Wave 9: Fourier-Kloosterman Asymptotics, L⁴ Moment Upper Bounds & Real Projection
 
-Machine-checked algebraic and combinatorial lemmas supporting Paper 2 Section 5
-(Theorems 5.2–5.3 and Corollary 5.4: unconditional Chowla–Selberg Fourier peak asymptotics
-at all 12 dominant frequencies `±μ₃ r₀` and `±μ₃ f₁`, elementary `L⁴` multiplicative-moment
-and `O(ln⁴ n)` variance bounds, and peak-preserving real projection `Re(δ_α⁻¹ 𝒥_+)`).
+Machine-checked algebraic and combinatorial supporting lemmas for Paper 2 Section 5
+(Theorems 5.2–5.3 and Corollary 5.5: Chowla–Selberg Fourier peak asymptotics at all
+12 dominant frequencies `±μ₃ r₀` and `±μ₃ f₁`, elementary `L⁴` multiplicative-moment
+and `O(ln⁴ n)` variance upper bounds, and peak-preserving real projection `Re(δ_α⁻¹ 𝒥_+)`).
+Note: these lemmas verify only the finite algebraic and combinatorial steps; the
+complex-analytic `C^∞` excision regularity, integration-by-parts Fourier decay,
+Weil–Kloosterman exponential-sum bounds, and asymptotic error estimates are proved on paper.
 -/
 
 section UnconditionalFourierKloosterman

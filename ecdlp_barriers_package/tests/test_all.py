@@ -357,6 +357,19 @@ class TestEcdlpBarriers(unittest.TestCase):
         self.assertLess(abs(phi_p / al - chi_p * H_p), 1e-18)
         self.assertLess(abs(phi_p / al - (tau ** (-2)) * Psi_p), 1e-18)
 
+        # 1b. Exact PDE check Delta H_+(z) = -4*B*U1 * M'_+(z) * exp(-B*U1*conj(z)) used in multiplicative smooth excision
+        def M_plus_fn(z_val):
+            return sigma_E1(z_val + U1) / (sigma_E1(U1) * sigma_E1(z_val))
+
+        def H_plus_fn(z_val):
+            return M_plus_fn(z_val) * mp.exp(-B * U1 * mp.conj(z_val))
+
+        z0 = mp.mpc(0.25, 0.31)
+        h_fd = mp.mpf("1e-6")
+        lap_H = (H_plus_fn(z0 + h_fd) + H_plus_fn(z0 - h_fd) + H_plus_fn(z0 + 1j * h_fd) + H_plus_fn(z0 - 1j * h_fd) - 4 * H_plus_fn(z0)) / (h_fd ** 2)
+        Mp_prime = (M_plus_fn(z0 + h_fd) - M_plus_fn(z0 - h_fd)) / (2 * h_fd)
+        self.assertLess(abs(lap_H - (-4 * B * U1 * Mp_prime * mp.exp(-B * U1 * mp.conj(z0)))), 1e-8)
+
         # 2. Exact DFT peak, real projection & blind zero-calibration Kitaev on E_7(F_823), n=829, alpha=13+33*omega
         p, n, a, b = 823, 829, 13, 33
         w = complex(-0.5, math.sqrt(3.0) / 2.0)
