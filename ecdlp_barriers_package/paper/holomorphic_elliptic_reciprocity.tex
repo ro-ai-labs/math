@@ -5,9 +5,14 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{tabularx}
+\usepackage{microtype}
+\usepackage{etoolbox}
 \usepackage{hyperref}
 \usepackage[margin=1in]{geometry}
 \setlength{\emergencystretch}{1.5em}
+\makeatletter
+\patchcmd{\@setabstracta}{\box\abstractbox}{\unvbox\abstractbox}{}{}
+\makeatother
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
@@ -104,7 +109,7 @@ By the Cauchy Residue Theorem on $\C/\Lambda$, the sum of all residues vanishes,
 In any commutative integral domain $R$, if $ua + vc = 1$, $a, c \neq 0$, and $a D_1 + c D_2 = 0$, then $c \mid D_1$, $a \mid D_2$, and the quotients $J_1 = D_1/c$, $J_2 = D_2/a$ satisfy $J_1 + J_2 = 0$.
 \end{corollary}
 
-\section{The Eisenstein Symbol $\mathcal{J}_{-3}(a,c)$: Integrality, Involution, and Extremality}
+\section{The Eisenstein Symbol \texorpdfstring{$\mathcal{J}_{-3}(a,c)$}{J_-3(a,c)}: Integrality, Involution, and Extremality}
 
 Specialize Theorem~\ref{thm:universal} to $E_7: y^2 = x^3 + 7$ ($\End(E_7) = \Z[\omega]$, $\omega = \frac{-1+\sqrt{-3}}{2}$, $\theta := 1 - \omega$) with $U = (0, \sqrt{7}) \in \ker[\theta]^*$, so $f_U = y/x$. For any $a, c \in \Z[\omega]$ with $\gcd(a, c) = 1$, $\gcd(c, 6) = 1$, and $\theta \nmid a$, define
 \[
@@ -122,12 +127,12 @@ Accordingly, for any $c \in \Z[\omega]$ with $\gcd(c, 6) = 1$ and any $k \in (\Z
 \end{equation}
 (equivalently $aU = +U$; since $\gcd(\theta, c) = 1$, these two congruences determine a unique class modulo $\theta c$, and since $\Z[\omega]/(2) \cong \F_4$ has three nonzero classes, it admits three distinct coprime-to-$2$ lifts modulo $2\theta c$, all yielding the same value of $\mathcal{D}_{E_7,U}(a,c)$). The negative branch ($aU = -U$, $a \equiv -1 \pmod{\theta}$) then satisfies $\mathcal{J}_-(k, c) = -\mathcal{J}_+(-k, c)$. In particular, $\mathcal{J}_+(1, c) = 0$, whereas the literal argument $a = 2 \equiv -1 \pmod{\theta}$ sits on the negative branch, so $\mathcal{J}_+(-2, c) = -\mathcal{J}_{-3}(2, c)$.
 
-\subsection{Pure-$\F_p$ Formula and Closed-Form Evaluation at $a = 2$}
+\subsection{Pure-\texorpdfstring{$\F_p$}{Fp} Formula and Closed-Form Evaluation at \texorpdfstring{$a = 2$}{a = 2}}
 
 \begin{theorem}[Algebraic Formula, Exact Value at $a = 2$, and Reciprocity Properties]\label{thm:e7}
 Let $a, c \in \Z[\omega]$ be coprime with $\gcd(c, 6) = 1$, $\theta \nmid a$, and let $\epsilon_c \in \mu_6$ satisfy $c \equiv \epsilon_c \pmod{2\theta}$.
 \begin{enumerate}
-\item \emph{Zero-constant reciprocity, equivariance, and periodicity:} Whenever $\gcd(a, 2) = 1$, $\mathcal{J}_{-3}(a,c) + \mathcal{J}_{-3}(c,a) = 0$. For all $\epsilon_1, \epsilon_2 \in \mu_6$, $\mathcal{J}_{-3}(\epsilon_1 a, \epsilon_2 c) = \epsilon_1^{-1}\epsilon_2^{-1}\mathcal{J}_{-3}(a,c)$, and $\mathcal{J}_{-3}(a + \theta q c, c) = \mathcal{J}_{-3}(a,c)$ for all $q \in \Z[\omega]$.
+\item \emph{Zero-constant reciprocity, equivariance, and periodicity:} If $\gcd(a, 2) = 1$, $\mathcal{J}_{-3}(a,c) + \mathcal{J}_{-3}(c,a) = 0$. For all $\epsilon_1, \epsilon_2 \in \mu_6$, $\mathcal{J}_{-3}(\epsilon_1 a, \epsilon_2 c) = \epsilon_1^{-1}\epsilon_2^{-1}\mathcal{J}_{-3}(a,c)$, and $\mathcal{J}_{-3}(a + \theta q c, c) = \mathcal{J}_{-3}(a,c)$ for all $q \in \Z[\omega]$.
 \item \emph{Two-branch pure-$\F_p$ radical-free formula (algebraic steps in Lean~4 \texttt{e7\_\allowbreak two\_\allowbreak branch\_\allowbreak three\_\allowbreak torsion\_\allowbreak summand}):} On $E_7$ with $v^2 = 7$, $f_U(P + U) = (3v - y(P))/(2x(P))$, and averaging over $\pm U$ under $aU = \varepsilon U$ ($\varepsilon \in \{\pm 1\}$) cancels $v$ identically:
 \begin{equation}\label{eq:pure-fp}
 \mathcal{D}_{E_7,U}(a,c) \;=\; \sum_{P \in \ker[c]^*} \frac{63\,x(P)\bigl(y(aP)-\varepsilon\,y(P)\bigr)}{x(aP)\,y(P)\,\bigl(56 - x(P)^3\bigr)}.
@@ -164,7 +169,7 @@ Summing over $j = 1, 2, 3$ contributes $3(-\tfrac{1}{2}) c \epsilon_c^{-2} = -\t
 By the Cauchy Residue Theorem, $0 = -\mathcal{D}_{E_7,U}(2,c)/c - \tfrac{3}{2} c \epsilon_c^{-2} + \tfrac{3}{2}\epsilon_c^{-1}$, hence $\mathcal{D}_{E_7,U}(2,c)/c = -\tfrac{3}{2}\epsilon_c^{-2}(c - \epsilon_c)$. Dividing by $3\sqrt{-3}$ proves~\eqref{eq:j2}. Since $c \equiv \epsilon_c \pmod{2\theta}$ implies $2\theta \mid (c - \epsilon_c)$ and $\theta\sqrt{-3} \mid 3$, the quotient lies in $\Z[\omega]$.
 \end{proof}
 
-\subsection{Unconditional $\Z[\omega]$-Integrality}
+\subsection{Unconditional \texorpdfstring{$\Z[\omega]$}{Z[omega]}-Integrality}
 
 \begin{theorem}[Unconditional {$\Z[\omega]$}-Integrality]\label{thm:integrality}
 For all coprime $a, c \in \Z[\omega]$ with $\gcd(ac, 6) = 1$,
@@ -302,13 +307,13 @@ on which $f(P')$, $f(aP')$, $Z(aP')$, and $Z(\theta a P')$ are all finite and no
 \mathcal{D}_{E_1, U_1}(a, c)
 \;=\; \frac{3}{2}\sum_{P \in \ker[c]^*} \frac{f(aP)}{f(P)} \;-\; \frac{1}{2}\sum_{P' \in \ker[\theta c]^\circ} \frac{f(aP')}{f(P')}.
 \]
-Substitute $f(z) = -\tfrac{3}{2} Z(z) + \tfrac{\theta}{2} Z(\theta z)$ into both sums. In the $\ker[\theta c]^\circ$ sum, the first piece $\sum_{P' \in \ker[\theta c]^\circ} Z(aP')/f(P')$ equals $K_Z(a, \theta c) = \sum_{P' \in \ker[\theta c]^*} Z(aP')/f(P')$ identically because $a(\pm U_1) = \pm \varepsilon_a U_1 \neq O$, $\omega U_1 = U_1$ forces $Z(\pm U_1) = 0$, and $1/f(\pm U_1) = 0$, so the two excluded points $P' = \pm U_1$ contribute $0 \cdot 0 = 0$ with no indeterminacy. In the second piece, writing $P' = P + w$ uniquely with $P \in \ker[c]^*$ (so $\theta a P' = \theta a P \neq O$) and $w \in \ker[\theta]$, applying~\eqref{eq:theta-dist} and $\theta\bar{\theta} = 3$ gives
-\[
+Substitute $f(z) = -\tfrac{3}{2} Z(z) + \tfrac{\theta}{2} Z(\theta z)$ into both sums. In the $\ker[\theta c]^\circ$ sum, the first contribution $\sum_{P' \in \ker[\theta c]^\circ} Z(aP')/f(P')$ equals $K_Z(a, \theta c) = \sum_{P' \in \ker[\theta c]^*} Z(aP')/f(P')$ because $a(\pm U_1) = \pm \varepsilon_a U_1 \neq O$, $\omega U_1 = U_1$ forces $Z(\pm U_1) = 0$, and $1/f(\pm U_1) = 0$, so the two excluded points $P' = \pm U_1$ contribute $0 \cdot 0 = 0$ with no indeterminacy. In the second piece, writing $P' = P + w$ uniquely with $P \in \ker[c]^*$ (so $\theta a P' = \theta a P \neq O$) and $w \in \ker[\theta]$, applying~\eqref{eq:theta-dist} and $\theta\bar{\theta} = 3$ gives
+\begin{align*}
 \sum_{P' \in \ker[\theta c]^\circ} \frac{Z(\theta a P')}{f(P')}
-\;=\; \sum_{P \in \ker[c]^*} Z(\theta a P)\!\left(\frac{1}{f(P)} + \frac{1}{f(P + U_1)} + \frac{1}{f(P - U_1)}\right)
-\;=\; -\bar{\theta}\sum_{P \in \ker[c]^*} \frac{Z(\theta a P)}{f(\theta P)}
+&\;=\; \sum_{P \in \ker[c]^*} Z(\theta a P)\!\left(\frac{1}{f(P)} + \frac{1}{f(P + U_1)} + \frac{1}{f(P - U_1)}\right) \\
+&\;=\; -\bar{\theta}\sum_{P \in \ker[c]^*} \frac{Z(\theta a P)}{f(\theta P)}
 \;=\; -\bar{\theta}\,K_Z(a, c).
-\]
+\end{align*}
 Collecting coefficients yields the exact three-term identity
 \begin{equation}\label{eq:D-3term}
 \mathcal{D}_{E_1, U_1}(a, c) \;=\; -\frac{3}{2} K_Z(a, c) \;+\; \frac{3\theta}{4} K_Z(\theta a, c) \;+\; \frac{3}{4} K_Z(a, \theta c).
@@ -332,7 +337,7 @@ K_Z(b_+, \theta c) + K_Z(b_-, \theta c)
 Substituting $\bar{\theta} K_Z(\theta^{-1} b, c) - K_Z(b_-, \theta c) = \theta K_Z(\theta b, c) + K_Z(b_+, \theta c)$ from~\eqref{eq:branch-sum} (Lean~4 \texttt{e1\_\allowbreak involution\_\allowbreak phase\_\allowbreak and\_\allowbreak branch\_\allowbreak closure}) yields precisely~\eqref{eq:D-3term} divided by $3\sqrt{-3}\,c$ at $b_+$, i.e.\ $\mathcal{J}_+(2k^{-1}, c)$. Finally, setting $k = 1$ gives $\mathcal{J}_+(2, c) = \delta_c\overline{\mathcal{J}_+(1, c)} = 0$, and setting $k = -1$ gives $|\mathcal{J}_+(-1, c)| = |\mathcal{J}_+(-2, c)| = |\mathcal{J}_{-3}(2, c)|$.
 \end{proof}
 
-\subsection{Universal Quasi-Periodicity, $O(\log N(c))$ Euclidean Descent, and Unconditional Global Extremality}
+\subsection{Universal Quasi-Periodicity, \texorpdfstring{$O(\log N(c))$}{O(log N(c))} Euclidean Descent, and Unconditional Global Extremality}
 
 We now establish two universal linear shift laws for $\mathcal{J}_{-3}(a, c)$ in the modulus $c$, deduce a provably $O(\log N(c))$ worst-case Eisenstein--Euclidean algorithm (giving a self-contained elementary proof of $\Z[\omega]$-integrality for all even or odd $a$), and prove global extremality and strict uniqueness unconditionally for all Eisenstein moduli $c$ with $\gcd(c, 6) = 1$. Throughout, $\epsilon_c \in \mu_6$ denotes the unique unit with $c \equiv \epsilon_c \pmod{2\theta}$ (so $\delta_c = \epsilon_c^{-2} \in \mu_3$ satisfies $c \equiv \delta_c \pmod 2$), and $\chi_2(r) \in \{0, 1, \omega, \omega^2\}$ denotes the unique lift of $r \bmod 2$ in $\Z[\omega]/(2) \cong \F_4$.
 
@@ -414,7 +419,7 @@ At every non-terminating iteration the modulus norm satisfies $N(c_{\mathrm{next
 \end{theorem}
 
 \begin{proof}
-Since the covering radius of $\Z[\omega]$ is $1/\sqrt{3}$, any nearest remainder $c'$ modulo $d \in \Z[\omega]$ satisfies $N(c') \le \frac{1}{3} N(d)$. In Step~(2), $z = a/c \in \mathcal{V}(\theta)$ has $|z|^2 > 19/25$, so Lemma~\ref{lem:voronoi-corner} yields $N(r) < \frac{4}{25} N(c)$ and hence $N(c') \le \frac{1}{3} N(2\theta r) = 4 N(r) < \frac{16}{25} N(c) < \frac{19}{25} N(c)$; moreover $c' \equiv c \pmod{2\theta}$ preserves $\gcd(c', 6) = 1$, $\gcd(\eta c' + r, c') = \gcd(r, c) = 1$, and $\theta \nmid (\eta c' + r)$. In Step~(3), odd reciprocity gives $N(c_{\mathrm{next}}) = N(a) \le \frac{19}{25} N(c)$, while even quasi-periodicity gives $N(c') \le \frac{1}{3} N(a\theta) = N(a) \le \frac{19}{25} N(c)$ with $c' \equiv c \pmod{2\theta}$ and $\gcd(a, c') = 1$. After $k$ non-terminating iterations, $1 \le N(c_k) \le (19/25)^k N(c)$, forcing $k \le \lfloor \log_{25/19} N(c) \rfloor$; adding the terminating iteration ($N(a) = 1$, where $\mathcal{J}_{-3}(\text{unit}, c) = 0$) gives at most $\lfloor \log_{25/19} N(c) \rfloor + 1 \le 2.53\,\log_2 N(c) + 1$ iterations (as $1/\log_2(25/19) = 2.52616\ldots < 2.53$). Each non-terminating iteration performs $1$ nearest-quotient division (odd flip) or $2$ divisions (corner or even step), and the terminating iteration performs $1$ division, yielding at most $2\lfloor \log_{25/19} N(c) \rfloor + 1 \le 5.06\,\log_2 N(c) + 1$ divisions in $\Z[\omega]$. Since every update adds an element of $\Z[\omega]$ or flips sign, $\mathcal{J}_{-3}(a, c) \in \Z[\omega]$ follows immediately by induction.
+Since the covering radius of $\Z[\omega]$ is $1/\sqrt{3}$, any nearest remainder $c'$ modulo $d \in \Z[\omega]$ satisfies $N(c') \le \frac{1}{3} N(d)$. In Step~(2), $z = a/c \in \mathcal{V}(\theta)$ has $|z|^2 > 19/25$, so Lemma~\ref{lem:voronoi-corner} yields $N(r) < \frac{4}{25} N(c)$ and hence $N(c') \le \frac{1}{3} N(2\theta r) = 4 N(r) < \frac{16}{25} N(c) < \frac{19}{25} N(c)$; moreover $c' \equiv c \pmod{2\theta}$ preserves $\gcd(c', 6) = 1$, $\gcd(\eta c' + r, c') = \gcd(r, c) = 1$, and $\theta \nmid (\eta c' + r)$. In Step~(3), odd reciprocity gives $N(c_{\mathrm{next}}) = N(a) \le \frac{19}{25} N(c)$, while even quasi-periodicity gives $N(c') \le \frac{1}{3} N(a\theta) = N(a) \le \frac{19}{25} N(c)$ with $c' \equiv c \pmod{2\theta}$ and $\gcd(a, c') = 1$. After $k$ non-terminating iterations, $1 \le N(c_k) \le (19/25)^k N(c)$, forcing $k \le \lfloor \log_{25/19} N(c) \rfloor$; adding the terminating iteration ($N(a) = 1$, where $\mathcal{J}_{-3}(\text{unit}, c) = 0$) gives at most $\lfloor \log_{25/19} N(c) \rfloor + 1 \le 2.53\,\log_2 N(c) + 1$ iterations (as $1/\log_2(25/19) = 2.52570743\ldots < 2.53$). Each non-terminating iteration performs $1$ nearest-quotient division (odd flip) or $2$ divisions (corner or even step), and the terminating iteration performs $1$ division, yielding at most $2\lfloor \log_{25/19} N(c) \rfloor + 1 \le 5.06\,\log_2 N(c) + 1$ divisions in $\Z[\omega]$. Since every update adds an element of $\Z[\omega]$ or flips sign, $\mathcal{J}_{-3}(a, c) \in \Z[\omega]$ follows immediately by induction.
 \end{proof}
 
 \begin{theorem}[Unconditional Global Extremality and Strict Uniqueness]\label{thm:global-extremality}
@@ -428,7 +433,7 @@ Moreover, for every $c$ with $N(c) > 19$, equality $|\mathcal{J}_+(k, c)| = |\ma
 \begin{proof}
 We proceed by strong induction on $N(c)$.
 
-\emph{Base case ($1 < N(c) \le 2{,}500$).} Up to $\mu_6$-associates (which preserve $|\mathcal{J}_{-3}|$ by Theorem~\ref{thm:e7}(1)), every modulus $c$ with $\gcd(c, 6) = 1$ has a unique primary representative $c \equiv 1 \pmod{2\theta}$. There are exactly $752$ such canonical moduli with $1 < N(c) \le 2{,}500$ (prime and composite), encompassing $875{,}772$ coprime positive-branch pairs $(a, c)$. Exhaustive certification via Theorem~\ref{thm:ologn-euclid} (\texttt{frontier\_\allowbreak euclidean\_\allowbreak extremality\_\allowbreak audit.json}, cross-checked directly against the complex-analytic elliptic definition on $23/23$ composite/inert pairs to $< 10^{-14}$) verifies~\eqref{eq:global-ext} with $0$ violations across all $875{,}772$ pairs and confirms that $N(c) = 19$---realized by the two conjugate, nonassociate primary moduli $c = 3 - 2\omega = 1 + 2\theta$ and $c = 5 + 2\omega = 1 - 2\omega^2\theta$, each having $|\mathcal{J}_{-3}(2, c)| = 1$ and six additional unit-norm ties ($12$ ties in total)---is the unique exceptional norm with ties outside $\{-\eta, -2\eta : \eta \in \mu_3\}$.
+\emph{Base case ($1 < N(c) \le 2{,}500$).} Up to $\mu_6$-associates (which preserve $|\mathcal{J}_{-3}|$ by Theorem~\ref{thm:e7}(1)), every modulus $c$ with $\gcd(c, 6) = 1$ has a unique primary representative $c \equiv 1 \pmod{2\theta}$. There are exactly $752$ such canonical moduli with $1 < N(c) \le 2{,}500$ (prime and composite), encompassing $875{,}772$ coprime positive-branch pairs $(a, c)$. Exhaustive certification via Theorem~\ref{thm:ologn-euclid} (\texttt{frontier\_\allowbreak euclidean\_\allowbreak extremality\_\allowbreak audit.json}, cross-checked directly against the complex-analytic elliptic definition on all $23$ sample pairs to $< 10^{-14}$) verifies~\eqref{eq:global-ext} with $0$ violations across all $875{,}772$ pairs and confirms that $N(c) = 19$---realized by the two conjugate, nonassociate primary moduli $c = 3 - 2\omega = 1 + 2\theta$ and $c = 5 + 2\omega = 1 - 2\omega^2\theta$, each having $|\mathcal{J}_{-3}(2, c)| = 1$ and six additional unit-norm ties ($12$ ties in total)---is the unique exceptional norm with ties outside $\{-\eta, -2\eta : \eta \in \mu_3\}$.
 
 \emph{Induction step ($N(c) \ge 2{,}500$, so $|c| \ge 50$).} Assume $|\mathcal{J}_{-3}(a', c')| \le (|c'| + 1)/(2\sqrt{3})$ holds for all moduli $c'$ with $N(c') < N(c)$. Replace $a$ by its nearest remainder modulo $\theta c$ (if $N(a) = 1$, $\mathcal{J}_{-3}(a, c) = 0$); recall that any nearest quotient $c = c' + d q$ satisfies $|c'| \le |d|/\sqrt{3}$ and $|q| = |c - c'|/|d| \le |c|/|d| + 1/\sqrt{3}$.
 \begin{itemize}
@@ -464,10 +469,12 @@ lying strictly inside the hexagonal Voronoi inradius $\sqrt{p}/2$ of $\pi_p \Z[\
 By Hasse's theorem, $\sqrt{n} \le \sqrt{p} + 1$; for $p \ge 11$, $(\sqrt{p} + 2)/(2\sqrt{3}) < \sqrt{p}/2$ (Lean~4 \texttt{unconditional\_\allowbreak mod\_\allowbreak p\_\allowbreak unique\_\allowbreak lifting\_\allowbreak bound}), so Theorem~\ref{thm:global-extremality} places every $\mathcal{J}_+(k, \alpha)$ strictly inside the open Voronoi cell of $0$ modulo $\pi_p \Z[\omega]$.
 \end{proof}
 
-Tables~\ref{tab:e7}--\ref{tab:secp256k1} and Figure~\ref{fig:height} document both the finite censuses (all $109{,}638$ prime-order labels through $n = 64{,}879$, all $875{,}772$ base-case pairs for $1 < N(c) \le 2{,}500$, and nine composite/skewed moduli) and direct $256$-bit \texttt{secp256k1} exact evaluation via Theorem~\ref{thm:ologn-euclid}. On \texttt{secp256k1} ($N(\alpha_{\mathrm{secp}}) = n_{\mathrm{secp}} \approx 1.158\times 10^{77}$, $\delta_{\alpha_{\mathrm{secp}}} = \omega$),
-\[
-\alpha_{\mathrm{secp}} \;=\; 367917413016453100223835821029139468248 + 64502973549206556628585045361533709077\,\omega,
-\]
+Tables~\ref{tab:secp256k1}--\ref{tab:e7-comp} and Figure~\ref{fig:height} document both the finite censuses (all $109{,}638$ prime-order labels through $n = 64{,}879$, all $875{,}772$ base-case pairs for $1 < N(c) \le 2{,}500$, and nine composite/skewed moduli) and direct $256$-bit \texttt{secp256k1} exact evaluation via Theorem~\ref{thm:ologn-euclid}. On \texttt{secp256k1} ($N(\alpha_{\mathrm{secp}}) = n_{\mathrm{secp}} \approx 1.158\times 10^{77}$, $\delta_{\alpha_{\mathrm{secp}}} = \omega$),
+\begin{align*}
+\alpha_{\mathrm{secp}}
+&\;=\; 367917413016453100223835821029139468248 \\
+&\quad\; + 64502973549206556628585045361533709077\,\omega,
+\end{align*}
 $10{,}000$ random $256$-bit keys evaluate to the exact last bit in $\mathrm{avg}=102.63$ ($\max=134$) recursive iterations ($\approx 3.3\,\mathrm{ms/key}$ in pure Python), with $200/200$ exact $256$-bit Theorem~\ref{thm:involution} involution cross-checks and $22/22$ adversarial keys matching Theorem~\ref{thm:global-extremality}. Notably, this highlights a sharp \emph{forward-versus-backward asymmetry}: evaluating $\mathcal{J}_+(k, \alpha)$ given $k$ costs $O(\log n)$, whereas computing $\mathcal{J}_+(k, \alpha)$ from $R = kG$ alone remains open and faces the evaluator barriers of Section~5.
 
 \begin{table}[t]
@@ -546,7 +553,7 @@ $35$ & Rational composite & 1,225 & 864 & $4.8 \times 10^{-13}$ & 10.39230 & 1.0
 \label{fig:height}
 \end{figure}
 
-\section{Gaussian Symbols on $E_{-4}$, Ramified $D=-7$, and Modular Rigidity Over $\HH$}
+\section{Gaussian Symbols on \texorpdfstring{$E_{-4}$}{E_-4}, Ramified \texorpdfstring{$D=-7$}{D = -7}, and Modular Rigidity Over \texorpdfstring{$\HH$}{H}}
 
 \begin{proposition}[Twin Gaussian Symbols and Zero-Multiplicity Height Contrast]\label{prop:e4}
 On $E_{-4}: y^2 = x^3 + x$ ($\End(E_{-4}) = \Z[i]$):
@@ -609,7 +616,7 @@ D_\varepsilon(y) &= \frac{3(9bx^2 Z + 9bxy + 3b\varepsilon Z + 2\varepsilon^2 y)
 preserves the ideal $(y^2 - x^3 - \varepsilon x - b)$ identically (Lean~4 \texttt{e7\_\allowbreak halphen\_\allowbreak picard\_\allowbreak fuchs\_\allowbreak curve\_\allowbreak invariance}). At $\varepsilon = 0$, $D_\varepsilon(x)|_0 = (yZ+x^2)/(3b)$ and $\tfrac{1}{2}D_\varepsilon^2(x)|_0 = (y+xZ)^2/(12b^2)$ (Lean~4 \texttt{e7\_\allowbreak halphen\_\allowbreak jet2\_\allowbreak perfect\_\allowbreak square}; matching $130/130$ mod-$p^4$ $n$-torsion deformation lifts on $p \in \{43, 67, 163\}$), and inductively every $D_\varepsilon^m(x)|_0$ lies in $\Q(b)[x,y,Z]$.
 \end{proposition}
 
-\subsection{Unconditional Chowla--Selberg Fourier Asymptotics and $L^4$ Variance Upper Bound}
+\subsection{Unconditional Chowla--Selberg Fourier Asymptotics and \texorpdfstring{$L^4$}{L4} Variance Upper Bound}
 
 Let $\alpha = a + b\omega \in \Z[\omega]$ have prime norm $n = N(\alpha) = a^2 - ab + b^2$ with $\gcd(n, 6) = 1$, let $\delta_\alpha \in \mu_3$ satisfy $\alpha \equiv \delta_\alpha \pmod 2$, and let $\varepsilon_\alpha \in \{\pm 1\}$ satisfy $\alpha \equiv \varepsilon_\alpha \pmod{\theta}$ ($\theta = 1 - \omega$). Note that $b \not\equiv 0 \pmod n$ (since $n \mid b$ would force $n \mid a^2 \Rightarrow n \mid a \Rightarrow n^2 \mid n$), so $\omega_n := -a b^{-1} \bmod n$ satisfies $\omega \equiv \omega_n \pmod{\alpha}$ and gives the ring isomorphism $\Z[\omega]/(\alpha) \xrightarrow{\sim} \Z/n\Z$. Extend $\mathcal{J}_+(k, \alpha)$ to $\Z/n\Z$ by $\mathcal{J}_+(0, \alpha) := 0$, and define its $1$D discrete Fourier transform
 \[
@@ -748,16 +755,16 @@ For every pair with $|\mu| < (\sqrt{n}-1)/\sqrt{3}$ and $0 < |\nu| < \sqrt{n}$, 
 \item For $1/f(P_m \pm U_1)$: since $U_1 = -s/\bar{\theta}$, $P_m \pm U_1 - T_\epsilon \equiv \frac{v_m s}{2\bar{\theta}\alpha} \pmod{\Lambda}$ where $v_m \equiv 2\bar{\theta}m \pmod{\alpha}$, $2 \nmid v_m$, $v_m \equiv \epsilon\omega\delta_\alpha \pmod 2$ (as $\bar{\theta} \equiv \omega \pmod 2$), $v_m \equiv \pm\varepsilon_\alpha \pmod{\theta}$, and $|v_m| \le 2\sqrt{n}$ (covering radius of $2\bar{\theta}\alpha\Z[\omega]$).
 \end{itemize}
 Using $f_1/b \equiv -(2\theta)^{-1} \pmod{\alpha}$, $f_1/b \equiv -(2\bar{\theta})^{-1} \pmod{\bar{\alpha}}$, and $\bar{\theta} = -\omega^2\theta$ (Lean~4 \texttt{eisenstein\_\allowbreak fourier\_\allowbreak frequency\_\allowbreak equivalences}), the relation between $\bar{u}_m$ and $v_m$ takes the exact hyperbola form $\lambda\bar{u}_m v_m = \eta_0 + k\alpha$ ($k \in \Z[\omega]$) listed below:
-\[
 \begingroup\small\setlength{\arraycolsep}{4pt}
+\[
 \begin{array}{@{}l|cc|cc@{}}
 \text{Piece in~\eqref{eq:J-split-SU}} & r = \pm r_0 & k = 0\text{ solutions} & r = \pm f_1 & k = 0\text{ solutions} \\ \hline
 -\tfrac{1}{4} K_Z(k,\alpha) & \bar{u}v \equiv \pm 1 & v\in\mu_6,\; u = \pm v & \theta\bar{u}v \equiv \mp 1 & \text{none } (\theta \nmid 1) \\
 +\tfrac{\theta}{4} K_Z(\theta k,\alpha) & \theta\bar{u}v \equiv \pm 1 & \text{none } (\theta \nmid 1) & \theta^2\bar{u}v \equiv \mp 1 & \text{none } (\theta^2 \nmid 1) \\
 +\tfrac{1}{4} S_U(k,\alpha) & \bar{u}v \equiv \pm\bar{\theta} & v\in\mu_6,\; u = \pm\theta v & \bar{u}v \equiv \pm\omega^2 & v\in\mu_6,\; u = \pm\omega v
 \end{array}
-\endgroup
 \]
+\endgroup
 Set $R := \frac{2\sqrt{3}\,\delta\sqrt{n}}{|s|} \asymp n^{1/3}$. In each of `sing$\times$reg', `reg$\times$sing', and the $k \neq 0$ part of `sing$\times$sing', one factor has $|u_m| < R$ (or $|v_m| < R$) while the other satisfies $|v_m| \le 2\sqrt{n}$ (or $|u_m| \le \sqrt{n}$), forcing $|k| \ll R$ (and $|k| \ll R^2/\sqrt{n} \asymp n^{1/6}$ in `sing$\times$sing'). Moreover, every term satisfies $|A_{\text{sing/reg}}(Q_m)|\,|B_{\text{sing/reg}}(P_m)| \ll \frac{n}{|u_m|\,|v_m|} \ll \frac{\sqrt{n}}{|k|}$ for $k \neq 0$, and the number of factorizations $\lambda\bar{u}v = \eta_0 + k\alpha$ in the PID $\Z[\omega]$ is $\le 6\,\tau_{\Z[\omega]}(\eta_0 + k\alpha) \ll_\varepsilon n^\varepsilon$. Summing over $1 \le |k| \ll R$ bounds all $k \neq 0$ terms by
 \[
 \sum_{1 \le |k| \ll R} \tau_{\Z[\omega]}(\eta_0 + k\alpha)\,\frac{\sqrt{n}}{|k|}
@@ -860,11 +867,10 @@ Set $\mu_1 := \frac{1}{n}\widehat{\psi}(r_0)$, so $|\mu_1|^2 \ge \sigma^2 / B(n)
 W(s) \;:=\; \bigl(\psi(s + r) - \psi(s + r')\bigr)\, e^{-2\pi i r_0 r / n},
 \]
 requiring two oracle queries at $S + rG$ and $S + r'G$. Because $r_0 \not\equiv 0 \pmod n$ implies $\mathbb{E}[e^{-2\pi i r_0 r / n}] = 0$, the mean $\bar\psi$ cancels identically:
-\[
-\mathbb{E}[W(s)] \;=\; \frac{1}{n}\sum_{r=0}^{n-1} \psi(s + r)\, e^{-2\pi i r_0 r / n} \;=\; \mu_1\, e^{2\pi i r_0 s / n},
-\qquad
-\operatorname{Var}(W(s)) \;\le\; \mathbb{E}\bigl[|\psi(s+r)-\psi(s+r')|^2\bigr] \;=\; 2\sigma^2.
-\]
+\begin{align*}
+\mathbb{E}[W(s)] &\;=\; \frac{1}{n}\sum_{r=0}^{n-1} \psi(s + r)\, e^{-2\pi i r_0 r / n} \;=\; \mu_1\, e^{2\pi i r_0 s / n}, \\
+\operatorname{Var}(W(s)) &\;\le\; \mathbb{E}\bigl[|\psi(s+r)-\psi(s+r')|^2\bigr] \;=\; 2\sigma^2.
+\end{align*}
 Take $K := \lceil 128\,B(n) \rceil \ge 128\,\sigma^2 / |\mu_1|^2$ i.i.d.\ samples $W_1, \dots, W_K$ and let $\bar{W}_K := \frac{1}{K}\sum_{i=1}^K W_i$. By Chebyshev's inequality,
 \[
 \Pr\!\left(\bigl|\bar{W}_K - \mu_1 e^{2\pi i r_0 s/n}\bigr| \ge \frac{|\mu_1|}{2\sqrt{2}}\right)
@@ -897,12 +903,14 @@ non-adaptive oracle queries and $O(Q)$ elliptic-curve group operations, uncondit
 By Theorem~\ref{thm:fourier-peaks}, $|\widehat{\mathcal{J}_+}(r_0)|/n = \frac{2}{\sqrt{3}|s|^2} + O_\varepsilon(n^{-1/6+\varepsilon})$ with phase $\arg(i\delta_\alpha) + O_\varepsilon(n^{-1/6+\varepsilon})$ (and identically $|\widehat{\psi_\R}(r_0)|/n = \frac{2}{\sqrt{3}|s|^2} + O_\varepsilon(n^{-1/6+\varepsilon})$ with phase $\pi/2 + O_\varepsilon(n^{-1/6+\varepsilon})$). For all sufficiently large $n$, $|\widehat{\psi}(r_0)|/n \ge \frac{1}{6}$ and the asymptotic phase discrepancy satisfies $|\eta| < \pi/24$. Tightening the Chebyshev disc radius in Proposition~\ref{prop:kitaev} from $|\mu_1|/(2\sqrt{2})$ to $|\mu_1|/(3\sqrt{2})$ (taking $K := \lceil 288\,B(n) \rceil$) keeps the estimation angular error relative to the true $\mu_1$ below $\arcsin(1/3) < \pi/9$, so the total angular error relative to the known asymptotic phase remains below $\pi/9 + \pi/24 = 11\pi/72 < \pi/6$. Combining $|\widehat{\psi}(r_0)|/n \ge \frac{1}{6}$ with Theorem~\ref{thm:L4-variance}'s variance upper bound $\sigma^2 = O(\ln^4 n)$ yields $\frac{|\widehat{\psi}(r_0)|^2}{n\sigma^2} = \Omega(n/\ln^4 n)$, i.e.\ $B(n) = O(\ln^4 n)$, giving $Q = O\bigl(\log^5 n\,(\log\log n + \log(1/\delta))\bigr)$.
 \end{proof}
 
+\filbreak
 \begin{conjecture}[Sharper $O(\ln^2 n)$ Variance and Nonlinear / $1$-Bit Dual-Frequency Peaks]\label{conj:fourier}
 \begin{enumerate}
 \item On prime-order $E_7(\F_p)$, the variance $\sigma^2(\mathcal{J}_+)$ satisfies the sharper bound $\sigma^2(\mathcal{J}_+) = O(\ln^2 n)$ (observed $\RMS(|\mathcal{J}_+|) \approx 0.255\ln n$ through $n = 263{,}083$), which would sharpen Corollary~\ref{cor:uncond-kitaev} to $O(\log^3 n\,(\log\log n + \log(1/\delta)))$.
 \item For the nonlinear observable $\log(1 + |\mathcal{J}_+(k,\alpha)|)$ and the $1$-bit predicates $\mathbf{1}[|\mathcal{J}_+(k,\alpha)| \ge 2]$ and $\mathbf{1}[\mathcal{J}_+(k,\alpha) = 0]$ at $f_1 = 6^{-1}(a - 2b) \bmod n$ (and for $\mathcal{K}_{-4}$ on $E_{-4}$ at $f_1 = 2a \bmod n$), the normalized DFT power satisfies $\mathrm{Pow}(f_1) = \Omega(n/\ln^2 n)$ uniformly.
 \end{enumerate}
 \end{conjecture}
+\filbreak
 
 Tables~\ref{tab:fourier-proved}--\ref{tab:kitaev} and Figure~\ref{fig:kitaev} document numerical verification of Theorems~\ref{thm:fourier-peaks}--\ref{thm:L4-variance}, Corollary~\ref{cor:uncond-kitaev}, and Conjecture~\ref{conj:fourier} through $n = 263{,}083$:
 \begin{itemize}
@@ -963,7 +971,13 @@ $E_{-4}$, $\mathcal{K}_{-4}$ & 16,433 & 137.80 & 0.790 & 1.872 (signed) & --- \\
 \end{figure}
 
 \begin{remark}[Scope of Lean~4 Supporting Lemmas and Algorithmic Constraints]
-The companion Lean~4.36.0 file \texttt{TraceCriterion/\allowbreak ClassicalBarrierClosures.lean} contains $76$ \texttt{sorry}-free supporting lemmas (standard axioms \texttt{[propext, Classical.choice, Quot.sound]}). For this paper, Lean formally verifies the two-branch shift and radical-free cancellation identities, the $2$-adic and $3$-adic good-reduction models and $6$-torsion criterion used in Theorem~\ref{thm:integrality}, the exact duplication square-root factorization, $2$-torsion residue cancellation, and $\theta$-phase/branch-sum identities used in Lemma~\ref{lem:fourier-duality} and Theorem~\ref{thm:involution}, the even and diagonal quasi-periodicity algebraic/conjugation cancellations and double-pole residue balance (\texttt{eisenstein\_\allowbreak even\_\allowbreak quasi\_\allowbreak periodicity\_\allowbreak algebra}, \texttt{eisenstein\_\allowbreak delta\_\allowbreak and\_\allowbreak diagonal\_\allowbreak conjugation\_\allowbreak cancel}, \texttt{eisenstein\_\allowbreak double\_\allowbreak pole\_\allowbreak residue\_\allowbreak balance}), the hexagonal Voronoi corner inequality (\texttt{hexagonal\_\allowbreak voronoi\_\allowbreak corner\_\allowbreak two\_\allowbreak fifths}), the real-analytic inequalities for the non-extremal induction steps at $|c| \ge 50$ (\texttt{extremality\_\allowbreak induction\_\allowbreak step\_\allowbreak odd\_\allowbreak and\_\allowbreak diagonal}, \texttt{extremality\_\allowbreak induction\_\allowbreak step\_\allowbreak even}), and the Hasse unique-lifting threshold for $p \ge 11$ (\texttt{unconditional\_\allowbreak mod\_\allowbreak p\_\allowbreak unique\_\allowbreak lifting\_\allowbreak bound}) used in Theorems~\ref{thm:quasi-per}--\ref{thm:global-extremality} and Corollary~\ref{cor:uncond-lifting}, the Eisenstein frequency equivalences (\texttt{eisenstein\_\allowbreak fourier\_\allowbreak frequency\_\allowbreak equivalences}), prime-norm nondegeneracy criteria (\texttt{eisenstein\_\allowbreak prime\_\allowbreak imag\_\allowbreak divisibility\_\allowbreak criterion}, \texttt{eisenstein\_\allowbreak shift\_\allowbreak frequency\_\allowbreak nondegeneracy}), unit-hyperbola phase collapse (\texttt{eisenstein\_\allowbreak unit\_\allowbreak hyperbola\_\allowbreak phase\_\allowbreak collapse}), ideal divisor-square inequality $6(e+1)^2 \le (e+3)(e+2)(e+1)$ and finite $L^4$ Cauchy--Schwarz (\texttt{divisor\_\allowbreak square\_\allowbreak le\_\allowbreak tau4\_\allowbreak and\_\allowbreak fourth\_\allowbreak moment\_\allowbreak cs}), zero-mean $\mu_3$-equivariance and real-projection peak preservation (\texttt{real\_\allowbreak projection\_\allowbreak peak\_\allowbreak preservation\_\allowbreak and\_\allowbreak zero\_\allowbreak mean}) used in Theorems~\ref{thm:fourier-peaks}--\ref{thm:L4-variance}, B\'ezout divisibility, Picard--Fuchs curve invariance, jet-$2$ perfect-square, inverse-$f$ average, $\theta$-distribution binomial, residue-balance, and scalar Cauchy displacement identities. The complex-analytic Liouville/Cauchy pole enumerations, the complete strong-induction assembly and computational base case ($1 < N(c) \le 2{,}500$) of Theorem~\ref{thm:global-extremality}, $C^\infty$ excision regularity, integration-by-parts Fourier decay, Weil--Kloosterman exponential-sum bounds, dyadic $L^4$ estimates, modular cusp expansions, and finite lifting censuses are \emph{not} formalized in Lean; they are proved on paper or verified numerically. On the algorithmic side, while Theorem~\ref{thm:ologn-euclid} evaluates $\mathcal{J}_+(k, \alpha)$ in $O(\log n)$ given $k$, Corollary~\ref{cor:uncond-kitaev} remains strictly an oracle reduction: evaluating~\eqref{eq:pure-fp} from $R = kG$ alone requires $\Theta(n)$ work (or $\tilde{O}(n^{2/3})$ via dense bivariate BSGS / low-displacement-rank matrix compression, without implying a general classical lower bound), and these symbols yield no classical $o(\sqrt{n})$ attack on random \texttt{secp256k1} keys within the studied evaluator models.
+The companion Lean~4.36.0 file \texttt{TraceCriterion/\allowbreak ClassicalBarrierClosures.lean} contains $76$ \texttt{sorry}-free supporting lemmas (standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+
+For this paper, Lean formally verifies the two-branch shift and radical-free cancellation identities, the $2$-adic and $3$-adic good-reduction models and $6$-torsion criterion used in Theorem~\ref{thm:integrality}, the exact duplication square-root factorization, $2$-torsion residue cancellation, and $\theta$-phase/branch-sum identities used in Lemma~\ref{lem:fourier-duality} and Theorem~\ref{thm:involution}, the even and diagonal quasi-periodicity cancellations and the double-pole residue balance (\texttt{eisenstein\_\allowbreak even\_\allowbreak quasi\_\allowbreak periodicity\_\allowbreak algebra}, \texttt{eisenstein\_\allowbreak delta\_\allowbreak and\_\allowbreak diagonal\_\allowbreak conjugation\_\allowbreak cancel}, \texttt{eisenstein\_\allowbreak double\_\allowbreak pole\_\allowbreak residue\_\allowbreak balance}), the hexagonal Voronoi corner inequality (\texttt{hexagonal\_\allowbreak voronoi\_\allowbreak corner\_\allowbreak two\_\allowbreak fifths}), the real-analytic inequalities for the non-extremal induction steps at $|c| \ge 50$ (\texttt{extremality\_\allowbreak induction\_\allowbreak step\_\allowbreak odd\_\allowbreak and\_\allowbreak diagonal}, \texttt{extremality\_\allowbreak induction\_\allowbreak step\_\allowbreak even}), and the Hasse unique-lifting threshold for $p \ge 11$ (\texttt{unconditional\_\allowbreak mod\_\allowbreak p\_\allowbreak unique\_\allowbreak lifting\_\allowbreak bound}) used in Theorems~\ref{thm:quasi-per}--\ref{thm:global-extremality} and Corollary~\ref{cor:uncond-lifting}, the Eisenstein frequency equivalences (\texttt{eisenstein\_\allowbreak fourier\_\allowbreak frequency\_\allowbreak equivalences}), prime-norm nondegeneracy criteria (\texttt{eisenstein\_\allowbreak prime\_\allowbreak imag\_\allowbreak divisibility\_\allowbreak criterion}, \texttt{eisenstein\_\allowbreak shift\_\allowbreak frequency\_\allowbreak nondegeneracy}), unit-hyperbola phase collapse (\texttt{eisenstein\_\allowbreak unit\_\allowbreak hyperbola\_\allowbreak phase\_\allowbreak collapse}), ideal divisor-square inequality $6(e+1)^2 \le (e+3)(e+2)(e+1)$ and finite $L^4$ Cauchy--Schwarz (\texttt{divisor\_\allowbreak square\_\allowbreak le\_\allowbreak tau4\_\allowbreak and\_\allowbreak fourth\_\allowbreak moment\_\allowbreak cs}), zero-mean $\mu_3$-equivariance and real-projection peak preservation (\texttt{real\_\allowbreak projection\_\allowbreak peak\_\allowbreak preservation\_\allowbreak and\_\allowbreak zero\_\allowbreak mean}) used in Theorems~\ref{thm:fourier-peaks}--\ref{thm:L4-variance}, B\'ezout divisibility, Picard--Fuchs curve invariance, jet-$2$ perfect-square, inverse-$f$ average, $\theta$-distribution binomial, residue-balance, and scalar Cauchy displacement identities.
+
+The complex-analytic Liouville/Cauchy pole enumerations, the complete strong-induction assembly and computational base case ($1 < N(c) \le 2{,}500$) of Theorem~\ref{thm:global-extremality}, $C^\infty$ excision regularity, integration-by-parts Fourier decay, Weil--Kloosterman exponential-sum bounds, dyadic $L^4$ estimates, modular cusp expansions, and finite lifting censuses are \emph{not} formalized in Lean; they are proved on paper or verified numerically.
+
+On the algorithmic side, while Theorem~\ref{thm:ologn-euclid} evaluates $\mathcal{J}_+(k, \alpha)$ in $O(\log n)$ given $k$, Corollary~\ref{cor:uncond-kitaev} remains strictly an oracle reduction: evaluating~\eqref{eq:pure-fp} from $R = kG$ alone requires $\Theta(n)$ work (or $\tilde{O}(n^{2/3})$ via dense bivariate BSGS / low-displacement-rank matrix compression, without implying a general classical lower bound), and these symbols yield no classical $o(\sqrt{n})$ attack on random \texttt{secp256k1} keys within the studied evaluator models.
 \end{remark}
 
 \begin{thebibliography}{9}

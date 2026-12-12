@@ -4,7 +4,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](pyproject.toml)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-v4.36.0-purple.svg)](lean/lean-toolchain)
 
-A self-contained, reproducible research package (`v2.4.1`) accompanying two companion manuscripts, **3 publication-quality vector figures**, and **76 formalized Lean 4.36.0 supporting lemmas**:
+A self-contained, reproducible research package (`v2.4.2`) accompanying two companion manuscripts, **3 publication-quality vector figures**, and **76 formalized Lean 4.36.0 supporting lemmas**:
 
 > 1. **Holomorphic Elliptic-Unit Reciprocity Symbols and Modular Rigidity** *(primary pure-mathematics contribution, arXiv-ready `math.NT`)* — LaTeX: [`paper/holomorphic_elliptic_reciprocity.tex`](paper/holomorphic_elliptic_reciprocity.tex) | Figures: [`paper/figures/`](paper/figures/) | Notes: [`paper/PREPRINT_HOLOMORPHIC_ELLIPTIC_UNIT_RECIPROCITY.md`](paper/PREPRINT_HOLOMORPHIC_ELLIPTIC_UNIT_RECIPROCITY.md), [`paper/NOTE_MODULAR_RIGIDITY_AND_RESIDUE_JUMPS.md`](paper/NOTE_MODULAR_RIGIDITY_AND_RESIDUE_JUMPS.md)
 > 2. **Structural Obstructions for Selected Classical Approaches to Prime-Field `secp256k1`-Class Elliptic Curve Discrete Logarithms** — LaTeX: [`paper/secp256k1_classical_barriers.tex`](paper/secp256k1_classical_barriers.tex) | Detailed research logs: [`paper/PREPRINT_SECP256K1_CLASSICAL_BARRIERS.md`](paper/PREPRINT_SECP256K1_CLASSICAL_BARRIERS.md), [`paper/OBJECT_I_COMPLETE_CLOSURE.md`](paper/OBJECT_I_COMPLETE_CLOSURE.md), [`paper/OBJECT_II_COMPLETE_CLOSURE.md`](paper/OBJECT_II_COMPLETE_CLOSURE.md), [`paper/OBJECT_III_COMPLETE_CLOSURE.md`](paper/OBJECT_III_COMPLETE_CLOSURE.md)
@@ -16,7 +16,7 @@ A self-contained, reproducible research package (`v2.4.1`) accompanying two comp
 
 ---
 
-## Summary of Contents (`v2.4.1`)
+## Summary of Contents (`v2.4.2`)
 
 ### 1. Pure Mathematics: Holomorphic Elliptic-Unit Reciprocity & Modular Rigidity
 - **Universal Zero-Constant Reciprocity (Proved, Theorem 2.1):** On any elliptic curve $E/\mathbb{C}$ with a non-$2$-torsion point $U \in E[N]$ ($N \ge 3$) and $f_U(z) = y(z)/(x(z)-x_U)$, coprime odd endomorphisms $a, c \in \mathrm{End}(E)$ preserving $\{\pm U\}$ obey $\mathcal{D}_{E,U}(a,c)/c + \mathcal{D}_{E,U}(c,a)/a = 0$.
@@ -45,7 +45,7 @@ A self-contained, reproducible research package (`v2.4.1`) accompanying two comp
 | Unconditional $\mathbb{Z}[\omega]$-integrality | $2$-adic & $3$-adic good-reduction models, $6$-torsion criterion, $W_\varepsilon$ symmetries, Bézout | Local valuation bounds across $\ell \ge 5, 2, 3$ |
 | Duplication-conjugation involution | $E_1$ duplication square-root factorization, $2$-torsion residue sum, $\theta$-phase/branch-sum algebra | Liouville $\Phi_Q(w)$ identity & finite Parseval |
 | Fourier asymptotics & $L^4$ variance | Algebraic frequency/phase collapse, prime-norm nondegeneracy, $6(e+1)^2 \le (e+3)(e+2)(e+1)$, $L^4$ Cauchy–Schwarz, zero-mean & real projection | $C^\infty$ excision regularity, IBP Fourier decay, Weil–Kloosterman & dyadic-shell $L^4$ bounds (not formalized in Lean) |
-| Monoid dim $\dim A \ge \mathrm{ord}_n(p)$ | Idempotent $e = a^{rL}$, $u^L = e$, $n \mid L$, $L_u$-faithfulness, $(T-1)\Phi_n$ factorization | Linear algebra on $eA$ & irreducibility of $\Phi_n$ |
+| Monoid dim $\dim A \ge \mathrm{ord}_n(p)$ | Idempotent $e = a^{rL}$, $u^L = e$, $n \mid L$, $L_u$-faithfulness, $(T-1)\Phi_n$ factorization | Linear algebra on $eA$ & degrees of the irreducible factors of $\Phi_n$ |
 | Cauchy displacement jump | Scalar identity for $(x-z)/((x-y)(z-w))$ | Matrix ranks on $E_7(\mathbb{F}_p)$ BSGS instances |
 | General-$r$ $k$-SUM threshold | Exact real-exponent inequalities in cost model | Algorithmic cost model & $r!$ scaling |
 | Picard–Fuchs jet closure | Curve-invariance & jet-2 algebraic identities | $p$-adic ODE uniqueness & mod-$p^4$ lifts |
