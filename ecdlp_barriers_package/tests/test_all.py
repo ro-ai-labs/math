@@ -305,6 +305,148 @@ class TestEcdlpBarriers(unittest.TestCase):
         D_3term = -mp.mpf(3) / 2 * KZ_k + (3 * theta / 4) * KZ_thk + mp.mpf(3) / 4 * KZ_p
         self.assertLess(abs(D_dir - D_3term), 1e-18)
 
+    def test_unconditional_fourier_peaks_and_real_projection(self):
+        """Verify Theorem 5.2 (cubic-character shift identity for Phi_Q(+-U_1) and
+        12-peak Chowla-Selberg convergence + real projection Re(delta_alpha^-1 J_+)),
+        Theorem 5.3 (zero mean), and Corollary 5.5 (zero-calibration blind Kitaev recovery)
+        on E_7(F_823) (n = 829, alpha = 13 + 33*omega)."""
+        import math
+        import random
+        import mpmath as mp
+        import numpy as np
+
+        # 1. High-precision check of (1/alpha) Phi_Q(+-U_1) == chi_{+-mu0}(Q) * H_{+-eps}(Q) == omega^{-+(u mod theta)} Psi_{+-eps}(Q)
+        mp.mp.dps = 22
+        tau = mp.mpc(-0.5, mp.sqrt(3) / 2)
+        theta = 1 - tau
+        thetab = 1 - mp.conj(tau)
+        q = mp.exp(1j * mp.pi * tau)
+        t2, t3, t4 = mp.jtheta(2, 0, q), mp.jtheta(3, 0, q), mp.jtheta(4, 0, q)
+        e1 = (mp.pi**2 / 3) * (t3**4 + t4**4)
+        e2v = (mp.pi**2 / 3) * (t2**4 - t4**4)
+        e3v = -(mp.pi**2 / 3) * (t2**4 + t3**4)
+        s = (mp.re(4 * e1 * e2v * e3v) / 4) ** (mp.mpf(1) / 6) * mp.exp(1j * mp.pi / 6)
+        eta1 = -(mp.pi**2 / 3) * (mp.jtheta(1, 0, q, derivative=3) / mp.jtheta(1, 0, q, derivative=1))
+        B = 2 * mp.pi / (mp.sqrt(3) * abs(s) ** 2)
+        u_U1 = -theta / 3
+        U1 = u_U1 * s
+
+        def Z_u(u_val):
+            z = mp.pi * u_val
+            r1 = mp.jtheta(1, z, q, derivative=1) / mp.jtheta(1, z, q)
+            return (mp.pi * r1 + mp.pi * (u_val - mp.conj(u_val)) / mp.im(tau)) / s
+
+        def sigma_E1(z_val):
+            u = z_val / s
+            return s * (mp.exp(eta1 * u * u / 2) * mp.jtheta(1, mp.pi * u, q) / (mp.pi * mp.jtheta(1, 0, q, derivative=1)))
+
+        al = 6 + tau
+        al_bar = mp.conj(al)
+        mu0 = -(al - 1) / thetab
+        lam0 = mu0 * s
+        u = 1 + tau  # u mod theta = 2
+        Q = (u / al_bar) * s
+        phi_p = sum(
+            Z_u(u_U1 + mp.mpc(m) / al)
+            * mp.exp(B * (al * (mp.mpc(m) / al * s) * mp.conj(Q) - al_bar * mp.conj(mp.mpc(m) / al * s) * Q))
+            for m in range(31)
+        )
+        chi_p = mp.exp(B * (mp.conj(lam0) * Q - lam0 * mp.conj(Q)))
+        H_p = (sigma_E1(Q + U1) / (sigma_E1(U1) * sigma_E1(Q))) * mp.exp(-U1 * B * mp.conj(Q))
+        Psi_p = (sigma_E1(Q + U1) / (sigma_E1(U1) * sigma_E1(Q))) * mp.exp(-U1 * B * Q)
+        self.assertLess(abs(phi_p / al - chi_p * H_p), 1e-18)
+        self.assertLess(abs(phi_p / al - (tau ** (-2)) * Psi_p), 1e-18)
+
+        # 2. Exact DFT peak, real projection & blind zero-calibration Kitaev on E_7(F_823), n=829, alpha=13+33*omega
+        p, n, a, b = 823, 829, 13, 33
+        w = complex(-0.5, math.sqrt(3.0) / 2.0)
+        s_abs = math.gamma(1.0 / 3.0) ** 3 / (2.0 ** (4.0 / 3.0) * math.pi)
+        s2 = s_abs**2
+        da = w**2  # 13+33w == 1+w == w^2 mod 2
+
+        G = next(
+            (x0, pow((x0**3 + 7) % p, (p + 1) // 4, p))
+            for x0 in range(1, p)
+            if pow((x0**3 + 7) % p, (p - 1) // 2, p) == 1
+        )
+        xs, ys = [0] * n, [0] * n
+        xs[1], ys[1] = G
+        cx, cy = G
+        for m in range(2, n):
+            lam = (3 * cx * cx * pow(2 * cy, -1, p)) % p if cx == G[0] else ((cy - G[1]) * pow(cx - G[0], -1, p)) % p
+            nx = (lam * lam - cx - G[0]) % p
+            ny = (lam * (G[0] - nx) - G[1]) % p
+            xs[m], ys[m] = nx, ny
+            cx, cy = nx, ny
+        inv_x = [0] + [pow(xs[m], -1, p) for m in range(1, n)]
+        f_val = [0] + [(ys[m] * inv_x[m]) % p for m in range(1, n)]
+        c1 = [0] + [(63 * xs[m] * pow((ys[m] * (56 - pow(xs[m], 3, p))) % p, -1, p)) % p for m in range(1, n)]
+        c2 = [0] + [(-c1[m] * ys[m]) % p for m in range(1, n)]
+        D_m2 = sum((c1[m] * f_val[((n - 2) * m) % n] + c2[m] * inv_x[((n - 2) * m) % n]) for m in range(1, n)) % p
+        w_pi = (-(a + 1) * pow(b, -1, p)) % p
+        # eps_al for 13+33w: 13+33=46==1 mod 3, 13==1, 33==1 mod 2 => eps_al = w^2 = -1-w!
+        eps_c = w**2
+        Jm2_c = (eps_c ** (-2)) * ((a + b * w) - eps_c) / (2.0 * 1j * math.sqrt(3.0))
+        v0 = round(Jm2_c.imag / (math.sqrt(3.0) / 2.0))
+        u0 = round(Jm2_c.real + 0.5 * v0)
+        inv_scale, pi_c = None, (a + 1) + b * w
+        for ww in (w_pi, (w_pi * w_pi) % p):
+            sq3 = (2 * ww + 1) % p
+            al_p = (a + b * ww) % p
+            if (3 * sq3 * al_p * (u0 + v0 * ww)) % p == D_m2:
+                inv_scale = pow((3 * sq3 * al_p) % p, -1, p)
+                if ww != w_pi:
+                    pi_c = (a + 1) + b * (w**2)
+                break
+        self.assertIsNotNone(inv_scale)
+        J = np.zeros(n, dtype=np.complex128)
+        for k in range(1, n):
+            Dk = sum((c1[m] * f_val[(k * m) % n] + c2[m] * inv_x[(k * m) % n]) for m in range(1, n)) % p
+            jkp = (Dk * inv_scale) % p
+            qc = jkp / pi_c
+            qv = round(qc.imag / (math.sqrt(3.0) / 2.0))
+            qu = round(qc.real + 0.5 * qv)
+            best = min(
+                (jkp - ((qu + du) + (qv + dv) * w) * pi_c for du in (-1, 0, 1) for dv in (-1, 0, 1)),
+                key=abs,
+            )
+            J[k] = best
+
+        # Zero mean (Theorem 5.3)
+        self.assertLess(abs(np.mean(J)), 1e-10)
+        # Proved Chowla-Selberg peaks & real projection (Theorem 5.2)
+        r0 = (b * pow(2, -1, n)) % n
+        f1 = ((a - 2 * b) * pow(6, -1, n)) % n
+        dft = np.fft.fft(J)
+        self.assertLess(abs(dft[r0] / n - 2j * da / (math.sqrt(3.0) * s2)), 0.04)
+        self.assertLess(abs(dft[f1] / n - (-da / s2)), 0.03)
+        psi_R = (J * np.conj(da)).real
+        dft_R = np.fft.fft(psi_R)
+        self.assertLess(abs(dft_R[r0] / n - 2j / (math.sqrt(3.0) * s2)), 0.03)
+
+        # 5/5 blind zero-calibration Kitaev recoveries using ONLY proved r0 & phase pi/2 (Corollary 5.5)
+        rng = random.Random(2026)
+        L = (n - 1).bit_length()
+        K_s, T_b = 48, 11
+        r_tab = np.array([rng.randrange(n) for _ in range(K_s * T_b)], dtype=np.int64)
+        rp_tab = np.array([rng.randrange(n) for _ in range(K_s * T_b)], dtype=np.int64)
+        tw = np.exp((-2j * np.pi * ((r0 * r_tab) % n)) / n)
+        for _ in range(5):
+            k_true = rng.randrange(1, n)
+            phis = []
+            for j in range(L):
+                sj = (pow(2, j, n) * k_true) % n
+                W = ((psi_R[(sj + r_tab) % n] - psi_R[(sj + rp_tab) % n]) * tw).reshape(T_b, K_s)
+                ms = W.mean(axis=1)
+                est = complex(float(np.median(ms.real)), float(np.median(ms.imag))) / 1j
+                phis.append((math.atan2(est.imag, est.real) / (2.0 * math.pi)) % 1.0)
+            pt = phis[L - 1]
+            for j in range(L - 2, -1, -1):
+                c0, c1p, h = 0.5 * pt, (0.5 * pt + 0.5) % 1.0, phis[j]
+                pt = c0 if min((c0 - h) % 1.0, (h - c0) % 1.0) <= min((c1p - h) % 1.0, (h - c1p) % 1.0) else c1p
+            k_rec = (int(round(n * pt)) % n * pow(r0, -1, n)) % n
+            self.assertEqual(k_rec, k_true)
+
 
 if __name__ == "__main__":
     unittest.main()

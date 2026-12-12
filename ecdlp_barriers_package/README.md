@@ -4,7 +4,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](pyproject.toml)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-v4.36.0-purple.svg)](lean/lean-toolchain)
 
-A self-contained, reproducible research package (`v2.2.2`) accompanying two companion manuscripts, **3 publication-quality vector figures**, and **62 formalized Lean 4.36.0 supporting lemmas**:
+A self-contained, reproducible research package (`v2.3.0`) accompanying two companion manuscripts, **3 publication-quality vector figures**, and **68 formalized Lean 4.36.0 supporting lemmas**:
 
 > 1. **Holomorphic Elliptic-Unit Reciprocity Symbols and Modular Rigidity** *(primary pure-mathematics contribution, arXiv-ready `math.NT`)* — LaTeX: [`paper/holomorphic_elliptic_reciprocity.tex`](paper/holomorphic_elliptic_reciprocity.tex) | Figures: [`paper/figures/`](paper/figures/) | Notes: [`paper/PREPRINT_HOLOMORPHIC_ELLIPTIC_UNIT_RECIPROCITY.md`](paper/PREPRINT_HOLOMORPHIC_ELLIPTIC_UNIT_RECIPROCITY.md), [`paper/NOTE_MODULAR_RIGIDITY_AND_RESIDUE_JUMPS.md`](paper/NOTE_MODULAR_RIGIDITY_AND_RESIDUE_JUMPS.md)
 > 2. **Structural Obstructions for Selected Classical Approaches to Prime-Field `secp256k1`-Class Elliptic Curve Discrete Logarithms** — LaTeX: [`paper/secp256k1_classical_barriers.tex`](paper/secp256k1_classical_barriers.tex) | Detailed research logs: [`paper/PREPRINT_SECP256K1_CLASSICAL_BARRIERS.md`](paper/PREPRINT_SECP256K1_CLASSICAL_BARRIERS.md), [`paper/OBJECT_I_COMPLETE_CLOSURE.md`](paper/OBJECT_I_COMPLETE_CLOSURE.md), [`paper/OBJECT_II_COMPLETE_CLOSURE.md`](paper/OBJECT_II_COMPLETE_CLOSURE.md), [`paper/OBJECT_III_COMPLETE_CLOSURE.md`](paper/OBJECT_III_COMPLETE_CLOSURE.md)
@@ -16,7 +16,7 @@ A self-contained, reproducible research package (`v2.2.2`) accompanying two comp
 
 ---
 
-## Summary of Contents (`v2.2.2`)
+## Summary of Contents (`v2.3.0`)
 
 ### 1. Pure Mathematics: Holomorphic Elliptic-Unit Reciprocity & Modular Rigidity
 - **Universal Zero-Constant Reciprocity (Proved, Theorem 2.1):** On any elliptic curve $E/\mathbb{C}$ with a non-$2$-torsion point $U \in E[N]$ ($N \ge 3$) and $f_U(z) = y(z)/(x(z)-x_U)$, coprime odd endomorphisms $a, c \in \mathrm{End}(E)$ preserving $\{\pm U\}$ obey $\mathcal{D}_{E,U}(a,c)/c + \mathcal{D}_{E,U}(c,a)/a = 0$.
@@ -25,19 +25,20 @@ A self-contained, reproducible research package (`v2.2.2`) accompanying two comp
 - **Unconditional Duplication-Conjugation Involution (NEW Proved Lemma 3.5 + Theorem 3.6):** For **all** $c \in \mathbb{Z}[\omega]$ with $\gcd(c, 6) = 1$ (prime or composite) and **all** $k \in (\mathbb{Z}[\omega]/c)^\times$, $\mathcal{J}_+(2k^{-1}, c) = \delta_c \overline{\mathcal{J}_+(k, c)}$ ($\delta_c \in \mu_3$ with $c \equiv \delta_c \pmod 2$) — proved cleanly via the Liouville-exact twisted distribution $\Phi_Q(w)$, finite Fourier self-duality of $Z$ and $1/f$ on $\ker[c]$ and $\ker[\theta c]$ using the exact $E_1$ duplication square-root factorization, finite Parseval, and the exact three-term $K_Z$ decomposition.
 - **Open Global Extremality Conjecture (Conjecture 3.7):** $|\mathcal{J}_+(k,c)| \le |\mathcal{J}_{-3}(2,c)|$ remains open; corroborated with `0` violations across **111,816 total labels** (`109,638` on nine prime-order $E_7(\mathbb{F}_p)$ curves through $n = 64,879$, plus `2,178` on nine composite, rational, and skewed Eisenstein moduli up to $N(c) = 1,225$; see Table 2 & Figure 1).
 - **Modular Rigidity Dichotomy & Exact $N \ge 7$ Residue-Jump Theorem (Proved, Theorem 4.3 + Figure 2):** Complete classification across $N \ge 3$: $X_0(3)$ constancy + sharp $9\mathbb{Z}$-integrality ($\mathcal{I}_3(11,5) = +1$), $X_0(4)$ identical vanishing, non-constancy for $N \ge 5$, and an exact three-term residue-jump expansion for all $N \ge 7$ with arithmetic resonances at $N = 7, 8$ (verified by exact formal-series arithmetic for $7 \le N \le 24$).
-- **Conditional Kitaev Reduction & Finite Fourier Evidence (Proposition 5.2, Conjecture 5.3, Figure 3):** Rigorous median-of-means Chebyshev + Hoeffding proof of the $O(\frac{\log^3 n}{c}(\log\log n + \log(1/\delta)))$-query reduction conditioned on a uniform $\Omega(n/\ln^2 n)$ dual-frequency Fourier peak (supported through $n = 263,083$, including `20/20` blind trials and raw complex $\mathcal{J}_+$ DFT scaling).
+- **Unconditional Chowla–Selberg Fourier Asymptotics, Sharp $L^4$ Moments & Unconditional Kitaev Reduction (NEW Proved Theorems 5.2–5.3, Proposition 5.4, Corollary 5.5, Figure 3):** Using Weil's Kloosterman bound (1948) and a $\Lambda$-periodic cubic-character shift decomposition of $\Phi_Q(\pm U_1)$, we prove exact Chowla–Selberg asymptotics at all twelve dominant frequencies $\pm\eta_n r_0$ ($r_0 = 2^{-1}b \bmod n$, limit $\pm\eta\frac{2i\delta_\alpha}{\sqrt{3}|s|^2} + O_\varepsilon(n^{-1/6+\varepsilon})$) and $\pm\eta_n f_1$ ($f_1 = 6^{-1}(a-2b) \bmod n$, limit $\mp\eta\frac{\omega^{1\mp\varepsilon_\alpha}\delta_\alpha}{|s|^2} + O_\varepsilon(n^{-1/6+\varepsilon})$) together with a peak-preserving real projection $\psi_\R(k) = \operatorname{Re}(\delta_\alpha^{-1}\mathcal{J}_+(k,\alpha))$; via an elementary dyadic-shell $L^4$ argument, we prove the sharp fourth-moment bound $O(\sqrt{n}\ln n)$ and deduce $\sigma^2(\mathcal{J}_+) = O(\ln^4 n)$, establishing an **unconditional** $O(\log^5 n\,(\log\log n + \log(1/\delta)))$ non-adaptive Kitaev phase-unwrapping reduction for raw $\mathcal{J}_+$ and $\psi_\R$ (`120/120` zero-calibration blind recoveries through $n = 263,083$). Tightening $\sigma^2$ to $O(\ln^2 n)$ and proving uniformity for $\log(1+|\mathcal{J}_+|)$ and $1$-bit predicates remain open as Conjecture 5.6.
 
 ### 2. Selected Classical ECDLP Obstructions (Closures A–H & Programs I–III)
 - **Closures A–H:** Étale/connected obstruction (A), target-order law (B), isogeny/cover constraints (C), Solinas & symmetrized-Semaev Coppersmith invariance (D), conditional Mazur torsion obstruction (E), Kummer fiber equivariance (F), projective complete-intersection adjunction rigidity (G), $r \le 3$ AM–GM bound (H), plus 2-isogeny $\mathrm{SU}(2)$ descent and Mellin thermalization.
 - **Programs I–III:** Algebraic Picard–Fuchs jet closure & restricted $\widetilde{O}(n^{2/3})$ dense-BSGS/Cauchy trade-off (I); six concrete elliptic monoid obstructions including $\dim_{\mathbb{F}_p}(A) \ge \mathrm{ord}_n(p)$, multi-twist Galois orthogonality, quadratic Néron–Tate/Somos-4 growth, $X_0(27)$ Tate shattering, and contractible Berkovich skeleton (II); symbolic $S_3, S_4$ grading, live `msolve 0.11.0` F4 separation, amortized $r$-SUM exponent threshold, Parseval energy–bias bounds, real-lifted cube saturation, and prime-order Wagner $k$-tree obstructions (III).
 
-### 3. Exact Audit of the 62 Formalized Lean 4.36.0 Supporting Lemmas
+### 3. Exact Audit of the 68 Formalized Lean 4.36.0 Supporting Lemmas
 [`lean/TraceCriterion/ClassicalBarrierClosures.lean`](lean/TraceCriterion/ClassicalBarrierClosures.lean) compiles cleanly under Lean `v4.36.0` (`0 sorry`s, standard axioms `[propext, Classical.choice, Quot.sound]`). The table below maps major claims to the **exact portion** formalized in Lean:
 
-| Paper Claim | Formally Verified in Lean 4 (62 Lemmas) | Proved on Paper / Measured |
+| Paper Claim | Formally Verified in Lean 4 (68 Lemmas) | Proved on Paper / Measured |
 | :--- | :--- | :--- |
 | Unconditional $\mathbb{Z}[\omega]$-integrality | $2$-adic & $3$-adic good-reduction models, $6$-torsion criterion, $W_\varepsilon$ symmetries, Bézout | Local valuation bounds across $\ell \ge 5, 2, 3$ |
 | Duplication-conjugation involution | $E_1$ duplication square-root factorization, $2$-torsion residue sum, $\theta$-phase/branch-sum algebra | Liouville $\Phi_Q(w)$ identity & finite Parseval |
+| Fourier asymptotics & $L^4$ variance | Frequency/phase collapse, prime-norm nondegeneracy, $6(e+1)^2 \le (e+3)(e+2)(e+1)$, $L^4$ Cauchy–Schwarz, zero-mean & real projection | Weil–Kloosterman bounds & dyadic-shell $L^4$ analysis |
 | Monoid dim $\dim A \ge \mathrm{ord}_n(p)$ | Idempotent $e = a^{rL}$, $u^L = e$, $n \mid L$, $L_u$-faithfulness, $(T-1)\Phi_n$ factorization | Linear algebra on $eA$ & irreducibility of $\Phi_n$ |
 | Cauchy displacement jump | Scalar identity for $(x-z)/((x-y)(z-w))$ | Matrix ranks on $E_7(\mathbb{F}_p)$ BSGS instances |
 | General-$r$ $k$-SUM threshold | Exact real-exponent inequalities in cost model | Algorithmic cost model & $r!$ scaling |
@@ -61,7 +62,7 @@ pip install -e ".[dev]"
 # Regenerate the 3 publication vector figures (requires matplotlib)
 python3 scripts/generate_paper2_figures.py
 
-# Individual CLI commands & 15 automated tests
+# Individual CLI commands & 16 automated tests
 ecdlp-barriers objects
 pytest -v
 ```

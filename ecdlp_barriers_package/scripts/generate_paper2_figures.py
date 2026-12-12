@@ -49,6 +49,7 @@ plt.rcParams.update({
 })
 
 # Colorblind-safe palette (Okabe-Ito inspired)
+C_NAVY = "#1A365D"
 C_BLUE = "#005A9C"
 C_ORANGE = "#D95F02"
 C_TEAL = "#1B9E77"
@@ -267,12 +268,23 @@ def make_fig2_jplus_height_spectrum() -> None:
 
 
 def make_fig3_kitaev_fourier_scaling() -> None:
-    """Figure 3: Dual-frequency DFT power growth & normalized n/ln^2(n) plateau + Kitaev trials."""
+    """Figure 3: Proved Chowla-Selberg 12-peak convergence (Theorem 5.2) and DFT peak power scaling."""
     w3 = json.load(open(RES_DIR / "frontier_obj1_wave3_results.json"))["probe_3a_dft_scaling_65k"]
     w4 = json.load(open(RES_DIR / "frontier_obj1_wave4_results.json"))
-    audit_dft = json.load(open(ROOT_DIR / "frontier_paper2_proofs_audit.json"))["audit_1b_raw_dft"]
+    fk = json.load(open(RES_DIR / "frontier_fourier_kloosterman_audit.json"))
 
-    # Collect E_7 scaling curves from w3 (6 curves: 199..64879) + w4 (263083)
+    amp_half = fk["constants"]["amp_half_2_over_sqrt3_s2"]
+    amp_sixth = fk["constants"]["amp_sixth_1_over_s2"]
+    fk_rows = fk["part2_chowla_selberg_12peaks"]
+
+    fk_ns = np.array([r["n"] for r in fk_rows], dtype=float)
+    r0_mags = np.array([r["dft_r0_over_n_mag"] for r in fk_rows], dtype=float)
+    f1_mags = np.array([r["dft_f1_over_n_mag"] for r in fk_rows], dtype=float)
+    psi_I_mags = np.array([r["psi_I_r0_mag"] for r in fk_rows], dtype=float)
+    pow_R = np.array([r["pow_psi_R_r0"] for r in fk_rows], dtype=float)
+    pow_raw = np.array([r["pow_raw_r0"] for r in fk_rows], dtype=float)
+
+    # Collect E_7 empirical nonlinear observables from w3 (199..64879) + w4 (263083)
     e7_ns, log1p_pows, ge2_pows, zbit_pows = [], [], [], []
     for c in w3["curves"]:
         e7_ns.append(c["n"])
@@ -290,60 +302,72 @@ def make_fig3_kitaev_fourier_scaling() -> None:
     ge2_pows = np.array(ge2_pows, dtype=float)
     zbit_pows = np.array(zbit_pows, dtype=float)
 
-    raw_ns = np.array([r["n"] for r in audit_dft], dtype=float)
-    raw_pows = np.array([r["raw_max_pow"] for r in audit_dft], dtype=float)
-
     e4_rows = w4["probe_4b_e4_universality"]
     e4_ns = np.array([r["n"] for r in e4_rows], dtype=float)
     e4_signed = np.array([r["signed_K_max_pow"] for r in e4_rows], dtype=float)
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.4, 3.85))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.6, 3.95))
 
-    # --- Panel (a): Log-log raw DFT peak power vs n / ln^2 n ---
-    n_grid = np.logspace(np.log10(150), np.log10(350000), 200)
-    ax1.loglog(n_grid, 0.90 * n_grid / (np.log(n_grid) ** 2), "--", color=C_SLATE, lw=1.1, alpha=0.75,
-               label=r"$0.90\, n / \ln^2 n$ reference")
-    ax1.loglog(e4_ns, e4_signed, "D-", color=C_PURPLE, label=r"$E_{-4}$ signed $\mathcal{K}_{-4}$")
-    ax1.loglog(e7_ns, log1p_pows, "o-", color=C_BLUE, label=r"$E_7$ $\log(1+|\mathcal{J}_+|)$")
-    ax1.loglog(e7_ns[1:], ge2_pows[1:], "s-", color=C_TEAL, label=r"$E_7$ $1$-bit $\mathbf{1}[|\mathcal{J}_+|\geq 2]$")
-    ax1.loglog(raw_ns, raw_pows, "^-", color=C_ORANGE, label=r"$E_7$ raw complex $\mathcal{J}_+$")
-    ax1.loglog(e7_ns, zbit_pows, "v:", color=C_CRIMSON, label=r"$E_7$ $1$-bit $\mathbf{1}[\mathcal{J}_+=0]$")
+    # --- Panel (a): Proved Chowla-Selberg Fourier limits (Theorem 5.2) ---
+    ax1.axhline(amp_half, color=C_NAVY, linestyle="--", lw=1.2, alpha=0.85,
+                label=r"Proved $\frac{2}{\sqrt{3}|s|^2} = 0.19577$")
+    ax1.axhline(amp_sixth, color=C_TEAL, linestyle="-.", lw=1.1, alpha=0.85,
+                label=r"Proved $\frac{1}{|s|^2} = 0.16954$")
+    ax1.axhline(0.0, color="#A0AEC0", linestyle=":", lw=0.9)
 
-    ax1.set_xlim(140, 380000)
-    ax1.set_ylim(4.0, 2600)
+    ax1.semilogx(fk_ns, r0_mags, "o-", color=C_BLUE, markersize=4.8,
+                 label=r"$|\widehat{\mathcal{J}_+}(r_0)|/n$ ($r_0 = 2^{-1}b$)")
+    ax1.semilogx(fk_ns, f1_mags, "s-", color=C_TEAL, markersize=4.3,
+                 label=r"$|\widehat{\mathcal{J}_+}(f_1)|/n$ ($f_1 = \frac{a-2b}{6}$)")
+    ax1.semilogx(fk_ns, psi_I_mags, "v:", color=C_CRIMSON, markersize=4.2,
+                 label=r"$|\widehat{\operatorname{Im}}(\delta_\alpha^{-1}\mathcal{J}_+)(r_0)|/n \to 0$")
+
+    ax1.text(0.98, 0.31,
+             r"$n = 263{,}083$:" + "\n"
+             r"$|\widehat{\mathcal{J}_+}(r_0)|/n = 0.19841$ ($-0.75^\circ$)" + "\n"
+             r"$|\widehat{\mathcal{J}_+}(f_1)|/n = 0.16949$" + "\n"
+             r"Real proj. err $= 7.5\times 10^{-4}$",
+             transform=ax1.transAxes, ha="right", va="center", fontsize=7.1, color="#1A202C",
+             bbox=dict(boxstyle="round,pad=0.3", facecolor="#F7FAFC", edgecolor=C_BLUE, lw=0.8))
+
+    ax1.set_xlim(22, 420000)
+    ax1.set_ylim(-0.012, 0.285)
     ax1.set_xlabel(r"Prime group order $n$")
-    ax1.set_ylabel(r"Normalized $1$D DFT peak $\mathrm{Pow}(f_1)$")
-    ax1.set_title(r"(a) Dual-Frequency DFT Power Scaling ($n \leq 263,083$)", pad=8)
+    ax1.set_ylabel(r"Normalized $1$D DFT amplitude $|\widehat{\psi}(r)|/n$")
+    ax1.set_title("(a) Proved Chowla\u2013Selberg Fourier Limits (Theorem 5.2)", pad=8)
     ax1.grid(True, which="both", linestyle=":", alpha=0.35)
-    ax1.legend(loc="upper left", frameon=True, framealpha=0.92, edgecolor="#CBD5E0", fontsize=7.3)
+    ax1.legend(loc="upper right", ncol=2, frameon=True, framealpha=0.95, edgecolor="#CBD5E0", fontsize=6.4, columnspacing=0.8)
 
-    # --- Panel (b): Normalized constant Pow(f1) * ln^2(n) / n ---
-    ax2.semilogx(e4_ns, e4_signed * (np.log(e4_ns) ** 2) / e4_ns, "D-", color=C_PURPLE,
-                 label=r"$E_{-4}$ signed $\mathcal{K}_{-4}$ ($\approx 1.7\mathrm{-}1.9$)")
-    ax2.semilogx(e7_ns, log1p_pows * (np.log(e7_ns) ** 2) / e7_ns, "o-", color=C_BLUE,
-                 label=r"$E_7$ $\log(1+|\mathcal{J}_+|)$ ($\approx 0.90$)")
-    ax2.semilogx(e7_ns[1:], ge2_pows[1:] * (np.log(e7_ns[1:]) ** 2) / e7_ns[1:], "s-", color=C_TEAL,
-                 label=r"$E_7$ $1$-bit $|\mathcal{J}_+|\geq 2$ ($\approx 0.67$)")
-    ax2.semilogx(raw_ns, raw_pows * (np.log(raw_ns) ** 2) / raw_ns, "^-", color=C_ORANGE,
-                 label=r"$E_7$ raw complex $\mathcal{J}_+$ ($\approx 0.57\mathrm{-}0.87$)")
-    ax2.semilogx(e7_ns, zbit_pows * (np.log(e7_ns) ** 2) / e7_ns, "v:", color=C_CRIMSON,
-                 label=r"$E_7$ $1$-bit $\mathcal{J}_+=0$")
+    # --- Panel (b): Normalized DFT peak power & unconditional Kitaev trials ---
+    mask_199 = fk_ns >= 199
+    n_grid = np.logspace(np.log10(150), np.log10(380000), 200)
+    ax2.loglog(n_grid, 1.20 * n_grid / (np.log(n_grid) ** 2), "--", color=C_SLATE, lw=1.1, alpha=0.75,
+               label=r"$1.20\, n / \ln^2 n$ reference")
+    ax2.loglog(fk_ns[mask_199], pow_R[mask_199], "o-", color=C_NAVY, lw=1.7, markersize=4.8,
+               label=r"$E_7$ proved $\operatorname{Re}(\delta_\alpha^{-1}\mathcal{J}_+)$ at $r_0$")
+    ax2.loglog(e7_ns, log1p_pows, "s-", color=C_BLUE, markersize=4.2,
+               label=r"$E_7$ $\log(1+|\mathcal{J}_+|)$ at $f_1$")
+    ax2.loglog(fk_ns[mask_199], pow_raw[mask_199], "^-", color=C_ORANGE, markersize=4.4,
+               label=r"$E_7$ proved raw complex $\mathcal{J}_+$ at $r_0$")
+    ax2.loglog(e7_ns[1:], ge2_pows[1:], "D:", color=C_TEAL, markersize=3.8,
+               label=r"$E_7$ $1$-bit $\mathbf{1}[|\mathcal{J}_+|\geq 2]$")
+    ax2.loglog(e4_ns, e4_signed, "P-.", color=C_PURPLE, markersize=4.5,
+               label=r"$E_{-4}$ signed $\mathcal{K}_{-4}$")
 
-    ax2.axhline(0.90, color=C_BLUE, linestyle=":", alpha=0.45, lw=1.0)
-    ax2.text(0.97, 0.57,
-             "Blind Kitaev trials:\n"
-             r"$n=64,879$: 20/20 (log1p & $1$-bit)" + "\n"
-             r"$n=263,083$: 20/20 (log1p, $M=1024$)",
-             transform=ax2.transAxes, ha="right", va="center", fontsize=7.3, color="#1A202C",
+    ax2.text(0.97, 0.06,
+             "Unconditional blind Kitaev (proved $r_0$, phase):\n"
+             r"20/20 raw $\mathcal{J}_+$ & 20/20 $\operatorname{Re}(\delta_\alpha^{-1}\mathcal{J}_+)$" + "\n"
+             r"at $n \in \{8{,}563;\; 64{,}879;\; 263{,}083\}$ (120/120)",
+             transform=ax2.transAxes, ha="right", va="bottom", fontsize=7.0, color="#1A202C",
              bbox=dict(boxstyle="round,pad=0.3", facecolor="#F0FFF4", edgecolor=C_TEAL, lw=0.8))
 
-    ax2.set_xlim(140, 380000)
-    ax2.set_ylim(0.18, 2.55)
+    ax2.set_xlim(140, 420000)
+    ax2.set_ylim(4.0, 3400)
     ax2.set_xlabel(r"Prime group order $n$")
-    ax2.set_ylabel(r"Normalized scaling constant $\mathrm{Pow}(f_1)\cdot \frac{\ln^2 n}{n}$")
-    ax2.set_title(r"(b) Stability of $\mathrm{Pow}(f_1)\cdot \frac{\ln^2 n}{n}$ (Conjecture 5.3)", pad=8)
+    ax2.set_ylabel(r"Normalized $1$D DFT peak power $\mathrm{Pow}$")
+    ax2.set_title(r"(b) DFT Peak Power & Unconditional Kitaev Recovery", pad=8)
     ax2.grid(True, which="both", linestyle=":", alpha=0.35)
-    ax2.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.95, edgecolor="#CBD5E0", fontsize=6.7, columnspacing=0.9)
+    ax2.legend(loc="upper left", frameon=True, framealpha=0.93, edgecolor="#CBD5E0", fontsize=6.7)
 
     plt.tight_layout()
     fig.savefig(FIG_DIR / "fig3_kitaev_fourier_scaling.pdf", bbox_inches="tight")

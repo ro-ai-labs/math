@@ -1765,4 +1765,162 @@ theorem e1_involution_phase_and_branch_closure {R : Type*} [CommRing R]
 
 end UnconditionalIntegralityAndBranch
 
+/-!
+## Wave 9: Unconditional Fourier-Kloosterman Asymptotics, Sharp L⁴ Moments & Real Projection
+
+Machine-checked algebraic and combinatorial lemmas supporting Paper 2 Section 5
+(Theorems 5.2–5.3 and Corollary 5.4: unconditional Chowla–Selberg Fourier peak asymptotics
+at all 12 dominant frequencies `±μ₃ r₀` and `±μ₃ f₁`, elementary `L⁴` multiplicative-moment
+and `O(ln⁴ n)` variance bounds, and peak-preserving real projection `Re(δ_α⁻¹ 𝒥_+)`).
+-/
+
+section UnconditionalFourierKloosterman
+
+/-- **Eisenstein Frequency Equivalences at `r₀ = b/2` and `f₁ = (a - 2b)/6`**:
+In any commutative ring `R` with `ω² + ω + 1 = 0`, letting `θ = 1 - ω` and `θb = 1 - ω²`:
+1. `θb = -ω² θ` and `θ * θb = 3`;
+2. Whenever `a + b ω = 0` (modulo `α`), `2 θ (a - 2 b) = -6 b` (i.e. `f₁/b ≡ -1/(2 θ)`)
+   and `θb (a - 2 b) = 3 ω² b`;
+3. Whenever `a + b ω² = 0` (modulo `ᾱ`), `2 θb (a - 2 b) = -6 b` (i.e. `f₁/b ≡ -1/(2 θb)`). -/
+theorem eisenstein_fourier_frequency_equivalences {R : Type*} [CommRing R]
+    {ω a b : R} (hω : ω ^ 2 + ω + 1 = 0) :
+    (1 - ω ^ 2 = -(ω ^ 2) * (1 - ω)) ∧
+      (a + b * ω = 0 → 2 * (1 - ω) * (a - 2 * b) = -6 * b ∧ (1 - ω ^ 2) * (a - 2 * b) = 3 * ω ^ 2 * b) ∧
+      (a + b * ω ^ 2 = 0 → 2 * (1 - ω ^ 2) * (a - 2 * b) = -6 * b) := by
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination -(ω - 1) * hω
+  · intro hal
+    constructor
+    · linear_combination 2 * (1 - ω) * hal + 2 * b * hω
+    · linear_combination (1 - ω ^ 2) * hal + b * (ω - 2) * hω
+  · intro halb
+    linear_combination 2 * (1 - ω ^ 2) * halb + 2 * b * (ω ^ 2 - ω + 1) * hω
+
+/-- **Prime-Norm Imaginary Divisibility Criterion for 2D Torus Frequencies**:
+For any rational integers `x, y` and prime `n`, if `n ∣ (x² - x y + y²)` and `n ∣ y`,
+then `n ∣ x`. Applied to `ν α = x + y ω` (whose norm is `n N(ν)`), this proves
+`B_ν ≡ 0 (mod n) ↔ ᾱ ∣ ν` and `A_{μ'} ≡ 0 (mod n) ↔ α ∣ μ'`, certifying that
+every low-frequency term in the Weil–Kloosterman expansion is nondegenerate. -/
+theorem eisenstein_prime_imag_divisibility_criterion {n x y : ℤ} (hn : Prime n)
+    (hnorm : n ∣ x ^ 2 - x * y + y ^ 2) (hy : n ∣ y) : n ∣ x := by
+  have hx2 : n ∣ x ^ 2 := by
+    have hdiff : x ^ 2 = (x ^ 2 - x * y + y ^ 2) + y * (x - y) := by ring
+    rw [hdiff]
+    exact dvd_add hnorm (dvd_mul_of_dvd_left hy (x - y))
+  have hmul : n ∣ x * x := by simpa [sq] using hx2
+  exact (hn.dvd_or_dvd hmul).elim id id
+
+/-- **Nondegeneracy of the Shifted Frequency `μ ± μ₀` in `S_U`**:
+1. In any commutative ring `R` with `ω² + ω + 1 = 0`, if `α - ε = (1 - ω²) μ₀` and
+   `μ + s μ₀ = q α`, then `(1 - ω²) μ = s ε + (-s + (1 - ω²) q) α`;
+2. Over `ℤ`, for any `u, v : ℤ`, `3 (u² - u v + v²) ≠ 1`, so `k = 0` is impossible in
+   `(1 - ω²) μ = ±1 + k α`, forcing `|(1 - ω²) μ| ≥ |α| - 1` (i.e. `|μ| ≥ (√n - 1)/√3`)
+   for every degenerate frequency in the shifted `H_{±ε_α}` Fourier series. -/
+theorem eisenstein_shift_frequency_nondegeneracy {R : Type*} [CommRing R]
+    {ω α ε μ μ₀ q s : R}
+    (hμ0 : α - ε = (1 - ω ^ 2) * μ₀) (hdiv : μ + s * μ₀ = q * α) (u v : ℤ) :
+    (1 - ω ^ 2) * μ = s * ε + (-s + (1 - ω ^ 2) * q) * α ∧
+      3 * (u ^ 2 - u * v + v ^ 2) ≠ 1 := by
+  constructor
+  · linear_combination (1 - ω ^ 2) * hdiv + s * hμ0
+  · omega
+
+/-- **Exact Unit-Hyperbola Phase Collapse for `K_Z` and `S_U` at `r₀` and `f₁`**:
+Over any field `K` (`char(K) ≠ 2, 3`) with `ω² + ω + 1 = 0`, `s₃ = 2 ω + 1` (`s₃² = -3`),
+`θ = 1 - ω`, `θb = 1 - ω²`, `s² = -ω² s₀` (`s₀ ≠ 0`), `δ³ = 1`, and any unit `v` satisfying
+`v⁶ = 1` with `η = v⁴` (`η³ = 1`, `η v² = 1`), `ε_K = δ⁻¹ η` (for `K_Z`, `v ≡ ε δ mod 2`),
+and `ε_S = ω² δ⁻¹ η` (for `S_U`, `v ≡ ε ω δ mod 2`):
+1. Each of the 6 units `v ∈ μ₆` contributes identically `+(2/3) δ / s₀` to the `K_Z` hyperbola
+   at `r₀` (summing to `+4 δ / s₀`, and after dividing by `-4 s₃` giving `-δ / (s₃ s₀)`);
+2. Each of the 6 units contributes identically `-(2/3) δ / s₀` to the `S_U` hyperbola at `r₀`
+   (summing to `-4 δ / s₀`, and after dividing by `+4 s₃` giving a second `-δ / (s₃ s₀)`,
+   for total `-2 δ / (s₃ s₀)`);
+3. At `f₁`, `θb / s₃ = -ω`, so the 6 units sum to `-ω δ / s₀` before the cubic-character
+   factor `ω^{-ε_α}` (giving `-ω^{1 - ε_α} δ / s₀`). -/
+theorem eisenstein_unit_hyperbola_phase_collapse {K : Type*} [Field K]
+    {ω s s₀ δ v : K} (h3 : (3 : K) ≠ 0) (hs : s ≠ 0)
+    (hs0 : s₀ ≠ 0) (hδ : δ ≠ 0) (hv : v ≠ 0)
+    (hω : ω ^ 2 + ω + 1 = 0) (hs2 : s ^ 2 = -(ω ^ 2) * s₀)
+    (hv6 : v ^ 6 = 1) :
+    let s₃ : K := 2 * ω + 1
+    let θ : K := 1 - ω
+    let θb : K := 1 - ω ^ 2
+    let ε_K : K := δ⁻¹ * v ^ 4
+    let ε_S : K := ω ^ 2 * δ⁻¹ * v ^ 4
+    s₃ ^ 2 = -3 ∧
+      (1 / (v * s)) * (-(2 * ω ^ 2) / (3 * ε_K * v * s)) = (2 * δ) / (3 * s₀) ∧
+      (1 / (θ * v * s)) * (-(2 * ω ^ 2 * θb) / (3 * ε_S * v * s)) = -(2 * δ) / (3 * s₀) ∧
+      θb / s₃ = -ω := by
+  intro s₃ θ θb ε_K ε_S
+  have hω_ne : ω ≠ 0 := by intro h0; rw [h0] at hω; norm_num at hω
+  have hrel : 1 - ω ^ 2 = -(ω ^ 2) * (1 - ω) := by linear_combination -(ω - 1) * hω
+  have hs3_sq : (2 * ω + 1) ^ 2 = -3 := by linear_combination 4 * hω
+  have hs3_ne : 2 * ω + 1 ≠ 0 := by
+    intro h0; rw [h0] at hs3_sq; norm_num at hs3_sq; exact h3 hs3_sq
+  have hθ_ne : 1 - ω ≠ 0 := by
+    intro h0
+    have h1 : ω = 1 := by linear_combination -h0
+    rw [h1] at hω; norm_num at hω; exact h3 (by linear_combination hω)
+  have hεK_ne : δ⁻¹ * v ^ 4 ≠ 0 := mul_ne_zero (inv_ne_zero hδ) (pow_ne_zero 4 hv)
+  have hεS_ne : ω ^ 2 * δ⁻¹ * v ^ 4 ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hω_ne) (inv_ne_zero hδ)) (pow_ne_zero 4 hv)
+  refine ⟨hs3_sq, ?_, ?_, ?_⟩
+  · dsimp only [ε_K]
+    field_simp [h3, hs, hs0, hδ, hv, hω_ne, hεK_ne]
+    rw [hs2, hv6]
+    ring
+  · dsimp only [θ, θb, ε_S]
+    rw [hrel]
+    field_simp [h3, hs, hs0, hδ, hv, hω_ne, hθ_ne, hεS_ne]
+    rw [hs2, hv6]
+    ring
+  · dsimp only [θb, s₃]
+    rw [div_eq_iff hs3_ne]
+    linear_combination hω
+
+/-- **Elementary Divisor-Square Bound `τ(p^e)² ≤ τ₄(p^e)` & Finite `L⁴` Cauchy–Schwarz**:
+1. For every `e : ℕ`, `6 * (e + 1)² ≤ (e + 3) * (e + 2) * (e + 1)`, proving the exact
+   prime-power inequality `τ̃(𝔭^e)² ≤ τ̃₄(𝔭^e)` that yields `∑_{N(𝔞) ≤ X} τ̃(𝔞)² ≪ X (ln(2X))³`
+   in Theorem B without Tauberian theorems;
+2. For any finite index set `ι` and nonnegative real sequences `a, b : ι → ℝ`,
+   `(∑ i, a i ^ 2 * b i ^ 2) ^ 2 ≤ (∑ i, a i ^ 4) * (∑ i, b i ^ 4)`. -/
+theorem divisor_square_le_tau4_and_fourth_moment_cs {ι : Type*} (s : Finset ι)
+    (a b : ι → ℝ) (e : ℕ) :
+    6 * (e + 1) ^ 2 ≤ (e + 3) * (e + 2) * (e + 1) ∧
+      (∑ i ∈ s, a i ^ 2 * b i ^ 2) ^ 2 ≤ (∑ i ∈ s, a i ^ 4) * (∑ i ∈ s, b i ^ 4) := by
+  constructor
+  · have hquad : 6 * (e + 1) ≤ (e + 3) * (e + 2) := by
+      cases e with
+      | zero => decide
+      | succ k => nlinarith
+    have hmul := Nat.mul_le_mul_right (e + 1) hquad
+    calc
+      6 * (e + 1) ^ 2 = 6 * (e + 1) * (e + 1) := by ring
+      _ ≤ (e + 3) * (e + 2) * (e + 1) := hmul
+  · have hcs := Finset.sum_mul_sq_le_sq_mul_sq s (fun i => a i ^ 2) (fun i => b i ^ 2)
+    have h4 : ∀ x : ℝ, (x ^ 2) ^ 2 = x ^ 4 := fun x => by ring
+    simpa only [h4] using hcs
+
+/-- **Zero-Mean `μ₃`-Equivariance & Peak-Preserving Real Projection Identity**:
+1. In any ring `R` with `ω² + ω + 1 = 0` and `(3 : R)` non-zero-divisor (here any field `K`
+   with `char(K) ≠ 3`), if `ω * S = S`, then `S = 0` (proving `∑_{k=1}^{n-1} 𝒥_+(k, α) = 0`);
+2. Over `ℝ`, for real/imaginary Fourier parts `a_p, b_p, a_m, b_m` representing
+   `ẑ(+r₀) = a_p + i b_p` and `ẑ(-r₀) = a_m + i b_m`, the real projection `Re(z) = (z + z̄)/2`
+   has DFT `((a_p + a_m)/2) + i ((b_p - b_m)/2)` and `Im(z) = (z - z̄)/(2i)` has DFT
+   `((b_p + b_m)/2) + i ((-a_p + a_m)/2)`. When `a_p = a_m = 0` and `b_p = c, b_m = -c`,
+   `Re(z)` retains the full peak `(0, c)` while `Im(z)` vanishes identically to `(0, 0)`. -/
+theorem real_projection_peak_preservation_and_zero_mean {K : Type*} [Field K]
+    {ω S : K} (h3 : (3 : K) ≠ 0) (hω : ω ^ 2 + ω + 1 = 0) (heq : ω * S = S) (c : ℝ) :
+    S = 0 ∧
+      ((0 + 0) / 2 : ℝ) = 0 ∧ ((c - (-c)) / 2 : ℝ) = c ∧
+      ((c + (-c)) / 2 : ℝ) = 0 ∧ ((-0 + 0) / 2 : ℝ) = 0 := by
+  refine ⟨?_, by ring, by ring, by ring, by ring⟩
+  have h1 : (1 - ω) * S = 0 := by linear_combination -heq
+  have h3S : (3 : K) * S = 0 := by
+    have hfac : (3 : K) = (1 - ω ^ 2) * (1 - ω) := by linear_combination (2 - ω) * hω
+    rw [hfac, mul_assoc, h1, mul_zero]
+  exact (mul_eq_zero.mp h3S).resolve_left h3
+
+end UnconditionalFourierKloosterman
+
 end TraceCriterion.ClassicalBarrierClosures

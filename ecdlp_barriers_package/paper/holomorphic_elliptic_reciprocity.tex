@@ -44,7 +44,7 @@ On the Eisenstein curve $E_7 : y^2 = x^3 + 7$ ($j=0$, $\End(E_7)=\Z[\omega]$, $\
 
 For rational coprime integers $a, c \in \Z_{>0}$, we prove a complete \emph{modular rigidity dichotomy} across all torsion orders $N \ge 3$: at $N = 3$ ($\gcd(ac,6)=1$), $\mathcal{I}_3(a,c) := \mathcal{D}_{E_\tau,U}(a,c)/(9c)$ is strictly independent of $\tau \in \HH$ and $U \in E_\tau[3]^*$ and lies in $\Z$ (sharp at $\mathcal{I}_3(11,5) = +1$); at $N = 4$ ($a,c$ odd), $\mathcal{D}_{E_\tau,U}(a,c) \equiv 0$ identically on $X_0(4)$; and for every $N \ge 5$ the cusp-$0$ expansion at $U = \tau/N$ is non-constant, governed for all $N \ge 7$ by an exact three-term residue-jump theorem with arithmetic resonances at $N = 7, 8$.
 
-Finally, we record the Picard--Fuchs algebraic closure of single-point $p$-adic deformation jets on $y^2 = x^3 + \varepsilon x + b$, prove a conditional $O(\log^3 n \log\log n)$-query Kitaev phase-unwrapping reduction together with finite Fourier peak observations through $n = 263{,}083$, and document the exact scope of $62$ machine-checked Lean~4.36.0 supporting lemmas.
+Finally, we record the Picard--Fuchs algebraic closure of single-point $p$-adic deformation jets on $y^2 = x^3 + \varepsilon x + b$ and establish an \emph{unconditional} analytic Fourier theory for $\mathcal{J}_+(k, \alpha)$ on prime-order Eisenstein curves ($n = N(\alpha)$ prime, $\gcd(n, 6) = 1$, $\alpha = a + b\omega$): (i) via Weil's Kloosterman bound and a $\Lambda$-periodic cubic-character decomposition of $\Phi_Q(\pm U_1)$, we prove exact Chowla--Selberg asymptotics at all twelve dominant frequencies $\pm\eta_n r_0$ ($r_0 = 2^{-1} b \bmod n$, limit $\pm\eta\frac{2i\delta_\alpha}{\sqrt{3}|s|^2} + O_\varepsilon(n^{-1/6+\varepsilon})$) and $\pm\eta_n f_1$ ($f_1 = 6^{-1}(a - 2b) \bmod n$, limit $\mp\eta\frac{\omega^{1\mp\varepsilon_\alpha}\delta_\alpha}{|s|^2} + O_\varepsilon(n^{-1/6+\varepsilon})$), together with a peak-preserving real projection $\psi_\R(k) = \operatorname{Re}(\delta_\alpha^{-1}\mathcal{J}_+(k, \alpha))$ retaining the full $2/(\sqrt{3}|s|^2)$ amplitude; (ii) via an elementary dyadic-shell $L^4$ argument, we prove the sharp fourth-moment bound $(\frac{1}{n-1}\sum_\chi |\widetilde{g}(\chi)|^4)^{1/4} = O(\sqrt{n}\ln n)$ and deduce the unconditional variance bound $\sigma^2(\mathcal{J}_+) = O(\ln^4 n)$; and (iii) combining both yields an \emph{unconditional} $O\bigl(\log^5 n\,(\log\log n + \log(1/\delta))\bigr)$ non-adaptive Kitaev phase-unwrapping oracle reduction for raw $\mathcal{J}_+$ and $\psi_\R$ (verified by $120/120$ zero-calibration blind recoveries through $n = 263{,}083$), while retaining the empirically observed $O(\ln^2 n)$ variance and nonlinear/$1$-bit peaks as open conjectures. We document the exact scope of $68$ machine-checked Lean~4.36.0 supporting lemmas.
 \end{abstract}
 
 \maketitle
@@ -57,7 +57,7 @@ Motivated by $p$-adic elliptic-unit cross-traces $M(a,c) = \frac{1}{2}\sum_{P \i
 \begin{equation}\label{eq:liouville}
 \frac{y(z)}{x(z)} \;=\; -Z(z) + \frac{1}{2} Z(z - U_1) + \frac{1}{2} Z(z + U_1) \qquad (U_1 \in \ker[1-\omega]^*)
 \end{equation}
-cancels the non-holomorphic $\bar{z}$ term identically while preserving weight~$1$. Comparing $M(a,c)$ against its $\pm U$-translates cancels the principal residue at $O$ and produces a purely meromorphic (weight-$0$) reciprocity symbol defined on every elliptic curve over $\C$, exhibiting unconditional $\Z[\omega]$-integrality, an exact finite-Fourier duplication-conjugation involution, modular rigidity at $N=3,4$, exact three-term residue-jump expansions for all $N \ge 7$, and pure-$\F_p$ (mod~$p^1$) computational formulas.
+cancels the non-holomorphic $\bar{z}$ term identically while preserving weight~$1$. Comparing $M(a,c)$ against its $\pm U$-translates cancels the principal residue at $O$ and produces a purely meromorphic (weight-$0$) reciprocity symbol defined on every elliptic curve over $\C$, exhibiting unconditional $\Z[\omega]$-integrality, an exact finite-Fourier duplication-conjugation involution, modular rigidity at $N=3,4$, exact three-term residue-jump expansions for all $N \ge 7$, unconditional Chowla--Selberg Fourier asymptotics with an elementary $O(\ln^4 n)$ variance bound and unconditional polylogarithmic Kitaev phase unwrapping, and pure-$\F_p$ (mod~$p^1$) computational formulas.
 
 Throughout this paper we maintain a strict boundary between \emph{proved theorems}, \emph{conditional reductions / open conjectures}, \emph{finite computational evidence}, and \emph{machine-checked Lean~4 supporting lemmas}.
 
@@ -440,7 +440,7 @@ J_2 = \frac{1}{F(W^3)} = -W^{-2} - (2+\delta_7)W^{-1} - (2+3\delta_7+\delta_8) +
 and $J_4 = F(-W^2)/F'(-1) = 2W + O(W^2)$. Consequently $c_1 = c_5 = O(W)$, $c_2 = -2W^{-1} - 2 + O(W)$, $c_3 = W^{-2} + \delta_7 W^{-1} + 3\delta_7 + \delta_8 + O(W)$, and $c_4 = O(W^2)$. Integrating $C = \sum_{j=1}^5 \ell_j c_j$ and substituting into $\mathcal{D} = c(c+1)(1-C)$ proves~\eqref{eq:three-term-jumps}. Exact formal-series arithmetic in $\Z[X]/(X^c - 1)$ independently corroborates all three coefficients for every $7 \le N \le 24$ (Figure~\ref{fig:jumps}(b); e.g.\ $N=7$: $(-13, 39, 195)$; $N=8$: $(-7, 14, 63)$; $N=9$: $(-51, 68, 374)$; $N=10$: $(-18, 18, 108)$).
 \end{proof}
 
-\section{Picard--Fuchs Deformation Closure, Conditional Kitaev Reduction, and Formalization Scope}
+\section{Picard--Fuchs Closure, Unconditional Fourier Asymptotics, Kitaev Reduction, and Formalization Scope}
 
 \begin{proposition}[Picard--Fuchs Algebraic Jet Closure]\label{prop:pf}
 On the first-order deformed curve $\mathcal{E}_\varepsilon : y^2 = x^3 + \varepsilon x + b$ ($\Delta = 27b^2 + 4\varepsilon^3 \neq 0$), the derivation
@@ -452,58 +452,311 @@ D_\varepsilon(Z) = -\frac{9bxZ + 9by - 2\varepsilon^2 Z}{2\Delta}
 preserves the ideal $(y^2 - x^3 - \varepsilon x - b)$ identically (Lean~4 \texttt{e7\_halphen\_picard\_fuchs\_curve\_invariance}). At $\varepsilon = 0$, $D_\varepsilon(x)|_0 = (yZ+x^2)/(3b)$ and $\tfrac{1}{2}D_\varepsilon^2(x)|_0 = (y+xZ)^2/(12b^2)$ (Lean~4 \texttt{e7\_halphen\_jet2\_perfect\_square}; matching $130/130$ mod-$p^4$ $n$-torsion deformation lifts on $p \in \{43, 67, 163\}$), and inductively every $D_\varepsilon^m(x)|_0$ lies in $\Q(b)[x,y,Z]$.
 \end{proposition}
 
-\begin{proposition}[Conditional Kitaev Phase-Unwrapping Reduction]\label{prop:kitaev}
-Let $\psi : \Z/n\Z \to \R$ be a non-constant scalar observable computable via an oracle $\mathcal{O}$ on $(G, kG)$ with mean $\bar\psi = \frac{1}{n}\sum_{u=0}^{n-1}\psi(u)$ and variance $\sigma^2 = \frac{1}{n}\sum_{u=0}^{n-1}(\psi(u)-\bar\psi)^2 > 0$. Suppose that at a known nonzero frequency $f_1 \in (\Z/n\Z)^\times$ (with known phase $\arg \widehat{\psi}(f_1)$) the normalized $1$D DFT power satisfies
+\subsection{Unconditional Chowla--Selberg Fourier Asymptotics and Sharp $L^4$ Variance Bound}
+
+Let $\alpha = a + b\omega \in \Z[\omega]$ have prime norm $n = N(\alpha) = a^2 - ab + b^2$ with $\gcd(n, 6) = 1$, let $\delta_\alpha \in \mu_3$ satisfy $\alpha \equiv \delta_\alpha \pmod 2$, and let $\varepsilon_\alpha \in \{\pm 1\}$ satisfy $\alpha \equiv \varepsilon_\alpha \pmod{\theta}$ ($\theta = 1 - \omega$). Note that $b \not\equiv 0 \pmod n$ (since $n \mid b$ would force $n \mid a^2 \Rightarrow n \mid a \Rightarrow n^2 \mid n$), so $\omega_n := -a b^{-1} \bmod n$ satisfies $\omega \equiv \omega_n \pmod{\alpha}$ and gives the ring isomorphism $\Z[\omega]/(\alpha) \xrightarrow{\sim} \Z/n\Z$. Extend $\mathcal{J}_+(k, \alpha)$ to $\Z/n\Z$ by $\mathcal{J}_+(0, \alpha) := 0$, and define its $1$D discrete Fourier transform
 \[
-\frac{|\widehat{\psi}(f_1)|^2}{n\sigma^2} \;\ge\; c\,\frac{n}{\ln^2 n}
+\widehat{\mathcal{J}_+}(r) \;:=\; \sum_{k=1}^{n-1} \mathcal{J}_+(k, \alpha)\,e^{-2\pi i r k / n} \qquad (r \in \Z/n\Z).
 \]
-for a known constant $c > 0$. Then for every target $R = kG$ and every failure tolerance $\delta \in (0, 1)$, classical median-of-means Kitaev phase unwrapping recovers $k$ with probability at least $1 - \delta$ using
+Put
 \[
-Q \;=\; O\!\left(\frac{\log^3 n}{c}\,\bigl(\log\log n + \log(1/\delta)\bigr)\right)
+r_0 \;:=\; 2^{-1} b \bmod n,
+\qquad
+f_1 \;:=\; 6^{-1}(a - 2b) \bmod n,
 \]
-non-adaptive oracle queries and $O(Q)$ elliptic-curve group operations (precomputing $O(Q/\log n)$ random shift points once and reusing them across all $\lceil \log_2 n \rceil$ doubling levels; or $O(Q \log n)$ group operations if fresh shifts are generated at each level). In particular, for fixed $c, \delta$, both oracle queries and group operations are $O(\log^3 n \log\log n)$.
+and let $|s| = \frac{\Gamma(1/3)^3}{2^{4/3}\pi} \approx 2.4286506$ be the period modulus of $E_1 : y^2 = x^3 + 1$ ($\Lambda = s\Z[\omega]$, $s = |s|e^{i\pi/6}$, $s^2 = -\omega^2 |s|^2$, $|s|^2 = \frac{\Gamma(1/3)^6}{2^{8/3}\pi^2} \approx 5.8983442$).
+
+\begin{theorem}[Unconditional Chowla--Selberg Fourier Asymptotics via Weil--Kloosterman Bounds]\label{thm:fourier-peaks}
+Uniformly over all Eisenstein primes $\alpha = a + b\omega \in \Z[\omega]$ of prime norm $n = N(\alpha)$ ($\gcd(n, 6) = 1$), for every $\varepsilon > 0$ and every $\eta \in \mu_3$ (with $\eta_n \in (\Z/n\Z)^\times$ satisfying $\eta \equiv \eta_n \pmod{\alpha}$):
+\begin{enumerate}
+\item At the six half-frequencies $\pm\eta_n r_0 \bmod n$,
+\begin{equation}\label{eq:fourier-r0}
+\frac{\widehat{\mathcal{J}_+}(\pm\eta_n r_0)}{n}
+\;=\; \pm\eta\,\frac{2i\,\delta_\alpha}{\sqrt{3}\,|s|^2} \;+\; O_\varepsilon\!\left(n^{-1/6+\varepsilon}\right)
+\qquad\left(\frac{2}{\sqrt{3}\,|s|^2} \approx 0.1957669\right).
+\end{equation}
+\item At the six sixth-frequencies $\pm\eta_n f_1 \bmod n$,
+\begin{equation}\label{eq:fourier-f1}
+\frac{\widehat{\mathcal{J}_+}(+\eta_n f_1)}{n}
+\;=\; -\eta\,\frac{\omega^{1-\varepsilon_\alpha}\,\delta_\alpha}{|s|^2} \;+\; O_\varepsilon\!\left(n^{-1/6+\varepsilon}\right),
+\qquad
+\frac{\widehat{\mathcal{J}_+}(-\eta_n f_1)}{n}
+\;=\; +\eta\,\frac{\omega^{1+\varepsilon_\alpha}\,\delta_\alpha}{|s|^2} \;+\; O_\varepsilon\!\left(n^{-1/6+\varepsilon}\right)
+\end{equation}
+($1/|s|^2 \approx 0.1695391$). In particular, on every prime-order curve $E_7(\F_p)$ with $(7/p) = -1$ and $\alpha = \pi_p - 1$, Frobenius satisfies $\pi_p(U) = (0, (7/p)\sqrt{7}) = -U$, so $\varepsilon_\alpha = +1$ holds automatically and $\widehat{\mathcal{J}_+}(f_1)/n = -\delta_\alpha/|s|^2 + O_\varepsilon(n^{-1/6+\varepsilon})$.
+\item For the real projection $\psi_\R(k) := \operatorname{Re}\bigl(\delta_\alpha^{-1}\mathcal{J}_+(k, \alpha)\bigr)$ and its imaginary counterpart $\psi_{\mathrm{Im}}(k) := \operatorname{Im}\bigl(\delta_\alpha^{-1}\mathcal{J}_+(k, \alpha)\bigr)$,
+\begin{equation}\label{eq:real-proj}
+\frac{\widehat{\psi_\R}(r_0)}{n} \;=\; \frac{2i}{\sqrt{3}\,|s|^2} \;+\; O_\varepsilon\!\left(n^{-1/6+\varepsilon}\right),
+\qquad
+\frac{\widehat{\psi_{\mathrm{Im}}}(r_0)}{n} \;=\; O_\varepsilon\!\left(n^{-1/6+\varepsilon}\right).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 ($\mu_3$-equivariance and exact $1$D DFT decomposition).} Since $\eta \equiv 1 \pmod{\theta}$ for all $\eta \in \mu_3$, Theorem~\ref{thm:e7}(1) gives $\mathcal{J}_+(\eta_n k, \alpha) = \eta^{-1}\mathcal{J}_+(k, \alpha)$, whence reindexing $k' = \eta_n k \bmod n$ yields $\widehat{\mathcal{J}_+}(\eta_n r) = \eta\,\widehat{\mathcal{J}_+}(r)$ identically; it therefore suffices to treat $r \in \{\pm r_0, \pm f_1\}$. From~\eqref{eq:D-3term} and $K_Z(a_+, \theta\alpha) = K_Z(k, \alpha) + S_U(k, \alpha)$,
+\begin{equation}\label{eq:J-split-SU}
+\mathcal{J}_+(k, \alpha) \;=\; \frac{1}{\sqrt{-3}\,\alpha}\left[-\frac{1}{4} K_Z(k, \alpha) + \frac{\theta}{4} K_Z(\theta k, \alpha) + \frac{1}{4} S_U(k, \alpha)\right],
+\end{equation}
+where $S_U(k, \alpha) := \sum_{P \in \ker[\alpha]^*} \bigl(Z(kP + U_1)/f(P + U_1) + Z(kP - U_1)/f(P - U_1)\bigr)$ and $U_1 = -\Omega_R/3 = -s/\bar{\theta} \in \R$ ($\Omega_R = s\theta = \sqrt{3}\,|s|$ is the real period of $E_1$). Set $P_1 := s/\alpha \in \ker[\alpha]^*$ and $Q_1 := b^{-1} s/\bar{\alpha} \in \ker[\bar{\alpha}]^*$ (with $b^{-1} \in \Z$ a lift of the inverse of $b \bmod n$). Since $\Area(\Lambda) = \frac{\sqrt{3}}{2}|s|^2$, $B = \pi/\Area(\Lambda) = \frac{2\pi}{\sqrt{3}|s|^2}$, and $\bar{\alpha} - \alpha = -i\sqrt{3}\,b$, direct evaluation gives
+\[
+B\bigl(\alpha(u P_1)\overline{(v Q_1)} - \bar{\alpha}\overline{(u P_1)}(v Q_1)\bigr)
+\;=\; \frac{2\pi}{\sqrt{3}|s|^2}\cdot\frac{|s|^2}{n}\,b^{-1} u v(-i\sqrt{3}\,b)
+\;\equiv\; -\frac{2\pi i\, u v}{n} \pmod{2\pi i\Z}
+\]
+for all $u, v \in \Z$, so $\psi_\alpha(u P_1, v Q_1) = e^{-2\pi i u v / n}$. Writing $P_m := m P_1$ and $Q_m(r) := r m^{-1} Q_1$ ($m \in (\Z/n\Z)^\times$), Lemma~\ref{lem:fourier-duality}(1)--(2) (together with $Z(\pm U_1) = 0$, which allows including $k = 0$ in the $S_U$ sum without error) yields the exact identities
+\begin{equation}\label{eq:exact-dfts}
+\widehat{K_Z}(r) = \alpha\sum_{m=1}^{n-1} \frac{Z(Q_m(r))}{f(P_m)},
+\qquad
+\widehat{S_U}(r) = \sum_{m=1}^{n-1}\!\left(\frac{\Phi_{Q_m(r)}(+U_1)}{f(P_m + U_1)} + \frac{\Phi_{Q_m(r)}(-U_1)}{f(P_m - U_1)}\right),
+\end{equation}
+and $\sum_{k=1}^{n-1} K_Z(\theta k, \alpha)\,e^{-2\pi i r k/n} = \widehat{K_Z}(\theta_n^{-1} r)$ where $\theta \equiv \theta_n \pmod{\alpha}$.
+
+To make $\Phi_Q(\pm U_1)$ strictly $\Lambda$-periodic for Fourier analysis, observe that $\mu_6$-symmetry forces $A = 0$ in $\eta(\lambda) = A\lambda + B\bar{\lambda}$ (so $\zeta(Q) - Z(Q) = B\bar{Q}$). Writing $\alpha U_1 = \varepsilon_\alpha U_1 + \lambda_0$ with $\lambda_0 = \mu_0 s \in \Lambda$ and $\mu_0 := -(\alpha - \varepsilon_\alpha)/\bar{\theta} \in \Z[\omega]$, substituting $\sigma(\varepsilon_\alpha U_1 + Q + \lambda_0)/\sigma(\varepsilon_\alpha U_1 + \lambda_0)$ into~\eqref{eq:phi-Q} cancels the $\sigma$-signs identically and gives
+\begin{equation}\label{eq:phi-lambda-periodic}
+\frac{1}{\alpha}\Phi_Q(\pm U_1)
+\;=\; \chi_{\pm\mu_0}(Q)\,H_{\pm\varepsilon_\alpha}(Q)
+\;=\; \omega^{\mp(u \bmod \theta)}\,\Psi_{\pm\varepsilon_\alpha}(Q)
+\qquad\left(Q = \frac{u s}{\bar{\alpha}},\; u \in \Z[\omega]\right),
+\end{equation}
+where $\chi_\mu(z) := \exp\bigl(B(\overline{\mu s}\,z - (\mu s)\bar{z})\bigr)$ ($\mu \in \Z[\omega]$) is the standard orthonormal character basis of $L^2(\C/\Lambda)$,
+\[
+H_\pm(z) \;:=\; \frac{\sigma(z \pm U_1)}{\sigma(\pm U_1)\,\sigma(z)}\,e^{\mp B U_1 \bar{z}},
+\qquad
+\Psi_\pm(z) \;:=\; \frac{\sigma(z \pm U_1)}{\sigma(\pm U_1)\,\sigma(z)}\,e^{\mp B U_1 z}.
+\]
+Under $z \mapsto z + \lambda$ ($\lambda \in \Lambda$), $H_\pm$ picks up $e^{\pm(\eta(\lambda)U_1 - B U_1\bar{\lambda})} = 1$, so $H_\pm$ is strictly $\Lambda$-periodic, smooth on $(\C/\Lambda)\setminus\{O\}$, and independent of $\alpha$; meanwhile $\Psi_\pm(z) = z^{-1} + O(z^2)$ as $z \to 0$ (since $Z(U_1) = 0$ and $\wp(U_1) = 0$ kill the $O(1)$ and $O(z)$ terms), and $B U_1(u s - \bar{u}\bar{s}) = -\frac{2\pi i}{3}(u_x + u_y)$ for $u = u_x + u_y\omega \equiv u_x + u_y \pmod{\theta}$ produces the exact cubic character $\omega^{\mp(u \bmod \theta)}$ in~\eqref{eq:phi-lambda-periodic}.
+
+\emph{Step 2 (Smooth radial cutoff and Fourier $L^1$ decay).} Fix a radial $C^\infty$ bump $\phi : [0, \infty) \to [0, 1]$ with $\phi(t) = 1$ for $t \le \tfrac{1}{2}$ and $\phi(t) = 0$ for $t \ge 1$, and set $\rho_0 := \frac{1}{8}|s|$. For any $\Lambda$-periodic function $g \in \{Z(z), H_{\pm}(z), 1/f(z), 1/f(z \pm U_1)\}$ (each smooth away from its finite set $\mathcal{S}_g \subset E_1[6]$ of simple poles $z_j$ of residues $c_j$, pairwise separated by $\ge |s|/2 > 4\rho_0$) and any $\delta \in (0, \rho_0)$, split $g = g_{\mathrm{sing}} + g_{\mathrm{reg}}$ with
+\[
+g_{\mathrm{sing}}(z) \;:=\; \sum_{z_j \in \mathcal{S}_g} \frac{c_j}{z - z_j}\,\phi\!\left(\frac{|z - z_j|}{\delta}\right) \quad (\text{extended }\Lambda\text{-periodically}),
+\qquad
+g_{\mathrm{reg}} \;:=\; g - g_{\mathrm{sing}} \in C^\infty(\C/\Lambda).
+\]
+Writing $g_{\mathrm{reg}} = g_{\mathrm{smooth}} + \sum_{z_j \in \mathcal{S}_g} h_\delta(z - z_j)$ where $g_{\mathrm{smooth}} := g - \sum_j \frac{c_j}{z - z_j}\phi(|z-z_j|/\rho_0) \in C^\infty(\C/\Lambda)$ is $\delta$-independent (hence $|\widehat{g}_{\mathrm{smooth}}(\mu)| \ll_m (1+|\mu|)^{-2m}$) and $h_\delta(w) := \frac{c_j}{w}\bigl(\phi(|w|/\rho_0) - \phi(|w|/\delta)\bigr)$ is supported on $\frac{\delta}{2} \le |w| \le \rho_0$:
+\begin{itemize}
+\item For $1 \le |\mu| \le \delta^{-1}$, writing $h_\delta = h_{\mathrm{loc}} - h_{\mathrm{small},\delta}$, we have $|\widehat{h}_{\mathrm{small},\delta}(\mu)| \le \Area(\Lambda)^{-1}\int_{|w|\le\delta} |c_j/w|\,dA \ll \delta \le |\mu|^{-1}$, while applying Green's theorem to $\int_{\varepsilon \le |w| \le \rho_0} \frac{\phi(|w|/\rho_0)}{w}\,\partial_{\bar{w}}\overline{\chi_\mu(w)}\,dA$ (noting $\partial_{\bar{w}}\overline{\chi_\mu(w)} = B(\mu s)\overline{\chi_\mu(w)}$ has modulus $\asymp |\mu|$) and letting $\varepsilon \to 0^+$ yields $|\widehat{h}_{\mathrm{loc}}(\mu)| \ll |\mu|^{-1}$.
+\item For $|\mu| > \delta^{-1}$ and any integer $m \ge 1$, because $\Delta(1/w) \equiv 0$ on $\C\setminus\{0\}$, $\Delta^m h_\delta$ is supported only on the two shells $\frac{\delta}{2} \le |w| \le \delta$ (where $|\Delta^m h_\delta| \ll_m \delta^{-1-2m}$ on area $O(\delta^2)$) and $\frac{\rho_0}{2} \le |w| \le \rho_0$ (integral $O_m(1)$). Integrating by parts $m$ times with $\Delta$ gives $|\widehat{h}_\delta(\mu)| \ll_m |\mu|^{-2m}(\delta^{1-2m} + 1)$.
+\end{itemize}
+Combining both regimes yields, for every $m \ge 1$ and every $\mu \neq 0$,
+\begin{equation}\label{eq:fourier-decay}
+|\widehat{g}_{\mathrm{reg}}(\mu)| \;\ll_m\; |\mu|^{-1}\min\!\Bigl(1,\; (|\mu|\delta)^{-(2m-1)}\Bigr),
+\qquad
+\sum_{\mu \in \Z[\omega]} |\widehat{g}_{\mathrm{reg}}(\mu)| \;=\; O(\delta^{-1}),
+\end{equation}
+and for any cutoff $M \ge 2\delta^{-1}$ (taking $m \ge 2$), $\sum_{|\mu| \ge M} |\widehat{g}_{\mathrm{reg}}(\mu)| \ll_m \delta^{-1}(M\delta)^{-(2m-2)}$. Moreover, for $g \in \{Z(z), 1/f(z), 1/f(z \pm U_1)\}$, oddness of $Z, 1/f$ and radial symmetry of $\phi$ force $\widehat{g}_{\mathrm{reg}}(0) = 0$ identically, while $|\widehat{H}_{\pm,\mathrm{reg}}(0)| = O(1)$.
+
+\emph{Step 3 (Nondegeneracy and Weil--Kloosterman bound for the regular-regular sum).} Take $\delta := \frac{|s|}{10}\,n^{-1/6}$ (for all $n$ above an absolute constant $n_0$; smaller $n$ are absorbed in $O_\varepsilon(n^{-1/6+\varepsilon})$), and expand each sum $\sum_{m=1}^{n-1} A(Q_m) B(P_m)$ in~\eqref{eq:exact-dfts} into four pieces (`sing$\times$sing', `sing$\times$reg', `reg$\times$sing', `reg$\times$reg'), where $A_{\mathrm{sing}} := \chi_{\pm\mu_0} H_{\pm\varepsilon_\alpha,\mathrm{sing}}$ and $A_{\mathrm{reg}} := \chi_{\pm\mu_0} H_{\pm\varepsilon_\alpha,\mathrm{reg}}$ for the $S_U$ terms. In `reg$\times$reg', absolute convergence of the $C^\infty$ Fourier series gives
+\[
+\sum_{m=1}^{n-1} A_{\mathrm{reg}}(Q_m) B_{\mathrm{reg}}(P_m)
+\;=\; \sum_{\mu, \nu \in \Z[\omega]} \widehat{A}_{\mathrm{reg}}(\mu)\,\widehat{B}_{\mathrm{reg}}(\nu) \sum_{m=1}^{n-1} \chi_{\mu'}(Q_m)\,\chi_\nu(P_m),
+\]
+with $\mu' = \mu$ for $K_Z$ and $\mu' = \mu \pm \mu_0$ for $S_U$. Writing $\nu\alpha = x + y\omega$ ($x, y \in \Z$), we compute $\chi_\nu(m s/\alpha) = \exp\!\bigl(\frac{2\pi}{\sqrt{3}n}\,m(\bar{\nu}\bar{\alpha} - \nu\alpha)\bigr) = e(-y m / n)$, so $B_\nu \equiv -y \pmod n$. If $n \mid y$, then $n \mid N(\nu\alpha) = x^2 - xy + y^2$ forces $n \mid x$ since $n$ is prime (Lean~4 \texttt{eisenstein\_prime\_imag\_divisibility\_criterion}), whence $n = \alpha\bar{\alpha} \mid \nu\alpha$, i.e.\ $\bar{\alpha} \mid \nu$. Thus $B_\nu \equiv 0 \pmod n \iff \bar{\alpha} \mid \nu$, and identically $A_{\mu'} \equiv 0 \pmod n \iff \alpha \mid \mu'$ (where $\chi_{\mu'}(Q_m) = e(A_{\mu'} m^{-1}/n)$). In particular:
+\begin{itemize}
+\item For $\nu \neq 0$ with $|\nu| < \sqrt{n} = |\bar{\alpha}|$, we have $B_\nu \not\equiv 0 \pmod n$ (and $\widehat{B}_{\mathrm{reg}}(0) = 0$).
+\item For $K_Z$ ($\mu' = \mu$), $\widehat{Z}_{\mathrm{reg}}(0) = 0$ and $A_\mu \not\equiv 0 \pmod n$ for $0 < |\mu| < \sqrt{n}$.
+\item For $S_U$ ($\mu' = \mu \pm \mu_0$), $\alpha \mid (\mu \pm \mu_0)$ implies $\bar{\theta}\mu \equiv \pm\varepsilon_\alpha \pmod{\alpha}$ (Lean~4 \texttt{eisenstein\_shift\_frequency\_nondegeneracy}). Writing $\bar{\theta}\mu = \pm\varepsilon_\alpha + k\alpha$, $k = 0$ is impossible since $3 \nmid 1$, so $|k| \ge 1$ and hence $|\mu| \ge (\sqrt{n}-1)/\sqrt{3}$ (ruling out degeneracy even at $\mu = 0$!).
+\end{itemize}
+For every pair with $|\mu| < (\sqrt{n}-1)/\sqrt{3}$ and $0 < |\nu| < \sqrt{n}$, Weil's Kloosterman bound~\cite{Weil1948} gives $\bigl|\sum_{m=1}^{n-1} e((A_{\mu'}m^{-1} + B_\nu m)/n)\bigr| \le 2\sqrt{n}$. Applying~\eqref{eq:fourier-decay} (and bounding the degenerate tail $|\mu| \ge (\sqrt{n}-1)/\sqrt{3}$ or $|\nu| \ge \sqrt{n}$ trivially by $n$ using $m = 5$, which yields $O(n\delta^{-2}(n^{1/2}\delta)^{-8}) = O(n^{-4/3})$) gives
+\[
+\left|\sum_{m=1}^{n-1} A_{\mathrm{reg}}(Q_m) B_{\mathrm{reg}}(P_m)\right|
+\;\le\; 2\sqrt{n}\cdot O(\delta^{-1})\cdot O(\delta^{-1}) + O(n^{-4/3})
+\;=\; O\!\left(n^{1/2}\delta^{-2}\right) \;=\; O\!\left(n^{5/6}\right).
+\]
+
+\emph{Step 4 (Hyperbola-divisor bounds and exact evaluation of the six unit $k = 0$ terms).} On $E_1$, the $2$-torsion points are $T_\epsilon = \epsilon s/2$ ($\epsilon \in \mu_3$, with $T_{\omega^2} = (-1, 0)$ since $\Omega_R = s\theta \equiv -\omega^2 s \pmod{2\Lambda}$), having abscissa $x(\epsilon s/2) = -\omega\epsilon$ and $\Res_{T_\epsilon}(1/f) = -\frac{1}{3}\omega^2\epsilon^{-1}$. For each $m \in (\Z/n\Z)^\times$, let $u_m \in \Z[\omega]\setminus\{0\}$ be the shortest lift of $Q_m = u_m s/\bar{\alpha} \pmod{\Lambda}$ ($|u_m| \le \sqrt{n}$), and let $v_m \in \Z[\omega]$ be the shortest lift realizing $\operatorname{dist}(P_m, E_1[2]^*)$ (resp.\ $\operatorname{dist}(P_m \pm U_1, E_1[2]^*)$):
+\begin{itemize}
+\item For $1/f(P_m)$: $P_m - T_\epsilon \equiv \frac{v_m s}{2\alpha} \pmod{\Lambda}$ where $v_m \equiv 2m \pmod{\alpha}$, $2 \nmid v_m$, $v_m \equiv \epsilon\delta_\alpha \pmod 2$, and $|v_m| \le 2\sqrt{n}$ (covering radius of $2\alpha\Z[\omega]$).
+\item For $1/f(P_m \pm U_1)$: since $U_1 = -s/\bar{\theta}$, $P_m \pm U_1 - T_\epsilon \equiv \frac{v_m s}{2\bar{\theta}\alpha} \pmod{\Lambda}$ where $v_m \equiv 2\bar{\theta}m \pmod{\alpha}$, $2 \nmid v_m$, $v_m \equiv \epsilon\omega\delta_\alpha \pmod 2$ (as $\bar{\theta} \equiv \omega \pmod 2$), $v_m \equiv \pm\varepsilon_\alpha \pmod{\theta}$, and $|v_m| \le 2\sqrt{n}$ (covering radius of $2\bar{\theta}\alpha\Z[\omega]$).
+\end{itemize}
+Using $f_1/b \equiv -(2\theta)^{-1} \pmod{\alpha}$, $f_1/b \equiv -(2\bar{\theta})^{-1} \pmod{\bar{\alpha}}$, and $\bar{\theta} = -\omega^2\theta$ (Lean~4 \texttt{eisenstein\_fourier\_frequency\_equivalences}), the relation between $\bar{u}_m$ and $v_m$ takes the exact hyperbola form $\lambda\bar{u}_m v_m = \eta_0 + k\alpha$ ($k \in \Z[\omega]$) listed below:
+\[
+\begin{array}{@{}l|cc|cc@{}}
+\text{Piece in~\eqref{eq:J-split-SU}} & r = \pm r_0 & k = 0\text{ solutions} & r = \pm f_1 & k = 0\text{ solutions} \\ \hline
+-\tfrac{1}{4} K_Z(k,\alpha) & \bar{u}v \equiv \pm 1 & v\in\mu_6,\; u = \pm v & \theta\bar{u}v \equiv \mp 1 & \text{none } (\theta \nmid 1) \\
++\tfrac{\theta}{4} K_Z(\theta k,\alpha) & \theta\bar{u}v \equiv \pm 1 & \text{none } (\theta \nmid 1) & \theta^2\bar{u}v \equiv \mp 1 & \text{none } (\theta^2 \nmid 1) \\
++\tfrac{1}{4} S_U(k,\alpha) & \bar{u}v \equiv \pm\bar{\theta} & v\in\mu_6,\; u = \pm\theta v & \bar{u}v \equiv \pm\omega^2 & v\in\mu_6,\; u = \pm\omega v
+\end{array}
+\]
+Set $R := \frac{2\sqrt{3}\,\delta\sqrt{n}}{|s|} \asymp n^{1/3}$. In each of `sing$\times$reg', `reg$\times$sing', and the $k \neq 0$ part of `sing$\times$sing', one factor has $|u_m| < R$ (or $|v_m| < R$) while the other satisfies $|v_m| \le 2\sqrt{n}$ (or $|u_m| \le \sqrt{n}$), forcing $|k| \ll R$ (and $|k| \ll R^2/\sqrt{n} \asymp n^{1/6}$ in `sing$\times$sing'). Moreover, every term satisfies $|A_{\text{sing/reg}}(Q_m)|\,|B_{\text{sing/reg}}(P_m)| \ll \frac{n}{|u_m|\,|v_m|} \ll \frac{\sqrt{n}}{|k|}$ for $k \neq 0$, and the number of factorizations $\lambda\bar{u}v = \eta_0 + k\alpha$ in the PID $\Z[\omega]$ is $\le 6\,\tau_{\Z[\omega]}(\eta_0 + k\alpha) \ll_\varepsilon n^\varepsilon$. Summing over $1 \le |k| \ll R$ bounds all $k \neq 0$ terms by
+\[
+\sum_{1 \le |k| \ll R} \tau_{\Z[\omega]}(\eta_0 + k\alpha)\,\frac{\sqrt{n}}{|k|}
+\;\ll_\varepsilon\; n^\varepsilon \sqrt{n}\,R \;=\; O_\varepsilon\!\left(n^{5/6+\varepsilon}\right).
+\]
+(Any $k = 0$ term in `sing$\times$reg' or `reg$\times$sing' has the regular factor evaluated deep inside $|w| \le \delta/2$, where it is $O(1)$, contributing $O(\sqrt{n})$.)
+
+Finally, evaluate the six unit $k = 0$ terms ($v \in \mu_6$, with $u$ inside $|u s/\bar{\alpha}| < \delta/2$ and $v$ inside $|v s/(2\alpha)| < \delta/2$ for $n \ge n_0$, where $Z(Q) = \frac{\bar{\alpha}}{u s} + O(n^{-3/2})$, $\frac{1}{\alpha}\Phi_Q(\pm U_1) = \omega^{\mp(u \bmod \theta)}\frac{\bar{\alpha}}{u s} + O(n^{-1})$, and $1/f = \frac{-\omega^2\epsilon^{-1}/3}{v s/(2\alpha)} + O(n^{-1/2})$ — note the three units with $v \equiv +\varepsilon_\alpha \pmod{\theta}$ occur in $+U_1$ and the three with $v \equiv -\varepsilon_\alpha \pmod{\theta}$ occur in $-U_1$):
+\begin{itemize}
+\item At $r = +r_0$: by Lean~4 \texttt{eisenstein\_unit\_hyperbola\_phase\_collapse} (using $s^2 = -\omega^2 |s|^2$ and $\epsilon v^2 = \delta_\alpha^{-1}$ for $K_Z$, resp.\ $\epsilon v^2 = \omega^2\delta_\alpha^{-1}$ for $S_U$), each of the $6$ units contributes $+\frac{2\delta_\alpha}{3|s|^2}\,n + O(1)$ to $\widehat{K_Z}(r_0)/\alpha$ (total $+\frac{4\delta_\alpha}{|s|^2}n$) and $-\frac{2\delta_\alpha}{3|s|^2}\,n + O(1)$ to $\widehat{S_U}(r_0)/\alpha$ (total $-\frac{4\delta_\alpha}{|s|^2}n$, since $u = \theta v \equiv 0 \pmod{\theta}$ makes $\omega^{\mp(u\bmod\theta)} = 1$). Substituting into~\eqref{eq:J-split-SU} gives
+\[
+\frac{\widehat{\mathcal{J}_+}(r_0)}{n}
+\;=\; \frac{1}{\sqrt{-3}}\left[-\frac{1}{4}\!\left(\frac{4\delta_\alpha}{|s|^2}\right) + 0 + \frac{1}{4}\!\left(-\frac{4\delta_\alpha}{|s|^2}\right)\right] + O_\varepsilon(n^{-1/6+\varepsilon})
+\;=\; \frac{2i\,\delta_\alpha}{\sqrt{3}\,|s|^2} + O_\varepsilon(n^{-1/6+\varepsilon}),
+\]
+and $r = -r_0$ negates $u$, proving~\eqref{eq:fourier-r0}.
+\item At $r = +f_1$: only $S_U$ has $k = 0$ solutions ($v \in \mu_6$, $u = \omega v \equiv v \equiv \pm\varepsilon_\alpha \pmod{\theta}$). Both signs $\pm U_1$ yield the identical cubic character $\omega^{\mp(\pm\varepsilon_\alpha)} = \omega^{-\varepsilon_\alpha}$! Comparing $u = \omega v$ against $u = \theta v$ multiplies the $S_U$ sum by $\theta/\omega \cdot \omega^{-\varepsilon_\alpha} = -\bar{\theta}\,\omega^{-\varepsilon_\alpha}$, and using $\bar{\theta}/\sqrt{-3} = -\omega$ (Lean~4 \texttt{eisenstein\_unit\_hyperbola\_phase\_collapse}) gives
+\[
+\frac{\widehat{\mathcal{J}_+}(+f_1)}{n}
+\;=\; \frac{1}{4\sqrt{-3}}\cdot\frac{4\bar{\theta}\,\omega^{-\varepsilon_\alpha}\delta_\alpha}{|s|^2} + O_\varepsilon(n^{-1/6+\varepsilon})
+\;=\; -\frac{\omega^{1-\varepsilon_\alpha}\,\delta_\alpha}{|s|^2} + O_\varepsilon(n^{-1/6+\varepsilon}).
+\]
+At $r = -f_1$, $u = -\omega v \equiv \mp\varepsilon_\alpha \pmod{\theta}$ flips the sign of $1/u$ and replaces $\omega^{-\varepsilon_\alpha}$ by $\omega^{+\varepsilon_\alpha}$, yielding $+\frac{\omega^{1+\varepsilon_\alpha}\delta_\alpha}{|s|^2} + O_\varepsilon(n^{-1/6+\varepsilon})$, proving~\eqref{eq:fourier-f1}.
+\item Setting $z(k) := \delta_\alpha^{-1}\mathcal{J}_+(k, \alpha)$,~\eqref{eq:fourier-r0} gives $\frac{1}{n}\widehat{z}(\pm r_0) = \pm\frac{2i}{\sqrt{3}|s|^2} + O_\varepsilon(n^{-1/6+\varepsilon})$. Since $\widehat{\psi_\R}(r_0) = \frac{1}{2}(\widehat{z}(r_0) + \overline{\widehat{z}(-r_0)})$ and $\widehat{\psi_{\mathrm{Im}}}(r_0) = \frac{1}{2i}(\widehat{z}(r_0) - \overline{\widehat{z}(-r_0)})$ (Lean~4 \texttt{real\_projection\_peak\_preservation\_and\_zero\_mean}),~\eqref{eq:real-proj} follows immediately. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Unconditional Sharp $L^4$ Multiplicative-Moment and $O(\ln^4 n)$ Variance Bound]\label{thm:L4-variance}
+Uniformly over all Eisenstein primes $\alpha \in \Z[\omega]$ of prime norm $n = N(\alpha)$ ($\gcd(n, 6) = 1$):
+\begin{enumerate}
+\item For each $g \in \{Z(z),\; Z(z \pm U_1),\; 1/f(z),\; 1/f(z \pm U_1)\}$, letting $\widetilde{g}(\chi) := \sum_{u=1}^{n-1} \chi(u)\,g(u P_1)$ for Dirichlet characters $\chi \in \widehat{(\Z/n\Z)^\times}$, we have $\widetilde{g}(\chi_0) = 0$ identically and
+\begin{equation}\label{eq:L4-bound}
+\left(\frac{1}{n-1}\sum_{\chi \bmod n} \bigl|\widetilde{g}(\chi)\bigr|^4\right)^{1/4} \;=\; O\!\left(\sqrt{n}\,\ln n\right).
+\end{equation}
+\item The sequence $\mathcal{J}_+(k, \alpha)$ has exact mean $\frac{1}{n}\sum_{k=0}^{n-1}\mathcal{J}_+(k, \alpha) = 0$ and unconditional variance bound
+\begin{equation}\label{eq:sigma2-bound}
+\sigma^2(\mathcal{J}_+) \;:=\; \frac{1}{n}\sum_{k=1}^{n-1} \bigl|\mathcal{J}_+(k, \alpha)\bigr|^2 \;=\; O(\ln^4 n),
+\qquad
+\sigma^2(\psi_\R) \;\le\; \sigma^2(\mathcal{J}_+) \;=\; O(\ln^4 n).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Elementary ideal divisor-square bound).} Let $\tilde{\tau}(\mathfrak{a}) = \sum_{\mathfrak{d} \mid \mathfrak{a}} 1$ and $\tilde{\tau}_k(\mathfrak{a}) = \sum_{\mathfrak{d}_1\cdots\mathfrak{d}_k = \mathfrak{a}} 1$ denote the $2$-fold and $k$-fold ideal divisor functions in the PID $\Z[\omega]$. At every prime power $\mathfrak{p}^e$ ($e \ge 0$), $6(e + 1)^2 \le (e + 3)(e + 2)(e + 1)$ (Lean~4 \texttt{divisor\_square\_le\_tau4\_and\_fourth\_moment\_cs}), so $\tilde{\tau}(\mathfrak{p}^e)^2 = (e + 1)^2 \le \binom{e+3}{3} = \tilde{\tau}_4(\mathfrak{p}^e)$; by multiplicativity, $\tilde{\tau}(\mathfrak{a})^2 \le \tilde{\tau}_4(\mathfrak{a})$ for every nonzero ideal $\mathfrak{a} \subset \Z[\omega]$. From the elementary disk lattice-point count $S_1(X) := \sum_{N(\mathfrak{a}) \le X} 1 \le C_0 X$ ($X \ge 1$), partial summation yields $\sum_{N(\mathfrak{a}) \le X} N(\mathfrak{a})^{-1} \le C_0(1 + \ln X)$, and induction on $k = 1, 2, 3, 4$ via $S_k(X) = \sum_{N(\mathfrak{d}) \le X} S_{k-1}(X/N(\mathfrak{d}))$ gives $S_4(X) \le C_0^4 X (1 + \ln X)^3$. One further partial summation yields
+\begin{equation}\label{eq:div-sq-bounds}
+\sum_{0 < N(w) \le X} \tau_{\Z[\omega]}(w)^2 \;\ll\; X\,(1 + \ln X)^3,
+\qquad
+\sum_{0 < N(w) \le X} \frac{\tau_{\Z[\omega]}(w)^2}{N(w)} \;\ll\; (1 + \ln X)^4.
+\end{equation}
+
+\emph{Step 2 (Exact vanishing at $\chi_0$ and dyadic-shell $L^4$ decomposition).} For $Z(z)$ and $1/f(z)$, $\widetilde{g}(\chi_0) = 0$ by oddness. For $Z(z \pm U_1)$, the distribution relation gives $\sum_{P \in \ker[\alpha]} Z(P \pm U_1) = \alpha Z(\pm\varepsilon_\alpha U_1) = 0$ and the $P = O$ term is $Z(\pm U_1) = 0$. For $1/f(z \pm U_1) = \sum_{j=1}^3 \frac{1}{3e_j} Z(z \pm U_1 - T_j)$, summing over $\ker[\alpha]$ gives $\alpha\sum_{j=1}^3 \frac{1}{3e_j} Z(\pm\varepsilon_\alpha U_1 - \delta_\alpha T_j) = \alpha / f(\pm\varepsilon_\alpha U_1) = 0$ (since $\delta_\alpha U_1 = U_1$ and $Z(\delta_\alpha z) = \delta_\alpha^{-1} Z(z)$), while the $P = O$ term is $1/f(\pm U_1) = 0$. Thus $\widetilde{g}(\chi_0) = 0$ for all six functions.
+
+Split $g = g_{\mathrm{sing}} + g_{\mathrm{reg}}$ as in Theorem~\ref{thm:fourier-peaks} Step~2 at cutoff radius $\delta := \frac{|s|}{12\sqrt{3}}\,n^{-1/4}$, and set $M_0 := \frac{1}{6}\,n^{1/4}$ (so $M_0\delta = \frac{|s|}{72\sqrt{3}}$ is an absolute constant, independent of $n$). For every non-principal $\chi \neq \chi_0$, since $\chi(0) = 0$ eliminates any $u = 0$ boundary term and $\widehat{g}_{\mathrm{reg}}(0) = 0$, we expand $\widetilde{g}(\chi) = A(\chi) + B_0(\chi) + \sum_{j=1}^\infty B_j(\chi)$:
+\begin{itemize}
+\item \emph{Singular part $A(\chi) := \sum_{u=1}^{n-1}\chi(u) g_{\mathrm{sing}}(u P_1)$:} Splitting over the $\le 3$ poles $z_r = \beta_r s / d \in E_1[6]$ ($|d| \le 2\sqrt{3}$, $\gcd(d, \alpha) = 1$), each point in the support $|u P_1 - z_r| < \delta$ corresponds to a unique $v \in \Z[\omega]\setminus\{0\}$ with $v \equiv d u \pmod{\alpha}$ and $|v| < \frac{|d|\delta\sqrt{n}}{|s|} \le \frac{1}{6} n^{1/4} = M_0$. Pulling out $|\bar{\chi}(d_n)| = 1$, orthogonality over all $\chi \bmod n$ gives
+\[
+\frac{1}{n-1}\sum_\chi |A_r(\chi)|^4
+\;=\; \sum_{\substack{0 < |v_1|,\dots,|v_4| < M_0 \\ v_1 v_2 \equiv v_3 v_4 \pmod{\alpha}}} a_{v_1} a_{v_2} \overline{a_{v_3} a_{v_4}}
+\qquad\left(|a_v| \ll \frac{\sqrt{n}}{|v|}\right).
+\]
+Since $|v_1 v_2 - v_3 v_4| < 2 M_0^2 = \frac{1}{18}\sqrt{n} < |\alpha|$, the congruence forces literal equality $v_1 v_2 = v_3 v_4$ in $\Z[\omega]$. Grouping by $w = v_1 v_2$ ($N(w) \le n$) and applying~\eqref{eq:div-sq-bounds} gives $\|A_r\|_{L^4} \ll \sqrt{n}\ln n$.
+\item \emph{Regular head $B_0(\chi)$ ($1 \le |\mu| \le M_0$):} For $\chi \neq \chi_0$, $\sum_{u=1}^{n-1} \chi(u)\chi_\mu(u P_1) = \bar{\chi}(B_\mu)\tau(\chi)$ if $\bar{\alpha} \nmid \mu$ and $0$ if $\bar{\alpha} \mid \mu$, where $|\tau(\chi)| = \sqrt{n}$. Since $B_\mu = -y \in \Z$ satisfies $(2\omega+1)(-y) = -\mu\alpha + \bar{\mu}\bar{\alpha} \equiv -\alpha\mu \pmod{\bar{\alpha}}$ in $\Z[\omega]/(\bar{\alpha}) \cong \Z/n\Z$, we have $\bar{\chi}(B_\mu) = \bar{\chi}(c_\alpha)\,\bar{\chi}(\mu \bmod \bar{\alpha})$ for a fixed unit $c_\alpha \in (\Z/n\Z)^\times$. Using $|\widehat{g}_{\mathrm{reg}}(\mu)| \ll |\mu|^{-1}$ from~\eqref{eq:fourier-decay} and $|\mu_1\mu_2 - \mu_3\mu_4| \le 2 M_0^2 < |\bar{\alpha}| \Rightarrow \mu_1\mu_2 = \mu_3\mu_4$ in $\Z[\omega]$,~\eqref{eq:div-sq-bounds} again gives $\|B_0\|_{L^4} \ll \sqrt{n}\ln n$.
+\item \emph{Regular dyadic shells $B_j(\chi)$ ($j \ge 1$) on $\mathcal{S}_j := \{2^{j-1} M_0 < |\mu| \le L_j\}$, $L_j := 2^j M_0$:} Since $L_j\delta = 2^j(M_0\delta) \asymp 2^j$, taking $m = 5$ in~\eqref{eq:fourier-decay} gives $|\widehat{g}_{\mathrm{reg}}(\mu)| \ll 2^{-9j} L_j^{-1}$ uniformly on $\mathcal{S}_j$. In $\mu_1\mu_2 - \mu_3\mu_4 = k\bar{\alpha}$, we have $|k| \le 2 L_j^2/\sqrt{n} = \frac{1}{18} 4^j$, leaving $O(16^j)$ values of $k \in \Z[\omega]$ (independent of $n$). For each fixed $k$, Cauchy--Schwarz and~\eqref{eq:div-sq-bounds} bound the quadruple count by $\sum_{0 < N(w) \le L_j^4} \tau_{\Z[\omega]}(w)^2 \ll L_j^4(j + \ln n)^3$. Multiplying by $n^2(2^{-9j} L_j^{-1})^4 \cdot 16^j$ cancels $L_j^{-4} L_j^4 = 1$ identically, giving
+\[
+\frac{1}{n-1}\sum_{\chi \neq \chi_0} |B_j(\chi)|^4 \;\ll\; n^2 \cdot 2^{-32j}(j + \ln n)^3
+\quad\Longrightarrow\quad
+\sum_{j=1}^\infty \|B_j\|_{L^4} \;\ll\; \sqrt{n}\,(\ln n)^{3/4}.
+\]
+\end{itemize}
+Minkowski's inequality in $L^4$ proves~\eqref{eq:L4-bound}.
+
+\emph{Step 3 (Deduction of~\eqref{eq:sigma2-bound}).} Since $\mathcal{J}_+(\omega_n k, \alpha) = \omega^{-1}\mathcal{J}_+(k, \alpha)$, the sum $S = \sum_{k=1}^{n-1}\mathcal{J}_+(k,\alpha)$ obeys $\omega S = S$, whence $S = 0$ (Lean~4 \texttt{real\_projection\_peak\_preservation\_and\_zero\_mean}). For any multiplicative convolution $C_{g,h}(k) = \sum_{m=1}^{n-1} g(km) h(m)$, Parseval on $(\Z/n\Z)^\times$ and Cauchy--Schwarz (Lean~4 \texttt{divisor\_square\_le\_tau4\_and\_fourth\_moment\_cs}) give
+\[
+\sum_{k=1}^{n-1} |C_{g,h}(k)|^2
+\;=\; \frac{1}{n-1}\sum_\chi |\widetilde{g}(\chi)|^2 |\widetilde{h}(\bar{\chi})|^2
+\;\le\; \|\widetilde{g}\|_{L^4}^2 \|\widetilde{h}\|_{L^4}^2
+\;=\; O(n^2 \ln^4 n).
+\]
+Applying this to $K_Z(k, \alpha)$, $K_Z(\theta k, \alpha)$ (same $L^2$ norm by reindexing), and the two halves of $S_U(k, \alpha)$ in~\eqref{eq:J-split-SU}, and dividing by $n\,|\sqrt{-3}\,\alpha|^2 = 3n^2$, proves~\eqref{eq:sigma2-bound}.
+\end{proof}
+
+\subsection{General and Unconditional Kitaev Phase-Unwrapping Reductions}
+
+\begin{proposition}[General Kitaev Phase-Unwrapping Reduction]\label{prop:kitaev}
+Let $\psi : \Z/n\Z \to \C$ be a non-constant complex or real observable computable via an oracle $\mathcal{O}$ on $(G, kG)$ with mean $\bar\psi = \frac{1}{n}\sum_{u=0}^{n-1}\psi(u)$ and variance $\sigma^2 = \frac{1}{n}\sum_{u=0}^{n-1}|\psi(u)-\bar\psi|^2 > 0$. Suppose that at a known nonzero frequency $r_0 \in (\Z/n\Z)^\times$ (with known phase $\arg \widehat{\psi}(r_0)$) the normalized $1$D DFT power satisfies
+\[
+\frac{|\widehat{\psi}(r_0)|^2}{n\sigma^2} \;\ge\; \frac{n}{B(n)}
+\]
+for a known bound $B(n) \ge 1$. Then for every target $R = kG$ and every failure tolerance $\delta \in (0, 1)$, classical median-of-means Kitaev phase unwrapping recovers $k$ with probability at least $1 - \delta$ using
+\[
+Q \;=\; O\!\Bigl(B(n)\,\log n\,\bigl(\log\log n + \log(1/\delta)\bigr)\Bigr)
+\]
+non-adaptive oracle queries and $O(Q)$ elliptic-curve group operations (precomputing $O(Q/\log n)$ random shift points once and reusing them across all $\lceil \log_2 n \rceil$ doubling levels; or $O(Q \log n)$ group operations if fresh shifts are generated at each level).
 \end{proposition}
 
 \begin{proof}
-Set $\mu_1 := \frac{1}{n}\widehat{\psi}(f_1)$. The hypothesis is equivalent to $|\mu_1|^2 \ge \frac{c}{\ln^2 n}\,\sigma^2$. For any shift $s \in \Z/n\Z$ (realized via a point $S = sG$), draw independent uniform $r, r' \in \Z/n\Z$ and form the complex random variable
+Set $\mu_1 := \frac{1}{n}\widehat{\psi}(r_0)$, so $|\mu_1|^2 \ge \sigma^2 / B(n)$. For any shift $s \in \Z/n\Z$ (realized via $S = sG$), draw independent uniform $r, r' \in \Z/n\Z$ and form the complex random variable
 \[
-W(s) \;:=\; \bigl(\psi(s + r) - \psi(s + r')\bigr)\, e^{-2\pi i f_1 r / n},
+W(s) \;:=\; \bigl(\psi(s + r) - \psi(s + r')\bigr)\, e^{-2\pi i r_0 r / n},
 \]
-requiring two oracle queries at $S + rG$ and $S + r'G$. Because $f_1 \not\equiv 0 \pmod n$ implies $\mathbb{E}[e^{-2\pi i f_1 r / n}] = 0$, the mean $\bar\psi$ cancels identically:
+requiring two oracle queries at $S + rG$ and $S + r'G$. Because $r_0 \not\equiv 0 \pmod n$ implies $\mathbb{E}[e^{-2\pi i r_0 r / n}] = 0$, the mean $\bar\psi$ cancels identically:
 \[
-\mathbb{E}[W(s)] \;=\; \frac{1}{n}\sum_{r=0}^{n-1} \psi(s + r)\, e^{-2\pi i f_1 r / n} \;=\; \mu_1\, e^{2\pi i f_1 s / n},
+\mathbb{E}[W(s)] \;=\; \frac{1}{n}\sum_{r=0}^{n-1} \psi(s + r)\, e^{-2\pi i r_0 r / n} \;=\; \mu_1\, e^{2\pi i r_0 s / n},
 \qquad
-\operatorname{Var}(W(s)) \;\le\; \mathbb{E}\bigl[(\psi(s+r)-\psi(s+r'))^2\bigr] \;=\; 2\sigma^2.
+\operatorname{Var}(W(s)) \;\le\; \mathbb{E}\bigl[|\psi(s+r)-\psi(s+r')|^2\bigr] \;=\; 2\sigma^2.
 \]
-Take $K := \lceil (128/c)\ln^2 n \rceil \ge 128\,\sigma^2 / |\mu_1|^2$ i.i.d.\ samples $W_1, \dots, W_K$ and let $\bar{W}_K := \frac{1}{K}\sum_{i=1}^K W_i$. By Chebyshev's inequality,
+Take $K := \lceil 128\,B(n) \rceil \ge 128\,\sigma^2 / |\mu_1|^2$ i.i.d.\ samples $W_1, \dots, W_K$ and let $\bar{W}_K := \frac{1}{K}\sum_{i=1}^K W_i$. By Chebyshev's inequality,
 \[
-\Pr\!\left(\bigl|\bar{W}_K - \mu_1 e^{2\pi i f_1 s/n}\bigr| \ge \frac{|\mu_1|}{2\sqrt{2}}\right)
+\Pr\!\left(\bigl|\bar{W}_K - \mu_1 e^{2\pi i r_0 s/n}\bigr| \ge \frac{|\mu_1|}{2\sqrt{2}}\right)
 \;\le\; \frac{8\,\operatorname{Var}(\bar{W}_K)}{|\mu_1|^2}
 \;\le\; \frac{16\,\sigma^2}{K|\mu_1|^2}
 \;\le\; \frac{1}{8}.
 \]
-Repeat independently $T := \lceil \frac{32}{9}\ln(L/\delta) \rceil$ times, where $L := \lceil \log_2 n \rceil$, and define $\widehat{E}(s)$ by taking the separate medians of $\operatorname{Re}(\bar{W}_K^{(t)})$ and $\operatorname{Im}(\bar{W}_K^{(t)})$ over $t = 1, \dots, T$. Whenever strictly more than $T/2$ blocks fall inside the disc of radius $|\mu_1|/(2\sqrt{2})$ around $\mu_1 e^{2\pi i f_1 s/n}$, both coordinate medians lie within $|\mu_1|/(2\sqrt{2})$ of the true coordinates, giving $|\widehat{E}(s) - \mu_1 e^{2\pi i f_1 s/n}| < \frac{1}{2}|\mu_1|$ and hence angular error
+Repeat independently $T := \lceil \frac{32}{9}\ln(L/\delta) \rceil$ times, where $L := \lceil \log_2 n \rceil$, and define $\widehat{E}(s)$ by taking the separate medians of $\operatorname{Re}(\bar{W}_K^{(t)})$ and $\operatorname{Im}(\bar{W}_K^{(t)})$ over $t = 1, \dots, T$. Whenever strictly more than $T/2$ blocks fall inside the disc of radius $|\mu_1|/(2\sqrt{2})$ around $\mu_1 e^{2\pi i r_0 s/n}$, both coordinate medians lie within $|\mu_1|/(2\sqrt{2})$ of the true coordinates, giving $|\widehat{E}(s) - \mu_1 e^{2\pi i r_0 s/n}| < \frac{1}{2}|\mu_1|$ and hence angular error
 \[
-\bigl|\arg(\widehat{E}(s)/\mu_1) - 2\pi f_1 s / n\bigr|_{\R/2\pi\Z} \;<\; \arcsin(1/2) \;=\; \frac{\pi}{6}.
+\bigl|\arg(\widehat{E}(s)/\mu_1) - 2\pi r_0 s / n\bigr|_{\R/2\pi\Z} \;<\; \arcsin(1/2) \;=\; \frac{\pi}{6}.
 \]
 By Hoeffding's inequality applied to the $T$ block failure indicators (mean $\le 1/8$, threshold $1/2$, gap $3/8$), each level fails with probability at most $\exp(-2 T (3/8)^2) = \exp(-9T/32) \le \delta / L$.
 
-Apply this estimator to $S_j := 2^j R = (2^j k)G$ for $j = 0, 1, \dots, L - 1$, obtaining normalized phase estimates $\widehat{\phi}_j := \arg(\widehat{E}(2^j k)/\mu_1)/(2\pi) \in \R/\Z$. By a union bound, with probability at least $1 - \delta$ every level satisfies $|\widehat{\phi}_j - 2^j \phi|_{\R/\Z} < \frac{1}{12}$, where $\phi := (f_1 k \bmod n)/n \in [0, 1)$. Unwrap iteratively from $j = L - 1$ down to $j = 0$: initialize $\tilde{\phi}_{L-1} := \widehat{\phi}_{L-1}$ (error $< \frac{1}{12}$); given $\tilde{\phi}_{j+1}$ approximating $2^{j+1}\phi \bmod 1$ with error $\varepsilon_{j+1} < \frac{1}{12}$, the two preimages $\tfrac{1}{2}\tilde{\phi}_{j+1}$ and $\tfrac{1}{2}\tilde{\phi}_{j+1} + \tfrac{1}{2}$ on $\R/\Z$ lie at distance $\tfrac{1}{2}$ from each other, while the true preimage $2^j \phi \bmod 1$ lies within $\varepsilon_{j+1}/2 < \frac{1}{24}$ of one of them and within $\frac{1}{12}$ of $\widehat{\phi}_j$. Choosing the candidate closer to $\widehat{\phi}_j$ unambiguously selects the true branch and halves the error to $\varepsilon_j = \varepsilon_{j+1}/2$. At $j = 0$,
+Apply this estimator to $S_j := 2^j R = (2^j k)G$ for $j = 0, 1, \dots, L - 1$, obtaining normalized phase estimates $\widehat{\phi}_j := \arg(\widehat{E}(2^j k)/\mu_1)/(2\pi) \in \R/\Z$. By a union bound, with probability at least $1 - \delta$ every level satisfies $|\widehat{\phi}_j - 2^j \phi|_{\R/\Z} < \frac{1}{12}$, where $\phi := (r_0 k \bmod n)/n \in [0, 1)$. Unwrapping top-down from $j = L - 1$ to $j = 0$ halves the error at every step (since the two preimages $\tfrac{1}{2}\tilde{\phi}_{j+1}$ and $\tfrac{1}{2}\tilde{\phi}_{j+1}+\tfrac{1}{2}$ lie at distance $\tfrac{1}{2}$ while the true branch lies within $\tfrac{1}{24}$ of one and within $\tfrac{1}{12}$ of $\widehat{\phi}_j$), yielding at $j = 0$:
 \[
-|\tilde{\phi}_0 - \phi|_{\R/\Z} \;<\; \frac{1}{12 \cdot 2^{L-1}} \;<\; \frac{1}{2n},
+|\tilde{\phi}_0 - \phi|_{\R/\Z} \;<\; \frac{1}{12 \cdot 2^{L-1}} \;<\; \frac{1}{2n}.
 \]
-so rounding $n\tilde{\phi}_0$ to the nearest integer modulo $n$ recovers $m = f_1 k \bmod n$ exactly, and $k \equiv f_1^{-1} m \pmod n$. Total oracle queries equal $Q = 2 L K T = O\bigl(\frac{\log^3 n}{c}(\log\log n + \log(1/\delta))\bigr)$, and all queries are non-adaptive. For group-operation accounting: because the union bound over $j = 0, \dots, L - 1$ requires no independence across levels, we may draw a single shared table of $K T$ i.i.d.\ pairs $(r_{i,t}, r'_{i,t}) \in (\Z/n\Z)^2$, precompute $R_{i,t} := r_{i,t} G$ and $R'_{i,t} := r'_{i,t} G$ once in $O(K T \log n)$ group operations by double-and-add, compute $S_j = 2^j R$ in $L - 1$ doublings, and form $S_j + R_{i,t}$ and $S_j + R'_{i,t}$ in $2 L K T$ single group additions. Total group operations are therefore $O(K T \log n + L K T) = O(Q) = O\bigl(\frac{\log^3 n}{c}(\log\log n + \log(1/\delta))\bigr)$ (whereas drawing fresh independent shifts at every level costs $O(Q \log n)$ group operations).
+Rounding $n\tilde{\phi}_0$ to the nearest integer recovers $m = r_0 k \bmod n$ and $k \equiv r_0^{-1} m \pmod n$. Total oracle queries equal $Q = 2 L K T = O\bigl(B(n)\log n(\log\log n + \log(1/\delta))\bigr)$, all non-adaptive. Because the union bound across $j = 0, \dots, L - 1$ requires no independence across levels, precomputing a single shared table of $K T$ i.i.d.\ shift pairs $(r_{i,t} G, r'_{i,t} G)$ in $O(K T \log n)$ group operations and adding $S_j = 2^j R$ in $2 L K T$ additions keeps total group operations at $O(K T \log n + L K T) = O(Q)$.
 \end{proof}
 
-\begin{conjecture}[Dual-Frequency Fourier Peak of $\mathcal{J}_+$ and $\mathcal{K}_{-4}$]\label{conj:fourier}
-For $\psi(k) = \log(1 + |\mathcal{J}_+(k,\alpha)|)$ (and for the $1$-bit predicates $\mathbf{1}[|\mathcal{J}_+(k,\alpha)| \ge 2]$ and $\mathbf{1}[\mathcal{J}_+(k,\alpha) = 0]$) on $E_7(\F_p)$ with $\alpha = a + b\omega$, the hypothesis of Proposition~\ref{prop:kitaev} holds uniformly at $f_1 = (a - 2b)/6 \bmod n$ (and at $f_1 = 2a \bmod n$ for $\mathcal{K}_{-4}$ on $E_{-4}$).
+\begin{corollary}[Unconditional Polylogarithmic Kitaev Reduction for Raw $\mathcal{J}_+$ and $\psi_\R$]\label{cor:uncond-kitaev}
+For all sufficiently large prime-order Eisenstein curves $E_7(\F_p)$ ($\alpha = a + b\omega = \pi_p - 1$, $n = N(\alpha)$ prime, $\gcd(n, 6) = 1$), an oracle $\mathcal{O}$ evaluating either the raw reciprocity symbol $\mathcal{J}_+(k, \alpha)$ or its real scalar projection $\psi_\R(k) = \operatorname{Re}(\delta_\alpha^{-1}\mathcal{J}_+(k, \alpha))$ reduces prime-field ECDLP to
+\[
+Q \;=\; O\!\Bigl(\log^5 n\,\bigl(\log\log n + \log(1/\delta)\bigr)\Bigr)
+\]
+non-adaptive oracle queries and $O(Q)$ elliptic-curve group operations, unconditionally, at the explicitly known frequency $r_0 = 2^{-1} b \bmod n$ with explicitly known phase $\arg(i\delta_\alpha)$ (resp.\ $\pi/2$).
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:fourier-peaks}, $|\widehat{\mathcal{J}_+}(r_0)|/n = \frac{2}{\sqrt{3}|s|^2} + O_\varepsilon(n^{-1/6+\varepsilon})$ with phase $\arg(i\delta_\alpha) + O_\varepsilon(n^{-1/6+\varepsilon})$ (and identically $|\widehat{\psi_\R}(r_0)|/n = \frac{2}{\sqrt{3}|s|^2} + O_\varepsilon(n^{-1/6+\varepsilon})$ with phase $\pi/2 + O_\varepsilon(n^{-1/6+\varepsilon})$). In particular, for all sufficiently large $n$, $|\widehat{\psi}(r_0)|/n \ge \frac{1}{6}$ and the phase error is $< \pi/24$ (which is absorbed by tightening the Chebyshev disc radius in Proposition~\ref{prop:kitaev} by a constant factor so the total angular error remains $< \pi/6$). Combining this with Theorem~\ref{thm:L4-variance}'s unconditional variance bound $\sigma^2 = O(\ln^4 n)$ yields $\frac{|\widehat{\psi}(r_0)|^2}{n\sigma^2} = \Omega(n/\ln^4 n)$, i.e.\ $B(n) = O(\ln^4 n)$. Substituting into Proposition~\ref{prop:kitaev} gives $Q = O\bigl(\log^5 n\,(\log\log n + \log(1/\delta))\bigr)$.
+\end{proof}
+
+\begin{conjecture}[Sharper $O(\ln^2 n)$ Variance and Nonlinear / $1$-Bit Dual-Frequency Peaks]\label{conj:fourier}
+\begin{enumerate}
+\item On prime-order $E_7(\F_p)$, the variance $\sigma^2(\mathcal{J}_+)$ satisfies the sharper bound $\sigma^2(\mathcal{J}_+) = O(\ln^2 n)$ (observed $\RMS(|\mathcal{J}_+|) \approx 0.255\ln n$ through $n = 263{,}083$), which would sharpen Corollary~\ref{cor:uncond-kitaev} to $O(\log^3 n\,(\log\log n + \log(1/\delta)))$.
+\item For the nonlinear observable $\log(1 + |\mathcal{J}_+(k,\alpha)|)$ and the $1$-bit predicates $\mathbf{1}[|\mathcal{J}_+(k,\alpha)| \ge 2]$ and $\mathbf{1}[\mathcal{J}_+(k,\alpha) = 0]$ at $f_1 = 6^{-1}(a - 2b) \bmod n$ (and for $\mathcal{K}_{-4}$ on $E_{-4}$ at $f_1 = 2a \bmod n$), the normalized DFT power satisfies $\mathrm{Pow}(f_1) = \Omega(n/\ln^2 n)$ uniformly.
+\end{enumerate}
 \end{conjecture}
 
-Table~\ref{tab:kitaev} and Figure~\ref{fig:kitaev} summarize finite numerical evidence supporting Conjecture~\ref{conj:fourier} through $n = 263{,}083$, including $20/20$ blind Kitaev recoveries (and $20/20$ at $n = 64{,}879$ from the $1$-bit zero predicate). Notably, the raw complex sequence $\mathcal{J}_+(k, \alpha)$ itself exhibits $|\widehat{\mathcal{J}_+}|/n \approx 0.193\text{--}0.251$ ($\mathrm{Pow}\cdot\ln^2 n / n \approx 0.57\text{--}0.87$) across $199 \le n \le 32{,}503$, suggesting a direct analytic route via the three-term $K_Z$ formula~\eqref{eq:D-3term}; establishing a uniform asymptotic lower bound on $|\widehat{\psi}(f_1)|$ remains open.
+Tables~\ref{tab:fourier-proved}--\ref{tab:kitaev} and Figure~\ref{fig:kitaev} document numerical verification of Theorems~\ref{thm:fourier-peaks}--\ref{thm:L4-variance}, Corollary~\ref{cor:uncond-kitaev}, and Conjecture~\ref{conj:fourier} through $n = 263{,}083$:
+\begin{itemize}
+\item High-precision checks ($25$ digits on $n = 31, 199$, both $\varepsilon_\alpha = \pm 1$) confirm~\eqref{eq:exact-dfts}--\eqref{eq:phi-lambda-periodic} to $< 10^{-22}$.
+\item Across all ten prime-order curves through $n = 263{,}083$ (and negative-branch $-\alpha$, $\varepsilon_{-\alpha} = -1$ through $n = 8{,}563$), all twelve frequencies converge to the exact Chowla--Selberg limits: at $n = 263{,}083$, $|\widehat{\mathcal{J}_+}(r_0)|/n = 0.19841$ (limit $0.19577$, phase error $-0.75^\circ$), $|\widehat{\mathcal{J}_+}(f_1)|/n = 0.16949$ (limit $0.16954$), and the real projection $\psi_\R$ achieves $|\widehat{\psi_\R}(r_0)/n - \frac{2i}{\sqrt{3}|s|^2}| = 7.5\times 10^{-4}$ with peak power $\mathrm{Pow}(\psi_\R, r_0) = 2{,}032.3$ (exceeding $\log(1+|\mathcal{J}_+|)$'s $1{,}517.1$).
+\item Exact multiplicative $L^4$ moments on $199 \le n \le 32{,}839$ confirm $\widetilde{g}(\chi_0) = 0$ ($< 6.4\times 10^{-10}$) and show Theorem~\ref{thm:L4-variance}(1) is asymptotically sharp: $\|\widetilde{Z}\|_{L^4}/(\sqrt{n}\ln n) = 0.4958 \to 0.5012$ and $\|\widetilde{1/f}\|_{L^4}/(\sqrt{n}\ln n) = 0.3933 \to 0.3246$.
+\item Zero-calibration blind Kitaev trials using \emph{only} the proved frequency $r_0 = 2^{-1}b \bmod n$ and proved theoretical phase $\arg(i\delta_\alpha)$ (resp.\ $\pi/2$) achieve $120/120$ exact recoveries: $20/20$ raw $\mathcal{J}_+$ and $20/20$ $\psi_\R$ at each of $n \in \{8{,}563;\; 64{,}879;\; 263{,}083\}$.
+\end{itemize}
 
 \begin{table}[t]
 \centering
-\caption{Finite numerical scaling of the dual-frequency Fourier peak $\mathrm{Pow}(f_1)$ and blind Kitaev trials.}
+\caption{Verification of Theorems~\ref{thm:fourier-peaks}--\ref{thm:L4-variance} and Corollary~\ref{cor:uncond-kitaev}: Chowla--Selberg convergence ($\frac{2}{\sqrt{3}|s|^2} = 0.19577$, $\frac{1}{|s|^2} = 0.16954$), real projection $\psi_\R = \operatorname{Re}(\delta_\alpha^{-1}\mathcal{J}_+)$, and zero-calibration blind Kitaev trials at proved $r_0 = 2^{-1}b \bmod n$.}
+\label{tab:fourier-proved}
+\small
+\begin{tabular}{@{}rrrrrrrl@{}}
+\toprule
+$n$ & $|\widehat{\mathcal{J}_+}(r_0)|/n$ & Phase err & $|\widehat{\mathcal{J}_+}(f_1)|/n$ & $|\widehat{\psi_\R}\text{ err}|$ & $|\widehat{\psi_{\mathrm{Im}}}|/n$ & $\mathrm{Pow}(\psi_\R, r_0)$ & Uncond.\ Blind Kitaev \\
+\midrule
+199 & 0.17063 & $+11.17^\circ$ & 0.14313 & 0.03561 & 0.04086 & 8.7 & --- \\
+829 & 0.20656 & $+10.10^\circ$ & 0.18328 & 0.02652 & 0.02193 & 23.4 & --- \\
+2,089 & 0.19301 & $+1.93^\circ$ & 0.14941 & 0.01075 & 0.01033 & 44.2 & --- \\
+8,563 & 0.19451 & $+1.04^\circ$ & 0.14393 & 0.00350 & 0.00069 & 119.8 & 20/20 raw, 20/20 $\psi_\R$ \\
+32,839 & 0.20255 & $-2.26^\circ$ & 0.16535 & 0.00511 & 0.00589 & 375.4 & --- \\
+64,879 & 0.18483 & $-1.98^\circ$ & 0.16482 & 0.00849 & 0.00477 & 574.6 & 20/20 raw, 20/20 $\psi_\R$ \\
+263,083 & 0.19841 & $-0.75^\circ$ & 0.16949 & 0.00075 & 0.00313 & 2,032.3 & 20/20 raw, 20/20 $\psi_\R$ \\
+\midrule
+\textbf{Limit} & \textbf{0.19577} & $\mathbf{0.00^\circ}$ & \textbf{0.16954} & \textbf{0} & \textbf{0} & $\Omega(n/\ln^4 n)$ & \textbf{120/120 (0 calib.)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Finite numerical scaling of empirical nonlinear / $1$-bit observables and $E_{-4}$ (Conjecture~\ref{conj:fourier}).}
 \label{tab:kitaev}
 \small
 \begin{tabular}{@{}lrrrrl@{}}
@@ -523,15 +776,16 @@ $E_{-4}$, $\mathcal{K}_{-4}$ & 16,433 & 137.80 & 0.790 & 1.872 (signed) & --- \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_kitaev_fourier_scaling.pdf}
-\caption{Left: dual-frequency $1$D DFT peak power $\mathrm{Pow}(f_1)$ across $199 \le n \le 263{,}083$ for $E_7$ ($\log(1+|\mathcal{J}_+|)$, $1$-bit predicates, and raw complex $\mathcal{J}_+$) and $E_{-4}$ (signed $\mathcal{K}_{-4}$). Right: normalized scaling constant $\mathrm{Pow}(f_1)\cdot (\ln^2 n)/n$ supporting Conjecture~\ref{conj:fourier}.}
+\caption{Left: convergence of $|\widehat{\mathcal{J}_+}(r_0)|/n \to \frac{2}{\sqrt{3}|s|^2} = 0.19577$, $|\widehat{\mathcal{J}_+}(f_1)|/n \to \frac{1}{|s|^2} = 0.16954$, and imaginary cancellation $|\widehat{\psi_{\mathrm{Im}}}(r_0)|/n \to 0$ across $31 \le n \le 263{,}083$ (Theorem~\ref{thm:fourier-peaks}). Right: normalized $1$D DFT peak power for the proved observables $\psi_\R = \operatorname{Re}(\delta_\alpha^{-1}\mathcal{J}_+)$ and raw $\mathcal{J}_+$ at $r_0$ alongside $\log(1+|\mathcal{J}_+|)$, $1$-bit predicates, and $E_{-4}$ signed $\mathcal{K}_{-4}$, with $120/120$ zero-calibration blind Kitaev recoveries.}
 \label{fig:kitaev}
 \end{figure}
 
 \begin{remark}[Scope of Lean~4 Supporting Lemmas and Algorithmic Constraints]
-The companion Lean~4.36.0 file \texttt{TraceCriterion/ClassicalBarrierClosures.lean} contains $62$ \texttt{sorry}-free supporting lemmas (standard axioms \texttt{[propext, Classical.choice, Quot.sound]}). For this paper, Lean formally verifies the two-branch shift and radical-free cancellation identities, the $2$-adic and $3$-adic good-reduction models and $6$-torsion criterion used in Theorem~\ref{thm:integrality}, the exact duplication square-root factorization, $2$-torsion residue cancellation, and $\theta$-phase/branch-sum identities used in Lemma~\ref{lem:fourier-duality} and Theorem~\ref{thm:involution}, B\'ezout divisibility, Picard--Fuchs curve invariance, jet-$2$ perfect-square, inverse-$f$ average, $\theta$-distribution binomial, residue-balance, and scalar Cauchy displacement identities. The complex-analytic Liouville/Cauchy arguments, modular cusp expansions, and $p$-adic lifting censuses are proved on paper or verified numerically. On the algorithmic side, evaluating~\eqref{eq:pure-fp} via dense bivariate BSGS or low-displacement-rank matrix compression faces the B\'ezout/AM--GM $\tilde{O}(n^{2/3})$ trade-off (without implying a general circuit lower bound), and these symbols yield no classical $o(\sqrt{n})$ attack on \texttt{secp256k1}.
+The companion Lean~4.36.0 file \texttt{TraceCriterion/ClassicalBarrierClosures.lean} contains $68$ \texttt{sorry}-free supporting lemmas (standard axioms \texttt{[propext, Classical.choice, Quot.sound]}). For this paper, Lean formally verifies the two-branch shift and radical-free cancellation identities, the $2$-adic and $3$-adic good-reduction models and $6$-torsion criterion used in Theorem~\ref{thm:integrality}, the exact duplication square-root factorization, $2$-torsion residue cancellation, and $\theta$-phase/branch-sum identities used in Lemma~\ref{lem:fourier-duality} and Theorem~\ref{thm:involution}, the Eisenstein frequency equivalences (\texttt{eisenstein\_fourier\_frequency\_equivalences}), prime-norm nondegeneracy criteria (\texttt{eisenstein\_prime\_imag\_divisibility\_criterion}, \texttt{eisenstein\_shift\_frequency\_nondegeneracy}), unit-hyperbola phase collapse (\texttt{eisenstein\_unit\_hyperbola\_phase\_collapse}), ideal divisor-square inequality $6(e+1)^2 \le (e+3)(e+2)(e+1)$ and finite $L^4$ Cauchy--Schwarz (\texttt{divisor\_square\_le\_tau4\_and\_fourth\_moment\_cs}), zero-mean $\mu_3$-equivariance and real-projection peak preservation (\texttt{real\_projection\_peak\_preservation\_and\_zero\_mean}) used in Theorems~\ref{thm:fourier-peaks}--\ref{thm:L4-variance}, B\'ezout divisibility, Picard--Fuchs curve invariance, jet-$2$ perfect-square, inverse-$f$ average, $\theta$-distribution binomial, residue-balance, and scalar Cauchy displacement identities. The complex-analytic Liouville/Cauchy arguments, Weil--Kloosterman Fourier-analytic bounds, modular cusp expansions, and $p$-adic lifting censuses are proved on paper or verified numerically. On the algorithmic side, evaluating~\eqref{eq:pure-fp} via dense bivariate BSGS or low-displacement-rank matrix compression faces the B\'ezout/AM--GM $\tilde{O}(n^{2/3})$ trade-off (without implying a general circuit lower bound), and these symbols yield no classical $o(\sqrt{n})$ attack on \texttt{secp256k1}.
 \end{remark}
 
 \begin{thebibliography}{9}
+\bibitem{Weil1948} A.~Weil, \emph{On some exponential sums}, Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{34} (1948), 204--207.
 \bibitem{Sczech1984} R.~Sczech, \emph{Dedekindsummen mit elliptischen Funktionen}, Invent.\ Math.\ \textbf{76} (1984), 523--551.
 \bibitem{Ito1987} H.~Ito, \emph{On a property of elliptic Dedekind sums}, J.\ Number Theory \textbf{27} (1987), 17--21.
 \bibitem{Bayad2001} A.~Bayad, \emph{Sommes de Dedekind elliptiques et formes de Jacobi}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{51} (2001), no.~1, 29--42.
