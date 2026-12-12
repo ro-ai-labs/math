@@ -15,6 +15,7 @@
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\HH}{\mathbb{H}}
 \newcommand{\OK}{\mathcal{O}_K}
@@ -41,7 +42,7 @@ On the Eisenstein curve $E_7 : y^2 = x^3 + 7$ ($j=0$, $\End(E_7)=\Z[\omega]$, $\
 
 For rational coprime integers $a, c \in \Z_{>0}$, we prove a complete \emph{modular rigidity dichotomy} across all torsion orders $N \ge 3$: at $N = 3$ ($\gcd(ac,6)=1$), $\mathcal{I}_3(a,c) := \mathcal{D}_{E_\tau,U}(a,c)/(9c)$ is strictly independent of $\tau \in \HH$ and $U \in E_\tau[3]^*$ (by cusp regularity on $X_0(3)$) and lies in $\Z$ (via $3$-adic good reduction on $y^2 = x^3 + 1$, sharp at $\mathcal{I}_3(11,5) = +1$); at $N = 4$ ($a,c$ odd), $\mathcal{D}_{E_\tau,U}(a,c) \equiv 0$ identically on $X_0(4)$; and for every $N \ge 5$ the cusp-$0$ expansion at $U = \tau/N$ is non-constant, governed for all $N \ge 7$ by an exact three-term residue-jump theorem with arithmetic resonances at $N = 7, 8$.
 
-Finally, we record the Picard--Fuchs algebraic closure of single-point $p$-adic deformation jets on $y^2 = x^3 + \varepsilon x + b$, formulate a conditional $O(\log^3 n)$-query Kitaev phase-unwrapping reduction together with finite Fourier peak observations through $n = 263{,}083$, and state the exact scope of our Lean~4 supporting lemmas. Literature priority relative to Bayad~\cite{Bayad2001}, Bayad--Simsek~\cite{BayadSimsek2011}, and Ishii--Kobayashi~\cite{IshiiKobayashi2009} remains open pending full reduction review.
+Finally, we record the Picard--Fuchs algebraic closure of single-point $p$-adic deformation jets on $y^2 = x^3 + \varepsilon x + b$, prove a conditional $O(\log^3 n \log\log n)$-query Kitaev phase-unwrapping reduction together with finite Fourier peak observations through $n = 263{,}083$, and state the exact scope of our Lean~4 supporting lemmas. Literature priority relative to Bayad~\cite{Bayad2001}, Bayad--Simsek~\cite{BayadSimsek2011}, and Ishii--Kobayashi~\cite{IshiiKobayashi2009} remains open pending full reduction review.
 \end{abstract}
 
 \maketitle
@@ -103,7 +104,7 @@ Accordingly, for a prime-order reduction $E_7(\F_p)$ with Frobenius $\pi_p \in \
 \mathcal{J}_+(k, \alpha) \;:=\; \mathcal{J}_{-3}(a, \alpha)
 \qquad\text{for any } a \in \Z[\omega] \text{ with } a \equiv k \pmod{\alpha} \text{ and } a \equiv 1 \pmod{\theta}
 \end{equation}
-(equivalently $aU = +U$; by CRT, since $\gcd(2, \theta\alpha) = 1$, an odd representative with $\gcd(a, 6) = 1$ always exists uniquely modulo $2\theta\alpha$). The negative branch ($aU = -U$, $a \equiv -1 \pmod{\theta}$) then satisfies $\mathcal{J}_-(k, \alpha) = -\mathcal{J}_+(-k, \alpha)$. In particular, $\mathcal{J}_+(1, \alpha) = 0$, whereas the literal argument $a = 2 \equiv -1 \pmod{\theta}$ sits on the negative branch, so $\mathcal{J}_+(-2, \alpha) = -\mathcal{J}_{-3}(2, \alpha)$.
+(equivalently $aU = +U$; since $\gcd(\theta, \alpha) = 1$, these two congruences determine a unique class modulo $\theta\alpha$, and since $\Z[\omega]/(2) \cong \F_4$ has three nonzero classes, it admits three distinct coprime-to-$2$ lifts modulo $2\theta\alpha$, all yielding the same value of $\mathcal{D}_{E_7,U}(a,\alpha)$). The negative branch ($aU = -U$, $a \equiv -1 \pmod{\theta}$) then satisfies $\mathcal{J}_-(k, \alpha) = -\mathcal{J}_+(-k, \alpha)$. In particular, $\mathcal{J}_+(1, \alpha) = 0$, whereas the literal argument $a = 2 \equiv -1 \pmod{\theta}$ sits on the negative branch, so $\mathcal{J}_+(-2, \alpha) = -\mathcal{J}_{-3}(2, \alpha)$.
 
 \begin{theorem}[Algebraic Formula, Exact Value at $a = 2$, and Reciprocity Properties]\label{thm:e7}
 Let $a, c \in \Z[\omega]$ be coprime with $\gcd(c, 6) = 1$, $\theta \nmid a$, and let $\epsilon_c \in \mu_6$ satisfy $c \equiv \epsilon_c \pmod{2\theta}$.
@@ -233,12 +234,47 @@ preserves the ideal $(y^2 - x^3 - \varepsilon x - b)$ identically (Lean~4 \textt
 \end{proposition}
 
 \begin{proposition}[Conditional Kitaev Phase-Unwrapping Reduction]\label{prop:kitaev}
-Let $\psi : \Z/n\Z \to \R$ be a bounded scalar observable computable via an oracle $\mathcal{O}$ on $(G, kG)$, and suppose that at a known nonzero frequency $f_1 \in (\Z/n\Z)^\times$ the normalized $1$D DFT power satisfies the uniform lower bound
+Let $\psi : \Z/n\Z \to \R$ be a non-constant scalar observable computable via an oracle $\mathcal{O}$ on $(G, kG)$ with mean $\bar\psi = \frac{1}{n}\sum_{u=0}^{n-1}\psi(u)$ and variance $\sigma^2 = \frac{1}{n}\sum_{u=0}^{n-1}(\psi(u)-\bar\psi)^2 > 0$. Suppose that at a known nonzero frequency $f_1 \in (\Z/n\Z)^\times$ (with known phase $\arg \widehat{\psi}(f_1)$) the normalized $1$D DFT power satisfies
 \[
-\frac{|\widehat{\psi}(f_1)|^2}{\sum_{k=0}^{n-1} (\psi(k) - \bar\psi)^2} \;\ge\; c\,\frac{n}{\ln^2 n}
+\frac{|\widehat{\psi}(f_1)|^2}{n\sigma^2} \;\ge\; c\,\frac{n}{\ln^2 n}
 \]
-for an absolute constant $c > 0$ (with known phase $\arg \widehat{\psi}(f_1)$). Then for any target $R = kG$, sampling $\psi(2^j k + r_i)$ over $M = O(\ln^2 n \cdot \ln\ln n)$ random shifts $r_i \in \Z/n\Z$ for each bit level $j = 0, \dots, \lfloor \log_2 n \rfloor$ estimates $e^{2\pi i f_1 2^j k / n}$ to within constant phase error with high probability, recovering $k$ in $O(\log^3 n \cdot \log\log n)$ adaptive oracle queries.
+for a known constant $c > 0$. Then for every target $R = kG$ and every failure tolerance $\delta \in (0, 1)$, classical median-of-means Kitaev phase unwrapping recovers $k$ with probability at least $1 - \delta$ using
+\[
+O\!\left(\frac{\log^3 n}{c}\,\bigl(\log\log n + \log(1/\delta)\bigr)\right)
+\]
+adaptive oracle queries and group operations (in particular $O(\log^3 n \log\log n)$ for fixed $c, \delta$).
 \end{proposition}
+
+\begin{proof}
+Set $\mu_1 := \frac{1}{n}\widehat{\psi}(f_1)$. The hypothesis is equivalent to $|\mu_1|^2 \ge \frac{c}{\ln^2 n}\,\sigma^2$. For any shift $s \in \Z/n\Z$ (realized via a point $S = sG$), draw independent uniform $r, r' \in \Z/n\Z$ and form the complex random variable
+\[
+W(s) \;:=\; \bigl(\psi(s + r) - \psi(s + r')\bigr)\, e^{-2\pi i f_1 r / n},
+\]
+requiring two oracle queries at $S + rG$ and $S + r'G$. Because $f_1 \not\equiv 0 \pmod n$ implies $\mathbb{E}[e^{-2\pi i f_1 r / n}] = 0$, the mean $\bar\psi$ cancels identically:
+\[
+\mathbb{E}[W(s)] \;=\; \frac{1}{n}\sum_{r=0}^{n-1} \psi(s + r)\, e^{-2\pi i f_1 r / n} \;=\; \mu_1\, e^{2\pi i f_1 s / n},
+\qquad
+\operatorname{Var}(W(s)) \;\le\; \mathbb{E}\bigl[(\psi(s+r)-\psi(s+r'))^2\bigr] \;=\; 2\sigma^2.
+\]
+Take $K := \lceil (128/c)\ln^2 n \rceil \ge 128\,\sigma^2 / |\mu_1|^2$ i.i.d.\ samples $W_1, \dots, W_K$ and let $\bar{W}_K := \frac{1}{K}\sum_{i=1}^K W_i$. By Chebyshev's inequality,
+\[
+\Pr\!\left(\bigl|\bar{W}_K - \mu_1 e^{2\pi i f_1 s/n}\bigr| \ge \frac{|\mu_1|}{2\sqrt{2}}\right)
+\;\le\; \frac{8\,\operatorname{Var}(\bar{W}_K)}{|\mu_1|^2}
+\;\le\; \frac{16\,\sigma^2}{K|\mu_1|^2}
+\;\le\; \frac{1}{8}.
+\]
+Repeat independently $T := \lceil \frac{32}{9}\ln(L/\delta) \rceil$ times, where $L := \lceil \log_2 n \rceil$, and define $\widehat{E}(s)$ by taking the separate medians of $\operatorname{Re}(\bar{W}_K^{(t)})$ and $\operatorname{Im}(\bar{W}_K^{(t)})$ over $t = 1, \dots, T$. Whenever strictly more than $T/2$ blocks fall inside the disc of radius $|\mu_1|/(2\sqrt{2})$ around $\mu_1 e^{2\pi i f_1 s/n}$, both coordinate medians lie within $|\mu_1|/(2\sqrt{2})$ of the true coordinates, giving $|\widehat{E}(s) - \mu_1 e^{2\pi i f_1 s/n}| < \frac{1}{2}|\mu_1|$ and hence angular error
+\[
+\bigl|\arg(\widehat{E}(s)/\mu_1) - 2\pi f_1 s / n\bigr|_{\R/2\pi\Z} \;<\; \arcsin(1/2) \;=\; \frac{\pi}{6}.
+\]
+By Hoeffding's inequality applied to the $T$ block failure indicators (mean $\le 1/8$, threshold $1/2$, gap $3/8$), each level fails with probability at most $\exp(-2 T (3/8)^2) = \exp(-9T/32) \le \delta / L$.
+
+Apply this estimator to $S_j := 2^j R = (2^j k)G$ for $j = 0, 1, \dots, L - 1$, obtaining normalized phase estimates $\widehat{\phi}_j := \arg(\widehat{E}(2^j k)/\mu_1)/(2\pi) \in \R/\Z$. By a union bound, with probability at least $1 - \delta$ every level satisfies $|\widehat{\phi}_j - 2^j \phi|_{\R/\Z} < \frac{1}{12}$, where $\phi := (f_1 k \bmod n)/n \in [0, 1)$. Unwrap iteratively from $j = L - 1$ down to $j = 0$: initialize $\tilde{\phi}_{L-1} := \widehat{\phi}_{L-1}$ (error $< \frac{1}{12}$); given $\tilde{\phi}_{j+1}$ approximating $2^{j+1}\phi \bmod 1$ with error $\varepsilon_{j+1} < \frac{1}{12}$, the two preimages $\tfrac{1}{2}\tilde{\phi}_{j+1}$ and $\tfrac{1}{2}\tilde{\phi}_{j+1} + \tfrac{1}{2}$ on $\R/\Z$ lie at distance $\tfrac{1}{2}$ from each other, while the true preimage $2^j \phi \bmod 1$ lies within $\varepsilon_{j+1}/2 < \frac{1}{24}$ of one of them and within $\frac{1}{12}$ of $\widehat{\phi}_j$. Choosing the candidate closer to $\widehat{\phi}_j$ unambiguously selects the true branch and halves the error to $\varepsilon_j = \varepsilon_{j+1}/2$. At $j = 0$,
+\[
+|\tilde{\phi}_0 - \phi|_{\R/\Z} \;<\; \frac{1}{12 \cdot 2^{L-1}} \;<\; \frac{1}{2n},
+\]
+so rounding $n\tilde{\phi}_0$ to the nearest integer modulo $n$ recovers $m = f_1 k \bmod n$ exactly, and $k \equiv f_1^{-1} m \pmod n$. Total oracle queries equal $2 L K T = O\bigl(\frac{\log^3 n}{c}(\log\log n + \log(1/\delta))\bigr)$.
+\end{proof}
 
 \begin{conjecture}[Dual-Frequency Fourier Peak of $\mathcal{J}_+$ and $\mathcal{K}_{-4}$]\label{conj:fourier}
 For $\psi(k) = \log(1 + |\mathcal{J}_+(k,\alpha)|)$ (and for the $1$-bit zero predicate $\mathbf{1}[\mathcal{J}_+(k,\alpha) = 0]$) on $E_7(\F_p)$ with $\alpha = a + b\omega$, the hypothesis of Proposition~\ref{prop:kitaev} holds uniformly at $f_1 = (a - 2b)/6 \bmod n$ (and at $f_1 = 2a \bmod n$ for $\mathcal{K}_{-4}$ on $E_{-4}$).

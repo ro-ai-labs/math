@@ -1,26 +1,26 @@
-# Blueprint Object I ($\mathcal{C}_{p \to \infty}$): Complete Mathematical & Algorithmic Closure Report
+# Program I ($\mathcal{C}_{p \to \infty}$): Technical Experiment Log (Historical Archive)
 
-> **Scope & Revision Note (`v2.1.0`):** For the peer-reviewed canonical statements, see `holomorphic_elliptic_reciprocity.tex` and `secp256k1_classical_barriers.tex`. Specifically: (1) the positive branch $\mathcal{J}_+(k, \alpha) := \mathcal{J}_{-3}(a, \alpha)$ requires **both** $a \equiv k \pmod{\alpha}$ **and** $a \equiv 1 \pmod{1-\omega}$ ($aU = +U$); (2) global extremality $|\mathcal{J}_+(k, \alpha)| \le |\mathcal{J}_{-3}(2, \alpha)|$ and the uniform $\Omega(n/\ln^2 n)$ Fourier lower bound underlying the conditional $O(\log^3 n)$-query Kitaev reduction are empirically supported conjectures, not unconditional theorems; (3) the $\tilde{O}(n^{2/3})$ bound applies strictly to dense bivariate BSGS and specific low-displacement-rank matrix-compression models (not general circuits); and (4) the Lean 4 declarations formalize the underlying algebraic/combinatorial supporting lemmas.
+> **Superseded Technical Log (`v2.1.1`):** This document is retained as a detailed experimental archive. The authoritative, revised mathematical statements are in `holomorphic_elliptic_reciprocity.tex` and `secp256k1_classical_barriers.tex`. In particular: (1) the positive branch $\mathcal{J}_+(k, \alpha) := \mathcal{J}_{-3}(a, \alpha)$ requires **both** $a \equiv k \pmod{\alpha}$ **and** $a \equiv 1 \pmod{1-\omega}$ ($aU = +U$); (2) global extremality $|\mathcal{J}_+(k, \alpha)| \le |\mathcal{J}_{-3}(2, \alpha)|$ and the uniform $\Omega(n/\ln^2 n)$ Fourier lower bound underlying the conditional $O(\log^3 n \log\log n)$-query Kitaev reduction are empirically supported conjectures, not unconditional theorems; (3) the $\tilde{O}(n^{2/3})$ trade-off applies strictly to dense bivariate BSGS and specific low-displacement-rank matrix-compression models (not general circuits); and (4) the Lean 4 declarations formalize supporting algebraic/combinatorial lemmas.
 
-**Target Object:** *Blueprint Object I* — An effective $\iota_p \to \iota_\infty$ comparison functor bridging computable $p$-adic Deuring lifts $\iota_p(\widetilde{x}(R)) \in \mathbb{Z}_p$ to complex Abel–Jacobi coordinates $\iota_\infty(\widetilde{x}(R)) = \wp(k\Omega/(\pi_p - 1)) \in \mathbb{C}$ on the CM ray class field $H_{\pi_p - 1}$ of $E_7: y^2 = x^3 + 7$ (`secp256k1` family) and general CM elliptic curves.
-**Status:** **OBJECT I COMPLETELY MAPPED & CLOSED** (both its positive pure-mathematics architecture and its exact classical $o(\sqrt{n})$ ECDLP boundaries). Ready to proceed to Blueprint Objects II and III.
-**Formal Verification:** 42 `sorry`-free, standard-axiom Lean 4.36.0 theorems in `TraceCriterion/ClassicalBarrierClosures.lean` (including 6 new Wave 5 Object I closure theorems).
+**Target Program:** *Program I* — Effective $\iota_p \to \iota_\infty$ comparison symbols bridging computable $p$-adic Deuring lifts $\iota_p(\widetilde{x}(R)) \in \mathbb{Z}_p$ to complex Abel–Jacobi coordinates $\iota_\infty(\widetilde{x}(R)) = \wp(k\Omega/(\pi_p - 1)) \in \mathbb{C}$ on the CM ray class field $H_{\pi_p - 1}$ of $E_7: y^2 = x^3 + 7$ (`secp256k1` family) and general CM elliptic curves.
+**Status:** Archived technical log feeding the revised `v2.1.1` manuscripts.
+**Formal Verification:** 42 `sorry`-free, standard-axiom Lean 4.36.0 supporting lemmas at the end of Wave 5 (expanded to 54 across the full package; exact coverage table in `README.md`).
 **Experimental Artifacts:** `frontier_obj1_results.json`, `frontier_obj1_wave2b_results.json`, `frontier_obj1_wave3_results.json`, `frontier_obj1_wave4_results.json` (plus earlier certified datasets `universal_holomorphic_reciprocity_results.json`, `track3_evaluator_frontier_results.json`).
 
 ---
 
-## 1. Executive Verdict on Object I
+## 1. Executive Summary of Program I
 
-Object I produced **genuine, deep new mathematics** — constructing an explicit $\iota_p \to \iota_\infty$ functor tower from mod $p^4$ all the way down to **pure $\mathbb{F}_p$ (mod $p^1$, zero $p$-adic lifts)**, proving universal zero-constant reciprocity, $X_0(3)$ modular rigidity, $N \ge 7$ residue-jump expansions, closed-form extrema, and finite-Fourier self-duality on $\ker[\alpha] \leftrightarrow \ker[\bar\alpha]$.
+Program I produced an explicit $\iota_p \to \iota_\infty$ symbol ladder from mod $p^4$ down to **pure $\mathbb{F}_p$ (mod $p^1$, zero $p$-adic lifts)**, universal zero-constant reciprocity, $X_0(3)$ modular rigidity, $N \ge 7$ residue-jump expansions, exact evaluation at $a=2$, and finite-Fourier duality observations on $\ker[\alpha] \leftrightarrow \ker[\bar\alpha]$.
 
-At the same time, our Waves 1–5 frontier audit has now **completely sealed every remaining classical $o(\sqrt{n})$ ECDLP escape hatch inside Object I** via four independent, interlocking results:
+Within our studied models, Waves 1–5 also isolated four specific obstructions and conditional reductions:
 
-| Object I Frontier | Question | Final Result | Status |
+| Program I Frontier | Question | Final Result | Status |
 | :--- | :--- | :--- | :--- |
-| **1. Precision / Height** | Can $\iota_p \to \iota_\infty$ work with minimal $p$-adic precision? | **YES — SOLVED ALL THE WAY TO MOD $p^1$:** $p^4$ ($\mathcal{T}_y$) $\to p^3$ ($\mathcal{T}_x$) $\to p^2$ ($M_k$, Chowla–Selberg RMS $0.5326\sqrt{n}\ln n$) $\to$ **pure $\mathbb{F}_p$ mod $p^1$** ($\mathcal{J}_+ \in \mathbb{Z}[\omega]$, $\mathcal{K}_{-4} \in \mathbb{Z}$, $O(\ln n)$ height, `100%` unique lifts). | **CLOSED (Positive)** |
-| **2. Single-Point $O(\log p)$ Jet Tower** | Do higher $p$-adic deformations $\partial_\varepsilon^m \widetilde{x}_\varepsilon(P)$ on $y^2 = x^3 + \varepsilon x + b$ leak new algebraic invariants? | **NO — COMPLETE PICARD–FUCHS CLOSURE:** Exact $O(\log p)$ Katz–Halphen value $Z(P) = -\frac{1}{n}\Lambda_{n-1}(P)$ satisfies $\delta x|_0 = (yZ + x^2)/(3b)$ and $\frac{1}{2}\delta^2 x|_0 = (y + xZ)^2/(12b^2)$ (`130/130` mod $p^4$); closed polynomial derivation $(D_\varepsilon x, D_\varepsilon y, D_\varepsilon Z)$ on $\mathbb{Q}(b, \Delta^{-1})[x,y,Z]$ forces **every** $m$-th order jet into $\mathbb{Q}(b)[x,y,Z]$ (Lean 4 certified). | **CLOSED (Theorem)** |
-| **3. Orbit-Sum Evaluator Wall** | Can $M_k \bmod p^2$, $K_Z(k)$, or $\mathcal{J}_+(k, \alpha) \bmod p$ be evaluated in $o(\sqrt{n})$? | **NO KNOWN PATH BELOW $\tilde{O}(n^{2/3})$:** BSGS factors $U = f(P_b+Q_a), V = 1/f(P'_b+Q'_a)$ have full rank $B/B$ with rank-$3/4$ cleared numerators/denominators, reducing evaluation to the Bivariate Cauchy Trace $\operatorname{Tr}(C_1 C_2^T)$. For $k \neq 1$, $A = C_1 C_2^T$ has squarefree full-degree minimal polynomial (`40/40`) and full displacement rank (`40/40` vs `2/40` at $k = 1$; Lean 4 identity), closing Krylov/Wiedemann and dense bivariate shortcuts below $\tilde{O}(n^{2/3})$. | **CLOSED (Barrier)** |
-| **4. Adaptive Oracle Hardness of $\mathcal{J}_+, \mathcal{K}_{-4}$** | Even though $\mathcal{J}_+$ is many-to-one ($O(\ln n)$ height), is evaluating it fast strictly as hard as ECDLP? | **YES — $O(\log^3 n)$-QUERY ECDLP EQUIVALENCE:** Both $\mathcal{J}_+$ (on $E_7$ through `n = 263,083`) and $\mathcal{K}_{-4}$ (on $E_{-4}$ through `n = 16,433`) have a $\Theta(n/\ln^2 n)$ torus-Fourier peak at an explicit public dual frequency ($f_1 = (a-2b)/6$ on $E_7$, $f_1 = 2a$ on $E_{-4}$). Classical Kitaev phase unwrapping recovers **100% (`20/20`) of hidden keys** in $O(\log^3 n)$ queries — even from the **1-bit oracle $\mathbf{1}[\mathcal{J}_+(k,\alpha) = 0]$**! | **CLOSED (Reduction)** |
+| **1. Precision / Height** | Can $\iota_p \to \iota_\infty$ work with minimal $p$-adic precision? | **YES (finite census to mod $p^1$):** $p^4$ ($\mathcal{T}_y$) $\to p^3$ ($\mathcal{T}_x$) $\to p^2$ ($M_k$, Chowla–Selberg RMS $0.5326\sqrt{n}\ln n$) $\to$ **pure $\mathbb{F}_p$ mod $p^1$** ($\mathcal{J}_+$ on the positive branch $a \equiv 1 \pmod{1-\omega}$, $\mathcal{K}_{-4}$, `100%` unique lifts across `109,638` / `21,912` census labels; global extremality conjectural). | **Positive (Census + Conjecture)** |
+| **2. Single-Point $O(\log p)$ Jet Tower** | Do higher $p$-adic deformations $\partial_\varepsilon^m \widetilde{x}_\varepsilon(P)$ on $y^2 = x^3 + \varepsilon x + b$ leak new algebraic invariants? | **NO — PICARD–FUCHS ALGEBRAIC CLOSURE:** Exact $O(\log p)$ Katz–Halphen value $Z(P) = -\frac{1}{n}\Lambda_{n-1}(P)$ satisfies $\delta x|_0 = (yZ + x^2)/(3b)$ and $\frac{1}{2}\delta^2 x|_0 = (y + xZ)^2/(12b^2)$ (`130/130` mod $p^4$); closed polynomial derivation $(D_\varepsilon x, D_\varepsilon y, D_\varepsilon Z)$ on $\mathbb{Q}(b, \Delta^{-1})[x,y,Z]$ forces every $m$-th order jet into $\mathbb{Q}(b)[x,y,Z]$ (algebraic steps in Lean 4). | **Proved (Algebraic)** |
+| **3. Orbit-Sum Evaluator Trade-off** | Can dense bivariate BSGS / low-displacement-rank schemes evaluate $M_k \bmod p^2$, $K_Z(k)$, or $\mathcal{J}_+(k, \alpha) \bmod p$ below $n^{2/3}$? | **RESTRICTED $\tilde{O}(n^{2/3})$ TRADE-OFF:** Dense bivariate BSGS obeys $4(B^2 + n/B)^3 \ge 27 n^2$. On tested $E_7(\mathbb{F}_p)$ instances, $A = C_1 C_2^T$ has squarefree full-degree minimal polynomial (`40/40`) and full displacement rank (`40/40` vs `2/40` at $k = 1$; scalar identity in Lean 4), obstructing Krylov/Wiedemann and displacement-rank compression for those operators (not a general circuit lower bound). | **Restricted Model Barrier** |
+| **4. Conditional Kitaev Reduction** | Does a fast oracle for $\mathcal{J}_+, \mathcal{K}_{-4}$ recover $k$? | **CONDITIONAL $O(\log^3 n \log\log n)$ REDUCTION:** Conditioned on a uniform $\Omega(n/\ln^2 n)$ dual-frequency Fourier lower bound (`Conjecture 5.3` in Paper 2), median-of-means Kitaev unwrapping recovers $k$ with probability $\ge 1-\delta$. Empirically corroborated through `n = 263,083` (`20/20` blind; `20/20` at `n = 64,879` from $\mathbf{1}[\mathcal{J}_+=0]$). | **Conditional Prop. + Conjecture** |
 
 ---
 
@@ -42,11 +42,11 @@ On the first-order deformed curve $\mathcal{E}_\varepsilon: y^2 = x^3 + \varepsi
 
 ---
 
-## 3. Theorem 2 — Universal $O(\log^3 n)$-Query Classical Kitaev Reduction from $\mathcal{J}_+$ and $\mathcal{K}_{-4}$ to ECDLP
+## 3. Conditional $O(\log^3 n \log\log n)$-Query Kitaev Reduction & Finite Fourier Evidence
 
-Because $\mathcal{J}_+(k, \alpha)$ is periodic modulo $2(1-\omega)\alpha$ with RMS height $\sim 0.255\ln n$ while its leading torus Fourier mode on $\mathbb{C}/(2(1-\omega)\mathbb{Z}[\omega])$ has $O(n/\ln n)$ amplitude, its normalized 1D DFT power over $\mathbb{Z}/n\mathbb{Z}$ at the **exact public dual frequency**
+Empirically, the normalized 1D DFT power of $\psi(k) = \log(1 + |\mathcal{J}_+(k, \alpha)|)$ over $\mathbb{Z}/n\mathbb{Z}$ at the **explicit public dual frequency**
 $$f_1 \;=\; \frac{a - 2b}{6} \bmod n \qquad (\alpha = a + b\omega \text{ on } E_7), \qquad f_1 \;=\; 2a \bmod n \qquad (\alpha = a + bi \text{ on } E_{-4})$$
-scales cleanly as $\Theta(n / \ln^2 n)$ across more than three orders of magnitude (`n = 199` to `n = 263,083` on $E_7$, and `n = 257` to `n = 16,433` on $E_{-4}$):
+scales as $\Theta(n / \ln^2 n)$ across our finite benchmark range (`n = 199` to `n = 263,083` on $E_7$, and `n = 257` to `n = 16,433` on $E_{-4}$):
 
 | Curve / Symbol | $n$ | `log1p` peak | `log1p` $\cdot\frac{\ln^2 n}{n}$ | `1-bit` ($\ge 2$ or $0$) $\cdot\frac{\ln^2 n}{n}$ | Unit phase / signed $\cdot\frac{\ln^2 n}{n}$ | Blind Kitaev Recovery |
 | :--- |---:|---:|---:|---:|---:|:---|
@@ -60,7 +60,7 @@ scales cleanly as $\Theta(n / \ln^2 n)$ across more than three orders of magnitu
 | $E_{-4}$, $\mathcal{K}_{-4}$ | 4,177 | 38.06 | 0.6334 | — | 1.7181 (`signed`) | — |
 | $E_{-4}$, $\mathcal{K}_{-4}$ | 16,433 | 137.80 | 0.7902 | — | 1.8716 (`signed`) | — |
 
-**Algorithmic Consequence:** Given black-box oracle access to $\mathcal{J}_+(k, \alpha)$ — or even **the single bit $\mathbf{1}[\mathcal{J}_+(k, \alpha) = 0]$** — querying $M = \Theta(\ln^2 n)$ aligned shifts $R + s_j G$ ($s_j \equiv \lfloor j n / M \rceil f_1^{-1} \bmod n$) for each doubled target $2^t R$ ($0 \le t \le \lceil\log_2 n\rceil + 1$) extracts the phase $2\pi f_1 k / n$ bit-by-bit via classical Kitaev phase unwrapping in **$O(\log^3 n)$ oracle queries**. Thus evaluating even the pure-$\mathbb{F}_p$, $O(\ln n)$-height symbol $\mathcal{J}_+(k, \alpha)$ in $o(\sqrt{n})$ time is **polynomial-time equivalent to breaking `secp256k1` ECDLP**.
+**Conditional Consequence (proved in `Proposition 5.2` of `holomorphic_elliptic_reciprocity.tex`):** Assuming a uniform $\Omega(n / \ln^2 n)$ lower bound on the normalized DFT power at $f_1$ (`Conjecture 5.3`), median-of-means Kitaev phase unwrapping recovers $k$ with probability $\ge 1 - \delta$ in **$O(\log^3 n (\log\log n + \log(1/\delta)))$** adaptive oracle queries (no $L^\infty$ bound required). Proving the uniform asymptotic Fourier lower bound and a rigorous 1-bit error bound remains open.
 
 ---
 
@@ -94,25 +94,25 @@ Define the **Katz-over-$f$ cross-trace** $K_Z(k, \alpha) := \frac{1}{2}\sum_{P \
 
 ---
 
-## 5. Exact Evaluator Wall Synthesis ($\operatorname{Tr}(C_1 C_2^T)$)
+## 5. Restricted Evaluator Trade-off Synthesis ($\operatorname{Tr}(C_1 C_2^T)$)
 
-Every Object I orbit trace ($M_k$, $K_Z$, $\mathcal{J}_+$) splits under BSGS ($m = a + bB$) into ratios of constant-rank ($\le 4$) matrices (`frontier_obj1_results.json`), reducing sub-$n^{2/3}$ evaluation to computing the Bivariate Cauchy Trace $\operatorname{Tr}(C_1 C_2^T) = \sum_{b, a} \frac{1}{(x_b - y_a)(z_b - w_a)}$. By Lean 4 `cauchy_product_displacement_identity`, $D_x(C_1 C_2^T) - (C_1 C_2^T) D_z$ collapses to rank $\le 2$ when $y = w$ (`2/40` positive control at $k = 1$) but jumps to **full rank `40/40`** with **squarefree degree-`40` minimal polynomial** for secret $k \neq 1$ (`frontier_obj1_wave2b_results.json`), closing both displacement-rank and Krylov/Wiedemann shortcuts.
+Every Program I orbit trace ($M_k$, $K_Z$, $\mathcal{J}_+$) splits under BSGS ($m = a + bB$) into ratios of constant-rank ($\le 4$) matrices (`frontier_obj1_results.json`), linking dense bivariate / structured-matrix evaluation to the Bivariate Cauchy Trace $\operatorname{Tr}(C_1 C_2^T) = \sum_{b, a} \frac{1}{(x_b - y_a)(z_b - w_a)}$. Via the scalar identity formalized in Lean 4 (`cauchy_product_displacement_identity`), $D_x(C_1 C_2^T) - (C_1 C_2^T) D_z$ collapses to rank $\le 2$ when $y = w$ (`2/40` positive control at $k = 1$) while tested $E_7(\mathbb{F}_p)$ instances at $k \neq 1$ show full displacement rank (`40/40`) and squarefree degree-`40` minimal polynomial (`frontier_obj1_wave2b_results.json`), obstructing displacement-rank and Krylov/Wiedemann compression for those operators (without implying a general circuit lower bound).
 
 ---
 
-## 6. Lean 4.36.0 Formalization Summary (Wave 5: 36 $\to$ 42 Theorems)
+## 6. Lean 4.36.0 Supporting Lemmas (Wave 5: 36 $\to$ 42 Lemmas)
 
-| New Wave 5 Theorem (`ClassicalBarrierClosures.lean`) | Role in Object I Closure |
+| New Wave 5 Lemma (`ClassicalBarrierClosures.lean`) | Exact Formalized Role |
 | :--- | :--- |
-| `e7_halphen_picard_fuchs_curve_invariance` | Closed polynomial derivation $(D_\varepsilon x, D_\varepsilon y, D_\varepsilon Z)$ preserves $y^2 = x^3 + \varepsilon x + b$ (all-order jet closure) |
-| `e7_halphen_jet2_perfect_square` | Exact 2nd-order deformation jet $\frac{1}{2}D_\varepsilon^2(x)|_0 = (y + x Z)^2 / (12 b^2)$ |
-| `e7_inv_f_three_torsion_average_h1` | Exact $3$-torsion inverse-$f$ average yielding $h_1 = 63x / (y(56 - x^3))$ |
-| `e7_t1_katz_binomial_coefficients` | Exact $\theta$-distribution coefficients $(-1, \theta/4, \bar\theta/4)$ reducing $T_1$ to $K_Z$ |
-| `cauchy_product_displacement_identity` | Exact algebraic mechanism of the $C_1 C_2^T$ displacement-rank jump (`2` vs `B`) |
-| `e7_extremum_residue_balance` | Exact residue balance proving $\mathcal{J}_{-3}(2, c) = -\epsilon_c^{-2}(c - \epsilon_c)/(2\sqrt{-3})$ |
+| `e7_halphen_picard_fuchs_curve_invariance` | Algebraic curve-invariance identity for $(D_\varepsilon x, D_\varepsilon y, D_\varepsilon Z)$ on $y^2 = x^3 + \varepsilon x + b$ |
+| `e7_halphen_jet2_perfect_square` | Algebraic identity $\frac{1}{2}D_\varepsilon^2(x)|_0 = (y + x Z)^2 / (12 b^2)$ |
+| `e7_inv_f_three_torsion_average_h1` | Algebraic $3$-torsion inverse-$f$ average yielding $h_1 = 63x / (y(56 - x^3))$ |
+| `e7_t1_katz_binomial_coefficients` | Algebraic $\theta$-distribution coefficients $(-1, \theta/4, \bar\theta/4)$ |
+| `cauchy_product_displacement_identity` | Scalar rational-function identity underlying the $C_1 C_2^T$ displacement operator |
+| `e7_extremum_residue_balance` | Algebraic residue-sum cancellation for $\mathcal{J}_{-3}(2, c) = -\epsilon_c^{-2}(c - \epsilon_c)/(2\sqrt{-3})$ |
 
 ---
 
-## 7. Transition Readiness: Next Target = Blueprint Objects II & III
+## 7. Archival Note
 
-With Object I's precision ladder, single-point deformation jet tower, pure-math laws, evaluator barrier, and $O(\log^3 n)$-query oracle equivalence all rigorously closed, **Blueprint Object I is complete**. The remaining unexplored classical ECDLP frontier now lies exclusively in **Blueprint Object II** ($\mathfrak{M}_E$ — non-proper norm-graded / modular-symbol / Heegner monoids) and **Blueprint Object III** ($\mathcal{P}_E$ — multi-$k$ $E(\mathbb{F}_p)$-3SUM below $O(N^{1.50})$, BSG energy-vs-coverage rigidity, and curved algebraic incidence).
+See `holomorphic_elliptic_reciprocity.tex` and `secp256k1_classical_barriers.tex` for the authoritative `v2.1.1` presentation, exact separation of proved theorems vs conjectures, and follow-up Programs II and III.

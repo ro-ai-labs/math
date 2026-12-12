@@ -1,6 +1,6 @@
-# Blueprint Object II ($\mathfrak{M}_E \twoheadrightarrow E_7(\mathbb{F}_p)$): Complete Mathematical & Algorithmic Closure Report
+# Program II ($\mathfrak{M}_E \twoheadrightarrow E_7(\mathbb{F}_p)$): Technical Experiment Log (Historical Archive)
 
-> **Scope & Revision Note (`v2.1.0`):** For the peer-reviewed canonical statements, see `secp256k1_classical_barriers.tex`. This report establishes explicit obstructions for six concrete norm-graded elliptic monoid constructions; it does **not** claim exhaustiveness over all conceivable classical ECDLP algorithms. The Lean 4 declarations formalize the supporting semigroup, Galois-orthogonality, twist, quadratic-recurrence, $X_0(27)$, and Eisenstein-norm lemmas (see the Lean coverage table in `README.md`).
+> **Superseded Technical Log (`v2.1.1`):** This document is retained as a detailed experimental archive. The authoritative, revised mathematical statements are in `secp256k1_classical_barriers.tex` (where Theorem 4.1 also fixes the additive-target notation $\pi(e)=0$ and the minimal-polynomial divisibility $m_T \mid (X-1)\Phi_n(X)$). This log establishes explicit obstructions for six concrete norm-graded elliptic monoid constructions; it does **not** claim exhaustiveness over all conceivable classical ECDLP algorithms. The Lean 4 declarations formalize the supporting semigroup, Galois-orthogonality, twist, quadratic-recurrence, $X_0(27)$, and Eisenstein-norm lemmas (see `README.md`).
 
 **Target Object:** *Blueprint Object II* — A *Non-Proper Norm-Graded Elliptic Monoid* $\mathfrak{M}_E$ admitting a surjective monoid homomorphism $\pi: \mathfrak{M}_E \twoheadrightarrow E_7(\mathbb{F}_p)$ with a computable small-norm lift and multiplicative smoothness structure (the elliptic analog of the GNFS monoid embedding $\mathbb{G}_m(\mathbb{F}_p) = \mathbb{F}_p^\times \twoheadleftarrow (\mathbb{Z}\setminus\{0\}, \cdot) \subset \mathbb{A}^1$).
 **Status:** **OBJECT II COMPLETELY MAPPED & CLOSED** (Six-Pillar Structural Classification proving why every algebraic, global, modular, tropical, ideal-theoretic, and CM-ring realization of $\mathfrak{M}_E$ hits a sharp obstruction or splits the two GNFS axioms across incompatible spaces). Ready to proceed to **Blueprint Object III** ($\mathcal{P}_E$ / Multi-$k$ $E(\mathbb{F}_p)$-3SUM & Index Calculus).
@@ -115,7 +115,6 @@ All **6** new Object II theorems in `TraceCriterion/ClassicalBarrierClosures.lea
 
 ---
 
-## 7. Transition to Blueprint Object III
+## 7. Archival Note
 
-With **Blueprint Object I** ($\mathcal{C}_{p \to \infty}$) and **Blueprint Object II** ($\mathfrak{M}_E \twoheadrightarrow E_7(\mathbb{F}_p)$) both 100% mapped, proved, experimentally audited, and machine-checked in Lean 4, Pillar 4 points directly to the **sole remaining unclosed classical frontier**:
-- **Blueprint Object III ($\mathcal{P}_E$):** *Finite-Field Incidence / Coarse-Metric Localization Functor & Multi-$k$ $E(\mathbb{F}_p)$-3SUM* — testing whether $r$-point divisor splitting (Semaev summation polynomials $S_r(x_1, \dots, x_r) = 0$ over $\mathbb{F}_p$ with $\mathbb{Z}/6\mathbb{Z}$ GLV symmetry, Gröbner/Wiedemann/XL degree-of-regularity, Weil-descent over $\mathbb{F}_{p^d}$, and incidence-geometry / additive-combinatorics / multi-$k$ 3SUM speedups) admits any sub-$\sqrt{n}$ classical path or closes via an exact complexity/degree-of-regularity barrier.
+See `secp256k1_classical_barriers.tex` for the authoritative `v2.1.1` presentation of these six monoid obstructions and the follow-up Program III investigation (Semaev $S_r$, live `msolve` F4, amortized $r$-SUM cost-model thresholds, Parseval energy bounds, and finite-field incidence).
