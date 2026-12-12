@@ -5,7 +5,7 @@ prime-field elliptic curves (E_7: y^2 = x^3 + 7 and class-number-1 CM curves).
 """
 from __future__ import annotations
 
-__version__ = "3.2.0"
+__version__ = "3.3.0"
 
 from .arithmetic import (
     HEEGNER_LIST,
@@ -38,6 +38,17 @@ from .bianchi_cup_products import (
     direct_h2_hecke_o7,
     direct_h2_hecke_zi,
     evaluate_cup_ranks_and_exact_cycles,
+)
+from .bianchi_torsion_and_lvalues import (
+    certify_all_bianchi_central_L_values,
+    certify_mordell_weil_points,
+    certify_single_bianchi_L1,
+    certify_three_rings_sym2_wedge2_tables,
+    certify_torsion_cup_surjection,
+    certify_two_prime_abs_irreducibility,
+    charpoly_fq_berkowitz,
+    extract_mod_q_bar_hecke_spectrum,
+    factor_linear_fq,
 )
 from .bianchi_knots import (
     BR_A,
@@ -190,4 +201,13 @@ __all__ = [
     "direct_h2_hecke_o7",
     "direct_h2_hecke_zi",
     "evaluate_cup_ranks_and_exact_cycles",
+    "certify_all_bianchi_central_L_values",
+    "certify_mordell_weil_points",
+    "certify_single_bianchi_L1",
+    "certify_three_rings_sym2_wedge2_tables",
+    "certify_torsion_cup_surjection",
+    "certify_two_prime_abs_irreducibility",
+    "charpoly_fq_berkowitz",
+    "extract_mod_q_bar_hecke_spectrum",
+    "factor_linear_fq",
 ]

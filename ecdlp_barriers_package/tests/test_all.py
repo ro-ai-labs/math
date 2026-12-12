@@ -1534,6 +1534,75 @@ class TestEcdlpBarriers(unittest.TestCase):
         self.assertEqual(g2["inner_product_V6_V6"], 2)
         self.assertEqual(g2["trivial_multiplicity"], 0)
 
+    def test_32_paper5_three_ring_characters_lutz_and_L_values(self):
+        """Paper 5: Exact three-ring (A_5, S_4, S_3 x S_3) Sym^2/Wedge^2 character tables,
+        odd-prime Lutz Mordell-Weil rank >= 1 & hit-curve 3/9-torsion certificates,
+        Two-Prime Absolute Irreducibility Criterion, and 12-curve K_1-Bessel L(E/K, 1) dichotomy."""
+        from ecdlp_barriers.bianchi_torsion_and_lvalues import (
+            certify_all_bianchi_central_L_values,
+            certify_mordell_weil_points,
+            certify_three_rings_sym2_wedge2_tables,
+            certify_two_prime_abs_irreducibility,
+        )
+
+        reps = certify_three_rings_sym2_wedge2_tables()
+        self.assertTrue(reps["trivial_wedge2_zero_all_three_rings"])
+        self.assertEqual(reps["Z_omega_A5_V5"]["V5"]["mult_Wedge2"], 0)
+        self.assertEqual(reps["Z_i_S4_V6"]["V3*sgn"]["mult_Sym2"], 1)
+        self.assertEqual(reps["Z_i_S4_V6"]["V3*sgn"]["mult_Wedge2"], 3)
+        self.assertEqual(reps["O_m7_S3xS3_V9"]["sgnxsgn"]["mult_Wedge2"], 0)
+
+        mw = certify_mordell_weil_points()
+        self.assertEqual([c["unramified_odd_prime"] for c in mw["missed_curves_rank_ge_1"]], [13, 29, 17])
+        self.assertEqual([c["exact_order"] for c in mw["hit_curves_torsion"]], [3, 9])
+
+        ir3 = certify_two_prime_abs_irreducibility(3, "-1-2i", 1, 5, "-1+2i", 0, 5)
+        self.assertTrue(ir3["absolutely_irreducible_over_Fq_bar"])
+        ir5 = certify_two_prime_abs_irreducibility(5, "3+2i", 3, 13, "3-2i", 4, 13)
+        self.assertTrue(ir5["absolutely_irreducible_over_Fq_bar"])
+
+        L_vals = certify_all_bianchi_central_L_values(M=800)
+        self.assertEqual(len(L_vals), 12)
+        hits = [x for x in L_vals if "HIT" in x["name"]]
+        missed_v3 = [x for x in L_vals if "V3*sgn" in x["name"] and "MISSED" in x["name"]]
+        self.assertEqual(len(hits), 8)
+        self.assertTrue(all(x["root_number_eps"] == 1 and x["L_E_K_1"] > 0.3 for x in hits))
+        self.assertEqual(len(missed_v3), 3)
+        self.assertTrue(all(x["root_number_eps"] == -1 and x["L_E_K_1"] == 0.0 for x in missed_v3))
+
+    def test_33_paper5_torsion_surjection_and_mod_q_bar_hecke(self):
+        """Paper 5: Live exact mod-q torsion surjection & direct bar-resolution Berkowitz
+        Hecke extraction on Z[i] 4+i (q=3: 16/16 non-Eisenstein matching E_{4+i} mod 3) and
+        O_{-7} 1+2*tau_7 (q=5: 24/24 Eisenstein torsion control), plus certified JSON integrity."""
+        import json
+        import pathlib
+        from ecdlp_barriers.bianchi_torsion_and_lvalues import (
+            certify_torsion_cup_surjection,
+            extract_mod_q_bar_hecke_spectrum,
+        )
+
+        # 1. Z[i] 4+i at q = 3: 16/16 surjection + non-Eisenstein conjugate-asymmetric 3-torsion
+        t4 = certify_torsion_cup_surjection("zi", (4, 1), [3])
+        self.assertTrue(t4["moduli"]["3"]["surjects_full_H2_Fq"])
+        self.assertEqual(t4["moduli"]["3"]["dim_H1_tors_Fq"], 1)
+        h4 = extract_mod_q_bar_hecke_spectrum("zi", (4, 1), 3, [("-1+2i", (-1, 2)), ("-1-2i", (-1, -2))])
+        self.assertEqual(h4["hecke_spectra"][0]["charpoly_roots_mod_q"], {"0": 11, "1": 5})
+        self.assertEqual(h4["hecke_spectra"][1]["charpoly_roots_mod_q"], {"0": 11, "2": 5})
+
+        # 2. O_{-7} 1+2*tau_7 at q = 5: 24/24 surjection + Eisenstein 5-torsion control
+        t11 = certify_torsion_cup_surjection("o7", (1, 2), [5])
+        self.assertTrue(t11["moduli"]["5"]["surjects_full_H2_Fq"])
+        h11 = extract_mod_q_bar_hecke_spectrum("o7", (1, 2), 5, [("1-2t", (1, -2))])
+        self.assertEqual(h11["hecke_spectra"][0]["charpoly_roots_mod_q"], {"1": 4, "2": 2, "3": 18})
+
+        # 3. Verify certified Paper 5 JSON contains acuspidal 5+2i mod 3 & 6+i mod 5 irreducibility certificates
+        audit_p = pathlib.Path(__file__).resolve().parents[1] / "results" / "bianchi_torsion_and_lvalues_audit.json"
+        if audit_p.exists():
+            aud = json.loads(audit_p.read_text(encoding="utf-8"))
+            self.assertEqual(aud["schema_version"], "3.3.0")
+            self.assertTrue(aud["abs_irreducibility_certificates"]["Z_i_5plus2i_mod3"]["absolutely_irreducible_over_Fq_bar"])
+            self.assertTrue(aud["abs_irreducibility_certificates"]["Z_i_6plusi_mod5"]["absolutely_irreducible_over_Fq_bar"])
+
 
 if __name__ == "__main__":
     unittest.main()
