@@ -1444,6 +1444,96 @@ class TestEcdlpBarriers(unittest.TestCase):
             N = gaussian_unipotent_shift_matrix(r, q)
             self.assertEqual(N[0][0][0] * N[1][1][0] - N[0][0][1] * N[1][1][1] - (N[0][1][0] * N[1][0][0] - N[0][1][1] * N[1][0][1]), 1)
 
+    def test_30_bianchi_sczech_cup_products_and_direct_hecke(self):
+        """Paper 4: Orbit-averaged Sczech cup products into H^2_cusp across Z[i] & O_{-7},
+        Rotation-Dilation Boundary Dichotomy, exact Z-cycle det != 0, and direct H^2 Hecke
+        matching non-base-change elliptic curves E_{1+2*tau_7}^{(1)}, E_{1+2*tau_7}^{(2)} & 14a1."""
+        from ecdlp_barriers.bianchi_cup_products import (
+            build_o7_bianchi_complex,
+            build_o7_branch_orbit_sczech_basis,
+            build_zi_bianchi_complex,
+            build_zi_orbit_averaged_sczech_basis,
+            certify_zi_central_involution_parity,
+            count_ec_trace_o7_general,
+            direct_h2_hecke_o7,
+            evaluate_cup_ranks_and_exact_cycles,
+        )
+
+        # 1. O_{-7} ramified level 1-2*tau_7 (N=7): 100% (4/4) cuspidal hit + full bdry 17/17 + 14a1 Hecke
+        cx7 = build_o7_bianchi_complex((1, -2))
+        vecs7, eval7, _ = build_o7_branch_orbit_sczech_basis(cx7)
+        cup7 = evaluate_cup_ranks_and_exact_cycles(len(cx7["gens"]), cx7["rels"], vecs7, cx7["tori"], extract_z_cycles=True)
+        self.assertEqual(cup7["rk_bdry"], 17)
+        self.assertEqual(cup7["rk_total"], 21)
+        self.assertEqual(cup7["cusp_hit"], 4)
+        self.assertNotEqual(cup7["exact_det"], 0)
+        h7_3 = direct_h2_hecke_o7(cx7, (3, 0), eval7, cup7)
+        self.assertEqual(h7_3["eisenstein_mult"], 17)
+        self.assertEqual(h7_3["cuspidal_eigs"], {"-2": 4})
+
+        # 2. O_{-7} inert level 3 (N=9): exact -1 Rotation-Dilation drop (bdry=16/17, cusp_hit=0/5)
+        cx9 = build_o7_bianchi_complex((3, 0))
+        vecs9, _, _ = build_o7_branch_orbit_sczech_basis(cx9)
+        cup9 = evaluate_cup_ranks_and_exact_cycles(len(cx9["gens"]), cx9["rels"], vecs9, cx9["tori"], extract_z_cycles=False)
+        self.assertEqual(cup9["rk_bdry"], 16)
+        self.assertEqual(cup9["cusp_hit"], 0)
+
+        # 3. O_{-7} split level 1+2*tau_7 (N=11): 100% (6/6) cuspidal hit + direct H^2 Hecke splitting 4 + 2!
+        cx11 = build_o7_bianchi_complex((1, 2))
+        vecs11, eval11, _ = build_o7_branch_orbit_sczech_basis(cx11)
+        cup11 = evaluate_cup_ranks_and_exact_cycles(len(cx11["gens"]), cx11["rels"], vecs11, cx11["tori"], extract_z_cycles=True)
+        self.assertEqual(cup11["rk_bdry"], 17)
+        self.assertEqual(cup11["rk_total"], 23)
+        self.assertEqual(cup11["cusp_hit"], 6)
+        self.assertNotEqual(cup11["exact_det"], 0)
+        ec_f1 = ((1, 0), (1, -1), (0, 0), (1, 0), (1, 0))
+        ec_f2 = ((0, 1), (0, 0), (0, 1), (0, -1), (1, -1))
+        for pi in ((1, -2), (3, 0), (3, -2)):
+            hr = direct_h2_hecke_o7(cx11, pi, eval11, cup11)
+            self.assertEqual(hr["rem_deg"], 0)
+            self.assertEqual(hr["eisenstein_mult"], 17)
+            t1 = count_ec_trace_o7_general(*ec_f1, pi)
+            t2 = count_ec_trace_o7_general(*ec_f2, pi)
+            exp = {}
+            exp[str(t1)] = exp.get(str(t1), 0) + 4
+            exp[str(t2)] = exp.get(str(t2), 0) + 2
+            self.assertEqual(hr["cuspidal_eigs"], exp)
+
+        # 4. Z[i] inert level 3 (N=9): bdry=10/11 (-1 drop), cusp_hit=3/5 = 100% of L=+1 (3/3 vs 0/2)!
+        cx_z3 = build_zi_bianchi_complex((3, 0))
+        vecs_z3, _, orbs_z3 = build_zi_orbit_averaged_sczech_basis(cx_z3)
+        self.assertEqual(orbs_z3, [4, 4, 4, 4])
+        cup_z3 = evaluate_cup_ranks_and_exact_cycles(len(cx_z3["gens"]), cx_z3["rels"], vecs_z3, cx_z3["tori"], extract_z_cycles=True)
+        par_z3 = certify_zi_central_involution_parity(cx_z3)
+        self.assertEqual(cup_z3["rk_bdry"], 10)
+        self.assertEqual(cup_z3["cusp_hit"], 3)
+        self.assertEqual(par_z3["h1_cusp_L_plus"], 3)
+        self.assertEqual(par_z3["h1_cusp_L_minus"], 2)
+        self.assertNotEqual(cup_z3["exact_det"], 0)
+
+    def test_31_borromean_exact_q_massey_and_g2_parity(self):
+        """Paper 4: Exact Q Borromean Rings (6_2^3) unimodular triple Massey basis (det = +1)
+        and exact G_2 = PSL_2(Z[i]/(2)) character certification (chi_L = -6, <V_6, V_6> = 2)."""
+        from ecdlp_barriers.bianchi_cup_products import (
+            certify_borromean_triple_massey_exact_q,
+            certify_g2_character_v6_zi,
+        )
+
+        br = certify_borromean_triple_massey_exact_q()
+        self.assertEqual(br["index_in_psl2_zi"], 24)
+        self.assertEqual(br["pairwise_cup_rank_exact_Q"], 0)
+        self.assertEqual(br["triple_massey_rank_exact_Q"], 2)
+        self.assertEqual(br["torus_pairings_ABC"], [-1, 0, 1])
+        self.assertEqual(br["torus_pairings_BCA"], [1, -1, 0])
+        self.assertEqual(br["exact_2x2_minor_det"], 1)
+
+        g2 = certify_g2_character_v6_zi()
+        self.assertEqual(g2["order_G2"], 48)
+        self.assertEqual(g2["chi_L"], -6)
+        self.assertTrue(g2["L_acts_as_minus_identity"])
+        self.assertEqual(g2["inner_product_V6_V6"], 2)
+        self.assertEqual(g2["trivial_multiplicity"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

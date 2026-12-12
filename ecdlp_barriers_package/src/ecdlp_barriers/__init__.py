@@ -5,7 +5,7 @@ prime-field elliptic curves (E_7: y^2 = x^3 + 7 and class-number-1 CM curves).
 """
 from __future__ import annotations
 
-__version__ = "3.1.0"
+__version__ = "3.2.0"
 
 from .arithmetic import (
     HEEGNER_LIST,
@@ -22,6 +22,22 @@ from .barriers import (
     verify_mellin_thermalization,
     verify_secp256k1_invariants,
     verify_two_isogeny_su2_collapse,
+)
+from .bianchi_cup_products import (
+    build_o7_bianchi_complex,
+    build_o7_branch_orbit_sczech_basis,
+    build_zi_bianchi_complex,
+    build_zi_orbit_averaged_sczech_basis,
+    build_zw_bianchi_complex,
+    build_zw_j3_transfer_basis,
+    certify_borromean_triple_massey_exact_q,
+    certify_g2_character_v6_zi,
+    certify_zi_central_involution_parity,
+    count_ec_trace_o7_general,
+    count_ec_trace_zi,
+    direct_h2_hecke_o7,
+    direct_h2_hecke_zi,
+    evaluate_cup_ranks_and_exact_cycles,
 )
 from .bianchi_knots import (
     BR_A,
@@ -160,4 +176,18 @@ __all__ = [
     "link_6_2_2_linking_numbers",
     "link_6_2_2_linking_numbers_detailed",
     "link_6_3_2_linking_numbers",
+    "build_o7_bianchi_complex",
+    "build_o7_branch_orbit_sczech_basis",
+    "build_zi_bianchi_complex",
+    "build_zi_orbit_averaged_sczech_basis",
+    "build_zw_bianchi_complex",
+    "build_zw_j3_transfer_basis",
+    "certify_borromean_triple_massey_exact_q",
+    "certify_g2_character_v6_zi",
+    "certify_zi_central_involution_parity",
+    "count_ec_trace_o7_general",
+    "count_ec_trace_zi",
+    "direct_h2_hecke_o7",
+    "direct_h2_hecke_zi",
+    "evaluate_cup_ranks_and_exact_cycles",
 ]
