@@ -4,10 +4,11 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](pyproject.toml)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-v4.36.0-purple.svg)](lean/lean-toolchain)
 
-A self-contained, reproducible research package (`v3.0.2`) accompanying two companion manuscripts, **4 publication-quality vector figures**, and **88 formalized Lean 4.36.0 supporting lemmas**:
+A self-contained, reproducible research package (`v3.1.0`) accompanying three companion manuscripts, **5 publication-quality vector figures**, and **98 formalized Lean 4.36.0 supporting lemmas**:
 
-> 1. **Holomorphic Elliptic-Unit Reciprocity Symbols, Modular Rigidity, and Hyperbolic Link Invariants** *(primary pure-mathematics contribution, arXiv-ready `math.NT` / `math.GT`)* — LaTeX: [`paper/holomorphic_elliptic_reciprocity.tex`](paper/holomorphic_elliptic_reciprocity.tex) | Figures: [`paper/figures/`](paper/figures/) | Historical archival notes (superseded by the LaTeX manuscript): [`paper/PREPRINT_HOLOMORPHIC_ELLIPTIC_UNIT_RECIPROCITY.md`](paper/PREPRINT_HOLOMORPHIC_ELLIPTIC_UNIT_RECIPROCITY.md), [`paper/NOTE_MODULAR_RIGIDITY_AND_RESIDUE_JUMPS.md`](paper/NOTE_MODULAR_RIGIDITY_AND_RESIDUE_JUMPS.md)
-> 2. **Structural Obstructions for Selected Classical Approaches to Prime-Field `secp256k1`-Class Elliptic Curve Discrete Logarithms** — LaTeX: [`paper/secp256k1_classical_barriers.tex`](paper/secp256k1_classical_barriers.tex) | Historical archival draft & research logs (superseded by the LaTeX manuscript): [`paper/PREPRINT_SECP256K1_CLASSICAL_BARRIERS.md`](paper/PREPRINT_SECP256K1_CLASSICAL_BARRIERS.md), [`paper/OBJECT_I_COMPLETE_CLOSURE.md`](paper/OBJECT_I_COMPLETE_CLOSURE.md), [`paper/OBJECT_II_COMPLETE_CLOSURE.md`](paper/OBJECT_II_COMPLETE_CLOSURE.md), [`paper/OBJECT_III_COMPLETE_CLOSURE.md`](paper/OBJECT_III_COMPLETE_CLOSURE.md)
+> 1. **Universal Elliptic Sczech $1$-Cocycles, Pure-Integer $D = -7$ Reciprocity, and Complete $O(\log\|\gamma\|)$ Linking Formulas for All Arithmetic Two-Bridge Links** *(NEW standalone pure-mathematics sequel, arXiv-ready `math.NT` / `math.GT`)* — LaTeX: [`paper/universal_bianchi_sczech_cocycles.tex`](paper/universal_bianchi_sczech_cocycles.tex) | Figure 5: [`paper/figures/fig5_universal_two_bridge_links.pdf`](paper/figures/fig5_universal_two_bridge_links.pdf)
+> 2. **Holomorphic Elliptic-Unit Reciprocity Symbols, Modular Rigidity, and Hyperbolic Link Invariants** *(primary pure-mathematics contribution, frozen `v3.0.2` arXiv-ready `math.NT` / `math.GT`)* — LaTeX: [`paper/holomorphic_elliptic_reciprocity.tex`](paper/holomorphic_elliptic_reciprocity.tex) | Figures 1–4: [`paper/figures/`](paper/figures/) | Historical archival notes (superseded by the LaTeX manuscript): [`paper/PREPRINT_HOLOMORPHIC_ELLIPTIC_UNIT_RECIPROCITY.md`](paper/PREPRINT_HOLOMORPHIC_ELLIPTIC_UNIT_RECIPROCITY.md), [`paper/NOTE_MODULAR_RIGIDITY_AND_RESIDUE_JUMPS.md`](paper/NOTE_MODULAR_RIGIDITY_AND_RESIDUE_JUMPS.md)
+> 3. **Structural Obstructions for Selected Classical Approaches to Prime-Field `secp256k1`-Class Elliptic Curve Discrete Logarithms** *(frozen `v3.0.2`)* — LaTeX: [`paper/secp256k1_classical_barriers.tex`](paper/secp256k1_classical_barriers.tex) | Historical archival draft & research logs (superseded by the LaTeX manuscript): [`paper/PREPRINT_SECP256K1_CLASSICAL_BARRIERS.md`](paper/PREPRINT_SECP256K1_CLASSICAL_BARRIERS.md), [`paper/OBJECT_I_COMPLETE_CLOSURE.md`](paper/OBJECT_I_COMPLETE_CLOSURE.md), [`paper/OBJECT_II_COMPLETE_CLOSURE.md`](paper/OBJECT_II_COMPLETE_CLOSURE.md), [`paper/OBJECT_III_COMPLETE_CLOSURE.md`](paper/OBJECT_III_COMPLETE_CLOSURE.md)
 
 **Honest Scope & Non-Exhaustiveness Statement:**
 - All live computational experiments run strictly on **synthetic toy curves** ($E_7: y^2 = x^3 + 7$ and CM curves). Real `secp256k1` parameters ($p = 2^{256} - 2^{32} - 977$, $n$) are used exclusively for exact arithmetic and partial-leakage scope audits.
@@ -16,7 +17,13 @@ A self-contained, reproducible research package (`v3.0.2`) accompanying two comp
 
 ---
 
-## Summary of Contents (`v3.0.2`)
+## Summary of Contents (`v3.1.0`)
+
+### 0. NEW in `v3.1.0` (Paper 3): Universal $G_2^*$-Corrected Sczech Cocycles, Pure-Integer $D = -7$ Reciprocity & All Four Arithmetic Two-Bridge Links (`universal_sczech.py`)
+- **Universal Arbitrary-Curve $G_2^*$-Corrected Sczech $1$-Cocycle (Proved Lemma 2.1, Theorem 2.2, Corollary 2.3):** A 5-line doubling argument ($\sum_{2t=u} F_2(t) = F_2(u)$) proves $\int_E F_2\,dA = 0$ on *every* complex elliptic curve $E = \mathbb{C}/\Lambda$ without extra lattice units. Incorporating the exact non-holomorphic $G_2^*(\Lambda)$-corrections on exceptional rows ($u = O$, $U' = O$, $c = 0$ with $q = b/d = ab$) and the exact $\mathrm{SL}_2$ polar telescoping identity at $(O, O)$ yields a global right-action $1$-cocycle on $\mathrm{SL}_2(\mathrm{End}(E))$ valid at every row (recovering Sczech's level-$1$ homomorphism at $(O, O)$), lifting the zero-boundary Bianchi homomorphism theorem to arbitrary class numbers $h_K \ge 1$ (`384/384` 42-digit checks across $D = -7, -8, -11, -15, -23$ and non-CM $\tau = 0.2 + 1.3i$, max defect `7.58e-40`).
+- **Pure-Algebraic $D = -7$ Reciprocity ($\mathcal{K}_{-7} \in \mathcal{O}_{-7}$) & Pure-Eisenstein Exactness (Proved Proposition 3.1, Theorem 3.2, Proposition 3.3, Theorem 3.4):** On $E_{-7}: y^2 = x^3 - 35x + 98$, we prove $G_{2,\mathrm{alg}}^* = +1$ and derive exact zero-floating-point $E_{-7}[2\tau_7]$ tables (clearing denominator `224`), giving an $O(\log N(c))$ evaluator ($\le \lfloor\log_{7/4} N(c)\rfloor + 1$ divisions via the exact $\frac{4}{7}$ Voronoi bound; `1.49e-44` vs 45-digit theta, `20/20` 256-bit reciprocity), unconditional Schreier-certified unit-denominator integrality $\mathcal{K}_{-7}(a, c) \in \mathcal{O}_{-7}$ (`0/1,424` Schreier fails, `0/64` rep fails on $\mathrm{SL}_2(\mathcal{O}_{-7})/\Gamma(2\tau_7)$, index `288`), conjugated-shear proofs of $\mathcal{K}_{-7,+}(-1, c) = s\tau_7$ and $\mathcal{K}_{-7,+}(2, c) = 0$ (`70/70` primary $N(c) \le 250$), and exact `18/18` pure-Eisenstein cusp & $H^1$ rank (`minor_det = 2^{27} = 134,217,728`, $\ker(\partial) = 0$).
+- **Complete $O(\log\|\gamma\|)$ Linking Formulas for All Four Arithmetic Two-Bridge Links (Proved Theorems 4.1–4.2, Figure 5):** Completing the Reid / Gehring–Maclachlan–Martin list ($4_1, 5_1^2, 6_2^2, 6_3^2$) with a $4$-term pure-$\mathcal{J}_{-3}$ + $J_\theta$-involution formula for **$6_2^2 = S(10, 3)$** (`0/1,772` Schreier fails, `200/200` random words) and a $3$-term pure-$\mathcal{K}_{-7}$ + $J_{\tau_7}$-involution formula for **$6_3^2 = S(12, 5)$** (`0/356` Schreier fails, `200/200` random words; `2,532` divisions at `L = 512`).
+- **Universal Gaussian Unipotent Quasi-Periodicity & Imaginary-Branch Integrality (Proved Theorems 5.1–5.2):** Unipotent conjugates $N_{r, q} = T_{1-r} L_{2(1+i)q} T_{1-r}^{-1} \in \Gamma(2(1+i))$ prove exact linear shift laws for $\mathcal{K}_+(r, c + 2(1+i)rq) - \mathcal{K}_+(r, c)$ across all 8 classes mod $2(1+i)$ (`240/240` random checks), and Schreier certification on $\Gamma(2(1+i))$ establishes $\mathcal{K}_{-4}(a, c) \in i\mathbb{Z}$ and $\mathcal{K}_{-4}(a, c) + \mathcal{K}_{-4}(-ic, ia) = 0$ (`0/940`, `0/32` fails) on the imaginary branch ($a \equiv 1$, $c \equiv i \pmod 2$).
 
 ### 1. Pure Mathematics: Holomorphic Elliptic-Unit Reciprocity & Modular Rigidity
 - **Universal Zero-Constant Reciprocity (Proved, Theorem 2.1):** On any elliptic curve $E/\mathbb{C}$ with a non-$2$-torsion point $U \in E[N]$ ($N \ge 3$) and $f_U(z) = y(z)/(x(z)-x_U)$, coprime odd endomorphisms $a, c \in \mathrm{End}(E)$ preserving $\{\pm U\}$ obey $\mathcal{D}_{E,U}(a,c)/c + \mathcal{D}_{E,U}(c,a)/a = 0$.
@@ -40,11 +47,12 @@ A self-contained, reproducible research package (`v3.0.2`) accompanying two comp
 
 - **Structured 2D Eisenstein Rational-Ratio Shortcuts (NEW):** Extending 1D continued-fraction attacks to $\mathbb{Z}[\omega]$, the $\mu_6$-invariant $x(P)^3$ meet-in-the-middle solver (`solve_eisenstein_rational_ratio_2d`) recovers keys $k \equiv u/v \pmod{\alpha}$ ($1 \le N(u), N(v) \le B \ll \sqrt{n}$, covering $|\mathcal{K}_B| \approx 1.706 B^2$ full-entropy-looking keys invisible to 1D CF) in $\approx 0.907 B$ group ops (`80/80` exact recoveries on 28b–40b synthetic $E_7(\mathbb{F}_p)$ curves, `316.4x` speedup vs $\mu_6$-Pollard rho at 40b).
 
-### 3. Exact Audit of the 88 Formalized Lean 4.36.0 Supporting Lemmas
+### 3. Exact Audit of the 98 Formalized Lean 4.36.0 Supporting Lemmas
 [`lean/TraceCriterion/ClassicalBarrierClosures.lean`](lean/TraceCriterion/ClassicalBarrierClosures.lean) compiles cleanly under Lean `v4.36.0` (`0 sorry`s, standard axioms `[propext, Classical.choice, Quot.sound]`). The table below maps major claims to the **exact portion** formalized in Lean:
 
-| Paper Claim | Formally Verified in Lean 4 (88 Lemmas) | Proved on Paper / Measured |
+| Paper Claim | Formally Verified in Lean 4 (98 Lemmas) | Proved on Paper / Measured |
 | :--- | :--- | :--- |
+| Universal $G_2^*$ Sczech, $D=-7$ & links $6_2^2, 6_3^2$ (Paper 3, Wave 12) | $\mathrm{SL}_2$ origin polar telescoping, $G_2^*$ terminal cancellation, $E_{-7}$ 2-torsion / $G_2^*=1$ / duplication / residues, $6_2^2$ & $6_3^2$ longitudes & $J_\theta/J_{\tau_7}$ involutions, Gaussian $N_{r,q}$ matrix identities, $\mathcal{O}_{-7}$ norm & $\frac{4}{7}$ Voronoi bound, $\mathcal{K}_{-7,+}$ conjugated shears | Haar-zero & $L^1$ integration, 42/45-digit theta checks (`384`, `20`), Schreier & `18/18` cusp-rank audits (`1,424`, `356`, `1,772`, `940` pairs), `400/400` random link words |
 | Bianchi cocycles, links ($4_1, 5_1^2, 6_2^3$) & $O(\ln^2 n)$ variance | Finite triple-sum vanishing, single-tuple $E_{-4}$ duplication & diagonal word identities, $4_1/5_1^2/6_2^3$ matrix relations, 3-expression linear bound, mixed weight-2 & dyadic-shell ratio inequalities, conditional SNR bound | Analytic Sczech cocycle proof, Bessel/Abel bounds, cusp rank (`20/20`, `9/12` odd / `12/12` full) & Schreier certificates (`1,772`, `705`, `470`, `940` pairs), `300/300` random words |
 | Quasi-periodicity, extremality & $x^3$-ratio | Residue/conjugation algebra, double-pole balance, Voronoi $\frac{19}{25}\!\to\!\frac{2}{5}$, $|c|\ge 50$ step inequalities, $p\ge 11$ lifting, $x^3$ $\mu_6$-invariance | Cauchy pole lists, full strong-induction assembly, $N(c)\le 2{,}500$ base case, $256$-bit & $40$-bit benchmarks |
 | Unconditional $\mathbb{Z}[\omega]$-integrality | $2$-adic & $3$-adic algebraic coordinate transformations, $6$-torsion criterion, $W_\varepsilon$ symmetries, Bézout | Good reduction & local valuation bounds across $\ell \ge 5, 2, 3$ |
@@ -70,13 +78,15 @@ pip install -e ".[dev]"
 # End-to-end verification (checksums + all 6 verification suites, ~1.5s)
 ./reproduce.sh
 
-# Regenerate the 4 publication vector figures (requires matplotlib)
+# Regenerate the 5 publication vector figures (requires matplotlib)
 python3 scripts/generate_paper2_figures.py
+python3 scripts/generate_paper3_figure.py
 
-# Run full Bianchi/knot Schreier, cusp-rank & variance audit (~50s; dry-run, preserves checksums)
+# Run full Paper 2 & Paper 3 deterministic audits (dry-run, preserves checksums)
 python3 scripts/audit_bianchi_homomorphisms_and_knots.py
+python3 scripts/audit_universal_sczech_and_two_bridge.py
 
-# Individual CLI commands & 27 automated tests
+# Individual CLI commands & 29 automated tests
 ecdlp-barriers objects
 pytest -v
 ```

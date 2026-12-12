@@ -5,7 +5,7 @@ prime-field elliptic curves (E_7: y^2 = x^3 + 7 and class-number-1 CM curves).
 """
 from __future__ import annotations
 
-__version__ = "3.0.2"
+__version__ = "3.1.0"
 
 from .arithmetic import (
     HEEGNER_LIST,
@@ -70,6 +70,25 @@ from .reciprocity import (
     solve_eisenstein_rational_ratio_2d,
     verify_modular_rigidity_i3,
 )
+from .universal_sczech import (
+    L622_X,
+    L622_Y,
+    L632_X,
+    L632_Y,
+    certify_6_2_2_schreier_theorem,
+    certify_gaussian_imaginary_branch_and_unipotent,
+    certify_o7_cusp_boundary_ranks,
+    certify_o7_schreier_theorems,
+    eval_k_neg4_imaginary_cocycle,
+    eval_k_neg7_cocycle,
+    eval_k_neg7_plus,
+    eval_w_scz_o7_896,
+    factor_sl2_o7_with_divisions,
+    gaussian_unipotent_shift_matrix,
+    link_6_2_2_linking_numbers,
+    link_6_2_2_linking_numbers_detailed,
+    link_6_3_2_linking_numbers,
+)
 
 __all__ = [
     "__version__",
@@ -124,4 +143,21 @@ __all__ = [
     "figure_eight_linking_number",
     "figure_eight_linking_number_detailed",
     "whitehead_link_linking_numbers",
+    "L622_X",
+    "L622_Y",
+    "L632_X",
+    "L632_Y",
+    "certify_6_2_2_schreier_theorem",
+    "certify_gaussian_imaginary_branch_and_unipotent",
+    "certify_o7_cusp_boundary_ranks",
+    "certify_o7_schreier_theorems",
+    "eval_k_neg4_imaginary_cocycle",
+    "eval_k_neg7_cocycle",
+    "eval_k_neg7_plus",
+    "eval_w_scz_o7_896",
+    "factor_sl2_o7_with_divisions",
+    "gaussian_unipotent_shift_matrix",
+    "link_6_2_2_linking_numbers",
+    "link_6_2_2_linking_numbers_detailed",
+    "link_6_3_2_linking_numbers",
 ]

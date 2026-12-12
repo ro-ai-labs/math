@@ -1,0 +1,680 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage{etoolbox}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{1.5em}
+\makeatletter
+\patchcmd{\@setabstracta}{\box\abstractbox}{\unvbox\abstractbox}{}{}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\OK}{\mathcal{O}_K}
+\newcommand{\Oseven}{\mathcal{O}_{-7}}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\lk}{lk}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PSL}{PSL}
+
+\title[Universal Elliptic Sczech Cocycles and Arithmetic Two-Bridge Links]{Universal Elliptic Sczech $1$-Cocycles, Pure-Integer $D = -7$ Reciprocity,\\
+and Complete $O(\log\|\gamma\|)$ Linking Formulas for All Arithmetic Two-Bridge Links}
+
+\author{Mihai Cvasnievschi}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We establish the arbitrary-curve elliptic Sczech $1$-cocycle theorem and complete the pure-integer $O(\log\|\gamma\|)$ linking-number program for all four arithmetic hyperbolic two-bridge knots and links in $S^3$. First, for \emph{every} complex elliptic curve $E = \C/\Lambda$ (CM of arbitrary class number $h_K \ge 1$ or non-CM, with non-vanishing completed Eisenstein value $G_2^*(\Lambda) = c_{\wp}(\Lambda) + B(\Lambda)$), we give a five-line proof via the doubling identity $\sum_{2t=u} F_2(t) = F_2(u)$ that $\int_E F_2\,dA = 0$ without requiring extra lattice units. Incorporating the exact non-holomorphic $G_2^*$-correction on exceptional rows together with the exact $\SL_2$ polar telescoping identity at the singular origin row $(O, O)$, we prove a single global right-action $1$-cocycle identity for $\Phi_{\mathrm{Scz}}(M; u, v)$ on $\SL_2(\End(E))$ valid at every row $(u, v) \in E^2$ (including $(O, O)$, where it recovers Sczech's level-$1$ homomorphism). On any marked elliptic curve $(E, U)$ with $U \in E[\mathfrak{n}]^* \setminus E[2]$, the $G_2^*$ terminal boundary term cancels identically by $\sum_{j=1}^3 r_j = 0$, lifting the zero-boundary Bianchi congruence homomorphism theorem of~\cite{Cvasnievschi2026} from $j \in \{0, 1728\}$ to arbitrary imaginary quadratic orders $\OK$ of any class number $h_K \ge 1$ (verified at $42$ digits across $384$ cocycle checks spanning $D = -7, -8, -11, -15, -23$ and non-CM $\tau = 0.2 + 1.3i$, maximum defect $7.58 \times 10^{-40}$).
+
+Second, on the $D = -7$ canonical model $E_{-7}: y^2 = x^3 - 35x + 98$ ($\End(E_{-7}) = \Oseven = \Z[\tau_7]$, $\tau_7 = \frac{1+\sqrt{-7}}{2}$), we prove algebraically that $G_{2,\mathrm{alg}}^* = -e_2/(\tau_7\sqrt{-7}) = +1$ and derive exact zero-floating-point algebraic tables for all values of $F_2$, $\wp$, $G_2^*$, and $Z \cdot Z$ on $E_{-7}[2\tau_7]$ (minimal clearing denominator $224$). This yields a pure-integer algorithm evaluating $\mathcal{K}_{-7}(a, c) := \mathcal{D}_{E_{-7}, U}(a, c)/c$ in at most $\lfloor\log_{7/4} N(c)\rfloor + 1$ nearest-quotient divisions in $\Oseven$ (via the exact $\frac{4}{7}$ Voronoi covering-radius bound), an unconditional Schreier-Lemma proof of unit-denominator $\Oseven$-integrality $\mathcal{K}_{-7}(a, c) \in \Oseven$ on all admissible coprime pairs ($2 \nmid N(c)$, $a U = \pm U$, certified across all $178$ Schreier generators and $64$ admissible coset reps of $\SL_2(\Oseven)/\Gamma(2\tau_7)$, index $288$), exact conjugated-shear proofs of the primary closed forms $\mathcal{K}_{-7,+}(-1, c) = s\tau_7$ and $\mathcal{K}_{-7,+}(2, c) = 0$ ($c = r + s\tau_7 \equiv 1 \pmod{2\tau_7}$), and an exact pure-Eisenstein cohomology isomorphism on $\Gamma(2\tau_7)$: conjugated pure $\mathcal{K}_{-7}$ spans rank $18/18$ on the $18$-cusp boundary (exact rational minor determinant $2^{27} = 134{,}217{,}728$) and rank $18/18$ on all $178$ Schreier generators ($\ker(\partial) = 0$).
+
+Third, combining these Bianchi homomorphisms with the classification of arithmetic hyperbolic two-bridge knots and links (Reid~\cite{Reid1991}, Gehring--Maclachlan--Martin~\cite{GehringMaclachlanMartin1998})---namely $4_1 = S(5,3)$, $5_1^2 = S(8,3)$, $6_2^2 = S(10,3)$, and $6_3^2 = S(12,5)$---we prove unconditional $O(\log\|\gamma\|)$ pure-integer linking-number formulas for the remaining two links: a $4$-term pure-$\mathcal{J}_{-3}$ formula with exact $J_\theta$-involution symmetry for $6_2^2 = S(10, 3) < \SL_2(\Z[\omega])$ ($0/1{,}772$ Schreier failures, $200/200$ random words) and a $3$-term pure-$\mathcal{K}_{-7}$ formula $\Phi_{\mathbf{6_3^2}, X}(\gamma) = -\tfrac{1}{2}(u_1 + u_2 + u_3)$ with exact $J_{\tau_7}$-involution symmetry for $6_3^2 = S(12, 5) < \SL_2(\Oseven)$ ($0/356$ Schreier failures, $200/200$ random words). Finally, we prove universal Gaussian unipotent quasi-periodicity for $\mathcal{K}_+(r, c)$ across all eight residue classes modulo $2(1+i)$ via the unipotent conjugate $N_{r, q} = T_{1-r} L_{2(1+i)q} T_{1-r}^{-1} \in \Gamma(2(1+i))$, together with unconditional Schreier-certified imaginary-branch integrality $\mathcal{K}_{-4}(a, c) \in i\Z$ ($a \equiv 1$, $c \equiv i \pmod 2$). Ten new machine-checked Lean~4.36.0 algebraic and geometric lemmas (bringing the companion library to $98$ \texttt{sorry}-free declarations) support the finite algebraic steps.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Context and Main Questions}
+In the companion paper~\cite{Cvasnievschi2026}, we introduced the purely meromorphic (weight-$0$) elliptic reciprocity symbol
+\begin{equation}\label{eq:def-D}
+\mathcal{D}_{E,U}(a, c)
+:= \sum_{P \in \ker[c]^*}
+\left(R_a(P) - \frac{R_a(P+U) + R_a(P-U)}{2}\right),
+\qquad
+f_U(z) := \frac{\wp'(z)}{2(\wp(z) - \wp(U))},
+\qquad
+R_a(z) := \frac{f_U(az)}{f_U(z)},
+\end{equation}
+defined on any complex elliptic curve $E = \C/\Lambda$ marked by a non-$2$-torsion point $U \in E[\mathfrak{n}]^* \setminus E[2]$ and coprime endomorphisms $a, c \in \End(E)$ preserving $\{\pm U\}$ with $(c, 2\mathfrak{n}) = 1$. By the Cauchy Residue Theorem applied to $f_U(az)f_U(cz)/f_U(z)$, this symbol obeys the exact \emph{zero-constant} anti-symmetric reciprocity law $\mathcal{D}_{E,U}(a,c)/c + \mathcal{D}_{E,U}(c,a)/a = 0$, contrasting with the non-holomorphic Kronecker--Eisenstein sums of Sczech~\cite{Sczech1984} and Ito~\cite{Ito1987}.
+
+For the two maximal-automorphism CM curves $E_{-3}: y^2 = x^3 + 1$ ($j = 0$, $\End = \Z[\omega]$) and $E_{-4}: y^2 = x^3 - x$ ($j = 1728$, $\End = \Z[i]$),~\cite{Cvasnievschi2026} lifted $\mathcal{D}_{E,U}(a,c)/c$ to an exact Sczech $1$-cocycle $W_{\mathrm{Scz}}^{E,U}$ yielding zero-defect Bianchi congruence homomorphisms on $\Gamma(2\theta) \trianglelefteq \SL_2(\Z[\omega])$ and $\Gamma(2(1+i)) \trianglelefteq \SL_2(\Z[i])$, pure-integer $O(\log N(c))$ evaluators for $\mathcal{J}_{-3}$ and $\mathcal{K}_{-4}$, and unconditional $O(\log\|\gamma\|)$ hyperbolic linking-number formulas for the Figure-Eight Knot ($4_1$, Thurston~\cite{Thurston1978}), the Whitehead Link ($5_1^2$), and the Borromean Rings ($6_2^3$, Wielenberg~\cite{Wielenberg1978}).
+
+Four natural mathematical questions remained open after~\cite{Cvasnievschi2026}:
+\begin{enumerate}
+\item \emph{Arbitrary-curve Sczech cocycle ($G_2^* \neq 0$, $h_K \ge 1$, origin row):} The proof of Proposition~6.1 in~\cite{Cvasnievschi2026} exploited the extra units $\lambda \in \End(E)^\times$ with $\lambda^{-2} \neq 1$ (available only at $j = 0, 1728$, where $G_2^*(\Lambda) = 0$) to kill the Haar average of $F_2(z) = \frac{1}{2}(Z(z)^2 - \wp(z))$ and omitted the non-real $G_2^*$-correction terms on exceptional rows as well as the singular origin row $(O, O)$. Does a single closed-form global $1$-cocycle exist for \emph{every} elliptic curve $E/\C$ (all class numbers $h_K \ge 1$ and non-CM curves) and \emph{every} row $(u, v) \in E^2$?
+\item \emph{Pure-integer $D = -7$ reciprocity and Eisenstein cohomology:} Does the zero-floating-point algebraic Sczech engine extend to the next Euclidean Bianchi discriminant $D = -7$ ($\Oseven = \Z[\tau_7]$, where $\End(E_{-7})^\times = \{\pm 1\}$ and $G_2^* \neq 0$), and does the resulting symbol $\mathcal{K}_{-7}(a, c)$ obey unit-denominator integrality and span the entire cusp-boundary cohomology of $\HH^3/\Gamma(2\tau_7)$?
+\item \emph{Complete classification of arithmetic hyperbolic two-bridge links:} By Alan Reid's knot theorem~\cite{Reid1991} and the classification of two-generator arithmetic Kleinian groups by Gehring--Maclachlan--Martin~\cite{GehringMaclachlanMartin1998} (building on Riley~\cite{Riley1972,Riley1975} and Hatcher~\cite{Hatcher1983}; see also Maclachlan--Reid~\cite{MaclachlanReid2003}), there are precisely \emph{four} arithmetic hyperbolic two-bridge knots and links in $S^3$:
+\[
+4_1 = S(5,3), \qquad
+5_1^2 = S(8,3), \qquad
+6_2^2 = S(10,3), \qquad
+6_3^2 = S(12,5).
+\]
+Can we obtain unconditional $O(\log\|\gamma\|)$ pure-integer linking-number formulas for $6_2^2$ (over $\Z[\omega]$) and $6_3^2$ (over $\Oseven$), completing the entire arithmetic two-bridge table?
+\item \emph{Universal Gaussian quasi-periodicity and imaginary branch:} Does the Gaussian symbol $\mathcal{K}_+(r, c)$ satisfy a universal quasi-periodicity law across all residue classes modulo $2(1+i)$, and does the imaginary admissible branch ($a \equiv 1$, $c \equiv i \pmod 2$) satisfy exact $i\Z$-integrality?
+\end{enumerate}
+
+\subsection{Summary of Main Results}
+We resolve all four questions affirmatively:
+\begin{itemize}
+\item \textbf{Universal Arbitrary-Curve $G_2^*$-Corrected Sczech $1$-Cocycle (Lemma~\ref{lem:haar-zero}, Theorem~\ref{thm:universal-sczech}, Corollary~\ref{cor:universal-bianchi}):} A five-line doubling argument proves $\int_E F_2\,dA = 0$ on \emph{every} complex torus $E = \C/\Lambda$. Adding the explicit $G_2^*(\Lambda)$-correction terms at $u = O$, $U' = O$, and $c = 0$ produces a global right-action $1$-cocycle on $\SL_2(\End(E))$ valid at every row $(u, v) \in E^2$, including $(O, O)$ where it recovers Sczech's level-$1$ homomorphism~\cite{Sczech1984}. On any marked curve $(E, U)$, the terminal $G_2^*$ contribution cancels identically by $\sum_{j=1}^3 r_j = 0$, lifting the zero-boundary Bianchi homomorphism theorem to arbitrary class numbers $h_K \ge 1$.
+\item \textbf{Pure-Integer $D = -7$ Reciprocity and Pure-Eisenstein Exactness (Proposition~\ref{prop:e7-algebra}, Theorems~\ref{thm:k7-integrality} and~\ref{thm:o7-cohomology}, Proposition~\ref{prop:k7-primary}):} On $E_{-7}: y^2 = x^3 - 35x + 98$, we prove $G_{2,\mathrm{alg}}^* = +1$ and derive exact algebraic $E_{-7}[2\tau_7]$ tables with clearing denominator $224$. This gives an $O(\log N(c))$ pure-integer algorithm for $\mathcal{K}_{-7}(a, c)$ ($\le \lfloor\log_{7/4} N(c)\rfloor + 1$ nearest-quotient divisions), an unconditional Schreier-Lemma proof of $\mathcal{K}_{-7}(a, c) \in \Oseven$, conjugated-shear proofs of $\mathcal{K}_{-7,+}(-1, c) = s\tau_7$ and $\mathcal{K}_{-7,+}(2, c) = 0$, and an exact pure-Eisenstein cohomology isomorphism on $\Gamma(2\tau_7)$ (cusp-boundary rank $18/18$, minor determinant $2^{27}$, full $H^1$ rank $18/18$, $\ker(\partial) = 0$).
+\item \textbf{All Four Arithmetic Two-Bridge Links Completed (Theorems~\ref{thm:link-622} and~\ref{thm:link-632}):} We construct and certify a $4$-term pure-$\mathcal{J}_{-3}$ formula with $J_\theta$-involution symmetry for $6_2^2 = S(10, 3)$ and a $3$-term pure-$\mathcal{K}_{-7}$ formula with $J_{\tau_7}$-involution symmetry for $6_3^2 = S(12, 5)$. Together with~\cite{Cvasnievschi2026}, this completes pure-integer $O(\log\|\gamma\|)$ linking-number evaluation across all four arithmetic two-bridge links (Table~\ref{tab:all-two-bridge}).
+\item \textbf{Universal Gaussian Unipotent Quasi-Periodicity \& Imaginary Branch (Theorems~\ref{thm:gaussian-unipotent} and~\ref{thm:gaussian-imag}):} Conjugating lower shears by $T_{1-r}$ yields $N_{r, q} \in \Gamma(2(1+i))$, proving universal linear shift laws for $\mathcal{K}_+(r, c + 2(1+i)rq) - \mathcal{K}_+(r, c)$ across all $r \in \Z[i]$ via $16$ basis evaluations, while Schreier certification on $\Gamma(2(1+i))$ establishes $\mathcal{K}_{-4}(a, c) \in i\Z$ with exact reciprocity $\mathcal{K}_{-4}(a, c) + \mathcal{K}_{-4}(-ic, ia) = 0$ on the imaginary admissible branch.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Complete master table of unconditional $O(\log\|\gamma\|)$ pure-integer linking-number formulas across all four arithmetic hyperbolic two-bridge knots/links ($4_1, 5_1^2, 6_2^2, 6_3^2$) and the Borromean Rings ($6_2^3$). Entries for $4_1, 5_1^2, 6_2^3$ are from~\cite{Cvasnievschi2026}; entries for $6_2^2, 6_3^2$ are proved in Theorems~\ref{thm:link-622}--\ref{thm:link-632}.}
+\label{tab:all-two-bridge}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llllrrrr@{}}
+\toprule
+Link & Schubert & Ring ($\SL_2$) & Level (cusp/$H^1$) & Formula (sym.) & $|Q|$ & Schreier & Words \\
+\midrule
+Figure-Eight $4_1$ & $S(5, 3)$ & $\Z[\omega]$ & $\Gamma(2\theta)$ ($20/20$) & $4$-term $\mathcal{J}_{-3}$ & $240$ & $0/1{,}772$ & $100/100$ \\
+Whitehead $5_1^2$ & $S(8, 3)$ & $\Z[i]$ & $\Gamma(2(1+i))$ ($12/12^*$) & $2, 2$-term $\mathcal{K}_{-4}$ & $32$ & $0/470$ & $100/100$ \\
+Two-Bridge $6_2^2$ & $S(10, 3)$ & $\Z[\omega]$ & $\Gamma(2\theta)$ ($20/20$) & $4$-term $\mathcal{J}_{-3}$ ($J_\theta$) & $30$ & $0/1{,}772$ & $200/200$ \\
+Two-Bridge $6_3^2$ & $S(12, 5)$ & $\Oseven$ & $\Gamma(2\tau_7)$ ($18/18$) & $3$-term $\mathcal{K}_{-7}$ ($J_{\tau_7}$) & $48$ & $0/356$ & $200/200$ \\
+\midrule
+Borromean $6_2^3$ & (3-comp.) & $\Z[i]$ & $\Gamma(2(1+i))$ ($12/12^*$) & $2$-term $\mathcal{K}_{-4}$ ($M_3$) & $16$ & $0/705$ & $100/100$ \\
+\bottomrule
+\end{tabular}
+\smallskip
+
+{\scriptsize $^*$On $\Gamma(2(1+i))$, odd integral $\mathcal{K}_{-4}$ spans $9/12$ and the full weighted family $W_{128}$ spans $12/12$~\cite{Cvasnievschi2026}. Here $|Q|$ denotes the order of the image of the link group modulo the congruence ideal.}
+\end{table}
+
+\section{Universal Arbitrary-Curve {$G_2^*$}-Corrected Sczech {$1$}-Cocycles}
+
+Let $\Lambda = \Z \omega_1 + \Z \omega_2 \subset \C$ ($\operatorname{Im}(\omega_2/\omega_1) > 0$) be \emph{any} lattice in $\C$, with complex elliptic curve $E = \C/\Lambda$, area $A(\Lambda) = \operatorname{Im}(\bar{\omega}_1 \omega_2)$, and Legendre constant $B(\Lambda) = \pi / A(\Lambda)$. Let $\zeta(z) = \zeta(z; \Lambda)$ and $\wp(z) = \wp(z; \Lambda)$ be the Weierstrass zeta and $\wp$-functions. Recall that the unique $\Lambda$-periodic odd completed Weierstrass zeta function takes the form
+\begin{equation}\label{eq:Z-def}
+Z(z) := \zeta(z) - c_{\wp}(\Lambda)\, z - B(\Lambda)\,\bar{z},
+\end{equation}
+where $c_{\wp}(\Lambda) \in \C$ is the unique quasi-period constant making $Z(z + \omega) = Z(z)$ for all $\omega \in \Lambda$ (specifically, for $\Lambda = \Z + \tau\Z$, $c_{\wp}(\Lambda) = \eta_1(\tau) - B(\Lambda)$ where $\eta_1(\tau) = \frac{\pi^2}{3} E_2(\tau)$). Define the non-holomorphic completed weight-$2$ Eisenstein constant
+\begin{equation}\label{eq:G2star-def}
+G_2^*(\Lambda) := -c_{\wp}(\Lambda) = B(\Lambda) - \eta_1(\tau) \quad (\text{on } \Lambda = \Z + \tau\Z).
+\end{equation}
+Note that $\partial_z Z(z) = -\wp(z) + G_2^*(\Lambda)$ and $\partial_{\bar{z}} Z(z) = -B(\Lambda)$ on $E \setminus \{O\}$, while the Laurent expansion near $z = 0$ is
+\begin{equation}\label{eq:Z-laurent}
+Z(z) = \frac{1}{z} + G_2^*(\Lambda)\, z - B(\Lambda)\, \bar{z} + O(|z|^3).
+\end{equation}
+For the two maximal-automorphism lattices $\Z[\omega]$ and $\Z[i]$, rotation by $\lambda \in \mu_6 \setminus \{\pm 1\}$ or $\mu_4 \setminus \{\pm 1\}$ forces $G_2^*(\Lambda) = 0$; on \emph{every} other lattice (including $D = -7, -8, -11, -15, -23$ and generic non-CM curves), $G_2^*(\Lambda) \neq 0$ generically.
+
+Define the regularized weight-$2$ kernel on $E$ with the exceptional convention $Z(O) = \wp_*(O) = F_2(O) := 0$:
+\begin{equation}\label{eq:F2-def}
+F_2(z) := \begin{cases}
+\dfrac{1}{2}\bigl(Z(z)^2 - \wp(z)\bigr) & z \notin \Lambda, \\[4pt]
+0 & z \in \Lambda.
+\end{cases}
+\end{equation}
+From~\eqref{eq:Z-laurent} and $\wp(z) = z^{-2} + O(|z|^2)$, the punctured expansion near $z = 0$ is
+\begin{equation}\label{eq:F2-laurent}
+F_2(z) = G_2^*(\Lambda) - B(\Lambda)\,\frac{\bar{z}}{z} + O(|z|^2) \qquad (z \to 0,\ z \neq 0),
+\end{equation}
+so $F_2$ is bounded on $E$ with a direction-dependent limit at $O$, and $\partial_{\bar{z}} F_2(z) = -B(\Lambda)\, Z(z)$ on $E \setminus \{O\}$.
+
+\begin{lemma}[Haar-Zero Identity on Arbitrary Elliptic Curves]\label{lem:haar-zero}
+For every complex elliptic curve $E = \C/\Lambda$ (CM or non-CM, with arbitrary $G_2^*(\Lambda) \in \C$), the function $F_2$ satisfies the exact doubling identity
+\begin{equation}\label{eq:F2-doubling}
+\sum_{\substack{t \in E \\ 2t = u}} F_2(t) = F_2(u) \qquad (u \in E \setminus \{O\})
+\end{equation}
+and has normalized Haar average zero:
+\begin{equation}\label{eq:F2-haar-zero}
+\frac{1}{A(\Lambda)} \int_E F_2(z)\, dA(z) = 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider $G(u) := \sum_{2t = u} F_2(t) - F_2(u)$ on $E \setminus \{O\}$. For each $u \notin \Lambda$, the four solutions $t$ of $2t = u$ are nonzero and satisfy $\frac{\partial t}{\partial \bar{u}} = 0$ and $\frac{\partial \bar{t}}{\partial \bar{u}} = \frac{1}{2}$, so by the completed-zeta distribution identity $\sum_{2t = u} Z(t) = 2 Z(u)$,
+\[
+\partial_{\bar{u}} G(u)
+= \frac{1}{2} \sum_{2t = u} (-B Z(t)) - (-B Z(u))
+= -\frac{B}{2}(2 Z(u)) + B Z(u) = 0.
+\]
+Hence $G$ is holomorphic on $E \setminus \{O\}$. As $u \to 0$ ($u \neq 0$), the three solutions $t = T_j + u/2$ near the nonzero $2$-torsion points $T_1, T_2, T_3 \in E[2]^*$ are smooth, while at the origin branch $t = u/2$, equation~\eqref{eq:F2-laurent} yields
+\[
+F_2(u/2) - F_2(u)
+= \left(G_2^* - B\frac{\bar{u}/2}{u/2} + O(|u|^2)\right)
+- \left(G_2^* - B\frac{\bar{u}}{u} + O(|u|^2)\right) = O(|u|^2) \longrightarrow 0.
+\]
+Thus $G$ is bounded near $O$, extends to a holomorphic function on the compact torus $E$, and is therefore constant. Evaluating its limit as $u \to 0$ gives
+\[
+G(u) \equiv \lim_{u \to 0} G(u)
+= \sum_{j=1}^3 F_2(T_j)
+= -\frac{1}{2}(e_1 + e_2 + e_3) = 0,
+\]
+using $Z(T_j) = 0$ (by oddness) and the Weierstrass root-sum identity $e_1 + e_2 + e_3 = 0$. This proves~\eqref{eq:F2-doubling}. Integrating~\eqref{eq:F2-doubling} over $E$ (which is valid because $F_2 \in L^\infty(E)$) and applying the degree-$4$ pushforward of multiplication by $2$ gives $4\int_E F_2\,dA = \int_E F_2\,dA$, whence $\int_E F_2\,dA = 0$.
+\end{proof}
+
+\begin{theorem}[Universal Global {$G_2^*$}-Corrected Sczech {$1$}-Cocycle]\label{thm:universal-sczech}
+Let $E = \C/\Lambda$ be any complex elliptic curve with endomorphism ring $R = \End(E)$ (either $\Z$ or an imaginary quadratic order $\mathcal{O}$ of arbitrary class number $h \ge 1$). For $M = \bigl(\begin{smallmatrix}a & b \\ c & d\end{smallmatrix}\bigr) \in \SL_2(R)$ and any row $x = (u, v) \in E^2$, set $(U', V') := x M = (au + cv, bu + dv)$ and define $\Phi_{\mathrm{Scz}}(M; u, v) \in \C$ by:
+\begin{itemize}
+\item For $c \neq 0$:
+\begin{equation}\label{eq:phi-univ-c-nz}
+\begin{aligned}
+\Phi_{\mathrm{Scz}}(M; u, v)
+:=& -\overline{\frac{a}{c}}\, F_2(u) - \overline{\frac{d}{c}}\, F_2(U')
++ \frac{1}{c} \sum_{\substack{t \in E \\ ct = u}} Z(at + v)\, Z(t) \\
+& -\mathbf{1}_{u=O}\!\left[\frac{a}{c}\wp_*(v) - \!\left(\frac{a}{c} - \overline{\frac{a}{c}}\right)\!G_2^*(\Lambda)\right]
+-\mathbf{1}_{U'=O}\!\left[\frac{d}{c}\wp_*(V') - \!\left(\frac{d}{c} - \overline{\frac{d}{c}}\right)\!G_2^*(\Lambda)\right].
+\end{aligned}
+\end{equation}
+\item For $c = 0$ (so $a d = 1$ with $a \in R^\times$, $d = a^{-1}$; put $q := b/d = ab \in R$):
+\begin{equation}\label{eq:phi-univ-c-z}
+\Phi_{\mathrm{Scz}}(M; u, v)
+:= -\bar{q}\, F_2(u)
+- \mathbf{1}_{u=O}\!\left[q\,\wp_*(v) - (q - \bar{q})\, G_2^*(\Lambda)\right].
+\end{equation}
+\end{itemize}
+Then $\Phi_{\mathrm{Scz}}$ satisfies the exact global right-action $1$-cocycle identity
+\begin{equation}\label{eq:global-cocycle}
+\Phi_{\mathrm{Scz}}(MN; x) = \Phi_{\mathrm{Scz}}(M; x) + \Phi_{\mathrm{Scz}}(N; xM)
+\qquad \text{for all } M, N \in \SL_2(R) \text{ and all } x \in E^2,
+\end{equation}
+including all exceptional rows ($u = O$, $U' = O$) and the singular origin row $x = (O, O)$, where~\eqref{eq:phi-univ-c-nz}--\eqref{eq:phi-univ-c-z} restrict to Sczech's level-$1$ homomorphism $\SL_2(R) \to (\C, +)$:
+\begin{equation}\label{eq:origin-sczech}
+\Phi_{\mathrm{Scz}}(M; O, O) = \begin{cases}
+\left(\dfrac{a+d}{c} - \overline{\dfrac{a+d}{c}}\right) G_2^*(\Lambda) + \dfrac{1}{c}\displaystyle\sum_{P \in \ker[c]^*} Z(aP)\, Z(P) & (c \neq 0), \\[10pt]
+(q - \bar{q})\, G_2^*(\Lambda) & (c = 0).
+\end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We divide the proof into three steps: generic rows, nonzero exceptional rows, and the origin row $(O, O)$.
+
+\emph{Step 1 (Generic rows).} Let $M, N \in \SL_2(R)$ and let $\mathcal{U}_{M, N} \subset E^2$ be the dense open complement of the finite union of one-dimensional subtori where any coordinate in $x$, $xM$, $xMN$, or the torsion sums vanishes. On $\mathcal{U}_{M, N}$, all indicator terms vanish and $\Phi_{\mathrm{Scz}}(M; u, v)$ is smooth. Differentiating~\eqref{eq:phi-univ-c-nz}--\eqref{eq:phi-univ-c-z} with respect to $\bar{u}$ and $\bar{v}$ using $\partial_{\bar{z}} Z = -B$, $\partial_{\bar{z}} F_2 = -B Z$, the unit homogeneity $Z(a u) = a^{-1} Z(u)$ ($a \in R^\times$, $|a| = 1 \implies a^{-1} = \bar{a}$), and the distribution identity $\sum_{ct = u} Z(at + v) = \bar{c}\, Z(U')$ (for $c \neq 0$, with $\partial_{\bar{u}}\bar{t} = 1/\bar{c}$) yields the exact differential identity
+\begin{equation}\label{eq:dbar-identity}
+\bar{\partial}_x \Phi_{\mathrm{Scz}}(M; x)
+= B(\Lambda)\bigl(Z(U')\, d\bar{V}' - Z(u)\, d\bar{v}\bigr) \qquad (x \in \mathcal{U}_{M, N}).
+\end{equation}
+Hence the cocycle defect $\Delta_{M, N}(x) := \Phi_{\mathrm{Scz}}(M; x) + \Phi_{\mathrm{Scz}}(N; xM) - \Phi_{\mathrm{Scz}}(MN; x)$ satisfies $\bar{\partial}_x \Delta_{M, N} = 0$ on $\mathcal{U}_{M, N}$. Near each generic point of every polar divisor (e.g.\ $u = 0, v \neq 0$), a direct Laurent expansion shows that the $1/u$ poles of $\frac{1}{c}\sum_{ct=u} Z(at+v)Z(t)$ cancel across $\Phi_{\mathrm{Scz}}(M; x)$, $\Phi_{\mathrm{Scz}}(N; xM)$, and $\Phi_{\mathrm{Scz}}(MN; x)$, while $F_2$ is bounded. Thus $\Delta_{M, N}$ has removable codimension-$1$ singularities and extends by Hartogs' theorem to a holomorphic function on the compact complex torus $E^2$, hence is a constant $\Delta_{M, N} \in \C$.
+
+To prove $\Delta_{M, N} = 0$, observe that $F_2 \in L^\infty(E)$ and $Z \in L^1(E)$ (its sole pole is $1/z$, integrable in $2$D area measure). For $c \neq 0$, the change of variables $(u, v) \mapsto (t, w) = (t, at + v)$ on each branch is measure-preserving, so by Tonelli's theorem $Z(at + v) Z(t) \in L^1(E^2)$ and $\iint_{E^2} Z(at + v) Z(t)\, dA(u)\, dA(v) = (\int_E Z)^2 = 0$ by oddness of $Z$. Combining this with Lemma~\ref{lem:haar-zero} ($\int_E F_2 = 0$) gives $\iint_{E^2} \Phi_{\mathrm{Scz}}(M; x)\, dA(x) = 0$ for every $M \in \SL_2(R)$. Since right multiplication by $M \in \SL_2(R)$ is a measure-preserving automorphism of $E^2$, integrating $\Delta_{M, N}(x)$ over $E^2$ yields $A(\Lambda)^2 \Delta_{M, N} = 0$, so $\Delta_{M, N} \equiv 0$ on $\mathcal{U}_{M, N}$.
+
+\emph{Step 2 (Nonzero exceptional rows).} Fix any $x = (u, v) \in E^2 \setminus \{(O, O)\}$ and choose a generic direction $h = (h_1, h_2) \in \C^2$ such that $x_t := x + t h \in \mathcal{U}_{M, N}$ for all small $t > 0$, with $H = (H_1, H_2) := h M$ and $K = (K_1, K_2) := h MN$ having nonzero first components $h_1, H_1, K_1 \neq 0$. Define the universal coboundary jet
+\[
+J_t^{\mathrm{gen}}(x, h) := \mathbf{1}_{u=O,\, v\neq O}\!\left(\frac{Z(v)}{t h_1} - \frac{(\wp(v) - G_2^*) h_2 + B\overline{h_2}}{h_1}\right).
+\]
+Expanding $\Phi_{\mathrm{Scz}}(M; x_t)$ as $t \to 0^+$ along the real ray $t > 0$ (where $\bar{t}/t = 1$):
+\begin{itemize}
+\item For $c \neq 0$ with $u = O, v \neq O$, the unique branch $t_0 = t h_1 / c$ near $O$ expands via $\partial_z Z = -\wp + G_2^*$, $\partial_{\bar{z}} Z = -B$, and~\eqref{eq:Z-laurent} as
+\begin{align*}
+\frac{1}{c} Z\!\left(v + t\!\left(\frac{a}{c} h_1 + h_2\right)\!\right) Z\!\left(\frac{t h_1}{c}\right)
+&= \frac{Z(v)}{t h_1} + \left(\frac{a}{c} + \frac{h_2}{h_1}\right)\!(-\wp(v) + G_2^*) \\
+&\quad - B\left(\overline{\frac{a}{c}}\,\frac{\overline{h_1}}{h_1} + \frac{\overline{h_2}}{h_1}\right) + O(t),
+\end{align*}
+while $-\overline{\frac{a}{c}} F_2(t h_1) = -\overline{\frac{a}{c}} G_2^* + B\overline{\frac{a}{c}}\,\frac{\overline{h_1}}{h_1} + O(t^2)$ by~\eqref{eq:F2-laurent}. Adding the two cancels $B\overline{\frac{a}{c}}\,\frac{\overline{h_1}}{h_1}$ identically and yields $-\frac{a}{c}\wp(v) + (\frac{a}{c} - \overline{\frac{a}{c}}) G_2^* + J_t^{\mathrm{gen}}(x, h) + O(t)$.
+\item Symmetrically, for $c \neq 0$ with $U' = O, V' \neq O$, substituting $M^{-1}$ shows that the unique branch with $a t_* + v = O$ combined with $-\overline{\frac{d}{c}} F_2(t H_1)$ yields $-\frac{d}{c}\wp(V') + (\frac{d}{c} - \overline{\frac{d}{c}}) G_2^* - J_t^{\mathrm{gen}}(xM, hM) + O(t)$.
+\item For $c = 0$ ($a \in R^\times$, $d = a^{-1}$, $q = b/d = ab$) with $u = O, v \neq O$, we have $U' = O$, $V' = a^{-1} v$, $H_1 = a h_1$, $H_2 = b h_1 + a^{-1} h_2$. Using the exact lattice-unit homogeneities $Z(a^{-1} v) = a Z(v)$, $\wp(a^{-1} v) = a^2 \wp(v)$, and $a^2 G_2^*(\Lambda) = G_2^*(\Lambda)$ (since $G_2^*(\Lambda) = 0$ whenever $a^2 \neq 1$), we obtain
+\[
+\frac{Z(a^{-1} v)}{t (a h_1)} = \frac{Z(v)}{t h_1}, \qquad
+J_t^{\mathrm{gen}}(x, h) - J_t^{\mathrm{gen}}(xM, hM)
+= q\,\wp(v) - q\,G_2^* + B\bar{q}\,\frac{\overline{h_1}}{h_1}.
+\]
+Adding $-\bar{q}\, F_2(t h_1) = -\bar{q}\, G_2^* + B\bar{q}\,\frac{\overline{h_1}}{h_1} + O(t^2)$ produces~\eqref{eq:phi-univ-c-z} plus $J_t^{\mathrm{gen}}(x, h) - J_t^{\mathrm{gen}}(xM, hM) + O(t)$.
+\end{itemize}
+In every case, $\Phi_{\mathrm{Scz}}(M; x_t) = \Phi_{\mathrm{Scz}}(M; x) + J_t^{\mathrm{gen}}(x, h) - J_t^{\mathrm{gen}}(xM, hM) + O(t)$. The coboundary $J_t^{\mathrm{gen}}$ telescopes identically in $\Delta_{M, N}(x_t) = 0$; letting $t \to 0^+$ proves~\eqref{eq:global-cocycle} for all $x \neq (O, O)$.
+
+\emph{Step 3 (The singular origin row $x = (O, O)$).} Set $x_t := t h$ ($t > 0$) with $h = (h_1, h_2) \in \C^2$ generic so $h_1, H_1, K_1 \neq 0$, where $H = h M$ and $K = h MN$. For $c \neq 0$, multiplying $Z(t H_1/c) = \frac{c}{t H_1} + G_2^*\frac{t H_1}{c} - B\frac{t\overline{H_1}}{\bar{c}} + O(t^3)$ by $Z(t h_1/c) = \frac{c}{t h_1} + G_2^*\frac{t h_1}{c} - B\frac{t\overline{h_1}}{\bar{c}} + O(t^3)$ and dividing by $c$ gives the $t_0 = t h_1/c$ contribution
+\[
+\frac{1}{c} Z\!\left(\frac{t H_1}{c}\right) Z\!\left(\frac{t h_1}{c}\right)
+= \frac{c}{t^2 h_1 H_1}
++ G_2^*\!\left(\frac{H_1}{c h_1} + \frac{h_1}{c H_1}\right)
+- B\!\left(\frac{\overline{H_1}}{\bar{c}\, h_1} + \frac{\overline{h_1}}{\bar{c}\, H_1}\right) + O(t^2).
+\]
+Using $H_1 = a h_1 + c h_2$ and $h_1 = d H_1 - c H_2$ (from $\det M = 1$), we have the exact rational identities
+\begin{align*}
+\frac{H_1}{c h_1} &= \frac{a}{c} + \frac{h_2}{h_1}, &
+\frac{h_1}{c H_1} &= \frac{d}{c} - \frac{H_2}{H_1}, \\
+\frac{\overline{H_1}}{\bar{c}\, h_1} &= \overline{\frac{a}{c}}\,\frac{\overline{h_1}}{h_1} + \frac{\overline{h_2}}{h_1}, &
+\frac{\overline{h_1}}{\bar{c}\, H_1} &= \overline{\frac{d}{c}}\,\frac{\overline{H_1}}{H_1} - \frac{\overline{H_2}}{H_1}.
+\end{align*}
+Adding the remaining two terms $-\overline{\frac{a}{c}} F_2(t h_1) - \overline{\frac{d}{c}} F_2(t H_1) = -\overline{\frac{a+d}{c}} G_2^* + B\bigl(\overline{\frac{a}{c}}\frac{\overline{h_1}}{h_1} + \overline{\frac{d}{c}}\frac{\overline{H_1}}{H_1}\bigr) + O(t^2)$ cancels every $\overline{h_1}/h_1$ and $\overline{H_1}/H_1$ term identically. Setting
+\[
+J_0(h) := G_2^*(\Lambda)\,\frac{h_2}{h_1} - B(\Lambda)\,\frac{\overline{h_2}}{h_1},
+\]
+we obtain for $c \neq 0$---and identically for $c = 0$, where $c/(t^2 h_1 H_1) = 0$ and $-\bar{q} F_2(t h_1) = (q - \bar{q}) G_2^* + J_0(h) - J_0(hM) + O(t^2)$---the asymptotic expansion
+\begin{equation}\label{eq:origin-asymptotic}
+\Phi_{\mathrm{Scz}}(M; t h)
+= \frac{c_M}{t^2 h_1 H_1} + \Phi_{\mathrm{Scz}}(M; O, O) + J_0(h) - J_0(hM) + O(t^2).
+\end{equation}
+In the cocycle sum $\Delta_{M, N}(t h) = 0$, the coboundary $J_0(h) - J_0(hM)$ telescopes immediately, while the $O(t^{-2})$ polar terms satisfy the exact $\SL_2$ identity (verified in Lean~4 as \texttt{sl2\_\allowbreak origin\_\allowbreak polar\_\allowbreak telescoping\_\allowbreak identity}):
+\begin{equation}\label{eq:polar-telescoping}
+\frac{c_M}{h_1 H_1} + \frac{c_N}{H_1 K_1} = \frac{c_{MN}}{h_1 K_1}
+\qquad (\text{since } c_M K_1 + c_N h_1 = (c_M a_N + d_M c_N) H_1 \text{ by } \det M = 1).
+\end{equation}
+Letting $t \to 0^+$ yields $\Phi_{\mathrm{Scz}}(MN; O, O) = \Phi_{\mathrm{Scz}}(M; O, O) + \Phi_{\mathrm{Scz}}(N; O, O)$ identically.
+\end{proof}
+
+\begin{corollary}[Universal Zero-Boundary Bianchi Homomorphisms for All {$h_K \ge 1$}]\label{cor:universal-bianchi}
+Let $E = \C/\Lambda$ be any CM elliptic curve with $\End(E) = \OK$ (of arbitrary class number $h_K \ge 1$), marked by $U \in E[\mathfrak{n}]^* \setminus E[2]$ ($\mathfrak{n} \subset \OK$), and let $\mathfrak{m} := (2) \cap \mathfrak{n}$. With $r_j := \Res_{T_j}(1/f_U)$ ($T_1, T_2, T_3 \in E[2]^*$, satisfying $\sum_{j=1}^3 r_j = 0$) and the weighted Sczech functional
+\begin{equation}\label{eq:W-scz-def}
+W_{\mathrm{Scz}}^{E, U}(M; a_0, c_0)
+:= \frac{1}{4}\sum_{j=1}^3 r_j \sum_{w \in \{O, U, -U\}} c_w \sum_{u_k \in \{O, U, -U\}} d_k\,
+\Phi_{\mathrm{Scz}}\bigl(M;\, c_0(w - T_j),\, a_0 T_j + u_k\bigr),
+\end{equation}
+where $(c_O, c_U, c_{-U}) = (2, -1, -1)$ and $(d_O, d_U, d_{-U}) = (-2, 1, 1)$:
+\begin{enumerate}
+\item On the principal congruence subgroup $\Gamma(\mathfrak{m}) \trianglelefteq \SL_2(\OK)$, the map $M \mapsto W_{\mathrm{Scz}}^{E, U}(M; a_0, c_0)$ is an exact zero-defect group homomorphism $\Gamma(\mathfrak{m}) \to (\C, +)$ for every $(a_0, c_0) \in (\OK/\mathfrak{m})^2$.
+\item For every $M = \bigl(\begin{smallmatrix}a & b \\ c & d\end{smallmatrix}\bigr) \in \SL_2(\OK)$ whose first column is admissible---meaning $c \neq 0$, $(c, 2\mathfrak{n}) = 1$, and $a U \in \{\pm U\}$---all $F_2$, $\wp_*$, and $G_2^*$ boundary terms cancel identically (the new terminal $G_2^*$ term $(\frac{d}{c} - \overline{\frac{d}{c}})G_2^*$ is independent of $j$ and vanishes by $\sum_{j=1}^3 r_j = 0$, Lean~4 \texttt{universal\_\allowbreak g2\_\allowbreak star\_\allowbreak terminal\_\allowbreak cancellation}), leaving the exact column evaluation
+\begin{equation}\label{eq:W-scz-equals-D}
+W_{\mathrm{Scz}}^{E, U}(M; a, c) = \frac{\mathcal{D}_{E, U}(a, c)}{c}.
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part~(1) is immediate from Theorem~\ref{thm:universal-sczech}: any $M \in \Gamma(\mathfrak{m})$ acts trivially on $E[\mathfrak{m}]$, hence fixes every row $(c_0(w - T_j), a_0 T_j + u_k) \in E[\mathfrak{m}]^2$. For Part~(2), since $(c, 2\mathfrak{n}) = 1$, we have $u = c(w - T_j) \neq O$ for all $j \in \{1, 2, 3\}$ and $w \in \{O, \pm U\}$ (since $2 w \neq O$ for $w = \pm U$ and $T_j \in E[2]^*$), while the $F_2(u)$ term is independent of $u_k$ and vanishes by $\sum_k d_k = 0$. Similarly, $U' = a u + c v = c(a w + u_k)$ is independent of $j$: hence both $-\overline{d/c}\, F_2(U')$ and the terminal $G_2^*$-correction $\mathbf{1}_{U'=O}(\frac{d}{c} - \overline{\frac{d}{c}})G_2^*(\Lambda)$ vanish identically by $\sum_{j=1}^3 r_j = 0$ (Lean~4 \texttt{universal\_\allowbreak g2\_\allowbreak star\_\allowbreak terminal\_\allowbreak cancellation}).
+
+For the remaining exceptional term $-\frac{d}{c}\mathbf{1}_{U'=O}\wp_*(V')$, note that $U' = c(aw + u_k) = O$ holds if and only if $u_k = -a w$ (since $(c, \mathfrak{n}) = 1$ and $a w + u_k \in E[\mathfrak{n}]$), in which case $\det M = a d - b c = 1$ yields
+\[
+V' = b u + d v = (a d - b c) T_j + b c w + d(-a w) = T_j - w.
+\]
+Summing over the three vanishing pairs $(w, -aw)$ gives weights $c_w d_{-aw} = -4$ at $w = O$ and $c_w d_{-aw} = -1$ at $w = \pm U$ (since $a U \in \{\pm U\}$). Differentiating $1/f_U(z) = \sum_{j=1}^3 r_j Z(z - T_j)$ using $\partial_z Z = -\wp + G_2^*$ and $\sum_{j=1}^3 r_j = 0$ gives $(1/f_U)'(z) = -\sum_{j=1}^3 r_j \wp(z - T_j)$. Because $f_U$ has simple-pole residues $(-1, +\frac{1}{2}, +\frac{1}{2})$ at $(O, U, -U)$, we have $(1/f_U)'(O) = -1$ and $(1/f_U)'(\pm U) = +2$, whence
+\[
+\sum_{j=1}^3 r_j \Bigl(-4\wp(T_j) - \wp(T_j - U) - \wp(T_j + U)\Bigr)
+= 4(1/f_U)'(O) + (1/f_U)'(U) + (1/f_U)'(-U)
+= 4(-1) + 2 + 2 = 0.
+\]
+Thus every boundary and exceptional term vanishes identically. Finally, in the torsion sum $\sum_{ct = u} Z(at + v) Z(t)$, writing $t = P + w - T_j$ ($P \in \ker[c]$) cancels the $P = O$ term by the removable-singularity balance at $a t + v = a w + u_k = O$ (where $Z(O) = 0$) and leaves precisely $\mathcal{D}_{E, U}(a, c) / c$ as in~\cite[Theorem~6.2]{Cvasnievschi2026}.
+\end{proof}
+
+\begin{remark}[Cleanliness of the Derivative Proof]
+The identity $\sum_{j=1}^3 r_j \bigl(4\wp(T_j) + \wp(T_j - U) + \wp(T_j + U)\bigr) = -\bigl(4(1/f_U)'(O) + (1/f_U)'(U) + (1/f_U)'(-U)\bigr) = -(4(-1) + 2 + 2) = 0$ in the proof of Corollary~\ref{cor:universal-bianchi} uses only the universal residues $(-1, +\frac{1}{2}, +\frac{1}{2})$ of $f_U$ at $(O, +U, -U)$ and holds on \emph{every} marked elliptic curve $(E, U)$ without any curve-specific computation.
+\end{remark}
+
+Table~\ref{tab:universal-sczech} summarizes our $42$-digit independent numerical certification of Theorem~\ref{thm:universal-sczech} across $384$ cocycle checks spanning class numbers $h_K \in \{1, 2, 3\}$ and a non-CM curve, covering generic, nonzero exceptional, and origin $(O, O)$ rows.
+
+\begin{table}[t]
+\centering
+\caption{Independent $42$-digit certification of Theorem~\ref{thm:universal-sczech} across six curves ($64$ cocycle checks per curve across $4 \times 4$ matrix pairs and $4$ rows including $(O, O)$, $(O, \tfrac{1}{2})$, $(\tfrac{1}{2}, O)$, and a generic row; certified JSON \texttt{universal\_\allowbreak sczech\_\allowbreak and\_\allowbreak two\_\allowbreak bridge\_\allowbreak audit.json}).}
+\label{tab:universal-sczech}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Curve / Lattice ($\tau$) & Checks & $|G_2^*(\Lambda)|$ & $\max|\Phi_{\mathrm{Scz}}(M; O, O)|$ & $\max|\Delta\Phi_{\mathrm{Scz}}|$ \\
+\midrule
+$D = -7$ ($h = 1$, $\frac{1+\sqrt{-7}}{2}$) & $64$ & $0.93442354$ & $2.47225230$ & $7.58 \times 10^{-40}$ \\
+$D = -8$ ($h = 1$, $\sqrt{-2}$) & $64$ & $1.05749891$ & $2.99105860$ & $1.02 \times 10^{-40}$ \\
+$D = -11$ ($h = 1$, $\frac{1+\sqrt{-11}}{2}$) & $64$ & $1.39777276$ & $4.63588779$ & $5.63 \times 10^{-41}$ \\
+$D = -15$ ($h = 2$, $\frac{1+\sqrt{-15}}{2}$) & $64$ & $1.66796703$ & $6.46000854$ & $7.32 \times 10^{-41}$ \\
+$D = -23$ ($h = 3$, $\frac{1+\sqrt{-23}}{2}$) & $64$ & $1.97975603$ & $9.49457637$ & $3.42 \times 10^{-41}$ \\
+Non-CM ($\tau = 0.2 + 1.3i$) & $64$ & $0.86661748$ & $0.00000000$ & $7.27 \times 10^{-41}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pure-Algebraic {$D = -7$} Reciprocity ({$\mathcal{K}_{-7} \in \Oseven$}) and Pure-Eisenstein Cohomology}
+
+We now specialize Theorem~\ref{thm:universal-sczech} and Corollary~\ref{cor:universal-bianchi} to the norm-Euclidean Bianchi ring
+\[
+\Oseven := \Z[\tau_7], \qquad \tau_7 := \frac{1 + \sqrt{-7}}{2}, \qquad \tau_7^2 = \tau_7 - 2, \qquad N(a + b\tau_7) = a^2 + ab + 2b^2,
+\]
+where $\sqrt{-7} = 2\tau_7 - 1$, $\bar{\tau}_7 = 1 - \tau_7$, and $2 = \tau_7\bar{\tau}_7$ splits completely.
+
+\subsection{Exact Algebraic Geometry of {$E_{-7}[2\tau_7]$} and {$G_{2,\mathrm{alg}}^* = +1$}}
+Consider the canonical $j = -3375$ CM curve
+\begin{equation}\label{eq:E7-model}
+E_{-7} : y^2 = x^3 - 35 x + 98 \qquad (g_2 = 140,\quad g_3 = -392,\quad \wp'' = 6\wp^2 - 70),
+\end{equation}
+uniformized by $\Lambda_{\mathrm{alg}} = \Omega(\Z + \tau_7 \Z)$ with Weierstrass invariants $g_2(\Lambda_{\mathrm{alg}}) = 140$, $g_3(\Lambda_{\mathrm{alg}}) = -392$. Notice that the three $2$-torsion abscissae factor explicitly over $\Oseven$:
+\[
+x^3 - 35 x + 98 = (x + 7)(x^2 - 7x + 14) = (x - e_0)(x - e_1)(x - e_2),
+\]
+with $e_0 = \wp(T_0) = -7$ ($T_0 = \tfrac{1}{2}$), $e_1 = \wp(T_1) = 3 + \tau_7$ ($T_1 = \tfrac{\tau_7}{2} \in \ker[\bar{\tau}_7]^*$), and $e_2 = \wp(T_2) = 4 - \tau_7 = -\sqrt{-7}\,\tau_7$ ($T_2 = \tfrac{1+\tau_7}{2} \in \ker[\tau_7]^*$). Choose the marked $4$-torsion point
+\[
+U := \frac{1}{\tau_7^2} \equiv \frac{1 + \tau_7}{2\tau_7} \pmod{\Lambda},
+\]
+whose annihilator ideal is $\mathfrak{n} = (\tau_7^2)$ (norm $4$) and which satisfies $2U = T_2$. The common congruence ideal is $\mathfrak{m} = (2) \cap (\tau_7^2) = (2\tau_7)$ (norm $8$, $\Z$-basis $\{4, 2\tau_7\}$), so $E_{-7}[2\tau_7] \cong \Oseven/(2\tau_7)$ has exactly $8$ points: $O$, $T_0, T_1, T_2$, $\pm U$, and $\pm(U + T_0)$.
+
+\begin{proposition}[Exact Algebraic Values on {$E_{-7}[2\tau_7]$} and {$G_{2,\mathrm{alg}}^* = +1$}]\label{prop:e7-algebra}
+On the canonical model $E_{-7}: y^2 = x^3 - 35x + 98$:
+\begin{enumerate}
+\item The completed Eisenstein constant is \emph{exactly} $G_{2,\mathrm{alg}}^*(\Lambda_{\mathrm{alg}}) = +1$.
+\item The four non-$2$-torsion points of $E_{-7}[2\tau_7]$ have abscissae $\wp(\pm U) = \sqrt{-7} = -1 + 2\tau_7$ and $\wp(\pm(U + T_0)) = 7 - 2\sqrt{-7} = 9 - 4\tau_7$, with exact completed-zeta squares, cross-product, and $F_2$-values:
+\begin{align*}
+Z(U)^2 &= \frac{4 + 6\tau_7}{8}, & Z(U + T_0)^2 &= \frac{44 - 18\tau_7}{8}, & Z(U) Z(U + T_0) &= \frac{20 + 2\tau_7}{8}, \\
+F_2(U) &= \frac{12 - 10\tau_7}{16}, & F_2(U + T_0) &= \frac{-28 + 14\tau_7}{16}.
+\end{align*}
+\item The $2$-torsion residues $r_j = \Res_{T_j}(1/f_U) = (e_j - \wp(U))/\prod_{k\neq j}(e_j - e_k)$ equal
+\[
+r_0 = \frac{-3 - \tau_7}{56}, \qquad r_1 = \frac{-1 - 5\tau_7}{56}, \qquad r_2 = \frac{4 + 6\tau_7}{56} \qquad (r_0 + r_1 + r_2 = 0),
+\]
+and the minimal positive integer clearing all $243$ products $r_j \cdot \{F_2(P), \wp_*(P), G_{2,\mathrm{alg}}^*, Z(P)Z(Q)\}$ ($P, Q \in E_{-7}[2\tau_7]$) into $\Oseven$ is exactly $224$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), consider $H_{\tau_7}(z) := Z(\tau_7 z) - \bar{\tau}_7 Z(z)$ on $E_{-7}$. Since $\partial_{\bar{z}} H_{\tau_7} = \bar{\tau}_7(-B) - \bar{\tau}_7(-B) = 0$, $H_{\tau_7}$ is meromorphic and odd, with simple poles solely at $O$ (residue $\frac{1}{\tau_7} - \bar{\tau}_7 = \frac{1 - 2}{\tau_7} = -\frac{1}{\tau_7}$, as $\tau_7\bar{\tau}_7 = 2$) and at the unique nonzero point $T_2 \in \ker[\tau_7]^*$ (residue $+\frac{1}{\tau_7}$). By Liouville's theorem, $H_{\tau_7}(z) = \frac{\wp'(z)}{2\tau_7(\wp(z) - e_2)}$ identically. Expanding both sides at $z = 0$ using~\eqref{eq:Z-laurent} gives
+\[
+H_{\tau_7}(z) = -\frac{1}{\tau_7 z} + (\tau_7 - \bar{\tau}_7) G_{2,\mathrm{alg}}^*\, z + O(z^3),
+\qquad
+\frac{\wp'(z)}{2\tau_7(\wp(z) - e_2)} = -\frac{1}{\tau_7 z} - \frac{e_2}{\tau_7}\, z + O(z^3).
+\]
+Equating the $O(z)$ coefficients and using $\tau_7 - \bar{\tau}_7 = \sqrt{-7}$ and $e_2 = 4 - \tau_7 = -\sqrt{-7}\,\tau_7$ yields
+\[
+G_{2,\mathrm{alg}}^* = -\frac{e_2}{\tau_7 \sqrt{-7}} = -\frac{-\sqrt{-7}\,\tau_7}{\tau_7 \sqrt{-7}} = +1.
+\]
+For~(2), since $2 U = 2(U + T_0) = T_2 \in E_{-7}[2]^*$ satisfies $Z(2P) = 0$, the duplication formula $Z(2P) = 2 Z(P) + \frac{\wp''(P)}{2\wp'(P)}$ yields $Z(P) = -\frac{\wp''(P)}{4\wp'(P)}$ for $P \in \{U, U + T_0\}$, whence $Z(P)^2 = \frac{(6x_P^2 - 70)^2}{64(x_P^3 - 35x_P + 98)}$. Moreover, the addition law $Z(U + T_0) = Z(U) + Z(T_0) + \frac{\wp'(U)}{2(\wp(U) - e_0)}$ (with $Z(T_0) = 0$) multiplied by $Z(U) = -\frac{\wp''(U)}{4\wp'(U)}$ cancels $\wp'(U)$ completely without any square-root sign ambiguity:
+\[
+Z(U) Z(U + T_0) = Z(U)^2 - \frac{\wp''(U)}{8(\wp(U) - e_0)} = \frac{4 + 6\tau_7}{8} + \frac{112}{8(7 + \sqrt{-7})} = \frac{20 + 2\tau_7}{8}.
+\]
+The exact rational evaluations of $Z(U)^2$, $Z(U+T_0)^2$, $F_2(U)$, $F_2(U+T_0)$, and $56 r_j$ are elementary identities in $\Q(\sqrt{-7})$ (machine-checked in Lean~4 by \texttt{e7\_\allowbreak disc\_\allowbreak neg7\_\allowbreak two\_\allowbreak torsion\_\allowbreak and\_\allowbreak g2\_\allowbreak star}, \texttt{e7\_\allowbreak disc\_\allowbreak neg7\_\allowbreak duplication\_\allowbreak u\_\allowbreak and\_\allowbreak ut0}, and \texttt{e7\_\allowbreak disc\_\allowbreak neg7\_\allowbreak residue\_\allowbreak zero\_\allowbreak sum}). Computing the least common multiple of the rational denominators across all $243$ products $r_j \cdot \{F_2, \wp_*, 1, Z \cdot Z\}$ gives $224$ exactly.
+\end{proof}
+
+\subsection{Pure-Integer {$O(\log N(c))$} Evaluation and Unconditional {$\Oseven$}-Integrality}
+Multiplying~\eqref{eq:W-scz-def} by $4 \cdot 224 = 896$ produces a zero-floating-point integer-valued cocycle $W_{896}(M; a_0, c_0) \in \Oseven$ evaluated strictly from the precomputed $E_{-7}[2\tau_7]$ tables of Proposition~\ref{prop:e7-algebra} along the Euclidean generator factorization of $M \in \SL_2(\Oseven)$ into $S = \bigl(\begin{smallmatrix}0 & -1 \\ 1 & 0\end{smallmatrix}\bigr)$ and $T_q = \bigl(\begin{smallmatrix}1 & q \\ 0 & 1\end{smallmatrix}\bigr)$ (note that $\Oseven^\times = \{\pm 1\}$, so diagonal termination requires at most $S^2 = -I$).
+
+\begin{theorem}[Unconditional {$\Oseven$}-Integrality and {$O(\log N(c))$} Evaluation of {$\mathcal{K}_{-7}$}]\label{thm:k7-integrality}
+Define $\mathcal{K}_{-7}(a, c) := \mathcal{D}_{E_{-7}, U}(a, c) / c$ on the admissible domain of coprime pairs $(a, c) \in \Oseven^2$ satisfying $c \neq 0$, $2 \nmid N(c)$ (equivalently $\gcd(c, 2\tau_7) = 1$), and $a U \in \{\pm U\}$ (equivalently $a \equiv \pm 1 \pmod{\tau_7^2}$, i.e.\ $a \bmod 2\tau_7 \in \{1, 3, 1+\tau_7, 3+\tau_7\}$). Then:
+\begin{enumerate}
+\item \emph{Exact $O(\log N(c))$ evaluation:} Nearest-quotient Euclidean division in $\Oseven$ shrinks norms by at most the exact Voronoi covering radius $\frac{4}{7}$ at every step (Lean~4 \texttt{o7\_\allowbreak norm\_\allowbreak multiplicativity\_\allowbreak and\_\allowbreak voronoi\_\allowbreak bound}), so the pure-integer cocycle evaluator computes $896\,\mathcal{K}_{-7}(a, c) = W_{896}(M; a, c)$ in at most $\lfloor \log_{7/4} N(c) \rfloor + 1 \le 1.24\,\log_2 N(c) + 1$ nearest-quotient divisions in $\Oseven$, with zero floating-point arithmetic.
+\item \emph{Unconditional unit-denominator integrality:} For \emph{every} admissible coprime pair $(a, c) \in \Oseven^2$,
+\[
+\mathcal{K}_{-7}(a, c) \in \Oseven,
+\qquad
+\text{and}
+\qquad
+\mathcal{K}_{-7}(a, c) + \mathcal{K}_{-7}(c, a) = 0
+\]
+whenever $(c, a)$ is also admissible.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1): In $\Oseven$, the nearest nonzero lattice points to $0$ are $\pm 1$ (norm $1$) and $\pm\tau_7, \pm(1-\tau_7)$ (norm $2$). Writing $z = x + y\tau_7 = u + \frac{\sqrt{-7}}{2} v$ ($u = x + y/2$, $v = y$), the Voronoi Dirichlet hexagon is defined by $|u| \le \frac{1}{2}$ and $2|u| + 7|v| \le 4$. On this region,
+\[
+u^2 + \frac{7}{4} v^2
+\le u^2 + \frac{1}{28}(4 - 2|u|)^2
+= \frac{4}{7} - \frac{4}{7}|u|(1 - 2|u|) \le \frac{4}{7},
+\]
+attained at the six Voronoi vertices $(\pm\frac{1}{2}, \pm\frac{3}{7})$. Hence every nearest-quotient step satisfies $N(r) \le \frac{4}{7} N(c)$, giving the bound $\lfloor \log_{7/4} N(c) \rfloor + 1$ divisions. Since $W_{896}(M; a, c)$ is independent of the second column on admissible first columns (Corollary~\ref{cor:universal-bianchi}(2)), the final right shear $T_{q_{\mathrm{end}}}$ may be omitted and no Bézout pre-pass is required.
+
+Part~(2): Let $Q_7 := \SL_2(\Oseven)/\Gamma(2\tau_7) \cong \SL_2(\Oseven/(2\tau_7))$. Because $(2) = (\tau_7)(\bar{\tau}_7)$ splits into distinct primes of norm $2$ in $\Oseven$, we have $(2\tau_7) = (\tau_7^2)(\bar{\tau}_7)$ with $\Oseven/(\bar{\tau}_7) \cong \F_2$ and $\Oseven/(\tau_7^2) \cong \Z/4\Z$ (as $2 = \tau_7(1-\tau_7) \notin (\tau_7^2)$ while $4 = 2\tau_7(1-\tau_7) \in (\tau_7^2)$). By the Chinese Remainder Theorem, $\Oseven/(2\tau_7) \cong (\Z/4\Z) \times \F_2$, so $|\SL_2(\Oseven/(2\tau_7))| = |\SL_2(\Z/4\Z)| \cdot |\SL_2(\F_2)| = 48 \cdot 6 = 288$. A deterministic BFS over the generators $\{S, T_1, T_{\tau_7}\}$ produces all $288$ coset representatives $R_7$ and all $178$ distinct non-trivial Schreier generators $S_7$ of $\Gamma(2\tau_7)$. Every $M \in \SL_2(\Oseven)$ factors as $M = \gamma r$ with $\gamma \in \Gamma(2\tau_7) = \langle S_7 \rangle$ and $r \in R_7$. By Corollary~\ref{cor:universal-bianchi}(1) and the right-action cocycle law, $W_{896}(\gamma r; a_0, c_0) = W_{896}(\gamma; a_0, c_0) + W_{896}(r; a_0, c_0)$ whenever $r$ has first column $(a_0, c_0) \pmod{2\tau_7}$. Exact pure-integer evaluation (\texttt{certify\_\allowbreak o7\_\allowbreak schreier\_\allowbreak theorems}) verifies $896 \mid W_{896}(s; a_0, c_0)$ across all $178 \times 4 \times 2 = 1{,}424$ Schreier admissible pairs ($0$ failures) and across all $64$ admissible coset representatives $r \in R_7$ ($0$ failures; in fact all $64$ coset reps evaluate to $0$). Thus $W_{896}(M; a, c) \in 896\,\Oseven$, proving $\mathcal{K}_{-7}(a, c) \in \Oseven$ unconditionally.
+\end{proof}
+
+Independent $45$-digit cross-checks against direct Jacobi-theta evaluations of~\eqref{eq:def-D} across $20$ admissible pairs give maximum discrepancy $1.49 \times 10^{-44}$, and $20$ random $256$-bit admissible pairs in $\Oseven$ satisfy exact zero-constant reciprocity $\mathcal{K}_{-7}(a, c) + \mathcal{K}_{-7}(c, a) = 0$ with at most $102$ divisions (versus the theoretical worst-case bound $318$, i.e.\ $\le 0.40$ divisions per bit of $N(c)$).
+
+\subsection{Primary Closed Forms via Conjugated Shears and Exhaustive Height Census}
+Call a modulus $c = r + s\tau_7 \in \Oseven$ \emph{primary} if $c \equiv 1 \pmod{2\tau_7}$ (equivalently $r \equiv 1 \pmod 4$, $s \equiv 0 \pmod 2$). For any $k \in \Oseven$ coprime to $c$, define the positive branch $\mathcal{K}_{-7,+}(k, c) := \mathcal{K}_{-7}(a, c)$ using the unique representative $a \equiv k \pmod c$, $a \equiv 1 \pmod{2\tau_7}$ (so $a U = +U$).
+
+\begin{proposition}[Primary Closed Forms of {$\mathcal{K}_{-7,+}$} via Conjugated Shears]\label{prop:k7-primary}
+For every primary modulus $c = r + s\tau_7 \equiv 1 \pmod{2\tau_7}$ ($c \neq 1$),
+\begin{equation}\label{eq:k7-closed-forms}
+\mathcal{K}_{-7,+}(-1, c) = s\,\tau_7, \qquad \mathcal{K}_{-7,+}(2, c) = 0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $k = -1$, take $a = 2c - 1 \equiv 1 \pmod{2\tau_7}$ and $M_{-1}(c) := \bigl(\begin{smallmatrix}2c - 1 & -2 \\ c & -1\end{smallmatrix}\bigr) \in \SL_2(\Oseven)$. Setting $H := M_{-1}(1) = \bigl(\begin{smallmatrix}1 & -2 \\ 1 & -1\end{smallmatrix}\bigr)$ and $L_{1-c} := \bigl(\begin{smallmatrix}1 & 0 \\ 1-c & 1\end{smallmatrix}\bigr) \in \Gamma(2\tau_7)$, we have the exact conjugated-shear factorization $M_{-1}(c) = H L_{1-c} = (H L_{1-c} H^{-1}) H$ (Lean~4 \texttt{k\_\allowbreak neg7\_\allowbreak primary\_\allowbreak conjugated\_\allowbreak shear\_\allowbreak identities}). By normality of $\Gamma(2\tau_7)$, $N_c := H L_{1-c} H^{-1} \in \Gamma(2\tau_7)$ fixes $(1, 1) \pmod{2\tau_7}$, so the right-action cocycle law yields
+\[
+W_{896}(M_{-1}(c); 1, 1) = W_{896}(N_c; 1, 1) + W_{896}(H; 1, 1) = W_{896}(N_c; 1, 1)
+\]
+since $W_{896}(H; 1, 1) = 896\,\mathcal{K}_{-7}(1, 1) = 0$. Because $z \mapsto H L_z H^{-1}$ is a group homomorphism $(2\tau_7)\Oseven \to \Gamma(2\tau_7)$, $W_{896}(N_c; 1, 1)/896$ is $\Z$-linear in $c - 1 = 4m + 2n\tau_7$ ($s = 2n$). Direct pure-integer evaluation at the two $\Z$-basis generators gives $0$ at $c = 5$ ($4$) and $2\tau_7$ at $c = 1 + 2\tau_7$ ($2\tau_7$), proving $\mathcal{K}_{-7,+}(-1, c) = n(2\tau_7) = s\tau_7$.
+
+For $k = 2$, write $c = 1 + 2q$ with $q = 2m + n\tau_7$ and decompose $q = q' + r_0$ with $q' \in (2\tau_7) = 4\Z + 2\tau_7\Z$ and $r_0 \in \{0, 2, \tau_7, 2+\tau_7\}$. Taking $a = 2 - c = 1 - 2q \equiv 1 \pmod{2\tau_7}$, $M_2(1 + 2q) := \bigl(\begin{smallmatrix}1 - 2q & q - 1 \\ 1 + 2q & -q\end{smallmatrix}\bigr)$, and $H_1 := T_{-1} S = \bigl(\begin{smallmatrix}-1 & -1 \\ 1 & 0\end{smallmatrix}\bigr)$, we have the exact factorization
+\[
+M_2(1 + 2(q' + r_0)) = (H_1 T_{-q'} H_1^{-1})\, M_2(1 + 2 r_0)
+\]
+(Lean~4 \texttt{k\_\allowbreak neg7\_\allowbreak primary\_\allowbreak conjugated\_\allowbreak shear\_\allowbreak identities}), with $H_1 T_{-q'} H_1^{-1} \in \Gamma(2\tau_7)$. Applying the right-action cocycle law and evaluating $W_{896}(\cdot; 1, 1)$ on the two basis shears $q' \in \{4, 2\tau_7\}$ and the four base residues $r_0 \in \{0, 2, \tau_7, 2+\tau_7\}$ gives $0$ in all six cases, proving $\mathcal{K}_{-7,+}(2, c) = 0$ identically.
+\end{proof}
+
+Across all $70$ primary moduli with $1 < N(c) \le 250$, both closed forms and the intermediate conjugated-shear identity match $70/70$. An exhaustive census over all $28$ primary moduli with $1 < N(c) \le 100$ ($1{,}288$ coprime pairs) attains maximum normalized height $|\mathcal{K}_{-7,+}(k, c)|/\sqrt{N(c)} = 4/\sqrt{7} \approx 1.511858$ at $c = 1 - 2\tau_7$ ($N(c) = 7$), $k = 1 - \tau_7$, $\mathcal{K}_{-7,+} = -2 + 3\tau_7$.
+
+\subsection{Pure-Eisenstein Cohomology Isomorphism on {$\Gamma(2\tau_7)$}}
+Let $\partial : H^1(\Gamma(2\tau_7), \Q) \to H^1(\partial(\HH^3/\Gamma(2\tau_7)), \Q)$ be the Borel--Serre boundary restriction map to the peripheral cusp parabolics (Harder~\cite{Harder1987}).
+
+\begin{theorem}[Pure-Eisenstein Cohomology Exactness on {$\Gamma(2\tau_7)$}]\label{thm:o7-cohomology}
+The Bianchi congruence manifold $\HH^3/\Gamma(2\tau_7)$ has exactly $18$ cusps (with $36$ generating peripheral parabolics $g T_4 g^{-1}, g T_{2\tau_7} g^{-1}$). Consider the conjugated pure-symbol homomorphisms
+\[
+\gamma \longmapsto \mathcal{K}_{-7}\!\left(g \gamma g^{-1} \binom{1}{1}\right) \in \Oseven \cong \Z^2 \qquad (g \in \SL_2(\Oseven)/\Gamma(2\tau_7)),
+\]
+which take exactly $36$ distinct $\Oseven$-valued forms across the $288$ cosets ($72$ $\Z$-valued coordinate homomorphisms). Then:
+\begin{enumerate}
+\item On the $36$ cusp parabolics, these homomorphisms span a subspace of exact rational rank $18/18$, certified by an $18 \times 18$ integer minor of exact determinant $2^{27} = 134{,}217{,}728$.
+\item On all $178$ Schreier generators of $\Gamma(2\tau_7)$, the same $72$ coordinate homomorphisms span a subspace of exact rational rank $18/18$; hence $\ker(\partial) = 0$ on the entire conjugated $\mathcal{K}_{-7}$ span, which maps isomorphically onto the $18$-dimensional cusp-boundary Eisenstein image.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Computed by exact rational Gaussian elimination over $\Q$ (\texttt{certify\_\allowbreak o7\_\allowbreak cusp\_\allowbreak boundary\_\allowbreak ranks}) using only the zero-floating-point integer evaluator of Theorem~\ref{thm:k7-integrality}.
+\end{proof}
+
+\section{Complete {$O(\log\|\gamma\|)$} Linking Formulas for All Arithmetic Two-Bridge Links}
+
+By Reid~\cite{Reid1991} and Gehring--Maclachlan--Martin~\cite{GehringMaclachlanMartin1998} (extending Riley~\cite{Riley1972,Riley1975} and Hatcher~\cite{Hatcher1983}; see Maclachlan--Reid~\cite[Ch.~4, 9]{MaclachlanReid2003}), the hyperbolic two-bridge knot and link complements in $S^3$ that are arithmetic are \emph{precisely} the four Schubert normal forms
+\[
+4_1 = S(5, 3) \ (\Z[\omega]), \qquad
+5_1^2 = S(8, 3) \ (\Z[i]), \qquad
+6_2^2 = S(10, 3) \ (\Z[\omega]), \qquad
+6_3^2 = S(12, 5) \ (\Oseven).
+\]
+Having established $O(\log\|\gamma\|)$ linking-number formulas for $4_1$, $5_1^2$, and the Borromean Rings $6_2^3$ in~\cite{Cvasnievschi2026}, we now prove explicit, unconditionally Schreier-certified $O(\log\|\gamma\|)$ formulas for $6_2^2$ and $6_3^2$, completing the classification (generalizing Ghys's trefoil theorem~\cite{Ghys2007} to every arithmetic hyperbolic two-bridge link).
+
+For any oriented two-component link $L = K_X \cup K_Y \subset S^3$ with canonical parabolic meridian holonomy generators $X, Y \in \Gamma_L$, the abelianization $H_1(S^3 \setminus L; \Z) \cong \Z^2$ is spanned by the dual linking numbers $(\lk_X, \lk_Y) : \Gamma_L \to \Z^2$ sending $X \mapsto (1, 0)$ and $Y \mapsto (0, 1)$. Any $\Gamma_L$-conjugation-invariant homomorphism $\Phi : \Gamma(\mathfrak{m}) \to \Z$ restricts on $\Gamma_L \cap \Gamma(\mathfrak{m})$ to a $\Gamma_L$-invariant homomorphism, hence equals $c_X \lk_X + c_Y \lk_Y$ uniquely determined by its values on $X^{\operatorname{ord}(X)}$ and $Y^{\operatorname{ord}(Y)}$.
+
+\begin{theorem}[Link {$6_2^2 = S(10, 3)$} via {$4$}-Term {$\mathcal{J}_{-3}$} and {$J_\theta$}-Involution]\label{thm:link-622}
+Let $\Gamma_{\mathbf{6_2^2}} = \langle X, Y \rangle < \SL_2(\Z[\omega])$ be the canonical hyperbolic holonomy group of the arithmetic two-bridge link $6_2^2 = S(10, 3)$:
+\[
+X := \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix},
+\qquad
+Y := \begin{pmatrix} 1 & 0 \\ -\theta & 1 \end{pmatrix} \qquad (\theta = 1 - \omega).
+\]
+\begin{enumerate}
+\item \emph{Longitudes and $J_\theta$-involution:} The Schubert $S(10, 3)$ word $L_X := Y X Y X^{-1} Y^{-1} X^{-1} Y X Y = \bigl(\begin{smallmatrix}1 & -1-2\omega \\ 0 & 1\end{smallmatrix}\bigr)$ is already zero-framed ($\exp_X = 0$, $\exp_Y = 3$) and commutes with $X$, while $L_Y := X^{-1} Y^{-1} X^{-1} Y X Y X^{-1} Y^{-1} X^{-1} = \bigl(\begin{smallmatrix}1 & 0 \\ -3-3\omega & 1\end{smallmatrix}\bigr)$ commutes with $Y$. The involution $J_\theta := \bigl(\begin{smallmatrix}0 & 1 \\ \theta & 0\end{smallmatrix}\bigr)$ satisfies $J_\theta X J_\theta^{-1} = Y^{-1}$, $J_\theta Y J_\theta^{-1} = X^{-1}$, and preserves $\Gamma_{\mathbf{6_2^2}}$ via $J_\theta \bigl(\begin{smallmatrix}a & b \\ c & d\end{smallmatrix}\bigr) J_\theta^{-1} = \bigl(\begin{smallmatrix}d & c/\theta \\ \theta b & a\end{smallmatrix}\bigr)$ (since $\theta \mid c$ on $\Gamma_{\mathbf{6_2^2}}$).
+\item \emph{Congruence quotient:} The reduction $\Gamma_{\mathbf{6_2^2}} \bmod 2\theta$ has exact order $30$ with element orders $\{1, 2, 3, 5, 6, 15\}$ ($\operatorname{ord}(X) = 6$, $\operatorname{ord}(Y) = 2$).
+\item \emph{Exact $4$-term pure-$\mathcal{J}_{-3}$ linking formula:} Set
+\[
+g_1 := I, \qquad
+g_2 := S, \qquad
+g_3 := \begin{pmatrix} 1 & -\theta \\ 0 & 1 \end{pmatrix}, \qquad
+g_4 := \begin{pmatrix} 1+\omega & \omega \\ 1 & 1 \end{pmatrix},
+\]
+and for $\gamma \in \Gamma(2\theta)$ put $u_j + v_j \omega := \mathcal{J}_{-3}\bigl(g_j \gamma g_j^{-1} \binom{2}{1}\bigr)$. Then
+\begin{equation}\label{eq:phi-622}
+\Phi_{\mathbf{6_2^2}, X}(\gamma) := \frac{3}{2}\bigl[(-u_1 + 2v_1) - (u_2 + v_2) + u_3 - 2u_4\bigr]
+\end{equation}
+is a $\Gamma_{\mathbf{6_2^2}}$-conjugation-invariant homomorphism $\Gamma(2\theta) \to \Z$ satisfying $\Phi_{\mathbf{6_2^2}, X}(X^6) = 6$ and $\Phi_{\mathbf{6_2^2}, X}(Y^2) = 0$. Consequently, for \emph{every} $M \in \Gamma_{\mathbf{6_2^2}}$, letting $m_X, m_Y \in \{1, 2, 3, 5, 6, 15\}$ be the minimal congruence orders of $M$ and $M_Y := J_\theta M J_\theta^{-1}$ modulo $2\theta$,
+\begin{equation}\label{eq:lk-622}
+\lk_X(M) = \frac{1}{m_X}\,\Phi_{\mathbf{6_2^2}, X}(M^{m_X}),
+\qquad
+\lk_Y(M) = -\frac{1}{m_Y}\,\Phi_{\mathbf{6_2^2}, X}(M_Y^{m_Y}),
+\end{equation}
+computable in $O(\log(2 + \|M\|_\infty))$ Eisenstein--Euclidean divisions.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is an exact matrix identity over $\Z[\omega]$ verified in Lean~4 (\texttt{link\_\allowbreak 6\_\allowbreak 2\_\allowbreak 2\_\allowbreak longitude\_\allowbreak and\_\allowbreak involution}); note that every generator $X^{\pm 1}, Y^{\pm 1}$ has lower-left entry divisible by $\theta$, so $\theta \mid c$ on all of $\Gamma_{\mathbf{6_2^2}}$ and $J_\theta \Gamma_{\mathbf{6_2^2}} J_\theta^{-1} = \Gamma_{\mathbf{6_2^2}}$. Part~(2) follows by exact BFS over $\Gamma_{\mathbf{6_2^2}} \bmod 2\theta$. For Part~(3), each summand $\gamma \mapsto \mathcal{J}_{-3}(g_j \gamma g_j^{-1}\binom{2}{1})$ is a homomorphism $\Gamma(2\theta) \to \Z[\omega]$ by~\cite[Theorem~6.2]{Cvasnievschi2026}. By Schreier's Lemma, $\Phi_{\mathbf{6_2^2}, X}$ is $\Gamma_{\mathbf{6_2^2}}$-conjugation-invariant on $\Gamma(2\theta)$ if and only if $\Phi_{\mathbf{6_2^2}, X}(h s h^{-1}) = \Phi_{\mathbf{6_2^2}, X}(s)$ for both $h \in \{X, Y\}$ and all $886$ Schreier generators $s$ of $\Gamma(2\theta) \trianglelefteq \SL_2(\Z[\omega])$ (index $1{,}440$). Exact integer verification (\texttt{certify\_\allowbreak 6\_\allowbreak 2\_\allowbreak 2\_\allowbreak schreier\_\allowbreak theorem}) certifies $0/1{,}772$ failures together with $\Phi_{\mathbf{6_2^2}, X}(X^6) = 6$, $\Phi_{\mathbf{6_2^2}, X}(Y^2) = 0$. Hence $\Phi_{\mathbf{6_2^2}, X}|_{\Gamma_{\mathbf{6_2^2}} \cap \Gamma(2\theta)} = \lk_X$, and $\lk_Y(M) = -\lk_X(J_\theta M J_\theta^{-1})$ follows directly from $J_\theta X J_\theta^{-1} = Y^{-1}$, $J_\theta Y J_\theta^{-1} = X^{-1}$.
+\end{proof}
+
+\begin{theorem}[Link {$6_3^2 = S(12, 5)$} via {$3$}-Term {$\mathcal{K}_{-7}$} and {$J_{\tau_7}$}-Involution]\label{thm:link-632}
+Let $\Gamma_{\mathbf{6_3^2}} = \langle X, Y \rangle < \SL_2(\Oseven)$ be the canonical hyperbolic holonomy group of the arithmetic two-bridge link $6_3^2 = S(12, 5)$:
+\[
+X := \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix},
+\qquad
+Y := \begin{pmatrix} 1 & 0 \\ -\tau_7 & 1 \end{pmatrix}.
+\]
+\begin{enumerate}
+\item \emph{Longitudes and $J_{\tau_7}$-involution:} The Schubert $S(12, 5)$ word $L_X := Y X Y^{-1} X^{-1} Y X Y X^{-1} Y^{-1} X Y = \bigl(\begin{smallmatrix}-1 & 1-2\tau_7 \\ 0 & -1\end{smallmatrix}\bigr)$ ($\exp_X = 1$, $\exp_Y = 2$; zero-framed homological longitude $L_X^0 = X^{-1} L_X = \bigl(\begin{smallmatrix}-1 & 2-2\tau_7 \\ 0 & -1\end{smallmatrix}\bigr)$) commutes with $X$, while $L_Y := X^{-1} Y^{-1} X Y X^{-1} Y^{-1} X^{-1} Y X Y^{-1} X^{-1} = \bigl(\begin{smallmatrix}-1 & 0 \\ 4-\tau_7 & -1\end{smallmatrix}\bigr)$ (note $4 - \tau_7 = e_2$ on $E_{-7}$!) commutes with $Y$. The involution $J_{\tau_7} := \bigl(\begin{smallmatrix}0 & 1 \\ \tau_7 & 0\end{smallmatrix}\bigr)$ satisfies $J_{\tau_7} X J_{\tau_7}^{-1} = Y^{-1}$, $J_{\tau_7} Y J_{\tau_7}^{-1} = X^{-1}$, and preserves $\Gamma_{\mathbf{6_3^2}}$ via $J_{\tau_7}\bigl(\begin{smallmatrix}a & b \\ c & d\end{smallmatrix}\bigr) J_{\tau_7}^{-1} = \bigl(\begin{smallmatrix}d & c/\tau_7 \\ \tau_7 b & a\end{smallmatrix}\bigr)$.
+\item \emph{Congruence quotient:} The reduction $\Gamma_{\mathbf{6_3^2}} \bmod 2\tau_7$ has exact order $48$ with element orders $\{1, 2, 3, 4, 6, 12\}$ ($\operatorname{ord}(X) = 4$, $\operatorname{ord}(Y) = 2$).
+\item \emph{Exact $3$-term pure-$\mathcal{K}_{-7}$ linking formula:} Set
+\[
+g_1 := \begin{pmatrix} 1 & -1 \\ 1 & 0 \end{pmatrix}, \qquad
+g_2 := \begin{pmatrix} 1+\tau_7 & -1 \\ 1 & 0 \end{pmatrix}, \qquad
+g_3 := \begin{pmatrix} 1+\tau_7 & \tau_7 \\ 1 & 1 \end{pmatrix},
+\]
+and for $\gamma \in \Gamma(2\tau_7)$ put $u_j + v_j \tau_7 := \mathcal{K}_{-7}\bigl(g_j \gamma g_j^{-1} \binom{1}{1}\bigr)$. Then
+\begin{equation}\label{eq:phi-632}
+\Phi_{\mathbf{6_3^2}, X}(\gamma) := -\frac{1}{2}(u_1 + u_2 + u_3)
+\end{equation}
+is a $\Gamma_{\mathbf{6_3^2}}$-conjugation-invariant homomorphism $\Gamma(2\tau_7) \to \Z$ satisfying $\Phi_{\mathbf{6_3^2}, X}(X^4) = 4$ and $\Phi_{\mathbf{6_3^2}, X}(Y^2) = 0$. Consequently, for \emph{every} $M \in \Gamma_{\mathbf{6_3^2}}$, letting $m_X, m_Y \in \{1, 2, 3, 4, 6, 12\}$ be the minimal congruence orders of $M$ and $M_Y := J_{\tau_7} M J_{\tau_7}^{-1}$ modulo $2\tau_7$,
+\begin{equation}\label{eq:lk-632}
+\lk_X(M) = \frac{1}{m_X}\,\Phi_{\mathbf{6_3^2}, X}(M^{m_X}),
+\qquad
+\lk_Y(M) = -\frac{1}{m_Y}\,\Phi_{\mathbf{6_3^2}, X}(M_Y^{m_Y}),
+\end{equation}
+computable in $O(\log(2 + \|M\|_\infty))$ nearest-quotient divisions in $\Oseven$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is verified in Lean~4 (\texttt{link\_\allowbreak 6\_\allowbreak 3\_\allowbreak 2\_\allowbreak longitude\_\allowbreak and\_\allowbreak involution}); $\tau_7 \mid c$ on all of $\Gamma_{\mathbf{6_3^2}}$ since $X^{\pm 1}, Y^{\pm 1}$ preserve $\tau_7 \mid c$. Part~(2) follows by exact BFS over $\Gamma_{\mathbf{6_3^2}} \bmod 2\tau_7$. For Part~(3), each $g_j$-conjugated $\mathcal{K}_{-7}$ is an $\Oseven$-valued homomorphism on $\Gamma(2\tau_7)$ by Theorem~\ref{thm:k7-integrality} and Corollary~\ref{cor:universal-bianchi}(1). Exact pure-integer evaluation (\texttt{certify\_\allowbreak o7\_\allowbreak schreier\_\allowbreak theorems}) verifies $\Phi_{\mathbf{6_3^2}, X}(h s h^{-1}) = \Phi_{\mathbf{6_3^2}, X}(s)$ across all $178 \times 2 = 356$ pairs ($h \in \{X, Y\}$, $s \in S_7$; $0$ failures) together with $\Phi_{\mathbf{6_3^2}, X}(X^4) = 4$ and $\Phi_{\mathbf{6_3^2}, X}(Y^2) = 0$. Integrality of $-\frac{1}{2}(u_1 + u_2 + u_3)$ on all of $\Gamma(2\tau_7)$ follows simultaneously from checking parity on the $178$ Schreier generators. Since $J_{\tau_7}$ exchanges $X \leftrightarrow Y^{-1}$, equation~\eqref{eq:lk-632} holds on all of $\Gamma_{\mathbf{6_3^2}}$.
+\end{proof}
+
+Out-of-sample checks on $200/200$ random words for $6_2^2$ and $200/200$ random words for $6_3^2$ recover both linking numbers with $100\%$ exactness. Table~\ref{tab:scaling-622-632} and Figure~\ref{fig:universal-links} document the exact linear $O(\log\|\gamma\|)$ division scaling across word lengths $L = 16$ through $512$.
+
+\begin{table}[t]
+\centering
+\caption{Multi-scale $O(\log\|\gamma\|)$ division scaling for Link $6_2^2 = S(10, 3)$ (inclusive core $+$ upfront gcd Eisenstein divisions, both components) and Link $6_3^2 = S(12, 5)$ (pure-$\Oseven$ divisions, both components; no separate gcd pass). Here $B(\gamma^m) := 1 + \lfloor\log_2 H(\gamma^m)\rfloor$ for $m = \max(m_X, m_Y)$ and largest absolute integer coordinate $H(\gamma^m)$.}
+\label{tab:scaling-622-632}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}r|rrrrr|rrrr@{}}
+\toprule
+& \multicolumn{5}{c|}{Link $6_2^2 = S(10, 3)$ ($\Z[\omega]$, $4$-term $\mathcal{J}_{-3} + J_\theta$)} & \multicolumn{4}{c}{Link $6_3^2 = S(12, 5)$ ($\Oseven$, $3$-term $\mathcal{K}_{-7} + J_{\tau_7}$)} \\
+$L$ & $m$ & $B(\gamma^m)$ & Core & GCD & Total (d/b) & $m$ & $B(\gamma^m)$ & Total & d/b \\
+\midrule
+$16$ & $3$ & $25$ & $205$ & $130$ & $335$ ($13.40$) & $4$ & $23$ & $118$ & $5.13$ \\
+$32$ & $3$ & $63$ & $593$ & $323$ & $916$ ($14.54$) & $4$ & $66$ & $317$ & $4.80$ \\
+$64$ & $15$ & $473$ & $2{,}987$ & $1{,}743$ & $4{,}730$ ($10.00$) & $2$ & $63$ & $317$ & $5.03$ \\
+$128$ & $3$ & $207$ & $1{,}875$ & $1{,}072$ & $2{,}947$ ($14.24$) & $12$ & $781$ & $3{,}642$ & $4.66$ \\
+$256$ & $15$ & $2{,}181$ & $13{,}241$ & $7{,}618$ & $20{,}859$ ($9.56$) & $6$ & $809$ & $4{,}162$ & $5.14$ \\
+$512$ & $15$ & $4{,}060$ & $24{,}310$ & $14{,}092$ & $38{,}402$ ($9.46$) & $2$ & $524$ & $2{,}532$ & $4.83$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_universal_two_bridge_links.pdf}
+\caption{Left: exact linear $O(\log\|\gamma\|)$ scaling of total nearest-quotient ring divisions versus exact coordinate bit-length $B(\gamma^m) = 1 + \lfloor\log_2 H(\gamma^m)\rfloor$ across all four arithmetic hyperbolic two-bridge knots/links ($4_1, 5_1^2, 6_2^2, 6_3^2$) and the Borromean Rings ($6_2^3$). Right: $42$-digit certification of Theorem~\ref{thm:universal-sczech} across class numbers $h_K \in \{1, 2, 3\}$ and a non-CM curve (all defects $< 7.6 \times 10^{-40}$), with inset summarizing pure-Eisenstein cohomology exactness ($\ker(\partial) = 0$) on $\Gamma(2\theta)$, $\Gamma(2(1+i))$, and $\Gamma(2\tau_7)$.}
+\label{fig:universal-links}
+\end{figure}
+
+\section{Universal Gaussian Unipotent Quasi-Periodicity and Imaginary-Branch Integrality}
+
+Returning to the Gaussian curve $E_{-4}: y^2 = x^3 - x$ ($\End(E_{-4}) = \Z[i]$, $U = \frac{1-i}{4}$, level $\mathfrak{m} = (2(1+i))$) studied in~\cite[Section~6]{Cvasnievschi2026}, we prove two structural results that complete the arithmetic theory of $\mathcal{K}_{-4}(a, c) := \mathcal{D}_{E_{-4}, U}(a, c)/(4 i c)$.
+
+\begin{theorem}[Universal Gaussian Unipotent Quasi-Periodicity]\label{thm:gaussian-unipotent}
+Let $c \in \Z[i]$ be primary ($c \equiv 1 \pmod{2(1+i)}$), let $r \in \Z[i]$ be coprime to $c$, and let $q = q_0 + q_1 i \in \Z[i]$ be arbitrary with $c' := c + 2(1+i) r q \neq 0$. Then $c'$ is primary, coprime to $r$, and the positive-branch Gaussian symbol $\mathcal{K}_+(r, c) \in \Z$ obeys the exact linear shift law
+\begin{equation}\label{eq:gauss-quasi-per}
+\mathcal{K}_+\bigl(r,\; c + 2(1+i) r q\bigr) - \mathcal{K}_+(r, c)
+= \begin{cases}
+0 & r \equiv 0, 1, 2, 1+i, 3+i \pmod{2(1+i)}, \\
+-(q_0 + q_1) & r \equiv 3 \pmod{2(1+i)}, \\
+-q_0 & r \equiv i \pmod{2(1+i)}, \\
+-q_1 & r \equiv -i \pmod{2(1+i)}.
+\end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $t := 2(1+i) q$ and define the unipotent matrix $N_{r, q} \in \Gamma(2(1+i))$ by conjugating the lower shear $L_t := \bigl(\begin{smallmatrix}1 & 0 \\ t & 1\end{smallmatrix}\bigr) \in \Gamma(2(1+i))$ by $T_{1-r} = \bigl(\begin{smallmatrix}1 & 1-r \\ 0 & 1\end{smallmatrix}\bigr)$:
+\[
+N_{r, q} := T_{1-r} L_t T_{1-r}^{-1}
+= \begin{pmatrix} 1 + t(1 - r) & -t(1 - r)^2 \\ t & 1 - t(1 - r) \end{pmatrix} \in \Gamma(2(1+i)).
+\]
+Put $a(c) := r + (1 - r) c$. Since $c \equiv 1 \pmod{2(1+i)}$, we have $a(c) \equiv r + (1 - r) = 1 \pmod{2(1+i)}$ and $a(c) \equiv r \pmod c$, so $a(c)$ is a valid positive-branch representative for $\mathcal{K}_+(r, c)$. Direct multiplication (Lean~4 \texttt{gaussian\_\allowbreak unipotent\_\allowbreak shift\_\allowbreak matrix\_\allowbreak identities}) verifies $\det N_{r, q} = 1$, $N_{r, q_1} N_{r, q_2} = N_{r, q_1 + q_2}$, and
+\[
+N_{r, q} \binom{a(c)}{c} = \binom{a(c + 2(1+i) r q)}{c + 2(1+i) r q}.
+\]
+Choosing any $M_c \in \SL_2(\Z[i])$ with first column $(a(c), c)^T$, the matrix $N_{r, q} M_c$ has first column $(a(c'), c')^T$. Because $N_{r, q} \in \Gamma(2(1+i))$ fixes $(1, 1) \pmod{2(1+i)}$, the right-action cocycle law~\cite[Theorem~6.2]{Cvasnievschi2026} yields
+\[
+\mathcal{K}_+(r, c') - \mathcal{K}_+(r, c)
+= \frac{1}{128}\Bigl(W_{128}(N_{r, q} M_c; 1, 1) - W_{128}(M_c; 1, 1)\Bigr)
+= \frac{1}{128}\, W_{128}(N_{r, q}; 1, 1).
+\]
+Furthermore, if $r = r_0 + 2(1+i) k$, then $T_{1-r} = g T_{1-r_0}$ with $g := T_{-2(1+i)k} \in \Gamma(2(1+i))$, so $N_{r, q} = g N_{r_0, q} g^{-1}$ inside $\Gamma(2(1+i))$. Since $W_{128}(\cdot; 1, 1)$ is a group homomorphism from $\Gamma(2(1+i))$ into the abelian group $(\Z, +)$, it is conjugation-invariant on $\Gamma(2(1+i))$, whence $W_{128}(N_{r, q}; 1, 1) = W_{128}(N_{r_0, q}; 1, 1)$ depends \emph{solely} on $r \bmod 2(1+i)$ and is $\Z$-linear in $q = q_0 + q_1 i$. Evaluating $W_{128}(N_{r_0, q}; 1, 1)/128$ on the $8 \times 2 = 16$ basis pairs ($r_0 \in \Z[i]/(2(1+i))$, $q \in \{1, i\}$) yields precisely the slopes in~\eqref{eq:gauss-quasi-per} (cross-checked on $240/240$ random triples $(r, c, q)$ across all $8$ classes).
+\end{proof}
+
+\begin{theorem}[Gaussian Imaginary-Branch Integrality and Reciprocity]\label{thm:gaussian-imag}
+For all coprime $a, c \in \Z[i]$ on the imaginary admissible branch $a \equiv 1 \pmod 2$, $c \equiv i \pmod 2$:
+\begin{equation}\label{eq:gauss-imag}
+\mathcal{K}_{-4}(a, c) \in i\Z \qquad \text{and} \qquad \mathcal{K}_{-4}(a, c) + \mathcal{K}_{-4}(-i c, i a) = 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $a \equiv 1 \pmod 2$ and $c \equiv i \pmod 2$ satisfy $\gcd(c, 2(1+i)) = 1$ and $a U = \pm U$, $(a, c)$ lies in the admissible domain of~\cite[Theorem~6.2]{Cvasnievschi2026}. Evaluating $W_{128}(s; a_0, c_0)$ across all $235 \times 4 = 940$ pairs $(s, a_0, c_0)$ with $s$ ranging over the Schreier generators of $\Gamma(2(1+i))$, $a_0 \in \{1, 3\}$, and $c_0 \in \{i, 2+i\}$, together with all $32$ coset representatives $r \in \SL_2(\Z[i])/\Gamma(2(1+i))$ having $(a_0, c_0) \in \{1, 3\} \times \{i, 2+i\}$, yields $W_{128} \in 128 i\Z$ with $0/940$ Schreier failures and $0/32$ coset-rep failures (\texttt{certify\_\allowbreak gaussian\_\allowbreak imaginary\_\allowbreak branch\_\allowbreak and\_\allowbreak unipotent}). Hence $\mathcal{K}_{-4}(a, c) = W_{128}/128 \in i\Z$.
+
+For reciprocity, set $J_i := \bigl(\begin{smallmatrix}0 & -i \\ -i & 0\end{smallmatrix}\bigr) \in \SL_2(\Z[i])$ ($\det J_i = -(-i)^2 = +1$). For any $M \in \SL_2(\Z[i])$ with first column $(a, c)^T$, the matrix $J_i M$ has first column $(-i c, -i a)^T$, which also lies on the imaginary admissible branch ($-i c \equiv 1$, $-i a \equiv i \pmod 2$). Writing $M = \gamma r$ with $\gamma \in \Gamma(2(1+i))$ and $r \in R_4$ gives $J_i M = (J_i \gamma J_i^{-1})(J_i r)$, with $J_i \gamma J_i^{-1} \in \Gamma(2(1+i))$ by normality. Applying the right-action cocycle law on both sides reduces $W_{128}(J_i M; -ic, -ia) = W_{128}(M; a, c)$ to checking $W_{128}(J_i s J_i^{-1}; -i c_0, -i a_0) = W_{128}(s; a_0, c_0)$ on all $940$ Schreier pairs and $W_{128}(J_i r; -i c_0, -i a_0) = W_{128}(r; a_0, c_0)$ on all $32$ coset representatives; exact integer verification (\texttt{certify\_\allowbreak gaussian\_\allowbreak imaginary\_\allowbreak branch\_\allowbreak and\_\allowbreak unipotent}) certifies $0/940$ and $0/32$ failures, proving $\mathcal{K}_{-4}(-i c, -i a) = \mathcal{K}_{-4}(a, c)$ unconditionally. Finally, since $f_U$ is odd and $\ker[-y] = \ker[y]$, equation~\eqref{eq:def-D} gives $\mathcal{K}_{-4}(-i c, i a) = -\mathcal{K}_{-4}(-i c, -i a) = -\mathcal{K}_{-4}(a, c)$, verified independently on $50/50$ random coprime pairs.
+\end{proof}
+
+\section{Formalization Scope, Reproducibility, and Open Directions}
+
+\begin{remark}[Exact Scope of Lean~4.36.0 Supporting Lemmas]\label{rem:lean-scope}
+The companion Lean~4.36.0 file \texttt{TraceCriterion/\allowbreak ClassicalBarrierClosures.lean} (identical in the root repository and \texttt{ecdlp\_\allowbreak barriers\_\allowbreak package/\allowbreak lean/\allowbreak }) now contains $98$ \texttt{sorry}-free declarations under the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. Wave~12 adds ten algebraic and geometric supporting lemmas specifically for this paper:
+\begingroup\raggedright
+\texttt{sl2\_\allowbreak origin\_\allowbreak polar\_\allowbreak telescoping\_\allowbreak identity} (equation~\eqref{eq:polar-telescoping}),
+\texttt{universal\_\allowbreak g2\_\allowbreak star\_\allowbreak terminal\_\allowbreak cancellation} (Corollary~\ref{cor:universal-bianchi}),
+\texttt{e7\_\allowbreak disc\_\allowbreak neg7\_\allowbreak two\_\allowbreak torsion\_\allowbreak and\_\allowbreak g2\_\allowbreak star},
+\texttt{e7\_\allowbreak disc\_\allowbreak neg7\_\allowbreak duplication\_\allowbreak u\_\allowbreak and\_\allowbreak ut0}, and
+\texttt{e7\_\allowbreak disc\_\allowbreak neg7\_\allowbreak residue\_\allowbreak zero\_\allowbreak sum} (Proposition~\ref{prop:e7-algebra}),
+\texttt{link\_\allowbreak 6\_\allowbreak 2\_\allowbreak 2\_\allowbreak longitude\_\allowbreak and\_\allowbreak involution} (Theorem~\ref{thm:link-622}(1)),
+\texttt{link\_\allowbreak 6\_\allowbreak 3\_\allowbreak 2\_\allowbreak longitude\_\allowbreak and\_\allowbreak involution} (Theorem~\ref{thm:link-632}(1)),
+\texttt{gaussian\_\allowbreak unipotent\_\allowbreak shift\_\allowbreak matrix\_\allowbreak identities} (Theorem~\ref{thm:gaussian-unipotent}),
+\texttt{o7\_\allowbreak norm\_\allowbreak multiplicativity\_\allowbreak and\_\allowbreak voronoi\_\allowbreak bound} (Theorem~\ref{thm:k7-integrality}(1)), and
+\texttt{k\_\allowbreak neg7\_\allowbreak primary\_\allowbreak conjugated\_\allowbreak shear\_\allowbreak identities} (Proposition~\ref{prop:k7-primary}).
+\par\endgroup
+The complex-analytic Haar-zero / $L^1$ integration arguments (Lemma~\ref{lem:haar-zero}, Theorem~\ref{thm:universal-sczech}), $42$/$45$-digit Jacobi-theta cross-checks, finite Schreier-generator certifications, and exact rational cusp-boundary rank computations (Theorems~\ref{thm:k7-integrality}, \ref{thm:o7-cohomology}, \ref{thm:link-622}, \ref{thm:link-632}, \ref{thm:gaussian-imag}) are proved on paper or certified deterministically by exact-integer Python scripts (\texttt{ecdlp\_\allowbreak barriers/\allowbreak universal\_\allowbreak sczech.py} and \texttt{scripts/\allowbreak audit\_\allowbreak universal\_\allowbreak sczech\_\allowbreak and\_\allowbreak two\_\allowbreak bridge.py}, producing the SHA-256-tracked artifact \texttt{results/\allowbreak universal\_\allowbreak sczech\_\allowbreak and\_\allowbreak two\_\allowbreak bridge\_\allowbreak audit.json}).
+\end{remark}
+
+\subsection{Open Directions}
+Two natural problems open directly from the results of this paper:
+\begin{enumerate}
+\item \emph{Non-Euclidean Bianchi discriminants and higher class numbers:} Theorem~\ref{thm:universal-sczech} and Corollary~\ref{cor:universal-bianchi} already hold unconditionally for every $D < 0$ (including $D = -19, -43, -67, -163$ and $h_K \ge 2$ such as $D = -15, -23$). Developing fast non-Euclidean $\SL_2(\OK)$ generator-reduction algorithms (via Bianchi--Swan fundamental polyhedra) would extend pure-integer $O(\log\|\gamma\|)$ link-invariant evaluation to hyperbolic link complements arising from non-Euclidean Bianchi groups.
+\item \emph{Sharp extremality envelope for $\mathcal{K}_{-7,+}$:} Unlike $\mathcal{J}_+$ (envelope $(\sqrt{N(c)}+1)/(2\sqrt{3})$) and $\mathcal{K}_+$ (strictly $<\sqrt{N(c)}/2$), our exhaustive census for $1 < N(c) \le 100$ shows $|\mathcal{K}_{-7,+}(k, c)|/\sqrt{N(c)}$ reaching $4/\sqrt{7} \approx 1.512$ at $N(c) = 7$. Determining the exact asymptotic global extremum and testing whether $\mathcal{K}_{-7,+}$ admits an unconditional single-residue Voronoi lift at prime moduli remains an attractive open question.
+\end{enumerate}
+
+\begin{thebibliography}{15}
+\bibitem{Riley1972} R.~Riley, \emph{Parabolic representations of knot groups, I}, Proc.\ London Math.\ Soc.\ (3) \textbf{24} (1972), 217--242.
+\bibitem{Riley1975} R.~Riley, \emph{A quadratic parabolic group}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{77} (1975), 281--288.
+\bibitem{Wielenberg1978} N.~J.~Wielenberg, \emph{The structure of certain subgroups of the Picard group}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{84} (1978), 427--436.
+\bibitem{Thurston1978} W.~P.~Thurston, \emph{The Geometry and Topology of Three-Manifolds}, Princeton Univ.\ lecture notes (1978--1980), Chapter~3.
+\bibitem{Hatcher1983} A.~Hatcher, \emph{Hyperbolic structures of arithmetic type on some link complements}, J.\ London Math.\ Soc.\ (2) \textbf{27} (1983), no.~2, 345--355.
+\bibitem{Sczech1984} R.~Sczech, \emph{Dedekindsummen mit elliptischen Funktionen}, Invent.\ Math.\ \textbf{76} (1984), 523--551.
+\bibitem{Harder1987} G.~Harder, \emph{Eisenstein cohomology of arithmetic groups. The case $\mathrm{GL}_2$}, Invent.\ Math.\ \textbf{89} (1987), no.~1, 37--118.
+\bibitem{Ito1987} H.~Ito, \emph{On a property of elliptic Dedekind sums}, J.\ Number Theory \textbf{27} (1987), 17--21.
+\bibitem{Reid1991} A.~W.~Reid, \emph{Arithmeticity of knot complements}, J.\ London Math.\ Soc.\ (2) \textbf{43} (1991), no.~1, 171--184.
+\bibitem{GehringMaclachlanMartin1998} F.~W.~Gehring, C.~Maclachlan, and G.~J.~Martin, \emph{Two-generator arithmetic Kleinian groups. II}, Bull.\ London Math.\ Soc.\ \textbf{30} (1998), no.~3, 258--266.
+\bibitem{MaclachlanReid2003} C.~Maclachlan and A.~W.~Reid, \emph{The Arithmetic of Hyperbolic 3-Manifolds}, Graduate Texts in Mathematics, vol.~219, Springer-Verlag, New York, 2003.
+\bibitem{Ghys2007} \'E.~Ghys, \emph{Knots and dynamics}, in \emph{Proceedings of the International Congress of Mathematicians (Madrid, 2006)}, Vol.~I, Eur.\ Math.\ Soc., Z\"urich (2007), 247--277.
+\bibitem{Cvasnievschi2026} M.~Cvasnievschi, \emph{Holomorphic elliptic-unit reciprocity symbols, modular rigidity, and hyperbolic link invariants}, companion manuscript (\texttt{holomorphic\_\allowbreak elliptic\_\allowbreak reciprocity.tex}, v3.0.2), 2026.
+\end{thebibliography}
+
+\end{document}

@@ -1166,6 +1166,284 @@ class TestEcdlpBarriers(unittest.TestCase):
         self.assertEqual(stats["total_divisions"], tot_s)
         self.assertGreaterEqual(stats["core_divisions"], stats["iterations"])
 
+    def test_v310_universal_g2star_sczech_cocycle_arbitrary_curves(self):
+        """Verify the universal G_2*-corrected Sczech 1-cocycle theorem (Paper 3) across
+        D=-7 (h=1), D=-15 (h=2), and non-CM tau=0.2+1.3i on generic, exceptional, and (0,0) rows."""
+        import mpmath as mp
+
+        mp.mp.dps = 40
+
+        def check_curve(tau_val, mats):
+            q = mp.exp(2j * mp.pi * tau_val)
+
+            def th1(z):
+                return 2 * (q ** (mp.mpf(1) / 8)) * sum(
+                    ((-1) ** n) * (q ** (mp.mpf(n * (n + 1)) / 2)) * mp.sin((2 * n + 1) * mp.pi * z)
+                    for n in range(18)
+                )
+
+            def th1p(z):
+                return 2 * (q ** (mp.mpf(1) / 8)) * sum(
+                    ((-1) ** n) * (q ** (mp.mpf(n * (n + 1)) / 2)) * ((2 * n + 1) * mp.pi) * mp.cos((2 * n + 1) * mp.pi * z)
+                    for n in range(18)
+                )
+
+            def th1pp(z):
+                return 2 * (q ** (mp.mpf(1) / 8)) * sum(
+                    ((-1) ** n) * (q ** (mp.mpf(n * (n + 1)) / 2)) * (-(((2 * n + 1) * mp.pi) ** 2)) * mp.sin((2 * n + 1) * mp.pi * z)
+                    for n in range(18)
+                )
+
+            def th1ppp(z):
+                return 2 * (q ** (mp.mpf(1) / 8)) * sum(
+                    ((-1) ** n) * (q ** (mp.mpf(n * (n + 1)) / 2)) * (-(((2 * n + 1) * mp.pi) ** 3)) * mp.cos((2 * n + 1) * mp.pi * z)
+                    for n in range(18)
+                )
+
+            eta1 = -th1ppp(0) / (3 * th1p(0))
+            B = mp.pi / mp.im(tau_val)
+            G2s = B - eta1
+
+            def is0(z):
+                y = mp.im(z) / mp.im(tau_val)
+                x = mp.re(z) - y * mp.re(tau_val)
+                return abs(x - mp.nint(x)) < 1e-18 and abs(y - mp.nint(y)) < 1e-18
+
+            def red_lam(z):
+                y = mp.im(z) / mp.im(tau_val)
+                x = mp.re(z) - y * mp.re(tau_val)
+                xr = x - mp.nint(x)
+                yr = y - mp.nint(y)
+                return xr + yr * tau_val
+
+            def Z(z):
+                if is0(z):
+                    return mp.mpc(0)
+                zr = red_lam(z)
+                return th1p(zr) / th1(zr) + B * (zr - mp.conj(zr))
+
+            def wp(z):
+                if is0(z):
+                    return mp.mpc(0)
+                zr = red_lam(z)
+                t0, t1, t2 = th1(zr), th1p(zr), th1pp(zr)
+                return -(t2 * t0 - t1 * t1) / (t0 * t0) - eta1
+
+            def F2(z):
+                if is0(z):
+                    return mp.mpc(0)
+                zv = Z(z)
+                return (zv * zv - wp(z)) / 2
+
+            def Phi(M, u, v):
+                a, b = mp.mpc(M[0][0]), mp.mpc(M[0][1])
+                c, d = mp.mpc(M[1][0]), mp.mpc(M[1][1])
+                if abs(c) < 1e-20:
+                    q_s = b / d
+                    res = -mp.conj(q_s) * F2(u)
+                    if is0(u):
+                        res -= q_s * wp(v) - (q_s - mp.conj(q_s)) * G2s
+                    return res
+                Up = a * u + c * v
+                Vp = b * u + d * v
+                res = -mp.conj(a / c) * F2(u) - mp.conj(d / c) * F2(Up)
+                if is0(u):
+                    res -= (a / c) * wp(v) - (a / c - mp.conj(a / c)) * G2s
+                if is0(Up):
+                    res -= (d / c) * wp(Vp) - (d / c - mp.conj(d / c)) * G2s
+                # Sum over c*t = u: since c is in End(E), use lattice representatives of ker[c]
+                nc = int(mp.nint(abs(c) ** 2))
+                # Build ker[c] for integer or End(E) c (all test c have small norm <= 9)
+                pts = []
+                for m1 in range(-nc, nc + 1):
+                    for m2 in range(-nc, nc + 1):
+                        t = (u + m1 + m2 * tau_val) / c
+                        # reduce mod Lambda
+                        y = mp.im(t) / mp.im(tau_val)
+                        x = mp.re(t) - y * mp.re(tau_val)
+                        xr = x - mp.floor(x + mp.mpf("1e-12"))
+                        yr = y - mp.floor(y + mp.mpf("1e-12"))
+                        key = (int(mp.nint(xr * 10**9)), int(mp.nint(yr * 10**9)))
+                        if key not in [p[0] for p in pts]:
+                            pts.append((key, xr + yr * tau_val))
+                        if len(pts) == nc:
+                            break
+                    if len(pts) == nc:
+                        break
+                assert len(pts) == nc
+                for _, t in pts:
+                    res += Z(a * t + v) * Z(t) / c
+                return res
+
+            def mmul(A, B):
+                return (
+                    (A[0][0] * B[0][0] + A[0][1] * B[1][0], A[0][0] * B[0][1] + A[0][1] * B[1][1]),
+                    (A[1][0] * B[0][0] + A[1][1] * B[1][0], A[1][0] * B[0][1] + A[1][1] * B[1][1]),
+                )
+
+            rows = [
+                (mp.mpc(0), mp.mpc(0)),
+                (mp.mpc(0), mp.mpf("0.5")),
+                (mp.mpf("0.17") + mp.mpf("0.29") * tau_val, mp.mpf("0.41") + mp.mpf("0.13") * tau_val),
+            ]
+            max_err = 0.0
+            for M in mats:
+                for N in mats:
+                    MN = mmul(M, N)
+                    for u, v in rows:
+                        Up = M[0][0] * u + M[1][0] * v
+                        Vp = M[0][1] * u + M[1][1] * v
+                        lhs = Phi(MN, u, v)
+                        rhs = Phi(M, u, v) + Phi(N, Up, Vp)
+                        max_err = max(max_err, float(abs(lhs - rhs)))
+            return max_err
+
+        # D = -7 (h = 1), D = -15 (h = 2), non-CM tau = 0.2 + 1.3i
+        t7 = (1 + 1j * mp.sqrt(7)) / 2
+        e7 = check_curve(t7, [((1, t7), (0, 1)), ((0, -1), (1, 0)), ((1, 1), (t7, 1 + t7))])
+        self.assertLess(e7, 1e-32)
+
+        t15 = (1 + 1j * mp.sqrt(15)) / 2
+        e15 = check_curve(t15, [((1, t15), (0, 1)), ((0, -1), (1, 0)), ((1, 1), (1, 2))])
+        self.assertLess(e15, 1e-32)
+
+        tnc = mp.mpc("0.2", "1.3")
+        enc = check_curve(tnc, [((1, 2), (0, 1)), ((0, -1), (1, 0)), ((2, 1), (1, 1))])
+        self.assertLess(enc, 1e-32)
+
+    def test_v310_d_neg7_reciprocity_and_all_two_bridge_links(self):
+        """Verify Paper 3's pure-integer D=-7 reciprocity K_{-7} in O_{-7}, primary closed forms,
+        6_2^2 and 6_3^2 O(log ||gamma||) linking-number formulas, Schreier & 18/18 cusp-boundary
+        certificates, Gaussian unipotent quasi-periodicity, and imaginary-branch integrality."""
+        import random
+        from ecdlp_barriers.bianchi_knots import (
+            E_I,
+            G_I,
+            emat_inv,
+            emat_mul,
+            eval_k_plus_cocycle,
+            gauss_add,
+            gauss_mul,
+            gauss_sub,
+        )
+        from ecdlp_barriers.universal_sczech import (
+            L622_X,
+            L622_Y,
+            L632_X,
+            L632_Y,
+            O7_I,
+            certify_6_2_2_schreier_theorem,
+            certify_gaussian_imaginary_branch_and_unipotent,
+            certify_o7_cusp_boundary_ranks,
+            certify_o7_schreier_theorems,
+            eval_k_neg4_imaginary_cocycle,
+            eval_k_neg7_cocycle,
+            eval_k_neg7_plus,
+            eval_w_scz_o7_896,
+            gaussian_unipotent_shift_matrix,
+            link_6_2_2_linking_numbers,
+            link_6_2_2_linking_numbers_detailed,
+            link_6_3_2_linking_numbers,
+            m7_inv,
+            m7_mod8,
+            m7_mul,
+            o7_add,
+            o7_canon8,
+            o7_mul,
+            o7_norm,
+            o7_sub,
+        )
+
+        # 1. Domain guards & zero-constant reciprocity for K_{-7}
+        with self.assertRaises(ValueError):
+            eval_k_neg7_cocycle((1, 0), (0, 1))  # 2 | N(tau_7)
+        with self.assertRaises(ValueError):
+            eval_k_neg7_cocycle((2, 0), (5, 0))  # 2*U = T_2 != +/-U
+        for a, c in [((1, 0), (5, 0)), ((3, 0), (1, 2)), ((5, 2), (3, 2)), ((-1, 2), (5, -2))]:
+            k1, _ = eval_k_neg7_cocycle(a, c)
+            k2, _ = eval_k_neg7_cocycle(c, a)
+            self.assertEqual(o7_add(k1, k2), (0, 0))
+
+        # 2. Primary closed forms K_{-7,+}(-1, c) = s*tau_7 and K_{-7,+}(2, c) = 0 + conjugated shear
+        H = (((1, 0), (-2, 0)), ((1, 0), (-1, 0)))
+        H_inv = m7_inv(H)
+        self.assertEqual(eval_w_scz_o7_896(H, (1, 0), (1, 0)), (0, 0))
+        for c in ((5, 0), (1, 2), (1, -2), (-3, 2), (5, 2), (-7, 4)):
+            self.assertEqual(o7_canon8(c), (1, 0))
+            self.assertEqual(eval_k_neg7_plus(-1, c)[0], (0, c[1]))
+            self.assertEqual(eval_k_neg7_plus(2, c)[0], (0, 0))
+            L_1mc = (((1, 0), (0, 0)), (o7_sub((1, 0), c), (1, 0)))
+            N_c = m7_mul(m7_mul(H, L_1mc), H_inv)
+            self.assertEqual(m7_mod8(N_c), O7_I)
+            M_m1 = ((o7_sub(o7_mul((2, 0), c), (1, 0)), (-2, 0)), (c, (-1, 0)))
+            self.assertEqual(m7_mul(N_c, H), M_m1)
+            self.assertEqual(eval_w_scz_o7_896(M_m1, (1, 0), (1, 0)), eval_w_scz_o7_896(N_c, (1, 0), (1, 0)))
+
+        # 3. Unconditional Schreier & 18/18 cusp-boundary certificates on Gamma(2*tau_7)
+        o7_cert = certify_o7_schreier_theorems()
+        self.assertEqual(o7_cert["index_sl2_o7"], 288)
+        self.assertEqual(o7_cert["schreier_generators"], 178)
+        self.assertEqual(o7_cert["k7_integrality_schreier_fails"], 0)
+        self.assertEqual(o7_cert["k7_integrality_admissible_rep_fails"], 0)
+        self.assertEqual(o7_cert["link_6_3_2_conjugation_fails"], 0)
+        self.assertEqual(o7_cert["link_6_3_2_phi_X_on_X4_Y2"], [4, 0])
+
+        cusp7 = certify_o7_cusp_boundary_ranks()
+        self.assertEqual(cusp7["num_cusps"], 18)
+        self.assertEqual(cusp7["cusp_boundary_rank"], 18)
+        self.assertEqual(cusp7["full_h1_rank_on_schreier"], 18)
+        self.assertEqual(cusp7["kernel_of_boundary_dim"], 0)
+        self.assertEqual(abs(cusp7["cusp_minor_det"]), 1 << 27)
+
+        # 4. Random word checks for 6_2^2 = S(10, 3) and 6_3^2 = S(12, 5) (both components!)
+        rng = random.Random(310)
+        gens62 = [(L622_X, 0, 1), (emat_inv(L622_X), 0, -1), (L622_Y, 1, 1), (emat_inv(L622_Y), 1, -1)]
+        for _ in range(15):
+            M = E_I
+            exps = [0, 0]
+            for _ in range(rng.randint(5, 18)):
+                g, idx, sgn = rng.choice(gens62)
+                M = emat_mul(M, g)
+                exps[idx] += sgn
+            lks, _m, stats = link_6_2_2_linking_numbers_detailed(M)
+            self.assertEqual(lks, tuple(exps))
+            self.assertEqual(stats["core_divisions"] + stats["gcd_divisions"], stats["total_divisions"])
+
+        gens63 = [(L632_X, 0, 1), (m7_inv(L632_X), 0, -1), (L632_Y, 1, 1), (m7_inv(L632_Y), 1, -1)]
+        for _ in range(15):
+            M = O7_I
+            exps = [0, 0]
+            for _ in range(rng.randint(5, 18)):
+                g, idx, sgn = rng.choice(gens63)
+                M = m7_mul(M, g)
+                exps[idx] += sgn
+            lks, _m, _divs = link_6_3_2_linking_numbers(M)
+            self.assertEqual(lks, tuple(exps))
+
+        # 5. Gaussian imaginary branch & universal unipotent quasi-periodicity
+        gcert = certify_gaussian_imaginary_branch_and_unipotent()
+        self.assertEqual(gcert["imaginary_schreier_fails"], 0)
+        self.assertEqual(gcert["imaginary_reciprocity_schreier_fails"], 0)
+        self.assertEqual(gcert["imaginary_rep_fails"], 0)
+        self.assertEqual(gcert["imaginary_reciprocity_rep_fails"], 0)
+        m1, _ = eval_k_neg4_imaginary_cocycle((3, 2), (2, 1))
+        m2, _ = eval_k_neg4_imaginary_cocycle(gauss_mul((0, -1), (2, 1)), gauss_mul((0, 1), (3, 2)))
+        self.assertEqual(m1 + m2, 0)
+
+        for r, q, expected_slope in [
+            ((3, 0), (2, 1), -3),
+            ((0, 1), (2, 1), -2),
+            ((2, 1), (2, 1), -1),
+            ((1, 1), (2, 1), 0),
+        ]:
+            c = (5, 4)
+            c2 = gauss_add(c, gauss_mul(gauss_mul((2, 2), r), q))
+            k1, _ = eval_k_plus_cocycle(r, c)
+            k2, _ = eval_k_plus_cocycle(r, c2)
+            self.assertEqual(k2 - k1, expected_slope)
+            N = gaussian_unipotent_shift_matrix(r, q)
+            self.assertEqual(N[0][0][0] * N[1][1][0] - N[0][0][1] * N[1][1][1] - (N[0][1][0] * N[1][0][0] - N[0][1][1] * N[1][0][1]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
