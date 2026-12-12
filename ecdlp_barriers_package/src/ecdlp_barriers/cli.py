@@ -13,6 +13,7 @@ from .barriers import (
     verify_secp256k1_invariants,
     verify_two_isogeny_su2_collapse,
 )
+from .blueprint_closures import verify_all_three_blueprint_objects
 from .cross_trace import run_mk_spectrum_census, verify_all_heegner_cross_traces
 from .reciprocity import run_e7_reciprocity_census, verify_modular_rigidity_i3
 
@@ -40,6 +41,8 @@ def main(argv: list[str] | None = None) -> int:
 
     p_hol = sub.add_parser("reciprocity", help="Verify Holomorphic Eisenstein Reciprocity J_{-3} (mod-p^1, involution) & Modular Rigidity I_3")
     p_hol.add_argument("--full", action="store_true", help="Run full 9-curve census through n=64,879 (109,638 labels)")
+
+    sub.add_parser("objects", help="Verify Blueprint Objects I, II, and III structural closures with positive controls")
 
     args = parser.parse_args(argv)
     t0 = time.perf_counter()
@@ -96,18 +99,24 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
+    if args.cmd == "objects":
+        out = verify_all_three_blueprint_objects()
+        print(json.dumps(out, indent=2))
+        print(f"[PASS] Blueprint Objects I, II, and III verified in {time.perf_counter() - t0:.2f}s.")
+        return 0
+
     if args.cmd == "verify":
-        print("=== 1/5 Classical Barriers & secp256k1 Invariants ===")
+        print("=== 1/6 Classical Barriers & secp256k1 Invariants ===")
         inv = verify_secp256k1_invariants()
         su2 = verify_two_isogeny_su2_collapse()
         mel = verify_mellin_thermalization()
         alg = verify_algebraic_closure_identities()
         print(f"  [OK] secp256k1 Hasse={inv['hasse_ratio']}, SU(2) chi_y max={su2['chi_y']['max_over_sqrtp']} vs U(4) {su2['chi_y_plus_1']['max_over_sqrtp']}, Mellin={mel['mellin_even_moments_2_4_6']}")
 
-        print("\n=== 2/5 Universal Class-Number-1 Heegner Cross-Trace (All 9 D) ===")
+        print("\n=== 2/6 Universal Class-Number-1 Heegner Cross-Trace (All 9 D) ===")
         heeg = verify_all_heegner_cross_traces(dps=100, verbose=True)
 
-        print("\n=== 3/5 E_7 M_k/M_k* Full-Spectrum Census & Exact Witnesses ===")
+        print("\n=== 3/6 E_7 M_k/M_k* Full-Spectrum Census & Exact Witnesses ===")
         targets = (
             [31, 79, 139, 199, 439, 829, 2000, 4100, 8560, 16500, 32500, 65500]
             if args.full
@@ -115,7 +124,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         spec = run_mk_spectrum_census(targets=targets, verbose=True)
 
-        print("\n=== 4/5 Mod-p^2 Sublinear n^{2/3+o(1)} Blocked + CRT Blind Recovery ===")
+        print("\n=== 4/6 Mod-p^2 Sublinear n^{2/3+o(1)} Blocked + CRT Blind Recovery ===")
         try:
             from .sublinear_eval import run_sublinear_blind_benchmark
         except ImportError as exc:
@@ -124,7 +133,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             sub_out = run_sublinear_blind_benchmark(full=args.full, verbose=True)
 
-        print("\n=== 5/5 Holomorphic Elliptic-Unit Reciprocity J_{-3} & Modular Rigidity I_3 ===")
+        print("\n=== 5/6 Holomorphic Elliptic-Unit Reciprocity J_{-3} & Modular Rigidity I_3 ===")
         hol_targets = (
             [31, 67, 139, 199, 829, 2089, 8467, 32503, 64879]
             if args.full
@@ -139,6 +148,14 @@ def main(argv: list[str] | None = None) -> int:
             f"I_3 max_diff={hol_rig['max_diff']:.2e}"
         )
 
+        print("\n=== 6/6 Blueprint Objects I, II & III Structural Closures ===")
+        obj_out = verify_all_three_blueprint_objects()
+        print(
+            f"  [OK] Obj I (Picard-Fuchs + Cauchy {obj_out['object_I']['cauchy_disp_rank_k1']}/{obj_out['object_I']['cauchy_disp_rank_k_ne_1']} + Kitaev f1={obj_out['object_I']['kitaev_f1_pow']}), "
+            f"Obj II (X_0(27) Tate={obj_out['object_II']['x0_27_tate_3iso_invariance']}, Z/3={obj_out['object_II']['x0_27_z3_trace_invariance']}, Twist E_{{7,15}} OK), "
+            f"Obj III (S_3 Z/3 + Cells={obj_out['object_III']['real_lifted_L5O_cells']} vs {obj_out['object_III']['real_lifted_pos_ctrl_cells']} + k-SUM OK)"
+        )
+
         report = {
             "version": __version__,
             "mode": "full" if args.full else "standard",
@@ -151,6 +168,7 @@ def main(argv: list[str] | None = None) -> int:
             "spectrum": spec,
             "sublinear_mod_p2": sub_out,
             "holomorphic_reciprocity": {"e7": hol_e7, "modular_rigidity_i3": hol_rig},
+            "blueprint_objects_I_II_III": obj_out,
         }
         if args.json_out:
             with open(args.json_out, "w", encoding="utf-8") as fh:

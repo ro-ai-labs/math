@@ -5,7 +5,7 @@ prime-field elliptic curves (E_7: y^2 = x^3 + 7 and class-number-1 CM curves).
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"
+__version__ = "2.0.0"
 
 from .arithmetic import (
     HEEGNER_LIST,
@@ -22,6 +22,12 @@ from .barriers import (
     verify_mellin_thermalization,
     verify_secp256k1_invariants,
     verify_two_isogeny_su2_collapse,
+)
+from .blueprint_closures import (
+    verify_all_three_blueprint_objects,
+    verify_object_i_closures,
+    verify_object_ii_closures,
+    verify_object_iii_closures,
 )
 from .cross_trace import (
     fft_all_mk,
@@ -47,8 +53,12 @@ __all__ = [
     "fft_all_mk",
     "run_mk_spectrum_census",
     "verify_all_heegner_cross_traces",
+    "verify_all_three_blueprint_objects",
     "verify_algebraic_closure_identities",
     "verify_mellin_thermalization",
+    "verify_object_i_closures",
+    "verify_object_ii_closures",
+    "verify_object_iii_closures",
     "verify_secp256k1_invariants",
     "verify_two_isogeny_su2_collapse",
     "j2_closed_form_eisenstein",

@@ -9,6 +9,11 @@ from ecdlp_barriers.barriers import (
     verify_secp256k1_invariants,
     verify_two_isogeny_su2_collapse,
 )
+from ecdlp_barriers.blueprint_closures import (
+    verify_object_i_closures,
+    verify_object_ii_closures,
+    verify_object_iii_closures,
+)
 from ecdlp_barriers.cross_trace import (
     run_mk_spectrum_census,
     verify_all_heegner_cross_traces,
@@ -88,6 +93,31 @@ class TestEcdlpBarriers(unittest.TestCase):
         self.assertEqual(res["values"]["(5,7)"], 0)
         self.assertEqual(res["values"]["(5,11)"], -1)
         self.assertEqual(res["values"]["(7,13)"], 1)
+
+    def test_blueprint_object_i_closures(self):
+        res = verify_object_i_closures()
+        self.assertTrue(res["picard_fuchs_curve_invariance"])
+        self.assertTrue(res["picard_fuchs_jet2_perfect_square"])
+        self.assertEqual(res["cauchy_disp_rank_k1"], 2)
+        self.assertEqual(res["cauchy_disp_rank_k_ne_1"], res["cauchy_dim"])
+        self.assertGreater(res["kitaev_f1_pow"], 15.0)
+
+    def test_blueprint_object_ii_closures(self):
+        res = verify_object_ii_closures()
+        self.assertEqual(res["singular_monoid_idempotent_rank"], 2)
+        self.assertTrue(res["twist_E7_15_mod_127_hom_exact"])
+        self.assertEqual(res["x0_27_tate_3iso_invariance"], "36/36")
+        self.assertEqual(res["x0_27_z3_trace_invariance"], "36/36")
+        self.assertEqual(res["berkovich_b1_all_places"], 0)
+
+    def test_blueprint_object_iii_closures(self):
+        res = verify_object_iii_closures()
+        self.assertEqual(res["s3_e7_monomials"], 9)
+        self.assertTrue(res["s3_z3_fixed_slice_exact"])
+        self.assertGreater(res["parseval_pos_ctrl_AP_ratio"], 10.0)
+        self.assertEqual(res["real_lifted_L5O_cells"], "64/64")
+        self.assertGreater(res["wagner_pos_ctrl_Zp_amp"], 3.5)
+        self.assertTrue(res["general_r_ksum_threshold_verified"])
 
 
 if __name__ == "__main__":
