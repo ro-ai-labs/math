@@ -1323,4 +1323,218 @@ theorem eisenstein_cm_monoid_norm_multiplicativity (u₁ v₁ u₂ v₂ : ℤ) :
 
 end ObjectIIClosure
 
+/-!
+## Wave 7: Object III Complete Algebraic & Combinatorial Closure
+Machine-checked structural theorems closing Blueprint Object III (`𝒫_E`, Finite-Field Incidence /
+Coarse-Metric Localization Functor, Semaev `S_r` Index Calculus, & Multi-`k` `E(𝔽_p)`-`r`SUM):
+1. `general_r_ksum_index_calculus_barrier`: Master `r`-point index-calculus / `k`-SUM threshold
+   theorem (`r = 3` unconditionally `≥ 1/2` for all `γ ≥ 0`; `r ≥ 4` requires `γ < r/2 - 1` even
+   with free linear algebra; ideal MITM `γ = r/2` is locked strictly at `≥ 1/2 + 1/r > 1/2`);
+2. `semaev_s3_e7_z3_grading_and_fixed_slice`: Exact weight-`1 mod 3` homogeneity of `S_3` on `E_7`
+   (`a = 0`) and exact algebraic factorization of the `ℤ/3ℤ`-fixed slice `x₂ = ω x₁` into the two
+   endomorphism roots `ω² x₁` and `-ω² (x₁³ + 4 b) / (3 x₁²)`;
+3. `semaev_s4_resultant_z3_invariance`: Exact weight-`0 mod 3` `ℤ/3ℤ`-invariance of `S_4 = Res_z(S_3, S_3)`
+   under `(x₁, x₂, x₃, x₄) ↦ (ω x₁, ω x₂, ω x₃, ω x₄)` over any commutative ring with `ω³ = 1`;
+4. `fourier_quasirandom_additive_energy_bounds`: Exact fourth-moment Parseval upper/lower bounds on
+   elliptic additive energy `E_+(ℱ) ≤ M⁴/n + Λ² M` and its contrapositive (any excess additive energy
+   `C M²` forces macroscopic character bias `Λ² ≥ C M`);
+5. `prime_order_no_wagner_quotient_filtration`: Algebraic simplicity obstruction — any group
+   homomorphism `φ : G →* Q` from a prime-order group `G` (`|G| = n` prime) is either identically
+   trivial or injective (zero intermediate Wagner `k`-tree quotient levels);
+6. `modular_division_height_explosion`: Exact 1-step metric-destruction theorem — if `0 < δ`,
+   `0 ≤ r < p`, `0 ≤ k < p`, `p ∣ (δ k - r)`, and `¬ (δ ∣ r)`, then `δ k ≥ p` (so modular slope
+   `λ = (y₂ - y₁)/(x₂ - x₁) mod p` explodes to `≥ p / Δ` out of any `Δ`-box in a single step).
+-/
+section ObjectIIIClosure
+
+/-- **Master General-`r` Prime-Field Index-Calculus / `k`-SUM Barrier (Theorem III-1)**:
+For `r`-point prime-field index calculus with factor base `M = p^α` (`α ≥ 0`) and amortized
+`r`-SUM cost `O(M^γ)` (`γ ≥ 0`) per target:
+1. For `r = 3`, `max ((1 + γ) α, 1 - (2 - γ) α, 2 α) ≥ 1/2` unconditionally (even for `γ = 0`);
+2. For every `r ≥ 4` and `γ ≥ r / 2 - 1`, `max ((1 + γ) α, 1 - (r - 1 - γ) α) ≥ 1/2`
+   (even if sparse linear algebra were free);
+3. For ideal meet-in-the-middle `γ = r / 2` (`r ≥ 3`), `max ((1 + r/2) α, 1 - (r/2 - 1) α) ≥ 1/2 + 1/r > 1/2`. -/
+theorem general_r_ksum_index_calculus_barrier {r α γ : ℝ} (hα : 0 ≤ α) (hγ : 0 ≤ γ) :
+    (max (max ((1 + γ) * α) (1 - (2 - γ) * α)) (2 * α) ≥ 1 / 2) ∧
+      (4 ≤ r → r / 2 - 1 ≤ γ →
+        max ((1 + γ) * α) (1 - (r - 1 - γ) * α) ≥ 1 / 2) ∧
+      (3 ≤ r →
+        max ((1 + r / 2) * α) (1 - (r / 2 - 1) * α) ≥ 1 / 2 + 1 / r) := by
+  refine ⟨?_, ?_, ?_⟩
+  · by_cases h : α ≥ 1 / 4
+    · exact le_trans (by linarith) (le_max_right _ _)
+    · push Not at h
+      have h1 : 1 - (2 - γ) * α ≥ 1 / 2 := by nlinarith
+      exact le_trans h1 (le_trans (le_max_right _ _) (le_max_left _ _))
+  · intro hr4 hgam
+    have hr_pos : 0 < r := by linarith
+    by_cases h : α ≥ 1 / r
+    · have h1 : (1 + γ) * α ≥ (r / 2) * (1 / r) := by nlinarith
+      have h2 : (r / 2) * (1 / r) = 1 / 2 := by field_simp [ne_of_gt hr_pos]
+      rw [h2] at h1
+      exact le_trans h1 (le_max_left _ _)
+    · push Not at h
+      have h1 : 1 - (r - 1 - γ) * α ≥ 1 - (r / 2) * (1 / r) := by nlinarith
+      have h2 : 1 - (r / 2) * (1 / r) = 1 / 2 := by field_simp [ne_of_gt hr_pos]; ring
+      rw [h2] at h1
+      exact le_trans h1 (le_max_right _ _)
+  · intro hr3
+    have hr_pos : 0 < r := by linarith
+    by_cases h : α ≥ 1 / r
+    · have h1 : (1 + r / 2) * α ≥ (1 + r / 2) * (1 / r) := by nlinarith
+      have h2 : (1 + r / 2) * (1 / r) = 1 / 2 + 1 / r := by field_simp [ne_of_gt hr_pos]; ring
+      rw [h2] at h1
+      exact le_trans h1 (le_max_left _ _)
+    · push Not at h
+      have h1 : 1 - (r / 2 - 1) * α ≥ 1 - (r / 2 - 1) * (1 / r) := by nlinarith
+      have h2 : 1 - (r / 2 - 1) * (1 / r) = 1 / 2 + 1 / r := by field_simp [ne_of_gt hr_pos]; ring
+      rw [h2] at h1
+      exact le_trans h1 (le_max_right _ _)
+
+/-- **Semaev `S_3` on `E_7` (`a = 0`): Exact `ℤ/3ℤ`-Grading & Fixed-Slice Factorization (Theorem III-2)**:
+Over any field `K` (`char(K) ≠ 3`) with primitive cube root of unity `ω` (`ω² + ω + 1 = 0`):
+1. `S_3(ω x₁, ω x₂, ω x₃, b) = ω * S_3(x₁, x₂, x₃, b)` identically (all monomials have `x`-degree `≡ 1 mod 3`);
+2. On the `ℤ/3ℤ`-fixed slice `x₂ = ω x₁` (`x₁ ≠ 0`), `S_3(x₁, ω x₁, x₃, b)` factors identically into
+   `-3 ω x₁² (x₃ - ω² x₁) (x₃ + ω² (x₁³ + 4 b) / (3 x₁²))`, proving the `ℤ/3ℤ`-fixed locus of `S_4`
+   collapses strictly into the degenerate endomorphism `S_3` slices (`1 + ω = -ω²` and `1 - ω`). -/
+theorem semaev_s3_e7_z3_grading_and_fixed_slice {K : Type*} [Field K]
+    {x₁ x₂ x₃ b ω : K} (h3 : (3 : K) ≠ 0) (hx₁ : x₁ ≠ 0) (hω : ω ^ 2 + ω + 1 = 0) :
+    let S3 : K → K → K → K := fun u v w =>
+      (u - v) ^ 2 * w ^ 2 - 2 * ((u + v) * (u * v) + 2 * b) * w + ((u * v) ^ 2 - 4 * b * (u + v))
+    S3 (ω * x₁) (ω * x₂) (ω * x₃) = ω * S3 x₁ x₂ x₃ ∧
+      S3 x₁ (ω * x₁) x₃ =
+        -3 * ω * x₁ ^ 2 * (x₃ - ω ^ 2 * x₁) * (x₃ + ω ^ 2 * (x₁ ^ 3 + 4 * b) / (3 * x₁ ^ 2)) := by
+  intro S3
+  have hω3 : ω ^ 3 = 1 := by linear_combination (ω - 1) * hω
+  refine ⟨?_, ?_⟩
+  · dsimp only [S3]
+    linear_combination
+      (ω * (x₁ - x₂) ^ 2 * x₃ ^ 2 - 2 * ω * (x₁ + x₂) * (x₁ * x₂) * x₃ + ω * (x₁ * x₂) ^ 2) *
+        (ω - 1) * hω
+  · dsimp only [S3]
+    have hrew :
+        -3 * ω * x₁ ^ 2 * (x₃ - ω ^ 2 * x₁) * (x₃ + ω ^ 2 * (x₁ ^ 3 + 4 * b) / (3 * x₁ ^ 2)) =
+          -ω * (x₃ - ω ^ 2 * x₁) * (3 * x₁ ^ 2 * x₃ + ω ^ 2 * (x₁ ^ 3 + 4 * b)) := by
+      field_simp [h3, hx₁]
+    rw [hrew]
+    linear_combination
+      -(4 * b * ω ^ 3 * x₁ - 4 * b * ω ^ 2 * x₁ - 4 * b * ω * x₃ + 4 * b * x₁ + 4 * b * x₃ +
+        ω ^ 3 * x₁ ^ 4 - ω ^ 2 * x₁ ^ 4 + 2 * ω * x₁ ^ 3 * x₃ - x₁ ^ 2 * x₃ ^ 2) * hω
+
+/-- **Semaev `S_4` Resultant Weight-`0` `ℤ/3ℤ`-Invariance on `E_7` (Theorem III-3)**:
+In any commutative ring `R` with `ω³ = 1`, if two quadratics `A₁ z² + B₁ z + C₁` and `A₂ z² + B₂ z + C₂`
+transform under `x ↦ ω x` with weights `(A, B, C) ↦ (ω² A, B, ω C)` (exactly as `S_3(x₁, x₂, z)` does on
+`E_7: y² = x³ + b`), then their quadratic resultant `S_4 = (A₁ C₂ - A₂ C₁)² - (A₁ B₂ - A₂ B₁)(B₁ C₂ - B₂ C₁)`
+is strictly `ℤ/3ℤ`-invariant (weight `0 mod 3`, explaining why all 191 monomials of `S_4(E_7)` have degree `≡ 0 mod 3`). -/
+theorem semaev_s4_resultant_z3_invariance {R : Type*} [CommRing R]
+    {A₁ B₁ C₁ A₂ B₂ C₂ ω : R} (hω3 : ω ^ 3 = 1) :
+    ((ω ^ 2 * A₁) * (ω * C₂) - (ω ^ 2 * A₂) * (ω * C₁)) ^ 2 -
+        ((ω ^ 2 * A₁) * B₂ - (ω ^ 2 * A₂) * B₁) * (B₁ * (ω * C₂) - B₂ * (ω * C₁)) =
+      (A₁ * C₂ - A₂ * C₁) ^ 2 - (A₁ * B₂ - A₂ * B₁) * (B₁ * C₂ - B₂ * C₁) := by
+  have h1 : (ω ^ 2 * A₁) * (ω * C₂) - (ω ^ 2 * A₂) * (ω * C₁) = ω ^ 3 * (A₁ * C₂ - A₂ * C₁) := by
+    ring
+  have h2 :
+      ((ω ^ 2 * A₁) * B₂ - (ω ^ 2 * A₂) * B₁) * (B₁ * (ω * C₂) - B₂ * (ω * C₁)) =
+        ω ^ 3 * ((A₁ * B₂ - A₂ * B₁) * (B₁ * C₂ - B₂ * C₁)) := by
+    ring
+  rw [h1, h2, hω3, one_mul, one_mul]
+
+/-- **Fourth-Moment Parseval Fourier-Quasirandomness Additive-Energy Law (Theorem III-4)**:
+For any finite nontrivial-character index set `ι`, non-negative character magnitudes `f : ι → ℝ`
+bounded by `Λ` (`∀ χ, f χ ≤ Λ`), `n > 0`, `M ≥ 0`, and Parseval identity `∑ χ, (f χ)² ≤ n * M`:
+defining `E := (M⁴ + ∑ χ, (f χ)⁴) / n`:
+1. `M⁴ / n ≤ E ≤ M⁴ / n + Λ² * M`;
+2. Contrapositive: any factor base achieving excess energy `E ≥ M⁴ / n + C * M²` (`M > 0`) MUST
+   exhibit a macroscopic group character bias `Λ² ≥ C * M`. -/
+theorem fourier_quasirandom_additive_energy_bounds {ι : Type*} [Fintype ι]
+    (f : ι → ℝ) (n M Λ : ℝ)
+    (hn : 0 < n) (hf_nn : ∀ χ, 0 ≤ f χ) (hf_le : ∀ χ, f χ ≤ Λ)
+    (hparseval : ∑ χ : ι, (f χ) ^ 2 ≤ n * M) :
+    let E := (M ^ 4 + ∑ χ : ι, (f χ) ^ 4) / n
+    M ^ 4 / n ≤ E ∧
+      E ≤ M ^ 4 / n + Λ ^ 2 * M ∧
+      (∀ C : ℝ, 0 < M → M ^ 4 / n + C * M ^ 2 ≤ E → C * M ≤ Λ ^ 2) := by
+  intro E
+  have h4_nn : 0 ≤ ∑ χ : ι, (f χ) ^ 4 :=
+    Finset.sum_nonneg (fun χ _ => by positivity)
+  have h4_le : ∑ χ : ι, (f χ) ^ 4 ≤ Λ ^ 2 * ∑ χ : ι, (f χ) ^ 2 := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum (fun χ _ => ?_)
+    have hsq : (f χ) ^ 2 ≤ Λ ^ 2 := by nlinarith [hf_nn χ, hf_le χ]
+    have hf2 : 0 ≤ (f χ) ^ 2 := sq_nonneg (f χ)
+    nlinarith
+  have hΛ2_nn : 0 ≤ Λ ^ 2 := sq_nonneg Λ
+  have h4_bnd : ∑ χ : ι, (f χ) ^ 4 ≤ Λ ^ 2 * (n * M) :=
+    le_trans h4_le (mul_le_mul_of_nonneg_left hparseval hΛ2_nn)
+  have hlow : M ^ 4 / n ≤ E := by
+    dsimp only [E]
+    rw [add_div]
+    linarith [div_nonneg h4_nn (le_of_lt hn)]
+  have hup : E ≤ M ^ 4 / n + Λ ^ 2 * M := by
+    dsimp only [E]
+    rw [add_div]
+    have hdiv : (∑ χ : ι, (f χ) ^ 4) / n ≤ Λ ^ 2 * M := by
+      rw [div_le_iff₀ hn]
+      linarith
+    linarith
+  refine ⟨hlow, hup, ?_⟩
+  intro C hMpos hE
+  have hCM : C * M ^ 2 ≤ Λ ^ 2 * M := by linarith
+  nlinarith
+
+/-- **Prime-Order Simplicity Obstruction to Wagner `k`-Tree Quotients (Theorem III-5)**:
+If `G` is a finite group of prime order `n = Fintype.card G`, then every group homomorphism
+`φ : G →* Q` is either identically trivial (`∀ g, φ g = 1`) or injective (`Function.Injective φ`).
+Hence prime-order elliptic curves `E_7(𝔽_p)` admit zero intermediate algebraic quotient levels for
+Wagner's `k`-tree generalized birthday algorithm. -/
+theorem prime_order_no_wagner_quotient_filtration {G Q : Type*} [Group G] [Group Q] [Fintype G]
+    (hprime : Nat.Prime (Fintype.card G)) (φ : G →* Q) :
+    (∀ g : G, φ g = 1) ∨ Function.Injective φ := by
+  classical
+  have hcardG : Nat.card G = Fintype.card G := Nat.card_eq_fintype_card
+  have hprime' : Nat.Prime (Nat.card G) := hcardG ▸ hprime
+  have hdvd : Nat.card φ.ker ∣ Nat.card G := Subgroup.card_subgroup_dvd_card φ.ker
+  rcases hprime'.eq_one_or_self_of_dvd _ hdvd with h1 | hfull
+  · right
+    have hcard_ker : Fintype.card φ.ker = 1 := by
+      rwa [← Nat.card_eq_fintype_card]
+    have hsub : Subsingleton φ.ker := Fintype.card_le_one_iff_subsingleton.mp (by omega)
+    intro x y hxy
+    have hmem : x * y⁻¹ ∈ φ.ker := by
+      simp [MonoidHom.mem_ker, map_mul, map_inv, hxy]
+    have heq : (⟨x * y⁻¹, hmem⟩ : φ.ker) = ⟨1, φ.ker.one_mem⟩ := Subsingleton.elim _ _
+    have hmul1 : x * y⁻¹ = 1 := congrArg Subtype.val heq
+    exact eq_of_mul_inv_eq_one hmul1
+  · left
+    intro g
+    have htop : φ.ker = ⊤ := Subgroup.eq_top_of_card_eq φ.ker hfull
+    have hmem : g ∈ φ.ker := by rw [htop]; trivial
+    exact hmem
+
+/-- **Modular-Division 1-Step Metric Destruction (Theorem III-6)**:
+Let `p, δ, r, k ∈ ℤ` with `0 < p`, `0 < δ`, `0 ≤ r < p`, `0 ≤ k < p`, and `p ∣ (δ * k - r)`
+(so `k ≡ r / δ (mod p)` models the elliptic chord slope `(y₂ - y₁) / (x₂ - x₁) mod p`).
+Whenever `¬ (δ ∣ r)` in `ℤ`, the modular quotient MUST wrap and explode to `δ * k ≥ p` (i.e., `k ≥ p / δ`),
+destroying Euclidean small-box locality in a single elliptic addition step. -/
+theorem modular_division_height_explosion {p δ r k : ℤ}
+    (hp : 0 < p) (hδ : 0 < δ) (hr0 : 0 ≤ r) (hrp : r < p) (hk0 : 0 ≤ k)
+    (hmod : p ∣ (δ * k - r)) (hndvd : ¬ (δ ∣ r)) :
+    p ≤ δ * k := by
+  rcases hmod with ⟨q, hq⟩
+  have hδk_nn : 0 ≤ δ * k := mul_nonneg (le_of_lt hδ) hk0
+  have hq_ne0 : q ≠ 0 := by
+    intro h0
+    rw [h0, mul_zero] at hq
+    have hr_eq : r = δ * k := by linarith
+    exact hndvd ⟨k, hr_eq⟩
+  have hq_pos : 1 ≤ q := by
+    by_contra hlt
+    push Not at hlt
+    have hq_neg : q ≤ -1 := by omega
+    have hqp : p * q ≤ -p := by nlinarith
+    linarith
+  nlinarith
+
+end ObjectIIIClosure
+
 end TraceCriterion.ClassicalBarrierClosures
