@@ -738,6 +738,111 @@ class TestEcdlpBarriers(unittest.TestCase):
             self.assertEqual(k_rec, k_true)
             self.assertLess(build_ops + lookup_ops, 400)  # vs ~8380 for mu_6-Pollard rho!
 
+    def test_paired_half_kernel_normalization_and_norm19_ties(self):
+        """Regression test for v2.4.1 review findings:
+        1. Paired H* = ker[c]*/{+-1} pure-F_p formulas require prefactors 42/(sqrt(-3)*c) and
+           -21/(2*sqrt(-3)*c) (NOT 21 and -21/4), matching J_+(-1, 5) = sqrt(-3) and all 30/30
+           labels on E_7(F_43) (n = 31);
+        2. Unique exceptional norm N(c) = 19 is realized by the two conjugate nonassociate
+           primary moduli c = 3 - 2*omega and c = 5 + 2*omega, each with 6 non-extremizer ties;
+        3. Theorem 3.9 corrected iteration bound floor(log_{25/19}(N(c))) + 1 <= 2.53 log2 N(c) + 1."""
+        import math
+        from ecdlp_barriers.arithmetic import ec_add_fp, eisenstein_mul, eisenstein_norm
+        from ecdlp_barriers.reciprocity import (
+            _eps_mod_2theta,
+            _ez_add,
+            _ez_sub,
+            eisenstein_gcd,
+            eval_j_neg3_euclidean,
+            eval_j_plus_euclidean,
+            j2_closed_form_eisenstein,
+        )
+
+        # 1a. Exact check J_+(-1, 5) = sqrt(-3) = (1, 2) (since D(11, 5) = 45 => D(-11, 5) = -45)
+        J_m1_5, _, _ = eval_j_plus_euclidean(-1, (5, 0), verify_shrinkage=True)
+        self.assertEqual(J_m1_5, (1, 2))  # 1 + 2*omega = sqrt(-3)
+
+        # 1b. Paired H* formulas with prefactors 42 and -21/2 on E_7(F_43), n = 31, alpha = 6 + omega
+        p, n, al = 43, 31, (6, 1)
+        pi_c = (7, 1)
+        G = next(
+            (x0, pow((x0**3 + 7) % p, (p + 1) // 4, p))
+            for x0 in range(1, p)
+            if pow((x0**3 + 7) % p, (p - 1) // 2, p) == 1
+        )
+        pts = [None] * n
+        cur = G
+        for m in range(1, n):
+            pts[m] = cur
+            cur = ec_add_fp(cur, G, 0, p)
+
+        # Pick embedding w_p of omega mod p matching pi_c = 7 + omega = 0 mod 43
+        w_p = (-pi_c[0] * pow(pi_c[1], -1, p)) % p
+        sq3_p = (1 + 2 * w_p) % p
+        al_p = (al[0] + al[1] * w_p) % p
+        # Verify sign alignment of w_p via J_+(-2, al)
+        Jm2, _, _ = eval_j_plus_euclidean(n - 2, al)
+        inv_2 = pow(2, -1, p)
+        # Paired H* representatives: m = 1 .. (n-1)//2
+        half = (n - 1) // 2
+        for w_cand in (w_p, (-1 - w_p) % p):
+            s3_c = (1 + 2 * w_cand) % p
+            al_c = (al[0] + al[1] * w_cand) % p
+            s_half = sum(
+                (42 * pts[m][0] * (pts[((n - 2) * m) % n][1] - pts[m][1]))
+                * pow((pts[((n - 2) * m) % n][0] * pts[m][1] * (56 - pow(pts[m][0], 3, p))) % p, -1, p)
+                for m in range(1, half + 1)
+            ) % p
+            lhs = (s_half * pow((s3_c * al_c) % p, -1, p)) % p
+            rhs = (Jm2[0] + Jm2[1] * w_cand) % p
+            if lhs == rhs:
+                w_p, sq3_p, al_p = w_cand, s3_c, al_c
+                break
+        for k in range(1, n):
+            J_true, _, _ = eval_j_plus_euclidean(k, al, verify_shrinkage=True)
+            J_mod_p = (J_true[0] + J_true[1] * w_p) % p
+            # Formula 1 (paired H* with prefactor 42)
+            sum1 = sum(
+                (42 * pts[m][0] * (pts[(k * m) % n][1] - pts[m][1]))
+                * pow((pts[(k * m) % n][0] * pts[m][1] * (56 - pow(pts[m][0], 3, p))) % p, -1, p)
+                for m in range(1, half + 1)
+            ) % p
+            val1 = (sum1 * pow((sq3_p * al_p) % p, -1, p)) % p
+            # Formula 2 (paired H* with x(2P) and prefactor -21/2)
+            sum2 = sum(
+                (-21 * inv_2 * pts[m][0] * pts[m][0] * (pts[(k * m) % n][1] - pts[m][1]))
+                * pow((pts[(k * m) % n][0] * pow(pts[m][1], 3, p) * pts[(2 * m) % n][0]) % p, -1, p)
+                for m in range(1, half + 1)
+            ) % p
+            val2 = (sum2 * pow((sq3_p * al_p) % p, -1, p)) % p
+            self.assertEqual(val1, J_mod_p)
+            self.assertEqual(val2, J_mod_p)
+
+        # 2. Both conjugate nonassociate primary moduli of norm 19 have exactly 6 non-extremizer ties each
+        for c19 in ((3, -2), (5, 2)):
+            self.assertEqual(eisenstein_norm(c19), 19)
+            self.assertEqual(_eps_mod_2theta(c19), (1, 0))
+            exact_max = eisenstein_norm(j2_closed_form_eisenstein(c19))
+            self.assertEqual(exact_max, 1)
+            # Represent Z[w]/(c19) via Z/19Z using w_19 = -c0 * c1^-1 mod 19
+            w19 = (-c19[0] * pow(c19[1], -1, 19)) % 19
+            ext = {((-1) * u) % 19 for u in (1, w19, (w19 * w19) % 19)} | {
+                ((-2) * u) % 19 for u in (1, w19, (w19 * w19) % 19)
+            }
+            self.assertEqual(len(ext), 6)
+            ties = 0
+            for k in range(1, 19):
+                Jk, _, _ = eval_j_plus_euclidean(k, c19, verify_shrinkage=True)
+                self.assertLessEqual(eisenstein_norm(Jk), exact_max)
+                if eisenstein_norm(Jk) == exact_max and k not in ext:
+                    ties += 1
+            self.assertEqual(ties, 6)
+
+        # 3. Verify Theorem 3.9 exact inequality at N = 7 (where ceil(log_{25/19}(7)) = 8 > 2.53 log2 7)
+        bound_floor = math.floor(math.log(7) / math.log(25 / 19)) + 1
+        self.assertEqual(bound_floor, 8)
+        self.assertLessEqual(bound_floor, 2.53 * math.log2(7) + 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()

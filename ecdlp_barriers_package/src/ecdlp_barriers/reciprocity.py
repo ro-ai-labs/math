@@ -383,8 +383,9 @@ def eval_j_neg3_euclidean(
 
     Combines periodicity mod theta*c, odd zero-constant reciprocity, Even Quasi-Periodicity
     (Theorem 3.7(1)), and Diagonal Quasi-Periodicity (Theorem 3.7(2)) with the exact
-    hexagonal Voronoi corner threshold 19/25. Every iteration shrinks N(c) by at most 19/25,
-    guaranteeing termination in <= ceil(log_{25/19} N(c)) <= 2.53 log2 N(c) Eisenstein divisions.
+    hexagonal Voronoi corner threshold 19/25. Every non-terminating iteration shrinks N(c)
+    by at most 19/25, guaranteeing termination in <= floor(log_{25/19} N(c)) + 1 <= 2.53 log2 N(c) + 1
+    recursive iterations (at most 5.06 log2 N(c) + 1 nearest-quotient divisions in Z[omega]).
 
     Returns (J, steps, diag_steps).
     """

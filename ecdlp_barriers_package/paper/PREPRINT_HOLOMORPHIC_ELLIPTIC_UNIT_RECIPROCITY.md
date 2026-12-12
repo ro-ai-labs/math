@@ -91,7 +91,7 @@ Then:
 4. **Pure-$\mathbb{F}_p$ Radical-Free Formula (Lean 4 `e7_three_torsion_shift_y_over_x`, `e7_holomorphic_reciprocity_summand_cancellation`, `e7_56_sub_x3_nonzero_of_nonsquare_seven`):** For $U = (0, v)$ ($v^2 = 7$),
    $$f(P + U) \;=\; \frac{3 v - y(P)}{2 x(P)},$$
    and averaging over $\pm U$ eliminates $v = \sqrt{7}$ identically:
-   $$\mathcal{J}_+(k, \alpha) \;=\; \frac{21}{\sqrt{-3}\,\alpha}\sum_{P \in H^*} \frac{x(P)\bigl(y(kP) - y(P)\bigr)}{x(kP)\,y(P)\,\bigl(56 - x(P)^3\bigr)} \;=\; -\frac{21}{4\sqrt{-3}\,\alpha}\sum_{P \in H^*} \frac{x(P)^2\bigl(y(kP) - y(P)\bigr)}{x(kP)\,y(P)^3\,x(2P)}.$$
+   $$\mathcal{J}_+(k, \alpha) \;=\; \frac{21}{\sqrt{-3}\,\alpha}\sum_{P \in \ker[\alpha]^*} \frac{x(P)\bigl(y(kP) - y(P)\bigr)}{x(kP)\,y(P)\,\bigl(56 - x(P)^3\bigr)} \;=\; \frac{42}{\sqrt{-3}\,\alpha}\sum_{P \in H^*} \frac{x(P)\bigl(y(kP) - y(P)\bigr)}{x(kP)\,y(P)\,\bigl(56 - x(P)^3\bigr)} \;=\; -\frac{21}{2\sqrt{-3}\,\alpha}\sum_{P \in H^*} \frac{x(P)^2\bigl(y(kP) - y(P)\bigr)}{x(kP)\,y(P)^3\,x(2P)}.$$
    Whenever $(7/p) = -1$ (including `secp256k1`), $56 - x^3 = 63 - y^2 = (3\sqrt{7})^2 - y^2 \neq 0$ unconditionally on $E_7(\mathbb{F}_p)$. In the formal group parameter $t = -x/y$, the summand has a **sixth-order zero**:
    $$\frac{63\,x(P)\bigl(y(kP) - y(P)\bigr)}{x(kP)\,y(P)\,\bigl(56 - x(P)^3\bigr)} \;=\; 63\bigl(k^2 - k^{-1}\bigr) t(P)^6 + O\!\left(t(P)^{12}\right).$$
 5. **Exact Duplication-Conjugation Involution:** Letting $\delta_\alpha \in \mu_3$ be the unique cube root of unity with $\alpha \equiv \delta_\alpha \pmod 2$, every label $k \in (\mathbb{Z}/n\mathbb{Z})^\times$ satisfies
