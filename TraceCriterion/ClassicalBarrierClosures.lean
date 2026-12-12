@@ -1926,4 +1926,240 @@ theorem real_projection_peak_preservation_and_zero_mean {K : Type*} [Field K]
 
 end UnconditionalFourierKloosterman
 
+/-!
+## Wave 10: Universal Even & Diagonal Quasi-Periodicity, O(log n) Euclidean Descent,
+Unconditional Global Extremality, Single-Residue Lifting, and μ₆-Invariant Ratio Shortcuts
+
+Machine-checked algebraic and real-analytic supporting lemmas for Paper 2 Section 3.4
+(Theorems 3.7–3.9 and Corollary 3.10) and Paper 1's 2D Eisenstein rational-ratio regime:
+1. `eisenstein_even_quasi_periodicity_algebra`: exact residue-to-Eisenstein-integer reduction
+   for Even Quasi-Periodicity `𝒥_{-3}(a, c + a θ q) = 𝒥_{-3}(a, c) - ε_c⁻² ω² q`;
+2. `eisenstein_delta_and_diagonal_conjugation_cancel`: exact `δ_c = ε_c⁻²` phase cancellation
+   under Theorem 3.6 conjugation yielding `-ω χ₂(r) q̄` in Diagonal Quasi-Periodicity;
+3. `eisenstein_double_pole_residue_balance`: exact `(2/3) * (-1/2 + (-1/4)) = -1/2` and
+   shared-pole cancellation for `H̃_r(z)` in the `θ ∣ r` case;
+4. `hexagonal_voronoi_corner_two_fifths`: exact real geometry lemma on the hexagonal Voronoi
+   cell `𝒱(θ)` proving `|z|² > 19/25 → |z - 1|² < (2/5)²` (guarantees `≤ 19/25` norm
+   shrinkage per Euclidean step);
+5. `extremality_induction_step_odd_and_diagonal`: exact real inequalities closing Cases 1, 3b,
+   and 3c of the global extremality & uniqueness induction for all `|c| ≥ 50` (`N(c) ≥ 2500`);
+6. `extremality_induction_step_even`: exact real inequality closing Case 2b (`4 ≤ |a| ≤ √(19/25) |c|`)
+   for all `|c| ≥ 50` (`N(c) ≥ 2500`);
+7. `unconditional_mod_p_unique_lifting_bound`: Hasse-bound verification proving
+   `(√n + 1) / (2 √3) < √p / 2` for every prime `p ≥ 11` (Corollary 3.10);
+8. `eisenstein_mu6_ratio_invariant_x3`: exact `μ₆`-invariance of `x(P)³ = y(P)² - 7` and
+   fundamental `60°`-sector Eisenstein norm identity for the 2D rational-ratio solver.
+
+Note: these 8 lemmas formalize the algebraic cancellations, Voronoi geometry, and induction
+inequalities; the Cauchy Residue Theorem pole enumerations and exhaustive base-case check
+(`1 < N(c) ≤ 2500`) are proved on paper and audited by Python scripts.
+-/
+
+section QuasiPeriodicityAndGlobalExtremality
+
+/-- **Even Quasi-Periodicity Algebraic Core**:
+In any field `K` (`char(K) ≠ 3`) with `ω² + ω + 1 = 0` and `s₃ = 2 ω + 1` (`s₃² = -3`),
+we have `(1 - ω) / s₃ = ω²`, and dividing the `E₁[2]*` residue difference
+`-3 ε_c⁻² (a (1 - ω) q) / a` by `3 s₃` yields `-ε_c⁻² ω² q` identically. -/
+theorem eisenstein_even_quasi_periodicity_algebra {K : Type*} [Field K]
+    {ω a ec q : K} (h3 : (3 : K) ≠ 0) (ha : a ≠ 0) (hec : ec ≠ 0)
+    (hω : ω ^ 2 + ω + 1 = 0) :
+    let s₃ : K := 2 * ω + 1
+    (1 - ω) / s₃ = ω ^ 2 ∧
+      (-3 * ec⁻¹ ^ 2 / a * (a * (1 - ω) * q)) / (3 * s₃) = -(ec⁻¹ ^ 2 * ω ^ 2 * q) := by
+  intro s₃
+  have hs3_sq : s₃ ^ 2 = -3 := by dsimp only [s₃]; linear_combination 4 * hω
+  have hs3_ne : s₃ ≠ 0 := by
+    intro h0; rw [h0] at hs3_sq; norm_num at hs3_sq; exact h3 hs3_sq
+  have hth : (1 - ω) / s₃ = ω ^ 2 := by
+    rw [div_eq_iff hs3_ne]
+    dsimp only [s₃]
+    linear_combination -(2 * ω - 1) * hω
+  refine ⟨hth, ?_⟩
+  have hnum : -3 * ec⁻¹ ^ 2 / a * (a * (1 - ω) * q) = -(3 * ec⁻¹ ^ 2 * (1 - ω) * q) := by
+    field_simp [ha]
+  rw [hnum]
+  calc
+    -(3 * ec⁻¹ ^ 2 * (1 - ω) * q) / (3 * s₃)
+        = -(ec⁻¹ ^ 2 * ((1 - ω) / s₃) * q) := by field_simp [h3, hs3_ne]
+    _ = -(ec⁻¹ ^ 2 * ω ^ 2 * q) := by rw [hth]
+
+/-- **Diagonal Quasi-Periodicity Phase & Conjugation Cancellation**:
+In any field `K` with `ω² + ω + 1 = 0`, `ec ≠ 0`, `ec⁶ = 1`, `δ := ec⁻¹ ^ 2`, and `u_r`
+satisfying `u_r * (u_r ^ 3 - 1) = 0` (covering `u_r ∈ {0, 1, ω, ω²}`):
+1. `δ * ec ^ 2 = 1` and `δ ^ 3 = 1`;
+2. Multiplying the conjugated Cauchy difference `-(ω * ec ^ 2 * u_r * qb)` by `δ` cancels
+   `ec` and `δ` identically to `-(ω * u_r * qb)`;
+3. If `u_r ≠ 0`, then `u_r ^ 2 = u_r⁻¹` (justifying `conj(u_r²) = u_r`). -/
+theorem eisenstein_delta_and_diagonal_conjugation_cancel {K : Type*} [Field K]
+    {ω ec ur qb : K} (hec : ec ≠ 0) (hec6 : ec ^ 6 = 1)
+    (hur : ur * (ur ^ 3 - 1) = 0) :
+    let δ : K := ec⁻¹ ^ 2
+    δ * ec ^ 2 = 1 ∧
+      δ ^ 3 = 1 ∧
+      δ * (-(ω * ec ^ 2 * ur * qb)) = -(ω * ur * qb) ∧
+      (ur ≠ 0 → ur ^ 2 = ur⁻¹) := by
+  intro δ
+  have h1 : δ * ec ^ 2 = 1 := by dsimp only [δ]; field_simp [hec]
+  have h2 : δ ^ 3 = 1 := by
+    dsimp only [δ]
+    have hpow : (ec⁻¹ ^ 2) ^ 3 = (ec ^ 6)⁻¹ := by field_simp [hec]
+    rw [hpow, hec6, inv_one]
+  refine ⟨h1, h2, ?_, ?_⟩
+  · calc
+      δ * (-(ω * ec ^ 2 * ur * qb)) = -((δ * ec ^ 2) * (ω * ur * qb)) := by ring
+      _ = -(ω * ur * qb) := by rw [h1, one_mul]
+  · intro hne
+    have h3 : ur ^ 3 = 1 := by
+      have hsub : ur ^ 3 - 1 = 0 := (mul_eq_zero.mp hur).resolve_left hne
+      linear_combination hsub
+    field_simp [hne]
+    exact h3
+
+/-- **Double-Pole & Shared-Pole Residue Balance for `H̃_r(z)` (`θ ∣ r`)**:
+In any field `K` (`char(K) ≠ 2, 3`), combining the simple-pole coefficient `-1/2` at `E₁[2]*`
+with the double-pole coefficient `-(1/4)` at `E₁[2]* ± U₁` (from differentiating
+`f(z) + f(z + U₁) + f(z - U₁) = 0`) and multiplying by `2/3` restores `-1/2` identically,
+while the `{O, ±U₁}` shared-pole sum `-3/4 - (1/2)(-3/4) - (1/2)(-3/4)` vanishes. -/
+theorem eisenstein_double_pole_residue_balance {K : Type*} [Field K]
+    (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
+    (2 / 3 : K) * (-(1 / 2 : K) + -(1 / 4 : K)) = -(1 / 2 : K) ∧
+      -(3 / 4 : K) - (1 / 2 : K) * (-(3 / 4 : K)) - (1 / 2 : K) * (-(3 / 4 : K)) = 0 := by
+  have h4 : (4 : K) ≠ 0 := by
+    have : (4 : K) = 2 * 2 := by ring
+    rw [this]; exact mul_ne_zero h2 h2
+  constructor <;> (field_simp [h2, h3, h4]; ring)
+
+/-- **Hexagonal Voronoi Corner Inequality (`19/25 → 2/5`)**:
+Let `z = x + i y` lie in the `±π/6` sector of the hexagonal Voronoi cell `𝒱(θ)` around
+vertex `1`, i.e. `x ≥ 0`, `|y| ≤ x / √3`, and `√3 x + |y| ≤ √3`. Whenever `x² + y² > 19/25`,
+we have `(x - 1)² + y² < (2/5)²`. Consequently, every corner step of the Eisenstein-Euclidean
+algorithm with `N(a) > (19/25) N(c)` satisfies `N(r) < (4/25) N(c)` and hence
+`N(c_new) ≤ 4 N(r) < (16/25) N(c) < (19/25) N(c)`. -/
+theorem hexagonal_voronoi_corner_two_fifths {x y s3 : ℝ}
+    (hs3_pos : 0 < s3) (hs3_sq : s3 ^ 2 = 3)
+    (hx0 : 0 ≤ x) (hsec : |y| ≤ x / s3) (hvor : s3 * x + |y| ≤ s3)
+    (hbig : (19 / 25 : ℝ) < x ^ 2 + y ^ 2) :
+    (x - 1) ^ 2 + y ^ 2 < (2 / 5 : ℝ) ^ 2 := by
+  have hy_abs_sq : y ^ 2 = |y| ^ 2 := (sq_abs y).symm
+  have h1mx : 0 ≤ 1 - x := by
+    have h1 : s3 * x ≤ s3 := by linarith [abs_nonneg y]
+    nlinarith
+  have hy_vor : |y| ≤ s3 * (1 - x) := by linarith
+  have hy2_vor : y ^ 2 ≤ 3 * (1 - x) ^ 2 := by
+    have hsq : |y| ^ 2 ≤ (s3 * (1 - x)) ^ 2 := by nlinarith [abs_nonneg y]
+    rw [hy_abs_sq]
+    nlinarith [hs3_sq]
+  have hw2_le : (x - 1) ^ 2 + y ^ 2 ≤ 4 * (1 - x) ^ 2 := by nlinarith
+  have hy_sec_mul : s3 * |y| ≤ x := (le_div_iff₀ hs3_pos).mp hsec |>.trans_eq (by ring) |> fun h => by
+    have := (le_div_iff₀ hs3_pos).mp hsec; linarith
+  have hy2_sec : 3 * y ^ 2 ≤ x ^ 2 := by
+    have hsq : (s3 * |y|) ^ 2 ≤ x ^ 2 := by nlinarith [abs_nonneg y]
+    rw [hy_abs_sq]
+    nlinarith [hs3_sq]
+  have hx_gt : (3 / 4 : ℝ) < x := by nlinarith
+  have ht_lt_quarter : 1 - x < 1 / 4 := by linarith
+  -- From x² + y² = 1 - 2(1-x) + w² > 19/25 and w² ≤ 4(1-x)², t := 1-x satisfies
+  -- 4 t² - 2 t + 6/25 = (2 t - 2/5)(2 t - 3/5) > 0; since t < 1/4 < 3/10, t < 1/5.
+  have hquad : 0 < (2 * (1 - x) - 2 / 5) * (2 * (1 - x) - 3 / 5) := by nlinarith
+  have ht_lt_fifth : 1 - x < 1 / 5 := by nlinarith
+  nlinarith
+
+/-- **Global Extremality Induction Step (Odd & Diagonal Cases, `|c| ≥ 50`)**:
+For any `c ≥ 50` and `s3 = √3 > 0`:
+1. (Case 1, odd flip) `0 ≤ a` and `a² ≤ (19/25) c²` imply `(a + 1)/(2 √3) < (c - 1)/(2 √3)`;
+2. (Case 3b, diagonal even `r`) `0 ≤ r < (2/5) c` implies `(2 r + 1)/(2 √3) < (c - 1)/(2 √3)`;
+3. (Case 3c, diagonal odd `r`) `√3 ≤ r < (2/5) c` implies
+   `c/(2 √3 r) + 1/√3 + (2 r + 1)/(2 √3) < (c - 1)/(2 √3)`. -/
+theorem extremality_induction_step_odd_and_diagonal {c a r s3 : ℝ}
+    (hs3_pos : 0 < s3) (hs3_sq : s3 ^ 2 = 3) (hc : 50 ≤ c) :
+    (0 ≤ a → a ^ 2 ≤ (19 / 25 : ℝ) * c ^ 2 → (a + 1) / (2 * s3) < (c - 1) / (2 * s3)) ∧
+      (0 ≤ r → r < (2 / 5 : ℝ) * c → (2 * r + 1) / (2 * s3) < (c - 1) / (2 * s3)) ∧
+      (s3 ≤ r → r < (2 / 5 : ℝ) * c →
+        c / (2 * s3 * r) + 1 / s3 + (2 * r + 1) / (2 * s3) < (c - 1) / (2 * s3)) := by
+  have h2s3 : 0 < 2 * s3 := by linarith
+  refine ⟨?_, ?_, ?_⟩
+  · intro ha0 ha2
+    have ha_lt : a < c - 2 := by nlinarith
+    exact (div_lt_div_iff_of_pos_right h2s3).mpr (by linarith)
+  · intro hr0 hr
+    exact (div_lt_div_iff_of_pos_right h2s3).mpr (by linarith)
+  · intro hr_lo hr_hi
+    have hr_pos : 0 < r := lt_of_lt_of_le hs3_pos hr_lo
+    have hden : 0 < 2 * s3 * r := mul_pos h2s3 hr_pos
+    have hprod : 0 ≤ (r - s3) * ((2 / 5 : ℝ) * c - r) :=
+      mul_nonneg (by linarith) (by linarith)
+    have hs3_lt : s3 < 174 / 100 := by nlinarith
+    have hpoly : c + 2 * r ^ 2 + 4 * r < c * r := by nlinarith
+    have hlhs :
+        c / (2 * s3 * r) + 1 / s3 + (2 * r + 1) / (2 * s3) =
+          (c + 2 * r + (2 * r + 1) * r) / (2 * s3 * r) := by
+      field_simp [hs3_pos.ne', hr_pos.ne']
+    have hrhs : (c - 1) / (2 * s3) = ((c - 1) * r) / (2 * s3 * r) := by
+      field_simp [hs3_pos.ne', hr_pos.ne']
+    rw [hlhs, hrhs]
+    exact (div_lt_div_iff_of_pos_right hden).mpr (by linarith)
+
+/-- **Global Extremality Induction Step (Even Non-Extremal Case, `|c| ≥ 50`)**:
+For `c ≥ 50`, `s3 = √3 > 0`, and any even non-extremal step `4 ≤ a` with `a² ≤ (19/25) c²`,
+`c / (√3 a) + 1 / √3 + (a + 1) / (2 √3) < (c - 1) / (2 √3)`. -/
+theorem extremality_induction_step_even {c a s3 : ℝ}
+    (hs3_pos : 0 < s3) (hc : 50 ≤ c)
+    (ha_lo : 4 ≤ a) (ha_hi : a ^ 2 ≤ (19 / 25 : ℝ) * c ^ 2) :
+    c / (s3 * a) + 1 / s3 + (a + 1) / (2 * s3) < (c - 1) / (2 * s3) := by
+  have ha_pos : 0 < a := by linarith
+  have h2s3 : 0 < 2 * s3 := by linarith
+  have hden : 0 < 2 * s3 * a := mul_pos h2s3 ha_pos
+  have ha_lin : a ≤ (872 / 1000 : ℝ) * c := by nlinarith
+  have hprod : 0 ≤ (a - 4) * ((872 / 1000 : ℝ) * c - a) :=
+    mul_nonneg (by linarith) (by linarith)
+  have hpoly : 2 * c + a ^ 2 + 4 * a < c * a := by nlinarith
+  have hlhs :
+      c / (s3 * a) + 1 / s3 + (a + 1) / (2 * s3) =
+        (2 * c + 2 * a + (a + 1) * a) / (2 * s3 * a) := by
+    field_simp [hs3_pos.ne', ha_pos.ne']
+  have hrhs : (c - 1) / (2 * s3) = ((c - 1) * a) / (2 * s3 * a) := by
+    field_simp [hs3_pos.ne', ha_pos.ne']
+  rw [hlhs, hrhs]
+  exact (div_lt_div_iff_of_pos_right hden).mpr (by linarith)
+
+/-- **Unconditional Single-Residue Mod-`p¹` Unique Lifting Threshold (`p ≥ 11`)**:
+Whenever `p = sp² ≥ 11` (`sp > 0`) and `sn = √n ≤ sp + 1` (Hasse's bound on `E_7(𝔽_p)`),
+the global extremality bound `(sn + 1) / (2 √3)` lies strictly inside the hexagonal Voronoi
+inradius `sp / 2` of `π_p ℤ[ω]`, guaranteeing unconditional unique recovery of `𝒥_+(k, α)`
+from a single modular residue mod `p¹`. -/
+theorem unconditional_mod_p_unique_lifting_bound {sp sn s3 : ℝ}
+    (hs3_pos : 0 < s3) (hs3_sq : s3 ^ 2 = 3)
+    (hsp_pos : 0 < sp) (hp : 11 ≤ sp ^ 2) (hhasse : sn ≤ sp + 1) :
+    (sn + 1) / (2 * s3) < sp / 2 := by
+  have h2s3 : 0 < 2 * s3 := by linarith
+  have hs3_gt : (173 / 100 : ℝ) < s3 := by nlinarith
+  have hsp_gt : (331 / 100 : ℝ) < sp := by nlinarith
+  have hstrict : sn + 1 < s3 * sp := by nlinarith
+  have hrhs : sp / 2 = (s3 * sp) / (2 * s3) := by
+    field_simp [hs3_pos.ne']
+  rw [hrhs]
+  exact (div_lt_div_iff_of_pos_right h2s3).mpr hstrict
+
+/-- **`μ₆`-Invariance of `x³` and `60°`-Sector Eisenstein Norm Identity**:
+On `E_7: y² = x³ + 7` with GLV cube root of unity `β³ = 1`:
+1. The invariant `I(x, y) := x³` is preserved by all `6` automorphisms `(β^j x, ±y)` (`j = 0,1,2`)
+   and satisfies `x³ = y² - 7`;
+2. Every element `u = (a + b) + b ω` in the fundamental `60°` Eisenstein sector satisfies
+   `N(a + b, b) = (a + b)² - (a + b) b + b² = a² + a b + b²`. -/
+theorem eisenstein_mu6_ratio_invariant_x3 {R : Type*} [CommRing R]
+    {x y β : R} (hβ : β ^ 3 = 1) (hE : y ^ 2 = x ^ 3 + 7) (a b : ℤ) :
+    (β * x) ^ 3 = x ^ 3 ∧
+      (β ^ 2 * x) ^ 3 = x ^ 3 ∧
+      x ^ 3 = y ^ 2 - 7 ∧
+      (a + b) ^ 2 - (a + b) * b + b ^ 2 = a ^ 2 + a * b + b ^ 2 := by
+  refine ⟨?_, ?_, ?_, by ring⟩
+  · calc (β * x) ^ 3 = β ^ 3 * x ^ 3 := by ring
+      _ = x ^ 3 := by rw [hβ, one_mul]
+  · calc (β ^ 2 * x) ^ 3 = (β ^ 3) ^ 2 * x ^ 3 := by ring
+      _ = x ^ 3 := by rw [hβ]; ring
+  · linear_combination -hE
+
+end QuasiPeriodicityAndGlobalExtremality
+
 end TraceCriterion.ClassicalBarrierClosures

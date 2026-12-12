@@ -460,6 +460,284 @@ class TestEcdlpBarriers(unittest.TestCase):
             k_rec = (int(round(n * pt)) % n * pow(r0, -1, n)) % n
             self.assertEqual(k_rec, k_true)
 
+    def test_even_and_diagonal_quasi_periodicity_laws(self):
+        """Verify Theorem 3.7(1) (Even Quasi-Periodicity) and Theorem 3.7(2) (Diagonal
+        Quasi-Periodicity, both theta nmid r and theta | r, even and odd r) directly against
+        the complex elliptic definition on E_1: y^2 = x^3 + 1."""
+        import cmath
+        import math
+        from ecdlp_barriers.arithmetic import eisenstein_mul, eisenstein_norm
+        from ecdlp_barriers.reciprocity import (
+            _OMEGA,
+            _OMEGA2,
+            _THETA,
+            _TWO_THETA,
+            _chi2_lift,
+            _eps_mod_2theta,
+            _ez_add,
+            _ez_conj,
+            _ez_sub,
+            eval_j_neg3_euclidean,
+        )
+
+        tau = complex(0.5, math.sqrt(3.0) / 2.0)
+        q_nom = cmath.exp(1j * math.pi * tau)
+        w_c = tau - 1.0
+        U1 = (1.0 + tau) / 3.0
+
+        def red(z):
+            y = z.imag / tau.imag
+            x = z.real - y * tau.real
+            x -= math.floor(x + 1e-11)
+            y -= math.floor(y + 1e-11)
+            return x + y * tau
+
+        def fU(z):
+            z = red(z)
+            def L(t):
+                s = 0j
+                ds = 0j
+                for n_i in range(10):
+                    cc = ((-1) ** n_i) * (q_nom ** (n_i * (n_i + 1)))
+                    k = (2 * n_i + 1) * math.pi
+                    s += cc * cmath.sin(k * t)
+                    ds += cc * k * cmath.cos(k * t)
+                return ds / s
+            return 0.5 * (L(z + U1) + L(z - U1)) - L(z)
+
+        def to_c(x):
+            return x[0] + x[1] * w_c
+
+        def J_analytic(a, c):
+            nc = eisenstein_norm(c)
+            cc = to_c(c)
+            ac = to_c(a)
+            pts, seen = [], set()
+            bnd = math.isqrt(nc) + 4
+            for m in range(-bnd, bnd + 1):
+                for n_i in range(-bnd, bnd + 1):
+                    z = red((m + n_i * tau) / cc)
+                    key = (round(z.real * 1e7), round(z.imag * 1e7))
+                    if key not in seen:
+                        seen.add(key)
+                        pts.append(z)
+            aU = ac * U1
+            s = sum(
+                fU(ac * P) / fU(P) - 0.5 * fU(ac * P + aU) / fU(P + U1) - 0.5 * fU(ac * P - aU) / fU(P - U1)
+                for P in pts
+                if abs(P) > 1e-9
+            )
+            return s / (3.0 * 1j * math.sqrt(3.0) * cc)
+
+        # 1. Even Quasi-Periodicity: J(a, c + a*theta*q) = J(a, c) - eps_c^-2 * omega^2 * q
+        for a, c, q in [((2, 0), (6, 1), (1, 0)), ((4, 0), (5, 0), (0, 1)), ((2, 4), (5, 2), (1, -1))]:
+            if (a[0] + a[1]) % 3 == 0:
+                continue
+            c2 = _ez_add(c, eisenstein_mul(eisenstein_mul(a, _THETA), q))
+            J1 = J_analytic(a, c)
+            J2 = J_analytic(a, c2)
+            ec = _eps_mod_2theta(c)
+            ec2_inv = _ez_conj(eisenstein_mul(ec, ec))
+            pred_diff = eisenstein_mul(eisenstein_mul((-ec2_inv[0], -ec2_inv[1]), _OMEGA2), q)
+            self.assertLess(abs((J2 - J1) - to_c(pred_diff)), 1e-11)
+            je1, _, _ = eval_j_neg3_euclidean(a, c, verify_shrinkage=True)
+            je2, _, _ = eval_j_neg3_euclidean(a, c2, verify_shrinkage=True)
+            self.assertLess(abs(to_c(je1) - J1), 1e-11)
+            self.assertEqual(_ez_sub(je2, je1), pred_diff)
+
+        # 2. Diagonal Quasi-Periodicity: J(eta*(c + 2*theta*r*q) + r, c + 2*theta*r*q) = J(eta*c + r, c) - omega*chi2(r)*conj(q)
+        diag_cases = [
+            ((6, 1), (-1, 0), (1, 1), (1, 0)),   # r=-1 (odd, th nmid r)
+            ((6, 1), (2, 0), (1, 1), (0, 1)),    # r=2 (even, th nmid r -> 0 slope)
+            ((6, 1), (1, -1), (1, 0), (1, 0)),   # r=theta (odd, th | r -> double pole!)
+            ((6, 1), (2, -2), (1, 0), (1, 1)),   # r=2*theta (even, th | r -> 0 slope)
+        ]
+        for c, r, eta, q in diag_cases:
+            a1 = _ez_add(eisenstein_mul(eta, c), r)
+            c2 = _ez_add(c, eisenstein_mul(eisenstein_mul(_TWO_THETA, r), q))
+            a2 = _ez_add(eisenstein_mul(eta, c2), r)
+            J1 = J_analytic(a1, c)
+            J2 = J_analytic(a2, c2)
+            ur = _chi2_lift(r)
+            pred_diff = (0, 0) if ur == (0, 0) else eisenstein_mul(eisenstein_mul((0, -1), ur), _ez_conj(q))
+            self.assertLess(abs((J2 - J1) - to_c(pred_diff)), 1e-10)
+            je1, _, _ = eval_j_neg3_euclidean(a1, c, verify_shrinkage=True)
+            je2, _, _ = eval_j_neg3_euclidean(a2, c2, verify_shrinkage=True)
+            self.assertEqual(_ez_sub(je2, je1), pred_diff)
+
+    def test_ologn_euclidean_algorithm_and_secp256k1_256bit(self):
+        """Verify Theorem 3.8 (provably O(log N(c)) Eisenstein-Euclidean algorithm with
+        strict 19/25 shrinkage) on n=829 and 256-bit secp256k1 (random + adversarial keys
+        + exact Theorem 3.6 involution cross-check at 256-bit scale)."""
+        import random
+        from ecdlp_barriers.arithmetic import eisenstein_mul, eisenstein_norm
+        from ecdlp_barriers.reciprocity import (
+            _EISENSTEIN_UNITS,
+            _ez_conj,
+            eisenstein_gcd,
+            eval_j_plus_euclidean,
+            j2_closed_form_eisenstein,
+        )
+
+        # 1. All 828 labels of n=829: max_steps <= 10 and exact involution + extremum
+        c829 = (13, 33)
+        dc829 = (-1, -1)  # 13+33w == 1+w == w^2 mod 2
+        j2_829 = eisenstein_norm(j2_closed_form_eisenstein(c829))
+        max_steps = 0
+        for k in range(1, 829):
+            J, steps, _ = eval_j_plus_euclidean(k, c829, verify_shrinkage=True)
+            max_steps = max(max_steps, steps)
+            self.assertLessEqual(eisenstein_norm(J), j2_829)
+            J_dual, _, _ = eval_j_plus_euclidean((2 * pow(k, -1, 829)) % 829, c829, verify_shrinkage=True)
+            self.assertEqual(eisenstein_mul(dc829, _ez_conj(J_dual)), J)
+        self.assertLessEqual(max_steps, 10)
+
+        # 2. 256-bit secp256k1 exact evaluation, involution, and extremality check
+        n_secp = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
+        lam = 0x5363AD4CC05C30E0A5261C028812645A122E22EA20816678DF02967C1B23BD72
+        alpha = eisenstein_gcd((n_secp, 0), (lam, -1))
+        self.assertEqual(eisenstein_norm(alpha), n_secp)
+        exact_max = eisenstein_norm(j2_closed_form_eisenstein(alpha))
+
+        J_m1, s_m1, _ = eval_j_plus_euclidean(n_secp - 1, alpha, verify_shrinkage=True)
+        J_m2, s_m2, _ = eval_j_plus_euclidean(n_secp - 2, alpha, verify_shrinkage=True)
+        self.assertEqual(eisenstein_norm(J_m1), exact_max)
+        self.assertEqual(eisenstein_norm(J_m2), exact_max)
+        self.assertLessEqual(max(s_m1, s_m2), 5)
+        delta_secp = next(u for u in _EISENSTEIN_UNITS if eisenstein_mul(u, _ez_conj(J_m2)) == J_m1)
+
+        rng = random.Random(2026)
+        for _ in range(25):
+            k = rng.randrange(1, n_secp)
+            J, s, _ = eval_j_plus_euclidean(k, alpha, verify_shrinkage=True)
+            self.assertLessEqual(s, 256)
+            self.assertLessEqual(eisenstein_norm(J), exact_max)
+            k_dual = (2 * pow(k, -1, n_secp)) % n_secp
+            J_dual, _, _ = eval_j_plus_euclidean(k_dual, alpha, verify_shrinkage=True)
+            self.assertEqual(eisenstein_mul(delta_secp, _ez_conj(J_dual)), J)
+
+        # Adversarial half-lattice key k = -2^-1 (would stall naive Euclid!)
+        inv2 = (n_secp + 1) // 2
+        J_half, s_half, _ = eval_j_plus_euclidean(n_secp - inv2, alpha, verify_shrinkage=True)
+        self.assertEqual(J_half, (0, 0))
+        self.assertLessEqual(s_half, 5)
+
+    def test_global_extremality_and_uniqueness_small_moduli(self):
+        """Verify Theorem 3.9 (Global Extremality & Strict Uniqueness above N(c)=19)
+        exhaustively across all canonical Eisenstein moduli with 1 < N(c) <= 100."""
+        import math
+        from ecdlp_barriers.arithmetic import eisenstein_mul, eisenstein_norm
+        from ecdlp_barriers.reciprocity import (
+            _eps_mod_2theta,
+            _ez_add,
+            _ez_is_even,
+            _ez_sub,
+            eisenstein_gcd,
+            eval_j_neg3_euclidean,
+            j2_closed_form_eisenstein,
+        )
+
+        def egcd(a, b):
+            if b == 0:
+                return a, 1, 0
+            g, x1, y1 = egcd(b, a % b)
+            return g, y1, x1 - (a // b) * y1
+
+        tie_norms = set()
+        moduli_checked = 0
+        for x in range(-12, 13):
+            for y in range(-12, 13):
+                c = (x, y)
+                nc = eisenstein_norm(c)
+                if not (1 < nc <= 100 and not _ez_is_even(c) and (x + y) % 3 != 0 and _eps_mod_2theta(c) == (1, 0)):
+                    continue
+                moduli_checked += 1
+                exact_max = eisenstein_norm(j2_closed_form_eisenstein(c))
+                g2, u2, v2 = egcd(c[1], c[0] - c[1])
+                if g2 < 0:
+                    g2, u2, v2 = -g2, -u2, -v2
+                d = nc // g2
+                s_x = u2 * c[0] - v2 * c[1]
+                ext_set = set()
+                for u in ((1, 0), (0, 1), (-1, -1)):
+                    for mult in ((-1, 0), (-2, 0)):
+                        val = eisenstein_mul(mult, u)
+                        qy, ry = divmod(val[1], g2)
+                        rx = (val[0] - qy * s_x) % d
+                        ext_set.add((rx, ry))
+                for rx in range(d):
+                    for ry in range(g2):
+                        r = (rx, ry)
+                        if eisenstein_norm(eisenstein_gcd(r, c)) != 1:
+                            continue
+                        rm3 = (rx + ry) % 3
+                        a = r if rm3 == 1 else (_ez_add(r, c) if rm3 == 0 else _ez_sub(r, c))
+                        J, _, _ = eval_j_neg3_euclidean(a, c, verify_shrinkage=True)
+                        nj = eisenstein_norm(J)
+                        self.assertLessEqual(nj, exact_max)
+                        if nj == exact_max and r not in ext_set:
+                            tie_norms.add(nc)
+        self.assertGreaterEqual(moduli_checked, 20)
+        self.assertEqual(tie_norms, {19})
+
+    def test_lucky_2d_eisenstein_rational_ratio_shortcut(self):
+        """Verify the mu_6-invariant x(P)^3 2D Eisenstein rational-ratio shortcut solver
+        recovers full-entropy-looking keys k == u/v (mod alpha) on a synthetic 28-bit
+        E_7(F_p) curve in O(B) << O(sqrt(n)) group operations."""
+        import math
+        import random
+        import sympy as sp
+        from ecdlp_barriers.arithmetic import ec_mul_fp, eisenstein_mul, eisenstein_norm
+        from ecdlp_barriers.reciprocity import (
+            _EISENSTEIN_UNITS,
+            eisenstein_gcd,
+            solve_eisenstein_rational_ratio_2d,
+        )
+
+        # Synthetic 28-bit prime-order E_7(F_p): p = 268435987, n = 268414693
+        p = 268435987
+        n = 268414693
+        self.assertTrue(sp.isprime(p) and sp.isprime(n))
+        G = next(
+            (x, pow((x**3 + 7) % p, (p + 1) // 4, p))
+            for x in range(1, 50)
+            if pow((x**3 + 7) % p, (p - 1) // 2, p) == 1
+        )
+        self.assertIsNone(ec_mul_fp(n, G, 0, p))
+        g = 2
+        while pow(g, (p - 1) // 3, p) == 1:
+            g += 1
+        beta = pow(g, (p - 1) // 3, p)
+        psiG = ((beta * G[0]) % p, G[1])
+        g2 = 2
+        while pow(g2, (n - 1) // 3, n) == 1:
+            g2 += 1
+        l1 = pow(g2, (n - 1) // 3, n)
+        lam = l1 if ec_mul_fp(l1, G, 0, p) == psiG else (n - 1 - l1) % n
+        self.assertEqual(ec_mul_fp(lam, G, 0, p), psiG)
+
+        B = 256
+        max_a = math.isqrt(B)
+        sector_u = [
+            (a + b, b)
+            for b in range(0, max_a + 1)
+            for a in range(1, max_a + 1)
+            if a * a + a * b + b * b <= B
+        ]
+        rng = random.Random(2026)
+        for _ in range(10):
+            while True:
+                u = rng.choice(sector_u)
+                v = rng.choice(sector_u)
+                u_full = eisenstein_mul(rng.choice(_EISENSTEIN_UNITS), u)
+                if eisenstein_norm(eisenstein_gcd(u_full, v)) == 1 and eisenstein_norm(v) > 1:
+                    break
+            k_true = ((u_full[0] + u_full[1] * lam) * pow(v[0] + v[1] * lam, -1, n)) % n
+            R = ec_mul_fp(k_true, G, 0, p)
+            k_rec, build_ops, lookup_ops = solve_eisenstein_rational_ratio_2d(R, G, p, n, beta, lam, B)
+            self.assertEqual(k_rec, k_true)
+            self.assertLess(build_ops + lookup_ops, 400)  # vs ~8380 for mu_6-Pollard rho!
+
 
 if __name__ == "__main__":
     unittest.main()

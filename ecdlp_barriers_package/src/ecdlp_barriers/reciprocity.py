@@ -297,3 +297,243 @@ def verify_modular_rigidity_i3(
         max_diff = max(max_diff, abs(v1 - v2), abs(v2 - iv))
         values[f"({a},{c})"] = iv
     return dict(pairs=len(pairs), max_diff=max_diff, values=values)
+
+
+_THETA = (1, -1)
+_OMEGA = (0, 1)
+_OMEGA2 = (-1, -1)
+_TWO_THETA = (2, -2)
+_EISENSTEIN_UNITS = ((1, 0), (0, 1), (-1, -1), (-1, 0), (0, -1), (1, 1))
+
+
+def _ez_add(x: tuple[int, int], y: tuple[int, int]) -> tuple[int, int]:
+    return (x[0] + y[0], x[1] + y[1])
+
+
+def _ez_sub(x: tuple[int, int], y: tuple[int, int]) -> tuple[int, int]:
+    return (x[0] - y[0], x[1] - y[1])
+
+
+def _ez_conj(x: tuple[int, int]) -> tuple[int, int]:
+    return (x[0] - x[1], -x[1])
+
+
+def _ez_is_even(x: tuple[int, int]) -> bool:
+    return (x[0] & 1) == 0 and (x[1] & 1) == 0
+
+
+def eisenstein_divmod_nearest(x: tuple[int, int], d: tuple[int, int]) -> tuple[tuple[int, int], tuple[int, int]]:
+    """Exact arbitrary-precision nearest Eisenstein quotient and remainder x = q * d + r."""
+    nd = eisenstein_norm(d)
+    if nd == 0:
+        raise ZeroDivisionError("division by zero in Z[omega]")
+    num = eisenstein_mul(x, _ez_conj(d))
+    u = (2 * num[0] + nd) // (2 * nd)
+    v = (2 * num[1] + nd) // (2 * nd)
+    best_nr: int | None = None
+    best_q = (u, v)
+    best_r = x
+    for du in (-1, 0, 1):
+        for dv in (-1, 0, 1):
+            q = (u + du, v + dv)
+            r = _ez_sub(x, eisenstein_mul(q, d))
+            nr = eisenstein_norm(r)
+            if best_nr is None or nr < best_nr:
+                best_nr = nr
+                best_q = q
+                best_r = r
+    return best_q, best_r
+
+
+def eisenstein_gcd(x: tuple[int, int], y: tuple[int, int]) -> tuple[int, int]:
+    """Exact Eisenstein Euclidean gcd in Z[omega]."""
+    while y != (0, 0):
+        _, r = eisenstein_divmod_nearest(x, y)
+        x, y = y, r
+    return x
+
+
+def _eps_mod_2theta(c: tuple[int, int]) -> tuple[int, int]:
+    for u in _EISENSTEIN_UNITS:
+        d0, d1 = c[0] - u[0], c[1] - u[1]
+        if (d0 & 1) == 0 and (d1 & 1) == 0 and (d0 + d1) % 3 == 0:
+            return u
+    raise ValueError(f"modulus c={c} is not coprime to 6 in Z[omega]")
+
+
+def _chi2_lift(r: tuple[int, int]) -> tuple[int, int]:
+    """Unique lift chi_2(r) in {0, 1, omega, omega^2} of r mod 2."""
+    r0, r1 = r[0] & 1, r[1] & 1
+    if r0 == 0 and r1 == 0:
+        return (0, 0)
+    if r0 == 1 and r1 == 0:
+        return (1, 0)
+    if r0 == 0 and r1 == 1:
+        return (0, 1)
+    return (-1, -1)
+
+
+def eval_j_neg3_euclidean(
+    a: tuple[int, int],
+    c: tuple[int, int],
+    *,
+    verify_shrinkage: bool = False,
+) -> tuple[tuple[int, int], int, int]:
+    """Provably O(log N(c)) worst-case exact evaluation of J_{-3}(a, c) in Z[omega].
+
+    Combines periodicity mod theta*c, odd zero-constant reciprocity, Even Quasi-Periodicity
+    (Theorem 3.7(1)), and Diagonal Quasi-Periodicity (Theorem 3.7(2)) with the exact
+    hexagonal Voronoi corner threshold 19/25. Every iteration shrinks N(c) by at most 19/25,
+    guaranteeing termination in <= ceil(log_{25/19} N(c)) <= 2.53 log2 N(c) Eisenstein divisions.
+
+    Returns (J, steps, diag_steps).
+    """
+    if _ez_is_even(c) or (c[0] + c[1]) % 3 == 0:
+        raise ValueError(f"modulus c={c} must satisfy gcd(c, 6) = 1")
+    if (a[0] + a[1]) % 3 == 0:
+        raise ValueError(f"argument a={a} must satisfy theta nmid a")
+    if eisenstein_norm(eisenstein_gcd(a, c)) != 1:
+        raise ValueError(f"arguments a={a}, c={c} must be coprime in Z[omega]")
+
+    J = (0, 0)
+    sign = 1
+    steps = 0
+    diag_steps = 0
+    while True:
+        steps += 1
+        _, a = eisenstein_divmod_nearest(a, eisenstein_mul(_THETA, c))
+        na = eisenstein_norm(a)
+        if na == 1:
+            return J, steps, diag_steps
+        nc = eisenstein_norm(c)
+        if 25 * na > 19 * nc:
+            best_nr = nc
+            best_eta = _EISENSTEIN_UNITS[0]
+            best_r = a
+            for eta in _EISENSTEIN_UNITS:
+                r = _ez_sub(a, eisenstein_mul(eta, c))
+                nr = eisenstein_norm(r)
+                if nr < best_nr:
+                    best_nr = nr
+                    best_eta = eta
+                    best_r = r
+            if verify_shrinkage and not (25 * best_nr < 4 * nc):
+                raise AssertionError(f"Voronoi corner inequality violated: na={na}, nc={nc}, nr={best_nr}")
+            delta = eisenstein_mul(_TWO_THETA, best_r)
+            q, c_new = eisenstein_divmod_nearest(c, delta)
+            if verify_shrinkage and not (25 * eisenstein_norm(c_new) <= 16 * nc):
+                raise AssertionError(f"Diagonal shrinkage violated: nc_new={eisenstein_norm(c_new)}, nc={nc}")
+            u_r = _chi2_lift(best_r)
+            if u_r != (0, 0):
+                term = eisenstein_mul(eisenstein_mul(_OMEGA, u_r), _ez_conj(q))
+                J = _ez_sub(J, term) if sign == 1 else _ez_add(J, term)
+            c = c_new
+            a = _ez_add(eisenstein_mul(best_eta, c), best_r)
+            diag_steps += 1
+            continue
+        if not _ez_is_even(a):
+            sign = -sign
+            a, c = c, a
+        else:
+            q, c_new = eisenstein_divmod_nearest(c, eisenstein_mul(a, _THETA))
+            if verify_shrinkage and not (25 * eisenstein_norm(c_new) <= 19 * nc):
+                raise AssertionError(f"Even shrinkage violated: nc_new={eisenstein_norm(c_new)}, nc={nc}")
+            ec = _eps_mod_2theta(c)
+            ec2_inv = _ez_conj(eisenstein_mul(ec, ec))
+            term = eisenstein_mul(eisenstein_mul(ec2_inv, _OMEGA2), q)
+            J = _ez_sub(J, term) if sign == 1 else _ez_add(J, term)
+            c = c_new
+
+
+def eval_j_plus_euclidean(
+    k: int | tuple[int, int],
+    c: tuple[int, int],
+    *,
+    verify_shrinkage: bool = False,
+) -> tuple[tuple[int, int], int, int]:
+    """Evaluate the positive-branch symbol J_+(k, c) in O(log N(c)) Eisenstein divisions."""
+    a = (int(k), 0) if isinstance(k, int) else (int(k[0]), int(k[1]))
+    cm3 = (c[0] + c[1]) % 3
+    if cm3 == 0:
+        raise ValueError(f"modulus c={c} divisible by theta")
+    am3 = (a[0] + a[1]) % 3
+    if am3 == 0:
+        a = _ez_add(a, c if cm3 == 1 else (-c[0], -c[1]))
+    elif am3 == 2:
+        a = _ez_add(a, (-c[0], -c[1]) if cm3 == 1 else c)
+    return eval_j_neg3_euclidean(a, c, verify_shrinkage=verify_shrinkage)
+
+
+def solve_eisenstein_rational_ratio_2d(
+    R: tuple[int, int],
+    G: tuple[int, int],
+    p: int,
+    n: int,
+    beta: int,
+    lam: int,
+    B: int,
+) -> tuple[int | None, int, int]:
+    """mu_6-invariant x(P)^3 meet-in-the-middle solver for 2D Eisenstein rational-ratio keys
+    k == u / v (mod alpha) with 1 <= N(u), N(v) <= B on E_7(F_p): y^2 = x^3 + 7.
+
+    Covers |K_B| ~ 1.706 B^2 full-entropy-looking keys in ~0.605 B precompute + ~0.302 B
+    expected lookup group operations (breaking O(sqrt(n)) whenever B << sqrt(n)).
+    Returns (k_found_or_None, build_ops, lookup_ops).
+    """
+    psiG = ((beta * G[0]) % p, G[1])
+    psiR = ((beta * R[0]) % p, R[1])
+    max_a = math.isqrt(B)
+
+    def _walk_sector(P: tuple[int, int], psiP: tuple[int, int]):
+        P_dir1 = P
+        P_dir2 = ec_add_fp(P, psiP, 0, p)
+        ops = 1
+        row_start = None
+        for b in range(0, max_a + 1):
+            if b == 0:
+                row_start = P_dir1
+            else:
+                row_start = ec_add_fp(row_start, P_dir2, 0, p)
+                ops += 1
+            cur = row_start
+            a_i = 1
+            while a_i * a_i + a_i * b + b * b <= B:
+                if a_i > 1:
+                    cur = ec_add_fp(cur, P_dir1, 0, p)
+                    ops += 1
+                yield pow(cur[0], 3, p), (a_i + b, b), cur, ops
+                a_i += 1
+
+    table: dict[int, tuple[tuple[int, int], tuple[int, int]]] = {}
+    build_ops = 0
+    for x3, u, pt, ops in _walk_sector(G, psiG):
+        table[x3] = (u, pt)
+        build_ops = ops
+
+    beta2 = (beta * beta) % p
+    # Exact mu_6 action on affine point (x, y) -> (beta^j * x, +-y) matching UNITS:
+    # (1,0)->(x,y), (0,1)->(beta*x,y), (-1,-1)->(beta^2*x,y), (-1,0)->(x,-y), (0,-1)->(beta*x,-y), (1,1)->(beta^2*x,-y)
+    mu6_actions = (
+        ((1, 0), 1, 1),
+        ((0, 1), beta, 1),
+        ((-1, -1), beta2, 1),
+        ((-1, 0), 1, -1),
+        ((0, -1), beta, -1),
+        ((1, 1), beta2, -1),
+    )
+
+    lookup_ops = 0
+    for x3, v, pt_v, ops in _walk_sector(R, psiR):
+        lookup_ops = ops
+        if x3 in table:
+            u, pt_u = table[x3]
+            ux, uy = pt_u
+            for eta, bx, sy in mu6_actions:
+                cand_pt = ((bx * ux) % p, (uy if sy == 1 else (p - uy) % p))
+                if cand_pt == pt_v:
+                    u_full = eisenstein_mul(eta, u)
+                    u_int = (u_full[0] + u_full[1] * lam) % n
+                    v_int = (v[0] + v[1] * lam) % n
+                    k_cand = (u_int * pow(v_int, -1, n)) % n
+                    return k_cand, build_ops, lookup_ops
+    return None, build_ops, lookup_ops

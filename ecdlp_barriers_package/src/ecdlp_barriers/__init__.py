@@ -5,7 +5,7 @@ prime-field elliptic curves (E_7: y^2 = x^3 + 7 and class-number-1 CM curves).
 """
 from __future__ import annotations
 
-__version__ = "2.3.2"
+__version__ = "2.4.0"
 
 from .arithmetic import (
     HEEGNER_LIST,
@@ -35,8 +35,13 @@ from .cross_trace import (
     verify_all_heegner_cross_traces,
 )
 from .reciprocity import (
+    eisenstein_divmod_nearest,
+    eisenstein_gcd,
+    eval_j_neg3_euclidean,
+    eval_j_plus_euclidean,
     j2_closed_form_eisenstein,
     run_e7_reciprocity_census,
+    solve_eisenstein_rational_ratio_2d,
     verify_modular_rigidity_i3,
 )
 
@@ -61,7 +66,12 @@ __all__ = [
     "verify_object_iii_closures",
     "verify_secp256k1_invariants",
     "verify_two_isogeny_su2_collapse",
+    "eisenstein_divmod_nearest",
+    "eisenstein_gcd",
+    "eval_j_neg3_euclidean",
+    "eval_j_plus_euclidean",
     "j2_closed_form_eisenstein",
     "run_e7_reciprocity_census",
+    "solve_eisenstein_rational_ratio_2d",
     "verify_modular_rigidity_i3",
 ]
