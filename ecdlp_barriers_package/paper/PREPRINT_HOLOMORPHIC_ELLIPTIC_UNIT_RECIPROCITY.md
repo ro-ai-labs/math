@@ -1,6 +1,8 @@
 # Holomorphic Elliptic-Unit Reciprocity Symbols: Zero-Constant Reciprocity, Universal CM Cross-Traces, Modular Rigidity, and Pure-$\mathbb{F}_p$ Lifting
 
-**Status:** Standalone Preprint & Machine-Checked Companion Artifact (`v1.2.0`)
+> **Historical Archival Draft (`v1.2.0`):** This markdown note is retained strictly as an early development archive. The authoritative, revised, and substantially expanded `v3.0.1` manuscript (including unconditional $\mathbb{Z}[\omega]$-integrality, duplication-conjugation involution, $O(\log N)$ Voronoi descent, global extremality, Chowla–Selberg Fourier asymptotics, $O(\ln^2 n)$ variance upper bound, Bianchi congruence homomorphisms, $O(\log\|\gamma\|)$ hyperbolic linking-number theorems for $4_1, 5_1^2, 6_2^3$, and 88 Lean 4 supporting lemmas) is [`holomorphic_elliptic_reciprocity.tex`](holomorphic_elliptic_reciprocity.tex).
+
+**Status:** Superseded Historical Archive (`v1.2.0`)
 **Formal Verification:** 36 `sorry`-free, standard-axiom Lean 4.36.0 theorems (`TraceCriterion/ClassicalBarrierClosures.lean`, including 8 Wave 4 holomorphic reciprocity theorems)
 **Certified Datasets:** `universal_cm_cross_trace_results.json`, `higher_class_number_cm_results.json`, `parseval_rms_census_results.json`, `track3_evaluator_frontier_results.json`, `universal_holomorphic_reciprocity_results.json`
 

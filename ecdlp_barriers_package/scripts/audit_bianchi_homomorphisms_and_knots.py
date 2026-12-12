@@ -1,23 +1,35 @@
 #!/usr/bin/env python3
-"""Certified audit for v3.0.0:
-  1. Pure-algebraic E_{-4}[2(1+i)] Sczech cocycle tables cross-checked against 40-digit
-     direct complex-analytic elliptic sums (30/30 pairs, < 1e-35).
+"""Certified deterministic audit for v3.0.1:
+  1. Pure-algebraic E_{-4}[2(1+i)] Sczech cocycle tables cross-checked against 42-digit
+     direct complex-analytic elliptic sums (30/30 pairs, < 1e-35), plus 42-digit
+     exceptional-row verification of the corrected scalar Sczech 1-cocycle C_M(x).
   2. Unconditional Schreier-Lemma group-theoretic proofs on Gamma(2(1+i)) <| SL_2(Z[i])
      and Gamma(2*theta) <| SL_2(Z[omega]):
        - K_{-4}(a, c) in Z for all coprime a == c == 1 (mod 2);
        - 4-term Figure-Eight Knot (4_1) linking-number formula;
-       - Whitehead Link (5_1^2) 2-component linking-number formulas;
-       - 2-term M_3-symmetric Borromean Rings (6_2^3) 3-component linking-number formula.
-  3. 300/300 out-of-sample random hyperbolic words across 4_1, 5_1^2, 6_2^3 + multi-scale
-     O(log ||gamma||) bit-length vs Euclidean-step & wall-clock benchmarks.
-  4. 256-bit Gaussian K_{-4} reciprocity benchmark + exhaustive K_+(k, c) extremality
+       - Whitehead Link (5_1^2) 2-term, 4+3-term, and 4+5-term linking-number formulas;
+       - 2-term M_3-symmetric Borromean Rings (6_2^3) 3-component linking-number formula;
+       - 2-basis lower-shear closed-form certification for K_+(-1, c), K_+(+/-i, c).
+  3. Exact rational cusp boundary-rank certificates:
+       - Gamma(2*theta) (20 cusps): J_{-3} at (2, 1) has rank 20/20;
+       - Gamma(2(1+i)) (12 cusps): odd K_{-4} classes have rank 9/12; broader weighted
+         W_{128} family has rank 12/12.
+  4. 300/300 out-of-sample random hyperbolic words across 4_1, 5_1^2, 6_2^3 + multi-scale
+     O(log ||gamma||) exact bit-length of gamma^m vs pure Euclidean divisions.
+  5. 256-bit Gaussian K_{-4} reciprocity benchmark + exhaustive K_+(k, c) extremality
      census across all 196 primary Gaussian moduli 1 < N(c) <= 500 (43,688 coprime pairs).
-  5. Sharp O(ln^2 n) Mixed Weight-2 Variance proof verification (closing Conjecture 5.6(1)):
-     sup |S_r(T)| across all 12 classes mod 2*theta, exact (g, h, x, y) bijection, and
-     4-piece mixed multiplicative fourth-moment scaling vs unmixed L^4.
+  6. O(ln^2 n) Mixed Weight-2 Variance proof verification:
+     exact integer-arithmetic radial supremum max_r sup_{T <= 400} |S_r(T)| = 51/49,
+     exact (g, h, x, y) bijection, and mixed fourth-moment scaling across all 9
+     shifted/unshifted (g, h) channels.
+
+By default, runs all checks and prints results without overwriting tracked files in
+results/. Pass --write-certified to regenerate results/bianchi_homomorphisms_and_knots_audit.json
+deterministically (all wall-clock timings are printed to stdout and excluded from JSON).
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import os
@@ -46,21 +58,25 @@ from ecdlp_barriers.bianchi_knots import (
     WL_X,
     WL_Y,
     borromean_rings_linking_numbers,
+    certify_cusp_boundary_ranks,
     certify_figure_eight_schreier_theorem,
     certify_gaussian_schreier_theorems,
     emat_inv,
     emat_mul,
+    emat_pow,
     eval_k_neg4_cocycle,
-    eval_k_neg4_cocycle_128,
     eval_k_plus_cocycle,
+    eval_w_scz_gaussian_128,
     figure_eight_linking_number,
     gauss_add,
     gauss_canon8,
     gauss_egcd,
     gauss_mul,
     gauss_norm,
+    gauss_sub,
     gmat_inv,
     gmat_mul,
+    gmat_pow,
     whitehead_link_linking_numbers,
 )
 from ecdlp_barriers.reciprocity import eisenstein_gcd
@@ -136,7 +152,89 @@ def _direct_analytic_k4_crosscheck() -> dict:
         if checked >= 30:
             break
     assert checked == 30 and float(max_diff) < 1e-35
-    return dict(pairs_checked=checked, max_analytic_diff=float(max_diff))
+
+    # Exceptional-row check for the corrected scalar Sczech 1-cocycle C_M(x) on E_{-4}:
+    # Test M = T_1 S = [[1, -1], [1, 0]] and S T_1 = [[0, -1], [1, 1]] at exceptional rows
+    # (u, v) = (0, 1/2), (0, (1-i)/4), (1/2, 0), ((1-i)/4, 0) against generator composition.
+    def wp_star(z):
+        if is_zero(z):
+            return mp.mpc(0)
+        t0 = th1(z)
+        t1 = th1p(z)
+        t2 = (mp.pi ** 2) * mp.jtheta(1, mp.pi * z, q_nome, 2)
+        return -(t2 * t0 - t1 * t1) / (t0 * t0) + (mp.pi ** 2) * mp.jtheta(1, 0, q_nome, 3) / (3 * mp.jtheta(1, 0, q_nome, 1))
+
+    def F2_std(z):
+        if is_zero(z):
+            return mp.mpc(0)
+        return mp.mpf("0.5") * (Z_std(z) ** 2 - wp_star(z))
+
+    def C_gen_S(u, v):
+        return Z_std(u) * Z_std(v)
+
+    def C_gen_Tq(q, u, v):
+        if not is_zero(u):
+            return -mp.conj(q) * F2_std(u)
+        if not is_zero(v):
+            return -q * wp_star(v)
+        return mp.mpc(0)
+
+    def C_corrected(a, b, c, d, u, v):
+        Up = a * u + c * v
+        Vp = b * u + d * v
+        val = -mp.conj(a / c) * F2_std(u) - mp.conj(d / c) * F2_std(Up)
+        # c = 1 here so unique fiber point t = u
+        val += (Z_std(a * u + v) * Z_std(u)) / c
+        if is_zero(u):
+            val -= (a / c) * wp_star(v)
+        if is_zero(Up):
+            val -= (d / c) * wp_star(Vp)
+        return val
+
+    exc_max_diff = mp.mpf(0)
+    exc_rows = [
+        (mp.mpc(0), mp.mpc("0.5", 0)),
+        (mp.mpc(0), U),
+        (mp.mpc("0.5", 0), mp.mpc(0)),
+        (U, mp.mpc(0)),
+        (mp.mpc("0.5", "0.5"), U),
+        (U, mp.mpc("0.25", "0.25")),
+    ]
+    for u, v in exc_rows:
+        # T_1 * S = [[1, -1], [1, 0]]
+        lhs = C_corrected(mp.mpc(1), mp.mpc(-1), mp.mpc(1), mp.mpc(0), u, v)
+        rhs = C_gen_Tq(mp.mpc(1), u, v) + C_gen_S(u, u + v)
+        exc_max_diff = max(exc_max_diff, abs(lhs - rhs))
+        # S * T_1 = [[0, -1], [1, 1]]
+        lhs2 = C_corrected(mp.mpc(0), mp.mpc(-1), mp.mpc(1), mp.mpc(1), u, v)
+        rhs2 = C_gen_S(u, v) + C_gen_Tq(mp.mpc(1), v, -u)
+        exc_max_diff = max(exc_max_diff, abs(lhs2 - rhs2))
+    assert float(exc_max_diff) < 1e-35
+
+    # Two-basis lower-shear proof check of Remark 6.3 / Proposition 6.4 closed forms:
+    # M(c) = M(1) L_{eta(c - 1)} for eta in {-1, i, -i}, c in {1, 5, 3 + 2i}
+    two_basis_ok = 0
+    for eta in ((-1, 0), (0, 1), (0, -1)):
+        eta_inv = (eta[0], -eta[1])
+        for c in ((1, 0), (5, 0), (3, 2)):
+            a = gauss_add(eta, gauss_mul(gauss_sub((1, 0), eta), c))
+            M_c = ((a, gauss_sub(eta_inv, (1, 0))), (c, eta_inv))
+            w = eval_w_scz_gaussian_128(M_c, (1, 0), (1, 0))
+            assert w[1] == 0 and (w[0] & 127) == 0
+            r, s = c
+            exp_val = {(-1, 0): s // 2, (0, 1): (r - s - 1) // 4, (0, -1): (-r - s + 1) // 4}[eta]
+            assert w[0] // 128 == exp_val
+            two_basis_ok += 1
+    assert two_basis_ok == 9
+
+    return dict(
+        pairs_checked=checked,
+        max_analytic_diff_lt_1e35=bool(float(max_diff) < 1e-35),
+        max_analytic_diff_order=f"{float(max_diff):.2e}",
+        exceptional_row_cocycle_checks=len(exc_rows) * 2,
+        exceptional_row_max_diff_lt_1e35=bool(float(exc_max_diff) < 1e-35),
+        two_basis_closed_form_checks=f"{two_basis_ok}/9",
+    )
 
 
 def _random_hyperbolic_checks_and_scaling() -> dict:
@@ -164,8 +262,10 @@ def _random_hyperbolic_checks_and_scaling() -> dict:
             g, idx, sgn = rng.choice(wl_gens)
             M = gmat_mul(M, g)
             exps[idx] += sgn
-        rec, _, _ = whitehead_link_linking_numbers(M, use_3term_y=True)
-        assert rec == (exps[0], exps[1])
+        rec2, _, _ = whitehead_link_linking_numbers(M, use_2term=True)
+        rec3, _, _ = whitehead_link_linking_numbers(M, use_2term=False, use_3term_y=True)
+        rec5, _, _ = whitehead_link_linking_numbers(M, use_2term=False, use_3term_y=False)
+        assert rec2 == rec3 == rec5 == (exps[0], exps[1])
         wl_ok += 1
 
     br_gens = [
@@ -209,9 +309,13 @@ def _random_hyperbolic_checks_and_scaling() -> dict:
         rec, m_ord, steps = figure_eight_linking_number(M)
         ms = (time.perf_counter() - t0) * 1000.0
         assert rec == lk
-        scaling["figure_eight"].append(dict(word_len=L, bits=bits, order_m=m_ord, euc_steps=steps, ms=round(ms, 3), lk=rec))
+        pow_bits = max_bits_mat(emat_pow(M, m_ord))
+        scaling["figure_eight"].append(dict(
+            word_len=L, bits=bits, order_m=m_ord, pow_bits=pow_bits, euc_steps=steps, lk=rec
+        ))
+        print(f"       fig8  L={L:3d}: bits={bits:3d}, m={m_ord:2d}, pow_bits={pow_bits:4d}, divs={steps:5d}, {ms:6.2f} ms")
 
-        # Whitehead Link
+        # Whitehead Link (2-term pure-K_{-4} evaluator)
         M = G_I
         exps = [0, 0]
         prev = -1
@@ -224,10 +328,14 @@ def _random_hyperbolic_checks_and_scaling() -> dict:
             exps[comp] += sgn
         bits = max_bits_mat(M)
         t0 = time.perf_counter()
-        rec, m_ord, steps = whitehead_link_linking_numbers(M, use_3term_y=True)
+        rec, m_ord, steps = whitehead_link_linking_numbers(M, use_2term=True)
         ms = (time.perf_counter() - t0) * 1000.0
         assert rec == (exps[0], exps[1])
-        scaling["whitehead_link"].append(dict(word_len=L, bits=bits, order_m=m_ord, euc_steps=steps, ms=round(ms, 3), lk=list(rec)))
+        pow_bits = max_bits_mat(gmat_pow(M, m_ord))
+        scaling["whitehead_link"].append(dict(
+            word_len=L, bits=bits, order_m=m_ord, pow_bits=pow_bits, euc_steps=steps, lk=list(rec)
+        ))
+        print(f"       wl    L={L:3d}: bits={bits:3d}, m={m_ord:2d}, pow_bits={pow_bits:4d}, divs={steps:5d}, {ms:6.2f} ms")
 
         # Borromean Rings
         M = G_I
@@ -245,7 +353,11 @@ def _random_hyperbolic_checks_and_scaling() -> dict:
         rec3, m_ord, steps = borromean_rings_linking_numbers(M)
         ms = (time.perf_counter() - t0) * 1000.0
         assert rec3 == (exps3[0], exps3[1], exps3[2])
-        scaling["borromean_rings"].append(dict(word_len=L, bits=bits, order_m=m_ord, euc_steps=steps, ms=round(ms, 3), lk=list(rec3)))
+        pow_bits = max_bits_mat(gmat_pow(M, m_ord))
+        scaling["borromean_rings"].append(dict(
+            word_len=L, bits=bits, order_m=m_ord, pow_bits=pow_bits, euc_steps=steps, lk=list(rec3)
+        ))
+        print(f"       br    L={L:3d}: bits={bits:3d}, m={m_ord:2d}, pow_bits={pow_bits:4d}, divs={steps:5d}, {ms:6.2f} ms")
 
     return dict(
         out_of_sample_exact=dict(figure_eight=f"{f8_ok}/100", whitehead_link=f"{wl_ok}/100", borromean_rings=f"{br_ok}/100"),
@@ -312,55 +424,97 @@ def _k4_extremality_and_256bit_audit() -> dict:
         rec_ok += 1
     avg_ms_256 = (time.perf_counter() - t1) * 1000.0 / (2 * rec_ok)
 
+    assert len(moduli) == 196
+    assert total_pairs == 43688
+    assert violations == 0
+    assert strict_match == len(moduli)
+    print(f"     [timing] K_+ census elapsed={census_s}s, 256-bit avg={avg_ms_256:.3f} ms/eval")
+
     return dict(
         primary_moduli_count=len(moduli),
         total_coprime_pairs=total_pairs,
         bound_violations=violations,
         exact_envelope_matches=strict_match,
         max_abs_K_over_sqrtN=round(max_ratio, 6),
-        census_elapsed_s=census_s,
         reciprocity_256bit_pairs=f"{rec_ok}/20",
         reciprocity_256bit_avg_steps=round(sum(steps_list) / len(steps_list), 2),
         reciprocity_256bit_max_steps=max(steps_list),
-        reciprocity_256bit_avg_ms=round(avg_ms_256, 3),
         envelope_points=envelope_points,
     )
 
 
 def _mixed_weight2_variance_audit() -> dict:
-    # 1. sup_{T <= 80} |S_r(T)| across all 12 classes mod 2*theta
-    s3_2 = math.sqrt(3.0) / 2.0
-    omega = complex(-0.5, s3_2)
-    Rmax = 80.0
-    lim = int(Rmax * 1.3) + 2
-    pts_by_class: dict[tuple[int, int, int], list[tuple[float, complex]]] = {}
+    # 1. Exact integer-arithmetic radial supremum max_r sup_{T <= 400} |S_r(T)| = 51/49
+    #    across all 12 classes mod 2*theta (combining with the analytic tail bound < 0.036
+    #    for T > 400 establishes max_r sup_{T > 0} |S_r(T)| = 51/49 < 1.041).
+    from fractions import Fraction
+
+    T_lim = 400
+    N_max = T_lim * T_lim
+    SCALE = 10**18
+    by_cls_norm: dict[tuple[int, int, int], dict[int, list[int]]] = {}
+    lim = int(T_lim * 2 / math.sqrt(3.0)) + 2
     for a in range(-lim, lim + 1):
         for b in range(-lim, lim + 1):
             if a == 0 and b == 0:
                 continue
-            z = a + b * omega
-            az = abs(z)
-            if az <= Rmax:
+            nz = a * a - a * b + b * b
+            if nz <= N_max:
+                # z = a + b*w => bar(z) = (a - b) - b*w => bar(z)^2 = ((a-b)^2 - b^2) + (-2(a-b)b + b^2)*w
+                # Wait: (u + v*w)^2 = (u^2 - v^2) + (2uv - v^2)*w with u = a - b, v = -b
+                u, v = a - b, -b
+                c0 = u * u - v * v
+                c1 = 2 * u * v - v * v
                 key = (a & 1, b & 1, (a + b) % 3)
-                pts_by_class.setdefault(key, []).append((az, 1.0 / (z * z)))
+                slot = by_cls_norm.setdefault(key, {}).get(nz)
+                if slot is None:
+                    by_cls_norm[key][nz] = [c0, c1]
+                else:
+                    slot[0] += c0
+                    slot[1] += c1
 
-    max_Sr = 0.0
-    even_max_Sr = 0.0
-    for key, arr in pts_by_class.items():
-        arr.sort(key=lambda x: x[0])
-        s = 0j
-        i = 0
-        n = len(arr)
-        cls_max = 0.0
-        while i < n:
-            r0 = arr[i][0]
-            while i < n and abs(arr[i][0] - r0) < 1e-11:
-                s += arr[i][1]
-                i += 1
-            cls_max = max(cls_max, abs(s))
-        max_Sr = max(max_Sr, cls_max)
+    max_Sr_num = 0
+    max_Sr_end_num = 0
+    even_max_Sr = 0
+    exact_51_49_hits = 0
+    # Bound |s0 + s1*w|^2 = s0^2 - s0*s1 + s1^2 using integer floor scaling
+    for key, norms in by_cls_norm.items():
         if key[0] == 0 and key[1] == 0:
-            even_max_Sr = max(even_max_Sr, cls_max)
+            for c0, c1 in norms.values():
+                if c0 != 0 or c1 != 0:
+                    even_max_Sr += 1
+            continue
+        s0_scaled = 0
+        s1_scaled = 0
+        cls_max_sq = 0
+        # Exact rational check at the small-norm peak N <= 7
+        ex_s0 = Fraction(0)
+        ex_s1 = Fraction(0)
+        for nz in sorted(norms):
+            c0, c1 = norms[nz]
+            d = nz * nz
+            s0_scaled += (c0 * SCALE) // d
+            s1_scaled += (c1 * SCALE) // d
+            n_sq = s0_scaled * s0_scaled - s0_scaled * s1_scaled + s1_scaled * s1_scaled
+            if n_sq > cls_max_sq:
+                cls_max_sq = n_sq
+            if nz <= 7:
+                ex_s0 += Fraction(c0, d)
+                ex_s1 += Fraction(c1, d)
+                if nz == 7 and ex_s0 * ex_s0 - ex_s0 * ex_s1 + ex_s1 * ex_s1 == Fraction(51 * 51, 49 * 49):
+                    exact_51_49_hits += 1
+        end_sq = s0_scaled * s0_scaled - s0_scaled * s1_scaled + s1_scaled * s1_scaled
+        max_Sr_num = max(max_Sr_num, cls_max_sq)
+        max_Sr_end_num = max(max_Sr_end_num, end_sq)
+
+    max_Sr = math.sqrt(max_Sr_num) / SCALE
+    max_Sr_T400 = math.sqrt(max_Sr_end_num) / SCALE
+    assert even_max_Sr == 0
+    assert exact_51_49_hits == 6
+    assert abs(max_Sr - 51.0 / 49.0) < 1e-10
+    assert max_Sr_T400 < 0.984
+    s3_2 = math.sqrt(3.0) / 2.0
+    omega = complex(-0.5, s3_2)
 
     # 2. Exact (g in S1, h != 0, gcd(x,y)=1) bijection check on N <= 16
     box = [
@@ -486,22 +640,74 @@ def _mixed_weight2_variance_audit() -> dict:
             unmixed_Z4_over_n2ln2=round(float(np.mean(np.abs(AZ + BZ)**4)) / sc2, 4),
         ))
 
+    # Also verify all 9 shifted/unshifted (g, h) in {Z, Z+U1, Z-U1} x {h, h(+U1), h(-U1)} at n = 8563
+    U1_std = (1.0 - omega) / 3.0
+    all_9_channels_n8563 = {}
+    for p, n, al in find_e7_curves([8563]):
+        alpha = al[0] + al[1] * omega
+        P_arr = np.arange(1, n, dtype=np.float64) / alpha
+        g_root = int(sp.primitive_root(n))
+        N = n - 1
+        pows = np.empty(N, dtype=np.int64)
+        cur = 1
+        for s in range(N):
+            pows[s] = cur
+            cur = (cur * g_root) % n
+
+        def mft9(vec):
+            full = np.zeros(n, dtype=np.complex128)
+            full[1:] = vec
+            return np.fft.fft(full[pows])
+
+        def rev9(F):
+            R = np.empty_like(F)
+            R[0] = F[0]
+            R[1:] = F[N - 1 : 0 : -1]
+            return R
+
+        shifts = [("0", 0.0), ("+U1", U1_std), ("-U1", -U1_std)]
+        Z_mfts = {}
+        h_mfts = {}
+        for lbl, sh in shifts:
+            _, Zs, hs = eval_Z_h(P_arr + sh)
+            Z_mfts[lbl] = mft9(Zs)
+            h_mfts[lbl] = rev9(mft9(hs))
+        sc2 = (n ** 2) * (math.log(n) ** 2)
+        for lg, Zf in Z_mfts.items():
+            for lh, hf in h_mfts.items():
+                all_9_channels_n8563[f"Z({lg})*h({lh})"] = round(
+                    float(np.mean(np.abs(Zf) ** 2 * np.abs(hf) ** 2)) / sc2, 5
+                )
+
     return dict(
-        max_Sr_T80_all_12_classes=round(max_Sr, 6),
-        max_Sr_T80_even_classes=round(even_max_Sr, 12),
+        exact_radial_sup_T400="51/49",
+        exact_radial_sup_T400_float=round(max_Sr, 9),
+        exact_radial_end_T400_max=round(max_Sr_T400, 6),
+        exact_radial_51_49_classes=exact_51_49_hits,
+        even_classes_nonzero_shells=even_max_Sr,
         bijection_N16_direct=direct_cnt,
         bijection_N16_ghxy=bij_cnt,
         four_piece_curves=curve_rows,
+        all_9_shifted_channels_n8563_over_n2ln2=all_9_channels_n8563,
     )
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Run certified deterministic Bianchi/knots & variance audit.")
+    parser.add_argument(
+        "--write-certified",
+        action="store_true",
+        help="Write deterministic JSON to results/bianchi_homomorphisms_and_knots_audit.json.",
+    )
+    parser.add_argument("--out", type=Path, default=None, help="Optional custom output JSON path.")
+    args = parser.parse_args()
+
     t0 = time.perf_counter()
-    print("[1/5] Cross-checking pure-algebraic E_{-4}[2(1+i)] cocycle tables vs 42-digit Jacobi theta...")
+    print("[1/6] Cross-checking pure-algebraic E_{-4}[2(1+i)] cocycle tables & corrected scalar C_M(x) at 42 digits...")
     analytic = _direct_analytic_k4_crosscheck()
     print("  ->", analytic)
 
-    print("[2/5] Running unconditional Schreier-Lemma certificates (Gamma(2(1+i)) and Gamma(2*theta))...")
+    print("[2/6] Running unconditional Schreier-Lemma certificates (Gamma(2(1+i)) and Gamma(2*theta))...")
     schreier_g = certify_gaussian_schreier_theorems()
     schreier_e = certify_figure_eight_schreier_theorem()
     assert schreier_g["k4_integrality_schreier_fails"] == 0
@@ -512,36 +718,49 @@ def main() -> None:
     print("  -> Gaussian Schreier:", schreier_g)
     print("  -> Eisenstein Schreier:", schreier_e)
 
-    print("[3/5] Running 300/300 random hyperbolic word checks + O(log ||gamma||) scaling benchmarks...")
+    print("[3/6] Computing exact rational cusp boundary-rank certificates...")
+    cusp_ranks = certify_cusp_boundary_ranks()
+    assert cusp_ranks["eisenstein_j_at_2_1_rank"] == 20
+    assert cusp_ranks["gaussian_k4_at_1_1_rank"] == 9
+    assert cusp_ranks["gaussian_all_odd_classes_rank"] == 9
+    assert cusp_ranks["gaussian_full_w_i1_rank"] == 12
+    assert cusp_ranks["gaussian_odd_plus_im_wi1_rank"] == 12
+    print("  -> Cusp boundary ranks:", cusp_ranks)
+
+    print("[4/6] Running 300/300 random hyperbolic word checks + O(log ||gamma||) scaling benchmarks...")
     knots = _random_hyperbolic_checks_and_scaling()
     print("  -> Out-of-sample:", knots["out_of_sample_exact"])
-    for kname, rows in knots["scaling"].items():
-        last = rows[-1]
-        print(f"     {kname:16s} max: L={last['word_len']} ({last['bits']}-bit) -> steps={last['euc_steps']}, {last['ms']} ms")
 
-    print("[4/5] Running exhaustive K_+(k, c) extremality census (1 < N(c) <= 500) + 256-bit reciprocity...")
+    print("[5/6] Running exhaustive K_+(k, c) extremality census (1 < N(c) <= 500) + 256-bit reciprocity...")
     k4_audit = _k4_extremality_and_256bit_audit()
+    assert k4_audit["primary_moduli_count"] == 196
+    assert k4_audit["total_coprime_pairs"] == 43688
     assert k4_audit["bound_violations"] == 0
-    print(f"  -> {k4_audit['total_coprime_pairs']} pairs across {k4_audit['primary_moduli_count']} moduli, violations={k4_audit['bound_violations']}, max/sqrtN={k4_audit['max_abs_K_over_sqrtN']}, 256b avg={k4_audit['reciprocity_256bit_avg_ms']} ms")
+    assert k4_audit["exact_envelope_matches"] == 196
+    print(f"  -> {k4_audit['total_coprime_pairs']} pairs across {k4_audit['primary_moduli_count']} moduli, matches={k4_audit['exact_envelope_matches']}/196, violations={k4_audit['bound_violations']}, max/sqrtN={k4_audit['max_abs_K_over_sqrtN']}")
 
-    print("[5/5] Running Sharp O(ln^2 n) Mixed Weight-2 Variance proof verification (Conjecture 5.6(1) proved)...")
+    print("[6/6] Running O(ln^2 n) Mixed Weight-2 Variance proof verification (radial 51/49 + 9 channels)...")
     var_audit = _mixed_weight2_variance_audit()
-    print(f"  -> sup |S_r|={var_audit['max_Sr_T80_all_12_classes']}, bijection={var_audit['bijection_N16_direct']}, n=32503 mixed/n2ln2={var_audit['four_piece_curves'][-1]['mixed_total_over_n2ln2']} vs unmixed/n2ln2={var_audit['four_piece_curves'][-1]['unmixed_Z4_over_n2ln2']}")
+    print(f"  -> exact sup_{{T<=400}} |S_r|={var_audit['exact_radial_sup_T400']} (end={var_audit['exact_radial_end_T400_max']}), bijection={var_audit['bijection_N16_direct']}, 9-channel range=[{min(var_audit['all_9_shifted_channels_n8563_over_n2ln2'].values())}, {max(var_audit['all_9_shifted_channels_n8563_over_n2ln2'].values())}]")
 
     out = dict(
-        version="3.0.0",
-        elapsed_sec=round(time.perf_counter() - t0, 2),
+        version="3.0.1",
         analytic_e4_crosscheck=analytic,
         gaussian_schreier_certificate=schreier_g,
         eisenstein_schreier_certificate=schreier_e,
+        cusp_boundary_ranks=cusp_ranks,
         hyperbolic_links_verification=knots,
         k4_extremality_and_256bit=k4_audit,
         mixed_weight2_variance_proof=var_audit,
     )
-    out_path = ROOT / "results" / "bianchi_homomorphisms_and_knots_audit.json"
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(out, f, indent=2)
-    print(f"\nSaved certified audit to {out_path} in {out['elapsed_sec']}s!")
+    elapsed = round(time.perf_counter() - t0, 2)
+    target = (ROOT / "results" / "bianchi_homomorphisms_and_knots_audit.json") if args.write_certified else args.out
+    if target is not None:
+        with open(target, "w", encoding="utf-8") as f:
+            json.dump(out, f, indent=2)
+        print(f"\nSaved deterministic certified audit to {target} (elapsed {elapsed}s).")
+    else:
+        print(f"\nAll audit checks passed deterministically in {elapsed}s (no tracked files modified; pass --write-certified to update JSON).")
 
 
 if __name__ == "__main__":

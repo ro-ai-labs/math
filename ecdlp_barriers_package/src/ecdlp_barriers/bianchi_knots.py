@@ -6,12 +6,15 @@ Implements zero-floating-point exact algebraic algorithms for:
      via the exact algebraic Sczech 1-cocycle tables on E_{-4}[2(1 + i)] (zero mpmath dependency).
   2. Exact 4-term O(log ||gamma||) linking-number formula for the Figure-Eight Knot (4_1)
      on the Riley group Gamma_fig8 < SL_2(Z[omega]) via J_{-3}.
-  3. Exact minimal-term O(log ||gamma||) linking-number formulas for the Whitehead Link (5_1^2)
-     on Gamma_WL < SL_2(Z[i]) via K_{-4}.
+  3. Exact 2-term (plus 4+3-term and 4+5-term) O(log ||gamma||) linking-number formulas for
+     the Whitehead Link (5_1^2) on Gamma_WL < SL_2(Z[i]) via K_{-4}.
   4. Exact 2-term M_3-symmetric O(log ||gamma||) linking-number formulas for the Borromean Rings
-     (6_2^3) on the Wielenberg index-24 subgroup Gamma_BR < SL_2(Z[i]) via K_{-4}.
+     (6_2^3) on Wielenberg's subgroup Gamma_BR < SL_2(Z[i]) (index 24 in PSL_2(Z[i]),
+     index 48 in SL_2(Z[i]) avoiding -I) via K_{-4}.
   5. Unconditional Schreier-Lemma group-theoretic certification on all Schreier generators of
-     Gamma(2(1 + i)) <| SL_2(Z[i]) and Gamma(2*theta) <| SL_2(Z[omega]).
+     Gamma(2(1 + i)) <| SL_2(Z[i]) and Gamma(2*theta) <| SL_2(Z[omega]), plus exact rational
+     cusp boundary-rank certificates (20/20 on Gamma(2*theta); 9/12 odd / 12/12 full W_Scz on
+     Gamma(2(1+i))).
 """
 from __future__ import annotations
 
@@ -144,7 +147,8 @@ G_TI: GMat = (((1, 0), (0, 1)), ((0, 0), (1, 0)))
 WL_X: GMat = (((1, 0), (1, 0)), ((0, 0), (1, 0)))
 WL_Y: GMat = (((1, 0), (0, 0)), ((-1, -1), (1, 0)))
 
-# Symmetric Borromean Rings (6_2^3) canonical Wielenberg index-24 holonomy in SL_2(Z[i])
+# Symmetric Borromean Rings (6_2^3) canonical Wielenberg holonomy in SL_2(Z[i])
+# (index 24 in PSL_2(Z[i]), index 48 in SL_2(Z[i]) avoiding -I)
 BR_A: GMat = (((1, 0), (-1, 1)), ((0, 0), (1, 0)))
 BR_B: GMat = (((1, 0), (0, 0)), ((1, -1), (1, 0)))
 BR_C: GMat = (((2, -1), (-1, 1)), ((1, -1), (0, 1)))
@@ -238,14 +242,19 @@ for _ia0, _a0 in enumerate(_ELEMS8):
         _INIT_STATES_E4[(_ia0, _ic0)] = tuple(_st)
 
 
-def factor_sl2_zi(M: GMat) -> list[tuple[str, GInt | None]]:
-    """Factor any M in SL_2(Z[i]) into <= log_2(N(c)) + O(1) generators T_q and S."""
+def factor_sl2_zi_with_divisions(M: GMat) -> tuple[list[tuple[str, GInt | None]], int]:
+    """Factor any M in SL_2(Z[i]) into generators T_q and S using <= floor(log_2 N(c)) + 1
+    Gaussian Euclidean divisions (returning (generator_letters, euclidean_divisions);
+    total generator letters are at most 2 * divisions + 10).
+    """
     a, b = M[0]
     c, d = M[1]
     if gauss_sub(gauss_mul(a, d), gauss_mul(b, c)) != (1, 0):
         raise ValueError(f"Matrix is not in SL_2(Z[i]): det != 1 for {M}")
     gens: list[tuple[str, GInt | None]] = []
+    divs = 0
     while c != (0, 0):
+        divs += 1
         q, r = gauss_divmod_nearest(a, c)
         if q != (0, 0):
             gens.append(("T", q))
@@ -271,7 +280,14 @@ def factor_sl2_zi(M: GMat) -> list[tuple[str, GInt | None]]:
         raise ValueError(f"Unexpected diagonal unit in SL_2(Z[i]): {a}")
     if q_end != (0, 0):
         gens.append(("T", q_end))
-    return gens
+    return gens, divs
+
+
+def factor_sl2_zi(M: GMat) -> list[tuple[str, GInt | None]]:
+    """Factor any M in SL_2(Z[i]) into generators T_q and S (<= floor(log_2 N(c)) + 1
+    Gaussian Euclidean divisions, <= 2*divisions + 10 generator letters).
+    """
+    return factor_sl2_zi_with_divisions(M)[0]
 
 
 def _accum_sczech_e4(
@@ -312,23 +328,30 @@ def _accum_sczech_e4(
 
 
 def eval_w_scz_gaussian_128(M: GMat, a0: GInt = (1, 0), c0: GInt = (1, 0)) -> GInt:
-    """Evaluate 128 * W_Scz(M; a0, c0) in Z[i] for M in SL_2(Z[i]).
+    """Evaluate W_{128}(M; a0, c0) := 128 * W_Scz(M; a0, c0) / (4i) in Z[i] for M in SL_2(Z[i]).
 
     On Gamma(2(1 + i)), M |-> eval_w_scz_gaussian_128(M, a0, c0) is an exact zero-defect
-    group homomorphism into (Z[i], +).
+    group homomorphism into (Z[i], +) for every (a0, c0) mod 2(1 + i).
     """
     gens = factor_sl2_zi(M)
     return _accum_sczech_e4(gens, _IDX8[gauss_canon8(a0)], _IDX8[gauss_canon8(c0)])
 
 
 def eval_k_neg4_cocycle_128(a: GInt, c: GInt) -> tuple[GInt, int]:
-    """Pure-integer O(log N(c)) evaluator returning (128 * K_{-4}(a, c), euc_steps).
+    """Pure-integer O(log N(c)) evaluator returning (128 * K_{-4}(a, c), euc_divisions).
 
-    Valid for any coprime (a, c) in Z[i] with c != 0. Uses only the Gaussian Euclidean
-    algorithm on (a, c) (<= floor(log_2 N(c)) + 1 divisions), requiring no extended gcd.
+    Valid for coprime admissible pairs (a, c) in Z[i] with c != 0, gcd(c, 2(1+i)) = 1
+    (i.e. (1+i) does not divide c, so c[0] + c[1] is odd), and a == 1 (mod 2) (so aU = +/-U).
+    On this domain W_{128}(M; a, c) is independent of the second column (b, d) and equals
+    128 * D_{E_{-4}, U}(a, c) / (4 i c) using <= floor(log_2 N(c)) + 1 Gaussian divisions.
+    For non-admissible columns, call eval_w_scz_gaussian_128(M, a0, c0) on an explicit matrix M.
     """
     if c == (0, 0):
         raise ValueError("modulus c must be nonzero")
+    if ((c[0] + c[1]) & 1) != 1:
+        raise ValueError(f"admissible modulus requires gcd(c, 2(1+i)) = 1 (i.e. (1+i) nmid c); got c={c}")
+    if (a[0] & 1) != 1 or (a[1] & 1) != 0:
+        raise ValueError(f"admissible numerator requires a == 1 (mod 2) (i.e. aU = +/-U); got a={a}")
     gens: list[tuple[str, GInt | None]] = []
     aa, cc = a, c
     steps = 0
@@ -502,7 +525,19 @@ def figure_eight_linking_number(M: EMat) -> tuple[int, int, int]:
     return val // m, m, steps
 
 
-# Whitehead Link (5_1^2) exact conjugators
+# Whitehead Link (5_1^2) exact 2-term conjugators in SL_2(Z[i]):
+#   Phi_{5_1^2, X}(gamma) = 4 * (K(gamma; WL_V) - K(gamma; WL_U))
+#   Phi_{5_1^2, Y}(gamma) = 2 * (K(gamma; WL_R) - K(gamma; WL_P))
+WL_U: GMat = (((-2, 0), (0, 1)), ((0, 1), (0, 0)))
+WL_V: GMat = (((-1, 1), (0, -1)), ((0, -1), (0, 0)))
+WL_P: GMat = (((0, -1), (0, 0)), ((1, 0), (0, 1)))
+WL_R: GMat = (((0, 1), (-3, 0)), ((1, 0), (0, 2)))
+_WL_U_INV = gmat_inv(WL_U)
+_WL_V_INV = gmat_inv(WL_V)
+_WL_P_INV = gmat_inv(WL_P)
+_WL_R_INV = gmat_inv(WL_R)
+
+# Whitehead Link (5_1^2) alternative 4-term / 5-term / 3-term conjugators
 _WL_XINV = gmat_inv(WL_X)
 _WL_X2 = gmat_mul(WL_X, WL_X)
 _WL_X2INV = gmat_inv(_WL_X2)
@@ -527,13 +562,32 @@ _BR_G2_INV = gmat_inv(_BR_G2)
 def whitehead_link_linking_numbers_congruence(
     gamma: GMat,
     *,
+    use_2term: bool = True,
     use_3term_y: bool = True,
 ) -> tuple[tuple[int, int], int]:
     """Evaluate exact (lk_X, lk_Y) in Z^2 for gamma in Gamma(2(1+i)) < SL_2(Z[i]).
-    Returns ((lk_X, lk_Y), total_euc_steps).
+    Returns ((lk_X, lk_Y), total_gaussian_euclidean_divisions).
+
+    When use_2term=True (default), uses the 2-term pure-K_{-4} difference formulas:
+      Phi_{5_1^2, X} = 4*(K(gamma; V) - K(gamma; U)),
+      Phi_{5_1^2, Y} = 2*(K(gamma; R) - K(gamma; P)).
+    When use_2term=False, evaluates the 4-term X formula with either the 3-term
+    (use_3term_y=True) or 5-term pure-K_{-4} (use_3term_y=False) Y formula.
     """
     if gmat_mod8(gamma) != G_I:
         raise ValueError("gamma must lie in Gamma(2(1+i))")
+    if use_2term:
+        tot_steps = 0
+        res_k = []
+        for g, ginv in ((WL_U, _WL_U_INV), (WL_V, _WL_V_INV), (WL_P, _WL_P_INV), (WL_R, _WL_R_INV)):
+            M = gmat_mul(gmat_mul(g, gamma), ginv)
+            a, c = gmat_vec(M, ((1, 0), (1, 0)))
+            kv, st = eval_k_neg4_cocycle(a, c)
+            res_k.append(kv)
+            tot_steps += st
+        ku, kv, kp, kr = res_k
+        return (4 * (kv - ku), 2 * (kr - kp)), tot_steps
+
     tot_steps = 0
     lk_x = 0
     for g, ginv in _WL_CONJS_X:
@@ -548,12 +602,13 @@ def whitehead_link_linking_numbers_congruence(
         M1 = gmat_mul(gmat_mul(_WL_X2, gamma), _WL_X2INV)
         a1, c1 = gmat_vec(M1, ((1, 0), (1, 0)))
         k1, st1 = eval_k_neg4_cocycle(a1, c1)
-        w_i1 = eval_w_scz_gaussian_128(gamma, (0, 1), (1, 0))
+        gens_g, divs_g = factor_sl2_zi_with_divisions(gamma)
+        w_i1 = _accum_sczech_e4(gens_g, _IDX8[gauss_canon8((0, 1))], _IDX8[gauss_canon8((1, 0))])
         num_y = 2 * (k0 + k1) * 64 - 2 * w_i1[0]
         if num_y % 64 != 0:
             raise AssertionError(f"Non-integral lk_Y numerator: {num_y}")
         lk_y = num_y // 64
-        tot_steps += st0 + st1 + len(factor_sl2_zi(gamma))
+        tot_steps += st0 + st1 + divs_g
     else:
         lk_y = 0
         for g, ginv, coeff in _WL_CONJS_Y_PURE:
@@ -568,12 +623,13 @@ def whitehead_link_linking_numbers_congruence(
 def whitehead_link_linking_numbers(
     M: GMat,
     *,
+    use_2term: bool = True,
     use_3term_y: bool = True,
 ) -> tuple[tuple[int, int], int, int]:
     """Compute exact 2-component linking numbers (lk_X, lk_Y) in Z^2 for ANY M in Gamma_WL
-    in O(log ||M||) Gaussian-Euclidean operations.
+    in O(log ||M||) Gaussian-Euclidean divisions.
 
-    Returns ((lk_X, lk_Y), power_m, total_euc_steps) where m in {1, 2, 4, 8}.
+    Returns ((lk_X, lk_Y), power_m, total_gaussian_euclidean_divisions) where m in {1, 2, 4, 8}.
     """
     P = M
     m = 1
@@ -582,7 +638,9 @@ def whitehead_link_linking_numbers(
         m += 1
         if m > 8:
             raise ValueError("Matrix order mod 2(1+i) exceeds 8 (not in Gamma_WL)")
-    (lx, ly), steps = whitehead_link_linking_numbers_congruence(P, use_3term_y=use_3term_y)
+    (lx, ly), steps = whitehead_link_linking_numbers_congruence(
+        P, use_2term=use_2term, use_3term_y=use_3term_y
+    )
     if lx % m != 0 or ly % m != 0:
         raise AssertionError(f"Non-integral linking numbers ({lx}/{m}, {ly}/{m})")
     return (lx // m, ly // m), m, steps
@@ -722,11 +780,13 @@ def certify_gaussian_schreier_theorems() -> dict:
         hinv = gmat_inv(h)
         for s in schreier:
             hsh = gmat_mul(gmat_mul(h, s), hinv)
-            v0_3, _ = whitehead_link_linking_numbers_congruence(s, use_3term_y=True)
-            v1_3, _ = whitehead_link_linking_numbers_congruence(hsh, use_3term_y=True)
-            v0_p, _ = whitehead_link_linking_numbers_congruence(s, use_3term_y=False)
-            v1_p, _ = whitehead_link_linking_numbers_congruence(hsh, use_3term_y=False)
-            if v0_3 != v1_3 or v0_p != v1_p or v0_3 != v0_p:
+            v0_2, _ = whitehead_link_linking_numbers_congruence(s, use_2term=True)
+            v1_2, _ = whitehead_link_linking_numbers_congruence(hsh, use_2term=True)
+            v0_3, _ = whitehead_link_linking_numbers_congruence(s, use_2term=False, use_3term_y=True)
+            v1_3, _ = whitehead_link_linking_numbers_congruence(hsh, use_2term=False, use_3term_y=True)
+            v0_p, _ = whitehead_link_linking_numbers_congruence(s, use_2term=False, use_3term_y=False)
+            v1_p, _ = whitehead_link_linking_numbers_congruence(hsh, use_2term=False, use_3term_y=False)
+            if v0_2 != v1_2 or v0_3 != v1_3 or v0_p != v1_p or v0_2 != v0_3 or v0_2 != v0_p:
                 wl_fails += 1
 
     br_norms = (
@@ -735,8 +795,8 @@ def certify_gaussian_schreier_theorems() -> dict:
         borromean_rings_phi_A(gmat_pow(BR_C, 2))[0],
     )
     wl_norms = (
-        whitehead_link_linking_numbers_congruence(gmat_pow(WL_X, 4))[0],
-        whitehead_link_linking_numbers_congruence(gmat_pow(WL_Y, 2))[0],
+        whitehead_link_linking_numbers_congruence(gmat_pow(WL_X, 4), use_2term=True)[0],
+        whitehead_link_linking_numbers_congruence(gmat_pow(WL_Y, 2), use_2term=True)[0],
     )
     return dict(
         index_sl2_zi=len(reps),
@@ -751,6 +811,167 @@ def certify_gaussian_schreier_theorems() -> dict:
         whitehead_conjugation_pairs=len(schreier) * 2,
         whitehead_conjugation_fails=wl_fails,
         whitehead_generator_powers=[list(wl_norms[0]), list(wl_norms[1])],
+    )
+
+
+def _exact_rational_rank_and_det(rows: list[list[int]]) -> tuple[int, list[int], list[int], int]:
+    """Compute exact rank over Q via Fraction Gaussian elimination, returning
+    (rank, selected_row_indices, pivot_col_indices, exact_minor_det).
+    """
+    if not rows:
+        return 0, [], [], 0
+    pivots: dict[int, list[Fraction]] = {}
+    sel_rows: list[int] = []
+    for ri, row in enumerate(rows):
+        v = [Fraction(x) for x in row]
+        for col in sorted(pivots):
+            if v[col]:
+                fac = v[col]
+                piv = pivots[col]
+                v = [x - fac * y for x, y in zip(v, piv)]
+        col = next((k for k, x in enumerate(v) if x), None)
+        if col is not None:
+            pivots[col] = [x / v[col] for x in v]
+            sel_rows.append(ri)
+    pcols = sorted(pivots)
+    r = len(sel_rows)
+    # Exact determinant of the r x r integer submatrix via Fraction LU
+    mat = [[Fraction(rows[ri][cj]) for cj in pcols] for ri in sel_rows]
+    det = Fraction(1)
+    for i in range(r):
+        piv_i = next(k for k in range(i, r) if mat[k][i] != 0)
+        if piv_i != i:
+            mat[i], mat[piv_i] = mat[piv_i], mat[i]
+            det = -det
+        det *= mat[i][i]
+        piv_val = mat[i][i]
+        for k in range(i + 1, r):
+            if mat[k][i] != 0:
+                fac = mat[k][i] / piv_val
+                for j in range(i + 1, r):
+                    mat[k][j] -= fac * mat[i][j]
+    assert det.denominator == 1
+    return r, sel_rows, pcols, int(det.numerator)
+
+
+def certify_cusp_boundary_ranks() -> dict:
+    """Compute exact rational boundary-restriction ranks on all cusps of
+    Gamma(2*theta) (20 cusps) and Gamma(2(1+i)) (12 cusps):
+      - Eisenstein J_{-3} at (2, 1) (both Z[omega] coordinates): 20 / 20;
+      - Gaussian odd K_{-4} at (1, 1) and all 4 odd classes {1, 3}^2: 9 / 12;
+      - Broader weighted Gaussian family W_{128}(.; i, 1) (both components): 12 / 12;
+      - Odd Gaussian classes + Im W_{128}(.; i, 1): 12 / 12.
+    """
+    # 1. Eisenstein Gamma(2*theta): 20 cusps, parabolic basis (2*theta, 2*theta*omega)
+    e_reps, _ = build_eisenstein_schreier_generators()
+    e_units = ((1, 0), (-1, 0), (0, 1), (0, -1), (-1, -1), (1, 1))
+    e_cusps: dict = {}
+    for g in e_reps.values():
+        key = min(
+            (_ekey12(eisenstein_mul(g[0][0], u)), _ekey12(eisenstein_mul(g[1][0], u)))
+            for u in e_units
+        )
+        e_cusps.setdefault(key, g)
+    e_m = ((2, -2), (2, 4))  # 2*theta = 2 - 2*omega, 2*theta*omega = 2 + 4*omega
+    e_pars = [
+        emat_mul(emat_mul(h, (((1, 0), q), ((0, 0), (1, 0)))), emat_inv(h))
+        for h in e_cusps.values()
+        for q in e_m
+    ]
+    e_rows: list[list[int]] = []
+    e_pivots: dict[int, list[Fraction]] = {}
+    for g in e_reps.values():
+        ginv = emat_inv(g)
+        vals = [eval_j_neg3_euclidean(*emat_vec(emat_mul(emat_mul(g, p), ginv), _FIG8_V0))[0] for p in e_pars]
+        for comp in (0, 1):
+            row = [v[comp] for v in vals]
+            v = [Fraction(x) for x in row]
+            for col in sorted(e_pivots):
+                if v[col]:
+                    fac = v[col]
+                    v = [x - fac * y for x, y in zip(v, e_pivots[col])]
+            col = next((k for k, x in enumerate(v) if x), None)
+            if col is not None:
+                e_pivots[col] = [x / v[col] for x in v]
+                e_rows.append(row)
+        if len(e_pivots) >= len(e_cusps):
+            break
+    e_rank, _, _, e_det = _exact_rational_rank_and_det(e_rows)
+
+    # 2. Gaussian Gamma(2(1+i)): 12 cusps, parabolic basis (2+2i, -2+2i)
+    g_reps, _ = build_gaussian_schreier_generators()
+    g_units = ((1, 0), (-1, 0), (0, 1), (0, -1))
+    g_cusps: dict = {}
+    for g in g_reps.values():
+        key = min(
+            (gauss_canon8(gauss_mul(g[0][0], u)), gauss_canon8(gauss_mul(g[1][0], u)))
+            for u in g_units
+        )
+        g_cusps.setdefault(key, g)
+    g_m = ((2, 2), (-2, 2))
+    g_pars = [
+        gmat_mul(gmat_mul(h, (((1, 0), q), ((0, 0), (1, 0)))), gmat_inv(h))
+        for h in g_cusps.values()
+        for q in g_m
+    ]
+    g_rep_list = list(g_reps.values())
+
+    def _collect_gaussian_rank(specs: list[tuple[GInt, GInt, int]], cap: int) -> tuple[int, int]:
+        piv: dict[int, list[Fraction]] = {}
+        rlist: list[list[int]] = []
+        for g in g_rep_list:
+            ginv = gmat_inv(g)
+            conjs = [gmat_mul(gmat_mul(g, p), ginv) for p in g_pars]
+            for a0, c0, comp in specs:
+                if a0 == (1, 0) and c0 == (1, 0) and comp == 0:
+                    row = [eval_k_neg4_cocycle(*gmat_vec(cp, (a0, c0)))[0] for cp in conjs]
+                elif a0 in ((1, 0), (3, 0)) and c0 in ((1, 0), (3, 0)) and comp == 0:
+                    row = []
+                    for cp in conjs:
+                        w = eval_w_scz_gaussian_128(cp, a0, c0)
+                        assert w[1] == 0 and (w[0] & 127) == 0
+                        row.append(w[0] // 128)
+                else:
+                    row = [eval_w_scz_gaussian_128(cp, a0, c0)[comp] for cp in conjs]
+                v = [Fraction(x) for x in row]
+                for col in sorted(piv):
+                    if v[col]:
+                        fac = v[col]
+                        v = [x - fac * y for x, y in zip(v, piv[col])]
+                col = next((k for k, x in enumerate(v) if x), None)
+                if col is not None:
+                    piv[col] = [x / v[col] for x in v]
+                    rlist.append(row)
+                if len(piv) >= cap:
+                    break
+            if len(piv) >= cap:
+                break
+        rk, _, _, dt = _exact_rational_rank_and_det(rlist)
+        return rk, dt
+
+    g_rank_11, g_det_11 = _collect_gaussian_rank([((1, 0), (1, 0), 0)], len(g_cusps))
+    g_rank_all_odd, _ = _collect_gaussian_rank(
+        [((1, 0), (1, 0), 0), ((1, 0), (3, 0), 0), ((3, 0), (1, 0), 0), ((3, 0), (3, 0), 0)],
+        len(g_cusps),
+    )
+    g_rank_w_i1, g_det_w_i1 = _collect_gaussian_rank(
+        [((0, 1), (1, 0), 0), ((0, 1), (1, 0), 1)], len(g_cusps)
+    )
+    g_rank_odd_plus_im, g_det_odd_plus_im = _collect_gaussian_rank(
+        [((1, 0), (1, 0), 0), ((0, 1), (1, 0), 1)], len(g_cusps)
+    )
+    return dict(
+        eisenstein_cusps=len(e_cusps),
+        eisenstein_j_at_2_1_rank=e_rank,
+        eisenstein_j_at_2_1_minor_det=e_det,
+        gaussian_cusps=len(g_cusps),
+        gaussian_k4_at_1_1_rank=g_rank_11,
+        gaussian_k4_at_1_1_minor_det=g_det_11,
+        gaussian_all_odd_classes_rank=g_rank_all_odd,
+        gaussian_full_w_i1_rank=g_rank_w_i1,
+        gaussian_full_w_i1_minor_det=g_det_w_i1,
+        gaussian_odd_plus_im_wi1_rank=g_rank_odd_plus_im,
+        gaussian_odd_plus_im_wi1_minor_det=g_det_odd_plus_im,
     )
 
 

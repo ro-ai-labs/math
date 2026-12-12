@@ -1,7 +1,9 @@
 # Eight Structural Closures and Spectral Thermalization Laws for Prime-Field `secp256k1`-Class Elliptic Curve Discrete Logarithms
 
+> **Historical Archival Draft (`v1.1.0`):** This markdown note is retained strictly as an early development archive. The authoritative, revised `v3.0.1` manuscript (including explicit non-exhaustiveness disclaimers, Programs I–III, and exact Lean 4 coverage audit across 88 supporting lemmas) is [`secp256k1_classical_barriers.tex`](secp256k1_classical_barriers.tex).
+
 **Date:** December 2026  
-**Workspace & Artifact Archive:** `ecdlp-barriers` (v1.1.0)  
+**Workspace & Artifact Archive:** Superseded Historical Archive (`v1.1.0`)  
 **Formalization Companion:** [TraceCriterion/ClassicalBarrierClosures.lean](../lean/TraceCriterion/ClassicalBarrierClosures.lean), `TraceCriterion/ScalarInferenceGap.lean`  
 **Scope Statement:** All live computational experiments use strictly synthetic prime-field curves $E_7: y^2 = x^3 + 7$ matching `secp256k1`'s arithmetic invariants ($p \equiv 7 \pmod{12}$, $(7/p) = -1$, prime group order $n$, $j = 0$, $\mathrm{Aut}(E_7) = \mathbb{Z}/6$). Real `secp256k1` parameters ($p = 2^{256} - 2^{32} - 977$, $n$) are used strictly for exact algebraic/number-theoretic scope audits and synthetic partial-leakage lattice benchmarks — never as a live key-recovery target.
 

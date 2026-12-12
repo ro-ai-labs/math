@@ -2531,11 +2531,12 @@ theorem dyadic_shell_ratio_bounds {L h x y : ℝ}
   · rw [div_lt_iff₀ h2x]; linarith
   · rw [le_div_iff₀ hx]; linarith
 
-/-- **Three-Term Cauchy–Schwarz Decomposition & Sharp `O(log³ n)` Kitaev Bound Algebra**:
+/-- **Three-Term Cauchy–Schwarz Decomposition & `O(log³ n (log log n + log(1/δ)))` Kitaev Bound Algebra**:
 1. For all `a, b, c ∈ ℝ`, `(a + b + c)² ≤ 3 (a² + b² + c²)`;
-2. Whenever `|μ₁| ≥ 1/6` and `σ² ≤ C · L²` (`C > 0, L ≥ 1`), the normalized SNR denominator
+2. Whenever `|μ₁| ≥ 1/6` and `σ² ≤ C · L²` (`C ≥ 0, L ∈ ℝ`), the normalized SNR denominator
    `σ² / |μ₁|²` is bounded by `36 C L²`, tightening `B(n)` from `O(ln⁴ n)` to `O(ln² n)` and
-   Corollary 5.5's unconditional query complexity from `O(log⁵ n)` to `O(log³ n)`. -/
+   Corollary 5.6's unconditional query upper bound from `O(log⁵ n (log log n + log(1/δ)))`
+   to `O(log³ n (log log n + log(1/δ)))`. -/
 theorem three_term_cauchy_schwarz_and_log3_exponent {a b c μ σ2 C L : ℝ}
     (hμ : 1 / 6 ≤ μ) (hC : 0 ≤ C) (hσ : σ2 ≤ C * L ^ 2) :
     (a + b + c) ^ 2 ≤ 3 * (a ^ 2 + b ^ 2 + c ^ 2) ∧

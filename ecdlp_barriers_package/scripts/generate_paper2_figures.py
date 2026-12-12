@@ -386,44 +386,49 @@ def make_fig4_bianchi_knot_linking() -> None:
 
     # --- Panel (a): O(log ||gamma||) Scaling of Hyperbolic Linking-Number Algorithms ---
     sc = data["hyperbolic_links_verification"]["scaling"]
+    sch_e = data["eisenstein_schreier_certificate"]
+    sch_g = data["gaussian_schreier_certificate"]
+    cr = data["cusp_boundary_ranks"]
+    oos = data["hyperbolic_links_verification"]["out_of_sample_exact"]
+    total_oos = sum(int(v.split("/")[0]) for v in oos.values())
+    total_oos_den = sum(int(v.split("/")[1]) for v in oos.values())
     series = [
         ("figure_eight", r"Figure-Eight Knot $4_1$ (4-term $\mathcal{J}_{-3}$)", C_NAVY, "o-"),
         ("borromean_rings", r"Borromean Rings $6_2^3$ (2-term $M_3$-sym. $\mathcal{K}_{-4}$)", C_TEAL, "s-"),
-        ("whitehead_link", r"Whitehead Link $5_1^2$ (4+3-term $\mathcal{K}_{-4}$)", C_ORANGE, "^-"),
+        ("whitehead_link", r"Whitehead Link $5_1^2$ (2-term pure $\mathcal{K}_{-4}$)", C_ORANGE, "^-"),
     ]
+    max_x = 0.0
     for key, lbl, col, fmt in series:
         rows = sc[key]
-        bits = np.array([r["bits"] for r in rows], dtype=float)
+        pow_bits = np.array([r["pow_bits"] for r in rows], dtype=float)
         steps = np.array([r["euc_steps"] for r in rows], dtype=float)
-        order_m = np.array([r["order_m"] for r in rows], dtype=float)
-        # Plot steps per unit power m (normalized by order_m) AND raw bit-length of gamma^m?
-        # Even clearer: plot bit-length of gamma^m (approx m * bits) vs total Euclidean steps,
-        # OR bit-length of gamma vs wall-clock ms! Actually plotting (m * bits) vs euc_steps
-        # shows the EXACT linear O(log ||gamma^m||) slope cleanly without jumps from m in {1..30}!
-        eff_bits = bits * order_m
-        order_idx = np.argsort(eff_bits)
-        ax1.plot(eff_bits[order_idx], steps[order_idx], fmt, color=col, markersize=5.0, label=lbl)
+        order_idx = np.argsort(pow_bits)
+        ax1.plot(pow_bits[order_idx], steps[order_idx], fmt, color=col, markersize=5.0, label=lbl)
+        max_x = max(max_x, float(pow_bits.max()))
 
-    # Add reference O(log ||gamma^m||) slope line
-    x_ref = np.linspace(20, 1750, 100)
-    ax1.plot(x_ref, 6.2 * x_ref, "--", color=C_SLATE, linewidth=1.0, alpha=0.6,
-             label=r"Linear reference $\propto m\log_2\|\gamma\|_\infty$")
+    # Reference linear slope proportional to exact bit-length log_2 ||gamma^m||_infty
+    x_ref = np.linspace(20.0, 1450.0, 100)
+    ax1.plot(x_ref, 4.65 * x_ref, "--", color=C_SLATE, linewidth=1.0, alpha=0.6,
+             label=r"Linear reference $\propto \log_2\|\gamma^m\|_\infty$")
 
-    ax1.text(0.97, 0.05,
-             "Unconditional Schreier certificates (0 fails):\n"
-             r"$\Gamma(2\theta)$: 1,772 pairs ($4_1$, 20/20 cusps)" + "\n"
-             r"$\Gamma(2(1+i))$: 705 ($6_2^3$) & 470 ($5_1^2$) (12/12 cusps)" + "\n"
-             r"300/300 out-of-sample exact $\mathbb{Z}^b$ recoveries",
-             transform=ax1.transAxes, ha="right", va="bottom", fontsize=6.9, color="#1A202C",
-             bbox=dict(boxstyle="round,pad=0.32", facecolor="#F0F7FF", edgecolor=C_BLUE, lw=0.8))
+    ax1.text(0.98, 0.04,
+             "Schreier certificates (0 fails):\n"
+             rf"$\Gamma(2\theta)$: {sch_e['fig8_conjugation_pairs']:,} pairs ($4_1$, {cr['eisenstein_j_at_2_1_rank']}/{cr['eisenstein_cusps']} cusps)" + "\n"
+             rf"$\Gamma(2(1+i))$: {sch_g['borromean_conjugation_pairs']:,} ($6_2^3$), {sch_g['whitehead_conjugation_pairs']:,} ($5_1^2$)" + "\n"
+             rf"Cusps: {cr['gaussian_full_w_i1_rank']}/{cr['gaussian_cusps']} full $W$, {cr['gaussian_k4_at_1_1_rank']}/{cr['gaussian_cusps']} odd $\mathcal{{K}}$; {total_oos}/{total_oos_den} words",
+             transform=ax1.transAxes, ha="right", va="bottom", fontsize=6.8, color="#1A202C",
+             bbox=dict(boxstyle="round,pad=0.30", facecolor="#F0F7FF", edgecolor=C_BLUE, lw=0.8))
 
-    ax1.set_xlabel(r"Effective matrix bit-length $m \cdot \log_2\|\gamma\|_\infty$ (word lengths $16$–$512$)")
-    ax1.set_ylabel(r"Total Euclidean descent steps")
+    ax1.set_ylim(-250, 7100)
+    ax1.set_xlim(-50, 2060)
+
+    ax1.set_xlabel(r"Exact congruence-power bit-length $\log_2\|\gamma^m\|_\infty$ (word lengths $16$–$512$)")
+    ax1.set_ylabel(r"Total Euclidean divisions")
     ax1.set_title(r"(a) $O(\log\|\gamma\|)$ Hyperbolic Link Invariants", pad=8)
     ax1.grid(True, linestyle=":", alpha=0.4)
-    ax1.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E0", fontsize=7.0)
+    ax1.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E0", fontsize=7.1)
 
-    # --- Panel (b): Gaussian K_+(k, c) Extremality Envelope & Sharp O(ln^2 n) Variance Contrast ---
+    # --- Panel (b): Gaussian K_+(k, c) Extremality Envelope ---
     k4 = data["k4_extremality_and_256bit"]
     pts = np.array(k4["envelope_points"], dtype=float)
     ns_c = pts[:, 0]
@@ -435,15 +440,15 @@ def make_fig4_bianchi_knot_linking() -> None:
     ax2.scatter(ns_c, env_exact, s=26, facecolors="none", edgecolors=C_ORANGE, linewidths=0.85,
                 alpha=0.85, label=r"Closed-form $M(c)/\sqrt{N(c)}$")
     ax2.scatter(ns_c, ratios, s=11, color=C_NAVY, alpha=0.82,
-                label=r"Observed $\max_k |\mathcal{K}_+|/\sqrt{N(c)}$ (196/196)")
+                label=rf"Observed $\max_k |\mathcal{{K}}_+|/\sqrt{{N(c)}}$ ({k4['exact_envelope_matches']}/{k4['primary_moduli_count']})")
 
     ax2.text(0.98, 0.04,
              "Gaussian pure-integer cocycle:\n"
-             r"$\mathcal{K}_{-4}\in\mathbb{Z}$ via Schreier (940+32)" + "\n"
-             r"43,688 pairs: 0 violations" + "\n"
-             r"256-bit recip.: 20/20 (2.4 ms)",
-             transform=ax2.transAxes, ha="right", va="bottom", fontsize=6.7, color="#1A202C",
-             bbox=dict(boxstyle="round,pad=0.28", facecolor="#FFFBEB", edgecolor=C_GOLD, lw=0.8))
+             rf"$\mathcal{{K}}_{{-4}}\in\mathbb{{Z}}$ via Schreier ({sch_g['k4_integrality_schreier_pairs']}+{sch_g['k4_integrality_odd_reps']})" + "\n"
+             rf"{k4['total_coprime_pairs']:,} pairs: {k4['bound_violations']} violations" + "\n"
+             rf"256-bit recip.: {k4['reciprocity_256bit_pairs']} (avg {k4['reciprocity_256bit_avg_steps']:.1f} divs)",
+             transform=ax2.transAxes, ha="right", va="bottom", fontsize=7.2, color="#1A202C",
+             bbox=dict(boxstyle="round,pad=0.30", facecolor="#FFFBEB", edgecolor=C_GOLD, lw=0.8))
 
     ax2.set_xlim(0, 515)
     ax2.set_ylim(0.08, 0.545)
@@ -452,7 +457,7 @@ def make_fig4_bianchi_knot_linking() -> None:
     ax2.set_title(r"(b) Gaussian $\mathcal{K}_+(k, c)$ Extremality Envelope ($N(c) \leq 500$)", pad=8)
     ax2.grid(True, linestyle=":", alpha=0.4)
     ax2.legend(loc="lower left", frameon=True, framealpha=0.95,
-               edgecolor="#CBD5E0", fontsize=6.6)
+               edgecolor="#CBD5E0", fontsize=6.9)
 
     plt.tight_layout()
     fig.savefig(FIG_DIR / "fig4_bianchi_knot_linking.pdf", bbox_inches="tight")

@@ -5,7 +5,7 @@ prime-field elliptic curves (E_7: y^2 = x^3 + 7 and class-number-1 CM curves).
 """
 from __future__ import annotations
 
-__version__ = "3.0.0"
+__version__ = "3.0.1"
 
 from .arithmetic import (
     HEEGNER_LIST,
@@ -30,14 +30,20 @@ from .bianchi_knots import (
     BR_M3,
     FIG8_X,
     FIG8_Y,
+    WL_P,
+    WL_R,
+    WL_U,
+    WL_V,
     WL_X,
     WL_Y,
     borromean_rings_linking_numbers,
+    certify_cusp_boundary_ranks,
     certify_figure_eight_schreier_theorem,
     certify_gaussian_schreier_theorems,
     eval_k_neg4_cocycle,
     eval_k_plus_cocycle,
     eval_w_scz_gaussian_128,
+    factor_sl2_zi_with_divisions,
     figure_eight_linking_number,
     whitehead_link_linking_numbers,
 )
@@ -98,14 +104,20 @@ __all__ = [
     "BR_M3",
     "FIG8_X",
     "FIG8_Y",
+    "WL_P",
+    "WL_R",
+    "WL_U",
+    "WL_V",
     "WL_X",
     "WL_Y",
     "borromean_rings_linking_numbers",
+    "certify_cusp_boundary_ranks",
     "certify_figure_eight_schreier_theorem",
     "certify_gaussian_schreier_theorems",
     "eval_k_neg4_cocycle",
     "eval_k_plus_cocycle",
     "eval_w_scz_gaussian_128",
+    "factor_sl2_zi_with_divisions",
     "figure_eight_linking_number",
     "whitehead_link_linking_numbers",
 ]

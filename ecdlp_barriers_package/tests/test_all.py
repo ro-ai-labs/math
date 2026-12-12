@@ -1036,7 +1036,7 @@ class TestEcdlpBarriers(unittest.TestCase):
                             bij += 1
         self.assertEqual(direct, bij)
 
-        # 2. Exact vanishing S_r(T) == 0 on all 3 even classes and bounded <= 1.05 on all 12 classes (T <= 30)
+        # 2. Exact vanishing S_r(T) == 0 on all 3 even classes and exact bound <= 51/49 < 1.041 on all 12 classes (T <= 30)
         omega = complex(-0.5, math.sqrt(3.0) / 2.0)
         pts_by_cls = {}
         for a in range(-36, 37):
@@ -1059,7 +1059,62 @@ class TestEcdlpBarriers(unittest.TestCase):
             if key[0] == 0 and key[1] == 0:
                 self.assertLess(mx, 1e-12)
             else:
-                self.assertLess(mx, 1.1)
+                self.assertLessEqual(mx, 51.0 / 49.0 + 1e-12)
+
+    def test_v301_whitehead_2term_and_domain_guards(self):
+        """Verify v3.0.1 fixes: 2-term Whitehead Link equivalence, singular-column domain guards,
+        and two-basis lower-shear proof of the three Gaussian primary closed forms."""
+        import random
+        from ecdlp_barriers.bianchi_knots import (
+            G_I,
+            WL_X,
+            WL_Y,
+            eval_k_neg4_cocycle_128,
+            eval_w_scz_gaussian_128,
+            gauss_add,
+            gauss_mul,
+            gauss_sub,
+            gmat_inv,
+            gmat_mul,
+            whitehead_link_linking_numbers,
+        )
+
+        # 1. Domain guards reject singular (1+i)|c and non-odd numerator a = i
+        with self.assertRaises(ValueError):
+            eval_k_neg4_cocycle_128((1, 0), (1, 1))
+        with self.assertRaises(ValueError):
+            eval_k_neg4_cocycle_128((0, 1), (3, 0))
+
+        # 2. All three Whitehead Link formulas (2-term, 4+3-term, 4+5-term) agree on random words
+        rng = random.Random(301)
+        wl_gens = [(WL_X, 0, 1), (gmat_inv(WL_X), 0, -1), (WL_Y, 1, 1), (gmat_inv(WL_Y), 1, -1)]
+        for _ in range(15):
+            M = G_I
+            exps = [0, 0]
+            for _ in range(rng.randint(5, 18)):
+                g, idx, sgn = rng.choice(wl_gens)
+                M = gmat_mul(M, g)
+                exps[idx] += sgn
+            v2, m2, _ = whitehead_link_linking_numbers(M, use_2term=True)
+            v3, m3, _ = whitehead_link_linking_numbers(M, use_2term=False, use_3term_y=True)
+            v5, m5, _ = whitehead_link_linking_numbers(M, use_2term=False, use_3term_y=False)
+            self.assertEqual((v2, m2), (tuple(exps), m3))
+            self.assertEqual(v2, v3)
+            self.assertEqual(v2, v5)
+            self.assertEqual(m2, m5)
+
+        # 3. Two-basis lower-shear closed-form proof on c in {1, 5, 3 + 2i}
+        for eta in ((-1, 0), (0, 1), (0, -1)):
+            eta_inv = (eta[0], -eta[1])
+            for c in ((1, 0), (5, 0), (3, 2)):
+                a = gauss_add(eta, gauss_mul(gauss_sub((1, 0), eta), c))
+                M_c = ((a, gauss_sub(eta_inv, (1, 0))), (c, eta_inv))
+                w = eval_w_scz_gaussian_128(M_c, (1, 0), (1, 0))
+                self.assertEqual(w[1], 0)
+                self.assertEqual(w[0] & 127, 0)
+                r, s = c
+                expected = {(-1, 0): s // 2, (0, 1): (r - s - 1) // 4, (0, -1): (-r - s + 1) // 4}[eta]
+                self.assertEqual(w[0] // 128, expected)
 
 
 if __name__ == "__main__":
