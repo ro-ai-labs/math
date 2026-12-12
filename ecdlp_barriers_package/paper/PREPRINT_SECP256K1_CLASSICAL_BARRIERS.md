@@ -1,6 +1,6 @@
 # Eight Structural Closures and Spectral Thermalization Laws for Prime-Field `secp256k1`-Class Elliptic Curve Discrete Logarithms
 
-> **Historical Archival Draft (`v1.1.0`):** This markdown note is retained strictly as an early development archive. The authoritative, revised `v3.0.1` manuscript (including explicit non-exhaustiveness disclaimers, Programs I–III, and exact Lean 4 coverage audit across 88 supporting lemmas) is [`secp256k1_classical_barriers.tex`](secp256k1_classical_barriers.tex).
+> **Historical Archival Draft (`v1.1.0`):** This markdown note is retained strictly as an early development archive. The authoritative, revised `v3.0.2` manuscript (including explicit non-exhaustiveness disclaimers, Programs I–III, and exact Lean 4 coverage audit across 88 supporting lemmas) is [`secp256k1_classical_barriers.tex`](secp256k1_classical_barriers.tex).
 
 **Date:** December 2026  
 **Workspace & Artifact Archive:** Superseded Historical Archive (`v1.1.0`)  

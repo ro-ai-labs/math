@@ -345,12 +345,20 @@ def eisenstein_divmod_nearest(x: tuple[int, int], d: tuple[int, int]) -> tuple[t
     return best_q, best_r
 
 
-def eisenstein_gcd(x: tuple[int, int], y: tuple[int, int]) -> tuple[int, int]:
-    """Exact Eisenstein Euclidean gcd in Z[omega]."""
+def eisenstein_gcd_with_divisions(x: tuple[int, int], y: tuple[int, int]) -> tuple[tuple[int, int], int]:
+    """Exact Eisenstein Euclidean gcd in Z[omega], returning (gcd, nearest_quotient_divisions)."""
+    divs = 0
     while y != (0, 0):
         _, r = eisenstein_divmod_nearest(x, y)
+        divs += 1
         x, y = y, r
-    return x
+    return x, divs
+
+
+def eisenstein_gcd(x: tuple[int, int], y: tuple[int, int]) -> tuple[int, int]:
+    """Exact Eisenstein Euclidean gcd in Z[omega]."""
+    g, _ = eisenstein_gcd_with_divisions(x, y)
+    return g
 
 
 def _eps_mod_2theta(c: tuple[int, int]) -> tuple[int, int]:
@@ -373,39 +381,41 @@ def _chi2_lift(r: tuple[int, int]) -> tuple[int, int]:
     return (-1, -1)
 
 
-def eval_j_neg3_euclidean(
+def eval_j_neg3_euclidean_with_divisions(
     a: tuple[int, int],
     c: tuple[int, int],
     *,
     verify_shrinkage: bool = False,
-) -> tuple[tuple[int, int], int, int]:
-    """Provably O(log N(c)) worst-case exact evaluation of J_{-3}(a, c) in Z[omega].
+) -> tuple[tuple[int, int], int, int, int, int]:
+    """Provably O(log N(c)) worst-case exact evaluation of J_{-3}(a, c) in Z[omega]
+    with full nearest-quotient division accounting.
 
-    Combines periodicity mod theta*c, odd zero-constant reciprocity, Even Quasi-Periodicity
-    (Theorem 3.7(1)), and Diagonal Quasi-Periodicity (Theorem 3.7(2)) with the exact
-    hexagonal Voronoi corner threshold 19/25. Every non-terminating iteration shrinks N(c)
-    by at most 19/25, guaranteeing termination in <= floor(log_{25/19} N(c)) + 1 <= 2.53 log2 N(c) + 1
-    recursive iterations (at most 5.06 log2 N(c) + 1 nearest-quotient divisions in Z[omega]).
-
-    Returns (J, steps, diag_steps).
+    Returns (J, iterations, diag_steps, core_divisions, gcd_divisions), where:
+      - iterations counts while-loop iterations (<= 2.53 log2 N(c) + 1),
+      - core_divisions counts eisenstein_divmod_nearest calls inside the descent loop
+        (<= 5.06 log2 N(c) + 1),
+      - gcd_divisions counts eisenstein_divmod_nearest calls in the upfront coprimality check.
     """
     if _ez_is_even(c) or (c[0] + c[1]) % 3 == 0:
         raise ValueError(f"modulus c={c} must satisfy gcd(c, 6) = 1")
     if (a[0] + a[1]) % 3 == 0:
         raise ValueError(f"argument a={a} must satisfy theta nmid a")
-    if eisenstein_norm(eisenstein_gcd(a, c)) != 1:
+    g_ac, gcd_divs = eisenstein_gcd_with_divisions(a, c)
+    if eisenstein_norm(g_ac) != 1:
         raise ValueError(f"arguments a={a}, c={c} must be coprime in Z[omega]")
 
     J = (0, 0)
     sign = 1
     steps = 0
     diag_steps = 0
+    core_divs = 0
     while True:
         steps += 1
         _, a = eisenstein_divmod_nearest(a, eisenstein_mul(_THETA, c))
+        core_divs += 1
         na = eisenstein_norm(a)
         if na == 1:
-            return J, steps, diag_steps
+            return J, steps, diag_steps, core_divs, gcd_divs
         nc = eisenstein_norm(c)
         if 25 * na > 19 * nc:
             best_nr = nc
@@ -422,6 +432,7 @@ def eval_j_neg3_euclidean(
                 raise AssertionError(f"Voronoi corner inequality violated: na={na}, nc={nc}, nr={best_nr}")
             delta = eisenstein_mul(_TWO_THETA, best_r)
             q, c_new = eisenstein_divmod_nearest(c, delta)
+            core_divs += 1
             if verify_shrinkage and not (25 * eisenstein_norm(c_new) <= 16 * nc):
                 raise AssertionError(f"Diagonal shrinkage violated: nc_new={eisenstein_norm(c_new)}, nc={nc}")
             u_r = _chi2_lift(best_r)
@@ -437,6 +448,7 @@ def eval_j_neg3_euclidean(
             a, c = c, a
         else:
             q, c_new = eisenstein_divmod_nearest(c, eisenstein_mul(a, _THETA))
+            core_divs += 1
             if verify_shrinkage and not (25 * eisenstein_norm(c_new) <= 19 * nc):
                 raise AssertionError(f"Even shrinkage violated: nc_new={eisenstein_norm(c_new)}, nc={nc}")
             ec = _eps_mod_2theta(c)
@@ -444,6 +456,28 @@ def eval_j_neg3_euclidean(
             term = eisenstein_mul(eisenstein_mul(ec2_inv, _OMEGA2), q)
             J = _ez_sub(J, term) if sign == 1 else _ez_add(J, term)
             c = c_new
+
+
+def eval_j_neg3_euclidean(
+    a: tuple[int, int],
+    c: tuple[int, int],
+    *,
+    verify_shrinkage: bool = False,
+) -> tuple[tuple[int, int], int, int]:
+    """Provably O(log N(c)) worst-case exact evaluation of J_{-3}(a, c) in Z[omega].
+
+    Combines periodicity mod theta*c, odd zero-constant reciprocity, Even Quasi-Periodicity
+    (Theorem 3.7(1)), and Diagonal Quasi-Periodicity (Theorem 3.7(2)) with the exact
+    hexagonal Voronoi corner threshold 19/25. Every non-terminating iteration shrinks N(c)
+    by at most 19/25, guaranteeing termination in <= floor(log_{25/19} N(c)) + 1 <= 2.53 log2 N(c) + 1
+    recursive iterations (at most 5.06 log2 N(c) + 1 nearest-quotient divisions in Z[omega]).
+
+    Returns (J, steps, diag_steps).
+    """
+    J, steps, diag_steps, _, _ = eval_j_neg3_euclidean_with_divisions(
+        a, c, verify_shrinkage=verify_shrinkage
+    )
+    return J, steps, diag_steps
 
 
 def eval_j_plus_euclidean(

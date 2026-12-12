@@ -1001,9 +1001,10 @@ class TestEcdlpBarriers(unittest.TestCase):
             self.assertLess(obs_max, math.sqrt(nc) / 2.0)
 
     def test_mixed_weight2_variance_proof_lemmas(self):
-        """Verify key structural lemmas of Theorem 5.4 (sharp O(ln^2 n) variance bound closing
-        Conjecture 5.6(1)): exact (g in S1, h != 0, gcd(x,y)=1) bijection and bounded sup |S_r(T)|."""
-        import math
+        """Verify key structural lemmas of Theorem 5.4 (unconditional O(ln^2 n) variance upper
+        bound): exact (g in S1, h != 0, gcd(x,y)=1) bijection and exact integer radial bound
+        |S_r(T)| <= 51/49 across all 12 classes mod 2*theta through T = 30."""
+        from fractions import Fraction
         from ecdlp_barriers.arithmetic import eisenstein_mul, eisenstein_norm
         from ecdlp_barriers.reciprocity import eisenstein_gcd
 
@@ -1036,45 +1037,72 @@ class TestEcdlpBarriers(unittest.TestCase):
                             bij += 1
         self.assertEqual(direct, bij)
 
-        # 2. Exact vanishing S_r(T) == 0 on all 3 even classes and exact bound <= 51/49 < 1.041 on all 12 classes (T <= 30)
-        omega = complex(-0.5, math.sqrt(3.0) / 2.0)
-        pts_by_cls = {}
+        # 2. Exact integer verification: S_r(T) == 0 on all 3 even classes and |S_r(T)| <= 51/49
+        #    (attained at T = sqrt(7) in 6 classes) on all 12 classes through T = 30
+        N_max = 900
+        SCALE = 10**18
+        bound = Fraction(51, 49)
+        by_cls_norm: dict[tuple[int, int, int], dict[int, list[int]]] = {}
         for a in range(-36, 37):
             for b in range(-36, 37):
                 if a == 0 and b == 0:
                     continue
-                z = a + b * omega
-                if abs(z) <= 30.0:
-                    pts_by_cls.setdefault((a & 1, b & 1, (a + b) % 3), []).append((abs(z), 1.0 / (z * z)))
-        self.assertEqual(len(pts_by_cls), 12)
-        for key, arr in pts_by_cls.items():
-            arr.sort(key=lambda t: t[0])
-            s, mx, i = 0j, 0.0, 0
-            while i < len(arr):
-                r0 = arr[i][0]
-                while i < len(arr) and abs(arr[i][0] - r0) < 1e-11:
-                    s += arr[i][1]
-                    i += 1
-                mx = max(mx, abs(s))
+                nz = a * a - a * b + b * b
+                if nz <= N_max:
+                    u, v = a - b, -b
+                    c0 = u * u - v * v
+                    c1 = 2 * u * v - v * v
+                    key = (a & 1, b & 1, (a + b) % 3)
+                    slot = by_cls_norm.setdefault(key, {}).get(nz)
+                    if slot is None:
+                        by_cls_norm[key][nz] = [c0, c1]
+                    else:
+                        slot[0] += c0
+                        slot[1] += c1
+        self.assertEqual(len(by_cls_norm), 12)
+        hits_51_49 = 0
+        for key, norms in by_cls_norm.items():
             if key[0] == 0 and key[1] == 0:
-                self.assertLess(mx, 1e-12)
-            else:
-                self.assertLessEqual(mx, 51.0 / 49.0 + 1e-12)
+                for c0, c1 in norms.values():
+                    self.assertEqual((c0, c1), (0, 0))
+                continue
+            s0, s1 = 0, 0
+            for nz in sorted(norms):
+                c0, c1 = norms[nz]
+                d = nz * nz
+                s0 += (c0 * SCALE) // d
+                s1 += (c1 * SCALE) // d
+                margin = bound.numerator * SCALE - 2 * nz * bound.denominator
+                self.assertGreater(margin, 0)
+                if (s0 * s0 - s0 * s1 + s1 * s1) * (bound.denominator**2) >= margin * margin:
+                    self.assertEqual(nz, 7)
+                    ex0 = sum(Fraction(norms[m][0], m * m) for m in norms if m <= 7)
+                    ex1 = sum(Fraction(norms[m][1], m * m) for m in norms if m <= 7)
+                    self.assertEqual(ex0 * ex0 - ex0 * ex1 + ex1 * ex1, bound * bound)
+                    hits_51_49 += 1
+        self.assertEqual(hits_51_49, 6)
 
     def test_v301_whitehead_2term_and_domain_guards(self):
-        """Verify v3.0.1 fixes: 2-term Whitehead Link equivalence, singular-column domain guards,
-        and two-basis lower-shear proof of the three Gaussian primary closed forms."""
+        """Verify v3.0.1/v3.0.2 fixes: 2-term Whitehead Link equivalence, singular-column guards,
+        conjugated-shear Proposition 6.4 identity W(M_eta(c)) = W(H L_z H^{-1}) + W(H),
+        and Figure-Eight exact division breakdown."""
         import random
         from ecdlp_barriers.bianchi_knots import (
+            FIG8_X,
+            FIG8_Y,
             G_I,
             WL_X,
             WL_Y,
+            emat_mul,
             eval_k_neg4_cocycle_128,
             eval_w_scz_gaussian_128,
+            figure_eight_linking_number,
+            figure_eight_linking_number_detailed,
             gauss_add,
             gauss_mul,
             gauss_sub,
             gmat_inv,
+            gmat_mod8,
             gmat_mul,
             whitehead_link_linking_numbers,
         )
@@ -1103,18 +1131,40 @@ class TestEcdlpBarriers(unittest.TestCase):
             self.assertEqual(v2, v5)
             self.assertEqual(m2, m5)
 
-        # 3. Two-basis lower-shear closed-form proof on c in {1, 5, 3 + 2i}
+        # 3. Conjugated-shear Proposition 6.4 proof identity on primary c in {1, 5, 3 + 2i, 5 + 4i, -1 + 2i}
         for eta in ((-1, 0), (0, 1), (0, -1)):
             eta_inv = (eta[0], -eta[1])
-            for c in ((1, 0), (5, 0), (3, 2)):
+            H = (((1, 0), gauss_sub(eta_inv, (1, 0))), ((1, 0), eta_inv))
+            H_inv = gmat_inv(H)
+            w_H = eval_w_scz_gaussian_128(H, (1, 0), (1, 0))
+            self.assertEqual(w_H, (0, 0))
+            for c in ((1, 0), (5, 0), (3, 2), (5, 4), (-1, 2)):
                 a = gauss_add(eta, gauss_mul(gauss_sub((1, 0), eta), c))
                 M_c = ((a, gauss_sub(eta_inv, (1, 0))), (c, eta_inv))
+                z = gauss_mul(eta, gauss_sub(c, (1, 0)))
+                L_z = (((1, 0), (0, 0)), (z, (1, 0)))
+                N_z = gmat_mul(gmat_mul(H, L_z), H_inv)
+                self.assertEqual(gmat_mod8(N_z), G_I)
+                self.assertEqual(gmat_mul(N_z, H), M_c)
+                self.assertEqual(eval_w_scz_gaussian_128(L_z, (1, 0), (1, 0)), (0, 0))
+                w_N = eval_w_scz_gaussian_128(N_z, (1, 0), (1, 0))
                 w = eval_w_scz_gaussian_128(M_c, (1, 0), (1, 0))
+                self.assertEqual(w, gauss_add(w_N, w_H))
                 self.assertEqual(w[1], 0)
                 self.assertEqual(w[0] & 127, 0)
                 r, s = c
                 expected = {(-1, 0): s // 2, (0, 1): (r - s - 1) // 4, (0, -1): (-r - s + 1) // 4}[eta]
                 self.assertEqual(w[0] // 128, expected)
+
+        # 4. Figure-Eight exact division breakdown matches total_divisions returned by figure_eight_linking_number
+        M_f8 = emat_mul(emat_mul(FIG8_X, FIG8_Y), FIG8_X)
+        lk_d, m_d, stats = figure_eight_linking_number_detailed(M_f8)
+        lk_s, m_s, tot_s = figure_eight_linking_number(M_f8)
+        self.assertEqual((lk_d, m_d), (3, m_s))
+        self.assertEqual(lk_d, lk_s)
+        self.assertEqual(stats["core_divisions"] + stats["gcd_divisions"], stats["total_divisions"])
+        self.assertEqual(stats["total_divisions"], tot_s)
+        self.assertGreaterEqual(stats["core_divisions"], stats["iterations"])
 
 
 if __name__ == "__main__":

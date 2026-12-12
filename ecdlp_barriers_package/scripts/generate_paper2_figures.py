@@ -393,40 +393,50 @@ def make_fig4_bianchi_knot_linking() -> None:
     total_oos = sum(int(v.split("/")[0]) for v in oos.values())
     total_oos_den = sum(int(v.split("/")[1]) for v in oos.values())
     series = [
-        ("figure_eight", r"Figure-Eight Knot $4_1$ (4-term $\mathcal{J}_{-3}$)", C_NAVY, "o-"),
+        ("figure_eight", r"Figure-Eight Knot $4_1$ (4-term $\mathcal{J}_{-3}$, incl. gcd)", C_NAVY, "o-"),
         ("borromean_rings", r"Borromean Rings $6_2^3$ (2-term $M_3$-sym. $\mathcal{K}_{-4}$)", C_TEAL, "s-"),
         ("whitehead_link", r"Whitehead Link $5_1^2$ (2-term pure $\mathcal{K}_{-4}$)", C_ORANGE, "^-"),
     ]
     max_x = 0.0
+    max_y = 0.0
     for key, lbl, col, fmt in series:
         rows = sc[key]
         pow_bits = np.array([r["pow_bits"] for r in rows], dtype=float)
-        steps = np.array([r["euc_steps"] for r in rows], dtype=float)
+        divs = np.array([r["euc_divisions"] for r in rows], dtype=float)
         order_idx = np.argsort(pow_bits)
-        ax1.plot(pow_bits[order_idx], steps[order_idx], fmt, color=col, markersize=5.0, label=lbl)
+        ax1.plot(pow_bits[order_idx], divs[order_idx], fmt, color=col, markersize=5.0, label=lbl)
         max_x = max(max_x, float(pow_bits.max()))
+        max_y = max(max_y, float(divs.max()))
 
-    # Reference linear slope proportional to exact bit-length log_2 ||gamma^m||_infty
-    x_ref = np.linspace(20.0, 1450.0, 100)
-    ax1.plot(x_ref, 4.65 * x_ref, "--", color=C_SLATE, linewidth=1.0, alpha=0.6,
-             label=r"Linear reference $\propto \log_2\|\gamma^m\|_\infty$")
+    # Also show Figure-Eight core descent divisions (excluding upfront gcd guard) as a dashed trace
+    f8_rows = sc["figure_eight"]
+    f8_bits = np.array([r["pow_bits"] for r in f8_rows], dtype=float)
+    f8_core = np.array([r["core_divisions"] for r in f8_rows], dtype=float)
+    f8_ord = np.argsort(f8_bits)
+    ax1.plot(f8_bits[f8_ord], f8_core[f8_ord], "o--", color=C_BLUE, markersize=3.8, lw=1.15, alpha=0.85,
+             label=r"Figure-Eight $4_1$ (core descent divs only)")
+
+    # Reference linear slope proportional to coefficient bit-length 1 + floor(log_2 H)
+    x_ref = np.linspace(20.0, 1550.0, 100)
+    ax1.plot(x_ref, 4.65 * x_ref, ":", color=C_SLATE, linewidth=1.1, alpha=0.7,
+             label=r"Linear reference $\propto 1 + \lfloor\log_2 H(\gamma^m)\rfloor$")
 
     ax1.text(0.98, 0.04,
              "Schreier certificates (0 fails):\n"
              rf"$\Gamma(2\theta)$: {sch_e['fig8_conjugation_pairs']:,} pairs ($4_1$, {cr['eisenstein_j_at_2_1_rank']}/{cr['eisenstein_cusps']} cusps)" + "\n"
              rf"$\Gamma(2(1+i))$: {sch_g['borromean_conjugation_pairs']:,} ($6_2^3$), {sch_g['whitehead_conjugation_pairs']:,} ($5_1^2$)" + "\n"
              rf"Cusps: {cr['gaussian_full_w_i1_rank']}/{cr['gaussian_cusps']} full $W$, {cr['gaussian_k4_at_1_1_rank']}/{cr['gaussian_cusps']} odd $\mathcal{{K}}$; {total_oos}/{total_oos_den} words",
-             transform=ax1.transAxes, ha="right", va="bottom", fontsize=6.8, color="#1A202C",
-             bbox=dict(boxstyle="round,pad=0.30", facecolor="#F0F7FF", edgecolor=C_BLUE, lw=0.8))
+             transform=ax1.transAxes, ha="right", va="bottom", fontsize=6.5, color="#1A202C",
+             bbox=dict(boxstyle="round,pad=0.28", facecolor="#F0F7FF", edgecolor=C_BLUE, lw=0.8))
 
-    ax1.set_ylim(-250, 7100)
-    ax1.set_xlim(-50, 2060)
+    ax1.set_ylim(-400, max(12200, int(max_y * 1.18)))
+    ax1.set_xlim(-50, max(2060, int(max_x * 1.07)))
 
-    ax1.set_xlabel(r"Exact congruence-power bit-length $\log_2\|\gamma^m\|_\infty$ (word lengths $16$–$512$)")
-    ax1.set_ylabel(r"Total Euclidean divisions")
+    ax1.set_xlabel(r"Coefficient bit-length $1 + \lfloor\log_2 H(\gamma^m)\rfloor$ (word lengths $16$–$512$)")
+    ax1.set_ylabel(r"Total nearest-quotient divisions")
     ax1.set_title(r"(a) $O(\log\|\gamma\|)$ Hyperbolic Link Invariants", pad=8)
     ax1.grid(True, linestyle=":", alpha=0.4)
-    ax1.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E0", fontsize=7.1)
+    ax1.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E0", fontsize=6.5)
 
     # --- Panel (b): Gaussian K_+(k, c) Extremality Envelope ---
     k4 = data["k4_extremality_and_256bit"]

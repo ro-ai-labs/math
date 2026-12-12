@@ -21,7 +21,7 @@ from __future__ import annotations
 from fractions import Fraction
 
 from .arithmetic import eisenstein_mul, eisenstein_norm
-from .reciprocity import eval_j_neg3_euclidean
+from .reciprocity import eval_j_neg3_euclidean, eval_j_neg3_euclidean_with_divisions
 
 GInt = tuple[int, int]
 GMat = tuple[tuple[GInt, GInt], tuple[GInt, GInt]]
@@ -484,33 +484,52 @@ _FIG8_CONJS: tuple[tuple[EMat, EMat], ...] = tuple(
 _FIG8_V0: tuple[EInt, EInt] = ((2, 0), (1, 0))
 
 
-def figure_eight_linking_number_congruence(gamma: EMat) -> tuple[int, int]:
+def figure_eight_linking_number_congruence_detailed(gamma: EMat) -> tuple[int, dict[str, int]]:
     """Evaluate the 4-term exact linking-number homomorphism Phi_{4_1}(gamma) in Z
-    for gamma in Gamma(2*theta) < SL_2(Z[omega]). Returns (lk, total_euc_steps).
+    for gamma in Gamma(2*theta) < SL_2(Z[omega]), returning (lk, division_breakdown) with
+    exact counts of recursive iterations, core descent divisions, upfront gcd divisions,
+    and total nearest-quotient divisions (core + gcd).
     """
     if emat_key12(gamma) != _E_I_KEY:
         raise ValueError("gamma must lie in Gamma(2*theta)")
     vals: list[EInt] = []
-    tot_steps = 0
+    tot_iters = 0
+    tot_core_divs = 0
+    tot_gcd_divs = 0
     for g, ginv in _FIG8_CONJS:
         M = emat_mul(emat_mul(g, gamma), ginv)
         a, c = emat_vec(M, _FIG8_V0)
-        J, st, _ = eval_j_neg3_euclidean(a, c)
+        J, iters, _, core_d, gcd_d = eval_j_neg3_euclidean_with_divisions(a, c)
         vals.append(J)
-        tot_steps += st
+        tot_iters += iters
+        tot_core_divs += core_d
+        tot_gcd_divs += gcd_d
     (u1, v1), (u2, v2), (u3, v3), (u4, v4) = vals
     num = 3 * (2 * v1 + u2 + (u3 + v3) + (u4 + v4))
     if num & 1:
         raise AssertionError(f"Phi_{{4_1}} numerator not even: {num}")
-    return num // 2, tot_steps
+    return num // 2, {
+        "iterations": tot_iters,
+        "core_divisions": tot_core_divs,
+        "gcd_divisions": tot_gcd_divs,
+        "total_divisions": tot_core_divs + tot_gcd_divs,
+    }
 
 
-def figure_eight_linking_number(M: EMat) -> tuple[int, int, int]:
+def figure_eight_linking_number_congruence(gamma: EMat) -> tuple[int, int]:
+    """Evaluate the 4-term exact linking-number homomorphism Phi_{4_1}(gamma) in Z
+    for gamma in Gamma(2*theta) < SL_2(Z[omega]). Returns (lk, total_nearest_quotient_divisions).
+    """
+    val, stats = figure_eight_linking_number_congruence_detailed(gamma)
+    return val, stats["total_divisions"]
+
+
+def figure_eight_linking_number_detailed(M: EMat) -> tuple[int, int, dict[str, int]]:
     """Compute exact abelianization / linking number lk(M, 4_1) in Z for ANY M in Gamma_fig8
-    in O(log ||M||) Eisenstein-Euclidean operations.
+    with exact nearest-quotient division breakdown.
 
-    Returns (lk, power_m, total_euc_steps) where m in {1,2,3,4,5,6,10,15,20,30} is the exact
-    order of M mod 2*theta.
+    Returns (lk, power_m, stats) where m in {1,2,3,4,5,6,10,15,20,30} is the exact order
+    of M mod 2*theta and stats contains iterations, core_divisions, gcd_divisions, total_divisions.
     """
     P = M
     m = 1
@@ -519,10 +538,21 @@ def figure_eight_linking_number(M: EMat) -> tuple[int, int, int]:
         m += 1
         if m > 60:
             raise ValueError("Matrix order mod 2*theta exceeds 60 (not in Gamma_fig8)")
-    val, steps = figure_eight_linking_number_congruence(P)
+    val, stats = figure_eight_linking_number_congruence_detailed(P)
     if val % m != 0:
         raise AssertionError(f"Non-integral linking number {val}/{m} (matrix not in Gamma_fig8)")
-    return val // m, m, steps
+    return val // m, m, stats
+
+
+def figure_eight_linking_number(M: EMat) -> tuple[int, int, int]:
+    """Compute exact abelianization / linking number lk(M, 4_1) in Z for ANY M in Gamma_fig8
+    in O(log ||M||) Eisenstein-Euclidean operations.
+
+    Returns (lk, power_m, total_nearest_quotient_divisions) where m in {1,2,3,4,5,6,10,15,20,30}
+    is the exact order of M mod 2*theta.
+    """
+    lk, m, stats = figure_eight_linking_number_detailed(M)
+    return lk, m, stats["total_divisions"]
 
 
 # Whitehead Link (5_1^2) exact 2-term conjugators in SL_2(Z[i]):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certified deterministic audit for v3.0.1:
+"""Certified deterministic audit for v3.0.2:
   1. Pure-algebraic E_{-4}[2(1+i)] Sczech cocycle tables cross-checked against 42-digit
      direct complex-analytic elliptic sums (30/30 pairs, < 1e-35), plus 42-digit
      exceptional-row verification of the corrected scalar Sczech 1-cocycle C_M(x).
@@ -45,7 +45,13 @@ import sympy as sp
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from ecdlp_barriers.arithmetic import eisenstein_mul, eisenstein_norm, find_e7_curves, weierstrass_setup
+from ecdlp_barriers.arithmetic import (
+    count_points_fp,
+    eisenstein_mul,
+    eisenstein_norm,
+    find_e7_curves,
+    weierstrass_setup,
+)
 from ecdlp_barriers.bianchi_knots import (
     BR_A,
     BR_B,
@@ -68,6 +74,7 @@ from ecdlp_barriers.bianchi_knots import (
     eval_k_plus_cocycle,
     eval_w_scz_gaussian_128,
     figure_eight_linking_number,
+    figure_eight_linking_number_detailed,
     gauss_add,
     gauss_canon8,
     gauss_egcd,
@@ -75,6 +82,7 @@ from ecdlp_barriers.bianchi_knots import (
     gauss_norm,
     gauss_sub,
     gmat_inv,
+    gmat_mod8,
     gmat_mul,
     gmat_pow,
     whitehead_link_linking_numbers,
@@ -211,15 +219,28 @@ def _direct_analytic_k4_crosscheck() -> dict:
         exc_max_diff = max(exc_max_diff, abs(lhs2 - rhs2))
     assert float(exc_max_diff) < 1e-35
 
-    # Two-basis lower-shear proof check of Remark 6.3 / Proposition 6.4 closed forms:
-    # M(c) = M(1) L_{eta(c - 1)} for eta in {-1, i, -i}, c in {1, 5, 3 + 2i}
+    # Two-basis conjugated-shear proof check of Proposition 6.4 closed forms:
+    # For H = M_eta(1), z = eta*(c - 1), N_z = H L_z H^{-1} in Gamma(2(1+i)),
+    # M_eta(c) = N_z H gives W(M_eta(c)) = W(N_z) + W(H), while W(H) = W(L_z) = 0.
     two_basis_ok = 0
     for eta in ((-1, 0), (0, 1), (0, -1)):
         eta_inv = (eta[0], -eta[1])
+        H = (((1, 0), gauss_sub(eta_inv, (1, 0))), ((1, 0), eta_inv))
+        H_inv = gmat_inv(H)
+        w_H = eval_w_scz_gaussian_128(H, (1, 0), (1, 0))
+        assert w_H == (0, 0)
         for c in ((1, 0), (5, 0), (3, 2)):
             a = gauss_add(eta, gauss_mul(gauss_sub((1, 0), eta), c))
             M_c = ((a, gauss_sub(eta_inv, (1, 0))), (c, eta_inv))
+            z = gauss_mul(eta, gauss_sub(c, (1, 0)))
+            L_z = (((1, 0), (0, 0)), (z, (1, 0)))
+            N_z = gmat_mul(gmat_mul(H, L_z), H_inv)
+            assert gmat_mod8(N_z) == G_I
+            assert gmat_mul(N_z, H) == M_c
+            assert eval_w_scz_gaussian_128(L_z, (1, 0), (1, 0)) == (0, 0)
+            w_N = eval_w_scz_gaussian_128(N_z, (1, 0), (1, 0))
             w = eval_w_scz_gaussian_128(M_c, (1, 0), (1, 0))
+            assert w == gauss_add(w_N, w_H)
             assert w[1] == 0 and (w[0] & 127) == 0
             r, s = c
             exp_val = {(-1, 0): s // 2, (0, 1): (r - s - 1) // 4, (0, -1): (-r - s + 1) // 4}[eta]
@@ -306,14 +327,26 @@ def _random_hyperbolic_checks_and_scaling() -> dict:
             lk += sgn
         bits = max_bits_mat(M)
         t0 = time.perf_counter()
-        rec, m_ord, steps = figure_eight_linking_number(M)
+        rec, m_ord, f8_stats = figure_eight_linking_number_detailed(M)
         ms = (time.perf_counter() - t0) * 1000.0
         assert rec == lk
         pow_bits = max_bits_mat(emat_pow(M, m_ord))
         scaling["figure_eight"].append(dict(
-            word_len=L, bits=bits, order_m=m_ord, pow_bits=pow_bits, euc_steps=steps, lk=rec
+            word_len=L,
+            bits=bits,
+            order_m=m_ord,
+            pow_bits=pow_bits,
+            euc_divisions=f8_stats["total_divisions"],
+            core_divisions=f8_stats["core_divisions"],
+            gcd_divisions=f8_stats["gcd_divisions"],
+            euc_iterations=f8_stats["iterations"],
+            lk=rec,
         ))
-        print(f"       fig8  L={L:3d}: bits={bits:3d}, m={m_ord:2d}, pow_bits={pow_bits:4d}, divs={steps:5d}, {ms:6.2f} ms")
+        print(
+            f"       fig8  L={L:3d}: bits={bits:3d}, m={m_ord:2d}, pow_bits={pow_bits:4d}, "
+            f"divs={f8_stats['total_divisions']:5d} (core={f8_stats['core_divisions']:4d}, "
+            f"gcd={f8_stats['gcd_divisions']:4d}, iters={f8_stats['iterations']:4d}), {ms:6.2f} ms"
+        )
 
         # Whitehead Link (2-term pure-K_{-4} evaluator)
         M = G_I
@@ -333,7 +366,7 @@ def _random_hyperbolic_checks_and_scaling() -> dict:
         assert rec == (exps[0], exps[1])
         pow_bits = max_bits_mat(gmat_pow(M, m_ord))
         scaling["whitehead_link"].append(dict(
-            word_len=L, bits=bits, order_m=m_ord, pow_bits=pow_bits, euc_steps=steps, lk=list(rec)
+            word_len=L, bits=bits, order_m=m_ord, pow_bits=pow_bits, euc_divisions=steps, lk=list(rec)
         ))
         print(f"       wl    L={L:3d}: bits={bits:3d}, m={m_ord:2d}, pow_bits={pow_bits:4d}, divs={steps:5d}, {ms:6.2f} ms")
 
@@ -355,12 +388,13 @@ def _random_hyperbolic_checks_and_scaling() -> dict:
         assert rec3 == (exps3[0], exps3[1], exps3[2])
         pow_bits = max_bits_mat(gmat_pow(M, m_ord))
         scaling["borromean_rings"].append(dict(
-            word_len=L, bits=bits, order_m=m_ord, pow_bits=pow_bits, euc_steps=steps, lk=list(rec3)
+            word_len=L, bits=bits, order_m=m_ord, pow_bits=pow_bits, euc_divisions=steps, lk=list(rec3)
         ))
         print(f"       br    L={L:3d}: bits={bits:3d}, m={m_ord:2d}, pow_bits={pow_bits:4d}, divs={steps:5d}, {ms:6.2f} ms")
 
     return dict(
         out_of_sample_exact=dict(figure_eight=f"{f8_ok}/100", whitehead_link=f"{wl_ok}/100", borromean_rings=f"{br_ok}/100"),
+        bit_length_definition="1 + floor(log2 H) for max absolute integer coordinate H",
         scaling=scaling,
     )
 
@@ -407,6 +441,32 @@ def _k4_extremality_and_256bit_audit() -> dict:
         envelope_points.append([nc, c_max, bound_c, round(ratio, 6)])
     census_s = round(time.perf_counter() - t0, 3)
 
+    # 1b. Verify Proposition 6.4 conjugated-shear identity W(M_eta(c)) = W(H L_z H^{-1}) + W(H)
+    #     and exact primary closed forms across all 196 primary moduli x 3 units = 588/588 pairs
+    prop64_ok = 0
+    for eta in ((-1, 0), (0, 1), (0, -1)):
+        eta_inv = (eta[0], -eta[1])
+        H = (((1, 0), gauss_sub(eta_inv, (1, 0))), ((1, 0), eta_inv))
+        H_inv = gmat_inv(H)
+        w_H = eval_w_scz_gaussian_128(H, (1, 0), (1, 0))
+        assert w_H == (0, 0)
+        for _, c in moduli:
+            cr, ci = c
+            a = gauss_add(eta, gauss_mul(gauss_sub((1, 0), eta), c))
+            M_c = ((a, gauss_sub(eta_inv, (1, 0))), (c, eta_inv))
+            z = gauss_mul(eta, gauss_sub(c, (1, 0)))
+            L_z = (((1, 0), (0, 0)), (z, (1, 0)))
+            N_z = gmat_mul(gmat_mul(H, L_z), H_inv)
+            assert gmat_mod8(N_z) == G_I
+            assert gmat_mul(N_z, H) == M_c
+            w_N = eval_w_scz_gaussian_128(N_z, (1, 0), (1, 0))
+            w_M = eval_w_scz_gaussian_128(M_c, (1, 0), (1, 0))
+            assert w_M == gauss_add(w_N, w_H)
+            exp_val = {(-1, 0): ci // 2, (0, 1): (cr - ci - 1) // 4, (0, -1): (-cr - ci + 1) // 4}[eta]
+            assert w_M == (128 * exp_val, 0)
+            prop64_ok += 1
+    assert prop64_ok == 3 * len(moduli) == 588
+
     # 2. 256-bit Gaussian reciprocity benchmark (20 random coprime odd pairs)
     rng = random.Random(2564)
     rec_ok = 0
@@ -435,6 +495,7 @@ def _k4_extremality_and_256bit_audit() -> dict:
         total_coprime_pairs=total_pairs,
         bound_violations=violations,
         exact_envelope_matches=strict_match,
+        prop64_conjugated_shear_checks=f"{prop64_ok}/588",
         max_abs_K_over_sqrtN=round(max_ratio, 6),
         reciprocity_256bit_pairs=f"{rec_ok}/20",
         reciprocity_256bit_avg_steps=round(sum(steps_list) / len(steps_list), 2),
@@ -477,8 +538,21 @@ def _mixed_weight2_variance_audit() -> dict:
     max_Sr_end_num = 0
     even_max_Sr = 0
     exact_51_49_hits = 0
-    # Bound |s0 + s1*w|^2 = s0^2 - s0*s1 + s1^2 using integer floor scaling
-    for key, norms in by_cls_norm.items():
+    bound = Fraction(51, 49)
+    end_cap = Fraction(984, 1000)
+
+    def strictly_below(s0: int, s1: int, shell_norm_bound: int, cap: Fraction) -> bool:
+        """Rigorous pure-integer check of |S_r| < cap accounting for floor truncation.
+        After summing shells up to norm N, at most N floor operations occur per coordinate
+        (each erring by < 1/SCALE); since |omega| = 1, total error is strictly < 2*N/SCALE.
+        """
+        margin = cap.numerator * SCALE - 2 * shell_norm_bound * cap.denominator
+        if margin <= 0:
+            return False
+        return (s0 * s0 - s0 * s1 + s1 * s1) * (cap.denominator * cap.denominator) < margin * margin
+
+    assert len(by_cls_norm) == 12
+    for key, norms in sorted(by_cls_norm.items()):
         if key[0] == 0 and key[1] == 0:
             for c0, c1 in norms.values():
                 if c0 != 0 or c1 != 0:
@@ -487,9 +561,6 @@ def _mixed_weight2_variance_audit() -> dict:
         s0_scaled = 0
         s1_scaled = 0
         cls_max_sq = 0
-        # Exact rational check at the small-norm peak N <= 7
-        ex_s0 = Fraction(0)
-        ex_s1 = Fraction(0)
         for nz in sorted(norms):
             c0, c1 = norms[nz]
             d = nz * nz
@@ -498,21 +569,32 @@ def _mixed_weight2_variance_audit() -> dict:
             n_sq = s0_scaled * s0_scaled - s0_scaled * s1_scaled + s1_scaled * s1_scaled
             if n_sq > cls_max_sq:
                 cls_max_sq = n_sq
-            if nz <= 7:
-                ex_s0 += Fraction(c0, d)
-                ex_s1 += Fraction(c1, d)
-                if nz == 7 and ex_s0 * ex_s0 - ex_s0 * ex_s1 + ex_s1 * ex_s1 == Fraction(51 * 51, 49 * 49):
-                    exact_51_49_hits += 1
+            if not strictly_below(s0_scaled, s1_scaled, nz, bound):
+                # Only exact attainment of the 51/49 supremum at norm 7 can exceed the strict margin
+                assert nz == 7
+                ex_s0 = sum(Fraction(norms[m][0], m * m) for m in norms if m <= 7)
+                ex_s1 = sum(Fraction(norms[m][1], m * m) for m in norms if m <= 7)
+                assert ex_s0 * ex_s0 - ex_s0 * ex_s1 + ex_s1 * ex_s1 == bound * bound
+                exact_51_49_hits += 1
+        assert strictly_below(s0_scaled, s1_scaled, N_max, end_cap)
         end_sq = s0_scaled * s0_scaled - s0_scaled * s1_scaled + s1_scaled * s1_scaled
         max_Sr_num = max(max_Sr_num, cls_max_sq)
         max_Sr_end_num = max(max_Sr_end_num, end_sq)
 
-    max_Sr = math.sqrt(max_Sr_num) / SCALE
-    max_Sr_T400 = math.sqrt(max_Sr_end_num) / SCALE
+    # Exact rational analytic tail bound for all T > 400 (R = T / |2*theta| > 115)
+    assert N_max > 12 * 115 * 115
+    q_rad = Fraction(229, 2)
+    tail_bound = (
+        Fraction(2 * 16 * 115) / (q_rad * q_rad)
+        + Fraction(17) * (Fraction(1) / (q_rad * q_rad) + Fraction(1) / q_rad)
+    ) / 12
     assert even_max_Sr == 0
     assert exact_51_49_hits == 6
-    assert abs(max_Sr - 51.0 / 49.0) < 1e-10
-    assert max_Sr_T400 < 0.984
+    assert tail_bound < Fraction(36, 1000)
+    assert end_cap + tail_bound < bound
+    assert bound < Fraction(1041, 1000)
+    max_Sr = math.sqrt(max_Sr_num) / SCALE
+    max_Sr_T400 = math.sqrt(max_Sr_end_num) / SCALE
     s3_2 = math.sqrt(3.0) / 2.0
     omega = complex(-0.5, s3_2)
 
@@ -588,8 +670,14 @@ def _mixed_weight2_variance_audit() -> dict:
         return out
 
     T_pts = (0.5, 0.5 * omega, 0.5 * (1.0 + omega))
+    expected_five = [(211, 199), (823, 829), (2143, 2089), (8467, 8563), (32503, 32839)]
     curve_rows = []
-    for p, n, al in find_e7_curves([199, 829, 2089, 8563, 32839]):
+    found_five = find_e7_curves([ep for ep, _ in expected_five])
+    assert len(found_five) == len(expected_five)
+    for (p, n, al), (exp_p, exp_n) in zip(found_five, expected_five):
+        assert p == exp_p and n == exp_n
+        assert eisenstein_norm(al) == n
+        assert count_points_fp(0, 7, p) == n
         alpha = al[0] + al[1] * omega
         P_arr = np.arange(1, n, dtype=np.float64) / alpha
         u_vor, Zv, hv = eval_Z_h(P_arr)
@@ -630,7 +718,7 @@ def _mixed_weight2_variance_audit() -> dict:
         sc2 = (n ** 2) * (ln ** 2)
         sc4 = (n ** 2) * (ln ** 4)
         curve_rows.append(dict(
-            p=p, n=n, ln_n=round(ln, 4),
+            p=p, n=n, alpha=list(al), ln_n=round(ln, 4),
             AA_over_n2ln2=round(float(np.mean(np.abs(AZ)**2 * np.abs(Ah)**2)) / sc2, 5),
             AB_over_n2ln2=round(float(np.mean(np.abs(AZ)**2 * np.abs(Bh)**2)) / sc2, 5),
             BA_over_n2ln2=round(float(np.mean(np.abs(BZ)**2 * np.abs(Ah)**2)) / sc2, 5),
@@ -640,54 +728,60 @@ def _mixed_weight2_variance_audit() -> dict:
             unmixed_Z4_over_n2ln2=round(float(np.mean(np.abs(AZ + BZ)**4)) / sc2, 4),
         ))
 
-    # Also verify all 9 shifted/unshifted (g, h) in {Z, Z+U1, Z-U1} x {h, h(+U1), h(-U1)} at n = 8563
+    # Also verify all 9 shifted/unshifted (g, h) in {Z, Z+U1, Z-U1} x {h, h(+U1), h(-U1)}
+    # on the exact curve (p = 8467, n = 8563)
     U1_std = (1.0 - omega) / 3.0
     all_9_channels_n8563 = {}
-    for p, n, al in find_e7_curves([8563]):
-        alpha = al[0] + al[1] * omega
-        P_arr = np.arange(1, n, dtype=np.float64) / alpha
-        g_root = int(sp.primitive_root(n))
-        N = n - 1
-        pows = np.empty(N, dtype=np.int64)
-        cur = 1
-        for s in range(N):
-            pows[s] = cur
-            cur = (cur * g_root) % n
+    p9, n9, al9 = find_e7_curves([8467])[0]
+    assert p9 == 8467 and n9 == 8563 and eisenstein_norm(al9) == n9 and count_points_fp(0, 7, p9) == n9
+    alpha9 = al9[0] + al9[1] * omega
+    P_arr9 = np.arange(1, n9, dtype=np.float64) / alpha9
+    g_root9 = int(sp.primitive_root(n9))
+    N9 = n9 - 1
+    pows9 = np.empty(N9, dtype=np.int64)
+    cur = 1
+    for s in range(N9):
+        pows9[s] = cur
+        cur = (cur * g_root9) % n9
 
-        def mft9(vec):
-            full = np.zeros(n, dtype=np.complex128)
-            full[1:] = vec
-            return np.fft.fft(full[pows])
+    def mft9(vec):
+        full = np.zeros(n9, dtype=np.complex128)
+        full[1:] = vec
+        return np.fft.fft(full[pows9])
 
-        def rev9(F):
-            R = np.empty_like(F)
-            R[0] = F[0]
-            R[1:] = F[N - 1 : 0 : -1]
-            return R
+    def rev9(F):
+        R = np.empty_like(F)
+        R[0] = F[0]
+        R[1:] = F[N9 - 1 : 0 : -1]
+        return R
 
-        shifts = [("0", 0.0), ("+U1", U1_std), ("-U1", -U1_std)]
-        Z_mfts = {}
-        h_mfts = {}
-        for lbl, sh in shifts:
-            _, Zs, hs = eval_Z_h(P_arr + sh)
-            Z_mfts[lbl] = mft9(Zs)
-            h_mfts[lbl] = rev9(mft9(hs))
-        sc2 = (n ** 2) * (math.log(n) ** 2)
-        for lg, Zf in Z_mfts.items():
-            for lh, hf in h_mfts.items():
-                all_9_channels_n8563[f"Z({lg})*h({lh})"] = round(
-                    float(np.mean(np.abs(Zf) ** 2 * np.abs(hf) ** 2)) / sc2, 5
-                )
+    shifts = [("0", 0.0), ("+U1", U1_std), ("-U1", -U1_std)]
+    Z_mfts = {}
+    h_mfts = {}
+    for lbl, sh in shifts:
+        _, Zs, hs = eval_Z_h(P_arr9 + sh)
+        Z_mfts[lbl] = mft9(Zs)
+        h_mfts[lbl] = rev9(mft9(hs))
+    sc2_9 = (n9 ** 2) * (math.log(n9) ** 2)
+    for lg, Zf in Z_mfts.items():
+        for lh, hf in h_mfts.items():
+            all_9_channels_n8563[f"Z({lg})*h({lh})"] = round(
+                float(np.mean(np.abs(Zf) ** 2 * np.abs(hf) ** 2)) / sc2_9, 5
+            )
 
     return dict(
         exact_radial_sup_T400="51/49",
         exact_radial_sup_T400_float=round(max_Sr, 9),
         exact_radial_end_T400_max=round(max_Sr_T400, 6),
         exact_radial_51_49_classes=exact_51_49_hits,
+        exact_integer_truncation_certified=True,
+        analytic_tail_bound_exact=f"{tail_bound.numerator}/{tail_bound.denominator}",
+        analytic_tail_bound_float=round(float(tail_bound), 8),
         even_classes_nonzero_shells=even_max_Sr,
         bijection_N16_direct=direct_cnt,
         bijection_N16_ghxy=bij_cnt,
         four_piece_curves=curve_rows,
+        all_9_shifted_channels_n8563_curve=dict(p=p9, n=n9, alpha=list(al9)),
         all_9_shifted_channels_n8563_over_n2ln2=all_9_channels_n8563,
     )
 
@@ -744,7 +838,7 @@ def main() -> None:
     print(f"  -> exact sup_{{T<=400}} |S_r|={var_audit['exact_radial_sup_T400']} (end={var_audit['exact_radial_end_T400_max']}), bijection={var_audit['bijection_N16_direct']}, 9-channel range=[{min(var_audit['all_9_shifted_channels_n8563_over_n2ln2'].values())}, {max(var_audit['all_9_shifted_channels_n8563_over_n2ln2'].values())}]")
 
     out = dict(
-        version="3.0.1",
+        version="3.0.2",
         analytic_e4_crosscheck=analytic,
         gaussian_schreier_certificate=schreier_g,
         eisenstein_schreier_certificate=schreier_e,

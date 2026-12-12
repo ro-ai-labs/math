@@ -5,7 +5,7 @@ prime-field elliptic curves (E_7: y^2 = x^3 + 7 and class-number-1 CM curves).
 """
 from __future__ import annotations
 
-__version__ = "3.0.1"
+__version__ = "3.0.2"
 
 from .arithmetic import (
     HEEGNER_LIST,
@@ -45,6 +45,7 @@ from .bianchi_knots import (
     eval_w_scz_gaussian_128,
     factor_sl2_zi_with_divisions,
     figure_eight_linking_number,
+    figure_eight_linking_number_detailed,
     whitehead_link_linking_numbers,
 )
 from .blueprint_closures import (
@@ -62,6 +63,7 @@ from .reciprocity import (
     eisenstein_divmod_nearest,
     eisenstein_gcd,
     eval_j_neg3_euclidean,
+    eval_j_neg3_euclidean_with_divisions,
     eval_j_plus_euclidean,
     j2_closed_form_eisenstein,
     run_e7_reciprocity_census,
@@ -93,6 +95,7 @@ __all__ = [
     "eisenstein_divmod_nearest",
     "eisenstein_gcd",
     "eval_j_neg3_euclidean",
+    "eval_j_neg3_euclidean_with_divisions",
     "eval_j_plus_euclidean",
     "j2_closed_form_eisenstein",
     "run_e7_reciprocity_census",
@@ -119,5 +122,6 @@ __all__ = [
     "eval_w_scz_gaussian_128",
     "factor_sl2_zi_with_divisions",
     "figure_eight_linking_number",
+    "figure_eight_linking_number_detailed",
     "whitehead_link_linking_numbers",
 ]
