@@ -357,7 +357,7 @@ class TestEcdlpBarriers(unittest.TestCase):
         self.assertLess(abs(phi_p / al - chi_p * H_p), 1e-18)
         self.assertLess(abs(phi_p / al - (tau ** (-2)) * Psi_p), 1e-18)
 
-        # 1b. Exact PDE check Delta H_+(z) = -4*B*U1 * M'_+(z) * exp(-B*U1*conj(z)) used in multiplicative smooth excision
+        # 1b. Numerical finite-difference check at z0 = 0.25 + 0.31j of the PDE Delta H_+(z) = -4*B*U1 * M'_+(z) * exp(-B*U1*conj(z)) used in multiplicative smooth excision
         def M_plus_fn(z_val):
             return sigma_E1(z_val + U1) / (sigma_E1(U1) * sigma_E1(z_val))
 
