@@ -4,44 +4,46 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](pyproject.toml)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-v4.36.0-purple.svg)](lean/lean-toolchain)
 
-A self-contained, reproducible research package (`v2.1.1`) accompanying two revised companion manuscripts and **54 formalized Lean 4.36.0 supporting lemmas**:
+A self-contained, reproducible research package (`v2.2.0`) accompanying two companion manuscripts, **3 publication-quality vector figures**, and **62 formalized Lean 4.36.0 supporting lemmas**:
 
-> 1. **Holomorphic Elliptic-Unit Reciprocity Symbols and Modular Rigidity** *(primary pure-mathematics contribution)* — LaTeX: [`paper/holomorphic_elliptic_reciprocity.tex`](paper/holomorphic_elliptic_reciprocity.tex) | Notes: [`paper/PREPRINT_HOLOMORPHIC_ELLIPTIC_UNIT_RECIPROCITY.md`](paper/PREPRINT_HOLOMORPHIC_ELLIPTIC_UNIT_RECIPROCITY.md), [`paper/NOTE_MODULAR_RIGIDITY_AND_RESIDUE_JUMPS.md`](paper/NOTE_MODULAR_RIGIDITY_AND_RESIDUE_JUMPS.md)
+> 1. **Holomorphic Elliptic-Unit Reciprocity Symbols and Modular Rigidity** *(primary pure-mathematics contribution, arXiv-ready `math.NT`)* — LaTeX: [`paper/holomorphic_elliptic_reciprocity.tex`](paper/holomorphic_elliptic_reciprocity.tex) | Figures: [`paper/figures/`](paper/figures/) | Notes: [`paper/PREPRINT_HOLOMORPHIC_ELLIPTIC_UNIT_RECIPROCITY.md`](paper/PREPRINT_HOLOMORPHIC_ELLIPTIC_UNIT_RECIPROCITY.md), [`paper/NOTE_MODULAR_RIGIDITY_AND_RESIDUE_JUMPS.md`](paper/NOTE_MODULAR_RIGIDITY_AND_RESIDUE_JUMPS.md)
 > 2. **Structural Obstructions for Selected Classical Approaches to Prime-Field `secp256k1`-Class Elliptic Curve Discrete Logarithms** — LaTeX: [`paper/secp256k1_classical_barriers.tex`](paper/secp256k1_classical_barriers.tex) | Detailed research logs: [`paper/PREPRINT_SECP256K1_CLASSICAL_BARRIERS.md`](paper/PREPRINT_SECP256K1_CLASSICAL_BARRIERS.md), [`paper/OBJECT_I_COMPLETE_CLOSURE.md`](paper/OBJECT_I_COMPLETE_CLOSURE.md), [`paper/OBJECT_II_COMPLETE_CLOSURE.md`](paper/OBJECT_II_COMPLETE_CLOSURE.md), [`paper/OBJECT_III_COMPLETE_CLOSURE.md`](paper/OBJECT_III_COMPLETE_CLOSURE.md)
 
 **Honest Scope & Non-Exhaustiveness Statement:**
 - All live computational experiments run strictly on **synthetic toy curves** ($E_7: y^2 = x^3 + 7$ and CM curves). Real `secp256k1` parameters ($p = 2^{256} - 2^{32} - 977$, $n$) are used exclusively for exact arithmetic and partial-leakage scope audits.
 - This package **does not** prove an unconditional classical lower bound for prime-field ECDLP, nor does it prove that the three studied research programs (Programs I–III) exhaust all conceivable classical algorithms. Every obstruction applies strictly to its stated algebraic structure or computational model, and finite numerical evidence is explicitly separated from proved theorems.
-- Literature priority for the elliptic translate sums relative to Bayad (2001), Bayad–Simsek (2011), and Ishii–Kobayashi (`arXiv:0903.3862`) remains open pending a full reduction review.
+- Section 1.2 of Paper 2 contrasts our weight-$0$ meromorphic translate-defect symbol against Sczech (1984), Ito (1987), Bayad (2001), Fukuhara–Yui (2004), Ishii–Kobayashi (2011, `arXiv:0903.3862`), and Bayad–Simsek (2011); a complete symbolic check against all specialized identities in that literature remains welcome from external referees.
 
 ---
 
-## Summary of Contents (`v2.1.1`)
+## Summary of Contents (`v2.2.0`)
 
 ### 1. Pure Mathematics: Holomorphic Elliptic-Unit Reciprocity & Modular Rigidity
-- **Universal Zero-Constant Reciprocity (Proved):** On any elliptic curve $E/\mathbb{C}$ with a non-$2$-torsion point $U \in E[N]$ ($N \ge 3$) and $f_U(z) = y(z)/(x(z)-x_U)$, coprime odd endomorphisms $a, c \in \mathrm{End}(E)$ preserving $\{\pm U\}$ obey $\mathcal{D}_{E,U}(a,c)/c + \mathcal{D}_{E,U}(c,a)/a = 0$.
-- **Exact Positive-Branch Normalization on $E_7$ (`v2.1.0`/`v2.1.1` fix):** Because $\mathcal{D}_{E_7,U}(a,c)$ depends on $a \bmod (1-\omega)c$ (not merely mod $c$; e.g., at $p=43, n=31, \alpha=6+\omega$, $a=1$ gives $0 \bmod 43$ while $a=125 \equiv 1 \pmod{\alpha}$ with $125 \equiv -1 \pmod{1-\omega}$ gives $34 \bmod 43$), the positive branch $\mathcal{J}_+(k,\alpha) := \mathcal{J}_{-3}(a,\alpha)$ requires **both** $a \equiv k \pmod{\alpha}$ **and** $a \equiv 1 \pmod{1-\omega}$ ($aU = +U$; unique mod $(1-\omega)\alpha$, with three coprime-to-$2$ lifts mod $2(1-\omega)\alpha$ since $\mathbb{Z}[\omega]/(2) \cong \mathbb{F}_4$). The negative branch satisfies $\mathcal{J}_-(k,\alpha) = -\mathcal{J}_+(-k,\alpha)$.
-- **Proved Value at $a=2$ vs Open Extremality Conjecture:** We prove $\mathcal{J}_{-3}(2,c) = -\epsilon_c^{-2}(c-\epsilon_c)/(2\sqrt{-3})$ (so $\mathcal{J}_+(-2,\alpha) = -\mathcal{J}_{-3}(2,\alpha)$ while $\mathcal{J}_+(1,\alpha) = \mathcal{J}_+(2,\alpha) = 0$). Global extremality $|\mathcal{J}_+(k,\alpha)| \le |\mathcal{J}_{-3}(2,\alpha)|$, full $\Z[\omega]$-integrality, and the exact $\delta_\alpha$ phase of the involution $\mathcal{J}_+(2k^{-1},\alpha) = \delta_\alpha\overline{\mathcal{J}_+(k,\alpha)}$ are stated as **conjectures** corroborated on all `109,638/109,638` finite-census labels through $n = 64,879$.
-- **Modular Rigidity Dichotomy & Exact $N \ge 7$ Residue-Jump Theorem (Proved):** Complete classification across $N \ge 3$: $X_0(3)$ constancy + sharp $9\mathbb{Z}$-integrality ($\mathcal{I}_3(11,5) = +1$), $X_0(4)$ identical vanishing, non-constancy for $N \ge 5$, and an exact three-term residue-jump expansion for all $N \ge 7$ corroborated by exact formal-series arithmetic for $7 \le N \le 24$.
-- **Conditional Kitaev Reduction & Finite Fourier Evidence:** Conditioned on a uniform $\Omega(n/\ln^2 n)$ dual-frequency Fourier lower bound (an open conjecture supported empirically through $n = 263,083$, including `20/20` blind trials and `20/20` at $n = 64,879$ from $\mathbf{1}[\mathcal{J}_+ = 0]$), classical Kitaev phase unwrapping recovers $k$ in $O(\log^3 n \log\log n)$ queries.
+- **Universal Zero-Constant Reciprocity (Proved, Theorem 2.1):** On any elliptic curve $E/\mathbb{C}$ with a non-$2$-torsion point $U \in E[N]$ ($N \ge 3$) and $f_U(z) = y(z)/(x(z)-x_U)$, coprime odd endomorphisms $a, c \in \mathrm{End}(E)$ preserving $\{\pm U\}$ obey $\mathcal{D}_{E,U}(a,c)/c + \mathcal{D}_{E,U}(c,a)/a = 0$.
+- **Exact Positive-Branch Normalization & Closed Form at $a = 2$ (Proved, Theorem 3.2):** Because $\mathcal{D}_{E_7,U}(a,c)$ depends on $a \bmod (1-\omega)c$, the positive branch $\mathcal{J}_+(k,c) := \mathcal{J}_{-3}(a,c)$ is unambiguously defined by $a \equiv k \pmod{c}$ and $a \equiv 1 \pmod{1-\omega}$ ($aU = +U$; unique mod $\theta c$, with three coprime-to-$2$ lifts mod $2\theta c$). At $a = 2$, $\mathcal{J}_{-3}(2,c) = -\epsilon_c^{-2}(c-\epsilon_c)/(2\sqrt{-3}) \in \mathbb{Z}[\omega]$.
+- **Unconditional $\mathbb{Z}[\omega]$-Integrality (NEW Proved Theorem 3.3 + Corollary 3.4):** For **all** coprime $a, c \in \mathbb{Z}[\omega]$ with $\gcd(ac, 6) = 1$, $\mathcal{J}_{-3}(a,c) \in \mathbb{Z}[\omega]$ — proved across all finite places $v \mid \ell \ge 5$ (including the $\mathfrak{q} \mid c$ formal-group case), $v \mid 2$ (via $y_0^2 + y_0 = x_0^3$ and $\{P,-P\}$ pairing), and $v \mid 3$ (via $y'^2 = x'^3 - \sqrt{3}\,x'^2 + x'$ and $\mu_3$-orbit grouping), plus Bézout $c$-divisibility. Rational $9\mathbb{Z}$-integrality $\mathcal{I}_3(a,c) \in \mathbb{Z}$ follows as a one-line corollary.
+- **Unconditional Duplication-Conjugation Involution (NEW Proved Lemma 3.5 + Theorem 3.6):** For **all** $c \in \mathbb{Z}[\omega]$ with $\gcd(c, 6) = 1$ (prime or composite) and **all** $k \in (\mathbb{Z}[\omega]/c)^\times$, $\mathcal{J}_+(2k^{-1}, c) = \delta_c \overline{\mathcal{J}_+(k, c)}$ ($\delta_c \in \mu_3$ with $c \equiv \delta_c \pmod 2$) — proved cleanly via the Liouville-exact twisted distribution $\Phi_Q(w)$, finite Fourier self-duality of $Z$ and $1/f$ on $\ker[c]$ and $\ker[\theta c]$ using the exact $E_1$ duplication square-root factorization, finite Parseval, and the exact three-term $K_Z$ decomposition.
+- **Open Global Extremality Conjecture (Conjecture 3.7):** $|\mathcal{J}_+(k,c)| \le |\mathcal{J}_{-3}(2,c)|$ remains open; corroborated with `0` violations across **111,816 total labels** (`109,638` on nine prime-order $E_7(\mathbb{F}_p)$ curves through $n = 64,879$, plus `2,178` on nine composite, rational, and skewed Eisenstein moduli up to $N(c) = 1,225$; see Table 2 & Figure 1).
+- **Modular Rigidity Dichotomy & Exact $N \ge 7$ Residue-Jump Theorem (Proved, Theorem 4.3 + Figure 2):** Complete classification across $N \ge 3$: $X_0(3)$ constancy + sharp $9\mathbb{Z}$-integrality ($\mathcal{I}_3(11,5) = +1$), $X_0(4)$ identical vanishing, non-constancy for $N \ge 5$, and an exact three-term residue-jump expansion for all $N \ge 7$ with arithmetic resonances at $N = 7, 8$ (verified by exact formal-series arithmetic for $7 \le N \le 24$).
+- **Conditional Kitaev Reduction & Finite Fourier Evidence (Proposition 5.2, Conjecture 5.3, Figure 3):** Rigorous median-of-means Chebyshev + Hoeffding proof of the $O(\frac{\log^3 n}{c}(\log\log n + \log(1/\delta)))$-query reduction conditioned on a uniform $\Omega(n/\ln^2 n)$ dual-frequency Fourier peak (supported through $n = 263,083$, including `20/20` blind trials and raw complex $\mathcal{J}_+$ DFT scaling).
 
 ### 2. Selected Classical ECDLP Obstructions (Closures A–H & Programs I–III)
 - **Closures A–H:** Étale/connected obstruction (A), target-order law (B), isogeny/cover constraints (C), Solinas & symmetrized-Semaev Coppersmith invariance (D), conditional Mazur torsion obstruction (E), Kummer fiber equivariance (F), projective complete-intersection adjunction rigidity (G), $r \le 3$ AM–GM bound (H), plus 2-isogeny $\mathrm{SU}(2)$ descent and Mellin thermalization.
-- **Program I (CM Comparison Functors):** Algebraic Picard–Fuchs closure of single-point $p$-adic deformation jets inside $\mathbb{Q}(b)[x,y,Z]$; restricted $\widetilde{O}(n^{2/3})$ trade-off for dense bivariate BSGS and specific low-displacement-rank matrix-compression models (tested on genuine $E_7(\mathbb{F}_p)$ BSGS coordinates; not a general circuit lower bound).
-- **Program II (Six Concrete Monoid Constructions):** Finite associative $\mathbb{F}_p$-algebras ($\dim_{\mathbb{F}_p} A \ge \mathrm{ord}_n(p)$), global quadratic twists ($E_{7,15}(\mathbb{Q})$ rank $\ge 2$, multi-twist Galois orthogonality, quadratic Néron–Tate/Somos-4 ellipsoid ball density), $X_0(27) \cong E_{27}$ Tate shattering & $\mathbb{Z}/3\mathbb{Z}$ moduli-trace invariance, Krull-dim-2 ideal monoid collapse, contractible Berkovich skeleton ($b_1 = 0$), and CM-ring $\mathbb{Z}[\omega]$ liftability equivalence.
-- **Program III (Semaev $S_r$, Finite-Field Incidence, & $k$-SUM Cost Model):** Symbolic $S_3, S_4$ $\mathbb{Z}/3\mathbb{Z}$-grading & fixed-slice collapse; live `msolve 0.11.0` F4 separation (`d_reg = 11` constant on $E_7(\mathbb{F}_{q^3})$ vs `d_reg = M + 8` on prime $E_7(\mathbb{F}_{8467})$); amortized $r$-SUM exponent threshold ($\gamma < r/2 - 1$ for $r \ge 4$); fourth-moment Parseval energy–bias bounds; real-lifted $\mathbb{F}_p^3$ cube saturation; prime-order simplicity & 1-step modular-division height explosion obstructing Wagner $k$-trees.
+- **Programs I–III:** Algebraic Picard–Fuchs jet closure & restricted $\widetilde{O}(n^{2/3})$ dense-BSGS/Cauchy trade-off (I); six concrete elliptic monoid obstructions including $\dim_{\mathbb{F}_p}(A) \ge \mathrm{ord}_n(p)$, multi-twist Galois orthogonality, quadratic Néron–Tate/Somos-4 growth, $X_0(27)$ Tate shattering, and contractible Berkovich skeleton (II); symbolic $S_3, S_4$ grading, live `msolve 0.11.0` F4 separation, amortized $r$-SUM exponent threshold, Parseval energy–bias bounds, real-lifted cube saturation, and prime-order Wagner $k$-tree obstructions (III).
 
-### 3. Exact Audit of the 54 Formalized Lean 4.36.0 Supporting Lemmas
+### 3. Exact Audit of the 62 Formalized Lean 4.36.0 Supporting Lemmas
 [`lean/TraceCriterion/ClassicalBarrierClosures.lean`](lean/TraceCriterion/ClassicalBarrierClosures.lean) compiles cleanly under Lean `v4.36.0` (`0 sorry`s, standard axioms `[propext, Classical.choice, Quot.sound]`). The table below maps major claims to the **exact portion** formalized in Lean:
 
-| Paper Claim | Formally Verified in Lean 4 | Proved on Paper / Measured |
+| Paper Claim | Formally Verified in Lean 4 (62 Lemmas) | Proved on Paper / Measured |
 | :--- | :--- | :--- |
-| Monoid dim $\dim A \ge \mathrm{ord}_n(p)$ | Semigroup idempotent $e = a^{rL}$, $u^L = e$, $n \mid L$ | Linear algebra on $eA$ & $\Phi_n(T)$ |
+| Unconditional $\mathbb{Z}[\omega]$-integrality | $2$-adic & $3$-adic good-reduction models, $6$-torsion criterion, $W_\varepsilon$ symmetries, Bézout | Local valuation bounds across $\ell \ge 5, 2, 3$ |
+| Duplication-conjugation involution | $E_1$ duplication square-root factorization, $2$-torsion residue sum, $\theta$-phase/branch-sum algebra | Liouville $\Phi_Q(w)$ identity & finite Parseval |
+| Monoid dim $\dim A \ge \mathrm{ord}_n(p)$ | Idempotent $e = a^{rL}$, $u^L = e$, $n \mid L$, $L_u$-faithfulness, $(T-1)\Phi_n$ factorization | Linear algebra on $eA$ & irreducibility of $\Phi_n$ |
 | Cauchy displacement jump | Scalar identity for $(x-z)/((x-y)(z-w))$ | Matrix ranks on $E_7(\mathbb{F}_p)$ BSGS instances |
 | General-$r$ $k$-SUM threshold | Exact real-exponent inequalities in cost model | Algorithmic cost model & $r!$ scaling |
 | Picard–Fuchs jet closure | Curve-invariance & jet-2 algebraic identities | $p$-adic ODE uniqueness & mod-$p^4$ lifts |
 | Mazur torsion obstruction | Finite-group deduction given $|T| \le 16$ | Mazur's theorem & good-reduction injection |
-| Reciprocity shifts & cancellations | Field shift/cancellation, Bézout, residue-balance lemmas | Complex residue theorems & modular cusps |
+| Reciprocity shifts & cancellations | Two-branch shift/cancellation, inverse-$f$ average, $\theta$-distribution binomial, residue balance | Complex residue theorems & modular cusps |
 | $S_3, S_4$, Parseval, Wagner | Polynomial identities, finite-sum bounds, prime simplicity, $\delta k \ge p$ | Live `msolve` F4 & finite-curve statistics |
 
 ---
@@ -56,7 +58,10 @@ pip install -e ".[dev]"
 # End-to-end verification (checksums + all 6 verification suites, ~1.5s)
 ./reproduce.sh
 
-# Individual CLI commands & 13 automated tests (including the a=1 vs a=125 branch test)
+# Regenerate the 3 publication vector figures (requires matplotlib)
+python3 scripts/generate_paper2_figures.py
+
+# Individual CLI commands & 15 automated tests
 ecdlp-barriers objects
 pytest -v
 ```

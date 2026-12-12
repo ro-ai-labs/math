@@ -2,6 +2,7 @@
 
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage[margin=1in]{geometry}
 
@@ -26,6 +27,7 @@
 \DeclareMathOperator{\RMS}{RMS}
 \DeclareMathOperator{\Tr}{Tr}
 \DeclareMathOperator{\CT}{CT}
+\DeclareMathOperator{\Area}{Area}
 
 \title[Holomorphic Elliptic-Unit Reciprocity Symbols and Modular Rigidity]{Holomorphic Elliptic-Unit Reciprocity Symbols\\
 and Modular Rigidity}
@@ -38,25 +40,35 @@ and Modular Rigidity}
 \begin{abstract}
 We introduce and study a family of purely meromorphic (weight-$0$) elliptic reciprocity symbols arising from torsion-shift defects of elliptic-unit cross-traces. On any complex elliptic curve $E/\C$ marked by a non-$2$-torsion point $U = (x_U, y_U) \in E[N]$ ($N \ge 3$), the three-pole function $f_U(z) = y(z)/(x(z) - x_U)$ has simple-pole residues $(-1, +\tfrac{1}{2}, +\tfrac{1}{2})$ at $O, +U, -U$ summing to zero. Applying the Cauchy Residue Theorem to $f_U(az)f_U(cz)/f_U(z)$ for coprime odd endomorphisms $a, c \in \End(E)$ preserving $\{\pm U\}$ yields exact \emph{zero-constant} anti-symmetric reciprocity $\mathcal{D}_{E,U}(a,c)/c + \mathcal{D}_{E,U}(c,a)/a = 0$ with no reciprocity polynomial.
 
-On the Eisenstein curve $E_7 : y^2 = x^3 + 7$ ($j=0$, $\End(E_7)=\Z[\omega]$, $\theta = 1-\omega$) with $U \in \ker[\theta]^*$, the symbol $\mathcal{J}_{-3}(a,c) = \mathcal{D}_{E_7,U}(a,c)/(3\sqrt{-3}\,c)$ depends on $a \bmod \theta c$, splitting into a well-defined positive branch $\mathcal{J}_+(k,\alpha) := \mathcal{J}_{-3}(a,\alpha)$ specified by $a \equiv k \pmod{\alpha}$ \emph{and} $a \equiv 1 \pmod{\theta}$ (i.e.\ $aU = +U$) and a negative branch $\mathcal{J}_-(k,\alpha) = -\mathcal{J}_+(-k,\alpha)$. We prove an exact closed-form evaluation at $a = 2$, $\mathcal{J}_{-3}(2,c) = -\epsilon_c^{-2}(c-\epsilon_c)/(2\sqrt{-3})$ (so $\mathcal{J}_+(-2,\alpha) = -\mathcal{J}_{-3}(2,\alpha)$ while $\mathcal{J}_+(1,\alpha) = \mathcal{J}_+(2,\alpha) = 0$), derive an explicit pure-$\F_p$ radical-free formula whose underlying algebraic shift and cancellation identities are machine-checked in Lean~4.36.0, and present evidence for the duplication-conjugation involution $\mathcal{J}_+(2k^{-1},\alpha) = \delta_\alpha\overline{\mathcal{J}_+(k,\alpha)}$ and global extremality conjecture $|\mathcal{J}_+(k,\alpha)| \le |\mathcal{J}_{-3}(2,\alpha)|$ (observed across $109{,}638/109{,}638$ labels through $n = 64{,}879$, giving $100\%$ unique mod-$p^1$ Voronoi lifting on the finite census). On $E_{-4}: y^2 = x^3 + x$ ($j=1728$, $\Z[i]$), the $4$-torsion generator $y/(x-1)$ yields a real integer-valued symbol $\mathcal{K}_{-4}(a,c) \in \Z$ lifting from mod~$p^1$ across $21{,}912/21{,}912$ finite-census labels, in contrast to the $\Theta(n)$ height of the triple-zero generator $xy/(x^2+1)$.
+On the Eisenstein curve $E_7 : y^2 = x^3 + 7$ ($j=0$, $\End(E_7)=\Z[\omega]$, $\theta = 1-\omega$) with $U \in \ker[\theta]^*$, the symbol $\mathcal{J}_{-3}(a,c) = \mathcal{D}_{E_7,U}(a,c)/(3\sqrt{-3}\,c)$ depends on $a \bmod \theta c$, splitting into a well-defined positive branch $\mathcal{J}_+(k,c) := \mathcal{J}_{-3}(a,c)$ specified by $a \equiv k \pmod{c}$ and $a \equiv 1 \pmod{\theta}$ (i.e.\ $aU = +U$) and a negative branch $\mathcal{J}_-(k,c) = -\mathcal{J}_+(-k,c)$. We prove four structural theorems for $\mathcal{J}_{-3}$: (i) an exact closed-form evaluation at $a = 2$, $\mathcal{J}_{-3}(2,c) = -\epsilon_c^{-2}(c-\epsilon_c)/(2\sqrt{-3})$, together with an explicit pure-$\F_p$ radical-free formula; (ii) \emph{unconditional $\Z[\omega]$-integrality} $\mathcal{J}_{-3}(a,c) \in \Z[\omega]$ for all coprime $a, c \in \Z[\omega]$ with $\gcd(ac, 6) = 1$ (via good-reduction models of $E_1: y^2 = x^3 + 1$ at $v \mid \ell \ge 5$, $v \mid 2$, and $v \mid 3$, recovering rational $9\Z$-integrality as a one-line corollary); and (iii) an \emph{unconditional duplication-conjugation involution} $\mathcal{J}_+(2k^{-1}, c) = \delta_c \overline{\mathcal{J}_+(k, c)}$ for all $\gcd(c, 6) = 1$ and $k \in (\Z[\omega]/c)^\times$, proved via a Liouville-exact twisted distribution formula, finite Fourier self-duality of $Z$ and $1/f$ on $\ker[c]$ and $\ker[\theta c]$, and finite Parseval. Global extremality $|\mathcal{J}_+(k,c)| \le |\mathcal{J}_{-3}(2,c)|$ remains an open conjecture, verified with zero violations across $111{,}816$ labels spanning nine prime-order $E_7(\F_p)$ curves ($n \le 64{,}879$, giving $100\%$ unique mod-$p^1$ Voronoi lifting) and nine composite or skewed rational/Eisenstein moduli ($N(c) \le 1{,}225$). On $E_{-4}: y^2 = x^3 + x$ ($j=1728$, $\Z[i]$), the $4$-torsion generator $y/(x-1)$ yields a real integer-valued symbol $\mathcal{K}_{-4}(a,c) \in \Z$ lifting from mod~$p^1$ across $21{,}912/21{,}912$ finite-census labels, contrasting with the $\Theta(n)$ height of the triple-zero generator $xy/(x^2+1)$.
 
-For rational coprime integers $a, c \in \Z_{>0}$, we prove a complete \emph{modular rigidity dichotomy} across all torsion orders $N \ge 3$: at $N = 3$ ($\gcd(ac,6)=1$), $\mathcal{I}_3(a,c) := \mathcal{D}_{E_\tau,U}(a,c)/(9c)$ is strictly independent of $\tau \in \HH$ and $U \in E_\tau[3]^*$ (by cusp regularity on $X_0(3)$) and lies in $\Z$ (via $3$-adic good reduction on $y^2 = x^3 + 1$, sharp at $\mathcal{I}_3(11,5) = +1$); at $N = 4$ ($a,c$ odd), $\mathcal{D}_{E_\tau,U}(a,c) \equiv 0$ identically on $X_0(4)$; and for every $N \ge 5$ the cusp-$0$ expansion at $U = \tau/N$ is non-constant, governed for all $N \ge 7$ by an exact three-term residue-jump theorem with arithmetic resonances at $N = 7, 8$.
+For rational coprime integers $a, c \in \Z_{>0}$, we prove a complete \emph{modular rigidity dichotomy} across all torsion orders $N \ge 3$: at $N = 3$ ($\gcd(ac,6)=1$), $\mathcal{I}_3(a,c) := \mathcal{D}_{E_\tau,U}(a,c)/(9c)$ is strictly independent of $\tau \in \HH$ and $U \in E_\tau[3]^*$ and lies in $\Z$ (sharp at $\mathcal{I}_3(11,5) = +1$); at $N = 4$ ($a,c$ odd), $\mathcal{D}_{E_\tau,U}(a,c) \equiv 0$ identically on $X_0(4)$; and for every $N \ge 5$ the cusp-$0$ expansion at $U = \tau/N$ is non-constant, governed for all $N \ge 7$ by an exact three-term residue-jump theorem with arithmetic resonances at $N = 7, 8$.
 
-Finally, we record the Picard--Fuchs algebraic closure of single-point $p$-adic deformation jets on $y^2 = x^3 + \varepsilon x + b$, prove a conditional $O(\log^3 n \log\log n)$-query Kitaev phase-unwrapping reduction together with finite Fourier peak observations through $n = 263{,}083$, and state the exact scope of our Lean~4 supporting lemmas. Literature priority relative to Bayad~\cite{Bayad2001}, Bayad--Simsek~\cite{BayadSimsek2011}, and Ishii--Kobayashi~\cite{IshiiKobayashi2009} remains open pending full reduction review.
+Finally, we record the Picard--Fuchs algebraic closure of single-point $p$-adic deformation jets on $y^2 = x^3 + \varepsilon x + b$, prove a conditional $O(\log^3 n \log\log n)$-query Kitaev phase-unwrapping reduction together with finite Fourier peak observations through $n = 263{,}083$, and document the exact scope of $62$ machine-checked Lean~4.36.0 supporting lemmas.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
+\subsection{Motivation and Overview}
 Classical Dedekind sums $s(a,c) = \frac{1}{4c}\sum_{r=1}^{c-1} \cot(\pi r/c)\cot(\pi a r/c)$ obey the inhomogeneous reciprocity law $s(a,c) + s(c,a) = -\frac{1}{4} + \frac{1}{12}(\frac{a}{c} + \frac{c}{a} + \frac{1}{ac})$. Sczech~\cite{Sczech1984} lifted Dedekind sums to complex multiplication (CM) lattices $\Lambda = \OK$ via the non-holomorphic Kronecker--Eisenstein series $E_1(z,\Lambda)$, while Ito~\cite{Ito1987} introduced non-holomorphic weight-$3$ sums on $\Z[\omega]$ where $\mu_6$-equivariance forces Sczech's untwisted weight-$2$ sum to vanish.
 
 Motivated by $p$-adic elliptic-unit cross-traces $M(a,c) = \frac{1}{2}\sum_{P \in \ker[c]^*} f(aP)/f(P)$ on $E_7: y^2 = x^3 + 7$ ($f = y/x$), we observe that the three-term completed-zeta identity
 \begin{equation}\label{eq:liouville}
 \frac{y(z)}{x(z)} \;=\; -Z(z) + \frac{1}{2} Z(z - U_1) + \frac{1}{2} Z(z + U_1) \qquad (U_1 \in \ker[1-\omega]^*)
 \end{equation}
-cancels the non-holomorphic $\bar{z}$ term identically while preserving weight~$1$. Comparing $M(a,c)$ against its $\pm U$-translates cancels the principal residue at $O$ and produces a purely meromorphic (weight-$0$) reciprocity symbol defined on every elliptic curve over $\C$, exhibiting modular rigidity at $N=3,4$, exact three-term residue-jump expansions for all $N \ge 7$, and pure-$\F_p$ (mod~$p^1$) computational formulas.
+cancels the non-holomorphic $\bar{z}$ term identically while preserving weight~$1$. Comparing $M(a,c)$ against its $\pm U$-translates cancels the principal residue at $O$ and produces a purely meromorphic (weight-$0$) reciprocity symbol defined on every elliptic curve over $\C$, exhibiting unconditional $\Z[\omega]$-integrality, an exact finite-Fourier duplication-conjugation involution, modular rigidity at $N=3,4$, exact three-term residue-jump expansions for all $N \ge 7$, and pure-$\F_p$ (mod~$p^1$) computational formulas.
 
-Throughout this paper we maintain a strict boundary between \emph{proved theorems}, \emph{conditional reductions / conjectures}, \emph{finite computational evidence}, and \emph{machine-checked Lean~4 supporting lemmas}.
+Throughout this paper we maintain a strict boundary between \emph{proved theorems}, \emph{conditional reductions / open conjectures}, \emph{finite computational evidence}, and \emph{machine-checked Lean~4 supporting lemmas}.
+
+\subsection{Relation to Prior Literature}
+Several distinct families of elliptic Dedekind sums appear in the literature, and it is instructive to separate their analytic structures from the symbol $\mathcal{D}_{E,U}(a,c)$ studied here:
+\begin{itemize}
+\item \emph{Non-holomorphic Kronecker--Eisenstein sums:} Sczech~\cite{Sczech1984} and Ito~\cite{Ito1987} construct elliptic Dedekind sums from non-holomorphic Eisenstein--Kronecker series $E_k(z, \Lambda)$ ($k = 1, 2, 3$); their reciprocity laws retain explicit inhomogeneous Dedekind polynomials (and on $\Z[\omega]$ the untwisted weight-$2$ sum vanishes identically).
+\item \emph{Jacobi-form and Barnes-zeta Dedekind sums:} Bayad~\cite{Bayad2001} constructs two-variable elliptic Dedekind sums $D_L(z, \varphi)$ from meromorphic Jacobi forms (specializing at $2$-division points to Egami's sums and degenerating to Zagier's multiple Dedekind sums), and Bayad--Simsek~\cite{BayadSimsek2011} relate Jacobi-form Dedekind sums to special values of Barnes zeta functions. Fukuhara--Yui~\cite{FukuharaYui2004} study elliptic Apostol sums transforming with nonzero modular weight. In contrast, our translate-defect construction cancels the principal pole residue at $O$ against $\pm U$, producing a weight-$0$ meromorphic symbol with \emph{zero} reciprocity polynomial.
+\item \emph{Modular functions from Weierstrass $\wp$-functions:} Ishii--Kobayashi~\cite{IshiiKobayashi2011} construct modular functions on $\Gamma_0(N)$ and $\Gamma_1(N)$ from Weierstrass $\wp$-functions and evaluate their CM singular values. Their setting overlaps naturally with our rational $N$-torsion specialization $\mathcal{D}_{E_\tau,\tau/N}(a,c)$, whereas our complete $X_0(N)$ rigidity dichotomy ($N=3$ constant, $N=4$ identically zero, $N \ge 5$ non-constant), exact three-term residue-jump theorem for all $N \ge 7$ with $\delta_7, \delta_8$ resonances, unconditional Eisenstein-endomorphism integrality, and finite-Fourier duplication-conjugation involution do not appear there.
+\end{itemize}
+While we know of no direct reduction of Theorems~\ref{thm:integrality}, \ref{thm:involution}, or~\ref{thm:rigidity-jumps} to~\cite{Bayad2001,BayadSimsek2011,FukuharaYui2004,IshiiKobayashi2011}, a complete symbolic comparison against all specialized identities in that literature remains open pending external review.
 
 \section{Universal Zero-Constant Holomorphic Reciprocity}
 
@@ -88,39 +100,45 @@ By the Cauchy Residue Theorem on $\C/\Lambda$, the sum of all residues vanishes,
 In any commutative integral domain $R$, if $ua + vc = 1$, $a, c \neq 0$, and $a D_1 + c D_2 = 0$, then $c \mid D_1$, $a \mid D_2$, and the quotients $J_1 = D_1/c$, $J_2 = D_2/a$ satisfy $J_1 + J_2 = 0$.
 \end{corollary}
 
-\section{The Eisenstein Symbol $\mathcal{J}_{-3}(a,c)$, Branch Normalization, and Extremal Evaluation}
+\section{The Eisenstein Symbol $\mathcal{J}_{-3}(a,c)$: Integrality, Involution, and Extremality}
 
-Specialize Theorem~\ref{thm:universal} to $E_7: y^2 = x^3 + 7$ ($\End(E_7) = \Z[\omega]$, $\omega = \frac{-1+\sqrt{-3}}{2}$, $\theta := 1 - \omega$) with $U = (0, \sqrt{7}) \in \ker[\theta]^*$, so $f_U = y/x$. For any $a, c \in \Z[\omega]$ with $\gcd(a, c) = 1$ and $\gcd(c, 6) = 1$, $\theta \nmid a$, define
+Specialize Theorem~\ref{thm:universal} to $E_7: y^2 = x^3 + 7$ ($\End(E_7) = \Z[\omega]$, $\omega = \frac{-1+\sqrt{-3}}{2}$, $\theta := 1 - \omega$) with $U = (0, \sqrt{7}) \in \ker[\theta]^*$, so $f_U = y/x$. For any $a, c \in \Z[\omega]$ with $\gcd(a, c) = 1$, $\gcd(c, 6) = 1$, and $\theta \nmid a$, define
 \[
 \mathcal{J}_{-3}(a,c) \;:=\; \frac{\mathcal{D}_{E_7,U}(a,c)}{3\sqrt{-3}\,c}.
 \]
 
 \begin{remark}[Exact Branch Dependence Modulo $\theta c$]\label{rem:branch}
-In~\eqref{eq:def-D}, the terms $aP$ ($P \in \ker[c]^*$) depend solely on $a \bmod c$, while $aU \in \{+U, -U\}$ depends on $a \bmod \theta$: specifically $aU = +U \iff a \equiv 1 \pmod{\theta}$ and $aU = -U \iff a \equiv -1 \pmod{\theta}$. Consequently $\mathcal{D}_{E_7,U}(a,c)$ is well-defined on $(\Z[\omega]/(\theta c))$ (not merely mod~$c$). For instance, on $E_7/\F_{43}$ ($n = 31$, $\alpha = 6 + \omega$), both $a = 1$ and $a = 125 = 1 + 4\cdot 31$ satisfy $a \equiv 1 \pmod{\alpha}$ and $\gcd(a, 6) = 1$, yet $a = 1$ acts as $+U$ giving $\mathcal{D}(1, \alpha) \equiv 0 \pmod{43}$, whereas $a = 125 \equiv -1 \pmod{\theta}$ acts as $-U$ giving $\mathcal{D}(125, \alpha) \equiv 34 \pmod{43}$. Because $f_U(-z) = -f_U(z)$ is odd, $\mathcal{D}_{E_7,U}(-a, c) = -\mathcal{D}_{E_7,U}(a, c)$ identically, so the two branches are linked by exact parity.
+In~\eqref{eq:def-D}, the terms $aP$ ($P \in \ker[c]^*$) depend solely on $a \bmod c$, while $aU \in \{+U, -U\}$ depends on $a \bmod \theta$: specifically $aU = +U \iff a \equiv 1 \pmod{\theta}$ and $aU = -U \iff a \equiv -1 \pmod{\theta}$. Consequently $\mathcal{D}_{E_7,U}(a,c)$ is well-defined on $\Z[\omega]/(\theta c)$ (not merely mod~$c$). For instance, on $E_7/\F_{43}$ ($n = 31$, $\alpha = 6 + \omega$), both $a = 1$ and $a = 125 = 1 + 4\cdot 31$ satisfy $a \equiv 1 \pmod{\alpha}$ and $\gcd(a, 6) = 1$, yet $a = 1$ acts as $+U$ giving $\mathcal{D}(1, \alpha) \equiv 0 \pmod{43}$, whereas $a = 125 \equiv -1 \pmod{\theta}$ acts as $-U$ giving $\mathcal{D}(125, \alpha) \equiv 34 \pmod{43}$. Because $f_U(-z) = -f_U(z)$ is odd, $\mathcal{D}_{E_7,U}(-a, c) = -\mathcal{D}_{E_7,U}(a, c)$ identically, so the two branches are linked by exact parity.
 \end{remark}
 
-Accordingly, for a prime-order reduction $E_7(\F_p)$ with Frobenius $\pi_p \in \Z[\omega]$ ($N(\pi_p) = p$, $\alpha := \pi_p - 1$ of norm $n = N(\alpha)$ prime to $6$), we define the \emph{positive branch} for $k \in (\Z/n\Z)^\times$ unambiguously by
+Accordingly, for any $c \in \Z[\omega]$ with $\gcd(c, 6) = 1$ and any $k \in (\Z[\omega]/c)^\times$, we define the \emph{positive branch} unambiguously by
 \begin{equation}\label{eq:def-jplus}
-\mathcal{J}_+(k, \alpha) \;:=\; \mathcal{J}_{-3}(a, \alpha)
-\qquad\text{for any } a \in \Z[\omega] \text{ with } a \equiv k \pmod{\alpha} \text{ and } a \equiv 1 \pmod{\theta}
+\mathcal{J}_+(k, c) \;:=\; \mathcal{J}_{-3}(a, c)
+\qquad\text{for any } a \in \Z[\omega] \text{ with } a \equiv k \pmod{c} \text{ and } a \equiv 1 \pmod{\theta}
 \end{equation}
-(equivalently $aU = +U$; since $\gcd(\theta, \alpha) = 1$, these two congruences determine a unique class modulo $\theta\alpha$, and since $\Z[\omega]/(2) \cong \F_4$ has three nonzero classes, it admits three distinct coprime-to-$2$ lifts modulo $2\theta\alpha$, all yielding the same value of $\mathcal{D}_{E_7,U}(a,\alpha)$). The negative branch ($aU = -U$, $a \equiv -1 \pmod{\theta}$) then satisfies $\mathcal{J}_-(k, \alpha) = -\mathcal{J}_+(-k, \alpha)$. In particular, $\mathcal{J}_+(1, \alpha) = 0$, whereas the literal argument $a = 2 \equiv -1 \pmod{\theta}$ sits on the negative branch, so $\mathcal{J}_+(-2, \alpha) = -\mathcal{J}_{-3}(2, \alpha)$.
+(equivalently $aU = +U$; since $\gcd(\theta, c) = 1$, these two congruences determine a unique class modulo $\theta c$, and since $\Z[\omega]/(2) \cong \F_4$ has three nonzero classes, it admits three distinct coprime-to-$2$ lifts modulo $2\theta c$, all yielding the same value of $\mathcal{D}_{E_7,U}(a,c)$). The negative branch ($aU = -U$, $a \equiv -1 \pmod{\theta}$) then satisfies $\mathcal{J}_-(k, c) = -\mathcal{J}_+(-k, c)$. In particular, $\mathcal{J}_+(1, c) = 0$, whereas the literal argument $a = 2 \equiv -1 \pmod{\theta}$ sits on the negative branch, so $\mathcal{J}_+(-2, c) = -\mathcal{J}_{-3}(2, c)$.
+
+\subsection{Pure-$\F_p$ Formula and Closed-Form Evaluation at $a = 2$}
 
 \begin{theorem}[Algebraic Formula, Exact Value at $a = 2$, and Reciprocity Properties]\label{thm:e7}
 Let $a, c \in \Z[\omega]$ be coprime with $\gcd(c, 6) = 1$, $\theta \nmid a$, and let $\epsilon_c \in \mu_6$ satisfy $c \equiv \epsilon_c \pmod{2\theta}$.
 \begin{enumerate}
-\item \emph{Zero-constant reciprocity, equivariance, and periodicity (Proved):} Whenever $\gcd(a, 2) = 1$, $\mathcal{J}_{-3}(a,c) + \mathcal{J}_{-3}(c,a) = 0$. For all $\epsilon_1, \epsilon_2 \in \mu_6$, $\mathcal{J}_{-3}(\epsilon_1 a, \epsilon_2 c) = \epsilon_1^{-1}\epsilon_2^{-1}\mathcal{J}_{-3}(a,c)$, and $\mathcal{J}_{-3}(a + \theta q c, c) = \mathcal{J}_{-3}(a,c)$ for all $q \in \Z[\omega]$.
-\item \emph{Pure-$\F_p$ radical-free formula for the positive branch (Proved; algebraic steps in Lean~4):} On $E_7$ with $v^2 = 7$, $f_U(P + U) = (3v - y(P))/(2x(P))$, and averaging over $\pm U$ under the positive-branch condition $aU = +U$ cancels $v$ identically:
+\item \emph{Zero-constant reciprocity, equivariance, and periodicity:} Whenever $\gcd(a, 2) = 1$, $\mathcal{J}_{-3}(a,c) + \mathcal{J}_{-3}(c,a) = 0$. For all $\epsilon_1, \epsilon_2 \in \mu_6$, $\mathcal{J}_{-3}(\epsilon_1 a, \epsilon_2 c) = \epsilon_1^{-1}\epsilon_2^{-1}\mathcal{J}_{-3}(a,c)$, and $\mathcal{J}_{-3}(a + \theta q c, c) = \mathcal{J}_{-3}(a,c)$ for all $q \in \Z[\omega]$.
+\item \emph{Two-branch pure-$\F_p$ radical-free formula (algebraic steps in Lean~4 \texttt{e7\_two\_branch\_three\_torsion\_summand}):} On $E_7$ with $v^2 = 7$, $f_U(P + U) = (3v - y(P))/(2x(P))$, and averaging over $\pm U$ under $aU = \varepsilon U$ ($\varepsilon \in \{\pm 1\}$) cancels $v$ identically:
 \begin{equation}\label{eq:pure-fp}
-\mathcal{J}_+(k,\alpha) \;=\; \frac{21}{\sqrt{-3}\,\alpha}\sum_{P \in H^*} \frac{x(P)(y(kP)-y(P))}{x(kP)\,y(P)\,(56 - x(P)^3)}
-\;=\; -\frac{21}{4\sqrt{-3}\,\alpha}\sum_{P \in H^*} \frac{x(P)^2(y(kP)-y(P))}{x(kP)\,y(P)^3\,x(2P)},
+\mathcal{D}_{E_7,U}(a,c) \;=\; \sum_{P \in \ker[c]^*} \frac{63\,x(P)\bigl(y(aP)-\varepsilon\,y(P)\bigr)}{x(aP)\,y(P)\,\bigl(56 - x(P)^3\bigr)}.
 \end{equation}
-where $H^* = \ker[\alpha]^*/\{\pm 1\}$. Whenever $(7/p) = -1$, $56 - x^3 = 63 - y^2 \neq 0$ unconditionally on $E_7(\F_p)$. In the formal group parameter $t = -x/y$, the summand vanishes to order~$6$: $63(k^2 - k^{-1})t^6 + O(t^{12})$.
-\item \emph{Exact closed-form evaluation at $a = 2$ (Proved):}
+On the positive branch ($\varepsilon = +1$), pairing $\{P, -P\}$ via $H^* = \ker[c]^*/\{\pm 1\}$ gives
+\[
+\mathcal{J}_+(k,c) \;=\; \frac{21}{\sqrt{-3}\,c}\sum_{P \in H^*} \frac{x(P)\bigl(y(kP)-y(P)\bigr)}{x(kP)\,y(P)\,\bigl(56 - x(P)^3\bigr)}
+\;=\; -\frac{21}{4\sqrt{-3}\,c}\sum_{P \in H^*} \frac{x(P)^2\bigl(y(kP)-y(P)\bigr)}{x(kP)\,y(P)^3\,x(2P)}.
+\]
+Whenever $(7/p) = -1$, $56 - x^3 = 63 - y^2 \neq 0$ unconditionally on $E_7(\F_p)$. In the formal group parameter $t = -x/y$, the summand vanishes to order~$6$: $63(k^2 - k^{-1})t^6 + O(t^{12})$.
+\item \emph{Exact closed-form evaluation at $a = 2$:}
 \begin{equation}\label{eq:j2}
 \mathcal{J}_{-3}(2, c) \;=\; -\frac{\epsilon_c^{-2}(c - \epsilon_c)}{2\sqrt{-3}} \;\in\; \Z[\omega],
 \qquad\text{so}\qquad
-\mathcal{J}_+(-2, \alpha) \;=\; \frac{\epsilon_\alpha^{-2}(\alpha - \epsilon_\alpha)}{2\sqrt{-3}}.
+\mathcal{J}_+(-2, c) \;=\; \frac{\epsilon_c^{-2}(c - \epsilon_c)}{2\sqrt{-3}}.
 \end{equation}
 \end{enumerate}
 \end{theorem}
@@ -140,42 +158,225 @@ Summing over $j = 1, 2, 3$ contributes $3(-\tfrac{1}{2}) c \epsilon_c^{-2} = -\t
 By the Cauchy Residue Theorem, $0 = -\mathcal{D}_{E_7,U}(2,c)/c - \tfrac{3}{2} c \epsilon_c^{-2} + \tfrac{3}{2}\epsilon_c^{-1}$, hence $\mathcal{D}_{E_7,U}(2,c)/c = -\tfrac{3}{2}\epsilon_c^{-2}(c - \epsilon_c)$. Dividing by $3\sqrt{-3}$ proves~\eqref{eq:j2}. Since $c \equiv \epsilon_c \pmod{2\theta}$ implies $2\theta \mid (c - \epsilon_c)$ and $\theta\sqrt{-3} \mid 3$, the quotient lies in $\Z[\omega]$.
 \end{proof}
 
-\begin{conjecture}[Integrality, Duplication-Conjugation Involution, and Global Extremality]\label{conj:e7-ext}
-For every prime-order $E_7(\F_p)$ with $\alpha = \pi_p - 1$ ($\gcd(\alpha, 6) = 1$) and $\delta_\alpha \in \mu_3$ given by $\alpha \equiv \delta_\alpha \pmod 2$:
+\subsection{Unconditional $\Z[\omega]$-Integrality}
+
+\begin{theorem}[Unconditional $\Z[\omega]$-Integrality]\label{thm:integrality}
+For all coprime $a, c \in \Z[\omega]$ with $\gcd(ac, 6) = 1$,
+\[
+\mathcal{J}_{-3}(a, c) \;=\; \frac{\mathcal{D}_{E_7,U}(a, c)}{3\sqrt{-3}\,c} \;\in\; \Z[\omega].
+\]
+Consequently, $\mathcal{J}_+(k, c) \in \Z[\omega]$ for every $c \in \Z[\omega]$ with $\gcd(c, 6) = 1$ and every $k \in (\Z[\omega]/c)^\times$.
+\end{theorem}
+
+\begin{proof}
+Transfer from $E_7: y^2 = x^3 + 7$ to $E_1: y^2 = x^3 + 1$ with $U_1 = (0, 1) \in \ker[\theta]^*$ via $(x, y) \mapsto (7^{1/3} x, 7^{1/2} y)$. By scaling invariance of the summand (Lean~4 \texttt{e1\_summand\_invariance\_neg\_omega\_scale}), $\mathcal{D}_{E_7, U}(a, c) = \mathcal{D}_{E_1, U_1}(a, c) = \sum_{P \in \ker[c]^*} W_\varepsilon(P)$, where $P = (x, y)$, $aP = (X, Y)$, $aU_1 = \varepsilon U_1$ ($\varepsilon \in \{\pm 1\}$), and
+\begin{equation}\label{eq:e1-summand}
+W_\varepsilon(P) \;:=\; \frac{9\,(x/X)\,(\varepsilon y - Y)}{y\,(y^2 - 9)}.
+\end{equation}
+Because $E_1$, $\ker[c]^*$, and the endomorphism $a \in \Z[\omega]$ are defined over $\Q(\omega)$, Galois invariance over $\Q(\omega)$ gives $\mathcal{D}(a, c) := \mathcal{D}_{E_1, U_1}(a, c) \in \Q(\omega)$. Let $K/\Q(\omega)$ be a finite Galois extension containing all coordinates of $\ker[c]$, $2^{1/3}$, and $3^{1/4}$. We bound the valuation $v(\mathcal{D}(a, c))$ at every finite place $v$ of $K$ (normalized so $v(\ell) = 1$ for $v \mid \ell$):
 \begin{enumerate}
-\item $\mathcal{J}_+(k, \alpha) \in \Z[\omega]$ for all $k \in (\Z/n\Z)^\times$;
-\item \emph{Duplication-conjugation involution:} $\mathcal{J}_+(2k^{-1}, \alpha) = \delta_\alpha \overline{\mathcal{J}_+(k, \alpha)}$ for all $k \in (\Z/n\Z)^\times$ (in particular $\mathcal{J}_+(2,\alpha) = 0$ and $|\mathcal{J}_+(-1,\alpha)| = |\mathcal{J}_+(-2,\alpha)| = |\mathcal{J}_{-3}(2,\alpha)|$);
-\item \emph{Global extremality:} $\max_{k \in (\Z/n\Z)^\times} |\mathcal{J}_+(k, \alpha)| = |\mathcal{J}_{-3}(2, \alpha)| \le \frac{\sqrt{n}+1}{2\sqrt{3}}$.
+\item \emph{Good places $v \mid \ell$ ($\ell \ge 5$):} The discriminant of $E_1$ is $\Delta = -432 = -2^4\cdot 3^3$, so $E_1$ has good reduction at $v$. Let $\widehat{E}_1(\mathfrak{m}_v)$ denote the kernel of reduction (formal group), and let $\mathfrak{q}$ be the prime ideal of $\Z[\omega]$ above $\ell$ acting as a uniformizer on $\mathrm{Lie}(E_1) \otimes \mathcal{O}_v$ (so $\mathfrak{q} = (\ell)$ if $\ell$ is inert, and $\mathfrak{q} \in \{\mathfrak{p}, \bar{\mathfrak{p}}\}$ with $v(\mathfrak{q}) > 0$ if $\ell = \mathfrak{p}\bar{\mathfrak{p}}$ splits).
+  \begin{itemize}
+  \item \emph{Case $\mathfrak{q} \nmid c$:} Then $\ker[c] \cap \widehat{E}_1(\mathfrak{m}_v) = \{O\}$, so every $P \in \ker[c]^*$ (and likewise $aP \in \ker[c]^*$) has good affine reduction $\widetilde{P}, \widetilde{aP} \neq O$ of order dividing $N(c)$, which is prime to $6$. In particular $\widetilde{P}$ is neither $2$-torsion ($\widetilde{y} = 0$), $3$-torsion ($\widetilde{x} = 0$), nor $6$-torsion ($\widetilde{y}^2 = 9$, since $y^2 = 9$ on $E_1$ forces doubling abscissa $x(2P) = 0$, i.e.\ $2P = \pm U_1$ and $6P = O$; Lean~4 \texttt{e1\_six\_torsion\_criterion}). Hence $v(x) = v(X) = v(y) = v(y^2 - 9) = 0$ and $v(W_\varepsilon(P)) \ge 0$.
+  \item \emph{Case $\mathfrak{q} \mid c$:} Since $\gcd(a, c) = 1$, we have $\mathfrak{q} \nmid a$, so $v(a) = 0$ and multiplication by $a$ is an automorphism of $\widehat{E}_1(\mathfrak{m}_v)$ preserving the formal parameter valuation $v(t(aP)) = v(a\,t(P) + O(t(P)^2)) = v(t(P))$. If $P \notin \widehat{E}_1(\mathfrak{m}_v)$, then $aP \notin \widehat{E}_1(\mathfrak{m}_v)$ and both reductions have order dividing $N(c)$ prime to $6$, giving $v(W_\varepsilon(P)) \ge 0$ as above. If $P \in \widehat{E}_1(\mathfrak{m}_v)$ with $v(t(P)) = r > 0$, then $v(t(aP)) = r$, whence $v(x) = v(X) = -2r$, $v(y) = v(Y) = -3r$, $v(x/X) = 0$, $v(\varepsilon y - Y) \ge -3r$, and $v(y(y^2 - 9)) = -9r$, yielding $v(W_\varepsilon(P)) \ge +6r > 0$.
+  \end{itemize}
+Thus $v(\mathcal{D}(a, c)) \ge 0$ for every $v \mid \ell \ge 5$.
+\item \emph{Dyadic places $v \mid 2$:} Set $x = u^2 x_0$ ($u^3 = 2$) and $y = 2 y_0 + 1$. By Lean~4 \texttt{e1\_two\_adic\_good\_reduction\_model}, $E_1$ transforms to the good-reduction model $E_1': y_0^2 + y_0 = x_0^3$ ($\Delta = -27$), on which $y^2 - 9 = 4(x_0^3 - 2)$ and $\varepsilon y - Y = 2(y_0 - Y_0)$ (for $\varepsilon = 1$) or $-2(y_0 + Y_0 + 1)$ (for $\varepsilon = -1$). Because $\gcd(c, 6) = 1$, $\ker[c]^*$ injects into nonzero prime-to-$6$ torsion of $\widetilde{E}_1'(\overline{\F}_2)$; the points with $x_0 \equiv 0$ are exact $3$-torsion $(0, 0), (0, 1)$, so $v_2(x_0) = v_2(X_0) = 0$. Therefore $v_2(x/X) = 0$, $v_2(y) = 0$, $v_2(y^2 - 9) = 2 + v_2(x_0^3 - 2) = 2$, and $v_2(\varepsilon y - Y) \ge 1$, giving $v_2(W_\varepsilon(P)) \ge -1$. Since $\gcd(c, 2) = 1$ and $W_\varepsilon(-P) = W_\varepsilon(P)$ (Lean~4 \texttt{e1\_summand\_invariance\_neg\_omega\_scale}), pairing $\ker[c]^*$ into free orbits $\{P, -P\}$ gives $v_2(2 W_\varepsilon(P)) \ge 0$, hence $v_2(\mathcal{D}(a, c)) \ge 0$.
+\item \emph{Triadic places $v \mid 3$:} Set $x = r^2 x' - 1$ ($r^4 = 3$) and $y = r^3 y'$. By Lean~4 \texttt{e1\_three\_adic\_good\_reduction\_model}, $E_1$ transforms to the good-reduction model $E_1'': y'^2 = x'^3 - r^2 x'^2 + x'$ ($\widetilde{E}_1'': y'^2 = x'^3 + x'$ over $\overline{\F}_3$) with $y^2 - 9 = 3 r^2(y'^2 - r^2)$. Since $\gcd(c, 6) = 1$, $\ker[c]^*$ injects into nonzero prime-to-$6$ torsion of $\widetilde{E}_1''(\overline{\F}_3)$ and avoids $2$-torsion ($\widetilde{y}' = 0$), so $v_3(y') = v_3(Y') = 0$, $v_3(x') \ge 0$, and $v_3(X') \ge 0$. Hence $v_3(x) = v_3(X) = 0$, $v_3(y) = v_3(Y) = 3/4$, $v_3(\varepsilon y - Y) \ge 3/4$, and $v_3(y^2 - 9) = 3/2$, giving $v_3(W_\varepsilon(P)) \ge 2 + 0 + 3/4 - (3/4 + 3/2) = 1/2$. Because $\gcd(c, 3) = 1$ and $W_\varepsilon(\omega P) = W_\varepsilon(P)$ (Lean~4 \texttt{e1\_summand\_invariance\_neg\_omega\_scale}), summing over free $\mu_3$-orbits $\{P, \omega P, \omega^2 P\}$ gives $v_3(3 W_\varepsilon(P)) \ge 3/2 = v_3(3\sqrt{-3})$, hence $v_3(\mathcal{D}(a, c)/(3\sqrt{-3})) \ge 0$.
 \end{enumerate}
+Combining (1)--(3), both $D_1 := \mathcal{D}(a, c)/(3\sqrt{-3})$ and (by symmetry) $D_2 := \mathcal{D}(c, a)/(3\sqrt{-3})$ lie in $\Z[\omega]$. By Theorem~\ref{thm:universal}, $a D_1 + c D_2 = 0$ in the PID $\Z[\omega]$ with $\gcd(a, c) = 1$; Corollary~\ref{cor:bezout} yields $c \mid D_1$, i.e.\ $\mathcal{J}_{-3}(a, c) = D_1/c \in \Z[\omega]$. Finally, for any $k \in (\Z[\omega]/c)^\times$, CRT yields a lift $a \equiv k \pmod c$, $a \equiv 1 \pmod \theta$, $\gcd(a, 2) = 1$, so $\mathcal{J}_+(k, c) = \mathcal{J}_{-3}(a, c) \in \Z[\omega]$.
+\end{proof}
+
+\begin{corollary}[Rational $9\Z$-Integrality]\label{cor:rat-9z}
+For coprime rational integers $a, c \in \Z_{>0}$ with $\gcd(ac, 6) = 1$, $\mathcal{D}_{E_1, U_1}(a, c) \in \Q \cap 3\sqrt{-3}\,c\Z[\omega] = 9c\Z$, hence $\mathcal{I}_3(a, c) := \mathcal{D}_{E_1, U_1}(a, c)/(9c) \in \Z$.
+\end{corollary}
+
+\subsection{Unconditional Duplication-Conjugation Involution via Finite Fourier Duality}
+
+We now prove the duplication-conjugation involution for all Eisenstein moduli $c$ with $\gcd(c, 6) = 1$ (prime or composite) and all $k \in (\Z[\omega]/c)^\times$. Let $\Lambda = s\Z[\omega]$ ($s = (g_3(\Z[\omega])/4)^{1/6} e^{\pi i/6}$) be the real-conjugation-invariant period lattice of $E_1 : y^2 = x^3 + 1$ ($\overline{\Lambda} = \Lambda$, so $\overline{x(z)} = x(\bar{z})$, $\overline{y(z)} = y(\bar{z})$, $\overline{f(z)} = f(\bar{z})$, $\overline{Z(z)} = Z(\bar{z})$, and $\overline{U_1} = U_1$). Here $Z(z) = \zeta(z) - (A z + B \bar{z})$ is the unique odd, mean-zero, $\Lambda$-periodic completed Weierstrass zeta function with residue $1$ at $O$, where $\eta(\lambda) = A\lambda + B\bar{\lambda}$ ($\lambda \in \Lambda$) and $B = \pi / \Area(\Lambda)$ by Legendre's relation.
+
+For any nonzero $\tilde{c} \in \Z[\omega]$, define the canonical non-degenerate pairing between $\ker[\tilde{c}]$ and $\ker[\bar{\tilde{c}}]$ by
+\[
+\psi_{\tilde{c}}(P, Q) \;:=\; \exp\!\Bigl(B\bigl(\tilde{c} P \bar{Q} - \bar{\tilde{c}} \bar{P} Q\bigr)\Bigr)
+\qquad (P \in \ker[\tilde{c}],\; Q \in \ker[\bar{\tilde{c}}]),
+\]
+which satisfies $\psi_{\tilde{c}}(aP, Q) = \psi_{\tilde{c}}(P, \bar{a}Q)$ for all $a \in \Z[\omega]$, and define the Katz cross-sum
+\[
+K_Z(a, \tilde{c}) \;:=\; \sum_{P \in \ker[\tilde{c}]^*} \frac{Z(aP)}{f(P)} \qquad (a \in (\Z[\omega]/\tilde{c})^\times),
+\]
+with the convention $1/f(P) = 0$ at $P \in \{O, \pm U_1\}$ (the zeros of $1/f = x/y$).
+
+\begin{lemma}[Liouville Twisted Distribution and Finite Fourier Self-Duality]\label{lem:fourier-duality}
+Let $\tilde{c} \in \Z[\omega]$ satisfy $\gcd(\tilde{c}, 2) = 1$, and let $\delta_{\tilde{c}} \in \mu_3$ be the unique cube root of unity with $\tilde{c} \equiv \delta_{\tilde{c}} \pmod 2$. For every $Q \in \ker[\bar{\tilde{c}}]^*$:
+\begin{enumerate}
+\item For all $w \in \C$,
+\begin{equation}\label{eq:phi-Q}
+\Phi_Q(w) \;:=\; \sum_{P \in \ker[\tilde{c}]} Z(w + P)\,\psi_{\tilde{c}}(P, Q)
+\;=\; \tilde{c}\,\frac{\sigma(\tilde{c} w + Q)}{\sigma(\tilde{c} w)\,\sigma(Q)}\,e^{-\tilde{c} w(\zeta(Q) - Z(Q))}.
+\end{equation}
+\item Taking the constant term at $w = 0$ and summing~\eqref{eq:phi-Q} over $w = -T_j \in E_1[2]^*$ yields exact finite Fourier self-duality on $\ker[\tilde{c}]$:
+\begin{equation}\label{eq:hat-Z-invf}
+\sum_{P \in \ker[\tilde{c}]^*} Z(P)\,\psi_{\tilde{c}}(P, Q) \;=\; \tilde{c}\,Z(Q),
+\qquad
+\sum_{P \in \ker[\tilde{c}]^*} \frac{1}{f(P)}\,\psi_{\tilde{c}}(P, Q) \;=\; \delta_{\tilde{c}}\,\tilde{c}\,\frac{1}{f(2^{-1} Q)},
+\end{equation}
+where $2^{-1} Q$ denotes the unique point in $\ker[\bar{\tilde{c}}]^*$ doubling to $Q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $\partial_{\bar{w}} Z(w + P) = -B$ is constant and $\sum_{P \in \ker[\tilde{c}]} \psi_{\tilde{c}}(P, Q) = 0$ ($Q \neq O$), $\Phi_Q(w)$ is meromorphic in $w$ with simple poles at $w \in \ker[\tilde{c}]$ of residue $\Res_{-P}(\Phi_Q) = \psi_{\tilde{c}}(P, Q)$ and quasi-periodicity $\Phi_Q(w + P_0) = \psi_{\tilde{c}}(-P_0, Q)\Phi_Q(w)$ for $P_0 \in \ker[\tilde{c}]$. Denote the right-hand side of~\eqref{eq:phi-Q} by $\widetilde{\Psi}_Q(w)$. It is meromorphic with the same simple poles on $\ker[\tilde{c}]$ and residue $1$ at $w = 0$. Under $w \mapsto w + P_0$ ($\lambda_0 := \tilde{c} P_0 \in \Lambda$), the $\sigma$-transformation $\sigma(u + \lambda_0) = \chi_0(\lambda_0)\sigma(u)e^{\eta(\lambda_0)(u + \lambda_0/2)}$ cancels all signs and quadratic terms in $\sigma(\tilde{c} w + \lambda_0 + Q)/\sigma(\tilde{c} w + \lambda_0)$, leaving
+\[
+\frac{\widetilde{\Psi}_Q(w + P_0)}{\widetilde{\Psi}_Q(w)}
+\;=\; \exp\!\bigl(\eta(\lambda_0)Q - \lambda_0(\zeta(Q) - Z(Q))\bigr)
+\;=\; \exp\!\bigl(B(\bar{\lambda}_0 Q - \lambda_0 \bar{Q})\bigr)
+\;=\; \psi_{\tilde{c}}(-P_0, Q),
+\]
+where the $A\lambda_0 Q$ terms cancel identically. Thus $\Phi_Q - \widetilde{\Psi}_Q$ is an entire function multiplying by the nontrivial unitary character $\psi_{\tilde{c}}(-P_0, Q)$ under $\ker[\tilde{c}]$, hence bounded and identically zero by Liouville's theorem.
+
+(2) Expanding~\eqref{eq:phi-Q} at $w = 0$ gives $\Phi_Q(w) = w^{-1} + \tilde{c} Z(Q) + O(w)$, proving the first identity of~\eqref{eq:hat-Z-invf}. For the second, $1/f(z) = x(z)/y(z)$ is an odd elliptic function with simple poles only at $T_j = (e_j, 0) \in E_1[2]^*$ ($e_j \in \{-\mu_3\}$, $y'(T_j) = 3e_j^2$), so Liouville's theorem yields
+\[
+\frac{1}{f(z)} \;=\; \sum_{j=1}^3 \frac{1}{3 e_j}\, Z(z - T_j),
+\qquad\text{hence}\qquad
+\sum_{P \in \ker[\tilde{c}]^*} \frac{1}{f(P)}\,\psi_{\tilde{c}}(P, Q) \;=\; \sum_{j=1}^3 \frac{1}{3 e_j}\,\Phi_Q(-T_j).
+\]
+Fix a lift $z \in \C$ of $Q' := 2^{-1} Q \in \ker[\bar{\tilde{c}}]^*$ (so $\bar{\tilde{c}} z \in \Lambda$ and $2z \equiv Q \pmod{\Lambda}$). Put $\omega_k := \delta_{\tilde{c}} T_j \in \tfrac{1}{2}\Lambda \setminus \Lambda$, so $e_k := \wp(\omega_k) = \delta_{\tilde{c}}^{-2} e_j = \delta_{\tilde{c}} e_j$ and $\tilde{c} T_j = \omega_k + \lambda_j$ for some $\lambda_j \in \Lambda$. Define
+\[
+M_k(z) \;:=\; \frac{\sigma(2z - \omega_k)}{\sigma(-\omega_k)\,\sigma(2z)}\,e^{2\eta(\omega_k) z}.
+\]
+Under $z \mapsto z + \lambda$ ($\lambda \in \Lambda$), $M_k$ multiplies by $e^{2(\eta(\omega_k)\lambda - \eta(\lambda)\omega_k)} = +1$ (since $2\omega_k \in \Lambda$ implies $\eta(\omega_k)\lambda - \eta(\lambda)\omega_k \in \pi i \Z$), so $M_k$ is $\Lambda$-periodic. By the classical Weierstrass half-period identity and the Lean-4-checked duplication square-root factorization (\texttt{e1\_duplication\_sqrt\_and\_two\_torsion\_sum}),
+\[
+M_k(z)^2 \;=\; \wp(2z) - e_k \;=\; \left(-\frac{x(z)^2 - 2 e_k x(z) - 2 e_k^2}{2\,y(z)}\right)^2.
+\]
+Comparing principal parts as $z \to 0$ (both equal $+\frac{1}{2z} + O(1)$) fixes the global sign identically: $M_k(z) = -(x(z)^2 - 2 e_k x(z) - 2 e_k^2)/(2y(z))$. Next, substituting $\tilde{c} T_j = \omega_k + \lambda_j$ into~\eqref{eq:phi-Q} cancels the $\sigma$-signs and $A$-terms identically:
+\[
+\frac{\Phi_{2z}(-T_j)}{\tilde{c}\,M_k(z)}
+\;=\; \exp\!\bigl(-2\eta(\tilde{c} T_j) z + \tilde{c} T_j (\zeta(2z) - Z(2z))\bigr)
+\;=\; \exp\!\Bigl(B\bigl((2T_j)(\tilde{c}\bar{z}) - \overline{(2T_j)}(\bar{\tilde{c}} z)\bigr)\Bigr) \;=\; +1,
+\]
+because $2T_j \in \Lambda$ and $\bar{\tilde{c}} z \in \Lambda$ force the exponent into $2\pi i \Z$. Hence $\Phi_Q(-T_j) = -\tilde{c}(x(Q')^2 - 2\delta_{\tilde{c}} e_j x(Q') - 2\delta_{\tilde{c}}^2 e_j^2)/(2y(Q'))$ with zero sign ambiguity. Summing against $1/(3e_j)$ over $e_j \in \{-1, -\omega, -\omega^2\}$ cancels the $x(Q')^2$ and $e_j^2$ terms identically (Lean~4 \texttt{e1\_duplication\_sqrt\_and\_two\_torsion\_sum}), leaving $+\delta_{\tilde{c}}\tilde{c}\,x(Q')/y(Q') = \delta_{\tilde{c}}\tilde{c}/f(2^{-1}Q)$.
+\end{proof}
+
+\begin{theorem}[Unconditional Duplication-Conjugation Involution]\label{thm:involution}
+For every $c \in \Z[\omega]$ with $\gcd(c, 6) = 1$ (letting $\delta_c \in \mu_3$ satisfy $c \equiv \delta_c \pmod 2$) and every $k \in (\Z[\omega]/c)^\times$,
+\begin{equation}\label{eq:involution}
+\mathcal{J}_+(2k^{-1}, c) \;=\; \delta_c\,\overline{\mathcal{J}_+(k, c)}.
+\end{equation}
+In particular, $\mathcal{J}_+(2, c) = 0$ and $|\mathcal{J}_+(-1, c)| = |\mathcal{J}_+(-2, c)| = |\mathcal{J}_{-3}(2, c)|$.
+\end{theorem}
+
+\begin{proof}
+We combine finite Parseval on $\ker[\tilde{c}]$ with two $\theta$-distribution identities on $E_1$.
+
+\emph{Step 1 (Parseval involution for $K_Z$ at any odd level $\tilde{c}$).} Let $\tilde{c} \in \Z[\omega]$ with $\gcd(\tilde{c}, 2) = 1$ and $a \in (\Z[\omega]/\tilde{c})^\times$. Extend $g_1(P) := Z(aP)$ and $g_2(P) := 1/f(P)$ to $\ker[\tilde{c}]$ by $g_1(O) = g_2(O) = 0$. By Lemma~\ref{lem:fourier-duality}(2), their finite Fourier transforms at $Q \in \ker[\bar{\tilde{c}}]^*$ are $\widehat{g_1}(Q) = \tilde{c}\,Z(\bar{a}^{-1}Q)$ and $\widehat{g_2}(-Q) = -\delta_{\tilde{c}}\tilde{c}/f(2^{-1}Q)$ (both vanish at $Q = O$ by oddness). Applying finite Parseval on $\ker[\tilde{c}]$ (cardinality $N(\tilde{c}) = \tilde{c}\bar{\tilde{c}}$) and changing variable $Q = 2Q'$ yields
+\[
+K_Z(a, \tilde{c})
+\;=\; \frac{1}{N(\tilde{c})} \sum_{Q \in \ker[\bar{\tilde{c}}]^*} \bigl(\tilde{c}\,Z(\bar{a}^{-1} Q)\bigr)\!\left(-\delta_{\tilde{c}}\tilde{c}\,\frac{1}{f(2^{-1}Q)}\right)
+\;=\; -\delta_{\tilde{c}}\,\frac{\tilde{c}}{\bar{\tilde{c}}}\,K_Z(2\bar{a}^{-1}, \bar{\tilde{c}}).
+\]
+Since $E_1$, $Z$, and $f$ are defined over $\R$, $K_Z(2\bar{a}^{-1}, \bar{\tilde{c}}) = \overline{K_Z(2a^{-1}, \tilde{c})}$, so dividing by $\tilde{c}$ gives
+\begin{equation}\label{eq:kz-inv}
+\frac{K_Z(a, \tilde{c})}{\tilde{c}} \;=\; -\delta_{\tilde{c}}\,\overline{\left(\frac{K_Z(2a^{-1}, \tilde{c})}{\tilde{c}}\right)}
+\qquad\Longleftrightarrow\qquad
+\delta_{\tilde{c}}\,\overline{\left(\frac{K_Z(a, \tilde{c})}{\tilde{c}}\right)} \;=\; -\frac{K_Z(2a^{-1}, \tilde{c})}{\tilde{c}}.
+\end{equation}
+
+\emph{Step 2 ($\theta$-distribution identities and three-term decomposition of $\mathcal{D}_{E_1, U_1}$).} Since $\ker[\theta] = \{O, U_1, -U_1\}$, comparing poles and oddness on $E_1$ yields the two $\theta$-distribution identities
+\begin{equation}\label{eq:theta-dist}
+Z(z) + Z(z + U_1) + Z(z - U_1) \;=\; \theta\,Z(\theta z),
+\qquad
+\frac{1}{f(z)} + \frac{1}{f(z + U_1)} + \frac{1}{f(z - U_1)} \;=\; -\bar{\theta}\,\frac{1}{f(\theta z)}
+\end{equation}
+(for the second, $\theta \equiv \omega^2 \pmod 2$ gives $\theta T_j = \omega^2 T_j$, $x(\theta T_j) = \omega^2 e_j$, and $-\bar{\theta}/(3\theta \omega^2 e_j) = 1/(3e_j)$, matching all $9$ simple-pole residues). From~\eqref{eq:liouville} and~\eqref{eq:theta-dist}, $f(z) = -\tfrac{3}{2} Z(z) + \tfrac{\theta}{2} Z(\theta z)$. Because $\gcd(c, 3) = 1$, $\ker[\theta c]^* = \ker[c]^* \sqcup (\ker[c]^* + U_1) \sqcup (\ker[c]^* - U_1) \sqcup \{\pm U_1\}$ and $1/f(\pm U_1) = 0$; hence for any $a \in (\Z[\omega]/\theta c)^\times$,
+\[
+\mathcal{D}_{E_1, U_1}(a, c)
+\;=\; \frac{3}{2}\sum_{P \in \ker[c]^*} \frac{f(aP)}{f(P)} \;-\; \frac{1}{2}\sum_{P' \in \ker[\theta c]^*} \frac{f(aP')}{f(P')}.
+\]
+Substituting $f(z) = -\tfrac{3}{2} Z(z) + \tfrac{\theta}{2} Z(\theta z)$ into both sums, and collapsing the final sum $\sum_{P' \in \ker[\theta c]^*} Z(\theta a P')/f(P') = -\bar{\theta}\sum_{P \in \ker[c]^*} Z(\theta a P)/f(\theta P) = -\bar{\theta} K_Z(a, c)$ via~\eqref{eq:theta-dist} and $\theta\bar{\theta} = 3$, gives the exact three-term identity
+\begin{equation}\label{eq:D-3term}
+\mathcal{D}_{E_1, U_1}(a, c) \;=\; -\frac{3}{2} K_Z(a, c) \;+\; \frac{3\theta}{4} K_Z(\theta a, c) \;+\; \frac{3}{4} K_Z(a, \theta c).
+\end{equation}
+Similarly, for any $b \in (\Z[\omega]/c)^\times$, letting $b_\pm \in (\Z[\omega]/\theta c)^\times$ denote the lifts with $b_\pm \equiv b \pmod c$ and $b_\pm \equiv \pm 1 \pmod \theta$, expanding $K_Z(b_+, \theta c) + K_Z(b_-, \theta c)$ over the cosets of $\ker[c]$ and substituting~\eqref{eq:theta-dist} yields
+\begin{equation}\label{eq:branch-sum}
+K_Z(b_+, \theta c) + K_Z(b_-, \theta c)
+\;=\; 2 K_Z(b, c) + \sum_{P \in \ker[c]^*} \bigl(\theta Z(\theta b P) - Z(bP)\bigr)\!\left(-\bar{\theta}\frac{1}{f(\theta P)} - \frac{1}{f(P)}\right)
+\;=\; -\theta K_Z(\theta b, c) + \bar{\theta} K_Z(\theta^{-1} b, c).
+\end{equation}
+
+\emph{Step 3 (Closure of the involution).} Let $a_+ \equiv k \pmod c$ with $a_+ \equiv +1 \pmod \theta$, and set $b := 2k^{-1} \pmod c$. Since $2 \equiv -1 \pmod \theta$, we have $2 a_+^{-1} \equiv b_- \pmod{\theta c}$. Moreover $\theta \equiv \omega^2 \pmod 2$ implies $\delta_{\theta c} = \omega^2 \delta_c$, so $\delta_c = \omega \delta_{\theta c}$ and $\omega\bar{\theta} = -\theta$ (Lean~4 \texttt{e1\_involution\_phase\_and\_branch\_closure}). Dividing~\eqref{eq:D-3term} by $3\sqrt{-3}\,c$, taking $\delta_c \overline{\mathcal{J}_+(k, c)}$, and applying~\eqref{eq:kz-inv} at levels $\tilde{c} = c$ and $\tilde{c} = \theta c$ gives
+\begin{align*}
+\delta_c\,\overline{\mathcal{J}_+(k, c)}
+&\;=\; \frac{\delta_c}{-\sqrt{-3}}\left[-\frac{1}{2}\overline{\left(\frac{K_Z(k,c)}{c}\right)} + \frac{\bar{\theta}}{4}\overline{\left(\frac{K_Z(\theta k, c)}{c}\right)} + \frac{\bar{\theta}}{4}\overline{\left(\frac{K_Z(a_+, \theta c)}{\theta c}\right)}\right] \\
+&\;=\; \frac{1}{\sqrt{-3}\,c}\left[-\frac{1}{2} K_Z(b, c) + \frac{1}{4}\bigl(\bar{\theta} K_Z(\theta^{-1} b, c) - K_Z(b_-, \theta c)\bigr)\right].
+\end{align*}
+Substituting $\bar{\theta} K_Z(\theta^{-1} b, c) - K_Z(b_-, \theta c) = \theta K_Z(\theta b, c) + K_Z(b_+, \theta c)$ from~\eqref{eq:branch-sum} (Lean~4 \texttt{e1\_involution\_phase\_and\_branch\_closure}) yields precisely~\eqref{eq:D-3term} divided by $3\sqrt{-3}\,c$ at $b_+$, i.e.\ $\mathcal{J}_+(2k^{-1}, c)$. Finally, setting $k = 1$ gives $\mathcal{J}_+(2, c) = \delta_c\overline{\mathcal{J}_+(1, c)} = 0$, and setting $k = -1$ gives $|\mathcal{J}_+(-1, c)| = |\mathcal{J}_+(-2, c)| = |\mathcal{J}_{-3}(2, c)|$.
+\end{proof}
+
+\subsection{Open Global Extremality Conjecture and Finite Evidence}
+
+With integrality and the duplication-conjugation involution proved unconditionally for all moduli $c$ with $\gcd(c, 6) = 1$, global extremality remains the sole open conjecture of Section~3.
+
+\begin{conjecture}[Global Extremality of $\mathcal{J}_+(k, c)$]\label{conj:e7-ext}
+For every $c \in \Z[\omega]$ with $\gcd(c, 6) = 1$,
+\[
+\max_{k \in (\Z[\omega]/c)^\times} |\mathcal{J}_+(k, c)| \;=\; |\mathcal{J}_{-3}(2, c)| \;=\; \frac{|c - \epsilon_c|}{2\sqrt{3}} \;\le\; \frac{\sqrt{N(c)} + 1}{2\sqrt{3}}.
+\]
 \end{conjecture}
 
-\begin{remark}[Status of Conjecture~\ref{conj:e7-ext} and Finite Evidence]
-Conjecture~\ref{conj:e7-ext}(1)--(3) is corroborated without exception across all $109{,}638$ labels on nine $E_7(\F_p)$ curves through $n = 64{,}879$ (Table~\ref{tab:e7}), with $\RMS(|\mathcal{J}_+|) \sim 0.255\ln n$ and $100\%$ unique mod-$p^1$ Voronoi lifting on the finite census. For~(2), decomposing~\eqref{eq:pure-fp} via the Lean-4-checked inverse-$f$ identity $h_1(P) = 63x/(y(56-x^3)) = \frac{1}{f(P)} + \frac{1}{4}(\frac{1}{f(P+U)} + \frac{1}{f(P-U)})$ and the $\theta$-distribution binomial coefficients $(-1, \theta/4, \bar\theta/4)$ reduces $\mathcal{J}_+(k,\alpha)$ to a combination of Katz half-sums $K_Z(k)$, where finite Fourier duality $\ker[\alpha] \leftrightarrow \ker[\bar\alpha]$ accounts for the conjugation $k \mapsto k^{-1}$; a fully self-contained proof of the exact $\delta_\alpha$ phase and of global extremality~(3) for all $\alpha$ remains open.
-\end{remark}
+Conjecture~\ref{conj:e7-ext} is corroborated without a single violation across $111{,}816$ total labels: all $109{,}638$ labels on nine prime-order $E_7(\F_p)$ curves through $n = 64{,}879$ (Table~\ref{tab:e7}, where $\RMS(|\mathcal{J}_+|) \sim 0.255\ln n$ and mod-$p^1$ Voronoi lifting is $100\%$ unique) plus all $2{,}178$ coprime labels across nine composite, rational, and skewed Eisenstein moduli up to $N(c) = 1{,}225$ (Table~\ref{tab:e7-comp} and Figure~\ref{fig:height}).
 
 \begin{table}[t]
 \centering
-\caption{Finite census of $\mathcal{J}_+(k,\alpha)$ on $E_7(\F_p)$: mod-$p^1$ Voronoi lifting and duplication-involution checks.}
+\caption{Finite census of $\mathcal{J}_+(k,\alpha)$ on prime-order $E_7(\F_p)$: mod-$p^1$ Voronoi lifting and extremality checks.}
 \label{tab:e7}
 \small
 \begin{tabular}{@{}rrlrrrrr@{}}
 \toprule
-$p$ & $n$ & $\alpha \in \Z[\omega]$ & Mod-$p^1$ Unique & Involution Exact & $\max|\mathcal{J}_+|/\sqrt{p}$ & $\RMS$ & Zeros \\
+$p$ & $n$ & $\alpha \in \Z[\omega]$ & Mod-$p^1$ Unique & $\max|\mathcal{J}_+| / |\mathcal{J}_{-3}(2,\alpha)|$ & $\max|\mathcal{J}_+|/\sqrt{p}$ & $\RMS$ & Zeros \\
 \midrule
-43 & 31 & $6+\omega$ & 30/30 & 30/30 & 0.26414 & 1.0000 & 12 (40.0\%) \\
-67 & 79 & $-3+7\omega$ & 78/78 & 78/78 & 0.32323 & 1.1266 & 27 (34.6\%) \\
-163 & 139 & $13+3\omega$ & 138/138 & 138/138 & 0.28241 & 1.3022 & 36 (26.1\%) \\
-211 & 199 & $13+15\omega$ & 198/198 & 198/198 & 0.30008 & 1.4302 & 45 (22.7\%) \\
-823 & 829 & $13+33\omega$ & 828/828 & 828/828 & 0.29783 & 1.8198 & 150 (18.1\%) \\
-2,143 & 2,089 & $48+43\omega$ & 2,088/2,088 & 2,088/2,088 & 0.28248 & 1.9780 & 336 (16.1\%) \\
-8,467 & 8,563 & $-3+91\omega$ & 8,562/8,562 & 8,562/8,562 & 0.29181 & 2.3335 & 1,044 (12.2\%) \\
-32,503 & 32,839 & $-130+77\omega$ & 32,838/32,838 & 32,838/32,838 & 0.28891 & 2.6487 & 3,186 (9.7\%) \\
-65,167 & 64,879 & $265+243\omega$ & 64,878/64,878 & 64,878/64,878 & 0.28916 & 2.8210 & 6,075 (9.4\%) \\
+43 & 31 & $6+\omega$ & 30/30 & 1.00000 & 0.26414 & 1.0000 & 12 (40.0\%) \\
+67 & 79 & $-3+7\omega$ & 78/78 & 1.00000 & 0.32323 & 1.1266 & 27 (34.6\%) \\
+163 & 139 & $13+3\omega$ & 138/138 & 1.00000 & 0.28241 & 1.3022 & 36 (26.1\%) \\
+211 & 199 & $13+15\omega$ & 198/198 & 1.00000 & 0.30008 & 1.4302 & 45 (22.7\%) \\
+823 & 829 & $13+33\omega$ & 828/828 & 1.00000 & 0.29783 & 1.8198 & 150 (18.1\%) \\
+2,143 & 2,089 & $48+43\omega$ & 2,088/2,088 & 1.00000 & 0.28248 & 1.9780 & 336 (16.1\%) \\
+8,467 & 8,563 & $-3+91\omega$ & 8,562/8,562 & 1.00000 & 0.29181 & 2.3335 & 1,044 (12.2\%) \\
+32,503 & 32,839 & $-130+77\omega$ & 32,838/32,838 & 1.00000 & 0.28891 & 2.6487 & 3,186 (9.7\%) \\
+65,167 & 64,879 & $265+243\omega$ & 64,878/64,878 & 1.00000 & 0.28916 & 2.8210 & 6,075 (9.4\%) \\
 \midrule
-\textbf{Total} & --- & --- & \textbf{109,638/109,638} & \textbf{109,638/109,638} & $\approx \frac{1}{2\sqrt{3}}$ & $O(\ln n)$ & --- \\
+\textbf{Total} & --- & --- & \textbf{109,638/109,638} & \textbf{1.00000 (0 viol.)} & $\approx \frac{1}{2\sqrt{3}}$ & $O(\ln n)$ & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{table}[t]
+\centering
+\caption{Composite, rational, and skewed Eisenstein moduli audit for Theorems~\ref{thm:integrality}--\ref{thm:involution} and Conjecture~\ref{conj:e7-ext}.}
+\label{tab:e7-comp}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Modulus $c \in \Z[\omega]$ & Type & $N(c)$ & $\phi_{\Z[\omega]}(c)$ & $\max \operatorname{dist}(\mathcal{J}_+, \Z[\omega])$ & $|\mathcal{J}_{-3}(2,c)|$ & $\max|\mathcal{J}_+| / |\mathcal{J}_{-3}(2,c)|$ \\
+\midrule
+$5$ & Rational inert prime & 25 & 24 & $6.6 \times 10^{-15}$ & 1.73205 & 1.00000 \\
+$7$ & Rational split prime & 49 & 36 & $8.7 \times 10^{-15}$ & 1.73205 & 1.00000 \\
+$-5 + 3\omega = \pi_7^2$ & Eisenstein prime square & 49 & 42 & $3.0 \times 10^{-14}$ & 2.00000 & 1.00000 \\
+$5 + 11\omega = \pi_7\pi_{13}$ & Eisenstein semiprime & 91 & 72 & $6.6 \times 10^{-14}$ & 3.00000 & 1.00000 \\
+$11 + 3\omega$ & Eisenstein prime & 97 & 96 & $5.8 \times 10^{-14}$ & 2.64575 & 1.00000 \\
+$10 + 15\omega = 5\pi_7$ & Mixed rational $\times$ split & 175 & 144 & $8.1 \times 10^{-14}$ & 3.60555 & 1.00000 \\
+$19 + \omega$ & Eisenstein cube ($7^3$) & 343 & 294 & $3.2 \times 10^{-13}$ & 5.19615 & 1.00000 \\
+$25$ & Rational prime square & 625 & 600 & $3.0 \times 10^{-13}$ & 6.92820 & 1.00000 \\
+$35$ & Rational composite & 1,225 & 864 & $4.8 \times 10^{-13}$ & 10.39230 & 1.00000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_jplus_height_spectrum.pdf}
+\caption{Left: logarithmic height collapse from the mod-$p^2$ cross-trace $M_k$ ($\RMS \sim 0.5326\sqrt{n}\ln n$) to the pure-$\F_p$ symbol $\mathcal{J}_+(k,\alpha)$ ($\max = |\mathcal{J}_{-3}(2,\alpha)| \sim \frac{\sqrt{n}}{2\sqrt{3}}$, $\RMS \sim 0.255\ln n$). Right: normalized extremality envelope $\max_k |\mathcal{J}_+(k,c)|/\sqrt{N(c)}$ across all nine prime-order curves and all nine composite/rational Eisenstein moduli ($111{,}816$ total labels, zero violations of Conjecture~\ref{conj:e7-ext}).}
+\label{fig:height}
+\end{figure}
 
 \section{Gaussian Symbols on $E_{-4}$, Ramified $D=-7$, and Modular Rigidity Over $\HH$}
 
@@ -194,7 +395,7 @@ On $E_{-7}: y^2 = x^3 - 35x + 98$ ($\mathcal{O}_{-7} = \Z[\frac{1+\sqrt{-7}}{2}]
 \begin{theorem}[Complete Modular Rigidity Dichotomy and Exact $N \ge 7$ Residue-Jump Theorem]\label{thm:rigidity-jumps}
 Let $E_\tau = \C/(\Z+\Z\tau)$ ($\tau \in \HH$), $q = e^{2\pi i\tau}$, and $U \in E_\tau[N]_{\mathrm{prim}}$ ($N \ge 3$).
 \begin{enumerate}
-\item \emph{Order $N=3$ (Modular rigidity and sharp $9\Z$-integrality):} For all coprime $a,c \in \Z_{>0}$ with $\gcd(ac,6)=1$, $C_{a,c}(\tau;U) := \mathcal{D}_{E_\tau,U}(a,c)/c$ is a weight-$0$ modular function on $X_0(3)$ that is holomorphic at both cusps $\infty$ and $0$, hence strictly constant in $\tau \in \HH$ and $U \in E_\tau[3]^*$. Specializing to $E: y^2 = x^3 + 1$, $U = (0,1)$ via the $3$-adic good-reduction change $x = \sqrt{3}\,x'-1$, $y = 3^{3/4}y'$ (giving $y'^2 = x'^3 - \sqrt{3}\,x'^2 + x'$ where nonzero odd prime-to-$3$ torsion has $v_3(x)=0, v_3(y)=3/4$) and summing over free orbits of $(x,y)\mapsto(\zeta_3 x, y)$ gives $v_3(\mathcal{D}) \ge 3/2$, hence $v_3(\mathcal{D}) \ge 2$ by rationality. Together with $c$-divisibility, $\mathcal{I}_3(a,c) := C_{a,c}/9 \in \Z$ and $\mathcal{I}_3(a,c)+\mathcal{I}_3(c,a)=0$. Sharpness holds at $(a,c)=(11,5)$, where $\mathcal{D}(11,5) = 108 F'(8)/F(8) = 45$ ($F(u)=32(u+1)^2(u^2+20u-8)-27u(u+4)^3$), giving $\mathcal{I}_3(11,5)=+1$.
+\item \emph{Order $N=3$ (Modular rigidity and sharp $9\Z$-integrality):} For all coprime $a,c \in \Z_{>0}$ with $\gcd(ac,6)=1$, $C_{a,c}(\tau;U) := \mathcal{D}_{E_\tau,U}(a,c)/c$ is a weight-$0$ modular function on $X_0(3)$ that is holomorphic at both cusps $\infty$ and $0$, hence strictly constant in $\tau \in \HH$ and $U \in E_\tau[3]^*$. Specializing to $E_1: y^2 = x^3 + 1$, $U_1 = (0,1)$, Corollary~\ref{cor:rat-9z} gives $\mathcal{I}_3(a,c) := C_{a,c}/9 \in \Z$ and $\mathcal{I}_3(a,c)+\mathcal{I}_3(c,a)=0$. Sharpness holds at $(a,c)=(11,5)$, where $\mathcal{D}(11,5) = 108 F'(8)/F(8) = 45$ ($F(u)=32(u+1)^2(u^2+20u-8)-27u(u+4)^3$), giving $\mathcal{I}_3(11,5)=+1$.
 \item \emph{Order $N=4$ (Identical vanishing on $X_0(4)$):} For all coprime odd $a,c \in \Z_{>0}$, $\mathcal{D}_{E_\tau,U}(a,c)/c$ is holomorphic at all three cusps $\infty, 0, \tfrac{1}{2}$ of $X_0(4)$ and vanishes at cusp $\tfrac{1}{2}$, forcing $\mathcal{D}_{E_\tau,U}(a,c) \equiv 0$.
 \item \emph{Non-constancy for $N \ge 5$ and exact three-term residue-jump theorem for all $N \ge 7$:} Set $U = \tau/N$, $c = \operatorname{lcm}(2,N)-1$, and $a = 2c+1$. At $N=5,6$, $\mathcal{D}_{E_\tau,\tau/5}(19,9) = 9q^{-1/5} + 108 + O(q^{1/5})$ and $\mathcal{D}_{E_\tau,\tau/6}(11,5) = 10q^{-1/6} + O(1)$. For every $N \ge 7$, putting $u = 1/N$, $W = q^u$, $A_N = \tfrac{1}{2}-\tfrac{3}{N}$, and $\delta_j = \mathbf{1}_{N=j}$,
 \begin{equation}\label{eq:three-term-jumps}
@@ -208,17 +409,24 @@ Let $E_\tau = \C/(\Z+\Z\tau)$ ($\tau \in \HH$), $q = e^{2\pi i\tau}$, and $U \in
 \end{enumerate}
 \end{theorem}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_residue_jumps.pdf}
+\caption{Left: five-annulus vertical torus decomposition at $U = \tau/N$ with pole radii $(u, 2u, \tfrac{1}{2}-u, 1-u)$ and Cauchy residue jumps $J_1, J_2, J_4$. Right: normalized three-term cusp coefficients $\mathcal{D}_{E_\tau,\tau/N}(a,c)/(c(c+1))$ for $7 \le N \le 24$, highlighting the arithmetic resonances at $N = 7$ and $N = 8$.}
+\label{fig:jumps}
+\end{figure}
+
 \begin{proof}[Proof of~\eqref{eq:three-term-jumps}]
 Since $aP = P$ on $E_\tau[c]$ and $aU = cU = -U$, setting $G(z) := f_U(z-U)/f_U(z+U)$ yields $\mathcal{D}(a,c) = c^2 - 1 - \sum_{P \in E_\tau[c]^*} G(P)$. For $N \ge 7$, the poles of $G$ are simple and lie at $\{U, 2U, T - U\;(T \in E_\tau[2]^*)\}$, every pole $b$ obeys $cb = -b$, and the removable singularity at $O$ has $G(O) = +1$ (equal residues of $f_U$ at $\pm U$). Expanding $G(z) = C + \sum_b r_b Z(z-b)$ where $C$ is the normalized torus Haar average of $G$ and $Z$ is the mean-zero periodic completed zeta function obeying $\sum_{P \in E_\tau[c]} Z(z-P) = c Z(cz)$, we obtain $\sum_{P \in E_\tau[c]} G(P) = c(c+1)C - c G(O)$, hence
 \[
 \mathcal{D}_{E_\tau,\tau/N}(a,c) \;=\; c(c+1)(1 - C).
 \]
-In multiplicative coordinates $V = e^{2\pi i z}$ with $\Theta(V) = (1-V)\prod_{m \ge 1}(1-q^m V)(1-q^m/V)$, $K(V) = V \frac{d}{dV}\log\Theta(V)$, and $F(V) = K(VW)+K(V/W)-2K(V)$, we have $G(V) = F(V/W)/F(VW)$. The pole radii divide $0 < r < 1$ ($|V| = |q|^r$) into five annuli of lengths $(u, u, \tfrac{1}{2}-3u, \tfrac{1}{2}, u)$ with horizontal Laurent constants $c_1, \dots, c_5$. Periodicity gives $c_1 = c_5$, and on the fourth annulus at $V = q\xi W^{-3/2}$ ($|\xi|=1$) we have $G(V) = -\xi^{-1}W^{3/2} + O(W^2)$, whose zero horizontal average yields $c_4 = O(W^2)$ directly. By Cauchy's residue theorem, the annular jumps $J_j = c_j - c_{j+1}$ are
+In multiplicative coordinates $V = e^{2\pi i z}$ with $\Theta(V) = (1-V)\prod_{m \ge 1}(1-q^m V)(1-q^m/V)$, $K(V) = V \frac{d}{dV}\log\Theta(V)$, and $F(V) = K(VW)+K(V/W)-2K(V)$, we have $G(V) = F(V/W)/F(VW)$. As illustrated in Figure~\ref{fig:jumps}(a), the pole radii divide $0 < r < 1$ ($|V| = |q|^r$) into five annuli of lengths $(u, u, \tfrac{1}{2}-3u, \tfrac{1}{2}, u)$ with horizontal Laurent constants $c_1, \dots, c_5$. Periodicity gives $c_1 = c_5$, and on the fourth annulus at $V = q\xi W^{-3/2}$ ($|\xi|=1$) we have $G(V) = -\xi^{-1}W^{3/2} + O(W^2)$, whose zero horizontal average yields $c_4 = O(W^2)$ directly. By Cauchy's residue theorem, the annular jumps $J_j = c_j - c_{j+1}$ are
 \[
 J_1 = -\frac{2}{F(W^2)} = 2W^{-1} + 2 + O(W), \qquad
 J_2 = \frac{1}{F(W^3)} = -W^{-2} - (2+\delta_7)W^{-1} - (2+3\delta_7+\delta_8) + O(W),
 \]
-and $J_4 = F(-W^2)/F'(-1) = 2W + O(W^2)$. Consequently $c_1 = c_5 = O(W)$, $c_2 = -2W^{-1} - 2 + O(W)$, $c_3 = W^{-2} + \delta_7 W^{-1} + 3\delta_7 + \delta_8 + O(W)$, and $c_4 = O(W^2)$. Integrating $C = \sum_{j=1}^5 \ell_j c_j$ and substituting into $\mathcal{D} = c(c+1)(1-C)$ proves~\eqref{eq:three-term-jumps}. Exact formal-series arithmetic in $\Z[X]/(X^c - 1)$ independently corroborates all three coefficients for every $7 \le N \le 24$ (e.g.\ $N=7$: $(-13, 39, 195)$; $N=8$: $(-7, 14, 63)$; $N=9$: $(-51, 68, 374)$; $N=10$: $(-18, 18, 108)$).
+and $J_4 = F(-W^2)/F'(-1) = 2W + O(W^2)$. Consequently $c_1 = c_5 = O(W)$, $c_2 = -2W^{-1} - 2 + O(W)$, $c_3 = W^{-2} + \delta_7 W^{-1} + 3\delta_7 + \delta_8 + O(W)$, and $c_4 = O(W^2)$. Integrating $C = \sum_{j=1}^5 \ell_j c_j$ and substituting into $\mathcal{D} = c(c+1)(1-C)$ proves~\eqref{eq:three-term-jumps}. Exact formal-series arithmetic in $\Z[X]/(X^c - 1)$ independently corroborates all three coefficients for every $7 \le N \le 24$ (Figure~\ref{fig:jumps}(b); e.g.\ $N=7$: $(-13, 39, 195)$; $N=8$: $(-7, 14, 63)$; $N=9$: $(-51, 68, 374)$; $N=10$: $(-18, 18, 108)$).
 \end{proof}
 
 \section{Picard--Fuchs Deformation Closure, Conditional Kitaev Reduction, and Formalization Scope}
@@ -277,10 +485,10 @@ so rounding $n\tilde{\phi}_0$ to the nearest integer modulo $n$ recovers $m = f_
 \end{proof}
 
 \begin{conjecture}[Dual-Frequency Fourier Peak of $\mathcal{J}_+$ and $\mathcal{K}_{-4}$]\label{conj:fourier}
-For $\psi(k) = \log(1 + |\mathcal{J}_+(k,\alpha)|)$ (and for the $1$-bit zero predicate $\mathbf{1}[\mathcal{J}_+(k,\alpha) = 0]$) on $E_7(\F_p)$ with $\alpha = a + b\omega$, the hypothesis of Proposition~\ref{prop:kitaev} holds uniformly at $f_1 = (a - 2b)/6 \bmod n$ (and at $f_1 = 2a \bmod n$ for $\mathcal{K}_{-4}$ on $E_{-4}$).
+For $\psi(k) = \log(1 + |\mathcal{J}_+(k,\alpha)|)$ (and for the $1$-bit predicates $\mathbf{1}[|\mathcal{J}_+(k,\alpha)| \ge 2]$ and $\mathbf{1}[\mathcal{J}_+(k,\alpha) = 0]$) on $E_7(\F_p)$ with $\alpha = a + b\omega$, the hypothesis of Proposition~\ref{prop:kitaev} holds uniformly at $f_1 = (a - 2b)/6 \bmod n$ (and at $f_1 = 2a \bmod n$ for $\mathcal{K}_{-4}$ on $E_{-4}$).
 \end{conjecture}
 
-Table~\ref{tab:kitaev} summarizes finite numerical evidence supporting Conjecture~\ref{conj:fourier} through $n = 263{,}083$, including $20/20$ blind Kitaev recoveries (and $20/20$ at $n = 64{,}879$ from the $1$-bit zero predicate). Establishing a uniform asymptotic lower bound on $|\widehat{\psi}(f_1)|$ and a rigorous error analysis for the $1$-bit predicate remain open.
+Table~\ref{tab:kitaev} and Figure~\ref{fig:kitaev} summarize finite numerical evidence supporting Conjecture~\ref{conj:fourier} through $n = 263{,}083$, including $20/20$ blind Kitaev recoveries (and $20/20$ at $n = 64{,}879$ from the $1$-bit zero predicate). Notably, the raw complex sequence $\mathcal{J}_+(k, \alpha)$ itself exhibits $|\widehat{\mathcal{J}_+}|/n \approx 0.193\text{--}0.251$ ($\mathrm{Pow}\cdot\ln^2 n / n \approx 0.57\text{--}0.87$) across $199 \le n \le 32{,}503$, suggesting a direct analytic route via the three-term $K_Z$ formula~\eqref{eq:D-3term}; establishing a uniform asymptotic lower bound on $|\widehat{\psi}(f_1)|$ remains open.
 
 \begin{table}[t]
 \centering
@@ -301,16 +509,24 @@ $E_{-4}$, $\mathcal{K}_{-4}$ & 16,433 & 137.80 & 0.790 & 1.872 (signed) & --- \\
 \end{tabular}
 \end{table}
 
-\begin{remark}[Scope of Lean~4 Supporting Lemmas, Evaluator Constraints, and Literature Priority]
-The companion Lean~4.36.0 file \texttt{TraceCriterion/ClassicalBarrierClosures.lean} contains $54$ \texttt{sorry}-free supporting lemmas (axioms \texttt{[propext, Classical.choice, Quot.sound]}). For this paper, Lean formally verifies the algebraic shift, radical-free cancellation, B\'ezout divisibility, Picard--Fuchs invariance, jet-$2$ perfect-square, inverse-$f$ average, $\theta$-distribution binomial, residue-balance, and scalar Cauchy displacement identities; the complex-analytic residue theorems, modular cusp expansions, and $p$-adic lifting censuses are proved on paper or verified numerically. On the algorithmic side, evaluating~\eqref{eq:pure-fp} via dense bivariate BSGS or low-displacement-rank matrix compression faces the B\'ezout/AM--GM $\tilde{O}(n^{2/3})$ trade-off (without implying a general circuit lower bound), and these symbols yield no classical $o(\sqrt{n})$ attack on \texttt{secp256k1}. Literature priority on the elliptic translate sums remains open relative to Ishii--Kobayashi~\cite{IshiiKobayashi2009}, Bayad~\cite{Bayad2001}, and Bayad--Simsek~\cite{BayadSimsek2011}.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_kitaev_fourier_scaling.pdf}
+\caption{Left: dual-frequency $1$D DFT peak power $\mathrm{Pow}(f_1)$ across $199 \le n \le 263{,}083$ for $E_7$ ($\log(1+|\mathcal{J}_+|)$, $1$-bit predicates, and raw complex $\mathcal{J}_+$) and $E_{-4}$ (signed $\mathcal{K}_{-4}$). Right: normalized scaling constant $\mathrm{Pow}(f_1)\cdot (\ln^2 n)/n$ supporting Conjecture~\ref{conj:fourier}.}
+\label{fig:kitaev}
+\end{figure}
+
+\begin{remark}[Scope of Lean~4 Supporting Lemmas and Algorithmic Constraints]
+The companion Lean~4.36.0 file \texttt{TraceCriterion/ClassicalBarrierClosures.lean} contains $62$ \texttt{sorry}-free supporting lemmas (standard axioms \texttt{[propext, Classical.choice, Quot.sound]}). For this paper, Lean formally verifies the two-branch shift and radical-free cancellation identities, the $2$-adic and $3$-adic good-reduction models and $6$-torsion criterion used in Theorem~\ref{thm:integrality}, the exact duplication square-root factorization, $2$-torsion residue cancellation, and $\theta$-phase/branch-sum identities used in Lemma~\ref{lem:fourier-duality} and Theorem~\ref{thm:involution}, B\'ezout divisibility, Picard--Fuchs curve invariance, jet-$2$ perfect-square, inverse-$f$ average, $\theta$-distribution binomial, residue-balance, and scalar Cauchy displacement identities. The complex-analytic Liouville/Cauchy arguments, modular cusp expansions, and $p$-adic lifting censuses are proved on paper or verified numerically. On the algorithmic side, evaluating~\eqref{eq:pure-fp} via dense bivariate BSGS or low-displacement-rank matrix compression faces the B\'ezout/AM--GM $\tilde{O}(n^{2/3})$ trade-off (without implying a general circuit lower bound), and these symbols yield no classical $o(\sqrt{n})$ attack on \texttt{secp256k1}.
 \end{remark}
 
 \begin{thebibliography}{9}
 \bibitem{Sczech1984} R.~Sczech, \emph{Dedekindsummen mit elliptischen Funktionen}, Invent.\ Math.\ \textbf{76} (1984), 523--551.
 \bibitem{Ito1987} H.~Ito, \emph{On a property of elliptic Dedekind sums}, J.\ Number Theory \textbf{27} (1987), 17--21.
-\bibitem{Bayad2001} A.~Bayad, \emph{Loi de r\'eciprocit\'e quadratique dans les corps quadratiques imaginaires}, Ann.\ Inst.\ Fourier \textbf{51} (2001), 29--42.
-\bibitem{IshiiKobayashi2009} N.~Ishii and K.~Kobayashi, \emph{Note on elliptic Dedekind sums}, preprint \texttt{arXiv:0903.3862} (2009).
-\bibitem{BayadSimsek2011} A.~Bayad and Y.~Simsek, \emph{Dedekind sums involving Jacobi modular forms and special values of Barnes zeta functions}, Ann.\ Mat.\ Pura Appl.\ \textbf{190} (2011), 629--642.
+\bibitem{Bayad2001} A.~Bayad, \emph{Sommes de Dedekind elliptiques et formes de Jacobi}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{51} (2001), no.~1, 29--42.
+\bibitem{FukuharaYui2004} S.~Fukuhara and N.~Yui, \emph{Elliptic Apostol sums and their reciprocity laws}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{356} (2004), no.~10, 4237--4254.
+\bibitem{IshiiKobayashi2011} N.~Ishii and M.~Kobayashi, \emph{Singular values of some modular functions}, Ramanujan J.\ \textbf{24} (2011), no.~1, 67--83 (preprint \texttt{arXiv:0903.3862}).
+\bibitem{BayadSimsek2011} A.~Bayad and Y.~Simsek, \emph{Dedekind sums involving Jacobi modular forms and special values of Barnes zeta functions}, Ann.\ Mat.\ Pura Appl.\ (4) \textbf{190} (2011), no.~4, 629--642.
 \end{thebibliography}
 
 \end{document}

@@ -157,6 +157,154 @@ class TestEcdlpBarriers(unittest.TestCase):
         self.assertGreater(res["wagner_pos_ctrl_Zp_amp"], 3.5)
         self.assertTrue(res["general_r_ksum_threshold_verified"])
 
+    def test_unconditional_integrality_models_and_composite_moduli(self):
+        """Verify 2-adic/3-adic good-reduction identities (Theorem 3.3) and exact
+        Z[omega]-integrality + duplication-conjugation involution (Theorem 3.6)
+        on rational c=5 and composite Eisenstein c=-5+3*omega (N=49)."""
+        import sympy as sp
+        import mpmath as mp
+
+        # Exact algebraic verification of 2-adic and 3-adic good-reduction models
+        u, x0, y0, r, xp, yp = sp.symbols("u x0 y0 r xp yp")
+        e2 = sp.expand((2 * y0 + 1) ** 2 - ((u**2 * x0) ** 3 + 1)).subs(u**6, 4)
+        self.assertEqual(sp.expand(e2 - 4 * (y0**2 + y0 - x0**3)), 0)
+        e3 = sp.expand((r**3 * yp) ** 2 - ((r**2 * xp - 1) ** 3 + 1))
+        diff3 = sp.expand(e3 - 3 * r**2 * (yp**2 - (xp**3 - r**2 * xp**2 + xp))).subs(r**6, 3 * r**2).subs(r**4, 3)
+        self.assertEqual(sp.expand(diff3), 0)
+
+        # Complex-analytic check on E_1: y^2 = x^3 + 1 for c = -5 + 3*omega (N=49, composite!)
+        mp.mp.dps = 25
+        tau = mp.mpc(-0.5, mp.sqrt(3) / 2)
+        q = mp.exp(1j * mp.pi * tau)
+        t2, t3, t4 = mp.jtheta(2, 0, q), mp.jtheta(3, 0, q), mp.jtheta(4, 0, q)
+        e1 = (mp.pi**2 / 3) * (t3**4 + t4**4)
+        e2v = (mp.pi**2 / 3) * (t2**4 - t4**4)
+        e3v = -(mp.pi**2 / 3) * (t2**4 + t3**4)
+        s = (mp.re(4 * e1 * e2v * e3v) / 4) ** (mp.mpf(1) / 6) * mp.exp(1j * mp.pi / 6)
+        eta1 = -(mp.pi**2 / 3) * (mp.jtheta(1, 0, q, derivative=3) / mp.jtheta(1, 0, q, derivative=1))
+
+        def xy_of(u_val):
+            z = mp.pi * u_val
+            th1 = mp.jtheta(1, z, q)
+            r1 = mp.jtheta(1, z, q, derivative=1) / th1
+            r2 = mp.jtheta(1, z, q, derivative=2) / th1
+            r3 = mp.jtheta(1, z, q, derivative=3) / th1
+            xv = (-eta1 - mp.pi**2 * (r2 - r1**2)) / s**2
+            yv = (-mp.pi**3 * (r3 - 3 * r1 * r2 + 2 * r1**3)) / (2 * s**3)
+            return xv, yv
+
+        c = -5 + 3 * tau  # pi_7^2, N(c) = 49, delta_c = tau^2
+        Nc = 49
+        dc = tau**2
+        pts, seen = [], set()
+        for m in range(-10, 11):
+            for n_i in range(-10, 11):
+                u0 = (m + n_i * tau) / c
+                br = mp.im(u0) / mp.im(tau)
+                ar = mp.re(u0) - br * mp.re(tau)
+                am = ar - mp.floor(ar + mp.mpf("1e-12"))
+                bm = br - mp.floor(br + mp.mpf("1e-12"))
+                key = (int(mp.nint(am * Nc)), int(mp.nint(bm * Nc)))
+                if key not in seen:
+                    seen.add(key)
+                    if key != (0, 0):
+                        pts.append(am + bm * tau)
+        self.assertEqual(len(pts), 48)
+
+        def J_plus_c(k_val):
+            tot = mp.mpc(0)
+            for u0 in pts:
+                x, y = xy_of(u0)
+                xk, yk = xy_of(k_val * u0)
+                tot += 9 * x * (yk - y) / (xk * y * (8 - x**3))
+            return tot / (3 * mp.sqrt(-3) * c)
+
+        # Check integrality & involution at k = 3 and 2 * 3^-1 mod 49 = 17
+        J3 = J_plus_c(3)
+        J17 = J_plus_c(17)
+        # Verify J3 in Z[omega]
+        v3 = mp.im(J3) / (mp.sqrt(3) / 2)
+        u3 = mp.re(J3) + 0.5 * v3
+        self.assertLess(abs(u3 - mp.nint(u3)), 1e-18)
+        self.assertLess(abs(v3 - mp.nint(v3)), 1e-18)
+        # Verify exact duplication-conjugation involution J_+(17, c) == delta_c * conj(J_+(3, c))
+        self.assertLess(abs(J17 - dc * mp.conj(J3)), 1e-18)
+
+    def test_finite_fourier_self_duality_and_three_term_formula(self):
+        """Verify Lemma 3.5 (finite Fourier self-duality of Z and 1/f on ker[c] and ker[theta*c])
+        and Theorem 3.6's exact three-term K_Z decomposition on c = 6 + omega (N = 31)."""
+        import mpmath as mp
+
+        mp.mp.dps = 25
+        tau = mp.mpc(-0.5, mp.sqrt(3) / 2)
+        theta = 1 - tau
+        thetab = 1 - mp.conj(tau)
+        q = mp.exp(1j * mp.pi * tau)
+        t2, t3, t4 = mp.jtheta(2, 0, q), mp.jtheta(3, 0, q), mp.jtheta(4, 0, q)
+        e1 = (mp.pi**2 / 3) * (t3**4 + t4**4)
+        e2v = (mp.pi**2 / 3) * (t2**4 - t4**4)
+        e3v = -(mp.pi**2 / 3) * (t2**4 + t3**4)
+        s = (mp.re(4 * e1 * e2v * e3v) / 4) ** (mp.mpf(1) / 6) * mp.exp(1j * mp.pi / 6)
+        eta1 = -(mp.pi**2 / 3) * (mp.jtheta(1, 0, q, derivative=3) / mp.jtheta(1, 0, q, derivative=1))
+
+        def wp_Z(u_val):
+            z = mp.pi * u_val
+            th1 = mp.jtheta(1, z, q)
+            r1 = mp.jtheta(1, z, q, derivative=1) / th1
+            r2 = mp.jtheta(1, z, q, derivative=2) / th1
+            r3 = mp.jtheta(1, z, q, derivative=3) / th1
+            xv = (-eta1 - mp.pi**2 * (r2 - r1**2)) / s**2
+            yv = (-mp.pi**3 * (r3 - 3 * r1 * r2 + 2 * r1**3)) / (2 * s**3)
+            Zv = (mp.pi * r1 + mp.pi * (u_val - mp.conj(u_val)) / mp.im(tau)) / s
+            return xv, yv, Zv
+
+        c = 6 + tau  # N = 31, delta_c = tau
+        Nc = 31
+        dc = tau
+        pts = [mp.mpc(m) / c for m in range(1, Nc)]
+        data = [(u0, *wp_Z(u0)) for u0 in pts]
+
+        # Lemma 3.4: Z_hat(Q) = c * Z(Q) and (1/f)_hat(Q) = delta_c * c / f(Q/2)
+        v = mp.conj(pts[0])
+        vh = 16 * v  # 2 * 16 == 1 mod 31
+        psi = [mp.exp(2 * mp.pi * 1j * mp.im(c * u0 * mp.conj(v)) / mp.im(tau)) for u0, *_ in data]
+        Z_hat = sum(Z * p for (_, _, _, Z), p in zip(data, psi))
+        invf_hat = sum((x / y) * p for (_, x, y, _), p in zip(data, psi))
+        _, _, Zq = wp_Z(v)
+        xh, yh, _ = wp_Z(vh)
+        self.assertLess(abs(Z_hat - c * Zq), 1e-18)
+        self.assertLess(abs(invf_hat - dc * c * (xh / yh)), 1e-18)
+
+        # Theorem 3.5 Step 2: Three-term K_Z decomposition at k = 3
+        tc = theta * c  # norm 93
+        pts_tc, seen = [], set()
+        for m in range(-12, 13):
+            for n_i in range(-12, 13):
+                u0 = (m + n_i * tau) / tc
+                br = mp.im(u0) / mp.im(tau)
+                ar = mp.re(u0) - br * mp.re(tau)
+                am = ar - mp.floor(ar + mp.mpf("1e-12"))
+                bm = br - mp.floor(br + mp.mpf("1e-12"))
+                key = (int(mp.nint(am * 93)), int(mp.nint(bm * 93)))
+                if key not in seen:
+                    seen.add(key)
+                    if key != (0, 0):
+                        pts_tc.append(am + bm * tau)
+        self.assertEqual(len(pts_tc), 92)
+
+        def invf_s(u0):
+            x, y, _ = wp_Z(u0)
+            return mp.mpc(0) if abs(x) < 1e-18 else x / y
+
+        k = 3
+        a_plus = k + c  # 3 + (6+tau) = 9+tau == 1 mod theta!
+        D_dir = sum(9 * x * (wp_Z(k * u0)[1] - y) / (wp_Z(k * u0)[0] * y * (8 - x**3)) for u0, x, y, _ in data)
+        KZ_k = sum(wp_Z(k * u0)[2] * (x / y) for u0, x, y, _ in data)
+        KZ_thk = sum(wp_Z(theta * k * u0)[2] * (x / y) for u0, x, y, _ in data)
+        KZ_p = sum(wp_Z(a_plus * u0)[2] * invf_s(u0) for u0 in pts_tc)
+        D_3term = -mp.mpf(3) / 2 * KZ_k + (3 * theta / 4) * KZ_thk + mp.mpf(3) / 4 * KZ_p
+        self.assertLess(abs(D_dir - D_3term), 1e-18)
+
 
 if __name__ == "__main__":
     unittest.main()

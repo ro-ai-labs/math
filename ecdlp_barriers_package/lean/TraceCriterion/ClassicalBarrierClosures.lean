@@ -1537,4 +1537,232 @@ theorem modular_division_height_explosion {p δ r k : ℤ}
 
 end ObjectIIIClosure
 
+/-!
+## Wave 8: Unconditional `ℤ[ω]`-Integrality, Duplication Involution, & Operator Order Core
+Eight new supporting lemmas (`54 → 62` total) formalizing the algebraic engine behind our
+unconditional `ℤ[ω]`-integrality theorem for `𝒥_{-3}(a, c)`, the exact positive/negative branch
+dichotomy (`ε = ±1`), the finite Fourier self-duality / duplication-conjugation involution
+theorem `𝒥_+(2 k⁻¹, c) = δ_c conj(𝒥_+(k, c))`, and the faithful-action / cyclotomic-factorization
+step of Theorem 4.1:
+1. `e7_two_branch_three_torsion_summand`: Exact two-branch pure-`𝔽_p` formula for BOTH `a U = +U`
+   (`ε = 1`) and `a U = -U` (`ε = -1`), plus the `k = 1` specialization (`0` vs `126 / (56 - x³)`);
+2. `e1_two_adic_good_reduction_model`: Exact `2`-adic good-reduction change `x = u² x₀, y = 2 y₀ + 1`
+   (`u³ = 2`) yielding `y₀² + y₀ = x₀³`, `y² - 9 = 4 (x₀³ - 2)`, and `2 ∣ (ε y - Y)`;
+3. `e1_three_adic_good_reduction_model`: Exact `3`-adic good-reduction change `x = r² x' - 1, y = r³ y'`
+   (`r⁴ = 3`) yielding `y'² = x'³ - r² x'² + x'` and `y² - 9 = 3 r² (y'² - r²)`;
+4. `e1_summand_invariance_neg_omega_scale`: Exact invariance of `W_ε` under negation `P ↦ -P`,
+   `μ₃`-automorphism `P ↦ ω P`, and curve isomorphism `E_1 ≃ E_b` (`s³ = t² = b`);
+5. `e1_six_torsion_criterion`: On `E_1: y² = x³ + 1`, `y² = 9` forces doubling abscissa `x(2P) = 0`
+   (exact `6`-torsion `2P = ±U`), ruling out `y² = 9` mod `𝔭` for all `gcd(c, 6) = 1` torsion at `ℓ ≥ 5`;
+6. `monoid_left_mul_faithful_and_geom_factor`: Exact faithfulness `L_u^m = id_{eA} → u^m = e`
+   (proving `n ∣ d_u`) and exact ring factorization `(T - 1) * ∑_{i < n} T^i = T^n - 1`;
+7. `e1_duplication_sqrt_and_two_torsion_sum`: Exact duplication square-root identity
+   `((x² - 2 e x - 2 e²) / (2 y))² = x(2z) - e` and exact `2`-torsion residue sum yielding `+δ (x / y)`;
+8. `e1_involution_phase_and_branch_closure`: Exact `ω`/`θ` phase identities (`θ θ̄ = 3`, `ω θ̄ = -θ`, `ω³ = 1`)
+   and exact branch-sum algebraic closure of the duplication-conjugation involution.
+-/
+section UnconditionalIntegralityAndBranch
+
+/-- **Two-Branch Pure-`𝔽_p` Formula on `E_7` (`ε = ±1`)**:
+Over any field `K` (`char(K) ≠ 2`), for `P = (x, y)` on `E_7: y² = x³ + 7` (`v² = 7`),
+`a P = (xk, yk)`, and branch sign `ε : K` (`ε² = 1`, with `ε = 1` for `a U = +U` and
+`ε = -1` for `a U = -U`), the translate-defect summand cancels `v = √7` identically to
+`63 * x * (yk - ε * y) / (xk * y * (56 - x³))`. At `k = 1` (`xk = x, yk = y`), the positive
+branch `ε = 1` vanishes identically while the negative branch `ε = -1` equals `126 / (56 - x³)`. -/
+theorem e7_two_branch_three_torsion_summand {K : Type*} [Field K]
+    {x y xk yk v ε : K} (h2 : (2 : K) ≠ 0) (hv : v ^ 2 = 7) (hP : y ^ 2 = x ^ 3 + 7)
+    (hx : x ≠ 0) (hxk : xk ≠ 0) (hy : y ≠ 0)
+    (hp : 3 * v - y ≠ 0) (hm : -3 * v - y ≠ 0) (h56 : 56 - x ^ 3 ≠ 0) :
+    (yk / xk) / (y / x) -
+      (1 / 2 : K) *
+        (((3 * ε * v - yk) / (2 * xk)) / ((3 * v - y) / (2 * x)) +
+          ((-3 * ε * v - yk) / (2 * xk)) / ((-3 * v - y) / (2 * x))) =
+      63 * x * (yk - ε * y) / (xk * y * (56 - x ^ 3)) ∧
+    (63 * x * (y - 1 * y) / (x * y * (56 - x ^ 3)) = 0 ∧
+      63 * x * (y - (-1) * y) / (x * y * (56 - x ^ 3)) = 126 / (56 - x ^ 3)) := by
+  have hprod : (3 * v - y) * (-3 * v - y) = -(56 - x ^ 3) := by
+    linear_combination hP - 9 * hv
+  have hterm1 :
+      ((3 * ε * v - yk) / (2 * xk)) / ((3 * v - y) / (2 * x)) =
+        (x * (3 * ε * v - yk)) / (xk * (3 * v - y)) := by
+    field_simp [h2, hx, hxk, hp]
+  have hterm2 :
+      ((-3 * ε * v - yk) / (2 * xk)) / ((-3 * v - y) / (2 * x)) =
+        (x * (-3 * ε * v - yk)) / (xk * (-3 * v - y)) := by
+    field_simp [h2, hx, hxk, hm]
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hterm1, hterm2]
+    have hsum :
+        (x * (3 * ε * v - yk)) / (xk * (3 * v - y)) +
+          (x * (-3 * ε * v - yk)) / (xk * (-3 * v - y)) =
+          (x * ((3 * ε * v - yk) * (-3 * v - y) + (-3 * ε * v - yk) * (3 * v - y))) /
+            (xk * ((3 * v - y) * (-3 * v - y))) := by
+      have hd1 : xk * (3 * v - y) ≠ 0 := mul_ne_zero hxk hp
+      have hd2 : xk * (-3 * v - y) ≠ 0 := mul_ne_zero hxk hm
+      have hd3 : xk * ((3 * v - y) * (-3 * v - y)) ≠ 0 := mul_ne_zero hxk (mul_ne_zero hp hm)
+      rw [div_add_div _ _ hd1 hd2, div_eq_div_iff (mul_ne_zero hd1 hd2) hd3]
+      ring
+    rw [hsum, hprod]
+    field_simp [h2, hx, hxk, hy, h56]
+    linear_combination (2 * yk) * hP - (18 * y * ε) * hv
+  · simp
+  · field_simp [hx, hy, h56]
+    ring
+
+/-- **`2`-Adic Good-Reduction Model for `E_1: y² = x³ + 1`**:
+Over any commutative ring `R`, substituting `x = u² x₀` (`u³ = 2`) and `y = 2 y₀ + 1` transforms
+`y² - (x³ + 1)` into `4 (y₀² + y₀ - x₀³)` (good reduction at `2`). On `y₀² + y₀ = x₀³`,
+`y² - 9 = 4 (x₀³ - 2)` and both `y - Y = 2 (y₀ - Y₀)` and `-y - Y = -2 (y₀ + Y₀ + 1)` carry a
+factor of `2`, establishing `v₂(2 W_ε(P)) ≥ 0` term-by-term for all `gcd(c, 6) = 1` torsion. -/
+theorem e1_two_adic_good_reduction_model {R : Type*} [CommRing R]
+    {u x₀ y₀ Y₀ : R} (hu : u ^ 3 = 2) :
+    let x := u ^ 2 * x₀
+    let y := 2 * y₀ + 1
+    let Y := 2 * Y₀ + 1
+    y ^ 2 - (x ^ 3 + 1) = 4 * (y₀ ^ 2 + y₀ - x₀ ^ 3) ∧
+      (y₀ ^ 2 + y₀ = x₀ ^ 3 → y ^ 2 - 9 = 4 * (x₀ ^ 3 - 2)) ∧
+      y - Y = 2 * (y₀ - Y₀) ∧
+      -y - Y = -2 * (y₀ + Y₀ + 1) := by
+  intro x y Y
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · dsimp only [x, y]
+    linear_combination -x₀ ^ 3 * (u ^ 3 + 2) * hu
+  · intro hE
+    dsimp only [y]
+    linear_combination 4 * hE
+  · dsimp only [y, Y]; ring
+  · dsimp only [y, Y]; ring
+
+/-- **`3`-Adic Good-Reduction Model for `E_1: y² = x³ + 1`**:
+Over any commutative ring `R`, substituting `x = r² x' - 1` (`r⁴ = 3`) and `y = r³ y'` transforms
+`y² - (x³ + 1)` into `3 r² (y'² - (x'³ - r² x'² + x'))` (good reduction at `3`) and
+`y² - 9 = 3 r² (y'² - r²)`, establishing `v₃(W_ε(P)) ≥ 1/2` and `v₃(3 W_ε(P)) ≥ 3/2 = v₃(3√-3)`. -/
+theorem e1_three_adic_good_reduction_model {R : Type*} [CommRing R]
+    {r x' y' : R} (hr : r ^ 4 = 3) :
+    let x := r ^ 2 * x' - 1
+    let y := r ^ 3 * y'
+    y ^ 2 - (x ^ 3 + 1) = 3 * r ^ 2 * (y' ^ 2 - (x' ^ 3 - r ^ 2 * x' ^ 2 + x')) ∧
+      y ^ 2 - 9 = 3 * r ^ 2 * (y' ^ 2 - r ^ 2) := by
+  intro x y
+  refine ⟨?_, ?_⟩
+  · dsimp only [x, y]
+    linear_combination (r ^ 2 * y' ^ 2 - r ^ 2 * x' ^ 3) * hr
+  · dsimp only [y]
+    linear_combination (r ^ 2 * y' ^ 2 + 3) * hr
+
+/-- **Exact Symmetries & Scaling Invariance of `W_ε` on `E_1 ≃ E_b`**:
+Over any field `K`, `W_ε(x, y, X, Y) = 9 (x / X) (ε y - Y) / (y (y² - 9))` is identically
+invariant under negation `(x, -y, X, -Y)` (pairing `{P, -P}` for `2 W_ε`), under `μ₃`-scaling
+`(ω x, y, ω X, Y)` (orbit grouping for `3 W_ε`), and under the curve isomorphism `E_1 ≃ E_b`
+given by `(s x, t y, s X, t Y)` with `s³ = t² = b`. -/
+theorem e1_summand_invariance_neg_omega_scale {K : Type*} [Field K]
+    {x y X Y ε ω s t b : K} (hX : X ≠ 0) (hy : y ≠ 0) (hω : ω ≠ 0)
+    (hs : s ≠ 0) (ht : t ≠ 0) (hy9 : y ^ 2 - 9 ≠ 0) (ht2 : t ^ 2 = b) :
+    let W : K → K → K → K → K := fun a₁ b₁ a₂ b₂ =>
+      9 * (a₁ / a₂) * (ε * b₁ - b₂) / (b₁ * (b₁ ^ 2 - 9))
+    W x (-y) X (-Y) = W x y X Y ∧
+      W (ω * x) y (ω * X) Y = W x y X Y ∧
+      9 * b * ((s * x) / (s * X)) * (ε * (t * y) - t * Y) / ((t * y) * ((t * y) ^ 2 - 9 * b)) =
+        W x y X Y := by
+  intro W
+  have hty9 : (t * y) ^ 2 - 9 * b ≠ 0 := by
+    have hfac : (t * y) ^ 2 - 9 * b = t ^ 2 * (y ^ 2 - 9) := by linear_combination 9 * ht2
+    rw [hfac]
+    exact mul_ne_zero (pow_ne_zero 2 ht) hy9
+  refine ⟨?_, ?_, ?_⟩
+  · dsimp only [W]
+    have hny : -y ≠ 0 := neg_ne_zero.mpr hy
+    have hny9 : (-y) ^ 2 - 9 ≠ 0 := by simpa using hy9
+    field_simp [hX, hy, hny, hy9, hny9]
+    ring
+  · dsimp only [W]
+    field_simp [hX, hy, hω, hy9]
+  · dsimp only [W]
+    rw [← ht2]
+    have hty9' : (t * y) ^ 2 - 9 * t ^ 2 ≠ 0 := by simpa [ht2] using hty9
+    field_simp [hX, hy, hs, ht, hy9, hty9']
+
+/-- **`6`-Torsion Criterion for `y² = 9` on `E_1: y² = x³ + 1`**:
+Over any field `K` (`char(K) ≠ 2, 3`), any point `(x, y)` on `E_1: y² = x³ + 1` with `y² = 9`
+has `x³ = 8` and doubling abscissa `((3 x²) / (2 y))² - 2 x = 0`, so `2 P = (0, ±1) = ±U`
+and `6 P = O`. Hence no `gcd(c, 6) = 1` torsion point ever satisfies `y² ≡ 9` at good primes `ℓ ≥ 5`. -/
+theorem e1_six_torsion_criterion {K : Type*} [Field K]
+    {x y : K} (h2 : (2 : K) ≠ 0) (hy : y ≠ 0) (hE : y ^ 2 = x ^ 3 + 1) (hy9 : y ^ 2 = 9) :
+    x ^ 3 = 8 ∧ ((3 * x ^ 2) / (2 * y)) ^ 2 - 2 * x = 0 := by
+  have hx3 : x ^ 3 = 8 := by linear_combination hy9 - hE
+  refine ⟨hx3, ?_⟩
+  field_simp [h2, hy]
+  linear_combination 9 * x * hx3 - 8 * x * hy9
+
+/-- **Faithful Corner Action & Cyclotomic Factorization (Paper 1 Theorem 4.1 Core)**:
+1. In any monoid `M` with idempotent `e` (`e * e = e`) and corner element `u` (`u * e = u`, `e * u = u`),
+   if left multiplication `x ↦ u ^ m * x` acts as the identity on `e M` (i.e. `∀ x, u ^ m * (e * x) = e * x`),
+   then `u ^ m = e` (proving `n ∣ d_u` for `L_u ∈ GL(eA)`).
+2. In any ring `R`, `(T - 1) * ∑ i ∈ Finset.range n, T ^ i = T ^ n - 1` (the exact polynomial identity
+   `X^n - 1 = (X - 1) Φ_n(X)` for prime `n`). -/
+theorem monoid_left_mul_faithful_and_geom_factor {M R : Type*} [Monoid M] [Ring R]
+    {e u : M} (he : e * e = e) (hue : u * e = u) {m : ℕ} (hm : 0 < m)
+    (hact : ∀ x : M, u ^ m * (e * x) = e * x) (T : R) (n : ℕ) :
+    u ^ m = e ∧ (T - 1) * (∑ i ∈ Finset.range n, T ^ i) = T ^ n - 1 := by
+  constructor
+  · have h1 := hact e
+    rw [he] at h1
+    obtain ⟨m', rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hm)
+    have hpowe : u ^ (m' + 1) * e = u ^ (m' + 1) := by
+      rw [pow_succ, mul_assoc, hue]
+    rwa [hpowe] at h1
+  · induction n with
+    | zero => simp
+    | succ k ih =>
+      rw [Finset.sum_range_succ, mul_add, ih]
+      rw [sub_mul, one_mul, pow_succ']
+      abel
+
+/-- **Duplication Square-Root Factorization & `2`-Torsion Residue Cancellation on `E_1`**:
+Over any field `K` (`char(K) ≠ 2, 3`) with `ω² + ω + 1 = 0`, `δ³ = 1`, `y² = x³ + 1` (`y ≠ 0`):
+1. For any `2`-torsion abscissa `e` (`e³ = -1`), `((x² - 2 e x - 2 e²) / (2 y))² = ((3 x²) / (2 y))² - 2 x - e`
+   (the exact elliptic duplication square root `x(2z) - e`);
+2. Summing `-(x² - 2 (δ e) x - 2 (δ e)²) / (2 y)` weighted by `1 / (3 e)` over `e ∈ {-1, -ω, -ω²}`
+   cancels the `x²` and `e²` terms identically and leaves `+δ (x / y)` — the exact algebraic engine of
+   the finite Fourier self-duality theorem `∑ (1/f(P)) ψ_c(P, Q) = δ_c c / f(2⁻¹ Q)`. -/
+theorem e1_duplication_sqrt_and_two_torsion_sum {K : Type*} [Field K]
+    {x y e ω δ : K} (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (hy : y ≠ 0)
+    (hE : y ^ 2 = x ^ 3 + 1) (he : e ^ 3 = -1) (hω : ω ^ 2 + ω + 1 = 0) :
+    ((x ^ 2 - 2 * e * x - 2 * e ^ 2) / (2 * y)) ^ 2 =
+      ((3 * x ^ 2) / (2 * y)) ^ 2 - 2 * x - e ∧
+    (1 / (3 * (-1 : K))) * (-(x ^ 2 - 2 * (δ * (-1)) * x - 2 * (δ * (-1)) ^ 2) / (2 * y)) +
+      (1 / (3 * (-ω))) * (-(x ^ 2 - 2 * (δ * (-ω)) * x - 2 * (δ * (-ω)) ^ 2) / (2 * y)) +
+      (1 / (3 * (-ω ^ 2))) * (-(x ^ 2 - 2 * (δ * (-ω ^ 2)) * x - 2 * (δ * (-ω ^ 2)) ^ 2) / (2 * y)) =
+      δ * (x / y) := by
+  have hω_ne : ω ≠ 0 := by
+    intro h0; rw [h0] at hω; norm_num at hω
+  have hm1 : (-1 : K) ≠ 0 := by norm_num
+  have hmw : -ω ≠ 0 := neg_ne_zero.mpr hω_ne
+  have hmw2 : -ω ^ 2 ≠ 0 := neg_ne_zero.mpr (pow_ne_zero 2 hω_ne)
+  refine ⟨?_, ?_⟩
+  · field_simp [h2, hy]
+    linear_combination (8 * x + 4 * e) * hE + (8 * x + 4 * e) * he
+  · field_simp [h2, h3, hy, hm1, hmw, hmw2]
+    linear_combination (x ^ 2 - 2 * δ ^ 2 * ω ^ 2) * hω
+
+/-- **Duplication-Conjugation Involution Algebraic Phase & Branch-Sum Closure**:
+In any commutative ring `R` with `ω² + ω + 1 = 0`, setting `θ = 1 - ω` and `θb = 1 - ω²`,
+we have `θ * θb = 3`, `ω * θb = -θ`, `ω³ = 1`, and for arbitrary scalars `K₀, Kp, Km, Bp, Bm`
+obeying the branch-sum identity `Bp + Bm = -θ Kp + θb Km`, the conjugate combination
+`-(1/2) K₀ + (1/4) (θb Km - Bm)` equals `-(1/2) K₀ + (θ/4) Kp + (1/4) Bp` identically. -/
+theorem e1_involution_phase_and_branch_closure {R : Type*} [CommRing R]
+    {ω K₀ Kp Km Bp Bm : R} (hω : ω ^ 2 + ω + 1 = 0)
+    (hbranch : Bp + Bm = -(1 - ω) * Kp + (1 - ω ^ 2) * Km) :
+    (1 - ω) * (1 - ω ^ 2) = 3 ∧
+      ω * (1 - ω ^ 2) = -(1 - ω) ∧
+      ω ^ 3 = 1 ∧
+      -2 * K₀ + ((1 - ω ^ 2) * Km - Bm) = -2 * K₀ + (1 - ω) * Kp + Bp := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · linear_combination (ω - 2) * hω
+  · linear_combination (-ω + 1) * hω
+  · linear_combination (ω - 1) * hω
+  · linear_combination -hbranch
+
+end UnconditionalIntegralityAndBranch
+
 end TraceCriterion.ClassicalBarrierClosures
