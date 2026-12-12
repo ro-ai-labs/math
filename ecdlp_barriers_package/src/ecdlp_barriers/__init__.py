@@ -5,7 +5,7 @@ prime-field elliptic curves (E_7: y^2 = x^3 + 7 and class-number-1 CM curves).
 """
 from __future__ import annotations
 
-__version__ = "2.2.0"
+__version__ = "2.2.1"
 
 from .arithmetic import (
     HEEGNER_LIST,
