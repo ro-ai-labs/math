@@ -843,6 +843,224 @@ class TestEcdlpBarriers(unittest.TestCase):
         self.assertEqual(bound_floor, 8)
         self.assertLessEqual(bound_floor, 2.53 * math.log2(7) + 1.0)
 
+    def test_pure_algebraic_k4_cocycle_and_256bit_reciprocity(self):
+        """Verify pure-integer O(log N) Gaussian K_{-4}(a, c) cocycle evaluation,
+        primary closed forms K_+(-1), K_+(+-i), and 256-bit zero-constant reciprocity."""
+        import random
+        from ecdlp_barriers.bianchi_knots import (
+            eval_k_neg4_cocycle,
+            eval_k_plus_cocycle,
+            gauss_canon8,
+            gauss_egcd,
+            gauss_norm,
+        )
+
+        # Primary closed forms: K_+(-1) = Im(c)/2, K_+(+i) = (Re-Im-1)/4, K_+(-i) = (-Re-Im+1)/4
+        for c in [(1, 4), (3, 2), (5, 4), (-5, 2), (-7, 4), (-7, 0), (9, 0), (-1, 22), (17, 12)]:
+            self.assertEqual(gauss_canon8(c), (1, 0))
+            cr, ci = c
+            self.assertEqual(eval_k_plus_cocycle((-1, 0), c)[0], ci // 2)
+            self.assertEqual(eval_k_plus_cocycle((0, 1), c)[0], (cr - ci - 1) // 4)
+            self.assertEqual(eval_k_plus_cocycle((0, -1), c)[0], (-cr - ci + 1) // 4)
+
+        # 10 random 256-bit Gaussian reciprocity checks K(a, c) + K(c, a) == 0
+        rng = random.Random(25604)
+        checked = 0
+        while checked < 10:
+            a = (rng.getrandbits(128) | 1, rng.getrandbits(128) & ~1)
+            c = (rng.getrandbits(128) | 1, rng.getrandbits(128) & ~1)
+            if gauss_norm(gauss_egcd(a, c)[0]) != 1:
+                continue
+            k1, st1 = eval_k_neg4_cocycle(a, c)
+            k2, _ = eval_k_neg4_cocycle(c, a)
+            self.assertEqual(k1 + k2, 0)
+            self.assertLessEqual(st1, 260)
+            checked += 1
+
+    def test_schreier_unconditional_certificates_e4_and_fig8(self):
+        """Verify unconditional Schreier-Lemma certificates across all 235 Schreier generators
+        of Gamma(2(1+i)) <| SL_2(Z[i]) and all 886 Schreier generators of Gamma(2*theta) <| SL_2(Z[omega])."""
+        from ecdlp_barriers.bianchi_knots import (
+            certify_figure_eight_schreier_theorem,
+            certify_gaussian_schreier_theorems,
+        )
+
+        g_cert = certify_gaussian_schreier_theorems()
+        self.assertEqual(g_cert["index_sl2_zi"], 384)
+        self.assertEqual(g_cert["schreier_generators"], 235)
+        self.assertEqual(g_cert["k4_integrality_schreier_fails"], 0)
+        self.assertEqual(g_cert["k4_integrality_odd_rep_fails"], 0)
+        self.assertEqual(g_cert["borromean_conjugation_fails"], 0)
+        self.assertEqual(g_cert["borromean_generator_squares"], [2, 0, 0])
+        self.assertEqual(g_cert["whitehead_conjugation_fails"], 0)
+        self.assertEqual(g_cert["whitehead_generator_powers"], [[4, 0], [0, 2]])
+
+        e_cert = certify_figure_eight_schreier_theorem()
+        self.assertEqual(e_cert["index_sl2_zw"], 1440)
+        self.assertEqual(e_cert["schreier_generators"], 886)
+        self.assertEqual(e_cert["fig8_conjugation_fails"], 0)
+        self.assertEqual(e_cert["fig8_X6"], 6)
+        self.assertEqual(e_cert["fig8_Y6"], 6)
+
+    def test_hyperbolic_links_4_1_5_1_2_6_2_3_linking_numbers(self):
+        """Verify exact O(log ||gamma||) linking-number recovery on out-of-sample random words
+        for Figure-Eight Knot (4_1), Whitehead Link (5_1^2), and Borromean Rings (6_2^3), plus
+        all exact group presentations and peripheral longitudes."""
+        import random
+        from ecdlp_barriers.bianchi_knots import (
+            BR_A,
+            BR_B,
+            BR_C,
+            BR_M3,
+            E_I,
+            FIG8_X,
+            FIG8_Y,
+            G_I,
+            WL_X,
+            WL_Y,
+            borromean_rings_linking_numbers,
+            emat_inv,
+            emat_mul,
+            figure_eight_linking_number,
+            gmat_comm,
+            gmat_inv,
+            gmat_mul,
+            whitehead_link_linking_numbers,
+        )
+
+        # Group presentations & peripheral longitudes
+        W_f8 = emat_mul(emat_mul(FIG8_X, emat_inv(FIG8_Y)), emat_mul(emat_inv(FIG8_X), FIG8_Y))
+        self.assertEqual(emat_mul(W_f8, FIG8_X), emat_mul(FIG8_Y, W_f8))
+        self.assertEqual(gmat_mul(gmat_mul(BR_M3, BR_A), gmat_inv(BR_M3)), BR_B)
+        self.assertEqual(gmat_mul(gmat_mul(BR_M3, BR_B), gmat_inv(BR_M3)), BR_C)
+        self.assertEqual(gmat_mul(gmat_mul(BR_M3, BR_C), gmat_inv(BR_M3)), BR_A)
+        self.assertEqual(gmat_comm(BR_A, gmat_comm(gmat_inv(BR_B), BR_C)), G_I)
+        self.assertEqual(gmat_comm(BR_B, gmat_comm(gmat_inv(BR_C), BR_A)), G_I)
+        self.assertEqual(gmat_comm(BR_C, gmat_comm(gmat_inv(BR_A), BR_B)), G_I)
+
+        rng = random.Random(62351241)
+        f8_gens = [(FIG8_X, 1), (emat_inv(FIG8_X), -1), (FIG8_Y, 1), (emat_inv(FIG8_Y), -1)]
+        for _ in range(25):
+            M, lk = E_I, 0
+            for _ in range(rng.randint(5, 25)):
+                g, sgn = rng.choice(f8_gens)
+                M = emat_mul(M, g)
+                lk += sgn
+            self.assertEqual(figure_eight_linking_number(M)[0], lk)
+
+        wl_gens = [(WL_X, 0, 1), (gmat_inv(WL_X), 0, -1), (WL_Y, 1, 1), (gmat_inv(WL_Y), 1, -1)]
+        for _ in range(25):
+            M, exps = G_I, [0, 0]
+            for _ in range(rng.randint(5, 25)):
+                g, idx, sgn = rng.choice(wl_gens)
+                M = gmat_mul(M, g)
+                exps[idx] += sgn
+            self.assertEqual(whitehead_link_linking_numbers(M, use_3term_y=True)[0], (exps[0], exps[1]))
+            self.assertEqual(whitehead_link_linking_numbers(M, use_3term_y=False)[0], (exps[0], exps[1]))
+
+        br_gens = [
+            (BR_A, 0, 1), (gmat_inv(BR_A), 0, -1),
+            (BR_B, 1, 1), (gmat_inv(BR_B), 1, -1),
+            (BR_C, 2, 1), (gmat_inv(BR_C), 2, -1),
+        ]
+        for _ in range(25):
+            M, exps3 = G_I, [0, 0, 0]
+            for _ in range(rng.randint(5, 25)):
+                g, idx, sgn = rng.choice(br_gens)
+                M = gmat_mul(M, g)
+                exps3[idx] += sgn
+            self.assertEqual(borromean_rings_linking_numbers(M)[0], (exps3[0], exps3[1], exps3[2]))
+
+    def test_k4_extremality_small_moduli(self):
+        """Verify exact K_+(k, c) extremality bound |K_+| <= max(|Im|/2, |Re-+Im-1|/4) < sqrt(N)/2
+        exhaustively on all primary Gaussian moduli 1 < N(c) <= 100."""
+        import math
+        from ecdlp_barriers.bianchi_knots import eval_k_plus_cocycle, gauss_canon8, gauss_egcd, gauss_norm
+
+        moduli = [
+            (cr, ci)
+            for cr in range(-11, 12)
+            for ci in range(-11, 12)
+            if 1 < gauss_norm((cr, ci)) <= 100 and gauss_canon8((cr, ci)) == (1, 0)
+        ]
+        self.assertGreater(len(moduli), 20)
+        for c in moduli:
+            cr, ci = c
+            nc = gauss_norm(c)
+            M_c = max(abs(ci) // 2, abs(cr - ci - 1) // 4, abs(cr + ci - 1) // 4)
+            g0 = math.gcd(abs(cr), abs(ci))
+            obs_max = 0
+            for y in range(g0):
+                for x in range(nc // g0):
+                    k = (x, y)
+                    if k == (0, 0) or gauss_norm(gauss_egcd(k, c)[0]) != 1:
+                        continue
+                    kv, _ = eval_k_plus_cocycle(k, c)
+                    obs_max = max(obs_max, abs(kv))
+            self.assertEqual(obs_max, M_c)
+            self.assertLess(obs_max, math.sqrt(nc) / 2.0)
+
+    def test_mixed_weight2_variance_proof_lemmas(self):
+        """Verify key structural lemmas of Theorem 5.4 (sharp O(ln^2 n) variance bound closing
+        Conjecture 5.6(1)): exact (g in S1, h != 0, gcd(x,y)=1) bijection and bounded sup |S_r(T)|."""
+        import math
+        from ecdlp_barriers.arithmetic import eisenstein_mul, eisenstein_norm
+        from ecdlp_barriers.reciprocity import eisenstein_gcd
+
+        # 1. Exact bijection check on N(z_i), N(w_i) <= 9
+        box = [
+            (a, b)
+            for a in range(-4, 5)
+            for b in range(-4, 5)
+            if (a, b) != (0, 0) and eisenstein_norm((a, b)) <= 9
+        ]
+        by_prod = {}
+        for z1 in box:
+            for w2 in box:
+                p = eisenstein_mul(z1, w2)
+                by_prod[p] = by_prod.get(p, 0) + 1
+        direct = sum(c * c for c in by_prod.values())
+        s1_box = [z for z in box if z[0] > z[1] >= 0]
+        bij = 0
+        for g in s1_box:
+            for x in box:
+                if eisenstein_norm(eisenstein_mul(g, x)) > 9:
+                    continue
+                for y in box:
+                    if eisenstein_norm(eisenstein_mul(g, y)) > 9:
+                        continue
+                    if eisenstein_norm(eisenstein_gcd(x, y)) != 1:
+                        continue
+                    for h in box:
+                        if eisenstein_norm(eisenstein_mul(h, x)) <= 9 and eisenstein_norm(eisenstein_mul(h, y)) <= 9:
+                            bij += 1
+        self.assertEqual(direct, bij)
+
+        # 2. Exact vanishing S_r(T) == 0 on all 3 even classes and bounded <= 1.05 on all 12 classes (T <= 30)
+        omega = complex(-0.5, math.sqrt(3.0) / 2.0)
+        pts_by_cls = {}
+        for a in range(-36, 37):
+            for b in range(-36, 37):
+                if a == 0 and b == 0:
+                    continue
+                z = a + b * omega
+                if abs(z) <= 30.0:
+                    pts_by_cls.setdefault((a & 1, b & 1, (a + b) % 3), []).append((abs(z), 1.0 / (z * z)))
+        self.assertEqual(len(pts_by_cls), 12)
+        for key, arr in pts_by_cls.items():
+            arr.sort(key=lambda t: t[0])
+            s, mx, i = 0j, 0.0, 0
+            while i < len(arr):
+                r0 = arr[i][0]
+                while i < len(arr) and abs(arr[i][0] - r0) < 1e-11:
+                    s += arr[i][1]
+                    i += 1
+                mx = max(mx, abs(s))
+            if key[0] == 0 and key[1] == 0:
+                self.assertLess(mx, 1e-12)
+            else:
+                self.assertLess(mx, 1.1)
+
 
 if __name__ == "__main__":
     unittest.main()

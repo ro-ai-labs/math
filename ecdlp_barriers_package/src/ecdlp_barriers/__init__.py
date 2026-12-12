@@ -5,7 +5,7 @@ prime-field elliptic curves (E_7: y^2 = x^3 + 7 and class-number-1 CM curves).
 """
 from __future__ import annotations
 
-__version__ = "2.4.2"
+__version__ = "3.0.0"
 
 from .arithmetic import (
     HEEGNER_LIST,
@@ -22,6 +22,24 @@ from .barriers import (
     verify_mellin_thermalization,
     verify_secp256k1_invariants,
     verify_two_isogeny_su2_collapse,
+)
+from .bianchi_knots import (
+    BR_A,
+    BR_B,
+    BR_C,
+    BR_M3,
+    FIG8_X,
+    FIG8_Y,
+    WL_X,
+    WL_Y,
+    borromean_rings_linking_numbers,
+    certify_figure_eight_schreier_theorem,
+    certify_gaussian_schreier_theorems,
+    eval_k_neg4_cocycle,
+    eval_k_plus_cocycle,
+    eval_w_scz_gaussian_128,
+    figure_eight_linking_number,
+    whitehead_link_linking_numbers,
 )
 from .blueprint_closures import (
     verify_all_three_blueprint_objects,
@@ -74,4 +92,20 @@ __all__ = [
     "run_e7_reciprocity_census",
     "solve_eisenstein_rational_ratio_2d",
     "verify_modular_rigidity_i3",
+    "BR_A",
+    "BR_B",
+    "BR_C",
+    "BR_M3",
+    "FIG8_X",
+    "FIG8_Y",
+    "WL_X",
+    "WL_Y",
+    "borromean_rings_linking_numbers",
+    "certify_figure_eight_schreier_theorem",
+    "certify_gaussian_schreier_theorems",
+    "eval_k_neg4_cocycle",
+    "eval_k_plus_cocycle",
+    "eval_w_scz_gaussian_128",
+    "figure_eight_linking_number",
+    "whitehead_link_linking_numbers",
 ]

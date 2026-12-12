@@ -376,8 +376,94 @@ def make_fig3_kitaev_fourier_scaling() -> None:
     print("Wrote fig3_kitaev_fourier_scaling.pdf / .png")
 
 
+def make_fig4_bianchi_knot_linking() -> None:
+    """Figure 4: O(log ||gamma||) hyperbolic knot/link linking numbers + Gaussian K_+ extremality."""
+    audit_path = RES_DIR / "bianchi_homomorphisms_and_knots_audit.json"
+    with open(audit_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.4, 3.85))
+
+    # --- Panel (a): O(log ||gamma||) Scaling of Hyperbolic Linking-Number Algorithms ---
+    sc = data["hyperbolic_links_verification"]["scaling"]
+    series = [
+        ("figure_eight", r"Figure-Eight Knot $4_1$ (4-term $\mathcal{J}_{-3}$)", C_NAVY, "o-"),
+        ("borromean_rings", r"Borromean Rings $6_2^3$ (2-term $M_3$-sym. $\mathcal{K}_{-4}$)", C_TEAL, "s-"),
+        ("whitehead_link", r"Whitehead Link $5_1^2$ (4+3-term $\mathcal{K}_{-4}$)", C_ORANGE, "^-"),
+    ]
+    for key, lbl, col, fmt in series:
+        rows = sc[key]
+        bits = np.array([r["bits"] for r in rows], dtype=float)
+        steps = np.array([r["euc_steps"] for r in rows], dtype=float)
+        order_m = np.array([r["order_m"] for r in rows], dtype=float)
+        # Plot steps per unit power m (normalized by order_m) AND raw bit-length of gamma^m?
+        # Even clearer: plot bit-length of gamma^m (approx m * bits) vs total Euclidean steps,
+        # OR bit-length of gamma vs wall-clock ms! Actually plotting (m * bits) vs euc_steps
+        # shows the EXACT linear O(log ||gamma^m||) slope cleanly without jumps from m in {1..30}!
+        eff_bits = bits * order_m
+        order_idx = np.argsort(eff_bits)
+        ax1.plot(eff_bits[order_idx], steps[order_idx], fmt, color=col, markersize=5.0, label=lbl)
+
+    # Add reference O(log ||gamma^m||) slope line
+    x_ref = np.linspace(20, 1750, 100)
+    ax1.plot(x_ref, 6.2 * x_ref, "--", color=C_SLATE, linewidth=1.0, alpha=0.6,
+             label=r"Linear reference $\propto m\log_2\|\gamma\|_\infty$")
+
+    ax1.text(0.97, 0.05,
+             "Unconditional Schreier certificates (0 fails):\n"
+             r"$\Gamma(2\theta)$: 1,772 pairs ($4_1$, 20/20 cusps)" + "\n"
+             r"$\Gamma(2(1+i))$: 705 ($6_2^3$) & 470 ($5_1^2$) (12/12 cusps)" + "\n"
+             r"300/300 out-of-sample exact $\mathbb{Z}^b$ recoveries",
+             transform=ax1.transAxes, ha="right", va="bottom", fontsize=6.9, color="#1A202C",
+             bbox=dict(boxstyle="round,pad=0.32", facecolor="#F0F7FF", edgecolor=C_BLUE, lw=0.8))
+
+    ax1.set_xlabel(r"Effective matrix bit-length $m \cdot \log_2\|\gamma\|_\infty$ (word lengths $16$–$512$)")
+    ax1.set_ylabel(r"Total Euclidean descent steps")
+    ax1.set_title(r"(a) $O(\log\|\gamma\|)$ Hyperbolic Link Invariants", pad=8)
+    ax1.grid(True, linestyle=":", alpha=0.4)
+    ax1.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E0", fontsize=7.0)
+
+    # --- Panel (b): Gaussian K_+(k, c) Extremality Envelope & Sharp O(ln^2 n) Variance Contrast ---
+    k4 = data["k4_extremality_and_256bit"]
+    pts = np.array(k4["envelope_points"], dtype=float)
+    ns_c = pts[:, 0]
+    ratios = pts[:, 3]
+    env_exact = pts[:, 2] / np.sqrt(ns_c)
+
+    ax2.axhline(0.5, color=C_CRIMSON, linestyle="--", linewidth=1.25,
+                label=r"Strict ceiling $\frac{1}{2}$ ($|\mathcal{K}_+| < \frac{\sqrt{N(c)}}{2}$)")
+    ax2.scatter(ns_c, env_exact, s=26, facecolors="none", edgecolors=C_ORANGE, linewidths=0.85,
+                alpha=0.85, label=r"Closed-form $M(c)/\sqrt{N(c)}$")
+    ax2.scatter(ns_c, ratios, s=11, color=C_NAVY, alpha=0.82,
+                label=r"Observed $\max_k |\mathcal{K}_+|/\sqrt{N(c)}$ (196/196)")
+
+    ax2.text(0.98, 0.04,
+             "Gaussian pure-integer cocycle:\n"
+             r"$\mathcal{K}_{-4}\in\mathbb{Z}$ via Schreier (940+32)" + "\n"
+             r"43,688 pairs: 0 violations" + "\n"
+             r"256-bit recip.: 20/20 (2.4 ms)",
+             transform=ax2.transAxes, ha="right", va="bottom", fontsize=6.7, color="#1A202C",
+             bbox=dict(boxstyle="round,pad=0.28", facecolor="#FFFBEB", edgecolor=C_GOLD, lw=0.8))
+
+    ax2.set_xlim(0, 515)
+    ax2.set_ylim(0.08, 0.545)
+    ax2.set_xlabel(r"Primary Gaussian modulus norm $N(c)$ ($c \equiv 1\ (\mathrm{mod}\ 2(1+i))$)")
+    ax2.set_ylabel(r"Normalized maximum $\max_k |\mathcal{K}_+(k, c)| / \sqrt{N(c)}$")
+    ax2.set_title(r"(b) Gaussian $\mathcal{K}_+(k, c)$ Extremality Envelope ($N(c) \leq 500$)", pad=8)
+    ax2.grid(True, linestyle=":", alpha=0.4)
+    ax2.legend(loc="lower left", frameon=True, framealpha=0.95,
+               edgecolor="#CBD5E0", fontsize=6.6)
+
+    plt.tight_layout()
+    fig.savefig(FIG_DIR / "fig4_bianchi_knot_linking.pdf", bbox_inches="tight")
+    fig.savefig(FIG_DIR / "fig4_bianchi_knot_linking.png", dpi=220, bbox_inches="tight")
+    plt.close(fig)
+    print("Wrote fig4_bianchi_knot_linking.pdf / .png")
+
+
 if __name__ == "__main__":
     make_fig1_residue_jumps()
     make_fig2_jplus_height_spectrum()
     make_fig3_kitaev_fourier_scaling()
+    make_fig4_bianchi_knot_linking()
     print("ALL_FIGURES_OK")

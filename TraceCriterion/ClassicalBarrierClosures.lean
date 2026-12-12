@@ -2162,4 +2162,393 @@ theorem eisenstein_mu6_ratio_invariant_x3 {R : Type*} [CommRing R]
 
 end QuasiPeriodicityAndGlobalExtremality
 
+/-!
+## Wave 11: Universal Bianchi Sczech Cocycles, Hyperbolic Knot/Link Matrix Presentations,
+## Gaussian `𝒦_{-4}` Algebra, and Sharp `O(ln² n)` Mixed Weight-2 Variance Lemmas
+
+Twelve machine-checked supporting lemmas for the `v3.0.0` advances:
+1. `sczech_zero_boundary_cocycle_cancellation`: exact vanishing of both Sczech boundary sums
+   whenever `∑ d_k = 0` and `∑ r_j = 0`;
+2. `e4_two_torsion_residue_zero_sum`: exact residue cancellation `r₀ + r₁ + r₂ = 0` and exact
+   integer-table prefactors `32 r_j / (4 i) = (8, -4 - 4 i, -4 + 4 i)` on `E_{-4}`;
+3. `e4_duplication_zeta_and_f2_exact`: exact algebraic derivation of `Z(U) = (1 + i) / 2`,
+   `Z(U)² = i / 2`, and `F₂(U) = -i / 4` from `Z(2z) = 2 Z(z) + ℘''(z) / (2 ℘'(z))` on `y² = x³ - x`;
+4. `gaussian_sl2_diagonal_i_factorization`: exact `SL₂(ℤ[i])` generator factorizations
+   `T_i S T_{-i} S T_i S = diag(-i, i)` and `T_i S T_{-i} S T_i S³ = diag(i, -i)`;
+5. `riley_figure_eight_knot_relation`: exact `SL₂(ℤ[ω])` Riley Figure-Eight Knot (`4_1`)
+   presentation `W X = Y W` (`W = X Y⁻¹ X⁻¹ Y`) and `det X = det Y = 1`;
+6. `whitehead_link_peripheral_longitudes`: exact `SL₂(ℤ[i])` Whitehead Link (`5_1^2`)
+   peripheral longitude commutation `[X, L_X] = I` and `[Y, L_Y] = I`;
+7. `borromean_rings_cyclic_symmetry_and_longitudes`: exact `SL₂(ℤ[i])` symmetric Borromean Rings
+   (`6_2^3`) 3-fold `M₃`-cyclic symmetry (`M₃³ = I`, `M₃ A M₃⁻¹ = B`, `M₃ B M₃⁻¹ = C`,
+   `M₃ C M₃⁻¹ = A`) and all three peripheral longitude relations `[A, [B⁻¹, C]] = [B, [C⁻¹, A]] = [C, [A⁻¹, B]] = I`;
+8. `k4_primary_closed_form_sum_and_bound`: for primary `c = r + i s ∈ ℤ[i]` (`N(c) ≥ 5`),
+   exact extremizer sum `K_+(-1) + K_+(i) + K_+(-i) = 0` and strict bound `max² < N(c) / 4`;
+9. `mixed_weight2_factorization_identity`: exact `(g, h, x, y)` weight-2 denominator collapse
+   in all four mixed multiplicative-moment channels (`A × A`, `A × B₀`, `B₀ × A`, `B₀ × B₀`);
+10. `eisenstein_mu6_weight2_zero_sum`: exact `μ₆` rotational cancellation `1 + ω⁻² + ω⁻⁴ = 0`
+    and oddness `1 + (-1)³ = 0` driving `sup_T |S_r(T)| = O(1)`;
+11. `dyadic_shell_ratio_bounds`: exact dyadic-shell range inequalities (`x/2 < y < 2x` and
+    `L/(2x) < h ≤ L/x`) used in the sharp `O(L⁴ ln L)` dyadic-shell divisor bound;
+12. `three_term_cauchy_schwarz_and_log3_exponent`: elementary `(a + b + c)² ≤ 3(a² + b² + c²)`
+    and `B(n) ≤ C (ln n)²` variance-to-query bound tightening Kitaev from `log⁵ n` to `log³ n`.
+
+Note: these 12 lemmas formalize the exact algebraic identities, matrix presentations, and real
+inequalities; the analytic Sczech cocycle convergence, finite Schreier-generator certifications,
+and Fourier/Bessel summation steps are proved in the manuscript and verified by Python scripts.
+-/
+
+section BianchiKnotsAndSharpVariance
+
+/-- Helper: `2 × 2` matrix multiplication on tuples `(a, b, c, d)` over any commutative ring `R`. -/
+private def m2mul {R : Type*} [CommRing R] (X Y : R × R × R × R) : R × R × R × R :=
+  (X.1 * Y.1 + X.2.1 * Y.2.2.1,
+   X.1 * Y.2.1 + X.2.1 * Y.2.2.2,
+   X.2.2.1 * Y.1 + X.2.2.2 * Y.2.2.1,
+   X.2.2.1 * Y.2.1 + X.2.2.2 * Y.2.2.2)
+
+/-- Helper: `SL₂` adjugate inverse `[[d, -b], [-c, a]]`. -/
+private def m2inv {R : Type*} [CommRing R] (X : R × R × R × R) : R × R × R × R :=
+  (X.2.2.2, -X.2.1, -X.2.2.1, X.1)
+
+/-- Helper: `SL₂` commutator `X Y X⁻¹ Y⁻¹`. -/
+private def m2comm {R : Type*} [CommRing R] (X Y : R × R × R × R) : R × R × R × R :=
+  m2mul (m2mul X Y) (m2mul (m2inv X) (m2inv Y))
+
+/-- **Universal Zero-Boundary Sczech Cancellation Identity**:
+For any finite index sets `W, K, J`, weights `c_w, d_k, r_j` in a commutative ring `R`, and
+arbitrary boundary functions `A : W → J → R` (independent of `k`) and `B : W → K → R`
+(independent of `j`), if `∑ k, d k = 0` and `∑ j, r j = 0`, then both triple boundary sums
+vanish identically. This is the exact algebraic mechanism eliminating both `F₂` boundary terms
+in the Sczech `1`-cocycle decomposition of `𝒟_{E, U}(a, c) / c`. -/
+theorem sczech_zero_boundary_cocycle_cancellation {R : Type*} [CommRing R]
+    {ιW ιK ιJ : Type*} [Fintype ιW] [Fintype ιK] [Fintype ιJ]
+    (cw : ιW → R) (dk : ιK → R) (rj : ιJ → R)
+    (A : ιW → ιJ → R) (B : ιW → ιK → R)
+    (hd : ∑ k : ιK, dk k = 0) (hr : ∑ j : ιJ, rj j = 0) :
+    (∑ w : ιW, ∑ k : ιK, ∑ j : ιJ, cw w * dk k * rj j * A w j = 0) ∧
+      (∑ w : ιW, ∑ k : ιK, ∑ j : ιJ, cw w * dk k * rj j * B w k = 0) := by
+  constructor
+  · refine Finset.sum_eq_zero (fun w _ => ?_)
+    have hswap :
+        ∑ k : ιK, ∑ j : ιJ, cw w * dk k * rj j * A w j =
+          (∑ k : ιK, dk k) * (∑ j : ιJ, cw w * rj j * A w j) := by
+      rw [Finset.sum_mul]
+      refine Finset.sum_congr rfl (fun k _ => ?_)
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun j _ => by ring)
+    rw [hswap, hd, zero_mul]
+  · refine Finset.sum_eq_zero (fun w _ => ?_)
+    refine Finset.sum_eq_zero (fun k _ => ?_)
+    have hfac :
+        ∑ j : ιJ, cw w * dk k * rj j * B w k =
+          (cw w * dk k * B w k) * (∑ j : ιJ, rj j) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun j _ => by ring)
+    rw [hfac, hr, mul_zero]
+
+/-- **Gaussian `E_{-4}` 2-Torsion Residue Balance & Exact Integer Prefactors**:
+In any field `K` (`char(K) ≠ 2`) with `i² = -1` and `e₁ ≠ 0`, the residues of `1 / f_U` at
+the three `2`-torsion points `T₀, T₁, T₂` of `y² = x³ - e₁² x` (`wp(U) = i e₁`) are
+`r₀ = i / e₁`, `r₁ = (1 - i) / (2 e₁)`, `r₂ = (-1 - i) / (2 e₁)`, satisfying:
+1. Exact zero-sum `r₀ + r₁ + r₂ = 0`;
+2. Exact scaled Gaussian integer prefactors `32 e₁ r_j / (4 i) = (8, -4 - 4 i, -4 + 4 i)`. -/
+theorem e4_two_torsion_residue_zero_sum {K : Type*} [Field K]
+    {i e1 : K} (h2 : (2 : K) ≠ 0) (hi : i ^ 2 = -1) (he1 : e1 ≠ 0) :
+    let r0 : K := i / e1
+    let r1 : K := (1 - i) / (2 * e1)
+    let r2 : K := (-1 - i) / (2 * e1)
+    r0 + r1 + r2 = 0 ∧
+      32 * e1 * r0 / (4 * i) = 8 ∧
+      32 * e1 * r1 / (4 * i) = -4 - 4 * i ∧
+      32 * e1 * r2 / (4 * i) = -4 + 4 * i := by
+  intro r0 r1 r2
+  have hi_ne : i ≠ 0 := by
+    intro h0; rw [h0] at hi; norm_num at hi
+  have h4 : (4 : K) ≠ 0 := by
+    have : (4 : K) = 2 * 2 := by ring
+    rw [this]; exact mul_ne_zero h2 h2
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · dsimp only [r0, r1, r2]; field_simp [h2, he1]; ring
+  · dsimp only [r0]; field_simp [h4, hi_ne, he1]; ring
+  · dsimp only [r1]; field_simp [h2, h4, hi_ne, he1]; linear_combination 32 * hi
+  · dsimp only [r2]; field_simp [h2, h4, hi_ne, he1]; linear_combination -32 * hi
+
+/-- **Exact Pure-Algebraic Derivation of `Z(U)` and `F₂(U)` on `E_{-4}[2(1 + i)]`**:
+In any field `K` (`char(K) ≠ 2`) with `i² = -1`, on `y² = x³ - x` (`℘(U) = i`, `℘''(U) = 6 ℘(U)² - 2 = -8`,
+`℘'(U) = 2(1 - i)` with `℘'(U)² = 4(℘(U)³ - ℘(U)) = -8 i`), the duplication identity
+`Z(2 U) = 0 = 2 Z(U) + ℘''(U) / (2 ℘'(U))` uniquely determines:
+`Z(U) = (1 + i) / 2`, `Z(U)² = i / 2`, `F₂(U) = (Z(U)² - ℘(U)) / 2 = -i / 4`,
+and scaled cocycle table entries `(8 F₂(U), 8 ℘(U), 8 Z(U)²) = (-2 i, 8 i, 4 i)`. -/
+theorem e4_duplication_zeta_and_f2_exact {K : Type*} [Field K]
+    {i : K} (h2 : (2 : K) ≠ 0) (hi : i ^ 2 = -1) :
+    let wpU : K := i
+    let dwpU : K := 2 * (1 - i)
+    let ddwpU : K := 6 * wpU ^ 2 - 2
+    let ZU : K := -ddwpU / (4 * dwpU)
+    let F2U : K := (ZU ^ 2 - wpU) / 2
+    dwpU ^ 2 = 4 * (wpU ^ 3 - wpU) ∧
+      ddwpU = -8 ∧
+      ZU = (1 + i) / 2 ∧
+      ZU ^ 2 = i / 2 ∧
+      F2U = -i / 4 ∧
+      8 * F2U = -2 * i ∧
+      8 * ZU ^ 2 = 4 * i := by
+  intro wpU dwpU ddwpU ZU F2U
+  have h1mi_ne : (1 - i : K) ≠ 0 := by
+    intro h0
+    have h1 : i = 1 := by linear_combination -h0
+    rw [h1] at hi
+    exact h2 (by linear_combination hi)
+  have h4 : (4 : K) ≠ 0 := by
+    have : (4 : K) = 2 * 2 := by ring
+    rw [this]; exact mul_ne_zero h2 h2
+  have hi3 : i ^ 3 = -i := by linear_combination i * hi
+  have hdd : ddwpU = -8 := by dsimp only [ddwpU, wpU]; linear_combination 6 * hi
+  have hZU : ZU = (1 + i) / 2 := by
+    dsimp only [ZU, dwpU]
+    rw [hdd]
+    field_simp [h2, h4, h1mi_ne]
+    ring_nf; simp only [hi]; ring
+  have hZU2 : ZU ^ 2 = i / 2 := by
+    rw [hZU]
+    field_simp [h2]
+    ring_nf; simp only [hi]; ring
+  have hF2 : F2U = -i / 4 := by
+    dsimp only [F2U, wpU]
+    rw [hZU2]
+    field_simp [h2, h4]
+    ring
+  refine ⟨?_, hdd, hZU, hZU2, hF2, ?_, ?_⟩
+  · dsimp only [dwpU, wpU]; ring_nf; simp only [hi3, hi]; ring
+  · rw [hF2]; field_simp [h4]; ring
+  · rw [hZU2]; field_simp [h2]; ring
+
+/-- **Exact `SL₂(ℤ[i])` Diagonal-Unit Generator Factorizations**:
+In `SL₂(R)` over any commutative ring `R` with `i² = -1`, with `S = [[0, -1], [1, 0]]` and
+`T_q = [[1, q], [0, 1]]`:
+1. `T_i S T_{-i} S T_i S = diag(-i, i)`;
+2. `T_i S T_{-i} S T_i S³ = diag(i, -i)`.
+This guarantees exact termination of the pure-integer Gaussian Euclidean factorization on all
+four diagonal units `{±1, ±i}` of `SL₂(ℤ[i])`. -/
+theorem gaussian_sl2_diagonal_i_factorization {R : Type*} [CommRing R]
+    {i : R} (hi : i ^ 2 = -1) :
+    let S : R × R × R × R := (0, -1, 1, 0)
+    let Ti : R × R × R × R := (1, i, 0, 1)
+    let Tmi : R × R × R × R := (1, -i, 0, 1)
+    let P := m2mul (m2mul (m2mul (m2mul (m2mul Ti S) Tmi) S) Ti) S
+    P = (-i, 0, 0, i) ∧
+      m2mul (m2mul P S) S = (i, 0, 0, -i) := by
+  intro S Ti Tmi P
+  have hi3 : i ^ 3 = -i := by linear_combination i * hi
+  constructor
+  · dsimp only [P, Ti, Tmi, S, m2mul]
+    ext <;> dsimp only
+    · linear_combination -i * hi
+    · linear_combination hi
+    · linear_combination -hi
+    · ring
+  · dsimp only [P, Ti, Tmi, S, m2mul]
+    ext <;> dsimp only
+    · linear_combination i * hi
+    · linear_combination -hi
+    · linear_combination hi
+    · ring
+
+/-- **Riley Figure-Eight Knot (`4_1`) Matrix Presentation in `SL₂(ℤ[ω])`**:
+In any commutative ring `R` with `ω² + ω + 1 = 0`, the matrices `X = [[1, 1], [0, 1]]` and
+`Y = [[1, 0], [-ω, 1]]` have determinant `1` and satisfy the exact figure-eight knot Wirtinger
+relation `W X = Y W` with `W = X Y⁻¹ X⁻¹ Y`. -/
+theorem riley_figure_eight_knot_relation {R : Type*} [CommRing R]
+    {ω : R} (hω : ω ^ 2 + ω + 1 = 0) :
+    let X : R × R × R × R := (1, 1, 0, 1)
+    let Y : R × R × R × R := (1, 0, -ω, 1)
+    let W := m2mul (m2mul X (m2inv Y)) (m2mul (m2inv X) Y)
+    X.1 * X.2.2.2 - X.2.1 * X.2.2.1 = 1 ∧
+      Y.1 * Y.2.2.2 - Y.2.1 * Y.2.2.1 = 1 ∧
+      m2mul W X = m2mul Y W := by
+  intro X Y W
+  refine ⟨by ring, by ring, ?_⟩
+  dsimp only [W, X, Y, m2mul, m2inv]
+  ext <;> dsimp only
+  · ring
+  · linear_combination hω
+  · linear_combination ω * hω
+  · ring
+
+/-- **Whitehead Link (`5_1^2`) Matrix Presentation & Peripheral Longitudes in `SL₂(ℤ[i])`**:
+In any commutative ring `R` with `i² = -1`, the generators `X = [[1, 1], [0, 1]]` and
+`Y = [[1, 0], [-1 - i, 1]]` satisfy exact determinant `1` and exact peripheral longitude
+commutation `[X, L_X] = I` and `[Y, L_Y] = I`, where
+`L_X = Y X Y⁻¹ X⁻¹ Y⁻¹ X Y X⁻¹ = [[-1, 2 - 2 i], [0, -1]]` and
+`L_Y = X⁻¹ Y⁻¹ X Y X Y⁻¹ X⁻¹ Y = [[-1, 0], [4, -1]]`. -/
+theorem whitehead_link_peripheral_longitudes {R : Type*} [CommRing R]
+    {i : R} (hi : i ^ 2 = -1) :
+    let X : R × R × R × R := (1, 1, 0, 1)
+    let Y : R × R × R × R := (1, 0, -1 - i, 1)
+    let Xinv := m2inv X
+    let Yinv := m2inv Y
+    let LX := m2mul (m2mul Y (m2mul X (m2mul Yinv Xinv))) (m2mul Yinv (m2mul X (m2mul Y Xinv)))
+    let LY := m2mul (m2mul Xinv (m2mul Yinv (m2mul X Y))) (m2mul X (m2mul Yinv (m2mul Xinv Y)))
+    let I : R × R × R × R := (1, 0, 0, 1)
+    LX = (-1, 2 - 2 * i, 0, -1) ∧
+      LY = (-1, 0, 4, -1) ∧
+      m2comm X LX = I ∧
+      m2comm Y LY = I := by
+  intro X Y Xinv Yinv LX LY I
+  have hi3 : i ^ 3 = -i := by linear_combination i * hi
+  have hi4 : i ^ 4 = 1 := by linear_combination (i ^ 2 - 1) * hi
+  have hLX : LX = (-1, 2 - 2 * i, 0, -1) := by
+    dsimp only [LX, X, Y, Xinv, Yinv, m2mul, m2inv]
+    ext <;> (dsimp only; ring_nf; simp only [hi4, hi3, hi]; ring)
+  have hLY : LY = (-1, 0, 4, -1) := by
+    dsimp only [LY, X, Y, Xinv, Yinv, m2mul, m2inv]
+    ext <;> (dsimp only; ring_nf; simp only [hi4, hi3, hi]; ring)
+  refine ⟨hLX, hLY, ?_, ?_⟩
+  · rw [hLX]; dsimp only [X, I, m2comm, m2mul, m2inv]; ext <;> dsimp only <;> ring
+  · rw [hLY]; dsimp only [Y, I, m2comm, m2mul, m2inv]; ext <;> dsimp only <;> ring
+
+/-- **Symmetric Borromean Rings (`6_2^3`) `M₃`-Symmetry & All Three Peripheral Longitudes in `SL₂(ℤ[i])`**:
+In any commutative ring `R` with `i² = -1`, the Wielenberg-conjugate symmetric generators
+`A = [[1, -1 + i], [0, 1]]`, `B = [[1, 0], [1 - i, 1]]`, `C = [[2 - i, -1 + i], [1 - i, i]]`
+and cyclic symmetry `M₃ = [[0, -1], [1, -1]] ∈ SL₂(ℤ)` satisfy:
+1. `M₃³ = I`, `M₃ A M₃⁻¹ = B`, `M₃ B M₃⁻¹ = C`, `M₃ C M₃⁻¹ = A`;
+2. Exact peripheral longitudes `L_A = [B⁻¹, C] = [[-1, 2 + 2 i], [0, -1]]`,
+   `L_B = [C⁻¹, A] = [[-1, 0], [-2 - 2 i, -1]]`, `L_C = [A⁻¹, B] = [[-3 - 2 i, 2 + 2 i], [-2 - 2 i, 1 + 2 i]]`;
+3. All three exact Borromean Rings commutation relations `[A, L_A] = [B, L_B] = [C, L_C] = I`. -/
+theorem borromean_rings_cyclic_symmetry_and_longitudes {R : Type*} [CommRing R]
+    {i : R} (hi : i ^ 2 = -1) :
+    let A : R × R × R × R := (1, -1 + i, 0, 1)
+    let B : R × R × R × R := (1, 0, 1 - i, 1)
+    let C : R × R × R × R := (2 - i, -1 + i, 1 - i, i)
+    let M3 : R × R × R × R := (0, -1, 1, -1)
+    let I : R × R × R × R := (1, 0, 0, 1)
+    let LA := m2comm (m2inv B) C
+    let LB := m2comm (m2inv C) A
+    let LC := m2comm (m2inv A) B
+    m2mul (m2mul M3 M3) M3 = I ∧
+      m2mul (m2mul M3 A) (m2inv M3) = B ∧
+      m2mul (m2mul M3 B) (m2inv M3) = C ∧
+      m2mul (m2mul M3 C) (m2inv M3) = A ∧
+      LA = (-1, 2 + 2 * i, 0, -1) ∧
+      LB = (-1, 0, -2 - 2 * i, -1) ∧
+      LC = (-3 - 2 * i, 2 + 2 * i, -2 - 2 * i, 1 + 2 * i) ∧
+      m2comm A LA = I ∧
+      m2comm B LB = I ∧
+      m2comm C LC = I := by
+  intro A B C M3 I LA LB LC
+  have hi3 : i ^ 3 = -i := by linear_combination i * hi
+  have hi4 : i ^ 4 = 1 := by linear_combination (i ^ 2 - 1) * hi
+  have hLA : LA = (-1, 2 + 2 * i, 0, -1) := by
+    dsimp only [LA, B, C, m2comm, m2mul, m2inv]
+    ext <;> (dsimp only; ring_nf; simp only [hi4, hi3, hi]; ring)
+  have hLB : LB = (-1, 0, -2 - 2 * i, -1) := by
+    dsimp only [LB, A, C, m2comm, m2mul, m2inv]
+    ext <;> (dsimp only; ring_nf; simp only [hi4, hi3, hi]; ring)
+  have hLC : LC = (-3 - 2 * i, 2 + 2 * i, -2 - 2 * i, 1 + 2 * i) := by
+    dsimp only [LC, A, B, m2comm, m2mul, m2inv]
+    ext <;> (dsimp only; ring_nf; simp only [hi4, hi3, hi]; ring)
+  refine ⟨?_, ?_, ?_, ?_, hLA, hLB, hLC, ?_, ?_, ?_⟩
+  · dsimp only [M3, I, m2mul]; ext <;> dsimp only <;> ring
+  · dsimp only [M3, A, B, m2mul, m2inv]; ext <;> dsimp only <;> ring
+  · dsimp only [M3, B, C, m2mul, m2inv]; ext <;> dsimp only <;> ring
+  · dsimp only [M3, C, A, m2mul, m2inv]; ext <;> dsimp only <;> ring
+  · rw [hLA]; dsimp only [A, I, m2comm, m2mul, m2inv]; ext <;> (dsimp only; ring)
+  · rw [hLB]; dsimp only [B, I, m2comm, m2mul, m2inv]; ext <;> (dsimp only; ring)
+  · rw [hLC]; dsimp only [C, I, m2comm, m2mul, m2inv]; ext <;> (dsimp only; ring)
+
+/-- **Gaussian `𝒦_{-4}` Primary Extremizer Sum Identity & Strict `√N(c)/2` Margin**:
+For any primary Gaussian modulus `c = r + i s` (`r, s ∈ ℝ`, `r ≠ 0`, `r² + s² ≥ 5`), the three
+closed-form extremizer values `k_{-1} = s / 2`, `k_{+i} = (r - s - 1) / 4`,
+`k_{-i} = (-r - s + 1) / 4` satisfy:
+1. Exact zero sum `k_{+i} + k_{-i} + k_{-1} = 0`;
+2. Strict bound `k_{-1}² < (r² + s²) / 4`, `k_{+i}² < (r² + s²) / 4`, and
+   `k_{-i}² < (r² + s²) / 4`. -/
+theorem k4_primary_closed_form_sum_and_bound {r s : ℝ}
+    (hr : r ≠ 0) (hN : 5 ≤ r ^ 2 + s ^ 2) :
+    let km1 : ℝ := s / 2
+    let kpi : ℝ := (r - s - 1) / 4
+    let kmi : ℝ := (-r - s + 1) / 4
+    kpi + kmi + km1 = 0 ∧
+      km1 ^ 2 < (r ^ 2 + s ^ 2) / 4 ∧
+      kpi ^ 2 < (r ^ 2 + s ^ 2) / 4 ∧
+      kmi ^ 2 < (r ^ 2 + s ^ 2) / 4 := by
+  intro km1 kpi kmi
+  have hr2 : 0 < r ^ 2 := sq_pos_of_ne_zero hr
+  refine ⟨by dsimp only [km1, kpi, kmi]; ring, ?_, ?_, ?_⟩
+  · dsimp only [km1]; nlinarith
+  · dsimp only [kpi]
+    have hpos : 0 < (r + s) ^ 2 + (r + 1) ^ 2 + (s - 1) ^ 2 + (r ^ 2 + s ^ 2) - 3 := by
+      nlinarith [sq_nonneg (r + s), sq_nonneg (r + 1), sq_nonneg (s - 1)]
+    nlinarith
+  · dsimp only [kmi]
+    have hpos : 0 < (r - s) ^ 2 + (r + 1) ^ 2 + (s + 1) ^ 2 + (r ^ 2 + s ^ 2) - 3 := by
+      nlinarith [sq_nonneg (r - s), sq_nonneg (r + 1), sq_nonneg (s + 1)]
+    nlinarith
+
+/-- **Mixed Weight-2 Denominator Factorization (All Four Multiplicative-Moment Channels)**:
+In any commutative ring `R` equipped with a conjugation endomorphism (represented via paired
+elements `(z, zb)` for `z, \bar z`):
+1. If `z₁ = g x`, `z₂ = g y`, `w₁ = h x`, `w₂ = h y`, then `z₁ w₂ = z₂ w₁` and
+   `z₁ * z₂b * w₁ * w₂b = (g * gb) * (h * hb) * (x ^ 2 * yb ^ 2)` (`A × A` and `B₀ × B₀` channels);
+2. If `z₁ = g x`, `z₂ = g y`, `w₁ = h y`, `w₂ = h x`, then `z₁ w₁ = z₂ w₂` and
+   `z₁ * z₂b * w₁b * w₂ = (g * gb) * (h * hb) * (x ^ 2 * yb ^ 2)` (`A × B₀` and `B₀ × A` channels).
+This algebraic weight-2 collapse reduces the mixed fourth moment from `O(n² ln⁴ n)` to `O(n² ln² n)`. -/
+theorem mixed_weight2_factorization_identity {R : Type*} [CommRing R]
+    (g gb h hb x y yb : R) :
+    ((g * x) * (h * y) = (g * y) * (h * x)) ∧
+      ((g * x) * (gb * yb) * (h * x) * (hb * yb) = (g * gb) * (h * hb) * (x ^ 2 * yb ^ 2)) ∧
+      ((g * x) * (gb * yb) * (hb * yb) * (h * x) = (g * gb) * (h * hb) * (x ^ 2 * yb ^ 2)) := by
+  exact ⟨by ring, by ring, by ring⟩
+
+/-- **`μ₆` Rotational Weight-2 Zero Sum & Oddness Cancellation**:
+In any field `K` with `ω² + ω + 1 = 0` (`ω ≠ 0`), we have `ω³ = 1`, `1 + ω⁻¹ ^ 2 + ω⁻¹ ^ 4 = 0`,
+and `1 + (-1 : K) ^ 3 = 0`. Applied to `S_r(T) = ∑_{0 < |x| ≤ T, x ≡ r (mod m₀)} x⁻²`, these
+identities annihilate `S₀(T)` identically and cancel both the `u⁻²` and `u⁻³` terms of `S_r(T)`,
+leaving an absolutely convergent `∑ |u|⁻⁴ = O(1)` remainder. -/
+theorem eisenstein_mu6_weight2_zero_sum {K : Type*} [Field K]
+    {ω : K} (hω : ω ^ 2 + ω + 1 = 0) :
+    ω ≠ 0 ∧ ω ^ 3 = 1 ∧ 1 + (ω⁻¹) ^ 2 + (ω⁻¹) ^ 4 = 0 ∧ (1 : K) + (-1 : K) ^ 3 = 0 := by
+  have hωne : ω ≠ 0 := by
+    intro h0; rw [h0] at hω; norm_num at hω
+  have hω3 : ω ^ 3 = 1 := by linear_combination (ω - 1) * hω
+  refine ⟨hωne, hω3, ?_, by ring⟩
+  field_simp [hωne]
+  linear_combination (ω ^ 2 - ω + 1) * hω
+
+/-- **Dyadic-Shell Ratio & Range Inequalities for Sharp `O(L⁴ ln L)` Divisor Count**:
+For positive reals `L, h, x, y > 0`, if both `h x` and `h y` lie in the dyadic shell `(L / 2, L]`,
+then `x / 2 < y`, `y < 2 x`, `L / (2 x) < h`, and `h ≤ L / x`. -/
+theorem dyadic_shell_ratio_bounds {L h x y : ℝ}
+    (hh : 0 < h) (hx : 0 < x)
+    (hx_lo : L / 2 < h * x) (hx_hi : h * x ≤ L)
+    (hy_lo : L / 2 < h * y) (hy_hi : h * y ≤ L) :
+    x / 2 < y ∧ y < 2 * x ∧ L / (2 * x) < h ∧ h ≤ L / x := by
+  have h2x : 0 < 2 * x := by linarith
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · nlinarith
+  · nlinarith
+  · rw [div_lt_iff₀ h2x]; linarith
+  · rw [le_div_iff₀ hx]; linarith
+
+/-- **Three-Term Cauchy–Schwarz Decomposition & Sharp `O(log³ n)` Kitaev Bound Algebra**:
+1. For all `a, b, c ∈ ℝ`, `(a + b + c)² ≤ 3 (a² + b² + c²)`;
+2. Whenever `|μ₁| ≥ 1/6` and `σ² ≤ C · L²` (`C > 0, L ≥ 1`), the normalized SNR denominator
+   `σ² / |μ₁|²` is bounded by `36 C L²`, tightening `B(n)` from `O(ln⁴ n)` to `O(ln² n)` and
+   Corollary 5.5's unconditional query complexity from `O(log⁵ n)` to `O(log³ n)`. -/
+theorem three_term_cauchy_schwarz_and_log3_exponent {a b c μ σ2 C L : ℝ}
+    (hμ : 1 / 6 ≤ μ) (hC : 0 ≤ C) (hσ : σ2 ≤ C * L ^ 2) :
+    (a + b + c) ^ 2 ≤ 3 * (a ^ 2 + b ^ 2 + c ^ 2) ∧
+      σ2 / μ ^ 2 ≤ 36 * C * L ^ 2 := by
+  constructor
+  · nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a)]
+  · have hμ_pos : 0 < μ := by linarith
+    have hμ2 : (1 / 36 : ℝ) ≤ μ ^ 2 := by nlinarith
+    have hμ2_pos : 0 < μ ^ 2 := by positivity
+    rw [div_le_iff₀ hμ2_pos]
+    have hCL : 0 ≤ C * L ^ 2 := mul_nonneg hC (sq_nonneg L)
+    nlinarith
+
+end BianchiKnotsAndSharpVariance
+
 end TraceCriterion.ClassicalBarrierClosures
