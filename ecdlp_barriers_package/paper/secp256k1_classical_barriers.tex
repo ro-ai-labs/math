@@ -8,6 +8,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
 \newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\F}{\mathbb{F}}
@@ -26,8 +27,8 @@
 \DeclareMathOperator{\Ideals}{Ideals}
 \DeclareMathOperator{\GL}{GL}
 
-\title[Classical Structural Barriers for Prime-Field \texttt{secp256k1}-Class ECDLP]{Classical Structural Barriers and Complete Three-Object Closure\\
-for Prime-Field \texttt{secp256k1}-Class Elliptic Curve Discrete Logarithms}
+\title[Structural Obstructions for Selected Classical Approaches to Prime-Field ECDLP]{Structural Obstructions for Selected Classical Approaches\\
+to Prime-Field \texttt{secp256k1}-Class Elliptic Curve Discrete Logarithms}
 
 \author{Mihai Cvasnievschi}
 \date{December 2026}
@@ -35,93 +36,92 @@ for Prime-Field \texttt{secp256k1}-Class Elliptic Curve Discrete Logarithms}
 \begin{document}
 
 \begin{abstract}
-We present a systematic mathematical, computational, and formally verified audit of classical sub-$O(\sqrt{n})$ attack families against prime-field elliptic curve discrete logarithms on the \texttt{secp256k1} curve family $E_7 : y^2 = x^3 + 7$ ($p \equiv 7 \pmod{12}$, $(7/p) = -1$, prime order $n \neq p$, $j = 0$, $\Aut(E_7) = \Z/6\Z$).
-
-First, we establish eight interlocking structural closures (Closures A--H) ruling out $p$-adic formal-group logarithms, small-target homomorphisms, isogeny/pairing transfers, Solinas base-$W$ and symmetrized-Semaev Coppersmith attacks, torsion-forced Xedni lifts, Kummer torsion-fiber splitting, complete-intersection projective-tower Xedni lifts (via Adjunction Rigidity), and $r \le 3$ index calculus, together with a proved $2$-isogeny descent $\mathrm{SU}(2)$ collapse law for $\chi_p(y)$ and Mellin $\F_n^*$ thermalization.
-
-Second, walking backward from a hypothetical $o(\sqrt{n})$ classical algorithm through Closures A--H isolates exactly three axiomatic candidate objects: \textbf{Object~I} ($\mathcal{C}_{p\to\infty}$, an effective $\iota_p \to \iota_\infty$ comparison functor on the CM ray class field), \textbf{Object~II} ($\mathfrak{M}_E \twoheadrightarrow E_7(\F_p)$, a non-proper norm-graded elliptic monoid), and \textbf{Object~III} ($\mathcal{P}_E$, a finite-field incidence / coarse-metric / Semaev-$S_r$ / multi-$k$ $r$SUM functor). We completely map and close all three objects:
+We present a structured mathematical, experimental, and partially formalized audit of selected classical attack families against prime-field elliptic curve discrete logarithms on the \texttt{secp256k1} curve family $E_7 : y^2 = x^3 + 7$ ($p \equiv 7 \pmod{12}$, $(7/p) = -1$, prime order $n \neq p$, $j = 0$, $\Aut(E_7) = \Z/6\Z$). Rather than claiming an exhaustive lower bound over all classical algorithms, we isolate explicit algebraic, arithmetic, and restricted computational-model obstructions across eight classical barrier families (Closures A--H) and three concrete follow-up research programs:
 \begin{enumerate}
-\item \emph{Object~I:} We construct explicit pure-$\F_p$ (mod~$p^1$) comparison symbols ($\mathcal{J}_+ \in \Z[\omega]$, $\mathcal{K}_{-4} \in \Z$) recovering $k$ in $O(\log^3 n)$ classical Kitaev queries (even from the $1$-bit oracle $\mathbf{1}[\mathcal{J}_+=0]$, $20/20$ blind through $n=263{,}083$), prove all-order Picard--Fuchs closure of single-point $p$-adic deformation jets inside $\Q(b)[x,y,Z]$, and prove a tight $\tilde{O}(n^{2/3})$ B\'ezout and Cauchy displacement-rank barrier for bivariate BSGS evaluation.
-\item \emph{Object~II:} We establish a six-pillar structural classification proving that every monoid realization hits a sharp obstruction --- idempotent cycle dimension $\dim_{\F_p}(A) \ge \ord_n(p)$, quadratic N\'eron--Tate/Somos-4 ellipsoid ball density ($10^{136}\times$ sparser than $\mathbb{G}_m$ at $H=320$ on the rank~$\ge 2$ twist $E_{7,15}(\Q)$) plus multi-twist Galois orthogonality, Tate $\Theta(\sqrt{p})$ isogeny shattering and $\Z/3\Z$-invariant white-noise moduli traces on $X_0(27) \cong E_{27}$, contractible Berkovich skeleton $b_1(\trop(E_7))=0$, Krull-dimension-$2$ collapse of $\Ideals(\Z[E_7])$ to Object~III, and constructive-section equivalence on the CM ring $(\Z[\omega]\setminus\{0\},\cdot)$.
-\item \emph{Object~III:} We prove $\Z/3\Z$-grading and fixed-slice collapse of $S_3, S_4$ on $E_7$, demonstrate live \texttt{msolve} F4 separation between extension-field Weil descent ($d_{\mathrm{reg}}=11$ constant over $\F_{q^3}$ through $q^3 = 4.33\times 10^6$) and prime-field $G(x^3)=0$ ($d_{\mathrm{reg}} = M + 8$), prove the general-$r$ $k$-SUM master threshold ($\gamma < r/2 - 1$ for $r \ge 4$, impossible for $r \le 3$), prove fourth-moment Parseval energy--bias equivalence, measure $100\%$ real-lifted cube saturation of $L(5O)$ planes in $[0,p-1]^3$, and prove prime-order simplicity plus $1$-step modular-division explosion destroying Wagner $k$-trees and coarse metrics.
+\item \emph{Program~I (CM $p$-Adic to Complex Comparison Functors):} We recall the pure-$\F_p$ reciprocity symbols $\mathcal{J}_+(k,\alpha)$ and $\mathcal{K}_{-4}(k,\alpha)$ developed in the companion paper, prove algebraic Picard--Fuchs closure of single-point $p$-adic deformation jets inside $\Q(b)[x,y,Z]$, establish a conditional $O(\log^3 n)$-query Kitaev reduction (supported by finite Fourier peak measurements through $n = 263{,}083$), and isolate a restricted $\tilde{O}(n^{2/3})$ trade-off for dense bivariate BSGS and specific low-displacement-rank matrix-compression models (without implying a general circuit lower bound).
+\item \emph{Program~II (Norm-Graded Elliptic Monoids $\mathfrak{M}_E \twoheadrightarrow E_7(\F_p)$):} We establish obstructions for six specific monoid constructions: finite associative $\F_p$-algebras ($\dim_{\F_p}(A) \ge \ord_n(p)$), global Mordell--Weil twists (multi-twist Galois orthogonality and quadratic N\'eron--Tate/Somos-4 ellipsoid ball density, measured $10^{136}\times$ sparser than $\mathbb{G}_m$ at $H=320$ on the rank~$\ge 2$ twist $E_{7,15}(\Q)$), the modular-curve isogeny monoid on $X_0(27) \cong E_{27}$ (Tate $\Theta(\sqrt{p})$ shattering and $\Z/3\Z$-invariant white-noise moduli traces), the Krull-dimension-$2$ ideal monoid $\Ideals(\F_p[E_7])$ (collapsing principal-ideal smoothness to divisor splitting), unreduced projective quasi-monoids and Berkovich skeletons ($j(E_7)=0 \Rightarrow b_1(\trop(E_7))=0$), and the CM endomorphism ring $(\Z[\omega]\setminus\{0\},\cdot)$ (where lifting $R \mapsto \alpha$ is equivalent to ECDLP).
+\item \emph{Program~III (Semaev $S_r$ Index Calculus, Finite-Field Incidence, and Multi-$k$ $r$SUM):} We prove $\Z/3\Z$-grading and fixed-slice collapse of $S_3, S_4$ on $E_7$, contrast live \texttt{msolve} F4 solving degrees between extension-field Weil descent ($d_{\mathrm{reg}}=11$ constant over $\F_{q^3}$ through $q^3 = 4.33\times 10^6$) and prime-field $G(x^3)=0$ ($d_{\mathrm{reg}} = M + 8$), prove an exact exponent threshold ($\gamma < r/2 - 1$ for $r \ge 4$, impossible for $r \le 3$) in a standard amortized $r$-SUM relation-collection cost model, prove fourth-moment Parseval energy--bias bounds, measure $100\%$ real-lifted cube saturation of $L(5O)$ planes in $[0,p-1]^3$, and prove prime-order simplicity plus $1$-step modular-division height explosion obstructing Wagner $k$-tree filtrations.
 \end{enumerate}
-All core algebraic, group-theoretic, semigroup, and complexity theorems are machine-checked without \texttt{sorry} in Lean~4.36.0 (54 theorems, strictly standard axioms). All live experiments target synthetic toy curves only; real \texttt{secp256k1} parameters are used exclusively for exact arithmetic and partial-leakage scope audits.
+Fifty-four supporting algebraic, group-theoretic, semigroup, and exponent-inequality lemmas are machine-checked without \texttt{sorry} in Lean~4.36.0; Table~\ref{tab:lean-audit} maps each paper claim to the exact portion formalized in Lean. All live experiments target synthetic toy curves only; real \texttt{secp256k1} parameters are used exclusively for exact arithmetic and partial-leakage scope audits.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction and Scope}
-The elliptic curve discrete logarithm problem (ECDLP) on the prime-field Koblitz curve $E_7/\F_p : y^2 = x^3 + 7$ (\texttt{secp256k1}, $p = 2^{256} - 2^{32} - 977$, prime order $n < p$ with Frobenius trace $t = p+1-n \approx 0.635\cdot 2\sqrt{p}$) admits generic $O(\sqrt{n})$ algorithms (Pollard rho, Kangaroo, BSGS) and constant-factor GLV speedups via $\psi(x,y) = (\omega x, y)$, yet no classical $o(\sqrt{n})$ algorithm is known. By Shoup's generic group lower bound, any sub-$\sqrt{n}$ classical method must exploit the arithmetic of $\F_p$ or global geometry of $E_7$.
+\section{Introduction, Scope, and Non-Exhaustiveness Disclaimer}
+On the prime-field Koblitz curve $E_7/\F_p : y^2 = x^3 + 7$ (\texttt{secp256k1}, $p = 2^{256} - 2^{32} - 977$, prime order $n < p$, trace $t = p+1-n \approx 0.635\cdot 2\sqrt{p}$), Shoup's generic group bound~\cite{Shoup1997} proves an $\Omega(\sqrt{n})$ lower bound for black-box group algorithms. Any classical $o(\sqrt{n})$ algorithm must therefore exploit the field representation of $\F_p$ or global geometric structure of $E_7$.
 
-This paper (accompanied by the reproducible software package \texttt{ecdlp-barriers v2.0.0}, the pure-mathematics companion paper \texttt{holomorphic\_elliptic\_reciprocity.tex}, and a 54-theorem Lean~4.36.0 formalization) accomplishes three goals: (i) closing eight classical attack families (Closures A--H) by theorem and calibrated positive-control experiments; (ii) isolating and completely closing all three axiomatic objects (\textbf{Objects~I, II, III}) that could bypass Closures A--H; and (iii) pinpointing the exact two microscopic open bottlenecks remaining in classical prime-field ECDLP alongside practical partial-leakage boundaries.
+This paper (accompanied by the reproducible software package \texttt{ecdlp-barriers v2.1.0} and the pure-mathematics companion paper \texttt{holomorphic\_elliptic\_reciprocity.tex}) organizes a broad suite of concrete non-generic classical approaches into eight restricted barrier families (Closures A--H) and three follow-up research programs (Programs I--III).
 
-\section{Eight Classical Structural Closures (A--H) and Spectral Laws}
+\begin{remark}[Explicit Scope and Non-Exhaustiveness]\label{rem:scope}
+We do \emph{not} prove a general classical lower bound for prime-field ECDLP, nor do we prove that Programs I--III exhaust all conceivable non-generic classical algorithms. A completeness theorem of that kind would require a formal computational model and a reduction showing that every qualifying algorithm induces one of these structures; no such classification theorem is established here. Each theorem below applies strictly to its stated algebraic structure or cost model, and finite numerical experiments are explicitly distinguished from proved theorems.
+\end{remark}
 
-Table~\ref{tab:closures-ah} summarizes Closures A--H together with their formal Lean~4 witnesses in \texttt{TraceCriterion/ClassicalBarrierClosures.lean}.
+\section{Eight Restricted Classical Barrier Families (Closures A--H)}
+
+Table~\ref{tab:closures-ah} summarizes eight restricted obstruction mechanisms together with the exact portion supported by Lean~4 lemmas.
 
 \begin{table}[t]
 \centering
-\caption{Summary of Eight Classical Structural Closures (A--H) on $E_7(\F_p)$.}
+\caption{Eight restricted classical barrier families (Closures A--H) on $E_7(\F_p)$.}
 \label{tab:closures-ah}
 \small
 \begin{tabular}{@{}lll@{}}
 \toprule
-Closure & Obstruction Mechanism & Key Witness / Lean~4 Theorem \\
+Family & Restricted Model / Mechanism & Obstruction Summary \\
 \midrule
-(A) \'Etale/Connected & $E_7(\F_p)$ ordinary $\Rightarrow E(\F_p)$ \'etale; Lie log blind & 1-step Newton lift; Buium $p^4$-jets thermalize \\
-(B) Target-Order Law & $\varphi: \Z/n\Z \to H$ nontrivial $\Rightarrow n \mid |H|$ & \texttt{target\_order\_obstruction}; $d = \ord_n(p) \approx n$ \\
-(C) Isogeny/Covers & Tate preserves $t$; $n \mid \#E'$; $\#C(\F_p) \approx p$ & \texttt{secp256k1} volcano $v = 3\cdot 79\cdot 349\cdot C_{112}$ \\
-(D) Solinas \& $\widetilde{S}_{r+1}$ & Base-$W$ norm conserved; $\alpha_{\max} = \frac{1}{r(r+1)2^{r-2}}$ & \texttt{symmetrized\_semaev\_coppersmith\_invariance} \\
-(E) Torsion Xedni & Good-reduction injection + Mazur $|T|\le 16$ & \texttt{mazur\_prime\_order\_torsion\_trivial} \\
-(F) Kummer Fibers & $\gcd(m,n)=1 \Rightarrow [m]^{-1}(R) \simeq \ker[m]$ equivariant & \texttt{kummer\_fiber\_equivariant\_bijection} \\
-(G) Projective Xedni & Genus-$1$ adjunction $\sum(e_i-1)=2 \Rightarrow [3],[2,2]$ & \texttt{adjunction\_complete\_intersection\_classification} \\
-(H) $r\le 3$ \& 3SUM & AM--GM locks $r\le 3 \ge 2\sqrt{p}$; $r=4 \Leftrightarrow$ 3SUM & \texttt{r3\_index\_calculus\_amgm\_lower\_bound} \\
+(A) \'Etale/Connected & Formal-group Lie log on ordinary $E_7(\Z_p)[n]$ & $E(\F_p)$ \'etale; Lie log vanishes; Buium jets thermalize \\
+(B) Target-Order Law & Group homomorphisms $\varphi: \Z/n\Z \to H$ & Nontrivial $\varphi \Rightarrow n \mid |H|$; $d = \ord_n(p) \approx n$ \\
+(C) Isogeny/Covers & Rational isogenies \& prime-field GHS covers & Tate preserves $t$; $n \mid \#E'$; $\#C(\F_p) \approx p$ \\
+(D) Solinas \& $\widetilde{S}_{r+1}$ & Base-$W$ norm lifts; Coppersmith on $\widetilde{S}_{r+1}$ & Norm conserved; $\alpha_{\max} = \frac{1}{r(r+1)2^{r-2}}$ \\
+(E) Torsion Xedni & Global good-reduction lifts $\widetilde{E}/\Q$ ($n > 16$) & Conditional on Mazur $|T|\le 16$: $\widetilde{E}(\Q)_{\mathrm{tors}} = \{O\}$ \\
+(F) Kummer Fibers & Splitting of $[m]^{-1}(R)$ ($\gcd(m,n) = 1$) & Translation by $R/m$ fixes Frobenius splitting \\
+(G) Projective Xedni & Smooth genus-$1$ complete intersections in $\PP^k$ & Adjunction $\sum(e_i-1)=2 \Rightarrow$ only $[3]$ and $[2,2]$ \\
+(H) $r\le 3$ Index Calc. & $r$-point decomposition with $O(M^2)$ linear alg. & AM--GM locks $r\le 3$ at $\ge 2\sqrt{p}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{theorem}[2-Isogeny Descent $\mathrm{SU}(2)$ Collapse --- Lean~4 \texttt{two\_isogeny\_y\_equivariance}]\label{thm:su2}
-On $E: y^2 = (x-e_1)(x-e_2)(x-e_3)$ over any field $K$ ($\operatorname{char} K \neq 2$), translation by $T_1 = (e_1, 0)$ obeys $y(P + T_1) = -\frac{(e_1 - e_2)(e_1 - e_3)}{(x - e_1)^2} y(P)$. Consequently, for any curve over $\F_p$ with an $\F_p$-rational $2$-torsion point, the Kummer sheaf $\mathcal{L}_{\chi_2}(y)$ descends along the $2$-isogeny $E \to E/\langle T_1 \rangle$ from monodromy rank $4$ to rank-$2$ $\mathrm{SU}(2)$ (Catalan moments $1, 2, 5, 14$, sharp bound $2\sqrt{p}$), whereas shifted functions $\chi_p(y + 1)$ retain full $\mathrm{U}(4)$ width ($> 2.35\sqrt{p}$).
+\begin{theorem}[2-Isogeny Descent $\mathrm{SU}(2)$ Collapse --- algebraic step in Lean~4]\label{thm:su2}
+On $E: y^2 = (x-e_1)(x-e_2)(x-e_3)$ over any field $K$ ($\operatorname{char} K \neq 2$), translation by $T_1 = (e_1, 0)$ obeys $y(P + T_1) = -\frac{(e_1 - e_2)(e_1 - e_3)}{(x - e_1)^2} y(P)$ (Lean~4 \texttt{two\_isogeny\_y\_equivariance}). Consequently, over $\F_p$ with $T_1 \in E(\F_p)$, the Kummer sheaf $\mathcal{L}_{\chi_2}(y)$ descends along the $2$-isogeny $E \to E/\langle T_1 \rangle$ to rank-$2$ $\mathrm{SU}(2)$ (Catalan moments $1,2,5,14$, sharp bound $2\sqrt{p}$), whereas shifted functions $\chi_p(y + 1)$ retain full $\mathrm{U}(4)$ width ($> 2.35\sqrt{p}$).
 \end{theorem}
 
-On $E_7(\F_p)$, multiplicative Mellin transforms over $\F_n^*$ similarly thermalize $\mathrm{SU}(2) \to \C\mathcal{N}(0,1)$ with even moments $(1, 6, 54)$ and zero shifted-Legendre bias.
+On $E_7(\F_p)$, multiplicative Mellin transforms over $\F_n^*$ empirically thermalize $\mathrm{SU}(2) \to \C\mathcal{N}(0,1)$ with even moments $(1, 6, 54)$ and zero shifted-Legendre bias.
 
-\section{Blueprint Object I ($\mathcal{C}_{p\to\infty}$): Pure-$\F_p$ Reciprocity, Picard--Fuchs Closure, and Kitaev Equivalence}
+\section{Program I: CM Comparison Functors, Deformation Jets, and Restricted Evaluator Trade-offs}
 
-Walking backward from a hypothetical $o(\sqrt{n})$ solver through Closures A--H leaves three axiomatic candidate objects: \textbf{Object~I} ($\mathcal{C}_{p\to\infty}$), \textbf{Object~II} ($\mathfrak{M}_E \twoheadrightarrow E_7(\F_p)$), and \textbf{Object~III} ($\mathcal{P}_E$).
-
-Inside Object~I, we constructed a complete $\iota_p \to \iota_\infty$ comparison tower from mod~$p^4$ ($\mathcal{T}_y$) and mod~$p^2$ ($M_k = F_{y/x}(k)$, $520{,}812/520{,}812$ unique Voronoi lifts obeying Chowla--Selberg $\mathrm{RMS}(|M_k|) \sim 0.53262\sqrt{n}\ln n$) all the way down to \textbf{pure $\F_p$ (mod~$p^1$)} via the holomorphic reciprocity symbols $\mathcal{J}_+(k,\alpha) \in \Z[\omega]$ ($109{,}638/109{,}638$ unique mod-$p^1$ lifts) and $\mathcal{K}_{-4}(k,\alpha) \in \Z$ ($21{,}912/21{,}912$ unique mod-$p^1$ lifts). Three results seal every classical $o(\sqrt{n})$ ECDLP path inside Object~I:
+In the companion pure-mathematics paper \texttt{holomorphic\_elliptic\_reciprocity.tex}, we construct explicit comparison symbols mapping $E_7(\F_p)$ to complex algebraic integers in $\Z[\omega]$, descending from mod~$p^4$ ($\mathcal{T}_y$) and mod~$p^2$ ($M_k = F_{y/x}(k)$, obeying Chowla--Selberg $\mathrm{RMS}(|M_k|) \sim 0.53262\sqrt{n}\ln n$ across $520{,}812$ finite-census labels) to pure $\F_p$ (mod~$p^1$) via the positive-branch reciprocity symbol $\mathcal{J}_+(k,\alpha)$ (defined by $a \equiv k \pmod{\alpha}$ and $a \equiv 1 \pmod{1-\omega}$). Three restricted results constrain classical algorithmic exploitation inside Program~I:
 \begin{enumerate}
-\item \emph{All-Order Picard--Fuchs Jet Closure} (Lean~4 \texttt{e7\_halphen\_picard\_fuchs\_curve\_invariance}, \texttt{e7\_halphen\_jet2\_perfect\_square}): Every $m$-th order $p$-adic $n$-torsion deformation jet $\tfrac{1}{m!}D_\varepsilon^m(x)|_0$ on $y^2 = x^3 + \varepsilon x + b$ lies in $\Q(b)[x_0, y_0, Z_0]$ (specifically $\delta x|_0 = (yZ+x^2)/(3b)$ and $\tfrac{1}{2}\delta^2 x|_0 = (y+xZ)^2/(12b^2)$, certified $130/130$ mod~$p^4$), where $Z(P) = -\tfrac{1}{n}\Lambda_{n-1}(P)$ is computable in $O(\log n)$ steps.
-\item \emph{Tight $\tilde{O}(n^{2/3})$ Bivariate Cauchy Evaluator Barrier} (Lean~4 \texttt{bivariate\_bsgs\_bezout\_two\_thirds\_barrier}, \texttt{factorized\_rank\_B\_exceeds\_linear}, \texttt{cauchy\_product\_displacement\_identity}): Any dense bivariate BSGS scheme satisfies $4(B^2 + n/B)^3 \ge 27 n^2$. The BSGS Cauchy product $A = C_1 C_2^T$ has displacement rank $2/40$ at the $1$-variable control $k=1$ yet full displacement rank $40/40$ and squarefree degree-$40$ minimal polynomial for $k \neq 1$, closing Krylov/Wiedemann compression below $\tilde{O}(n^{2/3})$.
-\item \emph{$O(\log^3 n)$-Query Classical Kitaev Equivalence}: At the explicit public dual frequency $f_1 = (a-2b)/6 \bmod n$ on $E_7$ (and $2a \bmod n$ on $E_{-4}$), the normalized $1$D DFT peak scales as $\Theta(n / \ln^2 n)$ ($\mathrm{Pow}\cdot \ln^2 n / n \approx 0.90\text{--}1.12$ through $n = 263{,}083$), yielding $20/20$ blind recovery in $O(\log^3 n)$ adaptive queries even from the $1$-bit zero predicate $\mathbf{1}[\mathcal{J}_+(k,\alpha) = 0]$. Thus fast evaluation of $\mathcal{J}_+$ is strictly equivalent to ECDLP up to $\operatorname{poly}(\log n)$ factors.
+\item \emph{Single-Point $p$-Adic Deformation Jets:} On $y^2 = x^3 + \varepsilon x + b$, the Picard--Fuchs derivation $(D_\varepsilon x, D_\varepsilon y, D_\varepsilon Z)$ preserves the curve ideal identically (Lean~4 \texttt{e7\_halphen\_picard\_fuchs\_curve\_invariance}), yielding $\delta x|_0 = (yZ+x^2)/(3b)$ and $\tfrac{1}{2}\delta^2 x|_0 = (y+xZ)^2/(12b^2)$ (Lean~4 \texttt{e7\_halphen\_jet2\_perfect\_square}, matching $130/130$ mod-$p^4$ lifts). Thus higher single-point jets generate no algebraic invariants outside $\Q(b)[x_0, y_0, Z_0]$.
+\item \emph{Restricted $\tilde{O}(n^{2/3})$ Trade-off for Dense Bivariate BSGS \& Cauchy Compression:} Under the restricted model of evaluating an orbit sum $\sum_{m=1}^{(n-1)/2} R(mG, mR)$ via a dense bivariate polynomial of bidegree $(O(B), O(B))$ across $J = n/B$ giant steps, the AM--GM identity $4(B^2 + n/B)^3 \ge 27 n^2$ (Lean~4 \texttt{bivariate\_bsgs\_bezout\_two\_thirds\_barrier}) gives $\Omega(n^{2/3})$. Empirically on $E_7(\F_p)$ ($p \in \{211, 823, 8467\}$), the $B \times B$ BSGS Cauchy product $A = C_1 C_2^T$ constructed from genuine elliptic baby/giant-step $x$-coordinates exhibits displacement rank $2$ at $k = 1$ versus full rank $B$ for $k \neq 1$ under $D_x A - A D_z$, ruling out low-displacement-rank compression for that specific operator (this does \emph{not} imply a general circuit or Turing-machine lower bound).
+\item \emph{Conditional Kitaev Reduction (Conjectural Uniformity):} Conditioned on a uniform $\Omega(n / \ln^2 n)$ normalized Fourier peak at $f_1 = (a - 2b)/6 \bmod n$ (observed numerically through $n = 263{,}083$, $20/20$ blind trials, and $20/20$ at $n = 64{,}879$ from $\mathbf{1}[\mathcal{J}_+ = 0]$), Kitaev phase unwrapping reduces ECDLP to $O(\log^3 n \cdot \log\log n)$ adaptive evaluations of $\mathcal{J}_+$. A uniform asymptotic proof remains open.
 \end{enumerate}
 
-\section{Blueprint Object II ($\mathfrak{M}_E \twoheadrightarrow E_7(\F_p)$): Six-Pillar Monoid Classification}
+\section{Program II: Six Obstructions for Norm-Graded Elliptic Monoids}
 
-The Number Field Sieve succeeds on $\mathbb{G}_m(\F_p) = \F_p^\times$ because $(\Z\setminus\{0\},\cdot) \twoheadrightarrow \F_p^\times$ combines (i) exponential small-norm ball density with multiplicative factorization and (ii) a polynomial-time computable lifting section. We prove that every algebraic, global, modular, tropical, ideal-theoretic, and endomorphism-ring realization of $\mathfrak{M}_E \twoheadrightarrow E_7(\F_p)$ either hits a rigid barrier or splits (i) and (ii) across incompatible spaces.
+The Number Field Sieve exploits $(\Z\setminus\{0\},\cdot) \twoheadrightarrow \F_p^\times$, which combines (i) exponential small-norm ball density with multiplicative factorization and (ii) a polynomial-time computable lifting section. We analyze six concrete elliptic monoid constructions and isolate an explicit obstruction in each case.
 
-\begin{theorem}[Finite Associative $\F_p$-Algebra / Matrix-Monoid Obstruction --- Lean~4 \texttt{monoid\_idempotent\_cycle\_obstruction}]\label{thm:monoid-dim}
-Let $A$ be a finite-dimensional associative $\F_p$-algebra, $\mathfrak{M} \subset (A, \cdot)$ a multiplicative submonoid, and $\pi : \mathfrak{M} \twoheadrightarrow \Z/n\Z$ a surjection onto a prime-order cyclic group ($n \neq p$). Picking $a \in \mathfrak{M}$ with $\pi(a) = 1$, finiteness yields $r \ge 0, L > 0$ with $a^{r+L} = a^r$. Then $n \mid L$, $e := a^{rL}$ is an idempotent ($e^2 = e$, $\pi(e) = 1$), and $u := ea \in eAe$ obeys $eu = ue = u$, $u^L = e$, and $\pi(u) = 1$. The invertible left-multiplication operator $L_u \in \GL_{\F_p}(eA)$ has order divisible by $n$, forcing
-\[
-\dim_{\F_p}(A) \;\ge\; \dim_{\F_p}(eA) \;\ge\; \ord_n(p).
-\]
+\begin{theorem}[Finite Associative $\F_p$-Algebra / Matrix-Monoid Obstruction]\label{thm:monoid-dim}
+Let $A$ be a finite-dimensional associative $\F_p$-algebra, $\mathfrak{M} \subset (A, \cdot)$ a multiplicative submonoid, and $\pi : \mathfrak{M} \twoheadrightarrow \Z/n\Z$ a surjection onto a cyclic group of prime order $n \neq p$. Then $\dim_{\F_p}(A) \ge \ord_n(p)$.
 \end{theorem}
 
-Theorem~\ref{thm:monoid-dim} is tight: we construct explicit singular ($\det = 0$) monoid cycles at $\dim = 2 = \ord_{23}(137)$ in $M_3(\F_{137})$ and at $\dim = 13 = \ord_{79}(67)$ in $\F_{67}[x]/(h_{13}) \times \F_{67}$, while verifying zero order-$79$ cycles in all $1$D quotients $\F_{67}[E_7]/(h_d(x))$ of dimension $2d \le 12$.
+\begin{proof}
+Pick $a \in \mathfrak{M}$ with $\pi(a) = 1$. Since $A$ is finite, $a^{r+L} = a^r$ for some $r \ge 0, L > 0$. By the Lean-4-verified semigroup lemma \texttt{monoid\_idempotent\_cycle\_obstruction}, $n \mid L$, $e := a^{rL}$ is an idempotent with $\pi(e) = 1$, and $u := ea \in eAe$ satisfies $eu = ue = u$, $u^L = e$, and $\pi(u) = 1$. Hence left multiplication $L_u \in \GL_{\F_p}(eA)$ is an invertible linear operator of order $d_u$ satisfying $n \mid d_u \mid L$. Then $L_u^{d_u/n} \in \GL_{\F_p}(eA)$ has exact prime order $n \neq p$, so its minimal polynomial over $\F_p$ divides $\Phi_n(T)$, every irreducible factor of which over $\F_p$ has degree $\ord_n(p)$. Thus $\dim_{\F_p}(A) \ge \dim_{\F_p}(eA) \ge \ord_n(p)$.
+\end{proof}
 
-\begin{theorem}[Global Quadratic Twists, Multi-Twist Orthogonality, and Somos-4 Wall --- Lean~4]\label{thm:twists}
+Theorem~\ref{thm:monoid-dim} is tight: explicit singular ($\det = 0$) cycles achieve $\dim = 2 = \ord_{23}(137)$ in $M_3(\F_{137})$ and $\dim = 13 = \ord_{79}(67)$ in $\F_{67}[x]/(h_{13}) \times \F_{67}$, while $1$D quotients $\F_{67}[E_7]/(h_d(x))$ of dimension $2d \le 12$ admit zero order-$79$ cycles.
+
+\begin{theorem}[Global Quadratic Twists, Multi-Twist Orthogonality, and Quadratic Growth]\label{thm:twists}
 \begin{enumerate}
-\item \emph{Multi-Twist Galois Orthogonality (\texttt{multi\_twist\_galois\_orthogonality}):} In any additive abelian group $G$ with involutions $\sigma_j \in \Aut(G)$ satisfying $\sigma_j(Q_j) = -Q_j$ and $\sigma_j(Q_i) = Q_i$ ($i \neq j$), any relation $\sum_i Q_i = 0$ forces $2 Q_j = 0$ for every $j$. Hence distinct squarefree quadratic twists $E_{7,D_j}(\Q)$ generate zero cross-twist relations modulo $2$-torsion.
-\item \emph{Quadratic N\'eron--Tate \& Somos-4 Growth (\texttt{neron\_tate\_somos4\_quadratic\_growth}):} Any height with $h(0)=0$ and $h(m+2)+h(m)=2h(m+1)+2c$ satisfies $h(m) = cm^2 + (h(1)-c)m$, and $D(m) = m^2-1$ satisfies the exact Somos-4 degree balance $D(m+k)+D(m-k) = D(m+1)+D(m-1)+2D(k)$.
+\item \emph{Multi-Twist Galois Orthogonality (Lean~4 \texttt{multi\_twist\_galois\_orthogonality}):} In any additive abelian group $G$ with involutions $\sigma_j \in \Aut(G)$ satisfying $\sigma_j(Q_j) = -Q_j$ and $\sigma_j(Q_i) = Q_i$ ($i \neq j$), any relation $\sum_i Q_i = 0$ forces $2 Q_j = 0$ for every $j$. Hence distinct squarefree twists $E_{7,D_j}(\Q)$ generate zero cross-twist relations modulo $2$-torsion.
+\item \emph{Quadratic Growth Uniqueness (Lean~4 \texttt{neron\_tate\_somos4\_quadratic\_growth}):} Any height with $h(0)=0$ and $h(m+2)+h(m)=2h(m+1)+2c$ satisfies $h(m) = cm^2 + (h(1)-c)m$, and $D(m) = m^2-1$ satisfies the Somos-4 degree balance $D(m+k)+D(m-k) = D(m+1)+D(m-1)+2D(k)$.
 \end{enumerate}
 \end{theorem}
 
-On the explicit rank $\ge 2$ quadratic twist $E_{7,15}: Y^2 = X^3 + 23625$ ($Q_1=(30,225)$, $Q_2=(345/4, 6525/8)$, mod-$p$ isomorphism verified $5/5$ via Lean~4 \texttt{quadratic\_twist\_isomorphism\_e7}), Somos-4 $\log|\psi_m|/m^2 \to 2.000$ and ellipsoid ball counts match $\frac{\pi}{\sqrt{\det H}}H$ to ratio $1.0047$: at $H \le 320$, $E_{7,15}(\Q)$ contains $1{,}081$ points versus $2e^{320} \approx 10^{139.3}$ in $\mathbb{G}_m(\Q)$ (Table~\ref{tab:obj2-ball}).
+On the explicit rank $\ge 2$ quadratic twist $E_{7,15}: Y^2 = X^3 + 23625$ ($Q_1=(30,225)$, $Q_2=(345/4, 6525/8)$, mod-$p$ isomorphism verified $5/5$ via Lean~4 \texttt{quadratic\_twist\_isomorphism\_e7}), Somos-4 $\log|\psi_m|/m^2 \to 2.000$ and ellipsoid ball counts match $\frac{\pi}{\sqrt{\det H}}H$ to ratio $1.0047$ ($1{,}081$ points at $H \le 320$ versus $2e^{320} \approx 10^{139.3}$ in $\mathbb{G}_m(\Q)$; Table~\ref{tab:obj2-ball}).
 
 \begin{table}[t]
 \centering
-\caption{Ellipsoid ball-density collapse on the rank~$\ge 2$ twist $E_{7,15}(\Q)$ versus $\mathbb{G}_m(\Q)$ (left) and $X_0(27)(\F_p) \cong E_{27}(\F_p)$ Tate isogeny shattering (right).}
+\caption{Ellipsoid ball-density on $E_{7,15}(\Q)$ versus $\mathbb{G}_m(\Q)$ (left) and $X_0(27)(\F_p) \cong E_{27}(\F_p)$ Tate isogeny shattering (right).}
 \label{tab:obj2-ball}
 \small
 \begin{tabular}{@{}rrrr@{}}
@@ -147,36 +147,36 @@ $p$ & $n$ & $\Phi_2$ Tate & $\omega P$ Eq & Comps & DFT ($p$-val) \\
 \end{tabular}
 \end{table}
 
-The remaining four pillars complete Object~II:
+The four remaining concrete monoid constructions exhibit analogous barriers:
 \begin{itemize}
-\item \emph{Pillar 3 ($X_0(27) \cong E_{27}$ Modular-Curve / Hecke Monoid --- Lean~4 \texttt{x0\_27\_birational\_isomorphism\_e27}):} Certifying $A^3(B^2+3B+9)=(B+6)^3 \Leftrightarrow \widetilde{Y}^2 = \widetilde{X}^3 - 432$ to $q^{20}$, Tate's theorem preserves $|t(E'_P)|$ on $100\%$ of $2$- and $3$-isogenies ($345/345$ on $\Phi_2$, $336/336$ on $3$-isogeny), shattering $X_0(27)(\F_p)$ into $\approx 0.15\sqrt{p}$ disconnected components (Table~\ref{tab:obj2-ball}). Because $\omega\cdot(\widetilde{X},\widetilde{Y})$ fixes $B = (\widetilde{Y}/4 - 3)/2$, $|t(E'_{\omega P})| = |t(E'_P)|$ identically ($336/336$); against the $\Z/3\Z$-permutation null, the DFT of $|t(E'_{kG})|$ is pure white noise ($p = 0.20\text{--}0.99$, positive control $8.74 \to 66.91$).
-\item \emph{Pillar 4 (Krull-Dim-$2$ Ideal Monoid $\Ideals(\F_p[E_7])$):} Associative, linear-degree ($[1,2,3,4,5]$) monoid surjecting onto $E_7(\F_p)$ via Cantor reduction with $O(1)$ section $P \mapsto \mathfrak{m}_P$, yet $10{,}000$ small global principal ideals $(y - ux - v)$ yield smooth splitting matching IID $r=3$ divisor splitting ($3$ obs vs $1.50$ exp), collapsing directly into Object~III.
-\item \emph{Pillar 5 (Projective Quasi-Monoids \& Berkovich Skeleton):} Unreduced projective addition in $\AAsp^3(\Z)$ has a non-trivial associativity cocycle and exponential bit growth ($[8,37,155,638,2560]$), collapsing to $m^2$ after $\gcd$-normalization; globally $j(E_7) = 0 \in \Z$ gives $v_\ell(j) = +\infty$ at every prime $\ell$, forcing potentially good reduction everywhere and a contractible Berkovich skeleton $b_1(\trop(E_7)) = 0$.
-\item \emph{Pillar 6 (CM Ring Monoid $(\Z[\omega]\setminus\{0\},\cdot)$ --- Lean~4 \texttt{eisenstein\_cm\_monoid\_norm\_multiplicativity}):} The multiplicative Eisenstein norm $N(u,v) = u^2 - uv + v^2$ with $E_7(\F_p) \cong \Z[\omega]/(\pi - 1)$ realizes property~(i) literally, isolating the exact obstruction as constructive section / divisibility blindness (lifting $R \mapsto \alpha$ is ECDLP; coordinate observables show $|z| \le 1.86$ between small/large Voronoi norm and $\pi_7$-divisible classes).
+\item \emph{$X_0(27) \cong E_{27}$ Modular-Curve / Hecke Monoid:} Via $A^3(B^2+3B+9)=(B+6)^3 \Leftrightarrow \widetilde{Y}^2 = \widetilde{X}^3 - 432$ (certified to $q^{20}$; algebraic transform and $\omega$-invariance of $B$ in Lean~4 \texttt{x0\_27\_birational\_isomorphism\_e27}), Tate's theorem preserves $|t(E'_P)|$ across $100\%$ of $2$- and $3$-isogenies ($345/345$ on $\Phi_2$, $336/336$ on $3$-isogeny), shattering $X_0(27)(\F_p)$ into $\approx 0.15\sqrt{p}$ disconnected classes (Table~\ref{tab:obj2-ball}). Because $\omega\cdot(\widetilde{X},\widetilde{Y})$ fixes $B$, $|t(E'_{\omega P})| = |t(E'_P)|$ identically ($336/336$); the $\Z/3\Z$-null DFT of $|t(E'_{kG})|$ is consistent with white noise ($p = 0.20\text{--}0.99$, positive control $8.74 \to 66.91$).
+\item \emph{Krull-Dim-$2$ Ideal Monoid $\Ideals(\F_p[E_7])$:} Associative, linear-degree ($[1,2,3,4,5]$) monoid surjecting onto $E_7(\F_p)$ via Cantor reduction, yet $10{,}000$ small global principal ideals $(y - ux - v)$ yield smooth splitting consistent with IID $r=3$ divisor splitting ($3$ obs vs $1.50$ exp), collapsing into Program~III.
+\item \emph{Unreduced Projective Quasi-Monoids \& Berkovich Skeleton:} Unreduced projective chord addition in $\AAsp^3(\Z)$ fails associativity with exponential bit growth ($[8,37,155,638,2560]$), collapsing to $m^2$ after $\gcd$-normalization; globally $j(E_7) = 0 \in \Z$ gives $v_\ell(j) = +\infty$ at every prime $\ell$, forcing potentially good reduction everywhere and a contractible Berkovich skeleton $b_1(\trop(E_7)) = 0$.
+\item \emph{CM Ring Monoid $(\Z[\omega]\setminus\{0\},\cdot)$:} The Eisenstein norm $N(u,v) = u^2 - uv + v^2$ is strictly multiplicative (Lean~4 \texttt{eisenstein\_cm\_monoid\_norm\_multiplicativity}) with $E_7(\F_p) \cong \Z[\omega]/(\pi - 1)$, isolating the obstruction as constructive liftability ($R \mapsto \alpha$ with $\alpha G = R$ is ECDLP; coordinate observables show $|z| \le 1.86$ between small/large Voronoi norm and $\pi_7$-divisible classes).
 \end{itemize}
 
-\section{Blueprint Object III ($\mathcal{P}_E$): Semaev $S_r$, \texttt{msolve} F4, $k$-SUM Master Barrier, and Finite-Field Incidence}
+\section{Program III: Semaev $S_r$, \texttt{msolve} F4, $k$-SUM Cost Model, and Finite-Field Incidence}
 
-\begin{theorem}[Master General-$r$ Index-Calculus / $k$-SUM Barrier --- Lean~4 \texttt{general\_r\_ksum\_index\_calculus\_barrier}]\label{thm:ksum}
-Let $\alpha \ge 0$ ($M = p^\alpha$) and $\gamma \ge 0$ (amortized per-target $E(\F_p)$-$r$SUM cost $O(M^\gamma)$).
+\begin{proposition}[Amortized $r$-SUM Index-Calculus Cost-Model Threshold --- Lean~4 \texttt{general\_r\_ksum\_index\_calculus\_barrier}]\label{prop:ksum}
+Consider $r$-point prime-field index calculus with factor base $M = p^\alpha$ ($\alpha \ge 0$), relation-collection trials $T = \max(M, p/M^{r-1})$ costing amortized $O(M^\gamma)$ ($\gamma \ge 0$) per trial, and sparse linear algebra costing $\tilde{O}(M^2)$ (exponent $\max((1+\gamma)\alpha,\, 1-(r-1-\gamma)\alpha,\, 2\alpha)$).
 \begin{enumerate}
-\item For $r = 3$, $\max\bigl((1+\gamma)\alpha,\; 1 - (2-\gamma)\alpha,\; 2\alpha\bigr) \ge \tfrac{1}{2}$ unconditionally (even for $\gamma = 0$).
-\item For every $r \ge 4$ and $\gamma \ge \tfrac{r}{2} - 1$, $\max\bigl((1+\gamma)\alpha,\; 1 - (r-1-\gamma)\alpha\bigr) \ge \tfrac{1}{2}$ (even if sparse linear algebra were $O(1)$).
-\item For ideal meet-in-the-middle $\gamma = r/2$ ($r \ge 3$), $\max\bigl((1+r/2)\alpha,\; 1 - (r/2-1)\alpha\bigr) \ge \tfrac{1}{2} + \tfrac{1}{r} > \tfrac{1}{2}$.
+\item For $r = 3$, the cost exponent is $\ge \tfrac{1}{2}$ for all $\alpha, \gamma \ge 0$.
+\item For every $r \ge 4$ and $\gamma \ge \tfrac{r}{2} - 1$, $\max\bigl((1+\gamma)\alpha,\, 1-(r-1-\gamma)\alpha\bigr) \ge \tfrac{1}{2}$ for all $\alpha \ge 0$ (even omitting the $2\alpha$ linear-algebra term).
+\item For ideal meet-in-the-middle $\gamma = r/2$ ($r \ge 3$), the exponent is $\ge \tfrac{1}{2} + \tfrac{1}{r} > \tfrac{1}{2}$.
 \end{enumerate}
-\end{theorem}
+\end{proposition}
 
-Thus beating Pollard rho via $r$-point prime-field index calculus ($r \ge 4$) requires beating the fine-grained $k$-SUM conjecture ($M^{\lceil r/2 \rceil}$) by more than one full power of $M$. On $256$-bit \texttt{secp256k1}, the exact $r!$ splitting denominator keeps even threshold $\gamma = r/2 - 1$ above $2^{130.3}$ ($r=4$) through $2^{142.5}$ ($r=12$), while MITM remains $\ge 2^{166.2}$.
+Under this cost model, beating $O(\sqrt{p})$ for $r \ge 4$ requires solving amortized $E(\F_p)$-$r$SUM in $o(M^{r/2 - 1})$ (beating $M^{\lceil r/2 \rceil}$ by $> 1$ power of $M$). On $256$-bit \texttt{secp256k1}, including the $r!$ splitting denominator keeps even threshold $\gamma = r/2 - 1$ above $2^{130.3}$ ($r=4$) through $2^{142.5}$ ($r=12$), while MITM remains $\ge 2^{166.2}$.
 
 \begin{theorem}[Symbolic $S_3, S_4$ $\Z/3\Z$-Grading and Fixed-Slice Collapse --- Lean~4]\label{thm:s3s4}
 On $E_7 : y^2 = x^3 + b$ ($a = 0$) with $\omega^2 + \omega + 1 = 0$:
 \begin{enumerate}
 \item $S_3(\omega x_1, \omega x_2, \omega x_3, b) = \omega S_3(x_1, x_2, x_3, b)$ ($9$ monomials vs $13$ generic) and $S_4(\omega x_1, \omega x_2, \omega x_3, \omega x_4) = S_4(x_1, x_2, x_3, x_4)$ ($191$ monomials vs $439$ generic; Lean~4 \texttt{semaev\_s4\_resultant\_z3\_invariance}).
-\item On the $\Z/3\Z$-fixed slice $x_2 = \omega x_1$ ($x_1 \neq 0$), $S_3(x_1, \omega x_1, z, b) = -3\omega x_1^2(z - \omega^2 x_1)(z + \omega^2(x_1^3+4b)/(3x_1^2))$ (Lean~4 \texttt{semaev\_s3\_e7\_z3\_grading\_and\_fixed\_slice}), collapsing $S_4(x_1, \omega x_1, x_3, x_4)$ strictly onto the degenerate endomorphism $S_3$ slices ($20/20$).
+\item On $x_2 = \omega x_1$ ($x_1 \neq 0$), $S_3(x_1, \omega x_1, z, b) = -3\omega x_1^2(z - \omega^2 x_1)(z + \omega^2(x_1^3+4b)/(3x_1^2))$ (Lean~4 \texttt{semaev\_s3\_e7\_z3\_grading\_and\_fixed\_slice}), collapsing $S_4(x_1, \omega x_1, x_3, x_4)$ onto the degenerate endomorphism $S_3$ slices ($20/20$).
 \end{enumerate}
 \end{theorem}
 
-Live \texttt{msolve 0.11.0} F4 benchmarks (Table~\ref{tab:msolve}) expose the exact gap between extension fields and prime fields: over $\F_{q^3}$ ($q = 19 \dots 163$, $q^3$ up to $4.33\times 10^6$), Weil restriction of $\widetilde{S}_4 = 0$ solves in $4.7\text{--}5.6\text{ ms}$ at constant $d_{\mathrm{reg}} = 11$ ($47\times 108$ matrix, exact B\'ezout degree $64 = 4^3$, $6/6$ planted roots verified); over prime $\F_{8467}$ with $\Z/3\Z$-invariant $G(x^3) = 0$ ($M = 6, 9, 12, 15$), $d_{\mathrm{reg}}$ climbs linearly as $M + 8 = 14, 17, 20, 23$ identically to generic $a = 1$, reaching $1{,}577\text{ ms}$ at $M = 15$.
+Live \texttt{msolve 0.11.0} F4 benchmarks (Table~\ref{tab:msolve}) contrast extension-field Weil descent~\cite{Gaudry2009,Diem2011} against prime-field $E_7$: over $\F_{q^3}$ ($q = 19 \dots 163$, $q^3$ up to $4.33\times 10^6$), Weil restriction of $\widetilde{S}_4 = 0$ solves in $4.7\text{--}5.6\text{ ms}$ at constant $d_{\mathrm{reg}} = 11$ ($47\times 108$, B\'ezout degree $64 = 4^3$, $6/6$ planted roots verified); over prime $\F_{8467}$ with $\Z/3\Z$-invariant $G(x^3) = 0$ ($M = 6, 9, 12, 15$), $d_{\mathrm{reg}}$ grows linearly as $M + 8 = 14, 17, 20, 23$ identically to generic $a = 1$, reaching $1{,}577\text{ ms}$ at $M = 15$.
 
 \begin{table}[t]
 \centering
@@ -206,20 +206,40 @@ $M$ & $E_7$ Time & $d_{\mathrm{reg}}$ & $E_7$ Matrix & Gen ($a=1$) $d_{\mathrm{r
 \end{tabular}
 \end{table}
 
-Finally, three theorems close additive-combinatorial, incidence-geometric, and metric-filtration attacks:
+Three additional results constrain incidence, additive-energy, and $k$-tree filtration approaches:
 \begin{itemize}
-\item \emph{Parseval Energy--Bias Law (Lean~4 \texttt{fourier\_quasirandom\_additive\_energy\_bounds}):} For any $\mathcal{F} \subseteq E_7(\F_p)$ of size $M$ with nontrivial character bias $\Lambda = \max_{\chi \neq 1}|\widehat{\mathbf{1}_\mathcal{F}}(\chi)|$, $M^4/n \le E_+(\mathcal{F}) \le M^4/n + \Lambda^2 M$; excess energy $C M^2$ forces $\Lambda^2 \ge C M$. All five field-definable bases on $p \in \{823, 2143, 8467\}$ obey $E_{\mathrm{nontriv}}/\mathrm{null} \in [0.86, 1.10]$ and $\Lambda/\sqrt{M\ln n} \in [0.88, 1.30]$ (vs group-AP control $13.5\times \to 116.4\times$).
-\item \emph{Real-Lifted $\F_p^3$ Lattice Saturation:} Partitioning $[0,p-1]^3$ into $D^3$ cubes ($D=4,6,8,10$ on $p=2143$), genuine real planes hit $43.8\% \to 17.8\%$ ($O(1/D)$), whereas $L(5O)$ elliptic planes hit $100.0\%$ ($64/64 \to 1000/1000$, $\mathrm{CV} = 0.004\text{--}0.039$).
-\item \emph{Wagner $k$-Tree Destruction (Lean~4 \texttt{prime\_order\_no\_wagner\_quotient\_filtration}, \texttt{modular\_division\_height\_explosion}):} Prime order $n$ allows no nontrivial intermediate quotient homomorphisms, and modular division forces $\delta \nmid r \Rightarrow \delta k \ge p$ in one step. On $E_7(\F_{8467})$, $(\Z/p\Z, +)$ preserves $[0, \delta p]$ at $50\%$ ($32.1\times$ at $\delta=1/64$), whereas $E_7$ 1D $x$-prefixes ($0.985\times$) and 2D boxes ($0.981\times$) preserve at $1.00\times$ null; a $12$D coordinate embedding has cyclic distance correlation $-0.0018$ and max DFT $18.27$ ($\chi_1^2$ null $21.69$, weak-angle positive control $323.7$).
+\item \emph{Parseval Energy--Bias Bounds (Lean~4 \texttt{fourier\_quasirandom\_additive\_energy\_bounds}):} For $\mathcal{F} \subseteq E_7(\F_p)$ of size $M$ with nontrivial character bias $\Lambda = \max_{\chi \neq 1}|\widehat{\mathbf{1}_\mathcal{F}}(\chi)|$, $M^4/n \le E_+(\mathcal{F}) \le M^4/n + \Lambda^2 M$; excess energy $C M^2$ forces $\Lambda^2 \ge C M$. All five tested field-definable bases ($p \in \{823, 2143, 8467\}$) give $E_{\mathrm{nontriv}}/\mathrm{null} \in [0.86, 1.10]$ and $\Lambda/\sqrt{M\ln n} \in [0.88, 1.30]$ (group-AP control $13.5\times \to 116.4\times$).
+\item \emph{Real-Lifted $\F_p^3$ Cube Saturation:} In $[0,p-1]^3$ partitioned into $D^3$ cubes ($D=4,6,8,10$ on $p=2143$), genuine real planes hit $43.8\% \to 17.8\%$, whereas $L(5O)$ elliptic planes hit $100.0\%$ ($64/64 \to 1000/1000$, $\mathrm{CV} = 0.004\text{--}0.039$).
+\item \emph{Wagner $k$-Tree Obstructions (Lean~4 \texttt{prime\_order\_no\_wagner\_quotient\_filtration}, \texttt{modular\_division\_height\_explosion}):} Prime order $n$ admits no nontrivial intermediate group quotients, and modular division forces $\delta \nmid r \Rightarrow \delta k \ge p$ in one step. On $E_7(\F_{8467})$, $(\Z/p\Z, +)$ preserves $[0, \delta p]$ at $50\%$ ($32.1\times$ at $\delta=1/64$), whereas $E_7$ 1D $x$-prefixes ($0.985\times$) and 2D boxes ($0.981\times$) sit at $1.00\times$ null; a $12$D coordinate embedding has cyclic distance correlation $-0.0018$ and max DFT $18.27$ ($\chi_1^2$ null $21.69$, weak-angle positive control $323.7$).
 \end{itemize}
 
-\section{Lean 4.36.0 Formalization Atlas, Leakage Regimes, and Remaining Open Cracks}
+\section{Exact Mapping of the 54 Lean 4.36.0 Supporting Lemmas and Leakage Scope}
 
-The module \texttt{TraceCriterion/ClassicalBarrierClosures.lean} compiles cleanly under Lean~4.36.0 with \textbf{54 \texttt{sorry}-free theorems} depending exclusively on standard axioms \texttt{[propext, Classical.choice, Quot.sound]}: 15 core barrier and $\mathrm{SU}(2)$ theorems (Waves 1--2), 13 sublinear evaluator and Parseval theorems (Wave 3), 8 holomorphic reciprocity shift/cancellation theorems (Wave 4), 6 Object~I Picard--Fuchs / Katz / Cauchy / extremum theorems (Wave 5), 6 Object~II monoid / twist / Somos-4 / $X_0(27)$ / Eisenstein theorems (Wave 6), and 6 Object~III $k$-SUM / Semaev / Parseval / Wagner / modular-division theorems (Wave 7).
+The module \texttt{TraceCriterion/ClassicalBarrierClosures.lean} builds cleanly in Lean~4.36.0 with \textbf{54 \texttt{sorry}-free supporting lemmas} depending exclusively on standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. Table~\ref{tab:lean-audit} states the exact boundary between what Lean formally verifies and what is proved on paper or measured computationally.
+
+\begin{table}[t]
+\centering
+\caption{Exact coverage audit of selected Lean~4.36.0 supporting lemmas in \texttt{ClassicalBarrierClosures.lean}.}
+\label{tab:lean-audit}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Paper Claim & Exactly Proved in Lean~4 & Proved on Paper / Measured \\
+\midrule
+Monoid dim $\dim A \ge \ord_n(p)$ & Idempotent $e=a^{rL}$, $u^L=e$, $n \mid L$ & Linear algebra on $eA$ \& $\Phi_n(T)$ \\
+Cauchy displacement jump & Scalar identity for $\frac{x-z}{(x-y)(z-w)}$ & Matrix ranks on $E_7(\F_p)$ instances \\
+General-$r$ $k$-SUM threshold & Real-exponent inequalities in cost model & Algorithmic model / $r!$ scaling \\
+Picard--Fuchs jet closure & Curve-invariance \& jet-$2$ identities & $p$-adic ODE uniqueness \& $p^4$ lifts \\
+Mazur torsion obstruction & Finite-group deduction given $|T|\le 16$ & Mazur's theorem \& good reduction \\
+$S_3, S_4$ $\Z/3\Z$-grading & Exact ring/field polynomial identities & Live \texttt{msolve} F4 $d_{\mathrm{reg}}$ scaling \\
+Parseval energy \& Wagner & Finite-sum bounds, prime simplicity, $\delta k \ge p$ & Finite-curve DFT / $Z_\delta$ statistics \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \medskip
-\noindent\textbf{Practical Partial-Leakage Boundaries \& Two Remaining Classical Open Cracks.}
-Outside unconditional ECDLP, partial-nonce HNP on synthetic $256$-bit \texttt{secp256k1}-size keys yields a sharp calibrated transition: at $m = 64$ signatures, \texttt{NTL BKZ-15} recovers the key at $7$ raw MSBs (gap $6.0$, $+2.06$~bits above the Gaussian heuristic $3.94$) where LLL requires $8$ MSBs, while heterogeneous leaks fold cleanly into $2$D/$3$D GLV-coset Box-CVP. For \emph{unconditional} prime-field ECDLP, our complete closure of Closures A--H and Objects I--III narrows any conceivable future classical $o(\sqrt{n})$ breakthrough to just two concrete bottlenecks: (1) evaluating even a $1$-bit shadow of the $2$-point orbit sum $\mathcal{J}_+(k,\alpha) \bmod p$ directly from $(G, R)$ in $o(\sqrt{n})$ without expanding the $O(B^2)$ BSGS numerator; or (2) solving amortized $E(\F_p)$-$r$SUM ($r \ge 4$) in $o(M^{r/2 - 1})$ without field-coordinate locality or Gr\"obner elimination.
+\noindent\textbf{Practical Partial-Leakage Calibration.}
+Outside unconditional ECDLP, partial-nonce HNP on synthetic $256$-bit \texttt{secp256k1}-size keys exhibits a sharp threshold: at $m = 64$ signatures, \texttt{NTL BKZ-15} recovers the key at $7$ raw MSBs (gap $6.0$, $+2.06$~bits above the Gaussian heuristic $3.94$) where LLL requires $8$ MSBs, while heterogeneous leaks reduce cleanly to $2$D/$3$D GLV-coset Box-CVP.
 
 \begin{thebibliography}{9}
 \bibitem{Shoup1997} V.~Shoup, \emph{Lower bounds for discrete logarithms and related problems}, EUROCRYPT~1997, LNCS~1233, 256--266.

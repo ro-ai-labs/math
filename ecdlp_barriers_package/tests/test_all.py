@@ -87,6 +87,44 @@ class TestEcdlpBarriers(unittest.TestCase):
         self.assertEqual(res["pure_fp_total"], 108)
         self.assertEqual(j2_closed_form_eisenstein((6, 1)), (-2, -1))
 
+    def test_jplus_positive_vs_negative_branch_normalization(self):
+        """Regression test verifying the positive-branch requirement a == 1 mod (1 - omega)
+        on E_7(F_43) (n=31, alpha=6+omega): a=1 (aU=+U) gives D=0 mod 43 while
+        a=125 == 1 mod alpha with 125 == -1 mod (1-omega) (aU=-U) gives D=34 = -D_+(-1, alpha) mod 43."""
+        from ecdlp_barriers.arithmetic import ec_mul_proj_mod_M
+
+        p, n = 43, 31
+        G = next(
+            (x0, pow((x0**3 + 7) % p, (p + 1) // 4, p))
+            for x0 in range(1, p)
+            if pow((x0**3 + 7) % p, (p - 1) // 2, p) == 1
+        )
+
+        def D_branch_mod_p(k_mod_n: int, eps_U: int) -> int:
+            tot = 0
+            for m in range(1, n):
+                P = ec_mul_proj_mod_M(m, (G[0], G[1], 1), 0, 7, p)
+                iz = pow(P[2], -1, p)
+                x, y = (P[0] * iz) % p, (P[1] * iz) % p
+                Q = ec_mul_proj_mod_M((k_mod_n * m) % n, (G[0], G[1], 1), 0, 7, p)
+                izq = pow(Q[2], -1, p)
+                xk, yk = (Q[0] * izq) % p, (Q[1] * izq) % p
+                num = (63 * x * (yk - eps_U * y)) % p
+                den = (xk * y * (56 - pow(x, 3, p))) % p
+                tot = (tot + num * pow(den, -1, p)) % p
+            return tot
+
+        # a = 1: k = 1, aU = +U (eps_U = +1)
+        self.assertEqual(D_branch_mod_p(1, +1), 0)
+        # a = 125 = 1 + 4*31: k = 1, aU = -U (eps_U = -1) -> distinct branch value 34 mod 43
+        self.assertEqual(D_branch_mod_p(1, -1), 34)
+        # Branch parity identity: D_-(k, alpha) == -D_+(-k, alpha) mod p
+        self.assertEqual(D_branch_mod_p(1, -1), (-D_branch_mod_p(n - 1, +1)) % p)
+        # Closed form a = 2 (eps_U = -1) vs positive branch k = -2 (eps_U = +1) and k = +2 (eps_U = +1)
+        self.assertEqual(D_branch_mod_p(2, +1), 0)
+        self.assertEqual(D_branch_mod_p(2, -1), 23)
+        self.assertEqual(D_branch_mod_p(n - 2, +1), (-23) % p)
+
     def test_modular_rigidity_i3_over_upper_half_plane(self):
         res = verify_modular_rigidity_i3()
         self.assertLess(res["max_diff"], 1e-8)

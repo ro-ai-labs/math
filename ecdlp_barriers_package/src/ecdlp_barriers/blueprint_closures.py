@@ -109,12 +109,26 @@ def verify_object_i_closures() -> dict:
     jet2_diff = sp.simplify(sp.expand(D2x0 / 2 - (y + x * Z) ** 2 / (12 * b**2)).subs(y**2, x**3 + b))
     assert jet2_diff == 0, f"Jet-2 perfect square mismatch: {jet2_diff}"
 
-    # 3. Cauchy product A = C1 * C2^T displacement rank: rank <= 2 at k=1 vs full rank at k!=1!
-    p_c, B_c = 211, 10
-    xs_u = [1 + i for i in range(B_c)]
-    ys_u = [50 + i for i in range(B_c)]
-    zs_u = [100 + i for i in range(B_c)]
-    ws_k = [150 + i for i in range(B_c)]  # disjoint orbit for k != 1
+    # 3. Genuine elliptic-curve Cauchy product A = C1 * C2^T displacement rank on E_7(F_823) (n=829, B=10):
+    #    Use REAL BSGS baby/giant-step x-coordinates on E_7(F_823) (all indices < 120 < n/2 = 414,
+    #    so no x(mG) == x(-mG) sign-collision occurs):
+    #      baby steps x_i = x(i * G) (i=1..10), giant steps y_j = x((15 + 10*j) * G) (j=1..10),
+    #      shifted k=1 orbit z_i = x((10 + i) * G) (same giant-step poles y_j -> disp rank 2),
+    #      distinct target orbit k=7 != 1: z_i = x(k*i*G), w_j = x(k*(15 + 10*j)*G) -> full rank B.
+    p_c, n_c, B_c = 823, 829, 10
+    G_c = next(
+        (x0, pow((x0**3 + 7) % p_c, (p_c + 1) // 4, p_c))
+        for x0 in range(1, p_c)
+        if pow((x0**3 + 7) % p_c, (p_c - 1) // 2, p_c) == 1
+    )
+    assert _ec_mul_fp(n_c, G_c, 0, p_c) is None
+    xs_u = [_ec_mul_fp(i, G_c, 0, p_c)[0] for i in range(1, B_c + 1)]
+    ys_u = [_ec_mul_fp(15 + j * B_c, G_c, 0, p_c)[0] for j in range(1, B_c + 1)]
+    zs_k1 = [_ec_mul_fp(B_c + i, G_c, 0, p_c)[0] for i in range(1, B_c + 1)]
+    k_test = 7
+    zs_kn1 = [_ec_mul_fp((k_test * i) % n_c, G_c, 0, p_c)[0] for i in range(1, B_c + 1)]
+    ws_kn1 = [_ec_mul_fp((k_test * (15 + j * B_c)) % n_c, G_c, 0, p_c)[0] for j in range(1, B_c + 1)]
+    assert set(xs_u).isdisjoint(ys_u) and set(zs_k1).isdisjoint(ys_u) and set(zs_kn1).isdisjoint(ws_kn1)
 
     def build_disp_rank(zs_v, ws_v):
         C1 = [[pow((xs_u[i] - ys_u[j]) % p_c, -1, p_c) for j in range(B_c)] for i in range(B_c)]
@@ -123,8 +137,8 @@ def verify_object_i_closures() -> dict:
         disp = [[((xs_u[i] - zs_v[j]) * A[i][j]) % p_c for j in range(B_c)] for i in range(B_c)]
         return _rank_mod_p(disp, p_c)
 
-    rank_k1 = build_disp_rank(zs_u, ys_u)
-    rank_kn1 = build_disp_rank(zs_u, ws_k)
+    rank_k1 = build_disp_rank(zs_k1, ys_u)
+    rank_kn1 = build_disp_rank(zs_kn1, ws_kn1)
     assert rank_k1 == 2 and rank_kn1 == B_c
 
     # 4. Kitaev dual-frequency Fourier peak check on J_+(k, alpha) for p=823, n=829

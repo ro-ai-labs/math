@@ -1,5 +1,7 @@
 # Blueprint Object III ($\mathcal{P}_E$): Complete Mathematical & Algorithmic Closure Report (and Grand Synthesis of Objects I–III)
 
+> **Scope & Revision Note (`v2.1.0`):** For the peer-reviewed canonical statements, see `secp256k1_classical_barriers.tex` and `holomorphic_elliptic_reciprocity.tex`. We explicitly do **not** claim three-object exhaustiveness or a general classical ECDLP lower bound: the obstructions below apply to the stated Semaev/Gröbner, amortized $r$-SUM cost-model, Parseval, real-lifted cube, and Wagner $k$-tree families, and the 54 Lean 4 declarations formalize the underlying supporting lemmas (see `README.md` for the exact Lean coverage audit).
+
 **Target Object:** *Blueprint Object III* — A *Finite-Field Incidence / Coarse-Metric Localization Functor* $\mathcal{P}_E$, spanning Semaev $S_r$ / Gröbner–F4 index calculus with $\mathbb{Z}/6\mathbb{Z}$ symmetry, Weil-descent vs prime-field restriction, additive energy / Fourier quasirandomness, finite-field cellular partitioning of $\mathbb{F}_p^3$, Wagner's $k$-tree filtration, general-$r$ $E(\mathbb{F}_p)$-$r$SUM complexity, and coarse-metric embeddings.
 **Status:** **OBJECT III COMPLETELY MAPPED & CLOSED** — Completing the entire **Three-Object Classical Blueprint Program (Objects I, II, and III)**.
 **Formal Verification:** **54** `sorry`-free, standard-axiom (`[propext, Classical.choice, Quot.sound]`) Lean 4.36.0 theorems in `TraceCriterion/ClassicalBarrierClosures.lean` (including **6 new Wave 7 Object III closure theorems**).
