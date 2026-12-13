@@ -15,11 +15,12 @@ from ecdlp_barriers.modular_tower import certify_paper07_all
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Paper 07 deterministic certification suite.")
     parser.add_argument("--dry-run", action="store_true", help="Compute and verify without overwriting JSON.")
-    parser.add_argument("--dps", type=int, default=25, help="Decimal digits for Birch-Stevens L-value verification.")
+    parser.add_argument("--dps", type=int, default=40, help="Target decimal digits for Birch-Stevens L-value verification (working precision = dps + 10).")
     args = parser.parse_args()
 
     report = certify_paper07_all(dps=args.dps)
     p1 = report["part1_gaussian_extremality"]
+    p2s = report["part2_exact_symbolic_table_verification"]
     p2m = report["part2_modular_symbols_and_congruences"]
     p2b = report["part2_riemann_roch_and_bsd_selection"]
 
@@ -30,6 +31,13 @@ def main() -> None:
         f"max |K_+|/sqrt(N(c))={p1['max_ratio_observed']:.6f}"
     )
     print(
+        f"[Part II] Exact char-0 symbolic tables (zero interpolation): {p2s['total_symbolic_entries_verified']:,} entries "
+        f"(X_1(5)={p2s['X1_5_exact_entries_verified']}, X_1(6)={p2s['X1_6_exact_entries_verified']}, "
+        f"X_1(7)={p2s['X1_7_exact_entries_verified']}, X_1(11)={p2s['X1_11_exact_entries_verified']}), "
+        f"Lean match={p2s['all_lean_tables_exact_match']}, "
+        f"E_-4 Q(i) derivation={p2s['gaussian_e4_tables_and_27_init_states_derived_exact_Qi']}"
+    )
+    print(
         f"[Part II] Mod-p cusp congruences: X_1(5) mod-5={p2m['X1_5_mod5_congruence_all_rows']}, "
         f"X_1(7) mod-7={p2m['X1_7_mod7_congruence_all_rows']}"
     )
@@ -38,7 +46,8 @@ def main() -> None:
             f"[Part II] {cname} on Gamma_0({data['level']}): "
             f"P^1={data['p1_size']}, gens={data['schreier_generator_count']}, "
             f"cusps_zero={data['all_cusps_zero']}, AL={data['atkin_lehner']}, "
-            f"BS_const={data['birch_stevens_constant']}, max_err={data['max_25digit_ratio_discrepancy']:.3e}"
+            f"BS_const={data['birch_stevens_constant']}, spread={data['max_pairwise_ratio_spread_str']}, "
+            f"Deligne_upper(unscaled/scaled)={data['max_deligne_tail_bound_unscaled']}/{data['max_deligne_tail_bound_scaled']}"
         )
     print(
         f"[Part II] Riemann-Roch dims (p=5,7,11,13): "

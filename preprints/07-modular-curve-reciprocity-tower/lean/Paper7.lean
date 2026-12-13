@@ -4,3 +4,4 @@ import Paper7.GaussianVoronoi
 import Paper7.GaussianExtremality
 import Paper7.SL2ZCocycle
 import Paper7.ModularCurveTower
+import Paper7.OperatorCertificates

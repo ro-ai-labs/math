@@ -8,9 +8,10 @@ Pure-Python + mpmath deterministic verification engine for:
             for N = 5, 6, 7, 11, 13, mod-p cusp-collision congruences (b = 3 mod 5,
             d = 5 mod 7), exact P^1(Z/2NZ) Manin-symbol factorizations yielding the primitive
             odd modular symbols Phi_{E_14a1}^- on Gamma_0(14) and Phi_{E_11a1}^- on Gamma_0(22),
-            Hecke / Atkin-Lehner eigenform identities, 25-digit Birch-Stevens twisted L-value
-            verification via exact Dedekind eta products, and Borisov-Gunnells L(f, 1) != 0
-            selection (explicitly excluding rank-1 E_58a1 at N = 29 and E_37a1 at N = 37).
+            Hecke / Atkin-Lehner eigenform identities, high-precision (50 working / 35 stored digits)
+            Birch-Stevens twisted L-value verification via exact Dedekind eta products, and
+            Borisov-Gunnells L(f, 1) != 0 selection (explicitly excluding rank-1 E_58a1 at N = 29
+            and E_37a1 at N = 37).
 """
 from __future__ import annotations
 
@@ -121,6 +122,7 @@ def certify_gaussian_voronoi_extremality(norm_bound: int = 1000) -> dict[str, An
     viol_half = 0
     viol_M = 0
     split_primes_checked = 0
+    distinct_rational_split_primes: set[int] = set()
     unique_lift_failures = 0
     max_ratio = 0.0
     max_witness: dict[str, Any] | None = None
@@ -137,6 +139,7 @@ def certify_gaussian_voronoi_extremality(norm_bound: int = 1000) -> dict[str, An
             is_prime = nc >= 5 and all(nc % d != 0 for d in range(2, math.isqrt(nc) + 1))
             if is_prime:
                 split_primes_checked += 1
+                distinct_rational_split_primes.add(nc)
             g = math.gcd(abs(r), abs(s))
             for a in range(nc // g):
                 for b in range(g):
@@ -168,6 +171,7 @@ def certify_gaussian_voronoi_extremality(norm_bound: int = 1000) -> dict[str, An
         "violations_half_sqrt_bound": viol_half,
         "violations_M_bound": viol_M,
         "split_primes_unique_lift_checked": split_primes_checked,
+        "distinct_rational_split_primes_checked": len(distinct_rational_split_primes),
         "unique_lift_failures": unique_lift_failures,
         "max_ratio_observed": round(max_ratio, 8),
         "max_witness": max_witness,
@@ -931,8 +935,26 @@ def _ap_weierstrass(a1: int, a2: int, a3: int, a4: int, a6: int, p: int) -> int:
     return p + 1 - cnt
 
 
-def certify_e14a1_and_e11a1_modular_symbols(dps: int = 28) -> dict[str, Any]:
-    """Certify exact Manin-symbol factorization, Hecke, Atkin-Lehner, and 25-digit Birch-Stevens L-values."""
+def _upper_sci_str(x: mp.mpf, sig: int = 6) -> str:
+    """Format a nonnegative mpmath bound as an outward-rounded (ceiling) scientific upper bound."""
+    if x <= 0:
+        return "0"
+    with mp.workdps(max(mp.mp.dps + 20, 80)):
+        # Inflate by 10^-40 to absorb working-precision ulp before upward decimal rounding
+        x_safe = x * (mp.mpf(1) + mp.mpf("1e-40"))
+        exp10 = int(mp.floor(mp.log10(x_safe)))
+        mant = int(mp.ceil(x_safe * mp.power(10, sig - 1 - exp10)))
+        if mant >= 10**sig:
+            mant = 10 ** (sig - 1)
+            exp10 += 1
+        ms = str(mant)
+        out = f"{ms[0]}.{ms[1:]}e{exp10}"
+        assert mp.mpf(out) >= x
+        return out
+
+
+def certify_e14a1_and_e11a1_modular_symbols(dps: int = 40) -> dict[str, Any]:
+    """Certify exact Manin-symbol factorization, Hecke, Atkin-Lehner, and high-precision Birch-Stevens L-values."""
     VS5, VT5 = reconstruct_X1_5()
     VS6, VT6 = reconstruct_X1_6()
     VS7, VT7 = reconstruct_X1_7()
@@ -960,7 +982,9 @@ def certify_e14a1_and_e11a1_modular_symbols(dps: int = 28) -> dict[str, Any]:
         ),
     ]
 
-    mp.mp.dps = dps + 6
+    working_dps = dps + 10
+    stored_digits = min(35, dps)
+    mp.mp.dps = working_dps
     nmax_l = 4000
     symbol_reports: dict[str, Any] = {}
 
@@ -1023,14 +1047,17 @@ def certify_e14a1_and_e11a1_modular_symbols(dps: int = 28) -> dict[str, Any]:
                 assert h_sum == ap * v
             hecke_eigs[str(ph)] = ap
 
-        # 25-digit Birch-Stevens twisted L-value proportionality via exact eta product!
+        # High-precision Birch-Stevens twisted L-value proportionality via exact eta product!
         a_n = _eta_product_coeffs(eta_spec, nmax_l)
         for ph, ap in hecke_eigs.items():
             assert a_n[int(ph)] == ap
 
         bs_rows = []
         ref_ratio = None
+        ratios_seen: list[mp.mpf] = []
         max_ratio_err = mp.mpf(0)
+        max_tail_unscaled = mp.mpf(0)
+        max_tail_scaled = mp.mpf(0)
         for D in disc_list:
             ad = abs(D)
             bs_int = 0
@@ -1041,7 +1068,15 @@ def certify_e14a1_and_e11a1_modular_symbols(dps: int = 28) -> dict[str, Any]:
                 b = (a * e - 1) // ad
                 bs_int += kronecker_symbol(D, a) * eval_phi(((a, b), (ad, e)))
             # Compute L(E x chi_D, 1) when root number w(E) * chi_D(-cond_E) = +1
+            # No early termination: sum all nmax_l terms and certify analytic Deligne tail bound
+            # |2 sum_{n>N} a_n chi_D(n)/n e^{-scale*n}| <= 4 e^{-scale*(N+1)} / (1 - e^{-scale})
+            # using |a_n| <= d(n)*sqrt(n) <= 2*n. Store both unscaled and scaled bounds as outward-rounded
+            # (ceiling) mpmath scientific strings so tiny tails (e.g., D=-3 at ~10^-972) never underflow
+            # and every stored string is a strict upper bound.
             root_num = kronecker_symbol(D, -cond_E)
+            euler_old = (1 + kronecker_symbol(D, 2)) if (M_lvl == 2 * cond_E) else 1
+            tail_unscaled_mp = mp.mpf(0)
+            tail_scaled_mp = mp.mpf(0)
             if root_num == 1:
                 scale = 2 * mp.pi / (ad * mp.sqrt(cond_E))
                 tot_l = mp.mpf(0)
@@ -1049,20 +1084,23 @@ def certify_e14a1_and_e11a1_modular_symbols(dps: int = 28) -> dict[str, Any]:
                     cn = kronecker_symbol(D, n)
                     if cn == 0 or a_n[n] == 0:
                         continue
-                    term = mp.mpf(a_n[n] * cn) / n * mp.exp(-scale * n)
-                    tot_l += term
-                    if abs(term) < mp.mpf("1e-32") and n > 200:
-                        break
+                    tot_l += mp.mpf(a_n[n] * cn) / n * mp.exp(-scale * n)
                 L_val = 2 * tot_l
+                tail_unscaled_mp = 4 * mp.exp(-scale * (nmax_l + 1)) / (1 - mp.exp(-scale))
+                tail_scaled_mp = mp.mpf(abs(euler_old)) * mp.sqrt(ad) * tail_unscaled_mp
+                if tail_unscaled_mp > max_tail_unscaled:
+                    max_tail_unscaled = tail_unscaled_mp
+                if tail_scaled_mp > max_tail_scaled:
+                    max_tail_scaled = tail_scaled_mp
             else:
                 L_val = mp.mpf(0)
             # For level-22 W_2=+1 oldform of E_11a1 (cond_E=11, level=22), exact Euler 2-factor at s=1 is (1 + chi_D(2))!
-            euler_old = (1 + kronecker_symbol(D, 2)) if (M_lvl == 2 * cond_E) else 1
             scaled_L = mp.mpf(euler_old) * mp.sqrt(ad) * L_val
             ratio_str = None
             if bs_int != 0 and abs(scaled_L) > mp.mpf("1e-20"):
                 rat = scaled_L / mp.mpf(abs(bs_int))
-                ratio_str = mp.nstr(rat, 25)
+                ratios_seen.append(rat)
+                ratio_str = mp.nstr(rat, stored_digits)
                 if ref_ratio is None:
                     ref_ratio = rat
                 else:
@@ -1070,16 +1108,19 @@ def certify_e14a1_and_e11a1_modular_symbols(dps: int = 28) -> dict[str, Any]:
                     if err > max_ratio_err:
                         max_ratio_err = err
             else:
-                assert bs_int == 0 and abs(scaled_L) < mp.mpf("1e-25")
+                assert bs_int == 0 and abs(scaled_L) < mp.mpf("1e-30")
             bs_rows.append({
                 "D": D,
                 "root_number": root_num,
                 "euler_2_factor": euler_old,
                 "birch_stevens_int": bs_int,
-                "sqrt_D_L_1": mp.nstr(scaled_L, 25),
+                "sqrt_D_L_1": mp.nstr(scaled_L, stored_digits),
                 "ratio_abs": ratio_str,
+                "deligne_tail_bound_unscaled": _upper_sci_str(tail_unscaled_mp, 6),
+                "deligne_tail_bound_scaled": _upper_sci_str(tail_scaled_mp, 6),
             })
 
+        max_pairwise_spread = (max(ratios_seen) - min(ratios_seen)) if len(ratios_seen) >= 2 else mp.mpf(0)
         symbol_reports[cname] = {
             "level": M_lvl,
             "divisor_scale": div_c,
@@ -1092,8 +1133,18 @@ def certify_e14a1_and_e11a1_modular_symbols(dps: int = 28) -> dict[str, Any]:
             "atkin_lehner": al_eigs,
             "hecke_eigenvalues": hecke_eigs,
             "birch_stevens_lvalues": bs_rows,
-            "birch_stevens_constant": mp.nstr(ref_ratio, 25) if ref_ratio is not None else None,
-            "max_25digit_ratio_discrepancy": float(max_ratio_err),
+            "working_dps": working_dps,
+            "stored_digits": stored_digits,
+            "nmax_terms": nmax_l,
+            "birch_stevens_constant": mp.nstr(ref_ratio, stored_digits) if ref_ratio is not None else None,
+            "max_ratio_deviation_from_first": float(max_ratio_err),
+            "max_ratio_deviation_from_first_str": _upper_sci_str(max_ratio_err, 6),
+            "max_pairwise_ratio_spread": float(max_pairwise_spread),
+            "max_pairwise_ratio_spread_str": _upper_sci_str(max_pairwise_spread, 6),
+            "max_ratio_discrepancy": float(max_pairwise_spread),
+            "max_ratio_discrepancy_str": _upper_sci_str(max_pairwise_spread, 6),
+            "max_deligne_tail_bound_unscaled": _upper_sci_str(max_tail_unscaled, 6),
+            "max_deligne_tail_bound_scaled": _upper_sci_str(max_tail_scaled, 6),
         }
 
     return {
@@ -1286,8 +1337,8 @@ def _sample_Y1_N_points_mod_p(N: int, count: int, p: int) -> list[tuple[dict, di
 
 
 def certify_riemann_roch_and_bsd_selection(p: int = 100003) -> dict[str, Any]:
-    """Certify Riemann-Roch dimension (N^2-1)/12 for X_1(5..13) and BSD L(f,1)!=0 selection up to N=37."""
-    # 1. Exact Riemann-Roch dimensions on X_1(p) for p in {5, 7, 11, 13} via finite-field sampling
+    """Compute sampled F_p lower-bound ranks (N^2-1)/12 for X_1(5..13) and BSD L(f,1)!=0 selection evidence up to N=37."""
+    # 1. Sampled F_p evaluation-matrix lower-bound ranks for p in {5, 7, 11, 13} (char-0 spans verified in symbolic_tower.py for 5, 7, 11)
     rr_dims = {}
     for N, n_samp in [(5, 6), (7, 8), (11, 14), (13, 18)]:
         pts = _sample_Y1_N_points_mod_p(N, n_samp, p)
@@ -1385,6 +1436,10 @@ def certify_riemann_roch_and_bsd_selection(p: int = 100003) -> dict[str, Any]:
                 for (coeff, _) in indep:
                     tvec = [sum(coeff[j] * TG_pts[j][c] for j in range(m_pts)) % p for c in sel_g]
                     row_op = [sum(tvec[k] * B_sq_inv[k][j] for k in range(parab)) % p for j in range(parab)]
+                    # Verify exact subspace invariance across ALL generator coordinates (not just pivots!)
+                    full_tvec = [sum(coeff[j] * TG_pts[j][ig] for j in range(m_pts)) % p for ig in range(n_g)]
+                    recon_tvec = [sum(row_op[k] * B_cols[k][ig] for k in range(parab)) % p for ig in range(n_g)]
+                    assert full_tvec == recon_tvec, f"N={N}, p={ph}: Hecke residual nonzero outside pivots!"
                     T_op.append(row_op)
                 T_mats[ph] = T_op
             for cname, weier in rank1_curves:
@@ -1408,6 +1463,7 @@ def certify_riemann_roch_and_bsd_selection(p: int = 100003) -> dict[str, Any]:
             "cusp_rank": rk_c,
             "full_rank": rk_g,
             "parabolic_dim": parab,
+            "all_generator_coords_verified": len(gens) if rank1_curves else None,
             "hecke_selection_checks": hecke_hits,
         }
 
@@ -1418,11 +1474,14 @@ def certify_riemann_roch_and_bsd_selection(p: int = 100003) -> dict[str, Any]:
     }
 
 
-def certify_paper07_all(dps: int = 25) -> dict[str, Any]:
+def certify_paper07_all(dps: int = 40) -> dict[str, Any]:
     """Run complete deterministic certification for Paper 07 (Parts I & II)."""
+    from .symbolic_tower import verify_exact_symbolic_tables_Q
+
     return {
         "paper": "07-modular-curve-reciprocity-tower",
         "part1_gaussian_extremality": certify_gaussian_voronoi_extremality(norm_bound=1000),
+        "part2_exact_symbolic_table_verification": verify_exact_symbolic_tables_Q(),
         "part2_modular_symbols_and_congruences": certify_e14a1_and_e11a1_modular_symbols(dps=dps),
         "part2_riemann_roch_and_bsd_selection": certify_riemann_roch_and_bsd_selection(),
     }

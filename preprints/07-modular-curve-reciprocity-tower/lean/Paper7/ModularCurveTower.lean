@@ -17,16 +17,16 @@ NO `native_decide`):
      - Universal Manin-symbol factorization `F14 M = 56 * maninEval14 M` for ALL `M ∈ SL_2(ℤ)`!
      - Unconditional `56 ∣ F14 M`, universal `Γ_0(14)`-equivariance, universal right-`T` invariance,
        and universal odd conjugation sign `PhiE14a1 (conjJ M) = -PhiE14a1 M` for ALL `M ∈ SL_2(ℤ)`!
-     - Certified Schreier generator table (13 gens), primitivity (`-1`), parabolicity on all 4 cusps,
+     - Certified Schreier generator table (10 nontrivial gens), primitivity (`-1`), parabolicity on all 4 cusps,
        Atkin–Lehner `W_14 = -1, W_2 = +1, W_7 = -1`, Hecke eigenform equations `T_p = a_p(E_14a1)` for
-       `p ∈ {3, 5, 11, 13, 17, 19, 23, 29}` across all 13 gens, and exact Birch–Stevens sums.
+       `p ∈ {3, 5, 11, 13, 17, 19, 23, 29}` across all 10 gens, and exact Birch–Stevens sums.
   5. Exact primitive integral odd modular symbol `Phi_{E_11a1}^- : SL_2(ℤ) → ℤ` from genus-1 `X_1(11)`:
      - Universal Manin-symbol factorization `F22 M = 88 * maninEval22 M` for ALL `M ∈ SL_2(ℤ)`!
      - Unconditional `88 ∣ F22 M`, universal `Γ_0(22)`-equivariance, universal right-`T` invariance,
        and universal odd conjugation sign `PhiE11a1 (conjJ M) = -PhiE11a1 M` for ALL `M ∈ SL_2(ℤ)`!
-     - Certified Schreier generator table (16 gens), primitivity (`-1`), parabolicity on all 4 cusps,
+     - Certified Schreier generator table (14 nontrivial gens), primitivity (`-1`), parabolicity on all 4 cusps,
        Atkin–Lehner `W_22 = -1, W_2 = +1, W_11 = -1`, Hecke eigenform equations `T_p = a_p(E_11a1)` for
-       `p ∈ {3, 5, 7, 13, 17}` across all 16 gens, and exact Birch–Stevens sums.
+       `p ∈ {3, 5, 7, 13, 17}` across all 14 gens, and exact Birch–Stevens sums.
   6. Universal Borisov–Gunnells 3-term algebraic identity & odd-`N` Riemann–Roch pole-degree formula.
 -/
 
@@ -957,13 +957,13 @@ private lemma isCoprime7_stepT (q : ℤ) (s : Fin 196) (h : isCoprime7 s = true)
       rw [Int.add_emod, Int.mul_emod, hN', ← Int.mul_emod, ← Int.add_emod]; rfl
   rw [hmod]; exact hnat (natMod q (2 * 7)) s h
 
-/-- Key `decide` certificate #1: across ALL `196` coprime states, the orbit `S`-sum equals `-56 * u14`! -/
+/-- Key `decide` certificate #1: across all `144` coprime states in `Fin 196`, the orbit `S`-sum equals `-56 * u14`! -/
 private lemma orbSumS_14_eq (s : Fin 196) (hc : isCoprime7 s = true) :
     ((List.range' 1 6).map (fun (k : Nat) => W7ScS (scaleQ7 (k : ℤ) s))).sum =
       56 * (-u14 (projFin_14 s)) := by
   revert s hc; decide
 
-/-- Key `decide` certificate #2: across ALL `196` coprime states, the orbit `T`-sum vanishes identically! -/
+/-- Key `decide` certificate #2: across all `144` coprime states in `Fin 196`, the orbit `T`-sum vanishes identically! -/
 private lemma orbSumT_14_eq (s : Fin 196) (hc : isCoprime7 s = true) :
     ((List.range' 1 6).map (fun (k : Nat) => W7ScT (scaleQ7 (k : ℤ) s))).sum = 0 := by
   revert s hc; decide
@@ -2305,13 +2305,13 @@ private lemma isCoprime11_stepT (q : ℤ) (s : Fin 484) (h : isCoprime11 s = tru
       rw [Int.add_emod, Int.mul_emod, hN', ← Int.mul_emod, ← Int.add_emod]; rfl
   rw [hmod]; exact hnat (natMod q (2 * 11)) s h
 
-/-- Key `decide` certificate #1: across ALL `484` coprime states, the orbit `S`-sum equals `-88 * u22`! -/
+/-- Key `decide` certificate #1: across all `360` coprime states in `Fin 484`, the orbit `S`-sum equals `-88 * u22`! -/
 private lemma orbSumS_22_eq (s : Fin 484) (hc : isCoprime11 s = true) :
     ((List.range' 1 10).map (fun (k : Nat) => W11ScS (scaleQ11 (k : ℤ) s))).sum =
       88 * (-u22 (projFin_22 s)) := by
   revert s hc; decide
 
-/-- Key `decide` certificate #2: across ALL `484` coprime states, the orbit `T`-sum vanishes identically! -/
+/-- Key `decide` certificate #2: across all `360` coprime states in `Fin 484`, the orbit `T`-sum vanishes identically! -/
 private lemma orbSumT_22_eq (s : Fin 484) (hc : isCoprime11 s = true) :
     ((List.range' 1 10).map (fun (k : Nat) => W11ScT (scaleQ11 (k : ℤ) s))).sum = 0 := by
   revert s hc; decide
@@ -3177,13 +3177,12 @@ theorem sczech_borisov_gunnells_bridge {R : Type*} [CommRing R]
   have h := borisov_gunnells_three_term_identity x1 x2 x3 z1 z2 z3 m hx hz
   linear_combination -r * h
 
-/-- **THEOREM (Odd Prime-Level Riemann–Roch Dimension Formula on `X_1(p)`):**
-For every odd prime `p ≥ 5`, the modular curve `X_1(p)` has genus `g(X_1(p)) = (p - 5)*(p - 7)/24`,
-cusp count `c(X_1(p)) = p - 1`, and effective cusp pole divisor `D_p` of degree
-`deg(D_p) = (p^2 - 1)/12 + g(X_1(p)) - 1 = (p - 1)*(p - 3)/8` (for `p ≥ 5`: strictly `> 2*g - 2`),
-whose exact Riemann–Roch dimension is `(p^2 - 1) / 12`!
-We prove the exact cleared-denominator integer identity for ALL odd `p ≥ 5`:
-  `deg(D_p) - g(X_1(p)) + 1 = (p^2 - 1) / 12` and `deg(D_p) > 2 * g(X_1(p)) - 2`! -/
+/-- **THEOREM (Arithmetic Divisibility and Riemann–Roch Identity for `X_1(p)`):**
+In the classical genus formula `g(X_1(p)) = (p - 5)*(p - 7)/24` and cusp-divisor degree
+`deg(D_p) = (p - 1)*(p - 3)/8` for odd primes `p ≥ 5`, the non-special Riemann–Roch
+dimension equals `deg(D_p) - g(X_1(p)) + 1 = (p^2 - 1) / 12` with `deg(D_p) > 2*g(X_1(p)) - 2`.
+Here we certify the pure integer divisibilities (`24 ∣ (p-5)(p-7)`, `12 ∣ (p^2-1)`,
+`8 ∣ (p-1)(p-3)`) and exact integer identity/inequality for ALL integers `p ≥ 5` with `gcd(p, 6) = 1`. -/
 theorem odd_prime_riemann_roch_dimension (p : ℤ) (hp : 5 ≤ p)
     (hmod2 : p % 2 = 1) (hmod3 : p % 3 ≠ 0) :
     24 ∣ ((p - 5) * (p - 7)) ∧

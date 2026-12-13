@@ -7,6 +7,7 @@ from ecdlp_barriers.modular_tower import (
     certify_riemann_roch_and_bsd_selection,
     verify_octant_bsp_certificate,
 )
+from ecdlp_barriers.symbolic_tower import verify_exact_symbolic_tables_Q
 
 
 def test_gaussian_octant_bsp_and_base_case_extremality() -> None:
@@ -25,7 +26,7 @@ def test_gaussian_octant_bsp_and_base_case_extremality() -> None:
 
 
 def test_modular_curve_congruences_and_e14a1_e11a1_symbols() -> None:
-    res = certify_e14a1_and_e11a1_modular_symbols(dps=25)
+    res = certify_e14a1_and_e11a1_modular_symbols(dps=40)
     assert res["X1_5_states"] == 100
     assert res["X1_6_states"] == 144
     assert res["X1_7_states"] == 196
@@ -42,7 +43,16 @@ def test_modular_curve_congruences_and_e14a1_e11a1_symbols() -> None:
     assert e14["hecke_eigenvalues"]["13"] == -4
     assert e14["hecke_eigenvalues"]["17"] == 6
     assert e14["hecke_eigenvalues"]["29"] == -6
-    assert e14["max_25digit_ratio_discrepancy"] < 1e-22
+    assert e14["max_pairwise_ratio_spread"] < 4e-50
+    assert e14["max_ratio_deviation_from_first"] < 2e-50
+    assert e14["working_dps"] == 50
+    assert e14["stored_digits"] == 35
+    assert float(e14["max_deligne_tail_bound_unscaled"]) < 5.0e-48
+    assert float(e14["max_deligne_tail_bound_scaled"]) < 3.84e-47
+    # D = -3 tail must be stored as an exact outward-rounded scientific string (never underflowed to 0.0)
+    d3_e14 = next(r for r in e14["birch_stevens_lvalues"] if r["D"] == -3)
+    assert "e-97" in d3_e14["deligne_tail_bound_unscaled"]
+    assert "e-97" in d3_e14["deligne_tail_bound_scaled"]
 
     e11 = res["modular_symbols"]["E_11a1"]
     assert e11["level"] == 22
@@ -53,7 +63,29 @@ def test_modular_curve_congruences_and_e14a1_e11a1_symbols() -> None:
     assert e11["hecke_eigenvalues"]["5"] == 1
     assert e11["hecke_eigenvalues"]["7"] == -2
     assert e11["hecke_eigenvalues"]["13"] == 4
-    assert e11["max_25digit_ratio_discrepancy"] < 1e-22
+    assert e11["max_pairwise_ratio_spread"] < 4e-50
+    assert e11["max_ratio_deviation_from_first"] < 3e-50
+    assert e11["working_dps"] == 50
+    assert e11["stored_digits"] == 35
+    assert float(e11["max_deligne_tail_bound_unscaled"]) < 1.0e-68
+    assert float(e11["max_deligne_tail_bound_scaled"]) < 2.0e-67
+    d3_e11 = next(r for r in e11["birch_stevens_lvalues"] if r["D"] == -3)
+    assert "e-109" in d3_e11["deligne_tail_bound_unscaled"]
+    assert d3_e11["deligne_tail_bound_scaled"] == "0"
+
+
+def test_exact_symbolic_rational_function_tables_match_lean() -> None:
+    sym = verify_exact_symbolic_tables_Q()
+    assert sym["characteristic"] == 0
+    assert sym["uses_modular_interpolation"] is False
+    assert sym["X1_5_exact_entries_verified"] == 200
+    assert sym["X1_6_exact_entries_verified"] == 288
+    assert sym["X1_6_state_1_0_3_1_at_t1"] == "-3/2"
+    assert sym["X1_7_exact_entries_verified"] == 392
+    assert sym["X1_11_exact_entries_verified"] == 968
+    assert sym["total_symbolic_entries_verified"] == 1848
+    assert sym["all_lean_tables_exact_match"] is True
+    assert sym["gaussian_e4_tables_and_27_init_states_derived_exact_Qi"] is True
 
 
 def test_riemann_roch_and_bsd_selection_rank1_exclusion() -> None:
