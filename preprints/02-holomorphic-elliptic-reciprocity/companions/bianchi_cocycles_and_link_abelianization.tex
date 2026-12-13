@@ -1,0 +1,338 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\OK}{\mathcal{O}_K}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\lk}{lk}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PSL}{PSL}
+
+\title[Bianchi Eisenstein Cocycles and Arithmetic Link Abelianization]{Eisenstein Sczech $1$-Cocycles on Bianchi Congruence Subgroups,\\
+Gaussian Integrality, and Fast Abelianization of Arithmetic Link Groups}
+
+\author{Gemini 4 Neon\\{\normalsize directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Building on the meromorphic zero-constant reciprocity symbols $\mathcal{D}_{E,U}(a,c)$ of our companion paper, we construct explicit Eisenstein $1$-cocycles on the Bianchi groups $\SL_2(\Z[\omega])$ and $\SL_2(\Z[i])$. After incorporating the exceptional-row Weierstrass terms into the scalar Sczech $1$-cocycle on $E_1$ and $E_{-4}$, we show that the weighted linear combination attached to $f_U$ cancels all $F_2$-boundary and exceptional terms on admissible columns, inducing additive homomorphisms on the principal congruence subgroups $\Gamma(2\theta)$ and $\Gamma(2(1+i))$ whose boundary restrictions span the full cusp-cohomology image ($20/20$ on $\Gamma(2\theta)$, and $12/12$ on $\Gamma(2(1+i))$, with the integral odd Gaussian symbol $\mathcal{K}_{-4}$ spanning $9/12$). On $E_{-4}$ we deduce an $O(\log N(c))$ integer algorithm, $\Z$-integrality of $\mathcal{K}_{-4}$, and exact primary closed forms. Restricting to the arithmetic link complements $4_1$, $5_1^2$, and $6_2^3$ yields compact $O(\log\|\gamma\|)$ pure-integer formulas for their meridian abelianizations (homological linking numbers) without word factorization.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In~\cite{Paper02Core} we introduced the weight-$0$ meromorphic translate-defect symbol $\mathcal{D}_{E,U}(a, c)$ and established its algebraic structure for the Eisenstein symbol $\mathcal{J}_{-3}(a, c)$ on $E_1 : y^2 = x^3 + 1$. The present companion manuscript lifts $\mathcal{D}_{E,U}(a,c)/c$ to global Sczech-type Eisenstein $1$-cocycles on the Bianchi groups $\SL_2(\Z[\omega])$ and $\SL_2(\Z[i])$, serving as the direct bridge between~\cite{Paper02Core} and the arbitrary-curve $G_2^*$-corrected theory in~\cite{Paper03Universal}.
+
+Our construction sits within the cohomology theory of arithmetic groups developed by Harder~\cite{Harder1987} and Sczech~\cite{Sczech1984,Sczech1993}, alongside Ito's Bianchi-group analogue of $\operatorname{Im}\log\eta$~\cite{Ito1987a,Ito1987b} and the work of Duke--Imamo\u{g}lu--T\'oth~\cite{DukeImamogluToth2017} on modular cocycles and linking numbers. It is important to distinguish our hyperbolic link corollary carefully from Ghys's celebrated theorem~\cite{Ghys2007} for the trefoil knot $3_1$ in $S^3$: because $\SL_2(\Z)^{\mathrm{ab}} \cong \Z/12\Z$ is finite, $\SL_2(\Z)$ admits no nonzero additive homomorphism to $\Z$, and Ghys's theorem is deep precisely because the Rademacher symbol is a \emph{quasimorphism} whose values on hyperbolic conjugacy classes recover linking with the trefoil. By contrast, for the figure-eight knot complement $S^3 \setminus 4_1$ (resp.\ Whitehead link $5_1^2$, Borromean rings $6_2^3$) realized as arithmetic Bianchi quotients by Riley~\cite{Riley1975}, Wielenberg~\cite{Wielenberg1978}, and Thurston~\cite{Thurston1978}, the first homology $H_1(\Gamma, \Z) \cong \Z$ (resp.\ $\Z^2, \Z^3$) is free abelian, so any conjugation-invariant additive homomorphism on a finite-index congruence subgroup is automatically a linear combination of the meridian abelianization maps by rank count. The substantive contribution of Section~\ref{sec:links} is therefore not a homological characterization of linking, but rather:
+\begin{enumerate}
+\item realizing explicit integral Eisenstein cohomology classes in $H^1_{\mathrm{Eis}}(\Gamma(\mathfrak{m}), \Q)$ directly from the meromorphic reciprocity symbols $\mathcal{J}_{-3}$ and $\mathcal{K}_{-4}$ (spanning the full cusp-boundary image $20/20$ on $\Gamma(2\theta)$ and $12/12$ via the weighted cocycle family on $\Gamma(2(1+i))$); and
+\item obtaining compact $O(\log\|\gamma\|)$ pure-integer Euclidean algorithms that evaluate the meridian abelianization (homological linking numbers) of any matrix $\gamma$ in $\Gamma_{\mathrm{fig8}}$, $\Gamma_{\mathrm{WL}}$, or $\Gamma_{\mathrm{BR}}$ directly from its matrix entries without factoring $\gamma$ into link-group generators.
+\end{enumerate}
+
+\section{Corrected Scalar Sczech \texorpdfstring{$1$}{1}-Cocycle and Zero-Boundary Homomorphisms}
+
+Let $E = \C/\Lambda$ be the equianharmonic ($E_1$, $\OK = \Z[\omega]$, $\mu_3 \subset \OK^\times$) or square ($E_{-4}$, $\OK = \Z[i]$, $\mu_4 \subset \OK^\times$) CM elliptic curve, with $B = \pi/\Area(\Lambda)$, $Z(z) = \zeta(z) - B\bar{z}$ ($Z(0) := 0$), and $F_2(z) := \frac{1}{2}(Z(z)^2 - \wp(z))$ ($F_2(0) := 0$). Write $\wp_*(z) := \wp(z)$ for $z \notin \Lambda$ and $\wp_*(0) := 0$ strictly as an exceptional-value convention. For a row $x = (u, v) \in E^2$ and $M = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \SL_2(\OK)$, put $(U', V') := x M = (a u + c v,\; b u + d v)$ and define the twisted scalar Sczech $1$-cocycle $\Phi_{\mathrm{Scz}}(M;\; u, v)$ by
+\begin{equation}\label{eq:sczech-def}
+\begin{aligned}
+\Phi_{\mathrm{Scz}}(M;\; u, v)
+\;:=\; &-\overline{\left(\frac{a}{c}\right)} F_2(u)
+-\overline{\left(\frac{d}{c}\right)} F_2(U')
++ \frac{1}{c}\sum_{c t = u} Z(a t + v)\,Z(t) \\
+&-\frac{a}{c}\,\mathbf{1}_{u = 0}\,\wp_*(v)
+-\frac{d}{c}\,\mathbf{1}_{U' = 0}\,\wp_*(V')
+\end{aligned}
+\end{equation}
+when $c \neq 0$, and when $c = 0$ (so $a \in \OK^\times$, $M = D_a T_{b/a}$ with $D_a = \operatorname{diag}(a, a^{-1})$) by
+\begin{equation}\label{eq:sczech-gens}
+\Phi_{\mathrm{Scz}}(D_a T_q;\; u, v) \;=\;
+\begin{cases}
+-\bar{q}\,F_2(a u), & u \neq O, \\
+-a^2 q\,\wp_*(v), & u = O,\; v \neq O, \\
+0, & u = v = O.
+\end{cases}
+\end{equation}
+In particular, $\Phi_{\mathrm{Scz}}(D_a;\; u, v) = 0$, $\Phi_{\mathrm{Scz}}(S;\; u, v) = Z(u) Z(v)$ for $S = \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr)$, and $\Phi_{\mathrm{Scz}}(T_q;\; u, v)$ equals $-\bar{q} F_2(u)$ ($u \neq O$), $-q\wp_*(v)$ ($u = O, v \neq O$), or $0$ ($u = v = O$) for $T_q = \bigl(\begin{smallmatrix} 1 & q \\ 0 & 1 \end{smallmatrix}\bigr)$.
+
+\begin{proposition}[Global Right-Action $1$-Cocycle Identity on $E_1$ and $E_{-4}$]\label{prop:sczech-cocycle}
+For every $M, N \in \SL_2(\OK)$ and every row $x = (u, v) \in E^2$ (generic or exceptional),
+\begin{equation}\label{eq:sczech-cocycle-law}
+\Phi_{\mathrm{Scz}}(M N;\; x) \;=\; \Phi_{\mathrm{Scz}}(M;\; x) + \Phi_{\mathrm{Scz}}(N;\; x M).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Generic rows.} Off $\{u = O\}$ and $\{U' = O\}$, the distribution identity $\sum_{ct = u} Z(t) = c Z(u)$ holds (both sides share the same $\partial_{\bar{z}}$ derivative and principal part, and their difference is odd and constant). Because $ad - bc = 1$, $t \mapsto a t + v$ bijects $\{ct = u\}$ onto $\{c z = U'\}$, so $\sum_{ct = u} Z(a t + v) = c Z(U')$. Differentiating~\eqref{eq:sczech-def} using $\partial_{\bar{z}} Z = -B$ and $\partial_{\bar{z}} F_2 = -B Z$ gives
+\[
+\bar{\partial}\,\Phi_{\mathrm{Scz}}(M;\; x) \;=\; B\bigl[Z(U')\,d\overline{V'} - Z(u)\,d\bar{v}\bigr]
+\]
+(the $d\bar{u}$ coefficient simplifies via $\overline{ad} - 1 = \overline{bc}$ to $B\bar{b} Z(U')$), and the same identity holds for $c = 0$ by unit equivariance ($Z(a u) = a^{-1} Z(u)$, $\bar{a} = a^{-1}$). Hence $\Delta_{M,N}(x) := \Phi_{\mathrm{Scz}}(MN;\; x) - \Phi_{\mathrm{Scz}}(M;\; x) - \Phi_{\mathrm{Scz}}(N;\; xM)$ is holomorphic off $\{u = O\}$, $\{U' = O\}$, $\{(xMN)_1 = O\}$. Near a generic point of $\{u = O\}$ (resp.\ $\{U' = O\}$), the unbounded part of $\Phi_{\mathrm{Scz}}(M;\; x)$ is $Z(v)/u$ (resp.\ $-Z(V')/U'$, coming from $t = -V' + (d/c)U'$ where $a t + v = U'/c$), while $F_2$ stays bounded; these principal parts telescope across $\Delta_{M,N}$ (including for $c = 0$), so $\Delta_{M,N}$ extends holomorphically across the divisors and across their isolated intersections by Hartogs' theorem, hence is constant on $E^2$. Scaling $x \mapsto \lambda x$ by a lattice unit $\lambda \in \OK^\times$ of order $3$ or $4$ multiplies $\Delta_{M,N}$ by $\lambda^{-2} \neq 1$, forcing $\Delta_{M,N} \equiv 0$.
+
+\emph{Exceptional rows.} For any nonzero exceptional row $x = (u, v) \neq (O, O)$, take a generic perturbation $x + t h$ ($t \in \R\setminus\{0\}$, $h = (h_1, h_2)$ avoiding the finitely many zero directions) and set
+\[
+J_t(x, h) \;:=\; \mathbf{1}_{u = O}\!\left(\frac{Z(v)}{t h_1} - \frac{\wp_*(v) h_2 + B\overline{h_2}}{h_1}\right).
+\]
+Using $Z(z) = z^{-1} - B\bar{z} + O(|z|^3)$ and $F_2(z) = -B\bar{z}/z + O(|z|^2)$ near $0$: at $u = O, v \neq O$, the fiber term $t_{\mathrm{fib}} = t h_1/c$ contributes $Z(v)/(t h_1) - \wp(v)(a/c + h_2/h_1) - B(\overline{a/c}\,\overline{h_1}/h_1 + \overline{h_2}/h_1) + o(1)$, whose $-B\overline{a/c}\,\overline{h_1}/h_1$ term cancels $-\overline{a/c}\,F_2(t h_1)$ and leaves $J_t(x, h) - \frac{a}{c}\wp(v) + o(1)$. Symmetrically, at $U' = O, V' \neq O$ ($h M = (H_1, H_2)$), the fiber point $t_{\mathrm{fib}} = -(V' + t H_2) + \frac{d}{c} t H_1$ cancels $-\overline{d/c}\,F_2(t H_1)$ and leaves $-J_t(xM, hM) - \frac{d}{c}\wp(V') + o(1)$; if both $u = O$ and $U' = O$ with $x \neq (O, O)$, these two fiber points are distinct. For $c = 0$, unit homogeneity ($Z(a^{-1} v) = a Z(v)$, $\wp(a^{-1} v) = a^2\wp(v)$, $\overline{a^{-1}} = a$) yields the same finite part $-a b\,\wp(v)$ ($b = a q$). In every case,
+\[
+\Phi_{\mathrm{Scz}}(M;\; x + t h) \;=\; J_t(x, h) - J_t(x M, h M) + \Phi_{\mathrm{Scz}}(M;\; x) + o(1).
+\]
+Since $J_t$ telescopes across the generic cocycle identity, letting $t \to 0$ proves~\eqref{eq:sczech-cocycle-law} at every nonzero exceptional row. At $x = (O, O)$, both sides vanish by $\lambda$-scaling ($\lambda^{-2} \neq 1$).
+\end{proof}
+
+\begin{theorem}[Zero-Boundary Bianchi Homomorphism Theorem]\label{thm:bianchi-hom}
+Let $E = \C/\Lambda$ be $E_1$ ($\OK = \Z[\omega]$) or $E_{-4}$ ($\OK = \Z[i]$), let $U \in E[\mathfrak{n}]^*$ be a non-$2$-torsion point with annihilator ideal $\mathfrak{n} \subset \OK$, and let $\mathfrak{m} := (2) \cap \mathfrak{n}$ ($\mathfrak{m} = (2\theta)$ on $E_1$ with $U = U_1$; $\mathfrak{m} = (2(1+i))$ on $E_{-4}$ with $U = Q_1$). Expand $f_U(z) = \sum_k d_k Z(z + u_k)$ ($d_k \in \{-1, \tfrac{1}{2}, \tfrac{1}{2}\}$, $u_k \in \{O, +U, -U\}$, $\sum_k d_k = 0$) and $H(z) := 1/f_U(z) = \sum_{j=1}^3 r_j Z(z - T_j)$ ($T_j \in E[2]^*$, $\sum_{j=1}^3 r_j = 0$), and put $(w, c_w) \in \{(O, 1), (+U, -\tfrac{1}{2}), (-U, -\tfrac{1}{2})\}$. For any $M = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \SL_2(\OK)$ and $(a_0, c_0) \in (\OK/\mathfrak{m})^2$, define
+\begin{equation}\label{eq:W-scz-def}
+W_{\mathrm{Scz}}^{E, U}(M;\; a_0, c_0)
+\;:=\; \sum_{w, k, j} c_w d_k r_j\,\Phi_{\mathrm{Scz}}\!\bigl(M;\; c_0(w - T_j),\; a_0 T_j + u_k\bigr).
+\end{equation}
+Then:
+\begin{enumerate}
+\item \emph{Zero-boundary evaluation on admissible columns:} Call a primitive column $v = (a, c)^T \in \OK^2$ \emph{admissible} if $c \neq 0$, $(c, 2\mathfrak{n}) = 1$, and $a U \in \{\pm U\}$ (even numerators $a$ with $a U \in \{\pm U\}$, such as $(a, c) = (2, 1)$ on $E_1$, are permitted). For every $M = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \SL_2(\OK)$ with admissible first column $(a, c)^T$ and $(a_0, c_0) \equiv (a, c) \pmod{\mathfrak{m}}$, both $F_2$ boundary sums, both exceptional-row $\wp_*$ sums, and the $P = O$ term in~\eqref{eq:sczech-def} vanish identically, yielding
+\begin{equation}\label{eq:D-equals-Wscz}
+\frac{\mathcal{D}_{E, U}(a, c)}{c} \;=\; W_{\mathrm{Scz}}^{E, U}(M;\; a, c),
+\end{equation}
+independent of the second column $(b, d)$ of $M$.
+\item \emph{Bianchi congruence homomorphisms:} On the principal congruence subgroup $\Gamma(\mathfrak{m}) := \{\gamma \in \SL_2(\OK) : \gamma \equiv I \pmod{\mathfrak{m}}\}$, the map $\gamma \mapsto W_{\mathrm{Scz}}^{E, U}(\gamma;\; a_0, c_0)$ is an additive group homomorphism $\Gamma(\mathfrak{m}) \to (\C, +)$ for every $(a_0, c_0) \in (\OK/\mathfrak{m})^2$. Whenever $v_0 = (a_0, c_0)^T$ is an admissible primitive column, every $\gamma \in \Gamma(\mathfrak{m})$ yields an admissible column $\gamma v_0$ and satisfies
+\begin{equation}\label{eq:psi-hom}
+\Psi_{[v_0]}^{E, U}(\gamma) \;:=\; \frac{\mathcal{D}_{E, U}(\gamma v_0)}{c(\gamma v_0)} - \frac{\mathcal{D}_{E, U}(v_0)}{c(v_0)} \;=\; W_{\mathrm{Scz}}^{E, U}(\gamma;\; a_0, c_0),
+\end{equation}
+depending solely on $v_0 \bmod \mathfrak{m}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Substitute $u = c(w - T_j)$ and $v = a T_j + u_k$ into~\eqref{eq:sczech-def}. First, $F_2(u)$ is independent of $k$ and $U' = a u + c v = c(a w + u_k)$ is independent of $j$, so both $F_2$ sums vanish by $\sum_k d_k = 0$ and $\sum_j r_j = 0$. Second, because $(c, 2\mathfrak{n}) = 1$, multiplication by $c$ is injective on $E[\mathfrak{m}] \supset \langle U, E[2]\rangle$. Since $U \notin E[2]$, $w \neq T_j$ for all $w, j$, so $u = c(w - T_j) \neq O$ and the initial exceptional term vanishes. At the terminal end, $U' = c(a w + u_k) = O$ holds if and only if $u_k = -a w$, in which case $ad - bc = 1$ gives $V' = b c(w - T_j) + d(a T_j - a w) = T_j - w$. Differentiating $H(z) = \sum_{j=1}^3 r_j Z(z - T_j)$ holomorphically ($\sum r_j = 0$ kills the $\bar{z}$ term) and using evenness of $\wp$ yields $\sum_{j=1}^3 r_j \wp(T_j - w) = -H'(w) = -1/d_{-w}$ at each simple pole $w \in \{O, +U, -U\}$ of $f_U$. Because $a U \in \{\pm U\}$ and $d_{+U} = d_{-U} = \frac{1}{2}$, we have $d_{-aw} = d_{-w}$ for all $w$, so the terminal exceptional sum collapses:
+\[
+-\frac{d}{c}\sum_w c_w d_{-aw}\sum_{j=1}^3 r_j \wp(T_j - w)
+\;=\; \frac{d}{c}\sum_w c_w \frac{d_{-aw}}{d_{-w}}
+\;=\; \frac{d}{c}\sum_w c_w \;=\; 0.
+\]
+Third, on the fiber $c t = u$ ($t = P + w - T_j$, $P \in \ker[c]$), we have $a t + v = a(P + w) + u_k$. For $P \in \ker[c]^*$, no collision with a pole or zero of $f_U$ occurs (otherwise $P$ or $a P$ would lie in $E[\mathfrak{m}]$, contradicting injectivity of $c$ on $E[\mathfrak{m}]$ and $\gcd(a, c) = 1$), so the $(k, j)$ sum reconstructs $f_U(a(P + w))/f_U(P + w)$. At $P = O$, under $Z(0) = 0$ each $w$-summand vanishes since $H(w) = 0$ (and under meromorphic limits each pole quotient tends to $1/a$, whose $c_w$-weighted sum is $(1 - \frac{1}{2} - \frac{1}{2})/a = 0$). This proves~\eqref{eq:D-equals-Wscz}.
+
+(2) Because every initial row $(u_0, v_0) = (c_0(w - T_j), a_0 T_j + u_k)$ lies in $E[\mathfrak{m}]^2$, every $\gamma \in \Gamma(\mathfrak{m})$ fixes $(u_0, v_0)$ in $E^2$. By Proposition~\ref{prop:sczech-cocycle}, $\gamma \mapsto W_{\mathrm{Scz}}^{E,U}(\gamma;\; a_0, c_0)$ is a group homomorphism on $\Gamma(\mathfrak{m})$. Choosing $M_0 \in \SL_2(\OK)$ with admissible first column $v_0$ and applying Proposition~\ref{prop:sczech-cocycle} to $\gamma M_0$ yields~\eqref{eq:psi-hom}.
+\end{proof}
+
+\section{Pure-Algebraic \texorpdfstring{$O(\log N)$}{O(log N)} Gaussian \texorpdfstring{$\mathcal{K}_{-4}$}{K(-4)} Cocycle and \texorpdfstring{$\Z$}{Z}-Integrality}
+
+Specializing Theorem~\ref{thm:bianchi-hom} to $E_{-4}: y^2 = x^3 + x$ ($\OK = \Z[i]$, $U = (1 - i)/4$ of annihilator $\mathfrak{n} = (2(1+i))$) gives $\mathfrak{m} = (2) \cap (2(1+i)) = (2(1+i))$, so the congruence level is $\Gamma(2(1+i))$. Define the scaled Gaussian-integer cocycle
+\[
+W_{128}(M;\; a_0, c_0) \;:=\; \frac{128}{4i}\,W_{\mathrm{Scz}}^{E_{-4}, U}(M;\; a_0, c_0).
+\]
+
+\begin{theorem}[Pure-Algebraic Gaussian Cocycle and $\Z$-Integrality of $\mathcal{K}_{-4}$]\label{thm:gaussian-cocycle-integrality}
+On $E_{-4}$ with $Q_1 = (1, \sqrt{2})$ (scaled to $y^2 = x^3 - x$ with $e_1 = 1$, $e_2 = -1$, $e_3 = 0$, $\wp(U) = i$):
+\begin{enumerate}
+\item \emph{Algebraic torsion tables:} From the duplication identity $Z(2z) = 2Z(z) + \frac{\wp''(z)}{2\wp'(z)}$ at $z = U$ ($2U = T_0$, $Z(T_0) = 0$) and $\mu_4$-equivariance, all three scaled tables $32\frac{r_j}{4i}\cdot\{F_2(u),\; \wp_*(u),\; Z(u)Z(v)\}$ on $E_{-4}[2(1+i)]$ ($8$ points) lie in $\Z[i]$, with $Z(U) = \frac{1+i}{2}$, $Z(U)^2 = \frac{i}{2}$, $F_2(U) = -\frac{i}{4}$, and $32\frac{r_j}{4i} = (8,\; -4 - 4i,\; -4 + 4i)$.
+\item \emph{Pure-integer $O(\log N(c))$ evaluation:} For every coprime admissible pair $(a, c) \in \Z[i]^2$ with $(1+i) \nmid c$ and $a \equiv 1 \pmod 2$, factoring any $M = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \SL_2(\Z[i])$ via the nearest-remainder Gaussian Euclidean algorithm ($N(r) \le \frac{1}{2} N(c)$, terminating on diagonal units via $T_i S T_{-i} S T_i S = \mathrm{diag}(-i, i)$ and $T_i S T_{-i} S T_i S^3 = \mathrm{diag}(i, -i)$) evaluates $128\,\mathcal{K}_{-4}(a, c) = W_{128}(M;\; a, c)$ in at most $\lfloor\log_2 N(c)\rfloor + 1$ Gaussian Euclidean divisions (at most $2\lfloor\log_2 N(c)\rfloor + 11$ generator letters) using pure integer arithmetic.
+\item \emph{$\Z$-integrality:} For every coprime pair $a, c \in \Z[i]$ with $a \equiv c \equiv 1 \pmod{2}$, $\mathcal{K}_{-4}(a, c) \in \Z$ and $\mathcal{K}_{-4}(a, c) + \mathcal{K}_{-4}(c, a) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) Since $\wp'^2 = 4(\wp^3 - \wp)$ gives $\wp'' = 6\wp^2 - 2$, at $\wp(U) = i$ we have $\wp''(U) = -8$ and $\wp'(U) = 2(1-i)$, forcing $Z(U) = -\wp''(U)/(4\wp'(U)) = (1+i)/2$, $Z(U)^2 = i/2$, and $F_2(U) = -i/4$. Applying $\mu_4$-homogeneity determines all $4$ points of order $4$, while $Z(T_j) = 0$ and $\wp(T_j) \in \{0, 1, -1\}$ determine $E_{-4}[2]$. Multiplying by $32 r_j/(4i) \in \{8, -4-4i, -4+4i\}$ gives Gaussian integers. On any admissible column $(a, c)$, Theorem~\ref{thm:bianchi-hom}(1) and Proposition~\ref{prop:sczech-cocycle} ensure that accumulating~\eqref{eq:sczech-gens} along the Gaussian Euclidean factorization of $M$ (dropping the final right shear $T_{q_{\mathrm{end}}}$, which leaves $W_{128}$ invariant by independence of $(b, d)$) evaluates $128\,\mathcal{K}_{-4}(a, c)$ in at most $\lfloor\log_2 N(c)\rfloor + 1$ Gaussian divisions.
+
+(3) Since $\Z[i]$ is Euclidean, $\SL_2(\Z[i]) = \langle S, T_1, T_i \rangle$. The quotient $\SL_2(\Z[i])/\Gamma(2(1+i))$ has order $|\SL_2(\F_2)|\cdot 2^{3(3-1)} = 384$; a BFS spanning tree $\{r(g)\}$ of all $384$ cosets produces $235$ distinct non-trivial Schreier generators $s_{g, x} = r(g)\,x\,r(gx)^{-1}$ generating $\Gamma(2(1+i))$ by Schreier's Lemma. Any $M = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \SL_2(\Z[i])$ with $a \equiv c \equiv 1 \pmod 2$ writes uniquely as $M = \gamma\,r$ with $\gamma \in \Gamma(2(1+i))$ and $r$ one of the $32$ coset representatives with $(a_0, c_0) \in \{1, 3\}^2 \pmod{2(1+i)}$. By Proposition~\ref{prop:sczech-cocycle} and Theorem~\ref{thm:bianchi-hom}(2), $128\,\mathcal{K}_{-4}(a, c) = W_{128}(\gamma;\; a_0, c_0) + W_{128}(r;\; a_0, c_0)$, and $W_{128}(\cdot;\; a_0, c_0)$ is a homomorphism on $\Gamma(2(1+i))$. Exact integer evaluation (Section~\ref{sec:comp}) certifies that all $235 \times 4 = 940$ pairs $(s, a_0, c_0)$ and all $32$ odd-column representatives satisfy $W_{128} \in 128\,\Z$, proving $\mathcal{K}_{-4}(a, c) \in \Z$.
+\end{proof}
+
+\begin{proposition}[Gaussian $\mathcal{K}_+(k, c)$ Primary Closed Forms]\label{prop:k4-ext}
+For every primary Gaussian modulus $c = r + i s \equiv 1 \pmod{2(1+i)}$ ($r - s \equiv 1 \pmod 4$, $2 \mid s$), lifting $k \bmod c$ to the positive branch $a \equiv 1 \pmod{2(1+i)}$ yields
+\[
+\mathcal{K}_+(-1, c) = \frac{s}{2},
+\qquad
+\mathcal{K}_+(+i, c) = \frac{r - s - 1}{4},
+\qquad
+\mathcal{K}_+(-i, c) = \frac{-r - s + 1}{4},
+\]
+obeying $\mathcal{K}_+(+i, c) + \mathcal{K}_+(-i, c) + \mathcal{K}_+(-1, c) = 0$ and the strict bound
+\[
+M(c) \;:=\; \max\bigl(|\mathcal{K}_+(-1,c)|,\; |\mathcal{K}_+(+i,c)|,\; |\mathcal{K}_+(-i,c)|\bigr) \;<\; \frac{\sqrt{N(c)}}{2}
+\]
+for all $N(c) \ge 5$.
+\end{proposition}
+
+\begin{proof}
+For each unit $\eta \in \{-1, +i, -i\}$ and primary $c \equiv 1 \pmod{2(1+i)}$, set $a := \eta + (1 - \eta)c \equiv \eta \pmod c$ with $a \equiv 1 \pmod{2(1+i)}$, and form
+\[
+M_\eta(c) \;:=\; \begin{pmatrix} \eta + (1 - \eta)c & \eta^{-1} - 1 \\ c & \eta^{-1} \end{pmatrix}
+\;=\; M_\eta(1)\,L_{\eta(c - 1)},
+\qquad
+L_z := \begin{pmatrix} 1 & 0 \\ z & 1 \end{pmatrix}.
+\]
+Write $H = M_\eta(1)$, $z = \eta(c - 1)$, and $W(M) = W_{128}(M;\; 1, 1)$. Since $z \in (2(1+i))$, normality gives $N_z := H L_z H^{-1} \in \Gamma(2(1+i))$. Factor $M_\eta(c) = N_z H$. Every initial torsion row in~\eqref{eq:W-scz-def} is fixed by $N_z$, so Proposition~\ref{prop:sczech-cocycle} and Theorem~\ref{thm:gaussian-cocycle-integrality}(2) give
+\[
+128\,\mathcal{K}_+(\eta, c) \;=\; W(M_\eta(c)) \;=\; W(N_z) + W(H).
+\]
+Since $N_{z + z'} = N_z N_{z'}$, Theorem~\ref{thm:bianchi-hom}(2) makes the first summand additive in $c - 1$ on the level ideal. Direct evaluation gives $W_{128}(M_\eta(1);\; 1, 1) = 0$ for all three units and yields the basis values $(0, 1, -1)$ at $c - 1 = 4$ ($c = 5$) and $(1, 0, -1)$ at $c - 1 = 2 + 2i$ ($c = 3 + 2i$) for $(\mathcal{K}_+(-1, c), \mathcal{K}_+(+i, c), \mathcal{K}_+(-i, c))$. Writing $c - 1 = \frac{r - s - 1}{4}\cdot 4 + \frac{s}{2}\cdot(2 + 2i)$ over the $\Z$-basis $\{4, 2 + 2i\}$ of $(2(1+i))$ gives all three formulas by linearity.
+\end{proof}
+
+\section{Cusp-Boundary Cohomology Ranks and Fast Abelianization of Arithmetic Link Groups}\label{sec:links}
+
+For each Bianchi congruence $3$-manifold $Y(\mathfrak{m}) = \HH^3/\Gamma(\mathfrak{m})$, let $\partial : H^1(\Gamma(\mathfrak{m}), \R) \to \bigoplus_{\kappa} H^1(\Gamma_\kappa, \R)$ denote restriction to the peripheral cusp subgroups $\Gamma_\kappa \cong \Z^2$. By half-lives--half-dies, $\dim_\R \operatorname{im}(\partial)$ equals the number of cusps: $20$ for $\Gamma(2\theta)$ (index $1{,}440$ in $\SL_2(\Z[\omega])$) and $12$ for $\Gamma(2(1+i))$ (index $384$ in $\SL_2(\Z[i])$). Exact rational Gaussian elimination over $\Q$ (Section~\ref{sec:comp}) certifies:
+\begin{itemize}
+\item On $\Gamma(2\theta)$ ($20$ cusps): both $\Z[\omega]$-lattice coordinates of $\gamma \mapsto \mathcal{J}_{-3}(g\gamma g^{-1}\binom{2}{1})$ attain full boundary rank \textbf{$20/20$} (exact $20\times 20$ minor determinant $-2{,}304$).
+\item On $\Gamma(2(1+i))$ ($12$ cusps): the purely integral odd Gaussian symbol $\gamma \mapsto \mathcal{K}_{-4}(g\gamma g^{-1}\binom{1}{1})$ at $(1, 1)$---and all four odd classes $(a_0, c_0) \in \{1, 3\}^2$ combined---attains boundary rank \textbf{$9/12$} (minor determinant $-1$ at $(1, 1)$). Adjoining the broader weighted cocycle family $W_{128}$ of Theorem~\ref{thm:bianchi-hom}(2) recovers the full boundary rank \textbf{$12/12$}: both real and imaginary components of $W_{128}(g\gamma g^{-1};\; i, 1)$ span $12/12$ ($\det = 2^{85}$), as do odd $\mathcal{K}_{-4}$ at $(1, 1)$ together with $\operatorname{Im} W_{128}(g\gamma g^{-1};\; i, 1)$ ($\det = 2^{45}$).
+\end{itemize}
+
+\begin{theorem}[$O(\log\|\gamma\|)$ Abelianization Formulas for Arithmetic Link Groups]\label{thm:hyperbolic-links}\leavevmode
+\begin{enumerate}
+\item \emph{Figure-Eight Knot ($4_1$, $\Gamma_{\mathrm{fig8}} \subset \SL_2(\Z[\omega])$):} Let $\Gamma_{\mathrm{fig8}} = \langle X, Y \rangle$ be Riley's oriented meridian holonomy~\cite{Riley1975} with $X = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)$, $Y = \bigl(\begin{smallmatrix} 1 & 0 \\ -\omega & 1 \end{smallmatrix}\bigr)$ ($W X = Y W$ for $W = X Y^{-1} X^{-1} Y$). Put $g_1 = Y^{-1}$, $g_2 = X^2$, $g_3 = X^{-1}$, $g_4 = X Y$, and for $\gamma \in \Gamma(2\theta)$ write $u_j + v_j\omega := \mathcal{J}_{-3}\bigl(g_j\gamma g_j^{-1}\binom{2}{1}\bigr) \in \Z[\omega]$. Then
+\begin{equation}\label{eq:fig8-formula}
+\Phi_{\mathbf{4_1}}(\gamma) \;:=\; \frac{3}{2}\Bigl[2 v_1 + u_2 + (u_3 + v_3) + (u_4 + v_4)\Bigr]
+\end{equation}
+defines a $\Gamma_{\mathrm{fig8}}$-conjugation-invariant homomorphism $\Gamma(2\theta) \to \Z$, and for every $\gamma \in \Gamma_{\mathrm{fig8}}$ its meridian abelianization (homological linking number with $4_1$) equals
+\[
+\lk(\gamma, \mathbf{4_1}) \;=\; \frac{1}{m}\,\Phi_{\mathbf{4_1}}(\gamma^m) \;\in\; \Z,
+\]
+where $m = \operatorname{ord}(\gamma \bmod 2\theta) \in \{1, 2, 3, 4, 5, 6, 10, 15, 20, 30\}$ ($|\Gamma_{\mathrm{fig8}} \bmod 2\theta| = 240$ in $\SL_2$).
+
+\item \emph{Whitehead Link ($5_1^2$, $\Gamma_{\mathrm{WL}} \subset \SL_2(\Z[i])$):} Let $\Gamma_{\mathrm{WL}} = \langle X, Y \rangle$ have oriented meridians $X = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)$, $Y = \bigl(\begin{smallmatrix} 1 & 0 \\ -1-i & 1 \end{smallmatrix}\bigr)$ ($[X, L_X] = [Y, L_Y] = I$ for $L_X = Y X Y^{-1} X^{-1} Y^{-1} X Y X^{-1}$, $L_Y = X^{-1} Y^{-1} X Y X Y^{-1} X^{-1} Y$). Writing $\mathcal{K}(\gamma; g) := \mathcal{K}_{-4}\bigl(g\gamma g^{-1}\binom{1}{1}\bigr) \in \Z$ for $\gamma \in \Gamma(2(1+i))$ and setting
+\[
+U = \begin{pmatrix} -2 & i \\ i & 0 \end{pmatrix},\quad
+V = \begin{pmatrix} -1+i & -i \\ -i & 0 \end{pmatrix},\quad
+P = \begin{pmatrix} -i & 0 \\ 1 & i \end{pmatrix},\quad
+R = \begin{pmatrix} i & -3 \\ 1 & 2i \end{pmatrix},
+\]
+the two-term difference functionals
+\begin{equation}\label{eq:wl-formula}
+\Phi_{\mathbf{5_1^2}, X}(\gamma) \;:=\; 4\bigl(\mathcal{K}(\gamma; V) - \mathcal{K}(\gamma; U)\bigr),
+\qquad
+\Phi_{\mathbf{5_1^2}, Y}(\gamma) \;:=\; 2\bigl(\mathcal{K}(\gamma; R) - \mathcal{K}(\gamma; P)\bigr)
+\end{equation}
+are $\Gamma_{\mathrm{WL}}$-conjugation-invariant homomorphisms $\Gamma(2(1+i)) \to \Z$, and for every $\gamma \in \Gamma_{\mathrm{WL}}$,
+\[
+\bigl(\lk_X(\gamma),\; \lk_Y(\gamma)\bigr) \;=\; \frac{1}{m}\bigl(\Phi_{\mathbf{5_1^2}, X}(\gamma^m),\; \Phi_{\mathbf{5_1^2}, Y}(\gamma^m)\bigr) \;\in\; \Z^2,
+\]
+where $m = \operatorname{ord}(\gamma \bmod 2(1+i)) \in \{1, 2, 4, 8\}$ ($|\Gamma_{\mathrm{WL}} \bmod 2(1+i)| = 32$ in $\SL_2$).
+
+\item \emph{Borromean Rings ($6_2^3$, $\Gamma_{\mathrm{BR}} \subset \SL_2(\Z[i])$):} Let $\Gamma_{\mathrm{BR}} = \langle A, B, C \rangle$ be the symmetric Wielenberg holonomy~\cite{Wielenberg1978,Thurston1978} (index $24$ in $\PSL_2(\Z[i])$; index $48$ in $\SL_2(\Z[i])$) with oriented meridians
+\[
+A = \begin{pmatrix} 1 & -1+i \\ 0 & 1 \end{pmatrix},
+\qquad
+B = \begin{pmatrix} 1 & 0 \\ 1-i & 1 \end{pmatrix},
+\qquad
+C = \begin{pmatrix} 2-i & -1+i \\ 1-i & i \end{pmatrix},
+\]
+cyclically permuted by $M_3 = \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & -1 \end{smallmatrix}\bigr)$ and obeying $[A, L_A] = [B, L_B] = [C, L_C] = I$ for $L_A = [B^{-1}, C]$, $L_B = [C^{-1}, A]$, $L_C = [A^{-1}, B]$. Define
+\begin{equation}\label{eq:br-formula}
+\Phi_{\mathbf{6_2^3}}(\gamma) \;:=\; 2\,\mathcal{K}_{-4}\!\left(T_i M_3^2\,\gamma\,M_3 T_i^{-1}\binom{1}{1}\right) - 2\,\mathcal{K}_{-4}\!\left(\gamma\binom{1}{1}\right)
+\end{equation}
+on $\Gamma(2(1+i))$. Then $\Phi_{\mathbf{6_2^3}}$ is $\Gamma_{\mathrm{BR}}$-conjugation invariant on $\Gamma(2(1+i))$, and for every $\gamma \in \Gamma_{\mathrm{BR}}$,
+\begin{align*}
+\bigl(\lk_A(\gamma),\, \lk_B(\gamma),\, \lk_C(\gamma)\bigr)
+&\;=\; \frac{1}{m}\Bigl(\Phi_{\mathbf{6_2^3}}(\gamma^m),\;
+\Phi_{\mathbf{6_2^3}}(M_3^2\gamma^m M_3), \\
+&\qquad\quad \Phi_{\mathbf{6_2^3}}(M_3\gamma^m M_3^2)\Bigr) \;\in\; \Z^3,
+\end{align*}
+where $m = \operatorname{ord}(\gamma \bmod 2(1+i)) \in \{1, 2, 4\}$ ($|\Gamma_{\mathrm{BR}} \bmod 2(1+i)| = 16$ in $\SL_2$).
+\end{enumerate}
+Because $m \le 30$ is uniformly bounded, each formula requires $O(\log(2 + \|\gamma\|_\infty))$ pure-integer Euclidean divisions (measuring arithmetic division count rather than bit complexity) without factoring $\gamma$ into link-group generators.
+\end{theorem}
+
+\begin{proof}
+All three parts follow the same three-step group-theoretic argument without invoking cuspidal cohomology vanishing ($H^1_{\mathrm{cusp}} = 0$):
+\begin{enumerate}
+\item \emph{Homomorphism property:} By Theorem~\ref{thm:bianchi-hom}(2) (with $\mathcal{J}_{-3}(2, 1) = 0$ and $\mathcal{K}_{-4}(1, 1) = 0$ on admissible columns), every summand $\gamma \mapsto \mathcal{J}_{-3}(g\gamma g^{-1}\binom{2}{1})$ on $\Gamma(2\theta)$ and $\gamma \mapsto \mathcal{K}_{-4}(g\gamma g^{-1}\binom{1}{1})$ on $\Gamma(2(1+i))$ is a group homomorphism by normality of the principal congruence subgroups.
+\item \emph{Conjugation invariance via Schreier's Lemma:} Because $\SL_2(\Z[\omega]) = \langle S, T_1, T_\omega \rangle$ and $\SL_2(\Z[i]) = \langle S, T_1, T_i \rangle$, BFS spanning trees of the $1{,}440$ cosets of $\SL_2(\Z[\omega])/\Gamma(2\theta)$ and $384$ cosets of $\SL_2(\Z[i])/\Gamma(2(1+i))$ produce $886$ and $235$ non-trivial Schreier generators respectively. Checking $\Phi(h s h^{-1}) = \Phi(s)$ across all $886 \times 2 = 1{,}772$ pairs for $\Gamma_{\mathrm{fig8}}$, $235 \times 2 = 470$ pairs for $\Gamma_{\mathrm{WL}}$, and $235 \times 3 = 705$ pairs for $\Gamma_{\mathrm{BR}}$ (Section~\ref{sec:comp}) certifies conjugation invariance on the full congruence subgroups.
+\item \emph{Inflation--restriction and normalization:} For each link group $\Gamma \in \{\Gamma_{\mathrm{fig8}}, \Gamma_{\mathrm{WL}}, \Gamma_{\mathrm{BR}}\}$, let $N := \Gamma \cap \Gamma(\mathfrak{m}) \triangleleft \Gamma$ with finite quotient $Q := \Gamma/N$ ($|Q| = 240, 32, 16$). Because $\R$ is uniquely $|Q|$-divisible, $H^1(Q, \R) = H^2(Q, \R) = 0$, so inflation--restriction gives $\operatorname{res}: H^1(\Gamma, \R) \xrightarrow{\sim} H^1(N, \R)^Q$ with inverse $\widetilde{\Phi}(\gamma) = \frac{1}{m}\Phi(\gamma^m)$ whenever $\gamma^m \in N$. Direct evaluation confirms $\Phi_{\mathbf{4_1}}(X^6) = \Phi_{\mathbf{4_1}}(Y^6) = 6$, $(\Phi_{\mathbf{5_1^2}, X}, \Phi_{\mathbf{5_1^2}, Y})$ equals $(4, 0)$ on $X^4$ and $(0, 2)$ on $Y^2$, and $\Phi_{\mathbf{6_2^3}}$ equals $(2, 0, 0)$ on $(A^2, B^2, C^2)$. Since each $r$-generated group has $\dim H^1(\Gamma, \R) \le r$, these normalized homomorphisms coincide identically with the integer-valued oriented-meridian abelianizations on $\Gamma$.
+\end{enumerate}
+\end{proof}
+
+\section{Computational Verification}\label{sec:comp}
+
+All finite certificates and numerical cross-checks are reproduced by \texttt{python/scripts/audit\_bianchi\_homomorphisms\_and\_knots.py} (\texttt{bianchi\_homomorphisms\_and\_knots\_audit.json}):
+\begin{itemize}
+\item \emph{Sczech cocycle and Gaussian theta checks:} Proposition~\ref{prop:sczech-cocycle} is verified at $42$-digit precision across exceptional rows of $T_1 S$ and $S T_1$ to $< 10^{-35}$; Theorem~\ref{thm:gaussian-cocycle-integrality}(1)--(2) is cross-checked against $42$-digit Jacobi-theta sums on $30/30$ odd coprime pairs ($\max\text{err} = 1.22 \times 10^{-41}$); $20/20$ $256$-bit Gaussian pairs verify zero-constant reciprocity ($\mathrm{avg} = 82.4$ Gaussian divisions, $\max = 89$, $\sim 3.0\,\mathrm{ms}$/eval).
+\item \emph{Schreier integrality and primary closed forms:} All $235 \times 4 = 940$ Schreier pairs and $32$ odd-column representatives certify $W_{128} \in 128\Z$; Proposition~\ref{prop:k4-ext} is checked across $9/9$ basis values and $588/588$ conjugated-shear checks on all $196$ primary Gaussian moduli with $1 < N(c) \le 500$ ($43{,}688$ coprime pairs, $196/196$ matches to $\max_k |\mathcal{K}_+(k,c)| = M(c) < \sqrt{N(c)}/2$, $0$ violations; proving global extremality for all $N(c) > 500$ remains open).
+\item \emph{Link abelianization certificates and scaling:} Table~\ref{tab:bianchi-links} and Figure~\ref{fig:bianchi-knots} summarize the Schreier-Lemma conjugation certificates ($1{,}772$, $470$, $705$ pairs), cusp boundary ranks, $300/300$ out-of-sample random-word checks, and $O(\log\|\gamma\|)$ division benchmarks through $512$-letter words (congruence-power coefficient bit-lengths $574$--$1{,}935$; for $4_1$ at $L = 512$, $2{,}091$ descent iterations execute $2{,}633$ core Eisenstein divisions plus $1{,}721$ upfront gcd-guard divisions $= 4{,}354$ inclusive divisions). At longer word lengths ($L = 2{,}000$), direct evaluation recovers the full exact integer exponent vector without matrix factorization: on $\Gamma_{\mathrm{BR}} < \SL_2(\Z[i])$ ($847$-bit matrices), the $3$-component Borromean vector is recovered in $633\,\mathrm{ms}$ ($15{,}484$ Gaussian divisions); on $\Gamma_{\mathrm{WL}} < \SL_2(\Z[i])$ ($482$-bit matrices), the $2$-component Whitehead vector is recovered in $421\,\mathrm{ms}$ ($10{,}828$ divisions).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Summary of $O(\log\|\gamma\|)$ abelianization formulas (Theorem~\ref{thm:hyperbolic-links}) and Schreier-Lemma certificates.}
+\label{tab:bianchi-links}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llllrrrr@{}}
+\toprule
+Link & Group & Level (cusp rank) & Symbol (terms) & $|Q|$ & Schreier & Words & $L{=}512$ divs \\
+\midrule
+Figure-Eight $4_1$ & $\SL_2(\Z[\omega])$ & $\Gamma(2\theta)$ ($20/20$) & $\mathcal{J}_{-3}$ ($4$) & $240$ & $1{,}772$ & $100/100$ & $4{,}354^\dagger$ ($574$b) \\
+Whitehead $5_1^2$ & $\SL_2(\Z[i])$ & $\Gamma(2(1+i))$ ($12/12^*$) & $\mathcal{K}_{-4}$ ($2$, $2$) & $32$ & $470$ & $100/100$ & $5{,}125$ ($1{,}935$b) \\
+Borromean $6_2^3$ & $\SL_2(\Z[i])$ & $\Gamma(2(1+i))$ ($12/12^*$) & $\mathcal{K}_{-4}$ ($2$, $M_3$) & $16$ & $705$ & $100/100$ & $5{,}864$ ($1{,}311$b) \\
+\bottomrule
+\end{tabular}
+\smallskip
+
+{\scriptsize $^*$On $\Gamma(2(1+i))$, odd $\mathcal{K}_{-4}$ spans $9/12$ of the cusp-boundary image; the weighted family $W_{128}$ spans $12/12$. $^\dagger$Inclusive nearest-quotient divisions ($2{,}633$ core descent $+$ $1{,}721$ upfront gcd guard, from $2{,}091$ iterations). Bit lengths are $1 + \lfloor\log_2 H(\gamma^m)\rfloor$.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig4_bianchi_knot_linking.pdf}
+\caption{Left: linear scaling of nearest-quotient Euclidean divisions versus coefficient bit-length $1 + \lfloor\log_2 H(\gamma^m)\rfloor$ across word lengths $16$--$512$ for $4_1$, $6_2^3$, and $5_1^2$ (Theorem~\ref{thm:hyperbolic-links}). Right: Gaussian $\mathcal{K}_+(k, c)$ extremality envelope across all $196$ primary moduli with $1 < N(c) \le 500$ ($43{,}688$ pairs; Theorem~\ref{thm:gaussian-cocycle-integrality} and Proposition~\ref{prop:k4-ext}).}
+\label{fig:bianchi-knots}
+\end{figure}
+
+\appendix
+\section{Supporting Lean 4 Lemmas}
+
+Eight supporting algebraic lemmas in \texttt{lean/Paper2/HolomorphicReciprocity.lean} (also exporting \texttt{m2mul}, \texttt{m2inv}, \texttt{m2comm} to Paper~03) verify isolated matrix, residue, and linear-bound identities used in Sections~2--4; the analytic cocycle proof, Schreier-generator enumerations, cusp boundary-rank computations, and topological identifications are carried out on paper and in exact-integer Python.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean~4 declaration (\texttt{Paper2/HolomorphicReciprocity.lean}) \\
+\midrule
+Thm.~\ref{thm:bianchi-hom}(1) & \texttt{sczech\_zero\_boundary\_cocycle\_cancellation} \\
+Thm.~\ref{thm:gaussian-cocycle-integrality}(1) & \texttt{e4\_two\_torsion\_residue\_zero\_sum} \\
+Thm.~\ref{thm:gaussian-cocycle-integrality}(1) & \texttt{e4\_duplication\_zeta\_and\_f2\_exact} \\
+Thm.~\ref{thm:gaussian-cocycle-integrality}(2) & \texttt{gaussian\_sl2\_diagonal\_i\_factorization} \\
+Prop.~\ref{prop:k4-ext} & \texttt{k4\_primary\_closed\_form\_sum\_and\_bound} \\
+Thm.~\ref{thm:hyperbolic-links}(1) & \texttt{riley\_figure\_eight\_knot\_relation} \\
+Thm.~\ref{thm:hyperbolic-links}(2) & \texttt{whitehead\_link\_peripheral\_longitudes} \\
+Thm.~\ref{thm:hyperbolic-links}(3) & \texttt{borromean\_rings\_cyclic\_symmetry\_and\_longitudes} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{14}
+\bibitem{Riley1975} R.~Riley, \emph{A quadratic parabolic group}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{77} (1975), 281--288.
+\bibitem{Wielenberg1978} N.~J.~Wielenberg, \emph{The structure of certain subgroups of the Picard group}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{84} (1978), 427--436.
+\bibitem{Thurston1978} W.~P.~Thurston, \emph{The Geometry and Topology of Three-Manifolds}, Princeton Univ.\ lecture notes (1978--1980), Chapter~3.
+\bibitem{Sczech1984} R.~Sczech, \emph{Dedekindsummen mit elliptischen Funktionen}, Invent.\ Math.\ \textbf{76} (1984), 523--551.
+\bibitem{Harder1987} G.~Harder, \emph{Eisenstein cohomology of arithmetic groups. The case $\mathrm{GL}_2$}, Invent.\ Math.\ \textbf{89} (1987), no.~1, 37--118.
+\bibitem{Ito1987a} H.~Ito, \emph{On a property of elliptic Dedekind sums}, J.\ Number Theory \textbf{27} (1987), 17--21.
+\bibitem{Ito1987b} H.~Ito, \emph{A function on the upper half space which is analogous to the imaginary part of $\log\eta(z)$}, J.\ Reine Angew.\ Math.\ \textbf{373} (1987), 148--165.
+\bibitem{Sczech1993} R.~Sczech, \emph{Eisenstein group cocycles for $\mathrm{GL}_n$ and values of $L$-functions}, Invent.\ Math.\ \textbf{113} (1993), no.~3, 581--616.
+\bibitem{Ghys2007} \'E.~Ghys, \emph{Knots and dynamics}, in \emph{Proceedings of the International Congress of Mathematicians (Madrid, 2006)}, Vol.~I, Eur.\ Math.\ Soc., Z\"urich (2007), 247--277.
+\bibitem{DukeImamogluToth2017} W.~Duke, \"O.~Imamo\u{g}lu, and \'A.~T\'oth, \emph{Modular cocycles and linking numbers}, Duke Math.\ J.\ \textbf{166} (2017), no.~6, 1179--1210.
+\bibitem{Paper02Core} Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, \emph{Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality, and Modular Rigidity}, companion main manuscript (\texttt{../holomorphic\_elliptic\_reciprocity.tex}).
+\bibitem{Paper03Universal} Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, \emph{Universal Elliptic Sczech $1$-Cocycles, Pure-Integer $D = -7$ Reciprocity, and Complete $O(\log\|\gamma\|)$ Linking Formulas for All Arithmetic Two-Bridge Links}, Paper~03 (\texttt{../../03-universal-bianchi-sczech-cocycles/}).
+\end{thebibliography}
+
+\end{document}

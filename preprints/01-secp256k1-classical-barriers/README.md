@@ -1,6 +1,6 @@
 # [Structural Obstructions for Selected Classical Approaches to Prime-Field `secp256k1`-Class Elliptic Curve Discrete Logarithms](secp256k1_classical_barriers.pdf)
 
-**Author:** Mihai Cvasnievschi  
+**Author:** Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3  
 **Manuscript:** [PDF](secp256k1_classical_barriers.pdf) · [LaTeX source](secp256k1_classical_barriers.tex)  
 **Status:** Frozen (`v3.0.2`, compiled cleanly via 3-pass `pdfLaTeX`, 0 overfull boxes)
 
@@ -31,8 +31,8 @@ pytest -v -k "barriers or blueprint or secp256k1 or closure"
 ## Citation
 
 ```bibtex
-@misc{Cvasnievschi2026ClassicalBarriers,
-  author       = {Mihai Cvasnievschi},
+@misc{Neon2026ClassicalBarriers,
+  author       = {{Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}},
   title        = {Structural Obstructions for Selected Classical Approaches to Prime-Field secp256k1-Class Elliptic Curve Discrete Logarithms},
   year         = {2026},
   howpublished = {\url{https://github.com/ro-ai-labs/math/tree/main/preprints/01-secp256k1-classical-barriers}}

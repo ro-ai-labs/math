@@ -1,0 +1,252 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\DeclareMathOperator{\RMS}{RMS}
+
+\title[Cryptographic Interface Notes for Eisenstein Reciprocity Symbols]{Cryptographic Interface Notes: Median-of-Means Phase Unwrapping,\\
+$256$-Bit \texttt{secp256k1} Benchmarks, and Picard--Fuchs Jet Closure}
+
+\author{Gemini 4 Neon\\{\normalsize directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+This research note separates the cryptographic interface material from the pure number-theory manuscript \emph{Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality, and Modular Rigidity}. We record: (i) a generic classical median-of-means Fourier phase-unwrapping oracle reduction showing that any observable with a known dominant Fourier mode recovers $k \bmod n$ from $O\bigl(B(n)\log n(\log\log n + \log(1/\delta))\bigr)$ non-adaptive oracle queries, specializing via our analytic Fourier and variance bounds to $O\bigl(\log^3 n(\log\log n + \log(1/\delta))\bigr)$ queries for $\mathcal{J}_+(k,\alpha)$ and $\psi_\R(k)$; (ii) forward $O(\log n)$ Euclidean evaluation benchmarks of $\mathcal{J}_+(k, \alpha_{\mathrm{secp}})$ at $256$-bit \texttt{secp256k1} scale when $k$ is given; and (iii) the Picard--Fuchs algebraic jet closure on the deformed curve $y^2 = x^3 + \varepsilon x + b$. The oracle reduction is strictly a hardcore-function equivalence with no cryptanalytic content unless an $o(\sqrt{n})$ evaluator of $\mathcal{J}_+(k,\alpha)$ from $R = kG$ alone is discovered.
+\end{abstract}
+
+\maketitle
+
+\section{Scope and Separation from the Pure-Math Papers}
+
+The Eisenstein elliptic-unit reciprocity symbol $\mathcal{J}_+(k, \alpha)$ was originally discovered while investigating $p$-adic cross-traces on $j = 0$ curves of \texttt{secp256k1} type ($y^2 = x^3 + 7$). To keep the pure number-theory contributions cleanly scoped, the symbol theory and modular rigidity reside in~\cite{Paper02Core}, the analytic Fourier and $L^4$-moment theory resides in~\cite{CompanionFourier}, the Bianchi cohomology lift resides in~\cite{CompanionBianchi}, and the restricted classical ECDLP barrier framework resides in~\cite{Paper01Barriers}. This note preserves all cryptographic benchmarks, oracle-reduction proofs, and $p$-adic deformation-jet results moved out of~\cite{Paper02Core} so that future work on the \texttt{secp256k1} evaluator problem can build directly on them.
+
+\begin{remark}[Generic Nature of the Oracle Reduction]
+Proposition~\ref{prop:phase-unwrap} below is completely generic: \emph{any} function $\psi : \Z/n\Z \to \C$ with a known dominant Fourier frequency admits median-of-means phase-unwrapping recovery (for instance $\psi(k) = e^{2\pi i k/n}$ needs a single query). Corollary~\ref{cor:jplus-oracle} is therefore strictly a hardcore-function / oracle-equivalence statement: it establishes that computing $\mathcal{J}_+(k, \alpha)$ from $R = kG$ alone is at least as hard (up to $\operatorname{poly}(\log n)$ factors) as ECDLP, and supplies no classical $o(\sqrt{n})$ attack on random \texttt{secp256k1} keys.
+\end{remark}
+
+\section{Median-of-Means Fourier Phase-Unwrapping Oracle Reduction}
+
+\begin{proposition}[Generic Median-of-Means Phase-Unwrapping Reduction]\label{prop:phase-unwrap}
+Let $\psi : \Z/n\Z \to \C$ be a non-constant complex or real observable computable via an oracle $\mathcal{O}$ on $(G, kG)$ with mean $\bar\psi = \frac{1}{n}\sum_{u=0}^{n-1}\psi(u)$ and variance $\sigma^2 = \frac{1}{n}\sum_{u=0}^{n-1}|\psi(u)-\bar\psi|^2 > 0$. Suppose that at a known nonzero frequency $r_0 \in (\Z/n\Z)^\times$ (with known phase $\arg \widehat{\psi}(r_0)$) the normalized $1$D DFT power satisfies
+\[
+\frac{|\widehat{\psi}(r_0)|^2}{n\sigma^2} \;\ge\; \frac{n}{B(n)}
+\]
+for a known bound $B(n) \ge 1$. Then for every target $R = kG$ and every failure tolerance $\delta \in (0, 1)$, classical median-of-means Fourier phase unwrapping recovers $k$ with probability at least $1 - \delta$ using
+\[
+Q \;=\; O\!\Bigl(B(n)\,\log n\,\bigl(\log\log n + \log(1/\delta)\bigr)\Bigr)
+\]
+non-adaptive oracle queries and $O(Q)$ elliptic-curve group operations (precomputing $O(Q/\log n)$ random shift points once and reusing them across all $\lceil \log_2 n \rceil$ doubling levels; or $O(Q \log n)$ group operations if fresh shifts are generated at each level).
+\end{proposition}
+
+\begin{proof}
+Set $\mu_1 := \frac{1}{n}\widehat{\psi}(r_0)$, so $|\mu_1|^2 \ge \sigma^2 / B(n)$. For any shift $s \in \Z/n\Z$ (realized via $S = sG$), draw independent uniform $r, r' \in \Z/n\Z$ and form the complex random variable
+\[
+W(s) \;:=\; \bigl(\psi(s + r) - \psi(s + r')\bigr)\, e^{-2\pi i r_0 r / n},
+\]
+requiring two oracle queries at $S + rG$ and $S + r'G$. Because $r_0 \not\equiv 0 \pmod n$ implies $\mathbb{E}[e^{-2\pi i r_0 r / n}] = 0$, the mean $\bar\psi$ cancels identically:
+\begin{align*}
+\mathbb{E}[W(s)] &\;=\; \frac{1}{n}\sum_{r=0}^{n-1} \psi(s + r)\, e^{-2\pi i r_0 r / n} \;=\; \mu_1\, e^{2\pi i r_0 s / n}, \\
+\operatorname{Var}(W(s)) &\;\le\; \mathbb{E}\bigl[|\psi(s+r)-\psi(s+r')|^2\bigr] \;=\; 2\sigma^2.
+\end{align*}
+Take $K := \lceil 128\,B(n) \rceil \ge 128\,\sigma^2 / |\mu_1|^2$ i.i.d.\ samples $W_1, \dots, W_K$ and let $\bar{W}_K := \frac{1}{K}\sum_{i=1}^K W_i$. By Chebyshev's inequality,
+\[
+\Pr\!\left(\bigl|\bar{W}_K - \mu_1 e^{2\pi i r_0 s/n}\bigr| \ge \frac{|\mu_1|}{2\sqrt{2}}\right)
+\;\le\; \frac{8\,\operatorname{Var}(\bar{W}_K)}{|\mu_1|^2}
+\;\le\; \frac{16\,\sigma^2}{K|\mu_1|^2}
+\;\le\; \frac{1}{8}.
+\]
+Repeat independently $T := \lceil \frac{32}{9}\ln(L/\delta) \rceil$ times, where $L := \lceil \log_2 n \rceil$, and define $\widehat{E}(s)$ by taking the separate medians of $\operatorname{Re}(\bar{W}_K^{(t)})$ and $\operatorname{Im}(\bar{W}_K^{(t)})$ over $t = 1, \dots, T$. Whenever strictly more than $T/2$ blocks fall inside the disc of radius $|\mu_1|/(2\sqrt{2})$ around $\mu_1 e^{2\pi i r_0 s/n}$, both coordinate medians lie within $|\mu_1|/(2\sqrt{2})$ of the true coordinates, giving $|\widehat{E}(s) - \mu_1 e^{2\pi i r_0 s/n}| < \frac{1}{2}|\mu_1|$ and hence angular error
+\[
+\bigl|\arg(\widehat{E}(s)/\mu_1) - 2\pi r_0 s / n\bigr|_{\R/2\pi\Z} \;<\; \arcsin(1/2) \;=\; \frac{\pi}{6}.
+\]
+By Hoeffding's inequality applied to the $T$ block failure indicators (mean $\le 1/8$, threshold $1/2$, gap $3/8$), each level fails with probability at most $\exp(-2 T (3/8)^2) = \exp(-9T/32) \le \delta / L$.
+
+Apply this estimator to $S_j := 2^j R = (2^j k)G$ for $j = 0, 1, \dots, L - 1$, obtaining normalized phase estimates $\widehat{\phi}_j := \arg(\widehat{E}(2^j k)/\mu_1)/(2\pi) \in \R/\Z$. By a union bound, with probability at least $1 - \delta$ every level satisfies $|\widehat{\phi}_j - 2^j \phi|_{\R/\Z} < \frac{1}{12}$, where $\phi := (r_0 k \bmod n)/n \in [0, 1)$. Unwrapping top-down from $j = L - 1$ to $j = 0$ halves the error at every step (the two preimages $\tfrac{1}{2}\tilde{\phi}_{j+1}$ and $\tfrac{1}{2}\tilde{\phi}_{j+1}+\tfrac{1}{2}$ lie at distance $\tfrac{1}{2}$ while the true branch lies within $\tfrac{1}{24}$ of one and within $\tfrac{1}{12}$ of $\widehat{\phi}_j$), yielding at $j = 0$:
+\[
+|\tilde{\phi}_0 - \phi|_{\R/\Z} \;<\; \frac{1}{12 \cdot 2^{L-1}} \;<\; \frac{1}{2n}.
+\]
+Rounding $n\tilde{\phi}_0$ to the nearest integer recovers $m = r_0 k \bmod n$ and $k \equiv r_0^{-1} m \pmod n$. Total oracle queries equal $Q = 2 L K T = O\bigl(B(n)\log n(\log\log n + \log(1/\delta))\bigr)$, all non-adaptive. Because the union bound across $j = 0, \dots, L - 1$ requires no independence across levels, precomputing a single shared table of $K T$ i.i.d.\ shift pairs $(r_{i,t} G, r'_{i,t} G)$ in $O(K T \log n)$ group operations and adding $S_j = 2^j R$ in $2 L K T$ additions keeps total group operations at $O(K T \log n + L K T) = O(Q)$.
+\end{proof}
+
+\begin{corollary}[$O(\log^3 n(\log\log n + \log(1/\delta)))$ Oracle Reduction for $\mathcal{J}_+$ and $\psi_\R$]\label{cor:jplus-oracle}
+Assuming the Chowla--Selberg Fourier peak and $O(\ln^2 n)$ variance bounds of~\cite{CompanionFourier}, there exist absolute constants $n_0, C_0 > 0$ such that for all prime-order Eisenstein curves $E_7(\F_p)$ with $n = N(\alpha) \ge n_0$ prime ($\alpha = a + b\omega = \pi_p - 1$, $\gcd(n, 6) = 1$), an oracle $\mathcal{O}$ evaluating either $\mathcal{J}_+(k, \alpha)$ or its real scalar projection $\psi_\R(k) = \operatorname{Re}(\delta_\alpha^{-1}\mathcal{J}_+(k, \alpha))$ reduces prime-field ECDLP to
+\[
+Q \;=\; O\!\Bigl(\log^3 n\,\bigl(\log\log n + \log(1/\delta)\bigr)\Bigr)
+\]
+non-adaptive oracle queries and $O(Q)$ elliptic-curve group operations at the known frequency $r_0 = 2^{-1} b \bmod n$ with asymptotic phase $\arg(i\delta_\alpha)$ (resp.\ $\pi/2$) and $B(n) = C_0 \ln^2 n$.
+\end{corollary}
+
+\begin{proof}
+By~\cite{CompanionFourier}, $|\widehat{\mathcal{J}_+}(r_0)|/n = \frac{2}{\sqrt{3}|s|^2} + O_\varepsilon(n^{-1/6+\varepsilon})$ with phase $\arg(i\delta_\alpha) + O_\varepsilon(n^{-1/6+\varepsilon})$ (and identically for $\psi_\R$ with phase $\pi/2$). For $n \ge n_0$, $|\widehat{\psi}(r_0)|/n \ge \frac{1}{6}$ and the asymptotic phase discrepancy is $< \pi/24$. Tightening the Chebyshev disc radius in Proposition~\ref{prop:phase-unwrap} from $|\mu_1|/(2\sqrt{2})$ to $|\mu_1|/(3\sqrt{2})$ ($K := \lceil 288\,B(n) \rceil$) keeps the estimation angular error relative to $\mu_1$ below $\arcsin(1/3) < \pi/9$, so total angular error relative to the asymptotic phase stays below $\pi/9 + \pi/24 = 11\pi/72 < \pi/6$. Combining $|\widehat{\psi}(r_0)|/n \ge \frac{1}{6}$ with $\sigma^2 \le C\ln^2 n$ gives $B(n) = 36 C \ln^2 n$ and $Q = O\bigl(\log^3 n\,(\log\log n + \log(1/\delta))\bigr)$.
+\end{proof}
+
+Table~\ref{tab:blind-trials} records the empirical phase-unwrapping recovery simulations using an oracle backed by the forward Euclidean evaluator of~\cite{Paper02Core}.
+
+\begin{table}[t]
+\centering
+\caption{Empirical blind phase-unwrapping recovery trials using the proved frequency $r_0 = 2^{-1}b \bmod n$ and theoretical phase (raw $\mathcal{J}_+$, $\psi_\R$) alongside empirical nonlinear / $1$-bit predicates at $f_1$.}
+\label{tab:blind-trials}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rll@{}}
+\toprule
+$n$ & Proved observables ($r_0$, no calibration) & Empirical observables ($f_1$) \\
+\midrule
+829 & --- & 10/10 (\texttt{log1p}) \\
+8,563 & 20/20 raw $\mathcal{J}_+$, 20/20 $\psi_\R$ & 10/10 (\texttt{log1p}) \\
+64,879 & 20/20 raw $\mathcal{J}_+$, 20/20 $\psi_\R$ & 20/20 (\texttt{log1p} \& $1$-bit) \\
+263,083 & 20/20 raw $\mathcal{J}_+$, 20/20 $\psi_\R$ & 20/20 (\texttt{log1p}, $M=1024$) \\
+\midrule
+\textbf{Total} & \textbf{120/120} & \textbf{60/60} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Forward \texorpdfstring{$O(\log n)$}{O(log n)} Benchmarks on \texorpdfstring{$256$}{256}-Bit \texttt{secp256k1}}
+
+On \texttt{secp256k1} ($E_7/\F_p$ with $n_{\mathrm{secp}} = N(\alpha_{\mathrm{secp}}) \approx 1.158 \times 10^{77}$, $\delta_{\alpha_{\mathrm{secp}}} = \omega$),
+\begin{align*}
+\alpha_{\mathrm{secp}}
+&\;=\; 367917413016453100223835821029139468248 \\
+&\quad\; + 64502973549206556628585045361533709077\,\omega,
+\end{align*}
+the Eisenstein--Euclidean algorithm of~\cite{Paper02Core} evaluates $\mathcal{J}_+(k, \alpha_{\mathrm{secp}})$ exactly given $k \in \Z/n_{\mathrm{secp}}\Z$: across $10{,}000$ random $256$-bit integers $k$, evaluation finishes in $\mathrm{avg} = 102.63$ ($\max = 134$) recursive iterations ($\approx 3.3\,\mathrm{ms}$/key in pure Python), with $200/200$ exact $256$-bit involution checks and $22/22$ structured keys matching the global extremality ceiling (Table~\ref{tab:secp256k1}).
+
+\begin{table}[t]
+\centering
+\caption{Forward $256$-bit \texttt{secp256k1} evaluation of $\mathcal{J}_+(k, \alpha_{\mathrm{secp}})$ given $k$ ($n_{\mathrm{secp}} \approx 1.158\times 10^{77}$, ceiling $\frac{1}{2\sqrt{3}} = 0.288675134595$).}
+\label{tab:secp256k1}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Scalar class $k \bmod n_{\mathrm{secp}}$ & Iter. & Diag. & $|\mathcal{J}_+| / \sqrt{n_{\mathrm{secp}}}$ & Involution checks \\
+\midrule
+$10{,}000$ random $256$-bit scalars & avg 102.63 (max 134) & max 15 & $\le 1.4\times 10^{-36}$ & 200/200 \\
+$1, 2, \lambda, -4, -5, \pm 6, -2^{-1}, \pm 3^{-1}, -\lambda/2$ & 1--5 & 0--1 & $0.000000000000$ & 11/11 \\
+$-1, -2, -\lambda$ (extremizers) & 2 & 0--1 & $0.288675134595$ ($1\times$) & 3/3 \\
+$1-\lambda,\; \lambda-1,\; 2(1-\lambda)^{-1}$ & 2--3 & 0--1 & $0.166666666667$ ($1/\sqrt{3}\times$) & 3/3 \\
+$4,\; 2^{-1}$ & 3--4 & 0--1 & $0.144337567297$ ($1/2\times$) & 2/2 \\
+$3,\; -3$ & 2--3 & 1 & $0.096225044865$ ($1/3\times$) & 2/2 \\
+$5$ & 5 & 1 & $0.057735026919$ ($1/5\times$) & 1/1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Picard--Fuchs Algebraic Jet Closure on \texorpdfstring{$y^2 = x^3 + \varepsilon x + b$}{y^2 = x^3 + eps x + b}}
+
+\begin{proposition}[Picard--Fuchs Algebraic Jet Closure]\label{prop:pf}
+On the first-order deformed curve $\mathcal{E}_\varepsilon : y^2 = x^3 + \varepsilon x + b$ ($\Delta = 27b^2 + 4\varepsilon^3 \neq 0$), the derivation
+\begin{align*}
+D_\varepsilon(x) &= \frac{9byZ + 9bx^2 + 6b\varepsilon + 2\varepsilon^2 x}{\Delta}, \qquad
+D_\varepsilon(Z) = -\frac{9bxZ + 9by - 2\varepsilon^2 Z}{2\Delta}, \\
+D_\varepsilon(y) &= \frac{3(9bx^2 Z + 9bxy + 3b\varepsilon Z + 2\varepsilon^2 y)}{2\Delta}
+\end{align*}
+preserves the ideal $(y^2 - x^3 - \varepsilon x - b)$ identically. At $\varepsilon = 0$, $D_\varepsilon(x)|_0 = (yZ+x^2)/(3b)$ and $\tfrac{1}{2}D_\varepsilon^2(x)|_0 = (y+xZ)^2/(12b^2)$ (matching $130/130$ mod-$p^4$ $n$-torsion deformation lifts on $p \in \{43, 67, 163\}$), and inductively every $D_\varepsilon^m(x)|_0$ lies in $\Q(b)[x,y,Z]$.
+\end{proposition}
+
+\section{Rational-Function Degree Lower Bound on \texorpdfstring{$E_7(\F_p)$}{E7(Fp)}}\label{sec:rational-lb}
+
+Unlike the discrete logarithm $k = \log_G(Q)$ itself (whose polynomial interpolation degree on $E(\F_p)$ was bounded below by $\Omega(n)$ in Lange--Winterhof~\cite{LangeWinterhof2002}), the residue $\mathcal{J}_+(k, \alpha) \bmod \mathfrak{p} \in \F_p$ admits a canonical rational expression on $E_7(\F_p)\setminus\{O\}$ via the torsion sum $\mathcal{D}(a, \alpha)/(3\alpha\sqrt{-3})$. A natural cryptanalytic question is whether this rational function compresses to low Cauchy--Pad\'e degree $o(\sqrt{n})$ on $E_7(\F_p)$. The $L^2$ variance bound of~\cite{CompanionFourier} rules out any sublinear rational approximation.
+
+\begin{theorem}[GLV Factorization and Rational-Function Degree Lower Bound]\label{thm:rat-lb}
+Let $E_7 : y^2 = x^3 + 7$ over $\F_p$ ($p \equiv 1 \pmod 3$, $\beta^3 \equiv 1 \pmod p$ with $\beta \not\equiv 1$) have prime order $n = N(\alpha)$, and let $\mathfrak{p} \mid p$ in $\Z[\omega]$ satisfy $\omega \equiv \beta \pmod{\mathfrak{p}}$.
+\begin{enumerate}
+\item \emph{(GLV eigenspace factorization.)} Decomposing $\mathcal{J}_+(k, \alpha) \bmod \mathfrak{p} = A(x_Q) + y_Q B(x_Q)$ on $Q = kG \in E_7(\F_p)\setminus\{O\}$, both $A$ and $B$ transform with exact cubic weight $2$: $A(\beta x) = \beta^2 A(x)$ and $B(\beta x) = \beta^2 B(x)$, so
+\[
+\mathcal{J}_+(k, \alpha) \bmod \mathfrak{p}
+\;=\;
+x_Q^2\bigl(C_{\mathrm{even}}(x_Q^3) + y_Q\,C_{\mathrm{odd}}(x_Q^3)\bigr)
+\]
+for unique polynomials $C_{\mathrm{even}}, C_{\mathrm{odd}} \in \F_p[u]$ of degree $< (n - 1)/6$.
+\item \emph{(Rational-function degree barrier.)} Let $R(x, y) = (N_0(x) + y N_1(x))/D(x) \in \F_p(E_7)$ be any non-constant rational function agreeing with $\mathcal{J}_+(k, \alpha) \bmod \mathfrak{p}$ on a subset $T \subseteq E_7(\F_p)\setminus\{O\}$ of density $\varepsilon = |T|/(n-1) \in (0, 1]$ (with $D(x_Q) \neq 0$ on $T$). Assuming the variance bound $\frac{1}{n-1}\sum_{k=1}^{n-1}|\mathcal{J}_+(k,\alpha)|^2 \le C_1 \log n$ of~\cite{CompanionFourier}, there exists $v_0 \in \F_p$ whose fiber inside $T$ has size $\ge \Omega(\varepsilon^2 n / \log n)$, and hence by B\'ezout's theorem on $E_7$,
+\[
+\deg(R) \;:=\; \max\bigl(\deg N_0,\; \deg N_1 + \tfrac{3}{2},\; \deg D\bigr)
+\;\ge\; \Omega\!\left(\frac{\varepsilon^2 n}{\log n}\right).
+\]
+In particular, any exact rational evaluator ($\varepsilon = 1$) requires degree $\Omega(n/\log n)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), the complex multiplication $\omega Q = (\beta x_Q, y_Q)$ acts on the positive-branch symbol by $\mathcal{J}_+(\omega k, \alpha) = \bar{\omega}\mathcal{J}_+(k, \alpha) \equiv \beta^2 \mathcal{J}_+(k, \alpha) \pmod{\mathfrak{p}}$, forcing $A(\beta x) = \beta^2 A(x)$ and $B(\beta x) = \beta^2 B(x)$.
+
+For~(2), set $S_\varepsilon := \{k \in \{1, \dots, n-1\} : |\mathcal{J}_+(k, \alpha)|^2 \le \frac{2 C_1}{\varepsilon}\log n\}$. By Markov's inequality applied to the $L^2$ bound, $|S_\varepsilon| \ge (1 - \varepsilon/2)(n-1)$, so $|T \cap S_\varepsilon| \ge \frac{\varepsilon}{2}(n-1)$. The number of Eisenstein integers $z \in \Z[\omega]$ with $|z|^2 \le \frac{2 C_1}{\varepsilon}\log n$ is at most $C_2 \varepsilon^{-1}\log n$ for an absolute constant $C_2 > 0$. By the pigeonhole principle, some $z_0 \in \Z[\omega]$ in this disk—and hence its residue $v_0 = z_0 \bmod \mathfrak{p} \in \F_p$—is attained at least $\frac{\varepsilon^2(n-1)}{2 C_2 \log n}$ times on $T$. For any exact evaluator ($\varepsilon = 1$), non-constancy is automatic since at $k = 2$ one has $|\mathcal{J}_+(2, \alpha)| = \frac{\sqrt{n} + O(1)}{2\sqrt{3}}$~\cite{Paper02Core}, so $0 < |\mathcal{J}_+(2, \alpha) - z_0| < \sqrt{p}$ for large $n$ and therefore $\mathcal{J}_+(2, \alpha) \not\equiv v_0 \pmod{\mathfrak{p}}$. Since $R$ is non-constant, the norm equation $(N_0(x) - v_0 D(x))^2 - (x^3 + 7) N_1(x)^2 = 0$ is a nonzero polynomial in $x$ of degree at most $2\deg(R)$, giving at most $4\deg(R)$ affine points on $E_7(\F_p)$ where $R(Q) = v_0$. Hence $4\deg(R) \ge \frac{\varepsilon^2(n-1)}{2 C_2 \log n}$.
+\end{proof}
+
+Table~\ref{tab:rational-census} records exact polynomial interpolation and Cauchy--Pad\'e minimal rational-function degrees (computed via exact extended Euclidean reduction on $(M(u), C(u))$ over $\F_p$) across five prime-order curves $E_7(\F_p)$. On all five curves, the zero fiber $\#\{k : \mathcal{J}_+(k,\alpha) = 0\}$ alone exceeds $n/\log n$, and both $C_{\mathrm{even}}(u)$ and $C_{\mathrm{odd}}(u)$ achieve the full generic polynomial degree $(n-1)/6 - 1$ (zero sparsity at $n = 829$) and full generic Cauchy--Pad\'e rational degree $\deg N + \deg D = (n-1)/6 - 1$.
+
+\begin{table}[t]
+\centering
+\caption{Exact GLV-compressed polynomial degree, minimal Cauchy--Pad\'e rational degree $\min\max(\deg N, \deg D)$ in $u = x^3$, and zero-fiber multiplicity of $\mathcal{J}_+(k,\alpha) \bmod \mathfrak{p}$ on prime-order $E_7(\F_p)$.}
+\label{tab:rational-census}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$p$ & $n$ & $M = \frac{n-1}{6}$ & $\deg C_{\mathrm{even}},\, \deg C_{\mathrm{odd}}$ & Min rat.\ $(C_{\mathrm{even}}, C_{\mathrm{odd}})$ & Zero fiber & $n/\log n$ \\
+\midrule
+$43$ & $31$ & $5$ & $4,\; 4$ & $3,\; 2$ ($\Sigma = 4, 4$) & $12$ & $9.0$ \\
+$67$ & $79$ & $13$ & $12,\; 12$ & $7,\; 7$ ($\Sigma = 11, 12$) & $27$ & $18.1$ \\
+$163$ & $139$ & $23$ & $22,\; 22$ & $11,\; 11$ ($\Sigma = 22, 22$) & $36$ & $28.2$ \\
+$211$ & $199$ & $33$ & $32,\; 32$ & $16,\; 16$ ($\Sigma = 32, 32$) & $45$ & $37.6$ \\
+$823$ & $829$ & $138$ & $137,\; 137$ & $69,\; 69$ ($\Sigma = 137, 137$) & $150$ & $123.4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Open \texttt{secp256k1} Evaluator Frontier}
+
+The results above isolate a sharp forward-versus-backward asymmetry:
+\begin{itemize}
+\item \emph{Forward ($k \mapsto \mathcal{J}_+(k, \alpha)$):} $O(\log n)$ Eisenstein--Euclidean divisions (\cite{Paper02Core}).
+\item \emph{Backward (oracle $\mathcal{O}(kG) = \mathcal{J}_+(k, \alpha) \mapsto k$):} $O(\log^3 n(\log\log n + \log(1/\delta)))$ non-adaptive queries (Corollary~\ref{cor:jplus-oracle}).
+\item \emph{Missing link ($kG \mapsto \mathcal{J}_+(k, \alpha)$):} Evaluating the pure-$\F_p$ torsion sum directly from $R = kG$ requires $\Theta(n)$ work (or $\widetilde{O}(n^{2/3})$ via dense bivariate BSGS / Cauchy matrix compression in~\cite{Paper01Barriers}, without implying a general classical lower bound).
+\end{itemize}
+Any genuine sub-square-root shortcut on \texttt{secp256k1} built on these reciprocity symbols must therefore solve the following open problem: \emph{Given only $(G, R = kG)$ on $E_7(\F_p)$, can one evaluate or non-negligibly correlate with $\mathcal{J}_+(k, \alpha)$---or a higher-rank/multivariate elliptic-unit invariant attached to $\Z[\omega]$---in $o(\sqrt{n})$ operations, either generically or on a structured weak-key family?}
+
+\appendix
+\section{Supporting Lean 4 Lemmas}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Lean~4 package & Declaration \\
+\midrule
+Prop.~\ref{prop:pf} & \texttt{paper01} (\texttt{ClassicalBarriers.lean}) & \texttt{e7\_halphen\_picard\_fuchs\_curve\_invariance} \\
+Prop.~\ref{prop:pf} & \texttt{paper01} (\texttt{ClassicalBarriers.lean}) & \texttt{e7\_halphen\_jet2\_perfect\_square} \\
+Cor.~\ref{cor:jplus-oracle} & \texttt{paper02} (\texttt{HolomorphicReciprocity.lean}) & \texttt{three\_term\_cauchy\_schwarz\_and\_log3\_exponent} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{6}
+\bibitem{LangeWinterhof2002} T.~Lange and A.~Winterhof, \emph{Interpolation of the discrete logarithm in $\F_q$ by Boolean functions and by polynomials in several variables modulo a divisor of $q-1$}, Discrete Appl.\ Math.\ \textbf{128} (2003), no.~1, 193--206; and \emph{Incomplete character sums over finite fields and their application to the interpolation of the discrete logarithm by Boolean functions}, Acta Arith.\ \textbf{101} (2002), 223--229.
+\bibitem{Paper01Barriers} Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, \emph{Structural Obstructions for Selected Classical Approaches to Prime-Field \texttt{secp256k1}-Class Elliptic Curve Discrete Logarithms}, Paper~01 (\texttt{../../01-secp256k1-classical-barriers/}).
+\bibitem{Paper02Core} Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, \emph{Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality, and Modular Rigidity}, companion main manuscript (\texttt{../holomorphic\_elliptic\_reciprocity.tex}).
+\bibitem{CompanionFourier} Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, \emph{Fourier Asymptotics and Multiplicative Fourth-Moment Bounds for Eisenstein Elliptic-Unit Reciprocity Symbols}, companion manuscript (\texttt{fourier\_asymptotics\_and\_variance.tex}).
+\bibitem{CompanionBianchi} Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, \emph{Eisenstein Sczech $1$-Cocycles on Bianchi Congruence Subgroups, Gaussian Integrality, and Fast Abelianization of Arithmetic Link Groups}, companion manuscript (\texttt{bianchi\_cocycles\_and\_link\_abelianization.tex}).
+\end{thebibliography}
+
+\end{document}

@@ -1,6 +1,6 @@
 # [Universal Elliptic Sczech $1$-Cocycles, Pure-Integer $D = -7$ Reciprocity, and Complete $O(\log\|\gamma\|)$ Linking Formulas for All Arithmetic Two-Bridge Links](universal_bianchi_sczech_cocycles.pdf)
 
-**Author:** Mihai Cvasnievschi  
+**Author:** Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3  
 **Manuscript:** [PDF](universal_bianchi_sczech_cocycles.pdf) · [LaTeX source](universal_bianchi_sczech_cocycles.tex)  
 **Figure:** [`fig5_universal_two_bridge_links.pdf`](figures/fig5_universal_two_bridge_links.pdf)  
 **Status:** Frozen (`v3.1.0`)
@@ -32,8 +32,8 @@ python3 scripts/generate_paper3_figure.py
 ## Citation
 
 ```bibtex
-@misc{Cvasnievschi2026UniversalSczech,
-  author       = {Mihai Cvasnievschi},
+@misc{Neon2026UniversalSczech,
+  author       = {{Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}},
   title        = {Universal Elliptic Sczech $1$-Cocycles, Pure-Integer $D = -7$ Reciprocity, and Complete $O(\log\|\gamma\|)$ Linking Formulas for All Arithmetic Two-Bridge Links},
   year         = {2026},
   howpublished = {\url{https://github.com/ro-ai-labs/math/tree/main/preprints/03-universal-bianchi-sczech-cocycles}}

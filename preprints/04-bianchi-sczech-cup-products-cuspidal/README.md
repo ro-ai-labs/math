@@ -1,6 +1,6 @@
 # [Cup Products of Pure-Integer Elliptic Sczech Cocycles into Cuspidal Bianchi Cohomology and Direct Bar-Resolution Hecke Extraction](bianchi_sczech_cup_products_cuspidal.tex)
 
-**Author:** Mihai Cvasnievschi  
+**Author:** Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3  
 **Manuscript:** [LaTeX source](bianchi_sczech_cup_products_cuspidal.tex)  
 **Figure:** [`fig6_bianchi_sczech_cup_products.pdf`](figures/fig6_bianchi_sczech_cup_products.pdf)  
 **Status:** Frozen (`v3.2.0`)
@@ -33,8 +33,8 @@ pytest -v -k "test_30 or test_31"
 ## Citation
 
 ```bibtex
-@misc{Cvasnievschi2026BianchiCupProducts,
-  author       = {Mihai Cvasnievschi},
+@misc{Neon2026BianchiCupProducts,
+  author       = {{Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}},
   title        = {Cup Products of Pure-Integer Elliptic Sczech Cocycles into Cuspidal Bianchi Cohomology and Direct Bar-Resolution Hecke Extraction},
   year         = {2026},
   howpublished = {\url{https://github.com/ro-ai-labs/math/tree/main/preprints/04-bianchi-sczech-cup-products-cuspidal}}

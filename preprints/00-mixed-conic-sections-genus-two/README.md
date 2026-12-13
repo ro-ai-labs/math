@@ -1,6 +1,6 @@
 # [Counting mixed conic sections on elliptic curves and traces in a genus-two family](paper.pdf)
 
-**Author:** Mihail T. Cvasnievschi  
+**Author:** Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3  
 **Manuscript:** [PDF](paper.pdf) · [LaTeX source](paper.tex) · [arXiv metadata](arxiv-metadata.txt)  
 **Proof index & audit:** [Formal proof index](FORMAL_PROOFS.txt) · [Prior-art audit](prior_art_audit.txt) · [Visual explainer](visual_explainer/index.html)
 
@@ -34,8 +34,8 @@ python3 sextic_zeta_reconstruction.py --secp-fiber
 ## Citation
 
 ```bibtex
-@misc{Cvasnievschi2026ConicSections,
-  author       = {Mihail T. Cvasnievschi},
+@misc{Neon2026ConicSections,
+  author       = {{Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}},
   title        = {Counting mixed conic sections on elliptic curves and traces in a genus-two family},
   year         = {2026},
   howpublished = {\url{https://github.com/ro-ai-labs/math/tree/main/preprints/00-mixed-conic-sections-genus-two}}

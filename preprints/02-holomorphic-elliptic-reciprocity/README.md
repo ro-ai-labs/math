@@ -1,19 +1,23 @@
-# [Holomorphic Elliptic-Unit Reciprocity Symbols, Modular Rigidity, and Hyperbolic Link Invariants](holomorphic_elliptic_reciprocity.pdf)
+# [Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality, and Modular Rigidity](holomorphic_elliptic_reciprocity.tex)
 
-**Author:** Mihai Cvasnievschi  
-**Manuscript:** [PDF](holomorphic_elliptic_reciprocity.pdf) · [LaTeX source](holomorphic_elliptic_reciprocity.tex)  
-**Figures:** [`fig1_residue_jumps.pdf`](figures/fig1_residue_jumps.pdf) · [`fig2_jplus_height_spectrum.pdf`](figures/fig2_jplus_height_spectrum.pdf) · [`fig3_kitaev_fourier_scaling.pdf`](figures/fig3_kitaev_fourier_scaling.pdf) · [`fig4_bianchi_knot_linking.pdf`](figures/fig4_bianchi_knot_linking.pdf)  
-**Status:** Frozen (`v3.0.2`, compiled cleanly via 3-pass `pdfLaTeX`, 0 overfull boxes)
+**Author:** Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3  
+**Main Manuscript (journal-focused core):** [LaTeX source](holomorphic_elliptic_reciprocity.tex) · Figures [`fig1_residue_jumps.pdf`](figures/fig1_residue_jumps.pdf), [`fig2_jplus_height_spectrum.pdf`](figures/fig2_jplus_height_spectrum.pdf)  
+**Buildable Companion Documents (extracted without deletion):**
+- [`companions/fourier_asymptotics_and_variance.tex`](companions/fourier_asymptotics_and_variance.tex) — Chowla–Selberg Fourier asymptotics, $L^4$ multiplicative moments, and $O(\ln^2 n)$ variance upper bound (pure analytic number theory; Figure [`fig3_kitaev_fourier_scaling.pdf`](figures/fig3_kitaev_fourier_scaling.pdf))
+- [`companions/bianchi_cocycles_and_link_abelianization.tex`](companions/bianchi_cocycles_and_link_abelianization.tex) — Eisenstein Sczech $1$-cocycles on $\Gamma(2\theta)$ and $\Gamma(2(1+i))$, Gaussian $\mathcal{K}_{-4}$ integrality, and $O(\log\|\gamma\|)$ abelianization of arithmetic link groups $4_1, 5_1^2, 6_2^3$ (Figure [`fig4_bianchi_knot_linking.pdf`](figures/fig4_bianchi_knot_linking.pdf))
+- [`companions/secp256k1_oracle_and_deformation_notes.tex`](companions/secp256k1_oracle_and_deformation_notes.tex) — Cryptographic interface notes: generic median-of-means Fourier phase-unwrapping oracle reduction, $256$-bit `secp256k1` forward evaluation benchmarks, Picard–Fuchs jet closure, and the open `secp256k1` evaluator frontier
 
-## Abstract
+**Historical `v3.0.2` Omnibus Snapshot (preserved untouched):** [`archive/holomorphic_elliptic_reciprocity_v3.0.2_omnibus.pdf`](archive/holomorphic_elliptic_reciprocity_v3.0.2_omnibus.pdf) · [`archive/holomorphic_elliptic_reciprocity_v3.0.2_omnibus.tex`](archive/holomorphic_elliptic_reciprocity_v3.0.2_omnibus.tex)
 
-We introduce a weight-$0$ meromorphic translate-defect symbol $\mathcal{D}_{E,U}(a, c)$ obeying exact zero-constant reciprocity on arbitrary complex elliptic curves with a non-$2$-torsion point $U \in E[N]$. Specializing to $D = -3$ yields the Eisenstein symbol $\mathcal{J}_{-3}(a, c) \in \mathbb{Z}[\omega]$, for which we prove unconditional integrality, a duplication-conjugation involution via finite Fourier self-duality, universal even and diagonal quasi-periodicity, an $O(\log N(c))$ Euclidean algorithm ($19/25$ hexagonal Voronoi contraction), and unconditional global extremality with unique exceptional norm $N(c) = 19$. We classify modular rigidity across all levels $N \ge 3$ (including an exact three-term residue-jump expansion for $N \ge 7$ with resonances at $N = 7, 8$), prove Chowla–Selberg Fourier peaks and an $O(\ln^2 n)$ mixed weight-$2$ variance bound giving an $O(\log^3 n(\log\log n + \log(1/\delta)))$ Kitaev oracle reduction, and construct pure-integer $O(\log\|\gamma\|)$ linking-number homomorphisms for the Figure-Eight Knot ($4_1$), Whitehead Link ($5_1^2$), and Borromean Rings ($6_2^3$).
+## Abstract (Main Manuscript)
+
+We introduce a weight-$0$ meromorphic elliptic reciprocity symbol $\mathcal{D}_{E,U}(a,c)$ attached to any complex elliptic curve $E/\mathbb{C}$ marked by a non-$2$-torsion point $U \in E[N]$ ($N \ge 3$). Comparing the cross-trace of $f_U(z) = y(z)/(x(z) - x_U)$ against its $\pm U$-translates cancels the principal residue at $O$ and yields the zero-constant reciprocity law $\mathcal{D}_{E,U}(a,c)/c + \mathcal{D}_{E,U}(c,a)/a = 0$. On $E_1 : y^2 = x^3 + 1$ with $U \in \ker[1-\omega]^*$, the normalized symbol $\mathcal{J}_{-3}(a,c) = \mathcal{D}_{E_1,U}(a,c)/(3\sqrt{-3}\,c)$ satisfies $\mathbb{Z}[\omega]$-integrality, a closed form at $a = 2$, a duplication-conjugation involution via finite Fourier self-duality, two linear quasi-periodicity laws, and an $O(\log N(c))$ Euclidean algorithm with norm contraction $19/25$. We prove global extremality $|\mathcal{J}_{-3}(a,c)| \le |\mathcal{J}_{-3}(2,c)|$ with strict uniqueness of the six extremal classes for $N(c) > 19$ ($N(c) = 19$ being the unique exceptional norm) and deduce unique mod-$p$ Voronoi lifting for $p \ge 11$. Finally, we classify modular rigidity over $X_0(N)$ across all $N \ge 3$, establishing constancy at $N = 3$, identical vanishing at $N = 4$, and an explicit three-term residue-jump expansion for all $N \ge 7$ with resonances at $N = 7, 8$.
 
 ## Verification
 
 ### Lean 4 (`v4.36.0`)
 Isolated Lake package in [`lean/`](lean/) (`paper02`, library `Paper2`, depending on Paper 01 via `[[require]] path = "../../01-secp256k1-classical-barriers/lean"`):
-- [`lean/Paper2/HolomorphicReciprocity.lean`](lean/Paper2/HolomorphicReciprocity.lean) (`40` public theorems / `118` kernel declarations: zero-constant reciprocity divisibility, unconditional $\mathbb{Z}[\omega]$-integrality and duplication-conjugation involution, Fourier/Kloosterman weights, quasi-periodicity and global extremality, and Bianchi knot/link algebra exporting `m2mul`, `m2inv`, `m2comm` to Paper 03).
+- [`lean/Paper2/HolomorphicReciprocity.lean`](lean/Paper2/HolomorphicReciprocity.lean) (`40` public theorems / `118` kernel declarations: `22` supporting lemmas for the main manuscript, `10` for the Fourier/variance companion, and `8` for the Bianchi cocycles companion, exporting `m2mul`, `m2inv`, `m2comm` to Paper 03). Lean checks algebraic identities and finite real inequalities only; all complex-analytic, residue, modular, and computational-base-case arguments are proved on paper or certified in exact-integer Python.
 
 ```bash
 cd lean
@@ -25,6 +29,7 @@ lake env lean scripts/Audit.lean
 ```bash
 cd ../../python
 ./reproduce.sh
+python3 scripts/audit_euclidean_extremality_and_shortcuts.py
 python3 scripts/audit_bianchi_homomorphisms_and_knots.py
 python3 scripts/generate_paper2_figures.py
 ```
@@ -32,9 +37,9 @@ python3 scripts/generate_paper2_figures.py
 ## Citation
 
 ```bibtex
-@misc{Cvasnievschi2026HolomorphicReciprocity,
-  author       = {Mihai Cvasnievschi},
-  title        = {Holomorphic Elliptic-Unit Reciprocity Symbols, Modular Rigidity, and Hyperbolic Link Invariants},
+@misc{Neon2026HolomorphicReciprocity,
+  author       = {{Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}},
+  title        = {Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality, and Modular Rigidity},
   year         = {2026},
   howpublished = {\url{https://github.com/ro-ai-labs/math/tree/main/preprints/02-holomorphic-elliptic-reciprocity}}
 }

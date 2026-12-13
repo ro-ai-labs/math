@@ -1,6 +1,6 @@
 # [Pure-Integer Sczech Cup Products in Torsion Bianchi Cohomology, Unliftable Non-Eisenstein Mod-$q$ Eigenclasses, and the Orthogonal Root-Number Selection Law](bianchi_sczech_torsion_and_bsd.tex)
 
-**Author:** Mihai Cvasnievschi  
+**Author:** Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3  
 **Manuscript:** [LaTeX source](bianchi_sczech_torsion_and_bsd.tex)  
 **Figure:** [`fig7_bianchi_torsion_and_bsd.pdf`](figures/fig7_bianchi_torsion_and_bsd.pdf)  
 **Palomar / Comparator Formalization:** [`lean/ComparatorChallenges/Paper5.lean`](lean/ComparatorChallenges/Paper5.lean) · [`lean/ComparatorChallenges/Paper5.json`](lean/ComparatorChallenges/Paper5.json) · [`lean/Paper5/Solution.lean`](lean/Paper5/Solution.lean)
@@ -37,8 +37,8 @@ python3 scripts/generate_paper5_figure.py
 ## Citation
 
 ```bibtex
-@misc{Cvasnievschi2026BianchiTorsionBSD,
-  author       = {Mihai Cvasnievschi},
+@misc{Neon2026BianchiTorsionBSD,
+  author       = {{Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}},
   title        = {Pure-Integer Sczech Cup Products in Torsion Bianchi Cohomology, Unliftable Non-Eisenstein Mod-$q$ Eigenclasses, and the Orthogonal Root-Number Selection Law},
   year         = {2026},
   howpublished = {\url{https://github.com/ro-ai-labs/math/tree/main/preprints/05-bianchi-sczech-torsion-and-bsd}}
