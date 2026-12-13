@@ -1,0 +1,38 @@
+# [Structural Obstructions for Selected Classical Approaches to Prime-Field `secp256k1`-Class Elliptic Curve Discrete Logarithms](secp256k1_classical_barriers.pdf)
+
+**Author:** Mihai Cvasnievschi  
+**Manuscript:** [PDF](secp256k1_classical_barriers.pdf) · [LaTeX source](secp256k1_classical_barriers.tex)  
+**Status:** Frozen (`v3.0.2`, compiled cleanly via 3-pass `pdfLaTeX`, 0 overfull boxes)
+
+## Abstract
+
+We analyze structural obstructions for selected classical approaches to prime-field elliptic curve discrete logarithms on `secp256k1`-class curves ($E_7: y^2 = x^3 + 7$ over $\mathbb{F}_p$). Across Closures A–H and three research programs (Picard–Fuchs jet/Cauchy displacement trade-offs, faithful finite-dimensional elliptic monoid representations with $\dim_{\mathbb{F}_p}(A) \ge \operatorname{ord}_n(p)$, and $S_3/S_4$ symbolic/F4/Wagner/$r$-SUM obstructions), we establish model-specific algebraic barriers and separate unconditional algebraic identities from conjectural complexity arguments. This paper does **not** prove an unconditional classical lower bound for prime-field ECDLP or exhaustiveness of the studied programs.
+
+## Verification
+
+### Lean 4 (`v4.36.0`)
+Supporting algebraic lemmas formalized in [`../../lean/TraceCriterion/ClassicalBarrierClosures.lean`](../../lean/TraceCriterion/ClassicalBarrierClosures.lean):
+
+```bash
+cd ../../lean
+lake build TraceCriterion.ClassicalBarrierClosures
+lake env lean scripts/AuditPapers1To5.lean
+```
+
+### Python Suite
+```bash
+cd ../../python
+./reproduce.sh
+pytest -v -k "barriers or blueprint or secp256k1 or closure"
+```
+
+## Citation
+
+```bibtex
+@misc{Cvasnievschi2026ClassicalBarriers,
+  author       = {Mihai Cvasnievschi},
+  title        = {Structural Obstructions for Selected Classical Approaches to Prime-Field secp256k1-Class Elliptic Curve Discrete Logarithms},
+  year         = {2026},
+  howpublished = {\url{https://github.com/ro-ai-labs/math/tree/main/preprints/01-secp256k1-classical-barriers}}
+}
+```

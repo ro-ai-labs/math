@@ -1,0 +1,41 @@
+# [Cup Products of Pure-Integer Elliptic Sczech Cocycles into Cuspidal Bianchi Cohomology and Direct Bar-Resolution Hecke Extraction](bianchi_sczech_cup_products_cuspidal.tex)
+
+**Author:** Mihai Cvasnievschi  
+**Manuscript:** [LaTeX source](bianchi_sczech_cup_products_cuspidal.tex)  
+**Figure:** [`fig6_bianchi_sczech_cup_products.pdf`](figures/fig6_bianchi_sczech_cup_products.pdf)  
+**Status:** Frozen (`v3.2.0`)
+
+## Abstract
+
+We prove an orbit-averaged Sczech transfer collapse theorem yielding zero-cuspidal-contamination pure-integer Eisenstein $1$-cocycle bases across all three Euclidean CM rings $\mathcal{O}_K \in \{\mathbb{Z}[\omega], \mathbb{Z}[i], \mathcal{O}_{-7}\}$. Taking antisymmetrized Alexander–Whitney cup products $\phi_a \smile \phi_b \in H^2(\Gamma_{\mathfrak{p}}, \mathbb{Z})$ on torsion-free Bianchi $3$-manifolds $\Gamma_{\mathfrak{p}} = (\Gamma(2) \cap \Gamma_0(\mathfrak{p}))/\{\pm I\}$, we prove a Rotation-Dilation Boundary Rank Dichotomy and a Central-Involution $L^* = +1$ Parity Selection Law, establish cuspidal $H^2_{\mathrm{cusp}}$ generation across 10 of 11 manifolds (with 100% cuspidal surjection on four), extract `24/24` exact Frobenius traces of non-base-change elliptic curves via a direct bar-resolution $2$-cocycle Hecke formula without Poincaré duality, and construct an exact unimodular Dwyer $\mathrm{UT}_4(\mathbb{Q})$ triple Massey basis for $H^2(S^3 \setminus 6_2^3, \mathbb{Z})$.
+
+## Verification
+
+### Lean 4 (`v4.36.0`)
+Wave 13 algebraic lemmas in [`../../lean/TraceCriterion/ClassicalBarrierClosures.lean`](../../lean/TraceCriterion/ClassicalBarrierClosures.lean):
+
+```bash
+cd ../../lean
+lake build TraceCriterion.ClassicalBarrierClosures
+lake env lean scripts/AuditPapers1To5.lean
+```
+
+### Python Suite & Figure Regeneration
+```bash
+cd ../../python
+./reproduce.sh
+python3 scripts/audit_bianchi_cup_products.py --dry-run
+python3 scripts/generate_paper4_figure.py
+pytest -v -k "test_30 or test_31"
+```
+
+## Citation
+
+```bibtex
+@misc{Cvasnievschi2026BianchiCupProducts,
+  author       = {Mihai Cvasnievschi},
+  title        = {Cup Products of Pure-Integer Elliptic Sczech Cocycles into Cuspidal Bianchi Cohomology and Direct Bar-Resolution Hecke Extraction},
+  year         = {2026},
+  howpublished = {\url{https://github.com/ro-ai-labs/math/tree/main/preprints/04-bianchi-sczech-cup-products-cuspidal}}
+}
+```

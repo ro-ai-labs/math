@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "ro-ai-labs/math"
+  description: >-
+    Six mathematical manuscripts, a unified Lean 4.36.0 formalization library
+    (TraceCriterion + ComparatorChallenges), and deterministic Python
+    verification suites covering elliptic-curve conic sections, genus-two
+    traces, holomorphic elliptic-unit reciprocity, Bianchi Sczech cup products,
+    torsion Bianchi cohomology, and structural ECDLP obstructions.
+  authors:
+    - "Mihai Cvasnievschi"
+  license: "MIT"
+
+sources:
+  - title: "Counting mixed conic sections on elliptic curves and traces in a genus-two family"
+    authors: ["Mihail T. Cvasnievschi"]
+    id: "preprints/00-mixed-conic-sections-genus-two/paper.pdf"
+    type: "article"
+  - title: "Structural Obstructions for Selected Classical Approaches to Prime-Field secp256k1-Class Elliptic Curve Discrete Logarithms"
+    authors: ["Mihai Cvasnievschi"]
+    id: "preprints/01-secp256k1-classical-barriers/secp256k1_classical_barriers.pdf"
+    type: "article"
+  - title: "Holomorphic Elliptic-Unit Reciprocity Symbols, Modular Rigidity, and Hyperbolic Link Invariants"
+    authors: ["Mihai Cvasnievschi"]
+    id: "preprints/02-holomorphic-elliptic-reciprocity/holomorphic_elliptic_reciprocity.pdf"
+    type: "article"
+  - title: "Universal Elliptic Sczech 1-Cocycles, Pure-Integer D = -7 Reciprocity, and Complete O(log ||gamma||) Linking Formulas for All Arithmetic Two-Bridge Links"
+    authors: ["Mihai Cvasnievschi"]
+    id: "preprints/03-universal-bianchi-sczech-cocycles/universal_bianchi_sczech_cocycles.pdf"
+    type: "article"
+  - title: "Cup Products of Pure-Integer Elliptic Sczech Cocycles into Cuspidal Bianchi Cohomology and Direct Bar-Resolution Hecke Extraction"
+    authors: ["Mihai Cvasnievschi"]
+    id: "preprints/04-bianchi-sczech-cup-products-cuspidal/bianchi_sczech_cup_products_cuspidal.tex"
+    type: "article"
+  - title: "Pure-Integer Sczech Cup Products in Torsion Bianchi Cohomology, Unliftable Non-Eisenstein Mod-q Eigenclasses, and the Orthogonal Root-Number Selection Law"
+    authors: ["Mihai Cvasnievschi"]
+    id: "preprints/05-bianchi-sczech-torsion-and-bsd/bianchi_sczech_torsion_and_bsd.tex"
+    type: "article"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+status:
+  scope: >-
+    118 zero-sorry Lean 4.36.0 proof modules in lean/TraceCriterion/
+    (3,473 kernel theorem declarations for Paper 0 across 116 modules +
+    290 kernel theorem declarations covering 126 public theorems for Papers 1-5,
+    including Palomar/Comparator headline proofs for Paper 5).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+fidelity:
+  divergences: >-
+    All proof modules compile with zero sorrys and standard axioms only
+    (verified by lean/scripts/AuditPaper0.lean and lean/scripts/AuditPapers1To5.lean).
+    Deliberate sorrys exist solely in the trusted challenge specification
+    lean/ComparatorChallenges/Paper5.lean.
+    Analytic proofs, exact cohomology censuses, and numerical K_1-Bessel
+    L-value evaluations outside Lean are documented in each paper's README.md
+    and audited in python/.
+
+review:
+  status: "self-audited"
