@@ -1,4 +1,4 @@
-name: Verify Mathematics Repository (Python, Metadata & Lean 4)
+name: Verify Mathematics Repository (Python, Metadata & Per-Paper Lean 4)
 
 on:
   push:
@@ -32,8 +32,8 @@ jobs:
         working-directory: python
         run: pip install -e ".[dev]"
 
-      - name: Verify Lean Comparator specification & zero-sorry gate
-        run: python3 lean/scripts/verify_comparator_spec.py
+      - name: Verify Paper 05 Comparator specification & zero-sorry gate (Papers 01-05)
+        run: python3 preprints/05-bianchi-sczech-torsion-and-bsd/lean/scripts/verify_comparator_spec.py
 
       - name: Verify all 42 SHA-256 checksums, Paper 0 census & 6 CLI suites
         working-directory: python
@@ -44,7 +44,7 @@ jobs:
         run: pytest -v
 
   lean4-verification:
-    name: Lean 4.36.0 Build & Kernel Axiom Audit
+    name: Per-Paper Lean 4.36.0 Builds & Kernel Axiom Audits
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -56,14 +56,25 @@ jobs:
           curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
-      - name: Fetch Mathlib cache & build unified TraceCriterion + ComparatorChallenges
-        working-directory: lean
-        run: |
-          lake exe cache get
-          lake build TraceCriterion TraceCriterion.ClassicalBarrierClosures TraceCriterion.Paper5Solution ComparatorChallenges.Paper5
+      - name: Fetch shared Mathlib cache once (into .lake/packages)
+        working-directory: preprints/00-mixed-conic-sections-genus-two/lean
+        run: lake exe cache get
 
-      - name: Run Lean 4 kernel axiom audits (Paper 0 + Papers 1–5)
-        working-directory: lean
+      - name: Build and audit Paper 00 (TraceCriterion)
+        working-directory: preprints/00-mixed-conic-sections-genus-two/lean
         run: |
-          lake env lean scripts/AuditPaper0.lean
-          lake env lean scripts/AuditPapers1To5.lean
+          lake build TraceCriterion TraceCriterion.NonsquareMarkedQuotient TraceCriterion.RotationPairAgreement
+          lake env lean scripts/Audit.lean
+
+      - name: Build and audit Papers 01-05 (isolated packages with cross-paper imports)
+        run: |
+          for d in \
+            01-secp256k1-classical-barriers \
+            02-holomorphic-elliptic-reciprocity \
+            03-universal-bianchi-sczech-cocycles \
+            04-bianchi-sczech-cup-products-cuspidal \
+            05-bianchi-sczech-torsion-and-bsd; do
+            echo "=== Building & Auditing preprints/$d/lean ==="
+            (cd "preprints/$d/lean" && lake build && lake env lean scripts/Audit.lean)
+          done
+          (cd preprints/05-bianchi-sczech-torsion-and-bsd/lean && lake build ComparatorChallenges.Paper5)

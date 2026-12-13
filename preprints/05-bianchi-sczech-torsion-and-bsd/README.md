@@ -3,7 +3,7 @@
 **Author:** Mihai Cvasnievschi  
 **Manuscript:** [LaTeX source](bianchi_sczech_torsion_and_bsd.tex)  
 **Figure:** [`fig7_bianchi_torsion_and_bsd.pdf`](figures/fig7_bianchi_torsion_and_bsd.pdf)  
-**Palomar / Comparator Formalization:** [`../../lean/ComparatorChallenges/Paper5.lean`](../../lean/ComparatorChallenges/Paper5.lean) · [`../../lean/ComparatorChallenges/Paper5.json`](../../lean/ComparatorChallenges/Paper5.json) · [`../../lean/TraceCriterion/Paper5Solution.lean`](../../lean/TraceCriterion/Paper5Solution.lean)
+**Palomar / Comparator Formalization:** [`lean/ComparatorChallenges/Paper5.lean`](lean/ComparatorChallenges/Paper5.lean) · [`lean/ComparatorChallenges/Paper5.json`](lean/ComparatorChallenges/Paper5.json) · [`lean/Paper5/Solution.lean`](lean/Paper5/Solution.lean)
 
 ## Abstract
 
@@ -11,13 +11,15 @@ We establish three arithmetic phenomena governing pure-integer elliptic Sczech E
 
 ## Verification
 
-### Lean 4 (`v4.36.0`) — Palomar / Comparator Verified
-All 10 structural headline theorems are formalized end-to-end in [`../../lean/TraceCriterion/Paper5Solution.lean`](../../lean/TraceCriterion/Paper5Solution.lean) matching the Mathlib-only specification [`../../lean/ComparatorChallenges/Paper5.lean`](../../lean/ComparatorChallenges/Paper5.lean):
+### Lean 4 (`v4.36.0`) — Isolated Package & Palomar / Comparator Verified
+Isolated Lake package in [`lean/`](lean/) (`paper05`, libraries `Paper5` and `ComparatorChallenges`, depending on Paper 04 via `[[require]] path = "../../04-bianchi-sczech-cup-products-cuspidal/lean"`):
+- [`lean/Paper5/TorsionAndLValues.lean`](lean/Paper5/TorsionAndLValues.lean) (`6` supporting lemmas importing `Paper4.BianchiCupProducts`).
+- [`lean/Paper5/Solution.lean`](lean/Paper5/Solution.lean) (`10` end-to-end Palomar / Comparator headline theorems matching the Mathlib-only specification [`lean/ComparatorChallenges/Paper5.lean`](lean/ComparatorChallenges/Paper5.lean)).
 
 ```bash
-cd ../../lean
-lake build TraceCriterion.Paper5Solution ComparatorChallenges.Paper5
-lake env lean scripts/AuditPapers1To5.lean
+cd lean
+lake build Paper5 ComparatorChallenges.Paper5
+lake env lean scripts/Audit.lean
 python3 scripts/verify_comparator_spec.py
 # Optional (if leanprover/comparator is installed):
 lake env comparator ComparatorChallenges/Paper5.json

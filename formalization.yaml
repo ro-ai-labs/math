@@ -4,11 +4,11 @@ version: "v0.4"
 project:
   name: "ro-ai-labs/math"
   description: >-
-    Six mathematical manuscripts, a unified Lean 4.36.0 formalization library
-    (TraceCriterion + ComparatorChallenges), and deterministic Python
-    verification suites covering elliptic-curve conic sections, genus-two
-    traces, holomorphic elliptic-unit reciprocity, Bianchi Sczech cup products,
-    torsion Bianchi cohomology, and structural ECDLP obstructions.
+    Six mathematical manuscripts, each with its own isolated Lean 4.36.0 / Mathlib
+    Lake package linked via explicit cross-paper path dependencies (paper00 -> paper01 ->
+    paper02 -> paper03 -> paper04 -> paper05, sharing a single .lake/packages Mathlib
+    cache), plus Palomar/Comparator challenge specifications and deterministic Python
+    verification suites.
   authors:
     - "Mihai Cvasnievschi"
   license: "MIT"
@@ -45,10 +45,16 @@ related_formalizations:
 
 status:
   scope: >-
-    118 zero-sorry Lean 4.36.0 proof modules in lean/TraceCriterion/
-    (3,473 kernel theorem declarations for Paper 0 across 116 modules +
-    290 kernel theorem declarations covering 126 public theorems for Papers 1-5,
-    including Palomar/Comparator headline proofs for Paper 5).
+    Six isolated Lean 4.36.0 Lake packages under preprints/00-.../lean/ through
+    preprints/05-.../lean/ totaling 125 zero-sorry proof modules and 3,794
+    kernel-audited theorem declarations:
+    Paper 00 (3,480 decls / 118 modules),
+    Paper 01 (144 decls / 2 modules, 60 public theorems, importing Paper 00),
+    Paper 02 (118 decls / 1 module, 40 public theorems, importing Paper 01),
+    Paper 03 (10 decls / 1 module, 10 public theorems, importing Paper 02),
+    Paper 04 (16 decls / 1 module, 12 public theorems, importing Paper 03),
+    Paper 05 (26 decls / 2 modules, 16 public theorems including 10 Palomar/Comparator
+    headline theorems, importing Paper 04).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -58,10 +64,10 @@ status:
 
 fidelity:
   divergences: >-
-    All proof modules compile with zero sorrys and standard axioms only
-    (verified by lean/scripts/AuditPaper0.lean and lean/scripts/AuditPapers1To5.lean).
+    Every proof module across all six per-paper Lean packages compiles with zero
+    sorrys and standard axioms only (verified by each package's scripts/Audit.lean).
     Deliberate sorrys exist solely in the trusted challenge specification
-    lean/ComparatorChallenges/Paper5.lean.
+    preprints/05-bianchi-sczech-torsion-and-bsd/lean/ComparatorChallenges/Paper5.lean.
     Analytic proofs, exact cohomology censuses, and numerical K_1-Bessel
     L-value evaluations outside Lean are documented in each paper's README.md
     and audited in python/.

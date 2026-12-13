@@ -12,12 +12,13 @@ We remove the CM lattice-unit hypothesis from the scalar elliptic Sczech $1$-coc
 ## Verification
 
 ### Lean 4 (`v4.36.0`)
-Wave 12 algebraic lemmas in [`../../lean/TraceCriterion/ClassicalBarrierClosures.lean`](../../lean/TraceCriterion/ClassicalBarrierClosures.lean):
+Isolated Lake package in [`lean/`](lean/) (`paper03`, library `Paper3`, depending on Paper 02 via `[[require]] path = "../../02-holomorphic-elliptic-reciprocity/lean"`):
+- [`lean/Paper3/UniversalSczech.lean`](lean/Paper3/UniversalSczech.lean) (`10` public theorems, directly importing `Paper2.HolomorphicReciprocity` and reusing `m2mul`, `m2inv`, `m2comm` for two-bridge link longitudes and $G_2^*$-corrected Sczech cocycle identities).
 
 ```bash
-cd ../../lean
-lake build TraceCriterion.ClassicalBarrierClosures
-lake env lean scripts/AuditPapers1To5.lean
+cd lean
+lake build
+lake env lean scripts/Audit.lean
 ```
 
 ### Python Suite & Figure Regeneration

@@ -1,5 +1,10 @@
 # Release History
 
+- **`v4.1.0` (2026-12-13) — Isolated Per-Paper Lean 4 Packages & Cross-Paper Lake Dependencies:**
+  - Split the monolithic top-level `lean/` project into six isolated Lean `v4.36.0` Lake packages colocated inside each paper folder (`preprints/00-…/lean/` through `preprints/05-…/lean/`), linked via native Lake local path dependencies (`paper00 → paper01 → paper02 → paper03 → paper04 → paper05`) and sharing a single `.lake/packages` Mathlib cache via `packagesDir = "../../../.lake/packages"`.
+  - Fixed and integrated `Paper1/ScalarInferenceGap.lean` (`12` public theorems cross-importing `TraceCriterion.RelationSoundness` from Paper 00), exposed `m2mul`/`m2inv`/`m2comm` from Paper 02 for direct reuse by Paper 03, and relocated Paper 05's Palomar / Comparator challenge suite (`ComparatorChallenges/Paper5.{lean,json}`, `Paper5/Solution.lean`, `scripts/verify_comparator_spec.py`) into `preprints/05-…/lean/`.
+  - Audited all six isolated Lean packages end-to-end (`3,794` kernel theorem declarations across `125` zero-`sorry` proof modules; standard axioms `[propext, Classical.choice, Quot.sound]` only) and updated GitHub Actions CI, `formalization.yaml`, `README.md`, `CONTENTS.md`, and all six per-paper READMEs.
+
 - **`v4.0.0` (2026-12-13) — Repository Restructuring & Unified Verification Architecture:**
   - Tagged the pre-restructuring repository snapshot (commit `4b30272`) permanently as `v3.3.0-archive`.
   - Adopted a clean top-level layout (`preprints/`, `lean/`, `python/`, `formalization.yaml`, `CONTENTS.md`, `HISTORY.md`, `CITATION.cff`, `.github/workflows/ci.yml`).

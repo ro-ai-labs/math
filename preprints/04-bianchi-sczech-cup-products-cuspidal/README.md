@@ -12,12 +12,13 @@ We prove an orbit-averaged Sczech transfer collapse theorem yielding zero-cuspid
 ## Verification
 
 ### Lean 4 (`v4.36.0`)
-Wave 13 algebraic lemmas in [`../../lean/TraceCriterion/ClassicalBarrierClosures.lean`](../../lean/TraceCriterion/ClassicalBarrierClosures.lean):
+Isolated Lake package in [`lean/`](lean/) (`paper04`, library `Paper4`, depending on Paper 03 via `[[require]] path = "../../03-universal-bianchi-sczech-cocycles/lean"`):
+- [`lean/Paper4/BianchiCupProducts.lean`](lean/Paper4/BianchiCupProducts.lean) (`12` public theorems / `16` kernel declarations, importing `Paper3.UniversalSczech` for orbit-averaged transfer collapse, bar-resolution Hecke $2$-cocycles, rotation-dilation dichotomy, central-involution parity, Dwyer $\mathrm{UT}_4$ Massey algebra, and non-base-change elliptic-curve discriminants).
 
 ```bash
-cd ../../lean
-lake build TraceCriterion.ClassicalBarrierClosures
-lake env lean scripts/AuditPapers1To5.lean
+cd lean
+lake build
+lake env lean scripts/Audit.lean
 ```
 
 ### Python Suite & Figure Regeneration

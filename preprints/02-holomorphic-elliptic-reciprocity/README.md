@@ -12,12 +12,13 @@ We introduce a weight-$0$ meromorphic translate-defect symbol $\mathcal{D}_{E,U}
 ## Verification
 
 ### Lean 4 (`v4.36.0`)
-Supporting algebraic lemmas in [`../../lean/TraceCriterion/ClassicalBarrierClosures.lean`](../../lean/TraceCriterion/ClassicalBarrierClosures.lean) (Waves 1–11):
+Isolated Lake package in [`lean/`](lean/) (`paper02`, library `Paper2`, depending on Paper 01 via `[[require]] path = "../../01-secp256k1-classical-barriers/lean"`):
+- [`lean/Paper2/HolomorphicReciprocity.lean`](lean/Paper2/HolomorphicReciprocity.lean) (`40` public theorems / `118` kernel declarations: zero-constant reciprocity divisibility, unconditional $\mathbb{Z}[\omega]$-integrality and duplication-conjugation involution, Fourier/Kloosterman weights, quasi-periodicity and global extremality, and Bianchi knot/link algebra exporting `m2mul`, `m2inv`, `m2comm` to Paper 03).
 
 ```bash
-cd ../../lean
-lake build TraceCriterion.ClassicalBarrierClosures
-lake env lean scripts/AuditPapers1To5.lean
+cd lean
+lake build
+lake env lean scripts/Audit.lean
 ```
 
 ### Python Suite & Figure Regeneration

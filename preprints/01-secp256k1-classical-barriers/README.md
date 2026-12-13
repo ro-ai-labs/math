@@ -11,12 +11,14 @@ We analyze structural obstructions for selected classical approaches to prime-fi
 ## Verification
 
 ### Lean 4 (`v4.36.0`)
-Supporting algebraic lemmas formalized in [`../../lean/TraceCriterion/ClassicalBarrierClosures.lean`](../../lean/TraceCriterion/ClassicalBarrierClosures.lean):
+Isolated Lake package in [`lean/`](lean/) (`paper01`, library `Paper1`, depending on Paper 00 via `[[require]] path = "../../00-mixed-conic-sections-genus-two/lean"`):
+- [`lean/Paper1/ClassicalBarriers.lean`](lean/Paper1/ClassicalBarriers.lean) (`48` public theorems: Closures B–H, 2-isogeny $\mathrm{SU}(2)$ descent, cross-trace inversion, sublinear mixed evaluator, Blueprint Objects I–III, monoid faithfulness, and $\mu_6$ ratio invariance).
+- [`lean/Paper1/ScalarInferenceGap.lean`](lean/Paper1/ScalarInferenceGap.lean) (`12` public theorems, cross-importing `TraceCriterion.RelationSoundness` from Paper 00 to formalize the point-relation to scalar-inference gap).
 
 ```bash
-cd ../../lean
-lake build TraceCriterion.ClassicalBarrierClosures
-lake env lean scripts/AuditPapers1To5.lean
+cd lean
+lake build
+lake env lean scripts/Audit.lean
 ```
 
 ### Python Suite

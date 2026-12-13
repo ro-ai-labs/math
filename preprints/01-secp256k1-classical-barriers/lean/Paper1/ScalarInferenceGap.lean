@@ -6,9 +6,8 @@ import TraceCriterion.RelationSoundness
 /-!
 # Formalization of the Point-Relation to Scalar-Inference Gap
 
-Audit note: the execution environment for this audit does not include `lean` / `lake`
-binaries, so this file has been drafted against Lean `v4.36.0` (`lean-toolchain`) and the
-Mathlib definitions verified on disk in `.lake/packages/mathlib`, without local compilation.
+Cross-paper Lean 4 module: imports `TraceCriterion.RelationSoundness` from Paper 00
+(`preprints/00-mixed-conic-sections-genus-two/lean`) via Lake path dependency.
 
 The existing `TraceCriterion` modules establish an equivalence within the 6-distinct-affine-abscissa
 chart between a conic certificate `(c, C)` satisfying `H` / character conditions and a single
@@ -31,9 +30,10 @@ given public `(G, R = kG)`:
    by `M *ᵥ v = 0` with `t ⬝ᵥ v ≠ 0`), every `k' : ZMod n` is consistent with the entire system.
 -/
 
-namespace TraceCriterion.ScalarInferenceGap
+namespace Paper1.ScalarInferenceGap
 
 open Polynomial
+open scoped Matrix
 
 section AnchorUniversality
 
@@ -47,17 +47,16 @@ def anchorTuple {K : Type*} [Ring K] (r yR a2 a1 s t : K) : Fin 5 → K
 
 /-- At `X = r`, `conicA` evaluates to `yR * conicB.eval r` unconditionally across free parameters. -/
 theorem conic_anchor_eval {K : Type*} [Field K] (r yR a2 a1 s t : K) :
-    (Targets.conicA (anchorTuple r yR a2 a1 s t)).eval r =
-      yR * (Targets.conicB (anchorTuple r yR a2 a1 s t)).eval r := by
-  simp [Targets.conicA, Targets.conicB, anchorTuple, eval_add, eval_mul, eval_pow, eval_C, eval_X]
-  ring
+    (TraceCriterion.Targets.conicA (anchorTuple r yR a2 a1 s t)).eval r =
+      yR * (TraceCriterion.Targets.conicB (anchorTuple r yR a2 a1 s t)).eval r := by
+  simp [TraceCriterion.Targets.conicA, TraceCriterion.Targets.conicB, anchorTuple, eval_add, eval_mul, eval_pow, eval_C, eval_X]
 
 /-- Universal anchor tautology: `(X - C r) ∣ conicNorm` holds for *every* curve point `(r, yR)`
 and *every* free tuple `(a2, a1, s, t)`, so anchor divisibility carries zero distinguishing power. -/
 theorem conic_anchor_identity_universal {K : Type*} [Field K]
     {r yR : K} (hyR : yR ^ 2 = r ^ 3 + 7) (a2 a1 s t : K) :
-    X - C r ∣ Results.conicNorm (anchorTuple r yR a2 a1 s t) := by
-  rw [dvd_iff_isRoot, IsRoot.def, Results.conicNorm]
+    X - C r ∣ TraceCriterion.Results.conicNorm (anchorTuple r yR a2 a1 s t) := by
+  rw [dvd_iff_isRoot, IsRoot.def, TraceCriterion.Results.conicNorm]
   simp only [eval_sub, eval_pow, eval_mul, eval_add, eval_X, eval_C]
   rw [conic_anchor_eval r yR a2 a1 s t, ← hyR]
   ring
@@ -76,62 +75,61 @@ def flipConicB {K : Type*} [Ring K] (c : Fin 5 → K) : Fin 5 → K
 
 @[simp]
 theorem conicA_flipConicB {K : Type*} [Field K] (c : Fin 5 → K) :
-    Targets.conicA (flipConicB c) = Targets.conicA c := by
-  simp [Targets.conicA, flipConicB]
+    TraceCriterion.Targets.conicA (flipConicB c) = TraceCriterion.Targets.conicA c := by
+  simp [TraceCriterion.Targets.conicA, flipConicB]
 
 @[simp]
 theorem conicB_flipConicB {K : Type*} [Field K] (c : Fin 5 → K) :
-    Targets.conicB (flipConicB c) = -Targets.conicB c := by
-  simp [Targets.conicB, flipConicB]
+    TraceCriterion.Targets.conicB (flipConicB c) = -TraceCriterion.Targets.conicB c := by
+  simp [TraceCriterion.Targets.conicB, flipConicB]
   ring
 
 /-- Negating `(c 3, c 4)` leaves `conicNorm` (hence the cofactor `C`, factor-base divisibility `C ∣ H`,
 character polynomial `V`, and all root abscissae) completely unchanged. -/
 theorem conicNorm_flipConicB {K : Type*} [Field K] (c : Fin 5 → K) :
-    Results.conicNorm (flipConicB c) = Results.conicNorm c := by
-  simp [Results.conicNorm, conicA_flipConicB, conicB_flipConicB]
+    TraceCriterion.Results.conicNorm (flipConicB c) = TraceCriterion.Results.conicNorm c := by
+  simp [TraceCriterion.Results.conicNorm, conicA_flipConicB, conicB_flipConicB]
 
 /-- On every root `z`, flipping `(c 3, c 4)` negates the recovered `signedOrdinate`. -/
 theorem signedOrdinate_flipConicB {K : Type*} [Field K] (c : Fin 5 → K) (z : K) :
-    Results.signedOrdinate (Targets.conicA (flipConicB c)) (Targets.conicB (flipConicB c)) z =
-      -Results.signedOrdinate (Targets.conicA c) (Targets.conicB c) z := by
-  simp [Results.signedOrdinate, conicA_flipConicB, conicB_flipConicB, eval_neg, div_neg]
+    TraceCriterion.Results.signedOrdinate (TraceCriterion.Targets.conicA (flipConicB c)) (TraceCriterion.Targets.conicB (flipConicB c)) z =
+      -TraceCriterion.Results.signedOrdinate (TraceCriterion.Targets.conicA c) (TraceCriterion.Targets.conicB c) z := by
+  simp [TraceCriterion.Results.signedOrdinate, conicA_flipConicB, conicB_flipConicB, eval_neg, div_neg]
 
 /-- Anchor incidence invariant under simultaneous target `yR ↦ -yR` and `c ↦ flipConicB c`. -/
 theorem anchor_eval_flipConicB {K : Type*} [Field K] (c : Fin 5 → K) (r yR : K) :
-    (Targets.conicA (flipConicB c)).eval r - (-yR) * (Targets.conicB (flipConicB c)).eval r =
-      (Targets.conicA c).eval r - yR * (Targets.conicB c).eval r := by
+    (TraceCriterion.Targets.conicA (flipConicB c)).eval r - (-yR) * (TraceCriterion.Targets.conicB (flipConicB c)).eval r =
+      (TraceCriterion.Targets.conicA c).eval r - yR * (TraceCriterion.Targets.conicB c).eval r := by
   simp [conicA_flipConicB, conicB_flipConicB, eval_neg]
-  ring
 
 /-- Negating every `y`-coordinate in a 5-point curve sum negates the resulting target point `-R`. -/
 theorem point_neg_sum_eq_neg_target {K : Type*} [Field K] [DecidableEq K]
-    (hΔ : (Results.shortWeierstrassSeven K).Δ ≠ 0)
+    (hΔ : (TraceCriterion.Results.shortWeierstrassSeven K).Δ ≠ 0)
     {x y : Fin 5 → K} {r yR : K}
     (hy : ∀ i, y i ^ 2 = x i ^ 3 + 7)
     (hny : ∀ i, (-y i) ^ 2 = x i ^ 3 + 7)
     (hyR : yR ^ 2 = r ^ 3 + 7)
     (hnyR : (-yR) ^ 2 = r ^ 3 + 7)
-    (hsum : (∑ i : Fin 5, Results.shortWeierstrassSevenPoint hΔ (hy i)) =
-      Results.shortWeierstrassSevenPoint hΔ hyR) :
-    (∑ i : Fin 5, Results.shortWeierstrassSevenPoint hΔ (hny i)) =
-      Results.shortWeierstrassSevenPoint hΔ hnyR := by
+    (hsum : (∑ i : Fin 5, TraceCriterion.Results.shortWeierstrassSevenPoint hΔ (hy i)) =
+      TraceCriterion.Results.shortWeierstrassSevenPoint hΔ hyR) :
+    (∑ i : Fin 5, TraceCriterion.Results.shortWeierstrassSevenPoint hΔ (hny i)) =
+      TraceCriterion.Results.shortWeierstrassSevenPoint hΔ hnyR := by
   have hpts : ∀ i : Fin 5,
-      Results.shortWeierstrassSevenPoint hΔ (hny i) =
-        -Results.shortWeierstrassSevenPoint hΔ (hy i) :=
-    fun i => Results.short_curve_point_neg hΔ (hy i) (hny i)
+      TraceCriterion.Results.shortWeierstrassSevenPoint hΔ (hny i) =
+        -TraceCriterion.Results.shortWeierstrassSevenPoint hΔ (hy i) :=
+    fun i => TraceCriterion.Results.short_curve_point_neg hΔ (hy i) (hny i)
   have htgt :
-      Results.shortWeierstrassSevenPoint hΔ hnyR =
-        -Results.shortWeierstrassSevenPoint hΔ hyR :=
-    Results.short_curve_point_neg hΔ hyR hnyR
+      TraceCriterion.Results.shortWeierstrassSevenPoint hΔ hnyR =
+        -TraceCriterion.Results.shortWeierstrassSevenPoint hΔ hyR :=
+    TraceCriterion.Results.short_curve_point_neg hΔ hyR hnyR
   calc
-    (∑ i : Fin 5, Results.shortWeierstrassSevenPoint hΔ (hny i))
-        = ∑ i : Fin 5, (-Results.shortWeierstrassSevenPoint hΔ (hy i)) := by
+    (∑ i : Fin 5, TraceCriterion.Results.shortWeierstrassSevenPoint hΔ (hny i))
+        = ∑ i : Fin 5, (-TraceCriterion.Results.shortWeierstrassSevenPoint hΔ (hy i)) := by
           simp_rw [hpts]
-    _ = -(∑ i : Fin 5, Results.shortWeierstrassSevenPoint hΔ (hy i)) := by
+    _ = -(∑ i : Fin 5, TraceCriterion.Results.shortWeierstrassSevenPoint hΔ (hy i)) := by
           rw [Finset.sum_neg_distrib]
-    _ = -Results.shortWeierstrassSevenPoint hΔ hyR := by rw [hsum]
-    _ = Results.shortWeierstrassSevenPoint hΔ hnyR := htgt.symm
+    _ = -TraceCriterion.Results.shortWeierstrassSevenPoint hΔ hyR := by rw [hsum]
+    _ = TraceCriterion.Results.shortWeierstrassSevenPoint hΔ hnyR := htgt.symm
 
 end SignBlindness
 
@@ -204,11 +202,11 @@ theorem underdetermined_relation_ambiguous
   let c : ZMod n := (k' - k) / (t ⬝ᵥ v)
   refine ⟨ℓ₀ + c • v, ?_, ?_⟩
   · rw [Matrix.mulVec_add, Matrix.mulVec_smul, hrel₀, hker, smul_zero, add_zero]
-  · rw [Matrix.dotProduct_add, Matrix.dotProduct_smul, htgt₀]
+  · rw [dotProduct_add, dotProduct_smul, htgt₀]
     dsimp [c]
-    rw [smul_eq_mul, mul_comm, div_mul_cancel₀ _ hvt]
+    rw [div_mul_cancel₀ _ hvt]
     ring
 
 end ScalarInferenceLinearAlgebra
 
-end TraceCriterion.ScalarInferenceGap
+end Paper1.ScalarInferenceGap

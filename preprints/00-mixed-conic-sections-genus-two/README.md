@@ -11,13 +11,13 @@ Motivated by scalar recovery in an elliptic-curve point $Q = [k]G$, this paper c
 ## Verification
 
 ### Lean 4 (`v4.36.0`)
-Formalized across **116 modules** (`3,473` kernel-checked theorem declarations, zero nonstandard axioms) imported by [`../../lean/TraceCriterion.lean`](../../lean/TraceCriterion.lean):
+Isolated Lake package in [`lean/`](lean/) (`paper00`, library `TraceCriterion` across **117** zero-`sorry` modules imported by [`lean/TraceCriterion.lean`](lean/TraceCriterion.lean), plus `NonsquareMarkedQuotient` and `RotationPairAgreement`):
 
 ```bash
-cd ../../lean
+cd lean
 lake exe cache get
-lake build TraceCriterion
-lake env lean scripts/AuditPaper0.lean
+lake build TraceCriterion TraceCriterion.NonsquareMarkedQuotient TraceCriterion.RotationPairAgreement
+lake env lean scripts/Audit.lean
 ```
 
 ### Python Census (standard library, Python 3.10+)

@@ -1,26 +1,26 @@
-# RO AI Labs — Mathematics Manuscripts, Lean 4 Formalizations & Computational Audits
+# RO AI Labs — Mathematics Manuscripts, Per-Paper Lean 4 Formalizations & Computational Audits
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Lean 4.36.0](https://img.shields.io/badge/Lean-v4.36.0-purple.svg)](lean/lean-toolchain)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-v4.36.0-purple.svg)](preprints/00-mixed-conic-sections-genus-two/lean/lean-toolchain)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](python/pyproject.toml)
-[![CI](https://img.shields.io/badge/CI-Lean%204%20%2B%20Python%2033%20tests-brightgreen.svg)](.github/workflows/ci.yml)
+[![CI](https://img.shields.io/badge/CI-6%20Lean%20Packages%20%2B%2033%20Python%20Tests-brightgreen.svg)](.github/workflows/ci.yml)
 
-This repository collects **six research manuscripts**, a unified **Lean 4.36.0 / Mathlib formalization library** (`3,763` kernel-checked theorem declarations across `118` proof modules, zero `sorry`s, standard axioms only), Palomar / [`comparator`](https://github.com/leanprover/comparator) challenge specifications, and a deterministic **Python verification suite** (`42` SHA-256-certified datasets, `33` automated tests, `7` publication vector figures) covering elliptic curves, genus-two trace families, holomorphic elliptic-unit reciprocity, Bianchi Sczech cup products, torsion Bianchi cohomology, hyperbolic link invariants, and structural obstructions for selected classical ECDLP approaches.
+This repository collects **six research manuscripts**, each in its own **isolated directory** under [`preprints/`](preprints/) with its own standalone **Lean 4.36.0 / Mathlib Lake package** (`3,794` kernel-checked theorem declarations across `125` proof modules, zero `sorry`s, standard axioms only), cross-linked via native Lake local path dependencies (`paper00 → paper01 → paper02 → paper03 → paper04 → paper05`, sharing a single `.lake/packages` Mathlib cache), together with Palomar / [`comparator`](https://github.com/leanprover/comparator) specifications and a deterministic **Python verification suite** (`42` SHA-256-certified datasets, `33` automated tests, `7` publication vector figures).
 
 ---
 
-## Manuscript Map
+## Manuscript Map & Cross-Paper Lean Dependency Graph
 
 See [`CONTENTS.md`](CONTENTS.md) for full abstracts, theorem summaries, and per-paper verification links.
 
-| # | Manuscript | Format & Figures | Lean 4 Formalization | Python Verification |
-| :-: | :--- | :--- | :--- | :--- |
-| **00** | [**Counting mixed conic sections on elliptic curves and traces in a genus-two family**](preprints/00-mixed-conic-sections-genus-two/README.md) | [PDF](preprints/00-mixed-conic-sections-genus-two/paper.pdf) · [TeX](preprints/00-mixed-conic-sections-genus-two/paper.tex) · [HTML](preprints/00-mixed-conic-sections-genus-two/visual_explainer/index.html) | `116` modules (`3,473` kernel theorem decls) in [`TraceCriterion.lean`](lean/TraceCriterion.lean) | [`paper0_conic_sections/`](python/paper0_conic_sections/) (`7,398` models) |
-| **01** | [**Structural Obstructions for Selected Classical Approaches to Prime-Field `secp256k1`-Class ECDLP**](preprints/01-secp256k1-classical-barriers/README.md) | [PDF](preprints/01-secp256k1-classical-barriers/secp256k1_classical_barriers.pdf) · [TeX](preprints/01-secp256k1-classical-barriers/secp256k1_classical_barriers.tex) | Supporting lemmas in [`ClassicalBarrierClosures.lean`](lean/TraceCriterion/ClassicalBarrierClosures.lean) | [`reproduce.sh`](python/reproduce.sh) & [`test_all.py`](python/tests/test_all.py) |
-| **02** | [**Holomorphic Elliptic-Unit Reciprocity Symbols, Modular Rigidity, and Hyperbolic Link Invariants**](preprints/02-holomorphic-elliptic-reciprocity/README.md) | [PDF](preprints/02-holomorphic-elliptic-reciprocity/holomorphic_elliptic_reciprocity.pdf) · [TeX](preprints/02-holomorphic-elliptic-reciprocity/holomorphic_elliptic_reciprocity.tex) · Figs 1–4 | Waves 1–11 in [`ClassicalBarrierClosures.lean`](lean/TraceCriterion/ClassicalBarrierClosures.lean) | [`reciprocity.py`](python/src/ecdlp_barriers/reciprocity.py), [`bianchi_knots.py`](python/src/ecdlp_barriers/bianchi_knots.py) |
-| **03** | [**Universal Elliptic Sczech $1$-Cocycles, Pure-Integer $D = -7$ Reciprocity, and Arithmetic Two-Bridge Links**](preprints/03-universal-bianchi-sczech-cocycles/README.md) | [PDF](preprints/03-universal-bianchi-sczech-cocycles/universal_bianchi_sczech_cocycles.pdf) · [TeX](preprints/03-universal-bianchi-sczech-cocycles/universal_bianchi_sczech_cocycles.tex) · Fig 5 | Wave 12 in [`ClassicalBarrierClosures.lean`](lean/TraceCriterion/ClassicalBarrierClosures.lean) | [`universal_sczech.py`](python/src/ecdlp_barriers/universal_sczech.py) |
-| **04** | [**Cup Products of Pure-Integer Elliptic Sczech Cocycles into Cuspidal Bianchi Cohomology and Direct Hecke Extraction**](preprints/04-bianchi-sczech-cup-products-cuspidal/README.md) | [TeX](preprints/04-bianchi-sczech-cup-products-cuspidal/bianchi_sczech_cup_products_cuspidal.tex) · Fig 6 | Wave 13 in [`ClassicalBarrierClosures.lean`](lean/TraceCriterion/ClassicalBarrierClosures.lean) | [`bianchi_cup_products.py`](python/src/ecdlp_barriers/bianchi_cup_products.py) |
-| **05** | [**Pure-Integer Sczech Cup Products in Torsion Bianchi Cohomology, Unliftable Mod-$q$ Eigenclasses, and Root-Number Selection**](preprints/05-bianchi-sczech-torsion-and-bsd/README.md) | [TeX](preprints/05-bianchi-sczech-torsion-and-bsd/bianchi_sczech_torsion_and_bsd.tex) · Fig 7 | **Palomar / Comparator**: [`Paper5.lean`](lean/ComparatorChallenges/Paper5.lean) + [`Paper5Solution.lean`](lean/TraceCriterion/Paper5Solution.lean) (`10` headline theorems) + Wave 14 | [`bianchi_torsion_and_lvalues.py`](python/src/ecdlp_barriers/bianchi_torsion_and_lvalues.py) |
+| # | Manuscript | Format & Figures | Isolated Lean 4 Package (`v4.36.0`) | Lake Dependency | Python Verification |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| **00** | [**Counting mixed conic sections on elliptic curves and traces in a genus-two family**](preprints/00-mixed-conic-sections-genus-two/README.md) | [PDF](preprints/00-mixed-conic-sections-genus-two/paper.pdf) · [TeX](preprints/00-mixed-conic-sections-genus-two/paper.tex) · [HTML](preprints/00-mixed-conic-sections-genus-two/visual_explainer/index.html) | [`preprints/00-.../lean/`](preprints/00-mixed-conic-sections-genus-two/lean/lakefile.toml) (`118` modules, `3,480` kernel decls) | `mathlib` | [`paper0_conic_sections/`](python/paper0_conic_sections/) (`7,398` models) |
+| **01** | [**Structural Obstructions for Selected Classical Approaches to Prime-Field `secp256k1`-Class ECDLP**](preprints/01-secp256k1-classical-barriers/README.md) | [PDF](preprints/01-secp256k1-classical-barriers/secp256k1_classical_barriers.pdf) · [TeX](preprints/01-secp256k1-classical-barriers/secp256k1_classical_barriers.tex) | [`preprints/01-.../lean/`](preprints/01-secp256k1-classical-barriers/lean/lakefile.toml) (`2` modules, `60` public / `144` kernel decls) | `paper00` (`RelationSoundness`) | [`reproduce.sh`](python/reproduce.sh) & [`test_all.py`](python/tests/test_all.py) |
+| **02** | [**Holomorphic Elliptic-Unit Reciprocity Symbols, Modular Rigidity, and Hyperbolic Link Invariants**](preprints/02-holomorphic-elliptic-reciprocity/README.md) | [PDF](preprints/02-holomorphic-elliptic-reciprocity/holomorphic_elliptic_reciprocity.pdf) · [TeX](preprints/02-holomorphic-elliptic-reciprocity/holomorphic_elliptic_reciprocity.tex) · Figs 1–4 | [`preprints/02-.../lean/`](preprints/02-holomorphic-elliptic-reciprocity/lean/lakefile.toml) (`1` module, `40` public / `118` kernel decls) | `paper01` | [`reciprocity.py`](python/src/ecdlp_barriers/reciprocity.py), [`bianchi_knots.py`](python/src/ecdlp_barriers/bianchi_knots.py) |
+| **03** | [**Universal Elliptic Sczech $1$-Cocycles, Pure-Integer $D = -7$ Reciprocity, and Arithmetic Two-Bridge Links**](preprints/03-universal-bianchi-sczech-cocycles/README.md) | [PDF](preprints/03-universal-bianchi-sczech-cocycles/universal_bianchi_sczech_cocycles.pdf) · [TeX](preprints/03-universal-bianchi-sczech-cocycles/universal_bianchi_sczech_cocycles.tex) · Fig 5 | [`preprints/03-.../lean/`](preprints/03-universal-bianchi-sczech-cocycles/lean/lakefile.toml) (`1` module, `10` public / `10` kernel decls) | `paper02` (`m2mul/inv/comm`) | [`universal_sczech.py`](python/src/ecdlp_barriers/universal_sczech.py) |
+| **04** | [**Cup Products of Pure-Integer Elliptic Sczech Cocycles into Cuspidal Bianchi Cohomology and Direct Hecke Extraction**](preprints/04-bianchi-sczech-cup-products-cuspidal/README.md) | [TeX](preprints/04-bianchi-sczech-cup-products-cuspidal/bianchi_sczech_cup_products_cuspidal.tex) · Fig 6 | [`preprints/04-.../lean/`](preprints/04-bianchi-sczech-cup-products-cuspidal/lean/lakefile.toml) (`1` module, `12` public / `16` kernel decls) | `paper03` | [`bianchi_cup_products.py`](python/src/ecdlp_barriers/bianchi_cup_products.py) |
+| **05** | [**Pure-Integer Sczech Cup Products in Torsion Bianchi Cohomology, Unliftable Mod-$q$ Eigenclasses, and Root-Number Selection**](preprints/05-bianchi-sczech-torsion-and-bsd/README.md) | [TeX](preprints/05-bianchi-sczech-torsion-and-bsd/bianchi_sczech_torsion_and_bsd.tex) · Fig 7 | [`preprints/05-.../lean/`](preprints/05-bianchi-sczech-torsion-and-bsd/lean/lakefile.toml) (`2` modules, `16` public / `26` kernel decls + [**Palomar / Comparator**](preprints/05-bianchi-sczech-torsion-and-bsd/lean/ComparatorChallenges/Paper5.lean)) | `paper04` | [`bianchi_torsion_and_lvalues.py`](python/src/ecdlp_barriers/bianchi_torsion_and_lvalues.py) |
 
 ---
 
@@ -28,48 +28,76 @@ See [`CONTENTS.md`](CONTENTS.md) for full abstracts, theorem summaries, and per-
 
 ```text
 .
-├── preprints/              # Dedicated per-paper folders (TeX, PDFs, figures, BibTeX READMEs)
-├── lean/                   # Single canonical Lean v4.36.0 Lake project
-│   ├── TraceCriterion/     # 118 zero-sorry proof modules (Paper 0 + Papers 1–5)
-│   ├── ComparatorChallenges/ # Palomar / Comparator Mathlib-only specs & JSON configs
-│   └── scripts/            # Kernel axiom audits (AuditPaper0, AuditPapers1To5) & spec verifier
-├── python/                 # Installable Python verification package (ecdlp-barriers v4.0.0)
-│   ├── paper0_conic_sections/ # Paper 0 census code & SHA-256 verified JSONs
-│   ├── src/ecdlp_barriers/ # Core library (11 pure-Python modules)
-│   ├── scripts/            # Deterministic audits (--dry-run) & figure generators (Figs 1–7)
-│   ├── results/            # 28 SHA-256-certified JSON datasets + SHA256SUMS
-│   └── tests/              # 33 automated pytest suites
-├── formalization.yaml      # Machine-readable formalization catalog (v0.4 schema)
-├── CONTENTS.md             # Full manuscript map with abstracts and theorem indices
-├── HISTORY.md              # Release changelog (v1.0.0 – v4.0.0)
-├── CITATION.cff            # Citation metadata
-└── .github/workflows/      # Automated Python, Lean 4, and metadata CI
+├── preprints/                          # Six isolated per-paper folders (TeX, PDF, figures, README & isolated Lean 4 package)
+│   ├── 00-mixed-conic-sections-genus-two/
+│   │   ├── paper.{tex,pdf}, visual_explainer/
+│   │   └── lean/                       # Lake package `paper00` (lib `TraceCriterion`, 118 modules, Audit.lean)
+│   ├── 01-secp256k1-classical-barriers/
+│   │   ├── secp256k1_classical_barriers.{tex,pdf}
+│   │   └── lean/                       # Lake package `paper01` (lib `Paper1`, requires `paper00`)
+│   ├── 02-holomorphic-elliptic-reciprocity/
+│   │   ├── holomorphic_elliptic_reciprocity.{tex,pdf}, figures/
+│   │   └── lean/                       # Lake package `paper02` (lib `Paper2`, requires `paper01`)
+│   ├── 03-universal-bianchi-sczech-cocycles/
+│   │   ├── universal_bianchi_sczech_cocycles.{tex,pdf}, figures/
+│   │   └── lean/                       # Lake package `paper03` (lib `Paper3`, requires `paper02`)
+│   ├── 04-bianchi-sczech-cup-products-cuspidal/
+│   │   ├── bianchi_sczech_cup_products_cuspidal.tex, figures/
+│   │   └── lean/                       # Lake package `paper04` (lib `Paper4`, requires `paper03`)
+│   └── 05-bianchi-sczech-torsion-and-bsd/
+│       ├── bianchi_sczech_torsion_and_bsd.tex, figures/
+│       └── lean/                       # Lake package `paper05` (lib `Paper5` + `ComparatorChallenges`, requires `paper04`)
+├── python/                             # Installable Python verification package (ecdlp-barriers v4.0.0)
+│   ├── paper0_conic_sections/          # Paper 0 census code & SHA-256 verified JSONs
+│   ├── src/ecdlp_barriers/             # Core library (11 pure-Python modules)
+│   ├── scripts/                        # Deterministic audits (--dry-run) & figure generators (Figs 1–7)
+│   ├── results/                        # 28 SHA-256-certified JSON datasets + SHA256SUMS
+│   └── tests/                          # 33 automated pytest suites
+├── formalization.yaml                  # Machine-readable formalization catalog (v0.4 schema)
+├── CONTENTS.md                         # Full manuscript map with abstracts and theorem indices
+├── HISTORY.md                          # Release changelog (v1.0.0 – v4.1.0)
+├── CITATION.cff                        # Citation metadata
+└── .github/workflows/ci.yml            # Automated Python, metadata, and 6-package Lean 4 CI
 ```
 
-> **Legacy snapshot:** The pre-restructuring repository layout (including exploratory probes, build logs, and the original root Paper 0 manifests) is permanently preserved at Git tag [`v3.3.0-archive`](https://github.com/ro-ai-labs/math/tree/v3.3.0-archive).
+> **Shared Mathlib Cache:** Every per-paper `lakefile.toml` sets `packagesDir = "../../../.lake/packages"`, so fetching Mathlib once populates the gitignored root `.lake/packages/` directory and all six isolated paper packages reuse it without duplicating Mathlib on disk.  
+> **Legacy snapshot:** The pre-restructuring repository layout is permanently preserved at Git tag [`v3.3.0-archive`](https://github.com/ro-ai-labs/math/tree/v3.3.0-archive).
 
 ---
 
 ## Quickstart
 
-### 1. Verify Lean 4 Formalizations (`v4.36.0`)
+### 1. Verify Per-Paper Lean 4 Formalizations (`v4.36.0`)
 
-Requires [`elan`](https://lean-lang.org/install/):
+Requires [`elan`](https://lean-lang.org/install/). Fetch the shared Mathlib cache once, then build and audit any paper independently (Lake automatically builds upstream cross-paper dependencies on demand):
 
 ```bash
-cd lean
-lake exe cache get
-lake build TraceCriterion TraceCriterion.ClassicalBarrierClosures TraceCriterion.Paper5Solution ComparatorChallenges.Paper5
+# Fetch prebuilt Mathlib oleans once into the shared .lake/packages cache
+(cd preprints/00-mixed-conic-sections-genus-two/lean && lake exe cache get)
 
-# Kernel axiom audits (rejects sorryAx and any nonstandard axiom across all 118 proof modules)
-lake env lean scripts/AuditPaper0.lean
-lake env lean scripts/AuditPapers1To5.lean
+# Example: build & audit Paper 03 standalone (automatically resolves Paper 02 -> Paper 01 -> Paper 00)
+(cd preprints/03-universal-bianchi-sczech-cocycles/lean && lake build && lake env lean scripts/Audit.lean)
 
-# Statement-equality & zero-sorry verification for ComparatorChallenges/Paper5.json
-python3 scripts/verify_comparator_spec.py
+# Build & kernel-audit ALL six isolated paper packages
+(cd preprints/00-mixed-conic-sections-genus-two/lean \
+  && lake build TraceCriterion TraceCriterion.NonsquareMarkedQuotient TraceCriterion.RotationPairAgreement \
+  && lake env lean scripts/Audit.lean)
+for d in \
+  01-secp256k1-classical-barriers \
+  02-holomorphic-elliptic-reciprocity \
+  03-universal-bianchi-sczech-cocycles \
+  04-bianchi-sczech-cup-products-cuspidal \
+  05-bianchi-sczech-torsion-and-bsd; do
+  (cd "preprints/$d/lean" && lake build && lake env lean scripts/Audit.lean)
+done
+
+# Verify Paper 05 Comparator specification & zero-sorry gate across Papers 01-05
+(cd preprints/05-bianchi-sczech-torsion-and-bsd/lean \
+  && lake build ComparatorChallenges.Paper5 \
+  && python3 scripts/verify_comparator_spec.py)
 ```
 
-If [`leanprover/comparator`](https://github.com/leanprover/comparator) is installed, run `lake env comparator ComparatorChallenges/Paper5.json` from `lean/`.
+If [`leanprover/comparator`](https://github.com/leanprover/comparator) is installed, run `lake env comparator ComparatorChallenges/Paper5.json` from [`preprints/05-bianchi-sczech-torsion-and-bsd/lean/`](preprints/05-bianchi-sczech-torsion-and-bsd/lean/).
 
 ### 2. Verify Python Checksums, Censuses & Automated Tests
 
@@ -91,7 +119,7 @@ pytest -v
 
 To maintain strict transparency across manuscripts, formal proofs, and experiments:
 
-- **Machine-checked Lean 4 proofs:** Every proof module under `lean/TraceCriterion/` compiles under Lean `v4.36.0` with **zero `sorry`s** and depends exclusively on the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), audited by `AuditPaper0.lean` (`3,473` declarations across `116` modules) and `AuditPapers1To5.lean` (`290` kernel declarations covering `116 + 10 = 126` public theorems across `ClassicalBarrierClosures.lean` and `Paper5Solution.lean`). Deliberate `sorry`s exist solely in the trusted challenge specification [`lean/ComparatorChallenges/Paper5.lean`](lean/ComparatorChallenges/Paper5.lean).
+- **Machine-checked Lean 4 proofs:** Every proof module across all six isolated `preprints/0X-.../lean/` packages compiles under Lean `v4.36.0` with **zero `sorry`s** and depends exclusively on the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), audited by each paper's `scripts/Audit.lean` (`3,794` kernel theorem declarations across `125` proof modules). Deliberate `sorry`s exist solely in the trusted challenge specification [`preprints/05-bianchi-sczech-torsion-and-bsd/lean/ComparatorChallenges/Paper5.lean`](preprints/05-bianchi-sczech-torsion-and-bsd/lean/ComparatorChallenges/Paper5.lean).
 - **Zero-floating-point algebraic audits:** All cohomology ranks, torsion surjections, mod-$q$ $2$-cycle boundaries, Berkowitz characteristic polynomials, Schreier integrality certificates, and $\mathbb{Q}(i)$ Mordell–Weil multiples are computed in exact integer/rational/finite-field arithmetic and pinned in [`python/results/SHA256SUMS`](python/results/SHA256SUMS) and [`python/paper0_conic_sections/SHA256SUMS`](python/paper0_conic_sections/SHA256SUMS).
 - **Numerical checks & conjectures:** High-precision theta checks and IEEE-754 `float64` $K_1$-Bessel central $L$-value evaluations (functional-equation spread $\le 4.6 \times 10^{-12}$) are explicitly labeled as numerical evidence rather than formal interval-arithmetic proofs. Open theoretical explanations (such as the Rankin–Selberg / Ichino period mechanism in Paper 5 and nonlinear Fourier peaks in Paper 2) are isolated as explicit conjectures.
 - **Cryptographic scope:** All live ECDLP experiments run exclusively on synthetic toy curves ($E_7: y^2 = x^3 + 7$ and CM curves). Paper 1 establishes model-specific obstructions for selected classical approaches and does **not** prove an unconditional classical lower bound for prime-field ECDLP.
