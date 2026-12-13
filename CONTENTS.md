@@ -1,6 +1,6 @@
 # Manuscript Catalogue (`CONTENTS.md`)
 
-**6 isolated per-paper directories · 7 publication figures · 6 cross-linked Lean 4.36.0 Lake packages (`125` zero-`sorry` proof modules, `3,794` kernel theorem declarations) · 42 SHA-256-certified datasets · 33 automated tests.**
+**7 isolated per-paper directories · 8 publication figures · 7 cross-linked Lean 4.36.0 Lake packages (`126` zero-`sorry` proof modules, `3,823` kernel theorem declarations) · 43 SHA-256-certified datasets · 37 automated tests.**
 
 ---
 
@@ -68,3 +68,14 @@
 - **Python verification:** [`bianchi_torsion_and_lvalues.py`](python/src/ecdlp_barriers/bianchi_torsion_and_lvalues.py), [`audit_bianchi_torsion_and_lvalues.py`](python/scripts/audit_bianchi_torsion_and_lvalues.py)
 
 **Summary:** Achieves **100% surjection** of pure-integer Sczech cup products onto mod-$q$ torsion Bianchi cohomology $H^2(\Gamma_{\mathfrak{p}}, \mathbb{F}_q)$ on five manifolds spanning $\mathbb{Z}[\omega], \mathbb{Z}[i], \mathcal{O}_{-7}$, including unliftable, conjugate-asymmetric, non-Eisenstein Scholze torsion eigenclasses proved **absolutely irreducible over $\overline{\mathbb{F}}_q$** via the Two-Prime Criterion on acuspidal $\mathbb{Z}[i]$ levels $5+2i$ ($q = 3$) and $6+i$ ($q = 5$, $5 \nmid 37 \pm 1$). Proves Universal Multiplicity-Free Orthogonal Root-Number Vanishing ($\operatorname{Hom}_{G_2}(\bigwedge^2 V_0, \mathbf{1}) = 0$) across $A_5$, $S_4 \times C_2$, and $S_3 \times S_3$, and establishes odd-prime Lutz Mordell–Weil rank $\ge 1$ certificates ($13^2, 17^2, 29^2$) alongside $K_1$-Bessel central $L$-value evaluations separating all `8/8` Sczech-hit curves ($\varepsilon = +1, L > 0$) from all `3/3` symmetry-allowed missed $V_3\varepsilon$ curves ($\varepsilon = -1, L = 0$, $\operatorname{rank} \ge 1$) and the local $(1+i)$ Steinberg dichotomy.
+
+---
+
+## 06. Universal Infinitesimal-Flag Elliptic $\mathrm{SL}_3(\mathcal{O}_K)$ $2$-Cocycles, Complex Projective Shintani Telescoping, and Critical $L$-Values of Non-Abelian Degree-6 Number Fields
+
+- **Directory:** [`preprints/06-higher-rank-elliptic-sczech-cocycles/`](preprints/06-higher-rank-elliptic-sczech-cocycles/README.md)
+- **Files:** [LaTeX](preprints/06-higher-rank-elliptic-sczech-cocycles/higher_rank_elliptic_sczech_cocycles.tex) · [Figure 8](preprints/06-higher-rank-elliptic-sczech-cocycles/figures/fig8_higher_rank_sl3_shintani.pdf)
+- **Lean 4 (isolated package `paper06`, requires `paper05`):** [`lean/Paper6/HigherRankSczech.lean`](preprints/06-higher-rank-elliptic-sczech-cocycles/lean/Paper6/HigherRankSczech.lean) (`17` public / `29` kernel theorem declarations, audited by [`lean/scripts/Audit.lean`](preprints/06-higher-rank-elliptic-sczech-cocycles/lean/scripts/Audit.lean))
+- **Python verification:** [`higher_rank_sczech.py`](python/src/ecdlp_barriers/higher_rank_sczech.py), [`audit_higher_rank_sczech.py`](python/scripts/audit_higher_rank_sczech.py), [`test_higher_rank_sczech.py`](python/tests/test_higher_rank_sczech.py)
+
+**Summary:** Constructs a universal infinitesimal-flag elliptic $2$-cocycle $\Psi^{(3)}$ on $\mathrm{SL}_3(\mathcal{O}_K)$ for $\mathcal{O}_K \in \{\mathbb{Z}[\omega], \mathbb{Z}[i]\}$ via a formal-Laurent kernel $K_\varepsilon \in K$ satisfying the $4$-term Plücker cocycle law pointwise on $\mathcal{O}_K^3\setminus\{0\}$ (including all singular hyperplanes and lines). Proves a pointwise Complex 2D Projective Shintani Telescoping theorem in $\mathbb{P}^2(\mathbb{C})$ requiring neither real cones nor Diophantine small-divisor bounds, establishes $\mathbb{Z}^2$-bilinearity and conjugation invariance for the induced $H^2$ torus pairing on Kazhdan Property (T) congruence subgroups $\Gamma(\pi) \subset \mathrm{SL}_3(\mathcal{O}_K)$, proves an infinite $2$-parameter family of cubic norm-$1$ units, and corroborates five degree-$6$ signature-$(0,3)$ critical Hecke $L$-value locks—including a genuinely irreducible non-base-change $\mathrm{GL}_3/\mathbb{Q}(i)$ $S_3$ field and a non-trivial central vanishing of analytic rank $\ge 1$ with non-real root number.

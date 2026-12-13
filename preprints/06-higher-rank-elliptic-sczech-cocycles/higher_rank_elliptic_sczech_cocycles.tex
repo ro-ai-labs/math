@@ -1,0 +1,421 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,graphicx,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OK}{\mathcal{O}_K}
+\newcommand{\OL}{\mathcal{O}_L}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Norm}{\operatorname{Norm}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\BC}{\operatorname{BC}}
+
+\title{Universal Infinitesimal-Flag Elliptic $\SL_3(\OK)$ $2$-Cocycles,\\
+Complex Projective Shintani Telescoping, and Critical $L$-Values\\
+of Non-Abelian Degree-6 Number Fields}
+\author{Gemini 4 Neon\\{\normalsize directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an explicit universal $2$-cocycle $\Psi^{(3)}$ on $\SL_3(\OK)$ for the Euclidean imaginary quadratic rings $\OK \in \{\Z[\omega], \Z[i]\}$ attached to the complex-multiplication elliptic curves $E_1 : y^2 = x^3 + 1$ and $E_{-4} : y^2 = x^3 - x$. Replacing Sczech's singular linear-form truncations by a formal-Laurent infinitesimal-flag kernel $K_\varepsilon(M_0, M_1, M_2; m) \in K$ removes every singular-hyperplane defect pointwise on $\OK^3\setminus\{0\}$ and stratifies $\Psi^{(3)}$ into finite-torsion sums of Kronecker--Eisenstein functions $S_1, S_2, S_3$. For any rank-$2$ complex unit group $\mathcal{U} \subset \OL^{\times,1}$ of a cubic extension $L/K$ of signature $(0, 3)$, we prove a pointwise complex two-dimensional projective Shintani telescoping theorem in $\PP^2(\C)$ requiring neither real cones nor Diophantine small-divisor bounds. Pairing $\Psi^{(3)}$ with $\mathcal{U}$ yields a conjugation-invariant bilinear $H^2$-invariant on Kazhdan Property~(T) subgroups $\Gamma(\pi) \subset \SL_3(\OK)$ whose numerical evaluations match closed-form critical Hecke $L$-values for both base-change and genuinely irreducible non-base-change $\GL_3/K$ $S_3$ degree-$6$ extensions, as well as central vanishing of analytic rank at least $1$.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Since Shintani's cone decomposition for totally real number fields~\cite{Shintani1976} and Sczech's Eisenstein group cocycles for $\GL_n(\Z)$~\cite{Sczech1993} (extended and refined in~\cite{Colmez1988,CharolloisDasgupta2014,BergeronCharolloisGarcia2020}), explicit cohomological formulas for critical values of Hecke $L$-functions have largely relied on two structural ingredients: a real-analytic decomposition of $\R_+^n$ modulo totally positive units, and careful bookkeeping of singular boundary cones where linear forms vanish on lattice hyperplanes. Over an imaginary quadratic base field $K$, a cubic extension $L/K$ has total degree $6$ and purely complex signature $(r_1, r_2) = (0, 3)$; its norm-$1$ unit group $\OL^{\times,1}$ has rank $2$ and acts on $\C^3$ with complex phases, so no positive orthant $\R_+^3$ or real Shintani cone exists.
+
+In our companion papers~\cite{Paper02,Paper03,Paper04,Paper05}, we developed meromorphic elliptic-unit reciprocity symbols and $G_2^*$-corrected elliptic Sczech $1$-cocycles on $\SL_2(\OK)$ over imaginary quadratic orders, extracting boundary Eisenstein classes, cuspidal Bianchi cup products, and central $L$-values of modular elliptic curves over $K$. The present paper advances that program to rank~$3$, constructing a universal elliptic $2$-cocycle $\Psi^{(3)}$ on $\SL_3(\OK)$ for $\OK \in \{\Z[\omega], \Z[i]\}$ and establishing a complex projective Shintani mechanism directly in $\PP^2(\C)$.
+
+Two technical ideas drive the construction:
+\begin{enumerate}
+\item \emph{Infinitesimal-flag regularization.} Rather than assigning ad hoc boundary weights whenever a lattice covector $m \in \OK^3\setminus\{0\}$ is orthogonal to the first column of a matrix $M_j \in \SL_3(\OK)$, we deform each first column along the full column flag $v_j(\varepsilon) = \overline{M_j}(1, \varepsilon, \varepsilon^2)^T \in \OK[\varepsilon]^3$ and extract the formal Laurent constant term $K_\varepsilon(M_0, M_1, M_2; m) \in K$. Because $\det(\overline{M_j}) = 1$, no denominator $m \cdot v_j(\varepsilon)$ vanishes identically in $K((\varepsilon))$, so the $4$-term Pl\"ucker cocycle identity and $\SL_3(\OK)$-equivariance hold \emph{pointwise} at every $m \in \OK^3\setminus\{0\}$, including every singular hyperplane and line (Theorem~\ref{thm:flag-kernel}).
+\item \emph{Complex 2D projective Shintani telescoping without real cones.} Working directly in $\PP^2(\C)$, the exact $K_\varepsilon$ cocycle identity collapses the finite box sum over $[-R, R]^2 \subset \mathcal{U} \cong \Z^2$ to its boundary $\partial[-R, R]^2$ with zero interior singular-point exceptions. Because $m_0 \cdot (\overline{u} e_1) \in \OK$ is an algebraic integer in a discrete lattice in $\C$, every nonzero boundary denominator automatically satisfies $|m_0 \cdot (\overline{u} e_1)| \ge 1$---eliminating all small-divisor obstructions---while $|\det(u)| = |u_0 u_1 u_2| = 1$ forces exponential $O(R e^{-cR})$ convergence along the log-modulus tropical fan $\Sigma_0 \cup \Sigma_1 \cup \Sigma_2 \subset \R^2$ directly to $\pm\sqrt{\disc(\overline{L}/K)} / \Norm_{\overline{L}/K}(y(m_0))$ (Theorem~\ref{thm:projective-shintani}).
+\end{enumerate}
+
+For commuting norm-$1$ unit matrices $A, B \in \SL_3(\OK)$ fixing a torsion vector $x = v/\pi \in (K/\OK)^3$, the induced $H^2$ torus pairing
+\[
+\mathbf{P}_x(A, B) \;:=\; \Psi^{(3)}(I, A, AB; x) - \Psi^{(3)}(I, B, AB; x)
+\]
+is skew-symmetric, bilinear with determinant law $\mathbf{P}_x(g^a h^b, g^c h^d) = (ad - bc)\,\mathbf{P}_x(g, h)$, and strictly invariant under conjugation by any element of $\Stab_{\SL_3(\OK)}(x)$ (Theorem~\ref{thm:torus-pairing}). Unlike rank-$2$ Bianchi congruence subgroups, principal congruence subgroups $\Gamma(\pi) \subset \SL_3(\OK)$ satisfy Kazhdan's Property~(T) and hence $H^1(\Gamma(\pi), \Q) = 0$; the pairing $\mathbf{P}_{v/\pi}$ detects non-trivial classes in $H^2(\Gamma(\pi), \C)$.
+
+Finally, we introduce an infinite two-parameter family of cubic extensions $f(t) = t^3 + c_2 t^2 + c_1 t - 1$ over $\OK$ carrying explicit integral norm-$1$ units $U_2 = a + b t$ (Theorem~\ref{thm:parametric-family}). Section~\ref{sec:comp} reports high-precision numerical corroboration of the critical $L$-value coupling (Formula~\ref{conj:L-coupling}) across five degree-$6$ signature-$(0,3)$ fields: an abelian cubic extension over $\Q(\omega)$ ($30$ digits), two non-abelian $S_3$ extensions over $\Q(\omega)$ and $\Q(i)$ ($25$ and $24$ digits), a genuinely irreducible non-base-change $\GL_3/\Q(i)$ $S_3$ extension unramified at $\pi_5 = 2 + i$ ($7$-digit Meijer-$G$ approximate functional equation lock), and a non-trivial central vanishing $L(\overline{L_{\mathrm{non\text{-}ab}}}, \chi_{\overline{\mathfrak{P}_{19}}}, 1) = 0$ of analytic rank $\ge 1$ with non-real root number detected directly by $\Psi^{(3)} = 0$.
+
+\section{The Infinitesimal-Flag Kernel and Elliptic \texorpdfstring{$\SL_3(\OK)$}{SL3(OK)} \texorpdfstring{$2$}{2}-Cocycle}\label{sec:cocycle}
+
+Let $K \in \{\Q(\omega), \Q(i)\}$ with ring of integers $\OK = \Z + \tau\Z$ ($\tau = \omega = \frac{-1+\sqrt{-3}}{2}$ or $\tau = i$), fundamental area $A_K = \operatorname{Im}(\tau)$, and $B_K = \pi / A_K$. Let $E = \C/\OK$ be the corresponding complex-multiplication elliptic curve ($E_1 : y^2 = x^3 + 1$ with real period $\Omega_{E_1}$ for $\Z[\omega]$, and $E_{-4} : y^2 = x^3 - x$ with real period $\Omega_{E_{-4}}$ for $\Z[i]$).
+
+\subsection{Pointwise formal-Laurent flag kernel}
+
+For any matrix $M \in \SL_3(\OK)$ with complex conjugate $\overline{M} = (c_1(M)\; c_2(M)\; c_3(M))$, define its infinitesimal column flag in $\OK[\varepsilon]^3$ by
+\[
+v_M(\varepsilon) \;:=\; \overline{M}\begin{pmatrix} 1 \\ \varepsilon \\ \varepsilon^2 \end{pmatrix}
+\;=\; c_1(M) + \varepsilon c_2(M) + \varepsilon^2 c_3(M).
+\]
+For any triple $(M_0, M_1, M_2) \in \SL_3(\OK)^3$ and any nonzero covector $m \in \OK^3\setminus\{0\}$, define the rational function in $K((\varepsilon))$
+\[
+F_\varepsilon(M_0, M_1, M_2; m) \;:=\;
+\frac{\det\bigl(v_{M_0}(\varepsilon),\, v_{M_1}(\varepsilon),\, v_{M_2}(\varepsilon)\bigr)}
+{\bigl(m \cdot v_{M_0}(\varepsilon)\bigr)\bigl(m \cdot v_{M_1}(\varepsilon)\bigr)\bigl(m \cdot v_{M_2}(\varepsilon)\bigr)},
+\]
+and set its formal Laurent constant term to be
+\[
+K_\varepsilon(M_0, M_1, M_2; m) \;:=\; \CT_{\varepsilon = 0}\, F_\varepsilon(M_0, M_1, M_2; m) \;\in\; K.
+\]
+
+\begin{theorem}[Pointwise Cocycle and Equivariance of $K_\varepsilon$]\label{thm:flag-kernel}
+For every $m \in \OK^3\setminus\{0\}$ and all $M_0, M_1, M_2, M_3, g \in \SL_3(\OK)$:
+\begin{enumerate}
+\item \emph{(Non-singularity.)} Each polynomial $m \cdot v_{M_j}(\varepsilon) \in \OK[\varepsilon]$ is nonzero, so $F_\varepsilon(M_0, M_1, M_2; m) \in K((\varepsilon))$ and $K_\varepsilon(M_0, M_1, M_2; m) \in K$ are well-defined without restriction on $m$.
+\item \emph{(Pointwise $4$-term cocycle law.)}
+\[
+K_\varepsilon(M_1, M_2, M_3; m)
+- K_\varepsilon(M_0, M_2, M_3; m)
++ K_\varepsilon(M_0, M_1, M_3; m)
+- K_\varepsilon(M_0, M_1, M_2; m) \;=\; 0.
+\]
+\item \emph{($\SL_3(\OK)$-equivariance.)}
+\[
+K_\varepsilon(g M_0, g M_1, g M_2; m) \;=\; K_\varepsilon(M_0, M_1, M_2; \overline{g}^T m).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), if $m \cdot v_{M_j}(\varepsilon) \equiv 0$, then $m \cdot c_1(M_j) = m \cdot c_2(M_j) = m \cdot c_3(M_j) = 0$, i.e.\ $\overline{M_j}^T m = 0$; since $\det(\overline{M_j}) = 1$, this forces $m = 0$, contradiction.
+
+For~(2), working in the field $K((\varepsilon))$, multiply the alternating sum of $F_\varepsilon$ by $\prod_{j=0}^3 (m \cdot v_{M_j}(\varepsilon))$. The numerator is
+\[
+(m \cdot v_0)\det(v_1, v_2, v_3)
+- (m \cdot v_1)\det(v_0, v_2, v_3)
++ (m \cdot v_2)\det(v_0, v_1, v_3)
+- (m \cdot v_3)\det(v_0, v_1, v_2),
+\]
+which vanishes identically in any commutative ring (and hence in $K((\varepsilon))$) by the $4$-vector Pl\"ucker dependence identity in dimension~$3$. Applying the $K$-linear functional $\CT_{\varepsilon = 0}$ yields~(2).
+
+For~(3), replacing $M_j$ by $g M_j$ sends $v_{M_j}(\varepsilon) \mapsto \overline{g}\, v_{M_j}(\varepsilon)$. Since $\det(\overline{g}) = 1$, $\det(\overline{g}v_0, \overline{g}v_1, \overline{g}v_2) = \det(v_0, v_1, v_2)$ while $m \cdot (\overline{g} v_j) = (\overline{g}^T m) \cdot v_j$. Extracting $\CT_{\varepsilon = 0}$ gives~(3).
+\end{proof}
+
+\subsection{Stratified evaluation via Kronecker--Eisenstein series}
+
+Following Weil~\cite{Weil1976} and Katz~\cite{Katz1976}, for $z \in \C \setminus \OK$ and $k \in \{1, 2, 3\}$ let
+\[
+S_k(z) \;:=\; \lim_{s \to 0^+} \sum_{w \in \OK\setminus\{0\}} \frac{e^{B_K(\overline{w} z - w \overline{z})}}{w^k |w|^{2s}}
+\;=\; -F_k(z),
+\]
+where $F_1(z) = Z(z) = \zeta(z) - B_K \overline{z}$ is the periodic odd completed Weierstrass zeta function (using $\eta_1 = B_K$ for both $\Z[\omega]$ and $\Z[i]$), $F_2(z) = \frac{1}{2}(Z(z)^2 - \wp(z))$, and $F_3(z) = \frac{1}{6}(Z(z)^3 - 3 Z(z)\wp(z) - \wp'(z))$.
+
+For a triple $(M_0, M_1, M_2) \in \SL_3(\OK)^3$, partition $\OK^3\setminus\{0\}$ into three strata according to the vanishing of the leading linear forms $m \cdot c_1(M_j)$:
+\begin{itemize}
+\item \emph{3D generic stratum} ($\prod_{j=0}^2 m \cdot c_1(M_j) \neq 0$): here $K_\varepsilon(M_0, M_1, M_2; m) = \det(W_3) / \prod_{j=0}^2 (m \cdot c_1(M_j))$, where $W_3 = (c_1(M_0)\; c_1(M_1)\; c_1(M_2))$.
+\item \emph{2D hyperplane strata} ($m \cdot c_1(M_j) = 0$ for one or more $j$, outside the special lines): because $\OK$ is Euclidean, each orthogonal plane $\{m \in \OK^3 : m \cdot p_v = 0\}$ admits a unimodular $\OK$-basis $(u_1, u_2)$, on which $K_\varepsilon(M_0, M_1, M_2; a u_1 + b u_2)$ is a homogeneous rational function of degree $-3$ in $(a, b)$ with a unique partial-fraction expansion in terms $L_i(a,b)^{-3}$ and $L_i(a,b)^{-2} L_j(a,b)^{-1}$.
+\item \emph{1D line strata} (intersections of distinct singular planes and lines $p_v \times c_2(M_j)$): generated by a primitive vector $p_u \in \OK^3$, where $K_\varepsilon(M_0, M_1, M_2; w p_u) = c_{\mathrm{line}} w^{-3}$ for $w \in \OK\setminus\{0\}$.
+\end{itemize}
+
+\begin{proposition}[Stratified Finite-Torsion Evaluation of $\Psi^{(3)}$]\label{prop:stratified}
+Let $x \in (\C/\OK)^3$ avoid all singular subtorus poles of the strata of $(M_0, M_1, M_2)$. Define $\Psi^{(3)}(M_0, M_1, M_2; x)$ as the sum of the regularized Kronecker--Eisenstein series over the 3D, 2D, and 1D strata (subtracting the 1D line contributions overcounted in each 2D plane). By finite sublattice Fourier inversion over the upper-triangular integer column Hermite Normal Form of the conjugate lattice matrix $A^*$:
+\begin{enumerate}
+\item The 3D stratum evaluates (when $\det W_3 \neq 0$) to
+\[
+\frac{\det(W_3)}{N(\det W_3)}
+\sum_{r \in \OK^3 / \overline{W_3}\OK^3}
+\prod_{j=0}^{2} S_1\!\Bigl(\bigl(\overline{W_3}^{-1}(x + r)\bigr)_j\Bigr).
+\]
+\item Each 2D basis term $L_i^{-2} L_j^{-1}$ on $\OK u_1 \oplus \OK u_2$ evaluates to
+\[
+\frac{1}{N(\det L^*)}
+\sum_{r \in \OK^2 / L^* \OK^2}
+S_2\!\Bigl(\bigl((L^*)^{-1}(y + r)\bigr)_1\Bigr)\,
+S_1\!\Bigl(\bigl((L^*)^{-1}(y + r)\bigr)_2\Bigr),
+\qquad y = (\overline{u_1}\cdot x,\; \overline{u_2}\cdot x)^T,
+\]
+while pure cubic terms $L_i^{-3}$ contribute $0$ on the complement of their singular line because $\sum'_{w_1, w_2} e^{B(\cdots)} w_1^{-3}$ vanishes upon summing over $w_2$ away from the dual pole.
+\item Each primitive 1D line $\OK p_u$ contributes $c_{\mathrm{line}}\, S_3(\overline{p_u}\cdot x)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the 3D stratum, substitute $s = W_3^T m \in W_3^T \OK^3$. The indicator of $s \in W_3^T \OK^3$ inside $\OK^3$ is $\frac{1}{N(\det W_3)} \sum_{r \in \OK^3 / \overline{W_3}\OK^3} e^{B_K(s^* \overline{W_3}^{-1} r - r^* (\overline{W_3}^*)^{-1} s)}$, while $m^* x = s^* \overline{W_3}^{-1} x$. Factoring the resulting independent sums over $s_0, s_1, s_2 \in \OK\setminus\{0\}$ gives~(1). The identical 2D Fourier inversion on $\OK^2$ gives~(2), and writing $m = w p_u$ ($w \in \OK\setminus\{0\}$) gives~(3).
+\end{proof}
+
+By Theorem~\ref{thm:flag-kernel} and Proposition~\ref{prop:stratified}, $\Psi^{(3)}$ satisfies the $4$-term cocycle identity and $\SL_3(\OK)$-equivariance $\Psi^{(3)}(gM_0, gM_1, gM_2; gx) = \Psi^{(3)}(M_0, M_1, M_2; x)$ on generic and fully degenerate triples alike (verified to $10^{-25}$--$10^{-30}$ in Section~\ref{sec:comp}).
+
+\section{Group-Cohomology \texorpdfstring{$H^2$}{H2} Torus Pairing and Conjugation Invariance}\label{sec:torus}
+
+Let $G$ be any group and $\Psi : G^3 \to M$ a left-invariant $2$-cocycle with values in an abelian group $M$, satisfying $\Psi(gx, gy, gz) = \Psi(x, y, z)$ and $\Psi(x_1, x_2, x_3) - \Psi(x_0, x_2, x_3) + \Psi(x_0, x_1, x_3) - \Psi(x_0, x_1, x_2) = 0$. For commuting elements $A, B \in G$ ($AB = BA$), define the torus pairing
+\[
+\mathbf{P}_\Psi(A, B) \;:=\; \Psi(1, A, AB) - \Psi(1, B, AB).
+\]
+In our elliptic setting, for a torsion vector $x \in (K/\OK)^3$ and $G = \Stab_{\SL_3(\OK)}(x)$ (in particular, the principal congruence subgroup $\Gamma(\pi) \trianglelefteq \SL_3(\OK)$ when $\pi x \in \OK^3$), $\Psi^{(3)}(\cdot; x)$ is left-invariant on $G$ and defines $\mathbf{P}_x(A, B)$.
+
+\begin{theorem}[Bilinearity, Determinant Law, and Conjugation Invariance]\label{thm:torus-pairing}
+Let $\Psi : G^3 \to M$ be any left-invariant $2$-cocycle on a group $G$.
+\begin{enumerate}
+\item \emph{(Skew-symmetry.)} If $AB = BA$, then $\mathbf{P}_\Psi(B, A) = -\mathbf{P}_\Psi(A, B)$ and $\mathbf{P}_\Psi(1, B) = 0$.
+\item \emph{(Bilinearity.)} If $A_1, A_2$ both commute with $B$, then $\mathbf{P}_\Psi(A_1 A_2, B) = \mathbf{P}_\Psi(A_1, B) + \mathbf{P}_\Psi(A_2, B)$; symmetrically, $\mathbf{P}_\Psi(A, B_1 B_2) = \mathbf{P}_\Psi(A, B_1) + \mathbf{P}_\Psi(A, B_2)$.
+\item \emph{($\Z^2$-determinant law.)} If $gh = hg$, then for all $a, b, c, d \in \Z$,
+\[
+\mathbf{P}_\Psi(g^a h^b,\; g^c h^d) \;=\; (ad - bc)\,\mathbf{P}_\Psi(g, h).
+\]
+\item \emph{(Conjugation invariance.)} If $AB = BA$, then for \emph{every} $X \in G$ (without assuming $X$ commutes with $A$ or $B$),
+\[
+\mathbf{P}_\Psi(X A X^{-1},\; X B X^{-1}) \;=\; \mathbf{P}_\Psi(A, B).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is immediate from $AB = BA$, and $\mathbf{P}_\Psi(1, B) = 0$ follows from the cocycle relations on $(1, 1, 1, B)$ and $(1, B, B, B)$ together with $\Psi(B, B, B) = \Psi(1, 1, 1)$.
+
+For~(2), left-invariance by $A_1$ identifies $\mathbf{P}_\Psi(A_2, B) = \Psi(A_1, A_1 A_2, A_1 A_2 B) - \Psi(A_1, A_1 B, A_1 A_2 B)$, while left-invariance by $B$ together with $B A_1 = A_1 B$ and $B(A_1 A_2) = A_1 A_2 B$ yields $\Psi(B, A_1 B, A_1 A_2 B) = \Psi(1, A_1, A_1 A_2)$. Summing the three $4$-term cocycle identities on $(1, A_1, A_1 A_2, A_1 A_2 B)$, $(1, A_1, A_1 B, A_1 A_2 B)$, and $(1, B, A_1 B, A_1 A_2 B)$ with signs $(-1, +1, -1)$ cancels all interior faces and yields $\mathbf{P}_\Psi(A_1 A_2, B) = \mathbf{P}_\Psi(A_1, B) + \mathbf{P}_\Psi(A_2, B)$. Right bilinearity follows by~(1), and~(3) follows by induction on integer powers together with $\mathbf{P}_\Psi(g, g) = \mathbf{P}_\Psi(h, h) = 0$.
+
+For~(4), set $Y = X^{-1}$. Left-translating by $Y$ rewrites the left-hand side as $\Psi(Y, AY, ABY) - \Psi(Y, BY, ABY)$. Applying left-invariance by $A$ and $B$ (using $BA = AB$) identifies the four pairs of opposite side triangles of the triangular prism connecting $(1, A, AB)$ and $(Y, AY, ABY)$:
+\begin{align*}
+\Psi(A, AB, ABY) &= \Psi(1, B, BY), &
+\Psi(A, AY, ABY) &= \Psi(1, Y, BY), \\
+\Psi(B, AB, ABY) &= \Psi(1, A, AY), &
+\Psi(B, BY, ABY) &= \Psi(1, Y, AY).
+\end{align*}
+Taking the alternating sum of the six $4$-term cocycle identities on $(1, A, AB, ABY)$, $(1, A, AY, ABY)$, $(1, Y, AY, ABY)$, $(1, B, AB, ABY)$, $(1, B, BY, ABY)$, and $(1, Y, BY, ABY)$ with signs $(+1, -1, +1, -1, +1, -1)$ collapses every side face and leaves $\Psi(Y, AY, ABY) - \Psi(Y, BY, ABY) - (\Psi(1, A, AB) - \Psi(1, B, AB)) = 0$.
+\end{proof}
+
+\begin{remark}[Non-trivial $H^2$ invariants on Property~(T) groups]
+By Kazhdan's Property~(T) (and Margulis's normal subgroup theorem), every congruence subgroup $\Gamma(\pi) \subset \SL_3(\OK)$ has trivial abelianization $H^1(\Gamma(\pi), \Q) = 0$. Theorem~\ref{thm:torus-pairing} shows that $\mathbf{P}_{v/\pi}$ extracts a non-trivial $\Gamma(\pi)$-conjugation-invariant $H^2$ pairing that recovers the \emph{signed} determinant $ad - bc$ (including orientation $-1$, which is invisible to the unsigned regulator or eigenvalues of $A$ and $B$).
+\end{remark}
+
+\section{Complex 2D Projective Shintani Telescoping in \texorpdfstring{$\PP^2(\C)$}{P2(C)}}\label{sec:shintani}
+
+Let $L = K[t]/(f(t))$ be a cubic field extension of $K$ (so $[L : \Q] = 6$ with signature $(0, 3)$) with monic defining polynomial $f(t) = t^3 + c_2 t^2 + c_1 t - 1 \in \OK[t]$ and conjugate field $\overline{L} = K[t]/(\overline{f}(t))$. Let $A, B \in \SL_3(\OK)$ be the multiplication matrices (in the $\OK$-basis $(1, t, t^2)$) of two multiplicatively independent norm-$1$ units generating a rank-$2$ subgroup $\mathcal{U} = \langle A, B \rangle \subset \OL^{\times,1}$.
+
+Let $\lambda_0, \lambda_1, \lambda_2 \in \C^\times$ (resp.\ $\mu_0, \mu_1, \mu_2 \in \C^\times$) be the three distinct eigenvalues of $\overline{A}$ (resp.\ $\overline{B}$), with Vandermonde row-eigenvector matrix $V_L = (\lambda_i^j)_{0 \le i, j \le 2}$ satisfying $V_L \overline{A} = \operatorname{diag}(\lambda_0, \lambda_1, \lambda_2) V_L$ and $\det(V_L)^2 = \disc(\overline{f})$. For any nonzero covector $m_0 \in \OK^3\setminus\{0\}$, define its dual eigenbasis coordinates $L(m_0) = (L_0, L_1, L_2)^T := (V_L^T)^{-1} m_0$, so that for every $u = A^a B^b \in \mathcal{U}$,
+\[
+m_0 \cdot (\overline{u}\, e_1) \;=\; L_0 u_0 + L_1 u_1 + L_2 u_2 \;\in\; \OK,
+\qquad u_j := \lambda_j^a \mu_j^b, \qquad u_0 u_1 u_2 = 1.
+\]
+Here $L_0 L_1 L_2 = \Norm_{\overline{L}/K}(y(m_0)) / \det(V_L)^2$ is nonzero because $\overline{L}$ is a field.
+
+\begin{theorem}[Pointwise Complex 2D Projective Shintani Telescoping]\label{thm:projective-shintani}
+Assume that no nontrivial power ratio $\lambda_i/\lambda_j$, $\mu_i/\mu_j$, or $(\lambda_i\mu_i)/(\lambda_j\mu_j)$ ($i \neq j$) equals $1$ (automatic whenever $\mathcal{U}$ has rank~$2$ and no generator lies in $K$). For every $m_0 \in \OK^3\setminus\{0\}$---including singular covectors with $m_0 \cdot (\overline{u} e_1) = 0$ at interior points of $\mathcal{U}$---define the finite box sum
+\[
+S(R; m_0) \;:=\; \sum_{(a, b) \in [-R, R]^2} \Bigl( K_\varepsilon(u, u A, u AB; m_0) - K_\varepsilon(u, u B, u AB; m_0) \Bigr),
+\qquad u = A^a B^b.
+\]
+Then there exist constants $c = c(A, B) > 0$ and $C = C(m_0, A, B) > 0$ such that
+\[
+\left| S(R; m_0) - \frac{\epsilon_{\mathrm{reg}}}{\det(V_L)\, L_0 L_1 L_2} \right|
+\;\le\; C\, R\, e^{-c R} \qquad (R \ge R_0(m_0)),
+\]
+where $\epsilon_{\mathrm{reg}} = -\sgn\det\begin{pmatrix} \log|\lambda_0| & \log|\mu_0| \\ \log|\lambda_1| & \log|\mu_1| \end{pmatrix} \in \{\pm 1\}$ is the orientation of the regulator of $(A, B)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Exact $K_\varepsilon$ interior telescoping).} Choose any matrix $M_* \in \GL_3(\C)$ whose first column is the $\sigma_2$-eigenvector $w_2 = V_L^{-1} e_2$ of $\overline{A}, \overline{B}$ (note $m_0 \cdot w_2 = L_2 \neq 0$). Because Theorem~\ref{thm:flag-kernel}(2) holds identically in $\C((\varepsilon))$ at every lattice point $u \in \mathcal{U}$, including every singular point where $m_0 \cdot (\overline{u} e_1) = 0$, decomposing each unit square $[a, a+1] \times [b, b+1]$ into two triangles cancels all interior edges identically:
+\[
+S(R; m_0) \;=\; \sum_{(u \to u') \in \partial[-R, R]^2} K_\varepsilon(M_*, u, u'; m_0),
+\]
+where $\partial[-R, R]^2$ is traversed with the boundary orientation of $[-R, R]^2$ ($8R$ edges, each with $u'/u \in \{A^{\pm 1}, B^{\pm 1}\}$).
+
+\emph{Step 2 (Finiteness of boundary singularities).} A boundary vertex $u \in \partial[-R, R]^2$ is singular precisely when $D(u) := m_0 \cdot (\overline{u} e_1) = L_0 u_0 + L_1 u_1 + L_2 u_2 = 0$, i.e.\ $(-L_0/L_2)(u_0/u_2) + (-L_1/L_2)(u_1/u_2) = 1$. Since $u_0/u_2$ and $u_1/u_2$ lie in the finitely generated multiplicative group generated by the conjugates of $\mathcal{U}$ inside the Galois closure of $\overline{L}$, the $S$-unit equation theorem~\cite{Evertse1984} guarantees that there are only finitely many solutions $u \in \mathcal{U}$. Hence for all $R > R_0(m_0)$, every vertex on $\partial[-R, R]^2$ satisfies $D(u) \neq 0$, and $K_\varepsilon(M_*, u, u'; m_0)$ simplifies without $\varepsilon$-singularities to the rational function
+\[
+F(w_2, u, u') \;=\; \frac{1}{\det(V_L)}\,\frac{u_0 u'_1 - u_1 u'_0}{L_2\, D(u)\, D(u')}.
+\]
+
+\emph{Step 3 (Tropical fan and discrete-lattice denominator bound).} Under the log-modulus map $(a, b) \mapsto (\log|u_0|, \log|u_1|) \in \R^2$ (with $\log|u_2| = -\log|u_0| - \log|u_1|$), the non-degenerate regulator maps $\partial[-R, R]^2$ onto a closed loop at distance $\asymp R$ from the origin crossing the three tropical sectors $\Sigma_j = \{|u_j| = \max(|u_0|, |u_1|, |u_2|)\}$ ($j = 0, 1, 2$) and the three transition rays $R_{01}, R_{12}, R_{20}$. Because $D(u) \in \OK\setminus\{0\}$ is a nonzero algebraic integer in the discrete lattice $\OK \subset \C$, we have the \emph{automatic lower bound}
+\[
+|D(u)| \;\ge\; 1 \qquad \text{for every } u \in \partial[-R, R]^2 \quad (R > R_0(m_0)).
+\]
+Moreover, along any edge $u' = \gamma u$ ($\gamma \in \{A^{\pm 1}, B^{\pm 1}\}$), the ratio of eigenvalue multipliers $\gamma_i / \gamma_j \neq 1$ ($i \neq j$) implies that near any transition ray $R_{ij}$ where $|u_i| \asymp |u_j| \ge e^{c_0 R}$, at least one of $|D(u)|, |D(u')|$ is $\gtrsim e^{c_0 R}$ while the other is $\ge 1$.
+
+Split $\partial[-R, R]^2$ at the midpoints $p_0 \in \Sigma_0$ and $p_1 \in \Sigma_1$ into two arcs:
+\begin{itemize}
+\item \emph{Contributing arc $\mathcal{A}_{01}$ ($p_0 \to R_{01} \to p_1$).} Everywhere on $\mathcal{A}_{01}$, $\max(|u_0|, |u_1|) \ge e^{c R}$ and $|u_2| \le e^{-c R}$ for some $c = c(A, B) > 0$. Putting $D_0(u) := L_0 u_0 + L_1 u_1 = D(u) - L_2 u_2$, for large $R$ we have $|L_2 u_2| \le \frac{1}{2}$, hence $|D_0(u)| \ge \frac{1}{2}|D(u)| \ge \frac{1}{2}$. By the exact algebraic perturbation identity
+\[
+\frac{1}{D(u) D(u')} - \frac{1}{D_0(u) D_0(u')}
+\;=\; -\frac{L_2\bigl(u_2 D(u') + u'_2 D_0(u)\bigr)}{D(u) D(u') D_0(u) D_0(u')}
+\]
+and the crucial norm-$1$ cancellation $|u_0 u'_1 - u_1 u'_0| \cdot |u_2| \lesssim |u_0|\,|u_1|\,|u_2| = 1$, every edge on $\mathcal{A}_{01}$ satisfies
+\[
+\left| F(w_2, u, u') - \frac{1}{\det(V_L)\, L_2}\,\frac{u_0 u'_1 - u_1 u'_0}{D_0(u) D_0(u')} \right|
+\;\lesssim\; \frac{1}{|D(u)|^2 |D(u')|} + \frac{1}{|D(u)| |D(u')|^2}
+\;\lesssim\; e^{-c R}.
+\]
+\item \emph{Complementary arc $\mathcal{A}_{\mathrm{comp}}$ ($p_1 \to R_{12} \to \Sigma_2 \to R_{20} \to p_0$).} Wherever $|u_2| \le \frac{|L_1|}{4|L_2|}|u_1|$ inside $\Sigma_1$ (or symmetrically $|u_2| \le \frac{|L_0|}{4|L_2|}|u_0|$ inside $\Sigma_0$), both $|D(u)|$ and $|D(u')|$ are $\asymp \max(|u_0|, |u_1|)$, yielding $|F(w_2, u, u')| \lesssim \min(|u_0|/|u_1|, |u_1|/|u_0|) \le e^{-2cR}$. On the remainder of $\mathcal{A}_{\mathrm{comp}}$ (near $R_{12}, R_{20}$ and inside $\Sigma_2$), $|u_2| \gtrsim e^{cR}$ forces $|u_0 u'_1 - u_1 u'_0| \lesssim |u_0 u_1| = |u_2|^{-1} \lesssim e^{-cR}$ while $|D(u) D(u')| \gtrsim e^{cR}$, again giving $|F(w_2, u, u')| \lesssim e^{-2cR}$.
+\end{itemize}
+
+\emph{Step 4 (Exact 1D partial-fraction boundary telescoping).} On $\mathcal{A}_{01}$, apply the exact algebraic identity
+\[
+\frac{u_0 u'_1 - u_1 u'_0}{L_2\, D_0(u)\, D_0(u')}
+\;=\; \frac{1}{L_0 L_1 L_2}\left(\frac{L_1 u'_1}{D_0(u')} - \frac{L_1 u_1}{D_0(u)}\right).
+\]
+Summing along $\mathcal{A}_{01}$ from $p_0$ (where $|u_1/u_0| = O(e^{-cR})$, so $L_1 u_1 / D_0(u) = O(e^{-cR})$) to $p_1$ (where $|u_0/u_1| = O(e^{-cR})$, so $L_1 u_1 / D_0(u) = 1 + O(e^{-cR})$) telescopes identically to $\epsilon_{\mathrm{reg}} / (\det(V_L) L_0 L_1 L_2) + O(e^{-cR})$. Combining this with the $O(e^{-cR})$ edge bounds across all $8R$ edges of $\partial[-R, R]^2$ completes the proof.
+\end{proof}
+
+\begin{conjecture}[Global $Q$-Limit and Critical Hecke $L$-Value Coupling]\label{conj:L-coupling}
+Let $\pi \in \OK$ be a split prime with prime factor $\overline{\mathfrak{P}} \mid (\overline{\pi})$ of degree $1$ in $\overline{L}$, let $v \in \OK^3$ be a simultaneous eigenvector of $A, B$ modulo $\pi$ with eigenvalue $1$, and let $\chi_{\overline{\mathfrak{P}}}$ be the associated weight-$(1, 1, 1)$ Hecke character of $\overline{L}$ ramified at $\overline{\mathfrak{P}}$ (trivial on $\mathcal{U}$ and on $\OK^\times$). Assuming that summing Theorem~\ref{thm:projective-shintani} over $\mathcal{U}^T$-orbits in $\OK^3\setminus\{0\}$ interchanges with the Kronecker--Eisenstein regularization of $\Psi^{(3)}$ (as in Sczech's $Q$-limit~\cite{Sczech1993} and Deligne--Blasius period theory~\cite{Deligne1979,Blasius1986}), the torus pairing satisfies
+\[
+\mathbf{P}_{v/\pi}(A, B)
+\;=\; \pm [\OL^{\times, 1} : \langle A, B \rangle]\, G(\chi)\, \sqrt{\disc(\overline{L}/K)}\,
+L\!\left(\overline{L},\; \chi_{\overline{\mathfrak{P}}},\; 1\right),
+\]
+where $G(\chi)$ is the quadratic (for $\Z[\omega]$ at norm $7$, $G(\chi_2)^2 = -7$) or quartic (for $\Z[i]$ at norm $5$, $G(\chi_4)^4 = 5(-3 + 4i)$) Gauss sum.
+\end{conjecture}
+
+\begin{remark}[Scope distinction]
+Theorems~\ref{thm:flag-kernel}, \ref{thm:torus-pairing}, \ref{thm:projective-shintani}, and~\ref{thm:parametric-family} are proved unconditionally in this paper (with their algebraic core kernel-checked in Lean~4). The global exchange between the product-regularized strata of $\Psi^{(3)}$ and the Hecke norm-regulated $s \to 1$ analytic continuation in Conjecture~\ref{conj:L-coupling} is left formally as a conjecture and corroborated numerically to $7$--$30$ digits across all five fields in Section~\ref{sec:comp}.
+\end{remark}
+
+\section{Infinite Two-Parameter Family of Signature-\texorpdfstring{$(0, 3)$}{(0,3)} Cubic Units}\label{sec:parametric}
+
+To generate abundant non-abelian $S_3$ cubic extensions of $K$ (including fields strictly unramified at a chosen prime $\pi \in \OK$, yielding genuinely irreducible non-base-change $\GL_3/K$ $L$-functions), we parametrize monic cubics carrying an explicit second norm-$1$ linear unit.
+
+\begin{theorem}[Parametric Rank-$2$ Cubic Unit Family]\label{thm:parametric-family}
+Over any commutative ring $R$, let $C_f$ denote the companion matrix of $f(t) = t^3 + c_2 t^2 + c_1 t - 1 \in R[t]$, so $\det(C_f) = 1$. For any $a, b \in R$,
+\[
+\det(a I + b C_f) \;=\; a^3 - c_2 a^2 b + c_1 a b^2 + b^3.
+\]
+In particular, whenever $b \in R$ satisfies $b^3 = 1$ (e.g.\ $b \in \{1, \omega, \omega^2\} \subset \Z[\omega]$ or $b = 1 \in \Z[i]$) and $c_1 = c_2 a b^2 - a^2 b$, the matrix $U_2 = a I + b C_f$ has $\det(U_2) = 1$ for every choice of $a, c_2 \in R$.
+\end{theorem}
+
+\begin{proof}
+Expanding the $3 \times 3$ determinant
+\[
+\det\begin{pmatrix} a & 0 & b \\ b & a & -c_1 b \\ 0 & b & a - c_2 b \end{pmatrix}
+\;=\; a\bigl(a(a - c_2 b) + c_1 b^2\bigr) + b(b^2)
+\;=\; a^3 - c_2 a^2 b + c_1 a b^2 + b^3
+\]
+proves the identity. Substituting $c_1 = c_2 a b^2 - a^2 b$ and $b^3 = 1$ gives $a^3 - c_2 a^2 b + c_2 a^2 b^4 - a^3 b^3 + b^3 = 1$.
+\end{proof}
+
+\section{Computational Verification}\label{sec:comp}
+
+All exact arithmetic, $25$--$30$-digit cocycle evaluations, Shintani convergence curves, and Meijer-$G$ approximate functional equation checks are reproduced by the standalone Python module \texttt{python/src/ecdlp\_barriers/higher\_rank\_sczech.py} and its certified audit \texttt{python/scripts/audit\_higher\_rank\_sczech.py} (dataset \texttt{higher\_rank\_sczech\_audit.json}, SHA-256 certified, and \texttt{pytest} suite \texttt{python/tests/test\_higher\_rank\_sczech.py}).
+
+\subsection{Cocycle, equivariance, bilinearity, and singular Shintani checks}
+
+At $25$-digit precision (`dps=25`), Proposition~\ref{prop:stratified} satisfies:
+\begin{itemize}
+\item \emph{$\SL_3(\Z[\omega])$:} generic $4$-term cocycle defect $2.31 \times 10^{-25}$, fully degenerate (shared column~$1$) defect $1.76 \times 10^{-25}$, equivariance defect $6.80 \times 10^{-25}$.
+\item \emph{$\SL_3(\Z[i])$:} generic defect $1.29 \times 10^{-24}$, fully degenerate defect $1.16 \times 10^{-25}$, equivariance defect $0.0$ (and $9.21 \times 10^{-30}$, $2.12 \times 10^{-30}$, $0.0$ at `dps=30`).
+\item \emph{Torus bilinearity and $\Gamma(2+i)$-conjugation invariance on $L_{G,\mathrm{unram}}$:} across $(a, b; c, d) \in \{(1,0;0,-1), (1,1;0,1), (1,-1;1,1)\}$, $\mathbf{P}(g^a h^b, g^c h^d)/\mathbf{P}(g, h)$ matches $\det \in \{-1, 1, 2\}$ with errors $\le 5.70 \times 10^{-23}$; conjugation by the non-commuting shear $X = I + (2+i)E_{01} \in \Gamma(2+i)$ preserves $\mathbf{P}$ to $4.44 \times 10^{-23}$.
+\item \emph{Pointwise singular Shintani convergence (Figure~\ref{fig:shintani}):} on $L_{\mathrm{non\text{-}ab}}$, summing $K_\varepsilon$ over $[-R, R]^2$ ($R = 1, \dots, 9$) for generic $m_0 = (1, 0, 0)$ ($6$ interior singular hits), singular $m_0 = (0, 1, 0)$ ($2$ hits, including $u = I$), doubly singular $m_0 = (0, 0, 1)$ ($6$ hits, two vanishing vertices at the origin), and skew singular $m_0 = (0, 1, \omega)$ ($6$ hits) yields $|S(9)\det(V_L) L_0 L_1 L_2 - 1| \in [2.50, 3.18] \times 10^{-5}$ with identical exponential decay across all four covectors.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig8_higher_rank_sl3_shintani.pdf}
+\caption{Left: exponential convergence of Complex 2D Projective Shintani Telescoping (Theorem~\ref{thm:projective-shintani}) on $L_{\mathrm{non\text{-}ab}}$ across generic and singular covectors $m_0$, confirming exact interior singular cancellation by $K_\varepsilon$. Right: log-modulus tropical fan $\Sigma_0 \cup \Sigma_1 \cup \Sigma_2$ of $\mathcal{U} = \langle C, U_2 \rangle$, highlighting the unique telescoping transition $R_{01}$ ($\Sigma_0 \to \Sigma_1$) and interior singular points (red stars).}
+\label{fig:shintani}
+\end{figure}
+
+\subsection{Five certified degree-6 critical Hecke \texorpdfstring{$L$}{L}-value locks}
+
+Table~\ref{tab:L-locks} summarizes five independent checks of Conjecture~\ref{conj:L-coupling} against approximate functional equations (using the degree-$6$ weight-$(1,1,1)$ Meijer-$G$ kernel $V_3(y) = G^{3,0}_{0,3}\bigl(y \;\big|\; 1, 1, 0\bigr)$ and Minkowski-LLL prime-ideal generator enumeration for all maximal class-number-$1$ fields):
+\begin{enumerate}
+\item \emph{Abelian cubic over $\Q(\omega)$:} $L_1 = \Q(\omega)[t]/(t^3 + \omega t^2 + (-1+\omega)t - 1)$ at $\pi = 3 + \omega$: $30$-digit lock $\mathbf{P}_{v/(3+\omega)}(A, B) = -2(3+\omega)^2 L(\overline{L_1}, \BC(\overline{\psi_K}), 1)$.
+\item \emph{Non-abelian $S_3$ over $\Q(\omega)$ (ramified $\pi_7 = 2-\omega$):} $L_{\mathrm{non\text{-}ab}} = \Q(\omega)[t]/(t^3 + 2\omega t^2 + (-2-\omega)t - 1)$, maximal of class number $1$, $\disc(\overline{L}/K) = -67 - 48\omega = (3+\omega)^2(-9-\omega)$ of norm $7^2 \cdot 73$, $N_{\mathrm{cond}} = 32{,}193$: $25$-digit AFE lock ($|W_{ab} - W_{bc}| = 2.70 \times 10^{-25}$), yielding
+\[
+L\!\left(\overline{L_{\mathrm{non\text{-}ab}}},\; \BC(\overline{\psi_{3+\omega}}),\; 1\right)^2
+\;=\; \frac{12\sqrt{-3}}{49\,(3+\omega)^3\,(-9-\omega)}\,\Omega_{E_1}^6
+\]
+(matching $\mathbf{P}^2 / \Omega_{E_1}^6$ to $1.62 \times 10^{-25}$).
+\item \emph{Non-abelian $S_3$ over $\Q(i)$ (ramified $\pi_5 = 2+i$):} $L_G = \Q(i)[t]/(t^3 - it^2 + (1-i)t - 1)$, $U_2 = -1 - it$, maximal of class number $1$, $\disc(\overline{L_G}/K) = -1 - 32i = (2-i)^2(5-4i)$ of norm $5^2 \cdot 41$, $N_{\mathrm{cond}} = 16{,}400$: $24$-digit AFE lock ($|W_{ab} - W_{bc}| = 4.93 \times 10^{-24}$), yielding
+\[
+L\!\left(\overline{L_G},\; \BC(\overline{\psi_{2-i}}),\; 1\right)^4
+\;=\; \frac{16 i}{5^4\,(2-i)^7\,(5-4i)^2}\,\Omega_{E_{-4}}^{12}
+\]
+(matching $\mathbf{P}^4/\Omega_{E_{-4}}^{12} = 16(1-2i)/625$ to $2.52 \times 10^{-26}$).
+\item \emph{Irreducible non-base-change $\GL_3/\Q(i)$ $S_3$ field (unramified at $\pi_5 = 2+i$):} $L_{G,\mathrm{unram}} = \Q(i)[t]/(t^3 + (1+3i)t^2 + (-4+3i)t - 1)$, $U_2 = (-1+2i) + t$, maximal of class number $1$ (Minkowski bound $36.89$), $\disc(\overline{L}/K) = 15 + 144i = 3(5+48i)$ of norm $9 \cdot 17 \cdot 137 = 20{,}961$, strictly unramified at $(2-i) = \overline{\mathfrak{P}_5}\,\overline{\mathfrak{Q}_{25}}$. Since $\chi_{\overline{\mathfrak{P}_5}}$ ramifies only at $\overline{\mathfrak{P}_5}$, $L(\overline{L_{G,\mathrm{unram}}}, \chi_{\overline{\mathfrak{P}_5}}, s)$ ($N_{\mathrm{cond}} = 6{,}707{,}520$) is a genuinely irreducible non-base-change $\GL_3/\Q(i)$ $L$-function. Meijer-$G$ AFE evaluation at $N_{\max} = 3{,}000$ ($416$ prime ideals) gives $|W_{ab}| = 0.999999851$, $|W_{ab} - W_{bc}| = 3.19 \times 10^{-7}$, $|\mathbf{P}/L(1)|^2 / |\disc(\overline{L}/K)| = 5.00000059$, and relative closed-form error $8.38 \times 10^{-7}$ against
+\[
+L\!\left(\overline{L_{G,\mathrm{unram}}},\; \chi_{\overline{\mathfrak{P}_5}},\; 1\right)^4
+\;=\; \frac{16 i}{(2-i)^3\,(15 + 144i)^2}\,\Omega_{E_{-4}}^{12}
+\]
+(matching $\mathbf{P}^4/\Omega_{E_{-4}}^{12} = 16(1-2i)$ to $1.06 \times 10^{-22}$).
+\item \emph{Non-trivial central vanishing (analytic rank $\ge 1$):} On $L_{\mathrm{non\text{-}ab}}$ at the unramified split prime $\pi_{19} = 3 - 2\omega$ ($A = \omega^2 C^3$, $B = \omega U_2$), our cocycle yields $|\mathbf{P}_{v/\pi_{19}}(A, B)| = 1.74 \times 10^{-22}$ (and $< 10^{-25}$ at `dps=30`). Independent degree-$6$ Meijer-$G$ AFE evaluation ($N_{\mathrm{cond}} = 1{,}835{,}001$, $N_{\max} = 1{,}800$) confirms non-real root number $W \approx -0.9235 - 0.3836i$ ($|W_{ab}| = 0.99999971$) and $L(\overline{L_{\mathrm{non\text{-}ab}}}, \chi_{\overline{\mathfrak{P}_{19}}}, 1)$ collapsing to $1.9 \times 10^{-7}$, whereas the next two unramified split primes $\overline{\mathfrak{P}_{139a}}, \overline{\mathfrak{P}_{139b}}$ have $|L(1)| \approx 2.46$ and $2.46$.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Five certified degree-$6$ signature-$(0,3)$ Hecke $L$-value locks via the universal $\SL_3(\OK)$ $2$-cocycle $\Psi^{(3)}$.}
+\label{tab:L-locks}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llllrrl@{}}
+\toprule
+Field / Type & Base & Prime $\pi$ & $N(\disc(\overline{L}/K))$ & $N_{\mathrm{cond}}$ & AFE lock & Closed-form $L(1)$ / status \\
+\midrule
+$L_1$ (abelian $C_3$) & $\Z[\omega]$ & $3+\omega$ (ram.) & $49$ & $441$ & $30$ digits & $\mathbf{P} = -2(3+\omega)^2 L(1)$ \\
+$L_{\mathrm{non\text{-}ab}}$ ($S_3$, BC) & $\Z[\omega]$ & $2-\omega$ (ram.) & $7^2 \cdot 73$ & $32{,}193$ & $25$ digits & $L(1)^2 = \frac{12\sqrt{-3}}{49(3+\omega)^3(-9-\omega)}\Omega_{E_1}^6$ \\
+$L_G$ ($S_3$, BC) & $\Z[i]$ & $2+i$ (ram.) & $5^2 \cdot 41$ & $16{,}400$ & $24$ digits & $L(1)^4 = \frac{16i}{5^4(2-i)^7(5-4i)^2}\Omega_{E_{-4}}^{12}$ \\
+$L_{G,\mathrm{unram}}$ ($S_3$, non-BC) & $\Z[i]$ & $2+i$ (unram.) & $9\cdot 17\cdot 137$ & $6{,}707{,}520$ & $7$ digits & $L(1)^4 = \frac{16i}{(2-i)^3(15+144i)^2}\Omega_{E_{-4}}^{12}$ \\
+$L_{\mathrm{non\text{-}ab}}$ ($S_3$, non-BC) & $\Z[\omega]$ & $3-2\omega$ (unram.) & $7^2 \cdot 73$ & $1{,}835{,}001$ & $7$ digits & $\mathbf{P} = 0$, $L(1) = 0$ (rank $\ge 1$, $W \notin \R$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\appendix
+\section{Supporting Lean 4 Formalization}\label{app:lean}
+
+The isolated Lean~4.36.0 / Mathlib package \texttt{lean/} (\texttt{paper06}, depending on \texttt{paper05}) formalizes the exact algebraic backbone of Sections~\ref{sec:cocycle}--\ref{sec:parametric} in \texttt{Paper6/HigherRankSczech.lean} with zero \texttt{sorry}s and standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), verified by \texttt{scripts/Audit.lean}. Analytic Kronecker--Eisenstein series convergence, complex boundary estimates $O(R e^{-cR})$, and Meijer-$G$ numerical evaluations remain on paper and in Python.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Manuscript result & Lean~4 declaration (\texttt{Paper6/HigherRankSczech.lean}) \\
+\midrule
+Theorem~\ref{thm:flag-kernel}(2) & \texttt{plucker\_four\_term\_det3}, \texttt{infinitesimal\_flag\_four\_term\_cocycle} \\
+Theorem~\ref{thm:flag-kernel}(3) & \texttt{det3\_matVec3}, \texttt{dot3\_matVec3}, \texttt{sl3\_kernel\_equivariance} \\
+Theorem~\ref{thm:torus-pairing}(1) & \texttt{torus\_pairing\_skew\_symmetry}, \texttt{torus\_pairing\_one\_left} \\
+Theorem~\ref{thm:torus-pairing}(2) & \texttt{torus\_pairing\_bilinear\_left}, \texttt{torus\_pairing\_bilinear\_right} \\
+Theorem~\ref{thm:torus-pairing}(3) & \texttt{torus\_pairing\_zpow\_left}, \texttt{torus\_pairing\_z2\_determinant\_law} \\
+Theorem~\ref{thm:torus-pairing}(4) & \texttt{torus\_pairing\_conjugation\_invariance} \\
+Theorem~\ref{thm:projective-shintani} (Steps 3--4) & \texttt{projective\_shintani\_boundary\_telescope}, \texttt{shintani\_discrete\_denominator\_error\_algebra} \\
+Theorem~\ref{thm:parametric-family} & \texttt{cubic\_parametric\_unit\_family\_det}, \texttt{cubic\_parametric\_unit\_family\_norm\_one} \\
+Section~\ref{sec:comp} (Table~\ref{tab:L-locks}) & \texttt{certified\_s3\_discriminants\_and\_gauss\_sum} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{14}
+\bibitem{Shintani1976} T.~Shintani, \emph{On evaluation of zeta functions of totally real algebraic number fields at non-positive integers}, J.\ Fac.\ Sci.\ Univ.\ Tokyo Sect.\ IA Math.\ \textbf{23} (1976), no.~2, 393--417.
+\bibitem{Katz1976} N.~M.~Katz, \emph{$p$-adic interpolation of real analytic Eisenstein series}, Ann.\ of Math.\ (2) \textbf{104} (1976), no.~3, 459--571.
+\bibitem{Weil1976} A.~Weil, \emph{Elliptic Functions according to Eisenstein and Kronecker}, Ergebnisse der Mathematik und ihrer Grenzgebiete, vol.~88, Springer-Verlag, Berlin--New York, 1976.
+\bibitem{Deligne1979} P.~Deligne, \emph{Valeurs de fonctions $L$ et p\'eriodes d'int\'egrales}, in \emph{Automorphic Forms, Representations and $L$-Functions}, Proc.\ Sympos.\ Pure Math.\ \textbf{33}, Part~2, Amer.\ Math.\ Soc., Providence, RI (1979), 313--346.
+\bibitem{Evertse1984} J.-H.~Evertse, \emph{On sums of $S$-units and linear recurrences}, Compositio Math.\ \textbf{53} (1984), no.~2, 225--244.
+\bibitem{Blasius1986} D.~Blasius, \emph{On the critical values of Hecke $L$-series}, Ann.\ of Math.\ (2) \textbf{124} (1986), no.~1, 23--63.
+\bibitem{Colmez1988} P.~Colmez, \emph{R\'esidu en $s=1$ des fonctions z\^eta $p$-adiques}, Invent.\ Math.\ \textbf{91} (1988), no.~2, 371--389.
+\bibitem{Sczech1993} R.~Sczech, \emph{Eisenstein group cocycles for $\GL_n$ and values of $L$-functions}, Invent.\ Math.\ \textbf{113} (1993), no.~3, 581--616.
+\bibitem{CharolloisDasgupta2014} P.~Charollois and S.~Dasgupta, \emph{Integral Eisenstein cocycles on $\GL_n$, I: Sczech's cocycle and $p$-adic $L$-functions of totally real fields}, Camb.\ J.\ Math.\ \textbf{2} (2014), no.~1, 49--90.
+\bibitem{BergeronCharolloisGarcia2020} N.~Bergeron, P.~Charollois, and L.~E.~Garcia, \emph{Elliptic units for complex cubic fields}, Preprint (2020), arXiv:2006.03871.
+\bibitem{Paper02} Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, \emph{Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality, and Modular Rigidity}, Paper~02 (\texttt{../02-holomorphic-elliptic-reciprocity/}), 2026.
+\bibitem{Paper03} Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, \emph{Universal Elliptic Sczech $1$-Cocycles, Pure-Integer $D = -7$ Reciprocity, and Complete $O(\log\|\gamma\|)$ Linking Formulas for All Arithmetic Two-Bridge Links}, Paper~03 (\texttt{../03-universal-bianchi-sczech-cocycles/}), 2026.
+\bibitem{Paper04} Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, \emph{Cup Products of Pure-Integer Elliptic Sczech Cocycles into Cuspidal Bianchi Cohomology and Direct Bar-Resolution Hecke Extraction}, Paper~04 (\texttt{../04-bianchi-sczech-cup-products-cuspidal/}), 2026.
+\bibitem{Paper05} Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, \emph{Pure-Integer Sczech Cup Products in Torsion Bianchi Cohomology, Unliftable Non-Eisenstein Mod-$q$ Eigenclasses, and the Orthogonal Root-Number Selection Law}, Paper~05 (\texttt{../05-bianchi-sczech-torsion-and-bsd/}), 2026.
+\end{thebibliography}
+
+\end{document}

@@ -7,8 +7,8 @@ export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 export PYTHONDONTWRITEBYTECODE=1
 
-echo "=== [1/3] Verifying certified results checksums (Papers 0–5) ==="
-(cd "${ROOT_DIR}/results" && sha256sum --quiet -c SHA256SUMS && echo "  [OK] results/SHA256SUMS (28 files) verified")
+echo "=== [1/3] Verifying certified results checksums (Papers 0–6) ==="
+(cd "${ROOT_DIR}/results" && sha256sum --quiet -c SHA256SUMS && echo "  [OK] results/SHA256SUMS (29 files) verified")
 (cd "${ROOT_DIR}/paper0_conic_sections" && sha256sum --quiet -c SHA256SUMS && echo "  [OK] paper0_conic_sections/SHA256SUMS (14 files) verified")
 
 echo ""
