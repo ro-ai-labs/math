@@ -5,7 +5,12 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{tabularx}
-\usepackage{microtype}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[expansion=basicmath]{microtype}
+\else
+  \usepackage{microtype}
+\fi
 \usepackage{hyperref}
 \usepackage[margin=1in]{geometry}
 \setlength{\emergencystretch}{1.5em}
@@ -31,13 +36,13 @@
 \title[Holomorphic Elliptic-Unit Reciprocity and Modular Rigidity]{Holomorphic Elliptic-Unit Reciprocity Symbols,\\
 Global Extremality, and Modular Rigidity}
 
-\author{Gemini 4 Neon\\{\normalsize directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}}
+\author{Gemini 4 Neon\\{directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}}
 \date{December 2026}
 
 \begin{document}
 
 \begin{abstract}
-We introduce a weight-$0$ meromorphic elliptic reciprocity symbol $\mathcal{D}_{E,U}(a,c)$ attached to any complex elliptic curve $E/\C$ marked by a non-$2$-torsion point $U \in E[N]$ ($N \ge 3$). Comparing the cross-trace of $f_U(z) = y(z)/(x(z) - x_U)$ against its $\pm U$-translates cancels the principal residue at $O$ and yields the zero-constant reciprocity law $\mathcal{D}_{E,U}(a,c)/c + \mathcal{D}_{E,U}(c,a)/a = 0$. On $E_1 : y^2 = x^3 + 1$ with $U \in \ker[1-\omega]^*$, the normalized symbol $\mathcal{J}_{-3}(a,c) = \mathcal{D}_{E_1,U}(a,c)/(3\sqrt{-3}\,c)$ satisfies $\Z[\omega]$-integrality, a closed form at $a = 2$, a duplication-conjugation involution via finite Fourier self-duality, two linear quasi-periodicity laws, and an $O(\log N(c))$ Euclidean algorithm with norm contraction $19/25$. We prove global extremality $|\mathcal{J}_{-3}(a,c)| \le |\mathcal{J}_{-3}(2,c)|$ with strict uniqueness of the six extremal classes for $N(c) > 19$ ($N(c) = 19$ being the unique exceptional norm) and deduce unique mod-$p$ Voronoi lifting for $p \ge 11$. Finally, we classify modular rigidity over $X_0(N)$ across all $N \ge 3$, establishing constancy at $N = 3$, identical vanishing at $N = 4$, and an explicit three-term residue-jump expansion for all $N \ge 7$ with resonances at $N = 7, 8$.
+We introduce a weight-$0$ meromorphic elliptic reciprocity symbol $\mathcal{D}_{E,U}(a,c)$ attached to any complex elliptic curve $E/\C$ marked by a non-$2$-torsion point $U \in E[N]$ ($N \ge 3$). Comparing the cross-trace of $f_U(z) = y(z)/(x(z) - x_U)$ against its $\pm U$-translates cancels the principal residue at $O$ and yields the zero-constant reciprocity law $\mathcal{D}_{E,U}(a,c)/c + \mathcal{D}_{E,U}(c,a)/a = 0$. On $E_1 : y^2 = x^3 + 1$ with $U \in \ker[1-\omega]^*$, the normalized symbol $\mathcal{J}_{-3}(a,c) = \mathcal{D}_{E_1,U}(a,c)/(3\sqrt{-3}\,c)$ satisfies $\Z[\omega]$-integrality, a closed form at $a = 2$, a duplication-conjugation involution via finite Fourier self-duality, two linear quasi-periodicity laws, and an $O(\log N(c))$ Euclidean algorithm with norm contraction $19/25$. We prove global extremality $|\mathcal{J}_{-3}(a,c)| \le |\mathcal{J}_{-3}(2,c)|$ with strict uniqueness of the six extremal classes for $N(c) > 19$ ($N(c) = 19$ being the unique exceptional norm) and deduce unique mod-$p$ Voronoi lifting for $p \ge 11$. Finally, we classify modular rigidity over $X_1(N)$ across all $N \ge 3$, retaining descent to $X_0(N)$ at $N \in \{3, 4, 6\}$ (constancy at $N = 3$, identical vanishing at $N = 4$), exhibiting a two-generator obstruction to $X_0(5)$-descent at $N = 5$, and proving non-constancy for every $N \ge 5$ via an explicit three-term residue-jump expansion for all $N \ge 7$ with resonances at $N = 7, 8$.
 \end{abstract}
 
 \maketitle
@@ -62,7 +67,7 @@ Our main results fall into two parts:
 |\mathcal{J}_{-3}(a, c)| \;\le\; |\mathcal{J}_{-3}(2, c)| \;=\; \frac{|c - \epsilon_c|}{2\sqrt{3}} \;\le\; \frac{\sqrt{N(c)} + 1}{2\sqrt{3}}
 \]
 for every Eisenstein modulus $c$ with $\gcd(c, 6) = 1$, with strict uniqueness of the six extremal classes $\{-\eta, -2\eta : \eta \in \mu_3\} \pmod c$ for all $N(c) > 19$ ($N(c) = 19$ being the unique exceptional norm). As a consequence, on every prime-order curve $E_b/\F_p$ ($p \ge 11$), a single mod-$p$ residue determines $\mathcal{J}_+(k, \alpha) \in \Z[\omega]$ uniquely by Voronoi lifting (Corollary~\ref{cor:lifting}).
-\item \emph{Gaussian contrast and modular rigidity over $X_0(N)$ (Section~\ref{sec:rigidity}):} We contrast two $E_{-4} : y^2 = x^3 + x$ symbols (Proposition~\ref{prop:e4}) and prove a complete modular rigidity dichotomy for rational arguments $a, c \in \Z_{>0}$ across all torsion orders $N \ge 3$ (Theorem~\ref{thm:rigidity-jumps}): at $N = 3$, $\mathcal{I}_3(a, c) := \mathcal{D}_{E_\tau, U}(a, c)/(9c)$ is strictly constant on $X_0(3)$ and lies in $\Z$ (sharp at $\mathcal{I}_3(11, 5) = 1$); at $N = 4$, $\mathcal{D}_{E_\tau, U}(a, c) \equiv 0$ on $X_0(4)$; and for every $N \ge 5$, non-constancy holds at $U = \tau/N$, governed for all $N \ge 7$ by an explicit three-term cusp expansion proved via Cauchy residue jumps on five torus annuli, displaying arithmetic resonances at $N = 7$ and $N = 8$.
+\item \emph{Gaussian contrast and modular rigidity over $X_1(N)$ (Section~\ref{sec:rigidity}):} We contrast two $E_{-4} : y^2 = x^3 + x$ symbols (Proposition~\ref{prop:e4}) and prove a complete modular rigidity classification for rational arguments $a, c \in \Z_{>0}$ across all torsion orders $N \ge 3$ on $X_1(N)$ (Theorem~\ref{thm:rigidity-jumps}): the symbol depends on $U \in E_\tau[N]_{\mathrm{prim}}$ up to sign, descending to $X_0(N)$ for $N \in \{3, 4, 6\}$ where $(\Z/N\Z)^\times = \{\pm 1\}$; at $N = 3$, $\mathcal{I}_3(a, c) := \mathcal{D}_{E_\tau, U}(a, c)/(9c)$ is strictly constant on $X_0(3)$ and lies in $\Z$ (sharp at $\mathcal{I}_3(11, 5) = 1$); at $N = 4$, $\mathcal{D}_{E_\tau, U}(a, c) \equiv 0$ on $X_0(4)$; at $N = 5$, the two generators $U = \tau/5$ and $2U$ of the same cyclic subgroup have distinct cusp behavior ($9q^{-1/5} + 108 + O(q^{1/5})$ versus $63 + O(q^{1/5})$), obstructing descent to $X_0(5)$; and for every $N \ge 5$, there exist admissible $(a, c)$ giving non-constant functions on $X_1(N)$ at $U = \tau/N$, governed for all $N \ge 7$ by an explicit three-term cusp expansion proved via Cauchy residue jumps on five torus annuli, displaying arithmetic resonances at $N = 7$ and $N = 8$.
 \end{enumerate}
 
 \subsection{Relation to Prior Literature}
@@ -70,7 +75,7 @@ Several distinct families of elliptic Dedekind sums appear in the literature:
 \begin{itemize}
 \item \emph{Non-holomorphic Kronecker--Eisenstein sums:} Sczech~\cite{Sczech1984} lifted classical Dedekind sums to CM lattices via the non-holomorphic Eisenstein--Kronecker series $E_k(z, \Lambda)$ (see also Sczech's higher-rank Eisenstein cocycles~\cite{Sczech1993} and Weil~\cite{Weil1976}, Katz~\cite{Katz1976}), and Ito~\cite{Ito1987a,Ito1987b} studied weight-$3$ sums on $\Z[\omega]$ and Bianchi analogues of $\operatorname{Im}\log\eta$. Their reciprocity laws retain inhomogeneous Dedekind polynomials, and on $\Z[\omega]$ Sczech's untwisted weight-$2$ sum vanishes identically by $\mu_6$-equivariance. Recent work studies the distribution of these non-holomorphic sums: density on real-$j$ lattices~\cite{BerkopecEtAl2022}, equidistribution modulo~$1$~\cite{KlingerLoganWong2024}, graph density~\cite{BartellEtAl2024}, and Gaussian limiting distributions~\cite{BordignonMinelli2026}.
 \item \emph{Meromorphic Jacobi-form and Kronecker-series Dedekind sums:} Egami~\cite{Egami1995} introduced elliptic analogues of multiple Dedekind sums via a weight-$1$ meromorphic Jacobi form for $\Gamma_0(2)$; Bayad~\cite{Bayad2001} and Bayad--Simsek~\cite{BayadSimsek2011} extended these to two-variable Jacobi-form sums and Barnes zeta values; Fukuhara--Yui~\cite{FukuharaYui2004} studied elliptic Apostol sums of nonzero modular weight; Machide~\cite{Machide2008} constructed generalized Dedekind--Rademacher analogues from Kronecker double series; and Shibukawa~\cite{Shibukawa2020a,Shibukawa2020b} derived explicit formulas and Fukuhara-type Laurent reciprocity laws for Egami's sum. Our translate-defect construction cancels the principal residue at $O$ against $\pm U$ ($N \ge 3$), giving a weight-$0$ meromorphic symbol with zero reciprocity polynomial.
-\item \emph{Modular functions from Weierstrass $\wp$-functions:} Ishii--Kobayashi~\cite{IshiiKobayashi2011} construct modular functions on $\Gamma_0(N)$ and $\Gamma_1(N)$ from Weierstrass $\wp$-functions and evaluate singular values; our $X_0(N)$ rigidity dichotomy, exact $N \ge 7$ residue-jump expansion, Eisenstein integrality, finite-Fourier involution, and global extremality do not appear there.
+\item \emph{Modular functions from Weierstrass $\wp$-functions:} Ishii--Kobayashi~\cite{IshiiKobayashi2011} construct modular functions on $\Gamma_0(N)$ and $\Gamma_1(N)$ from Weierstrass $\wp$-functions and evaluate singular values; our $X_1(N)$ rigidity classification (with $X_0(N)$ descent at $N = 3, 4, 6$), exact $N \ge 7$ residue-jump expansion, Eisenstein integrality, finite-Fourier involution, and global extremality do not appear there.
 \end{itemize}
 
 Section~\ref{sec:comp} collects all computational verification tables and archival reproduction details; Appendix~\ref{app:lean} records the exact scope of the supporting Lean~4 algebraic and real-inequality lemmas.
@@ -78,7 +83,7 @@ Section~\ref{sec:comp} collects all computational verification tables and archiv
 \section{Zero-Constant Holomorphic Reciprocity}\label{sec:reciprocity}
 
 \begin{theorem}[Zero-Constant Reciprocity]\label{thm:universal}
-Let $E/\C : y^2 = x^3 + Ax + B$ be an elliptic curve with $(x(z), y(z)) = (\wp(z), \tfrac{1}{2}\wp'(z))$, and let $U = (x_U, y_U) \in E[N]$ ($N \ge 3$) be a non-$2$-torsion point ($y_U \neq 0$). Put $f_U(z) := y(z)/(x(z) - x_U) \in \C(E)$. For any coprime nonzero endomorphisms $a, c \in \End(E)$ with $\gcd(\deg(ac), 2) = 1$ preserving $\{\pm U\}$ (i.e.\ $aU, cU \in \{\pm U\}$), define
+Let $E/\C : y^2 = x^3 + Ax + B$ be an elliptic curve with $(x(z), y(z)) = (\wp(z), \tfrac{1}{2}\wp'(z))$, and let $U = (x_U, y_U) \in E[N]$ ($N \ge 3$) be a non-$2$-torsion point ($y_U \neq 0$). Put $f_U(z) := y(z)/(x(z) - x_U) \in \C(E)$. For any nonzero endomorphisms $a, c \in \End(E)$ that are coprime in the sense $(a) + (c) = \End(E)$ (i.e.\ $ua + vc = 1$ for some $u, v \in \End(E)$), with $\gcd(\deg(ac), 2) = 1$ and $aU, cU \in \{\pm U\}$, define
 \begin{equation}\label{eq:def-D}
 \mathcal{D}_{E,U}(a,c) \;:=\; \sum_{P \in \ker[c]^*} \left[\frac{f_U(aP)}{f_U(P)}
 - \frac{1}{2}\!\left(\frac{f_U(a(P+U))}{f_U(P+U)} + \frac{f_U(a(P-U))}{f_U(P-U)}\right)\right].
@@ -97,7 +102,7 @@ Since $y_U \neq 0$, we have $\operatorname{div}(f_U) = (T_1)+(T_2)+(T_3)-(O)-(U)
 \[
 \Res_O(H_U) + \Res_{+U}(H_U) + \Res_{-U}(H_U) \;=\; -\frac{1}{ac} + \frac{1}{2ac} + \frac{1}{2ac} \;=\; 0.
 \]
-\item \emph{Disjoint torsion poles:} Because $a$ and $c$ are coprime, $\ker[a]^* \cap \ker[c]^* = \emptyset$. The remaining poles of $H_U$ are simple poles at $\ker[c]^* \cup (\pm U + \ker[c]^*)$, whose residues sum to $-\mathcal{D}_{E,U}(a,c)/c$, and at $\ker[a]^* \cup (\pm U + \ker[a]^*)$, whose residues sum to $-\mathcal{D}_{E,U}(c,a)/a$.
+\item \emph{Disjoint torsion poles:} Suppose $Q \in E(\C)$ satisfies $aQ, cQ \in \{O, \pm U\}$, and write $aQ = \alpha_0 U$, $cQ = \gamma_0 U$ with $\alpha_0, \gamma_0 \in \{0, 1, -1\}$. Commutativity of $\End(E)$ yields $\varepsilon_c \alpha_0 U = c(aQ) = a(cQ) = \varepsilon_a \gamma_0 U$; since $2U \neq O$, this forces $\varepsilon_c \alpha_0 = \varepsilon_a \gamma_0$. Putting $V := (\varepsilon_a \alpha_0)U = (\varepsilon_c \gamma_0)U \in \{O, \pm U\}$ gives $a(Q - V) = c(Q - V) = O$, whence $Q - V = (ua + vc)(Q - V) = O$ and $Q = V \in \{O, \pm U\}$. Similarly, if $Q \in E[2]^*$ and $cQ \in \{O, \pm U\}$, then $2(cQ) = O$ forces $cQ = O$, contradicting $\gcd(\deg(c), 2) = 1$. Thus the remaining poles of $H_U$ are simple and lie on the disjoint sets $\ker[c]^* \cup (\pm U + \ker[c]^*)$, whose residues sum to $-\mathcal{D}_{E,U}(a,c)/c$, and $\ker[a]^* \cup (\pm U + \ker[a]^*)$, whose residues sum to $-\mathcal{D}_{E,U}(c,a)/a$.
 \end{itemize}
 By the Cauchy residue theorem on $\C/\Lambda$, the sum of all residues vanishes, proving~\eqref{eq:zero-const}.
 \end{proof}
@@ -108,20 +113,22 @@ In any commutative integral domain $R$, if $ua + vc = 1$, $a, c \neq 0$, and $a 
 
 \section{The Eisenstein Symbol \texorpdfstring{$\mathcal{J}_{-3}(a,c)$}{J(-3)(a,c)}: Integrality, Involution, and Extremality}\label{sec:eisenstein}
 
-Specialize Theorem~\ref{thm:universal} to the equianharmonic curve $E_1 : y^2 = x^3 + 1$ ($\End(E_1) = \Z[\omega]$, $\omega = \frac{-1+\sqrt{-3}}{2}$, $\theta := 1 - \omega$) with $U_1 = (0, 1) \in \ker[\theta]^*$, so $f_{U_1} = y/x$. By isomorphism scaling $(x, y) \mapsto (b^{1/3} x, b^{1/2} y)$, $\mathcal{D}_{E_b, U_b}(a, c) = \mathcal{D}_{E_1, U_1}(a, c)$ is independent of the sextic twist $E_b : y^2 = x^3 + b$ ($b \in \C^\times$, $U_b = (0, \sqrt{b})$). For any $a, c \in \Z[\omega]$ with $\gcd(a, c) = 1$, $\gcd(c, 6) = 1$, and $\theta \nmid a$, define
+Specialize Theorem~\ref{thm:universal} to the equianharmonic curve $E_1 : y^2 = x^3 + 1$ ($\End(E_1) = \Z[\omega]$, $\omega = \frac{-1+\sqrt{-3}}{2}$, $\theta := 1 - \omega$) with $U_1 = (0, 1) \in \ker[\theta]^*$, so $f_{U_1} = y/x$. By isomorphism scaling $(x, y) \mapsto (b^{1/3} x, b^{1/2} y)$, $\mathcal{D}_{E_b, U_b}(a, c) = \mathcal{D}_{E_1, U_1}(a, c)$ is independent of the sextic twist $E_b : y^2 = x^3 + b$ ($b \in \C^\times$, $U_b = (0, \sqrt{b})$). Whenever $\gcd(c, 6) = 1$, $\gcd(a, c) = 1$, and $\theta \nmid a$, multiplication by $a$ permutes $\ker[c]^*$ and preserves $\{\pm U_1\}$ while $c$ is odd, so the defining sum~\eqref{eq:def-D} extends directly to even $a$ as well (only the reciprocity identity $\mathcal{J}_{-3}(a, c) + \mathcal{J}_{-3}(c, a) = 0$ requires $\gcd(a, 2) = 1$). For all such $a, c \in \Z[\omega]$, define
 \[
 \mathcal{J}_{-3}(a,c) \;:=\; \frac{\mathcal{D}_{E_1, U_1}(a,c)}{3\sqrt{-3}\,c}.
 \]
 
 \begin{remark}[Branch Dependence Modulo $\theta c$]\label{rem:branch}
-In~\eqref{eq:def-D}, the terms $aP$ ($P \in \ker[c]^*$) depend solely on $a \bmod c$, whereas $aU_1 \in \{+U_1, -U_1\}$ depends on $a \bmod \theta$: $aU_1 = +U_1 \iff a \equiv 1 \pmod{\theta}$ and $aU_1 = -U_1 \iff a \equiv -1 \pmod{\theta}$. Hence $\mathcal{D}_{E_1, U_1}(a,c)$ is well-defined on $\Z[\omega]/(\theta c)$, not merely mod~$c$. For example, on $E_7/\F_{43}$ ($n = 31$, $\alpha = 6 + \omega$), both $a = 1$ and $a = 125 = 1 + 4\cdot 31$ satisfy $a \equiv 1 \pmod{\alpha}$ and $\gcd(a, 6) = 1$, yet $a = 1$ gives $\mathcal{D}(1, \alpha) \equiv 0 \pmod{43}$, whereas $a = 125 \equiv -1 \pmod{\theta}$ gives $\mathcal{D}(125, \alpha) \equiv 34 \pmod{43}$. Because $f_{U_1}(-z) = -f_{U_1}(z)$ is odd, $\mathcal{D}_{E_1, U_1}(-a, c) = -\mathcal{D}_{E_1, U_1}(a, c)$.
+In~\eqref{eq:def-D}, the terms $aP$ ($P \in \ker[c]^*$) depend solely on $a \bmod c$, whereas $aU_1 \in \{+U_1, -U_1\}$ depends on $a \bmod \theta$: $aU_1 = +U_1 \iff a \equiv 1 \pmod{\theta}$ and $aU_1 = -U_1 \iff a \equiv -1 \pmod{\theta}$. Hence $\mathcal{D}_{E_1, U_1}(a,c)$ is well-defined on $(\Z[\omega]/(\theta c))^\times$, not merely on $(\Z[\omega]/(c))^\times$. For example, on $E_7/\F_{43}$ ($n = 31$, $\alpha = 6 + \omega$), both $a = 1$ and $a = 125 = 1 + 4\cdot 31$ satisfy $a \equiv 1 \pmod{\alpha}$ and $\gcd(a, 6) = 1$, yet $a = 1$ gives $\mathcal{D}(1, \alpha) \equiv 0 \pmod{43}$, whereas $a = 125 \equiv -1 \pmod{\theta}$ gives $\mathcal{D}(125, \alpha) \equiv 34 \pmod{43}$. Because $f_{U_1}(-z) = -f_{U_1}(z)$ is odd, $\mathcal{D}_{E_1, U_1}(-a, c) = -\mathcal{D}_{E_1, U_1}(a, c)$.
 \end{remark}
 
 For any $c \in \Z[\omega]$ with $\gcd(c, 6) = 1$ and $k \in (\Z[\omega]/c)^\times$, we therefore define the \emph{positive branch} unambiguously by
 \begin{equation}\label{eq:def-jplus}
-\mathcal{J}_+(k, c) \;:=\; \mathcal{J}_{-3}(a, c)
-\qquad\text{for any } a \in \Z[\omega] \text{ with } a \equiv k \pmod{c},\; a \equiv 1 \pmod{\theta}.
+\mathcal{D}_+(k, c) \;:=\; \mathcal{D}_{E_1, U_1}(a, c),
+\qquad
+\mathcal{J}_+(k, c) \;:=\; \frac{\mathcal{D}_+(k, c)}{3\sqrt{-3}\,c} \;=\; \mathcal{J}_{-3}(a, c)
 \end{equation}
+for any $a \in \Z[\omega]$ with $a \equiv k \pmod{c}$ and $a \equiv 1 \pmod{\theta}$.
 Since $\gcd(\theta, c) = 1$, these congruences determine a unique class modulo $\theta c$, admitting three nonzero residue classes modulo $2$ in $\Z[\omega]/(2) \cong \F_4$ and hence three coprime-to-$2$ lifts modulo $2\theta c$, all yielding the same value of $\mathcal{D}_{E_1, U_1}(a,c)$. The negative branch ($a \equiv -1 \pmod{\theta}$) obeys $\mathcal{J}_-(k, c) = -\mathcal{J}_+(-k, c)$. In particular, $\mathcal{J}_+(1, c) = 0$, while $a = 2 \equiv -1 \pmod{\theta}$ lies on the negative branch, so $\mathcal{J}_+(-2, c) = -\mathcal{J}_{-3}(2, c)$.
 
 \subsection{Rational Formula on Twists \texorpdfstring{$E_b$}{Eb} and Closed Form at \texorpdfstring{$a = 2$}{a = 2}}
@@ -140,7 +147,7 @@ On the positive branch ($\varepsilon = +1$), pairing $\{P, -P\}$ via $H^* = \ker
 &\;=\; \frac{6b}{\sqrt{-3}\,c}\sum_{P \in H^*} \frac{x(P)\bigl(y(kP)-y(P)\bigr)}{x(kP)\,y(P)\,\bigl(8b - x(P)^3\bigr)} \\
 &\;=\; -\frac{3b}{2\sqrt{-3}\,c}\sum_{P \in H^*} \frac{x(P)^2\bigl(y(kP)-y(P)\bigr)}{x(kP)\,y(P)^3\,x(2P)}.
 \end{align*}
-Over $\F_p$ with $\bigl(\frac{b}{p}\bigr) = -1$ (for instance $b = 7$ when $(7/p) = -1$), the denominator $8b - x^3 = 9b - y^2$ never vanishes on $E_b(\F_p)$. In the formal group parameter $t = -x/y$, the summand vanishes to order~$6$: $9b(k^2 - k^{-1})t^6 + O(t^{12})$.
+Over $\F_p$ with $\bigl(\frac{b}{p}\bigr) = -1$ (for instance $b = 7$ when $(7/p) = -1$), the denominator $8b - x^3 = 9b - y^2$ never vanishes on $E_b(\F_p)$. Over any field $K$ of characteristic~$0$ or characteristic~$> 3$, for any fixed separable endomorphism lift $a$ with nonzero tangent multiplier $d \in K^\times$ ($[a]^*\!\bigl(\frac{dx}{2y}\bigr) = d\,\frac{dx}{2y}$), the full summand in~\eqref{eq:pure-fp} expands in the formal group parameter $t = -x/y$ as $9b(\varepsilon d^2 - d^{-1})t^6 + O(t^{12})$, hence vanishes to order at least~$6$ on the positive branch $\varepsilon = +1$ (with exact order~$6$ whenever $d^3 \neq 1$; inseparable multipliers such as $k = p$ on an ordinary curve over $\F_p$ can produce poles at $O$ even though the finite sum over $\ker[c]^*$ remains well-defined).
 \item \emph{Closed-form evaluation at $a = 2$:}
 \begin{equation}\label{eq:j2}
 \mathcal{J}_{-3}(2, c) \;=\; -\frac{\epsilon_c^{-2}(c - \epsilon_c)}{2\sqrt{-3}} \;\in\; \Z[\omega],
@@ -182,7 +189,7 @@ W_\varepsilon(P) \;:=\; \frac{9\,(x/X)\,(\varepsilon y - Y)}{y\,(y^2 - 9)}.
 \end{equation}
 Because $E_1$, $\ker[c]^*$, and $a \in \Z[\omega]$ are defined over $\Q(\omega)$, Galois invariance over $\Q(\omega)$ gives $\mathcal{D}(a, c) \in \Q(\omega)$. Let $K/\Q(\omega)$ be a finite Galois extension containing all coordinates of $\ker[c]$, $2^{1/3}$, and $3^{1/4}$. We bound the valuation $v(\mathcal{D}(a, c))$ at every finite place $v$ of $K$ (normalized so $v(\ell) = 1$ for $v \mid \ell$):
 \begin{enumerate}
-\item \emph{Good places $v \mid \ell$ ($\ell \ge 5$):} Since $\Delta(E_1) = -432 = -2^4\cdot 3^3$, $E_1$ has good reduction at $v$. Let $\widehat{E}_1(\mathfrak{m}_v)$ denote the kernel of reduction, and let $\mathfrak{q}$ be the prime ideal of $\Z[\omega]$ above $\ell$ acting as a uniformizer on $\mathrm{Lie}(E_1) \otimes \mathcal{O}_v$.
+\item \emph{Good places $v \mid \ell$ ($\ell \ge 5$):} Since $\Delta(E_1) = -432 = -2^4\cdot 3^3$, $E_1$ has good reduction at $v$. Let $\widehat{E}_1(\mathfrak{m}_v)$ denote the kernel of reduction, and let $\mathfrak{q} := \mathfrak{m}_v \cap \Z[\omega]$ under the fixed embedding $\Z[\omega] \hookrightarrow \mathcal{O}_v$ (so any $d \in \Z[\omega]$ with $\mathfrak{q} \nmid d$ has $v(d) = 0$ and induces an automorphism of $\widehat{E}_1(\mathfrak{m}_v)$).
   \begin{itemize}
   \item \emph{Case $\mathfrak{q} \nmid c$:} Then $\ker[c] \cap \widehat{E}_1(\mathfrak{m}_v) = \{O\}$, so every $P \in \ker[c]^*$ (and $aP$) reduces to a nonzero point of order dividing $N(c)$, prime to $6$. In particular $\widetilde{P}$ is neither $2$-torsion ($\widetilde{y} = 0$), $3$-torsion ($\widetilde{x} = 0$), nor $6$-torsion ($\widetilde{y}^2 = 9$, since $y^2 = 9$ on $E_1$ forces $x(2P) = 0$, i.e.\ $2P = \pm U_1$ and $6P = O$). Hence $v(x) = v(X) = v(y) = v(y^2 - 9) = 0$ and $v(W_\varepsilon(P)) \ge 0$.
   \item \emph{Case $\mathfrak{q} \mid c$:} Since $\gcd(a, c) = 1$, $\mathfrak{q} \nmid a$, so $v(a) = 0$ and multiplication by $a$ is an automorphism of $\widehat{E}_1(\mathfrak{m}_v)$ preserving $v(t(aP)) = v(t(P))$. If $P \notin \widehat{E}_1(\mathfrak{m}_v)$, then $v(W_\varepsilon(P)) \ge 0$ as above. If $P \in \widehat{E}_1(\mathfrak{m}_v)$ with $v(t(P)) = r > 0$, then $v(t(aP)) = r$, whence $v(x) = v(X) = -2r$, $v(y) = v(Y) = -3r$, $v(x/X) = 0$, $v(\varepsilon y - Y) \ge -3r$, and $v(y(y^2 - 9)) = -9r$, yielding $v(W_\varepsilon(P)) \ge +6r > 0$.
@@ -207,16 +214,16 @@ For any nonzero $\tilde{c} \in \Z[\omega]$, define the canonical non-degenerate 
 \psi_{\tilde{c}}(P, Q) \;:=\; \exp\!\Bigl(B\bigl(\tilde{c} P \bar{Q} - \bar{\tilde{c}} \bar{P} Q\bigr)\Bigr)
 \qquad (P \in \ker[\tilde{c}],\; Q \in \ker[\bar{\tilde{c}}]),
 \]
-which obeys $\psi_{\tilde{c}}(aP, Q) = \psi_{\tilde{c}}(P, \bar{a}Q)$, and define the twisted Eisenstein--Kronecker cross-sum (cf.~\cite{Weil1976,Katz1976})
+which obeys $\psi_{\tilde{c}}(aP, Q) = \psi_{\tilde{c}}(P, \bar{a}Q)$. When $\gcd(\tilde{c}, 2) = 1$, define the twisted Eisenstein--Kronecker cross-sum (cf.~\cite{Weil1976,Katz1976})
 \[
 K_Z(a, \tilde{c}) \;:=\; \sum_{P \in \ker[\tilde{c}]^*} \frac{Z(aP)}{f(P)} \qquad (a \in (\Z[\omega]/\tilde{c})^\times),
 \]
-with the convention $1/f(P) = 0$ at $P \in \{O, \pm U_1\}$.
+with the convention $1/f(P) = 0$ at $P \in \{O, \pm U_1\}$ (the condition $\gcd(\tilde{c}, 2) = 1$ excludes the $2$-torsion zeros of $f$).
 
 \begin{lemma}[Twisted Distribution and Finite Fourier Self-Duality]\label{lem:fourier-duality}
 Let $\tilde{c} \in \Z[\omega]$ satisfy $\gcd(\tilde{c}, 2) = 1$, and let $\delta_{\tilde{c}} \in \mu_3$ be the unique cube root of unity with $\tilde{c} \equiv \delta_{\tilde{c}} \pmod 2$. For every $Q \in \ker[\bar{\tilde{c}}]^*$:
 \begin{enumerate}
-\item For all $w \in \C$,
+\item As an identity of meromorphic functions of $w \in \C$,
 \begin{equation}\label{eq:phi-Q}
 \Phi_Q(w) \;:=\; \sum_{P \in \ker[\tilde{c}]} Z(w + P)\,\psi_{\tilde{c}}(P, Q)
 \;=\; \tilde{c}\,\frac{\sigma(\tilde{c} w + Q)}{\sigma(\tilde{c} w)\,\sigma(Q)}\,e^{-\tilde{c} w(\zeta(Q) - Z(Q))}.
@@ -294,7 +301,7 @@ Z(z) + Z(z + U_1) + Z(z - U_1) \;=\; \theta\,Z(\theta z),
 \[
 \ker[\theta c]^\circ \;:=\; \ker[\theta c] \setminus \ker[\theta] \;=\; \ker[c]^* \;\sqcup\; (\ker[c]^* + U_1) \;\sqcup\; (\ker[c]^* - U_1),
 \]
-on which $f(P')$, $f(aP')$, $Z(aP')$, and $Z(\theta a P')$ are finite and nonzero. Hence for any $a \in (\Z[\omega]/\theta c)^\times$,
+on which $f(P')$ is finite and nonzero, and $f(aP')$, $Z(aP')$, and $Z(\theta a P')$ are finite. Hence for any $a \in (\Z[\omega]/\theta c)^\times$,
 \[
 \mathcal{D}_{E_1, U_1}(a, c)
 \;=\; \frac{3}{2}\sum_{P \in \ker[c]^*} \frac{f(aP)}{f(P)} \;-\; \frac{1}{2}\sum_{P' \in \ker[\theta c]^\circ} \frac{f(aP')}{f(P')}.
@@ -369,11 +376,11 @@ since $\delta_c\epsilon_c^2 = 1$ and $\overline{\chi_2(r)^2} = \chi_2(r)$.
 Subtracting $H_{r, c'}$ minus $H_{r, c}$ and dividing by $3\sqrt{-3}$ proves~\eqref{eq:dual-shift}.
 
 \emph{Case 2b ($\theta \mid r$, $r \neq 0$).} Here $rU_1 = O$, and $f_{U_1}(w) + f_{U_1}(w + U_1) + f_{U_1}(w - U_1) \equiv 0$ on $E_1$. Define
-\[
-\widetilde{H}_{r, c}(z)
-\;:=\; \frac{2}{3}\left(\frac{f_{U_1}(2z)}{f_{U_1}(rz)} - \frac{1}{2}\frac{f_{U_1}(2z + U_1)}{f_{U_1}(rz + U_1)} - \frac{1}{2}\frac{f_{U_1}(2z - U_1)}{f_{U_1}(rz - U_1)}\right) f_{U_1}(cz)
-\;=\; \frac{2}{3}\Bigl(A_0(z) - \tfrac{1}{2}A_+(z) - \tfrac{1}{2}A_-(z)\Bigr).
-\]
+\begin{align*}
+\widetilde{H}_{r, c}(z) &
+\;:=\; \frac{2}{3}\left(\frac{f_{U_1}(2z)}{f_{U_1}(rz)} - \frac{1}{2}\frac{f_{U_1}(2z + U_1)}{f_{U_1}(rz + U_1)} - \frac{1}{2}\frac{f_{U_1}(2z - U_1)}{f_{U_1}(rz - U_1)}\right) f_{U_1}(cz) \\
+&\;=\; \frac{2}{3}\Bigl(A_0(z) - \tfrac{1}{2}A_+(z) - \tfrac{1}{2}A_-(z)\Bigr).
+\end{align*}
 For each $Q \in \ker[c]^*$, summing residues across $\{Q, Q+U_1, Q-U_1\}$ and setting $P = rQ$ gives total $\ker[c]^* + \ker[\theta]$ residue $-\mathcal{D}_+(2r^{-1}, c)/c$. At $\{O, \pm U_1\}$, each of $A_0, A_+, A_-$ has residue sum $-\frac{3r}{4c}$, so $\widetilde{H}_{r, c}$ has zero shared-pole residue. Outside $\{O, \pm U_1\} \cup (\ker[c]^* + \ker[\theta])$, all zeros of $f_{U_1}(rz)$ and $f_{U_1}(rz \pm U_1)$ and all remaining poles of $A_\pm$ lie in $\ker[2\theta r]$ ($A_\pm$ are regular at $T_j$), so all remaining residues of $A_\pm$ and all remaining residues of $A_0$ outside $E_1[2]^* + \ker[\theta]$ cancel between $c'$ and $c$. On $A_0$ at $E_1[2]^* + \ker[\theta]$: if $2 \mid r$, $r(T_j + \sigma U_1) = O$ cancels all poles of $f_{U_1}(2z)$; if $2 \nmid r$, $A_0$ has a simple pole at $T_j$ of residue $-\frac{1}{2}(c/r)\epsilon_c^{-2}\chi_2(r)^2$, and a double pole at $T_j + \sigma U_1$ ($\sigma \in \{\pm 1\}$) where $f_{U_1}(2z) = \frac{1}{4w} + c_0 + O(w)$ and $f_{U_1}(rz) = r f_{U_1}'(rT_j)w + O(w^3)$, whose linear-in-$c$ residue summed over $\sigma = \pm 1$ is
 \[
 \frac{c\bigl(f_{U_1}'(cT_j + U_1) + f_{U_1}'(cT_j - U_1)\bigr)}{4r f_{U_1}'(rT_j)} \;=\; -\frac{c\,f_{U_1}'(cT_j)}{4r f_{U_1}'(rT_j)} \;=\; -\frac{1}{4}\,\frac{c}{r}\,\epsilon_c^{-2}\chi_2(r)^2
@@ -414,7 +421,7 @@ Moreover, for every $c$ with $N(c) > 19$, equality $|\mathcal{J}_+(k, c)| = |\ma
 \begin{proof}
 We proceed by strong induction on $N(c)$.
 
-\emph{Base case ($1 < N(c) \le 2{,}500$).} Up to $\mu_6$-associates (which preserve $|\mathcal{J}_{-3}|$ by Theorem~\ref{thm:e7}(1)), every modulus $c$ with $\gcd(c, 6) = 1$ has a unique primary representative $c \equiv 1 \pmod{2\theta}$. There are $752$ such primary moduli with $1 < N(c) \le 2{,}500$, encompassing $875{,}772$ coprime positive-branch pairs $(a, c)$. Exhaustive exact-integer computation via Theorem~\ref{thm:ologn-euclid} (archived in the companion code release; Section~\ref{sec:comp}) verifies~\eqref{eq:global-ext} for all $875{,}772$ pairs with zero violations and confirms that $N(c) = 19$---realized by $c = 3 - 2\omega = 1 + 2\theta$ and $c = 5 + 2\omega = 1 - 2\omega^2\theta$, each having $|\mathcal{J}_{-3}(2, c)| = 1$ and six additional unit-norm ties---is the unique exceptional norm with ties outside $\{-\eta, -2\eta : \eta \in \mu_3\}$.
+\emph{Base case ($N(c) \le 2{,}500$).} At $N(c) = 1$ ($c \in \mu_6$), $\ker[c]^* = \emptyset$ and $c = \epsilon_c$, so both sides of~\eqref{eq:global-ext} vanish identically. For $1 < N(c) \le 2{,}500$, up to $\mu_6$-associates (which preserve $|\mathcal{J}_{-3}|$ by Theorem~\ref{thm:e7}(1)), every modulus $c$ with $\gcd(c, 6) = 1$ has a unique primary representative $c \equiv 1 \pmod{2\theta}$. There are $752$ such primary moduli with $1 < N(c) \le 2{,}500$, encompassing $875{,}772$ coprime positive-branch pairs $(a, c)$. Exhaustive exact-integer computation via Theorem~\ref{thm:ologn-euclid} (archived in the companion code release; Section~\ref{sec:comp}) verifies~\eqref{eq:global-ext} for all $875{,}772$ pairs with zero violations and confirms that $N(c) = 19$---realized by $c = 3 - 2\omega = 1 + 2\theta$ and $c = 5 + 2\omega = 1 - 2\omega^2\theta$, each having $|\mathcal{J}_{-3}(2, c)| = 1$ and six additional unit-norm ties---is the unique exceptional norm with ties outside $\{-\eta, -2\eta : \eta \in \mu_3\}$.
 
 \emph{Induction step ($N(c) \ge 2{,}500$, so $|c| \ge 50$).} Assume $|\mathcal{J}_{-3}(a', c')| \le (|c'| + 1)/(2\sqrt{3})$ holds for all $c'$ with $N(c') < N(c)$. Replace $a$ by its nearest remainder modulo $\theta c$ (if $N(a) = 1$, $\mathcal{J}_{-3}(a, c) = 0$); any nearest quotient $c = c' + d q$ obeys $|c'| \le |d|/\sqrt{3}$ and $|q| \le |c|/|d| + 1/\sqrt{3}$.
 \begin{itemize}
@@ -424,7 +431,7 @@ We proceed by strong induction on $N(c)$.
 \[
 |\mathcal{J}_{-3}(a, c)| \;\le\; |q| + |\mathcal{J}_{-3}(a, c')| \;\le\; \frac{|c|}{\sqrt{3}|a|} + \frac{1}{\sqrt{3}} + \frac{|a| + 1}{2\sqrt{3}} \;<\; \frac{|c| - 1}{2\sqrt{3}}
 \]
-for all $|c| \ge 50$ (the endpoint inequality at $|a| = \sqrt{19/25}\,|c|$ holds for $|c| > 49.2$).
+for all $|c| \ge 50$ (since $x \mapsto 2|c|/x + x$ is convex on $[4, \sqrt{19/25}\,|c|]$, it suffices to check the two endpoints: $x = 4$ holds for $|c| > 16$, and $x = \sqrt{19/25}\,|c|$ holds for $|c| > 49.1$).
 \item \emph{Case 3a ($N(a) > \frac{19}{25} N(c)$, $N(r) = 1$):} Writing $a = \eta c + r$ with $r \in \mu_6$ and $\theta \nmid a$, the positive branch forces $r \equiv -1 \pmod{\theta}$, i.e.\ the three dual extremal classes $k \in \{-1, -\omega, -\omega^2\} \pmod c$, where Theorem~\ref{thm:involution} gives $|\mathcal{J}_+(r, c)| = |\mathcal{J}_+(2r^{-1}, c)| = |\mathcal{J}_{-3}(2, c)|$.
 \item \emph{Case 3b ($N(a) > \frac{19}{25} N(c)$, $r$ even):} By Lemma~\ref{lem:voronoi-corner}, $|r| < \frac{2}{5}|c|$, so $d = 2\theta r$ gives $|c'| \le 2|r| < \frac{4}{5}|c|$ and $\chi_2(r) = 0$ in~\eqref{eq:diag-qp}; induction gives $|\mathcal{J}_{-3}(a, c)| \le (2|r| + 1)/(2\sqrt{3}) < (|c| - 1)/(2\sqrt{3})$.
 \item \emph{Case 3c ($N(a) > \frac{19}{25} N(c)$, $r$ odd, $N(r) > 1$):} Since $2$ is inert, $N(r) \ge 3$, so $\sqrt{3} \le |r| < \frac{2}{5}|c|$. Applying~\eqref{eq:diag-qp} with $d = 2\theta r$ ($|d| = 2\sqrt{3}|r|$, $|c'| \le 2|r| < |c|$) and induction gives
@@ -433,7 +440,7 @@ for all $|c| \ge 50$ (the endpoint inequality at $|a| = \sqrt{19/25}\,|c|$ holds
 \;\le\; |q| + |\mathcal{J}_{-3}(\eta c' + r, c')|
 \;\le\; \frac{|c|}{2\sqrt{3}|r|} + \frac{1}{\sqrt{3}} + \frac{2|r| + 1}{2\sqrt{3}} \;<\; \frac{|c| - 1}{2\sqrt{3}}
 \]
-for all $|c| \ge 50$.
+for all $|c| \ge 50$ (since $x \mapsto |c|/x + 2x$ is convex on $[\sqrt{3}, \frac{2}{5}|c|]$, testing endpoints gives $|c| > 17.7$ at $x = \sqrt{3}$ and $|c| > 32.5$ at $x = \frac{2}{5}|c|$).
 \end{itemize}
 In every non-extremal case, $|\mathcal{J}_{-3}(a, c)| < (|c| - 1)/(2\sqrt{3}) \le |c - \epsilon_c|/(2\sqrt{3}) \le (|c| + 1)/(2\sqrt{3})$, completing the induction and strict uniqueness.
 \end{proof}
@@ -456,7 +463,7 @@ By Hasse's bound, $\sqrt{n} \le \sqrt{p} + 1$; for $p \ge 11$, $(\sqrt{p} + 2)/(
 On $E_{-4}: y^2 = x^3 + x$ ($\End(E_{-4}) = \Z[i]$):
 \begin{enumerate}
 \item For $Q_1 = (1, \sqrt{2}) \in E_{-4}[4]$ and $f_{Q_1} = y/(x-1)$ (simple zeros at $T_0, T_{\pm i}$), the algebraic shift identity $f_{Q_1}(P + Q_1) = (x+1)(\sqrt{2}\,x - y)/(2x(x-1))$ and its radical-free $\pm Q_1$-average cancellation hold over any field of characteristic $\neq 2$. For coprime Gaussian integers $a \equiv c \equiv 1 \pmod 2$ on the positive branch $a Q_1 = +Q_1$, the symbol $\mathcal{K}_{-4}(a,c) := \mathcal{D}_{Q_1}(a,c)/(4ic)$ satisfies $\mathcal{K}_{-4}(a,c) + \mathcal{K}_{-4}(c,a) = 0$ by Theorem~\ref{thm:universal}.
-\item For the $\mu_4$-equivariant generator $g(z) = xy/(x^2+1)$ ($\operatorname{div}(g) = 3(T_0)-(O)-(T_{+i})-(T_{-i})$), the shift identity $g(P+T_{+i}) = -y(x+i)/(2x(x-i))$ and its pure-$\Q$ cancellation hold identically; its triple zero at $T_0$ creates $O(n^{3/2})$ near-pole terms in the corresponding torsion sum, in sharp contrast to the logarithmic RMS growth of $\mathcal{K}_{-4}$ (Section~\ref{sec:comp}).
+\item For the $\mu_4$-equivariant generator $g(z) = xy/(x^2+1)$ ($\operatorname{div}(g) = 3(T_0)-(O)-(T_{+i})-(T_{-i})$), the shift identity $g(P+T_{+i}) = -y(x+i)/(2x(x-i))$ and its pure-$\Q$ cancellation hold identically; its triple zero at $T_0$ creates $O(n^{3/2})$ near-pole terms in the corresponding torsion sum, in sharp contrast to the empirical logarithmic RMS growth of $\mathcal{K}_{-4}$ (Section~\ref{sec:comp}).
 \end{enumerate}
 \end{proposition}
 
@@ -464,12 +471,22 @@ On $E_{-4}: y^2 = x^3 + x$ ($\End(E_{-4}) = \Z[i]$):
 On $E_{-7}: y^2 = x^3 - 35x + 98$ ($\mathcal{O}_{-7} = \Z[\frac{1+\sqrt{-7}}{2}]$), summing $\mathcal{D}_{U_j}(a,c)$ over the three Galois-conjugate pairs $\pm U_j \in \ker[\sqrt{-7}]^*/\{\pm 1\}$ eliminates the cubic irrationality $x(U_j)$; numerically, $\mathcal{J}_{-7}(a,c) = \frac{1}{\sqrt{-7}\,c}\sum_{j=1}^3 \mathcal{D}_{U_j}(a,c)$ lies in $\mathcal{O}_{-7}$ and obeys zero-constant reciprocity to $100$-digit precision.
 \end{remark}
 
-\begin{theorem}[Modular Rigidity Dichotomy and $N \ge 7$ Residue-Jump Expansion]\label{thm:rigidity-jumps}
-Let $E_\tau = \C/(\Z+\Z\tau)$ ($\tau \in \HH$), $q = e^{2\pi i\tau}$, and $U \in E_\tau[N]_{\mathrm{prim}}$ ($N \ge 3$).
+\begin{theorem}[Modular Rigidity Classification over $X_1(N)$ and $N \ge 7$ Residue-Jump Expansion]\label{thm:rigidity-jumps}
+Let $E_\tau = \C/(\Z+\Z\tau)$ ($\tau \in \HH$), $q = e^{2\pi i\tau}$, and $U \in E_\tau[N]_{\mathrm{prim}}$ ($N \ge 3$). For any coprime odd $a, c \in \Z_{>0}$ with $aU, cU \in \{\pm U\}$, the symbol $\mathcal{D}_{E_\tau, U}(a, c)$ is invariant under $U \mapsto -U$; taking $U = 1/N$ yields a holomorphic weight-$0$ modular function on $Y_1(N) = \Gamma_1(N)\backslash\HH$ (and taking $U = \tau/N$ yields the $S$-conjugate function on $\Gamma^1(N)\backslash\HH$), descending to $X_0(N)$ whenever $(\Z/N\Z)^\times = \{\pm 1\}$, i.e.\ for $N \in \{3, 4, 6\}$. Specifically:
 \begin{enumerate}
-\item \emph{Order $N=3$ (Modular rigidity and sharp $9\Z$-integrality):} For all coprime $a,c \in \Z_{>0}$ with $\gcd(ac,6)=1$, $C_{a,c}(\tau;U) := \mathcal{D}_{E_\tau,U}(a,c)/c$ is a weight-$0$ modular function on $X_0(3)$ holomorphic at both cusps $\infty$ and $0$, hence strictly constant in $\tau \in \HH$ and $U \in E_\tau[3]^*$. Specializing to $E_1$, Corollary~\ref{cor:rat-9z} gives $\mathcal{I}_3(a,c) := C_{a,c}/9 \in \Z$ and $\mathcal{I}_3(a,c)+\mathcal{I}_3(c,a)=0$. Sharpness holds at $(a,c)=(11,5)$, where $\mathcal{D}(11,5) = 108 F'(8)/F(8) = 45$ ($F(u)=32(u+1)^2(u^2+20u-8)-27u(u+4)^3$), giving $\mathcal{I}_3(11,5)=+1$.
-\item \emph{Order $N=4$ (Identical vanishing on $X_0(4)$):} For all coprime odd $a,c \in \Z_{>0}$, $\mathcal{D}_{E_\tau,U}(a,c)/c$ is holomorphic at all three cusps $\infty, 0, \tfrac{1}{2}$ of $X_0(4)$ and vanishes at cusp $\tfrac{1}{2}$, forcing $\mathcal{D}_{E_\tau,U}(a,c) \equiv 0$.
-\item \emph{Non-constancy for $N \ge 5$ and three-term residue-jump expansion for all $N \ge 7$:} Set $U = \tau/N$, $c = \operatorname{lcm}(2,N)-1$, and $a = 2c+1$. At $N=5,6$, $\mathcal{D}_{E_\tau,\tau/5}(19,9) = 9q^{-1/5} + 108 + O(q^{1/5})$ and $\mathcal{D}_{E_\tau,\tau/6}(11,5) = 10q^{-1/6} + O(1)$. For every $N \ge 7$, putting $u = 1/N$, $W = q^u$, $A_N = \tfrac{1}{2}-\tfrac{3}{N}$, and $\delta_j = \mathbf{1}_{N=j}$,
+\item \emph{Order $N=3$ (Modular rigidity on $X_0(3)$ and sharp $9\Z$-integrality):} For all coprime $a,c \in \Z_{>0}$ with $\gcd(ac,6)=1$, $C_{a,c}(\tau;U) := \mathcal{D}_{E_\tau,U}(a,c)/c$ descends to a weight-$0$ modular function on $X_0(3)$ holomorphic at both cusps $\infty$ and $0$, hence is strictly constant in $\tau \in \HH$ and $U \in E_\tau[3]^*$. Specializing to $E_1$, Corollary~\ref{cor:rat-9z} gives $\mathcal{I}_3(a,c) := C_{a,c}/9 \in \Z$ and $\mathcal{I}_3(a,c)+\mathcal{I}_3(c,a)=0$. Sharpness holds at $(a,c)=(11,5)$, where $\mathcal{D}(11,5) = 108 F'(8)/F(8) = 45$ ($F(u)=32(u+1)^2(u^2+20u-8)-27u(u+4)^3$), giving $\mathcal{I}_3(11,5)=+1$.
+\item \emph{Order $N=4$ (Identical vanishing on $X_0(4)$):} For all coprime odd $a,c \in \Z_{>0}$, $\mathcal{D}_{E_\tau,U}(a,c)/c$ descends to $X_0(4)$, is holomorphic at all three cusps $\infty, 0, \tfrac{1}{2}$, and vanishes at cusp $\tfrac{1}{2}$, forcing $\mathcal{D}_{E_\tau,U}(a,c) \equiv 0$.
+\item \emph{Non-constancy on $X_1(N)$ for $N \ge 5$, failure of $X_0(5)$-descent, and $N \ge 7$ residue jumps:} For every $N \ge 5$, there exist admissible pairs $(a, c)$ making $\mathcal{D}_{E_\tau, U}(a, c)$ non-constant on $X_1(N)$ (whereas trivial pairs such as $a = 1$ vanish identically). Specifically, set $c = \operatorname{lcm}(2,N)-1$ and $a = 2c+1$:
+\begin{itemize}
+\item At $N = 5$, comparing two primitive generators of the same cyclic subgroup $\langle\tau/5\rangle$ yields
+\begin{equation}\label{eq:n5-contrast}
+\mathcal{D}_{E_\tau,\tau/5}(19,9) \;=\; 9q^{-1/5} + 108 + O(q^{1/5}),
+\qquad
+\mathcal{D}_{E_\tau,2\tau/5}(19,9) \;=\; 63 + O(q^{1/5}),
+\end{equation}
+establishing both non-constancy on $X_1(5)$ and that the symbol does not descend to $X_0(5)$.
+\item At $N = 6$ (where $X_1(6) = X_0(6)$), $\mathcal{D}_{E_\tau,\tau/6}(11,5) = 10q^{-1/6} + O(1)$.
+\item For every $N \ge 7$, setting $U = \tau/N$, $u = 1/N$, $W = q^u$, $A_N = \tfrac{1}{2}-\tfrac{3}{N}$, and $\delta_j = \mathbf{1}_{N=j}$,
 \begin{equation}\label{eq:three-term-jumps}
 \frac{\mathcal{D}_{E_\tau,\tau/N}(a,c)}{c(c+1)}
 \;=\;
@@ -478,6 +495,7 @@ Let $E_\tau = \C/(\Z+\Z\tau)$ ($\tau \in \HH$), $q = e^{2\pi i\tau}$, and $U \in
 +\left(1+\frac{2}{N}-A_N(3\delta_7+\delta_8)\right)
 +O(q^{1/N}).
 \end{equation}
+\end{itemize}
 \end{enumerate}
 \end{theorem}
 
@@ -488,27 +506,72 @@ Let $E_\tau = \C/(\Z+\Z\tau)$ ($\tau \in \HH$), $q = e^{2\pi i\tau}$, and $U \in
 \label{fig:jumps}
 \end{figure}
 
-\begin{proof}[Proof of~\eqref{eq:three-term-jumps}]
-Since $aP = P$ on $E_\tau[c]$ and $aU = cU = -U$, setting $G(z) := f_U(z-U)/f_U(z+U)$ yields $\mathcal{D}(a,c) = c^2 - 1 - \sum_{P \in E_\tau[c]^*} G(P)$. For $N \ge 7$, the poles of $G$ are simple and lie at $\{U, 2U, T - U\;(T \in E_\tau[2]^*)\}$, every pole $b$ obeys $cb = -b$, and the removable singularity at $O$ has $G(O) = +1$ (equal residues of $f_U$ at $\pm U$). Expanding $G(z) = C + \sum_b r_b Z(z-b)$ where $C$ is the normalized torus Haar average of $G$ and $Z$ is the mean-zero periodic completed zeta function obeying $\sum_{P \in E_\tau[c]} Z(z-P) = c Z(cz)$, we obtain $\sum_{P \in E_\tau[c]} G(P) = c(c+1)C - c G(O)$, hence
+\begin{proof}
+\emph{Modularity and multiplicative theta model.} Under lattice scaling $\Lambda \mapsto \lambda\Lambda$, $f_{\lambda U}(\lambda z;\lambda\Lambda) = \lambda^{-1} f_U(z;\Lambda)$, so $\mathcal{D}_{E,U}(a,c)$ has weight~$0$; since $f_{-U} = f_U$ and the $\pm U$-average is symmetric, it is invariant under $U \mapsto -U$. As verified in Theorem~\ref{thm:universal}, the admissibility hypotheses exclude all zeros and poles of $f_U$ from $E_\tau[c]^* \cup (E_\tau[c]^* \pm U)$ and their $a$-multiples, so $\tau \mapsto \mathcal{D}_{E_\tau,1/N}(a,c)$ is holomorphic on $\HH$. Any $\gamma = \bigl(\begin{smallmatrix} p & q_0 \\ r_0 & s_0 \end{smallmatrix}\bigr) \in \mathrm{SL}_2(\Z)$ acts via $z \mapsto (r_0\tau + s_0)z$, permuting $E_\tau[c]^*$ and mapping $1/N$ to $(r_0\tau + s_0)/N$, so $\tau \mapsto \mathcal{D}_{E_\tau,1/N}(a,c)$ is invariant under $\pm\Gamma_1(N)$ (and $U = \tau/N$ under $\pm\Gamma^1(N) = S(\pm\Gamma_1(N))S^{-1}$). For $N \in \{3, 4, 6\}$, $(\Z/N\Z)^\times = \{\pm 1\}$ implies $\pm\Gamma_1(N) = \Gamma_0(N)$ and $X_1(N) = X_0(N)$.
+
+Write $w = e^{2\pi i z}$, $W = e^{2\pi i U}$, and $\Theta(w) := (1-w)\prod_{m \ge 1}(1-q^m w)(1-q^m/w)$, obeying $\Theta(qw) = -w^{-1}\Theta(w)$ and $\Theta(w^{-1}) = -w^{-1}\Theta(w)$. The function
 \[
-\mathcal{D}_{E_\tau,\tau/N}(a,c) \;=\; c(c+1)(1 - C).
+\Phi(w) \;:=\; \frac{w\,\Theta(w^2)}{\Theta(w)^2\,\Theta(wW)\,\Theta(w/W)}
 \]
-In multiplicative coordinates $V = e^{2\pi i z}$ with $\Theta(V) = (1-V)\prod_{m \ge 1}(1-q^m V)(1-q^m/V)$, $K(V) = V \frac{d}{dV}\log\Theta(V)$, and $F(V) = K(VW)+K(V/W)-2K(V)$, we have $G(V) = F(V/W)/F(VW)$. As shown in Figure~\ref{fig:jumps}(a), the pole radii divide $0 < r < 1$ ($|V| = |q|^r$) into five annuli of lengths $(u, u, \tfrac{1}{2}-3u, \tfrac{1}{2}, u)$ with horizontal Laurent constants $c_1, \dots, c_5$. Periodicity gives $c_1 = c_5$, and on the fourth annulus at $V = q\xi W^{-3/2}$ ($|\xi|=1$) we have $G(V) = -\xi^{-1}W^{3/2} + O(W^2)$, whose zero horizontal average yields $c_4 = O(W^2)$ directly. By Cauchy's residue theorem, the annular jumps $J_j = c_j - c_{j+1}$ are
+satisfies $\Phi(qw) = \Phi(w)$, $\Phi(w^{-1}) = -\Phi(w)$, and $\operatorname{div}(\Phi) = \operatorname{div}(f_U)$, hence agrees with $f_U(z)$ up to a nonzero factor independent of $z$ that cancels in every ratio $f_U(z_1)/f_U(z_2)$. For $w = \lambda q^r$ and $W = \nu q^u$ ($|\lambda|=|\nu|=1$) with folded heights $r, u \in [0, \tfrac{1}{2}]$ (using periodicity and oddness) away from the zeros and poles of $\Phi$, the product gives $v_q(\Theta(\alpha q^s)) = \min(0, s)$ for $s \in (-1, 1)$ (except $s = 0, \alpha = 1$), whence
+\begin{equation}\label{eq:phi-val}
+v_q(\Phi(w)) \;=\; r - \min(0, r - u) \;=\; \max(r, u).
+\end{equation}
+
+\emph{Proof of~(1) ($N = 3$).} Set $g(\tau) := \mathcal{D}_{E_\tau,1/3}(a,c)$ on $Y_0(3)$, whose compactification $X_0(3)$ has two cusps $\infty$ (width~$1$) and $0$ (width~$3$).
+\begin{itemize}
+\item At $\infty$ ($U = 1/3$, $u = 0$), \eqref{eq:phi-val} gives $v_q(\Phi(aQ)/\Phi(Q)) = r(aQ) - r(Q) \ge -\tfrac{1}{2} > -1$ for every summand; since $g \in \C((q))$ has integer $q$-exponents, $v_q(g) \ge 0$.
+\item At $0$ ($S: \tau \mapsto -1/\tau$ sends $1/3$ to $\tau/3$, $u = 1/3$), \eqref{eq:phi-val} gives $v_q(\Phi(aQ)/\Phi(Q)) = \max(r(aQ), \tfrac{1}{3}) - \max(r(Q), \tfrac{1}{3}) \ge \tfrac{1}{3} - \tfrac{1}{2} = -\tfrac{1}{6} > -\tfrac{1}{3}$; since $g(-1/\tau) \in \C((q^{1/3}))$, $v_q(g(-1/\tau)) \ge 0$.
+\end{itemize}
+By compactness of $X_0(3)$, $g$ is constant; $\mathrm{SL}_2(\Z)$-transitivity on $E_\tau[3]^*$ makes $C_{a,c}(\tau; U) = \mathcal{D}_{E_\tau,U}(a,c)/c$ independent of $\tau$ and $U$. Specializing to $E_1$ gives $\mathcal{I}_3(a,c) = C_{a,c}/9 \in \Z$ by Corollary~\ref{cor:rat-9z}. For $(a,c) = (11,5)$ on $E_1 : y^2 = x^3 + 1$, $11P = P$ on $E_1[5]^*$ and $11U_1 = -U_1$, so~\eqref{eq:pure-fp} gives summand $18/(8 - x(P)^3)$. From $\psi_5 = \psi_4\psi_2^3 - \psi_3^3$, the $5$-division polynomial of $E_1$ is $F(x^3)$ with $F(u) = 32(u+1)^2(u^2+20u-8) - 27u(u+4)^3$. Each root of $F$ yields six nonzero $5$-torsion points via $\mu_6$-orbits, so $\mathcal{D}(11,5) = 6 \cdot 18 \sum_{F(u)=0} (8 - u)^{-1} = 108 F'(8)/F(8) = 108 \cdot 77{,}760 / 186{,}624 = 45$ and $\mathcal{I}_3(11,5) = +1$.
+
+\emph{Proof of~(2) ($N = 4$).} Set $g(\tau) := \mathcal{D}_{E_\tau,1/4}(a,c)$ on $Y_0(4)$; $X_0(4)$ has three cusps $\infty$ (width~$1$), $0$ (width~$4$), and $\tfrac{1}{2}$ (width~$1$).
+\begin{itemize}
+\item At $\infty$ ($u = 0$), every summand has $v_q \ge -\tfrac{1}{2} > -1$, so $v_q(g) \ge 0$.
+\item At $0$ ($U = \tau/4$, $u = \tfrac{1}{4}$), because $c$ is odd, neither $y/c$ nor $y/c \pm \tfrac{1}{4}$ can be congruent to $\tfrac{1}{2} \pmod 1$; hence every folded height satisfies $r(Q) < \tfrac{1}{2}$ strictly, giving $v_q(\Phi(aQ)/\Phi(Q)) > \tfrac{1}{4} - \tfrac{1}{2} = -\tfrac{1}{4}$. Since $g(-1/\tau) \in \C((q^{1/4}))$, $v_q(g(-1/\tau)) \ge 0$.
+\item At $\tfrac{1}{2}$ ($\tau \mapsto \tau/(2\tau+1)$ pulls $1/4$ back to $U = \tfrac{1}{4} + \tfrac{\tau}{2}$, so $W = i q^{1/2}$, $W^2 = -q$, $u = \tfrac{1}{2}$), \eqref{eq:phi-val} gives $v_q(\Phi(w)) = \tfrac{1}{2}$ for every torsion argument, so all quotients are $O(1)$ and $g$ is holomorphic at $\tfrac{1}{2}$. For any point with signed height $s \in (0, \tfrac{1}{2})$, $\Theta(w/W) = -(w/W)(1 + o(1))$ while the other theta factors tend to~$1$, yielding $\Phi(w)/W \to -1$ (and $+1$ for $s \in (-\tfrac{1}{2}, 0)$ by oddness). For every non-horizontal $P \in E_\tau[c]^*$, adding $\pm U$ (and adding $\pm aU$ to $aP$, since $a$ is odd) flips the sign of the height in $(-\tfrac{1}{2}, \tfrac{1}{2})\setminus\{0\}$, so $\Phi(a(P \pm U))/\Phi(P \pm U)$ and $\Phi(aP)/\Phi(P)$ share the same limit and cancel. For horizontal $P$ ($w = \zeta_c^j \neq 1$), setting $h(w) := (1+w)/(1-w)$ gives $\Phi(w)/W \to -h(w)$ and (using $W^2 = -q$ and $\Theta(qX) = -X^{-1}\Theta(X)$) $\Phi(wW^{\pm 1})/W \to h(w^2)$, whence the limiting quotients $h(w^a)/h(w)$ and $h(w^{2a})/h(w^2)$ have equal sums over $w \in \mu_c\setminus\{1\}$ because $c$ is odd so $w \mapsto w^2$ permutes $\mu_c\setminus\{1\}$.
+\end{itemize}
+Thus $g$ is holomorphic on $X_0(4)$, hence constant, and vanishes at cusp $\tfrac{1}{2}$, proving $\mathcal{D}_{E_\tau,U}(a,c) \equiv 0$.
+
+\emph{Proof of~(3) ($N \ge 5$).} For $c = \operatorname{lcm}(2,N)-1$, $a = 2c+1$, and $U = k\tau/N$ ($\gcd(k,N)=1$), we have $aP = P$ on $E_\tau[c]$ and $aU = cU = -U$. Setting $G(z) := f_U(z-U)/f_U(z+U)$ yields $\mathcal{D}_{E_\tau,U}(a,c) = c^2 - 1 - \sum_{P \in E_\tau[c]^*} G(P)$. In multiplicative coordinates $V = e^{2\pi i z}$, $W = q^u$ ($u = k/N$), $K(V) := V\frac{d}{dV}\log\Theta(V)$, and $F(V) := K(VW) + K(V/W) - 2K(V)$, we have $F(qV) = F(V)$, $F(V^{-1}) = -F(V)$, and $G(V) = F(V/W)/F(VW)$. Whenever $u \in (0, \tfrac{1}{2})$, checking $K$ on $|V| = 1$ gives $F(V/W) = -1/(1-V) + O(q^{\min(u,1-2u)})$ and $F(VW) = -V/(1-V) + O(q^{\min(u,1-2u)})$, so $G(V) = V^{-1} + O(q^{\min(u,1-2u)})$ uniformly on $|V| = 1$, and its horizontal Laurent constant near $|V| = 1$ satisfies $c_0 = O(q^{\min(u,1-2u)})$.
+
+\emph{Simple-pole trace and residue-jump formula ($N = 5$ and $N \ge 7$).} When $N = 5$ ($k \in \{1, 2\}$) or $N \ge 7$ ($k = 1$), the five poles of $G$ are simple and lie at $\{U, 2U, T - U\;(T \in E_\tau[2]^*)\}$ (with vertical heights $u, 2u, \tfrac{1}{2}-u, 1-u \in (0,1)$), every pole $b$ obeys $cb = -b$, and the removable singularity at $O$ has $G(O) = +1$ (equal residues of $f_U$ at $\pm U$). Expanding $G(z) = C + \sum_b r_b Z(z-b)$, where $C$ is the normalized torus Haar average of $G$ and $Z$ obeys $\sum_{P \in E_\tau[c]} Z(z-P) = c Z(cz)$, yields $\sum_{P \in E_\tau[c]} G(P) = c(c+1)C - c G(O)$, hence
+\begin{equation}\label{eq:D-from-C}
+\mathcal{D}_{E_\tau,U}(a,c) \;=\; c(c+1)(1 - C).
+\end{equation}
+Writing $c(r) := \frac{1}{2\pi i}\oint_{|V|=|q|^r} G(V)\,\frac{dV}{V}$ and $J(s) := c(s^-) - c(s^+) = \sum_{|b|=|q|^s}\Res_{V=b}(G(V)/V)$, periodicity gives $\sum_s J(s) = 0$ and integration gives $C = \int_0^1 c(r)\,dr = c_0 + \sum_s s J(s)$. Subtracting $(\tfrac{1}{2}-u)\sum_s J(s) = 0$ eliminates the two poles at height $\tfrac{1}{2}-u$, leaving
+\begin{equation}\label{eq:C-jumps}
+C \;=\; c_0 + \Bigl(2u - \frac{1}{2}\Bigr)J_1 + \Bigl(3u - \frac{1}{2}\Bigr)J_2 + \frac{1}{2}\,J_4,
+\end{equation}
+where $J_1 := J(u) = -2/F(W^2)$, $J_2 := J(2u) = 1/F(W^3)$, and $J_4 := J(1-u) = F(-W^2)/F'(-1)$ (with $F'(-1) = \tfrac{1}{2} + O(q^{\min(u,1-u)})$).
+\begin{itemize}
+\item \emph{Case $N = 5$ ($c = 9, a = 19, Q = q^{1/5}, W = Q^k$):} Here $c(c+1) = 90$, $c_0 = O(Q)$, $W^5 = q^k$ gives $F(W^3) = -F(W^2)$, and $F'(-1) = \tfrac{1}{2} + O(Q)$. For $k = 1$ ($u = \tfrac{1}{5}$), $F(Q^2) = -Q + 2Q^2 + O(Q^3)$ (since $q/Q^3 = Q^2$ contributes $+Q^2$ in $K(Q^3)$) and $F(-Q^2) = O(Q)$, so $J_1 = 2Q^{-1} + 4 + O(Q)$, $J_2 = Q^{-1} + 2 + O(Q)$, $J_4 = O(Q)$, whence~\eqref{eq:C-jumps} gives $C = -\tfrac{1}{10}Q^{-1} - \tfrac{1}{5} + O(Q)$ and $\mathcal{D} = 90(1-C) = 9Q^{-1} + 108 + O(Q)$. For $k = 2$ ($u = \tfrac{2}{5}$), $K(Q^6) = K(qQ) = K(Q) - 1 = -1 + O(Q)$ yields $F(Q^4) = -1 + O(Q)$ and $F(-Q^4) = -1 + O(Q)$, so $(J_1, J_2, J_4) = (2, 1, -2) + O(Q)$, $C = \tfrac{3}{10} + O(Q)$, and $\mathcal{D} = 63 + O(Q)$, proving~\eqref{eq:n5-contrast}.
+\item \emph{Case $N \ge 7$ ($k = 1, u = 1/N, W = q^{1/N}$):} Here the pole heights are ordered $0 < u < 2u < \tfrac{1}{2}-u < 1-u < 1$ (Figure~\ref{fig:jumps}(a)), dividing $0 < r < 1$ into five annuli of lengths $(u, u, \tfrac{1}{2}-3u, \tfrac{1}{2}, u)$ with $c_0 = O(W)$ (equivalently $c_4 = O(W^2)$ from $G(q\xi W^{-3/2}) = -\xi^{-1}W^{3/2} + O(W^2)$) and jump expansions
 \begin{align*}
 J_1 &= -\frac{2}{F(W^2)} = 2W^{-1} + 2 + O(W), \\
 J_2 &= \frac{1}{F(W^3)} = -W^{-2} - (2+\delta_7)W^{-1} - (2+3\delta_7+\delta_8) + O(W),
 \end{align*}
-and $J_4 = F(-W^2)/F'(-1) = 2W + O(W^2)$. Consequently $c_1 = c_5 = O(W)$, $c_2 = -2W^{-1} - 2 + O(W)$, $c_3 = W^{-2} + \delta_7 W^{-1} + 3\delta_7 + \delta_8 + O(W)$, and $c_4 = O(W^2)$. Integrating $C = \sum_{j=1}^5 \ell_j c_j$ and substituting into $\mathcal{D} = c(c+1)(1-C)$ proves~\eqref{eq:three-term-jumps}.
+and $J_4 = F(-W^2)/F'(-1) = 2W + O(W^2)$. Substituting into~\eqref{eq:C-jumps} and~\eqref{eq:D-from-C} proves~\eqref{eq:three-term-jumps}.
+\end{itemize}
+
+\emph{Case $N = 6$ ($c = 5, a = 11, U = \tau/6$).} Because $3U \in E_\tau[2]^*$ is a zero of $f_U(z+U)$, $2U$ is a double pole of $G$, so we sum directly over the five horizontal slices $V = \xi t^{6k}$ ($\xi^5 = 1$, $k = 0, \dots, 4$) in $t := q^{1/30}$ ($W = t^5$, $q = t^{30}$):
+\begin{itemize}
+\item For $k = 0$ ($\xi \neq 1$), $G(\xi) = \xi^{-1} + O(t^5)$ contributes $-1 + O(t^5)$.
+\item For $k = 1$ ($V/W = \xi t$, $VW = \xi t^{11}$), $F(\xi t) = 1 + 2\xi t + O(t^2)$ and $F(\xi t^{11}) = -\xi t^6 + O(t^{11})$, so $G(\xi t^6) = -\xi^{-1} t^{-6} - 2t^{-5} + O(t^{-4})$, whose sum over $\xi^5 = 1$ is $-10t^{-5} + O(t^{-4})$.
+\item For $k = 2$ ($V/W = \xi t^7$, $VW = \xi t^{17}$), $F(\xi t^7) = -\xi t^2 + O(t^4)$ and $F(\xi t^{17}) = \xi^{-1} t^8 + O(t^{12})$, so $G(\xi t^{12}) = -\xi^2 t^{-6} + O(t^{-4})$, whose sum over $\xi^5 = 1$ is $O(t^{-4})$.
+\item For $k = 3, 4$, $G(q/V) = G(1/V) = 1/G(V)$ gives $G(V) = O(t^6)$.
+\end{itemize}
+Hence $\mathcal{D}_{E_\tau,\tau/6}(11,5) = 24 - \sum_{P \in E_\tau[5]^*} G(P) = 10t^{-5} + O(t^{-4})$. Since $\tau \mapsto \tau + 6$ preserves $U = \tau/6$ and permutes $E_\tau[5]^*$, only powers of $q^{1/6} = t^5$ occur, proving $\mathcal{D}_{E_\tau,\tau/6}(11,5) = 10q^{-1/6} + O(1)$.
 \end{proof}
 
 \section{Computational Verification}\label{sec:comp}
 
-All computational certificates and numerical checks are reproducible via the archival code repository (\url{https://github.com/ro-ai-labs/math}, to be deposited with a permanent Zenodo DOI upon submission; specifically \texttt{python/reproduce.sh} and \texttt{python/scripts/audit\_euclidean\_extremality\_and\_shortcuts.py}):
+All computational certificates and numerical checks are reproducible via the archival code repository (\url{https://github.com/ro-ai-labs/math}, to be deposited with a permanent Zenodo DOI upon submission; specifically \texttt{python/reproduce.sh}, \texttt{python/\allowbreak scripts/\allowbreak audit\_\allowbreak euclidean\_\allowbreak extremality\_\allowbreak and\_\allowbreak shortcuts.py}, and \texttt{python/\allowbreak scripts/\allowbreak audit\_\allowbreak modular\_\allowbreak cusp\_\allowbreak series.py}):
 \begin{itemize}
 \item \emph{Base case of Theorem~\ref{thm:global-extremality}:} Exact integer evaluation via Theorem~\ref{thm:ologn-euclid} certifies all $752$ primary moduli ($c \equiv 1 \pmod{2\theta}$) with $1 < N(c) \le 2{,}500$, covering $875{,}772$ coprime positive-branch pairs with zero violations and identifying $c = 3 - 2\omega$ and $c = 5 + 2\omega$ ($N(c) = 19$) as the unique primary moduli with ties outside $\{-\eta, -2\eta : \eta \in \mu_3\}$. Twenty-three sample pairs (prime, composite, and rational) were independently cross-checked against direct complex-analytic Weierstrass evaluations to $< 10^{-14}$.
-\item \emph{Prime-order and composite Eisenstein censuses:} Tables~\ref{tab:e7}--\ref{tab:e7-comp} and Figure~\ref{fig:height} corroborate Theorems~\ref{thm:integrality}--\ref{thm:global-extremality} and Corollary~\ref{cor:lifting} across nine prime-order twists $E_7/\F_p$ ($109{,}638$ total classes through $n = 64{,}879$) and nine composite/rational Eisenstein moduli ($2{,}178$ additional classes).
-\item \emph{Gaussian $E_{-4}$ contrast (Proposition~\ref{prop:e4}):} Across $21{,}912$ labels through $n = 16{,}057$, $\mathcal{K}_{-4}(a, c)$ takes values in $\Z$ with $\RMS \sim 0.219\ln n$ and $\max|\mathcal{K}_{-4}|/\sqrt{p} \le 0.245$ (direct $\F_p$ balanced-residue lifting holds on $328/328$ tested curves), whereas the triple-zero generator $g(z) = xy/(x^2 + 1)$ exhibits $\RMS \approx 0.53 n$.
-\item \emph{Formal-series checks for Theorem~\ref{thm:rigidity-jumps}:} Exact series arithmetic in $\Z[X]/(X^c - 1)$ confirms all three coefficients of~\eqref{eq:three-term-jumps} for every $7 \le N \le 24$ (Figure~\ref{fig:jumps}(b); e.g.\ $N=7$: $(-13, 39, 195)$; $N=8$: $(-7, 14, 63)$; $N=9$: $(-51, 68, 374)$; $N=10$: $(-18, 18, 108)$).
+\item \emph{Prime-order and composite Eisenstein censuses:} Tables~\ref{tab:e7}--\ref{tab:e7-comp} and Figure~\ref{fig:height} corroborate Theorems~\ref{thm:integrality}--\ref{thm:global-extremality} and Corollary~\ref{cor:lifting} across nine prime-order twists $E_7/\F_p$ ($109{,}638$ total classes through $n = 64{,}879$) and nine composite/rational Eisenstein moduli ($2{,}172$ additional classes).
+\item \emph{Gaussian $E_{-4}$ contrast (Proposition~\ref{prop:e4}):} Across $21{,}912$ labels through $n = 16{,}057$, $\mathcal{K}_{-4}(a, c)$ takes values in $\Z$ with empirical fit $\RMS \approx 0.219\ln n$ and $\max|\mathcal{K}_{-4}|/\sqrt{p} \le 0.245$ (direct $\F_p$ balanced-residue lifting holds on $328/328$ tested evaluations), whereas the triple-zero generator $g(z) = xy/(x^2 + 1)$ empirically exhibits $\RMS \approx 0.53 n$.
+\item \emph{Independent formal-series and finite-field checks for Theorem~\ref{thm:rigidity-jumps}:} Exact integer series division in $\Z[X]/(X^c - 1)$ directly from the defining torsion sum verifies both $N = 5$ generators ($9q^{-1/5} + 108$ at $U = \tau/5$ versus $63$ at $2U$), $N = 6$ ($10q^{-1/6} + 55 + O(q^{1/6})$), and all three coefficients of~\eqref{eq:three-term-jumps} for every $7 \le N \le 24$ (Figure~\ref{fig:jumps}(b); e.g.\ $N=7$: $(-13, 39, 195)$; $N=8$: $(-7, 14, 63)$; $N=9$: $(-51, 68, 374)$; $N=10$: $(-18, 18, 108)$). Independently over $\F_{379}$, direct evaluation over all $80$ nonzero $9$-torsion points of $y^2 = x^3 + x + 219$ with $U = (228, 58) \in E[5]^*$ gives $\mathcal{D}_{E,U}(19,9) \equiv 173$ for $\pm U$ versus $300 \pmod{379}$ for $\pm 2U$, confirming failure of $X_0(5)$-descent without $q$-expansions.
 \end{itemize}
 
 \begin{table}[t]
@@ -562,18 +625,18 @@ $35$ & Rational composite & 1,225 & 864 & $4.8 \times 10^{-13}$ & 10.39230 & 1.0
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_jplus_height_spectrum.pdf}
-\caption{Left: logarithmic height collapse from the cross-trace $M_k$ ($\RMS \sim 0.5326\sqrt{n}\ln n$) to $\mathcal{J}_+(k,\alpha)$ ($\max = |\mathcal{J}_{-3}(2,\alpha)| \sim \frac{\sqrt{n}}{2\sqrt{3}}$, $\RMS \sim 0.255\ln n$). Right: normalized extremality envelope $\max_k |\mathcal{J}_+(k,c)|/\sqrt{N(c)}$ across the nine prime-order curves and nine composite/rational Eisenstein moduli of Tables~\ref{tab:e7}--\ref{tab:e7-comp}.}
+\caption{Left: logarithmic height collapse from the cross-trace $M_k$ (empirical $\RMS \approx 0.5326\sqrt{n}\ln n$) to $\mathcal{J}_+(k,\alpha)$ ($\max = |\mathcal{J}_{-3}(2,\alpha)| \sim \frac{\sqrt{n}}{2\sqrt{3}}$, empirical fit $\RMS \approx 0.255\ln n$). Right: normalized extremality envelope $\max_k |\mathcal{J}_+(k,c)|/\sqrt{N(c)}$ across the nine prime-order curves and nine composite/rational Eisenstein moduli of Tables~\ref{tab:e7}--\ref{tab:e7-comp}.}
 \label{fig:height}
 \end{figure}
 
 \appendix
 \section{Supporting Lean~4 Lemmas}\label{app:lean}
 
-Twenty-two \texttt{sorry}-free supporting lemmas in the isolated Lean~4.36.0 package \texttt{lean/Paper2/HolomorphicReciprocity.lean} (using only the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}) mechanically verify the algebraic identities and finite real-analytic inequalities listed in Table~\ref{tab:lean}. All complex-analytic residue arguments, Liouville uniqueness steps, modular cusp expansions, strong-induction assembly, and the $N(c) \le 2{,}500$ base-case computation are proved on paper or certified by exact-integer Python code rather than in Lean.
+Twenty-two \texttt{sorry}-free supporting lemmas in the isolated Lean~4.36.0 package \nolinkurl{lean/Paper2/HolomorphicReciprocity.lean} (using only the standard axioms \texttt{[propext,\allowbreak{} Classical.choice,\allowbreak{} Quot.sound]}) mechanically verify the algebraic identities and finite real-analytic inequalities listed in Table~\ref{tab:lean}. All complex-analytic residue arguments, Liouville uniqueness steps, modular cusp expansions, strong-induction assembly, and the $N(c) \le 2{,}500$ base-case computation are proved on paper or certified by exact-integer Python code rather than in Lean.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
-\caption{Mapping of supporting algebraic and real-inequality lemmas in \texttt{Paper2/HolomorphicReciprocity.lean}.}
+\caption{Mapping of supporting algebraic and real-inequality lemmas in \nolinkurl{Paper2/HolomorphicReciprocity.lean}.}
 \label{tab:lean}
 \footnotesize
 \begin{tabular}{@{}ll@{}}

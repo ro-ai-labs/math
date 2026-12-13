@@ -1603,6 +1603,29 @@ class TestEcdlpBarriers(unittest.TestCase):
             self.assertTrue(aud["abs_irreducibility_certificates"]["Z_i_5plus2i_mod3"]["absolutely_irreducible_over_Fq_bar"])
             self.assertTrue(aud["abs_irreducibility_certificates"]["Z_i_6plusi_mod5"]["absolutely_irreducible_over_Fq_bar"])
 
+    def test_34_paper2_modular_cusp_series_and_x1_n5_obstruction(self):
+        """Paper 2 Theorem 4.3: Independent exact integer formal-series verification for
+        N=5 (U=tau/5 vs 2U obstructing X_0(5)-descent), N=6, 7<=N<=24 (with N=7,8 resonances),
+        F_379 two-generator contrast, and N=3 sharpness I_3(11,5)=1."""
+        import importlib.util
+        import pathlib
+
+        script_path = pathlib.Path(__file__).resolve().parents[1] / "scripts" / "audit_modular_cusp_series.py"
+        spec = importlib.util.spec_from_file_location("audit_modular_cusp_series", script_path)
+        assert spec is not None and spec.loader is not None
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        res = mod.run_audit(max_N=24)
+        self.assertEqual(res["n5_tau_over_5"], {"-1": 9, "0": 108})
+        self.assertEqual(res["n5_2tau_over_5"], {"0": 63})
+        self.assertEqual(res["n6_tau_over_6"], {"-1": 10, "0": 55})
+        self.assertEqual(res["n7_to_n24_count"], 18)
+        self.assertTrue(res["n7_to_n24_all_exact"])
+        self.assertEqual(res["f379_x0_5_obstruction"]["D_19_9_mod_p"], [173, 300, 300, 173])
+        self.assertEqual(res["n3_sharpness"]["D_11_5"], 45)
+        self.assertEqual(res["n3_sharpness"]["I3_11_5"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

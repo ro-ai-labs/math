@@ -11,7 +11,7 @@
 
 ## Abstract (Main Manuscript)
 
-We introduce a weight-$0$ meromorphic elliptic reciprocity symbol $\mathcal{D}_{E,U}(a,c)$ attached to any complex elliptic curve $E/\mathbb{C}$ marked by a non-$2$-torsion point $U \in E[N]$ ($N \ge 3$). Comparing the cross-trace of $f_U(z) = y(z)/(x(z) - x_U)$ against its $\pm U$-translates cancels the principal residue at $O$ and yields the zero-constant reciprocity law $\mathcal{D}_{E,U}(a,c)/c + \mathcal{D}_{E,U}(c,a)/a = 0$. On $E_1 : y^2 = x^3 + 1$ with $U \in \ker[1-\omega]^*$, the normalized symbol $\mathcal{J}_{-3}(a,c) = \mathcal{D}_{E_1,U}(a,c)/(3\sqrt{-3}\,c)$ satisfies $\mathbb{Z}[\omega]$-integrality, a closed form at $a = 2$, a duplication-conjugation involution via finite Fourier self-duality, two linear quasi-periodicity laws, and an $O(\log N(c))$ Euclidean algorithm with norm contraction $19/25$. We prove global extremality $|\mathcal{J}_{-3}(a,c)| \le |\mathcal{J}_{-3}(2,c)|$ with strict uniqueness of the six extremal classes for $N(c) > 19$ ($N(c) = 19$ being the unique exceptional norm) and deduce unique mod-$p$ Voronoi lifting for $p \ge 11$. Finally, we classify modular rigidity over $X_0(N)$ across all $N \ge 3$, establishing constancy at $N = 3$, identical vanishing at $N = 4$, and an explicit three-term residue-jump expansion for all $N \ge 7$ with resonances at $N = 7, 8$.
+We introduce a weight-$0$ meromorphic elliptic reciprocity symbol $\mathcal{D}_{E,U}(a,c)$ attached to any complex elliptic curve $E/\mathbb{C}$ marked by a non-$2$-torsion point $U \in E[N]$ ($N \ge 3$). Comparing the cross-trace of $f_U(z) = y(z)/(x(z) - x_U)$ against its $\pm U$-translates cancels the principal residue at $O$ and yields the zero-constant reciprocity law $\mathcal{D}_{E,U}(a,c)/c + \mathcal{D}_{E,U}(c,a)/a = 0$. On $E_1 : y^2 = x^3 + 1$ with $U \in \ker[1-\omega]^*$, the normalized symbol $\mathcal{J}_{-3}(a,c) = \mathcal{D}_{E_1,U}(a,c)/(3\sqrt{-3}\,c)$ satisfies $\mathbb{Z}[\omega]$-integrality, a closed form at $a = 2$, a duplication-conjugation involution via finite Fourier self-duality, two linear quasi-periodicity laws, and an $O(\log N(c))$ Euclidean algorithm with norm contraction $19/25$. We prove global extremality $|\mathcal{J}_{-3}(a,c)| \le |\mathcal{J}_{-3}(2,c)|$ with strict uniqueness of the six extremal classes for $N(c) > 19$ ($N(c) = 19$ being the unique exceptional norm) and deduce unique mod-$p$ Voronoi lifting for $p \ge 11$. Finally, we classify modular rigidity over $X_1(N)$ across all $N \ge 3$, retaining descent to $X_0(N)$ at $N \in \{3, 4, 6\}$ (constancy at $N = 3$, identical vanishing at $N = 4$), exhibiting a two-generator obstruction to $X_0(5)$-descent at $N = 5$, and proving non-constancy for every $N \ge 5$ via an explicit three-term residue-jump expansion for all $N \ge 7$ with resonances at $N = 7, 8$.
 
 ## Verification
 
@@ -30,6 +30,7 @@ lake env lean scripts/Audit.lean
 cd ../../python
 ./reproduce.sh
 python3 scripts/audit_euclidean_extremality_and_shortcuts.py
+python3 scripts/audit_modular_cusp_series.py
 python3 scripts/audit_bianchi_homomorphisms_and_knots.py
 python3 scripts/generate_paper2_figures.py
 ```

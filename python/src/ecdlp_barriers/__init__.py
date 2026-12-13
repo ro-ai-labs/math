@@ -5,7 +5,7 @@ prime-field elliptic curves (E_7: y^2 = x^3 + 7 and class-number-1 CM curves).
 """
 from __future__ import annotations
 
-__version__ = "4.0.0"
+__version__ = "4.4.0"
 
 from .arithmetic import (
     HEEGNER_LIST,
@@ -85,6 +85,15 @@ from .cross_trace import (
     fft_all_mk,
     run_mk_spectrum_census,
     verify_all_heegner_cross_traces,
+)
+from .modular_tower import (
+    OCTANT_BSP_LEAVES,
+    OCTANT_VORONOI_DISKS,
+    certify_e14a1_and_e11a1_modular_symbols,
+    certify_gaussian_voronoi_extremality,
+    certify_paper07_all,
+    certify_riemann_roch_and_bsd_selection,
+    verify_octant_bsp_certificate,
 )
 from .reciprocity import (
     eisenstein_divmod_nearest,
@@ -210,4 +219,11 @@ __all__ = [
     "charpoly_fq_berkowitz",
     "extract_mod_q_bar_hecke_spectrum",
     "factor_linear_fq",
+    "OCTANT_BSP_LEAVES",
+    "OCTANT_VORONOI_DISKS",
+    "certify_e14a1_and_e11a1_modular_symbols",
+    "certify_gaussian_voronoi_extremality",
+    "certify_paper07_all",
+    "certify_riemann_roch_and_bsd_selection",
+    "verify_octant_bsp_certificate",
 ]
