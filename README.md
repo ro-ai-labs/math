@@ -5,7 +5,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](python/pyproject.toml)
 [![CI](https://img.shields.io/badge/CI-8%20Lean%20Packages%20%2B%2042%20Python%20Tests-brightgreen.svg)](.github/workflows/ci.yml)
 
-This repository collects **eight research manuscripts**, each in its own **isolated directory** under [`preprints/`](preprints/) with its own standalone **Lean 4.36.0 / Mathlib Lake package** (`6,898` kernel-checked theorem declarations across `133` proof modules, zero `sorry`s, standard axioms only, zero `native_decide`), cross-linked via native Lake local path dependencies (`paper00 → paper01 → paper02 → paper03 → {paper04 → paper05 → paper06, paper07}`, sharing a single `.lake/packages` Mathlib cache), together with Palomar / [`comparator`](https://github.com/leanprover/comparator) specifications and a deterministic **Python verification suite** (`44` SHA-256-certified datasets, `42` automated tests, `9` publication vector figures).
+This repository collects **eight research manuscripts**, each in its own **isolated directory** under [`preprints/`](preprints/) with its own standalone **Lean 4.36.0 / Mathlib Lake package** (`6,898` kernel-checked theorem declarations across `133` proof modules, zero `sorry`s, standard axioms only, zero `native_decide`), organized into two independent dependency roots (`paper00 → paper01` for genus-two / ECDLP barriers, and standalone `paper02 → paper03 → {paper04 → paper05 → paper06, paper07}` for the pure number-theory Sczech reciprocity program, sharing a single `.lake/packages` Mathlib cache), together with Palomar / [`comparator`](https://github.com/leanprover/comparator) specifications and a deterministic **Python verification suite** (`44` SHA-256-certified datasets, `42` automated tests, `9` publication vector figures, plus Paper 02's zero-dependency standalone verifier [`verify_paper02.py`](preprints/02-holomorphic-elliptic-reciprocity/verify_paper02.py)).
 
 ---
 
@@ -17,7 +17,7 @@ See [`CONTENTS.md`](CONTENTS.md) for full abstracts, theorem summaries, and per-
 | :-: | :--- | :--- | :--- | :--- | :--- |
 | **00** | [**Counting mixed conic sections on elliptic curves and traces in a genus-two family**](preprints/00-mixed-conic-sections-genus-two/README.md) | [PDF](preprints/00-mixed-conic-sections-genus-two/paper.pdf) · [TeX](preprints/00-mixed-conic-sections-genus-two/paper.tex) · [HTML](preprints/00-mixed-conic-sections-genus-two/visual_explainer/index.html) | [`preprints/00-.../lean/`](preprints/00-mixed-conic-sections-genus-two/lean/lakefile.toml) (`118` modules, `3,480` kernel decls) | `mathlib` | [`paper0_conic_sections/`](python/paper0_conic_sections/) (`7,398` models) |
 | **01** | [**Structural Obstructions for Selected Classical Approaches to Prime-Field `secp256k1`-Class ECDLP**](preprints/01-secp256k1-classical-barriers/README.md) | [PDF](preprints/01-secp256k1-classical-barriers/secp256k1_classical_barriers.pdf) · [TeX](preprints/01-secp256k1-classical-barriers/secp256k1_classical_barriers.tex) | [`preprints/01-.../lean/`](preprints/01-secp256k1-classical-barriers/lean/lakefile.toml) (`2` modules, `60` public / `144` kernel decls) | `paper00` (`RelationSoundness`) | [`reproduce.sh`](python/reproduce.sh) & [`test_all.py`](python/tests/test_all.py) |
-| **02** | [**Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality, and Modular Rigidity**](preprints/02-holomorphic-elliptic-reciprocity/README.md) | [PDF](preprints/02-holomorphic-elliptic-reciprocity/holomorphic_elliptic_reciprocity.pdf) · [TeX](preprints/02-holomorphic-elliptic-reciprocity/holomorphic_elliptic_reciprocity.tex) · [3 Companions](preprints/02-holomorphic-elliptic-reciprocity/README.md) · Figs 1–4 | [`preprints/02-.../lean/`](preprints/02-holomorphic-elliptic-reciprocity/lean/lakefile.toml) (`1` module, `40` public / `118` kernel decls) | `paper01` | [`reciprocity.py`](python/src/ecdlp_barriers/reciprocity.py), [`bianchi_knots.py`](python/src/ecdlp_barriers/bianchi_knots.py) |
+| **02** | [**Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality, and Modular Rigidity**](preprints/02-holomorphic-elliptic-reciprocity/README.md) | [PDF](preprints/02-holomorphic-elliptic-reciprocity/holomorphic_elliptic_reciprocity.pdf) · [TeX](preprints/02-holomorphic-elliptic-reciprocity/holomorphic_elliptic_reciprocity.tex) · [3 Companions](preprints/02-holomorphic-elliptic-reciprocity/README.md) · Figs 1–4 | [`preprints/02-.../lean/`](preprints/02-holomorphic-elliptic-reciprocity/lean/lakefile.toml) (`1` module, `40` public / `118` kernel decls) | `mathlib` *(standalone)* | [`verify_paper02.py`](preprints/02-holomorphic-elliptic-reciprocity/verify_paper02.py) *(stdlib-only)*, [`reciprocity.py`](python/src/ecdlp_barriers/reciprocity.py) |
 | **03** | [**Universal Elliptic Sczech $1$-Cocycles, Pure-Integer $D = -7$ Reciprocity, and Arithmetic Two-Bridge Links**](preprints/03-universal-bianchi-sczech-cocycles/README.md) | [PDF](preprints/03-universal-bianchi-sczech-cocycles/universal_bianchi_sczech_cocycles.pdf) · [TeX](preprints/03-universal-bianchi-sczech-cocycles/universal_bianchi_sczech_cocycles.tex) · Fig 5 | [`preprints/03-.../lean/`](preprints/03-universal-bianchi-sczech-cocycles/lean/lakefile.toml) (`1` module, `10` public / `10` kernel decls) | `paper02` (`m2mul/inv/comm`) | [`universal_sczech.py`](python/src/ecdlp_barriers/universal_sczech.py) |
 | **04** | [**Cup Products of Pure-Integer Elliptic Sczech Cocycles into Cuspidal Bianchi Cohomology and Direct Hecke Extraction**](preprints/04-bianchi-sczech-cup-products-cuspidal/README.md) | [TeX](preprints/04-bianchi-sczech-cup-products-cuspidal/bianchi_sczech_cup_products_cuspidal.tex) · Fig 6 | [`preprints/04-.../lean/`](preprints/04-bianchi-sczech-cup-products-cuspidal/lean/lakefile.toml) (`1` module, `12` public / `16` kernel decls) | `paper03` | [`bianchi_cup_products.py`](python/src/ecdlp_barriers/bianchi_cup_products.py) |
 | **05** | [**Pure-Integer Sczech Cup Products in Torsion Bianchi Cohomology, Unliftable Mod-$q$ Eigenclasses, and Root-Number Selection**](preprints/05-bianchi-sczech-torsion-and-bsd/README.md) | [TeX](preprints/05-bianchi-sczech-torsion-and-bsd/bianchi_sczech_torsion_and_bsd.tex) · Fig 7 | [`preprints/05-.../lean/`](preprints/05-bianchi-sczech-torsion-and-bsd/lean/lakefile.toml) (`2` modules, `16` public / `26` kernel decls + [**Palomar / Comparator**](preprints/05-bianchi-sczech-torsion-and-bsd/lean/ComparatorChallenges/Paper5.lean)) | `paper04` | [`bianchi_torsion_and_lvalues.py`](python/src/ecdlp_barriers/bianchi_torsion_and_lvalues.py) |
@@ -38,8 +38,8 @@ See [`CONTENTS.md`](CONTENTS.md) for full abstracts, theorem summaries, and per-
 │   │   ├── secp256k1_classical_barriers.{tex,pdf}
 │   │   └── lean/                       # Lake package `paper01` (lib `Paper1`, requires `paper00`)
 │   ├── 02-holomorphic-elliptic-reciprocity/
-│   │   ├── holomorphic_elliptic_reciprocity.tex, companions/, archive/, figures/
-│   │   └── lean/                       # Lake package `paper02` (lib `Paper2`, requires `paper01`)
+│   │   ├── holomorphic_elliptic_reciprocity.{tex,pdf}, verify_paper02.py, companions/, archive/, figures/
+│   │   └── lean/                       # Standalone Lake package `paper02` (lib `Paper2`, requires only `mathlib`)
 │   ├── 03-universal-bianchi-sczech-cocycles/
 │   │   ├── universal_bianchi_sczech_cocycles.{tex,pdf}, figures/
 │   │   └── lean/                       # Lake package `paper03` (lib `Paper3`, requires `paper02`)
@@ -63,7 +63,7 @@ See [`CONTENTS.md`](CONTENTS.md) for full abstracts, theorem summaries, and per-
 │   └── tests/                          # 42 automated pytest suites
 ├── formalization.yaml                  # Machine-readable formalization catalog (v0.4 schema)
 ├── CONTENTS.md                         # Full manuscript map with abstracts and theorem indices
-├── HISTORY.md                          # Release changelog (v1.0.0 – v4.4.2)
+├── HISTORY.md                          # Release changelog (v1.0.0 – v4.4.3)
 ├── CITATION.cff                        # Citation metadata
 └── .github/workflows/ci.yml            # Automated Python, metadata, and 8-package Lean 4 CI
 ```
@@ -83,7 +83,10 @@ Requires [`elan`](https://lean-lang.org/install/). Fetch the shared Mathlib cach
 # Fetch prebuilt Mathlib oleans once into the shared .lake/packages cache
 (cd preprints/00-mixed-conic-sections-genus-two/lean && lake exe cache get)
 
-# Example: build & audit Paper 03 standalone (automatically resolves Paper 02 -> Paper 01 -> Paper 00)
+# Example: build & audit Paper 02 standalone (depends ONLY on Mathlib, zero cross-paper deps)
+(cd preprints/02-holomorphic-elliptic-reciprocity/lean && lake build && lake env lean scripts/Audit.lean)
+
+# Example: build & audit Paper 03 (automatically resolves standalone Paper 02)
 (cd preprints/03-universal-bianchi-sczech-cocycles/lean && lake build && lake env lean scripts/Audit.lean)
 
 # Build & kernel-audit ALL eight isolated paper packages

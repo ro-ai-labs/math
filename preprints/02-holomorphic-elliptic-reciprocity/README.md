@@ -13,10 +13,12 @@
 
 We introduce a weight-$0$ meromorphic elliptic reciprocity symbol $\mathcal{D}_{E,U}(a,c)$ attached to any complex elliptic curve $E/\mathbb{C}$ marked by a non-$2$-torsion point $U \in E[N]$ ($N \ge 3$). Comparing the cross-trace of $f_U(z) = y(z)/(x(z) - x_U)$ against its $\pm U$-translates cancels the principal residue at $O$ and yields the homogeneous (zero-constant) reciprocity law $\mathcal{D}_{E,U}(a,c)/c + \mathcal{D}_{E,U}(c,a)/a = 0$. On $E_1 : y^2 = x^3 + 1$ with $U \in \ker[1-\omega]^*$, the normalized symbol $\mathcal{J}_{-3}(a,c) = \mathcal{D}_{E_1,U}(a,c)/(3\sqrt{-3}\,c)$ satisfies $\mathbb{Z}[\omega]$-integrality, a closed form at $a = 2$, a duplication-conjugation involution via finite Fourier self-duality, two linear quasi-periodicity laws, and an $O(\log N(c))$ Euclidean algorithm with norm contraction $19/25$. We prove global extremality $|\mathcal{J}_{-3}(a,c)| \le |\mathcal{J}_{-3}(2,c)|$ with strict uniqueness of the six extremal classes for $N(c) > 19$ ($N(c) = 19$ being the unique exceptional norm) and deduce unique mod-$p$ Voronoi lifting for $p \ge 13$. Finally, we classify modular rigidity over $X_1(N)$ across all $N \ge 3$, retaining descent to $X_0(N)$ at $N \in \{3, 4, 6\}$ (constancy at $N = 3$, identical vanishing at $N = 4$), exhibiting a two-generator obstruction to $X_0(5)$-descent at $N = 5$, and proving non-constancy for every $N \ge 5$ via an explicit three-term residue-jump expansion for all $N \ge 7$ with resonances at $N = 7, 8$.
 
-## Verification
+## Verification (100% Standalone — Zero Dependencies on Other Papers)
+
+This directory is completely self-contained: neither its Lean 4 package nor its standalone Python verifier imports anything from any other manuscript or package in the repository.
 
 ### Lean 4 (`v4.36.0`)
-Isolated Lake package in [`lean/`](lean/) (`paper02`, library `Paper2`, depending on Paper 01 via `[[require]] path = "../../01-secp256k1-classical-barriers/lean"`):
+Standalone Lake package in [`lean/`](lean/) (`paper02`, library `Paper2`, depending **solely on Mathlib** — zero dependencies on other papers in the repository):
 - [`lean/Paper2/HolomorphicReciprocity.lean`](lean/Paper2/HolomorphicReciprocity.lean) (`40` public theorems / `118` kernel declarations: `22` supporting lemmas for the main manuscript, `10` for the Fourier/variance companion, and `8` for the Bianchi cocycles companion, exporting `m2mul`, `m2inv`, `m2comm` to Paper 03). Lean checks algebraic identities and finite real inequalities only; all complex-analytic, residue, modular, and computational-base-case arguments are proved on paper or certified in exact-integer Python.
 
 ```bash
@@ -25,7 +27,20 @@ lake build
 lake env lean scripts/Audit.lean
 ```
 
-### Python Suite & Figure Regeneration
+*(Inside this repository, `lakefile.toml` sets `packagesDir = "../../../.lake/packages"` to share the Mathlib cache with sibling preprints. If you copy `preprints/02-holomorphic-elliptic-reciprocity/` into a standalone archive, simply remove that single `packagesDir` line and run `lake exe cache get && lake build && lake env lean scripts/Audit.lean`.)*
+
+### Standalone Python Verification (Pure Standard Library — Zero Third-Party or Repo Imports)
+[`verify_paper02.py`](verify_paper02.py) requires **only Python 3.10+ standard library** (zero `pip` installs, zero imports from `ecdlp_barriers` or any other paper) and certifies all main-manuscript computational claims: the 23-pair complex-analytic Jacobi-theta cross-check, the exhaustive $N(c) \le 2{,}500$ Theorem 3.10 extremality base case ($752$ primary moduli, $875{,}772$ coprime pairs, unique exceptional norm $19$), Tables 1–2 ($109{,}638 + 2{,}172$ classes plus pure-$\mathbb{F}_p$ checks), and Theorem 4.3 ($N = 3$ sharpness, exact formal series $N = 5\ldots 24$, and $\mathbb{F}_{379}$ $N = 5$ obstruction):
+
+```bash
+# Full standalone certification (~45s, strict isolated Python mode)
+python3 -I verify_paper02.py
+
+# Fast smoke test (~2s)
+python3 -I verify_paper02.py --quick
+```
+
+### Shared Repository Companion Scripts & Figure Regeneration
 ```bash
 cd ../../python
 ./reproduce.sh

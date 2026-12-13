@@ -10,15 +10,13 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
-import Paper1.ClassicalBarriers
-
 /-!
 # Paper 2 — Holomorphic Elliptic-Unit Reciprocity Symbols, Modular Rigidity, and Hyperbolic Link Invariants
 
-Complete Lean 4.36.0 algebraic and geometric supporting lemmas for Paper 2
+Standalone Lean 4.36.0 algebraic and geometric supporting lemmas for Paper 2
 (Holomorphic Reciprocity Identities, Unconditional `ℤ[ω]`-Integrality & Duplication Involution,
 Fourier/Kloosterman Weights, Quasi-Periodicity & Global Extremality, and Bianchi Knots /
-Sharp Mixed Variance; imports `Paper1.ClassicalBarriers` for shared cross-trace and deformation-jet lemmas).
+Sharp Mixed Variance; depends solely on Mathlib with zero dependencies on other papers).
 -/
 
 namespace Paper2.HolomorphicReciprocity
@@ -329,11 +327,9 @@ step of Theorem 4.1:
    `μ₃`-automorphism `P ↦ ω P`, and curve isomorphism `E_1 ≃ E_b` (`s³ = t² = b`);
 5. `e1_six_torsion_criterion`: On `E_1: y² = x³ + 1`, `y² = 9` forces doubling abscissa `x(2P) = 0`
    (exact `6`-torsion `2P = ±U`), ruling out `y² = 9` mod `𝔭` for all `gcd(c, 6) = 1` torsion at `ℓ ≥ 5`;
-6. `monoid_left_mul_faithful_and_geom_factor`: Exact faithfulness `L_u^m = id_{eA} → u^m = e`
-   (proving `n ∣ d_u`) and exact ring factorization `(T - 1) * ∑_{i < n} T^i = T^n - 1`;
-7. `e1_duplication_sqrt_and_two_torsion_sum`: Exact duplication square-root identity
+6. `e1_duplication_sqrt_and_two_torsion_sum`: Exact duplication square-root identity
    `((x² - 2 e x - 2 e²) / (2 y))² = x(2z) - e` and exact `2`-torsion residue sum yielding `+δ (x / y)`;
-8. `e1_involution_phase_and_branch_closure`: Exact `ω`/`θ` phase identities (`θ θ̄ = 3`, `ω θ̄ = -θ`, `ω³ = 1`)
+7. `e1_involution_phase_and_branch_closure`: Exact `ω`/`θ` phase identities (`θ θ̄ = 3`, `ω θ̄ = -θ`, `ω³ = 1`)
    and exact branch-sum algebraic closure of the duplication-conjugation involution.
 -/
 section UnconditionalIntegralityAndBranch
@@ -697,11 +693,9 @@ Machine-checked algebraic and real-analytic supporting lemmas for Paper 2 Sectio
 6. `extremality_induction_step_even`: exact real inequality closing Case 2b (`4 ≤ |a| ≤ √(19/25) |c|`)
    for all `|c| ≥ 50` (`N(c) ≥ 2500`);
 7. `unconditional_mod_p_unique_lifting_bound`: Hasse-bound verification proving
-   `(√n + 1) / (2 √3) < √p / 2` for every prime `p ≥ 11` (Corollary 3.10);
-8. `eisenstein_mu6_ratio_invariant_x3`: exact `μ₆`-invariance of `x(P)³ = y(P)² - 7` and
-   fundamental `60°`-sector Eisenstein norm identity for the 2D rational-ratio solver.
+   `(√n + 1) / (2 √3) < √p / 2` for every prime `p ≥ 11` (Corollary 3.10).
 
-Note: these 8 lemmas formalize the algebraic cancellations, Voronoi geometry, and induction
+Note: these 7 lemmas formalize the algebraic cancellations, Voronoi geometry, and induction
 inequalities; the Cauchy Residue Theorem pole enumerations and exhaustive base-case check
 (`1 < N(c) ≤ 2500`) are proved on paper and audited by Python scripts.
 -/
