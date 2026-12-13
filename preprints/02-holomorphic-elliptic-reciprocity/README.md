@@ -1,6 +1,6 @@
 # [Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality, and Modular Rigidity](holomorphic_elliptic_reciprocity.tex)
 
-**Author:** Mihai Cvasnievschi *(with AI research/drafting assistance from Gemini 4 Neon and independent review by OpenAI GPT Astra 6.3)*  
+**Author:** Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3  
 **Main Manuscript (journal-focused core):** [PDF](holomorphic_elliptic_reciprocity.pdf) · [LaTeX source](holomorphic_elliptic_reciprocity.tex) · Figures [`fig1_residue_jumps.pdf`](figures/fig1_residue_jumps.pdf), [`fig2_jplus_height_spectrum.pdf`](figures/fig2_jplus_height_spectrum.pdf)  
 **Buildable Companion Documents (extracted without deletion):**
 - [PDF](companions/fourier_asymptotics_and_variance.pdf) · [`companions/fourier_asymptotics_and_variance.tex`](companions/fourier_asymptotics_and_variance.tex) — Chowla–Selberg Fourier asymptotics, $L^4$ multiplicative moments, and $O(\ln^2 n)$ variance upper bound (pure analytic number theory; Figure [`fig3_kitaev_fourier_scaling.pdf`](figures/fig3_kitaev_fourier_scaling.pdf))
@@ -53,11 +53,10 @@ python3 scripts/generate_paper2_figures.py
 ## Citation
 
 ```bibtex
-@misc{Cvasnievschi2026HolomorphicReciprocity,
-  author       = {Mihai Cvasnievschi},
+@misc{Neon2026HolomorphicReciprocity,
+  author       = {{Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}},
   title        = {Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality, and Modular Rigidity},
   year         = {2026},
-  note         = {Prepared with AI assistance from Gemini 4 Neon and independent review by OpenAI GPT Astra 6.3},
   howpublished = {\url{https://github.com/ro-ai-labs/math/tree/main/preprints/02-holomorphic-elliptic-reciprocity}}
 }
 ```

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Standalone zero-dependency verification suite for:
   "Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality,
-   and Modular Rigidity" (M. Cvasnievschi, 2026).
+   and Modular Rigidity"
+  (Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, 2026).
 
 Requires ONLY the Python 3.10+ standard library (zero third-party packages and
 zero imports from any other manuscript or package in the repository).

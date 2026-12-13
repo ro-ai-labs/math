@@ -63,7 +63,7 @@ See [`CONTENTS.md`](CONTENTS.md) for full abstracts, theorem summaries, and per-
 │   └── tests/                          # 42 automated pytest suites
 ├── formalization.yaml                  # Machine-readable formalization catalog (v0.4 schema)
 ├── CONTENTS.md                         # Full manuscript map with abstracts and theorem indices
-├── HISTORY.md                          # Release changelog (v1.0.0 – v4.4.3)
+├── HISTORY.md                          # Release changelog (v1.0.0 – v4.4.4)
 ├── CITATION.cff                        # Citation metadata
 └── .github/workflows/ci.yml            # Automated Python, metadata, and 8-package Lean 4 CI
 ```
