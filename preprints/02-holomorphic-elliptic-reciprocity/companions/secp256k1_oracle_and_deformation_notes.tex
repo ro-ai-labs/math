@@ -30,7 +30,7 @@ $256$-Bit \texttt{secp256k1} Benchmarks, and Picard--Fuchs Jet Closure}
 \begin{document}
 
 \begin{abstract}
-This research note separates the cryptographic interface material from the pure number-theory manuscript \emph{Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality, and Modular Rigidity}. We record: (i) a generic classical median-of-means Fourier phase-unwrapping oracle reduction showing that any observable with a known dominant Fourier mode recovers $k \bmod n$ from $O\bigl(B(n)\log n(\log\log n + \log(1/\delta))\bigr)$ non-adaptive oracle queries, specializing via our analytic Fourier and variance bounds to $O\bigl(\log^3 n(\log\log n + \log(1/\delta))\bigr)$ queries for $\mathcal{J}_+(k,\alpha)$ and $\psi_\R(k)$; (ii) forward $O(\log n)$ Euclidean evaluation benchmarks of $\mathcal{J}_+(k, \alpha_{\mathrm{secp}})$ at $256$-bit \texttt{secp256k1} scale when $k$ is given; and (iii) the Picard--Fuchs algebraic jet closure on the deformed curve $y^2 = x^3 + \varepsilon x + b$. The oracle reduction is strictly a hardcore-function equivalence with no cryptanalytic content unless an $o(\sqrt{n})$ evaluator of $\mathcal{J}_+(k,\alpha)$ from $R = kG$ alone is discovered.
+This research note separates the cryptographic interface material from the pure number-theory manuscript \emph{Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality, and Modular Rigidity}. We record: (i) a generic classical median-of-means Fourier phase-unwrapping oracle reduction showing that any observable with a dominant Fourier mode at a known invertible frequency $r_0 \in (\Z/n\Z)^\times$ and known phase recovers $k \bmod n$ from $O\bigl(B(n)\log n(\log\log n + \log(1/\delta))\bigr)$ non-adaptive oracle queries, specializing via our analytic Fourier and variance bounds to $O\bigl(\log^3 n(\log\log n + \log(1/\delta))\bigr)$ queries for $\mathcal{J}_+(k,\alpha)$ and $\psi_\R(k)$; (ii) forward $O(\log n)$ Euclidean evaluation benchmarks of $\mathcal{J}_+(k, \alpha_{\mathrm{secp}})$ at $256$-bit \texttt{secp256k1} scale when $k$ is given; and (iii) the Picard--Fuchs algebraic jet closure on $y^2 = x^3 + \varepsilon x + b$, a local Weierstrass derivative identity for $D_\varepsilon(Z)$, and companion canonical-lift and Semaev-polynomial observations. The oracle reduction is strictly a hardcore-function equivalence with no cryptanalytic content unless an evaluator of $\mathcal{J}_+(k,\alpha)$ from $R = kG$ alone runs in $o\bigl(\sqrt{n}/(\log^3 n\log\log n)\bigr)$ time.
 \end{abstract}
 
 \maketitle
@@ -40,7 +40,7 @@ This research note separates the cryptographic interface material from the pure 
 The Eisenstein elliptic-unit reciprocity symbol $\mathcal{J}_+(k, \alpha)$ was originally discovered while investigating $p$-adic cross-traces on $j = 0$ curves of \texttt{secp256k1} type ($y^2 = x^3 + 7$). To keep the pure number-theory contributions cleanly scoped, the symbol theory and modular rigidity reside in~\cite{Paper02Core}, the analytic Fourier and $L^4$-moment theory resides in~\cite{CompanionFourier}, the Bianchi cohomology lift resides in~\cite{CompanionBianchi}, and the restricted classical ECDLP barrier framework resides in~\cite{Paper01Barriers}. This note preserves all cryptographic benchmarks, oracle-reduction proofs, and $p$-adic deformation-jet results moved out of~\cite{Paper02Core} so that future work on the \texttt{secp256k1} evaluator problem can build directly on them.
 
 \begin{remark}[Generic Nature of the Oracle Reduction]
-Proposition~\ref{prop:phase-unwrap} below is completely generic: \emph{any} function $\psi : \Z/n\Z \to \C$ with a known dominant Fourier frequency admits median-of-means phase-unwrapping recovery (for instance $\psi(k) = e^{2\pi i k/n}$ needs a single query). Corollary~\ref{cor:jplus-oracle} is therefore strictly a hardcore-function / oracle-equivalence statement: it establishes that computing $\mathcal{J}_+(k, \alpha)$ from $R = kG$ alone is at least as hard (up to $\operatorname{poly}(\log n)$ factors) as ECDLP, and supplies no classical $o(\sqrt{n})$ attack on random \texttt{secp256k1} keys.
+Proposition~\ref{prop:phase-unwrap} below is completely generic: \emph{any} function $\psi : \Z/n\Z \to \C$ with a dominant Fourier mode at a known invertible frequency $r_0 \in (\Z/n\Z)^\times$ and known phase admits median-of-means phase-unwrapping recovery (for instance $\psi(k) = e^{2\pi i k/n}$ needs a single query). Corollary~\ref{cor:jplus-oracle} is therefore strictly a hardcore-function / oracle-equivalence statement: it establishes that computing $\mathcal{J}_+(k, \alpha)$ from $R = kG$ alone is at least as hard (up to $\operatorname{poly}(\log n)$ factors) as ECDLP, and supplies no classical $o(\sqrt{n})$ attack on random \texttt{secp256k1} keys.
 \end{remark}
 
 \section{Median-of-Means Fourier Phase-Unwrapping Oracle Reduction}
@@ -166,7 +166,7 @@ preserves the ideal $(y^2 - x^3 - \varepsilon x - b)$ identically. At $\varepsil
 
 \section{Rational-Function Degree Lower Bound on \texorpdfstring{$E_7(\F_p)$}{E7(Fp)}}\label{sec:rational-lb}
 
-Unlike the discrete logarithm $k = \log_G(Q)$ itself (whose polynomial interpolation degree on $E(\F_p)$ was bounded below by $\Omega(n)$ in Lange--Winterhof~\cite{LangeWinterhof2002}), the residue $\mathcal{J}_+(k, \alpha) \bmod \mathfrak{p} \in \F_p$ admits a canonical rational expression on $E_7(\F_p)\setminus\{O\}$ via the torsion sum $\mathcal{D}(a, \alpha)/(3\alpha\sqrt{-3})$. A natural cryptanalytic question is whether this rational function compresses to low Cauchy--Pad\'e degree $o(\sqrt{n})$ on $E_7(\F_p)$. The $L^2$ variance bound of~\cite{CompanionFourier} rules out any sublinear rational approximation.
+Unlike the discrete logarithm $k = \log_G(Q)$ itself (whose polynomial interpolation degree on $E(\F_p)$ was bounded below by $\Omega(n)$ in Lange--Winterhof~\cite{LangeWinterhof2002}), the residue $\mathcal{J}_+(k, \alpha) \bmod \mathfrak{p} \in \F_p$ admits a canonical rational expression on $E_7(\F_p)\setminus\{O\}$ via the torsion sum $\mathcal{D}(a, \alpha)/(3\alpha\sqrt{-3})$. A natural cryptanalytic question is whether this rational function compresses to low Cauchy--Pad\'e degree $o(\sqrt{n})$ on $E_7(\F_p)$. The $L^2$ variance bound of~\cite{CompanionFourier} rules out any exact rational evaluator of degree $o(n/\log n)$ (and any non-constant density-$\varepsilon$ rational evaluator of degree $o(\varepsilon^2 n/\log n)$).
 
 \begin{theorem}[GLV Factorization and Rational-Function Degree Lower Bound]\label{thm:rat-lb}
 Let $E_7 : y^2 = x^3 + 7$ over $\F_p$ ($p \equiv 1 \pmod 3$, $\beta^3 \equiv 1 \pmod p$ with $\beta \not\equiv 1$) have prime order $n = N(\alpha)$, and let $\mathfrak{p} \mid p$ in $\Z[\omega]$ satisfy $\omega \equiv \beta \pmod{\mathfrak{p}}$.
@@ -190,7 +190,7 @@ In particular, any exact rational evaluator ($\varepsilon = 1$) requires degree 
 \begin{proof}
 For~(1), the complex multiplication $\omega Q = (\beta x_Q, y_Q)$ acts on the positive-branch symbol by $\mathcal{J}_+(\omega k, \alpha) = \bar{\omega}\mathcal{J}_+(k, \alpha) \equiv \beta^2 \mathcal{J}_+(k, \alpha) \pmod{\mathfrak{p}}$, forcing $A(\beta x) = \beta^2 A(x)$ and $B(\beta x) = \beta^2 B(x)$.
 
-For~(2), set $S_\varepsilon := \{k \in \{1, \dots, n-1\} : |\mathcal{J}_+(k, \alpha)|^2 \le \frac{2 C_1}{\varepsilon}\log n\}$. By Markov's inequality applied to the $L^2$ bound, $|S_\varepsilon| \ge (1 - \varepsilon/2)(n-1)$, so $|T \cap S_\varepsilon| \ge \frac{\varepsilon}{2}(n-1)$. The number of Eisenstein integers $z \in \Z[\omega]$ with $|z|^2 \le \frac{2 C_1}{\varepsilon}\log n$ is at most $C_2 \varepsilon^{-1}\log n$ for an absolute constant $C_2 > 0$. By the pigeonhole principle, some $z_0 \in \Z[\omega]$ in this disk—and hence its residue $v_0 = z_0 \bmod \mathfrak{p} \in \F_p$—is attained at least $\frac{\varepsilon^2(n-1)}{2 C_2 \log n}$ times on $T$. For any exact evaluator ($\varepsilon = 1$), non-constancy is automatic since at $k = 2$ one has $|\mathcal{J}_+(2, \alpha)| = \frac{\sqrt{n} + O(1)}{2\sqrt{3}}$~\cite{Paper02Core}, so $0 < |\mathcal{J}_+(2, \alpha) - z_0| < \sqrt{p}$ for large $n$ and therefore $\mathcal{J}_+(2, \alpha) \not\equiv v_0 \pmod{\mathfrak{p}}$. Since $R$ is non-constant, the norm equation $(N_0(x) - v_0 D(x))^2 - (x^3 + 7) N_1(x)^2 = 0$ is a nonzero polynomial in $x$ of degree at most $2\deg(R)$, giving at most $4\deg(R)$ affine points on $E_7(\F_p)$ where $R(Q) = v_0$. Hence $4\deg(R) \ge \frac{\varepsilon^2(n-1)}{2 C_2 \log n}$.
+For~(2), set $S_\varepsilon := \{k \in \{1, \dots, n-1\} : |\mathcal{J}_+(k, \alpha)|^2 \le \frac{2 C_1}{\varepsilon}\log n\}$. By Markov's inequality applied to the $L^2$ bound, $|S_\varepsilon| \ge (1 - \varepsilon/2)(n-1)$, so $|T \cap S_\varepsilon| \ge \frac{\varepsilon}{2}(n-1)$. The number of Eisenstein integers $z \in \Z[\omega]$ with $|z|^2 \le \frac{2 C_1}{\varepsilon}\log n$ is at most $C_2 \varepsilon^{-1}\log n$ for an absolute constant $C_2 > 0$. By the pigeonhole principle, some $z_0 \in \Z[\omega]$ in this disk—and hence its residue $v_0 = z_0 \bmod \mathfrak{p} \in \F_p$—is attained at least $\frac{\varepsilon^2(n-1)}{2 C_2 \log n}$ times on $T$. For any exact evaluator ($\varepsilon = 1$), non-constancy is automatic since at $k = -2$ one has $|\mathcal{J}_+(-2, \alpha)| = \frac{\sqrt{n} + O(1)}{2\sqrt{3}}$~\cite{Paper02Core} (whereas $\mathcal{J}_+(2, \alpha) = 0$), so $0 < |\mathcal{J}_+(-2, \alpha) - z_0| < \sqrt{p}$ for large $n$ and therefore $\mathcal{J}_+(-2, \alpha) \not\equiv v_0 \pmod{\mathfrak{p}}$. Since $R$ is non-constant, the norm equation $(N_0(x) - v_0 D(x))^2 - (x^3 + 7) N_1(x)^2 = 0$ is a nonzero polynomial in $x$ of degree at most $2\deg(R)$, giving at most $4\deg(R)$ affine points on $E_7(\F_p)$ where $R(Q) = v_0$. Hence $4\deg(R) \ge \frac{\varepsilon^2(n-1)}{2 C_2 \log n}$.
 \end{proof}
 
 Table~\ref{tab:rational-census} records exact polynomial interpolation and Cauchy--Pad\'e minimal rational-function degrees (computed via exact extended Euclidean reduction on $(M(u), C(u))$ over $\F_p$) across five prime-order curves $E_7(\F_p)$. On all five curves, the zero fiber $\#\{k : \mathcal{J}_+(k,\alpha) = 0\}$ alone exceeds $n/\log n$, and both $C_{\mathrm{even}}(u)$ and $C_{\mathrm{odd}}(u)$ achieve the full generic polynomial degree $(n-1)/6 - 1$ (zero sparsity at $n = 829$) and full generic Cauchy--Pad\'e rational degree $\deg N + \deg D = (n-1)/6 - 1$.
@@ -213,6 +213,43 @@ $823$ & $829$ & $138$ & $137,\; 137$ & $69,\; 69$ ($\Sigma = 137, 137$) & $150$ 
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{Local Weierstrass Derivative Identity and \texorpdfstring{$p$}{p}-adic / Semaev Observations}\label{sec:padic-semaev}
+
+Beyond the rational-function degree barrier of Section~\ref{sec:rational-lb}, we record an exact local differential identity for the Picard--Fuchs zeta derivation $D_\varepsilon(Z)$ on $\mathcal{E}_\varepsilon : y^2 = x^3 + \varepsilon x + b$ together with two reproducible algebraic and $p$-adic diagnostic observations on $j = 0$ curves $E_7 : y^2 = x^3 + 7$.
+
+\begin{proposition}[Local Weierstrass Derivative Identity for $D_\varepsilon(Z)$]\label{prop:coboundary}
+On $\mathcal{E}_\varepsilon : y^2 = x^3 + \varepsilon x + b$ ($\Delta = 27b^2 + 4\varepsilon^3 \neq 0$), equip the Weierstrass elliptic parameter $z$ with the standard differential relations $\partial_z x = 2y$, $\partial_z y = 3x^2 + \varepsilon$, $\partial_z Z = -x$, and $\partial_z(\log\sigma) = Z$. Then the Picard--Fuchs derivation $D_\varepsilon(Z)$ of Proposition~\ref{prop:pf} satisfies the local identity
+\begin{equation}\label{eq:coboundary}
+D_\varepsilon(Z)
+\;=\; -\frac{9bxZ + 9by - 2\varepsilon^2 Z}{2\Delta}
+\;=\; \partial_z\!\left[\frac{9b\bigl(Z(z)^2 - x(z)\bigr)}{4\Delta} + \frac{\varepsilon^2}{\Delta}\log\sigma(z)\right].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Differentiating the bracketed expression with respect to $z$ via $\partial_z Z = -x$, $\partial_z x = 2y$, and $\partial_z(\log\sigma) = Z$ yields
+\[
+\frac{9b(2Z(-x) - 2y)}{4\Delta} + \frac{\varepsilon^2}{\Delta} Z
+\;=\; \frac{-9bxZ - 9by + 2\varepsilon^2 Z}{2\Delta}
+\;=\; D_\varepsilon(Z). \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Non-Commutation of $D_\varepsilon$ and $\partial_z$ for $\varepsilon \neq 0$]
+A direct calculation from Proposition~\ref{prop:pf} gives the commutators
+\[
+[D_\varepsilon, \partial_z] x \;=\; \frac{2\varepsilon^2 y}{\Delta}, \qquad
+[D_\varepsilon, \partial_z] Z \;=\; -\frac{\varepsilon(3b + 2\varepsilon x)}{2\Delta}.
+\]
+Both vanish at the special fiber $\varepsilon = 0$, but are nonzero in general for $\varepsilon \neq 0$. Consequently, Proposition~\ref{prop:coboundary} is strictly a local differential identity and does \emph{not} imply an all-order coboundary collapse of deformed Miller functions or universal vanishing of higher-order deformed pairings.
+\end{remark}
+
+We record two companion observations on $j = 0$ curves $E_7 : y^2 = x^3 + 7$:
+\begin{enumerate}
+\item \emph{Serre--Tate canonical lift and unit-root Weierstrass zeta jets:} for ordinary $j = 0$ curves $E_7/\F_p$ ($p \equiv 1 \pmod 3$, $n = \#E_7(\F_p)$ prime with $n \neq p$), the canonical lift is $E_7/\Z_p$ itself; Frobenius fixes the $\F_p$-rational $n$-torsion subgroup $E_7(\F_p)[n]$ (having characteristic polynomial $(X - 1)(X - p) \bmod n$ on the full geometric $n$-torsion $E_7[n]$, so the complementary eigenvalue $p \bmod n$ is nontrivial whenever $p \not\equiv 1 \pmod n$). On the archived $130$ sampled non-identity $n$-torsion points across $p \in \{43, 67, 163\}$ in \texttt{frontier\_obj1\_wave3\_results.json} (and extending to all $444$ non-identity points across $p \in \{43, 67, 163, 211\}$), the first two Picard--Fuchs $\varepsilon$-jets of Proposition~\ref{prop:pf} match the canonical-lift torsion deformations and unit-root Weierstrass zeta recurrence modulo $p^4$. (For prime $n \neq p$, the $n$-division polynomial has degree $(n^2 - 1)/2$ in $x$, though polynomial degree alone does not establish a general computational lower bound.)
+\item \emph{Semaev $j = 0$ sparsity versus top-homogeneous invariance:} setting $a = 0$ reduces the $4$-variable Semaev summation polynomial $S_4$ from $540$ to $191$ monomials when $(a, b)$ are treated as symbolic indeterminates (from $439$ to $191$ distinct $x$-monomials when $(a, b)$ are field coefficients) and from $51$ to $18$ elementary symmetric monomials, with exact homogeneity $S_4^{j=0}(x_Q y_i, x_Q; b) = x_Q^{12} S_4^{j=0}(y_i, 1; b/x_Q^3)$. However, the highest-degree homogeneous part of $S_4$ is independent of the Weierstrass parameters $(a, b)$.
+\end{enumerate}
 
 \section{The Open \texttt{secp256k1} Evaluator Frontier}
 

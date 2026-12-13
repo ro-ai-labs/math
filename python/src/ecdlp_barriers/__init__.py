@@ -5,7 +5,7 @@ prime-field elliptic curves (E_7: y^2 = x^3 + 7 and class-number-1 CM curves).
 """
 from __future__ import annotations
 
-__version__ = "4.4.2"
+__version__ = "4.5.0"
 
 from .arithmetic import (
     HEEGNER_LIST,
@@ -96,6 +96,17 @@ from .modular_tower import (
     verify_octant_bsp_certificate,
 )
 from .symbolic_tower import verify_exact_symbolic_tables_Q
+from .overconvergent_sczech import (
+    OverconvergentSczechSymbol,
+    TateCurve,
+    build_farey_symbol,
+    build_paper07_manin_tables,
+    certify_paper08_full,
+    fundamental_pell_unit,
+    get_traceless_Wp,
+    narrow_class_forms,
+    padic_tate_q_and_L_inv,
+)
 from .reciprocity import (
     eisenstein_divmod_nearest,
     eisenstein_gcd,
@@ -228,4 +239,13 @@ __all__ = [
     "certify_riemann_roch_and_bsd_selection",
     "verify_exact_symbolic_tables_Q",
     "verify_octant_bsp_certificate",
+    "OverconvergentSczechSymbol",
+    "TateCurve",
+    "build_farey_symbol",
+    "build_paper07_manin_tables",
+    "certify_paper08_full",
+    "fundamental_pell_unit",
+    "get_traceless_Wp",
+    "narrow_class_forms",
+    "padic_tate_q_and_L_inv",
 ]
