@@ -2,37 +2,64 @@
 """Standalone zero-dependency verification suite for:
   "Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality,
    and Modular Rigidity"
-  (Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, 2026).
+  (Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, 2026).
 
 Requires ONLY the Python 3.10+ standard library (zero third-party packages and
 zero imports from any other manuscript or package in the repository).
 
-Verifies all computational claims of the main manuscript (Sections 3-5):
+Verifies the core computational claims of the main manuscript (Sections 2-5) across 6 stages:
   1. Direct complex-analytic Jacobi-theta cross-check on 23 sample pairs
      (prime, composite, and rational moduli) against exact O(log N(c))
      Eisenstein Euclidean descent (Theorems 3.2-3.9).
   2. Exhaustive base-case certification for Theorem 3.10 (Global Extremality
      and Strict Uniqueness): all 752 primary moduli c = 1 (mod 2*theta) with
      1 < N(c) <= 2,500 (875,772 coprime positive-branch classes), verifying
-     strict 19/25 Voronoi contraction at every step and identifying N(c) = 19
-     (c = 3 - 2*omega and c = 5 + 2*omega) as the unique exceptional norm.
+     strict 19/25 Voronoi contraction at every step, BOTH directions of the
+     extremizer characterization (every predicted extremal class attains the
+     maximum and every non-extremal class is strictly smaller outside N(c)=19),
+     and exactly 6 extra ties on each of the two norm-19 moduli c = 3 - 2*omega
+     and c = 5 + 2*omega.
   3. Table 1 census across all 9 prime-order curves (109,638 classes through
-     n = 64,879): exact mod-p Voronoi lifting, duplication-conjugation
-     involution, closed form at a = 2, extremality ratio, RMS, zero counts,
-     plus direct pure-F_p elliptic-curve verification at n = 31 and n = 79.
-  4. Table 2 census across all 9 composite/rational Eisenstein moduli
-     (2,172 classes): exact integrality, involution, and extremality ratio.
-  5. Theorem 4.3 (X_1(N) modular rigidity classification & N >= 7 residue
-     jumps): exact N = 3 division-polynomial sharpness D(11, 5) = 45, exact
-     integer formal-series division in Z[X]/(X^c - 1) for N = 5 (both
-     generators), N = 6, and all 7 <= N <= 24 (including N = 7, 8 resonances),
-     and direct F_379 verification of the N = 5 two-generator obstruction.
+     n = 64,879: zeros, RMS, max/sqrt(p), involution, extremality, and Voronoi
+     cell inclusion) + Table 2 exact Eisenstein census across 9 composite/rational
+     moduli (2,172 classes) + direct pure-F_p elliptic-curve evaluations on the
+     first two Table 1 curves (n = 31, 79) and 6 pairwise non-isomorphic twists
+     E_b : y^2 = x^3 + b (b in {2, 3, 5, 7, 13, 17}, including anomalous curves
+     n = p = 19, 37; 240 pure-F_p evaluations total).
+  4. Classical Dedekind-sum identity (Remark 4.4): I_3(a, c) = F_3(a, c) across
+     all 792 coprime odd pairs (5 <= c < 50, gcd(c, 6) = 1, 0 < a < 6c, gcd(a, 6c) = 1)
+     and the shifted identity I_3(a, c) = F_3(a + 3c, c) across all 396 admissible
+     even-a pairs (5 <= c < 50, gcd(c, 6) = 1, 0 < a < 3c, gcd(a, 3c) = 1, 2 | a).
+  5. Theorem 4.3 (complete X_1(N) modular rigidity & X_0(N) non-descent
+     classification): N = 3 sharpness D(11, 5) = 45, N = 5 & N = 6 cusp series,
+     all 18 levels 7 <= N <= 24 three-term residue jumps, complete diamond-conjugate
+     holomorphicity dichotomy across all 5 <= N <= 30 (46 holomorphic k in (N/3, N/2)
+     matching 7*c*(c+1)*(1/2 - k/N) and all 90 polar cases k < N/3, incl. N = 10
+     k = 1 vs k = 3), and direct F_379 N = 5 check.
+  6. Extended CM exploration (Remark 4.2, Table 3):
+     - Split-3 norm-Euclidean symbols on D = -8 (Z[sqrt(-2)], pi_3 = 1+sqrt(-2):
+       17 moduli up to +/-1, 390 classes for N(c) <= 50, 0 integrality failures,
+       0 violations against k = -1) and D = -11 (O_{-11}, tau_11 = (1+sqrt(-11))/2:
+       23 moduli up to +/-1, 500 classes for N(c) <= 50, 0 integrality failures,
+       isolating the 2 small moduli c = -2 + tau_11 and c = -2 + 3*tau_11 where
+       k = -1 is not extremal);
+     - Ramified sqrt(D)-torsion Galois-trace symbols J_D^{ram}(a, c) in O_D with
+       zero-constant reciprocity across ALL 7 odd class-number-1 Heegner fields
+       D in {-3, -7, -11, -19, -43, -67, -163}.
+
+Note: Supplementary empirical companion items (the archived 21,912-label Gaussian
+E_{-4} summary, Figure 2(a) untranslated cross-trace benchmark curve, and archived
+Table 2 complex-analytic floating-point distance column) reside in python/results/
+and python/scripts/generate_paper2_figures.py rather than this standalone script.
 
 Usage:
-  python3 verify_paper02.py           # full certification (~10-20s)
-  python3 verify_paper02.py --quick   # fast smoke check (N(c) <= 300, first 6 Table 1 rows)
+  python3 -I verify_paper02.py           # full certification (~45-60s)
+  python3 -I verify_paper02.py --quick   # fast smoke check (~3s)
 """
 from __future__ import annotations
+
+if not __debug__:
+    raise RuntimeError("verify_paper02.py requires Python assertions enabled (do not run with -O).")
 
 import argparse
 import cmath
@@ -96,7 +123,6 @@ def ez_divmod_nearest(x: EZ, d: EZ) -> tuple[EZ, EZ]:
     if nd == 0:
         raise ZeroDivisionError("division by zero in Z[omega]")
     x0, x1 = x
-    # x * conj(d) where conj(d) = (d0 - d1, -d1)
     cd0, cd1 = d0 - d1, -d1
     n0 = x0 * cd0 - x1 * cd1
     n1 = x0 * cd1 + x1 * cd0 - x1 * cd1
@@ -105,8 +131,6 @@ def ez_divmod_nearest(x: EZ, d: EZ) -> tuple[EZ, EZ]:
     r0 = x0 - (u * d0 - v * d1)
     r1 = x1 - (u * d1 + v * d0 - v * d1)
     best_nr = r0 * r0 - r0 * r1 + r1 * r1
-    # Inscribed circle of the Eisenstein Voronoi hexagon has radius sqrt(nd)/2:
-    # if 4 * best_nr < nd, (u, v) is uniquely nearest by triangle inequality.
     if 4 * best_nr < nd:
         return (u, v), (r0, r1)
     best_q = (u, v)
@@ -160,7 +184,6 @@ def j2_closed_form(c: EZ) -> EZ:
     e = eps_mod_2theta(c)
     e_inv = next(u for u in _UNITS if ez_mul(u, e) == (1, 0))
     e_inv2 = ez_mul(e_inv, e_inv)
-    # 1 / (2 * sqrt(-3)) = (-1 - 2*omega) / 6 since sqrt(-3) = 1 + 2*omega
     prod = ez_mul(ez_sub(c, e), (-1, -2))
     assert prod[0] % 6 == 0 and prod[1] % 6 == 0
     q_raw = (prod[0] // 6, prod[1] // 6)
@@ -234,7 +257,6 @@ def eval_j_neg3_euclidean(
 
 def positive_branch_lift(r: EZ, c: EZ) -> EZ:
     """Lift r coprime to c to an admissible positive-branch representative a = r (mod c), a = 1 (mod theta)."""
-    # Map (x + y*w) mod theta = (x + y) mod 3; c = 1 or 2 (mod theta)
     cm3 = (c[0] + c[1]) % 3
     rm3 = (r[0] + r[1]) % 3
     if rm3 == 1:
@@ -248,9 +270,9 @@ def canonical_residues(c: EZ) -> list[EZ]:
     """Enumerate a complete set of coprime residues of Z[omega]/(c) via HNF."""
     nc = ez_norm(c)
     c0, c1 = c
-    g2, u2, v2 = _egcd(c1, c0 - c1)
+    g2, _, _ = _egcd(c1, c0 - c1)
     if g2 < 0:
-        g2, u2, v2 = -g2, -u2, -v2
+        g2 = -g2
     d = nc // g2
     out: list[EZ] = []
     for rx in range(d):
@@ -372,7 +394,8 @@ def verify_extremality_base_case(max_norm: int = 2500) -> dict[str, Any]:
     moduli.sort()
 
     viol_exact = 0
-    tie_moduli: set[EZ] = set()
+    ext_miss = 0
+    extra_ties_per_mod: dict[EZ, int] = defaultdict(int)
     tie_count = 0
     total_pairs = 0
     max_steps = 0
@@ -393,6 +416,9 @@ def verify_extremality_base_case(max_norm: int = 2500) -> dict[str, Any]:
                 q_y, ry = divmod(val[1], g2)
                 rx = (val[0] - q_y * s_x) % d
                 ext_set.add((rx, ry))
+        expected_ext_size = 6 if nc > 7 else 3
+        assert len(ext_set) == expected_ext_size, f"Unexpected ext_set size at c={c}: {len(ext_set)}"
+        ext_hit: set[EZ] = set()
         for rx in range(d):
             for ry in range(g2):
                 r = (rx, ry)
@@ -406,13 +432,19 @@ def verify_extremality_base_case(max_norm: int = 2500) -> dict[str, Any]:
                 nj = ez_norm(J)
                 if nj > exact_max_norm:
                     viol_exact += 1
-                elif nj == exact_max_norm and r not in ext_set:
+                elif r in ext_set:
+                    if nj == exact_max_norm:
+                        ext_hit.add(r)
+                    else:
+                        ext_miss += 1
+                elif nj == exact_max_norm:
                     tie_count += 1
-                    tie_moduli.add(c)
+                    extra_ties_per_mod[c] += 1
+        assert ext_hit == ext_set, f"Missing predicted extremizers at c={c}"
 
-    assert viol_exact == 0
-    expected_ties = {(3, -2), (5, 2)} if max_norm >= 19 else set()
-    assert tie_moduli == expected_ties, f"Unexpected tie moduli: {tie_moduli}"
+    assert viol_exact == 0 and ext_miss == 0
+    expected_ties = {(3, -2): 6, (5, 2): 6} if max_norm >= 19 else {}
+    assert dict(extra_ties_per_mod) == expected_ties, f"Unexpected tie counts: {dict(extra_ties_per_mod)}"
     if max_norm == 2500:
         assert len(moduli) == 752
         assert total_pairs == 875772
@@ -422,7 +454,7 @@ def verify_extremality_base_case(max_norm: int = 2500) -> dict[str, Any]:
         "primary_moduli": len(moduli),
         "coprime_pairs": total_pairs,
         "violations": viol_exact,
-        "exceptional_tie_moduli": sorted(tie_moduli),
+        "exceptional_tie_moduli": sorted(extra_ties_per_mod),
         "extra_ties": tie_count,
         "max_descent_steps": max_steps,
         "elapsed_s": round(time.perf_counter() - t0, 2),
@@ -430,48 +462,54 @@ def verify_extremality_base_case(max_norm: int = 2500) -> dict[str, Any]:
 
 
 # =============================================================================
-# 4. Check 3 & 4: Tables 1 & 2 (Prime-Order Twists + Composite Moduli + Pure-F_p)
+# 4. Check 3: Tables 1 & 2 + Parametric Pure-F_p E_b Twists (b != 7 included!)
 # =============================================================================
 
-TABLE1_CURVES: list[tuple[int, int, EZ, int]] = [
-    # (p, n, alpha, expected_zeros)
-    (43, 31, (6, 1), 12),
-    (67, 79, (-3, 7), 27),
-    (163, 139, (13, 3), 36),
-    (211, 199, (13, 15), 45),
-    (823, 829, (13, 33), 150),
-    (2143, 2089, (48, 43), 336),
-    (8467, 8563, (-3, 91), 1044),
-    (32503, 32839, (-130, 77), 3186),
-    (65167, 64879, (265, 243), 6075),
+TABLE1_CURVES: list[tuple[int, int, EZ, int, str, str]] = [
+    # (p, n, alpha, expected_zeros, expected_max_over_sqrt_p, expected_rms) for E_7: y^2 = x^3 + 7
+    (43, 31, (6, 1), 12, "0.26414", "1.0000"),
+    (67, 79, (-3, 7), 27, "0.32323", "1.1266"),
+    (163, 139, (13, 3), 36, "0.28241", "1.3022"),
+    (211, 199, (13, 15), 45, "0.30008", "1.4302"),
+    (823, 829, (13, 33), 150, "0.29783", "1.8198"),
+    (2143, 2089, (48, 43), 336, "0.28248", "1.9780"),
+    (8467, 8563, (-3, 91), 1044, "0.29181", "2.3335"),
+    (32503, 32839, (-130, 77), 3186, "0.28891", "2.6487"),
+    (65167, 64879, (265, 243), 6075, "0.28916", "2.8210"),
 ]
 
-TABLE2_MODULI: list[tuple[EZ, int]] = [
-    ((5, 0), 24),
-    ((7, 0), 36),
-    ((-5, 3), 42),
-    ((5, 11), 72),
-    ((11, 3), 96),
-    ((10, 15), 144),
-    ((19, 1), 294),
-    ((25, 0), 600),
-    ((35, 0), 864),
+TABLE2_MODULI: list[tuple[EZ, int, str, int, int]] = [
+    # (c, expected_phi, expected_|J_{-3}(2,c)|, expected_sum_nj, expected_zeros)
+    ((5, 0), 24, "1.73205", 24, 12),
+    ((7, 0), 36, "1.73205", 30, 18),
+    ((-5, 3), 42, "2.00000", 57, 15),
+    ((5, 11), 72, "3.00000", 126, 18),
+    ((11, 3), 96, "2.64575", 150, 33),
+    ((10, 15), 144, "3.60555", 297, 36),
+    ((19, 1), 294, "5.19615", 720, 54),
+    ((25, 0), 600, "6.92820", 1608, 120),
+    ((35, 0), 864, "10.39230", 3372, 144),
+]
+
+# Six pairwise non-isomorphic non-square twists E_b(F_p): y^2 = x^3 + b (b in {2, 3, 5, 7, 13, 17}),
+# with pairwise distinct (p, n), including two anomalous prime-order curves n = p = 19 (b = 13)
+# and n = p = 37 (b = 5)!
+PARAMETRIC_EB_TWISTS: list[tuple[int, int, int, EZ]] = [
+    # (b, p, n, alpha)
+    (2, 13, 19, (-5, -3)),
+    (3, 19, 13, (1, -3)),
+    (5, 37, 37, (-4, -7)),    # anomalous: n = p = 37
+    (7, 13, 7, (2, -1)),
+    (13, 19, 19, (-3, -5)),   # anomalous: n = p = 19
+    (17, 31, 43, (-6, 1)),
 ]
 
 
-def _sqrt_mod_p_3mod4(a: int, p: int) -> int | None:
-    a %= p
-    if a == 0:
-        return 0
-    if pow(a, (p - 1) // 2, p) != 1:
-        return None
-    return pow(a, (p + 1) // 4, p)
-
-
-def _verify_pure_fp_e7(p: int, n: int, alpha: EZ, J_by_k: dict[int, EZ]) -> int:
-    """Directly evaluate J_+(k, alpha) mod p from the F_p-rational formula on E_7: y^2 = x^3 + 7
-    (Theorem 3.2(2) / Corollary 3.11) and verify unique Voronoi lifting reproduces every exact J."""
-    assert p % 4 == 3 and p % 3 == 1
+def _verify_pure_fp_eb(p: int, b: int, n: int, alpha: EZ, J_by_k: dict[int, EZ]) -> int:
+    """Directly evaluate J_+(k, alpha) mod p on ANY twist E_b : y^2 = x^3 + b over F_p
+    using the parametric formula W_+(P) = 9*b*x*(y_k - y) / (x_k*y*(8*b - x^3))
+    (Theorem 3.2(2) / Corollary 3.11) and verify exact match modulo pi_p."""
+    assert p % 3 == 1 and pow(b, (p - 1) // 2, p) == p - 1
     pi_c = (alpha[0] + 1, alpha[1])
     assert ez_norm(pi_c) == p and ez_norm(alpha) == n
     w_p = (-pi_c[0] * pow(pi_c[1], -1, p)) % p
@@ -495,22 +533,24 @@ def _verify_pure_fp_e7(p: int, n: int, alpha: EZ, J_by_k: dict[int, EZ]) -> int:
         x3 = (lam * lam - x1 - x2) % p
         return (x3, (lam * (x1 - x3) - y1) % p)
 
-    # Find generator of E_7(F_p)
-    G = None
-    for x0 in range(1, p):
-        y0 = _sqrt_mod_p_3mod4(x0**3 + 7, p)
-        if y0 is not None and y0 != 0:
-            G = (x0, y0)
-            break
-    assert G is not None
+    # Enumerate affine points of E_b(F_p) directly (works for ALL p == 1 mod 3, any p mod 4)
+    ys: dict[int, list[int]] = {}
+    for y0 in range(p):
+        ys.setdefault((y0 * y0) % p, []).append(y0)
+    affine: list[tuple[int, int]] = []
+    for x0 in range(p):
+        for y0 in ys.get((pow(x0, 3, p) + b) % p, ()):
+            affine.append((x0, y0))
+    assert len(affine) + 1 == n
+
+    G = affine[0]
     pts: list[tuple[int, int] | None] = [None] * n
-    cur = G
+    cur: tuple[int, int] | None = G
     for m in range(1, n):
         pts[m] = cur
         cur = ec_add(cur, G)
     assert cur is None
 
-    # Direct pure-F_p summand W_+(P) = 63 * x * (y_k - y) / (x_k * y * (56 - x^3))
     inv_denom = pow(3 * sq3_p * al_p, -1, p)
     checked = 0
     for k in range(1, n):
@@ -521,29 +561,28 @@ def _verify_pure_fp_e7(p: int, n: int, alpha: EZ, J_by_k: dict[int, EZ]) -> int:
             assert P is not None and kP is not None
             x, y = P
             xk, yk = kP
-            num = (63 * x * (yk - y)) % p
-            den = (xk * y * (56 - pow(x, 3, p))) % p
+            num = (9 * b * x * (yk - y)) % p
+            den = (xk * y * (8 * b - pow(x, 3, p))) % p
+            assert den != 0, f"Pole at b={b}, p={p}, x={x}"
             s_fp = (s_fp + num * pow(den, -1, p)) % p
         j_fp = (s_fp * inv_denom) % p
-        # Compare against exact J_+(k, alpha) reduced modulo pi_c!
         je = J_by_k[k]
         je_fp = (je[0] + je[1] * w_p) % p
-        assert j_fp == je_fp, f"Pure-F_p mismatch at p={p}, n={n}, k={k}: {j_fp} != {je_fp}"
+        assert j_fp == je_fp, f"Pure-F_p mismatch at b={b}, p={p}, n={n}, k={k}: {j_fp} != {je_fp}"
         checked += 1
     return checked
 
 
 def verify_tables_1_and_2(quick: bool = False) -> dict[str, Any]:
-    """Reproduce Tables 1 and 2 in exact Eisenstein arithmetic."""
+    """Reproduce Tables 1 and 2 + parametric E_b twists in exact Eisenstein arithmetic."""
     rows_t1 = TABLE1_CURVES[:6] if quick else TABLE1_CURVES
     tot_t1_classes = 0
     pure_fp_verified = 0
-    for p, n, al, exp_zeros in rows_t1:
+    for p, n, al, exp_zeros, exp_ratio, exp_rms in rows_t1:
         pi_c = (al[0] + 1, al[1])
         assert ez_norm(al) == n and ez_norm(pi_c) == p
         j2_norm = ez_norm(j2_closed_form(al))
         dc = next(u for u in _MU3 if (u[0] - al[0]) % 2 == 0 and (u[1] - al[1]) % 2 == 0)
-        # Voronoi neighbors of 0 in the ideal (pi_c)
         lu, lw = pi_c
         v_units = [(lu, lw), (-lu, -lw), (-lw, lu - lw), (lw, lw - lu), (lu - lw, lu), (lw - lu, -lu)]
 
@@ -556,40 +595,96 @@ def verify_tables_1_and_2(quick: bool = False) -> dict[str, Any]:
             J, _, _ = eval_j_neg3_euclidean(a, al, verify_shrinkage=True)
             J_by_k[k] = J
             nj = ez_norm(J)
+            sum_nj += nj
             if nj > max_nj:
                 max_nj = nj
-            sum_nj += nj
             if nj == 0:
                 zeros += 1
-            # Unique mod-p Voronoi cell membership: strictly closer to 0 than all 6 pi_c-translates
             for du, dw in v_units:
                 assert ez_norm((J[0] - du, J[1] - dw)) > nj
-        # Duplication-conjugation involution across all n - 1 classes
         for k in range(1, n):
             k2 = (2 * pow(k, -1, n)) % n
             assert J_by_k[k2] == ez_mul(dc, ez_conj(J_by_k[k]))
         assert max_nj == j2_norm
         assert zeros == exp_zeros
+        assert f"{math.sqrt(max_nj / p):.5f}" == exp_ratio
+        assert f"{math.sqrt(sum_nj / (n - 1)):.4f}" == exp_rms
         if n in (31, 79):
-            pure_fp_verified += _verify_pure_fp_e7(p, n, al, J_by_k)
+            pure_fp_verified += _verify_pure_fp_eb(p, 7, n, al, J_by_k)
         tot_t1_classes += n - 1
 
     if not quick:
         assert tot_t1_classes == 109638
 
+    # Verify all 6 pairwise non-isomorphic parametric twists E_b (incl. anomalous n=p!)
+    twist_checks = 0
+    for b, p, n, al in PARAMETRIC_EB_TWISTS:
+        J_by_k = {
+            k: eval_j_neg3_euclidean(positive_branch_lift((k, 0), al), al, verify_shrinkage=True)[0]
+            for k in range(1, n)
+        }
+        twist_checks += _verify_pure_fp_eb(p, b, n, al, J_by_k)
+    assert twist_checks == 132
+    pure_fp_verified += twist_checks
+
     tot_t2_classes = 0
-    for c, exp_phi in TABLE2_MODULI:
+    for c, exp_phi, exp_j2, exp_sum_nj, exp_zeros in TABLE2_MODULI:
         res = canonical_residues(c)
         assert len(res) == exp_phi
         j2_norm = ez_norm(j2_closed_form(c))
+        dc = next(u for u in _MU3 if (u[0] - c[0]) % 2 == 0 and (u[1] - c[1]) % 2 == 0)
+        nc = ez_norm(c)
+        c0, c1 = c
+        g2, u2, v2 = _egcd(c1, c0 - c1)
+        if g2 < 0:
+            g2, u2, v2 = -g2, -u2, -v2
+        d_c = nc // g2
+        s_x = u2 * c0 - v2 * c1
+
+        def canon_mod_c(val: EZ) -> EZ:
+            qy, ry = divmod(val[1], g2)
+            rx = (val[0] - qy * s_x) % d_c
+            return (rx, ry)
+
+        ext_set = {canon_mod_c(ez_mul(mult, u)) for u in _MU3 for mult in ((-1, 0), (-2, 0))}
+        assert len(ext_set) == 6
+        J_by_r: dict[EZ, EZ] = {}
         max_nj = 0
+        sum_nj = 0
+        zeros = 0
+        ext_hits: set[EZ] = set()
         for r in res:
             a = positive_branch_lift(r, c)
             J, _, _ = eval_j_neg3_euclidean(a, c, verify_shrinkage=True)
+            J_by_r[r] = J
             nj = ez_norm(J)
+            sum_nj += nj
+            if nj == 0:
+                zeros += 1
             if nj > max_nj:
                 max_nj = nj
-        assert max_nj == j2_norm
+            if r in ext_set:
+                assert nj == j2_norm
+                ext_hits.add(r)
+            else:
+                assert nj < j2_norm
+        assert ext_hits == ext_set
+        assert J_by_r[canon_mod_c((1, 0))] == (0, 0)
+        assert max_nj == j2_norm and sum_nj == exp_sum_nj and zeros == exp_zeros
+        assert f"{math.sqrt(max_nj):.5f}" == exp_j2
+        # Verify per-class duplication-conjugation involution J_+(2 r^{-1}, c) = delta_c * conj(J_+(r, c))
+        def ez_inv_mod_c(r_el: EZ) -> EZ:
+            old_r, cur_r = r_el, c
+            old_s, cur_s = (1, 0), (0, 0)
+            while cur_r != (0, 0):
+                q, rem = ez_divmod_nearest(old_r, cur_r)
+                old_r, cur_r = cur_r, rem
+                old_s, cur_s = cur_s, ez_sub(old_s, ez_mul(q, cur_s))
+            return canon_mod_c(ez_mul(old_s, ez_conj(old_r)))
+
+        for r in res:
+            r2 = canon_mod_c(ez_mul((2, 0), ez_inv_mod_c(r)))
+            assert J_by_r[r2] == ez_mul(dc, ez_conj(J_by_r[r]))
         tot_t2_classes += len(res)
     assert tot_t2_classes == 2172
 
@@ -597,13 +692,79 @@ def verify_tables_1_and_2(quick: bool = False) -> dict[str, Any]:
         "table1_curves_checked": len(rows_t1),
         "table1_classes_checked": tot_t1_classes,
         "pure_fp_evaluations_checked": pure_fp_verified,
+        "parametric_eb_twists": len(PARAMETRIC_EB_TWISTS),
         "table2_moduli_checked": len(TABLE2_MODULI),
         "table2_classes_checked": tot_t2_classes,
     }
 
 
 # =============================================================================
-# 5. Check 5: Theorem 4.3 (N = 3 Sharpness, Exact Cusp Series N = 5..24, F_379)
+# 5. Check 4: Classical Dedekind-Sum Identity for Rigid N = 3 Symbol I_3(a, c)
+# =============================================================================
+
+def _dedekind_s(a: int, c: int) -> Fraction:
+    """Classical Dedekind sum s(a, c) = sum_{r=1}^{c-1} ((r/c)) ((ar/c))."""
+    g = math.gcd(abs(a), abs(c))
+    a //= g
+    c //= g
+    tot = Fraction(0)
+    for r in range(1, c):
+        ar = (a * r) % c
+        tot += (Fraction(r, c) - Fraction(1, 2)) * (Fraction(ar, c) - Fraction(1, 2))
+    return tot
+
+
+def _F3_dedekind(a: int, c: int) -> Fraction:
+    """Level-6 zero-constant Dedekind-sum combination matching I_3(a, c) = D(a, c)/(9c)."""
+    return (
+        -2 * _dedekind_s(3 * a, c)
+        - 2 * _dedekind_s(a, 3 * c)
+        + _dedekind_s(2 * a, c)
+        + _dedekind_s(a, 2 * c)
+        + Fraction(1, 2) * (
+            _dedekind_s(6 * a, c)
+            + _dedekind_s(a, 6 * c)
+            + _dedekind_s(2 * a, 3 * c)
+            + _dedekind_s(3 * a, 2 * c)
+        )
+    )
+
+
+def verify_classical_dedekind_i3(c_limit: int = 50) -> dict[str, Any]:
+    """Verify I_3(a, c) = -J[0] matches F_3(a, c) on odd pairs (0 < a < 6c, gcd(a, 6c) = 1)
+    and the shifted identity F_3(a + 3c, c) on even pairs (0 < a < 3c, gcd(a, 3c) = 1, 2 | a),
+    across all 5 <= c < c_limit with gcd(c, 6) = 1, obeying |I_3(a, c)| <= floor((c + 1) / 6)."""
+    odd_ok = 0
+    even_ok = 0
+    for c in range(5, c_limit):
+        if math.gcd(c, 6) != 1:
+            continue
+        bound = (c + 1) // 6
+        for a in range(1, 6 * c, 2):
+            if math.gcd(a, c) != 1 or a % 3 == 0:
+                continue
+            J, _, _ = eval_j_neg3_euclidean((a, 0), (c, 0))
+            assert J[1] == 2 * J[0]
+            I3 = -J[0]  # D/(9c) = (3*sqrt(-3)*J)/9 = (sqrt(-3)/3)*(J[0]*sqrt(-3)) = -J[0]
+            assert _F3_dedekind(a, c) == I3, f"Dedekind mismatch at ({a}, {c})"
+            assert abs(I3) <= bound
+            odd_ok += 1
+        for a in range(2, 3 * c, 2):
+            if math.gcd(a, c) != 1 or a % 3 == 0:
+                continue
+            J, _, _ = eval_j_neg3_euclidean((a, 0), (c, 0))
+            assert J[1] == 2 * J[0]
+            I3 = -J[0]
+            assert _F3_dedekind(a + 3 * c, c) == I3, f"Even-shift Dedekind mismatch at ({a}, {c})"
+            assert abs(I3) <= bound
+            even_ok += 1
+    if c_limit == 50:
+        assert odd_ok == 792 and even_ok == 396
+    return {"c_limit": c_limit, "odd_pairs_matched": odd_ok, "even_pairs_matched": even_ok}
+
+
+# =============================================================================
+# 6. Check 5: Theorem 4.3 (N = 3 Sharpness, X_1(N) Jumps, All Diamond Conjugates, F_379)
 # =============================================================================
 
 def _add_term(poly: dict[tuple[int, int], int], exp_t: int, exp_x: int, coeff: int, c: int) -> None:
@@ -659,8 +820,9 @@ def exact_cusp_series(N: int, k: int = 1) -> dict[int, int]:
     return {exp // c: val for exp, val in sorted(trace.items()) if val != 0}
 
 
-def verify_modular_rigidity_theorem43() -> dict[str, Any]:
-    """Verify N = 3 division-polynomial sharpness, exact cusp series N = 5..24, and F_379."""
+def verify_modular_rigidity_theorem43(n_max_diamond: int = 30) -> dict[str, Any]:
+    """Verify N = 3 sharpness, N = 5..24 jumps, complete diamond-conjugate holomorphicity
+    dichotomy across 5 <= N <= n_max_diamond, and direct F_379 N = 5 obstruction."""
     # 1. N = 3 sharpness at (a, c) = (11, 5)
     f8 = 32 * 9**2 * (64 + 160 - 8) - 27 * 8 * 12**3
     fp8 = 64 * 9 * (64 + 160 - 8) + 32 * 9**2 * 36 - 27 * 12**3 - 81 * 8 * 12**2
@@ -678,13 +840,42 @@ def verify_modular_rigidity_theorem43() -> dict[str, Any]:
         d7 = 1 if N == 7 else 0
         d8 = 1 if N == 8 else 0
         pred = {
-            -2: int(c * (c + 1) * (-A_N)),
-            -1: int(c * (c + 1) * (Fraction(2, N) - A_N * d7)),
-            0: int(c * (c + 1) * (1 + Fraction(2, N) - A_N * (3 * d7 + d8))),
+            -2: c * (c + 1) * (-A_N),
+            -1: c * (c + 1) * (Fraction(2, N) - A_N * d7),
+            0: c * (c + 1) * (1 + Fraction(2, N) - A_N * (3 * d7 + d8)),
         }
-        assert exact_cusp_series(N, 1) == pred, f"Mismatch at N={N}"
+        assert all(v.denominator == 1 for v in pred.values())
+        ser = exact_cusp_series(N, 1)
+        assert {e: Fraction(v) for e, v in ser.items()} == pred, f"Mismatch at N={N}"
 
-    # 4. Direct F_379 check of N = 5 obstruction on y^2 = x^3 + x + 219
+    # 4. Complete diamond-conjugate holomorphicity dichotomy across 5 <= N <= n_max_diamond:
+    #    For 1 <= k < N/2 with gcd(k, N) = 1:
+    #      - if 3*k > N: holomorphic with exact constant term 7*c*(c+1)*(1/2 - k/N);
+    #      - if 3*k < N: strictly polar (min exponent < 0).
+    #    Also confirm N = 10 pole-order contrast (k = 1: -2 vs k = 3: -1).
+    holo_count = 0
+    polar_count = 0
+    for N in range(5, n_max_diamond + 1):
+        c = math.lcm(N, 2) - 1
+        for k in range(1, (N + 1) // 2):
+            if math.gcd(k, N) != 1:
+                continue
+            ser = exact_cusp_series(N, k)
+            if 3 * k > N:
+                pred_c = Fraction(7 * c * (c + 1) * (N - 2 * k), 2 * N)
+                assert pred_c.denominator == 1 and {e: Fraction(v) for e, v in ser.items()} == {0: pred_c}, (
+                    f"Holo mismatch N={N}, k={k}"
+                )
+                holo_count += 1
+            else:
+                assert min(ser) < 0, f"Expected pole at N={N}, k={k}: {ser}"
+                polar_count += 1
+    assert exact_cusp_series(10, 1) == {-2: -18, -1: 18, 0: 108}
+    assert exact_cusp_series(10, 3) == {-1: 18, 0: 108}
+    if n_max_diamond == 30:
+        assert holo_count == 46 and polar_count == 90
+
+    # 5. Direct F_379 check of N = 5 obstruction on y^2 = x^3 + x + 219
     p, A, B = 379, 1, 219
     ys: dict[int, list[int]] = {}
     for y in range(p):
@@ -707,12 +898,12 @@ def verify_modular_rigidity_theorem43() -> dict[str, Any]:
         rx = (lam * lam - u - x) % p
         return rx, (lam * (u - rx) - v) % p
 
-    def ec_mul(n: int, P: tuple[int, int] | None) -> tuple[int, int] | None:
+    def ec_mul(n_mul: int, P: tuple[int, int] | None) -> tuple[int, int] | None:
         acc, cur = None, P
-        while n > 0:
-            if n & 1:
+        while n_mul > 0:
+            if n_mul & 1:
                 acc = ec_add(cur, acc)
-            n >>= 1
+            n_mul >>= 1
             cur = ec_add(cur, cur)
         return acc
 
@@ -738,27 +929,314 @@ def verify_modular_rigidity_theorem43() -> dict[str, Any]:
     assert vals == [173, 300, 300, 173]
     return {
         "N3_D_11_5": 45,
-        "N5_k1": {-1: 9, 0: 108},
-        "N5_k2": {0: 63},
-        "N6": {-1: 10, 0: 55},
         "N7_to_24_verified": 18,
+        "diamond_n_max": n_max_diamond,
+        "diamond_holo_checked": holo_count,
+        "diamond_polar_checked": polar_count,
         "F379_D_19_9_mod_379": vals,
+    }
+
+
+# =============================================================================
+# 7. Check 6: Extended CM Rings — D = -8, -11 Split-3 & All 7 Odd Heegner Fields
+# =============================================================================
+
+def _make_fU_multiplicative(tau: complex, U: complex):
+    """Overflow-free multiplicative theta logarithmic derivative for any Im(tau) >= 0.8."""
+    q = cmath.exp(2j * math.pi * tau)
+    m_max = max(5, int(math.ceil(-42.0 / math.log(abs(q)))) + 2)
+
+    def L_exact(z: complex) -> complex:
+        ky = math.floor(z.imag / tau.imag + 0.5)
+        zr = z - ky * tau
+        V = cmath.exp(2j * math.pi * zr)
+        invV = 1.0 / V
+        acc = -0.5 * (1.0 + V) / (1.0 - V)
+        qm = q
+        for _ in range(m_max):
+            a_t = qm * V
+            b_t = qm * invV
+            acc += b_t / (1.0 - b_t) - a_t / (1.0 - a_t)
+            qm *= q
+            if abs(qm) < 1e-22:
+                break
+        return acc - ky
+
+    return lambda z: 0.5 * (L_exact(z + U) + L_exact(z - U)) - L_exact(z)
+
+
+def _eval_D_lattice(
+    tau: complex,
+    fU,
+    U: complex,
+    a_c: complex,
+    c0: int,
+    c1: int,
+    nc: int,
+    mat_fn,
+) -> complex:
+    _, m10, _, m11 = mat_fn(c0, c1)
+    g = math.gcd(abs(m10), abs(m11))
+    d = nc // g
+    cc = c0 + c1 * tau
+    aU = a_c * U
+    s = 0j
+    for rx in range(d):
+        for ry in range(g):
+            if rx == 0 and ry == 0:
+                continue
+            P = (rx + ry * tau) / cc
+            s += (
+                fU(a_c * P) / fU(P)
+                - 0.5 * fU(a_c * P + aU) / fU(P + U)
+                - 0.5 * fU(a_c * P - aU) / fU(P - U)
+            )
+    return s
+
+
+def verify_extended_cm_rings(quick: bool = False) -> dict[str, Any]:
+    """Verify:
+    1. Split-3 norm-Euclidean symbols on D = -8 (Z[sqrt(-2)]) and D = -11 (O_{-11});
+    2. Ramified sqrt(D)-torsion Galois-trace symbols across all 7 odd Heegner fields
+       D in {-3, -7, -11, -19, -43, -67, -163} (first 5 in --quick mode)."""
+    max_n = 25 if quick else 50
+
+    # --- 1a. D = -8: Z[sqrt(-2)], pi_3 = 1 + sqrt(-2) ---
+    tau8 = 1j * math.sqrt(2.0)
+    pi3_8 = 1.0 + tau8
+    U8 = 1.0 / pi3_8
+    fU8 = _make_fU_multiplicative(tau8, U8)
+    mat8 = lambda c0, c1: (c0, c1, -2 * c1, c0)
+
+    def z8_norm(x: EZ) -> int:
+        return x[0] * x[0] + 2 * x[1] * x[1]
+
+    def z8_gcd(x: EZ, y: EZ) -> EZ:
+        while y != (0, 0):
+            ny = z8_norm(y)
+            q0 = round((x[0] * y[0] + 2 * x[1] * y[1]) / ny)
+            q1 = round((x[1] * y[0] - x[0] * y[1]) / ny)
+            x, y = y, (x[0] - (q0 * y[0] - 2 * q1 * y[1]), x[1] - (q0 * y[1] + q1 * y[0]))
+        return x
+
+    d8_moduli = sorted(
+        (z8_norm((c0, c1)), c0, c1)
+        for c0 in range(1, 8, 2)
+        for c1 in range(-5, 6)
+        if 1 < z8_norm((c0, c1)) <= max_n and (c0 - c1) % 3 != 0
+    )
+    d8_classes = 0
+    d8_ext_violations = 0
+    for nc, c0, c1 in d8_moduli:
+        cc = c0 + c1 * tau8
+        _, m10, _, m11 = mat8(c0, c1)
+        g = math.gcd(abs(m10), abs(m11))
+        d = nc // g
+        a_m1 = (-1, 0)
+        while (a_m1[0] - a_m1[1]) % 3 != 1:
+            a_m1 = (a_m1[0] + c0, a_m1[1] + c1)
+        v_m1 = _eval_D_lattice(tau8, fU8, U8, a_m1[0] + a_m1[1] * tau8, c0, c1, nc, mat8) / (pi3_8 * cc)
+        n_m1 = round(v_m1.real) ** 2 + 2 * round(v_m1.imag / math.sqrt(2.0)) ** 2
+        for rx in range(d):
+            for ry in range(g):
+                if z8_norm(z8_gcd((rx, ry), (c0, c1))) != 1:
+                    continue
+                d8_classes += 1
+                a = (rx, ry)
+                while (a[0] - a[1]) % 3 != 1:
+                    a = (a[0] + c0, a[1] + c1)
+                val = _eval_D_lattice(tau8, fU8, U8, a[0] + a[1] * tau8, c0, c1, nc, mat8) / (pi3_8 * cc)
+                r0 = round(val.real)
+                r1 = round(val.imag / math.sqrt(2.0))
+                assert abs(val - (r0 + r1 * tau8)) < 1e-8
+                if r0 * r0 + 2 * r1 * r1 > n_m1:
+                    d8_ext_violations += 1
+    assert d8_ext_violations == 0
+    if not quick:
+        assert len(d8_moduli) == 17 and d8_classes == 390
+
+    # --- 1b. D = -11: O_{-11}, pi_3 = tau_11 = (1 + sqrt(-11))/2 ---
+    tau11 = 0.5 + 0.5j * math.sqrt(11.0)
+    U11 = 1.0 / tau11
+    fU11 = _make_fU_multiplicative(tau11, U11)
+    mat11 = lambda c0, c1: (c0, c1, -3 * c1, c0 + c1)
+
+    def o11_norm(x: EZ) -> int:
+        return x[0] * x[0] + x[0] * x[1] + 3 * x[1] * x[1]
+
+    def o11_gcd(x: EZ, y: EZ) -> EZ:
+        """Exact norm-decreasing Euclidean gcd in O_{-11} (searching surrounding lattice corners)."""
+        while y != (0, 0):
+            ny = o11_norm(y)
+            cy0, cy1 = y[0] + y[1], -y[1]
+            u0 = (x[0] * cy0 - 3 * x[1] * cy1) / ny
+            u1 = (x[0] * cy1 + x[1] * cy0 + x[1] * cy1) / ny
+            b0, b1 = math.floor(u0), math.floor(u1)
+            best_r = x
+            best_nr = ny
+            for dq0 in (-1, 0, 1, 2):
+                q0 = b0 + dq0
+                for dq1 in (-1, 0, 1, 2):
+                    q1 = b1 + dq1
+                    cand = (
+                        x[0] - (q0 * y[0] - 3 * q1 * y[1]),
+                        x[1] - (q0 * y[1] + q1 * y[0] + q1 * y[1]),
+                    )
+                    ncand = o11_norm(cand)
+                    if ncand < best_nr:
+                        best_nr = ncand
+                        best_r = cand
+            assert best_nr < ny, f"Non-decreasing O_{{-11}} Euclidean step: {x}, {y}"
+            x, y = y, best_r
+        return x
+
+    d11_moduli: list[tuple[int, int, int]] = []
+    seen11: set[EZ] = set()
+    for c0 in range(-8, 9):
+        for c1 in range(0, 5):
+            if c1 == 0 and c0 <= 0:
+                continue
+            nc = o11_norm((c0, c1))
+            if 1 < nc <= max_n and nc % 2 == 1 and c0 % 3 != 0:
+                if (c0, c1) not in seen11 and (-c0, -c1) not in seen11:
+                    seen11.add((c0, c1))
+                    d11_moduli.append((nc, c0, c1))
+    d11_moduli.sort()
+    d11_classes = 0
+    d11_non_m1_ext: list[EZ] = []
+    for nc, c0, c1 in d11_moduli:
+        cc = c0 + c1 * tau11
+        _, m10, _, m11 = mat11(c0, c1)
+        g = math.gcd(abs(m10), abs(m11))
+        d = nc // g
+        a_m1 = (-1, 0)
+        while a_m1[0] % 3 != 1:
+            a_m1 = (a_m1[0] + c0, a_m1[1] + c1)
+        v_m1 = _eval_D_lattice(tau11, fU11, U11, a_m1[0] + a_m1[1] * tau11, c0, c1, nc, mat11) / (tau11 * cc)
+        im1 = v_m1.imag / tau11.imag
+        re1 = v_m1.real - im1 * tau11.real
+        n_m1 = o11_norm((round(re1), round(im1)))
+        beat = False
+        for rx in range(d):
+            for ry in range(g):
+                if o11_norm(o11_gcd((rx, ry), (c0, c1))) != 1:
+                    continue
+                d11_classes += 1
+                a = (rx, ry)
+                while a[0] % 3 != 1:
+                    a = (a[0] + c0, a[1] + c1)
+                val = _eval_D_lattice(tau11, fU11, U11, a[0] + a[1] * tau11, c0, c1, nc, mat11) / (tau11 * cc)
+                im_p = val.imag / tau11.imag
+                re_p = val.real - im_p * tau11.real
+                r0, r1 = round(re_p), round(im_p)
+                assert abs(val - (r0 + r1 * tau11)) < 1e-8
+                if o11_norm((r0, r1)) > n_m1:
+                    beat = True
+        if beat:
+            d11_non_m1_ext.append((c0, c1))
+    assert d11_non_m1_ext == [(-2, 1), (-2, 3)]
+    if not quick:
+        assert len(d11_moduli) == 23 and d11_classes == 500
+
+    # --- 2. All 7 odd Heegner class-number-1 ramified Galois-trace symbols ---
+    expected_heegner: dict[int, tuple[int, int, int, int, int]] = {
+        -3: (7, 2, 1, 3, -3),
+        -7: (29, -1, 4, -4, 5),
+        -11: (23, -5, 1, 4, -15),
+        -19: (77, -9, 1, 44, -162),
+        -43: (173, -1, 4, 42, -22),
+        -67: (269, -1, 4, 318, -118),
+        -163: (653, -1, 4, 40314, -9646),
+    }
+    heegner_Ds = (-3, -7, -11, -19, -43) if quick else (-3, -7, -11, -19, -43, -67, -163)
+    heegner_max_rel_err = 0.0
+    heegner_rec_max_rel = 0.0
+    for D in heegner_Ds:
+        absD = -D
+        K = (absD + 1) // 4
+        tau = 0.5 + 0.5j * math.sqrt(absD)
+        sqD = 1j * math.sqrt(absD)
+        Us = [j / sqD for j in range(1, (absD + 1) // 2)]
+        fUs = [_make_fU_multiplicative(tau, Uj) for Uj in Us]
+        mat_fn = lambda c0, c1, K=K: (c0, c1, -K * c1, c0 + c1)
+        best_c: tuple[int, int, int] | None = None
+        for c1 in range(0, 12):
+            for c0 in range(-absD, absD + 1):
+                nc_t = c0 * c0 + c0 * c1 + K * c1 * c1
+                if nc_t > 1 and nc_t % 2 == 1 and (2 * c0 + c1) % absD == 2:
+                    if best_c is None or nc_t < best_c[0]:
+                        best_c = (nc_t, c0, c1)
+        assert best_c is not None
+        nc_t, c0, c1 = best_c
+        cc = c0 + c1 * tau
+        # Check even a = 2*tau = 1 + sqrt(D)
+        val_e = sum(
+            _eval_D_lattice(tau, fUj, Uj, 2 * tau, c0, c1, nc_t, mat_fn)
+            for Uj, fUj in zip(Us, fUs)
+        ) / (sqD * cc)
+        im_e = val_e.imag / tau.imag
+        re_e = val_e.real - im_e * tau.real
+        re_i, im_i = round(re_e), round(im_e)
+        rel_e = abs(val_e - (re_i + im_i * tau)) / max(1.0, abs(val_e))
+        assert rel_e < 1e-8
+        assert (nc_t, c0, c1, re_i, im_i) == expected_heegner[D]
+        heegner_max_rel_err = max(heegner_max_rel_err, rel_e)
+
+        # Check odd coprime a == +/-1 (mod sqrt(D)) + zero-constant reciprocity!
+        best_a: tuple[int, int, int] | None = None
+        for a1 in range(0, 12):
+            for a0 in range(-absD, absD + 1):
+                na_t = a0 * a0 + a0 * a1 + K * a1 * a1
+                if na_t > 1 and na_t % 2 == 1 and (2 * a0 + a1) % absD in (2, absD - 2):
+                    if math.gcd(na_t, nc_t) == 1:
+                        if best_a is None or na_t < best_a[0]:
+                            best_a = (na_t, a0, a1)
+        assert best_a is not None
+        na_t, a0, a1 = best_a
+        ac = a0 + a1 * tau
+        t1 = sum(
+            _eval_D_lattice(tau, fUj, Uj, ac, c0, c1, nc_t, mat_fn)
+            for Uj, fUj in zip(Us, fUs)
+        ) / (sqD * cc)
+        t2 = sum(
+            _eval_D_lattice(tau, fUj, Uj, cc, a0, a1, na_t, mat_fn)
+            for Uj, fUj in zip(Us, fUs)
+        ) / (sqD * ac)
+        im1 = t1.imag / tau.imag
+        re1 = t1.real - im1 * tau.real
+        q0, q1 = round(re1), round(im1)
+        rel_int = abs(t1 - (q0 + q1 * tau)) / max(1.0, abs(t1))
+        rel_rec = abs(t1 + t2) / max(1.0, abs(t1))
+        assert rel_int < 1e-8 and rel_rec < 1e-8
+        heegner_max_rel_err = max(heegner_max_rel_err, rel_int)
+        heegner_rec_max_rel = max(heegner_rec_max_rel, rel_rec)
+
+    return {
+        "d8_moduli": len(d8_moduli),
+        "d8_classes": d8_classes,
+        "d8_ext_violations": d8_ext_violations,
+        "d11_moduli": len(d11_moduli),
+        "d11_classes": d11_classes,
+        "d11_non_m1_moduli": d11_non_m1_ext,
+        "heegner_fields_checked": len(heegner_Ds),
+        "heegner_max_rel_int_err": heegner_max_rel_err,
+        "heegner_max_rel_rec_err": heegner_rec_max_rel,
     }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Standalone pure-stdlib verifier for Paper 02.")
-    parser.add_argument("--quick", action="store_true", help="Run fast smoke check (N(c) <= 300, first 6 Table 1 rows).")
+    parser.add_argument("--quick", action="store_true", help="Run fast smoke check (~2s).")
     args = parser.parse_args()
 
     t0 = time.perf_counter()
     r1 = verify_analytic_crosscheck()
-    print(f"[1/4] Complex-analytic Jacobi-theta cross-check: {r1['sample_pairs_checked']}/23 exact (max err = {r1['max_abs_error']:.2e})")
+    print(f"[1/6] Complex-analytic Jacobi-theta cross-check: {r1['sample_pairs_checked']}/23 matched (max err = {r1['max_abs_error']:.2e})")
 
     max_norm = 300 if args.quick else 2500
     r2 = verify_extremality_base_case(max_norm=max_norm)
     print(
-        f"[2/4] Theorem 3.10 extremality base case (N(c) <= {r2['max_norm']}): "
+        f"[2/6] Theorem 3.10 extremality base case (N(c) <= {r2['max_norm']}): "
         f"{r2['primary_moduli']} primary moduli, {r2['coprime_pairs']:,} coprime pairs, "
         f"0 violations, unique tie moduli={r2['exceptional_tie_moduli']} ({r2['extra_ties']} extra ties), "
         f"max steps={r2['max_descent_steps']} ({r2['elapsed_s']}s)"
@@ -766,16 +1244,32 @@ def main() -> None:
 
     r3 = verify_tables_1_and_2(quick=args.quick)
     print(
-        f"[3/4] Tables 1 & 2 censuses: Table 1 ({r3['table1_curves_checked']} curves, "
-        f"{r3['table1_classes_checked']:,} classes, {r3['pure_fp_evaluations_checked']} pure-F_p checks) "
+        f"[3/6] Tables 1 & 2 + parametric E_b twists: Table 1 ({r3['table1_curves_checked']} curves, "
+        f"{r3['table1_classes_checked']:,} classes) + {r3['parametric_eb_twists']} twists E_b "
+        f"({r3['pure_fp_evaluations_checked']} pure-F_p checks, incl. anomalous n=p) "
         f"+ Table 2 ({r3['table2_moduli_checked']} moduli, {r3['table2_classes_checked']:,} classes) ALL PASSED"
     )
 
-    r4 = verify_modular_rigidity_theorem43()
+    r4 = verify_classical_dedekind_i3(c_limit=25 if args.quick else 50)
     print(
-        f"[4/4] Theorem 4.3 modular rigidity: N=3 D(11,5)={r4['N3_D_11_5']}, "
-        f"N=5 k=1/2 contrast OK, N=6 OK, N=7..24 ({r4['N7_to_24_verified']}/18 levels) OK, "
-        f"F_379={r4['F379_D_19_9_mod_379']}"
+        f"[4/6] Classical Dedekind-sum identity for I_3(a, c) (c < {r4['c_limit']}): "
+        f"{r4['odd_pairs_matched']} odd + {r4['even_pairs_matched']} even pairs EXACT"
+    )
+
+    r5 = verify_modular_rigidity_theorem43(n_max_diamond=16 if args.quick else 30)
+    print(
+        f"[5/6] Theorem 4.3 modular rigidity & X_0(N) non-descent: N=3 D(11,5)={r5['N3_D_11_5']}, "
+        f"N=7..24 ({r5['N7_to_24_verified']}/18), diamond dichotomy 5..{r5['diamond_n_max']} "
+        f"({r5['diamond_holo_checked']} holo + {r5['diamond_polar_checked']} polar), F_379={r5['F379_D_19_9_mod_379']}"
+    )
+
+    r6 = verify_extended_cm_rings(quick=args.quick)
+    print(
+        f"[6/6] Extended CM rings: D=-8 ({r6['d8_moduli']} moduli, {r6['d8_classes']} classes, "
+        f"0 int/ext viol), D=-11 ({r6['d11_moduli']} moduli, {r6['d11_classes']} classes, "
+        f"0 int viol, non-(-1)-ext={r6['d11_non_m1_moduli']}), "
+        f"Heegner ({r6['heegner_fields_checked']}/{'5' if args.quick else '7'} odd fields, "
+        f"max rel err={r6['heegner_max_rel_int_err']:.2e}, rec={r6['heegner_max_rel_rec_err']:.2e})"
     )
     print(f"ALL PAPER 02 STANDALONE CHECKS PASSED in {time.perf_counter() - t0:.2f}s.")
 

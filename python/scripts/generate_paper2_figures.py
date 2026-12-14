@@ -249,7 +249,7 @@ def make_fig2_jplus_height_spectrum() -> None:
         ax2.semilogx(prime_aud_N, prime_aud_val, "o", color=C_BLUE, markersize=5.8)
 
     ax2.text(0.97, 0.06,
-             r"Every prime & composite modulus:" + "\n" + r"$\max|\mathcal{J}_+| / |\mathcal{J}_{-3}(2,c)| = 1.00000$" + "\n" + r"(0 violations across $111,816$ labels)",
+             r"Every prime & composite modulus:" + "\n" + r"$\max|\mathcal{J}_+| / |\mathcal{J}_{-3}(2,c)| = 1.00000$" + "\n" + r"(0 violations across $111,810$ labels)",
              transform=ax2.transAxes, ha="right", va="bottom", fontsize=7.6, color="#1A202C",
              bbox=dict(boxstyle="round,pad=0.3", facecolor="#FFFDF5", edgecolor=C_GOLD, lw=0.8))
 
