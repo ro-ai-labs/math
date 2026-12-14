@@ -2546,6 +2546,1929 @@ theorem e11_velu_kernel_and_n5_base_trace {K : Type*} [Field K]
       dsimp only [τ]; field_simp [h2]; linear_combination -hs
     exact ⟨hD1_ne, hD2_ne, hdiv, by rw [hdiv]; exact htau_id⟩
 
+/-- **Algebraic Competing-Class Certificate on `E_{-11}` (`c = -2 + τ₁₁`, `k = 2`)**:
+Over any field `K` of characteristic `≠ 2, 3, 5, 11` containing `s` with `s² = -11` (`τ = (1 + s)/2`),
+on `E_{-11} : Y² = X³ - 264 X + 1694` with `3`-torsion abscissa `x_U = 11 - s` (`S = y_U² = -242 - 88 s`)
+and any pair of roots `x₁, x₂ ∈ K` satisfying the Vieta relations of `Q₅(X)` (`x₁ + x₂ = 11 + 3 s`,
+`x₁ x₂ = (176 + 132 s)/5`), we derive internally that all four denominators of the Proposition 2.3
+duplication summand `W_+(P)` (`y²`, `x(2P) - x_U`, `Q_{2U}(x(2P))`, `Ψ_U(x)`) are nonzero at each
+root `x ∈ {x₁, x₂}`, certify `x(2P) = (11 + 3 s) - x` (the conjugate root of `Q₅`) and the exact
+linear closed form `W_+(x) = ((11 - 7 s)/264) (x - 22)`, and conclude
+`2 (W_+(x₁) + W_+(x₂)) = 2 s - 1 = -τ² (-2 + τ)`. Together with `e11_velu_kernel_and_n5_base_trace`,
+this certifies `𝒥_{-11,+}(2, -2 + τ₁₁) = -τ₁₁` (norm `3 > 1 = |𝒥_{-11,+}(-1, -2 + τ₁₁)|²`),
+giving a rigorous algebraic proof that `k = -1` is not universally extremal on `D = -11`. -/
+theorem e11_n5_competing_k2_certificate {K : Type*} [Field K]
+    {s x1 x2 : K}
+    (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K) ≠ 0) (h11 : (11 : K) ≠ 0)
+    (hs : s ^ 2 = -11)
+    (hsum : x1 + x2 = 11 + 3 * s)
+    (hprod : x1 * x2 = (176 + 132 * s) / 5) :
+    let A : K := -264
+    let B : K := 1694
+    let xu : K := 11 - s
+    let τ : K := (1 + s) / 2
+    let S : K := xu ^ 3 + A * xu + B
+    let y2 : K → K := fun X => X ^ 3 + A * X + B
+    let x2f : K → K := fun X => (X ^ 4 - 2 * A * X ^ 2 - 8 * B * X + A ^ 2) / (4 * y2 X)
+    let y2r : K → K := fun X => ((3 * X ^ 2 + A) * (X - x2f X)) / (2 * y2 X) - 1
+    let Q2U : K → K := fun X =>
+      A ^ 2 - 4 * A * X * xu - 2 * A * xu ^ 2 - 4 * B * X - 8 * B * xu - 4 * X * xu ^ 3 + xu ^ 4
+    let A0y : K → K := fun X =>
+      -A ^ 2 + 2 * A * X * xu + 4 * A * xu ^ 2 + 2 * B * X + 10 * B * xu + 2 * X * xu ^ 3 + xu ^ 4
+    let A1 : K → K := fun X =>
+      A ^ 2 - A * X ^ 2 - 4 * A * X * xu - A * xu ^ 2 - 6 * B * X - 6 * B * xu - 3 * X ^ 2 * xu ^ 2
+    let PsiU : K → K := fun X =>
+      X ^ 3 * xu ^ 3 + B * (X ^ 3 + 9 * X ^ 2 * xu + 9 * X * xu ^ 2 + xu ^ 3) +
+        A * X * xu * (X ^ 2 + 3 * X * xu + xu ^ 2) - 2 * A * B * (X + xu) -
+        A ^ 2 * (X ^ 2 + 3 * X * xu + xu ^ 2) - A ^ 3 - 8 * B ^ 2
+    let Wp : K → K := fun X =>
+      y2r X * (X - xu) / (x2f X - xu) +
+        (y2 X * y2r X * A0y X * A0y (x2f X) - S * A1 X * A1 (x2f X)) /
+          ((x2f X - xu) * Q2U (x2f X) * PsiU X)
+    (y2 x1 ≠ 0 ∧ y2 x2 ≠ 0 ∧
+      x2f x1 - xu ≠ 0 ∧ x2f x2 - xu ≠ 0 ∧
+      Q2U (x2f x1) ≠ 0 ∧ Q2U (x2f x2) ≠ 0 ∧
+      PsiU x1 ≠ 0 ∧ PsiU x2 ≠ 0) ∧
+    (x2f x1 = x2 ∧ x2f x2 = x1) ∧
+    (Wp x1 = ((11 - 7 * s) / 264) * (x1 - 22) ∧
+      Wp x2 = ((11 - 7 * s) / 264) * (x2 - 22)) ∧
+    2 * (Wp x1 + Wp x2) = -(τ ^ 2 * (-2 + τ)) := by
+  intro A B xu τ S y2 x2f y2r Q2U A0y A1 PsiU Wp
+  have hs3 : s ^ 3 = -11 * s := by linear_combination s * hs
+  have hs4 : s ^ 4 = 121 := by linear_combination (s ^ 2 - 11) * hs
+  have hs5 : s ^ 5 = 121 * s := by linear_combination s * hs4
+  have hs6 : s ^ 6 = -1331 := by linear_combination s ^ 2 * hs4 + 121 * hs
+  have hs7 : s ^ 7 = -1331 * s := by linear_combination s * hs6
+  have hs8 : s ^ 8 = 14641 := by linear_combination (s ^ 4 + 121) * hs4
+  have hq1 : x1 ^ 2 - (11 + 3 * s) * x1 + (176 + 132 * s) / 5 = 0 := by
+    linear_combination x1 * hsum - hprod
+  have hq2 : x2 ^ 2 - (11 + 3 * s) * x2 + (176 + 132 * s) / 5 = 0 := by
+    linear_combination x2 * hsum - hprod
+  have hroot : ∀ x : K, x ^ 2 - (11 + 3 * s) * x + (176 + 132 * s) / 5 = 0 →
+      y2 x ≠ 0 ∧ x2f x = (11 + 3 * s) - x ∧
+      x2f x - xu ≠ 0 ∧ Q2U (x2f x) ≠ 0 ∧ PsiU x ≠ 0 ∧
+      Wp x = ((11 - 7 * s) / 264) * (x - 22) := by
+    intro x hq
+    have hx2 : x ^ 2 = (11 + 3 * s) * x - (176 + 132 * s) / 5 := by linear_combination hq
+    have hx3 : x ^ 3 = ((11 + 3 * s) ^ 2 - (176 + 132 * s) / 5) * x -
+        (11 + 3 * s) * ((176 + 132 * s) / 5) := by
+      linear_combination (x + (11 + 3 * s)) * hx2
+    have hx4 : x ^ 4 = ((11 + 3 * s) ^ 3 - 2 * (11 + 3 * s) * ((176 + 132 * s) / 5)) * x -
+        ((11 + 3 * s) ^ 2 - (176 + 132 * s) / 5) * ((176 + 132 * s) / 5) := by
+      linear_combination x * hx3 + ((11 + 3 * s) ^ 2 - (176 + 132 * s) / 5) * hx2
+    have hy2_red : y2 x = (s * (198 * x / 5 - 396) - 1386 * x / 5 + 2178) := by
+      dsimp only [y2, A, B]; rw [hx3]; field_simp [h5]; ring_nf; simp only [hs]; ring
+    have hy2_inv : y2 x * (s * (x / 19602 - 29 / 9801) + 17 * x / 19602 - 1 / 1782) = 1 := by
+      rw [hy2_red]
+      have h19602 : (19602 : K) ≠ 0 := by
+        rw [show (19602 : K) = 2 * 3 ^ 4 * 11 ^ 2 by norm_num]
+        exact mul_ne_zero (mul_ne_zero h2 (pow_ne_zero 4 h3)) (pow_ne_zero 2 h11)
+      have h9801 : (9801 : K) ≠ 0 := by
+        rw [show (9801 : K) = 3 ^ 4 * 11 ^ 2 by norm_num]
+        exact mul_ne_zero (pow_ne_zero 4 h3) (pow_ne_zero 2 h11)
+      have h1782 : (1782 : K) ≠ 0 := by
+        rw [show (1782 : K) = 2 * 3 ^ 4 * 11 by norm_num]
+        exact mul_ne_zero (mul_ne_zero h2 (pow_ne_zero 4 h3)) h11
+      field_simp [h5, h19602, h9801, h1782]
+      ring_nf; simp only [hx2]; field_simp [h5]; ring_nf; simp only [hs3, hs]; ring
+    have hy2_ne : y2 x ≠ 0 := by
+      intro h0; rw [h0, zero_mul] at hy2_inv; exact one_ne_zero hy2_inv.symm
+    have h4y2_ne : 4 * y2 x ≠ 0 := by
+      exact mul_ne_zero (by rw [show (4 : K) = 2 * 2 by ring]; exact mul_ne_zero h2 h2) hy2_ne
+    have hx2f_eq : x2f x = (11 + 3 * s) - x := by
+      dsimp only [x2f]
+      rw [div_eq_iff h4y2_ne]
+      dsimp only [y2, A, B]
+      rw [hx4, hx3, hx2]
+      field_simp [h5]; ring_nf; simp only [hx2]; field_simp [h5]; ring_nf
+      simp only [hs3, hs]; ring
+    have hx2u_red : x2f x - xu = 4 * s - x := by rw [hx2f_eq]; dsimp only [xu]; ring
+    have hx2u_inv : (x2f x - xu) * (s * (x / 198 - 23 / 396) - x / 396 - 1 / 36) = 1 := by
+      rw [hx2u_red]
+      have h396 : (396 : K) ≠ 0 := by
+        rw [show (396 : K) = 2 ^ 2 * 3 ^ 2 * 11 by norm_num]
+        exact mul_ne_zero (mul_ne_zero (pow_ne_zero 2 h2) (pow_ne_zero 2 h3)) h11
+      have h198 : (198 : K) ≠ 0 := by
+        rw [show (198 : K) = 2 * 3 ^ 2 * 11 by norm_num]
+        exact mul_ne_zero (mul_ne_zero h2 (pow_ne_zero 2 h3)) h11
+      have h36 : (36 : K) ≠ 0 := by
+        rw [show (36 : K) = 2 ^ 2 * 3 ^ 2 by norm_num]
+        exact mul_ne_zero (pow_ne_zero 2 h2) (pow_ne_zero 2 h3)
+      field_simp [h396, h198, h36]
+      ring_nf; simp only [hx2]; field_simp [h5]; ring_nf; simp only [hs]; ring
+    have hx2u_ne : x2f x - xu ≠ 0 := by
+      intro h0; rw [h0, zero_mul] at hx2u_inv; exact one_ne_zero hx2u_inv.symm
+    have hQ2U_red : Q2U (x2f x) = s * (3872 - 352 * x) - 968 * x - 15488 := by
+      rw [hx2f_eq]; dsimp only [Q2U, A, B, xu]; ring_nf; simp only [hs4, hs3, hs]; ring
+    have hQ2U_inv : Q2U (x2f x) *
+        (s * (13 * x / 5174928 - 19 / 940896) + 7 * x / 940896 - 103 / 940896) = 1 := by
+      rw [hQ2U_red]
+      have h5174928 : (5174928 : K) ≠ 0 := by
+        rw [show (5174928 : K) = 2 ^ 4 * 3 ^ 5 * 11 ^ 3 by norm_num]
+        exact mul_ne_zero (mul_ne_zero (pow_ne_zero 4 h2) (pow_ne_zero 5 h3)) (pow_ne_zero 3 h11)
+      have h940896 : (940896 : K) ≠ 0 := by
+        rw [show (940896 : K) = 2 ^ 5 * 3 ^ 5 * 11 ^ 2 by norm_num]
+        exact mul_ne_zero (mul_ne_zero (pow_ne_zero 5 h2) (pow_ne_zero 5 h3)) (pow_ne_zero 2 h11)
+      field_simp [h5174928, h940896]
+      ring_nf; simp only [hx2]; field_simp [h5]; ring_nf; simp only [hs3, hs]; ring
+    have hQ2U_ne : Q2U (x2f x) ≠ 0 := by
+      intro h0; rw [h0, zero_mul] at hQ2U_inv; exact one_ne_zero hQ2U_inv.symm
+    have hPsi_red : PsiU x =
+        s * (74052 * x / 5 - 1341648 / 5) + 527076 * x / 5 - 4983264 / 5 := by
+      dsimp only [PsiU, A, B, xu]; ring_nf; simp only [hx3, hx2]
+      field_simp [h5]; ring_nf; simp only [hs5, hs4, hs3, hs]; ring
+    have hPsi_inv : PsiU x *
+        (s * (19 * x / 683090496 + 7 / 31049568) - 7 * x / 62099136 + 19 / 31049568) = 1 := by
+      rw [hPsi_red]
+      have h683 : (683090496 : K) ≠ 0 := by
+        rw [show (683090496 : K) = 2 ^ 6 * 3 ^ 6 * 11 ^ 4 by norm_num]
+        exact mul_ne_zero (mul_ne_zero (pow_ne_zero 6 h2) (pow_ne_zero 6 h3)) (pow_ne_zero 4 h11)
+      have h620 : (62099136 : K) ≠ 0 := by
+        rw [show (62099136 : K) = 2 ^ 6 * 3 ^ 6 * 11 ^ 3 by norm_num]
+        exact mul_ne_zero (mul_ne_zero (pow_ne_zero 6 h2) (pow_ne_zero 6 h3)) (pow_ne_zero 3 h11)
+      have h310 : (31049568 : K) ≠ 0 := by
+        rw [show (31049568 : K) = 2 ^ 5 * 3 ^ 6 * 11 ^ 3 by norm_num]
+        exact mul_ne_zero (mul_ne_zero (pow_ne_zero 5 h2) (pow_ne_zero 6 h3)) (pow_ne_zero 3 h11)
+      field_simp [h5, h683, h620, h310]
+      ring_nf; simp only [hx2]; field_simp [h5]; ring_nf; simp only [hs3, hs]; ring
+    have hPsi_ne : PsiU x ≠ 0 := by
+      intro h0; rw [h0, zero_mul] at hPsi_inv; exact one_ne_zero hPsi_inv.symm
+    have h66 : (66 : K) ≠ 0 := by
+      rw [show (66 : K) = 2 * 3 * 11 by norm_num]; exact mul_ne_zero (mul_ne_zero h2 h3) h11
+    have h264 : (264 : K) ≠ 0 := by
+      rw [show (264 : K) = 2 ^ 3 * 3 * 11 by norm_num]
+      exact mul_ne_zero (mul_ne_zero (pow_ne_zero 3 h2) h3) h11
+    have hy2r_eq : y2r x = s * (x / 66 + 5 / 3) - x / 2 + 2 := by
+      dsimp only [y2r]
+      rw [hx2f_eq]
+      have h2y2_ne : 2 * y2 x ≠ 0 := mul_ne_zero h2 hy2_ne
+      field_simp [h2y2_ne, h66, h3, h2]
+      rw [hy2_red]
+      dsimp only [A]
+      ring_nf; simp only [hx3, hx2]
+      field_simp [h5]; ring_nf; simp only [hs3, hs]; ring
+    have hS_red : S = -88 * s - 242 := by
+      dsimp only [S, A, B, xu]; ring_nf; simp only [hs3, hs]; ring
+    have hA0_red : A0y x = s * (1452 - 176 * x) - 484 * x + 7260 := by
+      dsimp only [A0y, A, B, xu]; ring_nf; simp only [hs4, hs3, hs]; ring
+    have hA02_red : A0y (x2f x) = s * (176 * x - 1936) + 484 * x + 7744 := by
+      rw [hx2f_eq]; dsimp only [A0y, A, B, xu]; ring_nf; simp only [hs4, hs3, hs]; ring
+    have hA1_red : A1 x = s * (18876 / 5 - 528 * x) - 1452 * x + 42108 / 5 := by
+      dsimp only [A1, A, B, xu]; ring_nf; simp only [hx2]
+      field_simp [h5]; ring_nf; simp only [hs3, hs]; ring
+    have hA12_red : A1 (x2f x) = s * (528 * x - 31944 / 5) + 1452 * x + 49368 / 5 := by
+      rw [hx2f_eq]; dsimp only [A1, A, B, xu]; ring_nf; simp only [hx2]
+      field_simp [h5]; ring_nf; simp only [hs4, hs3, hs]; ring
+    have hWp_eq : Wp x = ((11 - 7 * s) / 264) * (x - 22) := by
+      dsimp only [Wp]
+      field_simp [hx2u_ne, hQ2U_ne, hPsi_ne, h264]
+      rw [hy2r_eq, hx2u_red, hQ2U_red, hPsi_red, hy2_red, hS_red, hA0_red, hA02_red, hA1_red, hA12_red]
+      dsimp only [xu]
+      field_simp [h66, h3, h2, h5]
+      ring_nf; simp only [hx4, hx3, hx2]
+      field_simp [h5]; ring_nf; simp only [hs7, hs6, hs5, hs4, hs3, hs]; ring
+    exact ⟨hy2_ne, hx2f_eq, hx2u_ne, hQ2U_ne, hPsi_ne, hWp_eq⟩
+  obtain ⟨hy1, hx2f1, hx2u1, hQ1, hP1, hW1⟩ := hroot x1 hq1
+  obtain ⟨hy2, hx2f2, hx2u2, hQ2, hP2, hW2⟩ := hroot x2 hq2
+  have hswap1 : x2f x1 = x2 := by rw [hx2f1]; linear_combination -hsum
+  have hswap2 : x2f x2 = x1 := by rw [hx2f2]; linear_combination -hsum
+  have hD_val : 2 * (Wp x1 + Wp x2) = -(τ ^ 2 * (-2 + τ)) := by
+    rw [hW1, hW2]
+    have h264 : (264 : K) ≠ 0 := by
+      rw [show (264 : K) = 2 ^ 3 * 3 * 11 by norm_num]
+      exact mul_ne_zero (mul_ne_zero (pow_ne_zero 3 h2) h3) h11
+    have h132 : (132 : K) ≠ 0 := by
+      rw [show (132 : K) = 2 ^ 2 * 3 * 11 by norm_num]
+      exact mul_ne_zero (mul_ne_zero (pow_ne_zero 2 h2) h3) h11
+    have hsum_step : 2 * (((11 - 7 * s) / 264) * (x1 - 22) +
+        ((11 - 7 * s) / 264) * (x2 - 22)) = ((11 - 7 * s) / 132) * ((x1 + x2) - 44) := by
+      field_simp [h264, h132, h2]; ring
+    rw [hsum_step, hsum]
+    dsimp only [τ]
+    field_simp [h132, h2]
+    ring_nf; simp only [hs3, hs]; ring
+  exact ⟨⟨hy1, hy2, hx2u1, hx2u2, hQ1, hQ2, hP1, hP2⟩, ⟨hswap1, hswap2⟩, ⟨hW1, hW2⟩, hD_val⟩
+
+/-- **`E₁` Four-Torsion Residue Cancellation (Supporting Theorem 4.5 Case 4)**:
+Over any field `K` of characteristic `≠ 2`, the polynomial factorization
+`(x⁴ - 8x) + 4(x³ + 1) = (x² + 2x - 2)²` holds identically, and for any two roots `x₁, x₂ ∈ K`
+satisfying the Vieta relations `x₁ + x₂ = -2`, `x₁ x₂ = -2`, both roots are nonzero and satisfy
+`(x₁³ + 1)/x₁² + (x₂³ + 1)/x₂² = 0`. In characteristic `≠ 2, 3` (in particular over `ℂ`), this
+is precisely the doubling equation `x(2Q) = -1` (`2Q = T₁ = (-1, 0)`) on the nonsingular curve
+`E₁ : y² = x³ + 1` and certifies vanishing of the `E₁[4] \ E₁[2]` residue sum. -/
+theorem e1_four_torsion_residue_vanishing {K : Type*} [Field K]
+    (h2 : (2 : K) ≠ 0) {x1 x2 : K}
+    (hsum : x1 + x2 = -2) (hprod : x1 * x2 = -2) :
+    (∀ x : K, (x ^ 4 - 8 * x) + 4 * (x ^ 3 + 1) = (x ^ 2 + 2 * x - 2) ^ 2) ∧
+    x1 ≠ 0 ∧ x2 ≠ 0 ∧
+    (x1 ^ 3 + 1) / x1 ^ 2 + (x2 ^ 3 + 1) / x2 ^ 2 = 0 := by
+  have hprod_ne : x1 * x2 ≠ 0 := by rw [hprod]; exact neg_ne_zero.mpr h2
+  have hx1 : x1 ≠ 0 := left_ne_zero_of_mul hprod_ne
+  have hx2 : x2 ≠ 0 := right_ne_zero_of_mul hprod_ne
+  refine ⟨fun x => by ring, hx1, hx2, ?_⟩
+  field_simp [hx1, hx2]
+  have hid : (x1 ^ 3 + 1) * x2 ^ 2 + x1 ^ 2 * (x2 ^ 3 + 1) =
+      (x1 * x2) ^ 2 * (x1 + x2) + (x1 + x2) ^ 2 - 2 * (x1 * x2) := by ring
+  rw [hid, hsum, hprod]; ring
+
+private lemma int_gcd_add_mul_left (a b k : ℤ) : Int.gcd (a + k * b) b = Int.gcd a b := by
+  simp [mul_comm]
+
+private lemma int_gcd_mul_left_one {a b c : ℤ}
+    (hac : Int.gcd a c = 1) (hbc : Int.gcd b c = 1) : Int.gcd (a * b) c = 1 := by
+  change Nat.Coprime (a * b).natAbs c.natAbs
+  rw [Int.natAbs_mul]
+  exact Nat.Coprime.mul_left hac hbc
+
+private lemma int_gcd_mul_right_one {a b c : ℤ}
+    (hab : Int.gcd a b = 1) (hac : Int.gcd a c = 1) : Int.gcd a (b * c) = 1 := by
+  change Nat.Coprime a.natAbs (b * c).natAbs
+  rw [Int.natAbs_mul]
+  exact Nat.Coprime.mul_right hab hac
+
+private lemma int_gcd_neg_left (a b : ℤ) : Int.gcd (-a) b = Int.gcd a b := by
+  simp [Int.gcd]
+
+private lemma int_gcd_of_mul_left_right {a b c : ℤ}
+    (h : Int.gcd (a * b) c = 1) : Int.gcd b c = 1 := by
+  have hd : Int.gcd b c ∣ Int.gcd (a * b) c := by
+    apply Nat.dvd_gcd
+    · exact Int.natCast_dvd.mp (dvd_mul_of_dvd_right (Int.gcd_dvd_left b c) a)
+    · exact Int.natCast_dvd.mp (Int.gcd_dvd_right b c)
+  rw [h] at hd; exact Nat.eq_one_of_dvd_one hd
+
+private lemma int_gcd_of_mul_right_right {a b c : ℤ}
+    (h : Int.gcd a (b * c) = 1) : Int.gcd a c = 1 := by
+  have hd : Int.gcd a c ∣ Int.gcd a (b * c) := by
+    apply Nat.dvd_gcd
+    · exact Int.natCast_dvd.mp (Int.gcd_dvd_left a c)
+    · exact Int.natCast_dvd.mp (dvd_mul_of_dvd_right (Int.gcd_dvd_right a c) b)
+  rw [h] at hd; exact Nat.eq_one_of_dvd_one hd
+
+private lemma int_gcd_two_of_odd {n : ℤ} (h : ¬(2 ∣ n)) : Int.gcd 2 n = 1 := by
+  have hle : Int.gcd 2 n ∣ 2 := by
+    have := Int.gcd_dvd_left 2 n
+    exact Int.natCast_dvd_natCast.mp (by simpa using this)
+  have h12 : Int.gcd 2 n = 1 ∨ Int.gcd 2 n = 2 := by
+    have hpos : 0 < Int.gcd 2 n := Int.gcd_pos_of_ne_zero_left n (by decide)
+    have hle2 : Int.gcd 2 n ≤ 2 := Nat.le_of_dvd (by decide) hle
+    omega
+  rcases h12 with h1 | h2
+  · exact h1
+  · exfalso; apply h
+    have := Int.gcd_dvd_right 2 n
+    rw [h2] at this
+    simpa using this
+
+private lemma int_gcd_three_of_not_dvd {n : ℤ} (h : ¬(3 ∣ n)) : Int.gcd 3 n = 1 := by
+  have hle : Int.gcd 3 n ∣ 3 := by
+    have := Int.gcd_dvd_left 3 n
+    exact Int.natCast_dvd_natCast.mp (by simpa using this)
+  have h13 : Int.gcd 3 n = 1 ∨ Int.gcd 3 n = 3 := by
+    have hpos : 0 < Int.gcd 3 n := Int.gcd_pos_of_ne_zero_left n (by decide)
+    have hle3 : Int.gcd 3 n ≤ 3 := Nat.le_of_dvd (by decide) hle
+    rcases Nat.le_of_dvd (by decide) hle with _
+    have : Int.gcd 3 n = 1 ∨ Int.gcd 3 n = 2 ∨ Int.gcd 3 n = 3 := by omega
+    rcases this with h1 | h2 | h3
+    · exact Or.inl h1
+    · rw [h2] at hle; norm_num at hle
+    · exact Or.inr h3
+  rcases h13 with h1 | h3
+  · exact h1
+  · exfalso; apply h
+    have := Int.gcd_dvd_right 3 n
+    rw [h3] at this
+    simpa using this
+
+section DedekindF3Helpers
+
+private def dedekindF3 (s : ℤ → ℤ → ℚ) (x y : ℤ) : ℚ :=
+  -2 * s (3 * x) y - 2 * s x (3 * y) + s (2 * x) y + s x (2 * y) +
+    (1 / 2 : ℚ) * (s (6 * x) y + s x (6 * y) + s (2 * x) (3 * y) + s (3 * x) (2 * y))
+
+private def dedekindF3t (s : ℤ → ℤ → ℚ) (x y : ℤ) : ℚ :=
+  if 2 ∣ x then dedekindF3 s (x + 3 * y) y else dedekindF3 s x y
+
+private def sg (n : ℤ) : ℚ := if 0 < n then 1 else -1
+
+private lemma hsg_pos (z : ℤ) (hz : 0 < z) : sg z = 1 := by simp [sg, hz]
+
+private lemma hsg_scale (k : ℤ) (hk : 0 < k) (z : ℤ) : sg (k * z) = sg z := by
+  dsimp only [sg]
+  by_cases hz : 0 < z
+  · have : 0 < k * z := mul_pos hk hz; simp [hz, this]
+  · have : ¬(0 < k * z) := by nlinarith
+    simp [hz, this]
+
+private structure DedekindAxioms (s : ℤ → ℤ → ℚ) : Prop where
+  neg_l : ∀ u v : ℤ, s (-u) v = -s u v
+  neg_r : ∀ u v : ℤ, s u (-v) = -s u v
+  per : ∀ u v k : ℤ, s (u + k * v) v = s u v
+  recip : ∀ u v : ℤ, 0 < u → 0 < v → Int.gcd u v = 1 →
+    12 * (s u v + s v u) = -3 + (u : ℚ) / v + (v : ℚ) / u + 1 / ((u : ℚ) * v)
+
+private lemma dedekind_rec_signed (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ u v : ℤ, u ≠ 0 → v ≠ 0 → Int.gcd u v = 1 →
+    12 * (s u v + s v u) = -3 * sg u * sg v + (u : ℚ) / v + (v : ℚ) / u + 1 / ((u : ℚ) * v) := by
+    have hs_neg_l := hs.neg_l
+    have hs_neg_r := hs.neg_r
+    have hs_rec := hs.recip
+    intro u v hu hv hcop
+    by_cases hu0 : 0 < u <;> by_cases hv0 : 0 < v
+    · simp only [sg, hu0, hv0, ↓reduceIte]; linarith [hs_rec u v hu0 hv0 hcop]
+    · have hv' : 0 < -v := by omega
+      have hcop' : Int.gcd u (-v) = 1 := by simpa using hcop
+      have hr := hs_rec u (-v) hu0 hv' hcop'
+      rw [hs_neg_r, hs_neg_l] at hr
+      simp only [sg, hu0, hv0, ↓reduceIte]
+      push_cast at hr ⊢
+      have huq : (u : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hu
+      have hvq : (v : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hv
+      have hsub : -((u : ℚ) / -v) = (u : ℚ) / v := by field_simp [hvq]
+      have hsub2 : -((-v : ℚ) / u) = (v : ℚ) / u := by field_simp [huq]
+      have hsub3 : -(1 / ((u : ℚ) * -v)) = 1 / ((u : ℚ) * v) := by field_simp [huq, hvq]
+      linarith
+    · have hu' : 0 < -u := by omega
+      have hcop' : Int.gcd (-u) v = 1 := by simpa using hcop
+      have hr := hs_rec (-u) v hu' hv0 hcop'
+      rw [hs_neg_l, hs_neg_r] at hr
+      simp only [sg, hu0, hv0, ↓reduceIte]
+      push_cast at hr ⊢
+      have huq : (u : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hu
+      have hvq : (v : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hv
+      have hsub : -((-u : ℚ) / v) = (u : ℚ) / v := by field_simp [hvq]
+      have hsub2 : -((v : ℚ) / -u) = (v : ℚ) / u := by field_simp [huq]
+      have hsub3 : -(1 / ((-u : ℚ) * v)) = 1 / ((u : ℚ) * v) := by field_simp [huq, hvq]
+      linarith
+    · have hu' : 0 < -u := by omega
+      have hv' : 0 < -v := by omega
+      have hcop' : Int.gcd (-u) (-v) = 1 := by simpa using hcop
+      have hr := hs_rec (-u) (-v) hu' hv' hcop'
+      rw [hs_neg_l, hs_neg_r, hs_neg_l, hs_neg_r] at hr
+      simp only [sg, hu0, hv0, ↓reduceIte]
+      push_cast at hr ⊢
+      have huq : (u : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hu
+      have hvq : (v : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hv
+      have hsub : (-u : ℚ) / -v = (u : ℚ) / v := by field_simp [hvq]
+      have hsub2 : (-v : ℚ) / -u = (v : ℚ) / u := by field_simp [huq]
+      have hsub3 : 1 / ((-u : ℚ) * -v) = 1 / ((u : ℚ) * v) := by field_simp [huq, hvq]
+      linarith
+private lemma dedekind_zero (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) : ∀ v : ℤ, s 0 v = 0 := by
+    intro v
+    have h0 := hs.neg_l 0 v
+    simp only [neg_zero] at h0
+    linarith
+
+private lemma dedekind_one (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) : ∀ u : ℤ, s u 1 = 0 := by
+    intro u
+    have h1 := hs.per u 1 (-u)
+    have h2 : u + -u * 1 = 0 := by ring
+    rw [h2, dedekind_zero s hs] at h1
+    exact h1.symm
+
+private lemma dedekind_cong (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ u1 u2 v : ℤ, v ∣ (u1 - u2) → s u1 v = s u2 v := by
+    intro u1 u2 v ⟨k, hk⟩
+    have hu : u1 = u2 + k * v := by linarith
+    rw [hu, hs.per]
+
+private lemma dedekindF3_neg_l (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ x y : ℤ, dedekindF3 s (-x) y = -dedekindF3 s x y := by
+    intro x y; dsimp only [dedekindF3]
+    have h3 : 3 * -x = -(3 * x) := by ring
+    have h2 : 2 * -x = -(2 * x) := by ring
+    have h6 : 6 * -x = -(6 * x) := by ring
+    rw [h3, h2, h6]
+    simp only [hs.neg_l]
+    ring
+
+private lemma dedekindF3_neg_r (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ x y : ℤ, dedekindF3 s x (-y) = -dedekindF3 s x y := by
+    intro x y; dsimp only [dedekindF3]
+    have h3 : 3 * -y = -(3 * y) := by ring
+    have h2 : 2 * -y = -(2 * y) := by ring
+    have h6 : 6 * -y = -(6 * y) := by ring
+    rw [h3, h2, h6]
+    simp only [hs.neg_r]
+    ring
+
+private lemma dedekindF3_per6 (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ x y k : ℤ, dedekindF3 s (x + 6 * k * y) y = dedekindF3 s x y := by
+    intro x y k; dsimp only [dedekindF3]
+    have hs_cong := dedekind_cong s hs
+    rw [hs_cong (3 * (x + 6 * k * y)) (3 * x) y ⟨18 * k, by ring⟩,
+        hs_cong (x + 6 * k * y) x (3 * y) ⟨2 * k, by ring⟩,
+        hs_cong (2 * (x + 6 * k * y)) (2 * x) y ⟨12 * k, by ring⟩,
+        hs_cong (x + 6 * k * y) x (2 * y) ⟨3 * k, by ring⟩,
+        hs_cong (6 * (x + 6 * k * y)) (6 * x) y ⟨36 * k, by ring⟩,
+        hs_cong (x + 6 * k * y) x (6 * y) ⟨k, by ring⟩,
+        hs_cong (2 * (x + 6 * k * y)) (2 * x) (3 * y) ⟨4 * k, by ring⟩,
+        hs_cong (3 * (x + 6 * k * y)) (3 * x) (2 * y) ⟨9 * k, by ring⟩]
+
+private lemma dedekindF3t_neg_l (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ x y : ℤ, ¬(2 ∣ y) → dedekindF3t s (-x) y = -dedekindF3t s x y := by
+    intro x y hy
+    dsimp only [dedekindF3t]
+    by_cases hx : 2 ∣ x
+    · have hnx : 2 ∣ -x := dvd_neg.mpr hx
+      simp only [hx, hnx, ↓reduceIte]
+      have h1 : -x + 3 * y = -(x + 3 * y) + 6 * 1 * y := by ring
+      rw [h1, dedekindF3_per6 s hs, dedekindF3_neg_l s hs]
+    · have hnx : ¬(2 ∣ -x) := by intro h; exact hx (by simpa using dvd_neg.mpr h)
+      simp only [hx, hnx, ↓reduceIte]
+      exact dedekindF3_neg_l s hs x y
+
+private lemma dedekindF3t_neg_r (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ x y : ℤ, ¬(2 ∣ y) → dedekindF3t s x (-y) = -dedekindF3t s x y := by
+    intro x y hy
+    dsimp only [dedekindF3t]
+    by_cases hx : 2 ∣ x
+    · simp only [hx, ↓reduceIte]
+      have h1 : x + 3 * -y = (x + 3 * y) + 6 * 1 * (-y) := by ring
+      rw [h1, dedekindF3_per6 s hs, dedekindF3_neg_r s hs]
+    · simp only [hx, ↓reduceIte]
+      exact dedekindF3_neg_r s hs x y
+
+private lemma dedekindF3t_per3 (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ x y k : ℤ, ¬(2 ∣ y) → dedekindF3t s (x + 3 * k * y) y = dedekindF3t s x y := by
+    intro x y k hy
+    have hstep : ∀ z : ℤ, dedekindF3t s (z + 3 * y) y = dedekindF3t s z y := by
+      intro z; dsimp only [dedekindF3t]
+      by_cases hz : 2 ∣ z
+      · have hnz : ¬(2 ∣ z + 3 * y) := by
+          rcases hz with ⟨m, rfl⟩
+          intro ⟨t, ht⟩; apply hy; exact ⟨t - m - y, by omega⟩
+        simp only [hz, hnz, ↓reduceIte]
+      · have hnz : 2 ∣ z + 3 * y := by
+          have hz1 : z % 2 = 1 := by omega
+          have hy1 : y % 2 = 1 := by omega
+          omega
+        simp only [hz, hnz, ↓reduceIte]
+        have h6 : z + 3 * y + 3 * y = z + 6 * 1 * y := by ring
+        rw [h6, dedekindF3_per6 s hs]
+    induction k using Int.induction_on with
+    | zero => simp
+    | succ n ih =>
+      have h1 : x + 3 * ((n : ℤ) + 1) * y = (x + 3 * (n : ℤ) * y) + 3 * y := by ring
+      rw [h1, hstep, ih]
+    | pred n ih =>
+      have h1 : x + 3 * (-(n : ℤ)) * y = (x + 3 * (-(n : ℤ) - 1) * y) + 3 * y := by ring
+      rw [← hstep (x + 3 * (-(n : ℤ) - 1) * y), ← h1, ih]
+
+private lemma dedekindF3t_one (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ a : ℤ, ¬(3 ∣ a) → dedekindF3t s a 1 = 0 := by
+    intro a ha3
+    have hs_neg_l := hs.neg_l
+    have hs_rec := hs.recip
+    have hs_one := dedekind_one s hs
+    have hs_cong := dedekind_cong s hs
+    have hs12 : s 1 2 = 0 := by
+      have h1 := hs_cong 1 (-1) 2 ⟨1, by ring⟩
+      rw [hs_neg_l] at h1; linarith
+    have hs13 : s 1 3 = 1 / 18 := by
+      have hr := hs_rec 1 3 (by decide) (by decide) (by decide)
+      rw [hs_one] at hr; norm_num at hr; linarith
+    have hs23 : s 2 3 = -1 / 18 := by
+      rw [hs_cong 2 (-1) 3 ⟨1, by ring⟩, hs_neg_l, hs13]; ring
+    have hs16 : s 1 6 = 5 / 18 := by
+      have hr := hs_rec 1 6 (by decide) (by decide) (by decide)
+      rw [hs_one] at hr; norm_num at hr; linarith
+    have hF3_11 : dedekindF3 s 1 1 = 0 := by
+      dsimp only [dedekindF3]
+      simp only [mul_one]
+      rw [hs_one, hs_one, hs_one, hs_cong 3 1 2 ⟨1, by ring⟩, hs12, hs13, hs23, hs16]
+      norm_num
+    have hmod : a % 3 = 1 ∨ a % 3 = 2 := by omega
+    rcases hmod with h1 | h2
+    · have hk : a = 1 + 3 * (a / 3) * 1 := by omega
+      rw [hk, dedekindF3t_per3 s hs 1 1 (a / 3) (by decide)]
+      dsimp only [dedekindF3t]; simp only [show ¬(2 ∣ (1 : ℤ)) by decide, ↓reduceIte, hF3_11]
+    · have hk : a = -1 + 3 * ((a + 1) / 3) * 1 := by omega
+      rw [hk, dedekindF3t_per3 s hs (-1) 1 ((a + 1) / 3) (by decide),
+          dedekindF3t_neg_l s hs 1 1 (by decide)]
+      dsimp only [dedekindF3t]; simp only [show ¬(2 ∣ (1 : ℤ)) by decide, ↓reduceIte, hF3_11, neg_zero]
+
+private lemma dedekindF3t_odd_rec (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ a c : ℤ, a ≠ 0 → c ≠ 0 → ¬(2 ∣ a) → ¬(2 ∣ c) → ¬(3 ∣ a) → ¬(3 ∣ c) →
+    Int.gcd a c = 1 → dedekindF3t s a c + dedekindF3t s c a = 0 := by
+    intro a c ha hc ha2 hc2 ha3 hc3 hcop
+    have hs_rec_sg := dedekind_rec_signed s hs
+    dsimp only [dedekindF3t]
+    simp only [ha2, hc2, ↓reduceIte]
+    have h2a : Int.gcd 2 a = 1 := int_gcd_two_of_odd ha2
+    have h2c : Int.gcd 2 c = 1 := int_gcd_two_of_odd hc2
+    have h3a : Int.gcd 3 a = 1 := int_gcd_three_of_not_dvd ha3
+    have h3c : Int.gcd 3 c = 1 := int_gcd_three_of_not_dvd hc3
+    have h6a : Int.gcd 6 a = 1 := by
+      rw [show (6 : ℤ) = 2 * 3 by decide]; exact int_gcd_mul_left_one h2a h3a
+    have h6c : Int.gcd 6 c = 1 := by
+      rw [show (6 : ℤ) = 2 * 3 by decide]; exact int_gcd_mul_left_one h2c h3c
+    have h23 : Int.gcd 2 3 = 1 := by decide
+    have r3a := hs_rec_sg (3 * a) c (by omega) hc (int_gcd_mul_left_one h3c hcop)
+    have r3c := hs_rec_sg a (3 * c) ha (by omega) (int_gcd_mul_right_one (Int.gcd_comm 3 a ▸ h3a) hcop)
+    have r2a := hs_rec_sg (2 * a) c (by omega) hc (int_gcd_mul_left_one h2c hcop)
+    have r2c := hs_rec_sg a (2 * c) ha (by omega) (int_gcd_mul_right_one (Int.gcd_comm 2 a ▸ h2a) hcop)
+    have r6a := hs_rec_sg (6 * a) c (by omega) hc (int_gcd_mul_left_one h6c hcop)
+    have r6c := hs_rec_sg a (6 * c) ha (by omega) (int_gcd_mul_right_one (Int.gcd_comm 6 a ▸ h6a) hcop)
+    have r23 := hs_rec_sg (2 * a) (3 * c) (by omega) (by omega)
+      (int_gcd_mul_right_one (int_gcd_mul_left_one h23 (Int.gcd_comm 3 a ▸ h3a))
+        (int_gcd_mul_left_one h2c hcop))
+    have r32 := hs_rec_sg (3 * a) (2 * c) (by omega) (by omega)
+      (int_gcd_mul_right_one (int_gcd_mul_left_one (by decide) (Int.gcd_comm 2 a ▸ h2a))
+        (int_gcd_mul_left_one h3c hcop))
+    have hsg_mul : ∀ (k : ℤ), 0 < k → ∀ z : ℤ, sg (k * z) = sg z := by
+      intro k hk z; dsimp only [sg]
+      by_cases hz : 0 < z
+      · have : 0 < k * z := mul_pos hk hz; simp [hz, this]
+      · have : ¬(0 < k * z) := by nlinarith
+        simp [hz, this]
+    simp only [hsg_mul 3 (by decide), hsg_mul 2 (by decide), hsg_mul 6 (by decide)] at r3a r3c r2a r2c r6a r6c r23 r32
+    have haq : (a : ℚ) ≠ 0 := Int.cast_ne_zero.mpr ha
+    have hcq : (c : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hc
+    have hmul : 12 * (dedekindF3 s a c + dedekindF3 s c a) = 0 := by
+      dsimp only [dedekindF3]
+      have hlin :
+          12 * (-2 * s (3 * a) c - 2 * s a (3 * c) + s (2 * a) c + s a (2 * c) +
+              1 / 2 * (s (6 * a) c + s a (6 * c) + s (2 * a) (3 * c) + s (3 * a) (2 * c)) +
+            (-2 * s (3 * c) a - 2 * s c (3 * a) + s (2 * c) a + s c (2 * a) +
+              1 / 2 * (s (6 * c) a + s c (6 * a) + s (2 * c) (3 * a) + s (3 * c) (2 * a)))) =
+            -2 * (12 * (s (3 * a) c + s c (3 * a))) - 2 * (12 * (s a (3 * c) + s (3 * c) a)) +
+              (12 * (s (2 * a) c + s c (2 * a))) + (12 * (s a (2 * c) + s (2 * c) a)) +
+              (1 / 2 : ℚ) * (12 * (s (6 * a) c + s c (6 * a)) + 12 * (s a (6 * c) + s (6 * c) a) +
+                12 * (s (2 * a) (3 * c) + s (3 * c) (2 * a)) +
+                12 * (s (3 * a) (2 * c) + s (2 * c) (3 * a))) := by
+        ring
+      rw [hlin, r3a, r3c, r2a, r2c, r6a, r6c, r23, r32]
+      push_cast
+      field_simp [haq, hcq]
+      ring
+    linarith
+private lemma dedekindF3t_even_form (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ b c : ℤ, 0 < b → ¬(3 ∣ b) → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) →
+    Int.gcd (2 * b) c = 1 →
+    dedekindF3t s (2 * b) c = -(c : ℚ) / (6 * b) + 2 * s c (6 * b) + 2 * s (3 * c) (2 * b) -
+      s c (4 * b) - s (c + 2 * b) (4 * b) -
+      (1 / 2 : ℚ) * (s c (12 * b) + s (c + 6 * b) (12 * b) +
+        s (3 * c) (4 * b) + s (3 * c + 2 * b) (4 * b)) := by
+      intro b c hb hb3 hc hc2 hc3 hcop2b
+      have hs_neg_l := hs.neg_l
+      have hs_rec := hs.recip
+      have hs_cong := dedekind_cong s hs
+      -- For c < 0, reduce immediately to c > 0 by oddness of both sides in c!
+      have hpos : ∀ c0 : ℤ, 0 < c0 → ¬(2 ∣ c0) → ¬(3 ∣ c0) → Int.gcd (2 * b) c0 = 1 →
+          dedekindF3t s (2 * b) c0 = -(c0 : ℚ) / (6 * b) + 2 * s c0 (6 * b) + 2 * s (3 * c0) (2 * b) -
+            s c0 (4 * b) - s (c0 + 2 * b) (4 * b) -
+            (1 / 2 : ℚ) * (s c0 (12 * b) + s (c0 + 6 * b) (12 * b) +
+              s (3 * c0) (4 * b) + s (3 * c0 + 2 * b) (4 * b)) := by
+        intro c0 hc0 hc02 hc03 hcop0
+        have hbc : Int.gcd b c0 = 1 := int_gcd_of_mul_left_right hcop0
+        have h2c : Int.gcd 2 c0 = 1 := int_gcd_two_of_odd hc02
+        have h3c : Int.gcd 3 c0 = 1 := int_gcd_three_of_not_dvd hc03
+        have h3b : Int.gcd 3 b = 1 := int_gcd_three_of_not_dvd hb3
+        have hcop_2bc_2c : Int.gcd (2 * b + c0) (2 * c0) = 1 := by
+          have h1 : Int.gcd (2 * b + c0) c0 = 1 := by
+            have := int_gcd_add_mul_left (2 * b) c0 1; simp [hcop0]
+          have h2 : Int.gcd (2 * b + c0) 2 = 1 := by
+            rw [Int.gcd_comm]; exact int_gcd_two_of_odd (by omega)
+          exact int_gcd_mul_right_one h2 h1
+        have hcop_4b_2bc : Int.gcd (4 * b) (2 * b + c0) = 1 := by
+          have h1 : Int.gcd (2 * b) (2 * b + c0) = 1 := by
+            rw [Int.gcd_comm, show 2 * b + c0 = c0 + 1 * (2 * b) by ring, int_gcd_add_mul_left,
+              Int.gcd_comm]; exact hcop0
+          have h2 : Int.gcd 2 (2 * b + c0) = 1 := int_gcd_two_of_odd (by omega)
+          rw [show 4 * b = 2 * (2 * b) by ring]; exact int_gcd_mul_left_one h2 h1
+        have hcop_2b3c_6c : Int.gcd (2 * b + 3 * c0) (6 * c0) = 1 := by
+          have h1 : Int.gcd (2 * b + 3 * c0) c0 = 1 := by
+            have := int_gcd_add_mul_left (2 * b) c0 3; simp [hcop0]
+          have h2 : Int.gcd (2 * b + 3 * c0) 2 = 1 := by
+            rw [Int.gcd_comm]; exact int_gcd_two_of_odd (by omega)
+          have h3 : Int.gcd (2 * b + 3 * c0) 3 = 1 := by
+            rw [Int.gcd_comm]; exact int_gcd_three_of_not_dvd (by omega)
+          rw [show 6 * c0 = 2 * (3 * c0) by ring]
+          exact int_gcd_mul_right_one h2 (int_gcd_mul_right_one h3 h1)
+        have hcop_4b_2b3c : Int.gcd (4 * b) (2 * b + 3 * c0) = 1 := by
+          have h1 : Int.gcd (2 * b) (2 * b + 3 * c0) = 1 := by
+            rw [Int.gcd_comm, show 2 * b + 3 * c0 = 3 * c0 + 1 * (2 * b) by ring,
+              int_gcd_add_mul_left, Int.gcd_comm]
+            exact int_gcd_mul_right_one (int_gcd_mul_left_one (by decide) (Int.gcd_comm 3 b ▸ h3b)) hcop0
+          have h2 : Int.gcd 2 (2 * b + 3 * c0) = 1 := int_gcd_two_of_odd (by omega)
+          rw [show 4 * b = 2 * (2 * b) by ring]; exact int_gcd_mul_left_one h2 h1
+        have hcop_6bc_2c : Int.gcd (6 * b + c0) (2 * c0) = 1 := by
+          have h1 : Int.gcd (6 * b + c0) c0 = 1 := by
+            have := int_gcd_add_mul_left (6 * b) c0 1
+            simp [show 6 * b = 3 * (2 * b) by ring, int_gcd_mul_left_one h3c hcop0]
+          have h2 : Int.gcd (6 * b + c0) 2 = 1 := by
+            rw [Int.gcd_comm]; exact int_gcd_two_of_odd (by omega)
+          exact int_gcd_mul_right_one h2 h1
+        have hcop_12b_6bc : Int.gcd (12 * b) (6 * b + c0) = 1 := by
+          have h1 : Int.gcd (6 * b) (6 * b + c0) = 1 := by
+            rw [Int.gcd_comm, show 6 * b + c0 = c0 + 1 * (6 * b) by ring, int_gcd_add_mul_left,
+              Int.gcd_comm, show 6 * b = 3 * (2 * b) by ring]
+            exact int_gcd_mul_left_one h3c hcop0
+          have h2 : Int.gcd 2 (6 * b + c0) = 1 := int_gcd_two_of_odd (by omega)
+          rw [show 12 * b = 2 * (6 * b) by ring]; exact int_gcd_mul_left_one h2 h1
+        -- Reduce all 8 terms of F3 (2*b + 3*c0) c0
+        have t1 : 12 * (s (3 * (2 * b + 3 * c0)) c0 + s c0 (6 * b)) =
+            -3 + (6 * b : ℚ) / c0 + (c0 : ℚ) / (6 * b) + 1 / ((6 * b : ℚ) * c0) := by
+          rw [hs_cong (3 * (2 * b + 3 * c0)) (6 * b) c0 ⟨9, by ring⟩]
+          have hr := hs_rec (6 * b) c0 (by omega) hc0
+            (by rw [show 6 * b = 3 * (2 * b) by ring]; exact int_gcd_mul_left_one h3c hcop0)
+          push_cast at hr ⊢; exact hr
+        have t2 : 12 * (s (2 * b + 3 * c0) (3 * c0) + s (3 * c0) (2 * b)) =
+            -3 + (2 * b : ℚ) / (3 * c0) + (3 * c0 : ℚ) / (2 * b) + 1 / ((2 * b : ℚ) * (3 * c0)) := by
+          rw [hs_cong (2 * b + 3 * c0) (2 * b) (3 * c0) ⟨1, by ring⟩]
+          have hr := hs_rec (2 * b) (3 * c0) (by omega) (by omega)
+            (int_gcd_mul_right_one (int_gcd_mul_left_one (by decide) (Int.gcd_comm 3 b ▸ h3b)) hcop0)
+          push_cast at hr ⊢; exact hr
+        have t3 : 12 * (s (2 * (2 * b + 3 * c0)) c0 + s c0 (4 * b)) =
+            -3 + (4 * b : ℚ) / c0 + (c0 : ℚ) / (4 * b) + 1 / ((4 * b : ℚ) * c0) := by
+          rw [hs_cong (2 * (2 * b + 3 * c0)) (4 * b) c0 ⟨6, by ring⟩]
+          have hr := hs_rec (4 * b) c0 (by omega) hc0
+            (by rw [show 4 * b = 2 * (2 * b) by ring]; exact int_gcd_mul_left_one h2c hcop0)
+          push_cast at hr ⊢; exact hr
+        have t4a := hs_rec (2 * b + c0) (2 * c0) (by omega) (by omega) hcop_2bc_2c
+        have t4b := hs_rec (4 * b) (2 * b + c0) (by omega) (by omega) hcop_4b_2bc
+        have t4c : s (2 * b + 3 * c0) (2 * c0) = s (2 * b + c0) (2 * c0) :=
+          hs_cong _ _ (2 * c0) ⟨1, by ring⟩
+        have t4d : s (2 * c0) (2 * b + c0) = -s (4 * b) (2 * b + c0) := by
+          rw [hs_cong (2 * c0) (-(4 * b)) (2 * b + c0) ⟨2, by ring⟩, hs_neg_l]
+        have t4e : s (2 * b + c0) (4 * b) = s (c0 + 2 * b) (4 * b) := by
+          rw [show 2 * b + c0 = c0 + 2 * b by ring]
+        have t5 : 12 * (s (6 * (2 * b + 3 * c0)) c0 + s c0 (12 * b)) =
+            -3 + (12 * b : ℚ) / c0 + (c0 : ℚ) / (12 * b) + 1 / ((12 * b : ℚ) * c0) := by
+          rw [hs_cong (6 * (2 * b + 3 * c0)) (12 * b) c0 ⟨18, by ring⟩]
+          have hr := hs_rec (12 * b) c0 (by omega) hc0
+            (by rw [show 12 * b = 2 * (3 * (2 * b)) by ring]
+                exact int_gcd_mul_left_one h2c (int_gcd_mul_left_one h3c hcop0))
+          push_cast at hr ⊢; exact hr
+        have t6a := hs_rec (2 * b + 3 * c0) (6 * c0) (by omega) (by omega) hcop_2b3c_6c
+        have t6b := hs_rec (4 * b) (2 * b + 3 * c0) (by omega) (by omega) hcop_4b_2b3c
+        have t6d : s (6 * c0) (2 * b + 3 * c0) = -s (4 * b) (2 * b + 3 * c0) := by
+          rw [hs_cong (6 * c0) (-(4 * b)) (2 * b + 3 * c0) ⟨2, by ring⟩, hs_neg_l]
+        have t6e : s (2 * b + 3 * c0) (4 * b) = s (3 * c0 + 2 * b) (4 * b) := by
+          rw [show 2 * b + 3 * c0 = 3 * c0 + 2 * b by ring]
+        have t7 : 12 * (s (2 * (2 * b + 3 * c0)) (3 * c0) + s (3 * c0) (4 * b)) =
+            -3 + (4 * b : ℚ) / (3 * c0) + (3 * c0 : ℚ) / (4 * b) + 1 / ((4 * b : ℚ) * (3 * c0)) := by
+          rw [hs_cong (2 * (2 * b + 3 * c0)) (4 * b) (3 * c0) ⟨2, by ring⟩]
+          have hr := hs_rec (4 * b) (3 * c0) (by omega) (by omega)
+            (int_gcd_mul_right_one
+              (by rw [show 4 * b = 2 * (2 * b) by ring]
+                  exact int_gcd_mul_left_one (by decide)
+                    (int_gcd_mul_left_one (by decide) (Int.gcd_comm 3 b ▸ h3b)))
+              (by rw [show 4 * b = 2 * (2 * b) by ring]; exact int_gcd_mul_left_one h2c hcop0))
+          push_cast at hr ⊢; exact hr
+        have t8a := hs_rec (6 * b + c0) (2 * c0) (by omega) (by omega) hcop_6bc_2c
+        have t8b := hs_rec (12 * b) (6 * b + c0) (by omega) (by omega) hcop_12b_6bc
+        have t8c : s (3 * (2 * b + 3 * c0)) (2 * c0) = s (6 * b + c0) (2 * c0) :=
+          hs_cong _ _ (2 * c0) ⟨4, by ring⟩
+        have t8d : s (2 * c0) (6 * b + c0) = -s (12 * b) (6 * b + c0) := by
+          rw [hs_cong (2 * c0) (-(12 * b)) (6 * b + c0) ⟨2, by ring⟩, hs_neg_l]
+        have t8e : s (6 * b + c0) (12 * b) = s (c0 + 6 * b) (12 * b) := by
+          rw [show 6 * b + c0 = c0 + 6 * b by ring]
+        dsimp only [dedekindF3t]
+        simp only [show 2 ∣ 2 * b from ⟨b, rfl⟩, ↓reduceIte]
+        dsimp only [dedekindF3]
+        rw [t4c, t8c]
+        rw [t4d] at t4a; rw [t4e] at t4b
+        rw [t6d] at t6a; rw [t6e] at t6b
+        rw [t8d] at t8a; rw [t8e] at t8b
+        have hbq : (b : ℚ) ≠ 0 := Int.cast_ne_zero.mpr (by omega)
+        have hcq : (c0 : ℚ) ≠ 0 := Int.cast_ne_zero.mpr (by omega)
+        have h1q : ((2 * b + c0 : ℤ) : ℚ) ≠ 0 := Int.cast_ne_zero.mpr (by omega)
+        have h2q : ((2 * b + 3 * c0 : ℤ) : ℚ) ≠ 0 := Int.cast_ne_zero.mpr (by omega)
+        have h3q : ((6 * b + c0 : ℤ) : ℚ) ≠ 0 := Int.cast_ne_zero.mpr (by omega)
+        have hrat :
+            12 * (-2 * s (3 * (2 * b + 3 * c0)) c0 - 2 * s (2 * b + 3 * c0) (3 * c0) +
+              s (2 * (2 * b + 3 * c0)) c0 + s (2 * b + c0) (2 * c0) +
+              1 / 2 * (s (6 * (2 * b + 3 * c0)) c0 + s (2 * b + 3 * c0) (6 * c0) +
+                s (2 * (2 * b + 3 * c0)) (3 * c0) + s (6 * b + c0) (2 * c0)) -
+              (-(c0 : ℚ) / (6 * b) + 2 * s c0 (6 * b) + 2 * s (3 * c0) (2 * b) -
+                s c0 (4 * b) - s (c0 + 2 * b) (4 * b) -
+                1 / 2 * (s c0 (12 * b) + s (c0 + 6 * b) (12 * b) +
+                  s (3 * c0) (4 * b) + s (3 * c0 + 2 * b) (4 * b)))) = 0 := by
+          have hlin :
+              12 * (-2 * s (3 * (2 * b + 3 * c0)) c0 - 2 * s (2 * b + 3 * c0) (3 * c0) +
+                s (2 * (2 * b + 3 * c0)) c0 + s (2 * b + c0) (2 * c0) +
+                1 / 2 * (s (6 * (2 * b + 3 * c0)) c0 + s (2 * b + 3 * c0) (6 * c0) +
+                  s (2 * (2 * b + 3 * c0)) (3 * c0) + s (6 * b + c0) (2 * c0)) -
+                (-(c0 : ℚ) / (6 * b) + 2 * s c0 (6 * b) + 2 * s (3 * c0) (2 * b) -
+                  s c0 (4 * b) - s (c0 + 2 * b) (4 * b) -
+                  1 / 2 * (s c0 (12 * b) + s (c0 + 6 * b) (12 * b) +
+                    s (3 * c0) (4 * b) + s (3 * c0 + 2 * b) (4 * b)))) =
+              -2 * (12 * (s (3 * (2 * b + 3 * c0)) c0 + s c0 (6 * b))) -
+              2 * (12 * (s (2 * b + 3 * c0) (3 * c0) + s (3 * c0) (2 * b))) +
+              (12 * (s (2 * (2 * b + 3 * c0)) c0 + s c0 (4 * b))) +
+              (12 * (s (2 * b + c0) (2 * c0) + -s (4 * b) (2 * b + c0))) +
+              (12 * (s (4 * b) (2 * b + c0) + s (c0 + 2 * b) (4 * b))) +
+              (1 / 2 : ℚ) * (12 * (s (6 * (2 * b + 3 * c0)) c0 + s c0 (12 * b))) +
+              (1 / 2 : ℚ) * (12 * (s (2 * b + 3 * c0) (6 * c0) + -s (4 * b) (2 * b + 3 * c0))) +
+              (1 / 2 : ℚ) * (12 * (s (4 * b) (2 * b + 3 * c0) + s (3 * c0 + 2 * b) (4 * b))) +
+              (1 / 2 : ℚ) * (12 * (s (2 * (2 * b + 3 * c0)) (3 * c0) + s (3 * c0) (4 * b))) +
+              (1 / 2 : ℚ) * (12 * (s (6 * b + c0) (2 * c0) + -s (12 * b) (6 * b + c0))) +
+              (1 / 2 : ℚ) * (12 * (s (12 * b) (6 * b + c0) + s (c0 + 6 * b) (12 * b))) +
+              12 * ((c0 : ℚ) / (6 * b)) := by ring
+          rw [hlin, t1, t2, t3, t4a, t4b, t5, t6a, t6b, t7, t8a, t8b]
+          push_cast at h1q h2q h3q ⊢
+          field_simp [hbq, hcq, h1q, h2q, h3q]
+          ring
+        linarith
+      by_cases hc0 : 0 < c
+      · exact hpos c hc0 hc2 hc3 hcop2b
+      · have hnc : 0 < -c := by omega
+        have hnc2 : ¬(2 ∣ -c) := by intro h; exact hc2 (by simpa using dvd_neg.mpr h)
+        have hnc3 : ¬(3 ∣ -c) := by intro h; exact hc3 (by simpa using dvd_neg.mpr h)
+        have hncop : Int.gcd (2 * b) (-c) = 1 := by simpa using hcop2b
+        have h1 := hpos (-c) hnc hnc2 hnc3 hncop
+        rw [dedekindF3t_neg_r s hs (2 * b) c hc2] at h1
+        have h_s1 : s (-c) (6 * b) = -s c (6 * b) := hs_neg_l c (6 * b)
+        have h_s2 : s (3 * -c) (2 * b) = -s (3 * c) (2 * b) := by
+          rw [show 3 * -c = -(3 * c) by ring, hs_neg_l]
+        have h_s3 : s (-c) (4 * b) = -s c (4 * b) := hs_neg_l c (4 * b)
+        have h_s4 : s (-c + 2 * b) (4 * b) = -s (c + 2 * b) (4 * b) := by
+          rw [hs_cong (-c + 2 * b) (-(c + 2 * b)) (4 * b) ⟨1, by ring⟩, hs_neg_l]
+        have h_s5 : s (-c) (12 * b) = -s c (12 * b) := hs_neg_l c (12 * b)
+        have h_s6 : s (-c + 6 * b) (12 * b) = -s (c + 6 * b) (12 * b) := by
+          rw [hs_cong (-c + 6 * b) (-(c + 6 * b)) (12 * b) ⟨1, by ring⟩, hs_neg_l]
+        have h_s7 : s (3 * -c) (4 * b) = -s (3 * c) (4 * b) := by
+          rw [show 3 * -c = -(3 * c) by ring, hs_neg_l]
+        have h_s8 : s (3 * -c + 2 * b) (4 * b) = -s (3 * c + 2 * b) (4 * b) := by
+          rw [hs_cong (3 * -c + 2 * b) (-(3 * c + 2 * b)) (4 * b) ⟨1, by ring⟩, hs_neg_l]
+        rw [h_s1, h_s2, h_s3, h_s4, h_s5, h_s6, h_s7, h_s8] at h1
+        push_cast at h1
+        rw [neg_neg] at h1
+        have hneg : (-(c : ℚ)) / (6 * b) = -((c : ℚ) / (6 * b)) := neg_div _ _
+        linarith
+
+private lemma dedekindF3t_even_qp (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ b c : ℤ, 0 < b → ¬(3 ∣ b) → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) →
+    Int.gcd (2 * b) c = 1 → dedekindF3t s (2 * b) (c + 6 * b) = dedekindF3t s (2 * b) c - 1 := by
+    intro b c hb hb3 hc hc2 hc3 hcop2b
+    have hs_cong := dedekind_cong s hs
+    have hform := dedekindF3t_even_form s hs
+    have hc' : c + 6 * b ≠ 0 := by
+      intro h0; apply hc2; exact ⟨-3 * b, by omega⟩
+    have hc'2 : ¬(2 ∣ c + 6 * b) := by intro ⟨k, hk⟩; apply hc2; exact ⟨k - 3 * b, by omega⟩
+    have hc'3 : ¬(3 ∣ c + 6 * b) := by intro ⟨k, hk⟩; apply hc3; exact ⟨k - 2 * b, by omega⟩
+    have hcop' : Int.gcd (2 * b) (c + 6 * b) = 1 := by
+      rw [Int.gcd_comm, show c + 6 * b = c + 3 * (2 * b) by ring, int_gcd_add_mul_left,
+        Int.gcd_comm]; exact hcop2b
+    rw [hform b (c + 6 * b) hb hb3 hc' hc'2 hc'3 hcop', hform b c hb hb3 hc hc2 hc3 hcop2b]
+    rw [hs_cong (c + 6 * b) c (6 * b) ⟨1, by ring⟩,
+        hs_cong (3 * (c + 6 * b)) (3 * c) (2 * b) ⟨9, by ring⟩,
+        hs_cong (c + 6 * b) (c + 2 * b) (4 * b) ⟨1, by ring⟩,
+        hs_cong (c + 6 * b + 2 * b) c (4 * b) ⟨2, by ring⟩,
+        hs_cong (c + 6 * b + 6 * b) c (12 * b) ⟨1, by ring⟩,
+        hs_cong (3 * (c + 6 * b)) (3 * c + 2 * b) (4 * b) ⟨4, by ring⟩,
+        hs_cong (3 * (c + 6 * b) + 2 * b) (3 * c) (4 * b) ⟨5, by ring⟩]
+    have hbq : (b : ℚ) ≠ 0 := Int.cast_ne_zero.mpr (by omega)
+    push_cast
+    field_simp [hbq]
+    ring
+
+private lemma dedekindF3t_diag_3a (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ r c : ℤ, 0 < r → 2 ∣ r → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) → ¬(3 ∣ (c + r)) →
+    Int.gcd r c = 1 →
+    dedekindF3t s (c + r) c = 2 * s c (3 * r) + 2 * s (c + r) (3 * r) - s c (2 * r) - s (c + r) (2 * r) -
+      (1 / 2 : ℚ) * (s c (6 * r) + s (c + r) (6 * r) + s (c - 2 * r) (6 * r) + s (c + 3 * r) (6 * r)) := by
+      intro r c hr hr2 hc hc2 hc3 hcr3 hcop
+      have hs_neg_l := hs.neg_l
+      have hs_rec_sg := dedekind_rec_signed s hs
+      have hs_cong := dedekind_cong s hs
+      have hcr_odd : ¬(2 ∣ c + r) := by
+        rcases hr2 with ⟨m, rfl⟩; intro ⟨t, ht⟩; apply hc2; exact ⟨t - m, by omega⟩
+      have hcr_ne : c + r ≠ 0 := by intro h0; apply hcr_odd; rw [h0]; exact dvd_zero 2
+      have hcm2r_ne : c - 2 * r ≠ 0 := by intro h0; apply hc2; exact ⟨r, by omega⟩
+      have hcp3r_ne : c + 3 * r ≠ 0 := by
+        intro h0; apply hcr_odd; exact ⟨-r, by omega⟩
+      have h2c : Int.gcd 2 c = 1 := int_gcd_two_of_odd hc2
+      have h3c : Int.gcd 3 c = 1 := int_gcd_three_of_not_dvd hc3
+      have h2cr : Int.gcd 2 (c + r) = 1 := int_gcd_two_of_odd hcr_odd
+      have h3cr : Int.gcd 3 (c + r) = 1 := int_gcd_three_of_not_dvd hcr3
+      have hcr_c : Int.gcd (c + r) c = 1 := by
+        rw [show c + r = r + 1 * c by ring, int_gcd_add_mul_left]; exact hcop
+      have hr_cr : Int.gcd r (c + r) = 1 := by
+        rw [Int.gcd_comm, show c + r = c + 1 * r by ring, int_gcd_add_mul_left, Int.gcd_comm]
+        exact hcop
+      have h2_c2r : Int.gcd 2 (c - 2 * r) = 1 := int_gcd_two_of_odd (by omega)
+      have h3_c2r : Int.gcd 3 (c - 2 * r) = 1 := int_gcd_three_of_not_dvd (by omega)
+      have hr_c2r : Int.gcd r (c - 2 * r) = 1 := by
+        rw [Int.gcd_comm, show c - 2 * r = c + (-2) * r by ring, int_gcd_add_mul_left, Int.gcd_comm]
+        exact hcop
+      have h2_c3r : Int.gcd 2 (c + 3 * r) = 1 :=
+        int_gcd_two_of_odd (by rcases hr2 with ⟨m, rfl⟩; intro ⟨t, ht⟩; apply hc2; exact ⟨t - 3 * m, by omega⟩)
+      have h3_c3r : Int.gcd 3 (c + 3 * r) = 1 := int_gcd_three_of_not_dvd (by omega)
+      have hr_c3r : Int.gcd r (c + 3 * r) = 1 := by
+        rw [Int.gcd_comm, show c + 3 * r = c + 3 * r by ring, int_gcd_add_mul_left, Int.gcd_comm]
+        exact hcop
+      have t1 := hs_rec_sg (3 * r) c (by omega) hc (int_gcd_mul_left_one h3c hcop)
+      have t2a := hs_rec_sg (c + r) (3 * c) hcr_ne (by omega)
+        (int_gcd_mul_right_one (Int.gcd_comm 3 (c + r) ▸ h3cr) hcr_c)
+      have t2b := hs_rec_sg (3 * r) (c + r) (by omega) hcr_ne (int_gcd_mul_left_one h3cr hr_cr)
+      have t3 := hs_rec_sg (2 * r) c (by omega) hc (int_gcd_mul_left_one h2c hcop)
+      have t4a := hs_rec_sg (c + r) (2 * c) hcr_ne (by omega)
+        (int_gcd_mul_right_one (Int.gcd_comm 2 (c + r) ▸ h2cr) hcr_c)
+      have t4b := hs_rec_sg (2 * r) (c + r) (by omega) hcr_ne (int_gcd_mul_left_one h2cr hr_cr)
+      have t5 := hs_rec_sg (6 * r) c (by omega) hc
+        (by rw [show 6 * r = 2 * (3 * r) by ring]
+            exact int_gcd_mul_left_one h2c (int_gcd_mul_left_one h3c hcop))
+      have t6a := hs_rec_sg (c + r) (6 * c) hcr_ne (by omega)
+        (by rw [show 6 * c = 2 * (3 * c) by ring]
+            exact int_gcd_mul_right_one (Int.gcd_comm 2 (c + r) ▸ h2cr)
+              (int_gcd_mul_right_one (Int.gcd_comm 3 (c + r) ▸ h3cr) hcr_c))
+      have t6b := hs_rec_sg (6 * r) (c + r) (by omega) hcr_ne
+        (by rw [show 6 * r = 2 * (3 * r) by ring]
+            exact int_gcd_mul_left_one h2cr (int_gcd_mul_left_one h3cr hr_cr))
+      have t7a := hs_rec_sg (c - 2 * r) (3 * c) hcm2r_ne (by omega)
+        (int_gcd_mul_right_one (Int.gcd_comm 3 (c - 2 * r) ▸ h3_c2r)
+          (by rw [show c - 2 * r = (-2) * r + 1 * c by ring, int_gcd_add_mul_left,
+                show (-2 : ℤ) * r = -(2 * r) by ring, int_gcd_neg_left]
+              exact int_gcd_mul_left_one h2c hcop))
+      have t7b := hs_rec_sg (6 * r) (c - 2 * r) (by omega) hcm2r_ne
+        (by rw [show 6 * r = 2 * (3 * r) by ring]
+            exact int_gcd_mul_left_one h2_c2r (int_gcd_mul_left_one h3_c2r hr_c2r))
+      have t8a := hs_rec_sg (c + 3 * r) (2 * c) hcp3r_ne (by omega)
+        (int_gcd_mul_right_one (Int.gcd_comm 2 (c + 3 * r) ▸ h2_c3r)
+          (by rw [show c + 3 * r = 3 * r + 1 * c by ring, int_gcd_add_mul_left]
+              exact int_gcd_mul_left_one h3c hcop))
+      have t8b := hs_rec_sg (6 * r) (c + 3 * r) (by omega) hcp3r_ne
+        (by rw [show 6 * r = 2 * (3 * r) by ring]
+            exact int_gcd_mul_left_one h2_c3r (int_gcd_mul_left_one h3_c3r hr_c3r))
+      -- Rewrite the periodic/negated Dedekind sums
+      have w1 : s (3 * (c + r)) c = s (3 * r) c := hs_cong _ _ c ⟨3, by ring⟩
+      have w2 : s (3 * c) (c + r) = -s (3 * r) (c + r) := by
+        rw [hs_cong (3 * c) (-(3 * r)) (c + r) ⟨3, by ring⟩, hs_neg_l]
+      have w3 : s (2 * (c + r)) c = s (2 * r) c := hs_cong _ _ c ⟨2, by ring⟩
+      have w4 : s (2 * c) (c + r) = -s (2 * r) (c + r) := by
+        rw [hs_cong (2 * c) (-(2 * r)) (c + r) ⟨2, by ring⟩, hs_neg_l]
+      have w5 : s (6 * (c + r)) c = s (6 * r) c := hs_cong _ _ c ⟨6, by ring⟩
+      have w6 : s (6 * c) (c + r) = -s (6 * r) (c + r) := by
+        rw [hs_cong (6 * c) (-(6 * r)) (c + r) ⟨6, by ring⟩, hs_neg_l]
+      have w7a : s (2 * (c + r)) (3 * c) = -s (c - 2 * r) (3 * c) := by
+        rw [hs_cong (2 * (c + r)) (-(c - 2 * r)) (3 * c) ⟨1, by ring⟩, hs_neg_l]
+      have w7b : s (3 * c) (c - 2 * r) = s (6 * r) (c - 2 * r) :=
+        hs_cong _ _ (c - 2 * r) ⟨3, by ring⟩
+      have w8a : s (3 * (c + r)) (2 * c) = s (c + 3 * r) (2 * c) :=
+        hs_cong _ _ (2 * c) ⟨1, by ring⟩
+      have w8b : s (2 * c) (c + 3 * r) = -s (6 * r) (c + 3 * r) := by
+        rw [hs_cong (2 * c) (-(6 * r)) (c + 3 * r) ⟨2, by ring⟩, hs_neg_l]
+      rw [w2] at t2a; rw [w4] at t4a; rw [w6] at t6a; rw [w7b] at t7a; rw [w8b] at t8a
+      simp only [hsg_pos (3 * r) (by omega), hsg_pos (2 * r) (by omega), hsg_pos (6 * r) (by omega),
+        hsg_scale 3 (by decide), hsg_scale 2 (by decide), hsg_scale 6 (by decide)] at t1 t2a t2b t3 t4a t4b t5 t6a t6b t7a t7b t8a t8b
+      -- Sign constant cancellation: all sg(c), sg(c+r), sg(c-2r), sg(c+3r) vanish identically!
+      have hsg_kill :
+          -2 * (-3 * 1 * sg c) - 2 * (-3 * sg (c + r) * sg c + -3 * 1 * sg (c + r)) +
+          (-3 * 1 * sg c) + (-3 * sg (c + r) * sg c + -3 * 1 * sg (c + r)) +
+          (1 / 2 : ℚ) * (-3 * 1 * sg c) +
+          (1 / 2 : ℚ) * (-3 * sg (c + r) * sg c + -3 * 1 * sg (c + r)) +
+          (1 / 2 : ℚ) * (-(-3 * sg (c - 2 * r) * sg c) + -3 * 1 * sg (c - 2 * r)) +
+          (1 / 2 : ℚ) * (-3 * sg (c + 3 * r) * sg c + -3 * 1 * sg (c + 3 * r)) =
+          (3 / 2 : ℚ) := by
+        -- Evaluate on the 5 exhaustive sign cases of c relative to -3r < -r < 0 < 2r
+        by_cases h1 : 0 < c
+        · have h2 : 0 < c + r := by omega
+          have h3 : 0 < c + 3 * r := by omega
+          simp only [sg, h1, h2, h3, ↓reduceIte]
+          split_ifs <;> ring
+        · by_cases h2 : 0 < c + r
+          · have h3 : 0 < c + 3 * r := by omega
+            have h4 : ¬(0 < c - 2 * r) := by omega
+            simp only [sg, h1, h2, h3, h4, ↓reduceIte]; ring
+          · by_cases h3 : 0 < c + 3 * r
+            · have h4 : ¬(0 < c - 2 * r) := by omega
+              simp only [sg, h1, h2, h3, h4, ↓reduceIte]; ring
+            · have h4 : ¬(0 < c - 2 * r) := by omega
+              simp only [sg, h1, h2, h3, h4, ↓reduceIte]; ring
+      dsimp only [dedekindF3t]
+      simp only [hcr_odd, ↓reduceIte]
+      dsimp only [dedekindF3]
+      rw [w1, w3, w5, w7a, w8a]
+      have hrq : (r : ℚ) ≠ 0 := Int.cast_ne_zero.mpr (by omega)
+      have hcq : (c : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hc
+      have hcrq : ((c + r : ℤ) : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hcr_ne
+      have hc2rq : ((c - 2 * r : ℤ) : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hcm2r_ne
+      have hc3rq : ((c + 3 * r : ℤ) : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hcp3r_ne
+      have hmul :
+          12 * (-2 * s (3 * r) c - 2 * s (c + r) (3 * c) + s (2 * r) c + s (c + r) (2 * c) +
+            1 / 2 * (s (6 * r) c + s (c + r) (6 * c) + -s (c - 2 * r) (3 * c) + s (c + 3 * r) (2 * c)) -
+            (2 * s c (3 * r) + 2 * s (c + r) (3 * r) - s c (2 * r) - s (c + r) (2 * r) -
+              1 / 2 * (s c (6 * r) + s (c + r) (6 * r) + s (c - 2 * r) (6 * r) + s (c + 3 * r) (6 * r)))) = 0 := by
+        have hlin :
+            12 * (-2 * s (3 * r) c - 2 * s (c + r) (3 * c) + s (2 * r) c + s (c + r) (2 * c) +
+              1 / 2 * (s (6 * r) c + s (c + r) (6 * c) + -s (c - 2 * r) (3 * c) + s (c + 3 * r) (2 * c)) -
+              (2 * s c (3 * r) + 2 * s (c + r) (3 * r) - s c (2 * r) - s (c + r) (2 * r) -
+                1 / 2 * (s c (6 * r) + s (c + r) (6 * r) + s (c - 2 * r) (6 * r) + s (c + 3 * r) (6 * r)))) =
+            -2 * (12 * (s (3 * r) c + s c (3 * r))) -
+            2 * (12 * (s (c + r) (3 * c) + -s (3 * r) (c + r)) + 12 * (s (3 * r) (c + r) + s (c + r) (3 * r))) +
+            (12 * (s (2 * r) c + s c (2 * r))) +
+            (12 * (s (c + r) (2 * c) + -s (2 * r) (c + r)) + 12 * (s (2 * r) (c + r) + s (c + r) (2 * r))) +
+            (1 / 2 : ℚ) * (12 * (s (6 * r) c + s c (6 * r))) +
+            (1 / 2 : ℚ) * (12 * (s (c + r) (6 * c) + -s (6 * r) (c + r)) + 12 * (s (6 * r) (c + r) + s (c + r) (6 * r))) +
+            (1 / 2 : ℚ) * (-(12 * (s (c - 2 * r) (3 * c) + s (6 * r) (c - 2 * r))) + 12 * (s (6 * r) (c - 2 * r) + s (c - 2 * r) (6 * r))) +
+            (1 / 2 : ℚ) * (12 * (s (c + 3 * r) (2 * c) + -s (6 * r) (c + 3 * r)) + 12 * (s (6 * r) (c + 3 * r) + s (c + 3 * r) (6 * r))) := by
+          ring
+        rw [hlin, t1, t2a, t2b, t3, t4a, t4b, t5, t6a, t6b, t7a, t7b, t8a, t8b]
+        have hpart :
+            -2 * (-3 * 1 * sg c + (3 * r : ℤ) / c + c / (3 * r : ℤ) + 1 / ((3 * r : ℤ) * c)) -
+            2 * ((-3 * sg (c + r) * sg c + (c + r : ℤ) / (3 * c : ℤ) + (3 * c : ℤ) / (c + r : ℤ) + 1 / ((c + r : ℤ) * (3 * c : ℤ))) +
+              (-3 * 1 * sg (c + r) + (3 * r : ℤ) / (c + r : ℤ) + (c + r : ℤ) / (3 * r : ℤ) + 1 / ((3 * r : ℤ) * (c + r : ℤ)))) +
+            (-3 * 1 * sg c + (2 * r : ℤ) / c + c / (2 * r : ℤ) + 1 / ((2 * r : ℤ) * c)) +
+            ((-3 * sg (c + r) * sg c + (c + r : ℤ) / (2 * c : ℤ) + (2 * c : ℤ) / (c + r : ℤ) + 1 / ((c + r : ℤ) * (2 * c : ℤ))) +
+              (-3 * 1 * sg (c + r) + (2 * r : ℤ) / (c + r : ℤ) + (c + r : ℤ) / (2 * r : ℤ) + 1 / ((2 * r : ℤ) * (c + r : ℤ)))) +
+            (1 / 2 : ℚ) * (-3 * 1 * sg c + (6 * r : ℤ) / c + c / (6 * r : ℤ) + 1 / ((6 * r : ℤ) * c)) +
+            (1 / 2 : ℚ) * ((-3 * sg (c + r) * sg c + (c + r : ℤ) / (6 * c : ℤ) + (6 * c : ℤ) / (c + r : ℤ) + 1 / ((c + r : ℤ) * (6 * c : ℤ))) +
+              (-3 * 1 * sg (c + r) + (6 * r : ℤ) / (c + r : ℤ) + (c + r : ℤ) / (6 * r : ℤ) + 1 / ((6 * r : ℤ) * (c + r : ℤ)))) +
+            (1 / 2 : ℚ) * (-(-3 * sg (c - 2 * r) * sg c + (c - 2 * r : ℤ) / (3 * c : ℤ) + (3 * c : ℤ) / (c - 2 * r : ℤ) + 1 / ((c - 2 * r : ℤ) * (3 * c : ℤ))) +
+              (-3 * 1 * sg (c - 2 * r) + (6 * r : ℤ) / (c - 2 * r : ℤ) + (c - 2 * r : ℤ) / (6 * r : ℤ) + 1 / ((6 * r : ℤ) * (c - 2 * r : ℤ)))) +
+            (1 / 2 : ℚ) * ((-3 * sg (c + 3 * r) * sg c + (c + 3 * r : ℤ) / (2 * c : ℤ) + (2 * c : ℤ) / (c + 3 * r : ℤ) + 1 / ((c + 3 * r : ℤ) * (2 * c : ℤ))) +
+              (-3 * 1 * sg (c + 3 * r) + (6 * r : ℤ) / (c + 3 * r : ℤ) + (c + 3 * r : ℤ) / (6 * r : ℤ) + 1 / ((6 * r : ℤ) * (c + 3 * r : ℤ)))) =
+            (-2 * (-3 * 1 * sg c) - 2 * (-3 * sg (c + r) * sg c + -3 * 1 * sg (c + r)) +
+              (-3 * 1 * sg c) + (-3 * sg (c + r) * sg c + -3 * 1 * sg (c + r)) +
+              (1 / 2 : ℚ) * (-3 * 1 * sg c) +
+              (1 / 2 : ℚ) * (-3 * sg (c + r) * sg c + -3 * 1 * sg (c + r)) +
+              (1 / 2 : ℚ) * (-(-3 * sg (c - 2 * r) * sg c) + -3 * 1 * sg (c - 2 * r)) +
+              (1 / 2 : ℚ) * (-3 * sg (c + 3 * r) * sg c + -3 * 1 * sg (c + 3 * r))) - (3 / 2 : ℚ) := by
+          push_cast at hcrq hc2rq hc3rq ⊢
+          field_simp [hrq, hcq, hcrq, hc2rq, hc3rq]
+          ring
+        rw [hpart, hsg_kill]; ring
+      linarith
+private lemma dedekindF3t_diag_3b (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ r c : ℤ, 0 < r → ¬(2 ∣ r) → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) → ¬(3 ∣ (c + r)) →
+    Int.gcd r c = 1 →
+    dedekindF3t s (c + r) c = ((c : ℚ) - r) / (6 * r) +
+      2 * s c (3 * r) + 2 * s (c + r) (3 * r) - s c (2 * r) - s (2 * c) r -
+      (1 / 2 : ℚ) * (s c (6 * r) + s (2 * c - r) (3 * r) + s (c - 2 * r) (6 * r) + s (2 * c) (3 * r)) := by
+      intro r c hr hr2 hc hc2 hc3 hcr3 hcop
+      have hs_neg_l := hs.neg_l
+      have hs_rec_sg := dedekind_rec_signed s hs
+      have hs_cong := dedekind_cong s hs
+      have hcr_ev : 2 ∣ c + r := by omega
+      have hcr_ne : c + r ≠ 0 := by intro h0; apply hcr3; rw [h0]; exact dvd_zero 3
+      have h2cr_ne : 2 * c - r ≠ 0 := by intro h0; apply hr2; exact ⟨c, by omega⟩
+      have hcm2r_ne : c - 2 * r ≠ 0 := by intro h0; apply hc2; exact ⟨r, by omega⟩
+      have h2c : Int.gcd 2 c = 1 := int_gcd_two_of_odd hc2
+      have h3c : Int.gcd 3 c = 1 := int_gcd_three_of_not_dvd hc3
+      have h2r : Int.gcd 2 r = 1 := int_gcd_two_of_odd hr2
+      have h3cr : Int.gcd 3 (c + r) = 1 := int_gcd_three_of_not_dvd hcr3
+      have hcr_c : Int.gcd (c + r) c = 1 := by
+        rw [show c + r = r + 1 * c by ring, int_gcd_add_mul_left]; exact hcop
+      have hr_cr : Int.gcd r (c + r) = 1 := by
+        rw [Int.gcd_comm, show c + r = c + 1 * r by ring, int_gcd_add_mul_left, Int.gcd_comm]
+        exact hcop
+      have h2_2cr : Int.gcd 2 (2 * c - r) = 1 := int_gcd_two_of_odd (by omega)
+      have h3_2cr : Int.gcd 3 (2 * c - r) = 1 := int_gcd_three_of_not_dvd (by omega)
+      have hr_2cr : Int.gcd r (2 * c - r) = 1 := by
+        rw [Int.gcd_comm, show 2 * c - r = 2 * c + (-1) * r by ring, int_gcd_add_mul_left,
+          Int.gcd_comm]
+        exact int_gcd_mul_right_one (Int.gcd_comm 2 r ▸ h2r) hcop
+      have h2_c2r : Int.gcd 2 (c - 2 * r) = 1 := int_gcd_two_of_odd (by omega)
+      have h3_c2r : Int.gcd 3 (c - 2 * r) = 1 := int_gcd_three_of_not_dvd (by omega)
+      have hr_c2r : Int.gcd r (c - 2 * r) = 1 := by
+        rw [Int.gcd_comm, show c - 2 * r = c + (-2) * r by ring, int_gcd_add_mul_left, Int.gcd_comm]
+        exact hcop
+      have t1 := hs_rec_sg (3 * r) c (by omega) hc (int_gcd_mul_left_one h3c hcop)
+      have t2a := hs_rec_sg (c + r) (3 * c) hcr_ne (by omega)
+        (int_gcd_mul_right_one (Int.gcd_comm 3 (c + r) ▸ h3cr) hcr_c)
+      have t2b := hs_rec_sg (3 * r) (c + r) (by omega) hcr_ne (int_gcd_mul_left_one h3cr hr_cr)
+      have t3 := hs_rec_sg (2 * r) c (by omega) hc (int_gcd_mul_left_one h2c hcop)
+      have t4 := hs_rec_sg r (2 * c) (by omega) (by omega) (int_gcd_mul_right_one (Int.gcd_comm 2 r ▸ h2r) hcop)
+      have t5 := hs_rec_sg (6 * r) c (by omega) hc
+        (by rw [show 6 * r = 2 * (3 * r) by ring]
+            exact int_gcd_mul_left_one h2c (int_gcd_mul_left_one h3c hcop))
+      have t6a := hs_rec_sg (2 * c - r) (6 * c) h2cr_ne (by omega)
+        (by rw [show 6 * c = 2 * (3 * c) by ring]
+            exact int_gcd_mul_right_one (Int.gcd_comm 2 (2 * c - r) ▸ h2_2cr)
+              (int_gcd_mul_right_one (Int.gcd_comm 3 (2 * c - r) ▸ h3_2cr)
+                (by rw [show 2 * c - r = -r + 2 * c by ring, int_gcd_add_mul_left, int_gcd_neg_left]; exact hcop)))
+      have t6b := hs_rec_sg (3 * r) (2 * c - r) (by omega) h2cr_ne (int_gcd_mul_left_one h3_2cr hr_2cr)
+      have t7a := hs_rec_sg (c - 2 * r) (3 * c) hcm2r_ne (by omega)
+        (int_gcd_mul_right_one (Int.gcd_comm 3 (c - 2 * r) ▸ h3_c2r)
+          (by rw [show c - 2 * r = -(2 * r) + 1 * c by ring, int_gcd_add_mul_left, int_gcd_neg_left]
+              exact int_gcd_mul_left_one h2c hcop))
+      have t7b := hs_rec_sg (6 * r) (c - 2 * r) (by omega) hcm2r_ne
+        (by rw [show 6 * r = 2 * (3 * r) by ring]
+            exact int_gcd_mul_left_one h2_c2r (int_gcd_mul_left_one h3_c2r hr_c2r))
+      have t8 := hs_rec_sg (3 * r) (2 * c) (by omega) (by omega)
+        (int_gcd_mul_right_one (int_gcd_mul_left_one (by decide) (Int.gcd_comm 2 r ▸ h2r))
+          (int_gcd_mul_left_one h3c hcop))
+      have w1 : s (3 * (c + r + 3 * c)) c = s (3 * r) c := hs_cong _ _ c ⟨12, by ring⟩
+      have w2a : s (c + r + 3 * c) (3 * c) = s (c + r) (3 * c) := hs_cong _ _ (3 * c) ⟨1, by ring⟩
+      have w2b : s (3 * c) (c + r) = -s (3 * r) (c + r) := by
+        rw [hs_cong (3 * c) (-(3 * r)) (c + r) ⟨3, by ring⟩, hs_neg_l]
+      have w3 : s (2 * (c + r + 3 * c)) c = s (2 * r) c := hs_cong _ _ c ⟨8, by ring⟩
+      have w4 : s (c + r + 3 * c) (2 * c) = s r (2 * c) := hs_cong _ _ (2 * c) ⟨2, by ring⟩
+      have w5 : s (6 * (c + r + 3 * c)) c = s (6 * r) c := hs_cong _ _ c ⟨24, by ring⟩
+      have w6a : s (c + r + 3 * c) (6 * c) = -s (2 * c - r) (6 * c) := by
+        rw [hs_cong (c + r + 3 * c) (-(2 * c - r)) (6 * c) ⟨1, by ring⟩, hs_neg_l]
+      have w6b : s (6 * c) (2 * c - r) = s (3 * r) (2 * c - r) :=
+        hs_cong _ _ (2 * c - r) ⟨3, by ring⟩
+      have w7a : s (2 * (c + r + 3 * c)) (3 * c) = -s (c - 2 * r) (3 * c) := by
+        rw [hs_cong (2 * (c + r + 3 * c)) (-(c - 2 * r)) (3 * c) ⟨3, by ring⟩, hs_neg_l]
+      have w7b : s (3 * c) (c - 2 * r) = s (6 * r) (c - 2 * r) :=
+        hs_cong _ _ (c - 2 * r) ⟨3, by ring⟩
+      have w8 : s (3 * (c + r + 3 * c)) (2 * c) = s (3 * r) (2 * c) := hs_cong _ _ (2 * c) ⟨6, by ring⟩
+      rw [w2b] at t2a; rw [w6b] at t6a; rw [w7b] at t7a
+      simp only [hsg_pos r hr, hsg_pos (3 * r) (by omega), hsg_pos (2 * r) (by omega),
+        hsg_pos (6 * r) (by omega), hsg_scale 3 (by decide), hsg_scale 2 (by decide),
+        hsg_scale 6 (by decide)] at t1 t2a t2b t3 t4 t5 t6a t6b t7a t7b t8
+      have hsg_kill :
+          -2 * (-3 * 1 * sg c) - 2 * (-3 * sg (c + r) * sg c + -3 * 1 * sg (c + r)) +
+          (-3 * 1 * sg c) + (-3 * 1 * sg c) +
+          (1 / 2 : ℚ) * (-3 * 1 * sg c) +
+          (1 / 2 : ℚ) * (-(-3 * sg (2 * c - r) * sg c) + -3 * 1 * sg (2 * c - r)) +
+          (1 / 2 : ℚ) * (-(-3 * sg (c - 2 * r) * sg c) + -3 * 1 * sg (c - 2 * r)) +
+          (1 / 2 : ℚ) * (-3 * 1 * sg c) = 9 := by
+        by_cases h1 : 0 < c
+        · have h2 : 0 < c + r := by omega
+          simp only [sg, h1, h2, ↓reduceIte]
+          split_ifs <;> ring
+        · have h3 : ¬(0 < 2 * c - r) := by omega
+          have h4 : ¬(0 < c - 2 * r) := by omega
+          simp only [sg, h1, h3, h4, ↓reduceIte]
+          split_ifs <;> ring
+      dsimp only [dedekindF3t]
+      simp only [hcr_ev, ↓reduceIte]
+      dsimp only [dedekindF3]
+      rw [w1, w2a, w3, w4, w5, w6a, w7a, w8]
+      have hrq : (r : ℚ) ≠ 0 := Int.cast_ne_zero.mpr (by omega)
+      have hcq : (c : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hc
+      have hcrq : ((c + r : ℤ) : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hcr_ne
+      have h2crq : ((2 * c - r : ℤ) : ℚ) ≠ 0 := Int.cast_ne_zero.mpr h2cr_ne
+      have hc2rq : ((c - 2 * r : ℤ) : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hcm2r_ne
+      have hmul :
+          12 * (-2 * s (3 * r) c - 2 * s (c + r) (3 * c) + s (2 * r) c + s r (2 * c) +
+            1 / 2 * (s (6 * r) c + -s (2 * c - r) (6 * c) + -s (c - 2 * r) (3 * c) + s (3 * r) (2 * c)) -
+            (((c : ℚ) - r) / (6 * r) + 2 * s c (3 * r) + 2 * s (c + r) (3 * r) -
+              s c (2 * r) - s (2 * c) r -
+              1 / 2 * (s c (6 * r) + s (2 * c - r) (3 * r) + s (c - 2 * r) (6 * r) + s (2 * c) (3 * r)))) = 0 := by
+        have hlin :
+            12 * (-2 * s (3 * r) c - 2 * s (c + r) (3 * c) + s (2 * r) c + s r (2 * c) +
+              1 / 2 * (s (6 * r) c + -s (2 * c - r) (6 * c) + -s (c - 2 * r) (3 * c) + s (3 * r) (2 * c)) -
+              (((c : ℚ) - r) / (6 * r) + 2 * s c (3 * r) + 2 * s (c + r) (3 * r) -
+                s c (2 * r) - s (2 * c) r -
+                1 / 2 * (s c (6 * r) + s (2 * c - r) (3 * r) + s (c - 2 * r) (6 * r) + s (2 * c) (3 * r)))) =
+            -2 * (12 * (s (3 * r) c + s c (3 * r))) -
+            2 * (12 * (s (c + r) (3 * c) + -s (3 * r) (c + r)) + 12 * (s (3 * r) (c + r) + s (c + r) (3 * r))) +
+            (12 * (s (2 * r) c + s c (2 * r))) +
+            (12 * (s r (2 * c) + s (2 * c) r)) +
+            (1 / 2 : ℚ) * (12 * (s (6 * r) c + s c (6 * r))) +
+            (1 / 2 : ℚ) * (-(12 * (s (2 * c - r) (6 * c) + s (3 * r) (2 * c - r))) + 12 * (s (3 * r) (2 * c - r) + s (2 * c - r) (3 * r))) +
+            (1 / 2 : ℚ) * (-(12 * (s (c - 2 * r) (3 * c) + s (6 * r) (c - 2 * r))) + 12 * (s (6 * r) (c - 2 * r) + s (c - 2 * r) (6 * r))) +
+            (1 / 2 : ℚ) * (12 * (s (3 * r) (2 * c) + s (2 * c) (3 * r))) -
+            12 * (((c : ℚ) - r) / (6 * r)) := by ring
+        rw [hlin, t1, t2a, t2b, t3, t4, t5, t6a, t6b, t7a, t7b, t8]
+        have hpart :
+            -2 * (-3 * 1 * sg c + (3 * r : ℤ) / c + c / (3 * r : ℤ) + 1 / ((3 * r : ℤ) * c)) -
+            2 * ((-3 * sg (c + r) * sg c + (c + r : ℤ) / (3 * c : ℤ) + (3 * c : ℤ) / (c + r : ℤ) + 1 / ((c + r : ℤ) * (3 * c : ℤ))) +
+              (-3 * 1 * sg (c + r) + (3 * r : ℤ) / (c + r : ℤ) + (c + r : ℤ) / (3 * r : ℤ) + 1 / ((3 * r : ℤ) * (c + r : ℤ)))) +
+            (-3 * 1 * sg c + (2 * r : ℤ) / c + c / (2 * r : ℤ) + 1 / ((2 * r : ℤ) * c)) +
+            (-3 * 1 * sg c + (r : ℚ) / (2 * c : ℤ) + (2 * c : ℤ) / r + 1 / ((r : ℚ) * (2 * c : ℤ))) +
+            (1 / 2 : ℚ) * (-3 * 1 * sg c + (6 * r : ℤ) / c + c / (6 * r : ℤ) + 1 / ((6 * r : ℤ) * c)) +
+            (1 / 2 : ℚ) * (-(-3 * sg (2 * c - r) * sg c + (2 * c - r : ℤ) / (6 * c : ℤ) + (6 * c : ℤ) / (2 * c - r : ℤ) + 1 / ((2 * c - r : ℤ) * (6 * c : ℤ))) +
+              (-3 * 1 * sg (2 * c - r) + (3 * r : ℤ) / (2 * c - r : ℤ) + (2 * c - r : ℤ) / (3 * r : ℤ) + 1 / ((3 * r : ℤ) * (2 * c - r : ℤ)))) +
+            (1 / 2 : ℚ) * (-(-3 * sg (c - 2 * r) * sg c + (c - 2 * r : ℤ) / (3 * c : ℤ) + (3 * c : ℤ) / (c - 2 * r : ℤ) + 1 / ((c - 2 * r : ℤ) * (3 * c : ℤ))) +
+              (-3 * 1 * sg (c - 2 * r) + (6 * r : ℤ) / (c - 2 * r : ℤ) + (c - 2 * r : ℤ) / (6 * r : ℤ) + 1 / ((6 * r : ℤ) * (c - 2 * r : ℤ)))) +
+            (1 / 2 : ℚ) * (-3 * 1 * sg c + (3 * r : ℤ) / (2 * c : ℤ) + (2 * c : ℤ) / (3 * r : ℤ) + 1 / ((3 * r : ℤ) * (2 * c : ℤ))) -
+            12 * (((c : ℚ) - r) / (6 * r)) =
+            (-2 * (-3 * 1 * sg c) - 2 * (-3 * sg (c + r) * sg c + -3 * 1 * sg (c + r)) +
+              (-3 * 1 * sg c) + (-3 * 1 * sg c) +
+              (1 / 2 : ℚ) * (-3 * 1 * sg c) +
+              (1 / 2 : ℚ) * (-(-3 * sg (2 * c - r) * sg c) + -3 * 1 * sg (2 * c - r)) +
+              (1 / 2 : ℚ) * (-(-3 * sg (c - 2 * r) * sg c) + -3 * 1 * sg (c - 2 * r)) +
+              (1 / 2 : ℚ) * (-3 * 1 * sg c)) - 9 := by
+          push_cast at hcrq h2crq hc2rq ⊢
+          field_simp [hrq, hcq, hcrq, h2crq, hc2rq]
+          ring
+        rw [hpart, hsg_kill]; ring
+      linarith
+
+private lemma dedekindF3t_diag_qp (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ r c : ℤ, 0 < r → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) → ¬(3 ∣ (c + r)) →
+    Int.gcd r c = 1 →
+    dedekindF3t s (c + 6 * r + r) (c + 6 * r) = dedekindF3t s (c + r) c + (if 2 ∣ r then (0 : ℚ) else 1) := by
+    intro r c hr hc hc2 hc3 hcr3 hcop
+    have hs_cong := dedekind_cong s hs
+    have h3a := dedekindF3t_diag_3a s hs
+    have h3b := dedekindF3t_diag_3b s hs
+    have hc' : c + 6 * r ≠ 0 := by intro h0; apply hc2; exact ⟨-3 * r, by omega⟩
+    have hc'2 : ¬(2 ∣ c + 6 * r) := by intro ⟨k, hk⟩; apply hc2; exact ⟨k - 3 * r, by omega⟩
+    have hc'3 : ¬(3 ∣ c + 6 * r) := by intro ⟨k, hk⟩; apply hc3; exact ⟨k - 2 * r, by omega⟩
+    have hcr'3 : ¬(3 ∣ c + 6 * r + r) := by intro ⟨k, hk⟩; apply hcr3; exact ⟨k - 2 * r, by omega⟩
+    have hcop' : Int.gcd r (c + 6 * r) = 1 := by
+      rw [Int.gcd_comm, show c + 6 * r = c + 6 * r by ring, int_gcd_add_mul_left, Int.gcd_comm]
+      exact hcop
+    by_cases hr2 : 2 ∣ r
+    · simp only [hr2, ↓reduceIte, add_zero]
+      rw [h3a r (c + 6 * r) hr hr2 hc' hc'2 hc'3 hcr'3 hcop',
+          h3a r c hr hr2 hc hc2 hc3 hcr3 hcop]
+      rw [hs_cong (c + 6 * r) c (3 * r) ⟨2, by ring⟩,
+          hs_cong (c + 6 * r + r) (c + r) (3 * r) ⟨2, by ring⟩,
+          hs_cong (c + 6 * r) c (2 * r) ⟨3, by ring⟩,
+          hs_cong (c + 6 * r + r) (c + r) (2 * r) ⟨3, by ring⟩,
+          hs_cong (c + 6 * r) c (6 * r) ⟨1, by ring⟩,
+          hs_cong (c + 6 * r + r) (c + r) (6 * r) ⟨1, by ring⟩,
+          hs_cong (c + 6 * r - 2 * r) (c - 2 * r) (6 * r) ⟨1, by ring⟩,
+          hs_cong (c + 6 * r + 3 * r) (c + 3 * r) (6 * r) ⟨1, by ring⟩]
+    · simp only [hr2, ↓reduceIte]
+      rw [h3b r (c + 6 * r) hr hr2 hc' hc'2 hc'3 hcr'3 hcop',
+          h3b r c hr hr2 hc hc2 hc3 hcr3 hcop]
+      rw [hs_cong (c + 6 * r) c (3 * r) ⟨2, by ring⟩,
+          hs_cong (c + 6 * r + r) (c + r) (3 * r) ⟨2, by ring⟩,
+          hs_cong (c + 6 * r) c (2 * r) ⟨3, by ring⟩,
+          hs_cong (2 * (c + 6 * r)) (2 * c) r ⟨12, by ring⟩,
+          hs_cong (c + 6 * r) c (6 * r) ⟨1, by ring⟩,
+          hs_cong (2 * (c + 6 * r) - r) (2 * c - r) (3 * r) ⟨4, by ring⟩,
+          hs_cong (c + 6 * r - 2 * r) (c - 2 * r) (6 * r) ⟨1, by ring⟩,
+          hs_cong (2 * (c + 6 * r)) (2 * c) (3 * r) ⟨4, by ring⟩]
+      have hrq : (r : ℚ) ≠ 0 := Int.cast_ne_zero.mpr (by omega)
+      push_cast
+      field_simp [hrq]
+      ring
+
+private lemma dedekindF3t_half_4a (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ r a c : ℤ, 0 < r → ¬(2 ∣ r) → ¬(3 ∣ r) → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) →
+    Int.gcd r c = 1 → 2 * a = 3 * c - r → ¬(2 ∣ a) → ¬(3 ∣ a) →
+    dedekindF3t s a c = -2 * s ((c - 3 * r) / 2) (3 * r) - 2 * s a r + s c r + s ((c + r) / 2) (2 * r) +
+      (1 / 2 : ℚ) * (s c (3 * r) + s a (2 * r) + s (3 * c) r + s ((c - 3 * r) / 2) (6 * r)) := by
+      intro r a c hr hr2 hr3 hc hc2 hc3 hcop h2a ha2 ha3
+      have hs_neg_l := hs.neg_l
+      have hs_rec_sg := dedekind_rec_signed s hs
+      have hs_cong := dedekind_cong s hs
+      set u : ℤ := (c - 3 * r) / 2
+      set v : ℤ := (c + r) / 2
+      have hu2 : 2 * u = c - 3 * r := by omega
+      have hv2 : 2 * v = c + r := by omega
+      have hu_odd : ¬(2 ∣ u) := by omega
+      have hv_odd : ¬(2 ∣ v) := by omega
+      have hu_ne : u ≠ 0 := by intro h0; apply hc3; omega
+      have hv_ne : v ≠ 0 := by intro h0; apply hv_odd; rw [h0]; exact dvd_zero 2
+      have ha_ne : a ≠ 0 := by intro h0; apply ha2; rw [h0]; exact dvd_zero 2
+      have h2c : Int.gcd 2 c = 1 := int_gcd_two_of_odd hc2
+      have h3c : Int.gcd 3 c = 1 := int_gcd_three_of_not_dvd hc3
+      have h2r : Int.gcd 2 r = 1 := int_gcd_two_of_odd hr2
+      have h3r : Int.gcd 3 r = 1 := int_gcd_three_of_not_dvd hr3
+      have h2a_cop : Int.gcd 2 a = 1 := int_gcd_two_of_odd ha2
+      have h3a_cop : Int.gcd 3 a = 1 := int_gcd_three_of_not_dvd ha3
+      have h2u : Int.gcd 2 u = 1 := int_gcd_two_of_odd hu_odd
+      have h3u : Int.gcd 3 u = 1 := int_gcd_three_of_not_dvd (by omega)
+      have h2v : Int.gcd 2 v = 1 := int_gcd_two_of_odd hv_odd
+      have ha_c : Int.gcd a c = 1 := by
+        have h1 : Int.gcd (2 * a) c = 1 := by
+          rw [h2a, show 3 * c - r = -r + 3 * c by ring, int_gcd_add_mul_left, int_gcd_neg_left]; exact hcop
+        exact int_gcd_of_mul_left_right h1
+      have hr_a : Int.gcd r a = 1 := by
+        have h1 : Int.gcd (3 * c) a = 1 := int_gcd_mul_left_one h3a_cop (Int.gcd_comm a c ▸ ha_c)
+        rw [show r = 3 * c + (-2) * a by omega, int_gcd_add_mul_left]; exact h1
+      have hu_c : Int.gcd u c = 1 := by
+        have h1 : Int.gcd (2 * u) c = 1 := by
+          rw [hu2, show c - 3 * r = -(3 * r) + 1 * c by ring, int_gcd_add_mul_left, int_gcd_neg_left]
+          exact int_gcd_mul_left_one h3c hcop
+        exact int_gcd_of_mul_left_right h1
+      have hr_u : Int.gcd r u = 1 := by
+        have h1 : Int.gcd r (2 * u) = 1 := by
+          rw [hu2, Int.gcd_comm, show c - 3 * r = c + (-3) * r by ring, int_gcd_add_mul_left,
+            Int.gcd_comm]; exact hcop
+        exact int_gcd_of_mul_right_right h1
+      have hv_a : Int.gcd v a = 1 := by
+        have h1 : Int.gcd (2 * v) a = 1 := by
+          have h2c_a : Int.gcd (2 * c) a = 1 := int_gcd_mul_left_one h2a_cop (Int.gcd_comm a c ▸ ha_c)
+          have h4c_a : Int.gcd (4 * c) a = 1 := by
+            rw [show 4 * c = 2 * (2 * c) by ring]; exact int_gcd_mul_left_one h2a_cop h2c_a
+          rw [hv2, show c + r = 4 * c + (-2) * a by omega, int_gcd_add_mul_left]; exact h4c_a
+        exact int_gcd_of_mul_left_right h1
+      have hr_v : Int.gcd r v = 1 := by
+        have h1 : Int.gcd r (2 * v) = 1 := by
+          rw [hv2, Int.gcd_comm, show c + r = c + 1 * r by ring, int_gcd_add_mul_left, Int.gcd_comm]
+          exact hcop
+        exact int_gcd_of_mul_right_right h1
+      have t1a := hs_rec_sg u c hu_ne hc hu_c
+      have t1b := hs_rec_sg (3 * r) u (by omega) hu_ne (int_gcd_mul_left_one h3u hr_u)
+      have t2a := hs_rec_sg a (3 * c) ha_ne (by omega)
+        (int_gcd_mul_right_one (Int.gcd_comm 3 a ▸ h3a_cop) ha_c)
+      have t2b := hs_rec_sg r a (by omega) ha_ne hr_a
+      have t3 := hs_rec_sg r c (by omega) hc hcop
+      have t4a := hs_rec_sg a (2 * c) ha_ne (by omega)
+        (int_gcd_mul_right_one (Int.gcd_comm 2 a ▸ h2a_cop) ha_c)
+      have t4b := hs_rec_sg v a hv_ne ha_ne hv_a
+      have t4c := hs_rec_sg (2 * r) v (by omega) hv_ne (int_gcd_mul_left_one h2v hr_v)
+      have t5 := hs_rec_sg (3 * r) c (by omega) hc (int_gcd_mul_left_one h3c hcop)
+      have t6a := hs_rec_sg a (6 * c) ha_ne (by omega)
+        (by rw [show 6 * c = 2 * (3 * c) by ring]
+            exact int_gcd_mul_right_one (Int.gcd_comm 2 a ▸ h2a_cop)
+              (int_gcd_mul_right_one (Int.gcd_comm 3 a ▸ h3a_cop) ha_c))
+      have t6b := hs_rec_sg (2 * r) a (by omega) ha_ne (int_gcd_mul_left_one h2a_cop hr_a)
+      have t7 := hs_rec_sg r (3 * c) (by omega) (by omega)
+        (int_gcd_mul_right_one (Int.gcd_comm 3 r ▸ h3r) hcop)
+      have t8a := hs_rec_sg u (2 * c) hu_ne (by omega)
+        (int_gcd_mul_right_one (Int.gcd_comm 2 u ▸ h2u) hu_c)
+      have t8b := hs_rec_sg (6 * r) u (by omega) hu_ne
+        (by rw [show 6 * r = 2 * (3 * r) by ring]
+            exact int_gcd_mul_left_one h2u (int_gcd_mul_left_one h3u hr_u))
+      -- Congruences reducing all 8 terms of F3 a c
+      have w1a : s (3 * a) c = s u c := hs_cong _ _ c ⟨4, by omega⟩
+      have w1b : s c u = s (3 * r) u := hs_cong _ _ u ⟨2, by omega⟩
+      have w2b : s (3 * c) a = s r a := hs_cong _ _ a ⟨2, by omega⟩
+      have w3 : s (2 * a) c = -s r c := by rw [hs_cong (2 * a) (-r) c ⟨3, by omega⟩, hs_neg_l]
+      have w4b : s (2 * c) a = s v a := hs_cong _ _ a ⟨1, by omega⟩
+      have w4c : s a v = -s (2 * r) v := by rw [hs_cong a (-(2 * r)) v ⟨3, by omega⟩, hs_neg_l]
+      have w5 : s (6 * a) c = -s (3 * r) c := by rw [hs_cong (6 * a) (-(3 * r)) c ⟨9, by omega⟩, hs_neg_l]
+      have w6b : s (6 * c) a = s (2 * r) a := hs_cong _ _ a ⟨4, by omega⟩
+      have w7 : s (2 * a) (3 * c) = -s r (3 * c) := by rw [hs_cong (2 * a) (-r) (3 * c) ⟨1, by omega⟩, hs_neg_l]
+      have w8a : s (3 * a) (2 * c) = s u (2 * c) := hs_cong _ _ (2 * c) ⟨2, by omega⟩
+      have w8b : s (2 * c) u = s (6 * r) u := hs_cong _ _ u ⟨4, by omega⟩
+      rw [w1b] at t1a; rw [w2b] at t2a; rw [w4b] at t4a; rw [w4c] at t4b; rw [w6b] at t6a; rw [w8b] at t8a
+      simp only [hsg_pos r hr, hsg_pos (3 * r) (by omega), hsg_pos (2 * r) (by omega),
+        hsg_pos (6 * r) (by omega), hsg_scale 3 (by decide), hsg_scale 2 (by decide),
+        hsg_scale 6 (by decide)] at t1a t1b t2a t2b t3 t4a t4b t4c t5 t6a t6b t7 t8a t8b
+      have hsg_kill :
+          -2 * (-3 * sg u * sg c - -3 * 1 * sg u) -
+          2 * (-3 * sg a * sg c - -3 * 1 * sg a) -
+          (-3 * 1 * sg c) +
+          (-3 * sg a * sg c - -3 * sg v * sg a - -3 * 1 * sg v) -
+          (1 / 2 : ℚ) * (-3 * 1 * sg c) +
+          (1 / 2 : ℚ) * (-3 * sg a * sg c - -3 * 1 * sg a) -
+          (1 / 2 : ℚ) * (-3 * 1 * sg c) +
+          (1 / 2 : ℚ) * (-3 * sg u * sg c - -3 * 1 * sg u) = 9 := by
+        by_cases h1 : 0 < c
+        · have hv0 : 0 < v := by omega
+          simp only [sg, h1, hv0, ↓reduceIte]
+          split_ifs <;> ring
+        · have hu0 : ¬(0 < u) := by omega
+          have ha0 : ¬(0 < a) := by omega
+          simp only [sg, h1, hu0, ha0, ↓reduceIte]
+          split_ifs <;> ring
+      dsimp only [dedekindF3t]
+      simp only [ha2, ↓reduceIte]
+      dsimp only [dedekindF3]
+      rw [w1a, w3, w5, w7, w8a]
+      have hrq : (r : ℚ) ≠ 0 := Int.cast_ne_zero.mpr (by omega)
+      have hcq : (c : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hc
+      have haq : (a : ℚ) ≠ 0 := Int.cast_ne_zero.mpr ha_ne
+      have huq : (u : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hu_ne
+      have hvq : (v : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hv_ne
+      have ha_rat : (a : ℚ) = (3 * (c : ℚ) - r) / 2 := by
+        have h : (2 * a : ℚ) = (3 * c - r : ℚ) := by exact_mod_cast h2a
+        linarith
+      have hu_rat : (u : ℚ) = ((c : ℚ) - 3 * r) / 2 := by
+        have h : (2 * u : ℚ) = (c - 3 * r : ℚ) := by exact_mod_cast hu2
+        linarith
+      have hv_rat : (v : ℚ) = ((c : ℚ) + r) / 2 := by
+        have h : (2 * v : ℚ) = (c + r : ℚ) := by exact_mod_cast hv2
+        linarith
+      have hmul :
+          12 * (-2 * s u c - 2 * s a (3 * c) + -s r c + s a (2 * c) +
+            1 / 2 * (-s (3 * r) c + s a (6 * c) + -s r (3 * c) + s u (2 * c)) -
+            (-2 * s u (3 * r) - 2 * s a r + s c r + s v (2 * r) +
+              1 / 2 * (s c (3 * r) + s a (2 * r) + s (3 * c) r + s u (6 * r)))) = 0 := by
+        have hlin :
+            12 * (-2 * s u c - 2 * s a (3 * c) + -s r c + s a (2 * c) +
+              1 / 2 * (-s (3 * r) c + s a (6 * c) + -s r (3 * c) + s u (2 * c)) -
+              (-2 * s u (3 * r) - 2 * s a r + s c r + s v (2 * r) +
+                1 / 2 * (s c (3 * r) + s a (2 * r) + s (3 * c) r + s u (6 * r)))) =
+            -2 * (12 * (s u c + s (3 * r) u) - 12 * (s (3 * r) u + s u (3 * r))) -
+            2 * (12 * (s a (3 * c) + s r a) - 12 * (s r a + s a r)) -
+            (12 * (s r c + s c r)) +
+            (12 * (s a (2 * c) + s v a) - 12 * (s v a + -s (2 * r) v) - 12 * (s (2 * r) v + s v (2 * r))) -
+            (1 / 2 : ℚ) * (12 * (s (3 * r) c + s c (3 * r))) +
+            (1 / 2 : ℚ) * (12 * (s a (6 * c) + s (2 * r) a) - 12 * (s (2 * r) a + s a (2 * r))) -
+            (1 / 2 : ℚ) * (12 * (s r (3 * c) + s (3 * c) r)) +
+            (1 / 2 : ℚ) * (12 * (s u (2 * c) + s (6 * r) u) - 12 * (s (6 * r) u + s u (6 * r))) := by
+          ring
+        rw [hlin, t1a, t1b, t2a, t2b, t3, t4a, t4b, t4c, t5, t6a, t6b, t7, t8a, t8b]
+        have hpart :
+            -2 * ((-3 * sg u * sg c + (u : ℚ) / c + c / u + 1 / ((u : ℚ) * c)) -
+              (-3 * 1 * sg u + (3 * r : ℤ) / u + u / (3 * r : ℤ) + 1 / ((3 * r : ℤ) * u))) -
+            2 * ((-3 * sg a * sg c + (a : ℚ) / (3 * c : ℤ) + (3 * c : ℤ) / a + 1 / ((a : ℚ) * (3 * c : ℤ))) -
+              (-3 * 1 * sg a + (r : ℚ) / a + a / r + 1 / ((r : ℚ) * a))) -
+            (-3 * 1 * sg c + (r : ℚ) / c + c / r + 1 / ((r : ℚ) * c)) +
+            ((-3 * sg a * sg c + (a : ℚ) / (2 * c : ℤ) + (2 * c : ℤ) / a + 1 / ((a : ℚ) * (2 * c : ℤ))) -
+              (-3 * sg v * sg a + (v : ℚ) / a + a / v + 1 / ((v : ℚ) * a)) -
+              (-3 * 1 * sg v + (2 * r : ℤ) / v + v / (2 * r : ℤ) + 1 / ((2 * r : ℤ) * v))) -
+            (1 / 2 : ℚ) * (-3 * 1 * sg c + (3 * r : ℤ) / c + c / (3 * r : ℤ) + 1 / ((3 * r : ℤ) * c)) +
+            (1 / 2 : ℚ) * ((-3 * sg a * sg c + (a : ℚ) / (6 * c : ℤ) + (6 * c : ℤ) / a + 1 / ((a : ℚ) * (6 * c : ℤ))) -
+              (-3 * 1 * sg a + (2 * r : ℤ) / a + a / (2 * r : ℤ) + 1 / ((2 * r : ℤ) * a))) -
+            (1 / 2 : ℚ) * (-3 * 1 * sg c + (r : ℚ) / (3 * c : ℤ) + (3 * c : ℤ) / r + 1 / ((r : ℚ) * (3 * c : ℤ))) +
+            (1 / 2 : ℚ) * ((-3 * sg u * sg c + (u : ℚ) / (2 * c : ℤ) + (2 * c : ℤ) / u + 1 / ((u : ℚ) * (2 * c : ℤ))) -
+              (-3 * 1 * sg u + (6 * r : ℤ) / u + u / (6 * r : ℤ) + 1 / ((6 * r : ℤ) * u))) =
+            (-2 * (-3 * sg u * sg c - -3 * 1 * sg u) -
+              2 * (-3 * sg a * sg c - -3 * 1 * sg a) -
+              (-3 * 1 * sg c) +
+              (-3 * sg a * sg c - -3 * sg v * sg a - -3 * 1 * sg v) -
+              (1 / 2 : ℚ) * (-3 * 1 * sg c) +
+              (1 / 2 : ℚ) * (-3 * sg a * sg c - -3 * 1 * sg a) -
+              (1 / 2 : ℚ) * (-3 * 1 * sg c) +
+              (1 / 2 : ℚ) * (-3 * sg u * sg c - -3 * 1 * sg u)) - 9 := by
+          push_cast
+          have ha_ne' : 3 * (c : ℚ) - r ≠ 0 := by intro h; apply haq; linarith
+          have hu_ne' : (c : ℚ) - 3 * r ≠ 0 := by intro h; apply huq; linarith
+          have hv_ne' : (c : ℚ) + r ≠ 0 := by intro h; apply hvq; linarith
+          rw [ha_rat, hu_rat, hv_rat]
+          field_simp [hrq, hcq, ha_ne', hu_ne', hv_ne']
+          ring
+        rw [hpart, hsg_kill]; ring
+      linarith
+private lemma dedekindF3t_half_4b (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ r a c : ℤ, 0 < r → ¬(2 ∣ r) → ¬(3 ∣ r) → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) →
+    Int.gcd r c = 1 → 2 * a = 3 * c - r → 2 ∣ a → ¬(3 ∣ a) →
+    dedekindF3t s a c = -2 * s ((c + 3 * r) / 2) (3 * r) - 2 * s ((3 * c + r) / 2) r + s c r +
+      s ((c - r) / 2) (2 * r) +
+      (1 / 2 : ℚ) * (s c (3 * r) + s ((3 * c + r) / 2) (2 * r) + s (3 * c) r +
+        s ((c + 3 * r) / 2) (6 * r)) := by
+      intro r a c hr hr2 hr3 hc hc2 hc3 hcop h2a ha2 ha3
+      have hs_neg_l := hs.neg_l
+      have hs_rec_sg := dedekind_rec_signed s hs
+      have hs_cong := dedekind_cong s hs
+      set u : ℤ := (c + 3 * r) / 2
+      set v : ℤ := (3 * c + r) / 2
+      set w : ℤ := (c - r) / 2
+      have hu2 : 2 * u = c + 3 * r := by omega
+      have hv2 : 2 * v = 3 * c + r := by omega
+      have hw2 : 2 * w = c - r := by omega
+      have hu_odd : ¬(2 ∣ u) := by omega
+      have hv_odd : ¬(2 ∣ v) := by omega
+      have hw_odd : ¬(2 ∣ w) := by omega
+      have hu_ne : u ≠ 0 := by intro h0; apply hc3; omega
+      have hv_ne : v ≠ 0 := by intro h0; apply hr3; omega
+      have hw_ne : w ≠ 0 := by intro h0; apply hw_odd; rw [h0]; exact dvd_zero 2
+      have h2c : Int.gcd 2 c = 1 := int_gcd_two_of_odd hc2
+      have h3c : Int.gcd 3 c = 1 := int_gcd_three_of_not_dvd hc3
+      have h2r : Int.gcd 2 r = 1 := int_gcd_two_of_odd hr2
+      have h3r : Int.gcd 3 r = 1 := int_gcd_three_of_not_dvd hr3
+      have h2u : Int.gcd 2 u = 1 := int_gcd_two_of_odd hu_odd
+      have h3u : Int.gcd 3 u = 1 := int_gcd_three_of_not_dvd (by omega)
+      have h2v : Int.gcd 2 v = 1 := int_gcd_two_of_odd hv_odd
+      have h3v : Int.gcd 3 v = 1 := int_gcd_three_of_not_dvd (by omega)
+      have h2w : Int.gcd 2 w = 1 := int_gcd_two_of_odd hw_odd
+      have hu_c : Int.gcd u c = 1 := by
+        have h1 : Int.gcd (2 * u) c = 1 := by
+          rw [hu2, show c + 3 * r = 3 * r + 1 * c by ring, int_gcd_add_mul_left]
+          exact int_gcd_mul_left_one h3c hcop
+        exact int_gcd_of_mul_left_right h1
+      have hr_u : Int.gcd r u = 1 := by
+        have h1 : Int.gcd r (2 * u) = 1 := by
+          rw [hu2, Int.gcd_comm, show c + 3 * r = c + 3 * r by ring, int_gcd_add_mul_left,
+            Int.gcd_comm]; exact hcop
+        exact int_gcd_of_mul_right_right h1
+      have hv_c : Int.gcd v c = 1 := by
+        have h1 : Int.gcd (2 * v) c = 1 := by
+          rw [hv2, show 3 * c + r = r + 3 * c by ring, int_gcd_add_mul_left]; exact hcop
+        exact int_gcd_of_mul_left_right h1
+      have hr_v : Int.gcd r v = 1 := by
+        have h1 : Int.gcd r (2 * v) = 1 := by
+          rw [hv2, Int.gcd_comm, show 3 * c + r = 3 * c + 1 * r by ring, int_gcd_add_mul_left,
+            Int.gcd_comm]
+          exact int_gcd_mul_right_one (Int.gcd_comm 3 r ▸ h3r) hcop
+        exact int_gcd_of_mul_right_right h1
+      have hw_c : Int.gcd w c = 1 := by
+        have h1 : Int.gcd (2 * w) c = 1 := by
+          rw [hw2, show c - r = -r + 1 * c by ring, int_gcd_add_mul_left, int_gcd_neg_left]; exact hcop
+        exact int_gcd_of_mul_left_right h1
+      have hr_w : Int.gcd r w = 1 := by
+        have h1 : Int.gcd r (2 * w) = 1 := by
+          rw [hw2, Int.gcd_comm, show c - r = c + (-1) * r by ring, int_gcd_add_mul_left,
+            Int.gcd_comm]; exact hcop
+        exact int_gcd_of_mul_right_right h1
+      have t1a := hs_rec_sg u c hu_ne hc hu_c
+      have t1b := hs_rec_sg (3 * r) u (by omega) hu_ne (int_gcd_mul_left_one h3u hr_u)
+      have t2a := hs_rec_sg v (3 * c) hv_ne (by omega)
+        (int_gcd_mul_right_one (Int.gcd_comm 3 v ▸ h3v) hv_c)
+      have t2b := hs_rec_sg r v (by omega) hv_ne hr_v
+      have t3 := hs_rec_sg r c (by omega) hc hcop
+      have t4a := hs_rec_sg w (2 * c) hw_ne (by omega)
+        (int_gcd_mul_right_one (Int.gcd_comm 2 w ▸ h2w) hw_c)
+      have t4b := hs_rec_sg (2 * r) w (by omega) hw_ne (int_gcd_mul_left_one h2w hr_w)
+      have t5 := hs_rec_sg (3 * r) c (by omega) hc (int_gcd_mul_left_one h3c hcop)
+      have t6a := hs_rec_sg v (6 * c) hv_ne (by omega)
+        (by rw [show 6 * c = 2 * (3 * c) by ring]
+            exact int_gcd_mul_right_one (Int.gcd_comm 2 v ▸ h2v)
+              (int_gcd_mul_right_one (Int.gcd_comm 3 v ▸ h3v) hv_c))
+      have t6b := hs_rec_sg (2 * r) v (by omega) hv_ne (int_gcd_mul_left_one h2v hr_v)
+      have t7 := hs_rec_sg r (3 * c) (by omega) (by omega)
+        (int_gcd_mul_right_one (Int.gcd_comm 3 r ▸ h3r) hcop)
+      have t8a := hs_rec_sg u (2 * c) hu_ne (by omega)
+        (int_gcd_mul_right_one (Int.gcd_comm 2 u ▸ h2u) hu_c)
+      have t8b := hs_rec_sg (6 * r) u (by omega) hu_ne
+        (by rw [show 6 * r = 2 * (3 * r) by ring]
+            exact int_gcd_mul_left_one h2u (int_gcd_mul_left_one h3u hr_u))
+      -- Congruences reducing all 8 terms of F3 (a + 3*c) c
+      have w1a : s (3 * (a + 3 * c)) c = -s u c := by rw [hs_cong _ (-u) c ⟨14, by omega⟩, hs_neg_l]
+      have w1b : s c u = -s (3 * r) u := by rw [hs_cong c (-(3 * r)) u ⟨2, by omega⟩, hs_neg_l]
+      have w2a : s (a + 3 * c) (3 * c) = -s v (3 * c) := by rw [hs_cong _ (-v) (3 * c) ⟨2, by omega⟩, hs_neg_l]
+      have w2b : s (3 * c) v = -s r v := by rw [hs_cong (3 * c) (-r) v ⟨2, by omega⟩, hs_neg_l]
+      have w3 : s (2 * (a + 3 * c)) c = -s r c := by rw [hs_cong _ (-r) c ⟨9, by omega⟩, hs_neg_l]
+      have w4a : s (a + 3 * c) (2 * c) = s w (2 * c) := hs_cong _ w (2 * c) ⟨2, by omega⟩
+      have w4b : s (2 * c) w = s (2 * r) w := hs_cong _ _ w ⟨4, by omega⟩
+      have w5 : s (6 * (a + 3 * c)) c = -s (3 * r) c := by rw [hs_cong _ (-(3 * r)) c ⟨27, by omega⟩, hs_neg_l]
+      have w6a : s (a + 3 * c) (6 * c) = -s v (6 * c) := by rw [hs_cong _ (-v) (6 * c) ⟨1, by omega⟩, hs_neg_l]
+      have w6b : s (6 * c) v = -s (2 * r) v := by rw [hs_cong (6 * c) (-(2 * r)) v ⟨4, by omega⟩, hs_neg_l]
+      have w7 : s (2 * (a + 3 * c)) (3 * c) = -s r (3 * c) := by rw [hs_cong _ (-r) (3 * c) ⟨3, by omega⟩, hs_neg_l]
+      have w8a : s (3 * (a + 3 * c)) (2 * c) = -s u (2 * c) := by rw [hs_cong _ (-u) (2 * c) ⟨7, by omega⟩, hs_neg_l]
+      have w8b : s (2 * c) u = -s (6 * r) u := by rw [hs_cong (2 * c) (-(6 * r)) u ⟨4, by omega⟩, hs_neg_l]
+      rw [w1b] at t1a; rw [w2b] at t2a; rw [w4b] at t4a; rw [w6b] at t6a; rw [w8b] at t8a
+      simp only [hsg_pos r hr, hsg_pos (3 * r) (by omega), hsg_pos (2 * r) (by omega),
+        hsg_pos (6 * r) (by omega), hsg_scale 3 (by decide), hsg_scale 2 (by decide),
+        hsg_scale 6 (by decide)] at t1a t1b t2a t2b t3 t4a t4b t5 t6a t6b t7 t8a t8b
+      have hsg_kill :
+          -2 * (-(-3 * sg u * sg c) - -3 * 1 * sg u) -
+          2 * (-(-3 * sg v * sg c) - -3 * 1 * sg v) -
+          (-3 * 1 * sg c) +
+          (-3 * sg w * sg c - -3 * 1 * sg w) -
+          (1 / 2 : ℚ) * (-3 * 1 * sg c) +
+          (1 / 2 : ℚ) * (-(-3 * sg v * sg c) - -3 * 1 * sg v) -
+          (1 / 2 : ℚ) * (-3 * 1 * sg c) +
+          (1 / 2 : ℚ) * (-(-3 * sg u * sg c) - -3 * 1 * sg u) = -12 := by
+        by_cases h1 : 0 < c
+        · have hu0 : 0 < u := by omega
+          have hv0 : 0 < v := by omega
+          simp only [sg, h1, hu0, hv0, ↓reduceIte]
+          split_ifs <;> ring
+        · have hw0 : ¬(0 < w) := by omega
+          simp only [sg, h1, hw0, ↓reduceIte]
+          split_ifs <;> ring
+      dsimp only [dedekindF3t]
+      simp only [ha2, ↓reduceIte]
+      dsimp only [dedekindF3]
+      rw [w1a, w2a, w3, w4a, w5, w6a, w7, w8a]
+      have hrq : (r : ℚ) ≠ 0 := Int.cast_ne_zero.mpr (by omega)
+      have hcq : (c : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hc
+      have huq : (u : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hu_ne
+      have hvq : (v : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hv_ne
+      have hwq : (w : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hw_ne
+      have hu_rat : (u : ℚ) = ((c : ℚ) + 3 * r) / 2 := by
+        have h : (2 * u : ℚ) = (c + 3 * r : ℚ) := by exact_mod_cast hu2
+        linarith
+      have hv_rat : (v : ℚ) = (3 * (c : ℚ) + r) / 2 := by
+        have h : (2 * v : ℚ) = (3 * c + r : ℚ) := by exact_mod_cast hv2
+        linarith
+      have hw_rat : (w : ℚ) = ((c : ℚ) - r) / 2 := by
+        have h : (2 * w : ℚ) = (c - r : ℚ) := by exact_mod_cast hw2
+        linarith
+      have hmul :
+          12 * (-2 * -s u c - 2 * -s v (3 * c) + -s r c + s w (2 * c) +
+            1 / 2 * (-s (3 * r) c + -s v (6 * c) + -s r (3 * c) + -s u (2 * c)) -
+            (-2 * s u (3 * r) - 2 * s v r + s c r + s w (2 * r) +
+              1 / 2 * (s c (3 * r) + s v (2 * r) + s (3 * c) r + s u (6 * r)))) = 0 := by
+        have hlin :
+            12 * (-2 * -s u c - 2 * -s v (3 * c) + -s r c + s w (2 * c) +
+              1 / 2 * (-s (3 * r) c + -s v (6 * c) + -s r (3 * c) + -s u (2 * c)) -
+              (-2 * s u (3 * r) - 2 * s v r + s c r + s w (2 * r) +
+                1 / 2 * (s c (3 * r) + s v (2 * r) + s (3 * c) r + s u (6 * r)))) =
+            -2 * (-(12 * (s u c + -s (3 * r) u)) - 12 * (s (3 * r) u + s u (3 * r))) -
+            2 * (-(12 * (s v (3 * c) + -s r v)) - 12 * (s r v + s v r)) -
+            (12 * (s r c + s c r)) +
+            (12 * (s w (2 * c) + s (2 * r) w) - 12 * (s (2 * r) w + s w (2 * r))) -
+            (1 / 2 : ℚ) * (12 * (s (3 * r) c + s c (3 * r))) +
+            (1 / 2 : ℚ) * (-(12 * (s v (6 * c) + -s (2 * r) v)) - 12 * (s (2 * r) v + s v (2 * r))) -
+            (1 / 2 : ℚ) * (12 * (s r (3 * c) + s (3 * c) r)) +
+            (1 / 2 : ℚ) * (-(12 * (s u (2 * c) + -s (6 * r) u)) - 12 * (s (6 * r) u + s u (6 * r))) := by
+          ring
+        rw [hlin, t1a, t1b, t2a, t2b, t3, t4a, t4b, t5, t6a, t6b, t7, t8a, t8b]
+        have hpart :
+            -2 * (-(-3 * sg u * sg c + (u : ℚ) / c + c / u + 1 / ((u : ℚ) * c)) -
+              (-3 * 1 * sg u + (3 * r : ℤ) / u + u / (3 * r : ℤ) + 1 / ((3 * r : ℤ) * u))) -
+            2 * (-(-3 * sg v * sg c + (v : ℚ) / (3 * c : ℤ) + (3 * c : ℤ) / v + 1 / ((v : ℚ) * (3 * c : ℤ))) -
+              (-3 * 1 * sg v + (r : ℚ) / v + v / r + 1 / ((r : ℚ) * v))) -
+            (-3 * 1 * sg c + (r : ℚ) / c + c / r + 1 / ((r : ℚ) * c)) +
+            ((-3 * sg w * sg c + (w : ℚ) / (2 * c : ℤ) + (2 * c : ℤ) / w + 1 / ((w : ℚ) * (2 * c : ℤ))) -
+              (-3 * 1 * sg w + (2 * r : ℤ) / w + w / (2 * r : ℤ) + 1 / ((2 * r : ℤ) * w))) -
+            (1 / 2 : ℚ) * (-3 * 1 * sg c + (3 * r : ℤ) / c + c / (3 * r : ℤ) + 1 / ((3 * r : ℤ) * c)) +
+            (1 / 2 : ℚ) * (-(-3 * sg v * sg c + (v : ℚ) / (6 * c : ℤ) + (6 * c : ℤ) / v + 1 / ((v : ℚ) * (6 * c : ℤ))) -
+              (-3 * 1 * sg v + (2 * r : ℤ) / v + v / (2 * r : ℤ) + 1 / ((2 * r : ℤ) * v))) -
+            (1 / 2 : ℚ) * (-3 * 1 * sg c + (r : ℚ) / (3 * c : ℤ) + (3 * c : ℤ) / r + 1 / ((r : ℚ) * (3 * c : ℤ))) +
+            (1 / 2 : ℚ) * (-(-3 * sg u * sg c + (u : ℚ) / (2 * c : ℤ) + (2 * c : ℤ) / u + 1 / ((u : ℚ) * (2 * c : ℤ))) -
+              (-3 * 1 * sg u + (6 * r : ℤ) / u + u / (6 * r : ℤ) + 1 / ((6 * r : ℤ) * u))) =
+            (-2 * (-(-3 * sg u * sg c) - -3 * 1 * sg u) -
+              2 * (-(-3 * sg v * sg c) - -3 * 1 * sg v) -
+              (-3 * 1 * sg c) +
+              (-3 * sg w * sg c - -3 * 1 * sg w) -
+              (1 / 2 : ℚ) * (-3 * 1 * sg c) +
+              (1 / 2 : ℚ) * (-(-3 * sg v * sg c) - -3 * 1 * sg v) -
+              (1 / 2 : ℚ) * (-3 * 1 * sg c) +
+              (1 / 2 : ℚ) * (-(-3 * sg u * sg c) - -3 * 1 * sg u)) + 12 := by
+          push_cast
+          have hu_ne' : (c : ℚ) + 3 * r ≠ 0 := by intro h; apply huq; linarith
+          have hv_ne' : 3 * (c : ℚ) + r ≠ 0 := by intro h; apply hvq; linarith
+          have hw_ne' : (c : ℚ) - r ≠ 0 := by intro h; apply hwq; linarith
+          rw [hu_rat, hv_rat, hw_rat]
+          field_simp [hrq, hcq, hu_ne', hv_ne', hw_ne']
+          ring
+        rw [hpart, hsg_kill]; ring
+      linarith
+
+private lemma dedekindF3t_half_per (s : ℤ → ℤ → ℚ) (hs : DedekindAxioms s) :
+    ∀ r a c : ℤ, 0 < r → ¬(2 ∣ r) → ¬(3 ∣ r) → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) →
+    Int.gcd r c = 1 → 2 * a = 3 * c - r → ¬(3 ∣ a) →
+    dedekindF3t s (a + 9 * r) (c + 6 * r) = dedekindF3t s a c := by
+    intro r a c hr hr2 hr3 hc hc2 hc3 hcop h2a ha3
+    have hs_cong := dedekind_cong s hs
+    have h4a := dedekindF3t_half_4a s hs
+    have h4b := dedekindF3t_half_4b s hs
+    have hc' : c + 6 * r ≠ 0 := by intro h0; apply hc2; exact ⟨-3 * r, by omega⟩
+    have hc'2 : ¬(2 ∣ c + 6 * r) := by intro ⟨k, hk⟩; apply hc2; exact ⟨k - 3 * r, by omega⟩
+    have hc'3 : ¬(3 ∣ c + 6 * r) := by intro ⟨k, hk⟩; apply hc3; exact ⟨k - 2 * r, by omega⟩
+    have hcop' : Int.gcd r (c + 6 * r) = 1 := by
+      rw [Int.gcd_comm, show c + 6 * r = c + 6 * r by ring, int_gcd_add_mul_left, Int.gcd_comm]
+      exact hcop
+    have h2a' : 2 * (a + 9 * r) = 3 * (c + 6 * r) - r := by omega
+    have ha'3 : ¬(3 ∣ a + 9 * r) := by intro ⟨k, hk⟩; apply ha3; exact ⟨k - 3 * r, by omega⟩
+    by_cases ha2 : 2 ∣ a
+    · have ha'2 : ¬(2 ∣ a + 9 * r) := by
+        rcases ha2 with ⟨m, rfl⟩; intro ⟨t, ht⟩; apply hr2; exact ⟨t - m - 4 * r, by omega⟩
+      rw [h4a r (a + 9 * r) (c + 6 * r) hr hr2 hr3 hc' hc'2 hc'3 hcop' h2a' ha'2 ha'3,
+          h4b r a c hr hr2 hr3 hc hc2 hc3 hcop h2a ha2 ha3]
+      rw [show (c + 6 * r - 3 * r) / 2 = (c + 3 * r) / 2 by omega,
+          hs_cong (a + 9 * r) ((3 * c + r) / 2) r ⟨8, by omega⟩,
+          hs_cong (c + 6 * r) c r ⟨6, by ring⟩,
+          hs_cong ((c + 6 * r + r) / 2) ((c - r) / 2) (2 * r) ⟨2, by omega⟩,
+          hs_cong (c + 6 * r) c (3 * r) ⟨2, by ring⟩,
+          hs_cong (a + 9 * r) ((3 * c + r) / 2) (2 * r) ⟨4, by omega⟩,
+          hs_cong (3 * (c + 6 * r)) (3 * c) r ⟨18, by ring⟩]
+    · have ha'2 : 2 ∣ a + 9 * r := by omega
+      rw [h4b r (a + 9 * r) (c + 6 * r) hr hr2 hr3 hc' hc'2 hc'3 hcop' h2a' ha'2 ha'3,
+          h4a r a c hr hr2 hr3 hc hc2 hc3 hcop h2a ha2 ha3]
+      rw [hs_cong ((c + 6 * r + 3 * r) / 2) ((c - 3 * r) / 2) (3 * r) ⟨2, by omega⟩,
+          hs_cong ((3 * (c + 6 * r) + r) / 2) a r ⟨10, by omega⟩,
+          hs_cong (c + 6 * r) c r ⟨6, by ring⟩,
+          hs_cong ((c + 6 * r - r) / 2) ((c + r) / 2) (2 * r) ⟨1, by omega⟩,
+          hs_cong (c + 6 * r) c (3 * r) ⟨2, by ring⟩,
+          hs_cong ((3 * (c + 6 * r) + r) / 2) a (2 * r) ⟨5, by omega⟩,
+          hs_cong (3 * (c + 6 * r)) (3 * c) r ⟨18, by ring⟩,
+          hs_cong ((c + 6 * r + 3 * r) / 2) ((c - 3 * r) / 2) (6 * r) ⟨1, by omega⟩]
+
+end DedekindF3Helpers
+
+/-- **Formalization of Theorem 4.5 Steps 2–3 (Signed Dedekind Reductions and Strong Induction)**:
+Let `s, I₃ : ℤ → ℤ → ℚ` be totalized functions (extending the mathematical signed Dedekind sum by
+`s(u, 0) = 0` and extending the elliptic symbol `ℐ₃` by `0` outside its admissible domain
+`{(a, c) : c ≠ 0, gcd(c, 6) = 1, 3 ∤ a, gcd(a, c) = 1}`, which is invariant under sign flips of
+`a` and `c`). Assume `s` obeys the classical Dedekind axioms (oddness in both arguments,
+periodicity `s(u + k v, v) = s(u, v)`, and positive coprime Dedekind reciprocity
+`12(s(u, v) + s(v, u)) = -3 + u/v + v/u + 1/(uv)`), and `I₃` obeys the Step 1 elliptic symbol laws
+established on paper (oddness, `3c`-periodicity, vanishing at `c = 1`, odd reciprocity,
+even quasi-periodicity `-1` under `c ↦ c + 3a`, diagonal quasi-periodicity `1_{2 ∤ r}` under
+`c ↦ c + 6r`, and half-slope invariance under `(a, c) ↦ (a + 9r, c + 6r)` when `2a = 3c - r`).
+Setting `ℱ₃(a, c) := -2 s(3a, c) - 2 s(a, 3c) + s(2a, c) + s(a, 2c) + (1/2)(s(6a, c) + s(a, 6c) + s(2a, 3c) + s(3a, 2c))`
+and `ℱ̃₃(a, c) := ℱ₃(a, c)` for odd `a`, `ℱ₃(a + 3c, c)` for even `a`, we prove conditionally on
+those axioms that `ℱ̃₃` obeys the exact same base case and all four shift laws, and conclude by
+complete strong induction on `|c|` that `I₃(a, c) = ℱ̃₃(a, c)` for EVERY admissible coprime pair
+`(a, c) ∈ ℤ × ℤ` with `c ≠ 0`, `gcd(c, 6) = 1`, `3 ∤ a`, and `gcd(a, c) = 1`. -/
+theorem rational_i3_equals_dedekind_F3
+    (s I3 : ℤ → ℤ → ℚ)
+    (hs_neg_l : ∀ u v : ℤ, s (-u) v = -s u v)
+    (hs_neg_r : ∀ u v : ℤ, s u (-v) = -s u v)
+    (hs_per : ∀ u v k : ℤ, s (u + k * v) v = s u v)
+    (hs_rec : ∀ u v : ℤ, 0 < u → 0 < v → Int.gcd u v = 1 →
+      12 * (s u v + s v u) = -3 + (u : ℚ) / v + (v : ℚ) / u + 1 / ((u : ℚ) * v))
+    (hI_neg_l : ∀ a c : ℤ, I3 (-a) c = -I3 a c)
+    (hI_neg_r : ∀ a c : ℤ, I3 a (-c) = -I3 a c)
+    (hI_per : ∀ a c k : ℤ, c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) → ¬(3 ∣ a) → Int.gcd a c = 1 →
+      I3 (a + 3 * k * c) c = I3 a c)
+    (hI_one : ∀ a : ℤ, ¬(3 ∣ a) → I3 a 1 = 0)
+    (hI_odd_rec : ∀ a c : ℤ, a ≠ 0 → c ≠ 0 → ¬(2 ∣ a) → ¬(2 ∣ c) → ¬(3 ∣ a) → ¬(3 ∣ c) →
+      Int.gcd a c = 1 → I3 a c + I3 c a = 0)
+    (hI_even_qp : ∀ b c : ℤ, 0 < b → ¬(3 ∣ b) → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) →
+      Int.gcd (2 * b) c = 1 → I3 (2 * b) (c + 6 * b) = I3 (2 * b) c - 1)
+    (hI_diag_qp : ∀ r c : ℤ, 0 < r → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) → ¬(3 ∣ (c + r)) →
+      Int.gcd r c = 1 →
+      I3 (c + 6 * r + r) (c + 6 * r) = I3 (c + r) c + (if 2 ∣ r then (0 : ℚ) else 1))
+    (hI_half_per : ∀ r a c : ℤ, 0 < r → ¬(2 ∣ r) → ¬(3 ∣ r) → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) →
+      Int.gcd r c = 1 → 2 * a = 3 * c - r → ¬(3 ∣ a) →
+      I3 (a + 9 * r) (c + 6 * r) = I3 a c) :
+    let F3 : ℤ → ℤ → ℚ := fun x y =>
+      -2 * s (3 * x) y - 2 * s x (3 * y) + s (2 * x) y + s x (2 * y) +
+        (1 / 2 : ℚ) * (s (6 * x) y + s x (6 * y) + s (2 * x) (3 * y) + s (3 * x) (2 * y))
+    let F3t : ℤ → ℤ → ℚ := fun x y => if 2 ∣ x then F3 (x + 3 * y) y else F3 x y
+    ∀ a c : ℤ, c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) → ¬(3 ∣ a) → Int.gcd a c = 1 →
+      I3 a c = F3t a c := by
+  intro F3 F3t
+  have hs : DedekindAxioms s := ⟨hs_neg_l, hs_neg_r, hs_per, hs_rec⟩
+  have hF3t_neg_l : ∀ x y : ℤ, ¬(2 ∣ y) → F3t (-x) y = -F3t x y :=
+    dedekindF3t_neg_l s hs
+  have hF3t_neg_r : ∀ x y : ℤ, ¬(2 ∣ y) → F3t x (-y) = -F3t x y :=
+    dedekindF3t_neg_r s hs
+  have hF3t_per3 : ∀ x y k : ℤ, ¬(2 ∣ y) → F3t (x + 3 * k * y) y = F3t x y :=
+    dedekindF3t_per3 s hs
+  have hF3t_one : ∀ a : ℤ, ¬(3 ∣ a) → F3t a 1 = 0 :=
+    dedekindF3t_one s hs
+  have hF3t_odd_rec : ∀ a c : ℤ, a ≠ 0 → c ≠ 0 → ¬(2 ∣ a) → ¬(2 ∣ c) → ¬(3 ∣ a) → ¬(3 ∣ c) →
+      Int.gcd a c = 1 → F3t a c + F3t c a = 0 :=
+    dedekindF3t_odd_rec s hs
+  have hF3t_even_qp : ∀ b c : ℤ, 0 < b → ¬(3 ∣ b) → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) →
+      Int.gcd (2 * b) c = 1 → F3t (2 * b) (c + 6 * b) = F3t (2 * b) c - 1 :=
+    dedekindF3t_even_qp s hs
+  have hF3t_diag_qp : ∀ r c : ℤ, 0 < r → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) → ¬(3 ∣ (c + r)) →
+      Int.gcd r c = 1 →
+      F3t (c + 6 * r + r) (c + 6 * r) = F3t (c + r) c + (if 2 ∣ r then (0 : ℚ) else 1) :=
+    dedekindF3t_diag_qp s hs
+  have hF3t_half_per : ∀ r a c : ℤ, 0 < r → ¬(2 ∣ r) → ¬(3 ∣ r) → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) →
+      Int.gcd r c = 1 → 2 * a = 3 * c - r → ¬(3 ∣ a) →
+      F3t (a + 9 * r) (c + 6 * r) = F3t a c :=
+    dedekindF3t_half_per s hs
+  -- Complete strong induction on n = c.natAbs!
+  -- Define G a c := I3 a c - F3t a c; prove G a c = 0 for all admissible (a, c).
+  let G : ℤ → ℤ → ℚ := fun a c => I3 a c - F3t a c
+  have hG_neg_l : ∀ a c : ℤ, ¬(2 ∣ c) → G (-a) c = -G a c := by
+    intro a c hc2; dsimp only [G]; rw [hI_neg_l, hF3t_neg_l a c hc2]; ring
+  have hG_neg_r : ∀ a c : ℤ, ¬(2 ∣ c) → G a (-c) = -G a c := by
+    intro a c hc2; dsimp only [G]; rw [hI_neg_r, hF3t_neg_r a c hc2]; ring
+  have hG_per : ∀ a c k : ℤ, c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) → ¬(3 ∣ a) → Int.gcd a c = 1 →
+      G (a + 3 * k * c) c = G a c := by
+    intro a c k hc hc2 hc3 ha3 hcop; dsimp only [G]
+    rw [hI_per a c k hc hc2 hc3 ha3 hcop, hF3t_per3 a c k hc2]
+  have hG_one : ∀ a : ℤ, ¬(3 ∣ a) → G a 1 = 0 := by
+    intro a ha3; dsimp only [G]; rw [hI_one a ha3, hF3t_one a ha3, sub_self]
+  have hG_odd_rec : ∀ a c : ℤ, a ≠ 0 → c ≠ 0 → ¬(2 ∣ a) → ¬(2 ∣ c) → ¬(3 ∣ a) → ¬(3 ∣ c) →
+      Int.gcd a c = 1 → G a c = -G c a := by
+    intro a c ha hc ha2 hc2 ha3 hc3 hcop; dsimp only [G]
+    have h1 := hI_odd_rec a c ha hc ha2 hc2 ha3 hc3 hcop
+    have h2 := hF3t_odd_rec a c ha hc ha2 hc2 ha3 hc3 hcop
+    linarith
+  have hG_even_step : ∀ b c : ℤ, 0 < b → ¬(3 ∣ b) → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) →
+      Int.gcd (2 * b) c = 1 → G (2 * b) (c + 6 * b) = G (2 * b) c := by
+    intro b c hb hb3 hc hc2 hc3 hcop; dsimp only [G]
+    rw [hI_even_qp b c hb hb3 hc hc2 hc3 hcop, hF3t_even_qp b c hb hb3 hc hc2 hc3 hcop]; ring
+  have hG_even_mul : ∀ b c q : ℤ, 0 < b → ¬(3 ∣ b) → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) →
+      Int.gcd (2 * b) c = 1 → G (2 * b) (c + 6 * b * q) = G (2 * b) c := by
+    intro b c q hb hb3 hc hc2 hc3 hcop
+    have hadm : ∀ k : ℤ, c + 6 * b * k ≠ 0 ∧ ¬(2 ∣ c + 6 * b * k) ∧ ¬(3 ∣ c + 6 * b * k) ∧
+        Int.gcd (2 * b) (c + 6 * b * k) = 1 := by
+      intro k
+      have h2 : ¬(2 ∣ c + 6 * b * k) := by intro ⟨t, ht⟩; apply hc2; exact ⟨t - 3 * b * k, by linarith⟩
+      have h3 : ¬(3 ∣ c + 6 * b * k) := by intro ⟨t, ht⟩; apply hc3; exact ⟨t - 2 * b * k, by linarith⟩
+      have h0 : c + 6 * b * k ≠ 0 := by intro h; apply h2; rw [h]; exact dvd_zero 2
+      have hg : Int.gcd (2 * b) (c + 6 * b * k) = 1 := by
+        rw [Int.gcd_comm, show c + 6 * b * k = c + (3 * k) * (2 * b) by ring,
+          int_gcd_add_mul_left, Int.gcd_comm]; exact hcop
+      exact ⟨h0, h2, h3, hg⟩
+    induction q using Int.induction_on with
+    | zero => simp
+    | succ n ih =>
+      obtain ⟨h0, h2, h3, hg⟩ := hadm n
+      rw [show c + 6 * b * ((n : ℤ) + 1) = (c + 6 * b * n) + 6 * b by ring,
+          hG_even_step b (c + 6 * b * n) hb hb3 h0 h2 h3 hg, ih]
+    | pred n ih =>
+      obtain ⟨h0, h2, h3, hg⟩ := hadm (-(n : ℤ) - 1)
+      have h1 := hG_even_step b (c + 6 * b * (-(n : ℤ) - 1)) hb hb3 h0 h2 h3 hg
+      rw [show c + 6 * b * (-(n : ℤ) - 1) + 6 * b = c + 6 * b * (-(n : ℤ)) by ring, ih] at h1
+      exact h1.symm
+  have hG_diag_step : ∀ r c : ℤ, 0 < r → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) → ¬(3 ∣ (c + r)) →
+      Int.gcd r c = 1 → G (c + 6 * r + r) (c + 6 * r) = G (c + r) c := by
+    intro r c hr hc hc2 hc3 hcr3 hcop; dsimp only [G]
+    rw [hI_diag_qp r c hr hc hc2 hc3 hcr3 hcop, hF3t_diag_qp r c hr hc hc2 hc3 hcr3 hcop]; ring
+  have hG_diag_mul : ∀ r c q : ℤ, 0 < r → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) → ¬(3 ∣ (c + r)) →
+      Int.gcd r c = 1 → G (c + 6 * r * q + r) (c + 6 * r * q) = G (c + r) c := by
+    intro r c q hr hc hc2 hc3 hcr3 hcop
+    have hadm : ∀ k : ℤ, c + 6 * r * k ≠ 0 ∧ ¬(2 ∣ c + 6 * r * k) ∧ ¬(3 ∣ c + 6 * r * k) ∧
+        ¬(3 ∣ c + 6 * r * k + r) ∧ Int.gcd r (c + 6 * r * k) = 1 := by
+      intro k
+      have h2 : ¬(2 ∣ c + 6 * r * k) := by intro ⟨t, ht⟩; apply hc2; exact ⟨t - 3 * r * k, by linarith⟩
+      have h3 : ¬(3 ∣ c + 6 * r * k) := by intro ⟨t, ht⟩; apply hc3; exact ⟨t - 2 * r * k, by linarith⟩
+      have h3r : ¬(3 ∣ c + 6 * r * k + r) := by intro ⟨t, ht⟩; apply hcr3; exact ⟨t - 2 * r * k, by linarith⟩
+      have h0 : c + 6 * r * k ≠ 0 := by intro h; apply h2; rw [h]; exact dvd_zero 2
+      have hg : Int.gcd r (c + 6 * r * k) = 1 := by
+        rw [Int.gcd_comm, show c + 6 * r * k = c + (6 * k) * r by ring,
+          int_gcd_add_mul_left, Int.gcd_comm]; exact hcop
+      exact ⟨h0, h2, h3, h3r, hg⟩
+    induction q using Int.induction_on with
+    | zero => simp
+    | succ n ih =>
+      obtain ⟨h0, h2, h3, h3r, hg⟩ := hadm n
+      rw [show c + 6 * r * ((n : ℤ) + 1) + r = (c + 6 * r * n) + 6 * r + r by ring,
+          show c + 6 * r * ((n : ℤ) + 1) = (c + 6 * r * n) + 6 * r by ring,
+          hG_diag_step r (c + 6 * r * n) hr h0 h2 h3 h3r hg, ih]
+    | pred n ih =>
+      obtain ⟨h0, h2, h3, h3r, hg⟩ := hadm (-(n : ℤ) - 1)
+      have h1 := hG_diag_step r (c + 6 * r * (-(n : ℤ) - 1)) hr h0 h2 h3 h3r hg
+      rw [show c + 6 * r * (-(n : ℤ) - 1) + 6 * r + r = c + 6 * r * (-(n : ℤ)) + r by ring,
+          show c + 6 * r * (-(n : ℤ) - 1) + 6 * r = c + 6 * r * (-(n : ℤ)) by ring, ih] at h1
+      exact h1.symm
+  have hG_half_step : ∀ r a c : ℤ, 0 < r → ¬(2 ∣ r) → ¬(3 ∣ r) → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) →
+      Int.gcd r c = 1 → 2 * a = 3 * c - r → ¬(3 ∣ a) →
+      G (a + 9 * r) (c + 6 * r) = G a c := by
+    intro r a c hr hr2 hr3 hc hc2 hc3 hcop h2a ha3; dsimp only [G]
+    rw [hI_half_per r a c hr hr2 hr3 hc hc2 hc3 hcop h2a ha3,
+        hF3t_half_per r a c hr hr2 hr3 hc hc2 hc3 hcop h2a ha3]
+  have hG_half_mul : ∀ r a c q : ℤ, 0 < r → ¬(2 ∣ r) → ¬(3 ∣ r) → c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) →
+      Int.gcd r c = 1 → 2 * a = 3 * c - r → ¬(3 ∣ a) →
+      G (a + 9 * r * q) (c + 6 * r * q) = G a c := by
+    intro r a c q hr hr2 hr3 hc hc2 hc3 hcop h2a ha3
+    have hadm : ∀ k : ℤ, c + 6 * r * k ≠ 0 ∧ ¬(2 ∣ c + 6 * r * k) ∧ ¬(3 ∣ c + 6 * r * k) ∧
+        Int.gcd r (c + 6 * r * k) = 1 ∧ 2 * (a + 9 * r * k) = 3 * (c + 6 * r * k) - r ∧
+        ¬(3 ∣ a + 9 * r * k) := by
+      intro k
+      have h2 : ¬(2 ∣ c + 6 * r * k) := by intro ⟨t, ht⟩; apply hc2; exact ⟨t - 3 * r * k, by linarith⟩
+      have h3 : ¬(3 ∣ c + 6 * r * k) := by intro ⟨t, ht⟩; apply hc3; exact ⟨t - 2 * r * k, by linarith⟩
+      have h3a : ¬(3 ∣ a + 9 * r * k) := by intro ⟨t, ht⟩; apply ha3; exact ⟨t - 3 * r * k, by linarith⟩
+      have h0 : c + 6 * r * k ≠ 0 := by intro h; apply h2; rw [h]; exact dvd_zero 2
+      have hg : Int.gcd r (c + 6 * r * k) = 1 := by
+        rw [Int.gcd_comm, show c + 6 * r * k = c + (6 * k) * r by ring,
+          int_gcd_add_mul_left, Int.gcd_comm]; exact hcop
+      exact ⟨h0, h2, h3, hg, by linarith, h3a⟩
+    induction q using Int.induction_on with
+    | zero => simp
+    | succ n ih =>
+      obtain ⟨h0, h2, h3, hg, h2ak, h3a⟩ := hadm n
+      rw [show a + 9 * r * ((n : ℤ) + 1) = (a + 9 * r * n) + 9 * r by ring,
+          show c + 6 * r * ((n : ℤ) + 1) = (c + 6 * r * n) + 6 * r by ring,
+          hG_half_step r (a + 9 * r * n) (c + 6 * r * n) hr hr2 hr3 h0 h2 h3 hg h2ak h3a, ih]
+    | pred n ih =>
+      obtain ⟨h0, h2, h3, hg, h2ak, h3a⟩ := hadm (-(n : ℤ) - 1)
+      have h1 := hG_half_step r (a + 9 * r * (-(n : ℤ) - 1)) (c + 6 * r * (-(n : ℤ) - 1))
+        hr hr2 hr3 h0 h2 h3 hg h2ak h3a
+      rw [show a + 9 * r * (-(n : ℤ) - 1) + 9 * r = a + 9 * r * (-(n : ℤ)) by ring,
+          show c + 6 * r * (-(n : ℤ) - 1) + 6 * r = c + 6 * r * (-(n : ℤ)) by ring, ih] at h1
+      exact h1.symm
+  -- Strong induction on n = c.natAbs
+  have hmain : ∀ n : ℕ, ∀ a c : ℤ, c.natAbs = n →
+      c ≠ 0 → ¬(2 ∣ c) → ¬(3 ∣ c) → ¬(3 ∣ a) → Int.gcd a c = 1 → G a c = 0 := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | ind n ih =>
+      intro a c hcn hc hc2 hc3 ha3 hcop
+      -- Reduce to c > 0
+      suffices hpos : ∀ a0 c0 : ℤ, c0.natAbs = n → 0 < c0 → ¬(2 ∣ c0) → ¬(3 ∣ c0) →
+          ¬(3 ∣ a0) → Int.gcd a0 c0 = 1 → G a0 c0 = 0 by
+        by_cases hc0 : 0 < c
+        · exact hpos a c hcn hc0 hc2 hc3 ha3 hcop
+        · have hnc : 0 < -c := by omega
+          have hncn : (-c).natAbs = n := by simpa using hcn
+          have hnc2 : ¬(2 ∣ -c) := by intro h; exact hc2 (by simpa using dvd_neg.mpr h)
+          have hnc3 : ¬(3 ∣ -c) := by intro h; exact hc3 (by simpa using dvd_neg.mpr h)
+          have hncop : Int.gcd a (-c) = 1 := by simpa using hcop
+          have h0 := hpos a (-c) hncn hnc hnc2 hnc3 ha3 hncop
+          rw [hG_neg_r a c hc2] at h0; linarith
+      intro a0 c0 hc0n hc0 hc02 hc03 ha03 hcop0
+      by_cases h1 : c0 = 1
+      · rw [h1]; exact hG_one a0 ha03
+      have hc0_gt1 : 1 < c0 := by omega
+      -- Reduce a0 mod 3*c0 into (0, 3*c0/2)
+      set r0 : ℤ := a0 % (3 * c0)
+      have hr0_ge : 0 ≤ r0 := Int.emod_nonneg a0 (by omega)
+      have hr0_lt : r0 < 3 * c0 := Int.emod_lt_of_pos a0 (by omega)
+      have hr0_eq : a0 = r0 + 3 * (a0 / (3 * c0)) * c0 := by
+        have := Int.mul_ediv_add_emod a0 (3 * c0); linarith
+      have hr0_3 : ¬(3 ∣ r0) := by
+        intro ⟨t, ht⟩; apply ha03; exact ⟨t + (a0 / (3 * c0)) * c0, by linarith⟩
+      have hr0_cop : Int.gcd r0 c0 = 1 := by
+        have h := hcop0
+        rw [hr0_eq, show r0 + 3 * (a0 / (3 * c0)) * c0 = r0 + (3 * (a0 / (3 * c0))) * c0 by ring,
+          int_gcd_add_mul_left] at h
+        exact h
+      have hGr0 : G a0 c0 = G r0 c0 := by
+        conv_lhs => rw [hr0_eq]
+        exact hG_per r0 c0 (a0 / (3 * c0)) (by omega) hc02 hc03 hr0_3 hr0_cop
+      rw [hGr0]
+      suffices hsmall : ∀ a1 : ℤ, 0 < a1 → 2 * a1 < 3 * c0 → ¬(3 ∣ a1) → Int.gcd a1 c0 = 1 →
+          G a1 c0 = 0 by
+        by_cases hhalf : 2 * r0 < 3 * c0
+        · exact hsmall r0 (by omega) hhalf hr0_3 hr0_cop
+        · set a1 : ℤ := 3 * c0 - r0
+          have ha1_pos : 0 < a1 := by omega
+          have ha1_lt : 2 * a1 < 3 * c0 := by
+            have hodd3c : ¬(2 ∣ 3 * c0) := by intro ⟨t, ht⟩; apply hc02; omega
+            omega
+          have ha1_3 : ¬(3 ∣ a1) := by intro ⟨t, ht⟩; apply hr0_3; exact ⟨c0 - t, by omega⟩
+          have ha1_cop : Int.gcd a1 c0 = 1 := by
+            rw [show a1 = -r0 + 3 * c0 by omega, int_gcd_add_mul_left, int_gcd_neg_left]; exact hr0_cop
+          have hGa1 : G a1 c0 = -G r0 c0 := by
+            rw [show a1 = -r0 + 3 * 1 * c0 by omega,
+                hG_per (-r0) c0 1 (by omega) hc02 hc03
+                  (by intro h; exact hr0_3 (by simpa using dvd_neg.mpr h))
+                  (by simpa using hr0_cop),
+                hG_neg_l r0 c0 hc02]
+          have h0 := hsmall a1 ha1_pos ha1_lt ha1_3 ha1_cop
+          linarith
+      intro a1 ha1_pos ha1_lt ha1_3 ha1_cop
+      -- Exhaustive 4-way partition of (0, 3*c0/2):
+      -- Case 1: a1 odd and a1 < c0
+      by_cases hcase1 : ¬(2 ∣ a1) ∧ a1 < c0
+      · rw [hG_odd_rec a1 c0 (by omega) (by omega) hcase1.1 hc02 ha1_3 hc03 ha1_cop]
+        have hlt : a1.natAbs < n := by omega
+        have h0 := ih a1.natAbs hlt c0 a1 rfl (by omega) hcase1.1 ha1_3 hc03 (Int.gcd_comm a1 c0 ▸ ha1_cop)
+        linarith
+      -- Case 2: a1 even and 3*a1 < 2*c0
+      by_cases hcase2 : (2 ∣ a1) ∧ 3 * a1 < 2 * c0
+      · rcases hcase2.1 with ⟨b, rfl⟩
+        have hb_pos : 0 < b := by omega
+        have hb3 : ¬(3 ∣ b) := by intro ⟨t, ht⟩; apply ha1_3; exact ⟨2 * t, by linarith⟩
+        set q : ℤ := (c0 + 3 * b) / (6 * b)
+        set c' : ℤ := c0 - 6 * b * q
+        have hrem_lo : 0 ≤ (c0 + 3 * b) % (6 * b) := Int.emod_nonneg _ (by omega)
+        have hrem_hi : (c0 + 3 * b) % (6 * b) < 6 * b := Int.emod_lt_of_pos _ (by omega)
+        have hdiv_eq : 6 * b * q + (c0 + 3 * b) % (6 * b) = c0 + 3 * b := Int.mul_ediv_add_emod _ _
+        have hc'2 : ¬(2 ∣ c') := by intro ⟨t, ht⟩; apply hc02; exact ⟨t + 3 * b * q, by linarith⟩
+        have hc'3 : ¬(3 ∣ c') := by intro ⟨t, ht⟩; apply hc03; exact ⟨t + 2 * b * q, by linarith⟩
+        have hc'0 : c' ≠ 0 := by intro h; apply hc'2; rw [h]; exact dvd_zero 2
+        have hc'cop : Int.gcd (2 * b) c' = 1 := by
+          rw [Int.gcd_comm, show c' = c0 + (-3 * q) * (2 * b) by ring,
+            int_gcd_add_mul_left, Int.gcd_comm]; exact ha1_cop
+        have hstep := hG_even_mul b c' q hb_pos hb3 hc'0 hc'2 hc'3 hc'cop
+        rw [show c' + 6 * b * q = c0 by ring] at hstep
+        rw [hstep]
+        have hlt : c'.natAbs < n := by omega
+        exact ih c'.natAbs hlt (2 * b) c' rfl hc'0 hc'2 hc'3 ha1_3 hc'cop
+      -- Case 3: 2*c0 < 3*a1 and 3*a1 < 4*c0
+      by_cases hcase3 : 2 * c0 < 3 * a1 ∧ 3 * a1 < 4 * c0
+      · have hne : a1 ≠ c0 := by
+          intro heq; rw [heq, Int.gcd_self] at ha1_cop; omega
+        by_cases hgt : c0 < a1
+        · set r : ℤ := a1 - c0
+          have hr_pos : 0 < r := by omega
+          set q : ℤ := (c0 + 3 * r) / (6 * r)
+          set c' : ℤ := c0 - 6 * r * q
+          have hrem_lo : 0 ≤ (c0 + 3 * r) % (6 * r) := Int.emod_nonneg _ (by omega)
+          have hrem_hi : (c0 + 3 * r) % (6 * r) < 6 * r := Int.emod_lt_of_pos _ (by omega)
+          have hdiv_eq : 6 * r * q + (c0 + 3 * r) % (6 * r) = c0 + 3 * r := Int.mul_ediv_add_emod _ _
+          have hc'2 : ¬(2 ∣ c') := by intro ⟨t, ht⟩; apply hc02; exact ⟨t + 3 * r * q, by linarith⟩
+          have hc'3 : ¬(3 ∣ c') := by intro ⟨t, ht⟩; apply hc03; exact ⟨t + 2 * r * q, by linarith⟩
+          have hc'0 : c' ≠ 0 := by intro h; apply hc'2; rw [h]; exact dvd_zero 2
+          have hcr'3 : ¬(3 ∣ c' + r) := by intro ⟨t, ht⟩; apply ha1_3; exact ⟨t + 2 * r * q, by linarith⟩
+          have hrcop : Int.gcd r c0 = 1 := by
+            rw [show r = a1 + (-1) * c0 by omega, int_gcd_add_mul_left]; exact ha1_cop
+          have hrc' : Int.gcd r c' = 1 := by
+            rw [Int.gcd_comm, show c' = c0 + (-6 * q) * r by ring,
+              int_gcd_add_mul_left, Int.gcd_comm]; exact hrcop
+          have hstep := hG_diag_mul r c' q hr_pos hc'0 hc'2 hc'3 hcr'3 hrc'
+          rw [show c' + 6 * r * q + r = a1 by omega, show c' + 6 * r * q = c0 by ring] at hstep
+          rw [hstep]
+          have hlt : c'.natAbs < n := by omega
+          have hac' : Int.gcd (c' + r) c' = 1 := by
+            rw [show c' + r = r + 1 * c' by ring, int_gcd_add_mul_left]; exact hrc'
+          exact ih c'.natAbs hlt (c' + r) c' rfl hc'0 hc'2 hc'3 hcr'3 hac'
+        · -- a1 < c0: use (-a1) = (-c0) + r with r = c0 - a1 > 0
+          set r : ℤ := c0 - a1
+          have hr_pos : 0 < r := by omega
+          have hflip : G a1 c0 = G (-a1) (-c0) := by
+            rw [hG_neg_r (-a1) c0 hc02, hG_neg_l a1 c0 hc02, neg_neg]
+          rw [hflip]
+          set q : ℤ := (-c0 + 3 * r) / (6 * r)
+          set c' : ℤ := -c0 - 6 * r * q
+          have hrem_lo : 0 ≤ (-c0 + 3 * r) % (6 * r) := Int.emod_nonneg _ (by omega)
+          have hrem_hi : (-c0 + 3 * r) % (6 * r) < 6 * r := Int.emod_lt_of_pos _ (by omega)
+          have hdiv_eq : 6 * r * q + (-c0 + 3 * r) % (6 * r) = -c0 + 3 * r := Int.mul_ediv_add_emod _ _
+          have hc'2 : ¬(2 ∣ c') := by intro ⟨t, ht⟩; apply hc02; exact ⟨-(t + 3 * r * q), by linarith⟩
+          have hc'3 : ¬(3 ∣ c') := by intro ⟨t, ht⟩; apply hc03; exact ⟨-(t + 2 * r * q), by linarith⟩
+          have hc'0 : c' ≠ 0 := by intro h; apply hc'2; rw [h]; exact dvd_zero 2
+          have hcr'3 : ¬(3 ∣ c' + r) := by intro ⟨t, ht⟩; apply ha1_3; exact ⟨-(t + 2 * r * q), by linarith⟩
+          have hrcop : Int.gcd r c0 = 1 := by
+            rw [show r = -a1 + 1 * c0 by omega, int_gcd_add_mul_left, int_gcd_neg_left]; exact ha1_cop
+          have hrc' : Int.gcd r c' = 1 := by
+            rw [Int.gcd_comm, show c' = -c0 + (-6 * q) * r by ring,
+              int_gcd_add_mul_left, int_gcd_neg_left, Int.gcd_comm]; exact hrcop
+          have hstep := hG_diag_mul r c' q hr_pos hc'0 hc'2 hc'3 hcr'3 hrc'
+          rw [show c' + 6 * r * q + r = -a1 by omega, show c' + 6 * r * q = -c0 by ring] at hstep
+          rw [hstep]
+          have hlt : c'.natAbs < n := by omega
+          have hac' : Int.gcd (c' + r) c' = 1 := by
+            rw [show c' + r = r + 1 * c' by ring, int_gcd_add_mul_left]; exact hrc'
+          exact ih c'.natAbs hlt (c' + r) c' rfl hc'0 hc'2 hc'3 hcr'3 hac'
+      -- Case 4: 4*c0 < 3*a1 (and 2*a1 < 3*c0)
+      have h4c_lt : 4 * c0 < 3 * a1 := by
+        have hnot3c : 3 * a1 ≠ 2 * c0 ∧ 3 * a1 ≠ 4 * c0 := by
+          constructor <;> intro heq <;> apply hc03 <;> omega
+        by_cases h2c_lt : 2 * c0 < 3 * a1
+        · omega
+        · exfalso
+          by_cases hev : 2 ∣ a1
+          · exact hcase2 ⟨hev, by omega⟩
+          · exact hcase1 ⟨hev, by omega⟩
+      set r : ℤ := 3 * c0 - 2 * a1
+      have hr_pos : 0 < r := by omega
+      have hr_lt : 3 * r < c0 := by omega
+      have hr2 : ¬(2 ∣ r) := by intro ⟨t, ht⟩; apply hc02; omega
+      have hr3 : ¬(3 ∣ r) := by intro ⟨t, ht⟩; apply ha1_3; omega
+      have hrcop : Int.gcd r c0 = 1 := by
+        rw [show r = -(2 * a1) + 3 * c0 by omega, int_gcd_add_mul_left, int_gcd_neg_left]
+        exact int_gcd_mul_left_one (int_gcd_two_of_odd hc02) ha1_cop
+      set q : ℤ := (c0 + 3 * r) / (6 * r)
+      set c' : ℤ := c0 - 6 * r * q
+      set a' : ℤ := a1 - 9 * r * q
+      have hrem_lo : 0 ≤ (c0 + 3 * r) % (6 * r) := Int.emod_nonneg _ (by omega)
+      have hrem_hi : (c0 + 3 * r) % (6 * r) < 6 * r := Int.emod_lt_of_pos _ (by omega)
+      have hdiv_eq : 6 * r * q + (c0 + 3 * r) % (6 * r) = c0 + 3 * r := Int.mul_ediv_add_emod _ _
+      have hc'2 : ¬(2 ∣ c') := by intro ⟨t, ht⟩; apply hc02; exact ⟨t + 3 * r * q, by linarith⟩
+      have hc'3 : ¬(3 ∣ c') := by intro ⟨t, ht⟩; apply hc03; exact ⟨t + 2 * r * q, by linarith⟩
+      have hc'0 : c' ≠ 0 := by intro h; apply hc'2; rw [h]; exact dvd_zero 2
+      have ha'3 : ¬(3 ∣ a') := by intro ⟨t, ht⟩; apply ha1_3; exact ⟨t + 3 * r * q, by linarith⟩
+      have hrc' : Int.gcd r c' = 1 := by
+        rw [Int.gcd_comm, show c' = c0 + (-6 * q) * r by ring,
+          int_gcd_add_mul_left, Int.gcd_comm]; exact hrcop
+      have h2a' : 2 * a' = 3 * c' - r := by linarith
+      have hstep := hG_half_mul r a' c' q hr_pos hr2 hr3 hc'0 hc'2 hc'3 hrc' h2a' ha'3
+      rw [show a' + 9 * r * q = a1 by ring, show c' + 6 * r * q = c0 by ring] at hstep
+      rw [hstep]
+      have hlt : c'.natAbs < n := by omega
+      have ha'c' : Int.gcd a' c' = 1 := by
+        have h1 : Int.gcd (2 * a') c' = 1 := by
+          rw [h2a', show 3 * c' - r = -r + 3 * c' by ring, int_gcd_add_mul_left, int_gcd_neg_left]
+          exact hrc'
+        exact int_gcd_of_mul_left_right h1
+      exact ih c'.natAbs hlt a' c' rfl hc'0 hc'2 hc'3 ha'3 ha'c'
+  intro a c hc hc2 hc3 ha3 hcop
+  have h0 := hmain c.natAbs a c rfl hc hc2 hc3 ha3 hcop
+  dsimp only [G] at h0
+  linarith
+
 end LargeValueShellsAndPrincipalNorm3
 
 end Paper2.HolomorphicReciprocity

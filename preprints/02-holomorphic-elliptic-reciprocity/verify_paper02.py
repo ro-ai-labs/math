@@ -25,11 +25,13 @@ Verifies the core computational claims of the main manuscript (Sections 2-5) acr
      moduli (2,172 classes) + direct pure-F_p elliptic-curve evaluations on the
      first two Table 1 curves (n = 31, 79) and 6 pairwise non-isomorphic twists
      E_b : y^2 = x^3 + b (b in {2, 3, 5, 7, 13, 17}, including anomalous curves
-     n = p = 19, 37; 240 pure-F_p evaluations total).
-  4. Classical Dedekind-sum identity (Remark 4.5): I_3(a, c) = F_3(a, c) across
-     all 792 coprime odd pairs (5 <= c < 50, gcd(c, 6) = 1, 0 < a < 6c, gcd(a, 6c) = 1)
-     and the shifted identity I_3(a, c) = F_3(a + 3c, c) across all 396 admissible
-     even-a pairs (5 <= c < 50, gcd(c, 6) = 1, 0 < a < 3c, gcd(a, 3c) = 1, 2 | a).
+     n = p = 19, 37; 240 positive-branch pure-F_p evaluations plus the separate
+     Remark 3.1 negative-branch check D(125, alpha) == 34 (mod 43) on E_7/F_43).
+  4. Classical Dedekind-sum identity (Theorem 4.5): I_3(a, c) = F_3(a, c) across
+     all 792 coprime odd pairs (5 <= c < 50, gcd(c, 6) = 1, 0 < a < 6c, gcd(a, 6c) = 1),
+     the shifted identity I_3(a, c) = F_3(a + 3c, c) across all 396 admissible
+     even-a pairs (5 <= c < 50, gcd(c, 6) = 1, 0 < a < 3c, gcd(a, 3c) = 1, 2 | a),
+     and Case-4 half-slope invariance I_3(a + 9r, c + 6r) = I_3(a, c) (r = 3c - 2a).
   5. Theorem 4.4 (complete X_1(N) modular rigidity & X_0(N) non-descent
      classification): N = 3 sharpness D(11, 5) = 45, N = 5 & N = 6 cusp series,
      all 18 levels 7 <= N <= 24 three-term residue jumps, complete diamond-conjugate
@@ -832,6 +834,17 @@ def verify_tables_1_and_2(quick: bool = False) -> dict[str, Any]:
             pure_fp_verified += _verify_pure_fp_eb(p, 7, n, al, J_by_k)
         tot_t1_classes += n - 1
 
+    # Directly verify Remark 3.1 branch dependence on E_7 / F_43 (n = 31, alpha = 6 + omega):
+    # a = 1 (eps = +1) gives D(1, alpha) == 0 (mod 43); a = 125 = 1 + 4*31 (eps = -1) gives 34 (mod 43).
+    p43, b7 = 43, 7
+    ys43: dict[int, list[int]] = {}
+    for y0 in range(p43):
+        ys43.setdefault((y0 * y0) % p43, []).append(y0)
+    pts43 = [(x0, y0) for x0 in range(p43) for y0 in ys43.get((pow(x0, 3, p43) + b7) % p43, ())]
+    assert len(pts43) == 30
+    d125_mod43 = sum((18 * b7 * pow((8 * b7 - pow(x0, 3, p43)) % p43, -1, p43)) % p43 for x0, _ in pts43) % p43
+    assert d125_mod43 == 34, f"Remark 3.1 E_7/F_43 branch check failed: {d125_mod43} != 34"
+
     if not quick:
         assert tot_t1_classes == 109638
 
@@ -922,8 +935,12 @@ def verify_tables_1_and_2(quick: bool = False) -> dict[str, Any]:
 # =============================================================================
 
 def _dedekind_s(a: int, c: int) -> Fraction:
-    """Classical Dedekind sum s(a, c) = sum_{r=1}^{c-1} ((r/c)) ((ar/c))."""
-    g = math.gcd(abs(a), abs(c))
+    """Signed classical Dedekind sum s(a, c) = sgn(c) * sum_{r=1}^{|c|-1} ((r/|c|)) ((ar/|c|))."""
+    if c == 0:
+        raise ValueError("Dedekind denominator must be nonzero")
+    if c < 0:
+        return -_dedekind_s(a, -c)
+    g = math.gcd(abs(a), c)
     a //= g
     c //= g
     tot = Fraction(0)
@@ -949,12 +966,25 @@ def _F3_dedekind(a: int, c: int) -> Fraction:
     )
 
 
+def _F3_tilde(a: int, c: int) -> Fraction:
+    """Parity-adjusted Dedekind combination F~_3(a, c) from Theorem 4.5."""
+    return _F3_dedekind(a + 3 * c, c) if a % 2 == 0 else _F3_dedekind(a, c)
+
+
 def verify_classical_dedekind_i3(c_limit: int = 50) -> dict[str, Any]:
-    """Verify I_3(a, c) = -J[0] matches F_3(a, c) on odd pairs (0 < a < 6c, gcd(a, 6c) = 1)
-    and the shifted identity F_3(a + 3c, c) on even pairs (0 < a < 3c, gcd(a, 3c) = 1, 2 | a),
-    across all 5 <= c < c_limit with gcd(c, 6) = 1, obeying |I_3(a, c)| <= floor((c + 1) / 6)."""
+    """Verify Theorem 4.5: I_3(a, c) = -J[0] matches F_3(a, c) on odd pairs (0 < a < 6c,
+    gcd(a, 6c) = 1) and F_3(a + 3c, c) on even pairs (0 < a < 3c, gcd(a, 3c) = 1, 2 | a),
+    plus Case-4 half-slope invariance I_3(a + 9r, c + 6r) = I_3(a, c) (r = 3c - 2a) and
+    signed negative-denominator / zero-crossing half-slope regression checks."""
+    # Direct signed-denominator unit regressions:
+    assert _dedekind_s(1, -3) == Fraction(-1, 18)
+    assert _F3_dedekind(11, -5) == Fraction(-1)
+    assert _F3_tilde(-11, -5) == Fraction(1)
+    assert _F3_tilde(2, -5) == -_F3_tilde(2, 5)
     odd_ok = 0
     even_ok = 0
+    half_slope_ok = 0
+    zero_cross_ok = 0
     for c in range(5, c_limit):
         if math.gcd(c, 6) != 1:
             continue
@@ -977,9 +1007,36 @@ def verify_classical_dedekind_i3(c_limit: int = 50) -> dict[str, Any]:
             assert _F3_dedekind(a + 3 * c, c) == I3, f"Even-shift Dedekind mismatch at ({a}, {c})"
             assert abs(I3) <= bound
             even_ok += 1
+        for a in range(1, (3 * c) // 2 + 1):
+            if 4 * c < 3 * a and 2 * a < 3 * c and math.gcd(a, c) == 1 and a % 3 != 0:
+                r = 3 * c - 2 * a
+                assert r > 0 and r % 2 == 1 and r % 3 != 0 and math.gcd(r, c) == 1
+                J0, _, _ = eval_j_neg3_euclidean((a, 0), (c, 0))
+                J1, _, _ = eval_j_neg3_euclidean((a + 9 * r, 0), (c + 6 * r, 0))
+                assert J0[1] == 2 * J0[0] and J1[1] == 2 * J1[0]
+                assert -J0[0] == -J1[0], f"Half-slope invariance mismatch at ({a}, {c}, r={r})"
+                # Also verify a zero-crossing half-slope shift (c_neg < 0 -> c_pos > 0) and signed F~_3:
+                q_red = (c + 3 * r) // (6 * r)
+                c_mid, a_mid = c - 6 * r * q_red, a - 9 * r * q_red
+                c_neg, a_neg = (c_mid, a_mid) if c_mid < 0 else (c_mid - 6 * r, a_mid - 9 * r)
+                c_pos, a_pos = c_neg + 6 * r, a_neg + 9 * r
+                assert c_neg < 0 < c_pos and 2 * a_neg == 3 * c_neg - r
+                J_neg, _, _ = eval_j_neg3_euclidean((a_neg, 0), (c_neg, 0))
+                J_pos, _, _ = eval_j_neg3_euclidean((a_pos, 0), (c_pos, 0))
+                assert J_neg[1] == 2 * J_neg[0] and J_pos[1] == 2 * J_pos[0]
+                assert -J_neg[0] == -J_pos[0] == -J0[0]
+                assert _F3_tilde(a_neg, c_neg) == -J_neg[0] == _F3_tilde(a_pos, c_pos)
+                half_slope_ok += 1
+                zero_cross_ok += 1
     if c_limit == 50:
-        assert odd_ok == 792 and even_ok == 396
-    return {"c_limit": c_limit, "odd_pairs_matched": odd_ok, "even_pairs_matched": even_ok}
+        assert odd_ok == 792 and even_ok == 396 and half_slope_ok == 44 and zero_cross_ok == 44
+    return {
+        "c_limit": c_limit,
+        "odd_pairs_matched": odd_ok,
+        "even_pairs_matched": even_ok,
+        "half_slope_pairs_matched": half_slope_ok,
+        "zero_crossing_checks": zero_cross_ok,
+    }
 
 
 # =============================================================================
@@ -1382,8 +1439,9 @@ def verify_extended_cm_rings(quick: bool = False) -> dict[str, Any]:
         if beat:
             d11_non_m1_ext.append((c0, c1))
     assert d11_non_m1_ext == [(-2, 1), (-2, 3)]
-    # Directly verify the two competing classes recorded in Remark 4.3(1):
-    # c = -2 + tau_11 (k = 2 -> -tau_11, norm 3 > 1) and c = -2 + 3*tau_11 (k = 22 -> 4 - 2*tau_11, norm 20 > 15).
+    # Directly verify the two competing classes recorded in Theorem 4.2(3) and Remark 4.3(1):
+    # c = -2 + tau_11 (k = 2 -> -tau_11, norm 3 > 1, proved algebraically in Thm 4.2(3))
+    # and c = -2 + 3*tau_11 (k = 22 -> 4 - 2*tau_11, norm 20 > 15, Remark 4.3(1)).
     for (c0, c1), k_comp, exp_val, exp_norm in (
         ((-2, 1), 2, (0, -1), 3),
         ((-2, 3), 22, (4, -2), 20),
@@ -1396,6 +1454,15 @@ def verify_extended_cm_rings(quick: bool = False) -> dict[str, Any]:
         v_comp = _eval_D_lattice(tau11, fU11, U11, a_comp[0] + a_comp[1] * tau11, c0, c1, nc, mat11) / (tau11 * cc)
         assert abs(v_comp - (exp_val[0] + exp_val[1] * tau11)) < 1e-10
         assert o11_norm(exp_val) == exp_norm
+    # Also directly verify Remark 4.3(1)'s Gaussian example on E_{-4} (tau = i, Q_1 = (1+i)/4):
+    # K_+(-1, 5) = 0 whereas K_+(+i, 5) = +1 and K_+(-i, 5) = -1.
+    tau4 = 1j
+    U4 = (1 + 1j) / 4
+    fU4 = _make_fU_multiplicative(tau4, U4)
+    mat4 = lambda c0, c1: (c0, -c1, c1, c0)
+    for a_g, exp_k4 in ((9, 0), (-25 - 14j, 1), (-25 - 26j, -1)):
+        k4_val = _eval_D_lattice(tau4, fU4, U4, a_g, 5, 0, 25, mat4) / (4j * 5)
+        assert abs(k4_val - exp_k4) < 1e-10, f"Remark 4.3 E_-4 check failed at a={a_g}: {k4_val} != {exp_k4}"
     if not quick:
         assert len(d11_moduli) == 23 and d11_classes == 500
 
@@ -1562,8 +1629,10 @@ def main() -> None:
 
     r4 = verify_classical_dedekind_i3(c_limit=25 if args.quick else 50)
     print(
-        f"[4/6] Classical Dedekind-sum identity for I_3(a, c) (c < {r4['c_limit']}): "
-        f"{r4['odd_pairs_matched']} odd + {r4['even_pairs_matched']} even pairs EXACT"
+        f"[4/6] Theorem 4.5 classical Dedekind-sum identity for I_3(a, c) (c < {r4['c_limit']}): "
+        f"{r4['odd_pairs_matched']} odd + {r4['even_pairs_matched']} even pairs + "
+        f"{r4['half_slope_pairs_matched']} Case-4 half-slope + "
+        f"{r4['zero_crossing_checks']} signed zero-crossing checks EXACT"
     )
 
     r5 = verify_modular_rigidity_theorem44(n_max_diamond=16 if args.quick else 30)
