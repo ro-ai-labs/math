@@ -10,7 +10,7 @@ from importlib.metadata import PackageNotFoundError, version as _pkg_version
 try:
     __version__ = _pkg_version("ecdlp-barriers")
 except PackageNotFoundError:
-    __version__ = "4.6.0"
+    __version__ = "4.7.0"
 
 from .arithmetic import (
     HEEGNER_LIST,
@@ -125,6 +125,14 @@ from .overconvergent_eisenstein_gs import (
     rademacher_phi,
     verify_class_indexed_valuations,
     zagier_partial_zeta0,
+)
+from .weight_deformed_gross_stark import (
+    WeightDeformedEisensteinCocycle,
+    certify_act1_measure_comparison,
+    certify_paper10_full,
+    lift_genus_unit_qp,
+    verify_chart_bruhat_tits_balls,
+    verify_unprojected_class_comparison,
 )
 from .reciprocity import (
     eisenstein_divmod_nearest,
@@ -279,4 +287,10 @@ __all__ = [
     "rademacher_phi",
     "verify_class_indexed_valuations",
     "zagier_partial_zeta0",
+    "WeightDeformedEisensteinCocycle",
+    "certify_act1_measure_comparison",
+    "certify_paper10_full",
+    "lift_genus_unit_qp",
+    "verify_chart_bruhat_tits_balls",
+    "verify_unprojected_class_comparison",
 ]
