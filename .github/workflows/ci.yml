@@ -38,11 +38,11 @@ jobs:
       - name: Verify Paper 05 Comparator specification & zero-sorry gate (Papers 01-05)
         run: python3 preprints/05-bianchi-sczech-torsion-and-bsd/lean/scripts/verify_comparator_spec.py
 
-      - name: Verify all 47 SHA-256 checksums, Paper 0 census, 6 CLI suites & Papers 07-10 live audits
+      - name: Verify all 48 SHA-256 checksums, Paper 0 census, 6 CLI suites & Papers 07-11 live audits
         working-directory: python
         run: bash reproduce.sh
 
-      - name: Run all 59 automated pytest suites
+      - name: Run all 67 automated pytest suites
         working-directory: python
         run: pytest -v
 
@@ -69,7 +69,7 @@ jobs:
           lake build TraceCriterion TraceCriterion.NonsquareMarkedQuotient TraceCriterion.RotationPairAgreement
           lake env lean scripts/Audit.lean
 
-      - name: Build and audit Papers 01-10 (isolated packages with cross-paper imports)
+      - name: Build and audit Papers 01-11 (isolated packages with cross-paper imports)
         run: |
           for d in \
             01-secp256k1-classical-barriers \
@@ -81,7 +81,8 @@ jobs:
             07-modular-curve-reciprocity-tower \
             08-overconvergent-sczech-stark-heegner \
             09-overconvergent-eisenstein-gross-stark \
-            10-weight-deformed-overconvergent-gross-stark; do
+            10-weight-deformed-overconvergent-gross-stark \
+            11-all-orders-weight-deformed-sczech-hida; do
             echo "=== Building & Auditing preprints/$d/lean ==="
             (cd "preprints/$d/lean" && lake build && lake env lean scripts/Audit.lean)
           done

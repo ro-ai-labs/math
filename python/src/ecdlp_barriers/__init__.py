@@ -10,7 +10,7 @@ from importlib.metadata import PackageNotFoundError, version as _pkg_version
 try:
     __version__ = _pkg_version("ecdlp-barriers")
 except PackageNotFoundError:
-    __version__ = "4.7.0"
+    __version__ = "4.8.0"
 
 from .arithmetic import (
     HEEGNER_LIST,
@@ -133,6 +133,19 @@ from .weight_deformed_gross_stark import (
     lift_genus_unit_qp,
     verify_chart_bruhat_tits_balls,
     verify_unprojected_class_comparison,
+)
+from .weight_deformed_hida_families import (
+    AllOrdersWeightDeformedCocycle,
+    certify_E11a1_hida_family_and_delta_periods,
+    certify_E14a1_hida_family,
+    certify_eisenstein_all_orders_and_coupling,
+    certify_paper11_full,
+    compute_classical_eigenforms_exact,
+    compute_staircase_depths,
+    filtration_shift_bound,
+    hensel_unit_root_quadratic,
+    tail_precision_bound,
+    verify_staircase_depths,
 )
 from .reciprocity import (
     eisenstein_divmod_nearest,
@@ -293,4 +306,15 @@ __all__ = [
     "lift_genus_unit_qp",
     "verify_chart_bruhat_tits_balls",
     "verify_unprojected_class_comparison",
+    "AllOrdersWeightDeformedCocycle",
+    "certify_E11a1_hida_family_and_delta_periods",
+    "certify_E14a1_hida_family",
+    "certify_eisenstein_all_orders_and_coupling",
+    "certify_paper11_full",
+    "compute_classical_eigenforms_exact",
+    "compute_staircase_depths",
+    "filtration_shift_bound",
+    "hensel_unit_root_quadratic",
+    "tail_precision_bound",
+    "verify_staircase_depths",
 ]

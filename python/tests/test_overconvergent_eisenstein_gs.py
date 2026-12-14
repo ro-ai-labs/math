@@ -291,7 +291,7 @@ def test_package_version_synchronization() -> None:
 
     pyproject_text = (ROOT / "python" / "pyproject.toml").read_text(encoding="utf-8")
     assert f'version = "{ecdlp_barriers.__version__}"' in pyproject_text
-    assert ecdlp_barriers.__version__ == "4.7.0"
+    assert ecdlp_barriers.__version__ == "4.8.0"
     try:
         assert ecdlp_barriers.__version__ == pkg_version("ecdlp-barriers")
     except PackageNotFoundError:
