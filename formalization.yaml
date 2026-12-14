@@ -4,12 +4,13 @@ version: "v0.4"
 project:
   name: "ro-ai-labs/math"
   description: >-
-    Nine mathematical manuscripts (prepared with AI research/drafting assistance from
+    Ten mathematical manuscripts (prepared with AI research/drafting assistance from
     Gemini 4 Neon and independent review by OpenAI GPT Astra 6.3), each with its own
     isolated Lean 4.36.0 / Mathlib Lake package organized into two independent roots
     (paper00 -> paper01, and standalone paper02 -> paper03 -> {paper04 -> paper05 ->
-    paper06, paper07 -> paper08}, sharing a single .lake/packages Mathlib cache), plus
-    Palomar/Comparator challenge specifications and deterministic Python verification suites.
+    paper06, paper07 -> paper08 -> paper09}, sharing a single .lake/packages Mathlib
+    cache), plus Palomar/Comparator challenge specifications and deterministic Python
+    verification suites.
   authors:
     - "Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3"
   license: "MIT"
@@ -51,6 +52,10 @@ sources:
     authors: ["Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3"]
     id: "preprints/08-overconvergent-sczech-stark-heegner/overconvergent_sczech_stark_heegner.pdf"
     type: "article"
+  - title: "Overconvergent p-adic Eisenstein Sczech Cocycles on X_1(5), X_1(6), X_1(7), Nebentypus Splitting, and Explicit Non-Abelian Projected Gross-Stark p-Units"
+    authors: ["Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3"]
+    id: "preprints/09-overconvergent-eisenstein-gross-stark/overconvergent_sczech_gross_stark.pdf"
+    type: "article"
 
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
@@ -58,8 +63,8 @@ related_formalizations:
 
 status:
   scope: >-
-    Nine isolated Lean 4.36.0 Lake packages under preprints/00-.../lean/ through
-    preprints/08-.../lean/ totaling 135 zero-sorry proof modules and 7,018
+    Ten isolated Lean 4.36.0 Lake packages under preprints/00-.../lean/ through
+    preprints/09-.../lean/ totaling 137 zero-sorry proof modules and 7,145
     kernel-audited theorem declarations (standard axioms only, zero native_decide):
     Paper 00 (3,480 decls / 118 modules),
     Paper 01 (144 decls / 2 modules, 60 public theorems, importing Paper 00),
@@ -72,7 +77,9 @@ status:
     Paper 07 (3,075 decls / 7 pure-kernel modules, 295 unannotated / 297 total public
     theorems & lemmas, importing Paper3.UniversalSczech from Paper 03),
     Paper 08 (120 decls / 2 pure-kernel modules, 36 explicit public theorems,
-    importing Paper7.ModularCurveTower from Paper 07).
+    importing Paper7.ModularCurveTower from Paper 07),
+    Paper 09 (127 decls / 2 pure-kernel modules, 61 explicit public theorems,
+    importing Paper7.ModularCurveTower and Paper8.FareyAndDescent).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -82,7 +89,7 @@ status:
 
 fidelity:
   divergences: >-
-    Every proof module across all nine per-paper Lean packages compiles with zero
+    Every proof module across all ten per-paper Lean packages compiles with zero
     sorrys and standard axioms only (verified by each package's scripts/Audit.lean,
     with zero native_decide / Lean.ofReduceBool).
     Deliberate sorrys exist solely in the trusted challenge specification
@@ -103,6 +110,18 @@ fidelity:
     unramifiedness, and Hensel/good-reduction deductions are proved on paper and
     Pollack-Stevens p-adic lifts, MTT L-invariants, 17 point recognitions, and
     narrow-class inversion orbits are certified deterministically in overconvergent_sczech.py.
+    In Paper 09, Lean certifies the abstract right 1-cocycle U_p/order-2 elliptic
+    and twisted-U_5 theorems, universal (V_2 - 2) and traceless W_p algebra, Kulkarni
+    Farey certificates for Gamma_0(6) and Gamma_0(10), universal c_1 = 56 Phi_{E14a1}^-
+    and chi_5 left-twisted cocycle laws, full-coordinate Schreier tables verified
+    against kernel-computed drHom, Gauss's lemma infinite order, abstract Kummer-Dihedral
+    C_8/D_16 relations, D = 377 orthogonal-leg equality, domain-guarded Rabin mod-q
+    witnesses, and supporting polynomial/H4Vec/quintic-splitting identities (127 kernel
+    declarations enforced by Audit.lean), while Rabin soundness, Galois/local-ramification
+    proofs, and Kronecker-theorem algebraic Gross-Stark identification are proved on
+    paper (building on exact Sturm bounds and 96/96 class-indexed arithmetic Frobenius
+    witnesses in overconvergent_eisenstein_gs.py) and the analytic integral comparison
+    is stated explicitly as Conjecture 4.3 (corroborated to 3^36, 5^28, 7^22).
     Analytic proofs, exact cohomology censuses, and numerical L-value evaluations
     outside Lean are documented in each paper's README.md and audited in python/.
 

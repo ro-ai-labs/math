@@ -5,7 +5,12 @@ prime-field elliptic curves (E_7: y^2 = x^3 + 7 and class-number-1 CM curves).
 """
 from __future__ import annotations
 
-__version__ = "4.5.0"
+from importlib.metadata import PackageNotFoundError, version as _pkg_version
+
+try:
+    __version__ = _pkg_version("ecdlp-barriers")
+except PackageNotFoundError:
+    __version__ = "4.6.0"
 
 from .arithmetic import (
     HEEGNER_LIST,
@@ -106,6 +111,20 @@ from .overconvergent_sczech import (
     get_traceless_Wp,
     narrow_class_forms,
     padic_tate_q_and_L_inv,
+)
+from .overconvergent_eisenstein_gs import (
+    OverconvergentEisensteinCocycle,
+    certify_gross_stark_units,
+    certify_paper09_full,
+    certify_sczech_eisenstein_descent,
+    dedekind_sum_fast,
+    exp_p_exact,
+    lift_algebraic_unit_from_trace,
+    orient_form_B_mod_4,
+    phi_dd_ell2,
+    rademacher_phi,
+    verify_class_indexed_valuations,
+    zagier_partial_zeta0,
 )
 from .reciprocity import (
     eisenstein_divmod_nearest,
@@ -248,4 +267,16 @@ __all__ = [
     "get_traceless_Wp",
     "narrow_class_forms",
     "padic_tate_q_and_L_inv",
+    "OverconvergentEisensteinCocycle",
+    "certify_gross_stark_units",
+    "certify_paper09_full",
+    "certify_sczech_eisenstein_descent",
+    "dedekind_sum_fast",
+    "exp_p_exact",
+    "lift_algebraic_unit_from_trace",
+    "orient_form_B_mod_4",
+    "phi_dd_ell2",
+    "rademacher_phi",
+    "verify_class_indexed_valuations",
+    "zagier_partial_zeta0",
 ]
