@@ -1570,4 +1570,982 @@ theorem three_term_cauchy_schwarz_and_log3_exponent {a b c μ₀ μ σ2 C L : �
 
 end BianchiKnotsAndSharpVariance
 
+/-!
+## Section 6: Eisenstein Large-Value Shells, Spectral Gap & Complete Principal-Norm-3 Theory
+
+Formalizes the exact algebraic, geometric, and real-analytic inequalities underlying:
+1. The unit-shell mechanism of the unique `N(c) = 19` extremality tie exception and Shell-2 collapse;
+2. The exact Shell-2 (`±θ`) and Shell-3 (`4`, dual `-4`) closed forms and global non-Shell-1 spectral gap
+   (`|𝒥₊(k, c)| ≤ (|c| + √13)/6` for `N(c) ∉ {133, 289}`) plus strict Shell-2 dominance for `|c| ≥ 67`;
+3. The universal short-Weierstrass `3`-torsion rational trace identity
+   `G_U(P) + G_U(-P) = -1 + ψ₃(x) / (t (t³ - 2 M t - 8 S))` and algebraic Weil-pairing trace `-1`;
+4. The exhaustive classification `D ∈ {-3, -8, -11}` of fundamental imaginary quadratic discriminants
+   with a principal prime of norm `3`, unconditional `𝒪_D`-integrality of the negative-identity
+   closed forms on `D = -8` and `D = -11`, and the exact Vélu + `5`-division algebraic base certificate
+   for `E_{-11}` at `c = -2 + τ₁₁`. -/
+
+section LargeValueShellsAndPrincipalNorm3
+
+/-- **Unit-Shell Mechanism of the Unique `N(c) = 19` Extremality Exception**:
+For any primary Eisenstein modulus `c = 1 + 2 θ m` (`m = m₀ + m₁ ω ∈ ℤ[ω]`, `θ = 1 - ω`),
+the Eisenstein norm `N(c)` satisfies `N(c) = 1 + 12 N(m) + 6 m₀`. Whenever `N(m) = 1`
+(`m ∈ μ₆`), `N(c) ∈ {7, 13, 19}`; conversely, whenever `N(c) > 19` (`c` primary), `N(m) ≥ 3`.
+Moreover, for the two conjugate nonassociate moduli `c = 3 - 2 ω` and `c = 5 + 2 ω` of norm `19`,
+Shell 2 collapses onto itself: `θ² + 2 ω² = -ω (3 - 2 ω)` and `θ² + 2 = -ω (5 + 2 ω)`. -/
+theorem eisenstein_unit_shell_norm19_exception (m0 m1 : ℤ) :
+    let nm := m0 ^ 2 - m0 * m1 + m1 ^ 2
+    let c0 := 1 + 2 * (m0 + m1)
+    let c1 := 2 * (2 * m1 - m0)
+    let nc := c0 ^ 2 - c0 * c1 + c1 ^ 2
+    (nc = 1 + 12 * nm + 6 * m0) ∧
+      (nm = 1 → nc = 7 ∨ nc = 13 ∨ nc = 19) ∧
+      (19 < nc → 3 ≤ nm) ∧
+      (∀ {R : Type*} [CommRing R] {ω : R}, ω ^ 2 + ω + 1 = 0 →
+        (1 - ω) ^ 2 + 2 * ω ^ 2 = -ω * (3 - 2 * ω) ∧
+          (1 - ω) ^ 2 + 2 = -ω * (5 + 2 * ω)) := by
+  intro nm c0 c1 nc
+  have hnc : nc = 1 + 12 * nm + 6 * m0 := by
+    dsimp only [nc, c0, c1, nm]; ring
+  refine ⟨hnc, ?_, ?_, ?_⟩
+  · intro h1
+    have h4 : 3 * m0 ^ 2 + (2 * m1 - m0) ^ 2 = 4 := by
+      dsimp only [nm] at h1; nlinarith
+    have hm0_le : -1 ≤ m0 ∧ m0 ≤ 1 := ⟨by nlinarith [sq_nonneg (2 * m1 - m0)], by nlinarith [sq_nonneg (2 * m1 - m0)]⟩
+    omega
+  · intro h19
+    have hnm_nonneg : 0 ≤ nm := by
+      dsimp only [nm]; nlinarith [sq_nonneg (2 * m0 - m1), sq_nonneg m1]
+    have hnm_ne0 : nm ≠ 0 := by
+      intro h0
+      have h4 : 3 * m0 ^ 2 + (2 * m1 - m0) ^ 2 = 0 := by dsimp only [nm] at h0; nlinarith
+      have hm0 : m0 = 0 := by nlinarith [sq_nonneg (2 * m1 - m0)]
+      omega
+    have hnm_ne1 : nm ≠ 1 := by
+      intro h1
+      have h4 : 3 * m0 ^ 2 + (2 * m1 - m0) ^ 2 = 4 := by dsimp only [nm] at h1; nlinarith
+      have hm0 : m0 ≤ 1 := by nlinarith [sq_nonneg (2 * m1 - m0)]
+      omega
+    have hnm_ne2 : nm ≠ 2 := by
+      intro h2
+      have h8 : 3 * m0 ^ 2 + (2 * m1 - m0) ^ 2 = 8 := by dsimp only [nm] at h2; nlinarith
+      have hm0_bd : -1 ≤ m0 ∧ m0 ≤ 1 := ⟨by nlinarith [sq_nonneg (2 * m1 - m0)], by nlinarith [sq_nonneg (2 * m1 - m0)]⟩
+      have hm0_cases : m0 = -1 ∨ m0 = 0 ∨ m0 = 1 := by omega
+      rcases hm0_cases with rfl | rfl | rfl
+      · have hsq : (2 * m1 + 1) ^ 2 = 5 := by linarith
+        have hbd : -2 ≤ 2 * m1 + 1 ∧ 2 * m1 + 1 ≤ 2 := ⟨by nlinarith, by nlinarith⟩
+        have hcases : 2 * m1 + 1 = -2 ∨ 2 * m1 + 1 = -1 ∨ 2 * m1 + 1 = 0 ∨ 2 * m1 + 1 = 1 ∨ 2 * m1 + 1 = 2 := by omega
+        rcases hcases with h | h | h | h | h <;> rw [h] at hsq <;> norm_num at hsq
+      · have hsq : (2 * m1) ^ 2 = 8 := by linarith
+        have hbd : -1 ≤ m1 ∧ m1 ≤ 1 := ⟨by nlinarith, by nlinarith⟩
+        have hcases : m1 = -1 ∨ m1 = 0 ∨ m1 = 1 := by omega
+        rcases hcases with rfl | rfl | rfl <;> norm_num at hsq
+      · have hsq : (2 * m1 - 1) ^ 2 = 5 := by linarith
+        have hbd : -2 ≤ 2 * m1 - 1 ∧ 2 * m1 - 1 ≤ 2 := ⟨by nlinarith, by nlinarith⟩
+        have hcases : 2 * m1 - 1 = -2 ∨ 2 * m1 - 1 = -1 ∨ 2 * m1 - 1 = 0 ∨ 2 * m1 - 1 = 1 ∨ 2 * m1 - 1 = 2 := by omega
+        rcases hcases with h | h | h | h | h <;> rw [h] at hsq <;> norm_num at hsq
+    omega
+  · intro R _ ω hω
+    constructor
+    · linear_combination hω
+    · linear_combination 3 * hω
+
+/-- **Shell-2 (`±θ`) & Shell-3 (`4`) Ring Identities, Abstract Cleared-Denominator Reduction, and Center Norms**:
+In any commutative ring `R` with `ω² + ω + 1 = 0`, `θ := 1 - ω`, and `s₃ := 2 ω + 1` (`s₃² = -3`):
+1. For `σ ∈ {+1, -1}`, `2 θ (σ θ) = -6 σ ω`, `σ² = 1`, `-ω · ω² = -1`, and `4 θ = 4 ω² s₃`;
+2. Abstract cleared-denominator Shell-2 and Shell-3 closed-form reductions:
+   - whenever `c_bar - c0_bar = -6 σ ω² q_bar` and `J = J0 - q_bar`, we have
+     `6 σ ω² J = c_bar - (c0_bar - 6 σ ω² J0)`;
+   - whenever `c - c0 = 4 θ q` and `J = J0 - ω² q`, we have
+     `4 s₃ J = -(c - (c0 + 4 s₃ J0))`;
+3. Supporting integer norm checks for the six Shell-2 centers `β_σ(c₀)` (`1, 7, 13`) and four
+   Shell-3 centers `γ_c` (`1, 7, 49`). (The six Shell-2 base evaluations, four Shell-3 base
+   vanishings, and periodic `-4` table are proved on paper / certified in Python.) -/
+theorem eisenstein_shell2_shell3_closed_form_algebra {R : Type*} [CommRing R]
+    {ω σ c c0 q J J0 cb c0b qb : R}
+    (hω : ω ^ 2 + ω + 1 = 0) (hσ : σ = 1 ∨ σ = -1) :
+    let θ : R := 1 - ω
+    let s₃ : R := 2 * ω + 1
+    let N : ℤ → ℤ → ℤ := fun a b => a ^ 2 - a * b + b ^ 2
+    2 * θ * (σ * θ) = -(6 * σ * ω) ∧
+      σ ^ 2 = 1 ∧
+      -(ω * ω ^ 2) = -1 ∧
+      4 * θ = 4 * ω ^ 2 * s₃ ∧
+      (cb - c0b = -(6 * σ * ω ^ 2 * qb) → J = J0 - qb →
+        6 * σ * ω ^ 2 * J = cb - (c0b - 6 * σ * ω ^ 2 * J0)) ∧
+      (c - c0 = 4 * θ * q → J = J0 - ω ^ 2 * q →
+        4 * s₃ * J = -(c - (c0 + 4 * s₃ * J0))) ∧
+      (N 1 0 = 1 ∧ N (-3) (-2) = 7 ∧ N 3 4 = 13 ∧ N (-1) (-4) = 13 ∧ N (-1) 2 = 7 ∧ N 7 0 = 49) := by
+  intro θ s₃ N
+  have hω3 : ω ^ 3 = 1 := by linear_combination (ω - 1) * hω
+  have hσ2 : σ ^ 2 = 1 := by rcases hσ with rfl | rfl <;> ring
+  have h4θ : 4 * θ = 4 * ω ^ 2 * s₃ := by dsimp only [θ, s₃]; linear_combination -(8 * ω - 4) * hω
+  refine ⟨?_, hσ2, ?_, h4θ, ?_, ?_, by dsimp only [N]; norm_num⟩
+  · dsimp only [θ]; linear_combination (2 * σ) * hω
+  · linear_combination -hω3
+  · intro hcb hJ
+    rw [hJ]
+    linear_combination -hcb
+  · intro hc hJ
+    rw [hJ]
+    have h4ω : 4 * s₃ * ω ^ 2 = 4 * θ := by linear_combination -h4θ
+    linear_combination hc - q * h4ω
+
+/-- **Hexagonal Unit-Quotient Contraction Bounds (Subrange B of Cases 2b & 3c)**:
+1. For any point `(x, y)` in the `±π/6` sector around `1` (`x ≥ 0`, `|y| ≤ x / √3`) at radius
+   `r > 0` (`x² + y² = r²`), we have `2 x ≥ √3 r` and `(x - 1)² + y² ≤ r² - √3 r + 1`.
+2. Whenever `0 < r < 1`, any real `q ≥ 0` with `q ≤ r + 1 / √3` obeys `q² < 3` (which, together
+   with the Eisenstein norm gap below `3` and covering radius `1 / √3`, forces `N(q) = 1` on paper).
+3. Scaling by `3 a²` (Case 2b, `C / √3 ≤ a ≤ √(19/25) C`) gives
+   `C² - 3 C a + 3 a² ≤ (82/25 - 3 √(19/25)) C²`; scaling by `12 r3²` (Case 3c,
+   `C / (2 √3) ≤ r3 ≤ (2/5) C`) gives `C² - 6 C r3 + 12 r3² ≤ (13/25) C²`. -/
+theorem hexagonal_unit_quotient_contraction {x y r q C a r3 s3 srho : ℝ}
+    (hs3_pos : 0 < s3) (hs3_sq : s3 ^ 2 = 3)
+    (hsrho_pos : 0 < srho) (hsrho_sq : srho ^ 2 = 19 / 25)
+    (hC : 0 < C)
+    (hr_pos : 0 < r) (hr_sq : x ^ 2 + y ^ 2 = r ^ 2)
+    (hx0 : 0 ≤ x) (hsec : |y| ≤ x / s3) :
+    (s3 * r ≤ 2 * x) ∧
+      ((x - 1) ^ 2 + y ^ 2 ≤ r ^ 2 - s3 * r + 1) ∧
+      (r < 1 → q ≤ r + 1 / s3 → 0 ≤ q → q ^ 2 < 3) ∧
+      (C / s3 ≤ a → a ≤ srho * C →
+        C ^ 2 - 3 * C * a + 3 * a ^ 2 ≤ (82 / 25 - 3 * srho) * C ^ 2) ∧
+      (C / (2 * s3) ≤ r3 → r3 ≤ (2 / 5 : ℝ) * C →
+        C ^ 2 - 6 * C * r3 + 12 * r3 ^ 2 ≤ (13 / 25 : ℝ) * C ^ 2) := by
+  have hy_abs_sq : y ^ 2 = |y| ^ 2 := (sq_abs y).symm
+  have hy_sec_mul : s3 * |y| ≤ x := by
+    have h := (le_div_iff₀ hs3_pos).mp hsec
+    linarith
+  have hy2_sec : 3 * y ^ 2 ≤ x ^ 2 := by
+    have hnonneg : 0 ≤ s3 * |y| := mul_nonneg (le_of_lt hs3_pos) (abs_nonneg y)
+    have hsq : (s3 * |y|) ^ 2 ≤ x ^ 2 := by nlinarith only [hy_sec_mul, hnonneg, hx0]
+    rw [hy_abs_sq]
+    nlinarith only [hsq, hs3_sq, sq_nonneg |y|]
+  have h2x : s3 * r ≤ 2 * x := by
+    have hsq : (s3 * r) ^ 2 ≤ (2 * x) ^ 2 := by nlinarith [hs3_sq, hr_sq]
+    nlinarith [mul_pos hs3_pos hr_pos]
+  refine ⟨h2x, ?_, ?_, ?_, ?_⟩
+  · nlinarith [hr_sq]
+  · intro hr1 hq hq0
+    have hs3_gt : (173 / 100 : ℝ) < s3 := by nlinarith
+    have hinv : 1 / s3 < 100 / 173 := by
+      rw [div_lt_div_iff₀ hs3_pos (by norm_num : (0 : ℝ) < 173)]
+      linarith
+    have hq_lt : q < 273 / 173 := by linarith
+    nlinarith
+  · intro ha_lo ha_hi
+    have hs3_lt2 : s3 < 2 := by nlinarith
+    have ha_ge_half : C / 2 ≤ a := by
+      have : C / 2 < C / s3 := by
+        rw [div_lt_div_iff₀ (by norm_num : (0 : ℝ) < 2) hs3_pos]; nlinarith
+      linarith
+    have hinc : (a - srho * C) * (3 * a + 3 * srho * C - 3 * C) ≤ 0 := by
+      have h1 : a - srho * C ≤ 0 := by linarith
+      have hsrho_gt_half : (1 / 2 : ℝ) < srho := by nlinarith
+      have h2 : 0 ≤ 3 * a + 3 * srho * C - 3 * C := by nlinarith
+      exact mul_nonpos_of_nonpos_of_nonneg h1 h2
+    have h82 : C ^ 2 - 3 * C * (srho * C) + 3 * (srho * C) ^ 2 = (82 / 25 - 3 * srho) * C ^ 2 := by
+      have hsq : (srho * C) ^ 2 = (19 / 25 : ℝ) * C ^ 2 := by
+        calc (srho * C) ^ 2 = srho ^ 2 * C ^ 2 := by ring
+          _ = (19 / 25 : ℝ) * C ^ 2 := by rw [hsrho_sq]
+      linarith
+    nlinarith
+  · intro hr3_lo hr3_hi
+    have hs3_lt2 : s3 < 2 := by nlinarith
+    have hr3_ge_quarter : C / 4 ≤ r3 := by
+      have : C / 4 < C / (2 * s3) := by
+        rw [div_lt_div_iff₀ (by norm_num : (0 : ℝ) < 4) (by linarith : 0 < 2 * s3)]; nlinarith
+      linarith
+    have hinc : (r3 - (2 / 5 : ℝ) * C) * (12 * r3 + 12 * ((2 / 5 : ℝ) * C) - 6 * C) ≤ 0 := by
+      have h1 : r3 - (2 / 5 : ℝ) * C ≤ 0 := by linarith
+      have h2 : 0 ≤ 12 * r3 + 12 * ((2 / 5 : ℝ) * C) - 6 * C := by nlinarith
+      exact mul_nonpos_of_nonpos_of_nonneg h1 h2
+    nlinarith
+
+/-- **Eisenstein Shell-2 Spectral Gap & Strict Dominance Induction Inequalities (Part I — Cases 1, 2a, 2b-B, 3b, 3c-B & Lifting)**:
+Given exact positive square roots `s3 = √3`, `s7 = √7`, `s13 = √13`, `srho = √(19/25)`,
+`s399 = √399`, and `sB = √(82/25 - 3 √(19/25))` (all defined purely algebraically via their squares,
+zero decimal approximations!):
+1. For `C ≥ 50` (Statement 1 target `(C + √13)/6`), every linear/endpoint case (1a, 1b-`w4`, 1b-`w7`,
+   2a-Shell3, 2b(i)-B, 2b(ii)-`m4`-B, 3b-no, 3b-Sh1, 3c(i)-B, 3c(ii)-B, and the `N(c') ∈ {133, 289}`
+   `2 √3` branch) holds strictly below `(C + √13) / 6`;
+2. For `C ≥ 67` (Statement 2 target `(C - √7)/6`), ALL of the exact same cases hold strictly below
+   `(C - √7) / 6`, establishing strict Shell-2 dominance for all `|c| ≥ 67` (`N(c) ≥ 4489`);
+3. (Non-extremal Voronoi lifting): whenever `sp > (1 + √13) / 2` (so `p ≥ 7`),
+   `(sp + 1 + √13) / 6 < sp / 2`. -/
+theorem eisenstein_shell2_spectral_gap_linear_cases
+    {C sp s3 s7 s13 srho s399 sB : ℝ}
+    (hs3_pos : 0 < s3) (hs3_sq : s3 ^ 2 = 3)
+    (hs7_pos : 0 < s7) (hs7_sq : s7 ^ 2 = 7)
+    (hs13_pos : 0 < s13) (hs13_sq : s13 ^ 2 = 13)
+    (hsrho_pos : 0 < srho) (hsrho_sq : srho ^ 2 = 19 / 25)
+    (hs399_pos : 0 < s399) (hs399_sq : s399 ^ 2 = 399)
+    (hsB_pos : 0 < sB) (hsB_sq : sB ^ 2 = 82 / 25 - 3 * srho) :
+    (50 ≤ C →
+      (srho * C + s13) / 6 < (C + s13) / 6 ∧
+      (C + 7) / (4 * s3) < (C + s13) / 6 ∧
+      ((C + 2) / s7 + 1) / (2 * s3) < (C + s13) / 6 ∧
+      1 + (sB * C + s13) / 6 < (C + s13) / 6 ∧
+      1 + (srho * C + 4) / (4 * s3) < (C + s13) / 6 ∧
+      ((4 / 5 : ℝ) * C + s13) / 6 < (C + s13) / 6 ∧
+      ((2 / 5 : ℝ) * C + 3) / (2 * s3) < (C + s13) / 6 ∧
+      1 + ((s13 / 5) * C + s13) / 6 < (C + s13) / 6 ∧
+      1 + ((2 / 5 : ℝ) * C + 3) / (2 * s3) < (C + s13) / 6 ∧
+      C / s399 + 1 / s3 + 2 * s3 < (C + s13) / 6) ∧
+    (67 ≤ C →
+      (srho * C + s13) / 6 < (C - s7) / 6 ∧
+      (C + 7) / (4 * s3) < (C - s7) / 6 ∧
+      ((C + 2) / s7 + 1) / (2 * s3) < (C - s7) / 6 ∧
+      1 + (sB * C + s13) / 6 < (C - s7) / 6 ∧
+      1 + (srho * C + 4) / (4 * s3) < (C - s7) / 6 ∧
+      ((4 / 5 : ℝ) * C + s13) / 6 < (C - s7) / 6 ∧
+      ((2 / 5 : ℝ) * C + 3) / (2 * s3) < (C - s7) / 6 ∧
+      1 + ((s13 / 5) * C + s13) / 6 < (C - s7) / 6 ∧
+      1 + ((2 / 5 : ℝ) * C + 3) / (2 * s3) < (C - s7) / 6 ∧
+      C / s399 + 1 / s3 + 2 * s3 < (C - s7) / 6) ∧
+    ((1 + s13) / 2 < sp → (sp + 1 + s13) / 6 < sp / 2) := by
+  -- Tight rational brackets derived purely from the exact quadratic definitions (zero external decimals)
+  have hs3_lo : (1732 / 1000 : ℝ) < s3 := by nlinarith only [hs3_pos, hs3_sq]
+  have hs3_hi : s3 < 1733 / 1000 := by nlinarith only [hs3_pos, hs3_sq]
+  have hs7_lo : (2645 / 1000 : ℝ) < s7 := by nlinarith only [hs7_pos, hs7_sq]
+  have hs7_hi : s7 < 2646 / 1000 := by nlinarith only [hs7_pos, hs7_sq]
+  have hs13_lo : (3605 / 1000 : ℝ) < s13 := by nlinarith only [hs13_pos, hs13_sq]
+  have hs13_hi : s13 < 3606 / 1000 := by nlinarith only [hs13_pos, hs13_sq]
+  have hsrho_lo : (8717 / 10000 : ℝ) < srho := by nlinarith only [hsrho_pos, hsrho_sq]
+  have hsrho_hi : srho < 8718 / 10000 := by nlinarith only [hsrho_pos, hsrho_sq]
+  have hs399_lo : (1997 / 100 : ℝ) < s399 := by nlinarith only [hs399_pos, hs399_sq]
+  have hsB_hi : sB < 8155 / 10000 := by nlinarith only [hsB_pos, hsB_sq, hsrho_lo]
+  have h2s3 : 0 < 2 * s3 := by linarith
+  have h4s3 : 0 < 4 * s3 := by linarith
+  refine ⟨?_, ?_, ?_⟩
+  · intro hC
+    refine ⟨by nlinarith only [hC, hsrho_hi], ?_, ?_, by nlinarith only [hC, hsB_hi], ?_,
+      by nlinarith only [hC], ?_, by nlinarith only [hC, hs13_hi], ?_, ?_⟩
+    · rw [div_lt_div_iff₀ h4s3 (by norm_num : (0 : ℝ) < 6)]
+      nlinarith only [hC, hs3_lo, hs13_lo]
+    · have h1 : (C + 2) / s7 < (C + 2) * (1000 / 2645) := by
+        rw [div_lt_iff₀ hs7_pos]; nlinarith only [hC, hs7_lo]
+      rw [div_lt_div_iff₀ h2s3 (by norm_num : (0 : ℝ) < 6)]
+      nlinarith only [hC, h1, hs3_lo, hs13_lo]
+    · have h1 : (srho * C + 4) / (4 * s3) < (C + s13 - 6) / 6 := by
+        rw [div_lt_div_iff₀ h4s3 (by norm_num : (0 : ℝ) < 6)]
+        nlinarith only [hC, hsrho_hi, hs3_lo, hs13_lo]
+      linarith
+    · rw [div_lt_div_iff₀ h2s3 (by norm_num : (0 : ℝ) < 6)]
+      nlinarith only [hC, hs3_lo, hs13_lo]
+    · have h1 : ((2 / 5 : ℝ) * C + 3) / (2 * s3) < (C + s13 - 6) / 6 := by
+        rw [div_lt_div_iff₀ h2s3 (by norm_num : (0 : ℝ) < 6)]
+        nlinarith only [hC, hs3_lo, hs13_lo]
+      linarith
+    · have h1 : C / s399 < C * (100 / 1997) := by rw [div_lt_iff₀ hs399_pos]; nlinarith only [hC, hs399_lo]
+      have h2 : 1 / s3 < 1000 / 1732 := by rw [div_lt_iff₀ hs3_pos]; nlinarith only [hs3_lo]
+      nlinarith only [hC, h1, h2, hs3_hi, hs13_lo]
+  · intro hC
+    refine ⟨by nlinarith only [hC, hsrho_hi, hs13_hi, hs7_hi], ?_, ?_,
+      by nlinarith only [hC, hsB_hi, hs13_hi, hs7_hi], ?_,
+      by nlinarith only [hC, hs13_hi, hs7_hi], ?_,
+      by nlinarith only [hC, hs13_hi, hs7_hi], ?_, ?_⟩
+    · rw [div_lt_div_iff₀ h4s3 (by norm_num : (0 : ℝ) < 6)]
+      nlinarith only [hC, hs3_lo, hs7_hi]
+    · have h1 : (C + 2) / s7 < (C + 2) * (1000 / 2645) := by
+        rw [div_lt_iff₀ hs7_pos]; nlinarith only [hC, hs7_lo]
+      rw [div_lt_div_iff₀ h2s3 (by norm_num : (0 : ℝ) < 6)]
+      nlinarith only [hC, h1, hs3_lo, hs7_hi]
+    · have h1 : (srho * C + 4) / (4 * s3) < (C - s7 - 6) / 6 := by
+        rw [div_lt_div_iff₀ h4s3 (by norm_num : (0 : ℝ) < 6)]
+        nlinarith only [hC, hsrho_hi, hs3_lo, hs7_hi]
+      linarith
+    · rw [div_lt_div_iff₀ h2s3 (by norm_num : (0 : ℝ) < 6)]
+      nlinarith only [hC, hs3_lo, hs7_hi]
+    · have h1 : ((2 / 5 : ℝ) * C + 3) / (2 * s3) < (C - s7 - 6) / 6 := by
+        rw [div_lt_div_iff₀ h2s3 (by norm_num : (0 : ℝ) < 6)]
+        nlinarith only [hC, hs3_lo, hs7_hi]
+      linarith
+    · have h1 : C / s399 < C * (100 / 1997) := by rw [div_lt_iff₀ hs399_pos]; nlinarith only [hC, hs399_lo]
+      have h2 : 1 / s3 < 1000 / 1732 := by rw [div_lt_iff₀ hs3_pos]; nlinarith only [hs3_lo]
+      nlinarith only [hC, h1, h2, hs3_hi, hs7_hi]
+  · intro hsp; linarith
+
+/-- **Eisenstein Shell-2 Spectral Gap & Strict Dominance Induction Inequalities (Part II — All Convex Subrange-A Cases)**:
+Proves by exact quadratic convexity that for EVERY `C ≥ 50`:
+1. Case 2b(i)-A (`2 √7 ≤ x ≤ C / √3`): `C / (√3 x) + 1 / √3 + (x + √13) / 6 < (C - √7) / 6 < (C + √13) / 6`;
+2. Case 2b(ii)-`m1` (`2 √7 ≤ x ≤ (C + 1) / √7`): `< (C + √13) / 6` for `C ≥ 50`, and `< (C - √7) / 6` for `C ≥ 52` (hence for the Statement 2 cutoff `C ≥ 67`);
+3. Case 2b(ii)-`m4`-A (`2 √7 ≤ x ≤ C / √3`): `C / (√3 x) + 1 / √3 + (x + 4) / (4 √3) < (C - √7) / 6`;
+4. Case 3c(i)-A (`√7 ≤ y ≤ C / (2 √3)`): `C / (2 √3 y) + 1 / √3 + (2 y + √13) / 6 < (C - √7) / 6`;
+5. Case 3c(ii)-A (`√7 ≤ y ≤ C / (2 √3)`): `C / (2 √3 y) + 1 / √3 + (y + 3) / (2 √3) < (C - √7) / 6`. -/
+theorem eisenstein_shell2_spectral_gap_convex_cases
+    {C x y s3 s7 s13 : ℝ}
+    (hs3_pos : 0 < s3) (hs3_sq : s3 ^ 2 = 3)
+    (hs7_pos : 0 < s7) (hs7_sq : s7 ^ 2 = 7)
+    (hs13_pos : 0 < s13) (hs13_sq : s13 ^ 2 = 13)
+    (hC : 50 ≤ C) :
+    (2 * s7 ≤ x → x ≤ C / s3 →
+      C / (s3 * x) + 1 / s3 + (x + s13) / 6 < (C - s7) / 6) ∧
+    (2 * s7 ≤ x → x ≤ (C + 1) / s7 →
+      C / (s3 * x) + 1 / s3 + (x + 1) / (2 * s3) < (C + s13) / 6 ∧
+        (52 ≤ C → C / (s3 * x) + 1 / s3 + (x + 1) / (2 * s3) < (C - s7) / 6)) ∧
+    (2 * s7 ≤ x → x ≤ C / s3 →
+      C / (s3 * x) + 1 / s3 + (x + 4) / (4 * s3) < (C - s7) / 6) ∧
+    (s7 ≤ y → y ≤ C / (2 * s3) →
+      C / (2 * s3 * y) + 1 / s3 + (2 * y + s13) / 6 < (C - s7) / 6) ∧
+    (s7 ≤ y → y ≤ C / (2 * s3) →
+      C / (2 * s3 * y) + 1 / s3 + (y + 3) / (2 * s3) < (C - s7) / 6) := by
+  have hs3_lo : (1732 / 1000 : ℝ) < s3 := by nlinarith only [hs3_pos, hs3_sq]
+  have hs3_hi : s3 < 1733 / 1000 := by nlinarith only [hs3_pos, hs3_sq]
+  have hs7_lo : (2645 / 1000 : ℝ) < s7 := by nlinarith only [hs7_pos, hs7_sq]
+  have hs7_hi : s7 < 2646 / 1000 := by nlinarith only [hs7_pos, hs7_sq]
+  have hs13_lo : (3605 / 1000 : ℝ) < s13 := by nlinarith only [hs13_pos, hs13_sq]
+  have hs13_hi : s13 < 3606 / 1000 := by nlinarith only [hs13_pos, hs13_sq]
+  have hs37_lo : (458 / 100 : ℝ) < s3 * s7 := by nlinarith only [hs3_pos, hs7_pos, hs3_lo, hs7_lo]
+  have hs37_hi : s3 * s7 < 459 / 100 := by nlinarith only [hs3_pos, hs7_pos, hs3_hi, hs7_hi]
+  have hs313_lo : (624 / 100 : ℝ) < s3 * s13 := by nlinarith only [hs3_pos, hs13_pos, hs3_lo, hs13_lo]
+  have hC2_pos : 0 < C ^ 2 := by nlinarith only [hC]
+  have hquad_neg : ∀ (A B D lo hi t : ℝ), 0 < A → lo ≤ t → t ≤ hi →
+      A * lo ^ 2 + B * lo + D < 0 → A * hi ^ 2 + B * hi + D < 0 →
+      A * t ^ 2 + B * t + D < 0 := by
+    intro A B D lo hi t hA hlo hhi hflo hfhi
+    by_cases heq : lo = hi
+    · have : t = lo := by linarith
+      rw [this]; exact hflo
+    · have hgap : 0 < hi - lo := lt_of_le_of_ne (by linarith) (Ne.symm (sub_ne_zero.mpr (Ne.symm heq)))
+      have hid : (hi - lo) * (A * t ^ 2 + B * t + D) =
+          (hi - t) * (A * lo ^ 2 + B * lo + D) +
+          (t - lo) * (A * hi ^ 2 + B * hi + D) -
+          A * (hi - lo) * ((t - lo) * (hi - t)) := by ring
+      have hprod : 0 ≤ A * (hi - lo) * ((t - lo) * (hi - t)) :=
+        mul_nonneg (mul_nonneg (le_of_lt hA) (le_of_lt hgap))
+          (mul_nonneg (by linarith) (by linarith))
+      have hsum : (hi - t) * (A * lo ^ 2 + B * lo + D) + (t - lo) * (A * hi ^ 2 + B * hi + D) < 0 := by
+        by_cases ht : t = lo
+        · rw [ht]
+          have : (hi - lo) * (A * lo ^ 2 + B * lo + D) < 0 := mul_neg_of_pos_of_neg hgap hflo
+          linarith
+        · have ht_gt : 0 < t - lo := lt_of_le_of_ne (by linarith) (Ne.symm (sub_ne_zero.mpr ht))
+          have h1 : (hi - t) * (A * lo ^ 2 + B * lo + D) ≤ 0 :=
+            mul_nonpos_of_nonneg_of_nonpos (by linarith) (le_of_lt hflo)
+          have h2 : (t - lo) * (A * hi ^ 2 + B * hi + D) < 0 := mul_neg_of_pos_of_neg ht_gt hfhi
+          linarith
+      nlinarith only [hid, hgap, hprod, hsum]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · -- Case 2b(i)-A
+    intro hx_lo hx_hi
+    have hx_pos : 0 < x := by linarith
+    have hden : 0 < 6 * s3 * x := by positivity
+    have hq : s3 * x ^ 2 + (6 + s3 * s13 + s3 * s7 - s3 * C) * x + 6 * C < 0 := by
+      apply hquad_neg s3 (6 + s3 * s13 + s3 * s7 - s3 * C) (6 * C) (2 * s7) (C / s3) x
+        hs3_pos hx_lo hx_hi
+      · have hexp : s3 * (2 * s7) ^ 2 + (6 + s3 * s13 + s3 * s7 - s3 * C) * (2 * s7) + 6 * C =
+            28 * s3 + 12 * s7 + 2 * (s3 * s7) * s13 + 14 * s3 + (6 - 2 * (s3 * s7)) * C := by
+          linear_combination (4 * s3 + 2 * s3) * hs7_sq
+        rw [hexp]
+        nlinarith only [hC, hs3_hi, hs7_hi, hs13_hi, hs37_lo, hs37_hi]
+      · have h1 : s3 * (C / s3) ^ 2 + (6 + s3 * s13 + s3 * s7 - s3 * C) * (C / s3) + 6 * C =
+            C ^ 2 / s3 + 6 * (C / s3) + (s13 + s7 + 6) * C - C ^ 2 := by
+          field_simp [hs3_pos.ne']; ring
+        rw [h1]
+        have hcs3 : C / s3 < C * (1000 / 1732) := by rw [div_lt_iff₀ hs3_pos]; nlinarith only [hC, hs3_lo]
+        have hc2s3 : C ^ 2 / s3 < C ^ 2 * (1000 / 1732) := by rw [div_lt_iff₀ hs3_pos]; nlinarith only [hC2_pos, hs3_lo]
+        nlinarith only [hC, hcs3, hc2s3, hs7_hi, hs13_hi]
+    have heq_l : C / (s3 * x) + 1 / s3 + (x + s13) / 6 =
+        (6 * C + 6 * x + s3 * (x + s13) * x) / (6 * s3 * x) := by
+      field_simp [hs3_pos.ne', hx_pos.ne']
+    have heq_r : (C - s7) / 6 = (s3 * (C - s7) * x) / (6 * s3 * x) := by
+      field_simp [hs3_pos.ne', hx_pos.ne']
+    rw [heq_l, heq_r]
+    exact (div_lt_div_iff_of_pos_right hden).mpr (by linarith)
+  · -- Case 2b(ii)-m1 (Statement 1 for C ≥ 50; Statement 2 for C ≥ 52, hence C ≥ 67)
+    intro hx_lo hx_hi
+    have hx_pos : 0 < x := by linarith
+    have hden : 0 < 6 * s3 * x := by positivity
+    have heq_l : C / (s3 * x) + 1 / s3 + (x + 1) / (2 * s3) =
+        (6 * C + 6 * x + 3 * (x + 1) * x) / (6 * s3 * x) := by
+      field_simp [hs3_pos.ne', hx_pos.ne']; ring
+    have hhi_sq : ((C + 1) / s7) ^ 2 = (C + 1) ^ 2 / 7 := by rw [div_pow, hs7_sq]
+    have hhi_lo : (C + 1) * (1000 / 2646) < (C + 1) / s7 := by
+      rw [lt_div_iff₀ hs7_pos]; nlinarith only [hC, hs7_hi]
+    constructor
+    · have hq : 3 * x ^ 2 + (9 - s3 * s13 - s3 * C) * x + 6 * C < 0 := by
+        apply hquad_neg 3 (9 - s3 * s13 - s3 * C) (6 * C) (2 * s7) ((C + 1) / s7) x
+          (by norm_num) hx_lo hx_hi
+        · have hexp : 3 * (2 * s7) ^ 2 + (9 - s3 * s13 - s3 * C) * (2 * s7) + 6 * C =
+              84 + 18 * s7 - 2 * (s3 * s13) * s7 + (6 - 2 * (s3 * s7)) * C := by
+            linear_combination 12 * hs7_sq
+          rw [hexp]
+          nlinarith only [hC, hs7_lo, hs7_hi, hs37_lo, hs313_lo]
+        · rw [hhi_sq]
+          have hcoef_neg : 9 - s3 * s13 - s3 * C < 0 := by nlinarith only [hC, hs3_lo, hs313_lo]
+          have hterm1 : (9 - s3 * s13 - s3 * C) * ((C + 1) / s7) <
+              (9 - s3 * s13 - s3 * C) * ((C + 1) * (1000 / 2646)) :=
+            mul_lt_mul_of_neg_left hhi_lo hcoef_neg
+          have hcoef_ub : 9 - s3 * s13 - s3 * C < 9 - 624 / 100 - (1732 / 1000) * C := by
+            nlinarith only [hC, hs3_lo, hs313_lo]
+          have hterm2 : (9 - s3 * s13 - s3 * C) * ((C + 1) * (1000 / 2646)) <
+              (9 - 624 / 100 - (1732 / 1000) * C) * ((C + 1) * (1000 / 2646)) := by
+            have hpos : 0 < (C + 1) * (1000 / 2646) := by linarith
+            exact mul_lt_mul_of_pos_right hcoef_ub hpos
+          nlinarith only [hC, hterm1, hterm2]
+      have heq_r : (C + s13) / 6 = (s3 * (C + s13) * x) / (6 * s3 * x) := by
+        field_simp [hs3_pos.ne', hx_pos.ne']
+      rw [heq_l, heq_r]
+      exact (div_lt_div_iff_of_pos_right hden).mpr (by linarith)
+    · intro hC52
+      have hq : 3 * x ^ 2 + (9 + s3 * s7 - s3 * C) * x + 6 * C < 0 := by
+        apply hquad_neg 3 (9 + s3 * s7 - s3 * C) (6 * C) (2 * s7) ((C + 1) / s7) x
+          (by norm_num) hx_lo hx_hi
+        · have hexp : 3 * (2 * s7) ^ 2 + (9 + s3 * s7 - s3 * C) * (2 * s7) + 6 * C =
+              84 + 18 * s7 + 14 * s3 + (6 - 2 * (s3 * s7)) * C := by
+            linear_combination (12 + 2 * s3) * hs7_sq
+          rw [hexp]
+          nlinarith only [hC52, hs3_hi, hs7_hi, hs37_lo]
+        · rw [hhi_sq]
+          have hcoef_neg : 9 + s3 * s7 - s3 * C < 0 := by nlinarith only [hC52, hs3_lo, hs37_hi]
+          have hterm1 : (9 + s3 * s7 - s3 * C) * ((C + 1) / s7) <
+              (9 + s3 * s7 - s3 * C) * ((C + 1) * (1000 / 2646)) :=
+            mul_lt_mul_of_neg_left hhi_lo hcoef_neg
+          have hcoef_ub : 9 + s3 * s7 - s3 * C < 9 + 459 / 100 - (1732 / 1000) * C := by
+            nlinarith only [hC52, hs3_lo, hs37_hi]
+          have hterm2 : (9 + s3 * s7 - s3 * C) * ((C + 1) * (1000 / 2646)) <
+              (9 + 459 / 100 - (1732 / 1000) * C) * ((C + 1) * (1000 / 2646)) := by
+            have hpos : 0 < (C + 1) * (1000 / 2646) := by linarith
+            exact mul_lt_mul_of_pos_right hcoef_ub hpos
+          nlinarith only [hC52, hterm1, hterm2]
+      have heq_r : (C - s7) / 6 = (s3 * (C - s7) * x) / (6 * s3 * x) := by
+        field_simp [hs3_pos.ne', hx_pos.ne']
+      rw [heq_l, heq_r]
+      exact (div_lt_div_iff_of_pos_right hden).mpr (by linarith)
+  · -- Case 2b(ii)-m4-A
+    intro hx_lo hx_hi
+    have hx_pos : 0 < x := by linarith
+    have hden : 0 < 12 * s3 * x := by positivity
+    have hq : 3 * x ^ 2 + (24 + 2 * s3 * s7 - 2 * s3 * C) * x + 12 * C < 0 := by
+      apply hquad_neg 3 (24 + 2 * s3 * s7 - 2 * s3 * C) (12 * C) (2 * s7) (C / s3) x
+        (by norm_num) hx_lo hx_hi
+      · have hexp : 3 * (2 * s7) ^ 2 + (24 + 2 * s3 * s7 - 2 * s3 * C) * (2 * s7) + 12 * C =
+            84 + 48 * s7 + 28 * s3 + (12 - 4 * (s3 * s7)) * C := by
+          linear_combination (12 + 4 * s3) * hs7_sq
+        rw [hexp]
+        nlinarith only [hC, hs3_hi, hs7_hi, hs37_lo]
+      · have hdiv_sq : (C / s3) ^ 2 = C ^ 2 / 3 := by rw [div_pow, hs3_sq]
+        have h2 : (24 + 2 * s3 * s7 - 2 * s3 * C) * (C / s3) =
+            24 * (C / s3) + 2 * (s7 - C) * C := by
+          field_simp [hs3_pos.ne']; ring
+        rw [hdiv_sq, h2]
+        have hcs3 : C / s3 < C * (1000 / 1732) := by rw [div_lt_iff₀ hs3_pos]; nlinarith only [hC, hs3_lo]
+        nlinarith only [hC, hcs3, hs7_hi]
+    have heq_l : C / (s3 * x) + 1 / s3 + (x + 4) / (4 * s3) =
+        (12 * C + 12 * x + 3 * (x + 4) * x) / (12 * s3 * x) := by
+      field_simp [hs3_pos.ne', hx_pos.ne']; ring
+    have heq_r : (C - s7) / 6 = (2 * s3 * (C - s7) * x) / (12 * s3 * x) := by
+      field_simp [hs3_pos.ne', hx_pos.ne']; ring
+    rw [heq_l, heq_r]
+    exact (div_lt_div_iff_of_pos_right hden).mpr (by linarith)
+  · -- Case 3c(i)-A
+    intro hy_lo hy_hi
+    have hy_pos : 0 < y := by linarith
+    have hden : 0 < 6 * s3 * y := by positivity
+    have hq : 2 * s3 * y ^ 2 + (6 + s3 * s13 + s3 * s7 - s3 * C) * y + 3 * C < 0 := by
+      apply hquad_neg (2 * s3) (6 + s3 * s13 + s3 * s7 - s3 * C) (3 * C) s7 (C / (2 * s3)) y
+        (by linarith) hy_lo hy_hi
+      · have hexp : 2 * s3 * s7 ^ 2 + (6 + s3 * s13 + s3 * s7 - s3 * C) * s7 + 3 * C =
+            21 * s3 + 6 * s7 + (s3 * s7) * s13 + (3 - s3 * s7) * C := by
+          linear_combination (3 * s3) * hs7_sq
+        rw [hexp]
+        nlinarith only [hC, hs3_hi, hs7_hi, hs13_hi, hs37_lo, hs37_hi]
+      · have h1 : 2 * s3 * (C / (2 * s3)) ^ 2 + (6 + s3 * s13 + s3 * s7 - s3 * C) * (C / (2 * s3)) + 3 * C =
+            C ^ 2 / (2 * s3) + 3 * (C / s3) + ((s13 + s7 + 6) * C - C ^ 2) / 2 := by
+          field_simp [hs3_pos.ne']; ring
+        rw [h1]
+        have hcs3 : C / s3 < C * (1000 / 1732) := by rw [div_lt_iff₀ hs3_pos]; nlinarith only [hC, hs3_lo]
+        have hc2 : C ^ 2 / (2 * s3) < C ^ 2 * (500 / 1732) := by
+          rw [div_lt_iff₀ (by linarith : 0 < 2 * s3)]; nlinarith only [hC2_pos, hs3_lo]
+        nlinarith only [hC, hcs3, hc2, hs7_hi, hs13_hi]
+    have heq_l : C / (2 * s3 * y) + 1 / s3 + (2 * y + s13) / 6 =
+        (3 * C + 6 * y + s3 * (2 * y + s13) * y) / (6 * s3 * y) := by
+      field_simp [hs3_pos.ne', hy_pos.ne']; ring
+    have heq_r : (C - s7) / 6 = (s3 * (C - s7) * y) / (6 * s3 * y) := by
+      field_simp [hs3_pos.ne', hy_pos.ne']
+    rw [heq_l, heq_r]
+    exact (div_lt_div_iff_of_pos_right hden).mpr (by linarith)
+  · -- Case 3c(ii)-A
+    intro hy_lo hy_hi
+    have hy_pos : 0 < y := by linarith
+    have hden : 0 < 6 * s3 * y := by positivity
+    have hq : 3 * y ^ 2 + (15 + s3 * s7 - s3 * C) * y + 3 * C < 0 := by
+      apply hquad_neg 3 (15 + s3 * s7 - s3 * C) (3 * C) s7 (C / (2 * s3)) y
+        (by norm_num) hy_lo hy_hi
+      · have hexp : 3 * s7 ^ 2 + (15 + s3 * s7 - s3 * C) * s7 + 3 * C =
+            21 + 15 * s7 + 7 * s3 + (3 - s3 * s7) * C := by
+          linear_combination (3 + s3) * hs7_sq
+        rw [hexp]
+        nlinarith only [hC, hs3_hi, hs7_hi, hs37_lo]
+      · have h1 : 3 * (C / (2 * s3)) ^ 2 = C ^ 2 / 4 := by
+          rw [div_pow, mul_pow, hs3_sq]; ring
+        have h2 : (15 + s3 * s7 - s3 * C) * (C / (2 * s3)) =
+            (15 / 2 : ℝ) * (C / s3) + ((s7 - C) * C) / 2 := by
+          field_simp [hs3_pos.ne']; ring
+        rw [h1, h2]
+        have hcs3 : C / s3 < C * (1000 / 1732) := by rw [div_lt_iff₀ hs3_pos]; nlinarith only [hC, hs3_lo]
+        nlinarith only [hC, hcs3, hs7_hi]
+    have heq_l : C / (2 * s3 * y) + 1 / s3 + (y + 3) / (2 * s3) =
+        (3 * C + 6 * y + 3 * (y + 3) * y) / (6 * s3 * y) := by
+      field_simp [hs3_pos.ne', hy_pos.ne']; ring
+    have heq_r : (C - s7) / 6 = (s3 * (C - s7) * y) / (6 * s3 * y) := by
+      field_simp [hs3_pos.ne', hy_pos.ne']
+    rw [heq_l, heq_r]
+    exact (div_lt_div_iff_of_pos_right hden).mpr (by linarith)
+
+/-- **Universal Short-Weierstrass `3`-Torsion Closed Form for `G_U(P)` & Cyclotomic Trace `-1`**:
+Over ANY field `K` (`char(K) ≠ 2`; note that in characteristic `3`, a nonsingular short Weierstrass
+curve has `A ≠ 0` and `ψ₃ = -A² ≠ 0`, making the theorem vacuous there), on ANY short Weierstrass
+curve `E : y² = x³ + A x + B` with ANY `3`-torsion point `U = (x_U, y_U) ∈ E[3]*`
+(`y_U² = x_U³ + A x_U + B`, `y_U ≠ 0`, and `ψ₃(x_U) = 3 x_U⁴ + 6 A x_U² + 12 B x_U - A² = 0`)
+and ANY `P = (x, y) ∈ E` satisfying ONLY the minimal denominator conditions `t := x - x_U ≠ 0`
+and `D := t³ - 2 M t - 8 S ≠ 0` (`M := 3 x_U² + A`, `S := y_U²`):
+1. Derives all intermediate chord-addition nonvanishing conditions internally from `h2`, `hyu`, `ht`, `hD`
+   via `R₁² - 4 S y² = -4 S t³`, `(P₁ y + Q₁ y_U)(P₁ y - Q₁ y_U) = -S t³ D`, and
+   `(2 y_U y + M t + 6 S)(2 y_U y - M t - 6 S) = 4 S D`;
+2. Directly from raw Weierstrass chord addition for `P ± U`, `G_U(P) := f_U(P - U) / f_U(P + U)`
+   collapses identically to `(2 y_U y + (M t + 6 S)) / (2 y_U y - (M t + 6 S))`, with `G_U(-P) = G_U(P)⁻¹`;
+3. `G_U(P) + G_U(-P) = (2 t³ + 12 x_U t² + 8 M t + 20 S) / D` and
+   `G_U(P) + G_U(-P) + 1 = (3 x⁴ + 6 A x² + 12 B x - A²) / (t D)`;
+4. Consequently, whenever `ψ₃(x) = 0` (`x ≠ x_U`, `D ≠ 0`), `G_U(P) + G_U(-P) = -1` and
+   `G_U(P)² + G_U(P) + 1 = 0` purely algebraically (the complex Weil-pairing orientation is proved on paper). -/
+theorem universal_three_torsion_G_sum_and_weil_trace {K : Type*} [Field K]
+    {A B x y xu yu : K}
+    (h2 : (2 : K) ≠ 0)
+    (hP : y ^ 2 = x ^ 3 + A * x + B)
+    (hU : yu ^ 2 = xu ^ 3 + A * xu + B)
+    (hyu : yu ≠ 0)
+    (hpsi3U : 3 * xu ^ 4 + 6 * A * xu ^ 2 + 12 * B * xu - A ^ 2 = 0)
+    (ht : x - xu ≠ 0)
+    (hD : (x - xu) ^ 3 - 2 * (3 * xu ^ 2 + A) * (x - xu) - 8 * yu ^ 2 ≠ 0) :
+    let t : K := x - xu
+    let M : K := 3 * xu ^ 2 + A
+    let S : K := yu ^ 2
+    let fU_chord : K → K → K → K := fun px py uy =>
+      let lam := (py - uy) / (px - xu)
+      let xp := lam ^ 2 - px - xu
+      let yp := lam * (xu - xp) - uy
+      yp / (xp - xu)
+    let G : K := fU_chord x y (-yu) / fU_chord x y yu
+    let Gneg : K := fU_chord x (-y) (-yu) / fU_chord x (-y) yu
+    G = (2 * yu * y + (M * t + 6 * S)) / (2 * yu * y - (M * t + 6 * S)) ∧
+      Gneg = G⁻¹ ∧
+      G + Gneg = (2 * t ^ 3 + 12 * xu * t ^ 2 + 8 * M * t + 20 * S) / (t ^ 3 - 2 * M * t - 8 * S) ∧
+      G + Gneg + 1 = (3 * x ^ 4 + 6 * A * x ^ 2 + 12 * B * x - A ^ 2) / (t * (t ^ 3 - 2 * M * t - 8 * S)) ∧
+      (3 * x ^ 4 + 6 * A * x ^ 2 + 12 * B * x - A ^ 2 = 0 →
+        G + Gneg = -1 ∧ G ^ 2 + G + 1 = 0) := by
+  intro t M S fU_chord G Gneg
+  have hS_ne : S ≠ 0 := pow_ne_zero 2 hyu
+  have h4_ne : (4 : K) ≠ 0 := by rw [show (4 : K) = 2 * 2 by ring]; exact mul_ne_zero h2 h2
+  have hM2 : M ^ 2 = 12 * xu * S := by
+    dsimp only [M, S]; linear_combination -hpsi3U - 12 * xu * hU
+  have hy2_t : y ^ 2 = S + M * t + 3 * xu * t ^ 2 + t ^ 3 := by
+    dsimp only [t, M, S]; linear_combination hP - hU
+  have hD_t : t ^ 3 - 2 * M * t - 8 * S ≠ 0 := hD
+  set P1 : K := M * t + 4 * S
+  set Q1 : K := -(t ^ 3 + 6 * xu * t ^ 2 + 3 * M * t + 4 * S)
+  set R1 : K := M * t + 2 * S
+  -- Derive ALL four intermediate nonvanishing conditions internally from h2, hyu, ht, hD!
+  have hR_prod : (R1 - 2 * y * yu) * (R1 + 2 * y * yu) = -(4 * S * t ^ 3) := by
+    dsimp only [R1, S]; linear_combination t ^ 2 * hM2 - (4 * yu ^ 2) * hy2_t
+  have hR_prod_ne : (R1 - 2 * y * yu) * (R1 + 2 * y * yu) ≠ 0 := by
+    rw [hR_prod]
+    exact neg_ne_zero.mpr (mul_ne_zero (mul_ne_zero h4_ne hS_ne) (pow_ne_zero 3 ht))
+  have hRp : R1 - 2 * y * yu ≠ 0 := left_ne_zero_of_mul hR_prod_ne
+  have hRm : R1 + 2 * y * yu ≠ 0 := right_ne_zero_of_mul hR_prod_ne
+  have hPQ_prod : (P1 * y + Q1 * yu) * (P1 * y - Q1 * yu) = -(S * t ^ 3 * (t ^ 3 - 2 * M * t - 8 * S)) := by
+    dsimp only [P1, Q1, S]
+    linear_combination (M * t + 4 * yu ^ 2) ^ 2 * hy2_t +
+      (M * t ^ 3 + 3 * xu * t ^ 4 + t ^ 5) * hM2
+  have hPQ_prod_ne : (P1 * y + Q1 * yu) * (P1 * y - Q1 * yu) ≠ 0 := by
+    rw [hPQ_prod]
+    exact neg_ne_zero.mpr (mul_ne_zero (mul_ne_zero hS_ne (pow_ne_zero 3 ht)) hD_t)
+  have hP1p_ne : P1 * y + Q1 * yu ≠ 0 := left_ne_zero_of_mul hPQ_prod_ne
+  have hP1m_ne : P1 * y - Q1 * yu ≠ 0 := right_ne_zero_of_mul hPQ_prod_ne
+  have hf_form : ∀ (py uy : K), py ^ 2 = S + M * t + 3 * xu * t ^ 2 + t ^ 3 → uy ^ 2 = S →
+      R1 - 2 * py * uy ≠ 0 →
+      fU_chord x py uy = -(P1 * py + Q1 * uy) / (t * (R1 - 2 * py * uy)) := by
+    intro py uy hpy2 huy2 hRne
+    dsimp only [fU_chord]
+    have hx_sub : ((py - uy) / (x - xu)) ^ 2 - x - xu - xu = (R1 - 2 * py * uy) / t ^ 2 := by
+      dsimp only [t, R1, M, S]
+      field_simp [ht]
+      linear_combination hpy2 + huy2
+    rw [hx_sub]
+    have hy_num :
+        (py - uy) / (x - xu) * (xu - (((py - uy) / (x - xu)) ^ 2 - x - xu)) - uy =
+          -(P1 * py + Q1 * uy) / t ^ 3 := by
+      have hx_neg : xu - (((py - uy) / (x - xu)) ^ 2 - x - xu) = -(R1 - 2 * py * uy) / t ^ 2 := by
+        linear_combination -hx_sub
+      rw [hx_neg]
+      dsimp only [t, P1, Q1, R1, M, S]
+      field_simp [ht]
+      linear_combination (2 * uy) * hpy2 - (2 * py) * huy2
+    rw [hy_num]
+    field_simp [ht, hRne]
+  have hfPp : fU_chord x y yu = -(P1 * y + Q1 * yu) / (t * (R1 - 2 * y * yu)) :=
+    hf_form y yu hy2_t rfl hRp
+  have hfPm : fU_chord x y (-yu) = -(P1 * y - Q1 * yu) / (t * (R1 + 2 * y * yu)) := by
+    have hRne : R1 - 2 * y * (-yu) ≠ 0 := fun h0 => hRm (by linear_combination h0)
+    have h := hf_form y (-yu) hy2_t (by ring) hRne
+    rw [h]; ring
+  have hfMp : fU_chord x (-y) yu = (P1 * y - Q1 * yu) / (t * (R1 + 2 * y * yu)) := by
+    have hRne : R1 - 2 * (-y) * yu ≠ 0 := fun h0 => hRm (by linear_combination h0)
+    have h := hf_form (-y) yu (by linear_combination hy2_t) rfl hRne
+    rw [h]; ring
+  have hfMm : fU_chord x (-y) (-yu) = (P1 * y + Q1 * yu) / (t * (R1 - 2 * y * yu)) := by
+    have hRne : R1 - 2 * (-y) * (-yu) ≠ 0 := fun h0 => hRp (by linear_combination h0)
+    have h := hf_form (-y) (-yu) (by linear_combination hy2_t) (by ring) hRne
+    rw [h]; ring
+  have hfp_ne : fU_chord x y yu ≠ 0 := by
+    rw [hfPp]; exact div_ne_zero (neg_ne_zero.mpr hP1p_ne) (mul_ne_zero ht hRp)
+  have hfm_ne : fU_chord x y (-yu) ≠ 0 := by
+    rw [hfPm]; exact div_ne_zero (neg_ne_zero.mpr hP1m_ne) (mul_ne_zero ht hRm)
+  have hG_ne : G ≠ 0 := div_ne_zero hfm_ne hfp_ne
+  have hGneg_eq : Gneg = G⁻¹ := by
+    dsimp only [Gneg, G]
+    rw [hfMm, hfMp, hfPm, hfPp]
+    field_simp [ht, hRp, hRm, hP1p_ne, hP1m_ne]
+  have hU_fac : P1 * R1 + 2 * Q1 * S = -(2 * S * t ^ 3) := by
+    dsimp only [P1, Q1, R1]; linear_combination t ^ 2 * hM2
+  have hV_fac : Q1 * R1 + 2 * P1 * y ^ 2 = t ^ 3 * (M * t + 6 * S) := by
+    dsimp only [P1, Q1, R1]; linear_combination (2 * (M * t + 4 * S)) * hy2_t - t ^ 2 * hM2
+  have hnum_fac :
+      (P1 * y - Q1 * yu) * (R1 - 2 * y * yu) =
+        -(t ^ 3 * yu * (2 * yu * y + (M * t + 6 * S))) := by
+    have hexp : (P1 * y - Q1 * yu) * (R1 - 2 * y * yu) =
+        (P1 * R1 + 2 * Q1 * S) * y - (Q1 * R1 + 2 * P1 * y ^ 2) * yu := by
+      dsimp only [S]; ring
+    rw [hexp, hU_fac, hV_fac]; dsimp only [S]; ring
+  have hden_fac :
+      (P1 * y + Q1 * yu) * (R1 + 2 * y * yu) =
+        -(t ^ 3 * yu * (2 * yu * y - (M * t + 6 * S))) := by
+    have hexp : (P1 * y + Q1 * yu) * (R1 + 2 * y * yu) =
+        (P1 * R1 + 2 * Q1 * S) * y + (Q1 * R1 + 2 * P1 * y ^ 2) * yu := by
+      dsimp only [S]; ring
+    rw [hexp, hU_fac, hV_fac]; dsimp only [S]; ring
+  have hden_id :
+      (2 * yu * y + (M * t + 6 * S)) * (2 * yu * y - (M * t + 6 * S)) =
+        4 * S * (t ^ 3 - 2 * M * t - 8 * S) := by
+    dsimp only [S]; linear_combination (4 * yu ^ 2) * hy2_t - t ^ 2 * hM2
+  have hAB_ne : (2 * yu * y + (M * t + 6 * S)) * (2 * yu * y - (M * t + 6 * S)) ≠ 0 := by
+    rw [hden_id]; exact mul_ne_zero (mul_ne_zero h4_ne hS_ne) hD_t
+  have hA_ne : 2 * yu * y + (M * t + 6 * S) ≠ 0 := left_ne_zero_of_mul hAB_ne
+  have hB_ne : 2 * yu * y - (M * t + 6 * S) ≠ 0 := right_ne_zero_of_mul hAB_ne
+  have hG_closed : G = (2 * yu * y + (M * t + 6 * S)) / (2 * yu * y - (M * t + 6 * S)) := by
+    have hG_rat : G = ((P1 * y - Q1 * yu) * (R1 - 2 * y * yu)) /
+        ((P1 * y + Q1 * yu) * (R1 + 2 * y * yu)) := by
+      dsimp only [G]; rw [hfPm, hfPp]
+      rw [div_div_div_eq, div_eq_div_iff
+        (mul_ne_zero (mul_ne_zero ht hRm) (neg_ne_zero.mpr hP1p_ne))
+        (mul_ne_zero hP1p_ne hRm)]
+      ring
+    rw [hG_rat, hnum_fac, hden_fac, neg_div_neg_eq]
+    have hfac_ne : t ^ 3 * yu ≠ 0 := mul_ne_zero (pow_ne_zero 3 ht) hyu
+    rw [div_eq_div_iff (mul_ne_zero hfac_ne hB_ne) hB_ne]; ring
+  have hsum : G + Gneg = (2 * t ^ 3 + 12 * xu * t ^ 2 + 8 * M * t + 20 * S) / (t ^ 3 - 2 * M * t - 8 * S) := by
+    rw [hGneg_eq, hG_closed]
+    have h4S_ne : 4 * S ≠ 0 := mul_ne_zero h4_ne hS_ne
+    have hnum_id :
+        (2 * yu * y + (M * t + 6 * S)) ^ 2 + (2 * yu * y - (M * t + 6 * S)) ^ 2 =
+          4 * S * (2 * t ^ 3 + 12 * xu * t ^ 2 + 8 * M * t + 20 * S) := by
+      dsimp only [S]; linear_combination (8 * yu ^ 2) * hy2_t + (2 * t ^ 2) * hM2
+    have hcomb :
+        (2 * yu * y + (M * t + 6 * S)) / (2 * yu * y - (M * t + 6 * S)) +
+          ((2 * yu * y + (M * t + 6 * S)) / (2 * yu * y - (M * t + 6 * S)))⁻¹ =
+          ((2 * yu * y + (M * t + 6 * S)) ^ 2 + (2 * yu * y - (M * t + 6 * S)) ^ 2) /
+            ((2 * yu * y + (M * t + 6 * S)) * (2 * yu * y - (M * t + 6 * S))) := by
+      field_simp [hA_ne, hB_ne]
+    rw [hcomb, hnum_id, hden_id]
+    rw [div_eq_div_iff (mul_ne_zero h4S_ne hD_t) hD_t]; ring
+  have hpsi3_id :
+      3 * (t ^ 3 + 4 * xu * t ^ 2 + 2 * M * t + 4 * S) * t =
+        3 * x ^ 4 + 6 * A * x ^ 2 + 12 * B * x - A ^ 2 := by
+    dsimp only [t, M, S]
+    linear_combination -hpsi3U + (12 * (x - xu)) * hU
+  have hsum1 : G + Gneg + 1 =
+      (3 * x ^ 4 + 6 * A * x ^ 2 + 12 * B * x - A ^ 2) / (t * (t ^ 3 - 2 * M * t - 8 * S)) := by
+    rw [hsum, ← hpsi3_id]
+    rw [div_add_one hD_t, div_eq_div_iff hD_t (mul_ne_zero ht hD_t)]; ring
+  refine ⟨hG_closed, hGneg_eq, hsum, hsum1, ?_⟩
+  intro hpsi3x
+  have hGsum_m1 : G + Gneg = -1 := by
+    have h0 : G + Gneg + 1 = 0 := by rw [hsum1, hpsi3x, zero_div]
+    linear_combination h0
+  refine ⟨hGsum_m1, ?_⟩
+  rw [hGneg_eq] at hGsum_m1
+  have hmul := congrArg (fun z => G * z) hGsum_m1
+  rw [mul_add, mul_inv_cancel₀ hG_ne] at hmul
+  linear_combination hmul
+
+/-- **Exhaustive Classification of Principal-Norm-3 Fundamental Imaginary Quadratic Discriminants**:
+For an integer `d ≥ 3` obeying the fundamental discriminant congruence `d ≡ 3 (mod 4)` or
+`d = 4 m` with `m ≡ 1, 2 (mod 4)`, there exist integers `x, y` with `y ≥ 1`, `2 ∣ (x - d y)`, and
+`x² + d y² = 12` **if and only if** `d ∈ {3, 8, 11}`. -/
+theorem principal_norm3_discriminants_exhaustive (d : ℤ)
+    (hd3 : 3 ≤ d)
+    (hfund : d % 4 = 3 ∨ (d % 4 = 0 ∧ ((d / 4) % 4 = 1 ∨ (d / 4) % 4 = 2))) :
+    (∃ x y : ℤ, 1 ≤ y ∧ 2 ∣ (x - d * y) ∧ x ^ 2 + d * y ^ 2 = 12) ↔
+      (d = 3 ∨ d = 8 ∨ d = 11) := by
+  constructor
+  · rintro ⟨x, y, hy, hpar, hnorm⟩
+    have hy_sq : y ^ 2 ≤ 4 := by nlinarith [sq_nonneg x]
+    have hy_le : y ≤ 2 := by nlinarith
+    have hy_cases : y = 1 ∨ y = 2 := by omega
+    rcases hy_cases with rfl | rfl
+    · have hx2 : x ^ 2 ≤ 9 := by linarith
+      have hx_bd : -3 ≤ x ∧ x ≤ 3 := ⟨by nlinarith, by nlinarith⟩
+      have hx_cases : x = -3 ∨ x = -2 ∨ x = -1 ∨ x = 0 ∨ x = 1 ∨ x = 2 ∨ x = 3 := by omega
+      rcases hfund with h3 | ⟨h0, hm⟩
+      · rcases hx_cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> omega
+      · rcases hx_cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> omega
+    · have hd_le : d ≤ 3 := by nlinarith [sq_nonneg x]
+      left; omega
+  · rintro (rfl | rfl | rfl)
+    · exact ⟨3, 1, by norm_num, by norm_num, by norm_num⟩
+    · exact ⟨2, 1, by norm_num, by norm_num, by norm_num⟩
+    · exact ⟨1, 1, by norm_num, by norm_num, by norm_num⟩
+
+/-- **Unconditional `𝒪_D`-Integrality & Exact Ideal-Square Divisibility of `𝒥_{D,+}(-1, c)` on `D = -8` and `D = -11`**:
+1. On `D = -8` (`𝒪_{-8} = ℤ[√-2]`, `π₃ = 1 + √-2`, `π̄₃ = 1 - √-2`, `π̄₃² = -1 - 2 √-2`):
+   - for `c = a + b √-2` with `a` odd, `b` even, and `c ≡ ε (mod π₃)` (`3 ∣ (a - b - ε)`),
+     both coordinates of `-π̄₃ (c̄ - ε)` are even AND the quotient `-π̄₃ (c̄ - ε) / 2` equals
+     `π̄₃² (h₀ + h₁ √-2)` for explicit integers `h₀, h₁ ∈ ℤ` (certifying `∈ π̄₃² ℤ[√-2]`, not merely `9 ∣ N`!);
+   - for `a, b` odd (`c ≡ 1 + √-2 (mod 2)`), both coordinates of `-(π̄₃ c̄ + ε)` are even (`∈ ℤ[√-2]`).
+2. On `D = -11` (`𝒪_{-11} = ℤ[τ₁₁]`, `τ₁₁² = τ₁₁ - 3`, `τ̄₁₁ = 1 - τ₁₁`, `τ̄₁₁² = -2 - τ₁₁`):
+   - for `c = a + b τ₁₁` with `a` odd, `b` even, and `c ≡ ε (mod τ₁₁)` (`3 ∣ (a - ε)`),
+     both coordinates of `-τ̄₁₁ (c̄ - ε)` are even AND the quotient `-τ̄₁₁ (c̄ - ε) / 2` equals
+     `τ̄₁₁² (h₀ + h₁ τ₁₁)` for explicit integers `h₀, h₁ ∈ ℤ` (certifying `∈ τ̄₁₁² 𝒪_{-11}`!);
+   - in the remaining two odd classes `(a, b) mod 2 ∈ {(1, 1), (0, 1)}`, both coordinates of the
+     numerator are even (`∈ 𝒪_{-11}`). -/
+theorem principal_norm3_d8_d11_closed_form_integrality (a b ε : ℤ) (hε : ε = 1 ∨ ε = -1) :
+    -- D = -8: -(1 - √-2)((a - ε) - b √-2) = (-(a - ε) + 2 b) + (a - ε + b) √-2
+    --         π̄₃² (h0 + h1 √-2) = (-1 - 2 √-2)(h0 + h1 √-2) = (-h0 + 4 h1) + (-2 h0 - h1) √-2
+    (a % 2 = 1 → b % 2 = 0 → (a - b - ε) % 3 = 0 →
+      2 ∣ (-(a - ε) + 2 * b) ∧ 2 ∣ (a - ε + b) ∧
+        ∃ h0 h1 : ℤ,
+          (-(a - ε) + 2 * b) / 2 = -h0 + 4 * h1 ∧
+          (a - ε + b) / 2 = -2 * h0 - h1) ∧
+    (a % 2 = 1 → b % 2 = 1 →
+      2 ∣ (-a + 2 * b - ε) ∧ 2 ∣ (a + b)) ∧
+    -- D = -11: -(1 - τ₁₁)((a - ε) + b(1 - τ₁₁)) = (-(a - ε) + 2 b) + (a - ε + b) τ₁₁
+    --          τ̄₁₁² (h0 + h1 τ₁₁) = (-2 - τ₁₁)(h0 + h1 τ₁₁) = (-2 h0 + 3 h1) + (-h0 - 3 h1) τ₁₁
+    (a % 2 = 1 → b % 2 = 0 → (a - ε) % 3 = 0 →
+      2 ∣ (-(a - ε) + 2 * b) ∧ 2 ∣ (a - ε + b) ∧
+        ∃ h0 h1 : ℤ,
+          (-(a - ε) + 2 * b) / 2 = -2 * h0 + 3 * h1 ∧
+          (a - ε + b) / 2 = -h0 - 3 * h1) ∧
+    (a % 2 = 1 → b % 2 = 1 →
+      2 ∣ (-a + 2 * b + ε) ∧ 2 ∣ (a + b)) ∧
+    (a % 2 = 0 → b % 2 = 1 →
+      2 ∣ (-a + 2 * b - 2 * ε) ∧ 2 ∣ (a + b + ε)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro ha hb h3
+    have hε_odd : ε % 2 = 1 := by rcases hε with rfl | rfl <;> omega
+    refine ⟨by omega, by omega, ?_⟩
+    obtain ⟨u, hu⟩ : ∃ u : ℤ, a - ε = 2 * u := ⟨(a - ε) / 2, by omega⟩
+    obtain ⟨v, hv⟩ : ∃ v : ℤ, b = 2 * v := ⟨b / 2, by omega⟩
+    have hq1 : (-(a - ε) + 2 * b) / 2 = -u + 2 * v := by omega
+    have hq2 : (a - ε + b) / 2 = u + v := by omega
+    have h3uv : 3 ∣ (u - v) := by omega
+    obtain ⟨k, hk⟩ := h3uv
+    have hu_eq : u = v + 3 * k := by linarith
+    refine ⟨-(k + v), -k, ?_, ?_⟩
+    · rw [hq1, hu_eq]; ring
+    · rw [hq2, hu_eq]; ring
+  · intro ha hb
+    rcases hε with rfl | rfl <;> constructor <;> omega
+  · intro ha hb h3
+    have hε_odd : ε % 2 = 1 := by rcases hε with rfl | rfl <;> omega
+    refine ⟨by omega, by omega, ?_⟩
+    obtain ⟨u, hu⟩ : ∃ u : ℤ, a - ε = 2 * u := ⟨(a - ε) / 2, by omega⟩
+    obtain ⟨v, hv⟩ : ∃ v : ℤ, b = 2 * v := ⟨b / 2, by omega⟩
+    have hq1 : (-(a - ε) + 2 * b) / 2 = -u + 2 * v := by omega
+    have hq2 : (a - ε + b) / 2 = u + v := by omega
+    have h3u : 3 ∣ u := by omega
+    obtain ⟨k, hk⟩ := h3u
+    refine ⟨-v, -k, ?_, ?_⟩
+    · rw [hq1, hk]; ring
+    · rw [hq2, hk]; ring
+  · intro ha hb
+    rcases hε with rfl | rfl <;> constructor <;> omega
+  · intro ha hb
+    rcases hε with rfl | rfl <;> constructor <;> omega
+
+/-- **Pure Algebraic Base Certificate for `E_{-11}` at `c = -2 + τ₁₁` (`N(c) = 5`)**:
+Over ANY field `K` (`char(K) ≠ 2, 3, 5, 11`) containing `s` with `s² = -11`, on the `j = -32768`
+CM elliptic curve `E_{-11} : Y² = X³ - 264 X + 1694` with `τ₁₁ = (1 + s)/2` and `3`-torsion
+abscissa `x_U = 11 - s` (`M = 3 x_U² - 264`, `S = x_U³ - 264 x_U + 1694`):
+1. `ψ₃(x_U) = 0` and `M² = 12 x_U S`;
+2. Vélu's `3`-isogeny image curve `(A', B') = (A - 10 M, B - 28 S - 14 x_U M)` satisfies
+   `A' = τ₁₁⁴ A` and `B' = τ₁₁⁶ B`;
+3. For ANY two roots `x₁, x₂ ∈ K` of the quadratic `Q₅(X) = X² - (11 + 3 s) X + (176 + 132 s) / 5`
+   (whose discriminant `(11 + 3 s)² - 4 (176 + 132 s) / 5 = -198 (3 + s) / 5 ≠ 0` ensures `x₁ ≠ x₂`):
+   - `ψ₅(x₁) = 0` and `ψ₅(x₂) = 0`;
+   - the cleared-denominator Vélu/duplication polynomial vanishes at both `x₁` and `x₂`;
+   - summing the universal `3`-torsion rational trace `R_U(x) = N_U(x) / D_U(x)` over `x₁, x₂`
+     yields `R_U(x₁) + R_U(x₂) = 1 - τ₁₁` and `-4 + R_U(x₁) + R_U(x₂) = τ₁₁ (-2 + τ₁₁)`.
+   (The invariant-differential normalization `(ι ∘ φ)*Ω = τ₁₁ Ω` and norm-`9` exclusion of
+   `ker[2 + τ₁₁]` are proved on paper.) -/
+theorem e11_velu_kernel_and_n5_base_trace {K : Type*} [Field K]
+    {s x1 x2 : K}
+    (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K) ≠ 0) (h11 : (11 : K) ≠ 0)
+    (hs : s ^ 2 = -11)
+    (hsum : x1 + x2 = 11 + 3 * s)
+    (hprod : x1 * x2 = (176 + 132 * s) / 5) :
+    let A : K := -264
+    let B : K := 1694
+    let τ : K := (1 + s) / 2
+    let xu : K := 11 - s
+    let M : K := 3 * xu ^ 2 + A
+    let S : K := xu ^ 3 + A * xu + B
+    let psi5 : K → K := fun x =>
+      16 * (2 * x ^ 6 + 10 * A * x ^ 4 + 40 * B * x ^ 3 - 10 * A ^ 2 * x ^ 2 -
+        8 * A * B * x - 2 * A ^ 3 - 16 * B ^ 2) * (x ^ 3 + A * x + B) ^ 2 -
+        (3 * x ^ 4 + 6 * A * x ^ 2 + 12 * B * x - A ^ 2) ^ 3
+    let velu_eq_dup : K → K := fun x =>
+      4 * (x ^ 3 + A * x + B) * (x * (x - xu) ^ 2 + 2 * M * (x - xu) + 4 * S) -
+        τ ^ 2 * (x - xu) ^ 2 * (x ^ 4 - 2 * A * x ^ 2 - 8 * B * x + A ^ 2)
+    let N_U : K → K := fun x =>
+      let t := x - xu
+      2 * t ^ 3 + 12 * xu * t ^ 2 + 8 * M * t + 20 * S
+    let D_U : K → K := fun x =>
+      let t := x - xu
+      t ^ 3 - 2 * M * t - 8 * S
+    (3 * xu ^ 4 + 6 * A * xu ^ 2 + 12 * B * xu - A ^ 2 = 0) ∧
+      (M ^ 2 = 12 * xu * S) ∧
+      (A - 10 * M = τ ^ 4 * A ∧ B - 28 * S - 14 * xu * M = τ ^ 6 * B) ∧
+      (psi5 x1 = 0 ∧ psi5 x2 = 0) ∧
+      (velu_eq_dup x1 = 0 ∧ velu_eq_dup x2 = 0) ∧
+      (D_U x1 ≠ 0 ∧ D_U x2 ≠ 0 ∧
+        N_U x1 / D_U x1 + N_U x2 / D_U x2 = 1 - τ ∧
+        -4 + (N_U x1 / D_U x1 + N_U x2 / D_U x2) = τ * (-2 + τ)) := by
+  intro A B τ xu M S psi5 velu_eq_dup N_U D_U
+  have hs3 : s ^ 3 = -11 * s := by linear_combination s * hs
+  have hs4 : s ^ 4 = 121 := by linear_combination (s ^ 2 - 11) * hs
+  have hs5 : s ^ 5 = 121 * s := by linear_combination s * hs4
+  have hs6 : s ^ 6 = -1331 := by linear_combination s * hs5 + 121 * hs
+  have hs7 : s ^ 7 = -1331 * s := by linear_combination s * hs6
+  have hs8 : s ^ 8 = 14641 := by linear_combination s * hs7 - 1331 * hs
+  have hx1_q : x1 ^ 2 - (11 + 3 * s) * x1 + (176 + 132 * s) / 5 = 0 := by
+    linear_combination x1 * hsum - hprod
+  have hx2_q : x2 ^ 2 - (11 + 3 * s) * x2 + (176 + 132 * s) / 5 = 0 := by
+    linear_combination x2 * hsum - hprod
+  have hx1_eq : x1 ^ 2 = (11 + 3 * s) * x1 - (176 + 132 * s) / 5 := by linear_combination hx1_q
+  have hx2_eq : x2 ^ 2 = (11 + 3 * s) * x2 - (176 + 132 * s) / 5 := by linear_combination hx2_q
+  have hvelu_zero : ∀ x : K, x ^ 2 = (11 + 3 * s) * x - (176 + 132 * s) / 5 → velu_eq_dup x = 0 := by
+    intro x hx2
+    have hx3 : x ^ 3 = ((11 + 3 * s) ^ 2 - (176 + 132 * s) / 5) * x -
+        (11 + 3 * s) * ((176 + 132 * s) / 5) := by
+      calc x ^ 3 = x * x ^ 2 := by ring
+        _ = x * ((11 + 3 * s) * x - (176 + 132 * s) / 5) := by rw [hx2]
+        _ = (11 + 3 * s) * x ^ 2 - ((176 + 132 * s) / 5) * x := by ring
+        _ = (11 + 3 * s) * ((11 + 3 * s) * x - (176 + 132 * s) / 5) - ((176 + 132 * s) / 5) * x := by rw [hx2]
+        _ = _ := by ring
+    dsimp only [velu_eq_dup, A, B, τ, xu, M, S]
+    have hx4 : x ^ 4 = x ^ 2 * x ^ 2 := by ring
+    have hx5 : x ^ 5 = x ^ 2 * x ^ 3 := by ring
+    have hx6 : x ^ 6 = x ^ 3 * x ^ 3 := by ring
+    ring_nf
+    simp only [hx6, hx5, hx4, hx3, hx2]
+    ring_nf
+    simp only [hx2]
+    ring_nf
+    simp only [hs7, hs6, hs5, hs4, hs3, hs]
+    field_simp [h2, h5]
+    ring
+  have hpsi5_zero : ∀ x : K, x ^ 2 = (11 + 3 * s) * x - (176 + 132 * s) / 5 → psi5 x = 0 := by
+    intro x hx2
+    set p : K := 11 + 3 * s
+    set q : K := (176 + 132 * s) / 5
+    dsimp only [psi5, A, B]
+    have h2' : x ^ 2 = p * x - q := hx2
+    have h3' : x ^ 3 = (p ^ 2 - q) * x - p * q := by
+      rw [show x ^ 3 = x * x ^ 2 by ring, h2']; ring_nf; rw [h2']; ring
+    have h4' : x ^ 4 = ((p ^ 2 - q) * p - p * q) * x - (p ^ 2 - q) * q := by
+      rw [show x ^ 4 = x * x ^ 3 by ring, h3']; ring_nf; rw [h2']; ring
+    have h12_1 : (2 * x ^ 6 + 10 * (-264) * x ^ 4 + 40 * 1694 * x ^ 3 - 10 * (-264) ^ 2 * x ^ 2 -
+        8 * (-264) * 1694 * x - 2 * (-264) ^ 3 - 16 * 1694 ^ 2) =
+        (2 * (x ^ 3) ^ 2 - 2640 * x ^ 4 + 67760 * x ^ 3 - 696960 * x ^ 2 + 3577728 * x - 9114688) := by ring
+    rw [h12_1, h4', h3', h2']
+    ring_nf
+    have hx4_2 : x ^ 4 = x ^ 2 * x ^ 2 := by ring
+    have hx3_2 : x ^ 3 = x * x ^ 2 := by ring
+    simp only [hx4_2, hx3_2, h2']
+    ring_nf
+    simp only [h2']
+    dsimp only [p, q]
+    field_simp [h5]
+    ring_nf
+    have hs9 : s ^ 9 = 14641 * s := by linear_combination s * hs8
+    have hs10 : s ^ 10 = -161051 := by linear_combination s * hs9 + 14641 * hs
+    have hs11 : s ^ 11 = -161051 * s := by linear_combination s * hs10
+    simp only [hs11, hs10, hs9, hs8, hs7, hs6, hs5, hs4, hs3, hs]
+    ring
+  refine ⟨?_, ?_, ⟨?_, ?_⟩, ⟨hpsi5_zero x1 hx1_eq, hpsi5_zero x2 hx2_eq⟩,
+    ⟨hvelu_zero x1 hx1_eq, hvelu_zero x2 hx2_eq⟩, ?_⟩
+  · dsimp only [xu, A, B]; ring_nf; simp only [hs4, hs3, hs]; ring
+  · dsimp only [M, S, xu, A, B]; ring_nf; simp only [hs4, hs3, hs]; ring
+  · dsimp only [A, M, τ, xu]; field_simp [h2]; ring_nf; simp only [hs4, hs3, hs]; ring
+  · dsimp only [B, S, M, τ, xu]; field_simp [h2]; ring_nf; simp only [hs6, hs5, hs4, hs3, hs]; ring
+  · -- First reduce N_U(x) and D_U(x) individually to degree-1 expressions modulo Q_5(x)
+    set p : K := 11 + 3 * s
+    set q : K := (176 + 132 * s) / 5
+    set d1 : K := (p ^ 2 - q) - 3 * xu * p + 3 * xu ^ 2 - 2 * M
+    set d0 : K := (3 * xu - p) * q - xu ^ 3 + 2 * M * xu - 8 * S
+    set n1 : K := 2 * (p ^ 2 - q) + 6 * xu * p - 18 * xu ^ 2 + 8 * M
+    set n0 : K := (-2 * p - 6 * xu) * q + 10 * xu ^ 3 - 8 * M * xu + 20 * S
+    have hD_eq : ∀ x : K, x ^ 2 = p * x - q → D_U x = d1 * x + d0 := by
+      intro x hx2
+      have hx3 : x ^ 3 = (p ^ 2 - q) * x - p * q := by linear_combination (x + p) * hx2
+      dsimp only [D_U, d1, d0]
+      calc (x - xu) ^ 3 - 2 * M * (x - xu) - 8 * S
+          = x ^ 3 - 3 * xu * x ^ 2 + (3 * xu ^ 2 - 2 * M) * x - xu ^ 3 + 2 * M * xu - 8 * S := by ring
+        _ = _ := by rw [hx3, hx2]; ring
+    have hN_eq : ∀ x : K, x ^ 2 = p * x - q → N_U x = n1 * x + n0 := by
+      intro x hx2
+      have hx3 : x ^ 3 = (p ^ 2 - q) * x - p * q := by linear_combination (x + p) * hx2
+      dsimp only [N_U, n1, n0]
+      calc 2 * (x - xu) ^ 3 + 12 * xu * (x - xu) ^ 2 + 8 * M * (x - xu) + 20 * S
+          = 2 * x ^ 3 + 6 * xu * x ^ 2 + (-18 * xu ^ 2 + 8 * M) * x +
+              10 * xu ^ 3 - 8 * M * xu + 20 * S := by ring
+        _ = _ := by rw [hx3, hx2]; ring
+    have hD_prod_sym : D_U x1 * D_U x2 = d1 ^ 2 * q + d1 * d0 * p + d0 ^ 2 := by
+      rw [hD_eq x1 hx1_eq, hD_eq x2 hx2_eq]
+      linear_combination (d1 ^ 2) * hprod + (d1 * d0) * hsum
+    have hND_sum_sym : N_U x1 * D_U x2 + N_U x2 * D_U x1 =
+        2 * n1 * d1 * q + (n1 * d0 + n0 * d1) * p + 2 * n0 * d0 := by
+      rw [hN_eq x1 hx1_eq, hN_eq x2 hx2_eq, hD_eq x1 hx1_eq, hD_eq x2 hx2_eq]
+      linear_combination (2 * n1 * d1) * hprod + (n1 * d0 + n0 * d1) * hsum
+    have hD_prod_id : D_U x1 * D_U x2 * (9 + 2 * s) = 2 ^ 6 * 3 ^ 6 * 11 ^ 3 := by
+      rw [hD_prod_sym]
+      dsimp only [d1, d0, p, q, A, B, xu, M, S]
+      field_simp [h5]
+      ring_nf
+      simp only [hs7, hs6, hs5, hs4, hs3, hs]
+      ring
+    have hD_prod_ne : D_U x1 * D_U x2 ≠ 0 := by
+      intro h0
+      rw [h0, zero_mul] at hD_prod_id
+      have hne : (2 : K) ^ 6 * 3 ^ 6 * 11 ^ 3 ≠ 0 :=
+        mul_ne_zero (mul_ne_zero (pow_ne_zero 6 h2) (pow_ne_zero 6 h3)) (pow_ne_zero 3 h11)
+      exact hne hD_prod_id.symm
+    have hD1_ne : D_U x1 ≠ 0 := left_ne_zero_of_mul hD_prod_ne
+    have hD2_ne : D_U x2 ≠ 0 := right_ne_zero_of_mul hD_prod_ne
+    have htr : N_U x1 * D_U x2 + N_U x2 * D_U x1 = (1 - τ) * (D_U x1 * D_U x2) := by
+      rw [hND_sum_sym, hD_prod_sym]
+      dsimp only [n1, n0, d1, d0, p, q, A, B, τ, xu, M, S]
+      field_simp [h2, h5]
+      ring_nf
+      simp only [hs7, hs6, hs5, hs4, hs3, hs]
+      ring
+    have hdiv : N_U x1 / D_U x1 + N_U x2 / D_U x2 = 1 - τ := by
+      field_simp [hD1_ne, hD2_ne]
+      linear_combination htr
+    have htau_id : -4 + (1 - τ) = τ * (-2 + τ) := by
+      dsimp only [τ]; field_simp [h2]; linear_combination -hs
+    exact ⟨hD1_ne, hD2_ne, hdiv, by rw [hdiv]; exact htau_id⟩
+
+end LargeValueShellsAndPrincipalNorm3
+
 end Paper2.HolomorphicReciprocity
