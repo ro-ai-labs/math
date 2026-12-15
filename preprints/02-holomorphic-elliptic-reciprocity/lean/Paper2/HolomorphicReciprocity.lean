@@ -4471,4 +4471,267 @@ theorem rational_i3_equals_dedekind_F3
 
 end LargeValueShellsAndPrincipalNorm3
 
+/-! ## Section 10: Unified `(a, b)`-Quasi-Periodicity and General Eisenstein Inverse Theorem
+
+Formalizes the exact involution-dual shift factorizations (both odd-`a` and even-`a` cases,
+valid across arbitrary commutative integral domains including composite moduli with
+`gcd(a, b, c) > 1`), the elementary `2 × 2` Euclidean-step matrix entry bounds (`≤ 9 |c_j|/|c_{j+1}|`)
+and telescoping product cancellation, and the Stage-2 effective bootstrap, discrete shell locking,
+and sharpness inequalities for the `c_t = 1 - 12 m t` family. -/
+
+section GeneralInverseTheorem
+
+/-- **Unified `(a, b)` Involution-Dual Shift Factorization (Odd-`a` and Even-`a` Cases)**:
+Over any commutative integral domain `R`:
+1. (*Odd-`a` dual shift*) If `b * A - d * c = a`, `A * A' - 2 = m * c`, `a * A' - d' * c = 2 * b`,
+   and `c ≠ 0`, then `b * m = d * A' + d'`, and for every `t : R` the shifted triple
+   `(c_q, A_q, A'_q) = (c + t * a * b, A + t * a * d, A' + t * b * d')` preserves both linear
+   relations and obeys the exact factorization `A_q * A'_q - 2 = (m + t * d * d') * c_q`.
+2. (*Even-`a` dual shift, `a = 2 a'`*) If `(2 : R) ≠ 0`, `c ≠ 0`, `b * A - d * c = 2 * a'`,
+   `A * A' - 2 = m * c`, and `a' * A' - d' * c = b`, then `b * m = d * A' + 2 * d'`, and for
+   every `t : R` the shifted triple `(c_q, A_q, A'_q) = (c + t * a' * b, A + t * a' * d,
+   A' + t * b * d')` preserves both linear relations and obeys
+   `A_q * A'_q - 2 = (m + t * d * d') * c_q`. -/
+theorem unified_ab_involution_dual_factorization {R : Type*} [CommRing R] [IsDomain R] :
+    (∀ a b d c A A' m d' t : R, c ≠ 0 →
+      b * A - d * c = a → A * A' - 2 = m * c → a * A' - d' * c = 2 * b →
+      b * m = d * A' + d' ∧
+      b * (A + t * a * d) - d * (c + t * a * b) = a ∧
+      a * (A' + t * b * d') - d' * (c + t * a * b) = 2 * b ∧
+      (A + t * a * d) * (A' + t * b * d') - 2 = (m + t * d * d') * (c + t * a * b)) ∧
+    (∀ a' b d c A A' m d' t : R, (2 : R) ≠ 0 → c ≠ 0 →
+      b * A - d * c = 2 * a' → A * A' - 2 = m * c → a' * A' - d' * c = b →
+      b * m = d * A' + 2 * d' ∧
+      b * (A + t * a' * d) - d * (c + t * a' * b) = 2 * a' ∧
+      a' * (A' + t * b * d') - d' * (c + t * a' * b) = b ∧
+      (A + t * a' * d) * (A' + t * b * d') - 2 = (m + t * d * d') * (c + t * a' * b)) := by
+  constructor
+  · intro a b d c A A' m d' t hc h1 h2 h3
+    have hbm_c : (b * m - (d * A' + d')) * c = 0 := by
+      linear_combination (-b) * h2 + A' * h1 + h3
+    have hbm : b * m = d * A' + d' := sub_eq_zero.mp ((mul_eq_zero.mp hbm_c).resolve_right hc)
+    refine ⟨hbm, ?_, ?_, ?_⟩
+    · linear_combination h1
+    · linear_combination h3
+    · have hmid : a * d * A' + b * d' * A = m * a * b + d * d' * c := by
+        linear_combination (-d * A') * h1 - b * A * hbm + b * m * h1 + d * c * hbm
+      linear_combination h2 + t * hmid
+  · intro a' b d c A A' m d' t h2ne hc h1 h2 h3
+    have hbm_c : (b * m - (d * A' + 2 * d')) * c = 0 := by
+      linear_combination (-b) * h2 + A' * h1 + 2 * h3
+    have hbm : b * m = d * A' + 2 * d' := sub_eq_zero.mp ((mul_eq_zero.mp hbm_c).resolve_right hc)
+    refine ⟨hbm, ?_, ?_, ?_⟩
+    · linear_combination h1
+    · linear_combination h3
+    · have hmid2 : 2 * (a' * d * A' + b * d' * A - (m * a' * b + d * d' * c)) = 0 := by
+        linear_combination (-d * A') * h1 - b * A * hbm + b * m * h1 + d * c * hbm
+      have hmid : a' * d * A' + b * d' * A = m * a' * b + d * d' * c :=
+        sub_eq_zero.mp ((mul_eq_zero.mp hmid2).resolve_left h2ne)
+      linear_combination h2 + t * hmid
+
+/-- **Euclidean-Step Matrix Entry Bounds and Quotient-Cancellation Inequality**:
+Certifies the real-algebraic entry bounds for every step `E_j` of the `O(log N(c))`
+Eisenstein–Euclidean algorithm (`≤ 2 C/C'` odd, `≤ 5 C/C'` even, `≤ 9 C/C'` corner), together
+with the quotient-inversion step `|a| |b| ≤ (4 I · 18^(I - 1)) / (√3 · δ)` when `Q ≥ δ C / (2 I)`
+and `C ≥ 4 I / (√3 · δ)`. -/
+theorem euclidean_step_matrix_entry_bounds :
+    (∀ C C' a : ℝ, 0 < C' → C' ≤ a → a < C →
+      (C / a + 1 ≤ 2 * (C / C')) ∧
+      (a / C' + 1 ≤ 2 * (C / C')) ∧
+      (1 + (C / a + 1) * (a / C' + 1) ≤ 5 * (C / C'))) ∧
+    (∀ C C' r : ℝ, 0 < C' → C' ≤ 2 * r → r < (2 / 5 : ℝ) * C → C' < C →
+      let Mq := C / r + 2
+      let Mmu := 1 + r / C'
+      let P := Mmu * Mq
+      (Mq ≤ 4 * (C / C')) ∧
+      (1 + Mq ≤ 5 * (C / C')) ∧
+      (1 + P ≤ 7 * (C / C')) ∧
+      (Mmu + (1 + P) ≤ 9 * (C / C'))) ∧
+    (∀ C Ci Q δ I Bpow : ℝ, 0 < C → 0 < Ci → 0 < δ → 1 ≤ I → 0 < Bpow →
+      Q ≥ δ * C / (2 * I) → C ≥ 4 * I / (Real.sqrt 3 * δ) →
+      (0 < Real.sqrt 3 * Q - 1) ∧
+      ((Ci / (Real.sqrt 3 * Q - 1)) * (Bpow * (C / Ci)) ≤
+        4 * I * Bpow / (Real.sqrt 3 * δ))) := by
+  have hsq3_pos : (0 : ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
+  refine ⟨?_, ?_, ?_⟩
+  · intro C C' a hC' hC'a haC
+    have ha_pos : 0 < a := lt_of_lt_of_le hC' hC'a
+    have h1 : C / a ≤ C / C' := div_le_div_of_nonneg_left (by linarith) hC' hC'a
+    have h2 : a / C' ≤ C / C' := div_le_div_of_nonneg_right (le_of_lt haC) (le_of_lt hC')
+    have h3 : (1 : ℝ) ≤ C / C' := (one_le_div hC').mpr (by linarith)
+    have hprod : (C / a) * (a / C') = C / C' := by field_simp [ne_of_gt ha_pos, ne_of_gt hC']
+    refine ⟨by linarith, by linarith, ?_⟩
+    nlinarith [h1, h2, h3, hprod]
+  · intro C C' r hC' hC'2r hrC hC'C
+    dsimp only
+    have hr_pos : 0 < r := by linarith
+    have hC_pos : 0 < C := lt_trans hC' hC'C
+    have hCr : C / r ≤ 2 * (C / C') := by
+      have : C / (2 * r) ≤ C / C' := div_le_div_of_nonneg_left (le_of_lt hC_pos) hC' hC'2r
+      have hdiv : C / (2 * r) = (C / r) / 2 := by ring
+      linarith
+    have hrC' : r / C' ≤ (2 / 5 : ℝ) * (C / C') := by
+      have : r / C' < ((2 / 5 : ℝ) * C) / C' := div_lt_div_of_pos_right hrC hC'
+      have hdiv : ((2 / 5 : ℝ) * C) / C' = (2 / 5 : ℝ) * (C / C') := by ring
+      linarith
+    have h1 : (1 : ℝ) ≤ C / C' := (one_le_div hC').mpr (le_of_lt hC'C)
+    have hprod : (r / C') * (C / r) = C / C' := by field_simp [ne_of_gt hr_pos, ne_of_gt hC']
+    have hP : (1 + r / C') * (C / r + 2) ≤ (29 / 5 : ℝ) * (C / C') := by
+      have hexp : (1 + r / C') * (C / r + 2) = C / r + 2 + (r / C') * (C / r) + 2 * (r / C') := by ring
+      rw [hexp, hprod]
+      linarith
+    refine ⟨by linarith, by linarith, by linarith, by linarith⟩
+  · intro C Ci Q δ I Bpow hC hCi hδ hI hBpow hQ hC_lo
+    have hsq3Q : Real.sqrt 3 * Q ≥ Real.sqrt 3 * δ * C / (2 * I) := by
+      have := mul_le_mul_of_nonneg_left hQ (le_of_lt hsq3_pos)
+      linarith [show Real.sqrt 3 * (δ * C / (2 * I)) = Real.sqrt 3 * δ * C / (2 * I) by ring]
+    have hsq3Q_ge2 : Real.sqrt 3 * Q ≥ 2 := by
+      have h1 : Real.sqrt 3 * δ * C ≥ 4 * I := by
+        have hpos : 0 < Real.sqrt 3 * δ := mul_pos hsq3_pos hδ
+        have := (div_le_iff₀ hpos).mp hC_lo
+        linarith
+      have h2 : Real.sqrt 3 * δ * C / (2 * I) ≥ 2 := by
+        rw [ge_iff_le, le_div_iff₀ (by linarith : (0 : ℝ) < 2 * I)]
+        linarith
+      linarith
+    have hden_ge : Real.sqrt 3 * Q - 1 ≥ Real.sqrt 3 * δ * C / (4 * I) := by
+      have hhalf : (Real.sqrt 3 * δ * C / (2 * I)) / 2 = Real.sqrt 3 * δ * C / (4 * I) := by ring
+      linarith
+    have hden_pos : 0 < Real.sqrt 3 * Q - 1 := by linarith
+    refine ⟨hden_pos, ?_⟩
+    have hcancel : (Ci / (Real.sqrt 3 * Q - 1)) * (Bpow * (C / Ci)) =
+        Bpow * C / (Real.sqrt 3 * Q - 1) := by
+      field_simp [ne_of_gt hCi, ne_of_gt hden_pos]
+    rw [hcancel]
+    have hnum_pos : 0 < Real.sqrt 3 * δ * C / (4 * I) := by positivity
+    have hstep : Bpow * C / (Real.sqrt 3 * Q - 1) ≤
+        Bpow * C / (Real.sqrt 3 * δ * C / (4 * I)) :=
+      div_le_div_of_nonneg_left (by positivity) hnum_pos hden_ge
+    have hsimp : Bpow * C / (Real.sqrt 3 * δ * C / (4 * I)) =
+        4 * I * Bpow / (Real.sqrt 3 * δ) := by
+      field_simp [ne_of_gt hC, ne_of_gt hsq3_pos, ne_of_gt hδ, (by linarith : (4 * I : ℝ) ≠ 0)]
+    linarith
+
+/-- **Stage-2 Effective Bootstrap, Discrete Shell Locking, and Sharpness Family Inequalities**:
+Certifies the real-algebraic inequalities turning the polynomial Stage-1 bound into the exact
+optimal asymptotic bound `N*(a, b) ≤ 1 / (12 δ²)` (`N(a) N(b) ≤ 1 / (3 δ²)`):
+1. (*Inactive exclusion*) For `C > (2 K + 3) / (2 √3 ε)` and `0 < ε < δ`,
+   `(2 K + 3) / (2 √3) < δ C`.
+2. (*Active ε-bootstrap*) If `δ C ≤ C / (2 √3 √N*) + (2 K + 3) / (2 √3)` and
+   `C > (2 K + 3) / (2 √3 ε)` (`0 < ε < δ`, `N* > 0`), then `N* < 1 / (12 (δ - ε)²)`.
+3. (*Discrete norm locking at exact spectral thresholds*) If `0 < m < m_next ≤ N*` and
+   `C > (2 K + 3) / (1 / √m - 1 / √m_next)`, then
+   `C / (2 √3 √N*) + (2 K + 3) / (2 √3) < C / (2 √(3 m))`.
+4. (*Sharpness family `c_t = 1 - 12 m t`*) For every real `m ≥ 1` and `t ≥ 1`,
+   `8 m < 12 m t - 1` (minimality exclusion) and
+   `(12 m t - 1)² / (12 m) < 12 m t² = (12 m t)² / (12 m)`. -/
+theorem inverse_theorem_asymptotic_bootstrap_and_sharpness :
+    (∀ C K δ ε : ℝ, 0 < K → 0 < ε → ε < δ → C > (2 * K + 3) / (2 * Real.sqrt 3 * ε) →
+      (2 * K + 3) / (2 * Real.sqrt 3) < δ * C) ∧
+    (∀ C K δ ε Nstar : ℝ, 0 < C → 0 < K → 0 < ε → ε < δ → 0 < Nstar →
+      C > (2 * K + 3) / (2 * Real.sqrt 3 * ε) →
+      δ * C ≤ C / (2 * Real.sqrt 3 * Real.sqrt Nstar) + (2 * K + 3) / (2 * Real.sqrt 3) →
+      Nstar < 1 / (12 * (δ - ε) ^ 2)) ∧
+    (∀ C K m m_next Nstar : ℝ, 0 < K → 0 < m → m < m_next → m_next ≤ Nstar →
+      C > (2 * K + 3) / (1 / Real.sqrt m - 1 / Real.sqrt m_next) →
+      C / (2 * Real.sqrt 3 * Real.sqrt Nstar) + (2 * K + 3) / (2 * Real.sqrt 3) <
+        C / (2 * Real.sqrt (3 * m))) ∧
+    (∀ m t : ℝ, 1 ≤ m → 1 ≤ t →
+      8 * m < 12 * m * t - 1 ∧
+      (12 * m * t - 1) ^ 2 / (12 * m) < 12 * m * t ^ 2 ∧
+      (12 * m * t) ^ 2 / (12 * m) = 12 * m * t ^ 2) := by
+  have hsq3_pos : (0 : ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
+  have hsq3_sq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro C K δ ε hK hε hεδ hC
+    have hden_pos : 0 < 2 * Real.sqrt 3 * ε := by positivity
+    have h1 : 2 * K + 3 < 2 * Real.sqrt 3 * ε * C := by
+      have := (div_lt_iff₀ hden_pos).mp hC
+      linarith
+    have h2 : (2 * K + 3) / (2 * Real.sqrt 3) < ε * C := by
+      rw [div_lt_iff₀ (by positivity : (0 : ℝ) < 2 * Real.sqrt 3)]
+      linarith
+    have hC_pos : 0 < C := lt_trans (by positivity) hC
+    nlinarith
+  · intro C K δ ε Nstar hC hK hε hεδ hNstar hC_lo hbound
+    have hden_pos : 0 < 2 * Real.sqrt 3 * ε := by positivity
+    have h1 : 2 * K + 3 < 2 * Real.sqrt 3 * ε * C := by
+      have := (div_lt_iff₀ hden_pos).mp hC_lo
+      linarith
+    have hrem : (2 * K + 3) / (2 * Real.sqrt 3) < ε * C := by
+      rw [div_lt_iff₀ (by positivity : (0 : ℝ) < 2 * Real.sqrt 3)]
+      linarith
+    have hdiff : (δ - ε) * C < C / (2 * Real.sqrt 3 * Real.sqrt Nstar) := by linarith
+    have hsqN_pos : 0 < Real.sqrt Nstar := Real.sqrt_pos.mpr hNstar
+    have hcore : δ - ε < 1 / (2 * Real.sqrt 3 * Real.sqrt Nstar) := by
+      have hdiv : C / (2 * Real.sqrt 3 * Real.sqrt Nstar) =
+          (1 / (2 * Real.sqrt 3 * Real.sqrt Nstar)) * C := by ring
+      rw [hdiv] at hdiff
+      exact (mul_lt_mul_iff_left₀ hC).mp hdiff
+    have hmul : 2 * Real.sqrt 3 * Real.sqrt Nstar * (δ - ε) < 1 := by
+      have hpos : 0 < 2 * Real.sqrt 3 * Real.sqrt Nstar := by positivity
+      have := (lt_div_iff₀ hpos).mp hcore
+      linarith
+    have hsq_lt : (2 * Real.sqrt 3 * Real.sqrt Nstar * (δ - ε)) ^ 2 < 1 ^ 2 := by
+      have hpos : 0 < 2 * Real.sqrt 3 * Real.sqrt Nstar * (δ - ε) := by
+        have : 0 < δ - ε := by linarith
+        positivity
+      nlinarith
+    have hsqN_sq : Real.sqrt Nstar ^ 2 = Nstar := Real.sq_sqrt (le_of_lt hNstar)
+    have hident : (2 * Real.sqrt 3 * Real.sqrt Nstar * (δ - ε)) ^ 2 =
+        12 * Nstar * (δ - ε) ^ 2 := by
+      calc (2 * Real.sqrt 3 * Real.sqrt Nstar * (δ - ε)) ^ 2
+          = 4 * (Real.sqrt 3 ^ 2) * (Real.sqrt Nstar ^ 2) * (δ - ε) ^ 2 := by ring
+        _ = 4 * 3 * Nstar * (δ - ε) ^ 2 := by rw [hsq3_sq, hsqN_sq]
+        _ = 12 * Nstar * (δ - ε) ^ 2 := by ring
+    rw [hident] at hsq_lt
+    have hpos12 : 0 < 12 * (δ - ε) ^ 2 := by
+      have : 0 < δ - ε := by linarith
+      positivity
+    rw [lt_div_iff₀ hpos12]
+    linarith
+  · intro C K m m_next Nstar hK hm hmm hmn hC
+    have hsqm_pos : 0 < Real.sqrt m := Real.sqrt_pos.mpr hm
+    have hsqmn_pos : 0 < Real.sqrt m_next := Real.sqrt_pos.mpr (lt_trans hm hmm)
+    have hsqN_pos : 0 < Real.sqrt Nstar := Real.sqrt_pos.mpr (lt_of_lt_of_le (lt_trans hm hmm) hmn)
+    have hsq_lt : Real.sqrt m < Real.sqrt m_next := Real.sqrt_lt_sqrt (le_of_lt hm) hmm
+    have hsq_le : Real.sqrt m_next ≤ Real.sqrt Nstar := Real.sqrt_le_sqrt hmn
+    have hgap_pos : 0 < 1 / Real.sqrt m - 1 / Real.sqrt m_next := by
+      have : 1 / Real.sqrt m_next < 1 / Real.sqrt m :=
+        one_div_lt_one_div_of_lt hsqm_pos hsq_lt
+      linarith
+    have hC_pos : 0 < C := lt_trans (by positivity) hC
+    have h1 : 2 * K + 3 < C * (1 / Real.sqrt m - 1 / Real.sqrt m_next) := by
+      have := (div_lt_iff₀ hgap_pos).mp hC
+      linarith
+    have hN_le : 1 / Real.sqrt Nstar ≤ 1 / Real.sqrt m_next :=
+      one_div_le_one_div_of_le hsqmn_pos hsq_le
+    have h2 : C / Real.sqrt Nstar + (2 * K + 3) < C / Real.sqrt m := by
+      have h3 : C / Real.sqrt Nstar ≤ C / Real.sqrt m_next := by
+        have := mul_le_mul_of_nonneg_left hN_le (le_of_lt hC_pos)
+        linarith [show C * (1 / Real.sqrt Nstar) = C / Real.sqrt Nstar by ring,
+                  show C * (1 / Real.sqrt m_next) = C / Real.sqrt m_next by ring]
+      have h4 : C * (1 / Real.sqrt m - 1 / Real.sqrt m_next) =
+          C / Real.sqrt m - C / Real.sqrt m_next := by ring
+      linarith
+    have hsq3m : Real.sqrt (3 * m) = Real.sqrt 3 * Real.sqrt m :=
+      Real.sqrt_mul (by norm_num) m
+    rw [hsq3m]
+    have hdiv_lt : (C / Real.sqrt Nstar + (2 * K + 3)) / (2 * Real.sqrt 3) <
+        (C / Real.sqrt m) / (2 * Real.sqrt 3) :=
+      div_lt_div_of_pos_right h2 (by positivity)
+    have hlhs : (C / Real.sqrt Nstar + (2 * K + 3)) / (2 * Real.sqrt 3) =
+        C / (2 * Real.sqrt 3 * Real.sqrt Nstar) + (2 * K + 3) / (2 * Real.sqrt 3) := by ring
+    have hrhs : (C / Real.sqrt m) / (2 * Real.sqrt 3) =
+        C / (2 * (Real.sqrt 3 * Real.sqrt m)) := by ring
+    linarith
+  · intro m t hm ht
+    have h12m_pos : (0 : ℝ) < 12 * m := by linarith
+    refine ⟨by nlinarith, ?_, ?_⟩
+    · rw [div_lt_iff₀ h12m_pos]
+      nlinarith
+    · field_simp [ne_of_gt h12m_pos]
+
+end GeneralInverseTheorem
+
 end Paper2.HolomorphicReciprocity

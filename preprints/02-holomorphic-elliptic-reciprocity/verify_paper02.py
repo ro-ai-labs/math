@@ -7,7 +7,7 @@
 Requires ONLY the Python 3.10+ standard library (zero third-party packages and
 zero imports from any other manuscript or package in the repository).
 
-Verifies the core computational claims of the main manuscript (Sections 2-5) across 6 stages:
+Verifies the core computational claims of the main manuscript (Sections 2-5) across 7 stages:
   1. Direct complex-analytic Jacobi-theta cross-check on 23 sample pairs
      (prime, composite, and rational moduli) against exact O(log N(c))
      Eisenstein Euclidean descent (Theorems 3.2-3.9).
@@ -51,6 +51,20 @@ Verifies the core computational claims of the main manuscript (Sections 2-5) acr
      - Ramified sqrt(D)-torsion Galois-trace symbols J_D^{ram}(a, c) in O_D with
        zero-constant reciprocity across ALL 7 odd class-number-1 Heegner fields
        D in {-3, -7, -11, -19, -43, -67, -163}.
+  7. Unified (a, b)-quasi-periodicity & general Eisenstein inverse theorem
+     (Theorems 3.14-3.15):
+     - Exact shift formulas and uniform remainder bounds across all 6 unit classes
+       eps_c in mu_6, all parities, all P^1(F_3) active/inactive classes, and
+       non-coprime composite-modulus triples g = gcd(a, b, c) > 1;
+     - Explicit 2x2 GL_2(Z[omega]) Euclidean-step matrix entry bounds
+       ||E_j||_inf <= 9*|c_j|/|c_{j+1}| across prime and composite moduli;
+     - Exact sharpness family c_t = 1 - 12*m*t across all Eisenstein norms m <= 100
+       (N(J_+(a/b, c_t)) = N(J_+(b/(a/2), c_t)) = 12*m*t^2 identically);
+     - Exhaustive large-value discrete shell locking at delta = 1/10 on
+       N(c) = 14,503 (all 48 classes with |J_+|/|c| >= 1/10 locked strictly onto
+       active minimal pairs with N*(a, b) in {1, 3, 4, 7}, plus all 72 classes
+       at delta = 1/12 classified inside N* <= 13) and composite non-coprime
+       shell check at g = 2 - omega (N*(a, b) = 49).
 
 Note: Supplementary empirical companion items (the archived 21,912-label Gaussian
 E_{-4} summary, Figure 2(a) untranslated cross-trace benchmark curve, and archived
@@ -1591,6 +1605,330 @@ def verify_extended_cm_rings(quick: bool = False) -> dict[str, Any]:
     }
 
 
+def _ez_mod_inv(a: EZ, c: EZ) -> EZ:
+    """Multiplicative inverse of a modulo c in Z[omega] (for gcd(a, c) = 1)."""
+    r0, r1 = c, a
+    t0, t1 = (0, 0), (1, 0)
+    while r1 != (0, 0):
+        q, r2 = ez_divmod_nearest(r0, r1)
+        r0, r1 = r1, r2
+        t0, t1 = t1, ez_sub(t0, ez_mul(q, t1))
+    assert ez_norm(r0) == 1
+    return ez_mul(t0, ez_conj(r0))
+
+
+def _is_active_ab(a: EZ, b: EZ) -> bool:
+    """Theorem 3.14 P^1(F_3) active/inactive criterion on Z[omega]/(theta)."""
+    at = (a[0] + a[1]) % 3
+    bt = (b[0] + b[1]) % 3
+    if ez_is_even(a):
+        return (at != 0) and (bt == 0 or at == bt)
+    return (bt != 0) and (at == 0 or (at + bt) % 3 == 0)
+
+
+def verify_unified_qp_and_inverse_theorem(quick: bool = False) -> dict[str, Any]:
+    """Stage 7: Certify Theorems 3.14 and 3.15 (unified (a,b)-quasi-periodicity,
+    Euclidean matrix bounds, exact sharpness family c_t = 1 - 12*m*t, and
+    discrete shell locking on prime & composite moduli)."""
+    # --- 1. Unified (a, b)-quasi-periodicity across all parities, mu_6 units, P^1(F_3), & g > 1 ---
+    small = [
+        (x, y)
+        for x in range(-4, 5)
+        for y in range(-4, 5)
+        if 1 <= ez_norm((x, y)) <= 16
+    ]
+    test_ab: list[tuple[EZ, EZ]] = []
+    for a in small:
+        na = ez_norm(a)
+        for b in small:
+            nb = ez_norm(b)
+            if nb > 9 or na * nb > 49:
+                continue
+            g = ez_gcd(a, b)
+            if ez_is_even(g):
+                continue
+            if na * nb <= 16 or ez_norm(g) >= 7:
+                test_ab.append((a, b))
+
+    limit_ab = 80 if quick else 250
+    qp_pairs = 0
+    qp_shifts = 0
+    qp_noncoprime = 0
+    qp_active_even = 0
+    qp_active_odd = 0
+    qp_inactive = 0
+
+    for idx, (a, b) in enumerate(test_ab[:limit_ab]):
+        target_eps = _UNITS[idx % 6]
+        found: tuple[EZ, EZ, EZ] | None = None
+        at = (a[0] + a[1]) % 3
+        bt = (b[0] + b[1]) % 3
+        et = (target_eps[0] + target_eps[1]) % 3
+        for dx in range(-3, 4):
+            for dy in range(-3, 4):
+                d = (dx, dy)
+                if ez_norm(ez_gcd(b, d)) != 1:
+                    continue
+                if (bt - ((dx + dy) % 3) * et - at) % 3 != 0:
+                    continue
+                for mx in range(-6, 7):
+                    for my in range(-6, 7):
+                        c0 = ez_add(target_eps, ez_mul(_TWO_THETA, (mx, my)))
+                        if ez_norm(c0) <= 1 or ez_norm(ez_gcd(c0, (6, 0))) != 1:
+                            continue
+                        A0, rem = ez_divmod_nearest(ez_add(ez_mul(d, c0), a), b)
+                        if rem != (0, 0):
+                            continue
+                        if (A0[0] + A0[1]) % 3 != 1:
+                            continue
+                        if ez_norm(ez_gcd(A0, c0)) != 1:
+                            continue
+                        found = (d, c0, A0)
+                        break
+                    if found is not None:
+                        break
+                if found is not None:
+                    break
+            if found is not None:
+                break
+        if found is None:
+            continue
+
+        d, c0, A0 = found
+        ae = ez_is_even(a)
+        act = _is_active_ab(a, b)
+        eps_c = eps_mod_2theta(c0)
+        assert eps_c == target_eps
+        eps_c_inv2 = ez_mul(ez_conj(eps_c), ez_conj(eps_c))
+        M_fac = _THETA if ae else _TWO_THETA
+        M_c = ez_mul(ez_mul(M_fac, a), b)
+        M_A = ez_mul(ez_mul(M_fac, a), d)
+        base = eval_j_neg3_euclidean(A0, c0)[0]
+
+        for q in ((1, 0), (0, 1), (1, -1), (-2, 1)):
+            cq = ez_add(c0, ez_mul(M_c, q))
+            Aq = ez_add(A0, ez_mul(M_A, q))
+            val = eval_j_neg3_euclidean(Aq, cq)[0]
+            diff = ez_sub(val, base)
+            if not act:
+                expected = (0, 0)
+            elif ae:
+                chib = chi2_lift(b)
+                chib2 = ez_mul(chib, chib)
+                expected = ez_sub((0, 0), ez_mul(ez_mul(ez_mul(eps_c_inv2, chib2), _OMEGA2), q))
+            else:
+                chia = chi2_lift(a)
+                expected = ez_sub((0, 0), ez_mul(ez_mul(_OMEGA, chia), ez_conj(q)))
+            assert diff == expected
+            qp_shifts += 1
+
+        # Verify explicit uniform remainder bound at q = (2, -1)
+        q_chk = (2, -1)
+        cq = ez_add(c0, ez_mul(M_c, q_chk))
+        Aq = ez_add(A0, ez_mul(M_A, q_chk))
+        val = eval_j_neg3_euclidean(Aq, cq)[0]
+        nstar = (ez_norm(a) * ez_norm(b)) // (4 if ae else 1)
+        lead = (math.sqrt(ez_norm(cq)) / (2.0 * math.sqrt(3.0 * nstar))) if act else 0.0
+        err = abs(math.sqrt(ez_norm(val)) - lead)
+        bound = (2.0 * math.sqrt(nstar) + (3.0 if act else 1.0)) / (2.0 * math.sqrt(3.0))
+        assert err <= bound + 1e-12
+
+        qp_pairs += 1
+        if not act:
+            qp_inactive += 1
+        elif ae:
+            qp_active_even += 1
+        else:
+            qp_active_odd += 1
+        if ez_norm(ez_gcd(ez_gcd(a, b), c0)) > 1:
+            qp_noncoprime += 1
+
+    assert qp_noncoprime >= (10 if quick else 25)
+
+    # --- 2. Stage-1 Euclidean step 2x2 matrix entry bounds ||E_j||_inf <= 9 |c_j|/|c_{j+1}| ---
+    mat_moduli = ((13, 6), (25, 0), (35, 0)) if quick else ((13, 6), (25, 0), (35, 0), (37, 12), (49, 0), (55, 18))
+    mat_pairs = 0
+    max_mat_ratio = 0.0
+    for c_mod in mat_moduli:
+        for k in canonical_residues(c_mod):
+            if ez_norm(ez_gcd(k, c_mod)) != 1:
+                continue
+            alift = positive_branch_lift(k, c_mod)
+            _, a_cur = ez_divmod_nearest(alift, ez_mul(_THETA, c_mod))
+            c_cur = c_mod
+            while ez_norm(c_cur) > 1 and ez_norm(a_cur) > 1:
+                na, nc = ez_norm(a_cur), ez_norm(c_cur)
+                if 25 * na > 19 * nc:
+                    best_eta = _UNITS[0]
+                    best_r = ez_sub(a_cur, ez_mul(best_eta, c_cur))
+                    best_nr = ez_norm(best_r)
+                    for eta in _UNITS[1:]:
+                        r_cand = ez_sub(a_cur, ez_mul(eta, c_cur))
+                        nr_cand = ez_norm(r_cand)
+                        if nr_cand < best_nr:
+                            best_eta, best_r, best_nr = eta, r_cand, nr_cand
+                    q_st, c_next = ez_divmod_nearest(c_cur, ez_mul(_TWO_THETA, best_r))
+                    a_raw = ez_add(ez_mul(best_eta, c_next), best_r)
+                    m_st, a_next = ez_divmod_nearest(a_raw, ez_mul(_THETA, c_next))
+                    mu_st = ez_sub(best_eta, ez_mul(_THETA, m_st))
+                    t2q = ez_mul(_TWO_THETA, q_st)
+                    e11 = ez_sub((1, 0), ez_mul(t2q, mu_st))
+                    e12 = ez_sub(mu_st, ez_mul(best_eta, e11))
+                    e21 = ez_sub((0, 0), t2q)
+                    e22 = ez_add((1, 0), ez_mul(best_eta, t2q))
+                elif not ez_is_even(a_cur):
+                    c_next = a_cur
+                    m_st, a_next = ez_divmod_nearest(c_cur, ez_mul(_THETA, c_next))
+                    e11 = ez_sub((0, 0), ez_mul(_THETA, m_st))
+                    e12, e21, e22 = (1, 0), (1, 0), (0, 0)
+                else:
+                    q_st, c_next = ez_divmod_nearest(c_cur, ez_mul(_THETA, a_cur))
+                    m_st, a_next = ez_divmod_nearest(a_cur, ez_mul(_THETA, c_next))
+                    th_q = ez_mul(_THETA, q_st)
+                    th_m = ez_mul(_THETA, m_st)
+                    e11 = ez_add((1, 0), ez_mul(th_m, th_q))
+                    e12 = ez_sub((0, 0), th_m)
+                    e21 = ez_sub((0, 0), th_q)
+                    e22 = (1, 0)
+                assert ez_add(ez_mul(e11, a_cur), ez_mul(e12, c_cur)) == a_next
+                assert ez_add(ez_mul(e21, a_cur), ez_mul(e22, c_cur)) == c_next
+                det_e = ez_sub(ez_mul(e11, e22), ez_mul(e12, e21))
+                assert det_e in ((1, 0), (-1, 0))
+                ratio_c = math.sqrt(nc) / math.sqrt(ez_norm(c_next))
+                e_inf = max(math.sqrt(ez_norm(e)) for e in (e11, e12, e21, e22))
+                max_mat_ratio = max(max_mat_ratio, e_inf / ratio_c)
+                assert e_inf <= 9.0 * ratio_c + 1e-12
+                a_cur, c_cur = a_next, c_next
+            mat_pairs += 1
+
+    # --- 3. Exact sharpness family c_t = 1 - 12*m*t across all Eisenstein norms ---
+    m_cap = 30 if quick else 100
+    norm_rep: dict[int, EZ] = {}
+    for x in range(-12, 13):
+        for y in range(-12, 13):
+            nm = ez_norm((x, y))
+            if 1 <= nm <= m_cap and nm not in norm_rep:
+                norm_rep[nm] = (x, y)
+    sharp_norms = sorted(norm_rep.keys())
+    sharp_checks = 0
+    for m in sharp_norms:
+        z = norm_rep[m]
+        r_pow = 0
+        while ez_is_even(z):
+            z = (z[0] // 2, z[1] // 2)
+            r_pow += 1
+        s_pow = 0
+        while (z[0] + z[1]) % 3 == 0:
+            z, rem = ez_divmod_nearest(z, _THETA)
+            assert rem == (0, 0)
+            s_pow += 1
+        a_sh = ez_mul((1 << (r_pow + 1), 0), z)
+        b_sh: EZ = (1, 0)
+        for _ in range(s_pow):
+            b_sh = ez_mul(b_sh, _THETA)
+        if s_pow == 0 and (a_sh[0] + a_sh[1]) % 3 == 2:
+            a_sh = (-a_sh[0], -a_sh[1])
+        assert ez_norm(ez_gcd(a_sh, b_sh)) == 1
+        assert ez_norm(a_sh) * ez_norm(b_sh) == 4 * m
+        a_half = (a_sh[0] // 2, a_sh[1] // 2)
+        assert ez_norm(b_sh) * ez_norm(a_half) == m
+        for t in (1, 2, 5):
+            c_t = (1 - 12 * m * t, 0)
+            k_even = ez_mul(a_sh, _ez_mod_inv(b_sh, c_t))
+            k_odd = ez_mul(b_sh, _ez_mod_inv(a_half, c_t))
+            v_even = eval_j_neg3_euclidean(positive_branch_lift(k_even, c_t), c_t)[0]
+            v_odd = eval_j_neg3_euclidean(positive_branch_lift(k_odd, c_t), c_t)[0]
+            assert ez_norm(v_even) == 12 * m * t * t
+            assert ez_norm(v_odd) == 12 * m * t * t
+            sharp_checks += 1
+
+    # --- 4. Discrete shell locking on prime modulus N(c) = 14,503 (or 2,089 quick) + composite g = 2-w ---
+    c_spec: EZ = (48, 43) if quick else (139, 66)  # N = 2,089 (quick) or 14,503 (full)
+    Nc_spec = ez_norm(c_spec)
+    w_mod = (-c_spec[0] * pow(c_spec[1], -1, Nc_spec)) % Nc_spec
+
+    def _to_mod(z: EZ) -> int:
+        return (z[0] + z[1] * w_mod) % Nc_spec
+
+    active_shell_classes: dict[int, int] = {}
+    cand_small = [(x, y) for x in range(-8, 9) for y in range(-8, 9) if 1 <= ez_norm((x, y)) <= 64]
+    for a_s in cand_small:
+        na_s = ez_norm(a_s)
+        ae_s = ez_is_even(a_s)
+        for b_s in cand_small:
+            nb_s = ez_norm(b_s)
+            nstar_s = (na_s * nb_s) // (4 if ae_s else 1)
+            if nstar_s > 19:
+                continue
+            if ez_norm(ez_gcd(a_s, b_s)) != 1:
+                continue
+            if not _is_active_ab(a_s, b_s):
+                continue
+            bm = _to_mod(b_s)
+            am = _to_mod(a_s)
+            if bm == 0 or am == 0:
+                continue
+            km = (am * pow(bm, -1, Nc_spec)) % Nc_spec
+            if km not in active_shell_classes or nstar_s < active_shell_classes[km]:
+                active_shell_classes[km] = nstar_s
+
+    spec_d10_counts: dict[int, int] = {}
+    spec_d12_count = 0
+    for k in canonical_residues(c_spec):
+        if ez_norm(ez_gcd(k, c_spec)) != 1:
+            continue
+        v = eval_j_neg3_euclidean(positive_branch_lift(k, c_spec), c_spec)[0]
+        nv = ez_norm(v)
+        if nv * 100 >= Nc_spec:  # delta = 1/10 -> m_max(1/10) = 7
+            km = _to_mod(k)
+            assert km in active_shell_classes, f"Unclassified delta=1/10 class k={k} on c={c_spec}"
+            ns = active_shell_classes[km]
+            assert ns in (1, 3, 4, 7), f"Unexpected N*={ns} at delta=1/10 on c={c_spec}"
+            spec_d10_counts[ns] = spec_d10_counts.get(ns, 0) + 1
+        if (not quick) and nv * 144 >= Nc_spec:  # delta = 1/12 on N = 14,503
+            km = _to_mod(k)
+            assert km in active_shell_classes and active_shell_classes[km] <= 13
+            spec_d12_count += 1
+    assert spec_d10_counts == {1: 6, 3: 12, 4: 6, 7: 24}
+    spec_large_count = sum(spec_d10_counts.values())
+    if not quick:
+        assert spec_d12_count == 72
+
+    # Composite non-coprime check: g = 2 - omega (N(g) = 7), c = g * ct, k = -1 + t * ct => N*(a,b) = 49
+    g_comp: EZ = (2, -1)
+    ct_comp: EZ = (1 + 6 * 10000, 6 * 3713)
+    if ez_norm(ez_gcd(g_comp, ct_comp)) != 1:
+        ct_comp = (1 + 6 * 10001, 6 * 3713)
+    c_comp = ez_mul(g_comp, ct_comp)
+    Nc_comp = ez_norm(c_comp)
+    comp_checked = 0
+    for t_res in canonical_residues(g_comp):
+        k_comp = ez_add((-1, 0), ez_mul(t_res, ct_comp))
+        if ez_norm(ez_gcd(k_comp, c_comp)) != 1:
+            continue
+        v_comp = eval_j_neg3_euclidean(positive_branch_lift(k_comp, c_comp), c_comp)[0]
+        err_comp = abs(math.sqrt(ez_norm(v_comp)) - math.sqrt(Nc_comp) / (2.0 * math.sqrt(3.0 * 49.0)))
+        assert err_comp <= (2.0 * 7.0 + 3.0) / (2.0 * math.sqrt(3.0)) + 1e-12
+        comp_checked += 1
+    assert comp_checked == 5
+
+    return {
+        "qp_pairs": qp_pairs,
+        "qp_shifts": qp_shifts,
+        "qp_active_even": qp_active_even,
+        "qp_active_odd": qp_active_odd,
+        "qp_inactive": qp_inactive,
+        "qp_noncoprime": qp_noncoprime,
+        "mat_pairs": mat_pairs,
+        "max_mat_ratio": max_mat_ratio,
+        "sharp_norms": len(sharp_norms),
+        "sharp_checks": sharp_checks,
+        "spec_modulus_norm": Nc_spec,
+        "spec_large_count": spec_large_count,
+        "comp_noncoprime_classes": comp_checked,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Standalone pure-stdlib verifier for Paper 02.")
     parser.add_argument("--quick", action="store_true", help="Run fast smoke check (~2s).")
@@ -1598,12 +1936,12 @@ def main() -> None:
 
     t0 = time.perf_counter()
     r1 = verify_analytic_crosscheck()
-    print(f"[1/6] Complex-analytic Jacobi-theta cross-check: {r1['sample_pairs_checked']}/23 matched (max err = {r1['max_abs_error']:.2e})")
+    print(f"[1/7] Complex-analytic Jacobi-theta cross-check: {r1['sample_pairs_checked']}/23 matched (max err = {r1['max_abs_error']:.2e})")
 
     max_norm = 300 if args.quick else 2500
     r2 = verify_extremality_base_case(max_norm=max_norm)
     print(
-        f"[2/6] Theorem 3.10 + Shell-2/3 base case (N(c) <= {r2['max_norm']}): "
+        f"[2/7] Theorem 3.10 + Shell-2/3 base case (N(c) <= {r2['max_norm']}): "
         f"{r2['primary_moduli']} primary moduli, {r2['coprime_pairs']:,} coprime pairs, "
         f"0 violations, unique tie moduli={r2['exceptional_tie_moduli']} ({r2['extra_ties']} extra ties), "
         f"Shell 2/3 closed forms={r2['shell2_cf_checks']}/{r2['shell3_cf_checks']} EXACT, "
@@ -1614,14 +1952,14 @@ def main() -> None:
     if not args.quick:
         r2_ext = verify_shell2_strict_dominance_extension(min_norm=2500, max_norm=4489)
         print(
-            f"[2b/6] Shell-2 strict dominance extension (2500 < N(c) <= 4489): "
+            f"[2b/7] Shell-2 strict dominance extension (2500 < N(c) <= 4489): "
             f"{r2_ext['primary_moduli']} primary moduli, {r2_ext['coprime_classes']:,} coprime classes "
             f"({r2_ext['orbits_evaluated']:,} {{mu_3,inv}}-orbits outside S_1 U S_2), 0 beats, 0 ties ({r2_ext['elapsed_s']}s)"
         )
 
     r3 = verify_tables_1_and_2(quick=args.quick)
     print(
-        f"[3/6] Tables 1 & 2 + parametric E_b twists: Table 1 ({r3['table1_curves_checked']} curves, "
+        f"[3/7] Tables 1 & 2 + parametric E_b twists: Table 1 ({r3['table1_curves_checked']} curves, "
         f"{r3['table1_classes_checked']:,} classes) + {r3['parametric_eb_twists']} twists E_b "
         f"({r3['pure_fp_evaluations_checked']} pure-F_p checks, incl. anomalous n=p) "
         f"+ Table 2 ({r3['table2_moduli_checked']} moduli, {r3['table2_classes_checked']:,} classes) ALL PASSED"
@@ -1629,7 +1967,7 @@ def main() -> None:
 
     r4 = verify_classical_dedekind_i3(c_limit=25 if args.quick else 50)
     print(
-        f"[4/6] Theorem 4.5 classical Dedekind-sum identity for I_3(a, c) (c < {r4['c_limit']}): "
+        f"[4/7] Theorem 4.5 classical Dedekind-sum identity for I_3(a, c) (c < {r4['c_limit']}): "
         f"{r4['odd_pairs_matched']} odd + {r4['even_pairs_matched']} even pairs + "
         f"{r4['half_slope_pairs_matched']} Case-4 half-slope + "
         f"{r4['zero_crossing_checks']} signed zero-crossing checks EXACT"
@@ -1637,19 +1975,29 @@ def main() -> None:
 
     r5 = verify_modular_rigidity_theorem44(n_max_diamond=16 if args.quick else 30)
     print(
-        f"[5/6] Theorem 4.4 modular rigidity & X_0(N) non-descent: N=3 D(11,5)={r5['N3_D_11_5']}, "
+        f"[5/7] Theorem 4.4 modular rigidity & X_0(N) non-descent: N=3 D(11,5)={r5['N3_D_11_5']}, "
         f"N=7..24 ({r5['N7_to_24_verified']}/18), diamond dichotomy 5..{r5['diamond_n_max']} "
         f"({r5['diamond_holo_checked']} holo + {r5['diamond_polar_checked']} polar), F_379={r5['F379_D_19_9_mod_379']}"
     )
 
     r6 = verify_extended_cm_rings(quick=args.quick)
     print(
-        f"[6/6] Extended CM rings: D=-8 ({r6['d8_moduli']} moduli/{r6['d8_classes']} classes ext, "
+        f"[6/7] Extended CM rings: D=-8 ({r6['d8_moduli']} moduli/{r6['d8_classes']} classes ext, "
         f"{r6['d8_cf_moduli']} moduli closed form max err={r6['d8_cf_max_err']:.2e}), "
         f"D=-11 ({r6['d11_moduli']} moduli/{r6['d11_classes']} classes, non-(-1)={r6['d11_non_m1_moduli']}, "
         f"{r6['d11_cf_moduli']} moduli closed form max err={r6['d11_cf_max_err']:.2e}), "
         f"Heegner ({r6['heegner_fields_checked']}/{'5' if args.quick else '7'} odd fields, "
         f"max rel err={r6['heegner_max_rel_int_err']:.2e}, rec={r6['heegner_max_rel_rec_err']:.2e})"
+    )
+
+    r7 = verify_unified_qp_and_inverse_theorem(quick=args.quick)
+    print(
+        f"[7/7] Theorems 3.14-3.15 unified (a,b)-QP & inverse theorem: "
+        f"{r7['qp_pairs']} pairs ({r7['qp_shifts']} exact shifts, {r7['qp_noncoprime']} non-coprime g>1), "
+        f"matrix bound {r7['max_mat_ratio']:.3f}<=9 ({r7['mat_pairs']:,} pairs), "
+        f"sharpness {r7['sharp_norms']} norms ({r7['sharp_checks']} exact checks), "
+        f"N={r7['spec_modulus_norm']:,} shells ({r7['spec_large_count']} classes), "
+        f"composite g=2-w ({r7['comp_noncoprime_classes']}/5)"
     )
     print(f"ALL PAPER 02 STANDALONE CHECKS PASSED in {time.perf_counter() - t0:.2f}s.")
 
