@@ -1,0 +1,1428 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{lmodern}
+\usepackage{booktabs,array,longtable,placeins}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{algorithm}[theorem]{Algorithm}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dl}{\operatorname{dl}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\frq}{\mathfrak{q}}
+\newcommand{\frp}{\mathfrak{p}}
+\newcommand{\fra}{\mathfrak{a}}
+\newcommand{\frb}{\mathfrak{b}}
+\newcommand{\frf}{\mathfrak{f}}
+
+\title[Phase-Free Reconstruction and Elliptic Gamma Reciprocity for Complex Cubics]{%
+Phase-Free Reconstruction, Elliptic Gamma Reciprocity, and Norm-Compatible Units over Noncyclotomic Complex Cubic Fields}
+
+\author[Gemini 4 Neon, M.~Cvasnievschi, GPT Astra 6.3]{Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}
+\date{December 2026}
+
+\begin{document}
+{\small\setbox0=\hbox{$X$}}
+
+\begin{abstract}
+Explicit class field theory for complex cubic fields ($r_1 = r_2 = 1$) poses sharp structural
+difficulties outside the totally real and CM realms: the positive norm-one unit group has rank one,
+forcing every degree-two cohomology class to restrict to zero on it, while for odd characters
+$\chi$ the rank-one Stark conjecture prescribes only real archimedean logarithms without complex
+phases. We establish five concrete theoretical, algorithmic, and computational results in this
+setting:
+\begin{enumerate}
+\item \emph{Phase-free metric reconstruction and fixed-dimensional recognition:}
+For any complex cubic field $K$, any odd-degree totally real extension $F/\Q$ linearly disjoint
+from $K$, and any non-base-change quadratic extension $H = K(\sqrt{\delta})$ complexifying the
+real place, the symmetrized squared modulus $Y = |z_1|^2 + |z_1|^{-2}$ of a relative norm-one
+element $z \in (HF)^\times \setminus \{\pm 1\}$ satisfies a unique irreducible quadratic
+$Y^2 - BY + (S - 4) = 0$ over the real copy $\iota_0(E)$ of $E = KF$. Adding~$4$ to the constant
+term yields $S$, which inverts algebraically to $T^2 = \frac{1}{2}\Tr_{E/F}(S) - S$. Introducing
+the fixed auxiliary radical $\omega = \sqrt{\iota_0(\Nm_{K/\Q}(\delta)/\delta)}$ and inverting the
+real embedding matrix of $F$ collapses the $(6m+1)$-dimensional relation problem at layer
+$m = [F:\Q]$ into $m$ independent $7$-entry integer relations (with explicit denominator bounds
+when $dB, dC \in \OO_E$). In our $m = 27$ benchmark, real cyclotomic unit preconditioning reduces
+maximum cosine-basis coefficient heights from $65$ to $16$ decimal digits, and the $27$
+seven-dimensional LLL reductions finish in $0.0081$\,s.
+\item \emph{Direct two-prime Bergeron--Charollois--Garc\'{\i}a (BCG) elliptic gamma evaluation
+and $180$-digit complex-phase test:} Using a unimodular Shintani domain, primitive-edge cocycle
+composition, and an exact group-ring B\'ezout identity
+$a(X)(-13-X) + b(X)(X^{21}-17) = 2$ in $\Z[X]/(X^{27}-1)$ combining smoothing ideals of norms
+$13$ and $17$, we form unsmoothed complex elliptic gamma products $\mathscr{A}_{R,j}$ with no
+Hecke $L$-function input and no root extraction, and prove unconditionally that
+$\log|\mathscr{A}_{R,j}|^2 = r^{\mathrm{an}}_{n,j}$ equals the analytic partial-zeta derivative
+vector across $R \in \{9,27,81\}$ on $D = -31$, $\frq = (11,\theta-9)$. In $180$-digit FLINT ball arithmetic with explicit elliptic gamma tail enclosures, the base
+product agrees numerically with $-\iota(u)$, while the positive-layer products agree with
+$\iota(\sigma^j A_n)$ in \emph{both modulus and complex phase} across degrees $18, 54, 162$; at
+$R = 81$ ($3{,}149{,}280$ factors), the maximum observed upper relative discrepancy is
+$\le 1.03 \times 10^{-152}$. The reconstruction algorithm uses the real BCG metrics and the stated
+recognition parameters without accessing the reference coefficient table or invoking its
+decompressor, recovering the degree-$162$ unit $A_3$ (and computing its digest before comparison
+with the decompressed certificate) in $0.36$\,s; $A_3$ is certified unconditionally modulo $9397$
+to generate $H_3$ over $\Q$, and the conductor-$81$ real metrics are numerically cross-checked
+against nine primitive Hecke derivatives (modulo conjugation) to $\le 1.531 \times 10^{-47}$.
+\item \emph{Global minus-unit freeness and local Coleman isomorphism:} For the $D = -31$,
+$\frq = (11,\theta-9)$ cyclotomic $\Z_3$-tower $H_n = H\Q(\zeta_{3^{n+1}})^+$, we prove
+unconditionally for every $n \ge 0$ that $U_n^- = (\OO_{H_n}^\times \otimes \Z_3)^- \simeq \Z_3[G_n]$,
+$\Cl(H_n)[3^\infty]^- = 0$, every relative norm on global anti-units is surjective (extending our
+finite segment $(u^4, A_1, A_2, A_3)$ to an infinite compatible system), localization
+$U_n^- \xrightarrow{\sim} (U^1_{L_n})^-$ is an isomorphism, and the integral Coleman logarithm of
+any compatible extension has unit augmentation, yielding $\mu = \lambda_{\mathrm{Iw}} = 0$.
+Distinguished-polynomial interpolation guarantees $41$ forced coefficients mod~$3$ ($14$ mod~$9$,
+$5$ mod~$27$, $2$ mod~$81$).
+\item \emph{Kazhdan property~(T) profinite vanishing and inert-at-$3$ benchmarks:} We prove
+$H^1(\Delta, M) = 0$ for $\Delta = \Gamma'_0(N)$ ($p \nmid N$), any odd character $\eta$, and any
+congruence-factoring profinite $\SL_3(\Z_p)$-measure or distribution module $M$, and
+$H^1(\widetilde{\Delta}, M) = 0$ for $\widetilde{\Delta} = \Gamma'_0(N;\Z[1/p])$ whenever the
+action extends to the same module. For two further complex cubic
+fields where $3$ is inert ($D = -23$ and $D = -44$), providing interior points of the Drinfeld
+plane $\Omega^2(\Q_{27})$, we verify an initial degree $6 \to 18 \to 54$ tower at $D = -23$,
+$\frq_{19} = (19,\beta-6)$ (exact norms $\Nm(A_1) = u'^2$ and $\Nm(A_2) = A_1$, signed Fourier
+discrepancies $\le 7.60 \times 10^{-203}$, $\F_{3^6}$ Coleman jet, and $\mu = \lambda_{\mathrm{Iw}} = 0$
+with corrected Frobenius augmentation $(2+\beta+\beta^2)d' \bmod 3$), a split-in-$H/K$ companion
+$\frq_{59}$ with $\log_3 v \in \Q_{27}$, a base example on $D = -44$, and four real quadratic
+twists $D' \in \{5,8,12,13\}$ over $D = -31$.
+\item \emph{Kernel-checked Lean~4 formalization:} Selected algebraic lemmas, cohomological descent
+steps, Jordan-block criteria, B\'ezout convolutions, exact degree-$54$ norms, $\F_9/\F_{3^6}$
+Coleman jets, and the finite mod-$9397$ residue certificate ($63$ explicit named theorems, $138$
+namespace theorem declarations, $306$ total imported declarations) are verified in a standalone
+Lean~4.36.0 package with no axioms outside \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Scope}
+
+Kronecker--Weber realizes abelian extensions of $\Q$ inside cyclotomic fields, and complex
+multiplication gives explicit class field theory for imaginary quadratic fields. For totally real
+fields, rigid analytic and $p$-adic methods have produced conjectural singular moduli alongside
+unconditional special cases~\cite{DarmonVonk2021,RosetXu2025}. For the \emph{complex cubic fields}
+$K$ (signature $(r_1, r_2) = (1, 1)$, discriminant $d_K < 0$) studied below, we investigate an
+explicit analytic construction of generators and their Galois action, building on the numerical
+Stark-conjecture investigations of Dummit--Tangedal--van~Wamelen~\cite{DTvW2004} and
+Ren--Sczech~\cite{RenSczech2009} and the elliptic gamma framework of
+Bergeron--Charollois--Garc\'{\i}a~\cite{BCG2023}.
+
+Two structural phenomena separate complex cubics sharply from totally real cubics:
+\begin{enumerate}
+\item \emph{Vanishing orders and cohomological restrictions.} For a nontrivial one-dimensional
+finite-order character $\chi$ of $K$ and a finite set of places $S$ containing $\infty$ and the
+ramified primes, let $t_S$ count the unramified finite places $v \in S$ with $\chi(v) = 1$, and
+write $\chi_\infty(-1) \in \{\pm 1\}$ for the parity at the real place. By Tate's order formula~\cite[Ch.~I, Prop.~3.4]{Tate1984},
+\begin{equation}\label{eq:tate}
+  \ord_{s=0} L_S(s,\chi) = 1 + \mathbf{1}_{\chi_\infty(-1) = 1} + t_S,
+\end{equation}
+each summand counting decomposition-group invariants at the corresponding place. Thus
+$\ord_{s=0} L_S(s,\chi) = 1$ holds if and only if $\chi$ is \emph{odd} at the real place
+($\chi_\infty(-1) = -1$) and $t_S = 0$. At the same time, the positive norm-one unit group of $K$
+is infinite cyclic (since $\Nm_{K/\Q}(-1) = -1$), so its cohomological dimension is~$1$: the
+restriction of every degree-two cohomology class to the positive norm-one unit group is zero
+(while the full unit group carries $2$-torsion, and an individual cocycle may restrict to a nonzero
+coboundary). Meanwhile, as proved in Section~\ref{sec:property-t}, Kazhdan's property~(T) kills
+$H^1(\Gamma'_0(N), M)$ for every congruence-factoring profinite $\SL_3(\Z_p)$-measure module $M$
+twisted by an odd character.
+\item \emph{Loss of complex phase.} Even when $\ord_{s=0} L(s,\chi) = 1$, the rank-one Stark
+conjecture prescribes real archimedean logarithms (combining complex-valued characters into real
+linear combinations at the complex place) without specifying complex phases.
+Bergeron--Charollois--Garc\'{\i}a~(BCG)~\cite{BCG2023} construct smoothed elliptic gamma products
+on $\SL_3(\Z)$ whose moduli provably reproduce smoothed partial zeta derivatives
+(Theorem~3.2 of~\cite{BCG2023}), while the algebraicity of the complex elliptic gamma values
+themselves and their exact Galois reciprocity remain conjectural. Recent work of
+Gray~\cite{Gray2026} and Morain~\cite{Morain2026III} develops complementary cocycle constructions
+and arithmetic applications of elliptic gamma functions, while Zhang~\cite{Zhang2026} establishes
+the admissible-element independence used below (building on the product identity
+of~\cite{Morain2026II}).
+\end{enumerate}
+
+Throughout this paper we write $|\cdot|$ for the ordinary complex modulus and $|x|_w = |x|^2$ for
+the normalized complex absolute value, never squaring the latter. In this work we bypass the phase
+obstacle algebraically via symmetric trace inversion, prove the analytic product identification
+for an explicit two-prime unsmoothed BCG construction through degree~$162$, test the resulting
+complex phases at $180$-digit working precision without $L$-function input, prove unconditional
+global minus-unit freeness and local Coleman isomorphism for the $D = -31$ tower, construct an
+initial tower segment and local Coleman data at the inert prime $3$ for $D = -23$ (together with
+a base example on $D = -44$) yielding interior points of the Drinfeld plane $\Omega^2(\Q_{27})$,
+and verify selected algebraic lemmas and finite certificates in Lean~4.
+
+\begin{remark}[Demarcation of proved theorems, computations, and conjectures]
+\label{rem:demarcation}
+We maintain a strict boundary between unconditional proofs, finite computations, and open
+conjectures. Theorems~\ref{thm:phase-free}, \ref{thm:balanced-7dim}, \ref{thm:two-prime-bezout},
+\ref{thm:deg162-cert}, \ref{thm:global-freeness}, \ref{thm:local-iso}, and~\ref{thm:property-t},
+together with Proposition~\ref{prop:base-arith}, are proved unconditionally. By contrast,
+higher-layer Stark algebraicity at $R \in \{9,27,81\}$ ($r^{\mathrm{alg}}_{n,j} = r^{\mathrm{an}}_{n,j}$)
+and the complex-phase equality $\mathscr{A}_{R,j} = \iota(\sigma^j A_n)$
+(Conjecture~\ref{conj:bcg-phase}) remain open: our $152$--$164$-digit interval complex-phase
+agreements and $47$--$205$-digit numerical $L$-derivative agreements constitute reproducible
+evidence, not proofs of algebraicity. Likewise, our main and inert constructions furnish finite
+initial segments; only the extension theorems (Theorems~\ref{thm:global-freeness}
+and~\ref{thm:local-iso}) supply infinite compatible systems, without determining their analytic
+special values.
+\end{remark}
+
+\section{General Phase-Free Metric Reconstruction and Fixed-Dimensional Recognition}
+\label{sec:phase-free}
+
+\subsection{Selective ramification and unique metric reconstruction}
+
+Let $K$ be a complex cubic field, let $F/\Q$ be a totally real field linearly disjoint from $K$,
+and set $E = KF$. Fix a real embedding $\rho : F \hookrightarrow \R$. Over $\rho$, the cubic
+extension $E/F$ admits one real embedding $\iota_0 : E \hookrightarrow \R$ and one complex
+conjugate pair $(\iota_1, \iota_2)$ with $\iota_2 = \overline{\iota_1}$. Let
+$H = K(\sqrt{\delta})$ ($\delta \in K^\times$) be a quadratic extension that complexifies the real
+place of $K$, meaning $\iota_0(\delta) < 0$. Because $E$ has the real embedding $\iota_0$, we have
+$[HF : E] = 2$; write $c \in \Gal(HF/E)$ for its nontrivial involution (distinct in general from
+complex conjugation at the nonreal embedding $\iota_1$). Fix one lift of $\iota_1$ to
+$\tilde{\iota}_1 : HF \hookrightarrow \C$, and take the complex-conjugate lift
+$\tilde{\iota}_2 \coloneqq \overline{\tilde{\iota}_1}$ extending $\iota_2$. For $x \in HF$ write
+$x_i \coloneqq \tilde{\iota}_i(x)$ ($i = 1, 2$), so $x_2 = \overline{x_1}$; for $x \in E$ write
+$x_0 \coloneqq \iota_0(x)$ as well. Define the norm quotient
+\begin{equation}\label{eq:Delta}
+  \Delta \coloneqq \frac{\Nm_{K/\Q}(\delta)}{\delta} \in K^\times.
+\end{equation}
+Since $\iota_0(\delta) < 0$ and $\delta_2 = \overline{\delta_1}$ satisfies
+$\delta_1 \delta_2 = |\delta_1|^2 > 0$, we have $\iota_0(\Delta) = \delta_1 \delta_2 > 0$.
+We say that $H/K$ \emph{ramifies selectively} above a rational prime $\ell$ unramified in $K$ if
+$H/K$ ramifies at a nonempty proper subset of the primes of $K$ lying above $\ell$.
+
+\begin{theorem}[Phase-Free Trace Reconstruction and Selective-Ramification Uniqueness]
+\label{thm:phase-free}
+Assume that $H/K$ is not a rational quadratic base change (equivalently,
+$\Delta \notin (K^\times)^2$, which holds automatically whenever $H/K$ ramifies selectively above
+a rational prime unramified in $K$), and that $[F:\Q]$ is odd. Let
+$z \in (HF)^\times \setminus \{\pm 1\}$ satisfy $c(z) = z^{-1}$, set $T = z + z^{-1} \in E$,
+$b = (z - z^{-1})/\sqrt{\delta} \in E^\times$, $r = \log|z_1|^2 \in \R$, and define the
+symmetrized squared modulus $Y = 2\cosh(r) = |z_1|^2 + |z_1|^{-2} = z_1 z_2 + (z_1 z_2)^{-1}$.
+Then:
+\begin{enumerate}
+\item Defining elements of $E$ by
+\begin{equation}\label{eq:P-def}
+  P(x) \coloneqq \frac{\Tr_{E/F}(x)^2 - \Tr_{E/F}(x^2)}{2} - x\bigl(\Tr_{E/F}(x) - x\bigr) \in E,
+\end{equation}
+set $B \coloneqq P(T) \in E$, $C \coloneqq P(b) \in E$, and $S \coloneqq \Tr_{E/F}(T^2) - T^2 \in E$.
+Under $\iota_0$ we have $B_0 = T_1 T_2$, $C_0 = b_1 b_2$, and $S_0 = T_1^2 + T_2^2$, and $Y$ is a
+root of the monic quadratic over $\iota_0(E)$:
+\begin{equation}\label{eq:Y-quad}
+  Y^2 - B_0 Y + (S_0 - 4) = 0,
+\end{equation}
+with second root $Y' = z_1/z_2 + z_2/z_1$ and discriminant
+\begin{equation}\label{eq:Y-disc}
+  B_0^2 - 4(S_0 - 4) = (T_1^2 - 4)(T_2^2 - 4) = \Delta_0 C_0^2.
+\end{equation}
+\item Since $\Delta \notin (K^\times)^2$ and $[E:K] = [F:\Q]$ is odd, $\Delta \notin (E^\times)^2$.
+Because $C \ne 0$, the quadratic~\eqref{eq:Y-quad} is irreducible over $\iota_0(E)$; hence for the
+exact real number $Y$ and the fixed fields and embeddings, the pair $(B, S) \in E^2$ is uniquely
+determined.
+\item The cubic trace operator inverts $S$ explicitly in $E$ via
+\begin{equation}\label{eq:trace-inv}
+  T^2 = \frac{1}{2}\Tr_{E/F}(S) - S,
+\end{equation}
+determining $T$ up to sign and $z$ (via $Z^2 - T Z + 1 = 0$) up to sign and inversion from
+$|z_1|^2$ alone, with zero knowledge of $\arg(z_1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $c(z) = z^{-1}$ and $c(\sqrt{\delta}) = -\sqrt{\delta}$, the elements $T = z + z^{-1}$ and
+$b = (z - z^{-1})/\sqrt{\delta}$ are $c$-fixed, hence lie in $E$, and $z \ne \pm 1$ forces
+$b \ne 0$. For any $x \in E$, expanding $\Tr_{E/F}(x) = x_0 + x_1 + x_2$ and
+$\Tr_{E/F}(x^2) = x_0^2 + x_1^2 + x_2^2$ gives
+$\iota_0(P(x)) = (x_0 x_1 + x_0 x_2 + x_1 x_2) - x_0(x_1 + x_2) = x_1 x_2$, so $B_0 = T_1 T_2$ and
+$C_0 = b_1 b_2 \ne 0$, while $\iota_0(\Tr_{E/F}(T^2) - T^2) = T_1^2 + T_2^2 = S_0$.
+
+Set $x = z_1$, $u = z_1^{-1}$, $y = z_2$, $v = z_2^{-1}$. Direct expansion gives
+$(xy + uv) + (xv + uy) = (x+u)(y+v) = T_1 T_2 = B_0$ and
+$(xy + uv)(xv + uy) = x^2 + u^2 + y^2 + v^2 = (x+u)^2 + (y+v)^2 - 4 = S_0 - 4$,
+proving~\eqref{eq:Y-quad}. Identity~\eqref{eq:Y-disc} follows from
+$T_i^2 - 4 = (z_i - z_i^{-1})^2 = \delta_i b_i^2$ ($i = 1, 2$) and $\delta_1 \delta_2 = \Delta_0$.
+
+To verify the equivalence in~(2), suppose $\delta = q v^2$ for some $q \in \Q^\times$ and
+$v \in K^\times$; then $\Delta = \Nm_{K/\Q}(q v^2)/(q v^2) = (q \Nm_{K/\Q}(v)/v)^2 \in (K^\times)^2$.
+Conversely, if $\Delta = s^2$ with $s \in K^\times$, then $\delta = \Nm_{K/\Q}(\delta)/s^2$ gives
+$H = K(\sqrt{\Nm_{K/\Q}(\delta)})$. At any rational prime $\ell$ unramified in $K$, the local
+extensions $K_{\mathfrak{l}}/\Q_\ell$ are unramified, so the base change of a quadratic extension
+of $\Q$ ramified at $\ell$ remains ramified at every prime above $\ell$; thus selective
+ramification rules out a rational quadratic base change. Next, if $s \in E$ satisfied
+$s^2 = \Delta$, then $K(s)/K$ would be a quadratic subextension of $E/K$, contradicting that
+$[E:K] = [F:\Q]$ is odd. Because $C \ne 0$, the discriminant $\Delta_0 C_0^2$ is nonsquare in
+$\iota_0(E)$, so~\eqref{eq:Y-quad} has no root in $\iota_0(E)$ (hence $Y \notin \iota_0(E)$). If
+$Y^2 - B_0' Y + (S_0' - 4) = 0$ were a second monic quadratic over $\iota_0(E)$, subtracting the
+two equations would give $(B_0' - B_0) Y = S_0' - S_0$, forcing $B_0' = B_0$ and $S_0' = S_0$ since
+$Y \notin \iota_0(E)$. (Note that this proves uniqueness for the exact real input $Y$; it provides
+no finite-precision recognition bound.)
+
+Finally, summing $S_0 = T_1^2 + T_2^2$ over the three conjugates gives
+$\Tr_{E/F}(S) = 2\Tr_{E/F}(T^2)$, whence $\frac{1}{2}\Tr_{E/F}(S) - S = T^2$ in $E$. Recovering
+$T$ up to sign fixes the quadratic $Z^2 - TZ + 1 = 0$ (whose roots are $z, z^{-1}$), with
+$T \mapsto -T$ accounting for the remaining sign $z \mapsto -z$.
+\end{proof}
+
+\subsection{Fixed-dimensional reduction to seven unknowns and cyclotomic preconditioning}
+
+Solving~\eqref{eq:Y-quad} directly over $E = KF$ ($m = [F:\Q]$) seeks a single integer relation
+on $6m + 1$ variables. Using the fixed auxiliary square root $\omega = \sqrt{\iota_0(\Delta)} > 0$
+reduces the relation dimension to seven at every layer $m$.
+
+\begin{theorem}[Fixed-Dimensional Balanced Recognition]
+\label{thm:balanced-7dim}
+Under the hypotheses of Theorem~\ref{thm:phase-free}, let $\rho_0, \dots, \rho_{m-1} : F \hookrightarrow \R$
+be the real embeddings of $F$, and extend each $\rho_j$ by $\iota_0$ on $K$ to an embedding
+$\iota_{0,j} : E \hookrightarrow \R$, and by the fixed conjugate lifts $(\tilde{\iota}_1, \tilde{\iota}_2)$
+on $H$ to complex embeddings $(\tilde{\iota}_{1,j}, \tilde{\iota}_{2,j})$ of $HF$ with
+$\tilde{\iota}_{2,j} = \overline{\tilde{\iota}_{1,j}}$. Fix an integral primitive element
+$\theta \in \OO_K$ with real image $\theta_0 = \iota_0(\theta)$ and $\Z$-basis
+$\{c_0, \dots, c_{m-1}\}$ of $\OO_F$, and let $W_{jk} = \rho_j(c_k)$ ($0 \le j, k < m$). Let
+$V = (T + b\sqrt{\delta})/2 \in (HF)^\times \setminus \{\pm 1\}$ satisfy $T^2 - \delta b^2 = 4$,
+set $A = V^2$, $r_j = \log|\tilde{\iota}_{1,j}(A)|^2$,
+$Y_j = 2\cosh(r_j/2) = |\tilde{\iota}_{1,j}(V)|^2 + |\tilde{\iota}_{1,j}(V)|^{-2}$, and
+$\omega = \sqrt{\iota_0(\Delta)} > 0$. Then:
+\begin{enumerate}
+\item For every $0 \le j < m$,
+\begin{equation}\label{eq:balanced-2Y}
+  2 Y_j = \iota_{0,j}(B) + \omega \cdot \iota_{0,j}(C), \qquad B = P(T),\quad C = P(b) \in E,
+\end{equation}
+and the six elements $\{1, \theta, \theta^2, \omega, \omega\theta, \omega\theta^2\}$ are linearly
+independent over $F$.
+\item The matrix $W$ is invertible by separability of $F/\Q$. Writing $B = \sum_{k=0}^{m-1} B_k c_k$
+and $C = \sum_{k=0}^{m-1} C_k c_k$ with $B_k, C_k \in K$, the vector
+$(D_0, \dots, D_{m-1})^\top = W^{-1}(2Y_0, \dots, 2Y_{m-1})^\top$ satisfies
+$D_k = \iota_0(B_k) + \omega\,\iota_0(C_k)$, which yields a unique rational linear relation (up to
+scaling, with nonzero final coefficient) among the seven real numbers
+$(1, \theta_0, \theta_0^2, \omega, \omega\theta_0, \omega\theta_0^2, -D_k)$. Moreover, if
+$dB, dC \in \OO_E$ for a specified positive integer $d$, then the coordinates of $(B_k, C_k)$ in
+the basis $(1, \theta, \theta^2)$ have common denominator dividing $d|\disc(1, \theta, \theta^2)|$;
+in particular, whenever $T, b \in \Z[\theta]\OO_F$, one may take $d = 1$ and the coordinates
+themselves are integers.
+\item From $(B, C) \in E^2$, the Pell identity $T^2 - \delta b^2 = 4$ yields
+\begin{equation}\label{eq:balanced-S}
+  S = 4 + \frac{B^2 - \Delta C^2}{4}, \qquad
+  T^2 = \frac{1}{2}\Tr_{E/F}(S) - S, \qquad
+  b^2 = \frac{T^2 - 4}{\delta}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Applying $2(xy + uv) = (x+u)(y+v) + (x-u)(y-v)$ to $x = \tilde{\iota}_{1,j}(V)$, $u = x^{-1}$,
+$y = \tilde{\iota}_{2,j}(V) = \overline{x}$, $v = y^{-1}$ gives
+$2Y_j = T_{1,j} T_{2,j} + (\sqrt{\delta_1} b_{1,j})(\sqrt{\delta_2} b_{2,j}) = \iota_{0,j}(B) + \omega\,\iota_{0,j}(C)$,
+where $\sqrt{\delta_2} = \overline{\sqrt{\delta_1}}$ ensures
+$\sqrt{\delta_1}\sqrt{\delta_2} = |\sqrt{\delta_1}|^2 = \sqrt{\delta_1\delta_2} = \omega > 0$.
+Because $[E:F] = 3$ and $\Delta \notin (E^\times)^2$ implies $[E(\omega):E] = 2$, the six elements
+$\{1, \theta, \theta^2, \omega, \omega\theta, \omega\theta^2\}$ form an $F$-basis of $E(\omega)$,
+so they are linearly independent over $F$ (and their real images under $\iota_0$ are linearly
+independent over $\Q$).
+
+Since $F/\Q$ is separable, $\det(W)^2 = \disc(\OO_F) \ne 0$, so $W$ is invertible. Expanding
+$\iota_{0,j}(B) + \omega\,\iota_{0,j}(C) = \sum_{k=0}^{m-1} W_{jk}\bigl(\iota_0(B_k) + \omega\,\iota_0(C_k)\bigr)$
+gives $D_k = \iota_0(B_k) + \omega\,\iota_0(C_k)$, whose rational relation with
+$(1, \theta_0, \theta_0^2, \omega, \omega\theta_0, \omega\theta_0^2)$ is unique up to scale by
+linear independence. When $dB, dC \in \OO_E$, taking $\Tr_{E/F}$ against the basis $(1, \theta, \theta^2)$
+gives elements of $\OO_F$, so inverting the trace Gram matrix $(\Tr_{K/\Q}(\theta^{a+b}))_{0\le a,b\le 2}$
+shows that $d|\disc(1, \theta, \theta^2)| \cdot (B_k, C_k) \in \Z[\theta]^2$. When $T, b \in \Z[\theta]\OO_F$, the elementary symmetric coefficients appearing in~\eqref{eq:P-def}
+are integral over $\Z[\theta]\OO_F$, so $B, C \in \Z[\theta]\OO_F$ directly and the coordinates
+in $(1, \theta, \theta^2)$ are already integral. Finally, in $E$,
+$B^2 - \Delta C^2$ has $\iota_0$-image
+$(T_1 T_2)^2 - (T_1^2 - 4)(T_2^2 - 4) = 4(T_1^2 + T_2^2 - 4) = 4(S_0 - 4)$,
+proving~\eqref{eq:balanced-S}.
+\end{proof}
+
+\begin{remark}[Cyclotomic preconditioning in the degree-$162$ benchmark]
+\label{rem:precond}
+Theorem~\ref{thm:balanced-7dim} reduces the relation dimension from $6m+1$ to $m$ independent
+seven-entry relations, which in practice we solve heuristically via $7 \times 8$ LLL lattices
+followed by exact algebraic verification. In our $m = 27$ benchmark ($F_3 = \Q(\zeta_{81})^+$,
+$\max_j |r_{3,j}| \approx 302.39$, $\max_j Y_j \approx 4.60 \times 10^{65}$), we form a real cyclotomic unit
+$U = \prod_{k=1}^{26} \eta_k^{e_k} \in \OO_{F_3}^\times$ from the family of cyclotomic units
+$\eta_k = \sin(2\pi \cdot 2^{k-1}/81)/\sin(2\pi \cdot 2^{-1}/81)$ ($2^{-1} \equiv 41 \pmod{81}$),
+choosing $e_k \in \Z$ by coordinatewise rounding of the continuous least-squares solution on the
+real logarithm lattice so that $\log|\sigma^j U| \approx -|r_{3,j}|/4 + \frac{1}{27}\sum_\ell |r_{3,\ell}|/4$.
+Multiplying~\eqref{eq:balanced-2Y} by $U^2 \in \OO_{F_3}^\times$ preserves integrality:
+\begin{equation}\label{eq:precond}
+  2 U^2 Y = (U^2 B) + \omega (U^2 C).
+\end{equation}
+In the cosine basis $c_0 = 1$, $c_k = \zeta_{81}^k + \zeta_{81}^{-k}$ ($1 \le k \le 26$) used by
+the solver, this preconditioning reduces the largest absolute coordinate of $(B, C)$ from
+$65$ decimal digits ($1.20 \times 10^{64}$; $69$ digits in the power basis) down to $16$ digits
+($7{,}100{,}729{,}005{,}016{,}319$, verified in \texttt{src/verify\_supplement.py}). Exact division
+by $U^2$ in $\Z[w]/(g_{27}(w))$ then recovers $(B, C)$ without using the relative norm
+$\Nm_{H_3/H_2}(A_3) = A_2$, which remains an independent exact check.
+\end{remark}
+
+\section{Base Arithmetic, Direct BCG Elliptic Gamma Reciprocity, and Two-Prime Smoothing Removal}
+\label{sec:bcg}
+
+\subsection{Self-contained base arithmetic for the three benchmark fields}
+
+We first record the elementary arithmetic properties of our primary field ($d_K = -31$) and the
+two inert-at-$3$ companion fields ($d_K = -23, -44$) used in Section~\ref{sec:property-t}.
+
+\begin{proposition}[Base Arithmetic, Unit Index, and Base Metric]
+\label{prop:base-arith}
+Consider the three complex cubic polynomials $f_{-31}(X) = X^3 + X - 1$, $f_{-23}(X) = X^3 - X - 1$,
+and $f_{-44}(X) = X^3 - X^2 - X - 1$.
+\begin{enumerate}
+\item Each polynomial is irreducible with maximal power-basis ring $\OO_K = \Z[\theta]$, class
+number $h_K = 1$, and fundamental positive unit equal to its unique real root
+$r \in (0.68232, 0.68234)$, $(1.32471, 1.32473)$, $(1.83928, 1.83930)$ respectively.
+\item For $K = \Q[X]/(X^3 + X - 1)$ ($d_K = -31$) and $\frq = (11, \theta - 9) = (\pi)$ with
+$\pi = 2 + \theta$, the narrow ray class group $\Cl_{\frq\infty}(K)$ has order~$2$, with odd
+quadratic character $\chi((\alpha)) = \bigl(\frac{\alpha \bmod \frq}{11}\bigr)$ on totally positive
+generators ($\iota_0(\alpha) > 0$). The ray class field is $H = K(\sqrt{\delta})$ with
+$\delta = -2 - \theta$ ($\Nm(\delta) = -11$), which is not contained in $K\Q^{\mathrm{ab}}$ and
+has class number $h_H = 1$. The element $u = (\theta + \theta^2 + \sqrt{\delta})/2 \in \OO_H^\times$
+satisfies $c(u) = u^{-1}$ and has minimal polynomial $X^6 + 2X^5 + 2X^4 + X^3 + 2X^2 + 2X + 1$.
+\item The relative unit kernel $\ker(1+c : \OO_H^\times \to \OO_H^\times)$ equals $\langle -1, u\rangle$,
+the roots of unity in $H$ are $\{\pm 1\}$, and $[\OO_H^\times : \langle -1, \theta, u\rangle] = 2$.
+With $u_1 = \tilde{\iota}_1(u)$ chosen so $|u_1| > 1$, the analytic class number formula gives the
+exact base modulus identity
+\begin{equation}\label{eq:base-metric}
+  L'(0, \chi) = 2\log|u_1|.
+\end{equation}
+\item For $n \ge 0$, set $F_n = \Q(\zeta_{3^{n+1}})^+$, $E_n = KF_n$, and $H_n = HF_n$. Then
+$[H_n:\Q] = 6\cdot 3^n$ and $\Gal(H_n/H) \simeq \Gal(F_n/\Q) \simeq \Z/3^n\Z$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) None of the three monic cubics has a root in $\{\pm 1\}$, so all are irreducible. Their
+discriminants are $-31$, $-23$, and $-44$; the first two are squarefree, and for $-44$ the shifted
+polynomial $f_{-44}(X+1) = X^3 + 2X^2 - 2$ is Eisenstein at~$2$ (the unique prime whose square
+divides $44$), so $\OO_K = \Z[\theta]$ in all three cases. The cubic Minkowski bound
+$\frac{4}{\pi}\frac{3!}{3^3}\sqrt{|d_K|}$ is below $2$ for $|d_K| \le 44$, forcing $h_K = 1$. To
+certify that the positive unit $r$ (or $r^{-1}$ when $r < 1$) is fundamental, let $t$ be the upper
+complex root ($\re t = (-f_2 - r)/2$, $(\im t)^2 = 1/r - (\re t)^2$ where $f_2$ is the $X^2$
+coefficient) and let $M$ be the $3\times 3$ matrix with rows $(1,r,r^2)$, $(1,\re t,\re t^2)$,
+$(0,\im t,\im t^2)$. Any positive unit $\varepsilon \in \OO_K^\times$ between $1$ and $r$ in either
+order satisfies $|\varepsilon_0| \le \max(1,r)$ and $|\varepsilon_1| = |\varepsilon_0|^{-1/2} \le \max(1,|t|)$,
+so its $\Z[\theta]$-coordinates are bounded by the entries of
+$|M^{-1}|(\max(1,r),\max(1,|t|),\max(1,|t|))^\top$ (entrywise absolute values). Using the stated
+rational intervals for $r$, every entry is $< 1.7$ in all three fields; checking the $27$ triples
+in $\{-1,0,1\}^3$ leaves only $(1,0,0)$ and $(0,1,0)$ with norm $+1$ in the interval, so $r$ is
+fundamental.
+
+(2) On $D = -31$, $\theta \equiv 9 \pmod{\frq}$ has order $5$ in $(\OO_K/\frq)^\times \simeq \F_{11}^\times$,
+so $|\Cl_{\frq\infty}(K)| = 10/5 = 2$. Since $T = \theta + \theta^2$ satisfies $T^2 - 4 = -2-\theta = \delta$
+with $\Nm(\delta) = -11$, the relative order $\OO_K[u]$ has relative discriminant $(\delta) = \frq$,
+which is prime; hence $\OO_H = \OO_K[u]$, the relative conductor is $\frq\infty$, and $H$ is the
+narrow ray class field. The sextic identity holds by $T^2 = 2 - \theta$ and is minimal because
+$\theta = 2 - (u+u^{-1})^2$ and $\sqrt{\delta} = 2u - \theta - \theta^2$ recover $H = \Q(u)$.
+Since $11$ is unramified in $K$ and splits as $\frq \frq'$ with $\Nm(\frq') = 121$, ramification
+above $11$ is selective, excluding a rational quadratic base change; moreover $K \cap \Q^{\mathrm{ab}} = \Q$
+(since $K/\Q$ is non-Galois cubic), so $H \not\subset K\Q^{\mathrm{ab}}$. Modulo~$3$,
+$X^3 + X - 1 \equiv (X+1)(X^2 - X - 1) \pmod 3$, so $(3) = \frp_1\frp_2$ with $\frp_1 = (1+\theta)$
+of norm~$3$ and $\frp_2 = (\theta^2-\theta-1)$ of norm~$9$; since $1+\theta \equiv 10 \pmod{\frq}$
+(nonsquare mod~$11$) and $(3/11) = +1$, we get $\chi(\frp_1) = \chi(\frp_2) = -1$, so $H$ has no
+prime of norm~$3$. Because $X^3 + X - 1$ is irreducible mod~$2$, $K$ has no prime of norm~$2$.
+With $|d_H| = 31^2 \cdot 11$, the Minkowski bound in $H$ is
+$\frac{6!}{6^6}(4/\pi)^3 \cdot 31\sqrt{11} < 3.28$, forcing $h_H = 1$.
+
+(3) Suppose $y \in \OO_H^\times$ satisfies $c(y) = y^{-1}$ and $1 \le |y_1| \le |u_1|$. Write
+$y = a + bu$ with $a, b \in \OO_K$; then $b\sqrt{\delta} = y - y^{-1}$. Because $|y_0| = 1$, we
+have $|b_0| \le 2/\sqrt{2+\theta_0} < 1.222$ and
+$|b_1| \le (|u_1| + |u_1|^{-1})/\sqrt{|2+t|} < 1.461$, whence $|\Nm_{K/\Q}(b)| < 3$. Absence of
+norm-$2$ elements in $\OO_K$ forces either $b = 0$ (giving $y = \pm 1$) or $b = \pm \theta^j$.
+Since $|t|^2 = 1/\theta_0 > 1.465$, the bounds on $|b_0|$ and $|b_1|$ restrict to $j \in \{0, 1\}$.
+For $j = 1$, $4 + \delta\theta^2$ has norm $93$, which is not a square; for $j = 0$,
+$4 + \delta = T^2$ yields $y = \pm u^{\pm 1}$. Reducing any relative unit by powers of $u$ proves
+$\ker(1+c) = \langle -1, u\rangle$ and $\mu(H) = \{\pm 1\}$. Furthermore,
+$\Nm_{H/K}(u - \theta) = \theta$, so $\Nm_{H/K}(\OO_H^\times) = \langle \theta\rangle$, whereas
+$\langle -1, \theta, u\rangle$ maps onto $\langle \theta^2\rangle$, giving index~$2$. The regulator
+matrix of $(\theta, u)$ in the normalized complex logarithms has determinant of absolute value
+$4 R_K \log|u_1|$ (with $R_K = -\log\theta_0$); dividing by the index~$2$ gives
+$R_H / R_K = 2\log|u_1|$. Since $h_H = h_K = 1$, $w_H = w_K = 2$, and $L(s,\chi) = \zeta_H(s)/\zeta_K(s)$,
+the leading-term class number formula yields $L'(0,\chi) = 2\log|u_1|$.
+
+(4) Since $K \cap \Q^{\mathrm{ab}} = \Q$ and $H$ is ramified at $11$ while $F_n$ is unramified
+outside~$3$ and totally real, $K$ and $F_n$ are linearly disjoint and $E_n = KF_n$ retains real
+embeddings, so $[H_n : E_n] = 2$, $[H_n : \Q] = 6\cdot 3^n$, and
+$\Gal(H_n/H) \simeq \Gal(F_n/\Q) \simeq \Z/3^n\Z$.
+\end{proof}
+
+\subsection{Unimodular Shintani domain and primitive-edge BCG evaluation}
+
+Specialize now to $K = \Q(\theta)$ ($d_K = -31$, $\frq = (11, \theta - 9)$) and set $R \in \{1, 9, 27, 81\}$,
+$m = 1$ ($R=1$) or $m = R/3 = 3^n$ ($R = 3^{n+1} > 1$). Let $\sigma \in \Gal(F_n/\Q)$ be the
+arithmetic Frobenius sending $\zeta_{3^{n+1}} \mapsto \zeta_{3^{n+1}}^2$.
+
+Since $\theta^{-1} = 1 + \theta^2$ has nonnegative coordinates in $(1,\theta,\theta^2)$, the
+matrix of multiplication by $\theta^{-1}$ has columns $(1,0,1), (1,0,0), (0,1,0)$, dominant real
+eigenvalue $\theta_0^{-1} > 1$, complex eigenvalues of modulus $\theta_0^{1/2} < 1$, and positive
+eigenvector proportional to $(1/\theta_0, \theta_0, 1)$. Hence the closed simplicial cone
+$C = \R_{\ge 0}\langle 1, \theta, \theta^2\rangle$ satisfies $\theta^{-1} C \subset C$, repeated
+multiplication by $\theta^{-1}$ maps every element of the real-positive half-space into $C$, and
+the intersection $\bigcap_{k \ge 0} \theta^{-k} C$ is the real eigenray $\R_{\ge 0}(1/\theta_0,\theta_0,1)$,
+which contains no nonzero element of $K$ (since $\theta_0$ is irrational). Thus
+\[
+  \mathcal{D} \coloneqq C \setminus \theta^{-1} C
+  = \R_{\ge 0}(1+\theta^2) + \R_{\ge 0}\theta + \R_{>0}\theta^2,
+  \qquad \det(1+\theta^2, \theta, \theta^2) = 1,
+\]
+is a unimodular fundamental domain for the action of $\langle \theta\rangle$ on totally positive
+elements of $K^\times$. The order $e = \ord(\theta \bmod R\frq)$ equals $5, 120, 360, 1080$ for
+$R = 1, 9, 27, 81$ respectively (the orders of $\theta$ modulo $3, 9, 27, 81$ being $8, 24, 72, 216$).
+
+Introduce the two prime smoothing ideals
+\[
+  \fra_{13} = (13, \theta - 6) = (1 + 2\theta) \quad (\chi(\fra_{13}) = -1), \qquad
+  \fra_{17} = (17, \theta - 6) = (2 - \theta^2) \quad (\chi(\fra_{17}) = +1).
+\]
+Fix the complex root $t \approx -0.341164 + 1.161541i$ of $t^3 + t - 1 = 0$ ($\im t > 0$) and
+$d = \sqrt{-2-t}$ with $|(t + t^2 + d)/2| > 1$. For $\fra_{13}$, the unimodular basis
+$(\alpha,\beta,\gamma) = (-\theta+3\theta^2, -\theta^2, 1-3\theta+6\theta^2)$ yields periods in the
+upper half-plane:
+\[
+  \tau_{13} = \frac{t - 3t^2}{1 - 3t + 6t^2}, \qquad
+  \sigma_{13} = \frac{-t^2}{1 - 3t + 6t^2} \qquad
+  (\im\tau_{13} \approx 0.08935,\; \im\sigma_{13} \approx 0.06097).
+\]
+For $\fra_{17}$, the unimodular basis $(\theta+2\theta^2, \theta^2, 1+2\theta+6\theta^2)$ yields
+$\tau_{17} = (-t-2t^2)/(1+2t+6t^2)$ and $\sigma_{17} = t^2/(1+2t+6t^2)$
+($\im\tau_{17} \approx 0.06833$, $\im\sigma_{17} \approx 0.04662$; safe lower bound $0.06832$ in code).
+Using the Felder--Varchenko elliptic gamma function~\cite{FelderVarchenko2000}
+\[
+  \Gamma(z;\tau,\sigma) = \prod_{j,k\ge 0}
+  \frac{1 - e\bigl((j+1)\tau + (k+1)\sigma - z\bigr)}{1 - e(j\tau + k\sigma + z)},
+  \qquad e(z) = e^{2\pi i z},
+\]
+and smoothed quotient $D_p(z;\tau,\sigma) = \Gamma(z;\tau,\sigma)^p / \Gamma(pz; p\tau, p\sigma)$,
+set $Q = 11R$ and enumerate all triples $0 \le x, y, z < Q$ satisfying
+$(x,y,z) \equiv (-2h, h, 5h) \pmod{11}$ (for $p=13$) or $(-h, 6h, 5h) \pmod{11}$ (for $p=17$) over
+the five quadratic residues $h \in \{1,3,4,5,9\} \bmod 11$. Set
+$(a,b,c) = (z, -x-3z, 3x-y+6z)$ for $p=13$ (or $(z, x+2z, 2x+y+6z)$ for $p=17$); as verified in
+Theorem~\ref{thm:two-prime-bezout}, $121 \mid \Nm(a + b\theta + c\theta^2)$ identically, so we
+define $n \equiv \bigl(\Nm(a + b\theta + c\theta^2)/121\bigr) \pmod R$, discard $3 \mid n$ when
+$R > 1$, define $j = \dl(n) \in \{0,\dots,m-1\}$ by $n \equiv \pm 2^j \pmod R$, and form
+\begin{equation}\label{eq:bcg-prod}
+  P_{p,R,j} \coloneqq \prod_{\dl(n) = j}
+  D_p\!\left(\left(1 - \frac{x}{Q}\right)\tau_p + \frac{y}{Q}\sigma_p + \frac{z}{Q};\,
+  \tau_p, \sigma_p\right) \in \C^\times.
+\end{equation}
+The total number of factors is $5$, $2{,}160$, $58{,}320$, and $1{,}574{,}640$ per prime for
+$R = 1, 9, 27, 81$ respectively ($5$, $720$, $6{,}480$, $58{,}320$ per conjugate $j$).
+
+\subsection{Exact two-prime smoothing removal and analytic metric identification}
+
+To separate proved analytic quantities from conjectural algebraic identifications, for $m > 1$ let
+$\psi_m$ be the primitive even Dirichlet character of conductor $3m$ satisfying
+$\psi_m(2) = e^{2\pi i/m}$, pulled back to ideals of $K$ via the ideal norm. Define the
+\emph{analytic metric vector} for $R = 3m \in \{9,27,81\}$ by
+\begin{equation}\label{eq:r-an}
+  r^{\mathrm{an}}_{n,j} \coloneqq \frac{1}{m}\sum_{k=0}^{m-1} D_{n,k}\, e^{-2\pi i jk/m},
+  \qquad D_{n,0} = 4 L'(0,\chi), \qquad D_{n,k} = L'(0, \chi\psi_m^k)\quad (k \ne 0),
+\end{equation}
+with primitive conductor for $k \ne 0$ (the factor $4 = (1-\chi(\frp_1))(1-\chi(\frp_2))$ at
+$k=0$ accounting for the two inert primes above~$3$), and $r^{\mathrm{an}}_{0,0} = L'(0,\chi)$ at
+$R = 1$. On the Galois group $\Gal(H_3/H) \simeq \Z/27\Z$, we have $13 \equiv +2^8 \pmod{81}$ and
+$17 \equiv -2^6 \pmod{81}$, so the Artin shifts modulo $m \in \{3,9,27\}$ are
+$(\ell_{13}, \ell_{17}) = (2, 0), (8, 6), (8, 6)$. Writing $X = \sigma^8$ acting on indexed
+logarithms by $j \mapsto j + 8 \pmod m$ (so $X^{21} = \sigma^{168} = \sigma^6$), the smoothing
+operators are $\chi(\fra_{13})X - 13 = -13 - X$ (the minus sign on $X$ arising from
+$\chi(\fra_{13}) = -1$) and $\chi(\fra_{17})X^{21} - 17 = X^{21} - 17$.
+
+\begin{theorem}[Exact Two-Prime B\'ezout Identity and Analytic Metric Theorem]
+\label{thm:two-prime-bezout}
+In $\Z[X]/(X^{27}-1)$, the integer polynomials
+\begin{align*}
+  a(X) &= 6 + 3X + 8X^2 - 6X^3 + 4X^4 + 4X^5 - 6X^6 + 8X^7 - 7X^8 + 3X^9 + 6X^{10} - 7X^{11} \\
+       &\quad + 8X^{12} + 5X^{13} - 3X^{14} + 3X^{15} + 5X^{16} + 7X^{18} - 7X^{19} + X^{20} - 3X^{21} \\
+       &\quad - 7X^{23} - 7X^{24} - X^{25} - 8X^{26}, \\
+  b(X) &= -4 - 3X - 6X^2 + 4X^3 - 3X^4 - 3X^5 + 4X^6 - 6X^7 + 5X^8 - 2X^9 - 5X^{10} + 5X^{11} \\
+       &\quad - 6X^{12} - 4X^{13} + 2X^{14} - 2X^{15} - 4X^{16} - 5X^{18} + 5X^{19} + 2X^{21} \\
+       &\quad + 5X^{23} + 6X^{24} + X^{25} + 6X^{26}
+\end{align*}
+satisfy the exact identity
+\begin{equation}\label{eq:bezout27}
+  a(X)(-13 - X) + b(X)(X^{21} - 17) \equiv 2 \pmod{X^{27} - 1},
+\end{equation}
+and hence modulo $X^m - 1$ for every $m \mid 27$. Defining the unsmoothed complex elliptic gamma
+product (with all indices taken modulo $m$) by
+\begin{equation}\label{eq:unsmoothed-A}
+  \mathscr{A}_{R,j} \coloneqq \prod_{k=0}^{26}
+  P_{13,R,j+8k}^{a_k} \, P_{17,R,j+8k}^{b_k} \in \C^\times,
+\end{equation}
+we have unconditionally for $p \in \{13, 17\}$ and every $R \in \{9, 27, 81\}$:
+\begin{equation}\label{eq:bcg-metric-smoothed}
+  2\log|P_{p,R,j}|^2 = \chi(\fra_p)\, r^{\mathrm{an}}_{n, j + \ell_p} - p\, r^{\mathrm{an}}_{n, j},
+\end{equation}
+and consequently the unsmoothed analytic metric identities
+\begin{equation}\label{eq:bcg-metric-unsmoothed}
+  \log|\mathscr{A}_{R,j}|^2 = r^{\mathrm{an}}_{n,j} \quad (R \in \{9,27,81\}),
+  \qquad \log|\mathscr{A}_{1,0}|^2 = \log|u_1|^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Direct cyclic substitution confirms $-13 a_k - a_{k-1} + b_{k-21} - 17 b_k = 2\mathbf{1}_{k=0}$ for
+every $0 \le k < 27$ (also kernel-verified in \texttt{Paper14/GlobalFreenessAndBezout.lean}),
+proving~\eqref{eq:bezout27}. To establish~\eqref{eq:bcg-metric-smoothed} from
+BCG~\cite[Eq.~(3.3) and Thm.~3.2]{BCG2023} and Zhang~\cite[\S5.2]{Zhang2026} (using the product
+identity of Morain~\cite{Morain2026II}), we trace the primitive-edge specialization step by step:
+\begin{enumerate}
+\item For $\frf = R\frq$ and an integral ideal $\frb = (a)$ prime to $\frf$ with $\iota_0(a) > 0$,
+multiplication by $a/(R\pi)$ transports the lattice $L = \frf\frb^{-1}$ to $\OO_K$, preserving the
+orientation $(\iota_0, \re\iota_1, \im\iota_1)$ (which is positive on $(1,\theta,\theta^2)$ since
+$\im t > 0$) and all period ratios. It sends $1 + L$ to $s + \OO_K$ with $s = \Delta a / Q$
+(since $\Delta = 11/\pi$) and $\fra_p^{-1} L$ to $\fra_p^{-1}$. The ray class field of conductor
+$\frf\infty$ contains $H$ and is totally imaginary, and $p \in \{13, 17\}$ is coprime to $6\Nm(\frf)$,
+so the coset quotient $\Phi$ of~\cite[\S5.2.1, (5.3)]{Zhang2026} is well defined.
+\item For $p = 13$ and $p = 17$, the first two dual rows $(A, B)$ of the printed unimodular bases
+are $(-3,-1,0), (-3,-3,-1)$ and $(-2,1,0), (-2,-2,1)$ respectively, both of determinant $+1$.
+Letting $g$ denote multiplication by $\theta$ acting contragrediently on linear forms, one checks
+$B = gA$, and both rows are strictly negative on the real eigenray $(1/\theta_0, \theta_0, 1)$.
+In each case $(\theta - 6)\gamma \equiv 0 \pmod p$ with $\gamma \notin p\OO_K$, so
+$\fra_p^{-1} = \OO_K + \Z\gamma/p$ and the primitive common-kernel generator upstairs is $\gamma/p$,
+lying outside $\OO_K$. All translated edges $(g^i A, g^{i+1} A)$ inherit the same property.
+\item Write $L_0 = \OO_K$, $M_0 = \fra_p^{-1}$, and $W = L_0 / p M_0$. The vertices are forms
+$P \in \operatorname{Hom}_\Z(M_0, \Z)$ primitive on $L_0$ and strictly negative on the real
+eigenray; reduction on $L_0$ determines a nonzero element of $W^\vee$, and we consider its class
+in $\mathbb{P}(W^\vee) \simeq \mathbb{P}^1(\F_p)$, which has $p + 1 \ge 14$ elements. Call an edge
+$(P, Q)$ \emph{good} when its upstairs primitive generator lies outside $L_0$.
+By~\cite[Lemmas~5.8--5.9, \S5.2.3]{Zhang2026} (cf.~\cite{Morain2026II}), triangles of good edges
+satisfy the exact multiplicative cocycle identity, reversed edges give reciprocals, and distinct
+classes in $\mathbb{P}(W^\vee)$ imply goodness. Fix an anchor $O$ and set $h(O) = 1$,
+$h(P) = \Phi(O, P)$ when $P$ and $O$ have distinct reductions in $\mathbb{P}(W^\vee)$, and
+$h(P) = \Phi(O, R)\Phi(R, P)$ via any third reduction $R$ otherwise (independent of $R$ by
+triangulation through a fourth reduction). Routing both endpoints of any good edge $(P, Q)$
+through a common unused reduction yields $\Phi(P, Q) = h(Q)/h(P)$, even when $P$ and $Q$ share a
+reduction. Since $g^e$ preserves the ray coset, equivariance and connectedness imply
+$h(g^e P)/h(P)$ is independent of $P$; evaluating at the admissible form
+of~\cite[\S5.2.3]{Zhang2026} identifies this constant with the BCG invariant, and evaluating along
+the $e$ primitive edges $(g^i A, g^{i+1} A)$ decomposes it without requiring $g$ itself to fix the
+coset.
+\item Transporting each edge $(g^i A, g^{i+1} A)$ back to $(A, B)$ replaces the shift $s$ by
+$\theta^{-i} s$, whose dual coordinates modulo~$1$ are $(x, y, z)/Q$. Because the first period
+ratio has negative imaginary part, the identity
+$\Gamma(v; -\tau, \sigma) = \Gamma(v + \tau; \tau, \sigma)^{-1}$ together with the upstairs
+generator $\gamma/p$ yields precisely $D_p\bigl((1-x/Q)\tau_p + (y/Q)\sigma_p + z/Q; \tau_p, \sigma_p\bigr)$
+(cf.~\cite[(5.1)]{Zhang2026}); the good-edge identity removes any potential modular correction.
+\item Narrow ray class representatives are elements $a \in (\OO_K/\frf)^\times / \langle \theta\rangle$,
+and traversing all $e$ steps visits every residue once. Multiplication by $\Delta$ identifies
+$\OO_K/\frf$ with $\Delta\OO_K / Q\OO_K$ (since $\Delta\pi = 11$); modulo~$11$,
+$\theta\Delta \equiv 9\Delta$, so the dual coordinates of $\Delta a$ satisfy the stated congruence
+vectors modulo~$11$, and $\Nm(\Delta a) = 121\Nm(a)$ is identically divisible by $121$. Dividing
+by $121$ recovers $\Nm(a) \bmod R$, and restricting $h$ to the five squares modulo~$11$ selects
+$\chi((a)) = +1$. Every triple has $x, y, z \not\equiv 0 \pmod{11}$, and surjectivity of the norm
+onto $(\Z/R\Z)^\times$ via the degree-$1$ prime $\frp_1 \mid 3$ yields equal bin counts $5$ at
+$R = 1$ and $5 R^3 (1-1/3)(1-1/9)/m$ for $R > 1$.
+\item Replace the residue class of $a$ modulo $\frf$ by its negative, choosing a new generator
+$a^* \in \OO_K$ with $\iota_0(a^*) > 0$ and $a^* \equiv -a \pmod{\frf}$. Then
+$\chi((a^*)) = -\chi((a))$, while $j = \dl(\Nm(a^*))$ is preserved since $\psi_m$ is even, and the
+elliptic gamma argument $Z$ is replaced by $\tau_p + \sigma_p + 1 - Z$, which inverts $D_p$ by
+reflection and periodicity. Hence $\log|P_{p,R,j}|^2$ is \emph{half} the signed sum of smoothed
+partial zeta derivatives. Writing
+\[
+  r^{\mathrm{an}}_{n,j}
+  = \sum_{\substack{[\frb] \in \Cl_{\frf\infty}(K)\\ \dl(\Nm\frb) = j}}
+    \chi(\frb)\, \zeta'_{\frf}(\frb, 0),
+\]
+shifting the ideal index in $\zeta_{\frf}(\fra_p \frb, s) - p\zeta_{\frf}(\frb, s)$ and applying
+BCG~\cite[Thm.~3.2]{BCG2023} gives~\eqref{eq:bcg-metric-smoothed} (with Fourier multiplier
+$\chi(\fra_p)e^{-2\pi i k \ell_p/m} - p$).
+\end{enumerate}
+Applying the operator identity~\eqref{eq:bezout27} to~\eqref{eq:bcg-metric-smoothed} yields
+$2\log|\mathscr{A}_{R,j}|^2 = 2 r^{\mathrm{an}}_{n,j}$, proving~\eqref{eq:bcg-metric-unsmoothed}
+for $R \in \{9,27,81\}$. At $R = 1$, $\chi(\fra_{13}) = -1$ gives
+$2\log|P_{13,1,0}|^2 = (-1 - 13)L'(0,\chi) = -14 L'(0,\chi)$ and $\chi(\fra_{17}) = +1$ gives
+$2\log|P_{17,1,0}|^2 = (1 - 17)L'(0,\chi) = -16 L'(0,\chi)$. Since $a(1) = 9$ and $b(1) = -8$
+satisfy $9(-14) + (-8)(-16) = 2$, we obtain
+$2\log|\mathscr{A}_{1,0}|^2 = 2 L'(0,\chi) = 4\log|u_1| = 2\log|u_1|^2$
+by~\eqref{eq:base-metric}, whence $\log|\mathscr{A}_{1,0}|^2 = \log|u_1|^2$.
+\end{proof}
+
+\subsection{Exact degree-162 certificate, \texorpdfstring{$180$}{180}-digit complex-phase tests, and Hecke check}
+
+To state the unconditional algebraic certificates precisely, define $w_m = \zeta_{3m} + \zeta_{3m}^{-1}$
+with minimal polynomial $g_1(W) = W + 1$ and $g_{3m}(W) = g_m(W^3 - 3W)$ ($m = 3^n$), and let
+$d \in H_n$ satisfy $d^2 = \delta = -2 - \theta$ in the abstract field $H_n = E_n(d)$. For $n = 1, 2$ ($m = 3, 9$), define $(T_3, b_3) \in \OO_{E_1}^2$ and $(T_9, b_9) \in \OO_{E_2}^2$ by
+the explicit integer coefficient arrays \texttt{T3\_D31}, \texttt{b3\_D31}, \texttt{T9\_D31},
+\texttt{b9\_D31} in \texttt{src/verify\_deg162\_and\_coleman41.py} (lines~57--72, also formalized
+in \texttt{Paper14/TowerCertificates.lean}). For $n = 3$ ($m = 27$), define the Chebyshev
+polynomials $C_0 = 2$, $C_1 = W$, $C_{k+1} = W C_k - C_{k-1}$ in $\Z[W]/(g_{27}(W))$, and from the
+$27 \times 6$ integer table $D$ (\texttt{ROWS\_27}, lines~27--55) and the separate compression
+exponent vector $h$ (\texttt{E}, lines~100--104)
+\begin{align*}
+  h &= (-27, -23, 0, -25, -16, -1, -21, -15, 10, -17, -18, 2, -23, \\
+    &\qquad -21, 9, -24, -17, 0, -27, -18, 5, -24, -19, 2, -25, -26)
+\end{align*}
+(distinct from the $26$ least-squares preconditioning exponents $e$ below), define
+\[
+  f_l \coloneqq \left(\prod_{k=0}^{25} C_{2^{k-1} \bmod 81}^{-h_k}\right)
+  \left(D_{0,l} + \sum_{s=1}^{26} D_{s,l} C_s\right) \in \Z[W]/(g_{27}(W)) \qquad (0 \le l < 6),
+\]
+where negative powers are integral in $\Z[W]/(g_{27}(W))$ because each $C_{2^{k-1}\bmod 81}$ is a
+conjugate of $w_{27}$ and $g_{27}(0) = 1$. Set
+$T_{27} = \sum_{l=0}^2 \theta^l f_l(w_{27})$, $b_{27} = \sum_{l=0}^2 \theta^l f_{l+3}(w_{27}) \in \OO_{E_3}$,
+$V_n = (T_m + b_m d)/2$, $A_n = V_n^2$ ($n = 1, 2, 3$), $A_0 = u^4$, and $A_{n,j} = \sigma^j(A_n)$.
+Serializing the integer power-basis arrays $(T_{27}, b_{27})$ in increasing powers of $w_{27}$ with
+three cubic coefficients each, comma-separated, with one ASCII semicolon between $T_{27}$ and
+$b_{27}$ and no whitespace, yields the SHA-256 digest
+\begin{center}\footnotesize\ttfamily
+  63b7d3801c0e6e51477fe79d96a7cddfb6d8b2325214ad6bb5d12fac4e12b2cf,
+\end{center}
+with constant ($w_{27}^0$) triples
+\begin{align*}
+  T_{27,0} &= 4750179956653222251827490778179 - 12570956900023654941025845918681\theta \\
+           &\quad + 8220725841517760308320261192600\theta^2, \\
+  b_{27,0} &= 6716220928894063767971798401499 - 7284549444965828731498679219338\theta \\
+           &\quad - 3749738353026074353082060384351\theta^2.
+\end{align*}
+
+\begin{theorem}[Unconditional Exact Identities and Degree-$162$ Certificate]
+\label{thm:deg162-cert}
+The algebraic elements $V_n, A_n \in \OO_{H_n}^\times$ ($n = 1, 2, 3$) satisfy unconditionally:
+\begin{enumerate}
+\item $T_m^2 + (2 + \theta) b_m^2 = 4$ in $\OO_{E_n}$ ($m = 3^n$, $n = 1, 2, 3$), so
+$V_n, A_n \in \OO_{H_n}^\times$ with $c(V_n) = V_n^{-1}$ and $c(A_n) = A_n^{-1}$;
+\item $V_3\,\sigma^9(V_3)\,\sigma^{18}(V_3) = V_2$ and hence $\Nm_{H_3/H_2}(A_3) = A_2$, extending
+$\Nm_{H_2/H_1}(A_2) = A_1$ and $\Nm_{H_1/H}(A_1) = u^4$;
+\item The rational prime $p = 9397$ splits completely in $H_3$, with cubic roots
+$\theta \equiv 1596, 2898, 4903$, square roots $d \equiv \pm 1267, \pm 4177, \pm 2297$, and
+primitive $81$st root $100 \pmod{9397}$. Evaluating $A_3$ across all $162$ embeddings yields $162$
+pairwise distinct residues in $\F_{9397}$; therefore $[\Q(A_3):\Q] = 162$ and $\Q(A_3) = H_3$.
+Similarly, $A_1$ has $18$ distinct residues modulo $4447$ and $A_2$ has $54$ distinct residues
+modulo $8101$, certifying $\Q(A_1) = H_1$ and $\Q(A_2) = H_2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Reducing $T_m^2 - (-2-\theta)b_m^2 - 4$ modulo the monic defining relations
+$\theta^3 + \theta - 1$ and $g_m(W)$ gives $0$ identically (verified at $m = 27$ in
+\texttt{verify\_deg162\_and\_coleman41.py}, and at $m = 3, 9$ in both \texttt{verify\_supplement.py}
+and \texttt{TowerCertificates.lean}). Hence $V_n$ satisfies $Z^2 - T_m Z + 1 = 0$ over $\OO_{E_n}$,
+proving that both $V_n$ and $V_n^{-1} = c(V_n)$ are algebraic integers, and likewise $A_n = V_n^2$.
+
+(2) At $m = 27$, applying $\sigma : W \mapsto W^2 - 2$ nine and eighteen times modulo $g_{27}(W)$
+and multiplying the three numerators $T_{27} + b_{27} d$ yields $4(T_9(W^3-3W) + b_9(W^3-3W)d)$,
+proving $V_3\,\sigma^9(V_3)\,\sigma^{18}(V_3) = V_2$ and hence $\Nm_{H_3/H_2}(A_3) = A_2$. The
+lower norms $\Nm_{H_2/H_1}(4A_2) = 16(4A_1)$ and $\Nm_{H_1/H}(4A_1) = 16(4u^4)$ hold by exact
+integer polynomial multiplication (both in \texttt{verify\_supplement.py} and in
+\texttt{TowerCertificates.lean}, where every column of the $\sigma^3$ matrix is also kernel-checked
+against three iterated doublings).
+
+(3) The integer $9397$ is prime, $100^{81} \equiv 1 \not\equiv 100^{27} \pmod{9397}$, and the $27$
+values $w_j = 100^{2^j} + 100^{-2^j} \bmod 9397$ are distinct simple roots of $g_{27}(W)$; likewise
+the three cubic roots and six square roots are simple modulo $9397$ (kernel-verified in
+\texttt{Deg162Certificate.lean}). By Hensel's lemma and $[H_3:\Q] = 162$ (Proposition~\ref{prop:base-arith}(4)),
+these lift to $3 \cdot 2 \cdot 27 = 162$ distinct embeddings $H_3 \hookrightarrow \Q_{9397}$. Any
+polynomial in $\Q[X]$ annihilating $A_3$ must vanish at all $162$ images in $\Q_{9397}$; because
+their reductions modulo $9397$ are pairwise distinct, the $162$ characteristic-zero images are
+distinct, forcing $[\Q(A_3):\Q] = 162$ and $\Q(A_3) = H_3$. The same argument at $p = 4447$
+and $p = 8101$ (\texttt{verify\_supplement.py}) gives $\Q(A_1) = H_1$ and $\Q(A_2) = H_2$.
+\end{proof}
+
+Evaluating~\eqref{eq:bcg-prod} and~\eqref{eq:unsmoothed-A} in $180$-digit FLINT ball arithmetic
+(\texttt{verify\_bcg\_elliptic\_gamma.py}, $15$ workers) with explicit rigorous geometric tail
+enclosures on the omitted elliptic gamma Fourier terms ($M = 140$ ordinary, $M = 78$ smoothed,
+adding $p\varepsilon_{\mathrm{ord}} + \varepsilon_{\mathrm{sm}}$ per factor to both real and
+imaginary radii, and preserving radii across IPC and disk serialization) yields the upper
+discrepancy bounds in Table~\ref{tab:bcg-phases}. Here the target algebraic conjugates are evaluated
+under the embedding $\iota : H_n \hookrightarrow \C$ extending $t$, $d$, and
+$w_m \mapsto 2\cos(2\pi/(3m))$.
+
+In addition, inverting the real part of~\eqref{eq:bcg-metric-smoothed} at $p = 13$ via
+\[
+  r^{\mathrm{an}}_{3,j} = -\frac{4}{13^{27} + 1} \sum_{k=0}^{26} (-13)^{26-k} \re\log P_{13,81,j+8k}
+\]
+and running the reconstruction procedure of Theorem~\ref{thm:balanced-7dim} and
+Remark~\ref{rem:precond}---using the real BCG metrics and the preselected recognition parameters
+(square ansatz $A_3 = V_3^2$, sign rule $T_{27,0}^{(0)} > 0$ and agreement with the sign of
+$r^{\mathrm{an}}_{3,0}$, LLL residual scale $10^{103}$ and final-coordinate weight $10^{15}$ in
+\texttt{verify\_bcg\_elliptic\_gamma.py}, lines~319--324, least-squares preconditioning exponents
+\begin{align*}
+  e &= (-4, -24, 25, -9, -15, 20, -6, -25, 26, 1, -20, 25, -1, \\
+    &\qquad -30, 33, -7, -17, 27, -9, -23, 28, -4, -21, 26, 1, -25),
+\end{align*}
+and Hensel square-root extraction modulo $47^{64}$, since $X^3+X-1$ has roots $12, 13, 22$
+mod~$47$, $g_{27}$ is irreducible over $\F_{47}$, and $47^{27} \equiv 3 \pmod 4$) without accessing
+the reference coefficient table or invoking its decompressor---recovers an exact integer pair
+$(T_{27}, b_{27})$ in $0.36$\,s ($0.0081$\,s for all $27$ seven-dimensional LLLs), whose SHA-256
+digest is computed before comparison with the decompressed certificate and matches identically.
+
+\begin{table}[t]
+\centering
+\caption{Direct $180$-digit FLINT ball-arithmetic BCG complex-phase verification on $D = -31$,
+$\frq = (11,\theta-9)$ (zero Hecke $L$-function input; rigorous Fourier tail enclosures retained;
+upper endpoints rounded up).}
+\label{tab:bcg-phases}
+\begin{tabular}{@{}rrccc@{}}
+\toprule
+\multicolumn{5}{@{}l}{\emph{Base layer $R = 1$ ($[H:\Q] = 6$, $5$ factors per prime; $a(1)=9, b(1)=-8$):}} \\
+\midrule
+$R$ & $[H:\Q]$ & $|P_{13,1,0} u^7 + 1|$ & $|P_{17,1,0} u^8 + 1|$ & $|\mathscr{A}_{1,0}/(-u) - 1|$ \\
+$1$ & $6$ & $\le 8.96 \times 10^{-165}$ & $\le 2.45 \times 10^{-162}$ & $\le 2.02 \times 10^{-161}$ \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Positive cyclotomic layers $R = 3m \in \{9, 27, 81\}$ (max over all $m$ conjugates):}} \\
+\midrule
+$R$ & $[H_n:\Q]$ & $\max_j |P_{13} V_j^{13} V_{j+\ell_{13}} - 1|$ & $\max_j |P_{17} V_j^{17}/V_{j+6} - 1|$ & $\max_j |\mathscr{A}_{R,j}/A_{n,j} - 1|$ \\
+$9$  & $18$  & $\le 2.01 \times 10^{-157}$ & $\le 2.06 \times 10^{-156}$ & $\le 1.03 \times 10^{-154}$ \\
+$27$ & $54$  & $\le 2.48 \times 10^{-156}$ & $\le 2.07 \times 10^{-155}$ & $\le 1.01 \times 10^{-153}$ \\
+$81$ & $162$ & $\le 1.44 \times 10^{-155}$ & $\le 1.59 \times 10^{-154}$ & $\le 1.03 \times 10^{-152}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Independent numerical Miller-ODE Hecke cross-check]
+\label{rem:hecke-ode}
+To cross-check the conductor-$81$ BCG real metrics $r^{\mathrm{an}}_{3,j}$ numerically against
+Hecke $L$-derivatives, we implemented a numerical inverse-Mellin approximate functional equation
+(\texttt{src/hecke\_lfun\_engine.py}) for
+$\Lambda(s,\xi) = A^s \Gamma(\frac{s+1}{2})\Gamma(s) L(s,\xi)$ with
+$A = \sqrt{|d_K|\Nm(\frf)}/(2\pi^{3/2})$. Since $G(s) = \Gamma(\frac{s+1}{2})\Gamma(s)$ satisfies
+$G(s+2) = \frac{1}{2} s(s+1)^2 G(s)$, its inverse Mellin transform $f(x)$ solves
+$x f'''(x) + f''(x) + 2f(x) = 0$; setting $G_0(x) = \int_x^\infty f(y)\,dy/y$ and
+$G_1(x) = x^{-1}\int_x^\infty f(y)\,dy$, splitting the Mellin integral at $1/t$ yields
+\[
+  \sqrt{\pi}\, L'(0,\xi) = \sum_{n \ge 1} a_n G_0\!\left(\frac{n}{At}\right)
+  + W(\xi) t \sum_{n \ge 1} \overline{a_n}\, G_1\!\left(\frac{nt}{A}\right).
+\]
+Marching backward via Miller's recurrence from $x_{\mathrm{start}}$ builds FLINT \texttt{arb\_poly}
+tables for a specified target precision and cutoff (here $150$ target bits, $260$ working bits,
+$x_{\mathrm{cut}} \approx 493.19$, $A \approx 1208.79$, $\Nm(\frf) = 11 \cdot 81^3$; the kernel
+and series truncations are numerical, without rigorous remainder bounds). Across the $9$
+representatives modulo complex conjugation of the $18$ primitive conductor-$81$ twists
+$L'(0, \chi\psi_{27}^k)$ ($k \in \{1,2,4,5,7,8,10,11,13\}$), fitting $W$ from $t = 1$ and
+$t = 1.05$ and verifying consistency at an independent third split $t = 0.97$ with the same fitted
+$W$ (discrepancy $\le 8.94 \times 10^{-52}$), we observe maximum Fourier discrepancy
+$\le 1.531 \times 10^{-47}$ against the BCG vector $r^{\mathrm{an}}_{3,j}$ and root-number modulus
+discrepancy $\bigl||W|-1\bigr| \le 2.025 \times 10^{-50}$ in $9.06$\,s (excluding uncertified
+numerical truncation error).
+\end{remark}
+
+\begin{conjecture}[Finite-Layer BCG Complex-Phase Algebraicity]
+\label{conj:bcg-phase}
+Fix the embedding $\iota : H_n \hookrightarrow \C$ extending $t$, $d$, and
+$w_m \mapsto 2\cos(2\pi/(3m))$.
+\begin{enumerate}
+\item For each $n \in \{1, 2, 3\}$ ($R = 3^{n+1}$, $m = 3^n$) and every $j \bmod m$,
+$\mathscr{A}_{R,j} = \iota(\sigma^j A_n)$. In particular, $\mathscr{A}_{R,0}$ is an algebraic
+anti-unit with $\Nm_{H_1/H}(\mathscr{A}_{9,0}) = \iota(u^4)$ and
+$\Nm_{H_n/H_{n-1}}(\mathscr{A}_{3^{n+1},0}) = \mathscr{A}_{3^n,0}$ for $n = 2, 3$.
+\item At the base layer $R = 1$, $\mathscr{A}_{1,0} = -\iota(u)$ (where $a(1) = 9, b(1) = -8$
+predicts sign $(-1)^{9-8} = -1$ and exponent $-63 + 64 = 1$).
+\item Extending the definition of $r^{\mathrm{an}}_{n,j}$ in~\eqref{eq:r-an} to every $n \ge 1$
+with $m = 3^n$ and $R = 3^{n+1}$, there exists a single norm-compatible sequence $(A_n)_{n \ge 0}$
+of global anti-units $A_n \in \OO_{H_n}^{\times,-}$ with $A_0 = u^4$, agreeing with $A_1, A_2, A_3$
+defined above Theorem~\ref{thm:deg162-cert} and satisfying $\Nm_{H_n/H_{n-1}}(A_n) = A_{n-1}$ and
+$\log|\iota(\sigma^j A_n)|^2 = r^{\mathrm{an}}_{n,j}$ for every $n \ge 1$ and every $j \bmod 3^n$.
+\end{enumerate}
+\end{conjecture}
+
+\begin{remark}[Layer-dependent smoothing at $R \ge 243$]
+The $27$-term polynomials $(a(X), b(X))$ of Theorem~\ref{thm:two-prime-bezout} remove
+smoothing only for $m \mid 27$ ($R \le 81$). At $R = 243$ ($m = 81$), the Artin shifts are
+$(\ell_{13}, \ell_{17}) = (8, 33)$, and $21 \cdot 8 \equiv 6 \not\equiv 33 \pmod{81}$; in the
+variable $S = \sigma$, $a(S^8)(-13 - S^8) + b(S^8)(S^{33} - 17)$ begins $-6 + 4S^6 + \cdots \pmod{S^{81}-1}$.
+In general, putting $X = \sigma^{\ell_{13}}$ and $t_n \equiv \ell_{17}\ell_{13}^{-1} \pmod m$
+(valid since $\ell_{13} \equiv 2 \pmod 3$), integral removal with right-hand side $2$ in
+$\Z[X]/(X^m - 1)$ exists if and only if $\gcd\bigl(13^m + 1, (-13)^{t_n} - 17\bigr) \mid 2$
+(verified to equal $2$ at $R = 243$ with $t_4 = 75$ in \texttt{src/verify\_supplement.py}); we do
+not assert this $\gcd$ condition, canonical phases, or cross-layer compatibility of choices for
+arbitrary $n$ without further investigation.
+\end{remark}
+
+\section{Global Minus-Unit Freeness and Local Coleman Isomorphism}
+\label{sec:global-freeness}
+
+Retain the $D = -31$, $\frq = (11, \theta - 9)$ cyclotomic $\Z_3$-tower $H_n = HF_n$, and write
+$G_n = \Gal(H_n/H) \simeq \Z/3^n\Z$, $\mathcal{E}_n = \OO_{H_n}^\times$,
+$B_n = \ker(1 + c : \mathcal{E}_n \to \mathcal{E}_n)$ (multiplicatively), and
+$U_n^- = (\mathcal{E}_n \otimes \Z_3)^- = B_n \otimes \Z_3$ (by flatness of $\Z_3$ over $\Z$ and
+invertibility of $2$ in $\Z_3$).
+
+\begin{theorem}[Global Minus-Unit Freeness and Vanishing of the Minus $3$-Class Group]
+\label{thm:global-freeness}
+For every $n \ge 0$:
+\begin{enumerate}
+\item $U_n^- \simeq \Z_3[G_n]$ is a free rank-one $\Z_3[G_n]$-module;
+\item $\Cl(H_n)[3^\infty]^- = 0$;
+\item Every relative norm map $U_{n+1}^- \to U_n^-$ and $\Nm_{H_{n+1}/H_n} : B_{n+1} \to B_n$ on
+actual global anti-units is surjective; in particular, the finite compatible segment
+$(A_0 = u^4, A_1, A_2, A_3)$ of Theorem~\ref{thm:deg162-cert} extends recursively to an infinite
+norm-compatible sequence $(A_n)_{n \ge 0}$ in $\varprojlim B_n$;
+\item Any $A_n \in B_n$ with $\Nm_{H_n/H}(A_n) = u^4$ generates $U_n^- = \Z_3[G_n] \cdot A_n$, and
+for any compatible extension $(A_n)_{n \ge 0}$ starting at $u^4$, the natural transition maps on
+$\varprojlim U_n^-$ coincide with the canonical group-ring projections $\Z_3[G_{n+1}] \to \Z_3[G_n]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:base-arith}(2), $(3) = \frp_1\frp_2$ in $K$ with both primes inert in
+$H/K$, hence unramified over $\Q$ and fixed by $c$. Therefore the real cyclotomic tower $H_n/H$ is
+totally ramified at the two primes above~$3$ and unramified at all other finite places. Moreover,
+$\zeta_3 \notin H_n$: both $H_n/E_n$ and $E_n(\zeta_3)/E_n$ are quadratic (as $E_n$ has real
+embeddings), yet $H_n/E_n$ ramifies above $\frq$ while $E_n(\zeta_3)/E_n$ is unramified there.
+Thus $H_n$ contains no nontrivial $3$-power roots of unity.
+
+From $1 \to \mathcal{E}_n \to H_n^\times \to P_{H_n} \to 1$ and Hilbert's Theorem~90~\cite{KedlayaCFT},
+$H^1(G_n, \mathcal{E}_n) \simeq P_{H_n}^{G_n}/P_H$. Because $h_H = 1$
+(Proposition~\ref{prop:base-arith}(2)), $I_H = P_H$, so $P_{H_n}^{G_n}/P_H$ embeds into
+$I_{H_n}^{G_n}/I_H$, which is generated by the ramified primes above~$3$---both fixed by~$c$.
+Flat base change of the finite-group cochain complex to $\Z_3$ and application of the minus
+projector $(1-c)/2$ give $H^1(G_n, U_n^-) = 0$, and descent of units plus flatness give
+$(U_n^-)^J = U_k^-$ for every subgroup $J = \Gal(H_n/H_k)$.
+
+By Dirichlet's unit theorem ($H_n$ is totally complex of degree $6\cdot 3^n$, $E_n$ has signature
+$(3^n, 3^n)$), $U_n^-$ is free over $\Z_3$ of rank $(3\cdot 3^n - 1) - (2\cdot 3^n - 1) = 3^n$.
+For $n = 0$, $U_0^- \simeq \Z_3$ trivially. For general $n \ge 0$, taking $G_n$-invariants of
+$0 \to U_n^- \xrightarrow{3} U_n^- \to U_n^-/3 \to 0$ and using $H^1(G_n, U_n^-) = 0$ yields
+$(U_n^-/3)^{G_n} \simeq U_0^-/3 \simeq \F_3$. Writing $\F_3[G_n] \simeq \F_3[T]/(T^{3^n})$, the
+nilpotent operator $N = \sigma - 1$ on the $3^n$-dimensional $\F_3$-space $U_n^-/3$ satisfies
+$N^{3^n} = 0$ and $\dim_{\F_3}\ker(N) = 1$, forcing $N^{3^n - 1} \ne 0$
+(\texttt{single\_jordan\_block\_nonvanishing} and \texttt{finrank\_ker\_pow\_eq} in
+Section~\ref{sec:lean}). Hence $U_n^-/3 \simeq \F_3[G_n]$ is cyclic; lifting a generator mod~$3$
+gives a surjection $\Z_3[G_n] \twoheadrightarrow U_n^-$ between free $\Z_3$-modules of equal rank
+$3^n$, hence an isomorphism, proving~(1).
+
+For~(3), restricting the regular module $\Z_3[G_n]$ to $J = \Gal(H_n/H_k)$ yields a free
+$\Z_3[J]$-module, whose norm onto $J$-invariants $(U_n^-)^J = U_k^-$ is surjective. On actual
+global anti-units, every $x \in B_k$ lies in $B_n$ and satisfies $\Nm_{H_n/H_k}(x) = x^{3^{n-k}}$,
+so the cokernel $B_k / \Nm_{H_n/H_k}(B_n)$ is killed by $3^{n-k}$, hence is a $3$-primary abelian
+group. Tensoring with $\Z_3$ therefore preserves $B_k / \Nm_{H_n/H_k}(B_n)$; by right exactness of
+$-\otimes_\Z \Z_3$ and surjectivity of $U_n^- \to U_k^-$, we obtain
+$B_k / \Nm_{H_n/H_k}(B_n) = 0$. Recursive lifting extends $(u^4, A_1, A_2, A_3)$ to an infinite
+compatible sequence in $\varprojlim B_n$.
+
+For~(2), Hilbert's Theorem~90 gives an injection $H^1(G_n, P_{H_n}) \hookrightarrow H^2(G_n, \mathcal{E}_n)$,
+so the $3$-primary minus part of $H^1(G_n, P_{H_n})$ injects into the vanishing group
+$H^2(G_n, U_n^-) = (U_n^-)^{G_n}/\Nm(U_n^-) = 0$ (by cyclicity of $G_n$ and norm surjectivity). In the exact sequence
+$I_{H_n}^{G_n} \to \Cl(H_n)^{G_n} \to H^1(G_n, P_{H_n})$, the image of $I_{H_n}^{G_n}$ is
+$+$-invariant (extended ideals from $H$ are principal since $h_H = 1$, and the ramified primes
+above~$3$ are fixed by~$c$). Passing to the $3$-primary minus part forces
+$(\Cl(H_n)[3^\infty]^-)^{G_n} = 0$; since $G_n$ is a finite $3$-group acting on a finite $3$-group,
+trivial fixed points force $\Cl(H_n)[3^\infty]^- = 0$ (\texttt{pgroup\_trivial\_of\_unique\_fixed\_point}).
+
+For~(4), Proposition~\ref{prop:base-arith}(3) gives $[\OO_H^\times : \langle -1, \theta, u\rangle] = 2$,
+which is prime to~$3$, so $u^4$ generates $U_0^- \simeq \Z_3$. Under $U_n^- \simeq \Z_3[G_n]$, the
+norm $\Nm_{H_n/H}$ sends $\alpha \in \Z_3[G_n]$ to $\varepsilon(\alpha)\sum_{g \in G_n} g$, where
+$\varepsilon : \Z_3[G_n] \to \Z_3$ is the augmentation. Hence $\Nm_{H_n/H}(A_n) = u^4$ forces
+$\varepsilon(\alpha) \in \Z_3^\times$, so $\alpha \in \Z_3[G_n]^\times$ (a local ring with maximal
+ideal $(3, \sigma - 1)$), proving $U_n^- = \Z_3[G_n] \cdot A_n$. Choosing a compatible sequence
+$(A_n)$ starting at $u^4$ expresses the transition maps as the canonical projections
+$\Z_3[G_{n+1}] \to \Z_3[G_n]$.
+\end{proof}
+
+\begin{theorem}[Local Coleman Isomorphism, $\mu = \lambda_{\mathrm{Iw}} = 0$, and $41$-Term Jet]
+\label{thm:local-iso}
+Complete $H$ at $\frp_1 = (1 + \theta)$ to $L = \Q_3(i)$ ($i^2 = -1$, $u \equiv i \pmod 3$) and
+set $L_n = L F_{n,3}$. Fix a compatible system of $3$-power roots of unity $(\zeta_{3^{n+1}})$,
+put $\lambda_n = \zeta_{3^{n+1}} + \zeta_{3^{n+1}}^{-1} - 2$, choose the compatible embeddings
+$H_n \hookrightarrow \overline{\Q}_3$ so that the global coordinate $w_{3^n}$ maps to
+$\zeta_{3^{n+1}} + \zeta_{3^{n+1}}^{-1} = 2 + \lambda_n$ and the chosen radical satisfies $d = ki$
+with $k \equiv 2 \pmod 3$, let $\varphi$ act as arithmetic Frobenius on $\OO_L$ fixing
+$\zeta_{3^{n+1}}$, and fix an infinite norm-compatible extension
+$(A_n)_{n \ge 0} \in \varprojlim B_n$ of the specified $(A_0 = u^4, A_1, A_2, A_3)$ from
+Theorem~\ref{thm:global-freeness}(3). Then:
+\begin{enumerate}
+\item For every $n \ge 0$, localization away from residue torsion induces an isomorphism
+$U_n^- \xrightarrow{\;\sim\;} (U^1_{L_n})^-$ of free rank-one $\Z_3[G_n]$-modules, and hence an
+isomorphism $\varprojlim U_n^- \xrightarrow{\;\sim\;} \varprojlim (U^1_{L_n})^-$.
+\item The Coleman power series $F(\lambda) \in \OO_L[[\lambda]]^\times$ ($\lambda = X^2/(1+X)$,
+$F^\varphi = F^{-1}$, $F(\lambda_n) = \varphi^{n+1}(A_n)$ for $n \ge 0$, $F(0) = u^4$) has
+integral Coleman logarithm
+\begin{equation}\label{eq:coleman-log}
+  \mathcal{L}(F)(\lambda) \coloneqq \frac{1}{3}\log_3\!\left(\frac{F(\lambda)^3}{F^\varphi(q(\lambda))}\right)
+  = \log_3 F(\lambda) + \frac{1}{3}\log_3 F\bigl(\lambda(\lambda+3)^2\bigr)
+  \in i\,\Z_3[[\lambda]],
+\end{equation}
+where $q(\lambda) = \lambda(\lambda+3)^2$, with unit constant term
+$\mathcal{L}(F)(0) = \frac{16}{3}\log_3 u \equiv -i \pmod 3$. Consequently, the associated even
+local Coleman measure on $\Z_3^\times / \{\pm 1\}$ is a unit in the Iwasawa algebra, so its
+Iwasawa invariants satisfy $\mu = \lambda_{\mathrm{Iw}} = 0$.
+\item Distinguished-polynomial interpolation modulo $D_n(\lambda) = \lambda \prod_{k=0}^n P_k(\lambda)$
+(where $P_0(\lambda) = \lambda + 3$, $P_{k+1}(\lambda) = P_k(q(\lambda))$,
+$D_n(\lambda) \equiv \lambda^{(3^{n+1}+1)/2} \pmod 3$) determines the following guaranteed prefix
+of $F(\lambda)$ from $(A_0, A_1, A_2, A_3)$: $41$ coefficients mod~$3$,
+\begin{align*}
+  F(\lambda) &\equiv 1 + i\lambda + \lambda^2 + i\lambda^3 + i\lambda^4 + (2+2i)\lambda^5
+    + (2+i)\lambda^6 + 2\lambda^7 + 2i\lambda^8 + (2+i)\lambda^9 \\
+  &\quad + 2\lambda^{11} + (1+i)\lambda^{12} + \lambda^{14} + i\lambda^{15} + (2+i)\lambda^{16}
+    + (1+i)\lambda^{17} + (2+2i)\lambda^{19} \\
+  &\quad + (1+2i)\lambda^{20} + \lambda^{21} + (1+2i)\lambda^{22} + (1+2i)\lambda^{23}
+    + (2+2i)\lambda^{24} + (1+2i)\lambda^{25} \\
+  &\quad + 2\lambda^{26} + 2i\lambda^{27} + 2\lambda^{28} + (2+2i)\lambda^{29}
+    + (2+i)\lambda^{30} + i\lambda^{31} + 2\lambda^{33} + i\lambda^{34} \\
+  &\quad + (1+i)\lambda^{35} + (1+2i)\lambda^{36} + (1+2i)\lambda^{37} + (1+2i)\lambda^{38} \\
+  &\quad + \lambda^{39} + (2+i)\lambda^{40} \pmod{(3,\lambda^{41})},
+\end{align*}
+together with $14$ guaranteed coefficients mod~$9$, $5$ mod~$27$, and $2$ mod~$81$
+($F(\lambda) \equiv (37 + 78i) + (21 + 16i)\lambda \pmod{(81, \lambda^2)}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Write $M_n = (U^1_{L_n})^-$. On $M_0 = (U^1_L)^-$, the $3$-adic logarithm yields an isomorphism
+$\log_3 : M_0 \xrightarrow{\sim} 3i\Z_3$ (with inverse $\exp_3$). Reducing $\theta^3 + \theta - 1 = 0$
+modulo~$9$ gives $\theta \equiv 2 \pmod 9$, hence $\delta = -2 - \theta \equiv -4 \pmod 9$, so
+$d = ki$ with $k \equiv 2 \pmod 9$, $u = (\theta + \theta^2 + d)/2 \equiv 3 + i \pmod 9$, and
+$u^4 \equiv 1 - 3i \pmod 9$. Thus $\log_3 u \equiv -3i \pmod 9$ and
+$\log_3(u^4) \equiv -3i \pmod 9$, proving that $u^4$ generates $M_0$.
+
+By local reciprocity~\cite{KedlayaCFT}, $L_n^\times / \Nm(L_{n+1}^\times) \simeq C_3$ has odd order
+with trivial action of $c$ (since $L_{n+1}/L_n$ is abelian over $\Q_3$). Every $x \in M_n$
+therefore lifts to some $y \in L_{n+1}^\times$ with $\Nm(y) = x$; by valuation $y$ is a unit,
+and since cubing on the unchanged residue field $\F_9^\times$ is bijective, $y \in U^1_{L_{n+1}}$.
+For each fixed preimage $y$, the unique principal square root $(y/c(y))^{1/2} \in M_{n+1}$ lifts
+$x$ (the full kernel of $M_{n+1} \to M_n$ has $\Z_3$-rank $2\cdot 3^n$; this existence step
+generalizes to any odd prime $p$ under the same commutation, odd norm-cokernel, and residue
+hypotheses, as formalized in \texttt{LocalColemanExistence.lean}). Since $L_n/L$ has odd
+ramification index $3^n$, $L_n$ contains no nontrivial $3$-power roots of unity, so $M_n$ is
+torsion-free of $\Z_3$-rank $3^n$ (via $\log_3$ on sufficiently deep principal units) with
+$M_n^{G_n} = M_0$. Because $M_n$ is torsion-free, $M_0 \cap 3 M_n = 3 M_0$; thus the trace (norm)
+of a lift of a generator of $M_0$ is nonzero modulo $3M_n$. Modulo~$3$, the trace operator is
+$(\sigma - 1)^{3^n - 1}$, so the lift generates $M_n/3M_n$ over $\F_3[G_n]$ and hence generates
+$M_n \simeq \Z_3[G_n]$ by Nakayama's lemma and equality of $\Z_3$-ranks. Applying this to the
+localized compatible global generators $(A_n)$ yields $U_n^- \xrightarrow{\sim} M_n$ and the
+inverse-limit isomorphism.
+
+(2) Extending $(A_n)$ along the full local cyclotomic tower (where real-subfield norms coincide
+with full step norms after the initial tame extension) and applying Coleman's theorem
+(\cite[Thm.~5.5.9, Def.~5.5.12, Cor.~5.5.13]{SharifiIwasawa}) produces a unique unit power series
+$f(X) \in \OO_L[[X]]^\times$ interpolating $\varphi^{n+1}(A_n)$ at $\zeta_{3^{n+1}} - 1$. By
+uniqueness, $f$ is invariant under $X \mapsto (1+X)^{-1} - 1$ and satisfies $f^\varphi = f^{-1}$.
+Using the quadratic relation $X^2 - \lambda X - \lambda = 0$, inversion invariance writes
+$f(X) = F(\lambda) \in \OO_L[[\lambda]]^\times$ with $F^\varphi = F^{-1}$. Evaluating the Coleman
+norm identity at $X = 0$ gives $F(0) F(-3)^2 = F^\varphi(0)$; since $F(-3) = \varphi(A_0) = u^{-4}$
+and $F(0) \equiv 1 \pmod 3$, we obtain $F(0) = u^4$. Because $F(\lambda)^3 \equiv F^\varphi(q(\lambda)) \pmod 3$,
+the quotient $F(\lambda)^3 / F^\varphi(q(\lambda))$ lies in $1 + 3\OO_L[[\lambda]]$, so
+$\mathcal{L}(F)(\lambda)$ in~\eqref{eq:coleman-log} lies in $i\,\Z_3[[\lambda]]$ and has
+$\mathcal{L}(F)(0) = \frac{4}{3}\log_3(u^4) = \frac{16}{3}\log_3 u \equiv -i \pmod 3$. By
+\cite[Lemma~5.5.19--Def.~5.5.30]{SharifiIwasawa}, the norm relation supports the corresponding
+measure on $\Z_3^\times$, invariance under $\zeta \mapsto \zeta^{-1}$ makes it even (descending to
+$\Z_3^\times/\{\pm 1\}$), and dividing by $i$ gives an Iwasawa-algebra element whose augmentation
+is a unit in $\Z_3^\times$, forcing $\mu = \lambda_{\mathrm{Iw}} = 0$.
+
+(3) Each $P_k(\lambda)$ is Eisenstein of degree $3^k$ with $P_k(0) = 3$ and
+$P_k(\lambda) \equiv \lambda^{3^k} \pmod 3$. By Weierstrass division, any two integral power series
+interpolating the same values at $0$ and the roots of $P_0, \dots, P_n$ differ by a multiple of
+$D_n(\lambda)$. Computing the exact Chinese remainder interpolant over $\Q_3(i)[\lambda]$ in
+\texttt{src/verify\_deg162\_and\_coleman41.py} (tracking exact $3$-adic valuation loss of $4$ from
+working modulus $3^{40}$, verifying all residual congruences modulo $3^{36}$, and checking that the
+first coefficients of $D_3$ nonzero modulo $3, 9, 27, 81$ occur at degrees $41, 14, 5, 2$
+respectively) certifies all stated guaranteed prefixes.
+\end{proof}
+
+\section{Kazhdan Property (T) Vanishing and Inert-at-\texorpdfstring{$3$}{3} Complex Cubic Benchmarks}
+\label{sec:property-t}
+
+\subsection{Profinite coefficient vanishing and the meromorphic escape}
+
+For a positive integer $N$ and a ring $R \in \{\Z, \Z[1/p]\}$ ($p \nmid N$), define the congruence
+subgroup
+\[
+  \Gamma'_0(N; R) \coloneqq \{g \in \SL_3(R) : g_{12} \equiv g_{13} \equiv 0 \pmod N\},
+\]
+noting that $g \mapsto g_{11} \bmod N$ is a multiplicative homomorphism
+$\Gamma'_0(N; R) \to (\Z/N\Z)^\times$. Set $\Delta = \Gamma'_0(N; \Z)$ and
+$\widetilde{\Delta} = \Gamma'_0(N; \Z[1/p])$.
+
+\begin{theorem}[Twisted Profinite Coefficient Vanishing on $\SL_3$]
+\label{thm:property-t}
+Let $p \nmid N$ be a prime, $E/\Q_p$ a finite extension, and $\eta : (\Z/N\Z)^\times \to E^\times$
+an odd character ($\eta(-1) = -1$). Let $X = \varprojlim X_r$ be any profinite $\SL_3(\Z_p)$-space
+whose finite-level actions on finite sets $X_r$ factor through congruence quotients modulo $p^r$
+(including $\mathbb{P}^2(\Q_p)$, $(\mathbb{P}^2)^\vee(\Q_p)$, and the full flag space). Equip the
+finite-level mass spaces $M_r = E[X_r]$ (or their mass-zero augmentation kernels) with the twisted
+left action $g \cdot \mu = \eta(g_{11})\, g_* \mu$ and pushforward transition maps
+$\pi_r : M \to M_r$. Let $M$ be either the full inverse limit $\varprojlim M_r$ (locally constant
+$E$-distributions) or the subspace of bounded $E$-measures (uniformly bounded sup norms across
+$r$). In discrete group cohomology:
+\begin{enumerate}
+\item $H^1(\Delta, M) = 0$;
+\item For any extension of the $\Delta$-action on $M$ to an action of $\widetilde{\Delta}$ on the
+same inverse-limit module $M$ (without requiring an action of $\widetilde{\Delta}$ on each finite
+stage $M_r$), $H^1(\widetilde{\Delta}, M) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) At finite level $r$, let $K_r \triangleleft \Delta$ be the kernel of the twisted representation
+of $\Delta$ on $M_r$. Because the action factors through a finite congruence quotient modulo
+$N p^r$, $K_r$ has finite index in $\SL_3(\Z)$, hence inherits Kazhdan's property~(T) and has
+finite abelianization~\cite[Corollary~1.7.2]{BekkaDeLaHarpeValette2008}. Since $M_r$ is a
+characteristic-$0$ vector space, every $1$-cocycle $z_r = \pi_r \circ z : \Delta \to M_r$ vanishes
+identically on $K_r$. By the Chinese remainder theorem and surjectivity of
+$\SL_3(\Z) \to \SL_3(\Z/Np^r\Z)$, choose $c_r \in \Delta$ with $c_r \equiv I \pmod{p^r}$ and
+$c_r \equiv \operatorname{diag}(-1,-1,1) \pmod N$. Then $c_r$ acts as the scalar $\eta(-1) = -1$
+on $M_r$, so for every $g \in \Delta$ the commutator $[c_r, g]$ acts trivially on $M_r$, i.e.,
+$[c_r, g] \in K_r$. Thus $z_r(c_r g) = z_r(g c_r)$, and the cocycle relation yields
+$2 z_r(g) = g(-z_r(c_r)) - (-z_r(c_r))$, showing that $b_r = -\frac{1}{2} z_r(c_r)$ is the unique
+coboundary primitive at level $r$. Uniqueness forces projective compatibility across $r$
+(\texttt{primitive\_proj\_compatible}), giving $b = (b_r) \in \varprojlim M_r$. When $M$ consists
+of bounded $E$-measures, let $S$ be a finite symmetric generating set of $\Delta$; since the action
+of $\Delta$ on $M_r$ is isometric and $b_r = -\frac{1}{2} z_r(c_r)$ expresses $c_r$ as a word in
+$S$, the ultrametric inequality gives $\sup_r \|b_r\| \le |2|_p^{-1} \max_{s \in S} \|z(s)\| < \infty$
+(covering $p = 2$ over $E$ as well). Thus $b \in M$ and $H^1(\Delta, M) = 0$.
+
+(2) Given a $1$-cocycle on $\widetilde{\Delta}$ with values in $M$, subtract the coboundary from~(1)
+to obtain a cohomologous cocycle $f : \widetilde{\Delta} \to M$ vanishing identically on $\Delta$.
+Fix $g \in \widetilde{\Delta}$ and pick $a \ge 0$ so that $p^a g$ and $p^a g^{-1}$ have entries in
+$\Z$. For \emph{each} level $r \ge 1$, use surjectivity of $\SL_3(\Z) \to \SL_3(\Z/N p^{\max(r,2a)}\Z)$
+to choose $\gamma_r \in \Delta$ with $\gamma_r \equiv \operatorname{diag}(-1,-1,1) \pmod N$ and
+$\gamma_r \equiv I \pmod{p^{\max(r,2a)}}$. Then $g^{-1}\gamma_r g$ has entries in $\Z$ (since
+$\gamma_r - I \in p^{2a} M_3(\Z)$) and lies in the tame parabolic modulo~$N$ (as both $g$ and
+$\gamma_r$ do), so $g^{-1}\gamma_r g \in \Delta$. Moreover, $\pi_r(\gamma_r \cdot x) = -\pi_r(x)$
+for all $x \in M$. Applying the levelwise descent lemma (\texttt{descent\_at\_projection} in
+\texttt{Paper14/PropertyTObstruction.lean}) forces $\pi_r(f(g)) = 0$ for every $r \ge 1$, whence
+$f(g) = 0$.
+\end{proof}
+
+By Gekeler's identification~\cite{Gekeler2019} (recalled in Gehrmann~\cite[\S2.4, Thm.~12]{Gehrmann2022})
+of invertible rigid analytic functions on the Drinfeld plane $\Omega^2$ modulo constants with
+integral hyperplane distributions of total mass zero, completing integral distributions modulo
+$p^r$, extending scalars to $E$, and twisting by $\eta$ places the bounded $E$-measure realization
+strictly inside Theorem~\ref{thm:property-t} (where compatible integral masses lift recursively
+over nested partitions, identifying the completion with bounded $\Z_p$-masses). Working in a
+category of twisted $\Gamma$-modules in which the divisor exact sequence
+$0 \to \mathcal{U} \to \mathcal{M} \to \mathcal{P} \to 0$ is exact and $H^1(\Gamma, \mathcal{U}) = 0$,
+the long exact sequence gives
+\begin{equation}\label{eq:mero-seq}
+  H^1(\Gamma, \mathcal{M}) \simeq \ker\!\left(H^1(\Gamma, \mathcal{P}) \longrightarrow H^2(\Gamma, \mathcal{U})\right).
+\end{equation}
+Divisor classes in this kernel and distributions on locally analytic test functions are two
+possible directions for escaping Theorem~\ref{thm:property-t} (unbounded masses on locally constant
+functions being already killed by Theorem~\ref{thm:property-t}).
+
+\subsection{Inert-at-\texorpdfstring{$3$}{3} benchmarks (\texorpdfstring{$D = -23, -44$}{D = -23, -44}) and real quadratic twists}
+\label{sec:inert}
+
+On $D = -31$, the prime $3$ splits as $(1, 2)$, so the cubic eigenline lies on a deleted
+$\Q_3$-rational hyperplane of the Drinfeld plane $\Omega^2$ (note that $\Omega^2$ has no
+$\Q_3$-points). By contrast, when $3$ is \emph{inert} in a complex cubic field $K' = \Q[\beta]/(f(\beta))$,
+the basis $(1, \beta, \beta^2)$ is $\Q_3$-linearly independent, giving a clean interior point
+$\tau_{K'} = [1:\beta:\beta^2] \in \Omega^2(\Q_{27})$, where $\Q_{3^f}$ denotes the unramified
+extension of $\Q_3$ of degree~$f$. We provide benchmarks for two further complex cubic fields,
+both inert at~$3$ ($D = -23$ and $D = -44$; Proposition~\ref{prop:base-arith}(1)):
+\begin{enumerate}
+\item \textbf{$D = -23$, $K' = \Q[\beta]/(\beta^3 - \beta - 1)$, $\frq_{19} = (19, \beta - 6)$
+($\chi((3)) = -1$, $3$ inert in $H'/K'$):}
+For each base pair below, define $u = (T + \sqrt{\delta})/2$ at the complex root with positive
+imaginary part, choosing $|u| > 1$. Here $T = \beta^2$, $\delta = T^2 - 4 = -4 + \beta + \beta^2$
+vanishes at $\beta \equiv 6 \pmod{19}$ with prime norm $\Nm(\delta) = -19$, certifying maximality
+of $\OO_{K'}[u']$ and relative conductor $\frq_{19}\infty$ (the positive fundamental unit
+$\beta \equiv 6 \pmod{19}$ is a quadratic residue mod~$19$, defining the odd quadratic character
+$\chi$ of the narrow ray class group), and $\beta = \beta^4 - \beta^2$ recovers $\beta$ from $T$,
+yielding the minimal sextic $X^6 - 2X^5 + 4X^4 - 5X^3 + 4X^2 - 2X + 1$.
+
+Setting $A_0 = u'^2$ and $A_n = ((T_m + b_m d')/2)^2$ ($n = 1, 2$, $m = 3, 9$, $d'^2 = \delta$)
+from the integer arrays in \texttt{src/verify\_inert3\_and\_twists.py} (lines~17--32), we verify
+unconditionally the Pell identities $T_m^2 - \delta b_m^2 = 4$, the exact relative norms
+\[
+  \Nm_{H_1'/H'}(A_1) = u'^2, \qquad \Nm_{H_2'/H_1'}(A_2) = A_1
+\]
+(here $(3)$ is inert in $K'$, so the Euler factor is $1 - \chi((3)) = 2$, not $4$; verified in
+\texttt{verify\_supplement.py} and \texttt{TowerCertificates.lean}), together with the split-prime
+generation certificates modulo $15733$ ($18$ distinct residues) and $17443$ ($54$ distinct
+residues) in \texttt{verify\_supplement.py}, proving $\Q(A_1) = H_1'$ and $\Q(A_2) = H_2'$.
+Numerically testing the signed Fourier comparisons at $805$ working bits and $660$ target bits
+($D_{n,0} = 2 L'(0,\chi)$, independent third split $t = 0.97$, \texttt{verify\_supplement.py --full})
+gives observed numerical Fourier discrepancies
+$\le 1.011 \times 10^{-205}$ at $(R,k) = (1,0)$, $\le 1.572 \times 10^{-204}$ at $(9,1)$, and
+$\le 7.598 \times 10^{-203}$, $2.040 \times 10^{-203}$, $1.888 \times 10^{-203}$ at
+$(27,1), (27,2), (27,4)$ (all $\bigl||W|-1\bigr| \le 4.632 \times 10^{-205}$; lower frequencies
+follow by norms and conjugation).
+
+Over $L' = \Q_{3^6} = \Q_3(\beta, d')$, arithmetic Frobenius $\varphi$ satisfies $\varphi^3 = c$
+(not $\varphi = c$). The local cyclotomic extension is abelian over $\Q_3$ with step norm
+cokernel of order~$3$ fixed by $c$, so separating the residue roots of unity (where cubing is
+bijective; note $u'^2 \equiv (2+2\beta+2\beta^2) + 2\beta^2 d' \pmod 3$ is not principal) yields
+anti-invariant lifts to an infinite local compatible sequence (with local minus rank $3\cdot 3^n$,
+so the rank-one localization assertion of Theorem~\ref{thm:local-iso}(1) does not apply here).
+Using full units for the mod-$3$ jets, we verify $\varphi^2(A_1) \equiv \varphi^3(A_2) \pmod{(3,\lambda^3)}$
+across all $18$ $\F_3$-coordinates and $F^{\varphi^3} F \equiv 1 \pmod{(3,\lambda^9)}$ across all
+$54$ coordinates (\texttt{ColemanJets.lean}). For the principal projection, under the convention
+$F(\lambda_n) = \varphi^{n+1}(A_n)$, the integral Coleman logarithm
+$\mathcal{L}(F)(\lambda) = \log_3 F(\lambda) - \frac{1}{3}\log_3 F^\varphi(q(\lambda))$
+evaluates at $\lambda_2$ to
+\[
+  \mathcal{L}(F)(\lambda_2)
+  = \varphi^3\!\left(\log_3 A_2 - \tfrac{1}{3}\log_3 A_1(\lambda_1)\right)
+  = -\!\left(\log_3 A_2 - \tfrac{1}{3}\log_3 A_1(\lambda_1)\right).
+\]
+In \texttt{verify\_inert3\_and\_twists.py}, all three nonintegral power-basis coefficients (at
+degrees $0, 3, 6$) cancel in $\log_3 A_2 - \frac{1}{3}\log_3 A_1(\lambda_1)$, leaving constant
+coefficient $(1 + 2\beta + 2\beta^2)d' \pmod 3$; applying the sign $-\!1 = \varphi^3$ (and noting
+that reduction modulo $P_2(\lambda)$ preserves the constant coefficient mod~$3$ since $P_2(0) = 3$)
+yields the augmentation $\mathcal{L}(F)(0) \equiv (2 + \beta + \beta^2)d' \pmod 3 \in \OO_{L'}^\times$,
+independently confirmed from $v \coloneqq (\log_3 A_0)/3 \equiv (1+\beta^2)d' \pmod 3$ via
+$(\varphi - 1)\log_3 F(0) = 2\varphi \log_3 A_0$ and
+$(\varphi - 1)^{-1} = -(1 + \varphi + \varphi^2)/2$ on the minus part, giving
+$\mathcal{L}(F)(0) \equiv (\varphi^2 - 1 - \varphi)v = (2 + \beta + \beta^2)d' \pmod 3$.
+Therefore the even Coleman measure over $\OO_{L'}$ satisfies $\mu = \lambda_{\mathrm{Iw}} = 0$.
+
+\item \textbf{$D = -23$, $\frq_{59} = (59, \beta - 4)$ ($\chi((3)) = +1$, $3$ splits in $H''/K'$):}
+Here $T = \beta - 2$, $\delta = \beta^2 - 4\beta$ ($\Nm(\delta) = -59$, $\beta \equiv 4$ is a
+square mod~$59$), and the primitive $L$-function (with $3$ retained; removing $3$ would give an
+Euler factor of~$0$) shows observed numerical discrepancy
+$|L'(0) - 2\log|v|| \le 1.550 \times 10^{-78}$. Fixing the prime
+above~$3$ in $H''$ via $\sqrt{\delta} \equiv 2 + 2\beta + 8\beta^2 \pmod 9$ (the conjugate prime
+negates the logarithm) yields
+$\log_3 v \equiv 2178 + 942\beta + 2517\beta^2 \pmod{3^8}$ ($\equiv 6\beta + 6\beta^2 \pmod 9$)
+directly inside $\Q_{27}$, providing a scalar-valued interior benchmark for~\eqref{eq:mero-seq}.
+
+\item \textbf{Further inert-at-$3$ base pairs and real quadratic twists over $D = -31$:}
+On $D = -23$, $\frq_{43} = (43, \beta - 10)$ ($10$ is a square mod~$43$) gives
+$T = 2 + \beta - \beta^2$, $\delta = -2 + 3\beta - 2\beta^2$ ($\Nm(\delta) = -43$, observed
+numerical discrepancy $|L'(0) - 2\log|u|| \le 6.350 \times 10^{-79}$). On the third complex cubic
+field $D = -44$ ($\theta^3 - \theta^2 - \theta - 1 = 0$, $3$ inert),
+$\frq_{43} = (43, \theta - 4)$ ($4$ is a square mod~$43$) gives $T = 2 - \theta$,
+$\delta = \theta^2 - 4\theta$ ($\Nm(\delta) = -43$, observed numerical discrepancy
+$|L'(0) - 2\log|u|| \le 3.561 \times 10^{-78}$).
+
+Finally, over $D = -31$, for each fundamental discriminant $D' \in \{5, 8, 12, 13\}$ let
+$\psi_{D'}(\frb) = (D'/\Nm\frb)$ (Kronecker symbol), whose twist $\chi\psi_{D'}$ has finite
+conductor $D'\frq$ (since $K$ is unramified at primes dividing $D'$ and $\gcd(D', 11) = 1$). Define
+the sextic field $J^{(D')} = K(\sqrt{D'\delta})$ and the degree-$12$ biquadratic extension
+$B^{(D')} = K(\sqrt{\delta}, \sqrt{D'})$. In $J^{(D')}$ we certify the four exact Pell identities
+$T^2 - D'\delta b^2 = 4$ (\texttt{ExactCertificates.lean}) for
+\begin{align*}
+  D' = 5\colon\quad & T = -7 + 30\theta - 25\theta^2, & b &= -8 + 10\theta + 3\theta^2, \\
+  D' = 8\colon\quad & T = -1694 + 2576\theta - 136\theta^2, & b &= -272 + 54\theta + 506\theta^2, \\
+  D' = 12\colon\quad & T = -1154 + 3264\theta - 2304\theta^2, & b &= 520 - 576\theta - 272\theta^2, \\
+  D' = 13\colon\quad & T = 14159 - 19799\theta - 1391\theta^2, & b &= 1380 + 247\theta - 3326\theta^2,
+\end{align*}
+and define $v^{(D')} = (T + b\sqrt{D'\delta})/2 \in \OO_{J^{(D')}}^\times$ with $|v^{(D')}| > 1$.
+While Stark's conjecture for the biquadratic extension $B^{(D')}/K$ is proved by
+Dummit--Sands--Tangedal~\cite[Thm.~4]{DST2003} (for $S$ containing the archimedean and ramified
+places), identifying $v^{(D')}$ unconditionally as the normalized Stark unit would require
+controlling the remaining character components, unit index, and torsion. Here we numerically test
+the $\chi\psi_{D'}$ component: the observed discrepancies $|L'(0, \chi\psi_{D'}) - 4\log|v^{(D')}||$
+are $7.858 \times 10^{-78}$, $7.455 \times 10^{-78}$, $2.444 \times 10^{-77}$, and
+$4.802 \times 10^{-77}$ respectively---all observed below $4.81 \times 10^{-77}$ (Table~\ref{tab:fields}).
+\end{enumerate}
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Verified noncyclotomic complex cubic fields, finite tower segments, and quadratic twists
+(\texttt{verify\_paper14.py --full}).}
+\label{tab:fields}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Field & $3$ in $K$ & Cond. & Degree & Exact algebraic data & Observed err. \\
+\midrule
+$D=-31$ & $(1,2)$ & $81\frq_{11}$ & $162$ & $T=\theta+\theta^2$, $\Nm(A_1)=u^4$, $\Nm(A_3)=A_2$ & $\le 1.03\times 10^{-152}$ \\
+$D=-23$ & inert   & $27\frq_{19}$ & $54$  & $T=\beta^2$, $\Nm(A_1)=u'^2$, $\Nm(A_2)=A_1$ & $\le 7.60\times 10^{-203}$ \\
+$D=-23$ & inert   & $\frq_{59}$   & $6$   & $T=\beta-2$, $\log_3 v \in \Q_{27}$ & $\le 1.55\times 10^{-78}$ \\
+$D=-23$ & inert   & $\frq_{43}$   & $6$   & $T=2+\beta-\beta^2$, $\Nm(\delta)=-43$ & $\le 6.35\times 10^{-79}$ \\
+$D=-44$ & inert   & $\frq_{43}$   & $6$   & $T=2-\theta$, $\Nm(\delta)=-43$ & $\le 3.57\times 10^{-78}$ \\
+$D=-31$ & $(1,2)$ & $D'\frq_{11}$ & four sextic & $D'\in\{5,8,12,13\}$ twists in $J^{(D')}$ & $\le 4.81\times 10^{-77}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean~4 Formalization and Local Axiom Audit}
+\label{sec:lean}
+
+The standalone Lean~4.36.0 package in \texttt{lean/} formalizes selected algebraic lemmas,
+cohomological descent steps, Jordan-block criteria, and finite computational certificates with
+zero source-level dependencies on other papers, zero \texttt{sorry}, and zero
+\texttt{native\_decide} (avoiding \texttt{Lean.ofReduceBool}). The local build uses the pinned
+Mathlib commit (retaining legacy non-module imports, which emit benign module-system warnings):
+\begin{center}\footnotesize\ttfamily
+  fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+\end{center}
+Table~\ref{tab:lean} describes the exact
+formalized scope of each of the eight modules. Running the local axiom and signature-stability
+audit \texttt{lean/scripts/Audit.lean} confirms:
+\begin{quote}\footnotesize\ttfamily
+AUDIT PASS: 63/63 explicit named theorems verified. 138 namespace theorem\\
+declarations and 306 imported Paper14 declarations checked. No axioms\\
+outside [propext, Classical.choice, Quot.sound].
+\end{quote}
+The script checks declaration kind (\texttt{.thmInfo}), uniqueness of all $63$ named theorems,
+absence of local axioms, module provenance across all $306$ imported \texttt{Paper14} declarations,
+and typed \texttt{example} signatures guarding key theorem statements. Analytic, class-field-theoretic,
+and Hensel-lifting steps (Kazhdan's property~(T), Hilbert~90, Dirichlet's unit theorem, local
+reciprocity, Coleman's power-series theorem, and BCG's analytic metric theorem) lie outside the
+Lean formalization boundary and are proved or cited in Sections~\ref{sec:phase-free}--\ref{sec:property-t}.
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Standalone Lean~4.36.0 modules in \texttt{Paper14} ($63$ explicit named theorems, $138$
+namespace theorem declarations, $306$ imported declarations; no axioms outside
+\texttt{[propext, Classical.choice, Quot.sound]}).}
+\label{tab:lean}
+\begin{tabular}{@{}p{3.95cm}>{\raggedright\arraybackslash}p{10.4cm}@{}}
+\toprule
+Module & Exact formalized scope \\
+\midrule
+\texttt{PhaseFreeTrace} &
+Formal identities in general rings/fields: sum/product/quadratic for $Y = zw + (zw)^{-1}$,
+discriminant $(T_1^2-4)(T_2^2-4)$, nonsquare-discriminant non-root lemma, uniqueness of monic
+quadratic for $Y \notin E$, doubled symmetric trace inversion, Pell/trace/square identities,
+formal bilinear specialization $2Y = B+\omega C$, scaled recovery of $S$, square-class rewrite,
+and odd-degree nonsquare preservation (complex embedding interpretation, ramification, matrix
+inversion, and LLL are external). \\
+\texttt{PropertyTObstruction} &
+General-group 1-cocycle identities, coboundary uniqueness from an element acting as $-1$,
+rational-vector-space coboundary construction under assumed commutation, global and levelwise
+projected $S$-arithmetic descent (\texttt{descent\_at\_projection}), projective primitive
+compatibility, and arithmetic consequences of the defined Tate count~\eqref{eq:tate}
+(Property~(T) and CRT witnesses are external). \\
+\texttt{LocalColemanExistence} &
+Abstract group lemmas: absence of $2$-torsion from odd exponent, membership under explicit cokernel
+hypotheses, anti-invariant lifting given a preimage and square root, and recursive tower construction
+assuming every step (no local CFT, uniqueness of preimages, or Coleman series). \\
+\texttt{GlobalFreenessAndBezout} &
+Kernel-checked integer circular convolution verifying~\eqref{eq:bezout27} mod $X^{27}-1$;
+finite-dimensional linear-algebra kernel bounds, exact dimension implication
+($\dim V = m$, $N^m = 0$, $\dim\ker N = 1 \implies \dim\ker(N^j) = j$ for $0 \le j \le m$),
+nonvanishing $N^{m-1} \ne 0$, and the finite $p$-group unique-fixed-point triviality lemma. \\
+\texttt{ExactCertificates} &
+Integer cubic discriminants $(-31,-23,-44)$, exact root characterization mod~$3$ ($x \equiv 2$ for
+$-31$; no roots for $-23, -44$), concrete Pell and radicand-norm equalities for the base pairs,
+four exact twist Pell identities ($D' \in \{5,8,12,13\}$), and two palindromic sextic annihilating
+identities (maximality and irreducibility are proved in Proposition~\ref{prop:base-arith}). \\
+\texttt{TowerCertificates} &
+Kernel-checked vector/list Pell equalities and scaled norm identities ($N(4A_1) = 16(4A_0)$,
+$N(4A_2) = 16(4A_1)$) in explicit polynomial coefficient models at $m = 3, 9$ for $D = -31$ and
+$D = -23$, plus column-by-column verification of the $\sigma^3$ matrix against three doublings
+$w \mapsto w^2 - 2$ (\texttt{check\_sigma3\_matrix}). \\
+\texttt{ColemanJets} &
+Kernel-checked truncated polynomial equalities in explicit coefficient models for $\F_9$
+($D = -31$) and $\F_{3^6}$ ($D = -23$): jet compatibility mod $\lambda^3$, anti-involution
+mod $\lambda^9$, and $\sigma(A_1) \equiv (1+i\lambda^2)A_1 \pmod{(3,\lambda^3)}$ (no $41$-term jet
+or $p$-adic logarithm). \\
+\texttt{Deg162Certificate} &
+Finite arithmetic certificate for $D = -23, \frq_{59}$ (Pell, norm, $(3/59)=+1$), structural
+insertion-sort permutation and strict-order \texttt{Nodup} lemmas, primality of $9397$, order $81$
+of $100$, all cubic and complementary square roots mod~$9397$, inverse of~$2$, table shape
+($27\times 6$, $26$ exponents), and length-$162$ \texttt{Nodup} of the computed residue list
+(characteristic-zero lifting is in Theorem~\ref{thm:deg162-cert}(3)). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion and Decisive Open Problem}
+
+By combining fixed-dimensional phase-free recognition, cyclotomic unit preconditioning, exact
+two-prime smoothing removal for BCG elliptic gamma products, and global minus-unit freeness, we
+have verified explicit noncyclotomic complex cubic class-field generators through degree~$162$ and
+established a second initial tower at an inert prime ($D = -23$). The decisive remaining
+theoretical milestone is an unconditional algebraicity proof---including the explicit complex
+phase---at the first noncyclotomic order-six layer $R = 9$ ($\mathscr{A}_{9,0} = \iota(A_1)$),
+together with a geometric construction of $F(\lambda)$ via divisor cocycles in~\eqref{eq:mero-seq}
+or locally analytic distributions.
+
+\FloatBarrier
+
+\begin{thebibliography}{99}
+
+\bibitem{BekkaDeLaHarpeValette2008}
+B.~Bekka, P.~de~la~Harpe, and A.~Valette,
+\emph{Kazhdan's Property~(T)},
+New Mathematical Monographs \textbf{11}, Cambridge University Press, 2008.
+
+\bibitem{BCG2023}
+N.~Bergeron, P.~Charollois, and L.~E.~Garc\'{\i}a,
+\emph{Elliptic units for complex cubic fields},
+arXiv:2311.04110v2 (2023).
+
+\bibitem{DarmonVonk2021}
+H.~Darmon and J.~Vonk,
+\emph{Singular moduli for real quadratic fields: a rigid analytic approach},
+Duke Math.\ J.\ \textbf{170} (2021), no.~1, 23--93.
+
+\bibitem{DST2003}
+D.~S.~Dummit, J.~W.~Sands, and B.~Tangedal,
+\emph{Stark's conjecture in multi-quadratic extensions, revisited},
+J.\ Th\'eor.\ Nombres Bordeaux \textbf{15} (2003), no.~1, 83--97.
+
+\bibitem{DTvW2004}
+D.~S.~Dummit, B.~A.~Tangedal, and P.~B.~van~Wamelen,
+\emph{Stark's conjecture over complex cubic number fields},
+Math.\ Comp.\ \textbf{73} (2004), no.~247, 1525--1546.
+
+\bibitem{FelderVarchenko2000}
+G.~Felder and A.~Varchenko,
+\emph{The elliptic gamma function and $\SL(3,\Z)\ltimes\Z^3$},
+Adv.\ Math.\ \textbf{156} (2000), no.~1, 44--76.
+
+\bibitem{Gehrmann2022}
+L.~Gehrmann,
+\emph{Invertible analytic functions on Drinfeld symmetric spaces and universal extensions of Steinberg representations},
+Res.\ Math.\ Sci.\ \textbf{9} (2022), art.~16; arXiv:2012.07402.
+
+\bibitem{Gekeler2019}
+E.-U.~Gekeler,
+\emph{Invertible functions on non-archimedean symmetric spaces},
+arXiv:1904.00844 (2019).
+
+\bibitem{Gray2026}
+T.~Gray,
+\emph{Cocycle relations and elliptic gamma values},
+arXiv:2610.10365 (2026).
+
+\bibitem{KedlayaCFT}
+K.~S.~Kedlaya,
+\emph{Class Field Theory},
+online course notes, \url{https://kskedlaya.org/cft/} (sections on Kummer theory / Hilbert's Theorem~90 and local reciprocity).
+
+\bibitem{Morain2026II}
+P.~L.~L.~Morain,
+\emph{Geometric families of multiple elliptic Gamma functions and arithmetic applications, II},
+arXiv:2602.06561 (2026).
+
+\bibitem{Morain2026III}
+P.~L.~L.~Morain,
+\emph{Geometric families of multiple elliptic Gamma functions and arithmetic applications, III},
+arXiv:2610.12169 (2026).
+
+\bibitem{RenSczech2009}
+T.~Ren and R.~Sczech,
+\emph{A refinement of Stark's conjecture over complex cubic number fields},
+J.\ Number Theory \textbf{129} (2009), no.~4, 831--857.
+
+\bibitem{RosetXu2025}
+M.~Roset and P.~Xu,
+\emph{Eisenstein class of a torus bundle and log-rigid analytic classes for $\SL_n(\Z)$},
+arXiv:2512.11514 (2025).
+
+\bibitem{SharifiIwasawa}
+R.~Sharifi,
+\emph{Iwasawa Theory},
+lecture notes, UCLA, \url{https://www.math.ucla.edu/~sharifi/notes/iwasawa.pdf}, \S5.5 (Thm.~5.5.9, Def.~5.5.12, Cor.~5.5.13, Lemma~5.5.19--Def.~5.5.30).
+
+\bibitem{Tate1984}
+J.~Tate,
+\emph{Les conjectures de Stark sur les fonctions $L$ d'Artin en $s = 0$},
+Progress in Mathematics \textbf{47}, Birkh\"auser, Boston, 1984.
+
+\bibitem{Zhang2026}
+R.~Zhang,
+\emph{Stark units and cyclotomic Iwasawa theory over complex cubic fields},
+arXiv:2611.33349 (2026).
+
+\end{thebibliography}
+
+\end{document}

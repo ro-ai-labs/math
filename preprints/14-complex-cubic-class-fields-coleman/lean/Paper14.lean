@@ -1,0 +1,8 @@
+import Paper14.PhaseFreeTrace
+import Paper14.PropertyTObstruction
+import Paper14.LocalColemanExistence
+import Paper14.ExactCertificates
+import Paper14.TowerCertificates
+import Paper14.ColemanJets
+import Paper14.GlobalFreenessAndBezout
+import Paper14.Deg162Certificate
