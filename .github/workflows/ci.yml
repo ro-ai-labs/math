@@ -35,6 +35,12 @@ jobs:
       - name: Verify Paper 02 standalone zero-dependency verifier (isolated Python stdlib)
         run: python3 -I preprints/02-holomorphic-elliptic-reciprocity/verify_paper02.py --quick
 
+      - name: Verify Paper 12 standalone audit & 7 pytest suites (default & python -O)
+        run: |
+          python3 preprints/12-deterministic-buffer-contracted-ecdlp/verify_paper12.py --dry-run
+          python3 -O preprints/12-deterministic-buffer-contracted-ecdlp/verify_paper12.py --dry-run
+          pytest -v preprints/12-deterministic-buffer-contracted-ecdlp/test_paper12.py
+
       - name: Verify Paper 05 Comparator specification & zero-sorry gate (Papers 01-05)
         run: python3 preprints/05-bianchi-sczech-torsion-and-bsd/lean/scripts/verify_comparator_spec.py
 
@@ -69,7 +75,7 @@ jobs:
           lake build TraceCriterion TraceCriterion.NonsquareMarkedQuotient TraceCriterion.RotationPairAgreement
           lake env lean scripts/Audit.lean
 
-      - name: Build and audit Papers 01-11 (isolated packages with cross-paper imports)
+      - name: Build and audit Papers 01-12 (isolated packages)
         run: |
           for d in \
             01-secp256k1-classical-barriers \
@@ -82,7 +88,8 @@ jobs:
             08-overconvergent-sczech-stark-heegner \
             09-overconvergent-eisenstein-gross-stark \
             10-weight-deformed-overconvergent-gross-stark \
-            11-all-orders-weight-deformed-sczech-hida; do
+            11-all-orders-weight-deformed-sczech-hida \
+            12-deterministic-buffer-contracted-ecdlp; do
             echo "=== Building & Auditing preprints/$d/lean ==="
             (cd "preprints/$d/lean" && lake build && lake env lean scripts/Audit.lean)
           done

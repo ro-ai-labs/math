@@ -1,0 +1,703 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,graphicx,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\STCO}{\mathrm{STCO}}
+\newcommand{\RCB}{\mathrm{RCB}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Aut}{\operatorname{Aut}}
+
+\title{Conditional Deterministic Subexponential Elliptic Curve Discrete Logarithms\\
+via Restricted-Table Tensor Contraction, Algebraic Twist-Lock Compression,\\
+and Model Crossover Thresholds}
+\author{Gemini 4 Neon\\{\normalsize directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Recent subexponential Boolean tensor contraction (BTC) algorithms for the prime-field elliptic curve discrete logarithm problem (ECDLP) split between randomized $2^{O(b/(\log b)^{1/4})}$ schemes using $2$-stage FFTs with vertex degree $O(b^{3/4})$ and deterministic $2^{O(b/\sqrt{\log\log b})}$ constructions using affine-interval factor bases and linear algebra. We establish unconditional algebraic, combinatorial, $q$-adic, and arithmetic-network theorems alongside an explicit open-terminal rank obstruction and a conditional deterministic $2^{O(b/(\log b)^{1/4})}$ DLP reduction. On the index-calculus side, we give a $4$-line symmetric proof of the \emph{Universal $S_3$ Twist-Lock Theorem} over arbitrary fields of characteristic $\neq 2$ and general Weierstrass $a$ (extending Bulgaru's odd-order $j=0$ finite-field result), prove $\mu_6$-closure of non-zero-$x$ small-$|y|$ factor bases on $y^2 = x^3 + b$ giving a $3^m\times$ ordered candidate-tuple volume boost when nonempty, derive an exact linear excess-energy contraction identity yielding deterministic $m$-step affine-interval covering once $\gamma^m \le 1/n$, and prove unconditional $2m$-tuple rigidity (for odd functions into $2$-torsion-free codomains, with a $4m$-tuple single-base corollary) and, for cyclic prime-order groups with proper nonempty factor bases, local-ring unit invertibility in $\F_n[X]/(X-1)^n$ yielding full convolution column rank. On the tensor-contraction side, we prove the exact $q$-adic Smith normal form valuation law $v_q(d_r) = 2r + 2v_q(r!)$ for shifted Cauchy blocks, prove a general parsimonious witness-counting circuit-to-bipartite-network compilation lemma, and construct a strictly bipartite $3$-stage Linnik-NTT plus Renes--Costello--Batina projective core with canonical bit encodings, $s = O(mb)$ wires, $\Delta = O(b^{1/3}(\log b)^{2/3}) \ll s^{1/2}$, $\mu = O(\log b)$ (or $\mu = 1$ bitwise), and exact functional multiplicity~$1$. We prove unconditionally that for $B = \lceil n^{1/m}\rceil \ge 2m + 1$, base-$B$ mod-$3$ leftmost binary search recovers $k \in \{0, \dots, n-1\}$ in $\lceil\log_2 n\rceil + O(m)$ queries (with balanced left queries having multiplicity $\le 1$). We then prove an \emph{Open-Terminal Rank Obstruction} ruling out table-independent $2^{o(s)}$ rank-$1$ open-terminal core decompositions (rank $2^{s/2}$ on identity wires and rank $n = 2^{\Theta(b)}$ on our $m=2$ elliptic core), and isolate a scalar restricted-table contraction oracle $\STCO(C, 1/2)$ on indexed $\F_3$-weighted lists under which deterministic DLP runs in $2^{2\sqrt{Ca}\,b/(\log_2 b)^{1/4} + o(\cdot)}$ time and $2^{O(b/(\log_2 b)^{1/4})}$ space (with a group-generic corollary instantiated for $\F_p^\times$). Finally, we prove necessary crossover conditions $\log_2 s > 256\,C^2 a^2$ (vs.\ $b/2$) and $16\,C^2 a^2$ (vs.\ $b$) for the additive exponent model $E(m; L) = b/m + Camb/\sqrt{L}$; while model-specific rather than universal complexity lower bounds, illustrative $256$-bit NTT word-layer models show no demonstrated practical improvement over Pollard's~$\rho$ at $256$ bits. Standalone Lean~4.36.0 (\texttt{paper12}: $59$ public / $60$ total explicit proof declarations, $6$ definitions, $193$ kernel-audited declarations, zero \texttt{sorryAx}, zero \texttt{native\_decide}) certifies the algebraic, combinatorial, determinant, carry-bound, rank-obstruction, and model-inequality cores (itemized in Appendix~\ref{app:lean}), corroborated by a SHA-256-verified Python audit and $7$ regression/sharpness tests.
+\end{abstract}
+
+\section{Introduction, Context, and Epistemic Scope}\label{sec:intro}
+
+In generic groups of prime order $n$, Pollard's~$\rho$ method~\cite{Pollard1978} solves the discrete logarithm problem in expected $O(\sqrt{n})$ group operations under standard random-walk heuristics, matching Shoup's unconditional $\Omega(\sqrt{n})$ generic-group lower bound~\cite{Shoup1997}. In late 2026, however, subexponential $2^{o(n)}$ $3$-SAT algorithms~\cite{OpenAI2026,Anthropic2026} and quantitative Cauchy--Hermite Boolean tensor contraction (BTC) algorithms running in time $2^{O(s/\sqrt{\log s})}$ on $s$-edge bipartite tensor networks~\cite{OpenAI2026,Vandebroek2026,Bulgaru2026} triggered a rapid wave of non-generic subexponential prime-field discrete logarithm constructions for elliptic curves $E/\F_p$ ($b = \lceil\log_2 p\rceil$):
+\begin{itemize}
+\item \emph{Randomized $2^{O(b/(\log b)^{1/4})}$ index calculus:} Akshima, Bacho, Huang, Kiltz, Nishaburi, Nooripoor, Tittelbach, and Wiedijk~\cite{Bochum2026} combined random hashed factor bases with direct additive verification networks (explicitly distinguishing their encoding from summation-polynomial methods) and a $2$-stage FFT Boolean tensor network having $O(b)$ edges per multiplication and vertex bit-degree upper bound $\Delta = O(b^{3/4})$, obtaining a Las Vegas algorithm in expected time $2^{O(b/(\log b)^{1/4})}$ subject to the upstream contraction assumption. Independently, Kaarelson~\cite{Kaarelson2026} (v2) pursued Semaev summation polynomials for fixed $m$, giving $p^{2/m + o(1)}$. Notice that for polylogarithmic chunk counts $m = \Theta((\log b)^{1/4})$ (where $s^{1/2} = \Theta(b^{1/2}(\log b)^{1/8})$), an $O(b^{3/4})$ degree upper bound does not place the network inside the $\Delta \le s^{1/2 + o(1)}$ plateau used for Bulgaru's explicit schedule constant $C = 20.189$~\cite[Section~7, Theorem~7.3]{Bulgaru2026} (although OpenAI~\cite[Theorem~D.1]{OpenAI2026} and Vandebroek~\cite[Theorem~1.1]{Vandebroek2026} treat wider degree regimes up to $\lceil s^{9/10}\rceil$).
+\item \emph{Deterministic $2^{O(b/\sqrt{\log\log b})}$ algorithms and concrete thresholds:} Liu, Zhang, and Ren~\cite{LiuZhangRen2026} removed randomness and heuristics (conditional on Cauchy--Hermite BTC) using affine-interval factor bases and specialized terminal-preserving partial contraction across $4m$ lookup vertices of individual width $O(b/m)$ (total boundary $\Theta(b)$), achieving deterministic time $2^{O(b/\sqrt{\log\log b})}$ and space $2^{O(b/(\log b)^{1/4})}$. Shortly thereafter, Saroha~\cite{Saroha2026} unconditionally proved that the original parameters of~\cite{LiuZhangRen2026} are slower than exhaustive search for all primes $2^{20} \le p < 2^{2^{2^{524279}}}$, and conditionally supplied a parameter repair extending the framework to every elliptic curve, leaving practical cryptographic curves such as \texttt{secp256k1} completely unaffected.
+\end{itemize}
+
+This paper advances the unconditional algebraic, combinatorial, $q$-adic, and arithmetic-network infrastructure, pins down an exact rank obstruction separating open-terminal core decomposition from scalar restricted-table contraction, and derives exact necessary crossover conditions for the additive exponent model:
+\begin{enumerate}
+\item \textbf{Algebraic Twist-Lock \& $\mu_6$ Factor-Base Compression (Section~\ref{sec:twist-lock}):}
+Bulgaru~\cite{Bulgaru2026} established twist-locking for odd-order $j = 0$ curves over finite fields alongside a $3M + 2S$ expression for $S_3$. We prove the \emph{Universal $S_3$ Twist-Lock Theorem} (Theorem~\ref{thm:twist-lock}): over \emph{any} field $K$ of characteristic $\neq 2$ and \emph{any} $a, b \in K$ (without requiring smoothness for the square-class implication itself), if Semaev's third summation polynomial $S_3(x_1, x_2, u)$ vanishes and $f(u) \in (K^\times)^2$, then \emph{both} $f(x_1)$ and $f(x_2)$ are squares in $K$. Our $4$-line symmetric proof uses $S_3 = (e_2 - a)^2 - 4(e_3 + b)e_1$ directly. On odd-order curves (or with internal non-$2$-torsion checks), $S_3$ constraints on symmetric index-calculus trees lock out the quadratic twist $E'(K)$ with zero leaf-membership checks (Remark~\ref{rem:s3-tree}). For $j = 0$ curves $E_b : y^2 = x^3 + b$ ($p \equiv 1 \pmod 3$), the non-zero-$x$ small-$|y|$ factor base $\cF_y^*(B)$ is strictly $\mu_6$-closed (Proposition~\ref{prop:mu6}), amplifying ordered $m$-tuple \emph{candidate volume} by $3^m\times$ at fixed positive quotient table size $N > 0$.
+\item \textbf{Exact $m$-Step Energy Contraction and Zero-Kernel Theorems (Section~\ref{sec:covering}):}
+Using the odd-order opposite-point convolution identity $\sum_{P,g} r(g-P)r(g+P) = (\sum_g r(g))^2$, we derive an exact linear contraction law for excess $L^2$ collision energy of affine-interval factor bases $\cF(u, v)$ (Theorem~\ref{thm:m-step-covering}), yielding deterministic $m$-step covering $|S_m| > n/2$ and $S_m + S_m = E(\F_p)$ by finite averaging once $\gamma^m \le 1/n$ (e.g.\ $L \ge 1 + \frac{p-1}{n-3}n^{1/m}$). Whenever $m\cF = G$, every function obeying all $2m$-tuple equality relations is affine ($\phi + c$, with $c = 0$ for odd functions on symmetric $\cF$ whenever the codomain $A$ has trivial $2$-torsion, giving exact nullity~$1$ over $\F_n$ for cyclic odd-prime order $n$ and~$0$ over $\R$). For any cyclic \emph{prime-order} group $G \cong \Z/n\Z$ and proper nonempty base ($1 \le |\cF| < n$), this is complemented by the local-ring unit theorem in $\F_n[X]/(X^n - 1)$ (Theorem~\ref{thm:zero-kernel}(b)) and an explicit $4m$-tuple single-base corollary for $\cF = \bigcup_{j=1}^m \cF_j$ (Corollary~\ref{cor:4m-rigidity}).
+\item \textbf{Exact $q$-adic Shifted Cauchy SNF Valuations (Section~\ref{sec:snf}):}
+For every prime $q$ and $t$ with $\gcd(t, q) = 1$, we prove via Cauchy's double-alternant determinant and integer Newton-binomial superfactorial divisibility $\prod_{k=0}^{r-1} k! \mid \prod_{i<j}(a_j - a_i)$ that the $S \times S$ shifted Cauchy block $C^{(q,t)}_{a,b} = t/(t + q(a-b)) \in M_S(\Z_{(q)})$ has exact Smith normal form valuations $v_q(d_r) = 2r + 2v_q(r!)$ (Theorem~\ref{thm:snf}), obeying $(q-1)v_q(d_r) + 2s_q(r) = 2qr$ and cutting the effective $q$-adic truncation rank modulo $q^M$ to $\min\{S, \lceil\frac{q-1}{2q}M\rceil + O(1+\log_q M)\}$ ($M/4$ at $q = 2$, $M/3$ at $q = 3$).
+\item \textbf{Witness-Counting Factor-Graph $3$-Stage Linnik-NTT + Complete RCB Core, Rank Obstruction, and Conditional Deterministic $2^{O(b/(\log b)^{1/4})}$ DLP (Sections~\ref{sec:ntt-core} and~\ref{sec:buffer-dlp}):}
+Using Linnik's theorem~\cite{Linnik1944} with Xylouris's explicit exponent $5.18$~\cite{Xylouris2011}, complete Renes--Costello--Batina (RCB) projective addition~\cite{RCB2016} (with exact chord and doubling denominator nondegeneracy in Proposition~\ref{prop:rcb-algebra}), a general parsimonious witness-counting circuit-to-bipartite-network compilation lemma (Lemma~\ref{lem:factor-graph}), and canonical bit encodings with bounded carries, we construct a strictly bipartite verification core $\cN_{\mathrm{core}}$ with $s = O(mb)$ Boolean wires, $\Delta = O(b^{1/3}(\log b)^{2/3}) \ll s^{1/2}$ uniformly for all $m \ge 1$, $\mu = O(\log b)$ (or $\mu = 1$ bitwise), and \emph{exact functional multiplicity~$1$} (Theorem~\ref{thm:ntt-core}). We prove unconditionally that for $B = \lceil n^{1/m}\rceil \ge 2m + 1$, every digit box has count $\in \{0, 1, 2\}$ (and balanced left queries have count $\in \{0, 1\}$, Remark~\ref{rem:balanced-left}), so modulus $q = 3$ steers leftmost binary search deterministically to $k \in \{0, \dots, n-1\}$ (Theorem~\ref{thm:baseB-mod3}). We prove an \emph{Open-Terminal Rank Obstruction} (Proposition~\ref{prop:rank-obstruction}) ruling out table-independent $2^{o(s)}$ rank-$1$ decompositions of $\cN_{\mathrm{core}}$, and isolate the scalar restricted-table oracle $\STCO(C, 1/2)$ on indexed $\F_3$-weighted lists (Hypothesis~\ref{hyp:stco}), obtaining deterministic $2^{2\sqrt{Ca}\,b/(\log_2 b)^{1/4} + o(\cdot)}$ DLP on odd-order elliptic curves (Theorem~\ref{thm:main-conditional}) and a group-generic corollary instantiated for $\F_p^\times$ (Corollary~\ref{cor:generic-dlp}).
+\item \textbf{Model-Specific Necessary Crossover Conditions (Section~\ref{sec:crossover}):}
+Via $m^2 - 8(m-2) = (m-4)^2 \ge 0$, we prove necessary thresholds $\log_2 s > 256\,C^2 a^2$ (vs.\ $b/2$) and $\log_2 s > 16\,C^2 a^2$ (vs.\ $b$) for the additive exponent model $E(m; L) = b/m + Camb/\sqrt{L}$ (Theorem~\ref{thm:crossover}). While strictly model-specific rather than universal complexity lower bounds (Remark~\ref{rem:crossover-scope}), illustrative $256$-bit NTT word-layer models—including Bulgaru's $3M+2S$ $S_3$ schedule ($49\,KD$, $21.65\times$ threshold reduction over generic RCB) and our $4M+2S$ schedule ($60\,KD$, $14.44\times$)—show no demonstrated practical improvement over Pollard's~$\rho$ at $256$ bits.
+\end{enumerate}
+
+\paragraph{Four-Layer Epistemic Separation.}
+Every claim in this paper sits in one of four explicit layers (mapped declaration-by-declaration in Appendix~\ref{app:lean}):
+\begin{enumerate}
+\item \textbf{Kernel-Verified Lean~4.36.0 Cores} (standalone package \texttt{paper12}, zero cross-paper imports, $55$ public theorems + $4$ public lemmas = $59$ public explicit proof declarations, $60$ total with $1$ private lemma, $6$ definitions, $193$ kernel-audited \path{ConstantInfo.isTheorem} declarations enforced by \path{scripts/Audit.lean}, zero \texttt{sorryAx}, zero \texttt{native\_decide}, standard axioms \texttt{propext}, \path{Classical.choice}, and \texttt{Quot.sound} only): the complete algebraic proofs of Theorem~\ref{thm:twist-lock} and Proposition~\ref{prop:rank-obstruction}; the affine compatibility, curve-closure, symmetry, identity-scaling, and conditional nondegeneracy lemmas of Proposition~\ref{prop:rcb-algebra} ($a=0$); the algebraic, arithmetic, and combinatorial cores of Proposition~\ref{prop:mu6}, Theorems~\ref{thm:m-step-covering}, \ref{thm:zero-kernel}, \ref{thm:snf}, \ref{thm:baseB-mod3}, \ref{thm:crossover}, and Remark~\ref{rem:balanced-left}; and the carry-chain recurrence bound of Theorem~\ref{thm:ntt-core}.
+\item \textbf{Unconditional Conventional Proofs}: the $\mu_6$-orbit cardinality accounting of Proposition~\ref{prop:mu6}, the probability counts and finite averaging of Theorem~\ref{thm:m-step-covering}, the matrix-rank and nullity assembly of Theorem~\ref{thm:zero-kernel} and Corollary~\ref{cor:4m-rigidity}, the $\Z_{(q)}$ DVR invariant-factor assembly and asymptotic $r_{\mathrm{eff}}(q^M)$ bound of Theorem~\ref{thm:snf}, the bihomogeneous projective assembly of Proposition~\ref{prop:rcb-algebra}, the witness-counting bipartite factor-graph Linnik-NTT core (Lemma~\ref{lem:factor-graph} and Theorem~\ref{thm:ntt-core}), the iterative termination/query count of Theorem~\ref{thm:baseB-mod3}, and the conditional reductions of Theorem~\ref{thm:main-conditional} and Corollary~\ref{cor:generic-dlp}.
+\item \textbf{Explicitly Isolated Conditional Interface \& External Theorems}: Hypothesis~\ref{hyp:stco} ($\STCO(C, \eta)$)—which is not established by any cited theorem for the full input class—is used \emph{solely} in Theorem~\ref{thm:main-conditional} and Corollary~\ref{cor:generic-dlp}. External classical inputs are Linnik--Xylouris~\cite{Linnik1944,Xylouris2011} (deterministic $q_{\mathrm{ntt}}$ existence in Theorem~\ref{thm:ntt-core}) and Renes--Costello--Batina Algorithm~1~\cite{RCB2016} (for general $a \neq 0$ odd-order curves).
+\item \textbf{SHA-256-Verified Deterministic Python Audits} (Section~\ref{sec:comp}, \texttt{verify\_paper12.py}, \texttt{test\_paper12.py}): $7$-stage deterministic audit (using mandatory \texttt{RuntimeError} checks active even under \texttt{python3 -O}) and $7$ regression/sharpness tests, including exhaustive small-curve RCB row-decomposition verification on $E_7/\F_{43}$ ($30/30$ keys) and $E_7/\F_{67}$ ($78/78$ keys), exact-integer covering certification, and explicit even-order sharpness counterexamples on $E_7/\F_{73}$.
+\end{enumerate}
+
+\section{Universal \texorpdfstring{$S_3$}{S\_3} Twist-Lock and \texorpdfstring{$\mu_6$}{mu\_6} Factor-Base Compression}\label{sec:twist-lock}
+
+Let $K$ be a field of characteristic $\neq 2$, and let $f(x) := x^3 + ax + b \in K[x]$ ($a, b \in K$). For the geometric curve $E/K : y^2 = f(x)$, smoothness over $\overline{K}$ means that $f(x)$ has no repeated root in $\overline{K}$, equivalently $\disc(f) = -4a^3 - 27b^2 \neq 0$ (which excludes $\operatorname{char}(K) = 3$ whenever $a = 0$; testing only $K$-rational roots is strictly weaker over imperfect fields such as $x^3 - t$ over $\F_3(t)$). Recall Semaev's third summation polynomial~\cite{Semaev2004}:
+\begin{equation}\label{eq:s3-def}
+S_3(x_1, x_2, u) := (x_1 - x_2)^2 u^2 - 2\bigl((x_1 + x_2)(x_1 x_2 + a) + 2b\bigr) u + (x_1 x_2 - a)^2 - 4b(x_1 + x_2).
+\end{equation}
+In $x$-coordinate-only tensor networks for symmetric factor bases, a naive concern is that an $S_3(x_1, x_2, u) = 0$ constraint over $\F_p$ could be satisfied by pairs $(x_1, x_2)$ lying on the quadratic twist $E'(\F_p)$ rather than $E(\F_p)$, forcing extra curve-membership checks $y_i^2 = f(x_i)$ on every leaf. Extending Bulgaru's finite-field odd-order $j = 0$ twist-locking result~\cite{Bulgaru2026}, the following theorem holds over \emph{any} field $K$ of characteristic $\neq 2$ and \emph{any} $a, b \in K$ (without requiring smoothness for the square-class implication itself), via a $4$-line symmetric polynomial identity.
+
+\begin{theorem}[Universal $S_3$ Twist-Lock Theorem]\label{thm:twist-lock}
+Let $K$ be any field with $\operatorname{char}(K) \neq 2$, let $a, b \in K$, and set $f(x) := x^3 + ax + b$.
+\begin{enumerate}
+\item[(a)] \emph{Symmetric form, discriminant, and diagonal linearity:} Putting $e_1 := x_1 + x_2 + u$, $e_2 := x_1 x_2 + x_1 u + x_2 u$, and $e_3 := x_1 x_2 u$, we have the symmetric identity
+\begin{equation}\label{eq:s3-sym}
+S_3(x_1, x_2, u) \;=\; (e_2 - a)^2 - 4(e_3 + b)e_1.
+\end{equation}
+Viewed as a quadratic $Au^2 + Bu + C$ in $u$,
+\begin{equation}\label{eq:s3-disc}
+B^2 - 4AC = 16\,f(x_1)\,f(x_2), \qquad S_3(x, x, u) = (x^2 - a)^2 - 8bx - 4f(x)\,u.
+\end{equation}
+\item[(b)] \emph{Soundness on smooth curves:} When $E/K : y^2 = f(x)$ is smooth over $\overline{K}$, if $P_1 = (x_1, y_1)$ and $P_2 = (x_2, y_2) \in E(K)$ satisfy $x_1 \neq x_2$ (resp.\ $P_1 = P_2$ with $y_1 \neq 0$), then the chord-addition (resp.\ tangent-doubling) abscissa $u$ satisfies $S_3(x_1, x_2, u) = 0$.
+\item[(c)] \emph{Twist-Lock:} Suppose $x_1, x_2, u \in K$ satisfy $S_3(x_1, x_2, u) = 0$ and there exists $y_u \in K^\times$ with $y_u^2 = f(u)$. Then there exist $y_1, y_2 \in K$ such that $y_1^2 = f(x_1)$ and $y_2^2 = f(x_2)$. In particular, on any smooth curve $E/K$, $u \in x(E(K) \setminus E[2])$ implies $x_1, x_2 \in x(E(K))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) holds as exact polynomial identities over $\Z[a,b,x_1,x_2,u]$ (in particular~\eqref{eq:s3-sym} establishes full $S_3$-permutation symmetry in $(x_1, x_2, u)$). Part~(b) follows directly by substituting $\lambda = (y_2 - y_1)/(x_2 - x_1)$ (resp.\ $\lambda = (3x_1^2 + a)/(2y_1)$) and $u = \lambda^2 - x_1 - x_2$ modulo $y_i^2 = f(x_i)$.
+
+For Part~(c), by symmetry of~\eqref{eq:s3-sym}, view $S_3(x_1, u, x_2) = S_3(x_1, x_2, u)$ as a quadratic $A x_2^2 + B x_2 + C = 0$ in $x_2$, with $A = (x_1 - u)^2$ and $B = -2((x_1 + u)(x_1 u + a) + 2b)$. Completing the square and applying~\eqref{eq:s3-disc} yields
+\[
+(2A x_2 + B)^2 \;=\; 4A(A x_2^2 + B x_2 + C) + (B^2 - 4AC) \;=\; 0 + 16\,f(x_1)\,f(u).
+\]
+This identity holds even when $A = 0$ or $f$ is singular. Since $f(u) = y_u^2$ with $y_u \neq 0$ and $4 \neq 0$ in $K$, setting $y_1 := \frac{2A x_2 + B}{4 y_u} \in K$ gives $y_1^2 = f(x_1)$. Swapping $x_1$ and $x_2$ by~\eqref{eq:s3-sym} gives $y_2 \in K$ with $y_2^2 = f(x_2)$.
+\end{proof}
+
+\begin{remark}[Sharpness at $2$-torsion]\label{rem:twist-sharp}
+The hypothesis $y_u \neq 0$ is sharp: over a field $K$ admitting a quadratic extension $L = K(\sqrt{\delta})$ ($\delta \notin (K^\times)^2$) with Galois involution $\sigma \in \operatorname{Gal}(L/K)$, let $U = (u, 0) \in E(K)[2]^*$ and let $P_1 = (x_1, y_1) \in E(L) \setminus E(K)$ be a genuine twist point ($\sigma(P_1) = -P_1$, so $x_1 \in K$ and $f(x_1) \notin (K^\times)^2$). Then $P_2 := U - P_1$ also satisfies $\sigma(P_2) = U + P_1 = -P_2$ and $P_2 \notin E(K)$, giving a genuine twist solution $S_3(x_1, x_2, u) = 0$ with $x_1, x_2 \in K \setminus x(E(K))$. Section~\ref{sec:comp} exhibits this witness explicitly on even-order $E_7/\F_{73}$ ($n = 64$). For every odd-order elliptic curve $E/\F_p$ (including \texttt{secp256k1}), $E(\F_p)[2] = \{O\}$, so $y_u \neq 0$ holds automatically for every affine abscissa $u \in x(E(\F_p))$.
+\end{remark}
+
+\begin{remark}[Inductive Tree Propagation and $a = 0$ Schedules]\label{rem:s3-tree}
+In a symmetric index-calculus binary tree verifying $P_0 \pm P_1 \pm \dots \pm P_{m-1} = Q$ with $Q \in E(\F_p) \setminus E[2]$, Theorem~\ref{thm:twist-lock}(c) requires a non-$2$-torsion target at \emph{every} internal gate. On an even-order curve, a non-$2$-torsion root does \emph{not} prevent an internal node from landing on $E(\F_p)[2]^*$: for example, on $E_7/\F_{73}$, we have $S_3(42, 1, 34) = 0$ and $S_3(0, 62, 42) = 0$, where $f(34) = 37$ and $f(1) = 8$ are nonzero squares, the internal node satisfies $f(42) = 0$, and the grandchildren $f(0) = 7$ and $f(62) = 63$ are nonsquares on the twist. Accordingly, inductive zero-leaf-check propagation down an $S_3$ tree requires \emph{either} $E(\F_p)[2] = \{O\}$ (every odd-order curve, including \texttt{secp256k1}) \emph{or} an explicit $f(u) \neq 0$ check at every internal node.
+
+For $a = 0$ (\texttt{secp256k1}), rewriting~\eqref{eq:s3-def} as
+\begin{equation}\label{eq:s3-a0}
+\bigl((x_1 - x_2)u\bigr)^2 + (x_1 x_2)^2 - 2(x_1 + x_2)(x_1 x_2 u + 2b) - 4bu = 0
+\end{equation}
+verifies each $S_3$ gate in $4M + 2S$ variable-variable operations (treating multiplication by fixed curve constant $4b$ as constant arithmetic), while Bulgaru's equivalent rearrangement~\cite[Theorem~6.1]{Bulgaru2026} (certified in Lean as \path{s3_a0_bulgaru_form}),
+\begin{equation}\label{eq:s3-bulgaru}
+S_3(x_1, x_2, u) \;=\; \bigl(x_1 x_2 - u(x_1 + x_2)\bigr)^2 - 4 u^2 x_1 x_2 - 4b(x_1 + x_2 + u),
+\end{equation}
+reduces this further to $3M + 2S$ ($p_{12} = x_1 x_2$, $u(x_1 + x_2)$, $u^2 p_{12}$, plus squarings $u^2$ and $(p_{12} - u(x_1+x_2))^2$). Note that $S_3$ discards relative signs between branches, so it applies to symmetric index calculus ($\cF = -\cF$) rather than the signed base-$B$ algorithm of Section~\ref{sec:buffer-dlp}.
+\end{remark}
+
+Next, on $j = 0$ curves $E_b/\F_p : y^2 = x^3 + b$ with $p \equiv 1 \pmod 3$ (the \texttt{secp256k1} family, equipped with the GLV endomorphism~\cite{GLV2001}), a primitive cube root of unity $\omega \in \F_p^\times$ ($\omega^2 + \omega + 1 = 0$) generates $\Aut(E_b) = \mu_6 = \langle\phi_6\rangle$ via $\phi_6(x, y) := (\omega x, -y)$.
+
+\begin{proposition}[$\mu_6$-Closed Small-$|y|$ Factor Base and $3^m$ Candidate-Tuple Boost]\label{prop:mu6}
+Let $p \equiv 1 \pmod 3$ be prime, $b \in \F_p^\times$, and $\omega \in \F_p$ satisfy $\omega^2 + \omega + 1 = 0$.
+\begin{enumerate}
+\item[(a)] The map $\phi_6(x, y) = (\omega x, -y)$ preserves $y^2 = x^3 + b$ and satisfies $\phi_6^6 = \mathrm{id}$. Every point $(x, y) \in E_b(\F_p)$ with $x \neq 0$ and $y \neq 0$ has a $\mu_6$-orbit of exact size~$6$.
+\item[(b)] Identifying $\F_p$ with centered representatives $\{-\tfrac{p-1}{2}, \dots, \tfrac{p-1}{2}\}$, the non-zero-$x$ small-$|y|$ factor base
+\[
+\cF_y^*(B) := \{(x, y) \in E_b(\F_p) : x \neq 0,\; 0 < |y| \le B\}
+\]
+is strictly closed under $\mu_6$ and partitions into $N_* \ge 0$ full orbits of size~$6$ ($|\cF_y^*(B)| = 6N_*$). By contrast, standard small-$x$ interval bases $\cF_x(B)$ typically break $\mu_3$-orbits outside trivial or accidentally invariant subsets.
+\item[(c)] Suppose $N_* > 0$, and compare $\cF_y^*(B)$ against any $\{\pm 1\}$-closed factor base $\cF_x$ comprising $N_*$ two-element sign orbits ($|\cF_x| = 2N_*$, matched quotient table size $N_*$). Then $|\cF_y^*| = 3|\cF_x|$, amplifying the ordered $m$-tuple \emph{candidate volume} by $|\cF_y^*|^m / |\cF_x|^m = 3^m$. More generally, if $b$ is a square and $(0, \pm\sqrt{b})$ are included ($\varepsilon \in \{0, 1\}$), let $N := N_* + \varepsilon > 0$ be the total number of $\mu_6$-orbits in $\cF_y = \cF_y^*(B) \cup \{(0, \pm\sqrt{b})\}$; then $|\cF_y| = 6N_* + 2\varepsilon = 6N - 4\varepsilon$, and against a comparison base $\cF_x$ of $N$ two-element sign orbits ($|\cF_x| = 2N$) the ordered candidate-tuple volume ratio is $(3 - 2\varepsilon/N)^m$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since $\omega^3 - 1 = (\omega - 1)(\omega^2 + \omega + 1) = 0$, we have $(\omega x)^3 + b = x^3 + b = y^2 = (-y)^2$ and $\phi_6^6(x,y) = (\omega^6 x, (-1)^6 y) = (x,y)$. Because $\omega \neq 1$, $\omega^2 \neq 1$, and $\operatorname{char}(\F_p) \neq 2$, the six points $(\omega^r x, (-1)^s y)$ ($r \in \{0,1,2\}$, $s \in \{0,1\}$) are pairwise distinct whenever $x \neq 0$ and $y \neq 0$. Since $|-y| = |y|$ and $\omega x \neq 0 \iff x \neq 0$, $\phi_6$ preserves $\cF_y^*(B)$, giving $|\cF_y^*(B)| = 6N_*$ and $(6N_*)^m/(2N_*)^m = 3^m$ whenever $N_* > 0$ (requiring $N_* > 0$ excludes empty bases such as $E_3/\F_7$ at $B = 1$). When $(0, \pm\sqrt{b})$ is included ($\varepsilon = 1$, $N = N_* + 1 > 0$), that orbit has size~$2$ rather than~$6$ (as on odd-order $E_2/\F_7$ with $B = 3$, where $N_* = 1$, $N = 2$, and $|\cF_y| = 6 + 2 = 8$), giving $|\cF_y| = 6N - 4\varepsilon$ and ratio $(3 - 2\varepsilon/N)^m$.
+\end{proof}
+Note that Proposition~\ref{prop:mu6}(c) bounds the \emph{candidate-tuple search volume}; the exact number of relations hitting a specific target $Q$ depends on the target distribution (for instance, on $E_3/\F_7$ with one $6$-orbit vs.\ one $2$-orbit and $m = 2$, target $(6, 3)$ attains $3$ vs.\ $1$ representations while the candidate-volume ratio is $9$).
+
+\section{Exact \texorpdfstring{$m$}{m}-Step Affine-Interval Covering and Zero-Kernel Theorems}\label{sec:covering}
+
+In deterministic index-calculus architectures (such as~\cite{LiuZhangRen2026}), two heuristic assumptions traditionally stand in the way of a rigorous proof: (i)~that small factor bases generate the full group $E(\F_p)$ with dense $m$-fold sumsets, and (ii)~eliminating spurious kernel vectors in the full tuple-relation space and, for prime-order cyclic groups with proper nonempty bases, proving full column rank of the group-algebra convolution operator over $\F_n$. Below we resolve both unconditionally via exact finite-group identities.
+
+Let $G := E(\F_p)$ be an odd-order elliptic curve of order $n = |G| \ge 5$, and let $x : G \setminus \{O\} \to \F_p$ be the $2$-to-$1$ abscissa map ($x(P) = x(-P)$). For an interval length $1 \le L < p$ and affine parameters $(u, v) \in \F_p^\times \times \F_p$, define the affine-interval factor base
+\[
+\cF(u, v) := \{P \in G \setminus \{O\} : (u\,x(P) + v) \bmod p \in \{0, 1, \dots, L - 1\}\}.
+\]
+For uniform $(u, v) \in \F_p^\times \times \F_p$, each point $P \in G \setminus \{O\}$ satisfies $\Pr[P \in \cF] = \delta_1 := L/p$, each opposite pair $\{P, -P\}$ satisfies $\Pr[P, -P \in \cF] = \delta_1$, and every pair $P, Q \in G \setminus \{O\}$ with $Q \notin \{P, -P\}$ (so $x(P) \neq x(Q)$) satisfies $\Pr[P, Q \in \cF] = \delta_2 := \frac{L(L-1)}{p(p-1)}$.
+
+\begin{theorem}[Exact $m$-Step Excess-Energy Contraction and Deterministic Covering]\label{thm:m-step-covering}
+Let $G = E(\F_p)$ have odd order $n \ge 5$, fix $1 \le L < p$, and set $\delta_1 := L/p$, $\delta_2 := \frac{L(L-1)}{p(p-1)}$,
+\[
+D := 2\delta_1(n - 1) + \delta_2(n - 1)(n - 3), \qquad \gamma := \frac{\delta_1(n - 2) - \delta_2(n - 3)}{D}.
+\]
+\begin{enumerate}
+\item[(a)] \emph{Exact linear contraction:} For any fixed nonnegative multiplicity vector $r : G \to \R_{\ge 0}$ with mass $M := \sum_g r(g) > 0$, energy $E := \sum_g r(g)^2$, and normalized collision energy $\rho := E / M^2$, let $r_{\mathrm{new}} := r * \mathbf{1}_{\cF(u, v)}$ with mass $M_{\mathrm{new}}$ and energy $E_{\mathrm{new}}$. Taking expectations over uniform $(u, v) \in \F_p^\times \times \F_p$, we have the exact identity
+\begin{equation}\label{eq:exact-contraction}
+\frac{\mathbb{E}[E_{\mathrm{new}}]}{\mathbb{E}[M_{\mathrm{new}}^2]} - \frac{1}{n} \;=\; \gamma \left(\rho - \frac{1}{n}\right),
+\end{equation}
+with $\gamma = \frac{n-2}{2(n-1)} > 0$ at $L = 1$ and $0 < \gamma < \frac{p - 1}{(L - 1)(n - 3)}$ whenever $L \ge 2$.
+\item[(b)] \emph{Deterministic $m$-step full covering:} For every integer $m \ge 1$, there exist deterministic parameters $(u_1, v_1), \dots, (u_m, v_m) \in \F_p^\times \times \F_p$ with every $\cF_j := \cF(u_j, v_j)$ non-empty such that the $m$-fold convolution $r_m := \mathbf{1}_{\cF_1} * \dots * \mathbf{1}_{\cF_m}$ satisfies
+\[
+\rho_m - \frac{1}{n} \;\le\; \gamma^m\left(1 - \frac{1}{n}\right).
+\]
+In particular, whenever $\gamma^m \le 1/n$ (which holds for $L \ge 1 + \frac{p-1}{n-3}\,n^{1/m}$), we have $\rho_m < 2/n$, hence $|S_m| = |\supp(r_m)| \ge 1/\rho_m > n/2$, and therefore $S_m + S_m = E(\F_p)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expand $E_{\mathrm{new}} = \sum_{P, Q \in G \setminus \{O\}} \mathbf{1}_{P \in \cF}\mathbf{1}_{Q \in \cF} \sum_{g \in G} r(g-P)r(g-Q)$ into three disjoint regimes:
+\begin{itemize}
+\item $Q = P$: probability $\delta_1$, inner sum $\sum_{P \neq O}\sum_g r(g-P)^2 = (n-1)E$.
+\item $Q = -P$: since $n$ is odd, $-P \neq P$ for $P \neq O$, and multiplication by $2$ is bijective on $G$, so $(g, P) \mapsto (g-P, g+P)$ is a bijection on $G \times G$. Hence
+\[
+\sum_{P \in G} \sum_{g \in G} r(g - P) r(g + P) = \left(\sum_{a \in G} r(a)\right)^2 = M^2,
+\]
+and subtracting the $P = O$ term $E$ gives $\sum_{P \neq O}\sum_g r(g-P)r(g+P) = M^2 - E$ (probability $\delta_1$).
+\item $Q \notin \{P, -P\}$: probability $\delta_2$. Summing over all $P, Q \in G \setminus \{O\}$ gives $\sum_g (M - r(g))^2 = (n-2)M^2 + E$; subtracting the first two cases yields $(n - 3)(M^2 - E)$.
+\end{itemize}
+Collecting coefficients gives $\mathbb{E}[E_{\mathrm{new}}] = (\delta_1(n-2) - \delta_2(n-3))E + (\delta_1 + \delta_2(n-3))M^2$, while $\mathbb{E}[M_{\mathrm{new}}^2] = M^2\mathbb{E}[|\cF|^2] = M^2 D$. Dividing by $M^2 D$ yields~\eqref{eq:exact-contraction}. At $L = 1$, $\delta_2 = 0$ gives $\gamma = \frac{n-2}{2(n-1)} > 0$. For $L \ge 2$, $\delta_2 > 0$ and $\delta_2/\delta_1 = (L-1)/(p-1) < 1$ ensure $\gamma > 0$, while $D > \delta_2(n-1)(n-3)$ allows dividing by $\delta_2$ to obtain $\gamma < \frac{\delta_1}{\delta_2(n-3)} = \frac{p-1}{(L-1)(n-3)}$.
+
+For Part~(b), set $\tau := \frac{1}{n} + \gamma(\rho - \frac{1}{n})$. By~\eqref{eq:exact-contraction}, $\sum_{(u, v)} (E_{\mathrm{new}}(u, v) - \tau M_{\mathrm{new}}(u, v)^2) = 0$. Whenever $|\cF(u, v)| = 0$, both $E_{\mathrm{new}}$ and $M_{\mathrm{new}}$ vanish identically, while $\mathbb{E}[|\cF|] = \delta_1(n-1) > 0$ ensures the set $\{(u, v) : |\cF(u, v)| > 0\}$ is non-empty; hence some $(u_j, v_j)$ with $|\cF_j| > 0$ satisfies $E_{\mathrm{new}} \le \tau M_{\mathrm{new}}^2$, i.e.\ $\rho_j - \frac{1}{n} \le \gamma(\rho_{j-1} - \frac{1}{n})$. Inducting from $r_0 = \delta_O$ ($\rho_0 = 1$) gives $\rho_m - \frac{1}{n} \le \gamma^m(1 - \frac{1}{n})$. When $\gamma^m \le 1/n$, we obtain $\rho_m < 2/n$; Cauchy--Schwarz gives $|S_m| \cdot E_m \ge M_m^2$, so $|S_m| \ge 1/\rho_m > n/2$. Finally, for any $g \in G$, $|S_m| + |g - S_m| = 2|S_m| > n$ forces $S_m \cap (g - S_m) \neq \emptyset$, hence $S_m + S_m = G$.
+\end{proof}
+
+Next, we prove that once $m\cF = G$, the full $2m$-tuple relation space has \emph{zero} spurious kernel vectors unconditionally over any abelian group $A$; when moreover $G \cong \Z/n\Z$ is cyclic of \emph{prime order} $n$ and $\cF$ is proper and nonempty ($1 \le |\cF| < n$), the group-algebra convolution operator over $\F_n$ also has full column rank $|\cF|$. (Coverage alone does not guarantee full convolution rank in composite order: on order-$9$ $E/\F_5 : y^2 = x^3 + x + 1$ with generator $(0, 1)$, the base $\cF = \{1, 2, 4, 5, 7, 8\}$ satisfies $2\cF = G$ and $\gamma = 1/10$, yet $r_2 = (6,3,3,6,3,3,6,3,3) \equiv 0 \pmod 3$, giving convolution rank~$0$ over $\F_9$.)
+
+\begin{theorem}[Unconditional $2m$-Tuple Zero-Kernel and Local-Ring Unit Theorems]\label{thm:zero-kernel}
+Let $G$ be a finite abelian group.
+\begin{enumerate}
+\item[(a)] \emph{Exact $2m$-tuple rigidity:} Let $A$ be any abelian group and $\cF \subseteq G$ a subset satisfying $m\cF = G$ ($m \ge 1$). Suppose $v : \cF \to A$ obeys every $2m$-tuple equality relation on $\cF$:
+\[
+\sum_{i=1}^{2m} P_i = \sum_{i=1}^{2m} Q_i \implies \sum_{i=1}^{2m} v(P_i) = \sum_{i=1}^{2m} v(Q_i) \qquad (P_i, Q_i \in \cF).
+\]
+Then there exist a group homomorphism $\phi \in \Hom(G, A)$ and a constant $c \in A$ such that $v(P) = \phi(P) + c$ for all $P \in \cF$. If moreover $\cF = -\cF$, $v(-P) = -v(P)$, and $2$-torsion in $A$ is trivial ($2x = 0 \implies x = 0$), then $c = 0$ and $v = \phi|_{\cF}$. In particular, for $G \cong \Z/n\Z$ ($n$ odd prime), the odd $2m$-tuple relation space has exact nullity~$1$ over $\F_n$ (spanned by the discrete logarithm) and exact nullity~$0$ over $\R$.
+\item[(b)] \emph{Local-ring unit theorem:} Let $n$ be prime, $G = \langle G_0\rangle \cong \Z/n\Z$, and $\cF \subset G$ any proper non-empty subset ($1 \le |\cF| < n$). For each $P \in G$, let $k_P \in \{0, \dots, n-1\}$ satisfy $P = [k_P]G_0$, and for $r \ge 1$ let $r_r(Q) := \#\{(P_1, \dots, P_r) \in \cF^r : \sum_{i=1}^r P_i = Q\}$ denote the ordered $r$-fold representation count. Setting $f(X) := \sum_{P \in \cF} X^{k_P} \in \F_n[X]$, for every $r \ge 1$ the class of $f(X)^r$ in $\F_n[X]/(X^n - 1) = \F_n[X]/(X - 1)^n$ is a unit. Consequently, the $n \times |\cF|$ convolution matrix $A_{Q, P} := r_r(Q - P) \bmod n$ has full column rank $|\cF|$ over $\F_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For Part~(a), pick any $P_0 \in \cF$ (non-empty since $m\cF = G$), and set $\widetilde{\cF} := \cF - P_0$ (so $0 \in \widetilde{\cF}$ and $m\widetilde{\cF} = G$) and $\widetilde{v}(x) := v(x + P_0) - v(P_0)$ (so $\widetilde{v}(0) = 0$). Then $\widetilde{v}$ satisfies all $2m$-tuple equality relations on $\widetilde{\cF}$. For each $g \in G = m\widetilde{\cF}$, choose $x_1, \dots, x_m \in \widetilde{\cF}$ summing to $g$ and define $\phi(g) := \sum_{i=1}^m \widetilde{v}(x_i)$. If $\sum_{i=1}^m x_i = \sum_{i=1}^m y_i$, padding both sides with $m$ copies of $0 \in \widetilde{\cF}$ gives a $2m$-tuple relation showing $\phi(g)$ is well-defined. Similarly, for any $g = \sum_{i=1}^m x_i$, $h = \sum_{i=1}^m y_i$, and $g + h = \sum_{i=1}^m z_i$, the $2m$-tuple identity $\sum x_i + \sum y_i = \sum z_i + 0 + \dots + 0$ gives $\phi(g) + \phi(h) = \phi(g + h)$. For any $P \in \cF$, writing $P - P_0 = (P - P_0) + 0 + \dots + 0$ yields $\phi(P - P_0) = \widetilde{v}(P - P_0) = v(P) - v(P_0)$, so $v(P) = \phi(P) + c$ with $c := v(P_0) - \phi(P_0)$. When $\cF = -\cF$ and $v(-P) = -v(P)$, evaluating at $\pm P_0$ yields $2c = v(P_0) + v(-P_0) = 0 \implies c = 0$ (note that trivial $2$-torsion in $A$ is necessary: on an odd cyclic group, the constant map $1 \in \Z/2\Z$ is odd and obeys every equal-length relation without extending to a homomorphism). For $G \cong \Z/n\Z$ ($n$ odd prime), restriction $\Hom(G, A) \to A^{\cF}$ is injective because $m\cF = G$, while $\dim_{\F_n}\Hom(G, \F_n) = 1$ and $\Hom(G, \R) = 0$.
+
+For Part~(b), in characteristic $n$ we have $X^n - 1 = (X - 1)^n$, so $X - 1$ is nilpotent of index $n$ in $R := \F_n[X]/(X^n - 1)$. Write $f(X) = c + (X - 1)q(X)$ with $c = f(1) = |\cF| \bmod n \in \F_n^\times$. Because $(X - 1)q(X)$ is nilpotent in $R$ and commutes with the unit $c \in R^\times$, $f(X)$ and hence every power $f(X)^r$ is a unit in $R$. For any vector $w : \cF \to \F_n$, setting $W(X) := \sum_{P \in \cF} w(P) X^{k_P} \in R$, the vector $Aw$ lists the coefficients of $f(X)^r W(X)$ in $R$; invertibility of $f(X)^r$ forces $Aw = 0 \implies W = 0 \implies w = 0$.
+\end{proof}
+
+\begin{corollary}[Single-Base $4m$-Tuple Rigidity from Deterministic Covering]\label{cor:4m-rigidity}
+Let $\cF_1, \dots, \cF_m \subseteq E(\F_p)$ be the deterministic symmetric affine-interval bases produced by Theorem~\ref{thm:m-step-covering}(b) under $\gamma^m \le 1/n$ (so $S_m + S_m = E(\F_p)$), and set the single symmetric union $\cF := \bigcup_{j=1}^m \cF_j$. Then $2m\cF = E(\F_p)$. Consequently, by Theorem~\ref{thm:zero-kernel}(a) applied with covering parameter $2m$, every odd function $v : \cF \to A$ (into an abelian group $A$ with trivial $2$-torsion) obeying all $4m$-tuple equality relations on $\cF$ is the restriction of a unique homomorphism $\phi \in \Hom(E(\F_p), A)$ (exact nullity~$1$ over $\F_n$ when $E(\F_p) \cong \Z/n\Z$ with $n$ odd prime, and~$0$ over $\R$).
+\end{corollary}
+\begin{proof}
+Since $\cF_j \subseteq \cF$ for every $j$, we have $S_m = \cF_1 + \dots + \cF_m \subseteq m\cF$, hence $E(\F_p) = S_m + S_m \subseteq 2m\cF \subseteq E(\F_p)$. Because each $\cF_j$ is symmetric ($\cF_j = -\cF_j$), so is $\cF$, and Theorem~\ref{thm:zero-kernel}(a) applies with covering parameter $2m$.
+\end{proof}
+
+\begin{remark}[Shift-Eliminated Odd-Convolution System and Compact Projections]\label{rem:wshift}
+Let $G = \langle G_0\rangle \cong \Z/n\Z$ ($n$ odd prime), let $\cF = \{\pm P_1, \dots, \pm P_{N_{\mathrm{pairs}}}\}$ be a nonempty proper union of $N_{\mathrm{pairs}} \ge 1$ distinct nonzero sign pairs ($P_i = [k_i]G_0$, $k_i \not\equiv 0 \pmod n$, $k_i \not\equiv \pm k_j \pmod n$ for $i \neq j$), and let $d = 2m$ with $n \nmid d$. For each target $t \in \F_n$, define the odd-column convolution row $w(t)_i := r_{d-1}(t - k_i) - r_{d-1}(t + k_i) \bmod n$. Permutation symmetry across the $d$ tuple positions gives $d\,w(t)\cdot k \equiv t\,r_d(t) \pmod n$. Fixing an anchor $t_0 \in \F_n^\times$ with $r_d(t_0) \not\equiv 0 \pmod n$ (which exists because $W$ has full column rank by Theorem~\ref{thm:zero-kernel}(b) and $d k \neq 0$), every shift-eliminated row $t_0 r_d(t_0) w(t) - t r_d(t) w(t_0)$ annihilates $k$; the full system over all $t \in \F_n$ has exact nullity~$1$. By contrast, a \emph{compact} $N_{\mathrm{pairs}}$-row subset can occasionally lose rank: for example, on $G = \Z/19\Z$, $\cF = \{\pm 1, \pm 4, \pm 6, \pm 8\}$ ($N_{\mathrm{pairs}} = 4$), $m = 3$, anchor $t_0 = 1$, the $4$-row compact system for $t = 2, 3, 4, 5$ has rank~$2$ and nullity~$2$ (spanned by $(1,4,6,8)$ and $(0,1,1,3)$), while the full system has nullity~$1$. Section~\ref{sec:comp} therefore reports compact $N_{\mathrm{pairs}}$-row projections strictly as empirical corroboration.
+\end{remark}
+
+\section{Exact \texorpdfstring{$q$}{q}-adic Smith Normal Form of Shifted Cauchy Blocks}\label{sec:snf}
+
+In Cauchy--Hermite Boolean tensor contraction~\cite{OpenAI2026,Bulgaru2026}, rank-$1$ decoupling across bipartite cuts modulo prime powers $q^M$ is governed by the $q$-adic Smith normal form (SNF) of shifted Cauchy matrices $C^{(q, t)}_{a, b} := \frac{t}{t + q(a - b)}$ ($0 \le a, b < S$, $\gcd(t, q) = 1$). Every denominator $t + q(a - b) \equiv t \not\equiv 0 \pmod q$ is a $q$-adic unit, so $C^{(q, t)} \in M_S(\Z_{(q)})$ lies over the discrete valuation ring $\Z_{(q)}$. We determine its complete SNF spectrum for every prime $q$ (extending Bulgaru's $2$-adic analysis~\cite{Bulgaru2026} uniformly to all primes, including the $q = 3$ modulus used in Section~\ref{sec:buffer-dlp}).
+
+\begin{theorem}[Exact $q$-adic Shifted Cauchy SNF Valuation Theorem]\label{thm:snf}
+Let $q$ be any prime, $t \in \Z$ with $\gcd(t, q) = 1$, and $S \ge 1$. For $0 \le a, b < S$, set $C^{(q,t)}_{a, b} := \frac{t}{t + q(a - b)} \in \Z_{(q)}$.
+\begin{enumerate}
+\item[(a)] \emph{Exact minor formula:} For any $r$-element subsets $I = \{a_0 < \dots < a_{r-1}\}$ and $J = \{b_0 < \dots < b_{r-1}\}$ of $\{0, \dots, S-1\}$ in increasing index order,
+\begin{equation}\label{eq:cauchy-minor}
+\det C^{(q, t)}_{I, J} \;=\; t^r q^{r(r-1)} \frac{\prod_{0 \le i < j < r} (a_j - a_i)(b_i - b_j)}{\prod_{i=0}^{r-1}\prod_{j=0}^{r-1} \bigl(t + q(a_i - b_j)\bigr)}.
+\end{equation}
+\item[(b)] \emph{Exact $\Z_{(q)}$-SNF invariant-factor valuations:} With $D_0 := 1$, the $r$-th determinantal divisor $D_r := \gcd_{|I|=|J|=r} \det C^{(q,t)}_{I,J}$ in $\Z_{(q)}$ (defined up to $\Z_{(q)}^\times$-units) has valuation $v_q(D_r) = r(r-1) + 2\sum_{k=0}^{r-1} v_q(k!)$, achieved at $I = J = \{0, \dots, r-1\}$. Consequently, the $r$-th SNF invariant factor $d_r = D_{r+1}/D_r$ ($0 \le r < S$, up to $\Z_{(q)}^\times$-units) has exact $q$-adic valuation
+\begin{equation}\label{eq:snf-val}
+v_q(d_r) \;=\; 2r + 2\,v_q(r!),
+\end{equation}
+and satisfies Legendre's identity $(q - 1)\,v_q(d_r) + 2\,s_q(r) = 2qr$, where $s_q(r)$ is the base-$q$ digit sum of $r$.
+\item[(c)] \emph{Effective rank compression modulo $q^M$:} For every $M \ge 1$, the number $r_{\mathrm{eff}}(q^M)$ of invariant factors of $C^{(q,t)}$ nonzero modulo $q^M$ ($v_q(d_r) < M$) satisfies
+\[
+r_{\mathrm{eff}}(q^M) \;\le\; \min\!\left\{S,\; \left\lceil \frac{q - 1}{2q}\, M \right\rceil + O(1 + \log_q M)\right\}
+\]
+(giving $r_{\mathrm{eff}}(2^M) \approx M/4$ at $q = 2$ and $r_{\mathrm{eff}}(3^M) \approx M/3$ at $q = 3$, compared to the naive $M/2$ bound from $q^{r(r-1)}$ alone).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Setting $x_i := t + q a_i$ and $y_j := -q b_j$ gives $x_i + y_j = t + q(a_i - b_j)$, $x_j - x_i = q(a_j - a_i)$, and $y_j - y_i = q(b_i - b_j)$; factoring $t^r$ out of $\det(t/(x_i+y_j))$ and applying Cauchy's double-alternant determinant formula~\cite{Cauchy1841} (proved inductively via unit triangular elimination $L M R$ in Lean~4) yields~\eqref{eq:cauchy-minor} since there are $\binom{r}{2} = r(r-1)/2$ pairs $i < j$ each contributing $q^2$.
+
+For Part~(b), since $\gcd(t, q) = 1$, both $t^r$ and every denominator factor $t + q(a_i - b_j)$ have $q$-adic valuation~$0$. Thus
+\[
+v_q(\det C^{(q,t)}_{I,J}) = r(r-1) + v_q\!\left(\prod_{i<j}(a_j - a_i)\right) + v_q\!\left(\prod_{i<j}(b_j - b_i)\right).
+\]
+For any $r$ integers $a_0, \dots, a_{r-1}$ (shifting by $m = \min_i a_i$ so $a'_i = a_i - m \ge 0$), the integer matrix $M_{i, j} := \binom{a'_i}{j} \in M_r(\Z)$ factors over $\Q$ as $M = V(a') U$, where $V(a')_{i,k} = (a'_i)^k$ is the Vandermonde matrix and $U$ is upper-triangular with diagonal entries $1/j!$ (via Stirling-number expansion of falling factorials). Taking determinants gives $\prod_{i<j}(a_j - a_i) = \det V(a') = \bigl(\prod_{k=0}^{r-1} k!\bigr) \cdot \det M$, so $\prod_{k=0}^{r-1} k! \mid \prod_{i<j}(a_j - a_i)$ unconditionally. Equality holds at $I = \{0, \dots, r-1\}$, where $\prod_{i<j}(j-i) = \prod_{k=0}^{r-1} k!$. Over the DVR $\Z_{(q)}$, the SNF invariant factors are $d_r = D_{r+1}/D_r$ (up to units, with $D_0 = 1$), whence
+\[
+v_q(d_r) = \bigl((r+1)r - r(r-1)\bigr) + 2v_q(r!) = 2r + 2v_q(r!).
+\]
+Substituting Legendre's identity $(q-1)v_q(r!) = r - s_q(r)$ gives $(q-1)v_q(d_r) + 2s_q(r) = 2qr$. For Part~(c), $r_{\mathrm{eff}}(q^M) \le S$ is immediate; at $r = 0$, $v_q(d_0) = s_q(0) = 0$, while for $r \ge 1$ with $v_q(d_r) < M$ we have $s_q(r) \le (q-1)(\lfloor \log_q r\rfloor + 1)$ and $2r \le v_q(d_r) < M$, giving $2qr < (q-1)M + 2(q-1)(\log_q M + 1)$ and hence the stated bound.
+\end{proof}
+
+\section{A Strictly Bipartite Factor-Graph \texorpdfstring{$3$}{3}-Stage Linnik-NTT + Complete RCB Core}\label{sec:ntt-core}
+
+To keep maximum internal bit-degree inside $\Delta \le s^{1/2 + o(1)}$ uniformly for \emph{all} chunk counts $m \ge 1$ while eliminating both branching exceptions and projective scaling multiplicity, we pair a $3$-stage Linnik-NTT multiplier with deterministic Renes--Costello--Batina (RCB) complete projective addition~\cite{RCB2016} inside an explicit strictly bipartite witness-counting factor graph with canonical bit encodings.
+
+First, we establish complete nondegeneracy and affine compatibility of RCB Algorithm~7 ($a = 0$, the \texttt{secp256k1} family) in its $12$-multiplication Karatsuba form, together with the exact multiplicity-$1$ non-vanishing gate for $Z_{\mathrm{fin}} \neq 0$:
+
+\begin{proposition}[Complete Projective RCB Addition and Multiplicity-$1$ Non-Vanishing Gate]\label{prop:rcb-algebra}
+Let $K$ be any field with $\operatorname{char}(K) \notin \{2, 3\}$ and $b \in K^\times$, so $E_b/K : y^2 = x^3 + b$ is smooth. Define $\RCB_b((X_1,Y_1,Z_1), (X_2,Y_2,Z_2)) := (X_3, Y_3, Z_3)$ in its $12$-multiplication Karatsuba form with $b_3 = 3b$, $t_0 = X_1X_2$, $t_1 = Y_1Y_2$, $t_2 = Z_1Z_2$, $t_3 = (X_1 + Y_1)(X_2 + Y_2) - t_0 - t_1$, $t_4 = (Y_1 + Z_1)(Y_2 + Z_2) - t_1 - t_2$, $t_5 = (X_1 + Z_1)(X_2 + Z_2) - t_0 - t_2$, and
+\begin{align*}
+X_3 &= t_3(t_1 - b_3 t_2) - b_3 t_4 t_5, \\
+Y_3 &= (t_1 + b_3 t_2)(t_1 - b_3 t_2) + 3 b_3 t_0 t_5, \\
+Z_3 &= t_4(t_1 + b_3 t_2) + 3 t_0 t_3.
+\end{align*}
+\begin{enumerate}
+\item[(a)] \emph{Curve closure, bihomogeneity, symmetry, and identity:} Over any commutative ring, each output coordinate is bihomogeneous of bidegree $(2, 2)$ in $((X_1,Y_1,Z_1),(X_2,Y_2,Z_2))$ (scaling inputs by $r, s \in K^\times$ scales the output by $r^2 s^2$); $Y_i^2 Z_i = X_i^3 + b Z_i^3$ ($i=1,2$) implies $Y_3^2 Z_3 = X_3^3 + b Z_3^3$; $\RCB_b(P_1, P_2) = \RCB_b(P_2, P_1)$; and $\RCB_b((0,1,0),(X,Y,Z)) = (YX, Y^2, YZ)$.
+\item[(b)] \emph{Exact affine compatibility and complete nondegeneracy:} Let $P_1 = (x_1, y_1), P_2 = (x_2, y_2) \in E_b(K)$ and $(X_3, Y_3, Z_3) := \RCB_b((x_1,y_1,1),(x_2,y_2,1))$.
+\begin{itemize}
+\item \emph{Chord ($x_1 \neq x_2$):} $X_3 = x(P_1 + P_2) Z_3$, $Y_3 = y(P_1 + P_2) Z_3$, and
+\begin{equation}\label{eq:rcb-chord-z3}
+Z_3 \;=\; -(x_1 - x_2)^3\, y(P_1 - P_2),
+\end{equation}
+so $Z_3 \neq 0$ (hence $(X_3 : Y_3 : Z_3)$ is a valid projective representative of $P_1 + P_2$) if and only if $P_1 - P_2 \notin E_b(K)[2]^*$.
+\item \emph{Doubling ($P_1 = P_2 = (x, y)$, $y \neq 0$):} $X_3 = x(2P_1) Z_3$, $Y_3 = y(2P_1) Z_3$, and $Z_3 = 8y^3 \neq 0$.
+\item \emph{Inverse pair ($P_1 = (x, y)$, $P_2 = (x, -y)$):} $X_3 = Z_3 = 0$ and $Y_3 = x^6 + 20bx^3 - 8b^2$, linked to the $4$-division polynomial by the exact ring identity
+\begin{equation}\label{eq:rcb-4div}
+x^3(x^3 - 8b)^3 + 64b(x^3 + b)^3 \;=\; (x^6 + 20bx^3 - 8b^2)^2.
+\end{equation}
+\end{itemize}
+Consequently, whenever $-b$ is not a cube in $K$ (equivalently $E_b(K)[2] = \{O\}$, e.g.\ every odd-order curve $E_b/\F_p$, including every odd prime-order curve), $\RCB_b$ is strictly complete on all of $E_b(K) \times E_b(K)$ for arbitrary nonzero projective representatives, with zero degenerate $(0, 0, 0)$ outputs (and the same holds for general odd-order short Weierstrass curves via RCB Algorithm~1~\cite{RCB2016}).
+\item[(c)] \emph{Functional multiplicity~$1$:} For any $z \in K$, the constraint $z \cdot w = 1$ admits a unique witness $w \in K$ if $z \neq 0$ and zero witnesses if $z = 0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Note that $t_3 = X_1 Y_2 + X_2 Y_1$, $t_4 = Y_1 Z_2 + Y_2 Z_1$, and $t_5 = X_1 Z_2 + X_2 Z_1$. Bihomogeneity of bidegree $(2,2)$ is immediate from the degrees of $t_0, \dots, t_5$, reducing arbitrary nonzero projective representatives in nested additions to affine triples $(x_i, y_i, 1)$ and the normalized identity $(0, 1, 0)$. For $(0, 1, 0)$ paired with $(X, Y, Z)$, the output is $Y(X, Y, Z)$: when $E_b(K)[2] = \{O\}$, every rational affine point has $Y \neq 0$, and $(0,1,0)$ itself has $Y = 1$. For chord addition ($x_1 \neq x_2$), substituting $y(P_1 - P_2) = \frac{-y_2 - y_1}{x_2 - x_1}(x_1 - x(P_1 - P_2)) - y_1$ modulo $y_i^2 = x_i^3 + b$ yields~\eqref{eq:rcb-chord-z3}; thus $Z_3 = 0$ iff $y(P_1 - P_2) = 0$, i.e.\ $P_1 - P_2 \in E_b(K)[2]^*$ (matching~\cite[Section~2]{RCB2016}, and sharp on even-order $E_7/\F_{73}$ at $P = (1, 9)$, $Q = (4, 12)$, where $P - Q = (44, 0)$ and $\RCB_7(P, Q) = (0, 0, 0)$). For doubling ($P_1 = P_2$), direct reduction modulo $y^2 = x^3 + b$ gives $Z_3 = 8y^3 \neq 0$. For an inverse pair $(x, \pm y)$ with $x^3 + b \neq 0$, if $Y_3 = 0$, setting $u := x(x^3 - 8b)/(4(x^3 + b)) \in K$ gives $64(x^3+b)^3(u^3 + b) = Y_3^2 = 0$ by~\eqref{eq:rcb-4div}, forcing $u^3 + b = 0$ and contradicting $E_b(K)[2] = \{O\}$. Part~(c) is immediate over any field $K$ (if $z = 0$ then $0 \cdot w = 0 \neq 1$ admits zero witnesses; if $z \neq 0$ then $w = z^{-1}$ is unique).
+\end{proof}
+
+Next, to guarantee strict bipartiteness, exact edge multiplicity, and rigorous support for existential arithmetic witnesses (such as division quotients, remainders, and modular inverses) without hidden same-color edges, we prove a general witness-counting circuit-to-bipartite-network compilation lemma.
+
+\begin{lemma}[Witness-Counting Circuit-to-Bipartite-Network Compilation]\label{lem:factor-graph}
+Let $\mathcal{C}(x, y)$ be an acyclic deterministic Boolean/word-level verification DAG taking:
+\begin{itemize}
+\item $m$ exposed terminal input bit-blocks $L_0, \dots, L_{m-1}$ of width $\ell$ ($x = (x_0, \dots, x_{m-1}) \in \{0,1\}^{\ell m}$);
+\item $W_{\mathrm{aux}} \ge 0$ auxiliary existential witness bits $y \in \{0, 1\}^{W_{\mathrm{aux}}}$;
+\item succinct local gates $g_1, \dots, g_t$, where each gate $g_v$ touches $d_v \le \Delta_0$ total input-plus-output bits ($u_v$ input bits and $d_v - u_v$ output bits, grouped into words of width $\le D$) and computes its output bits uniquely as a canonical $\mathrm{poly}(d_v)$-time deterministic function of its $u_v$ input bits (so its satisfying assignments can be enumerated in $2^{u_v}\mathrm{poly}(d_v) \le 2^{O(\Delta_0)}$ time, versus $2^{d_v}$ entries in a dense truth table), culminating in a single acceptance bit $a_{\mathrm{acc}} \in \{0, 1\}$.
+\end{itemize}
+Let $F := \sum_{e} \mathrm{fanout}(e)$ be the total fan-out across all input, witness, and gate-output bits (counting multiple uses within a single gate with repetition). Then $\mathcal{C}$ compiles deterministically in $\mathrm{poly}(|\mathcal{C}|)$ time into a strictly bipartite Boolean tensor network $\cN = (V_L \cup V_R, E_{\mathrm{net}})$ over any chosen field (e.g.\ $\F_3$) with $m$ disjoint degree-$1$ left-terminal blocks $L_0, \dots, L_{m-1}$ such that:
+\begin{enumerate}
+\item[(a)] \emph{Exact witness counting and parsimony:} For every terminal input $x \in \{0, 1\}^{\ell m}$, summing over all internal wires (including all auxiliary witness bits $y$) equals the exact integer witness count
+\[
+Z_{\cN}(x) \;=\; \sum_{y \in \{0, 1\}^{W_{\mathrm{aux}}}} \mathbf{1}\bigl[\mathcal{C}(x, y) = 1\bigr]
+\]
+reduced into the base field. In particular, whenever every accepted $x$ admits a \emph{unique} satisfying auxiliary witness $y$ and every rejected $x$ admits \emph{zero} satisfying witnesses, $Z_{\cN}(x) = \mathbf{1}[\exists y,\, \mathcal{C}(x, y) = 1] \in \{0, 1\}$ (exact multiplicity~$1$).
+\item[(b)] \emph{Resource bounds:} $|E_{\mathrm{net}}| = O(m\ell + W_{\mathrm{aux}} + \sum_{v=1}^t d_v + F)$, maximum internal bit-degree $\Delta \le \max\{\Delta_0, 3\}$ and edge multiplicity $\mu = 1$ (a simple graph) when copy routing is bitwise (or $\Delta \le \max\{\Delta_0, 3D\}$ and $\mu \le D$ if $D$-bit word copies are grouped into single equality vertices), and local vertex enumeration cost $2^{O(\Delta)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Construct the bipartite factor graph $\cN = (V_L \cup V_R, E_{\mathrm{net}})$ as follows:
+\begin{enumerate}
+\item Place every local gate predicate $g_v$ on $V_R$.
+\item Give each exposed terminal bit in $L_0, \dots, L_{m-1}$ degree~$1$ on $V_L$ by attaching it to a degree-$2$ identity vertex $\mathbf{1}[a = b]$ on $V_R$ that feeds the bit's copy tree on $V_L$. Give each auxiliary witness bit $y_r$ ($1 \le r \le W_{\mathrm{aux}}$) an internal unary all-ones source tensor $\mathbf{1}(y_r) \equiv 1$ on $V_R$ (weight $1$ on both $y_r = 0$ and $y_r = 1$) feeding its copy tree on $V_L$.
+\item For each bit $e \neq a_{\mathrm{acc}}$ (terminal, witness, or gate output) of fan-out $k \ge 0$: if $k = 0$ (an unused bit other than $a_{\mathrm{acc}}$), terminate its producer with a unary all-ones tensor $\mathbf{1}[\cdot] \equiv 1$ on $V_L$ (costing $1$ edge); if $k = 1$, connect producer to consumer via a degree-$2$ identity vertex $\mathbf{1}[a = b]$ on $V_L$; if $k \ge 2$, connect producer to its $k$ consumer ports via a balanced binary tree of degree-$3$ equality tensors $\mathrm{EQ}_3$ on $V_L$ alternating with degree-$2$ identity tensors on $V_R$, using $O(k)$ edges and maximum degree~$3$.
+\item Pin the final acceptance bit $a_{\mathrm{acc}}$ to $1$ by attaching the unary predicate $\mathbf{1}[a_{\mathrm{acc}} = 1]$ on $V_L$ directly to its producer port (replacing any fan-out-$0$ terminator when $a_{\mathrm{acc}}$ has no other consumer, so rejecting assignments contribute weight~$0$).
+\item To prevent unintended parallel edges when a single gate $g_v$ consumes the same bit $e$ at multiple argument positions, replace any duplicate $V_L$--$V_R$ edge between a copy-tree leaf and $g_v$ by a $3$-edge path through two alternating degree-$2$ identity vertices ($V_L \to V_R \to V_L \to V_R$). This preserves strict bipartiteness, unique extension, and maximum degree $\Delta \le \max\{\Delta_0, 3\}$ with $\mu = 1$ (a simple graph) under bitwise copy trees (or $\Delta \le \max\{\Delta_0, 3D\}$ and $\mu \le D$ when $D$-bit word copies are grouped).
+\end{enumerate}
+Counting all terminal ports ($m\ell$), witness sources ($W_{\mathrm{aux}}$), gate ports ($\sum_v d_v$), and fan-out trees ($O(F)$) yields $|E_{\mathrm{net}}| = O(m\ell + W_{\mathrm{aux}} + \sum_v d_v + F)$. For any fixed $(x, y) \in \{0,1\}^{\ell m} \times \{0,1\}^{W_{\mathrm{aux}}}$, every copy, identity, and unary terminator vertex admits a unique consistent extension, and every deterministic gate uniquely fixes its output bits; topological induction along $\mathcal{C}$ therefore assigns weight~$1$ to the unique valid internal extension iff $\mathcal{C}(x, y) = 1$, and weight~$0$ otherwise. Summing over the independent unary sources for $y \in \{0, 1\}^{W_{\mathrm{aux}}}$ yields Part~(a).
+\end{proof}
+
+\begin{theorem}[$3$-Stage Linnik-NTT + Complete RCB Bipartite Verification Core]\label{thm:ntt-core}
+Let $E/\F_p$ be an odd-order short Weierstrass elliptic curve ($p > 3$, $b = \lceil\log_2 p\rceil$), let $Q = (x_Q, y_Q) \in E(\F_p) \setminus \{O\}$, and let $m \ge 1$. There exists a deterministic $\mathrm{poly}(b, m)$-time constructible, strictly bipartite Boolean tensor network $\cN_{\mathrm{core}} = (V_L \cup V_R, E_{\mathrm{net}})$ with $m$ disjoint degree-$1$ left-terminal blocks $L_0, \dots, L_{m-1}$ of size $\ell = 3b$ bits (encoding canonical projective triples $(X_j, Y_j, Z_j) \in \{(x_j, y_j, 1), (0, 1, 0)\}$ with $0 \le X_j, Y_j, Z_j < p$) such that:
+\begin{enumerate}
+\item[(a)] \emph{Exact functional multiplicity~$1$:} For every $(P_0, \dots, P_{m-1}) \in E(\F_p)^m$ presented in canonical projective encoding, summing over all internal wires equals $1$ if $P_0 + \dots + P_{m-1} = Q$ and $0$ otherwise (with zero projective scaling or non-canonical bit-encoding blowup).
+\item[(b)] \emph{Linear edge count:} $3mb \le s = |E_{\mathrm{net}}| = O(m \cdot b)$ Boolean wires.
+\item[(c)] \emph{Sub-square-root degree and logarithmic multiplicity:} Every internal vertex has bit-degree $\Delta = O(b^{1/3}(\log b)^{2/3}) \ll s^{1/2}$ (uniformly for all $m \ge 1$) and local succinct-predicate enumeration cost $2^{O(\Delta)}$, while edge multiplicity satisfies $\mu \le D = O(\log b) = s^{o(1)}$ (or $\mu = 1$ under bitwise copy trees).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $m = 1$, a deterministic $O(b)$-wire equality verifier $\mathcal{C}(x)$ checks $(X_0, Y_0, Z_0) = (x_Q, y_Q, 1)$ directly with $W_{\mathrm{aux}} = 0$ and compiles via Lemma~\ref{lem:factor-graph}. Now let $m \ge 2$.
+
+We construct a deterministic $O(b)$-wire, $3$-stage Linnik-NTT raw multiplier for unsigned $b$-bit integers $0 \le U, V < 2^b$ (which accepts both canonical residues $< p$ and the fixed $b$-bit constant $p$). Choose limb bit-width $w := \lceil \log_2 b \rceil$, base $\beta := 2^w$, limb count $N := \lceil b/w \rceil = \Theta(b/\log b)$ (with unused upper bits of the top limb fixed to $0$ by the canonical $b$-bit embedding), and power-of-two transform length $K := 2^{\lceil\log_2(2N)\rceil} \in [2N, 4N)$. Put $K' := K \cdot 2^{2w} = \Theta(b^3 / \log b)$ (a power of $2$). By Linnik's theorem~\cite{Linnik1944} with Xylouris's explicit unconditional bound $L \le 5.18$~\cite[Theorem~1.1]{Xylouris2011}, there exists a prime
+\[
+q_{\mathrm{ntt}} \equiv 1 \pmod{K'}, \qquad K' < q_{\mathrm{ntt}} \le C_L (K')^{5.18},
+\]
+discoverable deterministically in $\mathrm{poly}(b)$ time by scanning $t K' + 1$ with deterministic primality testing, together with a primitive $K$-th root of unity $\zeta_K \in \F_{q_{\mathrm{ntt}}}^\times$ (tested by $\zeta_K^K \equiv 1$ and $\zeta_K^{K/2} \not\equiv 1$). Because $q_{\mathrm{ntt}} > K \cdot 2^{2w} > N(\beta - 1)^2$, linear convolution of two $N$-limb integers modulo $q_{\mathrm{ntt}}$ has zero wraparound. Each residue in $\F_{q_{\mathrm{ntt}}}$ uses $D := \lceil\log_2 q_{\mathrm{ntt}}\rceil \le 5.18(2w + \log_2 K) + O(1) = O(\log b)$ bits, so one $K$-word layer occupies $K D = O(\frac{b}{\log b}\cdot\log b) = O(b)$ Boolean wires.
+
+Factor $K = K_1 K_2 K_3$ into three balanced powers of two with $K_1, K_2, K_3 = \Theta((b/\log b)^{1/3})$. Using the $3$-factor Cooley--Tukey/Bailey indexing $n = n_1 K_2 K_3 + n_2 K_3 + n_3$, $k = k_3 K_1 K_2 + k_2 K_1 + k_1$, every Stage-$i$ butterfly is a deterministic gate computing a radix-$K_i$ linear map over $\F_{q_{\mathrm{ntt}}}$ on canonical inputs $0 \le r < q_{\mathrm{ntt}}$ (with high input limbs $N, \dots, K-1$ pinned to $0$), having $u_v = K_i D$ input bits, $d_v = 2 K_i D = O(b^{1/3}(\log b)^{2/3})$ total bits, and succinct enumeration cost $2^{K_i D}\mathrm{poly}(d_v) = 2^{O(\Delta)}$. After the deterministic inverse NTT recovers the exact integer convolution limbs $h_0, \dots, h_{K-1} \in [0, N(\beta-1)^2]$, the deterministic radix-$\beta$ carry chain starts at $c_0 = 0$ and computes $z_i := (h_i + c_i) \bmod \beta$, $c_{i+1} := \lfloor (h_i + c_i)/\beta \rfloor$ for $0 \le i < K$. Induction (certified in Lean as \path{carry_bound_induction}) proves $0 \le c_i \le N(\beta - 1) < N\beta$, so every carry fits in $\lceil\log_2(N\beta)\rceil = O(\log b)$ bits; since $UV < 2^{2b} \le \beta^{2N} \le \beta^K$, the final carry satisfies $c_K = 0$ and the exact $2N$-limb integer product $U \cdot V$ is computed deterministically in $O(b)$ wires.
+
+Now assemble the deterministic witness verifier $\mathcal{C}(x, y)$ as follows:
+\begin{enumerate}
+\item \emph{Modular multiplication relation $A \cdot B \equiv R \pmod p$:} Given canonical $0 \le A, B < p$, introduce two $b$-bit auxiliary witnesses $q_p, R \in \{0, \dots, 2^b - 1\}$ inside $y$. Deterministically compute the $2N$-limb integer products $U_1 = A \cdot B$ and $U_2 = q_p \cdot p$ (with $\widehat{p}$ hardwired; on \texttt{secp256k1}, Solinas reduction eliminates the second NTT), deterministically compute $U_2 + R$ across all $2N$ limbs plus overflow carry (since $(p-1)p + (p-1) = p^2 - 1 < \beta^{2N}$, $2N$ limbs suffice), and check both the canonical comparator $0 \le R < p$ and exact integer equality $U_1 = U_2 + R$ (including zero overflow). By Euclidean division, for any fixed canonical $A, B < p$, there exists a \emph{unique} $(q_p, R)$ satisfying these checks, which automatically obeys $0 \le q_p < p$.
+\item \emph{Modular addition/subtraction and RCB tree:} Modular additions and subtractions compute canonical outputs $< p$ deterministically via $O(b)$-wire constant-degree adders and comparators. Arrange $m - 1$ deterministic RCB complete projective addition gates (Algorithm~7 of Proposition~\ref{prop:rcb-algebra} for $a = 0$, Algorithm~1 of~\cite{RCB2016} for general odd-order curves; $12$ variable-variable modular-multiplication relations per gate, plus fixed curve-constant multiplications for $a, 3b$ and modular additions) in a binary tree summing the $m$ input triples $(X_j, Y_j, Z_j)$ to canonical $(X_{\mathrm{fin}}, Y_{\mathrm{fin}}, Z_{\mathrm{fin}}) \in \{0, \dots, p-1\}^3$. By Proposition~\ref{prop:rcb-algebra}(a)--(b) (including bihomogeneity across nested gates), proceeding in evaluation order along the tree uniquely determines every modular-multiplication witness $(q_p, R)$ and every intermediate projective triple.
+\item \emph{Final target and inverse-witness check:} Verify $X_{\mathrm{fin}} \equiv x_Q Z_{\mathrm{fin}} \pmod p$ and $Y_{\mathrm{fin}} \equiv y_Q Z_{\mathrm{fin}} \pmod p$, introduce a final $b$-bit auxiliary witness $W \in \{0, \dots, 2^b - 1\}$ inside $y$, check $0 \le W < p$ (eliminating non-canonical encodings such as $W = 44 \equiv 1 \pmod{43}$ on $E_7/\F_{43}$), and verify $Z_{\mathrm{fin}} W \equiv 1 \pmod p$ via one modular-multiplication relation. When $Z_{\mathrm{fin}} = 0$ (rejected inputs summing to $O$), zero witnesses $W$ satisfy $0 \cdot W \equiv 1 \pmod p$; when $Z_{\mathrm{fin}} \neq 0$, Proposition~\ref{prop:rcb-algebra}(c) guarantees a unique canonical $W \in \{0, \dots, p-1\}$. Take the logical AND of all checks as the acceptance bit $a_{\mathrm{acc}}$.
+\end{enumerate}
+Compiling $\mathcal{C}(x, y)$ via Lemma~\ref{lem:factor-graph} yields a strictly bipartite network $\cN_{\mathrm{core}}$ with $W_{\mathrm{aux}} = O(mb)$, total gate ports and fan-out $O(mb)$, $3mb \le s = O(mb)$, $\Delta = O(b^{1/3}(\log b)^{2/3})$, $\mu \le D = O(\log b)$ (or $\mu = 1$ bitwise), and exact witness count $Z_{\cN}(x) = \sum_y \mathbf{1}[\mathcal{C}(x, y) = 1] = \mathbf{1}[P_0 + \dots + P_{m-1} = Q] \in \{0, 1\}$ for every canonical point tuple $(P_0, \dots, P_{m-1}) \in E(\F_p)^m$. (If rejection of arbitrary non-point $3b$-bit strings is also desired, attach $O(b)$-wire canonical range, curve-equation, and canonical-infinity checks to each block $L_j$ without changing the asymptotics.)
+\end{proof}
+
+\section{Base-\texorpdfstring{$B$}{B} Mod-\texorpdfstring{$3$}{3} Search, Rank Obstruction, and Conditional Deterministic \texorpdfstring{$2^{O(b/(\log b)^{1/4})}$}{2\string^{O(b/(log b)\string^{1/4})}} DLP}\label{sec:buffer-dlp}
+
+We now eliminate index calculus, factor bases, Semaev polynomials, and linear algebra from the reduction itself (outside any internal realization of the $\STCO$ oracle). Given $G \in E(\F_p)$ of known order $n = \operatorname{ord}(G) \ge 2$ and $Q \in \langle G \rangle \setminus \{O\}$, write the unique secret scalar $k \in \{0, 1, \dots, n-1\}$ in base $B := \lceil n^{1/m} \rceil$:
+\[
+k = \sum_{j=0}^{m-1} d_j B^j, \qquad d_j \in \{0, 1, \dots, B - 1\},
+\]
+so that $Q = \sum_{j=0}^{m-1} T_j[d_j]$ where $T_j := ([d B^j]G)_{d=0}^{B-1}$ is an explicitly precomputed indexed list of length $B$. For any digit box $\cI = I_0 \times \dots \times I_{m-1} \subseteq \{0, \dots, B-1\}^m$, let
+\[
+N(\cI; Q) := \#\left\{(d_0, \dots, d_{m-1}) \in \cI : \sum_{j=0}^{m-1} [d_j B^j] G = Q\right\}.
+\]
+
+\begin{theorem}[Unconditional Base-$B$ Multiplicity $\le 2$ and Mod-$3$ Leftmost Binary Search]\label{thm:baseB-mod3}
+Let $m \ge 1$, $n \ge 2$, and $B := \lceil n^{1/m} \rceil$ satisfy $B \ge 2m + 1$.
+\begin{enumerate}
+\item[(a)] \emph{Tight range bound:} $n \le B^m < 2n$.
+\item[(b)] \emph{Exact box multiplicity $\in \{0, 1, 2\}$:} For every target $Q = [k]G$ ($0 \le k < n$) and every digit box $\cI \subseteq \{0, \dots, B-1\}^m$, we have $N(\cI; Q) \in \{0, 1, 2\}$, so the single prime modulus $q = 3$ detects non-emptiness with zero collisions:
+\[
+N(\cI; Q) > 0 \iff N(\cI; Q) \not\equiv 0 \pmod 3.
+\]
+\item[(c)] \emph{Deterministic leftmost recovery:} Binary-searching the digits from most significant ($d_{m-1}$) down to least significant ($d_0$)—always descending into the left half $[L_j, M]$ iff $N(\cI_{\mathrm{left}}; Q) \not\equiv 0 \pmod 3$—deterministically recovers the unique $k \in \{0, \dots, n-1\}$ in at most $m\lceil\log_2 B\rceil = \lceil\log_2 n\rceil + O(m)$ queries, even when $k + n < B^m$ causes count-$2$ boxes.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $B = \lceil n^{1/m} \rceil$, we have $(B - 1)^m < n \le B^m$. Because $B - 1 \ge 2m$,
+\[
+\left(\frac{B}{B - 1}\right)^m = \left(1 + \frac{1}{B - 1}\right)^m \le \left(1 + \frac{1}{2m}\right)^m \le e^{1/2} < 2,
+\]
+whence $B^m < 2(B - 1)^m < 2n$. Under the base-$B$ bijection $\Phi_B : \{0, \dots, B-1\}^m \xrightarrow{\sim} \{0, \dots, B^m - 1\}$, every integer $x \in [0, B^m - 1]$ with $x \equiv k \pmod n$ satisfies $x / n < 2$, so $x \in \{k, k + n\}$. Thus $N(\cI; Q) \le 2$ for every $\cI$, making $N(\cI; Q) > 0 \iff N(\cI; Q) \not\equiv 0 \pmod 3$.
+
+At step $(j, [L_j, R_j])$ with higher digits $d_{m-1}, \dots, d_{j+1}$ fixed and lower digits $d_{j-1}, \dots, d_0 \in \{0, \dots, B-1\}$ free, $\Phi_B(\cI)$ is a contiguous interval $[A, C] \subseteq [0, B^m - 1]$ containing $k$. Splitting $[L_j, R_j]$ at midpoint $M = \lfloor (L_j + R_j)/2 \rfloor$ partitions $[A, C]$ into contiguous intervals $[A, \mathrm{mid}] \sqcup [\mathrm{mid}+1, C]$. Because $k$ is the \emph{smallest} integer in $[0, B^m - 1]$ congruent to $k \pmod n$: if $k \le \mathrm{mid}$, then $N(\cI_{\mathrm{left}}; Q) \in \{1, 2\}$, so the mod-$3$ oracle is nonzero and the search descends left; if $k > \mathrm{mid}$, then neither $k$ nor $k + n$ lies in $[A, \mathrm{mid}]$, so $N(\cI_{\mathrm{left}}; Q) = 0 \equiv 0 \pmod 3$ and the search descends right. Induction preserves $k \in [A, C]$ until $A = C = k$, terminating in at most $m\lceil\log_2 B\rceil$ queries.
+\end{proof}
+
+\begin{remark}[Balanced Left Multiplicity $\le 1$ vs.\ Unbalanced Prefixes]\label{rem:balanced-left}
+For $m \ge 2$ and $B \ge 2m + 1 \ge 5$, every balanced left-half query covers at most
+\[
+\left\lceil\frac{B}{2}\right\rceil B^{m-1} \;\le\; \frac{3}{5} B^m \;<\; e^{-1/2} B^m \;\le\; (B - 1)^m \;<\; n
+\]
+consecutive integers (certified in Lean as \path{balanced_left_interval_lt_n}). Consequently, every balanced left-half query during Theorem~\ref{thm:baseB-mod3}(c) actually has multiplicity $N(\cI_{\mathrm{left}}; Q) \in \{0, 1\}$, so even parity ($\bmod\, 2$) suffices for balanced leftmost binary search. By contrast, a prefix interval $[0, U] \subseteq [0, B^m - 1]$ contains both lifts $\{k, k + n\}$ if and only if $U \ge k + n$ (for instance, on the $17$-point curve $y^2 = x^3 + 2x + 4$ over $\F_{13}$ with $m = 2$, $B = 5$, the proper prefix $d_1 \in \{0,1,2,3\}$ covering $[0, 19]$ has count~$1$ at $k = 5$ despite the full box containing $\{5, 22\}$, whereas at $k = 1$ the same prefix contains $\{1, 18\}$ with count~$2 \equiv 0 \pmod 2$). Thus parity can fail on unbalanced prefix queries with $U \ge k + n$, whereas $q = 3$ is the \emph{smallest} modulus separating $\{0, 1, 2\}$ across arbitrary boxes (and any modulus $\ge 3$ also works).
+\end{remark}
+
+Before stating the conditional contraction oracle, we prove an unconditional rank obstruction ruling out any universal table-independent $2^{o(s)}$ rank-$1$ open-terminal decomposition of sparse bipartite cores—including our own elliptic-curve core from Theorem~\ref{thm:ntt-core}.
+
+\begin{proposition}[Open-Terminal Rank Obstruction]\label{prop:rank-obstruction}
+Let $K$ be any field, $n \ge 1$, and $\sigma : \{0, \dots, n-1\} \to \{0, \dots, n-1\}$ any bijection. For the permutation matrix $P_\sigma(i, j) := \mathbf{1}[\sigma(i) = j] \in M_n(K)$, any rank-$1$ product decomposition $P_\sigma(i, j) = \sum_{\tau=1}^M \phi_{\tau, 0}(i)\,\phi_{\tau, 1}(j)$ requires $M \ge n$. In particular:
+\begin{enumerate}
+\item[(a)] \emph{Identity-wire obstruction:} On two $\ell$-bit terminal blocks linked by $\ell$ degree-$2$ equality tensors ($s = 2\ell$, $\Delta = 2$, $\mu = 1$), the open-terminal tensor $K(x, y) = \mathbf{1}[x = y] = I_{2^\ell}$ has $\rank_{\F_3} K = 2^\ell = 2^{s/2} \gg 2^{o(s)}$.
+\item[(b)] \emph{Elliptic-core obstruction:} For $m = 2$, restricting the open terminals of Theorem~\ref{thm:ntt-core}'s core ($s = O(b)$) to canonical encodings of $E(\F_p)$ produces the $n \times n$ permutation matrix $K(P, R) = \mathbf{1}[P + R = Q]$ of exact rank $n = |E(\F_p)| = 2^{\Theta(b)}$ (and similarly for any fixed $m \ge 3$ by fixing $m - 2$ terminal blocks to $O$).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Because $\sigma$ is a bijection, the rows of $P_\sigma$ are a permutation of the standard basis of $K^n$, so $\rank_K(P_\sigma) = n$. Each term $\phi_{\tau, 0}(i)\phi_{\tau, 1}(j)$ has rank $\le 1$, so subadditivity of matrix rank gives $n = \rank_K(P_\sigma) \le M$ (certified in Lean as \path{permutation_matrix_rank_obstruction}). Parts~(a) and~(b) are immediate specializations to $\sigma = \mathrm{id}$ on $\{0, 1\}^\ell$ and $\sigma(P) = Q - P$ on $E(\F_p)$.
+\end{proof}
+
+Proposition~\ref{prop:rank-obstruction} is an output-size obstruction ruling out any universal table-independent $2^{o(s)}$ rank-$1$ decomposition of $\cN_{\mathrm{core}}$. Evaluating the \emph{scalar} partition function on explicitly restricted tables of size at most $B$ asks for less output (for instance, on the identity-wire network of Proposition~\ref{prop:rank-obstruction}(a) of rank $2^{s/2}$, sorting and merging the two frequency lists evaluates $Z_{\cN}(\cT_0, \cT_1)$ in $O(B\ell \log B)$ bit operations, concretely illustrating why high open-terminal matrix rank need not obstruct scalar evaluation). Proposition~\ref{prop:rank-obstruction} does not, however, provide a complexity-theoretic separation or a proof of fast scalar evaluation on arbitrary cores; we therefore isolate the scalar evaluation task cleanly as an explicit oracle hypothesis.
+
+\begin{hypothesis}[$\STCO(C, \eta)$: Scalar Restricted-Table Contraction Oracle]\label{hyp:stco}
+Let $C > 0$ and $\eta \in [1/2, 1)$. There exists a uniform deterministic algorithm (under standard bit-string encodings of the network and lists) and a function $\varepsilon(s) \to 0$ as $s \to \infty$ (uniform over all eligible instances of edge count $s$) such that, given any strictly bipartite Boolean tensor network $\cN_{\mathrm{core}} = (V_L \cup V_R, E_{\mathrm{net}})$ over $\F_3$ with $s = |E_{\mathrm{net}}|$ edges, maximum internal vertex bit-degree $\Delta \le s^{\eta}$, edge multiplicity $\mu \le (\log_2 s)^{O(1)}$, succinct local predicate enumeration cost $2^{O(\Delta)}$, and $m \ge 1$ disjoint degree-$1$ left-terminal blocks $L_0, \dots, L_{m-1}$ of equal width $\ell \le s/m$, together with $m$ explicitly given \emph{indexed lists} (equivalently $\F_3$-weighted multisets) $\cT_j = (x_{j, 0}, \dots, x_{j, B_j - 1})$ of length $B_j \le B$ ($x_{j, i} \in \{0, 1\}^\ell$), the algorithm evaluates the scalar restricted-table partition function
+\[
+Z_{\cN}(\cT_0, \dots, \cT_{m-1}) \;:=\; \sum_{i_0 = 0}^{B_0 - 1} \cdots \sum_{i_{m-1} = 0}^{B_{m-1} - 1} Z_{\cN}^{\mathrm{core}}(x_{0, i_0}, \dots, x_{m-1, i_{m-1}}) \pmod 3
+\]
+deterministically in time
+\begin{equation}\label{eq:stco-time}
+B \cdot \mathrm{poly}(s, m) \cdot 2^{\frac{(C + \varepsilon(s))\,s}{\sqrt{\log_2 s}}} + O\!\left(|V| \cdot 2^{O(\Delta)}\right)
+\end{equation}
+and space $O(\mathrm{poly}(s, m)\cdot B) + 2^{O(s / \sqrt{\log_2 s})}$.
+\end{hypothesis}
+
+\begin{remark}[Scope of $\STCO(C, 1/2)$ vs.\ Closed BTC and Terminal-Preserving Contraction]\label{rem:stco-scope}
+Three structural distinctions clarify Hypothesis~\ref{hyp:stco}:
+\begin{enumerate}
+\item \emph{No cited theorem establishes $\STCO(C, 1/2)$ for the full input class:} Although scalar evaluation avoids the output-size obstruction of Proposition~\ref{prop:rank-obstruction}, no cited theorem currently proves~\eqref{eq:stco-time} across general $m$-table instances. Separating Hypothesis~\ref{hyp:stco} cleanly isolates the conditional algorithmic frontier from our unconditional Theorems~\ref{thm:twist-lock}--\ref{thm:baseB-mod3}, Proposition~\ref{prop:rank-obstruction}, and Theorem~\ref{thm:crossover}.
+\item \emph{Contrast with closed BTC and~\cite{LiuZhangRen2026}:} Closed BTC theorems~\cite{OpenAI2026,Vandebroek2026,Bulgaru2026} contract closed bipartite networks (for instance, Bulgaru's $C = 20.189$~\cite{Bulgaru2026} applies to $\Delta \le s^{1/2 + o(1)}$ over a truncated polynomial ring modulo powers of $2$, while OpenAI~\cite[Theorem~D.1]{OpenAI2026} and Vandebroek~\cite[Theorem~1.1]{Vandebroek2026} allow wider degree regimes). Attaching a sparse table $\cT_j$ of width $3b = \Theta(s/m)$ directly as a single closed vertex violates $\Delta \le s^{1/2}$ whenever $m = O((\log b)^{1/4})$. Liu, Zhang, and Ren~\cite[p.~16]{LiuZhangRen2026} instead use terminal-preserving partial contraction across $4m$ lookup vertices of individual width $O(b/m)$ (total boundary $\Theta(b)$), attaining $2^{O(b/\sqrt{\log\log b})}$, whereas our base-$B$ core has $m$ terminal blocks of width $3b$ (total boundary $\Theta(mb)$).
+\item \emph{Polynomial table dependence:} If an oracle has runtime $B^d \cdot \mathrm{poly}(s, m) \cdot 2^{(C + \varepsilon(s))s/\sqrt{\log_2 s}}$ for some constant $d \ge 1$ rather than linear $B$, choosing $m \sim \sqrt{\frac{d}{Ca}}(\log_2 b)^{1/4}$ preserves the $2^{O(b/(\log b)^{1/4})}$ time class with leading constant $2\sqrt{dCa}$ in place of $2\sqrt{Ca}$.
+\end{enumerate}
+\end{remark}
+
+\begin{theorem}[Conditional Main Theorem: Deterministic $2^{O(b/(\log b)^{1/4})}$ ECDLP]\label{thm:main-conditional}
+Assume Hypothesis~$\STCO(C, 1/2)$ with constant $C > 0$, and let $a > 0$ be the unconditional wire-density constant of Theorem~\ref{thm:ntt-core} ($s \le a m b$). Then there exists a uniform $100\%$ deterministic algorithm (using zero random bits, no GRH, no smoothness heuristics, no factor base, and no linear algebra outside any internal realization of the $\STCO$ oracle) that, given an odd-order elliptic curve $E/\F_p$ ($p > 3$, $b = \lceil\log_2 p\rceil$), a generator $G \in E(\F_p)$ of known order $n = \operatorname{ord}(G) \ge 2$, and a target $Q \in \langle G \rangle$, recovers the unique $k \in \{0, \dots, n-1\}$ with $[k]G = Q$ in worst-case time
+\begin{equation}\label{eq:main-time}
+2^{\,2\sqrt{Ca}\,\frac{b}{(\log_2 b)^{1/4}} \;+\; o\!\left(\frac{b}{(\log_2 b)^{1/4}}\right)}
+\end{equation}
+and space $2^{O(b / (\log_2 b)^{1/4})}$.
+\end{theorem}
+
+\begin{proof}
+Check $Q = O$ ($k = 0$) in $O(1)$. For any bounded $b < b_0$ (below the threshold where Theorem~\ref{thm:ntt-core}'s $\Delta \le s^{1/2}$ holds), solve directly by deterministic enumeration in $O(1)$ time. For $b \ge b_0$, to keep the algorithm strictly uniform without assuming exact computability of real constants $(C, a)$, dovetail in lockstep over all integer chunk counts $m \in \{2, \dots, \max\{2, \lceil\log_2 b\rceil\}\}$, halting as soon as any thread outputs $k \in \{0, \dots, n-1\}$ passing the direct check $[k]G = Q$. Since the number of parallel threads is $O(\log b)$ (absorbed into $2^{o(b/(\log b)^{1/4})}$) and total simulated work bounds total space, it suffices to bound the runtime of the single thread $m^* := \max\!\left\{2,\; \left\lfloor \frac{(\log_2 b)^{1/4}}{\sqrt{Ca}} \right\rfloor\right\}$, which lies in $\{2, \dots, \lceil\log_2 b\rceil\}$ for all sufficiently large $b$. Put $B := \lceil n^{1/m^*} \rceil$. We split into two exhaustive deterministic branches:
+\begin{itemize}
+\item \emph{Small-order branch ($B < 2m^* + 1$):} Here $n \le B^{m^*} \le (2m^*)^{m^*}$, which is $2^{O(m^* \log m^*)}$ and hence $2^{o(b/(\log b)^{1/4})}$ since $m^* = \Theta((\log b)^{1/4})$. Direct enumeration of $[0]G, \dots, [n-1]G$ therefore recovers $k$ in $O(n\,\mathrm{poly}(b)) = 2^{o(b/(\log b)^{1/4})}$ time and $O(b)$ space.
+\item \emph{Main branch ($B \ge 2m^* + 1$):} Here Theorem~\ref{thm:baseB-mod3} applies unconditionally. By Hasse's inequality, $n \le |E(\F_p)| \le (\sqrt{p} + 1)^2 < 2^{b+2}$, so $B = \lceil n^{1/m^*}\rceil \le 2^{b/m^* + O(1)}$. Precompute the $m^*$ indexed lists $T_j = ([d B^j]G)_{d=0}^{B-1}$ deterministically in $O(m^* B\,\mathrm{poly}(b))$ time and space, retaining duplicate points with multiplicity as indexed lists. (For composite $n$, $d \mapsto [d B^j]G$ need not be injective—for example, on $E/\F_{223} : y^2 = x^3 + 3x + 8$ with $n = 245$, $m = 3$, $B = 7$, one has $T_2[0] = O = T_2[5]$ because $5\cdot 7^2 = 245$—so indexed lists or $\F_3$-multisets are essential for exact count equality.) Construct $\cN_{\mathrm{core}}$ via Theorem~\ref{thm:ntt-core}: it satisfies $3m^* b \le s \le a m^* b$ (so $\ell = 3b \le s/m^*$), $\Delta = O(b^{1/3}(\log b)^{2/3}) \ll s^{1/2}$, $\mu = O(\log b) = (\log_2 s)^{O(1)}$, and exact functional multiplicity~$1$, whence $Z_{\cN}(\cT_0, \dots, \cT_{m^*-1}) \equiv N(\cI; Q) \pmod 3$ identically for every prefix digit box $\cI$.
+
+Run the leftmost mod-$3$ binary search of Theorem~\ref{thm:baseB-mod3}(c), invoking $\STCO(C, 1/2)$ at most $\lceil\log_2 n\rceil + O(m^*) = O(b)$ times. Because $\Theta(m^* b) \le s \le a m^* b$ with $m^* = \Theta((\log b)^{1/4})$, we have $\log_2 s = (1 + o(1))\log_2 b$ and $2^{O(\Delta)} = 2^{O(b^{1/3}(\log b)^{2/3})} = 2^{o(b/(\log b)^{1/4})}$. Thus each query runs in time
+\begin{align*}
+B \cdot \mathrm{poly}(s, m^*)\cdot 2^{\frac{(C + \varepsilon(s))\,s}{\sqrt{\log_2 s}}}
+&\;\le\; 2^{\frac{b}{m^*} + \frac{C a m^* b}{\sqrt{\log_2 b}} + o\!\left(\frac{b}{(\log_2 b)^{1/4}}\right)} \\
+&\;=\; 2^{\,2\sqrt{Ca}\,\frac{b}{(\log_2 b)^{1/4}} + o\!\left(\frac{b}{(\log_2 b)^{1/4}}\right)},
+\end{align*}
+while space is $O(\mathrm{poly}(s, m^*) B) + 2^{O(s/\sqrt{\log_2 s})} = 2^{O(b/(\log_2 b)^{1/4})}$. Multiplying by $O(b)$ queries and $O(\log b)$ dovetailed threads is absorbed into the $o(\cdot)$ term. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[Group-Generic Conditional Reduction and $\F_p^\times$ Specialization]\label{cor:generic-dlp}
+Let $\langle G \rangle$ be any finite cyclic group of known order $n \le 2^{\beta}$ ($\beta \ge 2$) equipped with canonical $O(\beta)$-bit encodings, deterministic $\mathrm{poly}(\beta)$-time group multiplication, identity check, and equality testing, and admitting for each $m \ge 1$ a deterministic $\mathrm{poly}(\beta, m)$-time constructible, strictly bipartite parsimonious verification core $\cN_{\mathrm{core}}$ with $m$ degree-$1$ left-terminal blocks of width $\ell = O(\beta)$ compatible with the group encoding, $\max\{m\ell, \Theta(m\beta)\} \le s \le a' m \beta$ edges, $\Delta \le s^{1/2}$, $\mu = (\log_2 s)^{O(1)}$, and succinct local enumeration cost $2^{O(\Delta)}$ verifying $\prod_{j=0}^{m-1} P_j = Q$ with exact multiplicity~$1$. Under $\STCO(C, 1/2)$, DLP for any input $Q \in \langle G \rangle$ is solved deterministically in time $2^{2\sqrt{Ca'}\,\beta/(\log_2 \beta)^{1/4} + o(\beta/(\log_2 \beta)^{1/4})}$ and space $2^{O(\beta/(\log_2 \beta)^{1/4})}$.
+
+In particular, for $\F_p^\times$, the trivial case $p = 2$ ($n = 1$) is solved immediately by $k = 0$, while for every odd prime $p \ge 3$ ($b = \lceil\log_2 p\rceil \ge 2$), cyclic subgroup $\langle G \rangle \subseteq \F_p^\times$ of known order $n \mid (p - 1)$, and $Q \in \langle G \rangle$ (testable via $Q \not\equiv 0$ and $Q^n \equiv 1 \pmod p$), chaining $m - 1$ canonical $3$-stage Linnik-NTT modular-multiplication relations (Theorem~\ref{thm:ntt-core}) with padded/direct handling below the asymptotic degree threshold yields a strictly bipartite core satisfying all hypotheses with $\beta = b$ and a suitable constant $a'$, giving deterministic $2^{2\sqrt{Ca'}\,b/(\log_2 b)^{1/4} + o(\cdot)}$ DLP in $\F_p^\times$.
+\end{corollary}
+\begin{proof}
+The assumed deterministic $\mathrm{poly}(\beta)$-time group operations enable deterministic precomputation of the indexed digit lists $T_j = (G^{d B^j})_{d=0}^{B-1}$, direct enumeration in the small-order branch $B < 2m + 1$, and verification of candidate outputs in dovetailed threads; the rest of the proof follows Theorem~\ref{thm:main-conditional} identically with $\beta$ and $a'$ in place of $b$ and $a$. For $\F_p^\times$, $p = 2$ has $n = 1$ ($k = 0$ immediately), and for any bounded prime bit-length $b < b_0$ (below the threshold where $\Delta \le s^{1/2}$ holds, or $b$ may be padded with fixed $O(b)$-wire equality wires if desired) direct enumeration takes $O(1)$ time. For large odd $p$, represent elements canonically in $\{1, \dots, p-1\}$ ($b$ bits), multiply $m$ canonical inputs in a binary tree of $m - 1$ modular-multiplication relations (introducing canonical witnesses $(q_p, R)$ checked via $3$-stage Linnik-NTT integer equality and $0 \le R < p$, as in Theorem~\ref{thm:ntt-core}), verify exact equality with $Q \in \{1, \dots, p-1\}$, and compile the witness verifier $\mathcal{C}(x, y)$ via Lemma~\ref{lem:factor-graph}. Because products of nonzero residues mod $p$ remain nonzero and Euclidean division uniquely determines every $(q_p, R)$, Lemma~\ref{lem:factor-graph} yields exact multiplicity~$1$, $s = O(mb)$, $\Delta = O(b^{1/3}(\log b)^{2/3}) \ll s^{1/2}$ for $b \ge b_0$, and $\mu = O(\log b)$ (or $\mu = 1$ bitwise).
+\end{proof}
+Extending Corollary~\ref{cor:generic-dlp} to hyperelliptic Jacobians of \emph{fixed} genus $g$ remains prospective: it requires canonical Mumford divisor encodings, complete parsimonious Cantor-addition circuits of wire count $O(mgb)$, and scales with an encoding-size upper bound $\beta = \Theta(gb)$ for the full Jacobian rather than $b$ alone (cf.~\cite{Bochum2026}).
+
+\section{Model-Specific Crossover Conditions and Concrete \texorpdfstring{$256$}{256}-Bit Analysis}\label{sec:crossover}
+
+Although Theorem~\ref{thm:main-conditional} improves conditional deterministic DLP time from $2^{O(b/\sqrt{\log\log b})}$~\cite{LiuZhangRen2026} to $2^{O(b/(\log b)^{1/4})}$, we now analyze the concrete crossover behavior of the resulting additive cost exponent.
+
+\begin{theorem}[Pointwise AM--GM Bound and Model-Specific Necessary Crossover Conditions]\label{thm:crossover}
+Let $b, C, a, m, L > 0$ be independent positive real parameters, and define the additive packet-contraction cost exponent
+\[
+E(m; L) \;:=\; \frac{b}{m} + \frac{C a m b}{\sqrt{L}}.
+\]
+\begin{enumerate}
+\item[(a)] \emph{Pointwise AM--GM optimality:} For fixed $L > 0$ and all $m > 0$, $E(m; L) \ge 2\sqrt{Ca}\,b / L^{1/4}$, with equality attained at $m = L^{1/4}/\sqrt{Ca}$.
+\item[(b)] \emph{Pollard-$\rho$ crossover condition:} For every $m > 2$,
+\[
+E(m; L) < \frac{b}{2} \implies L > 256\,C^2 a^2
+\]
+(tight at $m = 4$, independent of $C$ and $a$). Equivalently, whenever $L \le 256\,C^2 a^2$, \emph{no} choice of $m > 0$ makes $E(m; L) < b/2$.
+\item[(c)] \emph{Brute-force crossover condition:} For every $m > 1$, $E(m; L) < b \implies L > 16\,C^2 a^2$ (tight at $m = 2$).
+\item[(d)] \emph{Quadratic crossover scaling:} Scaling $a \mapsto a/\kappa$ scales the threshold $256\,C^2 a^2$ by exact factor $1/\kappa^2$ for every $\kappa > 0$ (strictly lowering the threshold whenever $\kappa > 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) is AM--GM: $E(m; L) \ge 2\sqrt{(b/m)(Camb/\sqrt{L})} = 2\sqrt{Ca}\,b/L^{1/4}$, with direct substitution confirming equality at $m = L^{1/4}/\sqrt{Ca}$. For Part~(b), suppose $m > 2$ and $E(m; L) < b/2$. Canceling $b > 0$ gives $\frac{Cam}{\sqrt{L}} < \frac{1}{2} - \frac{1}{m} = \frac{m-2}{2m}$, so $2Cam^2 < (m-2)\sqrt{L}$. By the exact square identity
+\[
+m^2 - 8(m - 2) \;=\; (m - 4)^2 \;\ge\; 0,
+\]
+we have $16Ca(m - 2) \le 2Cam^2 < (m - 2)\sqrt{L}$. Dividing by $m - 2 > 0$ yields $\sqrt{L} > 16Ca$, hence $L > 256\,C^2 a^2$. If $0 < m \le 2$, then $b/m \ge b/2$, so $E(m; L) \ge b/2$ trivially. Part~(c) uses $m^2 - 4(m - 1) = (m - 2)^2 \ge 0$ identically, and Part~(d) is immediate.
+\end{proof}
+
+\begin{remark}[Variable-$L$ Optimization, Integer-$m$ Thresholds, and Epistemic Scope]\label{rem:crossover-scope}
+Two important distinctions govern the interpretation of Theorem~\ref{thm:crossover}:
+\begin{enumerate}
+\item \emph{Fixed $L$ vs.\ variable $L(m) = \log_2(amb)$:} When $L(m) = \log_2(amb)$ varies with $m$, differentiating gives
+\[
+\frac{d}{dm}\frac{E(m; L(m))}{b} \;=\; -\frac{1}{m^2} + \frac{Ca}{\sqrt{L}}\!\left(1 - \frac{1}{2L\ln 2}\right),
+\]
+so the exact continuous stationary point shifts asymptotically slightly from $L^{1/4}/\sqrt{Ca}$. For example, at $C = a = 1$ and $b = 2^{254}$, the real-valued choice $m = 4.005$ gives $E(m; L(m))/b \approx 0.499999509 < 1/2$, whereas restricting to integer $m \ge 3$ requires $\log_2 b > \frac{4 m^4}{(m-2)^2} - \log_2 m$, whose minimum over integers $m \ge 3$ is exactly $254$ at $m = 4$ (larger at $m = 3$ and strictly increasing for $m \ge 5$).
+\item \emph{Model-specific scope (not a universal lower bound):} Theorem~\ref{thm:crossover} is a necessary condition for the specific additive exponent model $E(m; L) = b/m + Camb/\sqrt{L}$ with $s = amb$. It is \emph{not} a complexity-theoretic lower bound on all algorithms in $2^{O(s/\sqrt{\log s})}$ (an asymptotic upper bound implies no lower bound; Bulgaru's $C = 20.189$~\cite[Theorem~7.3]{Bulgaru2026} is an admissible upper-bound schedule constant derived under an upstream model over a truncated polynomial ring modulo powers of $2$—used here strictly as a benchmark input, without claiming its applicability to $\STCO$ over $\F_3$; and lower-order terms, batching, or improved representations could alter concrete costs). Rather, it quantifies why currently modeled additive-exponent schedules do not approach practical improvement over Pollard's~$\rho$ at $256$ bits.
+\end{enumerate}
+\end{remark}
+
+\paragraph{Illustrative $256$-Bit NTT Word-Layer Model.}
+To gauge concrete magnitudes within the model of Theorem~\ref{thm:crossover}, consider an \emph{illustrative NTT word-layer count} tracking only NTT-layer bit-wires per elliptic gate (omitting factor-graph copy/routing trees, modular additions, comparators, curve-constant multiplications, and final constraints, all of which add further wires in a fully compiled network; similarly, generic RCB Algorithm~1~\cite{RCB2016} uses $12$ variable-variable multiplications alongside fixed curve-constant arithmetic for $a, 3b$ and modular additions). In a $3$-stage NTT with $K$ words of $D$ bits, one full integer multiplication occupies $2(3) + 1 + 3 + 1 = 11\,KD$ internal bit-wires (two $3$-stage forward NTTs, pointwise product, one $3$-stage inverse NTT, carry layer); one squaring takes $8\,KD$ wires; one general prime mod-$p$ reduction ($q_p \cdot p$ with hardwired $\widehat{p}$) takes $8\,KD$ wires; and \texttt{secp256k1}'s $3$-term Solinas reduction $2^{256} \equiv 2^{32} + 977 \pmod p$ takes $0\,KD$ NTT wires.
+
+At $256$ bits ($w = 8$, $N = 32$, $K = 64$), we distinguish two valid primes:
+\begin{itemize}
+\item \emph{Concrete benchmark prime:} $q_{\mathrm{ntt}} = 4{,}161{,}793 \equiv 1 \pmod{64}$ ($D = 22$ bits, $KD/b = 1408/256 = 5.5$), valid for $256$-bit multiplication since $N(2^w - 1)^2 = 32\cdot 255^2 = 2{,}080{,}800 < q_{\mathrm{ntt}}$.
+\item \emph{Theorem~\ref{thm:ntt-core} Xylouris-form prime:} $q_{\mathrm{xyl}} = 25 K' + 1 = 104{,}857{,}601 \equiv 1 \pmod{K'}$ with $K' = K\cdot 2^{2w} = 4{,}194{,}304$ ($D = 27$ bits, $KD/b = 6.75$, multiplying the four $KD$-dependent modeled $a$ values by $27/22$ and their $\log_2 s_{\mathrm{crit}}$ thresholds by $(27/22)^2 \approx 1.506\times$).
+\end{itemize}
+Under the benchmark $KD/b = 5.5$ word-layer model, four elliptic-gate schedules give:
+\begin{itemize}
+\item \emph{Generic prime-order RCB ($12$-mul Karatsuba) + mod-$p$ NTT:} $12 \times (11 + 8) = 228\,KD \implies a = 1{,}254$.
+\item \emph{\texttt{secp256k1} signed RCB Algorithm~7 + Solinas (Theorem~\ref{thm:main-conditional}):} $12 \times 11 = 132\,KD \implies a = 726$ ($\kappa = 19/11 \approx 1.727\times$, lowering $\log_2 s_{\mathrm{crit}}$ by $\kappa^2 = 2.98\times$).
+\item \emph{\texttt{secp256k1} symmetric $S_3$ Twist-Lock ($4M+2S$, eq.~\eqref{eq:s3-a0}) + Solinas:} $4 \times 11 + 2 \times 8 = 60\,KD \implies a = 330$ ($\kappa = 3.80\times$, lowering $\log_2 s_{\mathrm{crit}}$ by $\kappa^2 = 14.44\times$).
+\item \emph{\texttt{secp256k1} symmetric $S_3$ Twist-Lock (Bulgaru $3M+2S$, eq.~\eqref{eq:s3-bulgaru}) + Solinas:} $3 \times 11 + 2 \times 8 = 49\,KD \implies a = 269.5$ ($\kappa = 228/49 \approx 4.653\times$, lowering $\log_2 s_{\mathrm{crit}}$ by $\kappa^2 = 21.65\times$).
+\end{itemize}
+Table~\ref{tab:crossover} and Figure~\ref{fig:snf-crossover}(b) display the resulting modeled crossover thresholds at benchmark input $C = 20.189$~\cite{Bulgaru2026} and at idealized $C = a = 1$. Within this additive exponent model, no demonstrated parameter choice approaches practical improvement over Pollard's~$\rho$ at $256$-bit \texttt{secp256k1} ($\log_2 b = 8$).
+
+\begin{table}[t]
+\centering
+\caption{Model-specific crossover thresholds $\log_2 s_{\mathrm{crit}} = 256\,C^2 a^2$ (Pollard's $\rho$, $m = 4$) and $16\,C^2 a^2$ (brute force, $m = 2$) from Theorem~\ref{thm:crossover} under the illustrative $256$-bit benchmark NTT word-layer model ($KD/b = 5.5$; multiplying the four $KD$-dependent schedule rows $3$--$6$ by $(27/22)^2 \approx 1.506\times$ under Xylouris-form $q_{\mathrm{xyl}} = 104{,}857{,}601$, while unit-wire reference rows $1$--$2$ are invariant), compared to \texttt{secp256k1} ($\log_2 b = 8$). Reproduced deterministically by \texttt{verify\_paper12.py}.}\label{tab:crossover}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Illustrative Model / Gate Schedule & $C$ & $a$ & $\log_2 s_{\mathrm{crit}}$ ($\rho$) & $\log_2 s_{\mathrm{crit}}$ (BF) \\
+\midrule
+Idealized unit-wire model & $1.000$ & $1.0$ & $256.00$ & $16.00$ \\
+Bulgaru~\cite{Bulgaru2026}, unit-wire ($a=1$) & $20.189$ & $1.0$ & $1.043 \times 10^{5}$ & $6{,}521.53$ \\
+\texttt{secp256k1} $S_3$ ($3M+2S$) + Solinas ($49\,KD$) & $20.189$ & $269.5$ & $7.579 \times 10^{9}$ & $4.737 \times 10^{8}$ \\
+\texttt{secp256k1} $S_3$ ($4M+2S$) + Solinas ($60\,KD$) & $20.189$ & $330.0$ & $1.136 \times 10^{10}$ & $7.102 \times 10^{8}$ \\
+\texttt{secp256k1} Signed RCB + Solinas ($132\,KD$) & $20.189$ & $726.0$ & $5.500 \times 10^{10}$ & $3.437 \times 10^{9}$ \\
+Generic RCB + mod-$p$ NTT ($228\,KD$) & $20.189$ & $1{,}254.0$ & $1.641 \times 10^{11}$ & $1.026 \times 10^{10}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_snf_and_crossover.pdf}
+\caption{(a)~Exact $\Z_{(q)}$ Smith normal form valuation staircase $v_q(d_r) = 2r + 2v_q(r!)$ verified modulo $q^M$ for $q \in \{2,3,5,7\}$, $S = 10$ against the naive linear lower bound $2r$ (Theorem~\ref{thm:snf}). (b)~Asymptotic fixed-exponent approximation $E(b)/b \approx 2\sqrt{Ca}/(\log_2 b)^{1/4}$ versus Pollard's~$\rho$ ($0.5$) under the illustrative benchmark word-layer model ($KD/b = 5.5$), plotting all four gate schedules ($a \in \{1254, 726, 330, 269.5\}$) and both unit-wire references above \texttt{secp256k1} ($\log_2 b = 8$).}\label{fig:snf-crossover}
+\end{figure}
+
+\section{Computational Verification and Sharpness Audits}\label{sec:comp}
+
+All computational audits are reproduced deterministically by the standalone script \path{verify_paper12.py} (using mandatory \texttt{RuntimeError} invariant checks that remain active under \texttt{python3 -O}), which writes \path{results/paper12_audit.json} and \path{results/SHA256SUMS} (SHA-256 digest \texttt{04189767...0dc1e047}; \texttt{--dry-run} verifies byte-identical JSON and consistency with the archived \path{SHA256SUMS} digest), guarded by $7$ regression and adversarial sharpness tests in \path{test_paper12.py}:
+\begin{enumerate}
+\item \emph{RCB Completeness and Small-Curve Base-$B$ Mod-$3$ Prototype:} Exhaustive Karatsuba $12$-mul RCB Algorithm~7 checks passed on all $961/961$ pairs of $E_7/\F_{43}$ ($n = 31$) and $6{,}241/6{,}241$ pairs of $E_7/\F_{67}$ ($n = 79$) with $0$ degenerate triples. The small-curve prototype performs an exact mod-$3$ row decomposition of the complete $n \times n$ RCB permutation matrix for two digit tables ($m = 2$, validating Theorem~\ref{thm:baseB-mod3} and Proposition~\ref{prop:rcb-algebra}; shifted-Cauchy SNF factorizations are verified separately in Item~6, and this prototype does \emph{not} implement the asymptotic $\STCO$ oracle). It deterministically recovered \emph{all} $30/30$ nonzero keys on $E_7/\F_{43}$ ($B = 6$, max $6$ queries; e.g.\ $k = 23 = 5 + 3\cdot 6$ in $5$ queries; $4$ count-$2$ full boxes for $k \in \{1,2,3,4\}$) and \emph{all} $78/78$ nonzero keys on $E_7/\F_{67}$ ($B = 9$, max $8$ queries; $1$ count-$2$ full box for $k = 1$), confirming Remark~\ref{rem:balanced-left} that every balanced left query had count $\in \{0, 1\}$. Additionally, \path{test_paper12.py} verifies the proper unbalanced prefix $[0, 19]$ on $y^2 = x^3 + 2x + 4$ over $\F_{13}$ ($n = 17$, $m = 2$, $B = 5$: count~$2$ at $k = 1$ vs.\ count~$1$ at $k = 5$). On even-order $E_7/\F_{73}$ ($n = 64$), both the $4$-torsion inverse pair $(6,2)+(6,71) \to (0,0,0)$ ($2(6,2) = (60,0)$, $4(6,2) = O$) and the distinct-abscissa chord pair $(1,9)+(4,12) \to (0,0,0)$ ($P - Q = (44,0) \in E_7[2]^*$) confirm sharpness of Proposition~\ref{prop:rcb-algebra}(b).
+\item \emph{Exhaustive $S_3$ Twist-Lock Audit:} Across $E_7/\F_{43}$ ($756$ off-diagonal / $28$ diagonal twist pairs), $E_7/\F_{67}$ ($756 / 28$), $E_7/\F_{211}$ ($12{,}432 / 112$), and non-$j=0$ curve $y^2 = x^3 + 3x + 5$ over $\F_{101}$ ($n = 115$; $1{,}892 / 44$), all $15{,}836$ off-diagonal and $212$ diagonal twist inputs yielded $0$ leaks to $E(\F_p)$, while mixed twist/curve pairs had $0$ roots in $\F_p$. On even-order $E_7/\F_{73}$, both a single-gate $2$-torsion target ($u = 42$) and the depth-$2$ tree witness $S_3(42, 1, 34) = 0, S_3(0, 62, 42) = 0$ confirm sharpness of Theorem~\ref{thm:twist-lock}(c) and Remark~\ref{rem:s3-tree}.
+\item \emph{$\mu_6$ Small-$|y|$ Factor Base:} On $E_7/\F_{823}$ ($n = 829$, $\omega = 174$) and $E_7/\F_{2143}$ ($n = 2{,}089$, $\omega = 349$) at quotient table size $N_* = 30$ (excluding $x = 0$), $|\cF_y^*| = 180$ is $100\%$ $\mu_6$-closed versus $|\cF_x| = 60$ ($54/60$ and $58/60$ one-step generator exits, with $60/60$ points belonging to incomplete $\mu_6$-orbits on both curves), giving an exact $27.0\times$ ordered candidate-tuple volume ratio at $m = 3$.
+\item \emph{Exact $m$-Step Energy Contraction:} On $E_7/\F_{43}$ ($n = 31$, $L = 11$), exact rational averaging over all $1{,}806$ pairs $(u, v) \in \F_{43}^\times \times \F_{43}$ matched~\eqref{eq:exact-contraction} identically ($603/32240 = 603/32240$). Deterministic greedy $m = 3$ sequences—re-certified with exact integer convolution and exact rational \texttt{Fraction} inequalities—achieved $100\%$ support coverage ($|S_3| = n$) and full $2m$-covering on $E_7/\F_{823}$ ($L = 24$, $\gamma = 0.038662$, theoretical lower bound $0.9543 n$, exact min $2m$-reps $661{,}216$) and $E_7/\F_{2143}$ ($L = 33$, $\gamma = 0.029689$, theoretical lower bound $0.9482 n$, exact min $2m$-reps $868{,}673$).
+\item \emph{$17$-Curve Zero-Kernel Census:} Across the first $17$ odd prime-order \texttt{secp256k1}-class curves $E_7/\F_p$ ($p \in [43, 967]$, $n \in [31, 967]$), $17/17$ odd convolution matrices $A_{\mathrm{odd}}$ achieved full column rank $N_{\mathrm{pairs}}$ over $\F_n$ (Theorem~\ref{thm:zero-kernel}(b)), and $17/17$ exact $N_{\mathrm{pairs}}$-row compact shift projections $W_{\mathrm{shift}}$ achieved empirical nullity~$1$ (reported strictly as empirical corroboration per Remark~\ref{rem:wshift}).
+\item \emph{Exact $q$-adic SNF Valuations \& $3$-Stage \texttt{secp256k1} NTT:} For $q \in \{2, 3, 5, 7\}$ and $S = 10$, explicit unimodular $\Z/q^M\Z$ factorizations $UCV \equiv \operatorname{diag}(d_r) \pmod{q^M}$ matched~\eqref{eq:snf-val} identically (effective ranks modulo $q^{14}$ equal $4, 6, 6, 7$), and all leading minors $r = 1 \dots 6$ matched~\eqref{eq:cauchy-minor} over $\Q$. Using the benchmark prime $q_{\mathrm{ntt}} = 4{,}161{,}793$ ($D = 22$ bits, butterfly bit-degree $176$ bits; the Xylouris-form prime $q_{\mathrm{xyl}} = 104{,}857{,}601$, $D = 27$ bits is separately located and sized for Table~\ref{tab:crossover}), our $3$-stage radix-$(4,4,4)$ NTT and explicit radix-$2^8$ carry chain ($c_0 = c_{64} = 0$, bound $N(2^w - 1) = 8{,}160$) reproduced $G_x G_y$ on \texttt{secp256k1} (maximum carry $2{,}219$) together with $3$-term Solinas reduction modulo $p_{\mathrm{secp256k1}}$ identically, and \path{test_paper12.py} further confirms exact unsigned $256$-bit products across edge cases including $0$ and $(2^{256} - 1)^2$ (maximum carry $8{,}159 \le 8{,}160$).
+\end{enumerate}
+
+\appendix
+\section{Standalone Lean 4.36.0 Formalization Scope}\label{app:lean}
+
+The standalone Lake package \texttt{paper12} (under \path{preprints/12-.../lean}, with zero imports from any other repository preprint and sharing only the repository's cached \texttt{mathlib} checkout via \texttt{packagesDir}) compiles cleanly under Lean~4.36.0 and passes the kernel axiom audit \path{scripts/Audit.lean}. Its exact declaration census across its three proof modules is $55$ public \texttt{theorem} + $4$ public \texttt{lemma} = $59$ public explicit proof declarations ($60$ total with $1$ private lemma; $66$ total explicit declarations including $6$ definitions) and $193$ kernel-audited \path{ConstantInfo.isTheorem} declarations, with zero \texttt{sorryAx}, zero \texttt{native\_decide}, and standard axioms \texttt{propext}, \path{Classical.choice}, and \texttt{Quot.sound} only. Tables~\ref{tab:lean-map-1} and~\ref{tab:lean-map-2} state the exact formal coverage of each manuscript result alongside the paper-only and conditional components (omitting the $4$ supporting Stirling/index-counting helper lemmas and $1$ private polynomial factorization lemma).
+
+\begin{table}[htbp]
+\centering
+\caption{Selected exact correspondence between Sections~2--4 results, kernel-verified Lean~4.36.0 declarations in \texttt{paper12}, and conventional scope.}\label{tab:lean-map-1}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
+\toprule
+Manuscript Result & Kernel-Verified Lean~4 Declarations & Exact Formal vs.\ Paper Scope \\
+\midrule
+Theorem~\ref{thm:twist-lock} ($S_3$ Twist-Lock) & \path{AlgebraicTwistLock}: \path{s3_symmetric_form}, \path{s3_twist_lock_symmetric}, \path{s3_a0_bulgaru_form}, \path{s3_disc_eq_16_f1_f2}, \path{s3_diag_linear}, \path{chord_add_satisfies_s3}, \path{tangent_dbl_satisfies_s3}, \path{s3_diag_square_class}, \path{s3_twist_lock_diagonal}, \path{s3_twist_lock_offdiag}, \path{s3_twist_lock_universal} & Complete unconditional algebraic proof formalized over any field $K$ ($\operatorname{char}(K)\neq 2$). \\
+\addlinespace[3pt]
+Proposition~\ref{prop:mu6} ($\mu_6$ small-$|y|$) & \path{AlgebraicTwistLock}: \path{mu6_preserves_curve}, \path{mu6_iter_six}, \path{small_y_mu6_closed_and_boost} & Lean proves curve invariance, order dividing~$6$, $|-y|=|y|$, and $(3B)^m = 3^m B^m$; finite-field orbit cardinalities and $x=0$ cases proved on paper. \\
+\addlinespace[3pt]
+Theorem~\ref{thm:m-step-covering} ($m$-step covering) & \path{CoveringAndBufferSearch}: \path{sumset_eq_univ_of_two_mul_card_gt}, \path{cauchy_schwarz_support_bound}, \path{odd_group_neg_convolution_identity}, \path{exact_affine_energy_contraction}, \path{m_step_energy_contraction_induction}, \path{m_step_covering_threshold} & Lean proves the convolution bijection, scalar contraction identity, induction, Cauchy--Schwarz, and pigeonhole; $\F_p^\times \times \F_p$ probability counts and finite averaging proved on paper. \\
+\addlinespace[3pt]
+Theorem~\ref{thm:zero-kernel} \& Cor.~\ref{cor:4m-rigidity} & \path{CoveringAndBufferSearch}: \path{tuple_relations_force_affine_hom}, \path{symmetric_tuple_relations_force_hom}, \path{local_ring_unit_of_eval_one_ne_zero} & Lean proves affine rigidity, odd homomorphism restriction, and quotient-ring unit invertibility; vector-space nullity, matrix rank, and Corollary~\ref{cor:4m-rigidity} proved on paper. \\
+\addlinespace[3pt]
+Theorem~\ref{thm:snf} ($q$-adic SNF) & \path{CauchySNFAndCrossover}: \path{superfactorial_dvd_vandermonde_nat}, \path{superfactorial_dvd_vandermonde_int}, \path{cauchy_det_formula}, \path{shifted_cauchy_minor_det}, \path{snf_valuation_telescoping}, \path{snf_legendre_identity} & Lean proves superfactorial divisibility, Cauchy/shifted minor determinants, valuation telescoping of \texttt{detDivisorVal}, and Legendre identity; DVR assembly and $r_{\mathrm{eff}}(q^M)$ bound proved on paper. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Selected exact correspondence between Sections~5--7 results, kernel-verified Lean~4.36.0 declarations in \texttt{paper12}, and conventional/conditional scope.}\label{tab:lean-map-2}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
+\toprule
+Manuscript Result & Kernel-Verified Lean~4 Declarations & Exact Formal vs.\ Paper / Conditional Scope \\
+\midrule
+Proposition~\ref{prop:rcb-algebra} (RCB Alg~7) & \path{AlgebraicTwistLock}: \path{rcbAdd_on_curve}, \path{rcbAdd_identity_left}, \path{rcbAdd_comm}, \path{rcb_four_division_identity}, \path{rcbAdd_inverse_nondegenerate}, \path{rcbAdd_chord_Z3_eq_neg_cube_y_diff}, \path{rcbAdd_chord_Z3_ne_zero}, \path{rcbAdd_dbl_Z3_eq_eight_y_cube}, \path{rcbAdd_dbl_Z3_ne_zero}, \path{rcbAdd_affine_matches_chord}, \path{rcbAdd_affine_matches_dbl}, \path{inv_witness_unique} & Lean certifies affine identities, curve closure, commutativity, identity scaling, $4$-division identity, conditional inverse/chord/doubling nondegeneracy (under $E_b(K)[2] = \{O\}$, $P_1 - P_2 \notin E_b[2]^*$, $y \neq 0$), and unique-existence iff for $zw = 1$; $\operatorname{char}\neq 3$ smoothness, bihomogeneous projective assembly, zero-witness count at $z=0$, and general $a \neq 0$~\cite{RCB2016} proved on paper. \\
+\addlinespace[3pt]
+Lemma~\ref{lem:factor-graph} \& Thm.~\ref{thm:ntt-core} & \path{CoveringAndBufferSearch}: \path{carry_bound_induction}; reuses \path{rcbAdd_*} and \path{inv_witness_unique} & Lean proves the natural-number carry bound (given the recurrence) and $a=0$ RCB affine/nondegeneracy lemmas; digit uniqueness, $c_K = 0$, witness-counting compilation, canonical comparators, and Linnik-NTT existence~\cite{Xylouris2011} proved on paper. \\
+\addlinespace[3pt]
+Theorem~\ref{thm:baseB-mod3} \& Rem.~\ref{rem:balanced-left} & \path{CoveringAndBufferSearch}: \path{baseB_pow_lt_two_mul_pred}, \path{baseB_pow_lt_two_mul}, \path{balanced_left_interval_lt_n}, \path{preimage_mod_n_card_le_two}, \path{mod_three_detects_nonempty}, \path{leftmost_binary_search_invariant} & Lean proves range bounds, balanced left-interval $< n$, multiplicity $\le 2$, mod-$3$ detection, and interval invariant; digit bijection, iterative loop, and query count proved on paper. \\
+\addlinespace[3pt]
+Proposition~\ref{prop:rank-obstruction} & \path{CoveringAndBufferSearch}: \path{permutation_matrix_rank_obstruction} & Complete matrix-rank lower bound $n \le M$ over any field $K$ formalized; circuit specializations immediate on paper. \\
+\addlinespace[3pt]
+Theorem~\ref{thm:main-conditional} \& Cor.~\ref{cor:generic-dlp} & Conditional paper proof only & Conditional on Hypothesis~\ref{hyp:stco} ($\STCO(C, 1/2)$); uses Theorem~\ref{thm:baseB-mod3} and direct substitution of near-optimal $m$; no oracle or end-to-end complexity proof is formalized in Lean. \\
+\addlinespace[3pt]
+Theorem~\ref{thm:crossover} (Crossovers) & \path{CauchySNFAndCrossover}: \path{am_gm_chunk_exponent}, \path{am_gm_chunk_exponent_tight}, \path{pollard_rho_crossover_barrier}, \path{brute_force_crossover_barrier}, \path{crossover_model_no_rho_improvement}, \path{compression_quadratic_crossover_gain} & Complete fixed-$L$ real inequalities, AM--GM equality attainment, and $\kappa^2$ scaling formalized; variable-$L$ derivative, integer-$m$ minimum, and illustrative $256$-bit counts on paper. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{Bochum2026}
+Akshima, R.~Bacho, Y.-H.~Huang, E.~Kiltz, A.~Nishaburi, S.~Nooripoor, N.~Tittelbach, and E.~Wiedijk,
+\emph{A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm},
+Cryptology ePrint Archive, Paper 2026/3187, Version 1.0, December 2, 2026.
+
+\bibitem{Anthropic2026}
+Claude (Anthropic),
+\emph{A $2^{o(n)}$ Time Algorithm for $3$-SAT},
+Hexagon Math 2610.00577 / official repository \path{anthropics/formal-math} (\texttt{eth/}), October 26, 2026.
+
+\bibitem{Bulgaru2026}
+C.~Bulgaru,
+\emph{Hermite Tapers and Cauchy--Schur Smith Forms for Boolean Tensor Contraction},
+Hexagon Math, 2612.01335v1, December 12, 2026.
+
+\bibitem{Cauchy1841}
+A.-L.~Cauchy,
+\emph{M\'emoire sur les fonctions altern\'ees et sur les sommes altern\'ees},
+Exercices d'Analyse et de Physique Math\'ematique \textbf{2} (1841), 151--159.
+
+\bibitem{GLV2001}
+R.~P.~Gallant, R.~J.~Lambert, and S.~A.~Vanstone,
+\emph{Faster point multiplication on elliptic curves with efficient endomorphisms},
+Advances in Cryptology --- CRYPTO 2001, LNCS 2139, Springer (2001), 190--200.
+
+\bibitem{Kaarelson2026}
+K.~Kaarelson,
+\emph{A Fast Algorithm for Elliptic-Curve Discrete Logarithms},
+Version 2 (\texttt{v2/}), repository \path{kaarelkaarelson/fast-ecdlp}, November 1, 2026.
+
+\bibitem{Linnik1944}
+Yu.~V.~Linnik,
+\emph{On the least prime in an arithmetic progression. I. The basic theorem},
+Mat.\ Sbornik \textbf{15}(57), no.~2 (1944), 139--178.
+
+\bibitem{LiuZhangRen2026}
+S.~Liu, B.~Zhang, and K.~Ren,
+\emph{A Deterministic Subexponential-time Algorithm for the Discrete Logarithm Problem},
+Cryptology ePrint Archive, Paper 2026/3020, November 23, 2026.
+
+\bibitem{OpenAI2026}
+OpenAI,
+\emph{The Exponential Time Hypothesis is False},
+Official repository \path{openai/math}, October 25, 2026 revision (Appendix~D, Theorem~D.1).
+
+\bibitem{Pollard1978}
+J.~M.~Pollard,
+\emph{Monte Carlo methods for index computation $(\bmod\, p)$},
+Math.\ Comp.\ \textbf{32}(143) (July 1978), 918--924.
+
+\bibitem{RCB2016}
+J.~Renes, C.~Costello, and L.~Batina,
+\emph{Complete addition formulas for prime order elliptic curves},
+Advances in Cryptology --- EUROCRYPT 2016, Part~I, LNCS 9665, Springer (2016), 403--428.
+
+\bibitem{Saroha2026}
+A.~Saroha,
+\emph{The Deterministic Discrete-Logarithm Algorithm of Liu, Zhang and Ren Is Slower than Exhaustive Search below $2^{2^{2^{524279}}}$: A Parameter Fix, and an Extension to Every Elliptic Curve},
+Cryptology ePrint Archive, Paper 2026/3145, December 2026 (record Dec~1 / verified upload Dec~4, 2026).
+
+\bibitem{Semaev2004}
+I.~Semaev,
+\emph{Summation polynomials and the discrete logarithm problem on elliptic curves},
+Cryptology ePrint Archive, Paper 2004/031, February 5, 2004.
+
+\bibitem{Shoup1997}
+V.~Shoup,
+\emph{Lower bounds for discrete logarithms and related problems},
+Advances in Cryptology --- EUROCRYPT 1997, LNCS 1233, Springer (1997), 256--266.
+
+\bibitem{Vandebroek2026}
+B.~Vandebroek,
+\emph{Explicit Constants for Subexponential \#k-SAT: Quantitative Tensor Contraction, Sparsification and Sparse Networks},
+Preprint, alphaXiv \path{2611.subexponential-sat-tensor-contraction}, November 2026.
+
+\bibitem{Xylouris2011}
+T.~Xylouris,
+\emph{On the least prime in an arithmetic progression and estimates for the zeros of Dirichlet $L$-functions},
+Acta Arith.\ \textbf{150}(1) (2011), 65--91.
+
+\end{thebibliography}
+
+\end{document}

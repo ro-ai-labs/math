@@ -4,13 +4,13 @@ version: "v0.4"
 project:
   name: "ro-ai-labs/math"
   description: >-
-    Twelve mathematical manuscripts (prepared with AI research/drafting assistance from
+    Thirteen mathematical manuscripts (prepared with AI research/drafting assistance from
     Gemini 4 Neon and independent review by OpenAI GPT Astra 6.3), each with its own
-    isolated Lean 4.36.0 / Mathlib Lake package organized into two independent roots
-    (paper00 -> paper01, and standalone paper02 -> paper03 -> {paper04 -> paper05 ->
-    paper06, paper07 -> paper08 -> paper09 -> paper10 -> paper11}, sharing a single
-    .lake/packages Mathlib cache), plus Palomar/Comparator challenge specifications and
-    deterministic Python verification suites.
+    isolated Lean 4.36.0 / Mathlib Lake package organized into three independent roots
+    (paper00 -> paper01, standalone paper02 -> paper03 -> {paper04 -> paper05 ->
+    paper06, paper07 -> paper08 -> paper09 -> paper10 -> paper11}, and standalone
+    paper12, sharing a single .lake/packages Mathlib cache), plus Palomar/Comparator
+    challenge specifications and deterministic Python verification suites.
   authors:
     - "Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3"
   license: "MIT"
@@ -64,6 +64,10 @@ sources:
     authors: ["Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3"]
     id: "preprints/11-all-orders-weight-deformed-sczech-hida/all_orders_sczech_hida_families.pdf"
     type: "article"
+  - title: "Conditional Deterministic Subexponential Elliptic Curve Discrete Logarithms via Restricted-Table Tensor Contraction, Algebraic Twist-Lock Compression, and Model Crossover Thresholds"
+    authors: ["Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3"]
+    id: "preprints/12-deterministic-buffer-contracted-ecdlp/deterministic_buffer_contracted_ecdlp.pdf"
+    type: "article"
 
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
@@ -71,8 +75,8 @@ related_formalizations:
 
 status:
   scope: >-
-    Twelve isolated Lean 4.36.0 Lake packages under preprints/00-.../lean/ through
-    preprints/11-.../lean/ totaling 141 zero-sorry proof modules and 7,793
+    Thirteen isolated Lean 4.36.0 Lake packages under preprints/00-.../lean/ through
+    preprints/12-.../lean/ totaling 144 zero-sorry proof modules and 7,986
     kernel-audited theorem declarations (standard axioms only, zero native_decide):
     Paper 00 (3,480 decls / 118 modules),
     Paper 01 (144 decls / 2 modules, 60 public theorems, importing Paper 00),
@@ -91,7 +95,9 @@ status:
     Paper 10 (141 decls / 2 pure-kernel modules, 65 explicit public theorems/lemmas,
     importing Paper7, Paper8, and Paper9),
     Paper 11 (141 decls / 2 pure-kernel modules, 38 explicit source theorems/lemmas,
-    importing Paper7, Paper8, Paper9, and Paper10).
+    importing Paper7, Paper8, Paper9, and Paper10),
+    Paper 12 (193 decls / 3 pure-kernel modules, 59 public / 60 total explicit proof
+    declarations and 6 defs, standalone on mathlib).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -101,7 +107,7 @@ status:
 
 fidelity:
   divergences: >-
-    Every proof module across all twelve per-paper Lean packages compiles with zero
+    Every proof module across all thirteen per-paper Lean packages compiles with zero
     sorrys and standard axioms only (verified by each package's scripts/Audit.lean,
     with zero native_decide / Lean.ofReduceBool).
     Deliberate sorrys exist solely in the trusted challenge specification
@@ -192,8 +198,25 @@ fidelity:
     specializations, and corestriction mod 11^8 recovering r_Delta^pm(X) with
     zero opposite-parity leak are certified deterministically in
     weight_deformed_hida_families.py.
+    In Paper 12, Lean certifies the universal S_3 twist-lock theorem over any field
+    of characteristic != 2, mu_6 factor-base volume compression, exact m-step
+    affine-interval energy contraction and covering threshold, 2m-tuple zero-kernel
+    extension theorems (over 2-torsion-free abelian groups, F_n, and R) and 4m-tuple
+    single-base corollary, the local-ring unit theorem in F_n[X]/(X^n - 1), base-B
+    mod-3 leftmost binary search recovery and balanced left-query multiplicity in
+    {0, 1}, the Open-Terminal Rank Obstruction (rank = n), exact q-adic shifted
+    Cauchy SNF valuation theorems v_q(d_r) = 2r + 2v_q(r!) and
+    (q-1)v_q(d_r) + 2s_q(r) = 2qr, and model-specific crossover threshold
+    inequalities (59 public / 60 explicit proof declarations, 6 defs, 193 kernel
+    declarations enforced by Audit.lean), while the witness-counting bipartite
+    Linnik-NTT + complete RCB circuit construction (Lemma 5.2, Theorem 5.3) and
+    conditional deterministic 2^{O(b/(log b)^{1/4})} reduction (Theorem 6.6,
+    Corollary 6.7) are proved on paper explicitly conditional on Hypothesis 6.4
+    (STCO, not established by any cited theorem for the full input class) and
+    certified deterministically in standalone verify_paper12.py and test_paper12.py.
     Analytic proofs, exact cohomology censuses, and numerical L-value evaluations
-    outside Lean are documented in each paper's README.md and audited in python/.
+    outside Lean are documented in each paper's README.md and audited in python/ or
+    each standalone preprint directory.
 
 review:
   status: "self-audited"
