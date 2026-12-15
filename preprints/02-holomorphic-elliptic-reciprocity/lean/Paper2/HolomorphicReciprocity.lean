@@ -4475,8 +4475,9 @@ end LargeValueShellsAndPrincipalNorm3
 
 Formalizes the exact involution-dual shift factorizations (both odd-`a` and even-`a` cases,
 valid across arbitrary commutative integral domains including composite moduli with
-`gcd(a, b, c) > 1`), the elementary `2 × 2` Euclidean-step matrix entry bounds (`≤ 9 |c_j|/|c_{j+1}|`)
-and telescoping product cancellation, and the Stage-2 effective bootstrap, discrete shell locking,
+`gcd(a, b, c) > 1`), the unimodular determinant-telescoping all-moduli bound `K₀(δ) = 32 I / δ`
+(`B_all(δ) = O(δ⁻² log²(1/δ))`), the matching hyperbolic quadratic-form lower bound
+(`Q(x, y) = x² - 2 θ x y - 2 y²`), and the Stage-2 effective bootstrap, discrete shell locking,
 and sharpness inequalities for the `c_t = 1 - 12 m t` family. -/
 
 section GeneralInverseTheorem
@@ -4529,88 +4530,180 @@ theorem unified_ab_involution_dual_factorization {R : Type*} [CommRing R] [IsDom
         sub_eq_zero.mp ((mul_eq_zero.mp hmid2).resolve_left h2ne)
       linear_combination h2 + t * hmid
 
-/-- **Euclidean-Step Matrix Entry Bounds and Quotient-Cancellation Inequality**:
-Certifies the real-algebraic entry bounds for every step `E_j` of the `O(log N(c))`
-Eisenstein–Euclidean algorithm (`≤ 2 C/C'` odd, `≤ 5 C/C'` even, `≤ 9 C/C'` corner), together
-with the quotient-inversion step `|a| |b| ≤ (4 I · 18^(I - 1)) / (√3 · δ)` when `Q ≥ δ C / (2 I)`
-and `C ≥ 4 I / (√3 · δ)`. -/
-theorem euclidean_step_matrix_entry_bounds :
-    (∀ C C' a : ℝ, 0 < C' → C' ≤ a → a < C →
-      (C / a + 1 ≤ 2 * (C / C')) ∧
-      (a / C' + 1 ≤ 2 * (C / C')) ∧
-      (1 + (C / a + 1) * (a / C' + 1) ≤ 5 * (C / C'))) ∧
-    (∀ C C' r : ℝ, 0 < C' → C' ≤ 2 * r → r < (2 / 5 : ℝ) * C → C' < C →
-      let Mq := C / r + 2
-      let Mmu := 1 + r / C'
-      let P := Mmu * Mq
-      (Mq ≤ 4 * (C / C')) ∧
-      (1 + Mq ≤ 5 * (C / C')) ∧
-      (1 + P ≤ 7 * (C / C')) ∧
-      (Mmu + (1 + P) ≤ 9 * (C / C'))) ∧
-    (∀ C Ci Q δ I Bpow : ℝ, 0 < C → 0 < Ci → 0 < δ → 1 ≤ I → 0 < Bpow →
-      Q ≥ δ * C / (2 * I) → C ≥ 4 * I / (Real.sqrt 3 * δ) →
-      (0 < Real.sqrt 3 * Q - 1) ∧
-      ((Ci / (Real.sqrt 3 * Q - 1)) * (Bpow * (C / Ci)) ≤
-        4 * I * Bpow / (Real.sqrt 3 * δ))) := by
-  have hsq3_pos : (0 : ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
-  refine ⟨?_, ?_, ?_⟩
-  · intro C C' a hC' hC'a haC
-    have ha_pos : 0 < a := lt_of_lt_of_le hC' hC'a
-    have h1 : C / a ≤ C / C' := div_le_div_of_nonneg_left (by linarith) hC' hC'a
-    have h2 : a / C' ≤ C / C' := div_le_div_of_nonneg_right (le_of_lt haC) (le_of_lt hC')
-    have h3 : (1 : ℝ) ≤ C / C' := (one_le_div hC').mpr (by linarith)
-    have hprod : (C / a) * (a / C') = C / C' := by field_simp [ne_of_gt ha_pos, ne_of_gt hC']
-    refine ⟨by linarith, by linarith, ?_⟩
-    nlinarith [h1, h2, h3, hprod]
-  · intro C C' r hC' hC'2r hrC hC'C
+/-- **Determinant-Telescoping All-Moduli Bound (`K₀(δ) = 32 I / δ`)**:
+Certifies both the exact unimodular convergent-difference identities over any commutative ring `R`
+and the real-algebraic constant `2 (1 + s)² / (√3 (1 - s)) < 32` at `s = √19 / 5`, proving
+`|e_i| |D_i| < 32 I / δ` directly from the geometric-series convergent bounds. -/
+theorem euclidean_determinant_telescoping_bound :
+    (∀ {R : Type*} [CommRing R] (a0 c0 ej fj bj vj mj eps : R),
+      ej * vj - fj * bj = eps →
+      let Dj := ej * a0 + fj * c0
+      let cj := bj * a0 + vj * c0
+      let cj1 := cj - mj * Dj
+      let bj1 := bj - mj * ej
+      ej * cj - bj * Dj = eps * c0 ∧
+      bj1 * cj - bj * cj1 = -mj * (ej * cj - bj * Dj)) ∧
+    (let s : ℝ := Real.sqrt 19 / 5
+     0 < s ∧ s < 1 ∧
+     2 * (1 + s) / (1 - s ^ 2) = 2 / (1 - s) ∧
+     1 + 2 * s / (1 - s) = (1 + s) / (1 - s) ∧
+     2 * (1 + s) ^ 2 / (Real.sqrt 3 * (1 - s)) < 32 ∧
+     ∀ C Ci Q δ I ei Di : ℝ,
+       0 < C → 0 < Ci → 0 < δ → 1 ≤ I → 0 ≤ ei → 0 ≤ Di →
+       Q ≥ δ * C / (2 * I) →
+       ei ≤ ((1 + s) / (1 - s)) * (C / Ci) →
+       Real.sqrt 3 * Q * Di ≤ (1 + s) * Ci →
+       ei * Di < 32 * I / δ) := by
+  refine ⟨?_, ?_⟩
+  · intro R _ a0 c0 ej fj bj vj mj eps hdet
     dsimp only
-    have hr_pos : 0 < r := by linarith
-    have hC_pos : 0 < C := lt_trans hC' hC'C
-    have hCr : C / r ≤ 2 * (C / C') := by
-      have : C / (2 * r) ≤ C / C' := div_le_div_of_nonneg_left (le_of_lt hC_pos) hC' hC'2r
-      have hdiv : C / (2 * r) = (C / r) / 2 := by ring
+    constructor
+    · linear_combination c0 * hdet
+    · ring
+  · dsimp only
+    set s : ℝ := Real.sqrt 19 / 5
+    have hsq19_pos : (0 : ℝ) < Real.sqrt 19 := Real.sqrt_pos.mpr (by norm_num)
+    have hsq19_sq : Real.sqrt 19 ^ 2 = 19 := Real.sq_sqrt (by norm_num)
+    have hsq3_pos : (0 : ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
+    have hsq3_sq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+    have hs_pos : 0 < s := by positivity
+    have hs_lt1 : s < 1 := by
+      have : Real.sqrt 19 < 5 := by nlinarith only [hsq19_sq, hsq19_pos]
+      dsimp only [s]
       linarith
-    have hrC' : r / C' ≤ (2 / 5 : ℝ) * (C / C') := by
-      have : r / C' < ((2 / 5 : ℝ) * C) / C' := div_lt_div_of_pos_right hrC hC'
-      have hdiv : ((2 / 5 : ℝ) * C) / C' = (2 / 5 : ℝ) * (C / C') := by ring
+    have h1ms_pos : 0 < 1 - s := by linarith
+    have h1ps_pos : 0 < 1 + s := by linarith
+    have h1ms2_ne : 1 - s ^ 2 ≠ 0 := by nlinarith only [hs_pos, hs_lt1]
+    have h1ms_ne : 1 - s ≠ 0 := ne_of_gt h1ms_pos
+    have hcancel1 : 2 * (1 + s) / (1 - s ^ 2) = 2 / (1 - s) := by
+      field_simp [h1ms2_ne, h1ms_ne]
+      ring
+    have hcancel2 : 1 + 2 * s / (1 - s) = (1 + s) / (1 - s) := by
+      field_simp [h1ms_ne]
+      ring
+    -- Exact algebraic proof of 2(1 + s)² / (√3 (1 - s)) < 32 at s = √19 / 5
+    have hconst : 2 * (1 + s) ^ 2 / (Real.sqrt 3 * (1 - s)) < 32 := by
+      rw [div_lt_iff₀ (by positivity : (0 : ℝ) < Real.sqrt 3 * (1 - s))]
+      have hsq19_lt : (192880 : ℝ) * Real.sqrt 19 < 840964 := by
+        nlinarith only [hsq19_sq, hsq19_pos]
+      have h5m_pos : (0 : ℝ) < 5 - Real.sqrt 19 := by nlinarith only [hsq19_sq, hsq19_pos]
+      have hstep : 44 + 10 * Real.sqrt 19 < 80 * Real.sqrt 3 * (5 - Real.sqrt 19) := by
+        have hsq : (44 + 10 * Real.sqrt 19) ^ 2 < (80 * Real.sqrt 3 * (5 - Real.sqrt 19)) ^ 2 := by
+          have hl : (44 + 10 * Real.sqrt 19) ^ 2 = 3836 + 880 * Real.sqrt 19 := by
+            calc (44 + 10 * Real.sqrt 19) ^ 2
+                = 1936 + 880 * Real.sqrt 19 + 100 * Real.sqrt 19 ^ 2 := by ring
+              _ = 3836 + 880 * Real.sqrt 19 := by rw [hsq19_sq]; ring
+          have hr : (80 * Real.sqrt 3 * (5 - Real.sqrt 19)) ^ 2 =
+              844800 - 192000 * Real.sqrt 19 := by
+            calc (80 * Real.sqrt 3 * (5 - Real.sqrt 19)) ^ 2
+                = 6400 * Real.sqrt 3 ^ 2 * (25 - 10 * Real.sqrt 19 + Real.sqrt 19 ^ 2) := by ring
+              _ = 6400 * 3 * (25 - 10 * Real.sqrt 19 + 19) := by rw [hsq3_sq, hsq19_sq]
+              _ = 844800 - 192000 * Real.sqrt 19 := by ring
+          linarith only [hl, hr, hsq19_lt]
+        have hpos_r : (0 : ℝ) < 80 * Real.sqrt 3 * (5 - Real.sqrt 19) := by positivity
+        nlinarith only [hsq, hpos_r, hsq19_pos]
+      have hlhs : 2 * (1 + s) ^ 2 = 2 * (44 + 10 * Real.sqrt 19) / 25 := by
+        dsimp only [s]
+        calc 2 * (1 + Real.sqrt 19 / 5) ^ 2
+            = 2 * (25 + 10 * Real.sqrt 19 + Real.sqrt 19 ^ 2) / 25 := by ring
+          _ = 2 * (44 + 10 * Real.sqrt 19) / 25 := by rw [hsq19_sq]; ring
+      have hrhs : 32 * (Real.sqrt 3 * (1 - s)) = 2 * (80 * Real.sqrt 3 * (5 - Real.sqrt 19)) / 25 := by
+        dsimp only [s]; ring
       linarith
-    have h1 : (1 : ℝ) ≤ C / C' := (one_le_div hC').mpr (le_of_lt hC'C)
-    have hprod : (r / C') * (C / r) = C / C' := by field_simp [ne_of_gt hr_pos, ne_of_gt hC']
-    have hP : (1 + r / C') * (C / r + 2) ≤ (29 / 5 : ℝ) * (C / C') := by
-      have hexp : (1 + r / C') * (C / r + 2) = C / r + 2 + (r / C') * (C / r) + 2 * (r / C') := by ring
-      rw [hexp, hprod]
-      linarith
-    refine ⟨by linarith, by linarith, by linarith, by linarith⟩
-  · intro C Ci Q δ I Bpow hC hCi hδ hI hBpow hQ hC_lo
-    have hsq3Q : Real.sqrt 3 * Q ≥ Real.sqrt 3 * δ * C / (2 * I) := by
-      have := mul_le_mul_of_nonneg_left hQ (le_of_lt hsq3_pos)
-      linarith [show Real.sqrt 3 * (δ * C / (2 * I)) = Real.sqrt 3 * δ * C / (2 * I) by ring]
-    have hsq3Q_ge2 : Real.sqrt 3 * Q ≥ 2 := by
-      have h1 : Real.sqrt 3 * δ * C ≥ 4 * I := by
-        have hpos : 0 < Real.sqrt 3 * δ := mul_pos hsq3_pos hδ
-        have := (div_le_iff₀ hpos).mp hC_lo
+    refine ⟨hs_pos, hs_lt1, hcancel1, hcancel2, hconst, ?_⟩
+    intro C Ci Q δ I ei Di hC hCi hδ hI hei hDi hQ hei_bd hDi_bd
+    have hQ_pos : 0 < Q := lt_of_lt_of_le (by positivity) hQ
+    have hDi_le : Di ≤ 2 * (1 + s) * I * Ci / (Real.sqrt 3 * δ * C) := by
+      have h1 : Real.sqrt 3 * (δ * C / (2 * I)) * Di ≤ (1 + s) * Ci := by
+        have := mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hQ (le_of_lt hsq3_pos)) hDi
         linarith
-      have h2 : Real.sqrt 3 * δ * C / (2 * I) ≥ 2 := by
-        rw [ge_iff_le, le_div_iff₀ (by linarith : (0 : ℝ) < 2 * I)]
-        linarith
+      rw [le_div_iff₀ (by positivity : (0 : ℝ) < Real.sqrt 3 * δ * C)]
+      have h2 : (Real.sqrt 3 * (δ * C / (2 * I)) * Di) * (2 * I) =
+          Di * (Real.sqrt 3 * δ * C) := by
+        field_simp [(by linarith : (2 * I : ℝ) ≠ 0)]
+      have h3 := mul_le_mul_of_nonneg_right h1 (by linarith : (0 : ℝ) ≤ 2 * I)
       linarith
-    have hden_ge : Real.sqrt 3 * Q - 1 ≥ Real.sqrt 3 * δ * C / (4 * I) := by
-      have hhalf : (Real.sqrt 3 * δ * C / (2 * I)) / 2 = Real.sqrt 3 * δ * C / (4 * I) := by ring
-      linarith
-    have hden_pos : 0 < Real.sqrt 3 * Q - 1 := by linarith
-    refine ⟨hden_pos, ?_⟩
-    have hcancel : (Ci / (Real.sqrt 3 * Q - 1)) * (Bpow * (C / Ci)) =
-        Bpow * C / (Real.sqrt 3 * Q - 1) := by
-      field_simp [ne_of_gt hCi, ne_of_gt hden_pos]
-    rw [hcancel]
-    have hnum_pos : 0 < Real.sqrt 3 * δ * C / (4 * I) := by positivity
-    have hstep : Bpow * C / (Real.sqrt 3 * Q - 1) ≤
-        Bpow * C / (Real.sqrt 3 * δ * C / (4 * I)) :=
-      div_le_div_of_nonneg_left (by positivity) hnum_pos hden_ge
-    have hsimp : Bpow * C / (Real.sqrt 3 * δ * C / (4 * I)) =
-        4 * I * Bpow / (Real.sqrt 3 * δ) := by
-      field_simp [ne_of_gt hC, ne_of_gt hsq3_pos, ne_of_gt hδ, (by linarith : (4 * I : ℝ) ≠ 0)]
+    have hprod_le : ei * Di ≤
+        ((1 + s) / (1 - s) * (C / Ci)) * (2 * (1 + s) * I * Ci / (Real.sqrt 3 * δ * C)) :=
+      mul_le_mul hei_bd hDi_le hDi (by positivity)
+    have hprod_eq :
+        ((1 + s) / (1 - s) * (C / Ci)) * (2 * (1 + s) * I * Ci / (Real.sqrt 3 * δ * C)) =
+        (2 * (1 + s) ^ 2 / (Real.sqrt 3 * (1 - s))) * (I / δ) := by
+      field_simp [ne_of_gt hC, ne_of_gt hCi, ne_of_gt hδ, ne_of_gt hsq3_pos, h1ms_ne]
+    have hstrict : (2 * (1 + s) ^ 2 / (Real.sqrt 3 * (1 - s))) * (I / δ) < 32 * (I / δ) :=
+      mul_lt_mul_of_pos_right hconst (by positivity)
+    have hrhs_eq : 32 * (I / δ) = 32 * I / δ := by ring
     linarith
+
+/-- **Hyperbolic Quadratic-Form Lower Bound (`B_all(δ) > log₉²(1/δ) / (8100 δ²)`)**:
+Certifies the complete algebraic and real-inequality backbone of the matching all-moduli lower
+bound via the unimodular shear recurrence `y' = y + θ x`, `x' = x + 2 θ y'` preserving
+`Q(x, y) = x² - 2 θ x y - 2 y²`:
+1. Over any commutative ring `R`, `Q(x, y) = (x - θ y)² - (θ² + 2) y²`, `Q(x', y') = Q(x, y)`,
+   `a = b x - d y` implies `y² Q(d, b) = b² Q(x, y) - 2 a b (x - θ y) + a²`, and two steps obey
+   the Cayley–Hamilton recurrence `y'' = (2 + 2 θ²) y' - y`.
+2. Over `ℤ`, `19` is not an integer square (so `θ² + 2` is not a square in `ℚ(ω)` and `Q(d, b) ≠ 0`
+   for `b ≠ 0`).
+3. Over `ℝ`, `6 < √52 - 1` and `√52 + 1 < 9` (yielding `6 < C_{n+2}/C_{n+1} < 9`), and
+   `(2 √19 + 1) / 100 + √(3 √19) / 5 < 83 / 100 < 1` (forcing `H(x_n mod y_n, y_n) ≥ C_n² / 100`). -/
+theorem hyperbolic_quadratic_form_lower_bound :
+    (∀ {R : Type*} [CommRing R] (θ x y a b d : R),
+      let Q : R → R → R := fun u v => u ^ 2 - 2 * θ * u * v - 2 * v ^ 2
+      let y1 := y + θ * x
+      let x1 := x + 2 * θ * y1
+      let y2 := y1 + θ * x1
+      Q x y = (x - θ * y) ^ 2 - (θ ^ 2 + 2) * y ^ 2 ∧
+      Q x1 y1 = Q x y ∧
+      y2 = (2 + 2 * θ ^ 2) * y1 - y ∧
+      (a = b * x - d * y →
+        y ^ 2 * Q d b = b ^ 2 * Q x y - 2 * a * b * (x - θ * y) + a ^ 2)) ∧
+    (∀ k : ℤ, k ^ 2 ≠ 19) ∧
+    (6 < Real.sqrt 52 - 1 ∧ Real.sqrt 52 + 1 < 9 ∧
+      (2 * Real.sqrt 19 + 1) / 100 + Real.sqrt (3 * Real.sqrt 19) / 5 < 83 / 100) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro R _ θ x y a b d
+    dsimp only
+    refine ⟨by ring, by ring, by ring, ?_⟩
+    intro ha
+    rw [ha]
+    ring
+  · intro k hk
+    by_cases h1 : k ≤ -5
+    · nlinarith
+    · by_cases h2 : 5 ≤ k
+      · nlinarith
+      · have hrange : k = -4 ∨ k = -3 ∨ k = -2 ∨ k = -1 ∨ k = 0 ∨
+            k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 := by omega
+        rcases hrange with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+          norm_num at hk
+  · have hsq52_pos : (0 : ℝ) < Real.sqrt 52 := Real.sqrt_pos.mpr (by norm_num)
+    have hsq52_sq : Real.sqrt 52 ^ 2 = 52 := Real.sq_sqrt (by norm_num)
+    have hsq19_pos : (0 : ℝ) < Real.sqrt 19 := Real.sqrt_pos.mpr (by norm_num)
+    have hsq19_sq : Real.sqrt 19 ^ 2 = 19 := Real.sq_sqrt (by norm_num)
+    have h3sq19_nonneg : (0 : ℝ) ≤ 3 * Real.sqrt 19 := by positivity
+    have hsq_3sq19_pos : (0 : ℝ) < Real.sqrt (3 * Real.sqrt 19) :=
+      Real.sqrt_pos.mpr (by positivity)
+    have hsq_3sq19_sq : Real.sqrt (3 * Real.sqrt 19) ^ 2 = 3 * Real.sqrt 19 :=
+      Real.sq_sqrt h3sq19_nonneg
+    refine ⟨?_, ?_, ?_⟩
+    · nlinarith only [hsq52_sq, hsq52_pos]
+    · nlinarith only [hsq52_sq, hsq52_pos]
+    · have h191 : (191 : ℝ) * Real.sqrt 19 < 850 := by nlinarith only [hsq19_sq, hsq19_pos]
+      have h41 : (0 : ℝ) < 41 - Real.sqrt 19 := by nlinarith only [hsq19_sq, hsq19_pos]
+      have hsq : (10 * Real.sqrt (3 * Real.sqrt 19)) ^ 2 < (41 - Real.sqrt 19) ^ 2 := by
+        have hl : (10 * Real.sqrt (3 * Real.sqrt 19)) ^ 2 = 300 * Real.sqrt 19 := by
+          calc (10 * Real.sqrt (3 * Real.sqrt 19)) ^ 2
+              = 100 * Real.sqrt (3 * Real.sqrt 19) ^ 2 := by ring
+            _ = 300 * Real.sqrt 19 := by rw [hsq_3sq19_sq]; ring
+        have hr : (41 - Real.sqrt 19) ^ 2 = 1700 - 82 * Real.sqrt 19 := by
+          calc (41 - Real.sqrt 19) ^ 2
+              = 1681 - 82 * Real.sqrt 19 + Real.sqrt 19 ^ 2 := by ring
+            _ = 1700 - 82 * Real.sqrt 19 := by rw [hsq19_sq]; ring
+        linarith only [hl, hr, h191]
+      have h10 : 10 * Real.sqrt (3 * Real.sqrt 19) < 41 - Real.sqrt 19 := by
+        nlinarith only [hsq, h41, hsq_3sq19_pos]
+      linarith only [h10]
 
 /-- **Stage-2 Effective Bootstrap, Discrete Shell Locking, and Sharpness Family Inequalities**:
 Certifies the real-algebraic inequalities turning the polynomial Stage-1 bound into the exact

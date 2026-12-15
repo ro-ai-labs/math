@@ -54,12 +54,18 @@ Verifies the core computational claims of the main manuscript (Sections 2-5) acr
   7. Unified (a, b)-quasi-periodicity & general Eisenstein inverse theorem
      (Theorems 3.14-3.15):
      - Exact shift formulas and uniform remainder bounds across all 6 unit classes
-       eps_c in mu_6, all parities, all P^1(F_3) active/inactive classes, and
+       eps_c in mu_6, all parities, all P^1(F_3) active/inactive classes, the
+       F_4 odd-(b, d_1) witness (c=-5, A=7, b=theta, d=1, a=12-7w), and
        non-coprime composite-modulus triples g = gcd(a, b, c) > 1;
-     - Explicit 2x2 GL_2(Z[omega]) Euclidean-step matrix entry bounds
-       ||E_j||_inf <= 9*|c_j|/|c_{j+1}| across prime and composite moduli;
+     - Determinant-telescoping convergent bounds |e_j*c_j - b_j*D_j| = |c_0|,
+       |b_j| <= (2/(1-s))*|c_0|/|c_j|, |e_j| <= ((1+s)/(1-s))*|c_0|/|c_j| across
+       prime and composite moduli;
+     - Hyperbolic quadratic-form lower-bound shear recurrence through n = 60
+       (Q(x_n, y_n) = 6 - 4*w, J_+ = -n*w^2, 6 < C_{n+1}/C_n < 9, proving
+       B_all(delta) >= log_9^2(1/delta)/(8100*delta^2));
      - Exact sharpness family c_t = 1 - 12*m*t across all Eisenstein norms m <= 100
-       (N(J_+(a/b, c_t)) = N(J_+(b/(a/2), c_t)) = 12*m*t^2 identically);
+       (N(J_+(a/b, c_t)) = N(J_+(b/(a/2), c_t)) = 12*m*t^2 identically, plus
+       exact m=3, t=1, c=-35 uniqueness check confirming 6 unit multiples of (2, theta));
      - Exhaustive large-value discrete shell locking at delta = 1/10 on
        N(c) = 14,503 (all 48 classes with |J_+|/|c| >= 1/10 locked strictly onto
        active minimal pairs with N*(a, b) in {1, 3, 4, 7}, plus all 72 classes
@@ -1745,19 +1751,36 @@ def verify_unified_qp_and_inverse_theorem(quick: bool = False) -> dict[str, Any]
 
     assert qp_noncoprime >= (10 if quick else 25)
 
-    # --- 2. Stage-1 Euclidean step 2x2 matrix entry bounds ||E_j||_inf <= 9 |c_j|/|c_{j+1}| ---
+    # Explicit F_4 odd-(b, d_1) inactive-odd regression witness: c=-5, A=7, b=theta, d=1, a=12-7*w
+    f4_c, f4_A, f4_b, f4_d, f4_a = (-5, 0), (7, 0), _THETA, (1, 0), (12, -7)
+    assert ez_sub(ez_mul(f4_b, f4_A), ez_mul(f4_d, f4_c)) == f4_a
+    assert (not ez_is_even(f4_a)) and (not ez_is_even(f4_b)) and (not ez_is_even(f4_d))
+    f4_Mc = ez_mul(ez_mul(_TWO_THETA, f4_a), f4_b)
+    f4_MA = ez_mul(ez_mul(_TWO_THETA, f4_a), f4_d)
+    assert eval_j_neg3_euclidean(f4_A, f4_c)[0] == eval_j_neg3_euclidean(
+        ez_add(f4_A, f4_MA), ez_add(f4_c, f4_Mc)
+    )[0]
+
+    # --- 2. Stage-1 determinant-telescoping convergent bounds (Theorem 3.15(1)) ---
+    s_con = math.sqrt(19.0) / 5.0
+    b_bound_fac = 2.0 / (1.0 - s_con)
+    e_bound_fac = (1.0 + s_con) / (1.0 - s_con)
     mat_moduli = ((13, 6), (25, 0), (35, 0)) if quick else ((13, 6), (25, 0), (35, 0), (37, 12), (49, 0), (55, 18))
     mat_pairs = 0
-    max_mat_ratio = 0.0
+    max_b_ratio = 0.0
+    max_e_ratio = 0.0
     for c_mod in mat_moduli:
+        C0 = math.sqrt(ez_norm(c_mod))
         for k in canonical_residues(c_mod):
             if ez_norm(ez_gcd(k, c_mod)) != 1:
                 continue
             alift = positive_branch_lift(k, c_mod)
             _, a_cur = ez_divmod_nearest(alift, ez_mul(_THETA, c_mod))
             c_cur = c_mod
+            u11, u12, u21, u22 = (1, 0), (0, 0), (0, 0), (1, 0)
             while ez_norm(c_cur) > 1 and ez_norm(a_cur) > 1:
                 na, nc = ez_norm(a_cur), ez_norm(c_cur)
+                Cj = math.sqrt(nc)
                 if 25 * na > 19 * nc:
                     best_eta = _UNITS[0]
                     best_r = ez_sub(a_cur, ez_mul(best_eta, c_cur))
@@ -1767,6 +1790,9 @@ def verify_unified_qp_and_inverse_theorem(quick: bool = False) -> dict[str, Any]
                         nr_cand = ez_norm(r_cand)
                         if nr_cand < best_nr:
                             best_eta, best_r, best_nr = eta, r_cand, nr_cand
+                    ej = ez_sub(u11, ez_mul(best_eta, u21))
+                    bj = u21
+                    Dj = best_r
                     q_st, c_next = ez_divmod_nearest(c_cur, ez_mul(_TWO_THETA, best_r))
                     a_raw = ez_add(ez_mul(best_eta, c_next), best_r)
                     m_st, a_next = ez_divmod_nearest(a_raw, ez_mul(_THETA, c_next))
@@ -1777,11 +1803,13 @@ def verify_unified_qp_and_inverse_theorem(quick: bool = False) -> dict[str, Any]
                     e21 = ez_sub((0, 0), t2q)
                     e22 = ez_add((1, 0), ez_mul(best_eta, t2q))
                 elif not ez_is_even(a_cur):
+                    ej, bj, Dj = u11, u21, a_cur
                     c_next = a_cur
                     m_st, a_next = ez_divmod_nearest(c_cur, ez_mul(_THETA, c_next))
                     e11 = ez_sub((0, 0), ez_mul(_THETA, m_st))
                     e12, e21, e22 = (1, 0), (1, 0), (0, 0)
                 else:
+                    ej, bj, Dj = u11, u21, a_cur
                     q_st, c_next = ez_divmod_nearest(c_cur, ez_mul(_THETA, a_cur))
                     m_st, a_next = ez_divmod_nearest(a_cur, ez_mul(_THETA, c_next))
                     th_q = ez_mul(_THETA, q_st)
@@ -1792,14 +1820,76 @@ def verify_unified_qp_and_inverse_theorem(quick: bool = False) -> dict[str, Any]
                     e22 = (1, 0)
                 assert ez_add(ez_mul(e11, a_cur), ez_mul(e12, c_cur)) == a_next
                 assert ez_add(ez_mul(e21, a_cur), ez_mul(e22, c_cur)) == c_next
-                det_e = ez_sub(ez_mul(e11, e22), ez_mul(e12, e21))
-                assert det_e in ((1, 0), (-1, 0))
-                ratio_c = math.sqrt(nc) / math.sqrt(ez_norm(c_next))
-                e_inf = max(math.sqrt(ez_norm(e)) for e in (e11, e12, e21, e22))
-                max_mat_ratio = max(max_mat_ratio, e_inf / ratio_c)
-                assert e_inf <= 9.0 * ratio_c + 1e-12
+                assert ez_norm(ez_sub(ez_mul(ej, c_cur), ez_mul(bj, Dj))) == ez_norm(c_mod)
+                br = math.sqrt(ez_norm(bj)) / (C0 / Cj)
+                er = math.sqrt(ez_norm(ej)) / (C0 / Cj)
+                max_b_ratio = max(max_b_ratio, br)
+                max_e_ratio = max(max_e_ratio, er)
+                assert br <= b_bound_fac + 1e-12
+                assert er <= e_bound_fac + 1e-12
+                nu11 = ez_add(ez_mul(e11, u11), ez_mul(e12, u21))
+                nu12 = ez_add(ez_mul(e11, u12), ez_mul(e12, u22))
+                nu21 = ez_add(ez_mul(e21, u11), ez_mul(e22, u21))
+                nu22 = ez_add(ez_mul(e21, u12), ez_mul(e22, u22))
+                u11, u12, u21, u22 = nu11, nu12, nu21, nu22
                 a_cur, c_cur = a_next, c_next
             mat_pairs += 1
+
+    # --- 2b. Hyperbolic quadratic-form lower-bound shear recurrence (Theorem 3.15(2)) ---
+    def _Q_form(u: EZ, v: EZ) -> EZ:
+        return ez_sub(
+            ez_sub(ez_mul(u, u), ez_mul(ez_mul(_TWO_THETA, u), v)),
+            ez_mul((2, 0), ez_mul(v, v)),
+        )
+
+    hyp_steps = 25 if quick else 60
+    hx, hy = (-2, 0), (1, 0)
+    Q0 = _Q_form(hx, hy)
+    assert Q0 == (6, -4) and ez_norm(Q0) == 76
+    C_prev: float | None = None
+    first_three_norms: list[int] = []
+    for n_step in range(1, hyp_steps + 1):
+        hy = ez_add(hy, ez_mul(_THETA, hx))
+        hx = ez_add(hx, ez_mul(_TWO_THETA, hy))
+        assert _Q_form(hx, hy) == Q0
+        assert ez_is_even(hx) and (hx[0] + hx[1]) % 3 == 1
+        assert eps_mod_2theta(hy) == (1, 0)
+        assert ez_norm(ez_gcd(hx, hy)) == 1
+        val_h = eval_j_neg3_euclidean(hx, hy)[0]
+        assert val_h == (n_step, n_step)  # -n * omega^2 = (n, n)
+        ny = ez_norm(hy)
+        if n_step <= 3:
+            first_three_norms.append(ny)
+        Cn = math.sqrt(ny)
+        if C_prev is not None:
+            ratio_h = Cn / C_prev
+            assert 6.0 < ratio_h < 9.0
+        C_prev = Cn
+    assert first_three_norms == [7, 367, 19081]
+
+    # Small-modulus m=3, t=1, c=-35 contrast check (exact 6 unit multiples of (2, theta) with N(u)N(v)<=12)
+    c35: EZ = (-35, 0)
+    k35 = ez_mul((2, 0), _ez_mod_inv(_THETA, c35))
+    v35 = eval_j_neg3_euclidean(positive_branch_lift(k35, c35), c35)[0]
+    assert ez_norm(v35) == 36
+    min_pairs_35 = []
+    for u0 in range(-4, 5):
+        for u1 in range(-4, 5):
+            u_z = (u0, u1)
+            nu_z = ez_norm(u_z)
+            if nu_z == 0 or nu_z > 12:
+                continue
+            for v0 in range(-4, 5):
+                for v1 in range(-4, 5):
+                    v_z = (v0, v1)
+                    nv_z = ez_norm(v_z)
+                    if nv_z == 0 or nu_z * nv_z > 12:
+                        continue
+                    diff35 = ez_sub(ez_mul(v_z, k35), u_z)
+                    if diff35[0] % 35 == 0 and diff35[1] % 35 == 0:
+                        min_pairs_35.append((u_z, v_z))
+    assert len(min_pairs_35) == 6
+    assert set(min_pairs_35) == {(ez_mul(u, (2, 0)), ez_mul(u, _THETA)) for u in _UNITS}
 
     # --- 3. Exact sharpness family c_t = 1 - 12*m*t across all Eisenstein norms ---
     m_cap = 30 if quick else 100
@@ -1920,7 +2010,9 @@ def verify_unified_qp_and_inverse_theorem(quick: bool = False) -> dict[str, Any]
         "qp_inactive": qp_inactive,
         "qp_noncoprime": qp_noncoprime,
         "mat_pairs": mat_pairs,
-        "max_mat_ratio": max_mat_ratio,
+        "max_b_ratio": max_b_ratio,
+        "max_e_ratio": max_e_ratio,
+        "hyp_steps": hyp_steps,
         "sharp_norms": len(sharp_norms),
         "sharp_checks": sharp_checks,
         "spec_modulus_norm": Nc_spec,
@@ -1993,9 +2085,10 @@ def main() -> None:
     r7 = verify_unified_qp_and_inverse_theorem(quick=args.quick)
     print(
         f"[7/7] Theorems 3.14-3.15 unified (a,b)-QP & inverse theorem: "
-        f"{r7['qp_pairs']} pairs ({r7['qp_shifts']} exact shifts, {r7['qp_noncoprime']} non-coprime g>1), "
-        f"matrix bound {r7['max_mat_ratio']:.3f}<=9 ({r7['mat_pairs']:,} pairs), "
-        f"sharpness {r7['sharp_norms']} norms ({r7['sharp_checks']} exact checks), "
+        f"{r7['qp_pairs']} pairs ({r7['qp_shifts']} exact shifts, {r7['qp_noncoprime']} non-coprime g>1, F_4 witness), "
+        f"det bounds |b|/{r7['max_b_ratio']:.3f} |e|/{r7['max_e_ratio']:.3f} ({r7['mat_pairs']:,} pairs), "
+        f"hyp Q-form n=1..{r7['hyp_steps']}, "
+        f"sharpness {r7['sharp_norms']} norms ({r7['sharp_checks']} checks + c=-35), "
         f"N={r7['spec_modulus_norm']:,} shells ({r7['spec_large_count']} classes), "
         f"composite g=2-w ({r7['comp_noncoprime_classes']}/5)"
     )
