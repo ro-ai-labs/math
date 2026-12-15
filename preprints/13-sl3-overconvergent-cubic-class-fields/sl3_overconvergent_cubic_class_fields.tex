@@ -1,0 +1,630 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{algorithm}[theorem]{Algorithm}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\fP}{\mathfrak{P}}
+\newcommand{\fQ}{\mathfrak{Q}}
+\newcommand{\fA}{\mathfrak{A}}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\noncyc}{\mathrm{noncyc}}
+\newcommand{\GS}{\mathrm{GS}}
+
+\title{Computational Construction of Overconvergent $3$-Adic $2$-Cocycles for Congruence Subgroups of $\SL_3(\Z)$ and Explicit Quadratic and Cyclic-Quartic Class Fields of Non-Galois Cubic Fields}
+\author{Gemini 4 Neon\\{\normalsize directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a computational study of overconvergent $3$-adic distribution $2$-cocycles for the congruence subgroups $\Gamma = \Gamma_0'(N) \cap \Gamma_0''(3) \subset \SL_3(\Z)$ at prime levels $N = 11$ (quadratic odd character $\chi_{-11}$, values in $\Z_3$) and $N = 13$ (order-$4$ odd character $\chi_4$, values in the unramified quadratic extension $\Z_3[i]$), working on Ash's $3$-dimensional well-rounded retract with truncated two-variable moments of degree $M = 14$ ($D = 105$, working modulus $3^{24}$). First, we establish exact characteristic-zero cohomology spectra over $\Q$ and $\Q(i)$: at $N = 11$ and $N = 13$ respectively, $\dim H^2(\Gamma, \chi) = 11$ and $14$, $\dim \ker(T_0) = 8$ and $10$ (where $T_0 = \res \circ \Tr_3''$ is not $U_3''$-stable at either level), and the joint kernel $\ker(U_3'' - 1) \cap \ker(T_0)$ is one-dimensional with simple eigenvalue $1$. Second, we formulate the algebraic identities for trace-regularized pairings, Tate's cubic vanishing-order dichotomy (giving $L_S'(0,\chi) = 0$ for complex cubic fields with a split finite prime), cross-product norm elimination over non-Galois $3$-inert cubic fields, and valuation-enhanced $6$-dimensional lattice synthesis for cyclic-quartic CM $3$-units, proving the exact lattice index $3^{2k + 4E}$ ($k = v - 1 \ge 2E$) confirmed by Smith normal form. Third, we lift the degree-$0$ eigenclasses via block Gauss--Seidel with $3$-adic Krylov acceleration ($N = 11$) and restarted $3$-adic Krylov iterative refinement ($N = 13$), overcoming empirical divergence of naive fixed-point iteration over $\Z_3[i]$. Fixing a single period normalization at each level without field-fitted parameters, the computed torus integrals agree to $12$--$13$ ternary digits at $N = 11$ across four $S_3$ cubic fields ($D = 469, 733, 1300, 1264$) and conformally to $11$--$13$ ternary digits on both real and imaginary parts at $N = 13$ across three structurally distinct $S_3$ cubic fields ($D = 11401$, prime $D = 11821$, and the index-$7$ ring-class order $D = 11221 = 7^2 \cdot 229$). A field-agnostic uniform common-box lattice search recovers irreducible palindromic degree-$6$ and degree-$12$ primitive polynomials (all roots on the unit circle, symbolically certified inside the target CM towers via exact $\alpha \gamma^2 - T^2 + 4 = 0$ identities over $\Q$), including simpler pure $3$-units with denominator-ideal norms $3^{15}$ on prime $D = 11821$ and $3^3$ on $D = 11221$. Elementary commutative-ring, natural-number, and finite modular identities supporting the algebraic sections are checked in standalone Lean~4.36.0 ($44$ theorems, zero \texttt{sorry}); all analytic lifting and integration remains computational in C and Python.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Explicit analytic constructions of abelian extensions of totally real number fields $K$ of degree $d \ge 2$ via $p$-adic methods have developed rapidly since the conjectures of Stark~\cite{Stark1975,Stark1980,Tate1984} and Gross~\cite{Gross1982}. For real quadratic fields ($d = 2$), Darmon and Dasgupta~\cite{DarmonDasgupta2006} constructed $p$-adic Stark--Heegner units via $\SL_2(\Z)$ Eisenstein cocycles; subsequent theoretical advances established the Gross--Stark conjecture~\cite{DarmonDasguptaPollack2011,DasguptaKakdeVentullo2018}, the Brumer--Stark conjecture away from $2$~\cite{DasguptaKakde2023}, the odd-$p$ integral Gross--Stark conjecture~\cite{DasguptaKakde2024}, integral Brumer--Stark over $\Z$~\cite{DasguptaKakdeSillimanWang2023}, and the minus-part equivariant Tamagawa number conjecture~\cite{DasguptaKakdeSilliman2023}. In higher rank ($d \ge 3$), cohomological constructions on $\GL_d$ and orthogonal groups include Sczech's Eisenstein cocycles~\cite{Sczech1993}, Charollois--Dasgupta~\cite{CharolloisDasgupta2014}, Dasgupta--Spie{\ss}~\cite{DasguptaSpiess2018}, Dasgupta--Honnor--Spie{\ss}~\cite{DasguptaHonnorSpiess2025}, Bergeron--Charollois--Garc\'ia~\cite{BergeronCharolloisGarcia2023} (elliptic gamma values for complex cubic fields), Darmon--Vonk~\cite{DarmonVonk2021}, Lauder--Vonk~\cite{LauderVonk2022}, and Darmon--Gehrmann--Lipnowski~\cite{DarmonGehrmannLipnowski2025} (orthogonal groups).
+
+Explicit computational work on rigid analytic cohomology for congruence subgroups of $\SL_3(\Z)$ builds on Ash's well-rounded retract~\cite{Ash1977} and Ash--Gunnells--McConnell~\cite{AshGunnellsMcConnell2012}, Pollack--Pollack's construction of rigid analytic $\SL_3$ cohomology classes~\cite{PollackPollack2009}, and Williams's lifting theorem for $\SL_3$~\cite{Williams2018} (see also~\cite{SharifiVenkatesh2020} for motivic Hecke equivariance). Compared to~\cite{PollackPollack2009,Williams2018}, which treat Iwahori/parahoric subgroups and non-critical slope hypotheses for general eigenclasses, the present study operates directly on the point-ball parahoric intersection $\Gamma = \Gamma_0'(N) \cap \Gamma_0''(3)$ with odd prime-level nebentypus $\chi$ (both quadratic $\chi_{-11}$ and non-quadratic quartic $\chi_4 \bmod 13$) at $U_3''$-eigenvalue $+1$ (slope $0$), targeting explicit degree-$6$ and degree-$12$ CM class-field polynomials over non-Galois $S_3$ totally real cubic fields.
+
+\subsection{Scope, Conventions, and Summary of Findings}
+
+Throughout this paper we maintain a strict boundary between three layers of evidence:
+\begin{enumerate}
+  \item \textbf{Algebraic and combinatorial statements} (Theorems~\ref{thm:trace-reg}, \ref{thm:obstruction}, \ref{thm:frob-inv}, \ref{thm:cross-elim}, \ref{thm:conformal}, and~\ref{thm:val-collin}): elementary ring, group, signature, and polynomial identities. Their core abstract forms and finite local cubic checks ($44$ declarations) are checked in standalone Lean~4.36.0 (Appendix~\ref{app:lean}). Lean does \emph{not} formalize cellular cohomology, $L$-functions, $3$-adic distributions, LLL reduction, or global class-field identifications.
+  \item \textbf{Exact characteristic-zero finite cohomology and symbolic algebraic certifications}: computed over $\Q$ and $\Q(i)$ by \texttt{verify\_spectra.py} (Proposition~\ref{prop:spectra}) and over $\Q$ by exact polynomial reduction, resultants, real-root isolation, and Smith normal form in \texttt{verify\_paper13.py} (Section~\ref{sec:results}).
+  \item \textbf{Numerical $3$-adic distribution lifts and torus integrations}: computed modulo $3^{24}$ up to moment degree $M = 14$ ($D = 105$) in C and Python (\texttt{src/}). We do \emph{not} prove analytically that the computed finite-precision distributions represent exact overconvergent cocycles at uniform precision, nor do we prove an analytic equality between their periods and Gross--Stark unit logarithms (or full Stickelberger divisors); rather, we report empirical residuals, cocycle boundary defects in the shifted filtered quotient, doubling diagnostics, and $11$--$13$-digit agreement with exact algebraic $3$-units across seven non-Galois $S_3$ cubic fields.
+\end{enumerate}
+
+\noindent\textbf{Polynomial convention.} Throughout, when we print a ``minimal polynomial over $\Q$'' of an algebraic $3$-unit, we display its unique primitive integral associate in $\Z[Y]$ with positive leading coefficient. Notice that for any CM unit $u$ satisfying $u \bar{u} = 1$, the absolute field norm is $\Nm_{H/\Q}(u) = 1$; the powers of $3$ appearing as leading and constant coefficients of the primitive reciprocal polynomial equal the norm of the denominator ideal of $u$ (and of integral numerators when exhibited).
+
+\begin{remark}[Authorship and Tool-Use Disclosure]
+This computational research project was directed by Mihai Cvasnievschi, who takes responsibility for the submission and archive. Mathematical derivations, C/Python implementation, Lean~4 formalization, and manuscript drafting were carried out with extensive assistance from Gemini~4 Neon, and independent referee verification was conducted using OpenAI GPT Astra~6.3.
+\end{remark}
+
+\section{Well-Rounded Retract Cohomology, Regularized Pairings, and the Complex Cubic Obstruction}\label{sec:homology}
+
+\subsection{Congruence Subgroups, Retract Geometry, and Transfer Conventions}\label{sec:retract}
+
+Let $X = \SL_3(\R)/\mathrm{SO}_3(\R)$ be the $5$-dimensional symmetric space of positive definite ternary quadratic forms modulo scaling. Its $\SL_3(\Z)$-equivariant \emph{well-rounded retract} $W \subset X$ (Ash~\cite{Ash1977}, dual to the Voronoi cone decomposition) has real dimension $3$. Modulo $\SL_3(\Z)$, the cell decomposition of $W$ implemented in \texttt{src/sl3\_ultrafast\_up.py} has exactly \textbf{one} $0$-cell (vertex) orbit, \textbf{one} $1$-cell (edge) orbit, \textbf{two} $2$-cell (face) orbits, and \textbf{one} top-dimensional $3$-cell orbit (indexed in the dual Voronoi dimension convention by $k = 6, 5, 4, 3$ respectively).
+
+Fix a prime level $N \in \{11, 13\}$ and $p = 3$. Define the two congruence subgroups of $\SL_3(\Z)$:
+\begin{align*}
+  \Gamma_0'(N) &= \left\{ \gamma \in \SL_3(\Z) : \gamma \equiv \begin{pmatrix} * & 0 & 0 \\ * & * & * \\ * & * & * \end{pmatrix} \pmod{N} \right\},\\
+  \Gamma_0''(3) &= \left\{ \gamma \in \SL_3(\Z) : \gamma \equiv \begin{pmatrix} * & * & * \\ 0 & * & * \\ 0 & * & * \end{pmatrix} \pmod{3} \right\},
+\end{align*}
+and their intersection $\Gamma = \Gamma_0'(N) \cap \Gamma_0''(3)$, of index $[\Gamma_0'(N) : \Gamma] = 13$ and $[\SL_3(\Z) : \Gamma] = 13(1 + N + N^2)$ ($1729$ at $N = 11$; $2379$ at $N = 13$). Right cosets $\Gamma h \in \Gamma \backslash \SL_3(\Z)$ are uniquely labeled by the pair $(\overline{\mathrm{row}_0(h)} \in \mathbb{P}^2(\F_N),\; \overline{\mathrm{col}_0(h^{-1})} \in \mathbb{P}^2(\F_3))$. For a primitive odd Dirichlet character $\chi : (\Z/N\Z)^\times \to R^\times$ (where $R = \Z_3$ for $\chi_{-11}$, and $R = \Z_3[i]$—the \emph{unramified} quadratic extension of $\Z_3$—for $\chi_4 \bmod 13$ with $\chi_4(2) = i$), the map $\gamma \mapsto \chi(\gamma_{11})$ defines a $1$-dimensional character of $\Gamma_0'(N)$ (note that $\gamma_{11} \bmod N$ is multiplicative on $\Gamma_0'(N)$ since $\gamma_{12} \equiv \gamma_{13} \equiv 0 \pmod{N}$).
+
+Let $D_3 = \operatorname{diag}(1, 3, 3)$ and let $\Delta_3 = \{g \in M_3(\Z) \cap \GL_3(\Q) : g_{21}, g_{31} \in 3\Z,\, 3 \nmid g_{11}\}$ be the semigroup stabilizing the point-ball $B_0 = \{[1 : z_1 : z_2] \in \mathbb{P}^2(\Q_3) : z_1, z_2 \in 3\Z_3\}$. In our implementation (\texttt{src/sl3\_g0dbl\_u3\_probe.py}), the $9$-term Hecke decomposition uses \textbf{left} coset representatives $k_r \Gamma_0''(3)$ with lower-left unipotent shifts:
+\[
+  k_{a,b} = D_3 \bigl(I + a E_{21} + b E_{31}\bigr) = \begin{pmatrix} 1 & 0 & 0 \\ 3a & 3 & 0 \\ 3b & 0 & 3 \end{pmatrix}, \qquad a, b \in \{0, 1, 2\}.
+\]
+For any $g \in \Gamma_0''(3)$ and $r \in \{0, \dots, 8\}$, there is a unique pair $(r', g_r)$ with $g_r \in \Gamma_0''(3)$ satisfying $g k_r = k_{r'} g_r$. (Note that $k_r D_3^{-1} = I + 3a E_{21} + 3b E_{31} \in \Gamma_0''(3)$, so $k_r \Gamma_0''(3) \neq \Gamma_0''(3) k_r$; left multiplication by $g$ permutes the $9$ left cosets $k_r \Gamma_0''(3)$ and induces the equivariant chain transfer $\tau_2 = \{\tau_2^{(r)}\}_{r=0}^8$ on $W$.) Each cell $\sigma$ of $W$ decomposes relative to orbit representatives as $\sigma = \gamma_f \cdot \sigma_{\mathrm{orb}}$ (unique up to the finite stabilizer $\mathrm{Stab}_\Gamma(\sigma_{\mathrm{orb}})$) with orientation sign $\varepsilon(\sigma) \in \{\pm 1\}$ determined by the permutation parity of its minimal vectors. The left column action of $\Delta_3$ on $B_0$ induces a contravariant action on functions and a covariant action on distributions; the induced Hecke operator $U_3''$ on cellular $2$-cochains sums over $r = 0, \dots, 8$ weighted by $\chi((\gamma_f)_{11})\,\varepsilon$ and the action of $k_{r'} \gamma_f$.
+
+For the $13$ right coset representatives $\{g_0, \dots, g_{12}\}$ of $\Gamma \backslash \Gamma_0'(N)$, the degree-$0$ scalar transfer (trace) map $\Tr_3'' : H^2(\Gamma, \chi; R) \to H^2(\Gamma_0'(N), \chi; R)$ sends a scalar $2$-cochain $\Phi_0$ to
+\[
+  (\Tr_3'' \Phi_0)(\sigma) = \sum_{i=0}^{12} \varepsilon(g_i, \sigma)\, \chi(\gamma_{i,\sigma})\, \chi(g_i)^{-1}\, \Phi_0(\sigma_{i}),
+\]
+where $g_i \cdot \sigma = \gamma_{i,\sigma} \cdot \sigma_i$ with $\gamma_{i,\sigma} \in \Gamma$. Composing with restriction gives the endomorphism $T_0 := \res \circ \Tr_3''$ on $H^2(\Gamma, \chi; R)$, which satisfies $T_0^2 = 13 T_0$ and has the same kernel as $\Tr_3''$ in characteristic zero. Notice that the kernel $\ker(\Tr_3'') = \ker(T_0)$ lives in the \emph{source} $H^2(\Gamma, \chi; R)$.
+
+\begin{remark}[Stabilizer $3$-Torsion and Integral Cohomology]\label{rem:3-torsion}
+At $N = 11$ and $N = 13$, there are respectively $4$ and $8$ face orbits whose stabilizer in $\Gamma$ has order divisible by $3$ (verified in \texttt{verify\_spectra.py}), and the universal $\Gamma_0''(3)$ chain transfer $\tau_2$ has maximum $3$-adic denominator valuation $2$. Over characteristic-zero fields $\Q$, $\Q(i)$, $\Q_3$, or $\Q_3(i)$, cellular invariants compute group cohomology without obstruction; comparing the invariant cellular complex with integral group cohomology at $p = 3$ requires tracking these stabilizer orders and averaging denominators. Accordingly, our exact spectral claims in Proposition~\ref{prop:spectra} are stated over $\Q$ and $\Q(i)$, and our period normalizations in Section~\ref{sec:prim-norm} are reported empirically on explicit integral $2$-cycles without claiming saturation of the full torsion-free integral cohomology lattice.
+\end{remark}
+
+\subsection{Trace-Coboundary Regularized Pairings}\label{sec:trace-reg}
+
+Let $K/\Q$ be a $3$-inert totally real cubic field and $\cO \subseteq \cO_K$ an order admitting a degree-$1$ prime $\fq_N$ of norm $N$ (corresponding to a root $r_N \bmod N$ of the defining cubic $f_K$) such that $\chi(u \bmod \fq_N) = \sgn(\Nm_{K/\Q}(u))$ for all $u \in \cO^\times$. Fixing a $\Z$-basis of $\cO$ adapted to $\fq_N$ embeds the norm-$+1$ unit subgroup $\cO_1^\times$ (or its totally positive subgroup $\cO_+^\times \subseteq \cO_1^\times$) into $\Gamma_0'(N)$ as a commuting rank-$2$ subgroup $\langle G_1, G_2 \rangle \subset \Gamma_0'(N)$ (not required to lie in $\Gamma = \Gamma_0'(N) \cap \Gamma_0''(3)$). Over the unramified cubic completion $\Q_{27}$, the matrices $G_1, G_2$ share three Frobenius-conjugate common left eigenlines; fixing one embedding $K \hookrightarrow \Q_{27}$ selects a left eigenvector $\tau \in \mathbb{P}^2(\Q_{27})$ with $\tau G_j = u_j \tau$.
+
+Given a $2$-cocycle $\Phi$ with values in measures on $B_0$ whose degree-$0$ total-measure specialization $\Phi_0$ satisfies $[\Tr_3''(\Phi_0)] = 0$ in $H^2(\Gamma_0'(N), \chi; R)$, choose a $1$-cochain $w \in C^1(\Gamma_0'(N), \chi; R)$ solving $\delta^1 w = \Tr_3''(\Phi_0)$. Pulling back $\Phi$ via the $13$ coset representatives $\{g_i\}$ of $\Gamma \backslash \Gamma_0'(N)$ produces an integrated cochain on $\Gamma_0'(N)$-cells whose value on a $2$-chain $F$ filling a torus boundary $\partial F = (1 - G_2) P_1 + (G_1 - 1) P_2$ (for basepoint-connecting $1$-chains $P_1, P_2$) is
+\[
+  \Phi_{\mathrm{raw}}(F) = \sum_{i=0}^{12} \int_{B_0} \log_3\!\left(\frac{\tau \cdot g_i^{-1} D_3 v}{\sigma(\tau) \cdot g_i^{-1} D_3 v}\right) d\mu_i(F)(v) \in \Q_{27} \otimes_{\Z_3} R,
+\]
+where $\mu_i(F)$ denotes the $g_i$-shifted measure obtained from $\Phi$ on the faces of $F$ and $L(u) = \log_3(u / \sigma(u)) \in \Q_{27}$ is the Frobenius-minus $3$-adic logarithm (with branch $\log_3(3) = 0$).
+
+Under left translation by $G \in \langle G_1, G_2 \rangle \subset \Gamma_0'(N)$, the right coset relation $g_i G = \gamma_i g_j$ ($\gamma_i \in \Gamma$) gives $g_i^{-1} \gamma_i D_3 = G g_j^{-1} D_3$, permuting the $13$ point-ball charts $i \leftrightarrow j$ and pushing forward the local $D_3$-conjugated coordinates. Because $\tau$ is a left eigenvector ($\tau G = u \tau$), the integrand transforms on the permuted chart by
+\[
+  \log_3\!\left(\frac{\tau \cdot G g_j^{-1} D_3 v}{\sigma(\tau) \cdot G g_j^{-1} D_3 v}\right) = \log_3\!\left(\frac{\tau \cdot g_j^{-1} D_3 v}{\sigma(\tau) \cdot g_j^{-1} D_3 v}\right) + L(G).
+\]
+Consequently, an exact integrated cochain $A$ satisfying $A(G F) = A(F) + L(G)\, M(F)$ with mass cochain $M = \delta^1 w$ changes by $-L(G_2) M(B)$ when $P_1$ is replaced by $P_1 + \partial B$. Adding the compensating boundary term $+w(P_1) L(G_2) - w(P_2) L(G_1)$ cancels the filling dependence, and shifting $A \mapsto A + \delta B$ with $B(G P) = B(P) + L(G) b(P)$ shifts the raw pairing by $L(G_1) b(P_2) - L(G_2) b(P_1)$, which is canceled by $w \mapsto w + b$. Controlling the residual closed $1$-cochain ambiguity $w \mapsto w + z$ ($\delta z = 0$) and proving full path, basepoint, and filling independence for the constructed transfer remains open analytically; in our computations (Section~\ref{sec:results}), we solve $\delta^1 w = \Tr_3''(\Phi_0)$ directly and run the doubling check $I_{\noncyc}(u_1, u_2^2) - 2 I_{\noncyc}(u_1, u_2) \equiv 0$ (or doubling the first generator of smaller norm, selecting the correction sign with higher doubling valuation in \texttt{sl3\_p3\_N13\_chi4\_eval\_deg12.py}) as a numerical consistency diagnostic rather than a proof of bilinearity.
+
+The abstract algebraic invariance properties of the resulting pairing—which are formally verified over an arbitrary commutative ring $R$ in \texttt{Paper13/TraceRegularization.lean}—are stated cleanly as follows:
+
+\begin{theorem}[Abstract Regularized Pairing Identities]\label{thm:trace-reg}
+Let $R$ be a commutative ring and $G$ an additive abelian group.
+\begin{enumerate}
+  \item \emph{Pointwise alternation and shift cancellation:} For any functions $\Phi : R \times R \to R$ and $w, h, L : R \to R$, define $I_{\Phi, w}(u_1, u_2) := \Phi(u_1, u_2) + w(u_1) L(u_2) - w(u_2) L(u_1)$. If $\Phi$ is alternating, then $I_{\Phi, w}$ is alternating; moreover, for all $c, u_1, u_2 \in R$, replacing $(\Phi, w)$ by $(\Phi + c (h \wedge L),\, w - c h)$ (where $(h \wedge L)(x, y) := h(x) L(y) - h(y) L(x)$) leaves $I_{\Phi, w}(u_1, u_2)$ identically unchanged.
+  \item \emph{Bilinearity and $\GL_2(\Z)$ determinant law:} Let $\Phi : G \times G \to R$ be an alternating bi-additive pairing and let $w, L : G \to R$ be additive group homomorphisms. Define
+  \[
+    I_{\noncyc}(u_1, u_2) := \Phi(u_1, u_2) + w(u_1) L(u_2) - w(u_2) L(u_1).
+  \]
+  Then $I_{\noncyc}$ is alternating and $\Z$-bilinear, and for all $a, b, c, d \in \Z$ and $u_1, u_2 \in G$,
+  \[
+    I_{\noncyc}(a u_1 + b u_2,\; c u_1 + d u_2) = (ad - bc)\, I_{\noncyc}(u_1, u_2).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is a direct polynomial identity over $R$:
+\begin{align*}
+  \bigl(\Phi(u_1,u_2) &+ c(h(u_1)L(u_2) - h(u_2)L(u_1))\bigr) \\
+  &+ (w(u_1) - c\,h(u_1))L(u_2) - (w(u_2) - c\,h(u_2))L(u_1)
+  = I_{\Phi, w}(u_1, u_2).
+\end{align*}
+For part~(2), additivity of $\Phi$, $w$, and $L$ implies bi-additivity of $I_{\noncyc}$; induction on $\N$ and negation yield $I_{\noncyc}(k u_1, u_2) = k I_{\noncyc}(u_1, u_2)$ and $I_{\noncyc}(u_1, m u_2) = m I_{\noncyc}(u_1, u_2)$ for all $k, m \in \Z$. Expanding $I_{\noncyc}(au_1 + bu_2, cu_1 + du_2)$ and applying $I_{\noncyc}(u_i, u_i) = 0$ and $I_{\noncyc}(u_2, u_1) = -I_{\noncyc}(u_1, u_2)$ gives $(ad - bc)\, I_{\noncyc}(u_1, u_2)$.
+\end{proof}
+
+\noindent Note that applying part~(2) to compare two unit lattices $\Lambda' \subseteq \Lambda$ of index $m$ requires restricting the \emph{same} pairing (same embedding and conductor) to $\Lambda'$; when the embedding or conductor changes (as in the index-$7$ ring-class order $D = 11221$ below), the comparison involves the twisted character as well.
+
+\subsection{Cubic Signature Dichotomy and Complex Cubic Obstruction}\label{sec:obstruction}
+
+\begin{theorem}[Cubic Signature Dichotomy and Complex Cubic Obstruction]\label{thm:obstruction}
+Let $K$ be a number field of signature $(r_1, r_2)$, let $\chi$ be a nontrivial finite-order Hecke character of $K$ cutting out an abelian extension $H/K$, and let $S$ be a finite set of places of $K$ containing $S_\infty \cup S_{\mathrm{ram}}(H/K)$. Let $r_1^+ \le r_1$ be the number of real places of $K$ at which $\chi$ is even, and let $s_{\mathrm{split}} = |\{v \in S_{\mathrm{fin}} : \chi|_{D_v} = 1\}|$ be the number of finite places in $S$ splitting completely in $H/K$ (equivalently unramified with $\chi(\mathrm{Frob}_v) = 1$; for a primitive one-dimensional character, ramified Euler factors are $1$, whereas the trivial character instead has vanishing order $|S| - 1$). By~\cite[Ch.~I, Prop.~3.4]{Tate1984}, the order of vanishing of the complex $S$-imprimitive $L$-function at $s = 0$ is
+\[
+  r_S(\chi) := \ord_{s=0} L_S(s, \chi) = r_1^+ + r_2 + s_{\mathrm{split}}.
+\]
+Assume $[K : \Q] = r_1 + 2r_2 = 3$ and $s_{\mathrm{split}} \ge 1$. Then:
+\begin{enumerate}
+  \item \emph{Signature classification:} $(r_1, r_2) \in \{(3, 0), (1, 1)\}$.
+  \item \emph{Rank-$1$ characterization:} $r_S(\chi) = 1$ holds if and only if $K$ is totally real ($r_1 = 3, r_2 = 0$), $\chi$ is totally odd ($r_1^+ = 0$), and $s_{\mathrm{split}} = 1$.
+  \item \emph{Complex cubic obstruction:} If $K$ is a complex cubic field ($r_1 = 1, r_2 = 1$), then $r_S(\chi) \ge 2$ regardless of the parity of $\chi$ at the unique real place, forcing $L'_S(0, \chi) = 0$ for the complex $L$-function.
+  \item \emph{CM structure of cyclic-quartic totally odd characters:} Let $H/K$ be a cyclic quartic extension with $\Gal(H/K) = \langle \tau \rangle \cong \Z/4\Z$ cut out by a faithful totally odd order-$4$ character $\chi_4$ of a totally real cubic field $K$. Then complex conjugation at each real place of $K$ maps to the unique involution $\tau^2 \in \Gal(H/K)$, $\chi_4^2$ is totally even, the intermediate quadratic field $K_2 = H^{\langle \tau^2 \rangle}$ is totally real, and $H/K_2$ is totally complex CM.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $r_1 + 2r_2 = 3$ in $\N$, $(r_1, r_2) = (3, 0)$ or $(1, 1)$. With $r_1^+ \ge 0$ and $s_{\mathrm{split}} \ge 1$, the equation $r_1^+ + r_2 + s_{\mathrm{split}} = 1$ forces $r_1^+ = 0$, $r_2 = 0$, $r_1 = 3$, and $s_{\mathrm{split}} = 1$, while $r_2 = 1$ forces $r_S(\chi) = r_1^+ + 1 + s_{\mathrm{split}} \ge 2$, hence $L_S'(0, \chi) = 0$. For~(4), faithfulness of $\chi_4$ sends every complex conjugation (an element of order $2$ with $\chi_{4,v}(c_v) = -1$) to the unique element $\tau^2$ of order $2$ in $\Z/4\Z$; thus $(\chi_{4,v})^2 = 1$ at all three real places, $K_2 = H^{\langle \tau^2 \rangle}$ is totally real, and $H/K_2$ is totally complex.
+\end{proof}
+
+\begin{remark}[Universal $\Gamma_0''(3)$ Chain Homotopy $H_1$ and Complex Cubic Rank]\label{rem:bt-d367}
+Theorem~\ref{thm:obstruction}(3) concerns the complex $L$-function $L_S(s, \chi)$; no equality with a $p$-adic integral is proved here. For exploring $S$-arithmetic extensions on the Bruhat--Tits building $\cB_3$ at $p = 3$, the script \texttt{src/sl3\_homotopy\_H1\_p3.py} builds and caches a level-independent $\Gamma_0''(3)$-equivariant chain homotopy $(H_0, H_1)$ supported on the $3$ vertex, $5$ edge, and $8$ face orbits of $\Gamma_0''(3)$, verifying $9 \times 8 = 72$ closedness identities $\partial_2(\Delta_2^{(r)}(f) - H_1^{(r)}(\partial_2 f)) = 0$ (whose maximum $3$-adic denominator valuation is $2$ on both $H_0$ and $H_1$, reflecting the $3$-torsion in cell stabilizers), and \texttt{src/sl3\_sigma\_D3\_test.py} tests the resulting edge-intertwiner cochain systems. Note that on a complex cubic field such as $D = -367$ ($x^3 - 2x^2 + 3x - 5 \equiv (x - 1)(x^2 - x - 1) \pmod{3}$), $3$ splits into two primes of norms $3$ and $9$, so the full $3$-unit group $\cO_K[1/3]^\times$ has rank $1 + 1 - 1 + 2 = 3$ (inverting a single prime above $3$ gives a rank-$2$ subgroup). Constructing a fully descended $S$-arithmetic second-order cocycle on $\cB_3$ for such rank-$2$ subgroups remains an open problem.
+\end{remark}
+
+\section{Cohomology Spectra, Filtered Distributions, and Restarted $3$-Adic Krylov Lifting}\label{sec:lifting}
+
+\subsection{Exact Characteristic-Zero Cohomology Spectra at $N = 11$ and $N = 13$}
+
+\begin{proposition}[Exact Cohomology Spectra at $N = 11$ and $N = 13$]\label{prop:spectra}
+Exact characteristic-zero linear algebra over $\Q$ (for $N = 11$, $\chi_{-11}$) and $\Q(i)$ (for $N = 13$, $\chi_4$ with $\chi_4(2) = i$) on the $\chi$-twisted cellular complex of the well-rounded retract for $\Gamma = \Gamma_0'(N) \cap \Gamma_0''(3)$, including verification that both $U_3''$ and $T_0 = \res \circ \Tr_3''$ preserve cocycles and coboundaries and satisfy $T_0^2 = 13 T_0$ on $H^2$ (script \texttt{verify\_spectra.py}), establishes the exact dimensions in Table~\ref{tab:spectra}.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Exact characteristic-zero ($\Q$ and $\Q(i)$) cellular cohomology dimensions and Hecke/trace ranks for $\Gamma_0'(N) \cap \Gamma_0''(3)$ (\texttt{verify\_spectra.py}); $\ker_{\mathrm{jt}} := \ker(U_3'' - 1) \cap \ker T_0$.}
+\label{tab:spectra}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Level / $\chi$ & Faces (tot/surv/$3\!\mid\!\mathrm{Stab}$) & $\rank(D_1,D_2)$ & $\dim H^2$ & $\rank T_0$ & $\dim\ker T_0$ & $\dim\ker_{\mathrm{jt}}$ & $\rank\!\begin{psmallmatrix}T_0\\ T_0 U_3''\end{psmallmatrix}$ \\
+\midrule
+$N = 11$, $\chi_{-11}$ & $280 / 247 / 4$ & $157, 79$ & $11$ & $3$ & $8$ & $1$ & $4$ \\
+$N = 13$, $\chi_4$ & $374 / 335 / 8$ & $213, 108$ & $14$ & $4$ & $10$ & $1$ & $6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent At both levels, $\dim \ker(U_3'' - 1) = \dim \ker((U_3'' - 1)^2) = 1$, so the $U_3'' = +1$ eigenspace is one-dimensional, simple, and equals the joint kernel $\ker(U_3'' - 1) \cap \ker(T_0)$. Crucially, because $\rank\begin{psmallmatrix}T_0\\ T_0 U_3''\end{psmallmatrix} > \rank T_0$ ($4 > 3$ at $N = 11$ and $6 > 4$ at $N = 13$), the subspace $\ker(T_0) = \ker(\Tr_3'')$ is \textbf{not} $U_3''$-invariant at either level; hence this eigenline must always be characterized as the \emph{joint kernel} $\ker(U_3'' - 1) \cap \ker(T_0)$ rather than as an eigenspace of a restriction of $U_3''$ to $\ker(\Tr_3'')$.
+
+\subsection{Filtered Distribution Quotients and the C+OpenMP Engine}\label{sec:dist}
+
+On the point-ball $B_0 = \{[1 : z_1 : z_2] : z_1, z_2 \in 3\Z_3\}$, we pass to $D_3$-conjugated coordinates $w_1 = z_1 / 3$, $w_2 = z_2 / 3 \in \Z_3$ (conjugating $g \in \Delta_3$ to $m = D_3^{-1} g D_3$, so $3 \nmid m_{00}$ and $m_{01}, m_{02} \in 3\Z$). Truncating two-variable moments $\mu_{i,j} = \int_{B_0} w_1^i w_2^j\, d\mu$ at total degree $i + j < M$ gives a free $R$-module of rank $D = M(M+1)/2$ ($D = 105$ at $M = 14$).
+
+For a single $D_3$-conjugated matrix $m$, the linear fractional map sends $(w_1, w_2) \mapsto (L_1/L_0, L_2/L_0)$ with $L_k = m_{k0} + m_{k1} w_1 + m_{k2} w_2$. Computing each row $(L_1/L_0)^i (L_2/L_0)^j \bmod (w_1, w_2)^M$ incrementally via the recurrence
+\[
+  Q = \frac{P \cdot (c_0 + c_1 w_1 + c_2 w_2)}{m_{00} + m_{01} w_1 + m_{02} w_2} \pmod{(w_1, w_2)^M,\; 3^{24}},
+\]
+solving $Q_{r,s} = m_{00}^{-1}(c_0 P_{r,s} + c_1 P_{r-1,s} + c_2 P_{r,s-1} - m_{01} Q_{r-1,s} - m_{02} Q_{r,s-1}) \bmod 3^{24}$ costs $O(M^2)$ operations per monomial step and $O(M^4)$ operations for the full dense $D \times D$ matrix $A(m)$. Our C+OpenMP library \texttt{src/sl3\_fast\_mod3k.c} implements this recurrence with \texttt{\_\_uint128\_t} arithmetic and validates $1 \le M \le 32$ and $D = M(M+1)/2$; \texttt{verify\_paper13.py} confirms exact agreement ($\max\text{ diff} = 0 \bmod 3^{24}$) against pure-Python polynomial expansion at both $M = 10$ ($D = 55$) and $M = 14$ ($D = 105$). For the dense $PA = LU$ factorization over $\Z_3[i]/3^K$, an integer Barrett fast path is restricted strictly to the verified modulus $3^{24}$ (which lies in $2^{38} < 3^{24} < 2^{39}$, guaranteeing $0 \le \lfloor ab/3^{24}\rfloor - q \le 2$), falling back to exact $128$-bit division for any other modulus (tested at both $3^{22}$ and $3^{24}$).
+
+\begin{remark}[Filtered Quotient vs.\ Uniform Truncation Precision]\label{rem:filtered-quotient}
+Because $m_{01}, m_{02} \in 3\Z$, an entry $A(m)_{(i,j),(r,s)}$ carries a factor $3^{(r+s)-(i+j)}$ whenever $r + s > i + j$, whereas degree-lowering terms $r + s < i + j$ need not be divisible by $3$. Consequently, uniform truncation modulo $3^{24}$ is \emph{not} an exact $\Delta_3$-representation: for instance, with $g = I + 3N E_{12}$ and $h = I + E_{21}$, the degree-$13$ row of $A(gh) - A(g)A(h)$ has constant-column entry $(1 + 3N)^{-13} - 1$ of $3$-adic valuation $1$. Instead, $\Delta_3$ acts consistently on the \emph{filtered quotient} $\bigoplus_{d=0}^{M-1} (R / 3^{K_{\mathrm{filt}} - d} R)^{d+1}$ ($d + 1$ monomials of degree $d$, implemented in \texttt{src/sl3\_dist\_engine.py}), where degree-$d$ moments are well-defined modulo $3^{K_{\mathrm{filt}} - d}$ after accounting for the global pole shift $\mathrm{sh}_{\mathrm{tot}}$ and truncation bound $M$. Across all $3$-cell boundaries and face stabilizers, the observed weighted minima $\min_d (v_d + d)$ are $12$ ($N = 11$) and $11$ ($N = 13$) for boundaries, and $13$ at both levels for face stabilizers ($456$ and $585$ stabilizer checks respectively). Throughout, we distinguish our \emph{working modulus} ($3^{24}$), our \emph{Hecke residual} $v_E = \min v_3(9\Phi - 9 U_3''\Phi)$, and the \emph{observed boundary defect} $\delta^2\Phi$ by degree $d = 0, \dots, M-1$.
+\end{remark}
+
+\subsection{Block Gauss--Seidel Lifting and Restarted $3$-Adic Krylov Refinement}\label{sec:krylov}
+
+To solve $(9I - 9U_3'')\Phi = 0$ for $\Phi = (\Phi_0, \Phi_{\ge 1})$ given a degree-$0$ eigenclass $\Phi_0$ (extracted mod $3^{30}$ as the nullvector of $[D_2;\; 9(U_0 - I)]$), we partition positive-degree moments into a low-degree block $L = \{1 \le d \le d_L\}$ ($d_L = 2$, $5$ moments per face orbit) and high-degree block $H = \{d_L < d < M\}$. At $N = 11$, $A_{LL} = (9I - 9U_3'')_{L,L}$ has size $5 \times 280 = 1400$ over $\Z_3/3^{24}$; at $N = 13$, $A_{LL}$ has size $5 \times 374 = 1870$ over $\Z_3[i]/3^{24}$ (factored via exact minimum-$v_3$ pivoting in $14.96\text{ s}$). Both lifting scripts (\texttt{src/sl3\_p3\_N11\_M14\_fast.py} and \texttt{src/sl3\_p3\_N13\_chi4\_lift.py}) build and cache these $LU$ factorizations automatically from the orbit blocks if not already cached.
+
+At quadratic level $N = 11$, \texttt{src/sl3\_p3\_N11\_M14\_fast.py} performs $6$ block Gauss--Seidel sweeps followed by $20$ Krylov iterates, solving a $500$-row sampled affine system to produce $\Phi_{11,3}$ at $M = 14$ ($D = 105$) in $32.9\text{ s}$ with Hecke residual $\min v_3(9\Phi - 9U_3''\Phi) = 23$ ($K_{\mathrm{eff}} = 21$, global shift $\mathrm{sh} = 8$, leaving $13$ unscaled digits and flat $-1$ valuation across $d = 1, \dots, 13$).
+
+At quartic level $N = 13$ over $\Z_3[i]$, naive block Gauss--Seidel iteration diverges empirically ($v_3(\Delta_k)$ decreases by $1$ per step from $8$ to $1$). We accelerate convergence with \emph{Restarted $3$-Adic Krylov Iterative Refinement} (\texttt{src/sl3\_p3\_N13\_chi4\_lift.py}):
+
+\begin{algorithm}[Restarted $3$-Adic Krylov Iterative Refinement]\label{alg:krylov}
+Given an iterate $\Phi^{(t)}$ with Hecke residual $E = 9\Phi^{(t)} - 9 U_3''\Phi^{(t)}$ of minimal $3$-adic valuation $v_E$:
+\begin{enumerate}
+  \item Stop if $v_E \ge 21$ (or raise an error if the maximum restart count is exceeded without achieving convergence). Form the rescaled right-hand side $B = -3^{15 - v_E} E \pmod{3^{24}}$ with $B_{*,0} = 0$, normalizing its minimal valuation to $15$.
+  \item Starting from $D_0 = 0$, perform $m_K = 13$ affine block Gauss--Seidel steps $D_{k+1} = G_{\mathrm{aff}}(D_k; B)$ for $(9I - 9U_3'')D = B$ (checking exact divisibility at every LU back-substitution and high-degree division by $9$), and record $R_k = D_{k+1} - D_k$.
+  \item On $450$ sampled coordinates (the first monomial of each degree $d = 1, \dots, M-1$ over $35$ even-indexed face orbits), eliminate $\sum_{j=1}^{m_K - 1} \alpha_j (R_j - R_0) \equiv -3^{\mathrm{sh}_K} R_0 \pmod{3^{20}}$ over $\Z_3[i]$ via minimum-$v_3$ pivoting (skipping pivots of valuation $\ge 18$), yielding coefficients $c_0 = 3^{\mathrm{sh}_K} - \sum_{j=1}^{m_K-1} \alpha_j$, $c_j = \alpha_j$ and update vector $\Delta := \sum_{k=0}^{m_K - 1} c_k D_k$.
+  \item Put $s_{\mathrm{net}} := 15 - v_E + \mathrm{sh}_K$. If $s_{\mathrm{net}} > \min v_3(\Delta)$, raise the global pole shift $\mathrm{sh}_{\mathrm{tot}}$ by $s_{\mathrm{net}} - \min v_3(\Delta)$ so the update stays integral; then update $\Phi^{(t+1)} \leftarrow \Phi^{(t)} + 3^{-s_{\mathrm{net}}} \Delta$ (noting that division by $3^b$ reduces reliable precision by $b$ digits) and repeat.
+\end{enumerate}
+\end{algorithm}
+
+At $M = 14$ ($D = 105$, $111{,}358$ complex orbit blocks requiring $\approx 19.6\text{ GB}$ RAM), Algorithm~\ref{alg:krylov} advances the full Hecke residual as $v_E : 4 \to 10 \to 16 \to 22 \pmod{3^{24}}$ in $220.0\text{ s}$ with $\mathrm{sh}_{\mathrm{tot}} = 3$, $K_{\mathrm{eff}} = 20$ ($17$ unscaled digits in the Hecke residual), and flat degree valuation profile $[0, -1, \dots, -1]$. Evaluating the full cocycle boundary defect $\delta^2(\Phi)$ across all $129$ $3$-cell orbits yields unscaled minimal valuations
+\[
+  v_d(\delta^2\Phi) = [17, 10, 9, 9, 9, 8, 8, 7, 6, 6, 3, 2, 2, 0] \qquad (d = 0, \dots, 13).
+\]
+Observe that $\min_d (v_d + d) = 11$ (attained at $d = 1$ and $d = 2$, where $10 + 1 = 9 + 2 = 11$, while $v_{10} + 10 = 13$), which is consistent with a shifted filtered-quotient cocycle defect at precision $\approx 11$ (Remark~\ref{rem:filtered-quotient}) rather than uniform precision $17$. The script enforces hard failure checks on both the final Hecke residual ($v_E \ge 21$) and the weighted boundary minimum ($\min_d(v_d + d) \ge 10$) before writing output. We do not prove an analytic inverse-norm bound or logarithm-tail error bound certifying precision solely from $v_E$; instead, the achieved precision of $11$--$13$ ternary digits is corroborated directly by the doubling test and independent algebraic unit comparisons in Section~\ref{sec:results}.
+
+\subsection{Empirical Integral Period Normalization}\label{sec:prim-norm}
+
+Because an eigenvector $v_0$ computed modulo $3^K$ carries an arbitrary $3$-adic unit scalar, we fix a single normalization at each level by pairing $\Phi_0$ against explicit integral $2$-cycles in $Z_2(\Gamma, \chi^{-1}; \Z)$ ($N = 11$) and $Z_2(\Gamma, \chi_4^{-1}; \Z[i])$ ($N = 13$), without fitting any parameter to any cubic field:
+\begin{itemize}
+  \item \textbf{Level $N = 11$:} Dividing $\Phi_0$ by $C_{11} = 339{,}926 \pmod{3^{12}}$ yields small even integer periods $\{4, -6, 12, -12, 18, -24, 36, 48, -54, -72, \dots\}$ with $\gcd = 2$. Setting $\Phi_{11,3}^{\prim} := \frac{1}{2 C_{11}} \Phi_{11,3}$ clears this factor of $2$ so the sampled periods have $\gcd = 1$.
+  \item \textbf{Level $N = 13$:} Using \texttt{src/sl3\_n13\_zero\_cal.py} (with the deterministic BFS coset ordering fixed in \texttt{sl3\_p3\_N13\_chi4\_lift.py}), we found $16$ explicit $\Z[i]$-valued $2$-cycles with nonzero pairing. Dividing $\Phi_0$ by a single period $C_{13} = 9{,}225{,}389 + 10{,}675{,}651\,i \pmod{3^{15}}$ left reduced denominator $4(6 + i)$ on cycle $10$ and common denominator $8(6 + i)$ across all $16$ cycles; multiplying $\Phi_0 / C_{13}$ by $8(6 + i)$ simultaneously clears all $16$ periods modulo $3^{12}$ to small Gaussian integers
+  \[
+    144 + 24i,\; 72 + 234i,\; 288 - 285i,\; 90 + 126i,\; 108 + 18i,\; 6 - 36i,\; -42 + 216i,\; 14 + 3i,\; \dots
+  \]
+  having $\Z[i]$-$\gcd = 1$ (since $\Nm(14 + 3i) = 205 = 5 \cdot 41$ is coprime to $6 - 36i$). We set
+  \begin{equation}\label{eq:phi13-prim}
+    \Phi_{13,3}^{\chi_4,\prim} := \frac{8(6 + i)}{C_{13}} \, \Phi_{13,3}^{\chi_4}.
+  \end{equation}
+\end{itemize}
+As noted in Remark~\ref{rem:3-torsion}, because $\dim H^2 = 11$ and $14$ and full integral saturation on all $2$-cycles is not proved here, $\Phi_{11,3}^{\prim}$ and $\Phi_{13,3}^{\chi_4,\prim}$ should be viewed as empirically primitive normalizations of the one-dimensional joint eigenline $\ker(U_3'' - 1) \cap \ker(T_0)$ on the sampled cycles.
+
+\section{Algebraic Synthesis Theory for Non-Galois Cubic Fields}\label{sec:synthesis}
+
+\subsection{Frobenius Inversion and Cross-Product Norm Elimination}
+
+\begin{theorem}[Frobenius Trace-Zero Identity]\label{thm:frob-inv}
+Let $R$ be a commutative ring equipped with an order-$3$ ring automorphism $\sigma : R \to R$ ($\sigma^3 = \mathrm{id}$). For any $L \in R$, set $X := L - \sigma(L)$ and $\Tr(L) := L + \sigma(L) + \sigma^2(L)$. Then:
+\[
+  X + \sigma(X) + \sigma^2(X) = 0, \qquad
+  2X + \sigma(X) = 3L - \Tr(L), \qquad
+  \sigma(\Tr(L)) = \Tr(L).
+\]
+\end{theorem}
+
+\begin{proof}
+Direct expansion yields $\sigma(X) = \sigma(L) - \sigma^2(L)$ and $\sigma^2(X) = \sigma^2(L) - L$, whence $X + \sigma(X) + \sigma^2(X) = 0$ and $2X + \sigma(X) = 2L - \sigma(L) - \sigma^2(L) = 3L - \Tr(L)$. Applying $\sigma$ cyclically permutes the summands of $\Tr(L)$.
+\end{proof}
+
+In our application over the unramified cubic completion $\Q_{27}$ (with Iwasawa branch $\log_3(3) = 0$ and $X = (1 - \sigma)\log_3(u)$ known modulo $3^v$), dividing $2X + \sigma(X)$ by $3$ in $\Q_{27}$ costs one ternary digit of precision, producing an adjusted logarithm $L_{\mathrm{adj}} := \frac{1}{3}(2X + \sigma(X)) \equiv \log_3(u) - \frac{1}{3}\Tr(\log_3(u)) \pmod{3^{v-1}}$. Because $\frac{1}{3}\Tr(\log_3(u)) \in \Q_3$ is $\sigma$-invariant, subtracting the constant residue of $L_{\mathrm{adj}}$ modulo $3$ in $\Z_3$ (equivalently adding that of $\frac{1}{3}\Tr(\log_3(u))$) produces $L_0 \in 3\cO_{\Q_{27}}$ (still congruent to $\log_3(u)$ modulo $\Q_3$), so $u_0 := \exp_3(L_0) \in 1 + 3\cO_{\Q_{27}}$ converges modulo $3^{v-1}$ and satisfies
+\[
+  u = 3^e \lambda\, \zeta^k u_0
+\]
+for an unknown scalar $\lambda \in \Z_3^\times$, an unknown Teichm\"uller root $\zeta^k \in \mu_{26}/\mu_2$ ($13$ classes up to sign), and $e = v_3(u) \in \Z$.
+
+\begin{theorem}[Cross-Product Norm Elimination and Quadratic Norm Check]\label{thm:cross-elim}
+Let $R$ be a commutative ring, with standard $3$-dimensional cross and dot products on $R^3$.
+\begin{enumerate}
+  \item For all $w, w_{\mathrm{inv}} \in R^3$ and all $a, b \in R$, setting $\mathbf{n} := w \times w_{\mathrm{inv}}$ and $T := aw + b w_{\mathrm{inv}}$, we have $\mathbf{n} \cdot T = 0$.
+  \item If $d, \lambda, \lambda_{\mathrm{inv}} \in R$ satisfy $\lambda \lambda_{\mathrm{inv}} = 1$, and $a = d\lambda$, $b = d\lambda_{\mathrm{inv}}$, then $ab = d^2$ independently of $\lambda$.
+  \item If $u u_{\mathrm{inv}} = 1$ and $d(u + u_{\mathrm{inv}}) = T_d$ in $R$, then $d u^2 - T_d u + d = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All three are polynomial identities over $R$: (1) is $\det(w, w_{\mathrm{inv}}, aw + bw_{\mathrm{inv}}) = 0$, (2) is $(d\lambda)(d\lambda_{\mathrm{inv}}) = d^2(\lambda\lambda_{\mathrm{inv}}) = d^2$, and (3) is $du^2 - d(u + u_{\mathrm{inv}})u + d = d(1 - uu_{\mathrm{inv}}) = 0$.
+\end{proof}
+
+In the quadratic CM case ($N = 11$, $e = \pm 1$), let $d \in \Z_{\ge 1}$ denote any additional index denominator in the chosen order $\cO$ (in our tests $d \in \{1, 2\}$), so $3d(u + u^{-1}) = c_0 + c_1 x + c_2 x^2 \in \cO$ equals $aw + b w^{-1}$ with $ab = 9d^2$. For each Teichm\"uller index $k \in \{0, \dots, 12\}$ such that $\mathbf{n} = w \times w^{-1}$ is primitive modulo $3$ (note $k = 0$ gives $w \equiv w^{-1} \equiv 1 \pmod 3$ and is skipped), the single linear congruence $\mathbf{n} \cdot c \equiv 0 \pmod{3^{v-1}}$ defines a $3$-dimensional integer lattice of index $3^{v-1}$, reduced by $3 \times 3$ LLL; candidate short vectors are tested for consistency via $ab \equiv 9d^2 \pmod{3^{v-1}}$.
+
+\subsection{Conformal Factorization and Valuation-Enhanced Degree-$12$ Synthesis}
+
+Let $H/K$ be a cyclic-quartic CM extension with $\Gal(H/K) = \langle \tau \rangle \cong \Z/4\Z$, real quadratic subfield $K_2 = K(\sqrt{\delta})$, and assume the inert prime $3$ of $K$ splits completely into four primes $\fP_3, \overline{\fP}_3, \tau(\fP_3), \tau(\overline{\fP}_3)$ in $H$. Fixing two embeddings $\iota_1, \iota_2 : H \hookrightarrow \Q_{27}$ corresponding to $\fP_3$ and $\tau(\fP_3)$ (where local Frobenius $\sigma \in \Gal(\Q_{27}/\Q_3)$ is distinct from the global automorphism $\tau \in \Gal(H/K)$), a pure $3$-unit $u \in \cO_H[1/3]^\times$ with $u \bar{u} = 1$ yields two local logarithms $L_1 := \log_3(\iota_1(u)/\sigma(\iota_1(u)))$ and $L_2 := \log_3(\iota_2(u)/\sigma(\iota_2(u)))$ in $\Q_{27}$, packaged as $\mathcal{L}_{\pm}(u) := L_1 \pm i L_2 \in \Q_{27}[i]$. The following elementary identity characterizes when an $R$-linear relation $(I_r, I_i) = (A L_1 + B L_2,\, C L_1 + D L_2)$ factors multiplicatively over $R[i]$ (it does not by itself prove linear independence of $L_1, L_2$ or Galois equivariance of $I_{\noncyc}^{\chi_4}$):
+
+\begin{theorem}[Conformal and Anti-Conformal Gaussian Factorizations]\label{thm:conformal}
+Let $R$ be a commutative ring and $R[i] = \{x + iy : x, y \in R\}$. For any $A, B, C, D, L_1, L_2 \in R$:
+\begin{enumerate}
+  \item If $A = D$ and $B = -C$, then $(A L_1 + B L_2) + i(C L_1 + D L_2) = (A - Bi)(L_1 + i L_2)$.
+  \item If $A = -D$ and $B = C$, then $(A L_1 + B L_2) + i(C L_1 + D L_2) = (A + Bi)(L_1 - i L_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct expansion of $(A - Bi)(L_1 + i L_2)$ and $(A + Bi)(L_1 - i L_2)$.
+\end{proof}
+
+For cyclic-quartic synthesis, write $T = u + u^{-1} = (C + D\omega)/d \in \frac{1}{d}\cO_{K_2}$ ($6$ integer coordinates in $\Z[x] + \Z[x]\omega$, where $2\omega = s_\omega + \sqrt{\delta}$), with embeddings $T_1 = \iota_1(T)$, $T_2 = \iota_2(T)$ in $\Q_{27}$. Suppose $u$ has $3$-adic valuations $(e_1, e_2) \in \Z^2$ at $(\fP_3, \tau(\fP_3))$, set $E := \max(|e_1|, |e_2|)$, and put $d := 3^E$.
+
+\begin{theorem}[Valuation-Enhanced Collinearity and Palindromic Quartic Elimination]\label{thm:val-collin}
+Let $R$ be a commutative ring.
+\begin{enumerate}
+  \item \emph{Collinearity identity:} For all $w_{\mathrm{sub}}, w_{\mathrm{dom}} \in R^3$ and $c_1, c_2 \in R$,
+  \[
+    (c_1 w_{\mathrm{sub}} + c_2 w_{\mathrm{dom}}) \times w_{\mathrm{dom}} = c_1 (w_{\mathrm{sub}} \times w_{\mathrm{dom}}).
+  \]
+  In particular, over $\Z$ at an embedding with valuation $e \in \Z$ and $a := |e| \le E$, write
+  \[
+    d T = 3^{E - a} c\, w_{\mathrm{dom}} + 3^{E + a} b\, w_{\mathrm{sub}}
+  \]
+  in integral local coordinates, where $(w_{\mathrm{dom}}, w_{\mathrm{sub}}) = (w^{-1}, w)$ if $e > 0$ and $(w, w^{-1})$ if $e < 0$ (and if $e = 0$, $3^E \mid dT$ with no asymmetry). Then $3^{E - a} \mid dT$, and whenever $a > 0$, every coordinate of $(dT) \times w_{\mathrm{dom}}$ is divisible by $3^{E + a}$.
+  \item \emph{Palindromic quartic elimination:} If $s^2 = \delta$ in $R$, then
+  \begin{align*}
+    \bigl(d_0 Y^2 - (A + Bs)Y + d_0\bigr)\bigl(d_0 Y^2 - (A - Bs)Y + d_0\bigr)
+    &= d_0^2(Y^4 + 1) - 2d_0 A(Y^3 + Y) \\
+    &\quad + (A^2 - B^2\delta + 2d_0^2)Y^2,
+  \end{align*}
+  and this quartic $Q_4(Y)$ satisfies $Y^4 Q_4(Y^{-1}) = Q_4(Y)$ whenever $Y Y^{-1} = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows from $w_{\mathrm{dom}} \times w_{\mathrm{dom}} = 0$ and bilinearity of $\times$. Part~(2) follows by direct expansion using $s^2 = \delta$ and $Y^j (Y^{-1})^j = 1$.
+\end{proof}
+
+\begin{proposition}[Exact $6$-Dimensional Synthesis Lattice Index]\label{prop:snf-index}
+Let $k = v - 1 \ge 2E$ be the working congruence exponent. Assume the pair of embeddings $(\iota_1, \iota_2)$ induces an integral isomorphism $\cO_{K_2} \otimes \Z_3 \xrightarrow{\sim} \cO_{\Q_{27}}^2$ and that both cross products $\mathbf{n}_j = w_j \times w_j^{-1}$ ($j = 1, 2$) are primitive modulo $3$. Then the sublattice of $\Z^6$ defined by the cross-product congruences $\mathbf{n}_j \cdot (dT_j) \equiv 0 \pmod{3^k}$ together with the valuation congruences $3^{E - |e_j|} \mid dT_j$ and $(dT_j) \times w_{j,\mathrm{dom}} \equiv 0 \pmod{3^{E + |e_j|}}$ has exact index
+\[
+  [\Z^6 : \Lambda] = 3^{2k + 4E}.
+\]
+\end{proposition}
+
+\begin{proof}
+At each embedding $j \in \{1, 2\}$ with $a = |e_j|$, completing $(w_{j,\mathrm{dom}}, w_{j,\mathrm{sub}})$ to a $\Z_3$-basis of $\cO_{\Q_{27}} \cong \Z_3^3$ (possible since $\mathbf{n}_j$ is primitive mod $3$) decouples the three local coordinates of $dT_j$: the $w_{j,\mathrm{dom}}$-coordinate must be divisible by $3^{E - a}$, the $w_{j,\mathrm{sub}}$-coordinate by $3^{E + a}$, and the third coordinate is constrained by both $\mathbf{n}_j \cdot (\cdot)$ (to modulus $3^k$) and $(\cdot) \times w_{j,\mathrm{dom}}$ (to modulus $3^{E + a}$), hence must be divisible by $3^{\max(k, E + a)} = 3^k$ since $k \ge 2E \ge E + a$. The local index per embedding is therefore $3^{(E - a) + (E + a) + k} = 3^{k + 2E}$, independent of $a$, and the product over $j = 1, 2$ equals $3^{2k + 4E}$.
+\end{proof}
+
+At $k = 10$, Proposition~\ref{prop:snf-index} predicts exact indices $3^{28}$ ($E = 2$, $D = 11401$), $3^{32}$ ($E = 3$, $D = 11821$), and $3^{24}$ ($E = 1$, $D = 11221$); all three are verified directly by integer Smith normal form on the actual congruence matrices in \texttt{verify\_paper13.py}. While Minkowski's theorem gives an existence bound on short lattice vectors (not a guarantee that the target trace appears among the first two LLL vectors), we test candidate short vectors directly and recover the minimal polynomial $P_{12}(Y)$ as the positive-leading primitive part of $\operatorname{Res}_x(f_K(x), Q_4(x, Y))$ with $d_0 = 2d$, $A = 2C + D s_\omega$, and $B = D$ (the raw resultant contents on our three principal examples are $1728, 1728, 64$ respectively).
+
+\section{Explicit Results and Exact Algebraic Verification Across Seven Cubic Fields}\label{sec:results}
+
+Table~\ref{tab:units} records the exact defining polynomials, local roots $r_N \bmod N$, and oriented norm-$+1$ unit pairs $(u_1, u_2)$ used to form the torus cycles in \texttt{src/sl3\_p3\_N11\_M14\_blind\_synth.py} and \texttt{src/sl3\_p3\_N13\_chi4\_eval\_deg12.py}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Defining polynomials, level roots $r_N$, and oriented unit pairs $(u_1, u_2)$ (all satisfying $\Nm(u_i) = +1$ and $\chi(u_i \bmod \fq_N) = +1$) for the seven $3$-inert non-Galois $S_3$ cubic orders.}
+\label{tab:units}
+\begin{tabular}{@{}llcll@{}}
+\toprule
+Field / Order & $f_K(x)$ & $r_N$ & Unit $u_1$ (real signs) & Unit $u_2$ (real signs) \\
+\midrule
+$D = 469$ (max, $N=11$) & $x^3 - 2x^2 - 4x + 1$ & $6$ & $-x$ ($+,-,-$) & $x^2 - 2$ ($-,-,+$) \\
+$D = 733$ (max, $N=11$) & $x^3 - 3x^2 - 7x - 2$ & $1$ & $-1 - x$ ($+,-,-$) & $1 + 3x$ ($-,-,+$) \\
+$D = 1300$ (max, $N=11$) & $x^3 - 3x^2 - 7x - 1$ & $3$ & $x$ ($-,-,+$) & $2 - x^2$ ($-,+,-$) \\
+$D = 1264$ ($2^2\cdot 316$, $N=11$) & $x^3 - 3x^2 - 4x + 4$ & $6$ & $2x^2 - 1$ ($+,+,+$) & $2x + 3$ ($+,+,+$) \\
+\midrule
+$D = 11401$ ($13\cdot 877$, $N=13$) & $x^3 - x^2 - 14x + 1$ & $12$ & $-x$ ($+,-,-$) & $1 - 3x - x^2$ ($-,+,-$) \\
+$D = 11821$ (prime, $N=13$) & $x^3 - 3x^2 - 13x + 2$ & $10$ & $-5 - 2x$ ($+,-,-$) & $1 - 7x + 2x^2$ ($+,+,+$) \\
+$D = 11221$ ($7^2\cdot 229$, $N=13$) & $x^3 - 5x^2 - 11x + 2$ & $1$ & $1 - 3x - 2x^2$ ($-,+,-$) & $1 - 6x + x^2$ ($+,+,+$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Quadratic Level $N = 11$ ($\chi_{-11}$): Four $S_3$ Cubic Fields (Degree 6)}\label{sec:n11}
+
+We evaluate the $M = 14$ cocycle $\Phi_{11,3}$ (solving $\delta^1 w = \Tr_3''(\Phi_0) \bmod 3^{13}$ with $\mathrm{sh} = 0$, residual $13/13$) on the four $N = 11$ unit pairs in Table~\ref{tab:units}. For the non-maximal index-$2$ order $\Z[x]$ of discriminant $D = 1264 = 2^2 \cdot 316$, note carefully the unit-group index: putting $a = (x^2 - x)/2$ gives $a^3 - 7a^2 + 9a + 1 = 0$ (whose three real roots lie in $(-1,0), (1,2), (2,6)$) and $\disc(a + x) = 316$. Since $a, a - 2, -1$ have independent real signs, every totally positive unit of $\cO_{316}$ is a square in $\cO_{316}^\times$, and $a^2 = 2x^2 - 1$, $(a - 2)^2 = 2x + 3 \in \Z[x]$; hence $[\cO_{316,+}^\times : \cO_{1264,+}^\times] = 1$. The observed factor $+2 = 4 \cdot (+1/2)$ on $D = 1264$ arises instead because Table~\ref{tab:units} evaluates $D = 1264$ on the squared totally positive subgroup $\langle a^2, (a-2)^2 \rangle$, which has exact \textbf{index $4$ inside the full norm-$+1$ unit group $\cO_{316,1}^\times = \langle -a, a-2 \rangle$} (noting $\Nm(a) = -1$ so $\Nm(-a) = +1$), whereas $D = 469, 733, 1300$ use generators of the full norm-$+1$ unit group $\cO_{K,1}^\times$.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Fixed-period $12$-digit comparison and degree-$6$ synthesis at quadratic level $N = 11$ ($M = 14$, $D = 105$, $\Phi_{11,3}^{\prim} = \frac{1}{2\cdot 339926}\Phi_{11,3}$). Reported valuations are capped at $13$ (working modulus $3^{13}$).}
+\label{tab:n11}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Field & $I_{\noncyc}^{\Phi}(T) \bmod 3^{13}$ & Doubling $T'\!-\!2T$ & Ratio $I^{\Phi^{\prim}}/L(u)$ & Residual $v_3$ \\
+\midrule
+$D = 469$ & $(1006776, 674775, 433005)$ & $12/13$ & $+1/2$ & $[12, \ge 13, \ge 13]$ \\
+$D = 733$ & $(478755, 1245369, 260343)$ & $12/13$ & $-1/2$ & $[\ge 13, \ge 13, \ge 13]$ \\
+$D = 1300$ & $(1361136, 415707, 322785)$ & $12/13$ & $+1/2$ & $[12, \ge 13, \ge 13]$ \\
+$D = 1264$ & $(1300431, 1064589, 708048)$ & $12/13$ & $+2$ (index $4$ in $\cO_{316,1}^\times$) & $[\ge 13, \ge 13, \ge 13]$ \\
+\midrule
+Field & Sign-normalized hit $T$ & $\Nm(9(T^2-4))$ & $\mathrm{sf}(\Nm)$ & Trace sign vs.\ alg.\ ratio \\
+\midrule
+$D = 469$ & $(5 + 3x - 2x^2)/3$ & $-704$ & $-11$ & $+1$ \\
+$D = 733$ & $(2 + 4x - x^2)/3$ & $-17600$ & $-11$ & $-1$ \\
+$D = 1300$ & $(2 + 4x - x^2)/3$ & $-3971$ & $-11$ & $-1$ \\
+$D = 1264$ & $(2 + 3x - x^2)/3$ & $-11264$ & $-11$ & $+1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In \texttt{verify\_paper13.py}, the blind search modulo $3^{10}$ uses only $f_K$, the unscaled integral $I_{\noncyc}^{\Phi}(T)$, and the multiplier $m C_{11}$ ($m \in \{1, -1, 1, 4\}$), searching $k \in \{1, \dots, 12\}$, $d \in \{1, 2\}$, LLL coefficient box $[-2,2]^2 \times [-1,1]$, and height $|c_j| \le 200$. On each field this search yields exactly one sign-normalized hit $T$, whose primitive reciprocal polynomial $P_6(Y) \in \Z[Y]$ is verified symbolically to be irreducible of degree $6$ with leading coefficient $27$, and whose degree-$3$ trace polynomial has $3$ real roots strictly inside $(-2, 2)$ (proving all $6$ roots of $P_6$ lie on $|Y| = 1$):
+\begin{align*}
+  D = 469:\quad & 27 Y^6 + 27 Y^5 - 12 Y^4 - 40 Y^3 - 12 Y^2 + 27 Y + 27 = 0,\\
+  D = 733:\quad & 27 Y^6 + 45 Y^5 + 84 Y^4 + 88 Y^3 + 84 Y^2 + 45 Y + 27 = 0,\\
+  D = 1300:\quad & 27 Y^6 + 45 Y^5 + 66 Y^4 + 85 Y^3 + 66 Y^2 + 45 Y + 27 = 0,\\
+  D = 1264:\quad & 27 Y^6 + 18 Y^5 + 33 Y^4 + 20 Y^3 + 33 Y^2 + 18 Y + 27 = 0.
+\end{align*}
+Because neither $\log_3$ nor inversion distinguishes $u \leftrightarrow -u$, the sign-normalized traces at $D = 733$ and $D = 1300$ equal the negatives of the traces of the supplied algebraic ratios $(A + B\sqrt{\delta})/(A - B\sqrt{\delta})$, verified symbolically in \texttt{verify\_paper13.py}. (Note that the squarefree norm $-11$ alone does not determine the quadratic extension; exact field membership is established by the symbolic trace identity.)
+
+\subsection{Non-Quadratic Quartic Level $N = 13$ ($\chi_4$): Three $S_3$ Cubic Fields (Degree 12)}\label{sec:n13}
+
+For $\chi_4 \pmod{13}$ ($\chi_4(2) = i$, $\chi_4(-1) = -1$, $\chi_4(3) = +1$), the principal ideal $(3)$ lies in the kernel of the specified ray (or ring-class) character on each field below, so $3$ splits completely into four primes $\fP_3, \overline{\fP}_3, \tau(\fP_3), \tau(\overline{\fP}_3)$ of norm $27$ in each cyclic-quartic CM tower $H_{13}/K$. Solving $\delta^1 w = \Tr_3''(\Phi_0) \bmod 3^{17}$ over $\Z_3[i]$ on $\Gamma_0'(13)$ ($31 \times 21$ system, $\mathrm{sh} = 0$, residual $17/17$), we evaluate $\Phi_{13,3}^{\chi_4}$ ($M = 14$, $D = 105$) on three structurally distinct $S_3$ cubic fields:
+
+\begin{enumerate}
+  \item \textbf{$D = 11401 = 13 \cdot 877$ ($f_K(x) = x^3 - x^2 - 14x + 1$, $r_{13} = 12$, maximal order):}
+  Here $13 = \fq_{13}\mathfrak{r}_{13}^2$, where $\fq_{13} = (13, x + 1)$ is totally positively generated by $\delta = x + x^2$ ($\Nm(\delta) = 13$) with $\delta \equiv (1 + x^2)^2 \pmod{4\cO_K}$, giving $\cO_{K_2} = \cO_K[\omega]$ with $\omega = (1 + x^2 + \sqrt{\delta})/2$ and $\omega^2 - (1 + x^2)\omega + (3x + 4x^2) = 0$. Setting
+  \[
+    \alpha = (7 - 107x - 45x^2) + (8x + 4x^2)\omega \in \cO_{K_2},
+  \]
+  we have $\alpha < 0$ at all $6$ real embeddings, $\alpha \equiv (x^2)^2 \pmod{4\cO_{K_2}}$, and $\Nm_{K_2/K}(\alpha) = \delta (2 - x)^2$, where $\Nm_{K/\Q}(2 - x) = -23$ (ideal norm $23$). Because $\Nm_{K_2/K}(\alpha) = \delta g^2$, defining $\tau(\sqrt{\alpha}) = (2 - x)\sqrt{\delta}/\sqrt{\alpha}$ makes $H_{13} = K_2(\sqrt{\alpha})$ cyclic quartic over $K$. Put $\theta_0 := (x^2 + \sqrt{\alpha})/2$ (integral over $\cO_{K_2}$, satisfying $\theta_0^2 - x^2\theta_0 + (-2 + 30x + 15x^2 - (2x + x^2)\omega) = 0$) and $\eta := (\omega - 8)(\theta_0 - 2)/(2 - x)$. Exact symbolic reduction confirms $\Tr_{H/K_2}(\eta) = (16 + 8x) - (2 + x)\omega \in \cO_{K_2}$, $\Nm_{H/K_2}(\eta) = (73 - 16x - 9x^2) + (-19 + 2x + 2x^2)\omega \in \cO_{K_2}$, $x\eta \equiv 2\eta$, and $\omega\eta \equiv 20\eta \pmod{\cO_{K_2}[\theta_0]}$, so $\cO_{K_2}[\theta_0] + \Z\eta$ is an $\cO_{K_2}$-order of index $23$ over $\cO_{K_2}[\theta_0]$ (removing the square factor $\fq_{23}^2$ from the relative discriminant). Since $23\eta$ has coefficient $-1$ on $x^2\omega\theta_0$, replacing $x^2\omega\theta_0$ by $\eta$ gives an exact $\Z$-basis of determinant $\pm 1/23$. In this order, an element $\pi$ with $\Nm_{H_{13}/\Q}(\pi) = 3^9$ yields a pure $3$-unit $u_{11401} = \pi/\overline{\pi}$ ($\Nm_{H_{13}/\Q}(u_{11401}) = 1$, denominator-ideal norm $3^9$, $3$-adic divisor $(2, 1)$).
+
+  \item \textbf{$D = 11821$ ($f_K(x) = x^3 - 3x^2 - 13x + 2$, $r_{13} = 10$, prime discriminant, unramified at $13$):}
+  Here $13$ splits completely in $K$, $\fq_{13} = (3 + x)$ is totally positive with $\delta = 3 + x \equiv (1 + x^2)^2 \pmod{4\cO_K}$, $\Nm(\delta) = 13$, and $\omega^2 - (1 + x^2)\omega + (-2 + 9x + 6x^2) = 0$. The totally negative element
+  \[
+    \alpha = (-7 - 32x - 12x^2) + (8 + 4x)\omega \in \cO_{K_2}
+  \]
+  satisfies $\alpha \equiv 1 \pmod{4\cO_{K_2}}$ and $\Nm_{K_2/K}(\alpha) = \delta(1 - 5x)^2$, where $\Nm_{K/\Q}(1 - 5x) = -89$ (ideal norm $89$). Over the root $x \equiv 18 \pmod{89}$ of $1 - 5x$, the defining polynomial of $\omega$ factors with residues $\omega \equiv 1, 57 \pmod{89}$, giving $\alpha \equiv 59, 0 \pmod{89}$ respectively; hence the valuation-$2$ factor of $\Nm_{K_2/K}(\alpha)$ is concentrated at the single prime $(89, x - 18, \omega - 57)$, so $H_{13} = K_2(\sqrt{\alpha})$ is unramified at $89$ and $\tau(\sqrt{\alpha}) = (1 - 5x)\sqrt{\delta}/\sqrt{\alpha}$ defines a cyclic-quartic CM field. An explicit multiplicative combination of three $\{2,3\}$-units yields a pure $3$-unit $u_{11821}$ of divisor $(-4, -19)$, while our blind search recovers a much simpler pure $3$-unit $v_{11821} \in H_{13}$ of divisor $(-3, 2)$ (denominator-ideal norm $3^{15}$) satisfying the exact symbolic identity $u_{11821} = -v_{11821}^{-2}\,\tau(v_{11821})^5$ (equivalently $u_{11821} = (-v_{11821})^{-2 + 5\tau}$ in the $\Z[\tau]/(\tau^2 + 1)$-action).
+
+  \item \textbf{$D = 11221 = 7^2 \cdot 229$ ($f_K(x) = x^3 - 5x^2 - 11x + 2$, $r_{13}(x) = 1$, index-$7$ ring-class order of $D = 229$):}
+  The maximal order $\cO_K = \Z[y]$ of $D = 229$ satisfies $y^3 - 4y^2 + 1 = 0$ with $r_{13}(y) = 5$ and $x = -1 - 2y + y^2$, so $\Z[x] = \Z + \fp_{49}$ where $\fp_{49} = (7, y^2 - 2y + 3)$ has norm $49$. In $\F_{49}^\times / \F_7^\times \cong \Z/8\Z$, $y$ has order $8$ ($y^4 \equiv 3y + 4$ and $y^8 \equiv 3 \pmod{\fp_{49}}$); of the two order-$4$ characters on this quotient, $\psi_4(y) = i$ is uniquely selected by unit compatibility on the fundamental units $-1, y, 2y - 1$ of $\cO_{229}^\times$ (all of norm $-1$): $(\chi_4\psi_4)(-1) = (-1)(1) = -1$, $(\chi_4\psi_4)(y) = (i)(i) = -1$, and $(\chi_4\psi_4)(2y - 1) = (1)(-1) = -1$, while $(\chi_4\psi_4)(3) = (1)(1) = +1$ since $3 \in \F_7^\times$. The totally positive generator $\delta_{13,7} = 5 - 8y + 4y^2$ of $\fq_{13}\fp_{49}$ ($\Nm(\delta_{13,7}) = 637$) satisfies
+  \[
+    \delta_{13,7} = (2 - 2y)^2 + 1^2 \equiv 1 \pmod{4\cO_K},
+  \]
+  giving $\omega^2 - \omega + (-1 + 2y - y^2) = 0$. Setting $g = 4 + 7y - 2y^2$ (a totally positive unit of $\cO_K^\times$) and
+  \[
+    \alpha_u = g\bigl(-\delta_{13,7} + (2 - 2y)\sqrt{\delta_{13,7}}\bigr) = (-12 - 17y + 4y^2) + (8 + 12y - 4y^2)\omega \equiv (y^2)^2 \pmod{4\cO_{K_2}},
+  \]
+  we have $\Nm_{K_2/K}(\alpha_u) = \delta_{13,7}\, g^2$, yielding the cyclic-quartic CM ring class field $H_{13,7} = K_2(\sqrt{\alpha_u})$. Using the conjugated $\tau$-embedding on $K_2$ (matching the $\Z_3[i]$ integral), our algebraic pure $3$-unit $u_{11221}$ has denominator-ideal norm $3^6$ and signed divisor $(1, -1)$; moreover, our field-agnostic uniform blind search (below) discovered an even simpler pure $3$-unit $v_{\mathrm{fund}} \in H_{13,7}$ of denominator-ideal norm $3^3 = 27$ and signed divisor $(0, -1)$ satisfying the exact symbolic identities $v_{\mathrm{old}} = -v_{\mathrm{fund}} / \tau(v_{\mathrm{fund}})$ and $u_{11221} = -v_{\mathrm{old}}^{-1} = \tau(v_{\mathrm{fund}}) / v_{\mathrm{fund}}$. Because $3$ splits completely in $H_{13,7}/K$ and the $3$-adic divisors of $v_{\mathrm{fund}}$ and $\tau(v_{\mathrm{fund}})$ form a $\Z$-basis of the two anti-invariant valuation coordinates (with kernel consisting of roots of unity by the CM norm condition and Kronecker's theorem), $v_{\mathrm{fund}}$ and $\tau(v_{\mathrm{fund}})$ generate the anti-invariant norm-one $3$-unit group of $H_{13,7}$ modulo roots of unity.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Fixed-period $11$--$13$-digit conformal comparison and degree-$12$ synthesis at quartic level $N = 13$ ($M = 14$, $D = 105$, $\Phi_{13,3}^{\chi_4,\prim} = \frac{8(6+i)}{C_{13}}\Phi_{13,3}^{\chi_4}$, empirical common level-$13$ factor $\varpi_{13} = 2 - 3i$). Integrals are listed in the $C_{13}$-canonicalized basis modulo $3^{15}$; residual valuations are capped at $14$.}
+\label{tab:n13}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Field & $I_r^{\mathrm{can}} \bmod 3^{15}$ & $I_i^{\mathrm{can}} \bmod 3^{15}$ & $T'\!-\!2T$ / $v_3(I_r \times I_i)$ \\
+\midrule
+$D = 11401$ & $(6687141, 12522504, 360786)$ & $(1589919, 10000773, 10870839)$ & $11/17$ / $2$ \\
+$D = 11821$ & $(4744911, 13064559, 12822381)$ & $(5976951, 9874338, 11350350)$ & $11/17$ / $2$ \\
+$D = 11221$ & $(12416400, 10987059, 5976321)$ & $(4368810, 5194863, 12906810)$ & $11/17$ / $2$ \\
+\midrule
+Field & Factor $I^{\Phi^{\prim}}/((2-3i)\mathcal{L}_{\pm})$ & Residual $v_3$ ($\operatorname{Re}$ / $\operatorname{Im}$) & Trace $(C; D)/d$ (SNF) \\
+\midrule
+$D = 11401$ & $\frac{1+i}{2}$ on $\mathcal{L}_+(u)$ ($\Div_3=(2,1)$) & $[11,11,11]$ / $[11,11,11]$ & $(31,0,-1;\, -73,-4,5)/9$ ($3^{28}$) \\
+$D = 11821$ & $i$ on $\mathcal{L}_+(v)$ ($\Div_3=(-3,2)$) & $[12,12,13]$ / $[13,12,13]$ & $(56,-37,7;\, 0,16,-3)/27$ ($3^{32}$) \\
+$D = 11221$ & $\frac{1-i}{2}$ on $\mathcal{L}_-(u)$ ($\Div_3=(1,-1)$) & $[11,11,11]$ / $[11,\ge 14,12]$ & $(0,9,-2;\, -4,-7,2)/3$ ($3^{24}$) \\
+$D = 11221$ ($v_{\mathrm{fund}}$) & $-1$ on $\mathcal{L}_-(v_{\mathrm{fund}})$ ($\Div_3=(0,-1)$) & $[11,11,11]$ / $[11,\ge 14,12]$ & $(1,-8,2;\, 2,3,-1)/3$ ($3^{24}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Exact Search Specification and Uniform Common-Box Synthesis.}
+We distinguish cleanly between two verification modes in \texttt{verify\_paper13.py}:
+\begin{itemize}
+  \item \emph{Fast targeted replay} (\texttt{python3 verify\_paper13.py}, $\approx 9\text{ s}$): replays the recorded rotation and signed divisor pair $(e_1, e_2)$ for each field modulo $3^{10}$ over all $13^2$ Teichm\"uller pairs $(k_1, k_2)$ (testing $8$ nonzero combinations $c_0 B_0 + c_1 B_1$, $c_i \in \{-1,0,1\}$, height $\le 200$, $ab \equiv d^2 \pmod{3^{10}}$), verifying exact SNF lattice indices $3^{28}, 3^{32}, 3^{24}$ and exact symbolic field certificates.
+  \item \emph{Field-agnostic uniform common-box search} (\texttt{python3 verify\_\-paper13.py} with flag \texttt{--uniform-blind}, $\approx 3\text{ min}$): freezes a single bounded heuristic search box across all three fields with \emph{zero} field-specific rotation or divisor inputs and \emph{zero} knowledge of $\alpha$ or $H_{13}$: namely the $2$ Gaussian multipliers $\{1, 1 + i\}$ modulo $\Z[i]^\times$ (covering all norm-$1$ and norm-$2$ rotations up to $\Gal(H/K)$), all $44$ signed divisor pairs $(e_1, e_2)$ with $|e_1|, |e_2| \le 3$ and $1 \le |e_1| + |e_2| \le 5$, floating-point Gram--Schmidt LLL checking the $8$ nonzero combinations $c_0 B_0 + c_1 B_1$ ($c_i \in \{-1,0,1\}$) of height $\le 200$, $ab \equiv d^2 \pmod{3^{10}}$, and exact trace root count $6$ in $(-2, 2)$ (note this heuristic search does not claim height completeness). Skipping degenerate $k_j = 0$ indices (where $\mathbf{n}_j \equiv 0 \pmod 3$) leaves $88 \times 12^2 = 12{,}672$ lattices per field, returning:
+  \begin{itemize}
+    \item exactly \textbf{one} irreducible degree-$12$ polynomial on $D = 11401$ ($\mathrm{LC} = 3^9$),
+    \item exactly \textbf{one} irreducible degree-$12$ polynomial on prime $D = 11821$ ($\mathrm{LC} = 3^{15}$),
+    \item exactly \textbf{two} irreducible degree-$12$ polynomials on $D = 11221$—both generating $H_{13,7}$: the divisor-$(1,-1)$ unit ($\mathrm{LC} = 3^6$) and its simpler $(1 - \tau)$-th root $v_{\mathrm{fund}}$ ($\mathrm{LC} = 3^3 = 27$, divisor $(0, -1)$, exact Gaussian-unit conformal factor $-1$).
+  \end{itemize}
+\end{itemize}
+
+\noindent The primitive integral degree-$12$ minimal polynomials over $\Q$ (each verified symbolically to be irreducible over $\Q$, with all $6$ roots of the corresponding trace polynomial strictly inside $(-2, 2)$, proving all $12$ roots lie on $|Y| = 1$) are:
+\begin{align*}
+  D = 11401\;(\mathrm{LC} = 3^9):\quad
+  & 19683 Y^{12} + 4374 Y^{11} + 10935 Y^{10} + 21492 Y^{9} + 20718 Y^{8} \\
+  & + 12615 Y^{7} + 43459 Y^{6} + 12615 Y^{5} + 20718 Y^{4} + 21492 Y^{3} \\
+  & + 10935 Y^{2} + 4374 Y + 19683 = 0,\\[4pt]
+  D = 11821\;(\mathrm{LC} = 3^{15}):\quad
+  & 14348907 Y^{12} - 88219206 Y^{11} + 231157152 Y^{10} - 343119159 Y^{9} \\
+  & + 341302410 Y^{8} - 286711731 Y^{7} + 262483318 Y^{6} - 286711731 Y^{5} \\
+  & + 341302410 Y^{4} - 343119159 Y^{3} + 231157152 Y^{2} - 88219206 Y \\
+  & + 14348907 = 0,\\[4pt]
+  D = 11221\;(\mathrm{LC} = 3^6):\quad
+  & 729 Y^{12} - 1134 Y^{10} - 756 Y^{9} + 1575 Y^{8} + 183 Y^{7} - 938 Y^{6} \\
+  & + 183 Y^{5} + 1575 Y^{4} - 756 Y^{3} - 1134 Y^{2} + 729 = 0,\\[4pt]
+  D = 11221\;(v_{\mathrm{fund}},\;\mathrm{LC} = 3^3):\quad
+  & 27 Y^{12} - 72 Y^{11} + 75 Y^{10} - 37 Y^{9} + 26 Y^{8} - 50 Y^{7} \\
+  & + 63 Y^{6} - 50 Y^{5} + 26 Y^{4} - 37 Y^{3} + 75 Y^{2} - 72 Y + 27 = 0.
+\end{align*}
+Note that on $D = 11821$, the trace matching the printed polynomial (with negative odd coefficients) is $T_{\mathrm{J}} = \frac{56 - 37x + 7x^2 + (16x - 3x^2)\omega}{27}$ (the negated trace gives $P_{12}(-Y)$). To prove rigorously—with zero floating-point approximation—that each synthesized root generates the exact cyclic-quartic CM field $H_{13} = K_2(\sqrt{\alpha})$, \texttt{verify\_paper13.py} checks the \textbf{exact symbolic identity} $\alpha \gamma^2 - T^2 + 4 = 0$ identically over $\Q$ in $K_2 = \Q[x, \omega]/(f_K, h)$ for:
+\begin{align*}
+  D = 11401:\quad \gamma &= \tfrac{1}{207}\bigl((808 + 17x - 98x^2) + (-814 - 51x + 64x^2)\omega\bigr),\\
+  D = 11821:\quad \gamma &= \tfrac{1}{2403}\bigl((1122 - 1149x + 137x^2) + (1192 + 526x - 137x^2)\omega\bigr),\\
+  D = 11221\;(\mathrm{LC}=3^6):\quad \gamma &= \tfrac{1}{3}\bigl((2 - 4y + y^2) + (-4y + y^2)\omega\bigr),\\
+  D = 11221\;(v_{\mathrm{fund}}):\quad \gamma &= \tfrac{1}{3}\bigl(y + (-1 - 4y + y^2)\omega\bigr).
+\end{align*}
+Together with irreducibility of $P_{12}(Y)$ over $\Q$, these exact identities prove $\Q(v) = H_{13}$ in every case. We emphasize that while the $11$--$13$-digit conformal agreement with pure $3$-units in $H_{13}$ (and the common empirical level-$13$ Gaussian prime factor $\varpi_{13} = 2 - 3i$ across all three fields) provides compelling experimental evidence for a Gross--Stark formula, we have neither proved saturation of the pure-$3$-unit groups nor verified explicit Stickelberger/Stark divisors with smoothing and root-of-unity signs.
+
+\section{Reproducibility, Software Environment, and Open Problems}\label{sec:comp}
+
+All source code, C+OpenMP kernels, Lean~4 formalizations, and immutable reference outputs are contained in the isolated directory \texttt{preprints/\-13-sl3-\-overconvergent-\-cubic-\-class-\-fields/}. Benchmarks and verifications were performed on Linux \texttt{x86\_64} ($16$ CPU cores, $47\text{ GiB}$ RAM) using Python~3.10.12, NumPy~1.21.5, SymPy~1.9, GCC~11.4.0, and Lean~4.36.0 (pinned Mathlib commit \texttt{fc4f59e577fe}):
+\begin{itemize}
+  \item \textbf{Fast exact verifier and immutable-reference comparison} (\texttt{python3 verify\_\-paper13.py}, $\approx 9.8\text{ s}$): verifies C+OpenMP action parity at $M = 10, 14$ mod $3^{24}$, $\Z_3[i]$ LU/solve exactness at $3^{22}$ and $3^{24}$, all four $N = 11$ exact sextic certifications and $D = 1264$ unit-square identity, all three $N = 13$ exact symbolic $\alpha\gamma^2 - T^2 + 4 = 0$ identities, SNF lattice indices ($3^{28}, 3^{32}, 3^{24}$), exact multiplicative unit relations (including $v_{\mathrm{fund}}$ on $D = 11221$), and compares strictly against \texttt{results/\-paper13\_\-reference\_\-summary.json}. Passing \texttt{--uniform-blind} executes the full field-agnostic $88$-combo quartic blind search ($\approx 3\text{ min}$).
+  \item \textbf{Characteristic-zero finite spectral verifier} (\texttt{python3 verify\_\-spectra.py}, $\approx 79\text{ s}$ after universal $p=3$ transfer build): independently rebuilds and certifies Table~\ref{tab:spectra} over $\Q$ and $\Q(i)$.
+  \item \textbf{Full from-scratch lift pipeline} (\texttt{src/}): compiling \texttt{src/sl3\_\-fast\_\-mod3k.c} with \texttt{gcc -O3 -fopenmp -shared -fPIC} and running \texttt{sl3\_\-p3\_\-N11\_\-M14\_\-fast.py 14} ($32.9\text{ s}$), \texttt{sl3\_\-p3\_\-N11\_\-M14\_\-blind\_\-synth.py 14} ($163\text{ s}$), \texttt{sl3\_\-p3\_\-N13\_\-chi4\_\-lift.py 14} ($220.0\text{ s}$, $\approx 19.6\text{ GB}$ RAM for the $111{,}358$ complex orbit blocks), and \texttt{sl3\_\-p3\_\-N13\_\-chi4\_\-eval\_\-deg12.py 14} ($233.2\text{ s}$) rebuilds all caches, LU factorizations, cocycles, and torus integrals from scratch.
+\end{itemize}
+
+\paragraph{Open Problems.}
+Three concrete theoretical and computational questions remain open:
+\begin{enumerate}
+  \item \emph{Analytic cocycle certification and $\SL_3$ Gross--Stark formula:} Establishing rigorous $p$-adic convergence and inverse-norm precision bounds in the filtered distribution quotient of Remark~\ref{rem:filtered-quotient}, comparing the cellular evaluation map directly with the constructions of~\cite{DasguptaSpiess2018,DasguptaHonnorSpiess2025,PollackPollack2009}, and proving analytically that $I_{\noncyc}^{\Phi_{N,p}^{\chi,\prim}}(T)$ equals the Gross--Stark $p$-unit logarithm (identifying the empirical factor $\varpi_{13} = 2 - 3i$ and exact Stark divisors).
+  \item \emph{Higher-order odd characters:} Applying Algorithm~\ref{alg:krylov} over cyclotomic coefficient rings $\Z_p[\zeta_{2m}]$ for odd characters of order $2m \ge 6$ at compatible split primes $p$ (for example, at level $N = 19$ with an odd sextic character $\chi_6$, note that $3^9 \equiv -1 \pmod{19}$ precludes $\chi_6(3) = 1$, whereas $p = 7$ satisfies $7^3 \equiv 1 \pmod{19}$ and admits $\chi_6(7) = 1$, targeting degree-$18$ CM class fields over $7$-inert cubic fields).
+  \item \emph{Second-order $S$-arithmetic regulators for complex cubic fields:} Because Theorem~\ref{thm:obstruction}(3) forces $\ord_{s=0} L_S(s, \chi) \ge 2$ on complex cubic fields, constructing a descended second-derivative or cup-product rigid analytic cocycle on the Bruhat--Tits building $\cB_3$ to access rank-$2$ Stark regulators remains open.
+\end{enumerate}
+
+\appendix
+\section{Standalone Lean~4 Formalization Map}\label{app:lean}
+
+The Lean~4.36.0 package \texttt{Paper13} in \texttt{lean/} builds via \texttt{lake build} (sharing the repository's pinned Mathlib checkout in \texttt{lake-manifest.json}) and passes the automated rejecting axiom check \texttt{lake env lean scripts/Audit.lean}, which verifies that all $44$ theorems in \texttt{Paper13} depend strictly on subsets of \texttt{\{propext, Classical.choice, Quot.sound\}} with zero \texttt{sorryAx} or custom axioms. Table~\ref{tab:lean} records the exact formal scope of each module; no cellular cohomology, analytic $L$-functions, $3$-adic distributions, LLL reduction, or global class-field identifications are formalized in Lean.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Exact scope of the standalone Lean~4.36.0 library \texttt{Paper13} ($44$ audited theorems, zero \texttt{sorry}).}
+\label{tab:lean}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{4.7cm} @{}}
+\toprule
+Paper Result & Lean Module & Key Declarations & Exact Formal Scope \\
+\midrule
+Theorem~\ref{thm:trace-reg} & \texttt{Trace\-Regularization} & \texttt{regularized\-Integral\_\-self}, \texttt{\_skew}, \texttt{\_coboundary\_\-invariance}; \texttt{torus\-Regularized\_\-zsmul\_\-left/right}, \texttt{\_matrix\_\-change} & Ring/group-level alternation, pointwise shift cancellation, bilinearity, and $\GL_2(\Z)$ determinant under additive hypotheses. No cellular chains, differentials, or arithmetic indices. \\
+Theorem~\ref{thm:obstruction} & \texttt{Complex\-Cubic\-Obstruction} & \texttt{cubic\_\-signature\_\-classification}, \texttt{totally\_\-real\_\-cubic\_\-rank\_\-one\_\-iff}, \texttt{complex\_\-cubic\_\-obstruction}, \texttt{cubic\_\-rank\_\-one\_\-forces\_\-totally\_\-real\_\-and\_\-odd}, \texttt{totally\_\-odd\_\-square\_\-is\_\-totally\_\-even}, \texttt{totally\_\-odd\_\-sign\_\-product} & Natural-number implications for the defined sum $r_1^+ + r_2 + s_{\mathrm{split}}$ and sign-squaring identities. No Hecke characters, analytic $L$-functions, or CM fields. \\
+Theorems~\ref{thm:frob-inv}, \ref{thm:cross-elim}, \ref{thm:val-collin} & \texttt{Cross\-Product\-Synthesis} & \texttt{frobenius\_\-trace\_\-zero\_\-inversion}, \texttt{cross3\_\-dot\_\-linear\_\-combo}, \texttt{quadratic\_\-norm\_\-check}, \texttt{cross3\_\-collinear\_\-mod}, \texttt{int\_\-cross3\_\-collinear\_\-dvd}, \texttt{palindromic\_\-quadratic\_\-root}, \texttt{palindromic\_\-quartic\_\-elimination}, \texttt{\_symmetry} & Commutative-ring and integer polynomial/divisibility identities. No $3$-adic valuations, exponentials, lattice determinants, or LLL. \\
+Theorem~\ref{thm:conformal}, $\chi_4$, local cubic data & \texttt{Quartic\-Conformal\-And\-Gaussian} & \texttt{Gauss.conformal\_\-linear\_\-factorization}, \texttt{\_antilinear\_\-factorization}, \texttt{level13\_\-gaussian\_\-factorizations}, \texttt{chi4Mod13\_\-mul}, \texttt{\_key\_\-values}, \texttt{all\_\-seven\_\-cubic\_\-fields\_\-are\_\-3\_\-inert}, \texttt{all\_\-cubic\_\-discriminants}, \texttt{all\_\-level\_\-roots\_\-verified}, \texttt{d229\_\-exact\_\-sum\_\-of\_\-squares\_\-identity} & Conditional Gaussian pair factorizations, finite $\chi_4$ table, finite $\Z/3\Z$ no-root tests, discriminant evaluations, modular root checks, and integer sum-of-squares identity. Global bridges are in the paper text. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{Ash1977}
+A.~Ash, \emph{Deformation retracts with lowest possible dimension of arithmetic quotients of self-adjoint homogeneous cones}, Math.\ Ann.\ \textbf{225} (1977), 69--76.
+
+\bibitem{AshGunnellsMcConnell2012}
+A.~Ash, P.~E.~Gunnells, and M.~McConnell, \emph{Resolutions of the Steinberg module for $\GL(n)$}, J.\ Algebra \textbf{349} (2012), 380--390 (arXiv:1106.5034).
+
+\bibitem{BergeronCharolloisGarcia2023}
+N.~Bergeron, P.~Charollois, and L.~E.~Garc\'ia, \emph{Elliptic units for complex cubic fields}, preprint (2023), arXiv:2311.04110.
+
+\bibitem{CharolloisDasgupta2014}
+P.~Charollois and S.~Dasgupta, \emph{Integral Eisenstein cocycles on $\GL_n$, I: Sczech's cocycle and $p$-adic $L$-functions of totally real fields}, Camb.\ J.\ Math.\ \textbf{2} (2014), no.~1, 49--90.
+
+\bibitem{DarmonDasgupta2006}
+H.~Darmon and S.~Dasgupta, \emph{Elliptic units for real quadratic fields}, Ann.\ of Math.\ (2) \textbf{163} (2006), no.~1, 301--346.
+
+\bibitem{DarmonDasguptaPollack2011}
+H.~Darmon, S.~Dasgupta, and R.~Pollack, \emph{Hilbert modular forms and the Gross--Stark conjecture}, Ann.\ of Math.\ (2) \textbf{174} (2011), no.~1, 439--484.
+
+\bibitem{DarmonGehrmannLipnowski2025}
+H.~Darmon, L.~Gehrmann, and M.~Lipnowski, \emph{Rigid meromorphic cocycles for orthogonal groups}, Forum Math.\ Sigma \textbf{13} (2025), e160 (arXiv:2308.14433).
+
+\bibitem{DarmonVonk2021}
+H.~Darmon and J.~Vonk, \emph{Singular moduli for real quadratic fields: a rigid analytic approach}, Duke Math.\ J.\ \textbf{170} (2021), no.~1, 23--93.
+
+\bibitem{DasguptaHonnorSpiess2025}
+S.~Dasgupta, M.~Honnor, and M.~Spie{\ss}, \emph{On the equality of three formulas for Brumer--Stark units}, J.\ Lond.\ Math.\ Soc.\ (2) \textbf{112} (2025), e70296.
+
+\bibitem{DasguptaKakde2023}
+S.~Dasgupta and M.~Kakde, \emph{On the Brumer--Stark conjecture}, Ann.\ of Math.\ (2) \textbf{197} (2023), no.~1, 289--388.
+
+\bibitem{DasguptaKakde2024}
+S.~Dasgupta and M.~Kakde, \emph{Brumer--Stark units and explicit class field theory}, Duke Math.\ J.\ \textbf{173} (2024), no.~8, 1477--1555 (arXiv:2103.02516).
+
+\bibitem{DasguptaKakdeSilliman2023}
+S.~Dasgupta, M.~Kakde, and J.~Silliman, \emph{On the Equivariant Tamagawa Number Conjecture}, preprint (2023), arXiv:2312.09849.
+
+\bibitem{DasguptaKakdeSillimanWang2023}
+S.~Dasgupta, M.~Kakde, J.~Silliman, and J.~Wang, \emph{The Brumer--Stark conjecture over $\Z$}, preprint (2023), arXiv:2310.16399.
+
+\bibitem{DasguptaKakdeVentullo2018}
+S.~Dasgupta, M.~Kakde, and K.~Ventullo, \emph{On the Gross--Stark conjecture}, Ann.\ of Math.\ (2) \textbf{188} (2018), no.~3, 833--870.
+
+\bibitem{DasguptaSpiess2018}
+S.~Dasgupta and M.~Spie{\ss}, \emph{Partial zeta values, Gross's tower of fields conjecture, and Gross--Stark units}, J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{20} (2018), no.~11, 2643--2683 (arXiv:1411.4025).
+
+\bibitem{Gross1982}
+B.~H.~Gross, \emph{$p$-adic $L$-series at $s = 0$}, J.\ Fac.\ Sci.\ Univ.\ Tokyo Sect.\ IA Math.\ \textbf{28} (1981), no.~3, 979--994 (1982).
+
+\bibitem{LauderVonk2022}
+A.~G.~B.~Lauder and J.~Vonk, \emph{Computing $p$-adic $L$-functions of totally real fields}, Math.\ Comp.\ \textbf{91} (2022), no.~334, 921--942.
+
+\bibitem{PollackPollack2009}
+D.~Pollack and R.~Pollack, \emph{Construction of rigid analytic cohomology classes for congruence subgroups of $\SL_3$}, Canad.\ J.\ Math.\ \textbf{61} (2009), no.~3, 674--690.
+
+\bibitem{Sczech1993}
+R.~Sczech, \emph{Eisenstein group cocycles for $\GL_n$ and values of $L$-functions}, Invent.\ Math.\ \textbf{113} (1993), no.~3, 581--616.
+
+\bibitem{SharifiVenkatesh2020}
+R.~Sharifi and A.~Venkatesh, \emph{Eisenstein cocycles in motivic cohomology}, preprint (2020), arXiv:2011.07241.
+
+\bibitem{Stark1975}
+H.~M.~Stark, \emph{$L$-functions at $s = 1$. II. Artin $L$-functions with rational characters}, Adv.\ Math.\ \textbf{17} (1975), 60--92.
+
+\bibitem{Stark1980}
+H.~M.~Stark, \emph{$L$-functions at $s = 1$. IV. First derivatives at $s = 0$}, Adv.\ Math.\ \textbf{35} (1980), 197--235.
+
+\bibitem{Tate1984}
+J.~Tate, \emph{Les conjectures de Stark sur les fonctions $L$ d'Artin en $s = 0$}, Progress in Mathematics, vol.~47, Birkh\"auser, Boston, 1984.
+
+\bibitem{Williams2018}
+C.~Williams, \emph{Lifting non-ordinary cohomology classes for $\SL(3)$}, Publ.\ Mat.\ \textbf{62} (2018), no.~2, 651--675 (arXiv:1602.06110).
+
+\end{thebibliography}
+
+\end{document}
