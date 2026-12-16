@@ -1,0 +1,879 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{lmodern}
+\usepackage{booktabs,array,placeins}
+\usepackage{microtype}
+\usepackage[
+  hidelinks,
+  pdftitle={A Full Special Unitary Galois Tower Ramified at One Finite Prime via the Iwahori Cohomology of SL3(Z)},
+  pdfauthor={Gemini 4 Neon and OpenAI GPT Astra 6.3, directed by Mihai Cvasnievschi}
+]{hyperref}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\PSU}{\operatorname{PSU}}
+\newcommand{\PGU}{\operatorname{PGU}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\GU}{\operatorname{GU}}
+\newcommand{\St}{\operatorname{St}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\su}{\mathfrak{su}}
+
+\title[A Full Special Unitary Galois Tower Ramified at One Finite Prime]{%
+A Full Special Unitary Galois Tower Ramified at One Finite Prime via the Iwahori Cohomology of $\SL_3(\Z)$}
+
+\author[Gemini 4 Neon, GPT Astra 6.3, M.~Cvasnievschi]{Gemini 4 Neon and OpenAI GPT Astra 6.3, directed by Mihai Cvasnievschi}
+\thanks{Preprint provenance notice: this independent preprint was co-developed and verified using Gemini~4~Neon and OpenAI~GPT~Astra~6.3 under the direction of Mihai~Cvasnievschi, and is distributed for repositories and venues accepting AI-authored or AI-assisted proofs. For conventional journals with human-only authorship policies, Mihai~Cvasnievschi serves as the accountable corresponding human author and this attribution is retained as a full AI-assistance disclosure.}
+\date{December 2026}
+
+\begin{document}
+{\small\setbox0=\hbox{$X$}}
+
+\begin{abstract}
+Let $p = 127$, let $L/\Q_p$ be the unramified quadratic extension with ring of integers $\OO_L$, and let $\cU$ be the special unitary group scheme over $\Z_p$ preserving a unimodular rank-three Hermitian $\OO_L$-lattice. We prove that there exists a continuous surjective Galois representation
+\[
+  r : \Gal(\overline{\Q}/\Q) \twoheadrightarrow \cU(\Z_{127})
+\]
+that is unramified at every finite prime $t \ne 127$. In particular, every finite quotient $\cU(\Z/127^m\Z)$ ($m \ge 1$) occurs in a compatible Galois tower ramified over $\Q$ at the single finite prime $127$, with base layer $\PSU_3(127) \simeq \SU_3(127)$.
+
+The representation arises from an explicit non-essentially-self-dual, weight-zero, trivial-central-character cuspidal automorphic representation $\pi$ of $\GL_3(\A_\Q)$ of untwisted Iwahori level $127$ whose existence resolves the open level-$127$ Hecke computation of Porat~\cite{Porat2026}. Using exact modular-symbol linear algebra over $\Z$ on $2{,}080{,}896$ flags ($86{,}658$ surviving orbits, $\dim H^3(I_{127},\Q) = 73$, certified independently at two auxiliary primes) together with a standalone full-flag certificate verifier, we isolate a multiplicity-one conjugate eigenpair over $D = \Q(\sqrt{-15})$ (in which $127$ is inert) with spherical Hecke eigenvalues $a_2 = 3$, $a_3 = \frac{1 \pm \sqrt{-15}}{2}$, $a_5 = -3 a_3$, opposite-operator conjugates $b_t = \overline{a}_t$, and length-zero Iwahori normalizer eigenvalue $+1$. After proving absolute residual irreducibility via Kronecker--Weber, Brauer-free descent to $L$ via a rank-one $\Frob_2$-projector, unimodular Hermitian lattice descent via explicit Hilbert~90 rescaling, and $\SU_3(127)$-surjectivity from normalized Frobenius orders $128$ and $16{,}003 = 13 \cdot 1231$, we prove full $p$-adic surjectivity onto $\cU(\Z_p)$ by an elementary self-contained transvection-powering and eight-conjugate $\su_3(\F_p)$-spanning theorem valid for every prime $p \ge 5$.
+
+In a companion result on $S$-arithmetic Steinberg cohomology of $\Gamma = \Gamma_0'(q;\Z[1/\ell])$, we prove that $H^2(\Gamma, W(\eta)) = 0$ while $H^2(\Gamma, W^*(\eta)) = \Hom_{\SL_3(\Q_\ell)}(W, \cH^2)$ for smooth Steinberg modules $W$, establish exact global Steinberg-dual dimensions $5, 11, 5, 11$ at $(q,\ell) \in \{(11,13),(43,7),(23,5),(43,5)\}$ (and cuspidal Steinberg multiplicity $9$ at $(31,7)$), and prove a general split-prime torus contraction obstruction showing that top-degree cohomology $H^r(T, \mathcal{M}(\eta))$ vanishes identically for smooth duals, bounded measures, and locally analytic mass-zero distributions on $\PP^2(\Q_\ell)$. The algebraic, computable finite-field, universal $p \ge 5$ lifting-lemma, and torus-contraction cores are formalized in a standalone Lean~4.36.0 package (\texttt{Paper16}: $48$ explicit named theorems, zero \texttt{sorry}, zero \texttt{native\_decide}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Constructing compatible $p$-adic Galois representations of $\Gal(\overline{\Q}/\Q)$ with full reductive image and minimal ramification lies at the intersection of the inverse Galois problem, the cohomology of arithmetic groups, and the Langlands program. For rank-two groups, classical modular forms supply rich families of $\SL_2(\Z_p)$ towers ramified at one finite prime. For higher-rank non-self-dual groups, constructing explicit integral special unitary towers ramified at a single finite prime requires isolating a weight-zero cuspidal automorphic representation of $\GL_3(\A_\Q)$ at prime level $p$ that is \emph{not} essentially self-dual, whose Hecke field $D$ is imaginary quadratic with $p$ inert in $D$, and whose attached $p$-adic Galois representation has full residual image $\SU_3(\F_p)$.
+
+In recent computations of the cuspidal cohomology of untwisted Iwahori congruence subgroups $I_p \subset \SL_3(\Z)$ for $p \le 227$, Porat~\cite{Porat2026} found nonzero cuspidal classes at three primes ($p = 19, 43, 127$), computed Hecke operators at $p = 19$ and $p = 43$, and reported $\dim H^3(I_{127}, \Q) = 73$ with a predicted two-dimensional new cuspidal space whose Hecke eigenvalues remained uncomputed. In this paper we resolve the level-$127$ Hecke computation exactly over $\Z$, extract and independently certify the integral eigenpair across all $2{,}080{,}896$ flags, and prove that its cyclotomically normalized $127$-adic Galois representation surjects onto the entire integral special unitary group $\cU(\Z_{127})$ while remaining unramified at every finite prime $t \ne 127$.
+
+\subsection{Main Theorems}
+
+\begin{theorem}[Full Special Unitary $127$-Adic Galois Tower Ramified Only at $127$]\label{thm:main-image}
+Put $p = 127$, let $L/\Q_p$ be the unramified quadratic extension with ring of integers $\OO_L$, and let $\cU$ be the special unitary group scheme over $\Z_p$ associated to a unimodular rank-three Hermitian $\OO_L$-lattice (all such lattices over $\OO_L$ are isometric). There exists a continuous surjective homomorphism
+\[
+  r : \Gal(\overline{\Q}/\Q) \twoheadrightarrow \cU(\Z_{127})
+\]
+which is unramified at every finite prime $t \ne 127$. Consequently, for every integer $m \ge 1$ the fixed field $K_m = \overline{\Q}^{\ker(r \bmod 127^m)}$ forms a compatible tower of Galois extensions of $\Q$, ramified at $127$ and at no other finite prime, with
+\[
+  \Gal(K_m/\Q) \simeq \cU(\Z/127^m\Z), \qquad \Gal(K_1/\Q) \simeq \SU_3(127) \simeq \PSU_3(127).
+\]
+Specifically, $r$ is the cyclotomic normalization of the $127$-adic Galois representation attached to a multiplicity-one conjugate pair of non-essentially-self-dual, weight-zero, trivial-central-character cuspidal automorphic representations $\pi, \tilde{\pi}$ of $\GL_3(\A_\Q)$ that are unramified outside $127$ and untwisted Steinberg at $127$, with Hecke field $D = \Q(\sqrt{-15})$ ($127$ inert in $D$) and integral spherical Hecke eigenvalues $a_2 = 3$, $a_3 = \frac{1 \pm \sqrt{-15}}{2}$, and $a_5 = -3 a_3$.
+\end{theorem}
+
+\begin{corollary}[Ordinary Local Filtration at $127$]\label{cor:bsw-filtration}
+Because $\pi_{127} \simeq \St_3$ is untwisted Steinberg at weight zero (hence locally $127$-ordinary in the sense of~\cite[Definition~9.2.1]{BSW2025}) and the residual representation $\bar{r} : \Gal(\overline{\Q}/\Q) \to \SU_3(127)$ is absolutely irreducible and decomposed generic at $t = 3$ (Proposition~\ref{prop:residual}), $\pi$ satisfies all local and residual hypotheses of Barrera~Salazar--Graham--Williams~\cite[Theorem~9.2.6]{BSW2025} at $p = 127$. Consequently, in the geometric-Frobenius convention $\rho_\pi^{\mathrm{BSW}}$ of~\cite{BSW2025} (with $\mathrm{HT}(\chi_{\mathrm{cyc}}) = -1$), $\rho_\pi^{\mathrm{BSW}}|_{G_{\Q_{127}}}$ admits an increasing three-step filtration $0 \subset V_1 \subset V_2 \subset V$ with successive graded characters $(1, \chi_{\mathrm{cyc}}^{-1}, \chi_{\mathrm{cyc}}^{-2})$ and Hodge--Tate weights $(0,1,2)$. Passing to the dual increasing filtration $0 \subset V_2^\perp \subset V_1^\perp \subset V^\vee$, our arithmetic-Frobenius representation $\rho_{\pi,\iota} := (\rho_\pi^{\mathrm{BSW}})^\vee$ has successive graded characters $(\chi_{\mathrm{cyc}}^2, \chi_{\mathrm{cyc}}, 1)$ (weights $(-2,-1,0)$), and $r = \rho_{\pi,\iota} \otimes \chi_{\mathrm{cyc}}^{-1}$ has successive graded characters $(\chi_{\mathrm{cyc}}, 1, \chi_{\mathrm{cyc}}^{-1})$ (weights $(-1,0,1)$). We do not assert noncrystallinity of the successive extension classes or nonvanishing of the automorphic $\mathcal{L}$-invariant.
+\end{corollary}
+
+To lift surjectivity from $\SU_3(127)$ to $\cU(\Z_{127})$ without invoking a general group-scheme lifting black box, we give an elementary self-contained proof valid for every prime $p \ge 5$, with all underlying algebraic lemmas and abstract congruence-filtration steps formalized in Lean~4.36.0.
+
+\begin{theorem}[Elementary Special Unitary $p$-Adic Lifting Criterion]\label{thm:padic-lift}
+Let $p \ge 5$ be a prime, let $L/\Q_p$ be the unramified quadratic extension with $\OO_L = \Z_p[\delta]$ ($\delta^2 = d \in \Z_p^\times$ a quadratic non-residue modulo $p$), and let $\cU$ be the special unitary group scheme over $\Z_p$ preserving the unimodular Hermitian form $J = \mathrm{antidiag}(1,1,1)$. If $H \le \cU(\Z_p)$ is a closed subgroup whose reduction modulo $p$ surjects onto $\cU(\F_p) = \SU_3(\F_p)$, then $H = \cU(\Z_p)$.
+\end{theorem}
+
+\begin{remark}
+Theorem~\ref{thm:padic-lift} agrees with the general semisimple lifting theorem of Vasiu~\cite[Main Theorem~1.3(a)]{Vasiu2003} in the special unitary rank-three case. Its contribution here is an explicit, elementary proof from scratch via the universal nilpotent powering congruence $(1 + a + p b)^p \equiv 1 + p a \pmod{p^2}$ ($a^2 = 0$, $p \ge 5$) and an explicit eight-element $\SU_3(\F_p)$-conjugate basis of $\su_3(\F_p)$ with universal $8 \times 8$ determinant $-\frac{3}{4} d^3$.
+\end{remark}
+
+For prior art, one should distinguish a compatible one-prime $p$-adic tower $\cU(\Z_p)$ from realizing a single finite unitary group $\PSU_3(q)$ over $\Q$ (compare Shaska~\cite{Shaska2026} for $U_3(8)$ and $U_3(9)$), from geometric non-self-dual $\GL_3$ representations with larger conductors (van~Geemen--Top~\cite{vanGeemenTop1994}), and from the lower-level Iwahori computations at $p = 19, 43$ in Porat~\cite{Porat2026}.
+
+Our investigation originally grew out of studying $S$-arithmetic Steinberg cohomology on $\SL_3(\Z[1/\ell])$ as a candidate vehicle for higher-rank split-prime toric periods. Although Theorems~\ref{thm:main-image} and~\ref{thm:padic-lift} are logically independent of Section~\ref{sec:companion}, we include the complete resolution of that $S$-arithmetic Steinberg question as our companion theorem, which sharply separates global survival from local toric vanishing.
+
+\begin{theorem}[Global Steinberg Dual Survival vs.\ Split-Prime Torus Contraction Obstruction]\label{thm:companion-torus}
+Let $q \equiv 3 \pmod 4$ and $\ell \in \{5,7,13\}$ be distinct primes, set $G = \SL_3(\Q_\ell)$ and $\Gamma = \Gamma_0'(q;\Z[1/\ell])$ (matrices in $\SL_3(\Z[1/\ell])$ whose first row is proportional to $(1,0,0)$ modulo $q$), and let $\eta : \Gamma \to \{\pm 1\}$ be the odd Legendre character on the upper-left entry modulo $q$. Let $W_B = \St_3(\Q_\ell)$ be the smooth Steinberg representation of $G$ over a characteristic-zero field $E$, and let $W_P = \cC^\infty(G/P, E)/E$ for either maximal parabolic $P \subset G$. Write $W^* = \Hom_E(W, E)$ for the full algebraic dual, and $\cH^j = \varinjlim_U H^j(\Gamma \cap U, E(\eta))$ over compact open subgroups $U \subset G$.
+\begin{enumerate}
+  \item \textbf{Global comparison:} For both $W \in \{W_B, W_P\}$,
+  \[
+    H^2(\Gamma, W(\eta)) = (\cH^2 \otimes_E W)^G = 0, \qquad
+    H^2(\Gamma, W^*(\eta)) \simeq \Hom_G(W, \cH^2).
+  \]
+  Moreover, when $E/\Q_\ell$ is a finite extension with valuation ring $\OO_E$ and $\St_3(\OO_E) \subset W_B$ is the standard integral smooth Steinberg lattice of Gehrmann~\cite{Gehrmann2021}, the rationalized bounded dual $\Hom_{\OO_E}(\St_3(\OO_E), \OO_E) \otimes_{\OO_E} E$ satisfies
+  \[
+    H^2\bigl(\Gamma,\, \Hom_{\OO_E}(\St_3(\OO_E), \OO_E) \otimes_{\OO_E} E(\eta)\bigr) \simeq H^2(\Gamma, W_B^*(\eta)).
+  \]
+  \item \textbf{Exact global Steinberg-dual dimensions:} Write $h_K^3, h_P^3, h_Q^3, h_I^3$ for the dimensions of $H^3(\Gamma \cap U, E(\eta))$ at hyperspecial $K$, maximal parahorics $P, Q$, and Iwahori $I$ at $\ell$. Then $H^3(\Gamma \cap U, E(\eta))$ is interior and cuspidal for all $U \in \{K,P,Q,I\}$, and $m_{\St} := h_I^3 - 3h_P^3 + 3h_K^3$ counts the multiplicity of cuspidal full Steinberg representations at $\ell$ in $\cH^2$. Whenever $\eta(\ell) = -1$, no boundary constituent of $\cH^2$ has the trivial $\SL_3$ infinitesimal character at $\ell$, so
+  \[
+    \dim_E H^2(\Gamma, W_B^*(\eta)) = h_I^3 - 3h_P^3 + 3h_K^3, \qquad \dim_E H^2(\Gamma, W_P^*(\eta)) = 0.
+  \]
+  At the five benchmarks $(q,\ell) = (11,13), (43,7), (23,5), (31,7), (43,5)$, this yields $m_{\St} = 5, 11, 5, 9, 11$ (exact global $\dim H^2(\Gamma, W_B^*(\eta))$ in the four $\eta(\ell) = -1$ cases, and cuspidal lower bound $9$ at $(31,7)$ where $\eta(7) = +1$).
+  \item \textbf{Split-prime torus contraction obstruction:} Let $T = \langle u, e_2, \dots, e_r \rangle \simeq \Z^r$ ($r \ge 1$) be any free abelian subgroup of $G$ whose generator $u$ preserves a decomposition $\Q_\ell^3 = L \oplus V$ ($\dim L = 1$, $\dim V = 2$) with distinct $\ell$-adic valuation slopes on $L$ and $V$ (each acting as a scalar times a lattice isometry), and let $\eta$ be any finite-order character of $T$. Then:
+  \begin{enumerate}
+    \item For every smooth $G$-representation $W$ with $W^G = 0$, we have $W^{u^m} = 0$ for all $m \ne 0$, and hence top-degree discrete cohomology vanishes: $H^r(T, W^*(\eta)) = 0$. In particular, whenever $r = 2$ and $T \le \Gamma$ with $\eta$ restricted from $\Gamma$, the restriction map $H^2(\Gamma, W_B^*(\eta)) \to H^2(T, W_B^*(\eta))$ is identically zero.
+    \item When $E/\Q_\ell$ is a finite extension, after conjugating inside $G$ to coordinates adapted to $L \oplus V$ (with contraction slope $a > 0$), the difference operator $D_u : f \mapsto f \circ u - f$ maps each adapted radius step $\cC^{s\text{-an}}(\PP^2(\Q_\ell), E)/E$ ($s \ge 1$) boundedly into the $(s+a)$-analytic step $\cC^{(s+a)\text{-an}}(\PP^2(\Q_\ell), E)/E$, while an explicit glued forward/backward orbit operator $R$ maps every step $\cC^{s\text{-an}}(\PP^2(\Q_\ell), E)/E$ to itself with operator norm $\le 1$. Thus both $D_u$ and $R$ are continuous endomorphisms of $\cC^0(\PP^2(\Q_\ell), E)/E$ and of the locally analytic inductive limit $\cC^{\mathrm{la}}(\PP^2(\Q_\ell), E)/E$ satisfying $R \circ D_u = \mathrm{id}$. By continuous duality,
+    \[
+      H^r\bigl(T, \cD^0_0(\PP^2(\Q_\ell), E)(\eta)\bigr) = 0, \qquad
+      H^r\bigl(T, \cD^{\mathrm{la}}_0(\PP^2(\Q_\ell), E)(\eta)\bigr) = 0,
+    \]
+    and analogously on the dual projective plane $\check{\PP}^2(\Q_\ell)$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Epistemic Taxonomy and Principal External Inputs}
+
+Every assertion in this manuscript belongs to one of four explicit categories: (i)~\emph{mathematical theorems} proved in the text (Theorems~\ref{thm:main-image}--\ref{thm:companion-torus} and supporting propositions); (ii)~\emph{Lean-verified algebraic cores} checked in the standalone Lean~4.36.0 package \texttt{Paper16} (Section~\ref{sec:repro}, Table~\ref{tab:lean-scope}, delimiting exact formal scope); (iii)~\emph{certified computations} over $\Z$, $\Q$, and finite fields reproduced by \texttt{src/verify\_paper16.py} and matched byte-for-byte against \texttt{results/paper16\_summary.json} and \texttt{results/pair127.tsv.gz}; and (iv)~\emph{principal external inputs} itemized in Table~\ref{tab:external} (alongside standard background results such as Kronecker--Weber, strong approximation, Borel--Serre duality, Kazhdan's Property~(T)/Bass--Milnor--Serre, and the residual spectrum of $\GL_3$).
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Principal external theorems invoked in this paper.}\label{tab:external}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result invoked & Exact reference & Role in paper \\
+\midrule
+Existence, good-prime compatibility \& ordinarity of $\rho_\pi$ & \cite{HLTT2016,Scholze2015,BSW2025} (Thm~9.2.6) & Thm~\ref{thm:main-image} \& Cor.~\ref{cor:bsw-filtration} \\
+Maximal subgroup list of $\PSU_3(p)$ ($p$ odd prime) & \cite{Mitchell1911,BHRD2013,MontanucciZini2020} & Proposition~\ref{prop:finite-image} \\
+Unimodular presentation of $\St_3(\Q)$ & \cite{ChurchPutman2017} (eq.~(1), Thm~B) & Section~\ref{sec:computation} \\
+Interior/cuspidal/boundary cohomology of $\GL_3$ & \cite{HarderRaghuram2020} (\S\S3--4, Prop.~4.6) & Sections~\ref{sec:cuspidality} \&~\ref{sec:companion} \\
+Temperedness of weight-$3$ holomorphic cusp forms & \cite{Deligne1974} (Th\'eor\`eme~8.2) & Section~\ref{sec:companion} \\
+Iwahori--Hecke category equivalence \& Bernstein center & \cite{Borel1976} (Cor.~4.11), \cite{HKP2010} (\S2) & Section~\ref{sec:companion} \\
+Generic Iwahori dimensions $(1,3,6),(0,1,3),(0,0,1)$ & \cite{Sorensen2006} (Tables~A--B) & Sections~\ref{sec:cuspidality} \&~\ref{sec:companion} \\
+Standard integral Steinberg resolution \& bounded dual & \cite{Gehrmann2021} (Thms~2.5--2.6, Prop.~3.2) & Section~\ref{sec:companion} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact Modular-Symbol Computation at Level 127}\label{sec:computation}
+
+\subsection{Dual Unimodular-Symbol Model and Exact Integral Certification}
+
+Let $\Gamma \subset \SL_3(\Z)$ be a congruence subgroup and let $\eta : \Gamma \to \{\pm 1\}$ be a quadratic character. By Borel--Serre virtual duality over $\Q$ (the orientation character on $\SL_3(\Z)$ is trivial) and the Church--Putman unimodular presentation of the rational Steinberg module $\St_3(\Q)$~\cite[eq.~(1) and Theorem~B]{ChurchPutman2017} (see also~\cite[\S\S2.2--2.3]{Porat2026}),
+\[
+  H^3(\Gamma, \Q(\eta)) \simeq H_0\bigl(\Gamma,\, \St_3(\Q) \otimes_\Z \Q(\eta)\bigr) =: C_\eta.
+\]
+Our computational model works with its linear dual $C_\eta^\vee = \Hom_\Gamma(\St_3(\Q), \Q(\eta^{-1}))$, identified concretely with the space of functions $F : \SL_3(\Z) \to \Q$ satisfying:
+\begin{enumerate}
+  \item \emph{Left $\eta^{-1}$-equivariance:}
+  \begin{equation}\label{eq:left-equiv}
+    F(\gamma g) = \eta(\gamma)^{-1} F(g) = \eta(\gamma)\, F(g)
+    \qquad (\gamma \in \Gamma,\; g \in \SL_3(\Z));
+  \end{equation}
+  \item \emph{Signed-permutation orientation}~\cite[Theorem~B, relations~(R2)--(R3)]{ChurchPutman2017}: for every signed permutation matrix $\sigma = P_\tau \diag(\epsilon_1, \epsilon_2, \epsilon_3) \in \SL_3(\Z)$ ($\tau \in S_3$, $\epsilon_i \in \{\pm 1\}$, $\det\sigma = 1$), column sign changes preserve unimodular apartment symbols while column permutations multiply orientation by $\sgn(\tau)$, giving
+  \begin{equation}\label{eq:signed-perm}
+    F(g \sigma) = \sgn(\tau)\, F(g);
+  \end{equation}
+  \item \emph{Manin three-term unimodular subdivision:}
+  \begin{equation}\label{eq:manin}
+    F(g) = F(g U_{12}) + F(g U_{21}),
+  \end{equation}
+  where $U_{12} = I_3 + E_{12}$ and $U_{21} = I_3 + E_{21}$.
+\end{enumerate}
+Every Hecke operator on $C_\eta^\vee$ constructed below is the exact linear transpose of the corresponding Hecke endomorphism on $C_\eta \simeq H^3(\Gamma, \Q(\eta))$, hence preserves characteristic polynomials and transfers all simple joint eigensystems identically to cohomology.
+
+For the untwisted lower-triangular Iwahori subgroup
+\[
+  I_p = \{ \gamma \in \SL_3(\Z) : \gamma \text{ is lower triangular modulo } p \}
+\]
+(conjugate to the upper-triangular Iwahori subgroup, hence having isomorphic cohomology and Hecke action), $\eta = 1$ so functions in $C_1^\vee$ descend to $I_p \backslash \SL_3(\Z)$, which bijects with complete incident flags $([r], [c]) \in \PP^2(\F_p) \times \PP^2(\F_p)$ satisfying $r \cdot c = 0$ via
+\[
+  I_p g_0 \longmapsto \operatorname{flag}(g_0) := \bigl([e_1^T g_0 \bmod p],\, [(\adj(g_0) e_3)^T \bmod p]\bigr)
+\]
+(for $g_0 \in \SL_3(\Z)$, $\adj(g_0) = g_0^{-1}$; the same formula defines $\operatorname{flag}(M)$ for any $M \in M_3(\Z)$ with $p \nmid \det M$). Right multiplication by $M$ with $p \nmid \det M$ sends $([r],[c]) \mapsto ([r M], [c \adj(M)^T])$. There are $(p^2 + p + 1)(p + 1)$ flags in total; at $p = 127$,
+\[
+  |I_{127} \backslash \SL_3(\Z)| = (127^2 + 127 + 1)(127 + 1) = 16{,}257 \times 128 = 2{,}080{,}896.
+\]
+
+After quotienting by the $24$-element group of determinant-one signed permutations via~\eqref{eq:signed-perm} (dropping orbits with a sign conflict over $\Q$), we obtain $n$ surviving orbit generators and a sparse system of three-term integral relations~\eqref{eq:manin}. Our rank engine \texttt{src/modular\_symbols\_sl3.py} computes $\dim_\Q H^3(\Gamma, \Q(\eta)) = \dim_\Q C_\eta^\vee$ and exact Hecke characteristic polynomials with a two-sided certificate that makes no probabilistic assumption:
+\begin{enumerate}
+  \item \textbf{Upper bound:} Sparse Markowitz elimination followed by dense FLINT \texttt{nmod\_mat} nullspace modulo an auxiliary prime $p_{\mathrm{aux}} \in \{1{,}000{,}003,\, 1{,}000{,}033\}$ yields an exact upper bound $d = \dim_{\F_{p_{\mathrm{aux}}}} \ker \ge \dim_\Q \ker$.
+  \item \textbf{Exact integral lower bound:} LLL reduction on a $d$-pivot chart proposes a candidate $n \times d$ integral matrix $Z$. We then verify \emph{directly over $\Z$} that $Z$ satisfies every original Manin relation identically and that the $d \times d$ pivot minor $Z_{\mathrm{piv}}$ has exact rank $d$ over $\Z$ (using FLINT \texttt{fmpz\_mat}). Thus $d$ is certified simultaneously as upper and lower bound, with zero reliance on LLL correctness or prime luck.
+  \item \textbf{Exact Hecke verification and joint kernels over $\Q$:} For $t \in \{2,3\}$, the Hecke image $Y = T_{t,1} Z$ is computed, the $d \times d$ rational matrix $A_t = Z_{\mathrm{piv}}^{-1} Y_{\mathrm{piv}}$ is solved, its denominator $\Delta_t$ is cleared, and the full matrix identity $Z (\Delta_t A_t) = \Delta_t Y$ is checked entrywise over $\Z$ on all $n$ surviving symbols before verifying $A_2 A_3 = A_3 A_2$, factoring the integral characteristic polynomials of $A_2$, $A_3$, and $A_2 + A_3$, and restricting one operator to exact rational kernels of factors of the other.
+\end{enumerate}
+
+\subsection{Level-127 Hecke Spectrum and Reproduction of Levels 19 and 43}
+
+Running \texttt{src/modular\_symbols\_sl3.py} at $p = 19$ and $p = 43$ reproduces Porat's cohomology dimensions and non-self-dual Hecke eigensystems~\cite[Table~2]{Porat2026}, confirmed by exact rational joint-kernel restrictions in \texttt{src/verify\_paper16.py}:
+\begin{itemize}
+  \item $p = 19$: $7{,}620$ flags, $312$ orbits, $\dim H^3(I_{19},\Q) = 10$; the two-dimensional kernel $\ker(T_{2,1}^2 + T_{2,1} + 4I)$ has restricted $T_{3,1}$-characteristic polynomial $X^2 + 4X + 19$ (and $T_{2,1} + T_{3,1}$ factor $X^2 + 5X + 10$).
+  \item $p = 43$: $83{,}292$ flags, $3{,}456$ orbits, $\dim H^3(I_{43},\Q) = 24$; the two-dimensional kernel $\ker(T_{2,1}^2 + 3T_{2,1} + 4I)$ satisfies $T_{3,1} = +I$, i.e.\ restricted $T_{3,1}$-characteristic polynomial $(X - 1)^2$ (matching $T_{2,1} + T_{3,1}$ factor $X^2 + X + 2$ and Porat's $a_3 = +1$).
+\end{itemize}
+
+At $p = 127$, the $2{,}080{,}896$ flags reduce to $86{,}658$ surviving orbits and $173{,}167$ Manin relations. Sparse elimination performs $79{,}842$ pivots, leaving a $76{,}879 \times 6{,}816$ dense core whose nullity is $73$. Independent runs at $p_{\mathrm{aux}} = 1{,}000{,}003$ (max integral basis coefficient $75$) and $p_{\mathrm{aux}} = 1{,}000{,}033$ (max integral basis coefficient $70$) produce distinct integral bases and \emph{identical} characteristic polynomial factorizations for $T_{2,1}$, $T_{3,1}$, and $T_{2,1} + T_{3,1}$ (Table~\ref{tab:level127-factors}), with $\ker(T_{3,1}^2 - T_{3,1} + 4I)$ satisfying $T_{2,1} = 3I$ (restricted factor $(X - 3)^2$).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Complete exact $\Z$-certified factorizations of $T_{2,1}$, $T_{3,1}$, and $T_{2,1} + T_{3,1}$ on $H^3(I_{127}, \Q)$ ($\dim = 73$), identical across $p_{\mathrm{aux}} = 1{,}000{,}003$ and $1{,}000{,}033$.}\label{tab:level127-factors}
+\begin{tabular}{@{}clc@{}}
+\toprule
+Operator & Irreducible factor over $\Z[X]$ & Mult. \\
+\midrule
+$T_{2,1}$ & $X - 7$ & $1$ \\
+          & $\mathbf{X - 3}$ & $\mathbf{2}$ \\
+          & $X^3 - 3X^2 - 6X - 1$ & $1$ \\
+          & $X^3 - 9X^2 + 24X - 19$;\quad $X^3 + 3X^2 - 9X - 19$ & $3,\, 3$ \\
+          & $X^7 - 6X^6 + 2X^5 + 29X^4 - 3X^3 - 50X^2 - 35X - 7$ & $1$ \\
+          & $X^7 - 11X^6 + 13X^5 + 185X^4 - 413X^3 - 753X^2 + 1295X + 1603$ & $3$ \\
+          & $X^7 - 30X^6 + 376X^5 - 2545X^4 + 10017X^3 - 22856X^2 + 27909X - 14021$ & $3$ \\
+\midrule
+$T_{3,1}$ & $X - 13$ & $1$ \\
+          & $\mathbf{X^2 - X + 4}$ & $\mathbf{1}$ \\
+          & $X^3 - 9X - 9$ & $1$ \\
+          & $X^3 - 24X^2 + 189X - 489$;\quad $X^3 + 6X^2 - 15X - 73$ & $3,\, 3$ \\
+          & $X^7 - 12X^6 + 25X^5 + 155X^4 - 485X^3 - 606X^2 + 1667X + 1559$ & $1$ \\
+          & $X^7 - 16X^6 - 33X^5 + 1423X^4 - 2971X^3 - 30180X^2 + 110491X - 43723$ & $3$ \\
+          & $X^7 - 66X^6 + 1851X^5 - 28581X^4 + 262277X^3 - 1429670X^2 + 4284271X - 5442707$ & $3$ \\
+\midrule
+$T_{2,1}+T_{3,1}$ & $X - 20$ & $1$ \\
+                  & $\mathbf{X^2 - 7X + 16}$ & $\mathbf{1}$ \\
+                  & $X^3 - 3X^2 - 6X + 17$ & $1$ \\
+                  & $X^3 - 33X^2 + 360X - 1297$;\quad $X^3 + 9X^2 + 6X - 53$ & $3,\, 3$ \\
+                  & $X^7 - 18X^6 + 89X^5 + 67X^4 - 1296X^3 + 1223X^2 + 3368X - 3079$ & $1$ \\
+                  & $X^7 - 27X^6 + 172X^5 + 985X^4 - 14808X^3 + 45440X^2 + 21504X - 200704$ & $3$ \\
+                  & $X^7 - 96X^6 + 3931X^5 - 88983X^4 + 1202248X^3 - 9692295X^2 + 43153216X - 81816989$ & $3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Untwisted and Twisted Hecke Formulas, Independent Certificate, and Ramanujan Check}
+
+\begin{proposition}[Left-Coset Flag Formulas for $T_{t,1}$ and $T_{t,2}$ on $C_1^\vee$]\label{prop:hecke-flag}
+Let $t \ne 127$ be a prime. Let $M_3(\Z)_{(1,1,t)} = \{ M \in M_3(\Z) : \det M = t \}$ and let $M_3(\Z)_{(1,t,t)} = \{ M \in M_3(\Z) : \det M = t^2,\; \operatorname{rank}_{\F_t}(M \bmod t) = 1 \}$ be the matrices of Smith normal forms $(1,1,t)$ and $(1,t,t)$, respectively. Let $\mathcal{D}_1(t)$ be the $t^2 + t + 1$ lower-triangular Hermite representatives of $\SL_3(\Z) \backslash M_3(\Z)_{(1,1,t)}$, and put $\mathcal{D}_2(t) := \{ \adj(D)^T : D \in \mathcal{D}_1(t) \}$. For each $D \in \mathcal{D}_1(t)$ (resp.\ $D_2 = \adj(D)^T \in \mathcal{D}_2(t)$), let $[D] = \sum_{H \in \mathrm{sub}(D)} [H]$ (resp.\ $[D_2] = \sum_{H \in \mathrm{sub}(D_2)} [H]$) be any unimodular column subdivision in $\St_3(\Q)$ with $H \in \SL_3(\Z)$. Then the linear transposes on $C_1^\vee$ of the double-coset Hecke operators $[I_{127}\diag(t,1,1)I_{127}]$ and $[I_{127}\diag(1,t,t)I_{127}]$ on $C_1 = \St_3(\Q)_{I_{127}}$ are given on any integral element $F \in C_1^\vee$ by
+\begin{align*}
+  (T_{t,1} F)\bigl(\operatorname{flag}(g_0)\bigr) &= \sum_{D \in \mathcal{D}_1(t)} \sum_{H \in \mathrm{sub}(D)} F\bigl(\operatorname{flag}(g_0 \adj(D) H)\bigr), \\
+  (T_{t,2} F)\bigl(\operatorname{flag}(g_0)\bigr) &= \sum_{D \in \mathcal{D}_1(t)} \sum_{H \in \mathrm{sub}(\adj(D)^T)} F\bigl(\operatorname{flag}(g_0 D^T H)\bigr).
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+Left cosets in $\SL_3(\Z) \backslash M_3(\Z)_{(1,1,t)}$ biject with index-$t$ row sublattices $L \subset \Z^3$ (determined by the $t^2 + t + 1$ planes $L/t\Z^3 \subset \F_t^3$), while left cosets in $\SL_3(\Z) \backslash M_3(\Z)_{(1,t,t)}$ biject with index-$t^2$ row sublattices containing $t\Z^3$ (determined by the $t^2 + t + 1$ lines $L/t\Z^3 \subset \F_t^3$). Because $\gcd(t, 127) = 1$, simultaneous reduction modulo $127t$ gives $I_{127} \twoheadrightarrow \SL_3(\F_t)$, so $I_{127}$ acts transitively on the corresponding sublattices and each left coset in $\SL_3(\Z) \backslash M_3(\Z)_{(1,1,t)}$ corresponds to a unique left coset $I_{127}\alpha_k$ in $I_{127}\diag(t,1,1)I_{127}$ with $\alpha_k \in M_3(\Z)_{(1,1,t)}$ lower triangular modulo $127$; thus $I_{127}\diag(t,1,1)I_{127} = \bigsqcup_{k=1}^{t^2+t+1} I_{127}\alpha_k$, and analogously for $M_3(\Z)_{(1,t,t)}$.
+
+On $C_1 = \St_3(\Q)_{I_{127}}$, the double-coset operator sends $[g_0] \mapsto \sum_k [\alpha_k g_0]$, so its transpose on $C_1^\vee$ is $(T_{t,1} F)(g_0) = \sum_k F(\alpha_k g_0)$. For fixed $g_0 \in \SL_3(\Z)$, the matrices $\alpha_k g_0$ form a complete set of representatives for $\SL_3(\Z) \backslash M_3(\Z)_{(1,1,t)}$, so for each $D \in \mathcal{D}_1(t)$ there exist unique $\alpha_k$ and $\gamma_D \in \SL_3(\Z)$ with $\alpha_k g_0 = \gamma_D D$. Column subdivision commutes with left multiplication by $\gamma_D$, giving $[\alpha_k g_0] = \sum_{H \in \mathrm{sub}(D)} [\gamma_D H]$. Modulo $127$, since $\alpha_k$ is lower triangular and $\adj(D) = t D^{-1}$ differs from $D^{-1}$ by the invertible scalar $t \in \F_{127}^\times$, we have $\operatorname{flag}(\gamma_D H) = \operatorname{flag}(\alpha_k g_0 D^{-1} H) = \operatorname{flag}(g_0 \adj(D) H)$, giving the first formula. For $T_{t,2}$, each $D_2 = \adj(D)^T = t (D^T)^{-1}$ has $\det D_2 = t^2$ and $\operatorname{rank}_{\F_t}(D_2 \bmod t) = 1$ (since $D \cdot D_2^T = t I_3$ and $\operatorname{rank}_{\F_t}(D \bmod t) = 2$), and $D_2' D_2^{-1} = (D (D')^{-1})^T \in \SL_3(\Z)$ if and only if $D (D')^{-1} \in \SL_3(\Z)$. Hence $\mathcal{D}_2(t)$ is a complete set of representatives for $\SL_3(\Z) \backslash M_3(\Z)_{(1,t,t)}$ with $D_2^{-1} = t^{-1} D^T$, yielding the second formula.
+\end{proof}
+
+\begin{proposition}[Twisted Mixed-Level Hecke Formula on $C_\eta^\vee$]\label{prop:twisted-hecke}
+Let $q \equiv 3 \pmod 4$ and $\ell \ne q$ be distinct primes, let $U_\ell \in \{K, P, Q, I\}$ be a standard parahoric level at $\ell$, put $\Gamma = \Gamma_0'(q;\Z) \cap U_\ell \subset \SL_3(\Z)$, and extend $\eta(\gamma) = \left(\frac{\gamma_{11}}{q}\right)$ multiplicatively to the semigroup $\Delta_q' = \{ \alpha \in M_3(\Z) : q \nmid \det\alpha,\; \alpha_{12} \equiv \alpha_{13} \equiv 0 \pmod q \}$ by $\eta(\alpha) = \left(\frac{\alpha_{11}}{q}\right)$. Represent each $F \in C_\eta^\vee$ by its values $\widetilde{F}(\widehat{r}, \operatorname{coset}_\ell(g))$ on canonical projective tame rows $\widehat{r} \in \PP^2(\F_q)$ via $F(g) = \eta(\lambda(g)) \widetilde{F}(\widehat{r}, \operatorname{coset}_\ell(g))$ whenever $e_1^T g \equiv \lambda(g)\widehat{r} \pmod q$. Then for every prime $t \nmid q\ell$, the transpose of the twisted operator $[\Gamma \diag(t,1,1) \Gamma]$ on $C_\eta$ acts on $C_\eta^\vee$ by
+\[
+  (T_{t,1}\widetilde{F})\bigl(\widehat{r},\, \operatorname{coset}_\ell(g_0)\bigr)
+  = \eta(t) \sum_{D \in \mathcal{D}_1(t)} \sum_{H \in \mathrm{sub}(D)}
+    \eta\bigl(\lambda_{\adj(D)H}(\widehat{r})\bigr)\,
+    \widetilde{F}\bigl(\widehat{\widehat{r}\adj(D)H},\, \operatorname{coset}_\ell(g_0 \adj(D) H)\bigr),
+\]
+where $\widehat{r} M \equiv \lambda_M(\widehat{r})\, \widehat{\widehat{r}M} \pmod q$. Moreover, the corresponding automorphic representation of $\GL_3(\A_\Q)$ has central character $\omega_\pi = \tilde{\eta}$ (the primitive quadratic Dirichlet character modulo $q$).
+\end{proposition}
+
+\begin{proof}
+By strong approximation at $q\ell$, each left coset of $\Gamma$ in $\Gamma \diag(t,1,1)\Gamma$ has a representative $\alpha_k \in \Delta_q' \cap M_3(\Z)_{(1,1,t)}$ satisfying the parahoric congruence condition at $\ell$. On $C_\eta = (\St_3(\Q) \otimes \Q(\eta))_\Gamma$, the twisted Hecke operator sends $[g_0] \otimes 1 \mapsto \sum_k [\alpha_k g_0] \otimes \eta(\alpha_k)$, so its transpose on $C_\eta^\vee$ is $(T_{t,1} F)(g_0) = \sum_k \eta(\alpha_k) F(\alpha_k g_0)$. Writing $\alpha_k g_0 = \gamma_D D$ and subdividing $[D] = \sum_H [H]$ gives $\gamma_D H = t^{-1} \alpha_k (g_0 \adj(D) H)$. Taking first rows modulo $q$ with $e_1^T g_0 \equiv \widehat{r} \pmod q$ and $M = \adj(D) H$ yields
+\[
+  e_1^T(\gamma_D H) \equiv \bigl((\alpha_k)_{11} t^{-1} \lambda_M(\widehat{r})\bigr)\, \widehat{\widehat{r}M} \pmod q.
+\]
+By~\eqref{eq:left-equiv} and $\eta^2 = 1$, evaluating $\eta(\alpha_k) F(\gamma_D H)$ multiplies $\widetilde{F}(\widehat{\widehat{r}M}, \operatorname{coset}_\ell(g_0 M))$ by
+\[
+  \eta(\alpha_k)\,\eta\bigl((\alpha_k)_{11}\bigr)\,\eta(t^{-1})\,\eta\bigl(\lambda_M(\widehat{r})\bigr)
+  = \eta(t)\,\eta\bigl(\lambda_M(\widehat{r})\bigr).
+\]
+For scalar matrices $c I_3 \in \Delta_q'$ ($q \nmid c$), $\eta(c I_3) = \eta(c)$, identifying the finite central character with $\eta$ and hence (with $\sgn$ at $\infty$ since $\eta(-1) = -1$) the global adelic central character with $\omega_\pi = \tilde{\eta}$. As an independent formula check, \texttt{modular\_symbols\_sl3.py} applies direct $\Delta_{11}'$-representatives $\alpha_k$ before balanced subdivision at $(q,\ell) = (11,13)$ for both $t = 2$ ($\eta(2) = -1$) and $t = 3$ ($\eta(3) = +1$), with exact entrywise agreement on all tested frames.
+\end{proof}
+
+To eliminate any single-implementation risk at level $127$, we exported the exact integral eigenpair $(f, g)$ spanning $\ker(T_{3,1}^2 - T_{3,1} + 4I) \subset C_1^\vee$ to \texttt{results/pair127.tsv.gz} ($86{,}658$ orbit rows, maximum entry $|f|,|g| \le 207$, SHA-256 digest
+\begin{center}
+  \texttt{\footnotesize d6b0669e85b7db2d95ca91ad72b5c7032d5cec1126b8af15df02e50e6457110b})
+\end{center}
+and wrote an independent verifier \texttt{verify\_eigenpair127.py} sharing no code with our rank engine \texttt{modular\_symbols\_sl3.py} (using pure NumPy for the full-flag signed-permutation, Manin, $T_{2,1}$, $T_{2,2}$, $T_{3,1}$, and $T_{5,1}$ checks, and FLINT LLL for balanced unimodular subdivision in $T_{3,2}$, $T_{5,2}$, and $\omega$). In \texttt{--full --check} mode, \texttt{verify\_paper16.py} also regenerates \texttt{pair127.tsv.gz} from scratch and confirms byte-identical gzip output, while \texttt{verify\_eigenpair127.py} certifies across every one of the $2{,}080{,}896$ flags:
+\begin{enumerate}
+  \item $f \ne 0$, all $24$-element signed-permutation relations~\eqref{eq:signed-perm}, and all Manin relations~\eqref{eq:manin};
+  \item Direct operators: $T_{2,1}(f,g) = (3f, 3g)$ ($12$ leaves), $T_{3,1}(f,g) = (g, g - 4f)$ ($36$ leaves), and $T_{5,1}(f,g) = (-3g, 12f - 3g)$ ($105$ leaves);
+  \item Opposite operators: $T_{2,2}(f,g) = (3f, 3g)$ ($22$ leaves), $T_{3,2}(f,g) = (f - g, 4f)$ ($31$ leaves), and $T_{5,2}(f,g) = (-3f + 3g, -12f)$ ($121$ leaves);
+  \item Length-zero Iwahori normalizer: $\omega = \left(\begin{smallmatrix} 0 & 0 & 127 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{smallmatrix}\right)$ (satisfying $\omega I_{127} \omega^{-1} = I_{127}$ and $\omega^3 = 127 I_3$) acts by $\omega(f,g) = +(f,g)$ on $30$ deterministic nonzero $\SL_3(\Z)$ frames via direct unimodular subdivision of $\omega g_0$.
+\end{enumerate}
+
+In particular, setting $a_3 \in D = \Q(\sqrt{-15})$ to be either root of $X^2 - X + 4 = 0$, the eigenline has
+\begin{align*}
+  a_2 &= 3, & b_2 &= 3 = \overline{a}_2, \\
+  a_3 &= \frac{1 \pm \sqrt{-15}}{2}, & b_3 &= 1 - a_3 = \overline{a}_3, \\
+  a_5 &= -3 a_3, & b_5 &= -3(1 - a_3) = \overline{a}_5.
+\end{align*}
+
+\begin{proposition}[Exact Rational Ramanujan Verification at $t = 2, 3, 5$]\label{prop:ramanujan}
+For any $c \in \C$, the self-inversive cubic $\widetilde{P}(Z) = Z^3 - c Z^2 + \overline{c} Z - 1$ has discriminant
+\[
+  \Delta(\widetilde{P}) = |c|^4 + 18 |c|^2 - 4(c^3 + \overline{c}^3) - 27 \in \R,
+\]
+and its three roots are distinct and lie on the unit circle $|Z| = 1$ if and only if $\Delta(\widetilde{P}) < 0$. For $c_t = a_t / t$ at $t = 2, 3, 5$, we obtain the exact negative rational discriminants
+\[
+  \Delta(\widetilde{P}_2) = -\frac{135}{16} < 0, \qquad
+  \Delta(\widetilde{P}_3) = -\frac{1391}{81} < 0, \qquad
+  \Delta(\widetilde{P}_5) = -\frac{5319}{625} < 0,
+\]
+certifying that all Satake roots of $P_t(Y) = Y^3 - a_t Y^2 + t \overline{a}_t Y - t^3$ satisfy the Ramanujan bound $|Y| = t$ for $t \in \{2, 3, 5\}$ (rational arithmetic verified in Lean~4 by \texttt{Paper16.ramanujan\_disc\_values}).
+\end{proposition}
+
+\begin{proof}
+Since $Z^3 \overline{\widetilde{P}(1/\overline{Z})} = -\widetilde{P}(Z)$, the multiset of roots of $\widetilde{P}$ is closed under $z \mapsto 1/\overline{z}$ and has product $1$. If all three roots lie on $|Z| = 1$ as $z_j = e^{i\theta_j}$ ($\theta_1 + \theta_2 + \theta_3 \in 2\pi\Z$), then $(z_j - z_k)^2 = -4 e^{i(\theta_j + \theta_k)} \sin^2\frac{\theta_j - \theta_k}{2}$, so $\Delta(\widetilde{P}) = -64 \prod_{j < k} \sin^2\frac{\theta_j - \theta_k}{2} \le 0$ (strictly $< 0$ iff distinct). Conversely, if some root $z_1 = r e^{i\phi}$ has $r > 1$, then $z_2 = r^{-1} e^{i\phi}$ and $z_3 = e^{-2i\phi}$ are the other two roots, whence $\Delta(\widetilde{P}) = (r - r^{-1})^2 (r + r^{-1} - 2\cos 3\phi)^2 > 0$ (since $r + r^{-1} > 2$). Evaluating $\Delta(\widetilde{P})$ from $|a_3|^2 = 4$ and $a_3^3 + \overline{a}_3^3 = 1^3 - 3(4)(1) = -11$ gives the three rational values above.
+\end{proof}
+
+\section{Cuspidality, Steinberg Type, Irreducibility, and Unitary Descent}\label{sec:cuspidality}
+
+\subsection{Adelic Comparison, Cuspidality, Steinberg Type, and Non-Self-Duality}
+
+\begin{lemma}[Adelic-to-Arithmetic Comparison at Untwisted Iwahori Level]\label{lem:adelic-untwisted}
+Let $p$ be a prime and let $K_f = \widetilde{I}_p \times \prod_{v \ne p} \GL_3(\Z_v) \subset \GL_3(\A_{\Q,f})$ be the full-determinant Iwahori subgroup ($\widetilde{I}_p \subset \GL_3(\Z_p)$ lower triangular modulo $p$). Set $K_\infty^\circ = \R_{>0} \mathrm{SO}_3(\R) \subset \GL_3(\R)$. Then:
+\begin{enumerate}
+  \item Strong approximation and $\det(K_f) = \widehat{\Z}^\times$, together with $\A_\Q^\times = \Q^\times \R_{>0} \widehat{\Z}^\times$, identify the adelic locally symmetric space $Y_{\GL_3}(K_f) := \GL_3(\Q) \backslash \GL_3(\A_\Q) / K_\infty^\circ K_f$ with the single connected component $Y(I_p) = I_p \backslash \SL_3(\R)/\mathrm{SO}_3(\R)$.
+  \item Because $\R_{>0} I_3 \subset K_\infty^\circ$ and $\widehat{\Z}^\times I_3 \subset K_f$, every automorphic representation $\pi$ of $\GL_3(\A_\Q)$ contributing to $H^*(Y(I_p), \C) = H^*(Y_{\GL_3}(K_f), \C)$ has trivial central character $\omega_\pi = 1$ (being trivial on $\Q^\times \R_{>0} \widehat{\Z}^\times = \A_\Q^\times$) and trivial-coefficient regular algebraic weight zero.
+  \item Every cuspidal representation $\pi$ appearing in $H^3_!(Y(I_p), \C)$ satisfies $\dim H^j(\mathfrak{g}, K_\infty^\circ; \pi_\infty) = 1$ for $j \in \{2, 3\}$, and by Shalika multiplicity one its multiplicity in $H^3_!(Y(I_p), \C)$ equals $\dim \pi_p^{\widetilde{I}_p}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\det(K_\infty^\circ K_f) = \R_{>0} \widehat{\Z}^\times$ and $\A_\Q^\times = \Q^\times \R_{>0} \widehat{\Z}^\times$, every $g \in \GL_3(\A_\Q)$ can be adjusted by $\GL_3(\Q)$ on the left and $K_\infty^\circ K_f$ on the right to have $\det g = 1$, where strong approximation for $\SL_3$ reduces to the single component $Y(I_p)$ with stabilizer $\GL_3(\Q) \cap \GL_3^+(\R) K_f = I_p$. Scalar matrices in $\Q^\times \R_{>0} \widehat{\Z}^\times = \A_\Q^\times$ act trivially on $Y_{\GL_3}(K_f)$ and on the trivial local system $\C$, forcing $\omega_\pi = 1$. Part~(3) is the standard $(\mathfrak{g}, K_\infty^\circ)$-cohomology evaluation for cohomological weight-zero representations of $\GL_3(\R)$~\cite[\S\S3--4]{HarderRaghuram2020}.
+\end{proof}
+
+\begin{proposition}\label{prop:automorphic}
+The two-dimensional $T_{3,1}$-eigenspace $\ker(T_{3,1}^2 - T_{3,1} + 4I) \subset H^3(I_{127}, \Q)$ corresponds to a conjugate pair of weight-zero, trivial-central-character cuspidal automorphic representations $\pi, \tilde{\pi}$ of $\GL_3(\A_\Q)$ that are unramified outside $127$, untwisted Steinberg at $127$, and not essentially self-dual. Every spherical Hecke operator $T_{t,1}$ ($t \ne 127$) acts on the one-dimensional $D$-eigenspace of $\pi$ by a scalar $a_t \in D = \Q(\sqrt{-15})$, and $T_{t,2}$ acts by $\overline{a}_t$.
+\end{proposition}
+
+\begin{proof}
+We verify each property in turn.
+\begin{enumerate}
+  \item \emph{Cuspidality and trivial central character.} By Harder--Raghuram~\cite[\S\S3--4]{HarderRaghuram2020} and Porat's explicit prime-Iwahori boundary analysis~\cite[Lemma~3.6 and \S3.2]{Porat2026}, the Borel--Serre boundary cohomology $H^3(\partial \overline{Y}(I_{127}), \C)$ has exact dimension $1 + 6 \dim S_2(\Gamma_0(127)) = 1 + 6 \cdot 10 = 61$, consisting of the minimal-face toric/Eisenstein line (good-prime $T_{t,1}$-eigenvalue $1 + t + t^2$) together with maximal-face classes induced from weight-$2$, trivial-nebentype cusp forms $f \in S_2(\Gamma_0(127))$ (good-prime $T_{t,1}$-eigenvalues $1 + t a_t(f)$ and $t^2 + a_t(f)$, each of multiplicity $3$ in Table~\ref{tab:level127-factors}). All of these boundary eigenvalues are totally real. Since $X^2 - X + 4$ has strictly non-real roots $(1 \pm \sqrt{-15})/2$, its eigenspace has zero image in boundary cohomology, so it lies in interior cohomology $H^3_!(I_{127}, \C)$ (note $73 - 61 = 12$ accounts for the $10$-dimensional real cuspidal factors plus our $2$-dimensional non-real pair). For $\GL_3$, the noncuspidal discrete spectrum consists solely of one-dimensional characters, whose trivial-coefficient $(\mathfrak{g}, K_\infty^\circ)$-cohomology does not contribute in degree~$3$~\cite[\S\S3--4]{HarderRaghuram2020}, so the eigenspace is cuspidal. By Lemma~\ref{lem:adelic-untwisted}, $\pi$ has weight zero and trivial central character $\omega_\pi = 1$.
+  \item \emph{Untwisted Steinberg at $127$ and Hecke field $D$.} Since $X^2 - X + 4$ occurs with multiplicity~$1$ in $H^3(I_{127},\Q)$, each root $a_3$ spans a \emph{one-dimensional} eigenspace over $D = \Q(\sqrt{-15})$, so $\dim \pi_{127}^{\widetilde{I}_{127}} = 1$ by Lemma~\ref{lem:adelic-untwisted}(3). Every cuspidal automorphic representation of $\GL_3(\A_\Q)$ is globally generic, and by~\cite[Tables~A--B]{Sorensen2006}, the $\widetilde{I}_{127}$-fixed space of a generic irreducible smooth representation of $\GL_3(\Q_{127})$ has dimension $6$ (unramified principal series), $3$ (induced from a $\GL_2$-Steinberg), or $1$ (unramified twist of the full Steinberg $\St_3$). Multiplicity~$1$ therefore forces $\pi_{127} \simeq \St_3 \otimes (\chi \circ \det)$ for an unramified character $\chi$ of $\Q_{127}^\times$. Moreover, the length-zero Iwahori normalizer $\omega = \left(\begin{smallmatrix} 0 & 0 & 127 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{smallmatrix}\right)$ acts rationally on $H^3(I_{127},\Q)$, commutes with all away-from-$127$ Hecke operators, and satisfies $\omega^3 = 127 I_3$ (central, acting trivially because $\omega_\pi = 1$). Thus $\omega$ acts on the one-dimensional $D$-eigenspace by a cube root of unity in $D = \Q(\sqrt{-15})$, hence by $+1$ (also confirmed directly on \texttt{pair127.tsv.gz} in Section~\ref{sec:computation}). On untwisted $\St_3$, $\omega$ cyclically permutes the three vertices of a chamber and acts by the sign of a $3$-cycle, namely $+1$, whereas twisting by $\chi \circ \det$ multiplies $\omega$ by $\chi(127)^{\pm 1}$. Hence $\chi(127) = 1$, so $\pi_{127} \simeq \St_3$ is untwisted Steinberg. Every spherical operator $T_{t,1}$ ($t \ne 127$) is defined over $\Q$ and commutes with $T_{3,1}$, hence preserves the one-dimensional $D$-line and acts by a scalar $a_t \in D$. Because $\pi$ is unitary with $\omega_\pi = 1$, the contragredient $\tilde{\pi}_t \simeq \overline{\pi}_t$ forces $T_{t,2}$ to act by $\overline{a}_t$.
+  \item \emph{Non-essential self-duality.} If $\pi \simeq \tilde{\pi} \otimes (\psi \circ \det)$ for a Hecke character $\psi$, comparing central characters gives $\psi^3 = 1$, hence $a_t^3 = \overline{a}_t^3$ for every unramified prime $t$. At $t = 3$, $(a_3^3 - \overline{a}_3^3)/(a_3 - \overline{a}_3) = (a_3 + \overline{a}_3)^2 - a_3\overline{a}_3 = 1 - 4 = -3 \ne 0$, so $a_3^3 \ne \overline{a}_3^3$ (formalized in \texttt{Paper16.level127\_cubes\_differ}).\qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Galois Representation, BSW Conventions, Inertness, and Normalization}
+
+By the work of Harris--Lan--Taylor--Thorne~\cite{HLTT2016} and Scholze~\cite{Scholze2015} (see also Barrera~Salazar--Graham--Williams~\cite[Definitions~9.1.2, 9.1.4 and Theorem~9.2.6(1)]{BSW2025}), fixing $p = 127$ and an isomorphism $\iota : \overline{\Q}_{127} \xrightarrow{\sim} \C$ yields a continuous semisimple Galois representation
+\[
+  \rho_\pi^{\mathrm{BSW}} : G_\Q = \Gal(\overline{\Q}/\Q) \longrightarrow \GL_3(K_0) \subset \GL_3(\overline{\Q}_{127})
+\]
+valued in a finite extension $K_0/\Q_{127}$, unramified at \emph{every} finite prime $t \ne 127$ (since $\pi$ is unramified outside $127$ and $p = 127$). In the geometric-Frobenius convention of~\cite[Definition~9.1.4]{BSW2025}, $\chi_{\mathrm{cyc}}(\Frob_t^{\mathrm{geom}}) = t^{-1}$, $\det \rho_\pi^{\mathrm{BSW}} = \chi_{\mathrm{cyc}}^{-3}$, and the characteristic polynomial of $\rho_\pi^{\mathrm{BSW}}(\Frob_t^{\mathrm{geom}})$ at every prime $t \ne 127$ is the Satake polynomial
+\begin{equation}\label{eq:satake}
+  P_t(Y) = Y^3 - a_t Y^2 + t \overline{a}_t Y - t^3
+\end{equation}
+(note $\det \rho_\pi^{\mathrm{BSW}}(\Frob_t^{\mathrm{geom}}) = (t^{-1})^{-3} = t^3$). Passing to the contragredient
+\[
+  \rho_{\pi,\iota} := \bigl(\rho_\pi^{\mathrm{BSW}}\bigr)^\vee : G_\Q \longrightarrow \GL_3(K_0)
+\]
+gives $\rho_{\pi,\iota}(\Frob_t) = \rho_\pi^{\mathrm{BSW}}(\Frob_t^{-1})^T = \rho_\pi^{\mathrm{BSW}}(\Frob_t^{\mathrm{geom}})^T$ at \emph{arithmetic} Frobenius $\Frob_t = (\Frob_t^{\mathrm{geom}})^{-1}$ (where $\chi_{\mathrm{cyc}}(\Frob_t) = t$). Thus $\rho_{\pi,\iota}(\Frob_t)$ has the \emph{exact same} characteristic polynomial $P_t(Y)$ as in~\eqref{eq:satake}, with $\det \rho_{\pi,\iota} = \chi_{\mathrm{cyc}}^{+3}$. Table~\ref{tab:conventions} verifies that every conclusion is invariant under switching Frobenius/duality conventions or exchanging $\pi \leftrightarrow \tilde{\pi}$.
+
+Define the cyclotomically normalized representation
+\[
+  r := \rho_{\pi,\iota} \otimes \chi_{\mathrm{cyc}}^{-1} = \bigl(\rho_\pi^{\mathrm{BSW}} \otimes \chi_{\mathrm{cyc}}\bigr)^\vee : G_\Q \longrightarrow \GL_3(K_0) \subset \GL_3(\overline{\Q}_{127}).
+\]
+At every prime $t \ne 127$, $r(\Frob_t)$ has characteristic polynomial
+\[
+  \widetilde{P}_t(Z) = t^{-3} P_t(t Z) = Z^3 - \frac{a_t}{t} Z^2 + \frac{\overline{a}_t}{t} Z - 1.
+\]
+Crucially, the discriminant of $X^2 - X + 4$ is $-15$, and $\left(\frac{-15}{127}\right) = -1$ (verified in Lean~4 by \texttt{Paper16.inert\_127\_and\_frobenius\_conj}: $(-15)^{63} \equiv -1 \pmod{127}$). Thus $127$ is \emph{inert} in $D = \Q(\sqrt{-15})$, so $L := D_{127} \simeq \Q_{127^2}$ is the unramified quadratic extension of $\Q_{127}$, and complex conjugation on $D \subset \C$ extends continuously to the unique nonidentity automorphism $\sigma \in \Gal(L/\Q_{127})$. Therefore, at every prime $t \ne 127$:
+\[
+  \det r(\Frob_t) = 1, \qquad
+  \Tr r(\Frob_t) = \frac{a_t}{t} \in L, \qquad
+  \Tr r(\Frob_t^{-1}) = \frac{\overline{a}_t}{t} = \sigma\bigl(\Tr r(\Frob_t)\bigr).
+\]
+By the Chebotarev density theorem (density of Frobenius conjugacy classes) and continuity of $r$ into the Hausdorff field $K_0$ (with $L$ closed and the graph of $\sigma : L \to L$ closed), it follows that for \emph{all} $g \in G_\Q$:
+\begin{equation}\label{eq:global-trace}
+  \det r(g) = 1, \qquad \Tr r(g) \in L, \qquad \Tr r(g^{-1}) = \sigma\bigl(\Tr r(g)\bigr).
+\end{equation}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Invariance of all hypotheses and conclusions under Frobenius and duality conventions.}\label{tab:conventions}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Convention change & Char.\ polynomial & Effect on $r(\Frob_t)$ & Preserved invariants \\
+\midrule
+Swap $\pi \leftrightarrow \tilde{\pi}$ & $P_t$: $a_t \leftrightarrow \overline{a}_t$ & Conjugates $\Tr$ by $\sigma$ & $\det=1$, irred., gen., $128,16003,16128$ \\
+$\rho \leftrightarrow \rho^{\mathrm{BSW}}$ \& $\Frob$ & $P_t$ same ($\det\chi_{\mathrm{cyc}}^{\pm 3}$) & $r^\vee(\Frob_t^{-1})=r(\Frob_t)^T$ & $\det=1$, irred., gen., $128,16003,16128$ \\
+$\Frob_t \leftrightarrow \Frob_t^{-1}$ ($r$ fixed) & $\widetilde{P}_t(Z)\mapsto -Z^3\widetilde{P}_t(Z^{-1})$ & Inverts, $a_t \leftrightarrow \overline{a}_t$ & $\det=1$, irred., gen., $128,16003,16128$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Absolute Residual Irreducibility, Decomposed Genericity, and Local Ordinarity}
+
+\begin{proposition}\label{prop:residual}
+Enlarging the finite extension $K_0/\Q_{127}$ if necessary so that $L \subseteq K_0$, choose a $G_\Q$-stable free rank-$3$ $\OO_{K_0}$-lattice $\Lambda_0 \subset K_0^3$ (which exists by compactness of $G_\Q$) and let $\bar{r} : G_\Q \to \GL_3(\overline{\F}_{127})$ be the semisimplification of the reduction of $\Lambda_0$ modulo the maximal ideal $\mathfrak{m}_{K_0}$. Then:
+\begin{enumerate}
+  \item $\bar{r}$ is \emph{absolutely irreducible} over $\overline{\F}_{127}$, and consequently $r$ is absolutely irreducible over $\overline{\Q}_{127}$;
+  \item $\bar{r}$ (equivalently $\overline{\rho}_\pi^{\mathrm{BSW}}$) is \emph{decomposed generic} at $t = 3$ in the sense of~\cite[Definition~9.2.5]{BSW2025};
+  \item $\pi_{127} \simeq \St_3$ is locally $127$-ordinary at weight zero in the sense of~\cite[Definition~9.2.1]{BSW2025}, establishing Corollary~\ref{cor:bsw-filtration}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+At $t = 3$, the Satake polynomial modulo $127$ over $\F_{127^2} = \F_{127}[a]/(a^2 - a + 4)$ is $P_3(Y) = Y^3 - a Y^2 + 3(1-a) Y - 27$ (for either root $a \in \F_{127^2}$ of $X^2 - X + 4$). By exact finite-field arithmetic verified in both FLINT (\texttt{src/verify\_galois\_and\_lift.py}) and Lean~4 (\texttt{Paper16.frob3\_irreducible\_generic\_and\_order\_16003\_mod127}), for both conjugate choices of $a$:
+\[
+  \gcd(P_3, Y^{126} - 1) = 1, \qquad
+  \gcd(P_3, Y^{127^2} - Y) = 1, \qquad
+  \gcd\bigl(P_3(Y),\, P_3(3Y)\bigr) = 1.
+\]
+Suppose for contradiction that $\bar{r}$ were reducible over $\overline{\F}_{127}$. Since $\dim \bar{r} = 3$, its Jordan--H\"older constituents over $\overline{\F}_{127}$ must include a one-dimensional character $\psi : G_\Q \to \overline{\F}_{127}^\times$. Because $\bar{r}$ is unramified outside $127$, so is $\psi$. Its image is a finite subgroup of $\overline{\F}_{127}^\times$, hence has order coprime to $127$. By the Kronecker--Weber theorem, $\psi$ factors through $\Gal(\Q(\zeta_{127})/\Q) \simeq (\Z/127\Z)^\times$ of order $126$. Consequently, $3 \psi(\Frob_3)$ (the eigenvalue of the corresponding constituent of $\overline{\rho}_{\pi,\iota}(\Frob_3)$) would be a root of the unnormalized polynomial $P_3(Y)$ lying in $\F_{127}^\times$, hence a root of $Y^{126} - 1$, contradicting $\gcd(P_3, Y^{126} - 1) = 1$. Thus $\bar{r}$ is absolutely irreducible over $\overline{\F}_{127}$. If $V' \subset \overline{\Q}_{127}^3$ were a proper nonzero $G_\Q$-invariant subspace (defined over some finite extension $K_1/K_0$ with ring of integers $\OO_{K_1}$ and maximal ideal $\mathfrak{m}_{K_1}$), then $\Lambda' := (\Lambda_0 \otimes_{\OO_{K_0}} \OO_{K_1}) \cap V'$ is saturated (as $(\Lambda_0 \otimes \OO_{K_1})/\Lambda' \hookrightarrow K_1^3/V'$ is $\OO_{K_1}$-torsion-free), so $\Lambda'/\mathfrak{m}_{K_1}\Lambda'$ would be a proper nonzero invariant subspace modulo $\mathfrak{m}_{K_1}$, contradicting absolute residual irreducibility. Thus $r$ is absolutely irreducible over $\overline{\Q}_{127}$.
+
+For~(2), $\gcd(P_3(Y), P_3(3Y)) = 1$ means no ratio of eigenvalues of $\overline{\rho}_\pi^{\mathrm{BSW}}(\Frob_3^{\mathrm{geom}})$ equals $3$, which is precisely decomposed genericity at $t = 3$.
+
+For~(3), untwisted $\pi_{127} \simeq \St_3$ embeds into the normalized Borel induction $i_B^{\GL_3}(\delta_B^{1/2})$ with normalized Borel Jacquet character $\delta_B^{1/2} = |\cdot| \otimes 1 \otimes |\cdot|^{-1}$ (unnormalized Jacquet character $\delta_B = |\cdot|^2 \otimes 1 \otimes |\cdot|^{-2}$). On the one-dimensional Iwahori-fixed line $\St_3^{\widetilde{I}_{127}}$, the two length-$2$ Iwahori translation operators $U_{127,1} = [\widetilde{I}_{127}\diag(127,1,1)\widetilde{I}_{127}]$ and $U_{127,2} = [\widetilde{I}_{127}\diag(127,127,1)\widetilde{I}_{127}]$ both act by $+1 \in \Z_{127}^\times$ (since $\omega$ acts by $+1$ on the Steinberg sign module), so both $127$-adic operator valuations are zero, verifying $127$-ordinarity at weight zero in the sense of~\cite[Definition~9.2.1]{BSW2025}. Applying~\cite[Theorem~9.2.6]{BSW2025} yields an increasing ordinary filtration $0 \subset V_1 \subset V_2 \subset V$ on $\rho_\pi^{\mathrm{BSW}}|_{G_{\Q_{127}}}$ with successive characters $(1, \chi_{\mathrm{cyc}}^{-1}, \chi_{\mathrm{cyc}}^{-2})$ (Hodge--Tate weights $(0,1,2)$ for $\mathrm{HT}(\chi_{\mathrm{cyc}}) = -1$). Passing to $0 \subset V_2^\perp \subset V_1^\perp \subset V^\vee$ reverses the graded order to $(\chi_{\mathrm{cyc}}^2, \chi_{\mathrm{cyc}}, 1)$ on $\rho_{\pi,\iota} = (\rho_\pi^{\mathrm{BSW}})^\vee$ and $(\chi_{\mathrm{cyc}}, 1, \chi_{\mathrm{cyc}}^{-1})$ on $r = \rho_{\pi,\iota} \otimes \chi_{\mathrm{cyc}}^{-1}$, proving Corollary~\ref{cor:bsw-filtration}.
+\end{proof}
+
+\subsection{Brauer-Free Descent to \texorpdfstring{$L$}{L} and Unimodular Hermitian Lattice}
+
+\begin{proposition}[Descent to $\cU(\Z_{127})$]\label{prop:descent}
+After conjugation inside $\GL_3(\overline{\Q}_{127})$, the continuous representation $r$ takes values in the integral special unitary group $\cU(\Z_{127}) = \{ g \in \SL_3(\OO_L) : g^* J g = J \}$, where $J = \mathrm{antidiag}(1,1,1)$ and $(g^*)_{ij} = \sigma(g_{ji})$.
+\end{proposition}
+
+\begin{proof}
+We give a self-contained two-step descent requiring no Brauer-group cohomological machinery.
+
+\emph{Step 1: Descent from $K_0$ to $L = \Q_{127^2}$.}
+Set $B := r(\Frob_2) \in \GL_3(K_0)$. Its characteristic polynomial is
+\[
+  \widetilde{P}_2(Z) = Z^3 - \tfrac{3}{2} Z^2 + \tfrac{3}{2} Z - 1 = (Z - 1)\bigl(Z^2 - \tfrac{1}{2} Z + 1\bigr).
+\]
+Since $1^2 - \tfrac{1}{2}(1) + 1 = \tfrac{3}{2} \ne 0$, the element
+\[
+  e := \tfrac{2}{3}\bigl(B^2 - \tfrac{1}{2} B + I_3\bigr) \in L[B] \subset \End_{K_0}(V)
+\]
+satisfies $B e = e B = e$, $e^2 = e$, and $\Tr(e) = \frac{2}{3}(-\frac{3}{4} - \frac{3}{4} + 3) = 1$ (verified in Lean~4 by \texttt{projector\_idempotent} and \texttt{projector\_trace\_one}). Hence $e$ has rank~$1$ over $K_0$, so $e = v \otimes w$ for nonzero $v \in V$ and $w \in V^*$ with $w(v) = 1$. For every $g \in G_\Q$, using~\eqref{eq:global-trace}:
+\[
+  w\bigl(r(g) v\bigr) = \Tr\bigl(e \cdot r(g)\bigr)
+  = \tfrac{2}{3}\Bigl(\Tr r(\Frob_2^2 g) - \tfrac{1}{2}\Tr r(\Frob_2 g) + \Tr r(g)\Bigr) \in L.
+\]
+By absolute irreducibility of $r$ (Proposition~\ref{prop:residual}), the vectors $\{r(g) v : g \in G_\Q\}$ span $V$ and the functionals $\{w \circ r(h) : h \in G_\Q\}$ span $V^*$. Choose $g_1, g_2, g_3 \in G_\Q$ so that $v_j = r(g_j) v$ is a basis of $V$, and $h_1, h_2, h_3 \in G_\Q$ so that $w_i = w \circ r(h_i)$ is a basis of $V^*$. Then the pairing matrix $P = (w_i(v_j)) = (w(r(h_i g_j) v))$ lies in $\GL_3(L)$, and for every $g \in G_\Q$ the matrix $M(g) = (w_i(r(g) v_j)) = (w(r(h_i g g_j) v))$ lies in $M_3(L)$. The matrix of $r(g)$ in the basis $(v_1, v_2, v_3)$ is $P^{-1} M(g) \in \SL_3(L)$. Since every entry of $M(g)$ is a fixed $L$-linear combination of continuous trace functions $g \mapsto \Tr r(\Frob_2^k h_i g g_j)$ ($k = 0,1,2$) valued in the closed subfield $L \subset K_0$, the descended representation $r : G_\Q \to \SL_3(L)$ is continuous.
+
+\emph{Step 2: Perfect unimodular Hermitian $\OO_L$-lattice.}
+Define the $\sigma$-conjugate contragredient $(r^\sigma)^\vee(g) := (r(g)^*)^{-1} = (\sigma(r(g))^{-1})^T$. By~\eqref{eq:global-trace} and $\sigma^2 = \mathrm{id}$,
+\[
+  \Tr\bigl((r^\sigma)^\vee(g)\bigr) = \sigma\bigl(\Tr r(g^{-1})\bigr) = \sigma^2\bigl(\Tr r(g)\bigr) = \Tr r(g)
+  \qquad \forall g \in G_\Q.
+\]
+Since $r$ and $(r^\sigma)^\vee$ are irreducible over $L$ of characteristic zero with identical traces, the Brauer--Nesbitt theorem yields $H \in \GL_3(L)$ with $H r(g) H^{-1} = (r(g)^*)^{-1}$, i.e.\ $r(g)^* H r(g) = H$ for all $g \in G_\Q$. Taking conjugate-transposes gives $r(g)^* H^* r(g) = H^*$, so $H^{-1} H^*$ commutes with $r(G_\Q)$. By Schur's lemma for the absolutely irreducible representation $r$, $H^* = \lambda H$ for a unique $\lambda \in L^\times$, and $(H^*)^* = H$ gives $\lambda \sigma(\lambda) = 1$. By explicit Hilbert~90 rescaling (\texttt{Paper16.hilbert90\_hermitian\_rescale}: take $\mu = \delta$ if $\lambda = -1$, and $\mu = 1 + \lambda$ otherwise, so $\sigma(\mu)\lambda = \mu$), the matrix $H' := \mu H \in \GL_3(L)$ is strictly Hermitian: $(H')^* = H'$ and $r(g)^* H' r(g) = H'$.
+
+Because $G_\Q$ is compact and $r : G_\Q \to \SL_3(L)$ is continuous, $r(G_\Q)$ is bounded in $M_3(L)$, so $\Lambda := \sum_{g \in G_\Q} r(g) \OO_L^3 \subset L^3$ lies between two fractional $\OO_L$-lattices and is therefore a $G_\Q$-stable free rank-$3$ $\OO_L$-lattice. Expressing $H'$ in an $\OO_L$-basis of $\Lambda$ and scaling by a unique power $p^k$ ($k \in \Z$, fixed by $\sigma$) produces a $G_\Q$-invariant Hermitian matrix $H_0 = p^k H' \in M_3(\OO_L)$ whose reduction $\overline{H}_0 = H_0 \bmod 127 \in M_3(\F_{127^2})$ is nonzero. Then $\ker(\overline{H}_0) \subset \F_{127^2}^3$ is $\bar{r}(G_\Q)$-invariant. By residual irreducibility (Proposition~\ref{prop:residual}) and $\overline{H}_0 \ne 0$, we have $\ker(\overline{H}_0) = 0$, hence $\det(H_0) \in \OO_L^\times$.
+
+Finally, every unimodular rank-$3$ Hermitian $\OO_L$-lattice is isometric to $(\OO_L^3, J)$: since $p = 127$ is odd, polarization picks a vector $v_1 \in \Lambda$ with $H_0(v_1, v_1) \in \Z_p^\times$, splitting $\Lambda = \OO_L v_1 \perp (\OO_L v_1)^\perp$ and inductively diagonalizing $H_0$ to $\diag(u_1, u_2, u_3)$ with $u_i \in \Z_p^\times$; because $L/\Q_p$ is unramified, the norm map $\Nm_{L/\Q_p} : \OO_L^\times \to \Z_p^\times$ is surjective by Hensel's lemma, scaling $\diag(u_1,u_2,u_3)$ to $I_3$, and the identical argument maps $J$ to $I_3$. Conjugating into this $\OO_L$-basis yields $r(G_\Q) \subseteq \cU(\Z_{127})$.
+\end{proof}
+
+\section{Finite Surjectivity onto \texorpdfstring{$\SU_3(127)$}{SU3(127)} and Elementary Lifting to \texorpdfstring{$\cU(\Z_{127})$}{U(Z127)}}\label{sec:surjectivity}
+
+\subsection{Full Residual Image \texorpdfstring{$\SU_3(127)$}{SU3(127)} from Two Frobenius Orders}
+
+\begin{proposition}\label{prop:finite-image}
+The residual representation $\bar{r} : G_\Q \to \cU(\F_{127}) = \SU_3(127)$ is surjective.
+\end{proposition}
+
+\begin{proof}
+Since $\gcd(3, 127 + 1) = \gcd(3, 128) = 1$, the center of $\SU_3(127)$ is trivial and $\SU_3(127) = \PSU_3(127) = \PGU_3(127)$. We compute the exact multiplicative orders of $\bar{r}(\Frob_2)$ and $\bar{r}(\Frob_3)$ inside $\SU_3(127)$ directly from their separable characteristic polynomials over $\F_{127^2}$:
+\begin{enumerate}
+  \item \emph{Order at $t = 2$.} The polynomial $\widetilde{P}_2(Z) = (Z - 1)(Z^2 - \frac{1}{2}Z + 1)$ is separable modulo $127$ (its quadratic factor is $Q_2(2Z)/4$ with $Q_2(Y) = Y^2 - Y + 4$ irreducible over $\F_{127}$). In $\F_{127}[Y]/(Y^2 - Y + 4)$, direct binary powering gives $(Y/2)^{64} = -1$ and $(Y/2)^{128} = 1$ (verified in FLINT and in Lean~4 by \texttt{Paper16.frob2\_order\_128\_mod127}). Combined with the simple eigenvalue $1$, we obtain $\ord(\bar{r}(\Frob_2)) = 128$.
+  \item \emph{Order at $t = 3$.} Over $\F_{127^2}$, $P_3(Y)$ is irreducible (Proposition~\ref{prop:residual}), hence separable. Note that $127^2 - 127 + 1 = 16{,}003 = 13 \cdot 1231$ with $13$ and $1231$ prime (verified by \texttt{Paper16.level127\_primes\_and\_center}). In $\F_{127^2}[Y]/(P_3)$, direct powering gives $(Y/3)^{16003} = 1$, $(Y/3)^{1231} \ne 1$, and $(Y/3)^{13} \ne 1$ (verified in FLINT and Lean~4 in \texttt{Paper16.FiniteUnitaryImage}). Hence $\ord(\bar{r}(\Frob_3)) = 16{,}003$.
+\end{enumerate}
+(As an independent consistency check, at $t = 5$ our eigenvalue $a_5 = -3 a_3$ yields an element $\bar{r}(\Frob_5) \in \SU_3(127)$ of a maximally split unitary torus of type $(2,1)$ of exact full order $127^2 - 1 = 16{,}128$, verified in FLINT and Lean~4 by \texttt{Paper16.frob5\_order\_16128\_mod127}.)
+
+By the classification of maximal subgroups of $\PSU_3(p)$ for an odd prime $p$ (Mitchell~\cite{Mitchell1911}, Bray--Holt--Roney-Dougal~\cite[Tables~8.5--8.6]{BHRD2013}, and Montanucci--Zini~\cite[\S2 and Theorem~2.1]{MontanucciZini2020}), specialized here to $p = 127$ (where $p$ is prime so no proper unitary subfield subgroup $\PSU_3(p_0)$ exists and $\gcd(3, p+1) = 1$ eliminates the central factor $3$), every maximal proper subgroup of $\PSU_3(127) = \SU_3(127)$ has order in the $11$-element superset listed in Table~\ref{tab:maximal} (which even retains the small Hessian/exceptional orders as a harmless superset). Among all $11$ candidate orders, only the Singer-cycle normalizer $3(p^2 - p + 1) = 48{,}009$ is divisible by the prime $1231$, and $48{,}009$ is odd, so it cannot contain an element of order $128$. Therefore no maximal proper subgroup of $\SU_3(127)$ contains $\bar{r}(G_\Q)$, forcing $\bar{r}(G_\Q) = \SU_3(127)$ (abstract group deduction formalized in \texttt{exclude\_orders\_127} and \texttt{full\_image\_127} of \texttt{Paper16}).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Complete maximal-subgroup order superset specialized to $\PSU_3(127) = \SU_3(127)$ ($\gcd(3, 128) = 1$).}\label{tab:maximal}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Aschbacher / Mitchell type & Order formula ($p = 127$) & Exact order & $128 \mid n$? & $16003 \mid n$? \\
+\midrule
+Isotropic point stabilizer ($\mathcal{C}_1$) & $p^3(p^2 - 1)$ & $33{,}036{,}321{,}024$ & yes & no \\
+Non-isotropic point stabilizer ($\mathcal{C}_1$) & $p(p+1)^2(p-1)$ & $262{,}176{,}768$ & yes & no \\
+Self-polar triangle stabilizer ($\mathcal{C}_2$) & $6(p+1)^2$ & $98{,}304$ & yes & no \\
+Singer-cycle normalizer ($\mathcal{C}_3$) & $3(p^2 - p + 1)$ & $48{,}009$ & no & yes \\
+Conic stabilizer $\PGL_2(p)$ ($\mathcal{C}_5$) & $p(p^2 - 1)$ & $2{,}048{,}256$ & yes & no \\
+Hessian / $\mathcal{S}$ exceptional superset & $216, 72, 168, 360, 720, 2520$ & $\le 2520$ & no & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:padic-lift}}{Theorem 1.3} and Completion of \texorpdfstring{Theorem~\ref{thm:main-image}}{Theorem 1.1}}
+
+We now prove our elementary $p$-adic lifting criterion (Theorem~\ref{thm:padic-lift}) for every prime $p \ge 5$, breaking the proof into three completely explicit lemmas, each formally verified in \texttt{Paper16/PadicUnitaryLift.lean}.
+
+\begin{lemma}[Universal Transvection Powering]\label{lem:transvection}
+Let $R$ be any associative ring, let $a, b \in R$ with $a^2 = 0$, and let $p \ge 5$ be a prime. Then there exists $c \in R$ such that
+\[
+  (1 + a + p b)^p = 1 + p a + p^2 c.
+\]
+\end{lemma}
+
+\begin{proof}
+Expanding $(A + p B)^p$ for $A = 1 + a$ and $B = b$ modulo $p^2 R$ by induction on the exponent (\texttt{Paper16.noncomm\_perturbation\_pow}) gives
+\[
+  (1 + a + p b)^p \equiv (1 + a)^p + p \sum_{j=0}^{p-1} (1 + a)^j b (1 + a)^{p - 1 - j} \pmod{p^2 R}.
+\]
+Since $a^2 = 0$, we have $(1 + a)^n = 1 + n a$ for all $n \ge 0$, so $(1 + a)^p = 1 + p a$ and
+\begin{align*}
+  \sum_{j=0}^{p-1} (1 + j a) b (1 + (p - 1 - j) a)
+  &= p b + \left(\sum_{j=0}^{p-1} j\right)(a b + b a) + \left(\sum_{j=0}^{p-1} j(p - 1 - j)\right) a b a \\
+  &= p b + \binom{p}{2}(a b + b a) + \binom{p}{3} a b a.
+\end{align*}
+Because $p \ge 5$ is prime, $p \mid \binom{p}{2}$ and $p \mid \binom{p}{3}$, so the entire sum lies in $p R$ and its product with $p$ lies in $p^2 R$ (formalized in \texttt{Paper16.transvection\_pow\_mod\_sq}).
+\end{proof}
+
+\begin{lemma}[Explicit Eight-Conjugate Basis of $\su_3(\F_p)$]\label{lem:lie-span}
+Let $k$ be any field of characteristic $\ne 2, 3$ and let $d \in k^\times$. Over the quadratic algebra $k[\delta]/(\delta^2 - d)$ with involution $\sigma(\delta) = -\delta$ and $J = \mathrm{antidiag}(1,1,1)$, define for $a, t \in k$ the matrices
+\[
+  l(a,t) := \begin{pmatrix} 1 & 0 & 0 \\ a & 1 & 0 \\ -\frac{a^2}{2} + t\delta & -a & 1 \end{pmatrix}, \qquad
+  u_J(a,t) := \begin{pmatrix} -\frac{a^2}{2} + t\delta & -a & 1 \\ -a & -1 & 0 \\ 1 & 0 & 0 \end{pmatrix}.
+\]
+Then $l(a,t), u_J(a,t) \in \SU_3(k[\delta]/(\delta^2 - d))$ for all $a, t \in k$, and the eight conjugates $g_i (\delta E_{13}) g_i^{-1}$ for
+\[
+  (g_0,\dots,g_7) = \bigl(l(0,0),\, u_J(0,0),\, l(0,1),\, l(1,0),\, l(-1,0),\, u_J(1,0),\, l(1,1),\, u_J(1,1)\bigr)
+\]
+form a $k$-basis of the $8$-dimensional Lie algebra $\su_3(k) = \{ X \in M_3(k[\delta]) : J X^* J = -X,\, \Tr X = 0 \}$.
+\end{lemma}
+
+\begin{proof}
+Direct multiplication verifies $l(a,t)^* J l(a,t) = J$, $\det l(a,t) = 1$, and likewise for $u_J(a,t)$ (\texttt{Paper16.su3Gen\_unitary\_and\_det\_one}). Write $X = X_0 + \delta X_1 \in \su_3(k)$; the skew-Hermitian and trace-zero conditions identify $\su_3(k)$ with $k^8$ via the eight independent coordinates
+\[
+  v(X) = \bigl(X_{0,11},\, X_{0,12},\, X_{0,21},\, X_{1,11},\, X_{1,12},\, X_{1,21},\, X_{1,13},\, X_{1,31}\bigr)
+\]
+(verified by \texttt{Paper16.su3\_eq\_of\_coords}). Using $E_{13} = e_1 e_3^T$ and $g_i^{-1} = J g_i^* J$, evaluating $v_i := v(g_i (\delta E_{13}) g_i^{-1})$ gives
+\begin{align*}
+  v_0 &= (0, 0, 0, 0, 0, 0, 1, 0), &
+  v_1 &= (0, 0, 0, 0, 0, 0, 0, 1), \\
+  v_2 &= (-d, 0, 0, 0, 0, 0, 1, -d), &
+  v_3 &= (0, 0, 0, -\tfrac{1}{2}, 1, -\tfrac{1}{2}, 1, \tfrac{1}{4}), \\
+  v_4 &= (0, 0, 0, -\tfrac{1}{2}, -1, \tfrac{1}{2}, 1, \tfrac{1}{4}), &
+  v_5 &= (0, 0, 0, -\tfrac{1}{2}, \tfrac{1}{2}, -1, \tfrac{1}{4}, 1), \\
+  v_6 &= (-d, 0, -d, -\tfrac{1}{2}, 1, -\tfrac{1}{2}, 1, \tfrac{1}{4}-d), &
+  v_7 &= (d, -d, 0, -\tfrac{1}{2}, \tfrac{1}{2}, -1, \tfrac{1}{4}-d, 1).
+\end{align*}
+Spanning $k^8$ is triangular by inspection: $v_0, v_1$ give $e_7, e_8$; $v_2 - v_0 + d v_1 = -d e_1$ gives $e_1$; $v_6 - v_3 = -d(e_1 + e_3 + e_8)$ gives $e_3$; $v_7 - v_5 = d(e_1 - e_2 - e_7)$ gives $e_2$; and modulo $\langle e_7, e_8 \rangle$, $v_3 + v_4 \equiv -e_4$, $v_3 - v_4 \equiv 2e_5 - e_6$, and $2v_5 + e_4 \equiv e_5 - 2e_6$ span $\langle e_4, e_5, e_6 \rangle$ because $\det\left(\begin{smallmatrix} 2 & -1 \\ 1 & -2 \end{smallmatrix}\right) = -3 \ne 0$. Notice that only three rows ($v_2, v_6, v_7$) depend linearly on $d$, so the $8 \times 8$ determinant has degree $\le 3$ in $\Q[d]$ and equals $-\frac{3}{4} d^3$ (interpolated identically in $\Q[d]$ in \texttt{src/verify\_galois\_and\_lift.py}, while the explicit inverse with denominator $6d$ is formalized in \texttt{Paper16.su3\_eight\_conjugates\_span}).
+\end{proof}
+
+\begin{lemma}[Universal Hensel $p$-th Powering]\label{lem:hensel-pow}
+Let $R$ be any associative ring, let $X \in R$, let $p \ge 3$ be a prime, and let $m \ge 1$. Then there exists $c \in R$ such that
+\[
+  (1 + p^m X)^p = 1 + p^{m+1} X + p^{m+2} c.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $1$ and $p^m X$ commute, $(1 + p^m X)^p = 1 + p^{m+1} X + \sum_{k=2}^p \binom{p}{k} p^{mk} X^k$. For $2 \le k \le p - 1$, $p \mid \binom{p}{k}$ gives $p$-adic exponent at least $1 + mk \ge 1 + 2m \ge m + 2$; for $k = p$, $m p \ge 3m \ge m + 2$ (\texttt{Paper16.hensel\_pow\_mod\_succ}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:padic-lift}]
+For $m \ge 1$, let $K_m := \ker\bigl(\cU(\Z_p) \to \cU(\Z/p^m\Z)\bigr)$. Every $g = I_3 + p^m X \in K_m$ ($X \in M_3(\OO_L)$) satisfies $g^* J g = J$ and $\det g = 1$, forcing $J X^* J \equiv -X \pmod{p^m}$ and $\Tr X \equiv 0 \pmod{p^m}$. Hence $g \mapsto (g - I_3)/p^m \bmod p$ defines an injective group homomorphism $\psi_m : K_m/K_{m+1} \hookrightarrow \su_3(\F_p)$.
+
+\emph{Base layer $m = 1$.} Let $u = I_3 + \delta E_{13} \in \SU_3(\F_p)$. Since $H \twoheadrightarrow \SU_3(\F_p)$, there is $\tilde{u} = I_3 + \delta E_{13} + p Y \in H$ ($Y \in M_3(\OO_L)$). Applying Lemma~\ref{lem:transvection} in $R = M_3(\OO_L)$ with $a = \delta E_{13}$ ($a^2 = 0$) yields $\tilde{u}^p \equiv I_3 + p \delta E_{13} \pmod{p^2}$, so $\tilde{u}^p \in H \cap K_1$ with $\psi_1(\tilde{u}^p) = \delta E_{13}$. For each of the eight elements $g_i \in \SU_3(\F_p)$ in Lemma~\ref{lem:lie-span}, choose a lift $\tilde{g}_i \in H$; then $\tilde{g}_i \tilde{u}^p \tilde{g}_i^{-1} \in H \cap K_1$ has image $g_i (\delta E_{13}) g_i^{-1}$ under $\psi_1$. Since $\psi_1((H \cap K_1) K_2/K_2)$ is an additive subgroup (hence $\F_p$-subspace) of $\su_3(\F_p)$ containing a basis of $\su_3(\F_p)$, it equals $\su_3(\F_p)$. Injectivity of $\psi_1$ forces $(H \cap K_1) K_2 = K_1$.
+
+\emph{Inductive step $m \to m + 1$.} Suppose $\psi_m((H \cap K_m) K_{m+1}/K_{m+1}) = \su_3(\F_p)$. For any $x = I_3 + p^m X \in H \cap K_m$, Lemma~\ref{lem:hensel-pow} gives $x^p \in H \cap K_{m+1}$ with $\psi_{m+1}(x^p) = \psi_m(x)$. Thus $\psi_{m+1}((H \cap K_{m+1}) K_{m+2}/K_{m+2}) = \su_3(\F_p)$, whence $(H \cap K_{m+1}) K_{m+2} = K_{m+1}$.
+
+\emph{Closure.} Since $H K_1 = \cU(\Z_p)$ (by surjectivity modulo $p$) and $(H \cap K_m) K_{m+1} = K_m$ for all $m \ge 1$, induction gives $H K_m = \cU(\Z_p)$ for every $m \ge 1$ (\texttt{Paper16.profinite\_filtration\_density}). Because $\{g K_m : m \ge 1\}$ is a neighborhood basis of $g$ in $\cU(\Z_p)$ and $H$ is closed, $H = \cU(\Z_p)$ (\texttt{Paper16.profinite\_lift\_surjective}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-image}]
+By Propositions~\ref{prop:automorphic}--\ref{prop:descent}, $r : G_\Q \to \cU(\Z_{127})$ is continuous and unramified at every finite prime $t \ne 127$. Its image $H := r(G_\Q)$ is compact (continuous image of a profinite group in a Hausdorff space), hence closed in $\cU(\Z_{127})$, and surjects onto $\SU_3(127)$ by Proposition~\ref{prop:finite-image}. Applying Theorem~\ref{thm:padic-lift} at $p = 127 \ge 5$ gives $r(G_\Q) = \cU(\Z_{127})$. Since $\cU_{\OO_L} \simeq \SL_{3,\OO_L}$ is smooth over $\OO_L$ and $\OO_L/\Z_{127}$ is finite \'etale, $\cU$ is smooth over $\Z_{127}$, so Hensel's lemma gives $\cU(\Z_{127}) \twoheadrightarrow \cU(\Z/127^m\Z)$ for every $m \ge 1$. Thus $K_m = \overline{\Q}^{\ker(r \bmod 127^m)}$ has $\Gal(K_m/\Q) \simeq \cU(\Z/127^m\Z)$ and no finite ramification outside $127$ (and is genuinely ramified at $127$ by Minkowski's theorem).
+\end{proof}
+
+\section{Companion Theorem: Global Steinberg Survival vs.\ Split-Prime Torus Obstruction}\label{sec:companion}
+
+We now prove Theorem~\ref{thm:companion-torus} in three self-contained parts: global $S$-arithmetic comparison, boundary exclusion and mixed-level benchmarks, and the smooth/continuous/locally analytic torus contraction obstruction.
+
+\subsection{Global Building Comparison and Bounded Integral Duals}
+
+Let $q \equiv 3 \pmod 4$ and $\ell \in \{5,7,13\}$ be distinct primes, $G = \SL_3(\Q_\ell)$, $\Gamma = \Gamma_0'(q;\Z[1/\ell])$, and $\eta$ the odd Legendre character on the tame first-row entry modulo $q$. Define the smooth $G$-modules $\cH^j := \varinjlim_U H^j(\Gamma \cap U, E(\eta))$ over compact open subgroups $U \subset G$, where conjugation twisted by $\eta$ extends continuously from the dense subgroup $\Gamma$ because each class has an open stabilizer; finite-index transfer gives $(\cH^j)^U = H^j(\Gamma \cap U, E(\eta))$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:companion-torus}(1)]
+Let $\mathcal{B}$ be the Bruhat--Tits building of $G = \SL_3(\Q_\ell)$. Since $\Gamma$ is dense in $G$ and $\Gamma \cap K$ acts transitively on chambers around a vertex, $\Gamma \backslash \mathcal{B}$ is a single closed chamber with three vertex types and simplex stabilizers $\Gamma_\sigma = \Gamma \cap U_\sigma$ ($U_\sigma \subset G$ parahoric). Consider the equivariant cohomology spectral sequence $E_1^{a,b} = \bigoplus_{\dim \sigma = a} H^b(\Gamma_\sigma, M(\eta)) \Rightarrow H^{a+b}(\Gamma, M(\eta))$ for $M \in \{W, W^*\}$ ($W \in \{W_B, W_P\}$).
+
+Each stabilizer $\Gamma_\sigma = \Gamma \cap U_\sigma$ is an arithmetic subgroup of $\SL_3(\Q)$ \emph{commensurable} with $\SL_3(\Z)$ (conjugate in $\GL_3(\Q_\ell)$ into $\SL_3(\Z_\ell)$). Consequently, every finite-index subgroup $N \le \Gamma_\sigma$ has finite abelianization (Kazhdan's Property~(T) / Bass--Milnor--Serre, so $\Hom(N, E) = 0$) and is of type $\mathrm{VFL}$ (admitting a finite-type $\Z[\Gamma_\sigma]$-resolution after passing to a torsion-free finite-index subgroup, so group cohomology commutes with arbitrary direct sums as well as direct products). Because $U_\sigma$ is profinite, the smooth restriction $W|_{U_\sigma}$ decomposes as a direct sum of finite-image $U_\sigma$-representations $V$ (and $W^*|_{U_\sigma}$ as the corresponding direct product of $V^*$). For each such finite-image summand $V$, choose a finite-index normal subgroup $N \trianglelefteq \Gamma_\sigma$ acting trivially on $V$ and contained in $\ker(\eta)$. Since $\operatorname{char}(E) = 0$, inflation--restriction gives
+\[
+  H^1(\Gamma_\sigma, V(\eta)) \simeq \bigl(\Hom(N, E) \otimes_E V(\eta)\bigr)^{\Gamma_\sigma/N} = 0.
+\]
+For $H^0$, strong approximation on $\SL_3$ implies that the finite-index subgroup $\Gamma_\sigma \cap \ker(V)$ surjects onto $\Gamma_0'(q; \F_q) \cap \SL_3(\F_q)$, which contains elements with $\eta = -1$ (as $q \equiv 3 \pmod 4$), forcing $H^0(\Gamma_\sigma, V(\eta)) = 0$. The same holds for $V^*$, so $E_1^{a,b} = 0$ for all $b \in \{0,1\}$.
+
+Therefore $H^2(\Gamma, M(\eta)) \simeq E_2^{0,2} = \ker(E_1^{0,2} \to E_1^{1,2})$. For each compact open $U_\sigma$, finite-index descent identifies $H^2(\Gamma \cap U_\sigma, W(\eta)) = (\cH^2 \otimes_E W)^{U_\sigma}$ and $H^2(\Gamma \cap U_\sigma, W^*(\eta)) = \Hom_{U_\sigma}(W, \cH^2)$. Edge compatibility along the three edges of the fundamental chamber forces equality of the three vertex components, and the three maximal parahoric vertex stabilizers generate $G$. Thus
+\[
+  H^2(\Gamma, W(\eta)) = (\cH^2 \otimes_E W)^G = 0, \qquad
+  H^2(\Gamma, W^*(\eta)) = \Hom_G(W, \cH^2),
+\]
+where $(\cH^2 \otimes_E W)^G = 0$ because any nonzero invariant algebraic tensor would generate a nonzero finite-dimensional $G$-subrepresentation of $W$, impossible for $W \in \{W_B, W_P\}$.
+
+Now suppose $E/\Q_\ell$ is a finite extension with valuation ring $\OO_E$ and let $\St_3(\OO_E) \subset W_B$ be the standard integral smooth Steinberg lattice of Gehrmann~\cite[Theorems~2.5--2.6 and Proposition~3.2]{Gehrmann2021}. Gehrmann constructs an $\OO_E$-split exact resolution
+\[
+  0 \longrightarrow \mathcal{P}_2 \longrightarrow \mathcal{P}_1 \longrightarrow \mathcal{P}_0 \longrightarrow \St_3(\OO_E) \longrightarrow 0
+\]
+by finite direct sums of compact inductions from finite free $\OO_E$-lattices on parahoric subgroups $U_\sigma$. Twisting integrally by $\eta : \Gamma \to \{\pm 1\} \subset \OO_E^\times$ and dualizing into $\OO_E$ yields an exact sequence
+\[
+  0 \longrightarrow \Hom_{\OO_E}\bigl(\St_3(\OO_E),\OO_E\bigr)(\eta) \longrightarrow \mathcal{P}_0^*(\eta) \longrightarrow \mathcal{P}_1^*(\eta) \longrightarrow \mathcal{P}_2^*(\eta) \longrightarrow 0
+\]
+whose terms are finite products of coinduced finite free $\OO_E$-modules; its inclusion into the analogous $E$-dual sequence $\Hom_E(W_B, E)(\eta) \to (\mathcal{P}_\bullet \otimes_{\OO_E} E)^*(\eta)$ induces a comparison of hypercohomology spectral sequences. Both $\Gamma$ (which has a finite-index torsion-free subgroup acting cocompactly on the Borel--Serre enlargement of the product of symmetric space and building) and each stabilizer $\Gamma_\sigma$ are of type $\mathrm{VFL}$, so group cohomology commutes with flat base change $-\otimes_{\OO_E} E$. Applying Shapiro's lemma termwise \emph{before} inverting the uniformizer identifies $H^j(\Gamma, \mathcal{P}_i^*(\eta)) \otimes_{\OO_E} E \simeq H^j(\Gamma, (\mathcal{P}_i \otimes_{\OO_E} E)^*(\eta))$ for every $i, j$, proving $H^2(\Gamma, \Hom_{\OO_E}(\St_3(\OO_E), \OO_E) \otimes_{\OO_E} E(\eta)) \simeq H^2(\Gamma, W_B^*(\eta))$.
+\end{proof}
+
+\subsection{Face-by-Face Boundary Vanishing, Infinitesimal Exclusion, and Benchmarks}
+
+\begin{proof}[Proof of Theorem~\ref{thm:companion-torus}(2)]
+Fix $q \equiv 3 \pmod 4$, $\ell \in \{5,7,13\}$ distinct from $q$, and write $K, P, Q, I$ for the hyperspecial, two maximal parahoric, and Iwahori levels at $\ell$, with $\Gamma_U := \Gamma \cap U \subset \SL_3(\Z)$. We first prove $H^1(\partial \overline{Y}(\Gamma_I), E(\eta)) = 0$ by classifying every stratum of the Borel--Serre boundary $\partial = \partial_1 \cup \partial_2$ ($\partial_{12} = \partial_1 \cap \partial_2$ minimal faces, $\partial_1$ maximal $P_1 = P_{(2,1)}$-faces, $\partial_2$ maximal $P_2 = P_{(1,2)}$-faces) via strong approximation $\SL_3(\Z) \twoheadrightarrow \SL_3(\F_q) \times \SL_3(\F_\ell)$ (summarized in Table~\ref{tab:bs-faces}).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Face-by-face Borel--Serre boundary cohomology for $\Gamma_I = \Gamma_0'(q;\Z) \cap I_\ell$ ($q \equiv 3 \pmod 4$, $\ell \in \{5,7,13\}$).}\label{tab:bs-faces}
+\begin{tabular}{@{}lclcll@{}}
+\toprule
+Stratum & Mod-$q$ row orbit & \# & Levi $\Gamma_M$ & $\eta$-action & $H^0$, $H^1$, and corner restriction \\
+\midrule
+Minimal $B$ ($j=1$) & $[1:*:*]$ ($e_1^T$) & $6$ & $T(\Z)$ & $\epsilon_1$ & $H^0=0$; $H^1 \simeq E$ on simple root $\alpha_2 = \epsilon_1$ \\
+Minimal $B$ ($j=2$) & $[0:1:*]$ ($e_2^T$) & $6$ & $T(\Z)$ & $\epsilon_2$ & $H^0=0$; $H^1 = 0$ ($\epsilon_2 \notin \{\alpha_1,\alpha_2\}$) \\
+Minimal $B$ ($j=3$) & $[0:0:1]$ ($e_3^T$) & $6$ & $T(\Z)$ & $\epsilon_3$ & $H^0=0$; $H^1 \simeq E$ on simple root $\alpha_1 = \epsilon_3$ \\
+\midrule
+Maximal $P_1$-A & $[1:*:*] \cup [0:1:*]$ & $3$ & $\Gamma^{0,\pm}(q) \cap \Gamma_\ell$ & $\eta(A_{11})$ & $H^0=H^1=0$ (central $-I_2$ \& std.\ $E^2$) \\
+Maximal $P_1$-B & $[0:0:1]$ & $3$ & $\Gamma_0^\pm(\ell)$ ($g=0$) & $\eta(\det A)$ & $H^0=0$; $H^1 \simeq E \hookrightarrow$ disjoint $j=3$ pair \\
+Maximal $P_2$-A & $[0:1:*] \cup [0:0:1]$ & $3$ & $\Gamma^{0,\pm}(q) \cap \Gamma_\ell$ & $\eta(A_{11})$ & $H^0=H^1=0$ (central $-I_2$ \& std.\ $E^2$) \\
+Maximal $P_2$-B & $[1:*:*]$ & $3$ & $\Gamma_0^\pm(\ell)$ ($g=0$) & $\eta(\det A)$ & $H^0=0$; $H^1 \simeq E \hookrightarrow$ disjoint $j=1$ pair \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Minimal faces ($\partial_{12}$):} Modulo $q$, right multiplication by upper-triangular $B_0(\F_q)$ partitions $\PP^2(\F_q)$ into three orbits represented by $e_1^T, e_2^T, e_3^T$ ($j = 1, 2, 3$); modulo $\ell$, Bruhat decomposition gives $6$ orbits indexed by $w \in S_3$. For each of the $18$ faces, strong approximation chooses a representative $g \in \SL_3(\Z)$ whose mod-$q$ and mod-$\ell$ reductions are both signed permutation matrices. Consequently, for every diagonal sign matrix $d = \diag(\epsilon_1, \epsilon_2, \epsilon_3) \in T(\Z)$ ($\epsilon_1\epsilon_2\epsilon_3 = 1$), $g d g^{-1}$ is diagonal modulo both $q$ and $\ell$, hence lies in $\Gamma_{B_g} = \Gamma_I \cap g B_0(\Z) g^{-1}$ and acts via $\eta(g d g^{-1}) = \eta(\epsilon_j) = \epsilon_j$. This kills $H^0(\Gamma_{B_g}, E(\eta)) = 0$ on all $18$ minimal faces. On the unipotent abelianization $N_g^{\mathrm{ab}} \otimes E \simeq E_{\alpha_1} \oplus E_{\alpha_2}$, $d$ acts on $\alpha_1 = \epsilon_1\epsilon_2 = \epsilon_3$ and $\alpha_2 = \epsilon_2\epsilon_3 = \epsilon_1$. By Hochschild--Serre, $H^1(\Gamma_{B_g}, E(\eta)) = (E_{\alpha_1}(\eta) \oplus E_{\alpha_2}(\eta))^{T(\Z)}$ vanishes for $j = 2$, is $1$-dimensional on $\alpha_2$ for $j = 1$, and is $1$-dimensional on $\alpha_1$ for $j = 3$.
+
+\emph{Maximal faces ($\partial_1, \partial_2$) and Mayer--Vietoris injectivity:} For $P_1 = P_{(2,1)} = \left(\begin{smallmatrix} A & * \\ 0 & d \end{smallmatrix}\right)$, right action on $\PP^2(\F_q)$ has two orbits: $P_1$-A (represented by $e_1^T$) and $P_1$-B (the single point $[0:0:1]$, represented by $e_3^T$), each paired with $3$ mod-$\ell$ orbits $S_3 / \langle s_1 \rangle$. On every $P_1$-A face, the active $\GL_2$-block satisfies $A_{12} \equiv 0 \pmod q$ (so $\Gamma_M^+ \le \Gamma^0(q)$, extended by determinant-negative matrices in $\Gamma_M$), and $\eta$ evaluates on $A_{11}$, so the central element $\diag(-1,-1,+1) \in \Gamma_I$ acts trivially on $\Gamma_M$ and by $\eta(-1) = -1$ on $E(\eta)$, killing $H^0(\Gamma_M, E(\eta)) = H^1(\Gamma_M, E(\eta)) = 0$, while $H^0(\Gamma_M, H^1(\Gamma_N, E)(\eta)) = 0$ because $\Gamma_M^+ \cap \ker\eta$ is Zariski-dense in $\SL_2$ and $H^1(\Gamma_N, E) \simeq E^2$ is its standard representation. On each of the $3$ faces of type $P_1$-B, direct inspection of the three $S_3 / \langle s_1 \rangle$ representatives shows $\Gamma_M^+ = \Gamma_M \cap \SL_2(\Z) \simeq \Gamma_0(\ell)$ and $\Gamma_M = \Gamma_0^\pm(\ell) = \Gamma_0(\ell) \rtimes \langle \iota \rangle$ with $\iota = \diag(1,-1)$ acting by $\eta(\det \iota) = -1$. Since $\ell \in \{5,7,13\}$, the modular curve $X_0(\ell)$ has genus $0$ and $2$ cusps ($\infty, 0$), so $H^1(\Gamma_0(\ell), E)$ is $1$-dimensional, inverted by $\iota$, and restricts \emph{injectively} into the two-dimensional direct sum of $H^1$-lines of the two adjacent $j = 3$ minimal faces $\{w, w s_1\}$ with anti-diagonal image $\alpha \mapsto (\alpha, -\alpha)$ (partitioning the $6$ faces of type $j = 3$ into $3$ disjoint pairs). Symmetrically, all $P_2$-A faces have $H^0 = H^1 = 0$, while the $3$ faces of type $P_2$-B (mod-$q$ orbit $[1:*:*]$, touching only $j = 1$ minimal faces) have $H^1 \simeq E$ injecting into the $3$ disjoint pairs $\{w, w s_2\}$ of $j = 1$ minimal faces with anti-diagonal image. Because $H^0(\partial_{12}, E(\eta)) = 0$ and the boundary restriction maps from $\partial_1$ (into $j = 3$) and $\partial_2$ (into $j = 1$) are injective with \emph{disjoint} targets, Mayer--Vietoris yields $H^1(\partial \overline{Y}(\Gamma_I), E(\eta)) = 0$. By Borel--Serre boundary duality, $H^3(\partial \overline{Y}(\Gamma_I), E(\eta)) = 0$, so $H^3(\Gamma_U, E(\eta))$ is interior and cuspidal~\cite[\S\S3--4]{HarderRaghuram2020} for all $U \in \{K,P,Q,I\}$.
+
+\emph{Degree-$2$ boundary exclusion when $\eta(\ell) = -1$:} We check via Kostant's formula and parabolic induction~\cite[Proposition~4.6]{HarderRaghuram2020} that no Iwahori-level constituent of $H^2(\partial \overline{Y}(\Gamma_I), \C(\eta))$ has the trivial $\SL_3$ infinitesimal character at $\ell$ (normalized unordered inducing triple $(c\ell, c, c\ell^{-1})$ for some $c \in \C^\times$, whose three entries share the same argument and have max-to-min complex modulus ratio $\ell^2$):
+\begin{enumerate}
+  \item \emph{Minimal-face and maximal-face $E_2^{0,2}$ Eisenstein terms:} On every minimal face and every maximal-face $E_2^{0,2} = H^0(\Gamma_M, H^2(\Gamma_N, \C)(\eta))$ term (corresponding to the length-$2$ Kostant representatives $w_1 = s_2 s_1$ with $w_1\rho = (0,-1,1)$ on $P_1$ and $w_2 = s_1 s_2$ with $w_2\rho = (-1,1,0)$ on $P_2$), the tame character $\eta$ sits on a single diagonal coordinate while the other two carry trivial finite character. At $\ell$ with $\eta(\ell) = -1$, the three unramified inducing values at $\ell$ therefore have relative signs $(-1, +1, +1)$ (one negative, two positive), which can never equal $(c\ell, c, c\ell^{-1})$ for any $c \in \C^\times$.
+  \item \emph{Maximal-face $E_2^{1,1}$ terms (cuspidal and Eisenstein quotient):} Write $\mathcal{V} = H^1(\Gamma_N, \C)(\eta)$ and decompose $E_2^{1,1} = H^1(\Gamma_M, \mathcal{V})$ via the Hecke-equivariant exact sequence
+  \[
+    0 \longrightarrow H^1_!(Y_M, \mathcal{V}) \longrightarrow H^1(Y_M, \mathcal{V}) \longrightarrow H^1(\partial Y_M, \mathcal{V}).
+  \]
+  \begin{itemize}
+    \item \emph{Cuspidal interior $H^1_!(Y_M, \mathcal{V})$:} On $P_1$ (resp.\ $P_2$), the unique length-$1$ Kostant representative is $w_1 = s_2$ with $w_1\rho = (1,-1,0)$ and algebraic weight $w_1\rho - \rho = (0,-1,1)$ (resp.\ $w_2 = s_1$ with $w_2\rho = (0,1,-1)$ and $w_2\rho - \rho = (-1,1,0)$), so $H^1(\Gamma_N, \C)$ is the standard $2$-dimensional representation of $\SL_2$. Adding the half-modulus shift $\rho_{P_1} = (\frac{1}{2}, \frac{1}{2}, -1)$ gives $(0,-1,1) + \rho_{P_1} = (\frac{1}{2}, -\frac{1}{2}, 0)$ (symmetrically on $P_2$), whose average over the $\GL_2$-block is $0$, equal to the singleton exponent; hence the normalized parabolic induction has \emph{zero} relative real modulus shift. By Eichler--Shimura, $H^1_!(Y_M, \mathcal{V})$ arises from weight-$3$ holomorphic cusp forms $f$, whose unitary local component $\sigma_{f,\ell}$ is either unramified tempered by Deligne~\cite[Th\'eor\`eme~8.2]{Deligne1974} (giving complex absolute values $(1, 1, 1)$) or an Iwahori-new unitary twist of the local special representation $\St_2(\Q_\ell)$ (giving complex absolute values $(\ell^{1/2}, 1, \ell^{-1/2})$). In both cases the max-to-min complex modulus ratio is $1$ or $\ell < \ell^2$, never matching $(c\ell, c, c\ell^{-1})$.
+    \item \emph{Eisenstein quotient in $H^1(\partial Y_M, \mathcal{V})$:} Any constituent surviving in the image of $H^1(Y_M, \mathcal{V}) \to H^1(\partial Y_M, \mathcal{V})$ (for instance the minimal-face degree-$2$ Kostant lines $x_{12}^* \wedge x_{13}^*$ at $j = 1$ with character $\epsilon_1$ on $P_1$-A, and symmetrically $x_{23}^* \wedge x_{13}^*$ at $j = 3$ with character $\epsilon_3$ on $P_2$-A) is detected on the Levi cusps, which correspond to minimal Borel strata $B \subset P_i$. By Harder--Raghuram~\cite[Proposition~4.6]{HarderRaghuram2020} and transitivity of parabolic induction $\operatorname{Ind}_{P_i}^{\GL_3}\operatorname{Ind}_{B \cap M_i}^{M_i} = \operatorname{Ind}_B^{\GL_3}$, every such constituent is induced from a toral character of $B(\A_\Q)$ whose finite tame character at $q$ is a permutation of $(\eta, 1, 1)$ up to a common determinant twist. At $\ell$ with $\eta(\ell) = -1$, its relative inducing phases are therefore $(-1, +1, +1)$, again incompatible with $(c\ell, c, c\ell^{-1})$.
+  \end{itemize}
+\end{enumerate}
+Because the boundary spectral sequence passes to subquotients, no constituent of $H^2(\partial, \C(\eta))$ has the trivial $\SL_3$ infinitesimal character at $\ell$. Hence when $\eta(\ell) = -1$, every $G$-homomorphism from $W_B$ or $W_P$ into $\cH^2$ lands in $\cH^2_{\mathrm{cusp}}$.
+
+\emph{Adelic $\GL_3 \leftrightarrow \SL_3$ affine Hecke comparison and exact multiplicity:} Set $K_f^\ell := K_q' \times \prod_{v \nmid q\ell} \GL_3(\Z_v)$ and $K_f(U) := K_f^\ell \times \widetilde{U} \subset \GL_3(\A_{\Q,f})$, where $D_\ell = \diag(\Z_\ell^\times, \Z_\ell^\times, \Z_\ell^\times) \subset \GL_3(\Z_\ell)$ and $\widetilde{U} = U D_\ell \subset \GL_3(\Z_\ell)$ for $U \in \{K, P, Q, I\}$ (so $\det(\widetilde{U}) = \Z_\ell^\times$). Define the tame one-dimensional character $\tau_q(k) := \eta(k_{11} \bmod q)$ on the full-determinant first-row parahoric $K_q' \subset \GL_3(\Z_q)$, extended trivially away from $q$ to a character $\tau^\ell$ of $K_f^\ell$. As in Lemma~\ref{lem:adelic-untwisted}, $\det(K_f(U)) = \widehat{\Z}^\times$ identifies $\Gamma_U \backslash \SL_3(\R)/\mathrm{SO}_3(\R)$ with the single connected component of $Y_{\GL_3}(K_f(U))$, so $(\cH^2_{\mathrm{cusp}})^U = H^2_!(\Gamma_U, \C(\eta))$ equals the $\tau^\ell$-isotypic cuspidal $\GL_3$-cohomology at level $K_f(U)$ (and by interior duality has dimension $h_U^3 = \dim H^3_!(\Gamma_U, \C(\eta))$). Every element $w$ of the affine Weyl group $W_{\mathrm{aff}}(\SL_3)$ admits a monomial representative in $\SL_3(\Q_\ell)$ normalizing $D_\ell$, whence $\widetilde{I} w \widetilde{I} = (I w I) D_\ell$ and the left-coset decompositions of $I w I$ and $\widetilde{I} w \widetilde{I}$ share the same determinant-one representatives in $\SL_3(\Q_\ell)$. Thus the $\SL_3(\Q_\ell)$ Iwahori--Hecke algebra $\mathcal{H}(G, I)$ acts on $(\cH^2_{\mathrm{cusp}})^I$ identically as the restriction of $\mathcal{H}(\GL_3(\Q_\ell), \widetilde{I})$.
+
+Because $W_B$ and $W_P$ are generated by their $I$-fixed vectors, Borel's equivalence of categories between Iwahori-generated smooth $G$-representations and $\mathcal{H}(G, I)$-modules~\cite[Corollary~4.11]{Borel1976} (applied to the $G$-subrepresentation of $\cH^2_{\mathrm{cusp}}$ generated by $(\cH^2_{\mathrm{cusp}})^I$) gives
+\[
+  \Hom_G(W, \cH^2_{\mathrm{cusp}}) \simeq \Hom_{\mathcal{H}(G, I)}\bigl(W^I,\, (\cH^2_{\mathrm{cusp}})^I\bigr)
+  \qquad (W \in \{W_B, W_P\}).
+\]
+As an $\mathcal{H}(\GL_3(\Q_\ell), \widetilde{I})$-module, the cuspidal cohomology decomposes over cohomological weight-zero cuspidal automorphic representations $\pi$ of $\GL_3(\A_\Q)$ (with $\omega_\pi = \tilde{\eta}$) as
+\[
+  (\cH^2_{\mathrm{cusp}})^I \simeq \bigoplus_\pi \Hom_{K_f^\ell}(\tau^\ell, \pi_f^\ell) \otimes \pi_\ell^{\widetilde{I}},
+\]
+where every contributing $\pi$ is globally generic with $\pi_\ell^{\widetilde{I}} \ne 0$. By Bernstein-center / Satake-parameter restriction along $\SL_3 \hookrightarrow \GL_3$~\cite[\S2, Lemma~2.3.1]{HKP2010}, any $\pi_\ell$ whose $\mathcal{H}(G,I)$-restriction shares the trivial $\SL_3$ infinitesimal character of $W_B$ or $W_P$ must have $\GL_3$ cuspidal support $\{c\ell, c, c\ell^{-1}\}$ for some $c \in \C^\times$ (an unramified character $\chi$ of $\Q_\ell^\times$). By Mazanti~Sorensen~\cite[Tables~A--B, pp.~1757--1758]{Sorensen2006}, among all Iwahori-spherical $\GL_3(\Q_\ell)$-constituents with support $\{c\ell, c, c\ell^{-1}\}$, the \emph{unique} generic constituent is the full Steinberg twist $\St_3 \otimes (\chi \circ \det)$, whose restriction to $\mathcal{H}(G,I)$ is the one-dimensional affine sign character $W_B^I$ and never contains the non-generic module $W_P^I$. Therefore $\Hom_G(W_P, \cH^2_{\mathrm{cusp}}) = 0$, while $\dim_E \Hom_G(W_B, \cH^2_{\mathrm{cusp}})$ equals the sum of $\dim \Hom_{K_f^\ell}(\tau^\ell, \pi_f^\ell)$ over cuspidal $\pi$ with $\pi_\ell \simeq \St_3 \otimes (\chi \circ \det)$ ($\chi$ unramified). By~\cite[Tables~A--B]{Sorensen2006}, the three generic Iwahori-spherical dimension triples $(\dim \pi_\ell^{\widetilde{K}}, \dim \pi_\ell^{\widetilde{P}}, \dim \pi_\ell^{\widetilde{I}})$ are $(1,3,6)$, $(0,1,3)$, and $(0,0,1)$, on which the unique linear functional picking out $(0,0,1)$ is $h_I^3 - 3h_P^3 + 3h_K^3$. This proves $m_{\St} = \dim_E \Hom_G(W_B, \cH^2_{\mathrm{cusp}})$ in all cases, and $m_{\St} = \dim_E H^2(\Gamma, W_B^*(\eta))$ (with $\dim_E H^2(\Gamma, W_P^*(\eta)) = 0$) whenever $\eta(\ell) = -1$.
+\end{proof}
+
+Table~\ref{tab:mixed} records our exact $\Z$-certified mixed-level dimensions from \texttt{src/verify\_paper16.py}. Three of the five mixed levels also yield explicit new non-essentially-self-dual cuspidal Steinberg classes (with exact rational joint-kernel restrictions verified in \texttt{src/verify\_paper16.py}):
+\begin{itemize}
+  \item At $(23,5)$ ($\ker(T_{2,1}^2 + 3T_{2,1} + 8I)$ has $T_{3,1}$ factor $X^2 + 4X + 27$) and $(31,7)$ ($\ker(T_{3,1}^2 - 3T_{3,1} + 8I)$ has $T_{2,1} = 0$), both pairs have Hecke field $\Q(\sqrt{-23})$ and fail essential self-duality by the equal-cubes test (\texttt{Paper16.level\_q23\_31\_cubes\_differ}). At $(31,7)$, $7$ is inert in $\Q(\sqrt{-23})$, so the residual characteristic-polynomial field lies in $\F_{49}$; any $1$-dimensional Jordan--H\"older constituent $\psi$ of the mod-$7$ representation (ramified only at $\{7, 31\}$) has a $\Frob_{49}$-orbit of length $\le 3$ and hence takes values in $\F_{7^{2j}}^\times$ ($1 \le j \le 3$). Since $\ord_{31}(7) = 15$, $31 \nmid (7^{2j} - 1)$ for $1 \le j \le 3$, ruling out wild ramification at $31$ and forcing $\ord(\psi) \mid \operatorname{lcm}(6, 30) = 30$. Testing both conjugates of $a_3$ and both tame signs $\pm$ against $Y^{30} - 1$ and $P_3(3Y)$ certifies residual irreducibility and decomposed genericity at $p = 7$ (subject to the standard Galois attachment at level $(31,7)$ with central character $\tilde{\eta}$).
+  \item At $(43,5)$, $\ker(f_4(T_{2,1}))$ for the simple irreducible quartic $f_4(X) = X^4 - 2X^3 + X^2 + 6X + 3$ has restricted $T_{3,1}$ factor $X^4 - 2X^2 + 48X + 97$. Moreover, $f_4$ is strictly positive on $\R$ (\texttt{Paper16.level43\_5\_quartic\_pos}: $x^2(x-1)^2 + 6x + 3 > 0$ for $x \ge 0$, and $(x^2 - x - 1)^2 + 2(x+1)^2 > 0$ for $x < 0$) and its four roots have four distinct cubes satisfying $X^4 + 16X^3 + 172X^2 + 108X + 27 = 0$ (squarefree in FLINT), ruling out essential self-duality.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Exact $\Z$-certified $H^3$ dimensions and Steinberg multiplicities at the five mixed levels.}\label{tab:mixed}
+\begin{tabular}{@{}ccrrrrrll@{}}
+\toprule
+$(q,\ell)$ & $\eta(\ell)$ & $h_K^3$ & $h_P^3$ & $h_Q^3$ & $h_I^3$ & $m_{\St}$ & Interpretation & Notable cuspidal factor \\
+\midrule
+$(11,13)$ & $-1$ & $0$ & $0$ & $0$ & $5$ & $5$ & Exact $\dim H^2(\Gamma,\St_3^*(\eta))$ & Quintic ($T_2, T_3$) \\
+$(43,7)$  & $-1$ & $1$ & $3$ & $3$ & $17$ & $11$ & Exact $\dim H^2(\Gamma,\St_3^*(\eta))$ & Deg.-$11$ + old $(x+4)^6$ \\
+$(23,5)$  & $-1$ & $0$ & $0$ & $0$ & $5$ & $5$ & Exact $\dim H^2(\Gamma,\St_3^*(\eta))$ & Non-s.-d.\ $X^2+3X+8$ ($T_2$) \\
+$(31,7)$  & $+1$ & $0$ & $0$ & $0$ & $9$ & $9$ & Cuspidal $\St_3$ mult. & Non-s.-d.\ $X^2-3X+8$ ($T_3$) \\
+$(43,5)$  & $-1$ & $1$ & $3$ & $3$ & $17$ & $11$ & Exact $\dim H^2(\Gamma,\St_3^*(\eta))$ & Quartic $X^4-2X^3+X^2+6X+3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Smooth, Continuous, and Locally Analytic Torus Contraction Obstruction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:companion-torus}(3)]
+\emph{Part (a): Smooth representations and full algebraic duals.}
+Choose $m \ge 1$ with $\eta(u)^m = 1$, and conjugate inside $G = \SL_3(\Q_\ell)$ so that $L = \Q_\ell e_1$ and $V = \Q_\ell e_2 \oplus \Q_\ell e_3$ with $u^m = \diag(\lambda_L, \lambda_V U_0)$, where $U_0 \in \GL_2(\Z_\ell)$ and $v_\ell(\lambda_L) \ne v_\ell(\lambda_V)$. Let $S = \{ E_{12}(t), E_{13}(t), E_{21}(t), E_{31}(t) : t \in \Q_\ell \}$ be the union of the two off-block unipotent radicals. By the exact commutator identities
+\[
+  [E_{21}(a), E_{13}(b)] = E_{23}(ab), \qquad [E_{31}(a), E_{12}(b)] = E_{32}(ab)
+\]
+(formalized in \texttt{Paper16.sl3\_off\_block\_commutators}), the subgroup $\langle S \rangle$ contains all six elementary root subgroups of $\SL_3(\Q_\ell)$, hence $\langle S \rangle = G$.
+
+For each $x \in S$, conjugation by $u^{mn}$ multiplies the off-diagonal entry by $(\lambda_L/\lambda_V)^{\pm n}$ times a bounded $\GL_2(\Z_\ell)$-orbit, hence tends to $I_3$ as $n \to +\infty$ or $n \to -\infty$. Because every vector $v \in W$ has open stabilizer in $G$, for every $x \in S$ there exists $n \in \Z$ with $(u^{mn} x u^{-mn}) \cdot v = v$. If $u^m \cdot v = v$, then $x \cdot v = v$ for all $x \in S$, hence $v \in W^G = 0$ (\texttt{Paper16.fixed\_of\_contracting\_generators}). Now let $A_0 := \eta(u) u^{-1}$ on $W$; since $\eta(u)^m = 1$, we have $A_0^m = u^{-m}$ and $u^{-m} - 1 = (A_0 - 1)\sum_{j=0}^{m-1} A_0^j$, so $\ker(A_0 - 1) \subseteq \ker(u^{-m} - 1) = W^{u^m} = 0$. By linear extension of functionals over the field $E$, the transpose $(A_0 - \mathrm{id})^*$ is surjective onto $W^*$, making the top differential of the $r$-generator Koszul complex for $T \simeq \Z^r$ surjective onto $W^*(\eta)$ (\texttt{Paper16.top\_koszul\_surjective} and \texttt{Paper16.top\_koszul\_surjective\_general}). Therefore $H^r(T, W^*(\eta)) = 0$. When $r = 2$, $T \le \Gamma$, and $\eta|_T$ is restricted from $\Gamma$, the restriction map $H^2(\Gamma, W_B^*(\eta)) \to H^2(T, W_B^*(\eta)) = 0$ vanishes identically.
+
+\emph{Part (b): Continuous and locally analytic distributions on $\PP^2(\Q_\ell)$.}
+First we prove the operator assertions directly for the \emph{original} generator $u$ (without passing to a power). Conjugate inside $\SL_3(\Q_\ell)$ to coordinates adapted to $L \oplus V$ (a projective linear isomorphism of $\PP^2(\Q_\ell)$ induces topological isomorphisms of $\cC^0(\PP^2(\Q_\ell), E)/E$ and of the inductive limit $\cC^{\mathrm{la}}(\PP^2(\Q_\ell), E)/E$). Let $v \in \{u, u^{-1}\}$ be whichever generator contracts the affine chart $V \hookrightarrow \PP^2(\Q_\ell)$, $w \mapsto [1 : w]$, by $w \mapsto A w$ with $A = \ell^a U$, $a > 0$, $U \in \GL_2(\Z_\ell)$. Set $o = [1 : 0]$, $H = \PP(V) = \{[0:w]\}$, and $\pi : \PP^2(\Q_\ell) \setminus \{o\} \to H$, $[z:w] \mapsto [0:w]$ (so $\pi \circ v = v \circ \pi$). Partition $\PP^2(\Q_\ell)$ into two clopen sets: $B_1(V) = \{[1:w] : \|w\|_\ell \le 1\}$ and $X_{>1} = \{[z:w] : \|w\|_\ell = 1,\, |z|_\ell < 1\}$, and define the locally analytic section $s : H \to \partial B_1(V)$ by $s([0:1:t]) = (1,t)$ ($|t|_\ell \le 1$) and $s([0:t:1]) = (t,1)$ ($|t|_\ell < 1$).
+
+First check that both $D_v : f \mapsto f \circ v - f$ and $D_{v^{-1}} : f \mapsto f \circ v^{-1} - f$ map each adapted radius step $\cC^{s\text{-an}}(\PP^2(\Q_\ell), E)/E$ ($s \ge 1$) boundedly into $\cC^{(s+a)\text{-an}}(\PP^2(\Q_\ell), E)/E$ (in general $D_v$ does \emph{not} preserve fixed radius $s$, as seen for $v = \diag(\ell^{-2},\ell,\ell)$ and $f = \mathbf{1}_{B_1(V)} \in \cC^{1\text{-an}}$). For $D_v$: on $B_1(V)$, $v$ contracts by $\ell^a$ and preserves radius $\ell^{-s}$; on the chart $U_1 = \{[z:1:t] : |z|_\ell < 1, |t|_\ell \le 1\}$ of $X_{>1}$ (the second chart is symmetric), $v[z:1:t] = [z : \ell^a U(1,t)^T]$, so on any $(s+a)$-polydisc $D_z \times D_t$, if $|z|_\ell \le \ell^{-a}$ then $z' = \ell^{-a} z$ varies in an $s$-disc and $v(D_z \times D_t)$ lies analytically in a single $s$-polydisc of $X_{\le 1}$, while if $\ell^{-a} < |z|_\ell < 1$ then $|z|_\ell$ is constant on $D_z$ (as $s + a > a$) and $v[z:1:t] = [1 : \ell^a z^{-1} U(1,t)^T]$ maps $D_z \times D_t$ into a single $s$-polydisc of $B_1(V)$. Symmetrically for $D_{v^{-1}}$: $v^{-1}$ contracts the transverse coordinate on $X_{>1}$ by $\ell^a$ (preserving radius $\ell^{-s}$), while on $B_1(V)$ we have $v^{-1}[1:w] = [1 : \ell^{-a} U^{-1} w]$, which maps any $(s+a)$-polydisc with $\|w\|_\ell \le \ell^{-a}$ into an $s$-polydisc of $B_1(V)$ and any $(s+a)$-polydisc with $\ell^{-a} < \|w\|_\ell \le 1$ (where $\|w\|_\ell$ is constant) into a single $s$-polydisc of $X_{\le 1}$. Hence $D_u : \cC^{s\text{-an}}/E \to \cC^{(s+a)\text{-an}}/E$ is bounded for all $s \ge 1$ regardless of whether $u = v$ or $u = v^{-1}$, giving a continuous endomorphism of $\cC^{\mathrm{la}}/E$ (and of $\cC^0/E$).
+
+Next, for $g$ on $\PP^2(\Q_\ell)$ modulo constants, define
+\begin{align*}
+  B_g(w) &:= -\sum_{n=0}^\infty \bigl(g(A^n w) - g(o)\bigr) && \bigl(w \in B_1(V)\bigr), \\
+  C_g(x) &:= \sum_{n=1}^\infty \bigl(g(v^{-n} x) - g(v^{-n} \pi x)\bigr) && \bigl(x \in X_{\le 1}\bigr),
+\end{align*}
+where $X_{\le 1} = \{[z:w] : \|w\|_\ell = 1,\, |z|_\ell \le 1\} = X_{>1} \cup \partial B_1(V)$, and define $R_v g$ by
+\[
+  (R_v g)(x) := \begin{cases}
+    B_g(w), & x = [1:w] \in B_1(V), \\
+    C_g(x) + B_g(s(\pi x)) - C_g(s(\pi x)), & x \in X_{>1}.
+  \end{cases}
+\]
+Clearly $R_v$ vanishes on constants (\texttt{Paper16.analytic\_splitting\_const\_zero}). When $g = D_v f$ with $f$ continuous, telescoping gives $B_g(w) = f(w) - f(o)$ (as $A^n w \to 0$ uniformly on $B_1(V)$) and $C_g(x) = f(x) - f(\pi x)$ (as $v^{-n}[z:w] = [\ell^{an} z : U^{-n} w]$ and $v^{-n}\pi x = [0 : U^{-n} w]$ have projective distance $\ell^{-an}|z|_\ell \to 0$ uniformly on $X_{\le 1}$). Since $\pi(s(y)) = y$, the glued expression on $X_{>1}$ collapses identically to $f(x) - f(o)$ (\texttt{Paper16.analytic\_splitting\_left\_inverse}), so $R_v \circ D_v = \mathrm{id}$ modulo constants.
+
+We verify that $R_v$ is bounded of norm $\le 1$ on $\cC^0/E$ and on every adapted radius step $\cC^{s\text{-an}}/E$ ($s \ge 1$). On $\cC^0/E$, uniform continuity and the ultrametric inequality give uniform convergence and $\|R_v g\|_\infty \le \|g\|_\infty$. For $g \in \cC^{s\text{-an}}(\PP^2(\Q_\ell), E)$ ($s \ge 1$) with supremum Gauss norm $\|g\|_s$:
+\begin{itemize}
+  \item \emph{Convergence of $B_g$ in $\cC^{s\text{-an}}(B_1(V), E)$.} Since $\|A^n(w - w')\|_\ell = \ell^{-an}\|w - w'\|_\ell \le \|w - w'\|_\ell$, each initial term ($a n < s$) preserves radius $\ell^{-s}$ with Gauss norm $\le \|g\|_s$. For $a n \ge s$, $A^n(B_1(V)) \subseteq \ell^{an}\Z_\ell^2 \subseteq D(o, \ell^{-s})$, on which $g(y) - g(o) = \sum_{|\alpha| \ge 1} c_\alpha y^\alpha$ with $|c_\alpha|_\ell \ell^{-s|\alpha|} \le \|g\|_s$. Because $U^n \in \GL_2(\Z_\ell)$ preserves Gauss norms on $\Z_\ell^2$, substituting $y = \ell^{an} U^n w$ scales each term to Gauss norm $\le \|g\|_s \ell^{s - an} \to 0$.
+  \item \emph{Convergence of $C_g$ in $\cC^{s\text{-an}}(X_{\le 1}, E)$.} Cover $X_{\le 1}$ by the clopen charts $U_1 = \{[z:1:t] : |z|_\ell \le 1, |t|_\ell \le 1\}$ and $U_2 = \{[z:t:1] : |z|_\ell \le 1, |t|_\ell < 1\}$. On any residue polydisc $D_z \times D_t$ of radius $\ell^{-s}$ ($s \ge 1$), write $U^{-n} = \left(\begin{smallmatrix} \alpha_n & \beta_n \\ \gamma_n & \delta_n \end{smallmatrix}\right) \in \GL_2(\Z_\ell)$. Since $\|U^{-n}(1,t)^T\|_\ell = 1$, either $|\alpha_n + \beta_n t|_\ell = 1$ or $|\gamma_n + \delta_n t|_\ell = 1$ identically on $D_t$. In the first case (the second is symmetric),
+  \[
+    v^{-n}[z:1:t] = \left[\frac{\ell^{an} z}{\alpha_n + \beta_n t} : 1 : \frac{\gamma_n + \delta_n t}{\alpha_n + \beta_n t}\right] =: \bigl[\zeta_n(z,t) : 1 : \tau_n(t)\bigr],
+  \]
+  and $v^{-n}\pi[z:1:t] = [0 : 1 : \tau_n(t)]$. Writing $t = t_0 + \ell^s \xi$ ($|\xi|_\ell \le 1$) makes $\alpha_n + \beta_n t$ a Gauss-norm-$1$ unit in $\Z_\ell\langle \xi \rangle$, so $\tau_n$ maps $D_t$ isometrically onto $D(\tau_n(t_0), \ell^{-s})$ while $\zeta_n$ has Gauss norm $\le \ell^{-an}$. Thus every initial term ($a n < s$) preserves radius $\ell^{-s}$ with Gauss norm $\le \|g\|_s$, and for $a n \ge s$ both points lie in $D(0,\ell^{-s}) \times D(\tau_n(t_0), \ell^{-s})$, where $g(\zeta,\tau) - g(0,\tau) = \sum_{j \ge 1, k \ge 0} c_{j,k} \zeta^j (\tau - \tau_n(t_0))^k$ has Gauss norm $\le \|g\|_s \ell^{s - an} \to 0$.
+\end{itemize}
+Because $s : H \to \partial B_1(V)$ is an isometry on each chart, the ultrametric inequality yields $\|R_v g\|_s \le \|g\|_s$ for every $s \ge 1$, so $R_v$ is a continuous endomorphism of $\cC^0/E$ and of $\cC^{\mathrm{la}}/E$ with $R_v \circ D_v = \mathrm{id}$. If $u = v$, set $R := R_v$. If $u = v^{-1}$, put $R := -\mathrm{id} - R_v$: writing $C_v f = f \circ v$ gives $D_v = C_v - \mathrm{id} = -C_v D_u$, hence $R_v C_v = R_v(D_v + \mathrm{id}) = \mathrm{id} + R_v$ and
+\[
+  R \circ D_u = -(\mathrm{id} + R_v) D_u = -R_v C_v D_u = R_v D_v = \mathrm{id}
+\]
+on both $\cC^0/E$ and $\cC^{\mathrm{la}}/E$, with $\|R\|_s \le \max(1, \|R_v\|_s) \le 1$ on every radius step $s \ge 1$ by the ultrametric inequality.
+
+Finally, to deduce the twisted cohomology vanishing for $T = \langle u, e_2, \dots, e_r \rangle$, choose $m \ge 1$ with $\eta(u^m) = 1$ and pass to the finite-index subgroup $T' = \langle u^m, e_2, \dots, e_r \rangle \le T$. Applying the operator identity above to $u^m$ (which has contraction slope $m a > 0$) and taking continuous duals gives $D_{u^m}' \circ R_{u^m}' = \mathrm{id}$ on both $\cD^0_0(\PP^2(\Q_\ell), E)$ and $\cD^{\mathrm{la}}_0(\PP^2(\Q_\ell), E)$, making the top Koszul differential surjective and killing $H^r(T', -)$; restriction--corestriction in characteristic zero then yields $H^r(T, -) = 0$. Reversing $u$ to $u^{-1}$ proves the dual statement on $\check{\PP}^2(\Q_\ell)$.
+\end{proof}
+
+\section{Formal Verification Scope and Reproducibility}\label{sec:repro}
+
+The standalone Lean~4.36.0 library \texttt{Paper16} (in \texttt{lean/}) formalizes the core algebraic, computable finite-field, $p$-adic lifting-lemma, and torus-contraction components of the paper across four modules. Running \texttt{lake build} and \texttt{lake env lean scripts/Audit.lean} verifies all $48$ explicit named theorems ($169$ namespace theorem declarations, $293$ imported declarations, $33$ distinct typed signature-stability guards covering all primary statements) with zero \texttt{sorry}, zero \texttt{native\_decide}, and axioms strictly inside \texttt{[propext, Classical.choice, Quot.sound]}. To keep the verification boundary transparent, Table~\ref{tab:lean-scope} separates what Lean formally proves from what is established in the manuscript or certified in Python.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Exact scope of the standalone Lean~4.36.0 library \texttt{Paper16} ($48$ explicit named theorems).}\label{tab:lean-scope}
+\begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+Module & Thms & Formally proved in Lean~4.36.0 & Proved in manuscript / certified in Python \\
+\midrule
+\texttt{EigenvalueAndDescent} & $9$ & Equal-cubes tests; $(43,5)$ quartic positivity; $e^2 = e$, $\Tr(e) = 1$; Hilbert~90 rescaling; rational $\Delta(\widetilde{P}_t)$ evaluations; five numerical evaluations of $m_{\St}$ & Complex unit-circle criterion (Prop.~\ref{prop:ramanujan}); Galois descent, Brauer--Nesbitt, unimodular Hermitian lattice (Prop.~\ref{prop:descent}) \\
+\texttt{FiniteUnitaryImage} & $13$ & Exponent-safe \texttt{modPow127\_eq\_pow}; universal canonical \texttt{F127Sq} ring \& Frobenius-automorphism laws; cubic annihilation; encoded powering \& exact-determinant checks (\texttt{cubDet\_exact\_values}) for orders $128, 16003, 16128$ and gcd witnesses; \texttt{exclude\_orders\_127}; abstract \texttt{full\_image\_127} & Equivalence of encoded cubic arithmetic with abstract polynomial quotients; automorphic Galois attachment; Kronecker--Weber exclusion; maximal-subgroup classification (Table~\ref{tab:maximal}) \\
+\texttt{PadicUnitaryLift} & $20$ & Universal Lemmas~\ref{lem:transvection}--\ref{lem:hensel-pow} (transvection powering, $8$-conjugate $\su_3(k)$ basis with explicit inverse, Hensel powering); abstract filtration density & Concrete congruence filtration $K_m \le \cU(\Z_p)$, injectivity of $\psi_m$, profinite topology, and smooth Hensel reduction to $\cU(\Z/p^m\Z)$ \\
+\texttt{TorusContraction} & $6$ & Contracting-generator lemma; $r$-gen.\ Koszul surjectivity on $W^*$; $\SL_3$ off-block commutators; conditional algebraic gluing cancellation for $R g$ & Smoothness, Bruhat--Tits/Borel--Serre arguments, Gauss-norm convergence of $B_g, C_g$, and locally analytic duality \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All computational assertions reproduce cleanly via \texttt{python3 -B src/verify\_paper16.py --fast} ($\approx 38\,\mathrm{s}$) and \texttt{python3 -B src/verify\_paper16.py --full --check} ($\approx 5\,\mathrm{min}$), which certifies all $2{,}080{,}896$ flags on $T_{2,1}, T_{2,2}, T_{3,1}, T_{3,2}, T_{5,1}, T_{5,2}$, $\omega = +1$, byte-identical gzip regeneration of \texttt{results/pair127.tsv.gz}, two-prime level-$127$ $H^3 = 73$, exact rational joint-kernel restrictions on levels $19, 43, 127$ and $(23,5), (31,7), (43,5)$, direct $\Gamma$-preserving twisted Hecke verification at $(11,13)$, exact $\Q[d]$ determinant interpolation for $-\frac{3}{4}d^3$, all five mixed levels, $21$-digit $\SL_3(\Q_\ell)$ analytic-splitting diagnostics across $7$ regimes at $\ell = 5, 7, 13$, and raw UTF-8 byte equality against the zero-float canonical summary \texttt{results/paper16\_summary.json}.
+
+\begin{thebibliography}{99}
+
+\bibitem{BSW2025}
+D.~Barrera~Salazar, A.~Graham, and C.~Williams,
+\emph{Local-global compatibility and the exceptional zero conjecture for $\mathrm{GL}(3)$},
+preprint (2025), \texttt{arXiv:2508.10225}.
+
+\bibitem{Borel1976}
+A.~Borel,
+\emph{Admissible representations of a semi-simple group over a local field with vectors fixed under an Iwahori subgroup},
+Invent.\ Math.\ \textbf{35} (1976), 233--259.
+
+\bibitem{BHRD2013}
+J.~N.~Bray, D.~F.~Holt, and C.~M.~Roney-Dougal,
+\emph{The Maximal Subgroups of the Low-Dimensional Finite Classical Groups},
+London Mathematical Society Lecture Note Series, vol.~407, Cambridge University Press, 2013.
+
+\bibitem{ChurchPutman2017}
+T.~Church and A.~Putman,
+\emph{The codimension-one cohomology of $\mathrm{SL}_n\mathbb{Z}$},
+Geom.\ Topol.\ \textbf{21} (2017), no.~2, 999--1032, \texttt{arXiv:1507.06306}.
+
+\bibitem{Deligne1974}
+P.~Deligne,
+\emph{La conjecture de Weil.~I},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{43} (1974), 273--307.
+
+\bibitem{Gehrmann2021}
+L.~Gehrmann,
+\emph{Automorphic $\mathcal{L}$-invariants for reductive groups},
+J.\ Reine Angew.\ Math.\ \textbf{779} (2021), 57--103, \texttt{arXiv:1912.05209}.
+
+\bibitem{HKP2010}
+T.~J.~Haines, R.~E.~Kottwitz, and A.~Prasad,
+\emph{Iwahori--Hecke algebras},
+J.\ Ramanujan Math.\ Soc.\ \textbf{25} (2010), no.~2, 113--145, \texttt{arXiv:math/0309168}.
+
+\bibitem{HarderRaghuram2020}
+G.~Harder and A.~Raghuram,
+\emph{Eisenstein Cohomology for $\mathrm{GL}_N$ and the Special Values of Rankin--Selberg $L$-Functions},
+Annals of Mathematics Studies, vol.~203, Princeton University Press, 2020 (\texttt{arXiv:1405.6513}).
+
+\bibitem{HLTT2016}
+M.~Harris, K.-W.~Lan, R.~Taylor, and J.~Thorne,
+\emph{On the rigid cohomology of certain Shimura varieties},
+Res.\ Math.\ Sci.\ \textbf{3} (2016), Paper No.~37, 308~pp.
+
+\bibitem{Mitchell1911}
+H.~H.~Mitchell,
+\emph{Determination of the ordinary and modular ternary linear groups},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{12} (1911), no.~2, 207--242.
+
+\bibitem{MontanucciZini2020}
+M.~Montanucci and G.~Zini,
+\emph{Quotients of the Hermitian curve from subgroups of $\mathrm{PGU}(3,q)$ without fixed points or triangles},
+J.\ Algebraic Combin.\ \textbf{52} (2020), no.~3, 339--368, \texttt{arXiv:1804.03398}.
+
+\bibitem{Porat2026}
+Z.~Porat,
+\emph{On the cuspidal cohomology of Iwahori congruence subgroups of $\mathrm{SL}(3,\mathbb{Z})$},
+preprint (2026), \texttt{arXiv:2609.01776}.
+
+\bibitem{Scholze2015}
+P.~Scholze,
+\emph{On torsion in the cohomology of locally symmetric varieties},
+Ann.\ of Math.\ (2) \textbf{182} (2015), no.~3, 945--1066.
+
+\bibitem{Shaska2026}
+T.~Shaska,
+\emph{Galois realizations of $U_3(8)$ and $U_3(9)$ over $\mathbb{Q}$},
+preprint (2026), \texttt{arXiv:2612.03027}.
+
+\bibitem{Sorensen2006}
+C.~Mazanti~Sorensen,
+\emph{A generalization of level-raising congruences for algebraic modular forms},
+Ann.\ Inst.\ Fourier (Grenoble) \textbf{56} (2006), no.~6, 1735--1766.
+
+\bibitem{vanGeemenTop1994}
+B.~van~Geemen and J.~Top,
+\emph{A non-selfdual automorphic representation of $\mathrm{GL}_3$ and a Galois representation},
+Invent.\ Math.\ \textbf{117} (1994), no.~3, 391--401.
+
+\bibitem{Vasiu2003}
+A.~Vasiu,
+\emph{Surjectivity criteria for $p$-adic representations, Part~I},
+Manuscripta Math.\ \textbf{112} (2003), no.~3, 325--355, \texttt{arXiv:math/0209237}.
+
+\end{thebibliography}
+
+\end{document}
