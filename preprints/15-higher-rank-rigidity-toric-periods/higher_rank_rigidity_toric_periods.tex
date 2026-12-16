@@ -1,0 +1,951 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{lmodern}
+\usepackage{booktabs,array,longtable,placeins}
+\usepackage{microtype}
+\usepackage[
+  hidelinks,
+  pdftitle={Higher-Rank Congruence Rigidity, Rigid Divisor Vanishing, and Frobenius-Normalized Toric Periods for Complex Cubic Stark Units},
+  pdfauthor={Gemini 4 Neon and OpenAI GPT Astra 6.3, directed by Mihai Cvasnievschi}
+]{hyperref}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\Dist}{\operatorname{Dist}}
+\newcommand{\Coind}{\operatorname{Coind}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\frq}{\mathfrak{q}}
+\newcommand{\frQ}{\mathfrak{Q}}
+\newcommand{\frp}{\mathfrak{p}}
+\newcommand{\frm}{\mathfrak{m}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cF}{\mathscr{F}}
+\newcommand{\cZ}{\mathscr{Z}}
+
+\title[Higher-Rank Rigidity and Frobenius-Normalized Toric Periods]{%
+Higher-Rank Congruence Rigidity, Rigid Divisor Vanishing, and Frobenius-Normalized Toric Periods for Complex Cubic Stark Units}
+
+\author[Gemini 4 Neon, GPT Astra 6.3, M.~Cvasnievschi]{Gemini 4 Neon and OpenAI GPT Astra 6.3, directed by Mihai Cvasnievschi}
+\thanks{Preprint provenance notice: this independent preprint was co-developed and verified using Gemini~4~Neon and OpenAI~GPT~Astra~6.3 under the direction of Mihai~Cvasnievschi, and is distributed for repositories and venues accepting AI-authored or AI-assisted proofs. For conventional journals with human-only authorship policies, Mihai~Cvasnievschi serves as the accountable corresponding human author and this attribution is retained as a full AI-assistance disclosure.}
+\date{December 2026}
+
+\begin{document}
+{\small\setbox0=\hbox{$X$}}
+
+\begin{abstract}
+We investigate $p$-adic cohomological obstructions and explicit arithmetic period constructions for complex cubic Stark units ($r_1 = r_2 = 1$). On the obstruction side, we prove two general vanishing theorems in every rank $d \ge 3$. First, for any congruence subgroup $\Delta = \SL_d(\Q) \cap (K_p \times K^{(p)}) \subset \SL_d(\Z)$, any nontrivial finite-order character $\eta$ factoring through the away-from-$p$ closure $K^{(p)}$, and any complete Hausdorff locally convex nonarchimedean $E$-vector space $V$ with jointly continuous $K_p$-action, automatic profinite continuity and the Bass--Milnor--Serre theorem yield $H^1_{\mathrm{disc}}(\Delta, V(\eta)) = 0$ (and likewise $H^1_{\mathrm{disc}}(\widetilde{\Delta}, V(\eta)) = 0$ for any congruence $S$-arithmetic $\widetilde{\Delta} \subset \SL_d(\Z[1/p])$ containing $\Delta$ with $\widetilde{\Delta} \subset K^{(p)}$ whenever the twisted action extends). In particular, discrete $H^1$ vanishes for locally analytic distributions over finite extensions $E/\Q_p$. Second, for any finite-index $\Delta \subset \SL_d(\Z)$, any commensurable $\widetilde{\Delta} \subset \SL_d(\Z[1/p])$, and any finite-order character $\eta$ (including $\eta = 1$), Kazhdan's Property~(T), orbit-restricted finite-support descent, and elementary translation rigidity force $H^1(\Delta, D_E(\Omega^{d-1}_{\C_p})(\eta)) = H^1(\widetilde{\Delta}, D_E(\Omega^{d-1}_{\C_p})(\eta)) = 0$ for locally finite rigid divisors, as well as for the algebraic tensor product $D_\Z(\Omega^{d-1}_{\C_p}) \otimes_\Z E(\eta)$. Combined with Junger's vanishing $\Pic(\Omega^{d-1}_{\C_p}) = 0$, every characteristic-zero degree-one meromorphic class arises from analytic units modulo constants.
+
+On the constructive side, we study an infinite arithmetic family of quadratic extensions $H_j = K(W_j)$ defined by exceptional units $W_j^2 - \epsilon^j W_j + \epsilon^j = 0$ ($j$ odd, $0 < \iota_0(\epsilon^j) < 4$, prime $q = \Nm_{K/\Q}(4 - \epsilon^j) \ge 5$). We prove that $q \equiv 3 \pmod 4$, $(\epsilon/\frq) = +1$, $\mu(H_j) = \{\pm 1\}$, and (when $h_K = 1$) $2 \nmid h_{H_j}$. Combining an effective real inequality for $q \ge 78$ with a certified finite screening for $q < 78$, we classify relative-unit primitivity completely: the relative index $m_j = [\OO_{H_j}^\times : \OO_K^\times \langle W_j \rangle]$ equals $1$ except when there exists a field isomorphism $K \simeq \Q(\theta)$ ($\theta^3 + \theta - 1 = 0$, $D_K = -31$) carrying $A_j = \epsilon^j$ to $\theta^7$, in which unique case $q = 11$ and $m_j = 3$. Whenever $m_j = 1$ (hence for every admissible prime $q > 11$, without assuming $h_K = 1$), we prove that the ideal-extension map $\Cl(K) \to \Cl(H_j)$ is injective, so $e_j := h_{H_j}/h_K \in \Z_{\ge 1}$ and $Z_j^{\pm e_j}$ explicitly realizes Tate's quadratic rank-one Stark unit ($e_j = h_{H_j}$ odd when $h_K = 1$), certified unconditionally across $27$ selected benchmark fields with conductors up to $q = 6679$ (including $h_{H_{19}} = 3$). Finally, we construct a nonvanishing left-action logarithmic cup-product regulator $\mathscr{C} \in H^2(\SL_3(\OO_K), \cC^{\mathrm{la}}(\cF, L))$ pairing on rank-two unit tori $\cT_j$ to $\log_p(Z_j)\log_p(\epsilon)$, and a general odd-prime Chebyshev--Frobenius period $\cG_p(X)$ satisfying $\Psi_p(X)\cG_p(\Phi_p(X)) = p\cG_p(X)$ and an exact local isometry law whenever $e(\frp/p) < p - 1$. Key algebraic, cohomological, real-inequality, and finite-ring cores are verified in a standalone Lean~4.36.0 package (\texttt{Paper15}: $73$ explicit named theorems, zero \texttt{sorry}, zero \texttt{native\_decide}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Explicit class field theory for complex cubic fields $K$ (signature $(r_1, r_2) = (1, 1)$) sits outside both the totally real theory of Dasgupta--Kakde~\cite{DasguptaKakde2023} and the real quadratic rigid meromorphic theory of Darmon--Vonk~\cite{DarmonVonk2021}. On the archimedean side, Bergeron, Charollois, and Garc\'{\i}a~\cite{BCG2023} constructed elliptic gamma cocycles for $\SL_3(\Z)$ whose real logarithms recover partial zeta derivatives (with algebraicity of the resulting complex invariants remaining conjectural), and our companion preprint~\cite{Paper14} combined phase-free metric reconstruction with two-prime BCG products to test anti-invariant unit candidates up to degree~$162$. On the $p$-adic side, \cite{Paper14} proved via Kazhdan's Property~(T) that odd-twisted discrete cohomology $H^1(\Delta, M(\eta))$ vanishes for finite-level $\Q$-vector spaces $M$, leaving open three natural questions:
+\begin{enumerate}
+\item Do \emph{locally analytic distributions} $\cD^{\mathrm{la}}(\mathbb{P}^2(\Q_p), E)(\eta)$ or complete Iwahori-level overconvergent spaces escape the finite-level obstruction, since derivative distributions vanish on all locally constant test functions?
+\item Do locally finite rigid divisors on the Drinfeld upper half-space $\Omega^2_{\C_p}$ support nontrivial degree-one arithmetic cohomology (for example via Shapiro's lemma on cubic hyperplanes or rational conics)?
+\item Beyond degree-one classes on $\SL_3(\Z)$, can an explicit higher-degree projective logarithmic regulator and an explicit $p$-adic Frobenius-normalized period function organize complex cubic Stark units uniformly across varying prime conductors?
+\end{enumerate}
+
+The first half of this paper resolves Questions~(1) and~(2) negatively in every rank $d \ge 3$ and clarifies the surviving analytic-unit and higher-degree $S$-arithmetic structure. The second half develops an explicit infinite exceptional-unit family of complex cubic quadratic extensions, proves a complete classification of relative-unit primitivity (establishing primitivity and class-group injectivity for every admissible prime $q > 11$), certifies class numbers unconditionally across $27$ selected benchmark fields with conductors up to $q = 6679$, and constructs both a universal left-action $\SL_3(\OO_K)$ cup-product regulator and a general odd-prime Chebyshev--Frobenius period function with an exact $p$-adic local isometry law.
+
+Treating the rigidity theorems and the constructive arithmetic theory together narrows the higher-rank landscape sharply: Theorems~\ref{thm:congruence-rigidity} and~\ref{thm:rigid-divisors} and finite-image $S$-arithmetic vanishing rule out twisted locally analytic distribution $1$-cocycles, locally finite rigid divisor $1$-cocycles, and ordinary finite-image $S$-arithmetic classes in degrees~$2$ and~$3$, motivating the study of higher-degree locally analytic function classes restricted to unit tori $\cT_j$ (Theorems~\ref{thm:cup-product}--\ref{thm:chebyshev-period}), noncompact Steinberg coefficients, and affine-gerbe constructions (Section~\ref{sec:open-problems}). Conversely, the exceptional-unit family of Theorem~\ref{thm:exceptional-family} supplies an explicit infinite testbed where the rank-one quadratic Stark units, their class-number quotients, and their $p$-adic toric periods can all be computed and compared across varying conductors.
+
+\subsection{Epistemic Categories}
+
+Throughout the paper, README, and result artifacts, every claim belongs to one of four explicit status categories:
+\begin{itemize}
+\item \emph{Mathematical theorem:} Complete proof under explicitly stated hypotheses (Theorems~\ref{thm:congruence-rigidity}--\ref{thm:chebyshev-period}, Propositions~\ref{prop:automatic-arithmetic}, \ref{prop:infinitude}, and~\ref{prop:tower-obstruction}, and Corollaries~\ref{cor:la-vanishing} and~\ref{cor:meromorphic-vanishing}).
+\item \emph{Lean-verified statement:} Formal proposition elaborated by Lean~4.36.0 (\texttt{Paper15}, Section~\ref{sec:lean}, Table~\ref{tab:lean-inventory}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and no non-standard axioms.
+\item \emph{Certified computation:} Exhaustive exact arithmetic or rigorous FLINT/Arb~\cite{FLINT2026} interval enclosures with explicit analytic remainder bounds (base-field maximality and fundamental units, the $10$-case $q < 78$ primitivity screening, the $17$ algebraic class-number-one proofs, and the bounded-residue analytic class-number certifications across the $27$ selected benchmark fields).
+\item \emph{Numerical evidence:} High-precision reproducible approximations without a formal analytic ODE truncation proof (the $260$-bit backward Miller-ODE Hecke residuals in Tables~\ref{tab:certified-h1} and~\ref{tab:higher-fields}).
+\end{itemize}
+
+\subsection{Main Theorems}
+
+Throughout, $p$ denotes a prime, $E$ a complete valued field extension of $\Q_p$ in Section~\ref{sec:congruence-rigidity} (or an arbitrary field of characteristic zero in Section~\ref{sec:rigid-divisors}), and $\Omega^{d-1}_{\C_p} = \mathbb{P}^{d-1}_{\C_p} \setminus \bigcup_{H \in \mathcal{H}(\Q_p)} H$ the $(d-1)$-dimensional Drinfeld symmetric space over $\C_p$.
+
+\begin{theorem}[Higher-Rank Congruence Rigidity; Section~\ref{sec:congruence-rigidity}]\label{thm:congruence-rigidity}
+Let $d \ge 3$, let $p$ be a prime, and let $\Delta = \Delta^{(p)} \cap \Delta_p \subset \SL_d(\Z)$ be a finite-index congruence subgroup whose closure in $\widehat{\SL_d(\Z)} \cong \SL_d(\Z_p) \times \prod_{\ell \ne p} \SL_d(\Z_\ell)$ is an open product $K_p \times K^{(p)}$, so that $\Delta = \SL_d(\Q) \cap (K_p \times K^{(p)})$. Let $\eta : K^{(p)} \to E^\times$ be a nontrivial finite-order continuous character factoring through the away-from-$p$ closure $K^{(p)}$, and let $V$ be a complete Hausdorff locally convex nonarchimedean $E$-vector space carrying a jointly continuous $E$-linear action $\rho_p : K_p \times V \to V$. Equip $V(\eta)$ with the twisted $\Delta$-action $g \cdot_\eta v = \eta(g)\rho_p(g)v$. Then
+\[
+  H^1_{\mathrm{disc}}\bigl(\Delta, V(\eta)\bigr) = 0.
+\]
+Moreover, if $\widetilde{\Delta} \subset \SL_d(\Z[1/p])$ is a congruence $S$-arithmetic subgroup containing $\Delta$ with $\widetilde{\Delta} \subset K^{(p)}$ inside $\prod_{\ell \ne p} \SL_d(\Z_\ell)$ and the twisted action extends to $\widetilde{\Delta}$ on $V(\eta)$, then $H^1_{\mathrm{disc}}(\widetilde{\Delta}, V(\eta)) = 0$.
+\end{theorem}
+
+\begin{theorem}[Locally Finite Rigid Divisor Vanishing; Section~\ref{sec:rigid-divisors}]\label{thm:rigid-divisors}
+Let $d \ge 3$, let $\Delta \subset \SL_d(\Z)$ be any finite-index subgroup, let $\widetilde{\Delta} \subset \SL_d(\Z[1/p])$ be any subgroup commensurable with $\SL_d(\Z[1/p])$ containing $\Delta$, let $E$ be any field of characteristic zero, and let $\eta : \widetilde{\Delta} \to E^\times$ be any finite-order character (including $\eta = 1$). Let $D_E(\Omega^{d-1}_{\C_p}) := \varprojlim_n \bigoplus_{Z \in \cZ_n} E[Z]$ be the inverse-limit module of locally finite $E$-valued analytic Weil divisors on the $\SL_d(\Z_p)$-invariant affinoid exhaustion $\{\Omega_n\}_{n \ge 1}$ of $\Omega^{d-1}_{\C_p}$, and let $D_\Z(\Omega^{d-1}_{\C_p}) \otimes_\Z E \subseteq D_E(\Omega^{d-1}_{\C_p})$ be its algebraic tensor submodule. Then for both $\Gamma = \Delta$ and $\Gamma = \widetilde{\Delta}$,
+\[
+  H^1\bigl(\Gamma, D_E(\Omega^{d-1}_{\C_p})(\eta)\bigr) = 0
+  \qquad\text{and}\qquad
+  H^1\bigl(\Gamma, D_\Z(\Omega^{d-1}_{\C_p}) \otimes_\Z E(\eta)\bigr) = 0.
+\]
+\end{theorem}
+
+Table~\ref{tab:route-verdict} summarizes the status of candidate rank-$3$ cohomological approaches.
+
+\begin{table}[htbp]
+\centering
+\caption{Status of candidate $p$-adic and higher-rank cohomological routes in rank $d = 3$.}
+\label{tab:route-verdict}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Cohomological route & Status & Governing mechanism \\
+\midrule
+$H^1(\Delta, \cD^{\mathrm{la}}(\mathbb{P}^{d-1}(\Q_p), E)(\eta))$ ($E/\Q_p$ finite) & Vanishes ($=0$) & Thm.~\ref{thm:congruence-rigidity} (product closure, $\eta|_{K^{(p)}} \ne 1$) \\
+Complete jointly continuous Iwahori $H^1$ & Vanishes ($=0$) & Thm.~\ref{thm:congruence-rigidity} on $K_p = I_p$ \\
+$H^1(\Gamma, D_E(\Omega^{d-1}_{\C_p})(\eta))$ and $D_\Z \otimes E$ (any $\eta$) & Vanishes ($=0$) & Thm.~\ref{thm:rigid-divisors} (Property~(T) + affinoids) \\
+Shapiro classes on hyperplanes / conics & Fails local finiteness & $\Coind = \prod$ does not embed in $D_E$ \\
+$H^2, H^3(\SL_3(\Z[1/\ell]), V_{\mathrm{fin}})$ & Vanishes ($=0$) & BFG / Scalamandre~\cite{BFG1994,Scalamandre2026} + transfer \\
+$H^2$ with noncompact Steinberg coeffs & Open & Outside finite-image BFG vanishing \\
+$p$-adic elliptic gamma gerbe ($Z^2_{\mathrm{tot}}$) & Open & Affine $\SL_3 \ltimes \Z^3$ gerbe~\cite{FHRZ2008} \\
+$\mathscr{C} \in H^2(\SL_3(\OO_K), \cC^{\mathrm{la}}(\cF, L))$ & Proved ($\ne 0$) & Thm.~\ref{thm:cup-product} (universal regulator) \\
+Chebyshev--Frobenius period $\cG_p(X)$ & Proved & Thm.~\ref{thm:chebyshev-period}(a)--(c) (all odd $p$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Exceptional-Unit Family, Complete Primitivity Classification, and Explicit Quadratic Stark Realization; Section~\ref{sec:exceptional-family}]\label{thm:exceptional-family}
+Let $K$ be a complex cubic field with real embedding $\iota_0 : K \hookrightarrow \R$, complex embedding $\iota_1 : K \hookrightarrow \C$, and fundamental unit $\epsilon \in \OO_K^\times$ normalized by $\iota_0(\epsilon) > 0$ (so $\Nm_{K/\Q}(\epsilon) = +1$). Let $j \in \Z$ be odd such that $0 < \iota_0(\epsilon^j) < 4$ and $q := \Nm_{K/\Q}(4 - \epsilon^j) \ge 5$ is a rational prime, and set $A_j := \epsilon^j$, $\frq := (4 - A_j) \subset \OO_K$, and $H_j := K(W_j)$ where $W_j^2 - A_j W_j + A_j = 0$ and $Z_j := W_j - 1$. Then:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{Automatic arithmetic:} $q \equiv 3 \pmod 4$, $\left(\frac{\epsilon}{\frq}\right) = +1$, $\OO_{H_j} = \OO_K[W_j]$, $\disc(H_j/K) = \frq$, and $\mu(H_j) = \{\pm 1\}$; hence $\OO_{H_j}^\times / \OO_K^\times \cong \Z$ is torsion-free. The extension $H_j/K$ corresponds to an odd quadratic Hecke character $\chi_j$ of conductor $\frq\infty_0$, and the set of all quadratic characters with these local specifications on principal ideals is a torsor under $\operatorname{Hom}(\Cl(K), \{\pm 1\})$ (unique when $2 \nmid h_K$).
+\item[\textup{(b)}] \emph{Odd class number:} If $h_K = 1$, then $2 \nmid h_{H_j}$.
+\item[\textup{(c)}] \emph{Complete primitivity classification:} The relative index $m_j := [\OO_{H_j}^\times : \OO_K^\times \langle W_j \rangle]$ equals $1$, except when there exists a field isomorphism $K \simeq \Q(\theta)$ ($\theta^3 + \theta - 1 = 0$, $D_K = -31$) carrying $A_j$ to $\theta^7$. In this unique exceptional case, $q = 11$ and $m_j = 3$, realized explicitly by $A_7 = \Phi_3(A_{-3})$, $W_7 = W_{-3}^3(A_{-3} - 3)/A_{-3}$ (with $(A_{-3} - 3)/A_{-3} \in \OO_K^\times$), and $Z_7 = Z_{-3}^3$. In particular, for \emph{every} admissible prime $q > 11$, $W_j$ generates $\OO_{H_j}^\times / \OO_K^\times$ and $Z_j = W_j/c(W_j) = W_j^2/\epsilon^j$ generates $\OO_{H_j}^1 / \{\pm 1\}$.
+\item[\textup{(d)}] \emph{Class-group injectivity and explicit realization of Tate's quadratic Stark theorem:} Whenever $m_j = 1$ (in particular for \emph{every} admissible prime $q > 11$, for arbitrary $h_K \ge 1$), the ideal-extension map $\Cl(K) \to \Cl(H_j)$ is injective, so $e_j := h_{H_j}/h_K \in \Z_{\ge 1}$ is a positive integer. Choosing the extension of $\iota_1$ to $H_j$ with $|\iota_1(Z_j)| > 1$, we have $R_{H_j} = 2 R_K \log|\iota_1(Z_j)|$ and
+\[
+  L'(0, \chi_j) = 2 e_j \log|\iota_1(Z_j)|,
+\]
+and $H_j\bigl(\sqrt{Z_j^{e_j}}\bigr)$ is abelian over $K$ (equal to $H_j$ when $2 \mid e_j$, and equal to the biquadratic field $H_j(\sqrt{\epsilon})$ when $2 \nmid e_j$), giving an explicit exceptional-unit realization $\varepsilon = Z_j^{\pm e_j}$ of Tate's rank-one quadratic Stark theorem~\cite[Thm.~IV.5.4]{Tate1984} for $S = S_\infty \cup \{\frq\}$. When $h_K = 1$, $e_j = h_{H_j}$ is odd and $L'(0, \chi_j) = 2 h_{H_j}\log|\iota_1(Z_j)|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal $\SL_3(\OO_K)$ Projective Logarithmic Regulator; Section~\ref{sec:toric-periods}]\label{thm:cup-product}
+Let $p$ be a prime and let $L/\Q_p$ be a finite extension containing a completion $K_\frp$ of $K$ ($\frp \mid p$) and the roots $W_j, c(W_j)$ of $W_j^2 - A_j W_j + A_j = 0$. Let $\cF := \{(x_+, x_-) \in \mathbb{P}^2(L)^2 : x_+ \ne x_-\}$ with the diagonal left action of $\SL_3(\OO_K)$, and equip $\cC^{\mathrm{la}}(\cF, L)$ with the standard left action $(g \cdot F)(x_+, x_-) = F(g^{-1}x_+, g^{-1}x_-)$. Fix any locally analytic section $s : \mathbb{P}^2(L) \to L^3 \setminus \{0\}$ with multiplier $g \cdot s(y) = \mu_s(g, y)\,s(g y)$, and define the left-action logarithmic $1$-cocycle $J_s(g)(x) := \log_p \mu_s(g, g^{-1}x) = -\log_p \mu_s(g^{-1}, x)$. Then the cup-product class
+\[
+  \mathscr{C} := [J_{s,+} \smile J_{s,-}] \in H^2\bigl(\SL_3(\OO_K), \cC^{\mathrm{la}}(\cF, L)\bigr)
+\]
+is independent of $s$ and nonvanishing. Specifically, for the commuting rank-two subgroup $\cT_j := \langle g_j, h \rangle \cong \Z^2 \subset \SL_3(\OO_K)$ generated by $g_j = \operatorname{diag}(C_{A_j}, A_j^{-1})$ and $h = \operatorname{diag}(\epsilon, \epsilon, \epsilon^{-2})$ fixing the eigenline pair $x_j = (x_{j,+}, x_{j,-}) \in \cF$, the $\cT_j$-equivariant evaluation $\ev_{x_j} : \cC^{\mathrm{la}}(\cF, L) \to L$ yields the composite period map
+\[
+  H^2\bigl(\SL_3(\OO_K), \cC^{\mathrm{la}}(\cF, L)\bigr)
+  \xrightarrow{\;\res\;} H^2\bigl(\cT_j, \cC^{\mathrm{la}}(\cF, L)\bigr)
+  \xrightarrow{\;\ev_{x_j,*}\;} H^2(\cT_j, L)
+  \xrightarrow{\;\langle\,\cdot\,, [\cT_j]\rangle\;} L
+\]
+sending $\mathscr{C}$ to $\log_p(Z_j)\,\log_p(\epsilon) \ne 0$.
+\end{theorem}
+
+\begin{theorem}[General Odd-Prime Chebyshev--Frobenius Period and Exact Local Isometry; Section~\ref{sec:toric-periods}]\label{thm:chebyshev-period}
+Let $p$ be any odd prime, and define $\Phi_p(X) := 2 + 2T_p\bigl(\frac{X-2}{2}\bigr) \in \Z[X]$ and $\Psi_p(X) := U_{p-1}\bigl(\frac{X-2}{2}\bigr) \in \Z[X]$, where $T_p$ and $U_{p-1}$ are the Chebyshev polynomials of the first and second kinds. Then:
+\begin{enumerate}
+\item[\textup{(a)}] $\Phi_p(X) \equiv X^p \pmod p$ in $\Z[X]$, $\Phi_p'(X) = p\,\Psi_p(X)$, $\Phi_p(X)(\Phi_p(X)-4) = \Psi_p(X)^2 X(X-4)$, and for $X = z + z^{-1} + 2$, $\Phi_p(X) = z^p + z^{-p} + 2$ and $\Psi_p(X)(z - z^{-1}) = z^p - z^{-p}$.
+\item[\textup{(b)}] Let $\frp \mid p$ be a prime of $K$ with ramification index $e = e(\frp/p)$ and residue degree $f_\frp$, and let $\mathcal{U}_\frp := \{A \in \OO_{K_\frp} : A \not\equiv 0, 4 \pmod{\frp}\}$ be the disjoint union of admissible residue disks. On every residue disk in $\mathcal{U}_\frp$, $\Phi_p^{f_\frp}$ is a contraction with Lipschitz constant at most $c^{f_\frp} < 1$, where $c := \max\{p^{-1}, p^{-(p-1)/e}\}$, admitting a unique fixed point $\tau_p(A) = \lim_{k \to \infty} \Phi_p^{k f_\frp}(A) \in \OO_{K_\frp}$. The analytic function on $\mathcal{U}_\frp$ given on each disk $X_0 = \tau_p(A)$ by
+\[
+  \cG_p(A) := \frac{1}{X_0(X_0-4)}\, A_0(A - X_0) \int_0^{A - X_0} A_0(u)\,du,
+\]
+where $A_0(x) = (1 + x/X_0)^{-1/2}(1 + x/(X_0-4))^{-1/2}$, solves $X(X-4)\cG_p'(X) + (X-2)\cG_p(X) = 1$, satisfies $\Psi_p(X)\cG_p(\Phi_p(X)) = p\,\cG_p(X)$, and for every $A_j \in \mathcal{U}_\frp$ satisfies
+\[
+  \cG_p(A_j) = \frac{\log_p(Z_j)}{Y_j} \in K_\frp, \qquad Y_j^2 = A_j(A_j - 4),
+\]
+independently of the choice of square-root sheet $(Y_j, Z_j) \mapsto (-Y_j, Z_j^{-1})$.
+\item[\textup{(c)}] \emph{Exact cross-conductor local isometry:} Assume $e(\frp/p) < p - 1$. Then for any distinct $X, Y \in \mathcal{U}_\frp$ in the same residue disk ($X \equiv Y \not\equiv 0, 4 \pmod{\frp}$, $X \ne Y$),
+\[
+  v_p\bigl(\cG_p(X) - \cG_p(Y)\bigr) = v_p(X - Y),
+  \qquad
+  \frac{\cG_p(X) - \cG_p(Y)}{X - Y} \equiv \frac{1}{X(X - 4)} \pmod{\frp}.
+\]
+In particular, let $r_\frp$ be the multiplicative order of $\epsilon \bmod \frp$ and $c_\frp := v_p(\epsilon^{r_\frp} - 1) \ge 1/e > 1/(p - 1)$. Then for any distinct $j \ne k$ with $j \equiv k \pmod{r_\frp}$ and $\epsilon^j \equiv \epsilon^k \not\equiv 4 \pmod{\frp}$ (in particular excluding $\frp = \frq$),
+\[
+  v_p\bigl(\cG_p(\epsilon^j) - \cG_p(\epsilon^k)\bigr) = c_\frp + v_p(j - k)
+\]
+(and the equality also holds trivially at $j = k$ with the convention $v_p(0) = +\infty$).
+\end{enumerate}
+\end{theorem}
+
+\section{Higher-Rank Congruence Rigidity (Proof of Theorem~\ref{thm:congruence-rigidity})}\label{sec:congruence-rigidity}
+
+In~\cite{Paper14}, vanishing of $H^1(\Delta, M(\eta))$ was proved for finite-level $\Q$-vector spaces $M$ via Kazhdan's Property~(T). That proof does not directly reach locally analytic distributions $\cD^{\mathrm{la}}(\mathbb{P}^{d-1}(\Q_p), E)$, because derivative distributions such as $f \mapsto df_x(v)$ vanish on all locally constant test functions, so $\cD^{\mathrm{la}}(X, E) \to \varprojlim_r E[X_r]$ has a nontrivial kernel. Theorem~\ref{thm:congruence-rigidity} bypasses finite-level projections entirely via nonarchimedean precompactness and the Bass--Milnor--Serre congruence subgroup theorem~\cite{BassMilnorSerre1967}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:congruence-rigidity}]
+Let $z : \Delta \to V(\eta)$ be an arbitrary discrete $1$-cocycle: $z(gh) = z(g) + g \cdot_\eta z(h)$ for all $g, h \in \Delta$. Because $\Delta$ has finite index in $\SL_d(\Z)$ ($d \ge 3$), $\Delta$ is finitely generated; fix a finite symmetric generating set $S \subset \Delta$.
+
+\emph{Step 1: Compactness and pro-$p$ structure of the cocycle image.}
+The twisted action $g \mapsto \eta(g)\rho_p(g)$ factors through the compact group $C := K_p \times \operatorname{im}(\eta)$, and the induced action $C \times V \to V$ is jointly continuous (since $\operatorname{im}(\eta)$ is finite). Since $V$ is a locally convex nonarchimedean $E$-vector space, it has a neighborhood basis at $0$ consisting of open $\OO_E$-submodules $U \subset V$. Given any such $U$, joint continuity at $(c, 0) \mapsto 0$ and compactness of $C$ produce finitely many open sets $W_1, \dots, W_r$ covering $C$ and open $\OO_E$-submodules $U_1, \dots, U_r \subset V$ with $W_i \cdot U_i \subseteq U$. Putting $U_0 := \bigcap_{i=1}^r U_i$ and $U' := \bigcap_{c \in C} c^{-1}U$, we have $U_0 \subseteq U' \subseteq U$, so $U'$ is an open $C$-invariant $\OO_E$-submodule contained in $U$.
+
+Set $B := \bigcup_{s \in S} C \cdot z(s) \subset V$. Since $S$ is finite and $C$ is compact, $B$ is compact, and induction on word length via the $1$-cocycle identity gives $z(\Delta) \subseteq \langle B \rangle_\Z$. For each open $C$-invariant $\OO_E$-submodule $U' \subset V$, the compact set $B$ has finite image $\bar{B}$ in the discrete quotient $V/U'$. Moreover, continuity of scalar multiplication over the valued extension $E/\Q_p$ implies $\lim_{n \to \infty} p^n v = 0$ for every $v \in V$, so every element of $V/U'$ is annihilated by a power of $p$. Hence $\langle \bar{B} \rangle_\Z \subset V/U'$ is a finite $p$-group. Thus $\langle B \rangle_\Z$ is totally bounded in the complete Hausdorff uniform space $V$, so its closure
+\[
+  W := \overline{\langle B \rangle_\Z} \subset V
+\]
+is a compact $C$-stable additive subgroup satisfying $W \cong \varprojlim_{U'} W/(W \cap U')$, hence a compact abelian pro-$p$ group.
+
+\emph{Step 2: Automatic profinite continuity and Bass--Milnor--Serre.}
+The affine map $\alpha : \Delta \to W \rtimes C$, $\alpha(g) = (z(g), (g_p, \eta(g)))$, is a group homomorphism into a profinite group. By the universal property of profinite completion, $\alpha$ extends uniquely to a continuous homomorphism $\widehat{\alpha} : \widehat{\Delta} \to W \rtimes C$, yielding a continuous $1$-cocycle $\widehat{z} : \widehat{\Delta} \to W \subset V(\eta)$ extending $z$.
+
+Because $d \ge 3$, the Bass--Milnor--Serre congruence subgroup theorem~\cite{BassMilnorSerre1967} identifies $\widehat{\Delta}$ with its adelic closure $K_p \times K^{(p)} \subset \SL_d(\Z_p) \times \prod_{\ell \ne p} \SL_d(\Z_\ell)$. Let $N_\eta := \ker(\eta : K^{(p)} \to \operatorname{im}(\eta)) \trianglelefteq K^{(p)}$. Since $\{1\} \times N_\eta$ acts trivially on $V(\eta)$, the restriction $\phi := \widehat{z}|_{\{1\} \times N_\eta} : N_\eta \to (W, +)$ is a continuous group homomorphism.
+
+\emph{Step 3: Vanishing on $N_\eta$.}
+Since $N_\eta$ is open in $\prod_{\ell \ne p} \SL_d(\Z_\ell)$, it contains a basic open normal subgroup $U = \prod_{\ell \in \Sigma} U_\ell \times \prod_{\ell \notin \Sigma \cup \{p\}} \SL_d(\Z_\ell)$ of finite index in $N_\eta$, where $\Sigma$ is finite and each $U_\ell$ is open in $\SL_d(\Z_\ell)$. For any prime $\ell \ne p$, the $\ell$-th factor $U_\ell$ (with $U_\ell = \SL_d(\Z_\ell)$ for $\ell \notin \Sigma$) contains an open pro-$\ell$ principal congruence subgroup $P_\ell = \Gamma_\ell(\ell^{k_\ell})$ ($k_\ell \ge 1$) of finite index. Every continuous homomorphism from a pro-$\ell$ group into the pro-$p$ group $W$ ($\ell \ne p$) is trivial, so $\phi(P_\ell) = 0$. Thus $\phi|_{U_\ell}$ factors through the finite quotient $U_\ell / P_\ell \to W$; since $W \subset V$ is torsion-free, $\phi(U_\ell) = 0$ for every $\ell \ne p$. Density of $\bigoplus_{\ell \ne p} U_\ell$ in $U$ gives $\phi(U) = 0$ by continuity, and torsion-freeness of $W$ kills the finite quotient $N_\eta / U$, yielding $\phi \equiv 0$ on $N_\eta$.
+
+\emph{Step 4: Central scalar reconstruction.}
+Because $\{1\} \times N_\eta$ is normal in $K_p \times K^{(p)}$, acts trivially on $V(\eta)$, and lies in $\ker(\widehat{z})$, the $1$-cocycle equation $\widehat{z}(xn) = \widehat{z}(x)$ shows that $\widehat{z}$ descends to a continuous $1$-cocycle on
+\[
+  (K_p \times K^{(p)}) / (\{1\} \times N_\eta) \cong K_p \times \operatorname{im}(\eta).
+\]
+Since $\eta$ is nontrivial, pick $\zeta \in \operatorname{im}(\eta) \setminus \{1\}$. Because $\operatorname{im}(\eta) \subset E^\times$ is abelian, $c := (1, \zeta)$ is central in $K_p \times \operatorname{im}(\eta)$ and acts on $V(\eta)$ as multiplication by $\zeta \ne 1$. Equating $\widehat{z}(gc) = \widehat{z}(cg)$ gives
+\[
+  \widehat{z}(g) + g \cdot_\eta \widehat{z}(c) = \widehat{z}(c) + \zeta\,\widehat{z}(g)
+  \quad\Longrightarrow\quad
+  \widehat{z}(g) = g \cdot_\eta b - b,
+  \qquad b := (\zeta - 1)^{-1}\widehat{z}(c) \in V.
+\]
+Restricting to $\Delta$ yields $H^1_{\mathrm{disc}}(\Delta, V(\eta)) = 0$. Furthermore, for any sequence $c_r \in \Delta$ converging to $1$ in $K_p$ with $\eta(c_r) = \zeta$, we have $c_r \to (1, \zeta)$ in $K_p \times \operatorname{im}(\eta)$ and $(\zeta - 1)^{-1} z(c_r) \to b$ in $V$.
+
+\emph{Step 5: $S$-arithmetic descent.}
+Let $z : \widetilde{\Delta} \to V(\eta)$ be a $1$-cocycle. Subtracting the coboundary $g \mapsto g \cdot_\eta b - b$ constructed on $\Delta$ leaves a $1$-cocycle $f$ with $f|_\Delta = 0$. Fix $g \in \widetilde{\Delta}$ and set $\Delta_g := \Delta \cap g\Delta g^{-1}$. For every $\gamma \in \Delta_g$, both $\gamma$ and $g^{-1}\gamma g$ lie in $\Delta$, so
+\[
+  \gamma \cdot_\eta f(g) = f(\gamma g) = f(g \cdot g^{-1}\gamma g) = f(g).
+\]
+Put $K_f := K_p \times K^{(p)}$. By hypothesis $\Delta = \SL_d(\Q) \cap K_f$ and the prime-to-$p$ component $g^{(p)}$ lies in $K^{(p)}$, so $g^{(p)} K^{(p)} (g^{(p)})^{-1} = K^{(p)}$ and hence
+\[
+  \Delta_g = \SL_d(\Q) \cap K_f \cap g K_f g^{-1}
+           = \SL_d(\Q) \cap \bigl((K_p \cap g K_p g^{-1}) \times K^{(p)}\bigr).
+\]
+Since $(K_p \cap g K_p g^{-1}) \times K^{(p)}$ is open in the finite adelic group $\SL_d(\mathbb{A}_f)$, strong approximation for $\SL_d$ implies that $\Delta_g$ is dense in $(K_p \cap g K_p g^{-1}) \times K^{(p)}$. Choosing $h \in K^{(p)}$ with $\eta(h) = \zeta \ne 1$, we obtain a sequence $\gamma_r \in \Delta_g$ converging to $1$ in $K_p$ with $\eta(\gamma_r) = \zeta$ for all $r \ge 1$. Then $f(g) = \gamma_r \cdot_\eta f(g) = \zeta\,\rho_p(\gamma_r) f(g) \to \zeta f(g)$ in the Hausdorff space $V$, forcing $(\zeta - 1)f(g) = 0$ and thus $f(g) = 0$.
+\end{proof}
+
+\begin{corollary}\label{cor:la-vanishing}
+Let $d \ge 3$, let $E/\Q_p$ be a finite extension, let $p \nmid N$, and let $\eta$ be any nontrivial finite-order character of $\Gamma'_0(N) = \{g \in \SL_d(\Z) : g_{i1} \equiv 0 \pmod N \text{ for } i \ge 2\}$ factoring through $g_{11} \bmod N$. Let $I_p \subset \SL_d(\Z_p)$ be the standard upper-triangular Iwahori subgroup, stabilizing the compact affine chart $X_I = \{[z_1 : \dots : z_{d-1} : 1] : z_i \in \Z_p\} \subset \mathbb{P}^{d-1}(\Q_p)$. Then
+\[
+  H^1_{\mathrm{disc}}\bigl(\Gamma'_0(N), \cD^{\mathrm{la}}(\mathbb{P}^{d-1}(\Q_p), E)(\eta)\bigr) = 0
+  \qquad\text{and}\qquad
+  H^1_{\mathrm{disc}}\bigl(\Gamma'_0(N) \cap I_p, \cD^{\mathrm{la}}(X_I, E)(\eta)\bigr) = 0,
+\]
+and likewise for the full flag variety and for any complete Iwahori-level overconvergent distribution module carrying a jointly continuous $I_p$-action.
+\end{corollary}
+
+\begin{proof}
+Because $E/\Q_p$ is finite (hence spherically complete), Schneider--Teitelbaum~\cite{SchneiderTeitelbaum2002} shows that $\cD^{\mathrm{la}}(X, E)$ on any compact $p$-adic manifold $X$ is a Fr\'echet space (hence complete Hausdorff locally convex). The action map $K_p \times X \to X$ is locally analytic; the induced pushforward of distributions, combined with the continuous exterior-product map $\cD^{\mathrm{la}}(K_p, E) \times \cD^{\mathrm{la}}(X, E) \to \cD^{\mathrm{la}}(K_p \times X, E)$, gives a jointly continuous $E$-linear $K_p$-action after restricting along $g \mapsto \delta_g$. For the upper-triangular Iwahori chart $X_I$, the last coordinate of $g(z_1, \dots, z_{d-1}, 1)^T$ lies in $\Z_p^\times$ uniformly for $z \in \Z_p^{d-1}$, establishing chart preservation and local analyticity. Apply Theorem~\ref{thm:congruence-rigidity}.
+\end{proof}
+
+\begin{remark}[Scope boundaries and local $\operatorname{Ext}^1_{\mathrm{an}}$ classes]\label{rem:congruence-boundaries}
+Four distinctions clarify the boundary of Theorem~\ref{thm:congruence-rigidity}:
+(1)~Over a general complete extension $E/\Q_p$ that is not spherically complete, Corollary~\ref{cor:la-vanishing} still applies to any distribution space presented directly as a projective limit of duals of analytic Banach spaces whose $K_p$-action is jointly continuous on each stage.
+(2)~For bounded measures in the sup-norm Banach topology, the $\SL_d(\Z_p)$-action is not strongly continuous (as seen on Dirac measures); those modules are already treated by the finite-level argument of~\cite{Paper14}.
+(3)~For an incomplete inductive-limit dagger module, Theorem~\ref{thm:congruence-rigidity} applies whenever $\{z(s) : s \in S\}$ and its $C$-translates lie inside a single complete $C$-invariant Banach stage on which the $C$-action is jointly continuous in the stage topology.
+(4)~Local representation-theoretic extension classes—such as, for the split semisimple type-$A$ group considered here with finite coefficient extension $E/\Q_p$, Gehrmann's automorphic $\mathcal{L}$-invariants identifying $\operatorname{Hom}_{\mathrm{ct}}(F_\frp^\times, E)$ with $\operatorname{Ext}^1_{\mathrm{an}}(v_I^\infty, V_J^{\mathrm{an}})$ for $J \subseteq I \subseteq \Delta_{\mathrm{root}}$ and $|I| = |J| + 1$ using the distribution-module $\operatorname{Ext}$ convention of~\cite[Thm.~2.15]{Gehrmann2021}, as well as the $\GL_3(\Q_p)$ dilogarithmic extensions of Breuil--Ding~\cite{BreuilDing2020} and Qian~\cite{Qian2021}—are unaffected by Theorem~\ref{thm:congruence-rigidity}; they live in local representation categories and act via connecting maps on higher-degree automorphic cohomology rather than supplying classes in $H^1_{\mathrm{disc}}(\Delta, \cD^{\mathrm{la}}(\eta))$.
+\end{remark}
+
+\section{Locally Finite Rigid Divisor Vanishing and \texorpdfstring{$S$}{S}-Arithmetic Obstructions (Proof of Theorem~\ref{thm:rigid-divisors})}\label{sec:rigid-divisors}
+
+In the real quadratic setting ($d = 2$), Darmon--Vonk~\cite{DarmonVonk2021} construct rigid meromorphic cocycles in $H^1(\SL_2(\Z[1/p]), \cM(\mathcal{H}_p)^\times/\C_p^\times)$ whose values have locally finite divisor supports contained in arithmetic orbits of RM points (full arithmetic orbits need not be locally finite, since the distinct translates $z + p^n$ converge to $z$ inside the upper half-space). For $d \ge 3$, Damien Junger~\cite[Th\'eor\`eme~A]{Junger2023} proved $\Pic(\Omega^{d-1}_{\C_p}) = 0$, giving the exact sequence of $\SL_d(\Q_p)$-modules
+\begin{equation}\label{eq:divisor-seq}
+  0 \longrightarrow \cO(\Omega^{d-1}_{\C_p})^\times / \C_p^\times
+    \longrightarrow \cM(\Omega^{d-1}_{\C_p})^\times / \C_p^\times
+    \longrightarrow D_\Z(\Omega^{d-1}_{\C_p})
+    \longrightarrow 0.
+\end{equation}
+
+Let us define the rigid analytic divisor modules precisely. Let $\Omega_1 \subset \Omega_2 \subset \cdots \subset \Omega^{d-1}_{\C_p}$ be the standard $\SL_d(\Z_p)$-invariant admissible affinoid exhaustion, where $\Omega_n$ consists of $[x_0 : \dots : x_{d-1}] \in \mathbb{P}^{d-1}(\C_p)$ normalized by $\max_i |x_i|_p = 1$ such that $|\ell(x)|_p \ge p^{-n}$ for every primitive linear form $\ell \in \Z_p^d \setminus p\Z_p^d$ (by the ultrametric inequality, imposing this on representatives modulo $p^{n+1}$ suffices, so $\Omega_n$ is affinoid and smooth). Because the local rings of the smooth affinoid $\Omega_n$ are regular (hence factorial), Cartier and Weil divisors agree locally on $\Omega_n$, and by Conrad's theory of irreducible components of rigid spaces~\cite{Conrad1999} every analytic Weil divisor on $\Omega_n$ is a finite integer linear combination of irreducible codimension-one closed analytic subvarieties (prime divisors) of $\Omega_n$. Denoting by $\cZ_n$ the set of prime divisors of $\Omega_n$, restriction of analytic Weil divisors from $\Omega_{n+1}$ to $\Omega_n$ (keeping component multiplicities when a prime divisor splits into finitely many irreducible components on $\Omega_n$) gives $\SL_d(\Z_p)$-equivariant transition maps $\res_{n+1,n} : \bigoplus_{Z \in \cZ_{n+1}} E[Z] \to \bigoplus_{Z \in \cZ_n} E[Z]$ for any coefficient ring $E$. We define
+\[
+  D_E(\Omega^{d-1}_{\C_p}) := \varprojlim_n \left(\bigoplus_{Z \in \cZ_n} E[Z]\right).
+\]
+For $E = \Z$, admissible gluing identifies $D_\Z(\Omega^{d-1}_{\C_p})$ with the group of locally finite integral analytic divisors on $\Omega^{d-1}_{\C_p}$, and for any characteristic-zero field $E$ we have a canonical inclusion $D_\Z(\Omega^{d-1}_{\C_p}) \otimes_\Z E \hookrightarrow D_E(\Omega^{d-1}_{\C_p})$: indeed, expressing any given tensor using a $\Q$-linearly independent finite collection of scalars (clearing denominators into the integral factors), vanishing of its image on every affinoid $\Omega_n$ forces every integral coordinate family to vanish by linear independence. (This inclusion is generally proper, as infinite inverse limits do not commute with infinite-dimensional tensor products.)
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigid-divisors}]
+We first prove $H^1(\Delta, D_E(\Omega^{d-1}_{\C_p})(\eta)) = 0$ in Steps~A--D, then prove the algebraic-tensor vanishing $H^1(\Delta, D_\Z(\Omega^{d-1}_{\C_p}) \otimes_\Z E(\eta)) = 0$ in Step~E, and finally deduce both statements for $\widetilde{\Delta}$ in Step~F.
+
+\emph{Step A: Restriction to invariant affinoids.}
+The canonical projections $\res_n : D_E(\Omega^{d-1}_{\C_p})(\eta) \to E[\cZ_n](\eta)$ are $\Delta$-equivariant, where $(g \cdot_\eta d)(Z) = \eta(g)\,d(g^{-1}Z)$.
+
+\emph{Step B: Property~(T) and orbit-restricted Schreier-graph finite-support descent.}
+We prove $H^1(\Delta, E[Y](\eta)) = 0$ for every $\Delta$-set $Y$. Let $z : \Delta \to E[Y](\eta)$ be a $1$-cocycle, fix a finite symmetric generating set $S \subset \Delta$, put $F := \bigcup_{s \in S} \supp(z(s))$ (finite), and let $Y_0 := \bigcup_{y \in F} \Delta \cdot y$ be the $\Delta$-invariant union of the at most $|F|$ orbits intersecting $F$. Induction on word length shows $\supp(z(g)) \subseteq Y_0$ for all $g \in \Delta$.
+
+Let $E_0 \subset E$ be the finitely generated subfield over $\Q$ generated by $\operatorname{im}(\eta)$ and the finitely many nonzero coefficients of $\{z(s) : s \in S\}$, and choose an embedding $\iota : E_0 \hookrightarrow \C$. Since $\eta$ has finite order, $|\iota(\eta(g))| = 1$, so $\ell^2(Y_0)(\eta)$ is a unitary $\Delta$-representation containing $E_0[Y_0](\eta)$. Because $d \ge 3$ and $\Delta \subset \SL_d(\Z)$ has finite index, $\Delta$ has Kazhdan's Property~(T)~\cite{BekkaDeLaHarpeValette2008}, whence $H^1(\Delta, \ell^2(Y_0)(\eta)) = 0$ by the Delorme--Guichardet theorem. Thus there exists $b \in \ell^2(Y_0)$ with $\iota(z(g))(y) = \iota(\eta(g))b(g^{-1}y) - b(y)$ for all $g \in \Delta$ and $y \in Y_0$.
+
+Form the Schreier graph $\mathcal{G}$ on vertex set $Y_0$ with edges $\{(y, sy) : y \in Y_0, s \in S\}$ (at most $|F|$ connected components). Call an edge $(y, sy)$ \emph{exceptional} if $sy \in F$; there are at most $|S|\cdot |F|$ exceptional edges. Deleting all exceptional edges produces a graph $\mathcal{G}'$ with finitely many connected components. Along every edge $(y, sy)$ of $\mathcal{G}'$, $z(s)(sy) = 0$ gives $b(sy) = \iota(\eta(s))b(y)$ and hence $|b(sy)| = |b(y)|$, so $|b|$ is constant on every connected component of $\mathcal{G}'$. Because $b \in \ell^2(Y_0)$, $b$ vanishes on every infinite component of $\mathcal{G}'$. Letting $K \subset Y_0$ be the union of the finitely many finite components of $\mathcal{G}'$, $K$ is finite and $\supp(b) \subseteq K$. The condition $s \cdot_\eta b - b = z(s)$ ($s \in S$) for $b \in E[K]$ is a finite system of linear equations indexed by $F \cup K \cup \bigcup_{s \in S} sK$ with coefficients in $E_0 \subset E$ solvable over $\C$, hence solvable by some $b_E \in E[K] \subset E[Y]$. Since $g \mapsto g \cdot_\eta b_E - b_E$ and $z$ are $1$-cocycles agreeing on $S$, they agree on $\Delta$.
+
+\emph{Step C: Absence of finite prime-divisor orbits.}
+Let $\Delta' \subset \SL_d(\Z)$ be any finite-index subgroup. Suppose $Z \in \cZ_n$ has a finite $\Delta'$-orbit; then its stabilizer $\Delta'_Z$ has finite index in $\SL_d(\Z)$, so for each $1 \le i \le d - 1$ there exists $N_i \ge 1$ such that $\{I + m N_i E_{i0} : m \in \Z\} \subseteq \Delta'_Z$. Pick any point $x \in Z(\C_p) \subset \Omega_n(\C_p)$ (nonempty by the affinoid Nullstellensatz over $\C_p$). Since $x \in \Omega^{d-1}_{\C_p}$ avoids all $\Q_p$-rational hyperplanes, $x_0 \ne 0$, so normalize $x = [1 : z_1 : \dots : z_{d-1}]$. Choose $r > 0$ small enough that the closed polydisk $U = \{[1 : z_1 + t_1 : \dots : z_{d-1} + t_{d-1}] : |t_i|_p \le r\} \subset \Omega_n$ and $Z \cap U$ lies in the zero set of a nonzero convergent power series $f \in \C_p\langle T_1/r, \dots, T_{d-1}/r\rangle$ (using smoothness of $\Omega_n$ and codimension~$1$). Choose $k \ge 1$ with $|p^k N_i|_p \le r$ for all $i$. For all $(m_1, \dots, m_{d-1}) \in \Z^{d-1}$, the commuting matrix $\prod_{i=1}^{d-1}(I + m_i p^k N_i E_{i0}) \in \Delta'_Z$ maps $x$ into $Z \cap U$, so $f$ vanishes on the product $\prod_{i=1}^{d-1}(p^k N_i \Z)$ of infinite subsets of $\{|t|_p \le r\}$. By Weierstrass preparation in each variable and induction on $d - 1$, $f \equiv 0$, a contradiction.
+
+Hence every $\Delta'$-orbit on $\cZ_n$ is infinite. If $d \in E[\cZ_n](\eta)^{\Delta'}$, then $\supp(d)$ is a finite $\Delta'$-invariant subset of $\cZ_n$ (since $\eta(\Delta') \subset E^\times$), forcing $\supp(d) = \emptyset$ and thus $E[\cZ_n](\eta)^{\Delta'} = 0$.
+
+\emph{Step D: Gluing of unique primitives.}
+Given $z \in Z^1(\Delta, D_E(\Omega^{d-1}_{\C_p})(\eta))$, Step~B yields for each $n \ge 1$ a primitive $B_n \in E[\cZ_n](\eta)$ for $\res_n \circ z$, which is unique by Step~C. Since $\res_{n+1,n}(B_{n+1})$ is also a primitive for $\res_n \circ z$, uniqueness forces $\res_{n+1,n}(B_{n+1}) = B_n$, defining a global primitive $B = (B_n)_{n \ge 1} \in D_E(\Omega^{d-1}_{\C_p})$ for $z$.
+
+\emph{Step E: Algebraic-tensor descent to $D_\Z(\Omega^{d-1}_{\C_p}) \otimes_\Z E$.}
+Now assume $z$ takes values in the submodule $D_\Z(\Omega^{d-1}_{\C_p}) \otimes_\Z E(\eta)$. Each generator value $z(s)$ ($s \in S$) is a finite $E$-linear combination of integral divisors in $D_\Z(\Omega^{d-1}_{\C_p})$, so the coefficients of all $\{z(s) : s \in S\}$ lie in a single finitely generated additive subgroup $\Lambda_0 \subset E$. Enlarging $\Lambda_0$ by its finitely many $\operatorname{im}(\eta)$-translates produces a finitely generated $\eta(\Delta)$-stable additive subgroup $\Lambda \subset E$ containing every coefficient of $\res_n(z(g))$ for all $g \in \Delta$ and all $n \ge 1$.
+
+Let $B = (B_n)_{n \ge 1} \in D_E(\Omega^{d-1}_{\C_p})$ be the unique primitive from Step~D. Fix any $n \ge 1$ and any $Z \in \cZ_n$. Because the $\Delta$-orbit of $Z$ is infinite (Step~C) while $\supp(B_n)$ is finite, there exists $\gamma \in \Delta$ such that $\gamma Z \notin \supp(B_n)$, i.e.\ $B_n(\gamma Z) = 0$. Evaluating the coboundary identity $\res_n(z(\gamma)) = \gamma \cdot_\eta B_n - B_n$ at $\gamma Z$ yields
+\[
+  \res_n(z(\gamma))(\gamma Z) = \eta(\gamma)\,B_n(Z) - B_n(\gamma Z) = \eta(\gamma)\,B_n(Z).
+\]
+Since $\res_n(z(\gamma))(\gamma Z) \in \Lambda$ and $\Lambda$ is $\eta(\Delta)$-stable, we deduce $B_n(Z) \in \Lambda$ for every $Z \in \cZ_n$ and every $n \ge 1$. Because $\Lambda \subset E$ is a finitely generated torsion-free abelian group, it admits a finite $\Z$-basis $\{e_1, \dots, e_r\}$. Expanding each $B_n = \sum_{i=1}^r B_{n, i} e_i$ with $B_{n, i} \in \Z[\cZ_n]$, compatibility $\res_{n+1, n}(B_{n+1}) = B_n$ holds coordinatewise, so each $B^{(i)} := (B_{n, i})_{n \ge 1}$ lies in $D_\Z(\Omega^{d-1}_{\C_p})$ and $B = \sum_{i=1}^r B^{(i)} \otimes e_i \in D_\Z(\Omega^{d-1}_{\C_p}) \otimes_\Z E$.
+
+\emph{Step F: $S$-arithmetic descent.}
+Let $z \in Z^1(\widetilde{\Delta}, M(\eta))$ where $M$ is either $D_E(\Omega^{d-1}_{\C_p})$ or $D_\Z(\Omega^{d-1}_{\C_p}) \otimes_\Z E$. Subtracting the coboundary of $B \in M$ from Steps~D--E gives a $1$-cocycle $f : \widetilde{\Delta} \to M(\eta)$ with $f|_\Delta = 0$. For any $g \in \widetilde{\Delta}$, the intersection $\Delta_g := \Delta \cap g\Delta g^{-1}$ has finite index in $\SL_d(\Z)$ (since $g \in \SL_d(\Z[1/p])$ commensurates $\SL_d(\Z)$), preserves every $\Omega_n$ (as $\Delta_g \subset \SL_d(\Z) \subset \SL_d(\Z_p)$), and fixes $f(g)$. Thus $\res_n(f(g)) \in E[\cZ_n](\eta)^{\Delta_g} = 0$ by Step~C for every $n \ge 1$, whence $f(g) = 0$.
+\end{proof}
+
+\begin{corollary}\label{cor:meromorphic-vanishing}
+Under the hypotheses of Theorem~\ref{thm:rigid-divisors}, for both $\Gamma = \Delta$ and $\Gamma = \widetilde{\Delta}$, the long exact sequence attached to $\eqref{eq:divisor-seq} \otimes_\Z E(\eta)$ induces an \emph{isomorphism}
+\[
+  H^1\bigl(\Gamma, \cO(\Omega^{d-1}_{\C_p})^\times / \C_p^\times \otimes_\Z E(\eta)\bigr)
+  \xrightarrow{\;\sim\;}
+  H^1\bigl(\Gamma, \cM(\Omega^{d-1}_{\C_p})^\times / \C_p^\times \otimes_\Z E(\eta)\bigr).
+\]
+In particular, no new characteristic-zero degree-one meromorphic cohomology class arises from the locally finite divisor quotient.
+\end{corollary}
+
+\begin{proof}
+By Step~C of Theorem~\ref{thm:rigid-divisors}, $H^0(\Gamma, D_\Z(\Omega^{d-1}_{\C_p}) \otimes_\Z E(\eta)) = 0$ (since any invariant element restricts into $E[\cZ_n](\eta)^\Delta = 0$ on every $\Omega_n$), and by Steps~E--F, $H^1(\Gamma, D_\Z(\Omega^{d-1}_{\C_p}) \otimes_\Z E(\eta)) = 0$. Exactness of $\eqref{eq:divisor-seq} \otimes_\Z E(\eta)$ (as $E$ is flat over $\Z$) yields the stated isomorphism.
+\end{proof}
+
+\begin{remark}[Surviving analytic-unit classes and failure of Shapiro embeddings]\label{rem:analytic-units-survive}
+Corollary~\ref{cor:meromorphic-vanishing} does \emph{not} assert unconditional vanishing of $H^1(\Gamma, \cM(\Omega^{d-1}_{\C_p})^\times/\C_p^\times \otimes_\Z E(\eta))$ for every character $\eta$. Indeed, by the theorem of Gekeler~\cite{Gekeler2020} and Gehrmann~\cite[Thm.~12]{Gehrmann2022}, $\cO(\Omega^{d-1}_{\C_p})^\times/\C_p^\times$ is canonically isomorphic to the module $\Dist_0(\mathbb{P}^{d-1}(\Q_p)^\vee, \Z)$ of integral distributions of total mass zero on the dual projective space. From the exact sequence $0 \to \Dist_0(X, \Z) \otimes_\Z E \to \Dist(X, \Z) \otimes_\Z E \xrightarrow{\mathrm{mass}} E \to 0$ on $X = \mathbb{P}^{d-1}(\Q_p)^\vee$, any $\SL_d(\Z)$-invariant algebraic tensor in $\Dist(X, \Z) \otimes_\Z E$ has values in a finitely generated torsion-free subgroup $\Lambda \subset E$ with total mass divisible by $\#\mathbb{P}^{d-1}(\Z/p^n\Z)$ for every $n \ge 1$; since $\bigcap_{n \ge 1} p^n\Lambda = 0$, its total mass vanishes, so the connecting homomorphism produces a nonzero class in $H^1(\SL_d(\Z), \Dist_0(X, \Z) \otimes_\Z E)$ injecting into the untwisted meromorphic $H^1$. For nontrivial away-from-$p$ twists $\eta$, establishing complete meromorphic vanishing additionally requires comparing the algebraic tensor product $\Dist_0(X, \Z) \otimes_\Z E(\eta)$ against a completed realization covered by Theorem~\ref{thm:congruence-rigidity}. Separately, for any analytic hypersurface $Z \subset \Omega^2_{\C_p}$ (such as a cubic hyperplane or rational conic) with infinite-index stabilizer $\Gamma_Z$, Shapiro's lemma produces classes in $H^1(\Gamma, \Coind_{\Gamma_Z}^\Gamma E)$ with $\Coind_{\Gamma_Z}^\Gamma E = \prod_{\Gamma/\Gamma_Z} E$, which fails to embed into $D_E(\Omega^2_{\C_p})$ because congruence translates accumulate on $Z$ inside a fixed affinoid $\Omega_n$.
+\end{remark}
+
+\subsection{Split-Prime \texorpdfstring{$S$}{S}-Unit Tori vs.\ Ordinary \texorpdfstring{$S$}{S}-Arithmetic Cohomology}
+
+Inverting a split rational prime $\ell$ in $K$ yields a rank-two $S$-unit torus inside $\SL_3(\Z[1/\ell])$ matching degree-two homology $H_2(\Z^2, \Z) \cong \Z$. Table~\ref{tab:s-unit-matrix} certifies exact $(1,2)$ prime-ideal splittings $(\ell) = \frp_1\frp_2 = (\pi_1)(\pi_2)$ (checking irreducibility of both mod-$\ell$ factors, ideal membership, and $\pi_1\pi_2 = \pm\ell$) and the resulting Tate orders $\ord_{s=0} L_S(s, \chi) = 1 + \mathbf{1}_{\chi(\frp_1)=1} + \mathbf{1}_{\chi(\frp_2)=1}$ for $S = S_\infty \cup \{\frq, \frp_1, \frp_2\}$ (the ramified factor at $\frq$ has $\chi(\frq) = 0$ and does not change the order). Notably, at $(D_K, q, \ell) = (-23, 59, 7)$, the element $u = (\beta+2)^3/7$ has $\Nm(u) = 1$ and valuations $(2, -1)$ at $(\frp_1, \frp_2)$, hence generates a rank-two torus $\langle \epsilon, u \rangle \subset \SL_3(\Z[1/7])$ while preserving $\ord_{s=0} L_S(s, \chi) = 1$.
+
+\begin{table}[htbp]
+\centering
+\caption{Certified split-prime $S$-unit prime-ideal factorizations $(\ell) = (\pi_1)(\pi_2)$ and Tate vanishing orders $\ord_{s=0} L_S(s, \chi)$ for $S = S_\infty \cup \{\frq, \frp_1, \frp_2\}$.}
+\label{tab:s-unit-matrix}
+\small
+\begin{tabular}{@{}rrrrcccc@{}}
+\toprule
+$D_K$ & $q$ & $a \bmod q$ & $\ell$ & $\pi_1$ & $\pi_2$ & $(\chi(\pi_1), \chi(\pi_2))$ & $\ord_{s=0} L_S(s,\chi)$ \\
+\midrule
+$-31$ & $11$ & $9$ & $3$ & $1 + \theta$ & $2 - \theta + \theta^2$ & $(-1, -1)$ & $1$ \\
+$-23$ & $59$ & $4$ & $5$ & $-2 + \beta$ & $3 + 2\beta + \beta^2$ & $(+1, +1)$ & $3$ \\
+$-23$ & $59$ & $4$ & $7$ & $2 + \beta$ & $3 - 2\beta + \beta^2$ & $(-1, -1)$ & $1$ \\
+$-23$ & $19$ & $6$ & $5$ & $-2 + \beta$ & $3 + 2\beta + \beta^2$ & $(-1, -1)$ & $1$ \\
+$-23$ & $19$ & $6$ & $7$ & $2 + \beta$ & $3 - 2\beta + \beta^2$ & $(-1, -1)$ & $1$ \\
+$-23$ & $43$ & $10$ & $5$ & $-2 + \beta$ & $3 + 2\beta + \beta^2$ & $(+1, -1)$ & $2$ \\
+$-23$ & $43$ & $10$ & $7$ & $2 + \beta$ & $3 - 2\beta + \beta^2$ & $(-1, +1)$ & $2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nevertheless, this torus cannot pair nontrivially against ordinary characteristic-zero cohomology of a \emph{finite-index} subgroup $\Gamma \subset \SL_3(\Z[1/\ell])$ (containing the indicated $S$-unit torus) with finite-dimensional finite-image coefficients $V$ over a characteristic-zero field $E$: setting $\Gamma' := \ker(\Gamma \to \GL(V))$, the subgroup $\Gamma'$ still has finite index in $\SL_3(\Z[1/\ell])$. By Blasius, Franke, and Grunewald~\cite{BFG1994} and Scalamandre~\cite[Thm.~C, \S3]{Scalamandre2026}, inverting $\ell$ shifts the cuspidal cohomology range of $\SL_3$ upward by the rank~$2$ of the Bruhat--Tits building $\mathcal{B}(\SL_3(\Q_\ell))$ (from $[2, 3]$ to $[4, 5]$, matching the compact dual $\mathrm{SU}(3)/\mathrm{SO}(3) \simeq_\Q S^5$, which has vanishing rational cohomology in degrees $2$ and $3$), giving $H^i(\Gamma', \Q) = 0$ for $i = 2, 3$. Since $\Gamma'$ is finitely presented of type $\mathrm{VFL}$, universal coefficients / scalar extension from $\Q$ to $E$ yields $H^i(\Gamma', E) \cong H^i(\Gamma', \Q) \otimes_\Q E = 0$ ($i = 2, 3$), and Hochschild--Serre (or restriction-corestriction over the characteristic-zero field $E$) gives
+\[
+  H^i(\Gamma, V) \cong \bigl(H^i(\Gamma', E) \otimes_E V\bigr)^{\Gamma/\Gamma'} = 0 \qquad (i = 2, 3).
+\]
+Two remaining approaches on $\SL_3(\Z[1/\ell])$ are noncompact Steinberg coefficients and affine-group gerbe constructions~\cite{FelderVarchenko2000,FHRZ2008} (Section~\ref{sec:open-problems}).
+
+\section{The Exceptional-Unit Family, Complete Primitivity Classification, and Explicit Quadratic Stark Realization (Proof of Theorem~\ref{thm:exceptional-family})}\label{sec:exceptional-family}
+
+Let $K$ be a complex cubic field with real embedding $\iota_0 : K \hookrightarrow \R$, complex embeddings $\iota_1, \bar{\iota}_1 : K \hookrightarrow \C$, and fundamental unit $\epsilon \in \OO_K^\times$ normalized by $\iota_0(\epsilon) > 0$ (hence $\Nm_{K/\Q}(\epsilon) = +1$). For odd $j \in \Z$, put $A_j := \epsilon^j \in \OO_K^\times$ and $T_j := A_j - 2$, and assume
+\[
+  0 < \iota_0(A_j) < 4
+  \qquad\text{and}\qquad
+  q := \Nm_{K/\Q}(4 - A_j) \ge 5 \text{ is a rational prime.}
+\]
+Set $\frq := (4 - A_j) \subset \OO_K$ and $H_j := K(W_j)$ where
+\begin{equation}\label{eq:exceptional-quad}
+  W_j^2 - A_j W_j + A_j = 0,
+  \qquad Z_j := W_j - 1.
+\end{equation}
+Then $(W_j - 1)(A_j - W_j - 1) = 1$, so $W_j$ is an exceptional unit and $Z_j$ satisfies
+\begin{equation}\label{eq:pell-quad}
+  Z_j^2 - T_j Z_j + 1 = 0,
+  \qquad Z_j = \frac{W_j}{c(W_j)} = \frac{W_j^2}{A_j},
+  \qquad (2W_j - A_j)^2 = (2Z_j - T_j)^2 = A_j(A_j - 4),
+\end{equation}
+where $c$ is the nontrivial automorphism of $H_j/K$. We note that Junyu Lu~\cite{Lu2026} recently resolved Nagell--Niklasch--Leutbecher--Martinet exceptional-unit orbit-counting problems for cubic and unit-rank-two fields; Lu calls an exceptional unit $\gamma \in F$ \emph{primitive} when $\Q(\gamma) = F$, whereas our relative-unit primitivity condition is $\OO_{H_j}^\times = \OO_K^\times\langle W_j \rangle$. Since $A_j = W_j^2/(W_j - 1)$ is a nonrational cubic unit (generating $K$ over $\Q$), every $W_j$ in our family satisfies $\Q(W_j) = H_j$ and is therefore primitive in Lu's sense—including the exceptional $(q = 11, j = 7)$ case that fails relative-unit primitivity.
+
+\subsection{Infinitude and Automatic Arithmetic}
+
+\begin{proposition}[Infinitude of the Arithmetic Family]\label{prop:infinitude}
+As $K$ varies over complex cubic fields, infinitely many distinct triples $(K, q, H_j)$—yielding pairwise nonisomorphic sextic fields $H_j$—satisfy the hypotheses of Theorem~\ref{thm:exceptional-family}.
+\end{proposition}
+
+\begin{proof}
+By Dirichlet's theorem, there are infinitely many primes $q > 63$ with $q \equiv 7 \pmod{16}$. For each such $q$, put $b := (q - 63)/4 \ge 2$ (so $b \equiv 2 \pmod 4$) and $f_q(X) := X^3 + bX - 1$. Since $f_q(0) = -1 < 0 < b = f_q(1)$ and $f_q'(X) = 3X^2 + b > 0$, $f_q$ is irreducible over $\Q$ (as $f_q(\pm 1) \ne 0$) with negative discriminant $-4b^3 - 27$ and unique real root $u \in (0, 1)$. Setting $K = \Q(u)$, we have $\Nm_{K/\Q}(u) = 1$ and $\Nm_{K/\Q}(4 - u) = f_q(4) = 63 + 4b = q$.
+
+If $u = v^2$ for $v \in \OO_K^\times$, normalize $\Nm_{K/\Q}(v) = +1$ (replacing $v$ by $-v$ if necessary) and write $v^3 - a_1 v^2 + c_1 v - 1 = 0$ ($a_1, c_1 \in \Z$). Then the coefficients of $u = v^2$ satisfy $0 = \Tr(u) = a_1^2 - 2c_1$ and $b = c_1^2 - 2a_1$. Hence $a_1$ is even, so $2a_1 \equiv 0 \pmod 4$ and $b \equiv c_1^2 \in \{0, 1\} \pmod 4$, contradicting $b \equiv 2 \pmod 4$. Therefore $u = \epsilon^j$ for the positive fundamental unit $\epsilon$ of $K$ and an odd integer $j$. Proposition~\ref{prop:automatic-arithmetic}(ii) gives $D_{H_j} = -D_K^2 q$ (matching the $(0, 3)$ signature of $H_j$), whose square class in $\Q^\times/(\Q^\times)^2$ is $-q$; thus distinct primes $q$ in this construction produce pairwise nonisomorphic sextic fields $H_j$. (Whether infinitely many occur over a fixed field $K$, or with the additional restriction $h_K = 1$, remains open.)
+\end{proof}
+
+\begin{proposition}[Automatic Arithmetic and Odd Class Number]\label{prop:automatic-arithmetic}
+Under the hypotheses of Theorem~\ref{thm:exceptional-family}:
+\begin{enumerate}
+\item[\textup{(i)}] $q \equiv 3 \pmod 4$ and $\left(\frac{\epsilon}{\frq}\right) = +1$.
+\item[\textup{(ii)}] $\OO_{H_j} = \OO_K[W_j]$, $\disc(H_j/K) = \frq$, and $H_j = K(\sqrt{A_j(A_j - 4)})$ determines an odd quadratic Hecke character $\chi_j$ of conductor $\frq\infty_0$ whose restriction to principal ideals coprime to $\frq$ is $\chi_j((x)) = \operatorname{sgn}(\iota_0(x))\left(\frac{x}{\frq}\right)$. The set of all quadratic Hecke characters with these local specifications on principal ideals is a torsor under $\operatorname{Hom}(\Cl(K), \{\pm 1\})$; in particular, $\chi_j$ is unique when $2 \nmid h_K$.
+\item[\textup{(iii)}] $\mu(H_j) = \{\pm 1\}$, and $\OO_{H_j}^\times / \OO_K^\times \cong \Z$ is torsion-free.
+\item[\textup{(iv)}] If $h_K = 1$, then $2 \nmid h_{H_j}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(i)} For any $u \in \OO_K$, $\Nm_{K/\Q}(4 - u) \equiv \Nm_{K/\Q}(-u) = -\Nm_{K/\Q}(u) \pmod 4$; since $\Nm_{K/\Q}(A_j) = 1$, $q \equiv 3 \pmod 4$. Reducing $4 - \epsilon^j \in \frq$ gives $(\frac{\epsilon}{\frq})^j = (\frac{4}{\frq}) = +1$, and $j$ odd forces $(\frac{\epsilon}{\frq}) = +1$.
+
+\emph{(ii)} By~\eqref{eq:pell-quad}, $\disc(\OO_K[W_j]/\OO_K) = (A_j(A_j - 4)) = (4 - A_j) = \frq$ is a prime (hence squarefree) ideal, forcing $\OO_{H_j} = \OO_K[W_j]$ and $\disc(H_j/K) = \frq$. Since $0 < \iota_0(A_j) < 4$, $\iota_0(A_j(A_j - 4)) < 0$, so $H_j/K$ ramifies precisely at $\frq$ and $\infty_0$. By class field theory, $H_j/K$ corresponds to a quadratic Hecke character $\chi_j$ of conductor $\frq\infty_0$, whose component at $\infty_0$ is the sign character $\operatorname{sgn} \circ \iota_0$ and whose restriction to $\OO_{K_\frq}^\times$ is the unique nontrivial quadratic character $(\frac{\cdot}{\frq})$ of the residue-field unit group $\F_q^\times$. By Artin reciprocity on principal ideals, $\chi_j((x)) = \operatorname{sgn}(\iota_0(x))(\frac{x}{\frq})$ for $x \in K^\times$ coprime to $\frq$. The quotient of any two such characters is an unramified quadratic character of $K$, i.e.\ an element of $\operatorname{Hom}(\Cl(K), \{\pm 1\})$, proving the torsor statement.
+
+\emph{(iii)} If a primitive $m$-th root of unity $\zeta_m$ lies in $H_j$, then $\varphi(m) \mid [H_j:\Q] = 6$; after removing redundant factors of~$2$ from the root-of-unity orders (replacing $\zeta_{2k}$ by $-\zeta_k$ when $k$ is odd), the nontrivial possibilities reduce to $m \in \{3, 4, 7, 9\}$. If $m \in \{7, 9\}$, then $H_j = \Q(\zeta_m)$ is abelian over $\Q$, forcing its cubic subfield $K$ to be cyclic and totally real, contradiction. If $m = 4$ (so $H_j = K(i)$), then $\sum_{\frp \mid 2} e(\frp/2)f(\frp/2) = 3$ is odd, so some prime $\frp \mid 2$ has odd ramification index $e(\frp/2) \in \{1, 3\}$; since $e(\Q_2(i)/\Q_2) = 2$ is even, $e(K_\frp(i)/K_\frp)e(\frp/2) = 2 e(K_\frp(i)/\Q_2(i))$ forces $e(K_\frp(i)/K_\frp) = 2$. The identical parity argument at $p = 3$ (using $e(\Q_3(\zeta_3)/\Q_3) = 2$) forces ramification above $3$ in $K(\zeta_3)/K$. Since $H_j/K$ is unramified outside $\frq$ and $q \ge 5$, neither $i$ nor $\zeta_3$ lies in $H_j$, so $\mu(H_j) = \{\pm 1\}$. If $u \in \OO_{H_j}^\times$ satisfies $u^n \in \OO_K^\times$ ($n \ge 1$), then $u/c(u) \in \mu(H_j) = \{\pm 1\}$; reducing $u/c(u) = -1$ modulo the unique ramified prime $\frQ \mid \frq$ (on whose residue field $\F_q$ the involution $c$ acts trivially) yields $2u \equiv 0 \pmod{\frQ}$, impossible for odd $q \ge 5$. Hence $\OO_{H_j}^\times/\OO_K^\times \cong \Z$ is torsion-free.
+
+\emph{(iv)} Put $G = \Gal(H_j/K) = \{1, c\}$ and assume $h_K = 1$. Since $\Nm_{H_j/K}(W_j) = \epsilon^j$ ($j$ odd) and $\Nm_{H_j/K}(\epsilon) = \epsilon^2$, we have $\epsilon \in \Nm_{H_j/K}(\OO_{H_j}^\times)$, while $-1 \notin \Nm_{H_j/K}(H_j^\times)$ because $H_j$ complexifies $\infty_0$. Thus $\OO_K^\times \cap \Nm_{H_j/K}(H_j^\times) = \langle \epsilon \rangle = \Nm_{H_j/K}(\OO_{H_j}^\times)$, so $\widehat{H}^0(G, \OO_{H_j}^\times) \to \widehat{H}^0(G, H_j^\times)$ is injective. From $1 \to \OO_{H_j}^\times \to H_j^\times \to P_{H_j} \to 1$, Hilbert's Theorem~90 ($H^1(G, H_j^\times) = 0$) and cyclic Tate periodicity ($\widehat{H}^2 \cong \widehat{H}^0$) yield
+\[
+  H^1(G, P_{H_j}) \cong \ker\Bigl(\widehat{H}^0(G, \OO_{H_j}^\times) \longrightarrow \widehat{H}^0(G, H_j^\times)\Bigr) = 0.
+\]
+Hence $I_{H_j}^G \twoheadrightarrow \Cl(H_j)^G$. Since $h_K = 1$ and $\frQ = (2W_j - A_j)$ is principal (by~\eqref{eq:pell-quad}, $\Nm_{H_j/K}(2W_j - A_j) = -A_j(A_j - 4)$ generates $\frq$), every ideal in $I_{H_j}^G$ is principal, so $\Cl(H_j)^G = \{1\}$. Because the involution $c$ on the finite set $\Cl(H_j)$ has a unique fixed point, $|\Cl(H_j)| = h_{H_j}$ is odd.
+\end{proof}
+
+\subsection{Complete Primitivity Classification (\texorpdfstring{$q > 11$}{q > 11}) and Explicit Stark Realization}
+
+\begin{theorem}[Complete Arithmetic Primitivity Classification]\label{thm:uniform-primitivity}
+Under the hypotheses of Theorem~\ref{thm:exceptional-family}, the relative index $m_j := [\OO_{H_j}^\times : \OO_K^\times \langle W_j \rangle]$ equals $1$, except when there exists a field isomorphism $K \simeq \Q(\theta)$ ($\theta^3 + \theta - 1 = 0$, $D_K = -31$) carrying $A_j$ to $\theta^7$. In this unique exceptional case, $q = 11$ and $m_j = 3$, realized explicitly by $A_7 = \Phi_3(A_{-3})$, $W_7 = W_{-3}^3(A_{-3} - 3)/A_{-3}$, and $Z_7 = Z_{-3}^3$. In particular, for \emph{every} admissible prime $q > 11$, $W_j$ generates $\OO_{H_j}^\times / \OO_K^\times$ and $Z_j$ generates $\OO_{H_j}^1 / \{\pm 1\}$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:automatic-arithmetic}(iii), $\OO_{H_j}^\times/\OO_K^\times \cong \Z$. Pick a generator $B \in \OO_{H_j}^\times$ so that $W_j = \pm \epsilon^s B^m$ with $m \ge 1$. Taking $\Nm_{H_j/K}$ gives $j = 2s + mk$ where $\Nm_{H_j/K}(B) = \pm \epsilon^k$; since $j$ is odd, both $m$ and $k$ are odd. Assume for contradiction that $m \ge 3$.
+
+Set $z_0 := B/c(B)$, so $Z_j = W_j/c(W_j) = z_0^m$. Since $|\iota_0(z_0)| = 1$ and $z_0$ is not a root of unity (Proposition~\ref{prop:automatic-arithmetic}(iii)), Kronecker's theorem precludes $|\iota_1(z_0)| = 1$. Choose the extension of $\iota_1$ to $H_j$ with $|\iota_1(Z_j)| > 1$; then $t := |\iota_1(z_0)| > 1$ and $R := |\iota_1(Z_j)| = t^m \ge t^3$.
+
+\emph{Step 1: Effective sufficient bound $q \ge 78$ (forcing $t < 15/8$ and $q < 78$).}
+Since $W_j = \pm \epsilon^s B^m \in \OO_K[B] \subseteq \OO_{H_j} = \OO_K[W_j]$, we have $\OO_K[B] = \OO_{H_j}$, hence $(\disc(B)) = (\disc(W_j)) = \frq$. Writing $\disc(B) = (B - c(B))^2 = \Nm_{H_j/K}(B)(z_0 + z_0^{-1} - 2)$ and noting $|\iota_0(z_0)| = 1$ and $|\Nm_{K/\Q}(\Nm_{H_j/K}(B))| = 1$, taking absolute norms gives
+\begin{equation}\label{eq:q-upper}
+  q = |\iota_0(z_0) + \iota_0(z_0)^{-1} - 2| \cdot |\iota_1(z_0) + \iota_1(z_0)^{-1} - 2|^2
+    \le 4(t + t^{-1} + 2)^2.
+\end{equation}
+Suppose $t \ge \frac{15}{8}$. Then $R = t^m \ge t^3 \ge (15/8)^3 = 3375/512 > 3$, so the reverse triangle inequality applied to $A_j = Z_j + Z_j^{-1} + 2$ and $4 - A_j = 2 - Z_j - Z_j^{-1}$ gives both $|\iota_1(A_j)| \ge R - 2 - R^{-1}$ and $|4 - \iota_1(A_j)| \ge R - 2 - R^{-1}$. Using $\iota_0(A_j) = |\iota_1(A_j)|^{-2}$ yields
+\begin{equation}\label{eq:q-lower}
+  q = \bigl(4 - \iota_0(A_j)\bigr)|4 - \iota_1(A_j)|^2
+    \ge \left(4 - \frac{1}{(R - 2 - R^{-1})^2}\right)(R - 2 - R^{-1})^2
+    = 4(R - 2 - R^{-1})^2 - 1.
+\end{equation}
+By monotonicity of $R - 2 - R^{-1}$, combining~\eqref{eq:q-upper} and~\eqref{eq:q-lower} forces $P(t) \le 0$, where
+\[
+  P(t) := t^6\bigl(4(t^3 - 2 - t^{-3})^2 - 1 - 4(t + t^{-1} + 2)^2\bigr)
+        = 4(t^6 - 2t^3 - 1)^2 - t^6 - 4t^4(t^2 + 2t + 1)^2.
+\]
+Expanding at $t = u + \frac{15}{8}$ ($u \ge 0$) gives
+\begin{align*}
+  8^{12} P\bigl(u + \tfrac{15}{8}\bigr)
+  &= 370555741444 + 1070226001987200\,u + 5360029340336640\,u^2 \\
+  &\quad + 12281886253981696\,u^3 + 17011040723910656\,u^4 \\
+  &\quad + 15827576699224064\,u^5 + 10384727634608128\,u^6 \\
+  &\quad + 4900738945777664\,u^7 + 1662877052174336\,u^8 + 397527140532224\,u^9 \\
+  &\quad + 63780264345600\,u^{10} + 6184752906240\,u^{11} + 274877906944\,u^{12} > 0,
+\end{align*}
+a contradiction. (The exact crossover of~\eqref{eq:q-upper}--\eqref{eq:q-lower} is $t^* = 1.874653\ldots$, $q^* = 77.724859\ldots$.) Therefore necessarily $1 < t < \frac{15}{8}$, and by~\eqref{eq:q-upper},
+\[
+  q < 4\left(\frac{15}{8} + \frac{8}{15} + 2\right)^2 = \frac{1119364}{14400} < 78.
+\]
+
+\emph{Step 2: Exact finite classification for $q < 78$.}
+Since $m$ is odd, $\Tr_{H_j/K}(B) = B + c(B)$ divides $B^m + c(B)^m = \pm \epsilon^{j - s} \in \OO_K^\times$, so $\Tr_{H_j/K}(B) \in \OO_K^\times$. Define
+\[
+  u := \frac{\Tr_{H_j/K}(B)^2}{\Nm_{H_j/K}(B)} = z_0 + z_0^{-1} + 2 \in \OO_K^\times.
+\]
+Since $|\iota_0(z_0)| = 1$ with $\iota_0(z_0) \ne \pm 1$, we have $r := \iota_0(u) \in (0, 4)$, so $\Nm_{K/\Q}(u) = +1$. Moreover, $\disc(B) = \Nm_{H_j/K}(B)(u - 4)$ generates $\frq$, so $\Nm_{K/\Q}(4 - u) = q$. In particular $u \notin \Q$ (else $u = 1$, giving $q = 27$). Write the minimal polynomial of $u$ as $f(X) = X^3 - aX^2 + bX - 1$ ($a, b \in \Z$). Because $|\iota_1(u)| \le t + t^{-1} + 2 < \frac{529}{120}$, we obtain $-8 \le a \le 12$, while $q = f(4) = 63 - 16a + 4b$ fixes $b = 4a + (q - 63)/4$ uniquely.
+
+Now write $\iota_1(z_0) = t e^{i\theta}$ ($t > 1$). Direct expansion gives $|\iota_1(u)| = |t e^{i\theta} + t^{-1}e^{-i\theta} + 2| = t + t^{-1} + 2\cos\theta$ and $|4 - \iota_1(u)| = t + t^{-1} - 2\cos\theta$. Using $|\iota_1(u)| = r^{-1/2}$ (from $\Nm(u) = 1$) and $|4 - \iota_1(u)| = \sqrt{q/(4-r)}$ (from $\Nm(4 - u) = q$), averaging cancels $2\cos\theta$ identically:
+\[
+  t + t^{-1} = \frac{1}{2}\left(\frac{1}{\sqrt{r}} + \sqrt{\frac{q}{4 - r}}\right).
+\]
+Furthermore, if $R = t^m \ge 7$, then~\eqref{eq:q-lower} yields $q \ge 4(7 - 2 - 1/7)^2 - 1 = 4575/49 > 78$, impossible; hence $t^m < 7$.
+
+Certified FLINT/Arb root isolation over all primes $q < 78$ with $q \equiv 3 \pmod 4$ and all $-8 \le a \le 12$ retains exactly the $10$ irreducible negative-discriminant polynomials listed in Table~\ref{tab:small-primitivity} satisfying $r \in (0, 4)$ and $t + t^{-1} < \frac{15}{8} + \frac{8}{15}$. Every retained polynomial satisfies $t > \frac{13}{10}$; since $(\frac{13}{10})^8 > 7 > t^m$, only $m \in \{3, 5, 7\}$ can occur. Defining $C_0 = 2, C_1 = u - 2, C_{k+1} = (u - 2)C_k - C_{k-1}$, we have $A_j = Z_j + Z_j^{-1} + 2 = C_m + 2$, which must be a unit ($|\Nm_{K/\Q}(C_m + 2)| = 1$). Table~\ref{tab:small-primitivity} (kernel-checked in Lean~4) shows that the sole solution is $(q, a, b) = (11, 4, 3)$ ($D_K = -31$, $X^3 - 4X^2 + 3X - 1$) at $m = 3$. Identifying $K \simeq \Q(\theta)$ ($\theta^3 + \theta - 1 = 0$) via $u \mapsto A_{-3} = \theta^{-3} = 2 + \theta + \theta^2$ carries $A_j = \Phi_3(u) = u(u-3)^2$ to $\theta^7 = A_7$ (invariant under replacing $\epsilon$ by $\epsilon^{-1}$). On compatible sheets $Z_7 = Z_{-3}^3$, and from $1 + Z^3 = (1 + Z)Z(Z + Z^{-1} - 1)$ with $W = 1 + Z$, $Z = W^2/A$, and $Z + Z^{-1} - 1 = A - 3$ we obtain the explicit quotient identity
+\[
+  W_7 = W_{-3}^3\,\frac{A_{-3} - 3}{A_{-3}},
+\]
+where $\Nm_{K/\Q}(A_{-3} - 3) = +1$, so $(A_{-3} - 3)/A_{-3} \in \OO_K^\times$ and hence $m_7 = 3$. Finally, for any primitive $W_j$ ($m_j = 1$), writing $u \in \OO_{H_j}^1$ as $u = \pm \epsilon^a W_j^b$ and taking $\Nm_{H_j/K}$ forces $b = 2r$, $a = -rj$, and $u = \pm Z_j^r$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete certified screening of all $10$ surviving small-prime polynomials $X^3 - aX^2 + bX - 1$ ($q < 78$, $t < 15/8$, $t > 13/10$). Exact integer norms are kernel-checked in Lean~4 (\texttt{primitivity\_ten\_small\_candidates\_norms}).}
+\label{tab:small-primitivity}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$q$ & $a$ & $b$ & $\disc$ & $\Nm(C_3 + 2)$ & $\Nm(C_5 + 2)$ & $\Nm(C_7 + 2)$ \\
+\midrule
+$7$ & $4$ & $2$ & $-107$ & $16$ & $16$ & $729$ \\
+$7$ & $6$ & $10$ & $-211$ & $4$ & $256$ & $1681$ \\
+$11$ & $3$ & $-1$ & $-176$ & $16$ & $361$ & $19321$ \\
+$\mathbf{11}$ & $\mathbf{4}$ & $\mathbf{3}$ & $\mathbf{-31}$ & $\mathbf{1}$ & $81$ & $169$ \\
+$11$ & $5$ & $7$ & $-44$ & $4$ & $121$ & $169$ \\
+$19$ & $3$ & $1$ & $-76$ & $4$ & $841$ & $1681$ \\
+$19$ & $4$ & $5$ & $-23$ & $25$ & $121$ & $729$ \\
+$23$ & $3$ & $2$ & $-23$ & $25$ & $361$ & $64$ \\
+$23$ & $4$ & $6$ & $-139$ & $64$ & $1296$ & $19321$ \\
+$31$ & $3$ & $4$ & $-31$ & $121$ & $961$ & $10816$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Independent single-field small-prime certificate]\label{rem:small-primes}
+Over a fixed base field $K$, primitivity for $q < 78$ also follows directly from the element $u = \Tr_{H_j/K}(B)^2/\Nm_{H_j/K}(B)$ of Step~2: writing $\Nm_{H_j/K}(B) = \epsilon^k$ ($k$ odd, since $\iota_0(\Nm_{H_j/K}(B)) > 0$) and $\Tr_{H_j/K}(B) = \pm\epsilon^a$ gives $u = \epsilon^{j_0}$ with odd exponent $j_0 = 2a - k$, and $|\iota_1(u)| < \frac{529}{120} < 5$ gives $\iota_0(u) = |\iota_1(u)|^{-2} > \frac{1}{25}$, while $u \equiv 4 \pmod{\frq}$. If $j_0 = j$ is the unique odd exponent satisfying $\epsilon^{j_0} \equiv 4 \pmod{\frq}$ and $\frac{1}{25} < \iota_0(\epsilon^{j_0}) < 4$, then $z_0 + z_0^{-1} = Z_j + Z_j^{-1}$, so $z_0 = Z_j^{\pm 1}$ and hence $z_0^{m \mp 1} = 1$, contradicting $m \ge 3$ and $z_0 \notin \mu(H_j)$. For $(-31, 11)$ (fixing $\epsilon = \theta$), the admissible set is $\{-3, 7\}$, where $Z_7 = Z_{-3}^{\pm 3}$ (with $+3$ after aligning $|\iota_1(Z)| > 1$), excluding $m \ge 3$ for $Z_{-3}$.
+\end{remark}
+
+\begin{proof}[Completion of Theorem~\ref{thm:exceptional-family}(d)]
+Assume $m_j = 1$, i.e.\ $\OO_{H_j}^\times = \OO_K^\times\langle W_j \rangle = \langle -1, \epsilon, W_j \rangle$ (with arbitrary base class number $h_K \ge 1$). We first prove that the ideal-extension map $\Cl(K) \to \Cl(H_j)$ is injective. Suppose $\mathfrak{a}$ is a fractional ideal of $K$ such that $\mathfrak{a}\OO_{H_j} = (x)$ for some $x \in H_j^\times$. Since $\mathfrak{a}\OO_{H_j}$ is $c$-invariant, $c(x)/x \in \OO_{H_j}^\times$ has relative norm $\Nm_{H_j/K}(c(x)/x) = 1$. By Theorem~\ref{thm:uniform-primitivity}, $\OO_{H_j}^1 = \langle -1, Z_j \rangle$, so $c(x)/x = \pm Z_j^r$ for some $r \in \Z$. Because $c(W_j)/W_j = A_j/W_j^2 = Z_j^{-1}$, replacing $x$ by $y := x W_j^r$ yields $c(y)/y = \pm 1$. If $c(y)/y = -1$, then $y \in K^\times\sqrt{A_j(A_j - 4)}$; since $A_j \in \OO_K^\times$ and $(A_j - 4) = \frq = \frQ^2$, the valuation $v_\frQ(y)$ is odd, contradicting that $(y) = (x) = \mathfrak{a}\OO_{H_j}$ is extended from $K$ and hence has even valuation $v_\frQ(y) = 2v_\frq(\mathfrak{a})$. Thus $c(y)/y = +1$, so $y \in K^\times$ and $\mathfrak{a} = (y)$ is principal in $K$. Hence $\Cl(K) \hookrightarrow \Cl(H_j)$ is injective, and $e_j := h_{H_j}/h_K \in \Z_{\ge 1}$ is a positive integer.
+
+Denote the real and complex places of $K$ by $v_0, v_1$, and their extensions to $H_j$ by $w_0$ (above $v_0$) and $w_1, w_2$ (above $v_1$, swapped by $c$, oriented so $|\iota_1(Z_j)| > 1$ at $w_1$). With normalized absolute values $|\epsilon|_{w_0} = \iota_0(\epsilon)^2$, $|\epsilon|_{w_1} = |\iota_1(\epsilon)|^2$, $|W_j|_{w_0} = \iota_0(A_j)$, and $|W_j|_{w_1}/|W_j|_{w_2} = |\iota_1(Z_j)|^2$, the $2 \times 2$ regulator determinant of $(\epsilon, W_j)$ is
+\begin{align*}
+  R_{H_j}
+  &= \left|\det\begin{pmatrix}
+    2\log\iota_0(\epsilon) & \log\iota_0(A_j) \\
+    2\log|\iota_1(\epsilon)| & \log|\iota_1(W_j)|^2
+  \end{pmatrix}\right| \\
+  &= 2\bigl|\log\iota_0(\epsilon)\bigr| \cdot \bigl|\log|\iota_1(W_j)| - \log|\iota_1(c(W_j))|\bigr|
+   = 2 R_K \log|\iota_1(Z_j)|,
+\end{align*}
+using $\log\iota_0(A_j) = j\log\iota_0(\epsilon)$ and $\log|\iota_1(W_j)| + \log|\iota_1(c(W_j))| = -\frac{j}{2}\log\iota_0(\epsilon)$. From $\zeta_{H_j}(s) = \zeta_K(s) L(s, \chi_j)$, the analytic class number formula at $s = 0$ with $w(H_j) = w(K) = 2$ (Proposition~\ref{prop:automatic-arithmetic}(iii)) yields $L'(0, \chi_j) = 2\frac{h_{H_j}}{h_K}\log|\iota_1(Z_j)| = 2 e_j \log|\iota_1(Z_j)|$.
+
+To match the rank-one abelian Stark conjecture~\cite{Stark1975,Stark1980}—already established in general for quadratic extensions by Tate~\cite[Thm.~IV.5.4]{Tate1984}—take $S = S_\infty \cup \{\frq\}$ and distinguished complex place $v_1$ splitting as $w_1, w_2$. For the trivial character $\mathbf{1}$, $\ord_{s=0} L_S(s, \mathbf{1}) = |S| - 1 = 2 \ge 2$, matching $\log|Z_j|_{w_1} + \log|Z_j|_{w_2} = 0$. For $\chi_j$, $L_S(s, \chi_j) = L(s, \chi_j)$ (as $\chi_j(\frq) = 0$), so $L_S'(0, \chi_j) = e_j\log|Z_j|_{w_1}$ (under the opposite sign convention $L_S'(0, \chi) = -\frac{1}{w}\sum_\sigma \chi(\sigma)\log|\varepsilon|_{w_1^\sigma}$, the Stark unit is $\varepsilon = Z_j^{-e_j}$, defining the same square-root extension). If $e_j$ is even, then $\sqrt{Z_j^{e_j}} = Z_j^{e_j/2} \in H_j$, so $H_j(\sqrt{Z_j^{e_j}}) = H_j$ is abelian over $K$. If $e_j$ is odd (in particular whenever $h_K = 1$, where $e_j = h_{H_j}$ is odd by Proposition~\ref{prop:automatic-arithmetic}(iv)), then~\eqref{eq:pell-quad} and oddness of $j$ give $Z_j^{e_j} = W_j^{2e_j}\epsilon^{-j e_j} \equiv \epsilon \pmod{(H_j^\times)^2}$; because $\epsilon$ is a nonsquare fundamental unit in $K$ and $K(\sqrt{\epsilon})/K$ is unramified at the odd prime $\frq$ whereas $H_j/K$ ramifies at $\frq$, $H_j(\sqrt{Z_j^{e_j}}) = H_j(\sqrt{\epsilon})$ is genuinely biquadratic (hence abelian) over $K$.
+\end{proof}
+
+\subsection{Certified Class Numbers Across 27 Selected Benchmark Fields and 260-Bit Hecke Diagnostics}
+
+We study a selected benchmark suite of $27$ admissible fields $(D_K, j, q)$ with $q \nmid D_K$ and $q \le 6679$ drawn from the four smallest-discriminant complex cubic base fields: $D = -23$ ($x^3 - x - 1$), $D = -31$ ($x^3 + x - 1$), $D = -44$ ($x^3 - x^2 - x - 1$), and $D = -59$ ($x^3 + 2x - 1$). (These $27$ fields form a representative benchmark spanning small-Minkowski $h_{H_j} = 1$ examples and $10$ higher conductors up to $q = 6679$, rather than an exhaustive enumeration of all admissible primes below $6679$—for instance, primes dividing $D_K$ such as $q = 23$ on $D = -23$ and additional higher exponents such as $j = -21$ on $D = -23$ are omitted.) Maximality of $\Z[\theta]$ holds because $23, 31, 59$ are prime, while for $D = -44 = -4 \cdot 11$ the shifted polynomial $f(x+1) = x^3 + 2x^2 - 2$ is $2$-Eisenstein and $11$ is prime. For each base field, let $r = \iota_0(\theta) > 0$ and $z_c = \iota_1(\theta) \in \C$ be the certified FLINT/Arb roots, and form the $3 \times 3$ real Minkowski embedding matrix $M$ with rows $(1, r, r^2)$, $(1, \operatorname{Re} z_c, \operatorname{Re} z_c^2)$, $(0, \operatorname{Im} z_c, \operatorname{Im} z_c^2)$. Every unit $u = c_0 + c_1\theta + c_2\theta^2 \in \OO_K^\times$ with $\iota_0(u) \in [r_{\min}, r_{\max}] = [\min(1, r), \max(1, r)]$ satisfies $|\iota_1(u)| = \iota_0(u)^{-1/2} \le r_{\min}^{-1/2}$, whence $|c_k| \le \sum_{\ell=1}^3 |(M^{-1})_{k\ell}|\,b_\ell$, where $b = (r_{\max}, r_{\min}^{-1/2}, r_{\min}^{-1/2})$; certified Arb arithmetic confirms $\max_k |c_k| < 2$ across all four fields (outward upper bounds $1.6100, 1.3786, 1.5134, 1.4269$), so exhaustive enumeration over $\{-1, 0, 1\}^3$ proves that $\theta$ is the positive fundamental unit. Finally, $h_K = 1$ holds because $M_K < 2$ for $D \in \{-23, -31, -44\}$, while for $D = -59$, $x^3 + 2x - 1 \equiv (x-1)(x^2+x+1) \pmod 2$ gives a unique norm-$2$ prime $\frp_2 = (\theta - 1)$.
+
+We certify class numbers across the $27$ benchmark fields by two independent mechanisms:
+\begin{enumerate}
+\item \emph{Exact algebraic $h_{H_j} = 1$ certificates ($17$ fields, Table~\ref{tab:certified-h1}):} Using certified Arb interval floors $\lfloor M_{H_j} \rfloor$ of the sextic Minkowski bound $M_{H_j} = \frac{6!}{6^6}(\frac{4}{\pi})^3 |D_K|\sqrt{q}$, we enumerate every split prime ideal $\frp_K \subset \OO_K$ with $\Nm(\frp_K) \le \lfloor M_{H_j} \rfloor$ and exhibit an explicit principal generator $x + Z_j \in \OO_{H_j}$ satisfying $|\Nm_{K/\Q}(x^2 + T_j x + 1)| = \Nm(\frp_K)$ and $x^2 + T_j x + 1 \in \frp_K$ (all $16$ witness identities are also kernel-checked in Lean~4). Inert primes above principal base ideals ($h_K = 1$) are extended principal ideals, and the sole relatively ramified prime $\frQ = (2W_j - A_j)$ is principal by Proposition~\ref{prop:automatic-arithmetic}. For each split prime $\frp_K$ below $M_{H_j}$, the displayed norm identity and ideal membership identify one of its two degree-one factors in $\OO_{H_j}$ with $(x + Z_j)$, and applying $c$ proves principality of the other; Minkowski's theorem therefore implies $h_{H_j} = 1$.
+\item \emph{Certified bounded-residue analytic class-number proof (all $27$ selected benchmark fields, Tables~\ref{tab:certified-h1} and~\ref{tab:higher-fields}):} For the primitive odd quadratic Hecke character $\chi_j$ of conductor $\frq\infty_0$, put $A := \sqrt{|D_K|q}/(2\pi^{3/2})$ and $F(s) := \Gamma(s)\Gamma(\frac{s+1}{2})$. The completed $L$-function $\Lambda(s) := A^s F(s) L(s, \chi_j)$ satisfies the functional equation $\Lambda(s) = W \Lambda(1 - s)$ with root number $W \in \{\pm 1\}$ (equal to $+1$ both theoretically because $\Lambda_{H_j}(s)/\Lambda_K(s) = \frac{2}{\sqrt{\pi}}\Lambda(s)$ under $\Gamma_{\C}(s) = 2(2\pi)^{-s}\Gamma(s)$, and certified independently below) and $\Lambda(0) = \sqrt{\pi}\,L'(0, \chi_j)$ (since $\Gamma(s) \sim s^{-1}$ and $\Gamma(\frac{1}{2}) = \sqrt{\pi}$). Defining the inverse-Mellin kernels
+\[
+  G_r(x) := \frac{1}{2\pi i}\int_{(c)} \frac{F(s) x^{-s}}{s - r}\,ds \qquad (c > 1,\; r \in \{0, 1\}),
+\]
+shifting the contour of $\frac{1}{2\pi i}\int_{(c)} \Lambda(s) t^s \frac{ds}{s}$ across $s = 0$ and applying $\Lambda(s) = W\Lambda(1 - s)$ yields the exact split identity for every $t > 0$:
+\[
+  \sqrt{\pi}\,L'(0, \chi_j) = S_0(t) + W S_1(t),
+  \qquad
+  S_0(t) := \sum_{n=1}^\infty a_n G_0\!\left(\frac{n}{At}\right),
+  \qquad
+  S_1(t) := t\sum_{n=1}^\infty a_n G_1\!\left(\frac{nt}{A}\right).
+\]
+For $r \in \{0, 1\}$, shifting the contour defining $G_r(x)$ left past all poles through $s = -M = -(2K_{\max}+1)$ ($K_{\max} = 110$, $M = 221$) to $\operatorname{Re}(s) = -M - \frac{1}{2}$ (horizontal segments vanishing by uniform Stirling decay) extracts the exact residues:
+\begin{align*}
+  \operatorname{Res}_{s=0}\!\left(\tfrac{F(s)x^{-s}}{s}\right) &= \sqrt{\pi}\bigl(-\log x - \tfrac{3}{2}\gamma - \log 2\bigr),
+  & \operatorname{Res}_{s \in \{0,1\}}\!\left(\tfrac{F(s)x^{-s}}{s-1}\right) &= x^{-1} - \sqrt{\pi}, \\
+  \operatorname{Res}_{s=-2k}\!\left(\tfrac{F(s)x^{-s}}{s-r}\right) &= \frac{(-1)^k 4^k k!\sqrt{\pi}}{((2k)!)^2(-2k-r)}\,x^{2k} \quad (k \ge 1),
+\end{align*}
+and at each odd double pole $s = -(2k+1)$ ($0 \le k \le K_{\max}$, setting $d := 2k + 1 + r$),
+\[
+  \operatorname{Res}_{s=-(2k+1)}\!\left(\frac{F(s)x^{-s}}{s-r}\right)
+  = \frac{2(-1)^k x^{2k+1}}{k!\,(2k+1)!\,d}\left(H_{2k+1} + \frac{1}{2}H_k - \frac{3}{2}\gamma + \frac{1}{d} - \log x\right).
+\]
+On the vertical contour $s = -M - \frac{1}{2} + iy$, the gamma recurrence gives $|\Gamma(s)| \le |\Gamma(\frac{1}{2}+iy)|/\prod_{m=0}^M (m+\frac{1}{2})$ and $|\Gamma(\frac{s+1}{2})| \le \Gamma(\frac{3}{4})/\prod_{m=0}^{K_{\max}} (m+\frac{1}{4})$, while $|\Gamma(\frac{1}{2}+iy)|^2 = \pi/\cosh(\pi y)$, $\int_\R (\cosh\pi y)^{-1/2}\,dy \le 4\sqrt{2}/\pi < 2$, and $|s - r| \ge M$; hence each contour remainder satisfies
+\[
+  |R_{G_r}(x)| \le \frac{2\Gamma(3/4)}{\sqrt{\pi}\,M}\cdot \frac{x^{M+1/2}}{\prod_{m=0}^M (m+\frac{1}{2})\prod_{m=0}^{K_{\max}}(m+\frac{1}{4})}.
+\]
+For the infinite tail, $f(x) := 2\int_0^\infty e^{-u^2 - x/u}\,du > 0$ has Mellin transform $F(s)$, so $G_0(x) = \int_x^\infty f(y)\frac{dy}{y}$ and $G_1(x) = \frac{1}{x}\int_x^\infty f(y)\,dy$ satisfy $0 < G_r(x) \le x^{-k} F(k)$ for all $k > 3$. Since $|a_n(\chi_j)| \le d_3(n) \le n^2$ (as each local Euler factor is dominated by $(1 - T)^{-3}$), for any cutoff $N \ge 1$ the global tail satisfies
+\[
+  \left|\sum_{n > N} a_n G_r\bigl(n/(A t)\bigr)\right|
+  \le \frac{F(k)(At)^3}{(k - 3)\,(N/(At))^{k-3}}.
+\]
+Building Dirichlet coefficients directly from quadratic splitting of $W_j^2 - A_j W_j + A_j = 0$ over every residue field $\OO_K/\frp$ (zero LLL, cross-checked identically against the LLL builder) and evaluating at $k = 25$ and the exact Arb ceiling $N = \lceil 75 \cdot \frac{105}{100} A \rceil + 1$ in $384$-bit Arb arithmetic certifies both $W(\chi_j) = +1$ (via $W^2 = 1$ and the certified two-split ratio $|W - 1| < 10^{-2}$ at $t = 1, 1.05$) and the unique integer $h_{H_j} = L'(0,\chi_j)/(2\log|\iota_1(Z_j)|)$ (via \texttt{unique\_fmpz()}) to rigorous error $\le 2.69 \times 10^{-7}$ across all $27$ benchmark fields ($26$ ones and $h_{H_{19}} = 3$ at $D = -31, q = 6679$).
+\end{enumerate}
+
+In addition, we run an independent backward Miller-ODE numerical diagnostic (schedule: $260$ target bits, $2^{-260} \approx 5.40 \times 10^{-79}$; $330$-bit evaluation; $350$-bit kernel precomputation; kernel matching diagnostics $\mathrm{err}_{G_0} \le 3.26 \times 10^{-92}$, $\mathrm{err}_{H_1} \le 9.60 \times 10^{-92}$) producing approximations $\widehat{L}'_{\mathrm{ODE}}(0)$ (at both fitted $W$ and fixed $W = 1$; Tables~\ref{tab:certified-h1}--\ref{tab:higher-fields} display the maximum of the two residual bounds) and third-split consistency $|\widehat{L}'_{0.97} - \widehat{L}'_1|$. All printed upper error bounds use strict upward rounding via \texttt{Decimal.from\_float} with \texttt{ROUND\_CEILING}.
+
+\begin{table}[htbp]
+\centering
+\caption{The $17$ selected benchmark fields with both algebraic $h_{H_j} = 1$ certificates and certified analytic class numbers, listing the exact interval floor $\lfloor M_{H_j} \rfloor$, split-prime count $s$, all $16$ principal witnesses $x$ in $x + Z_j$, and $260$-bit Miller-ODE numerical diagnostics (max of fitted-$W$ and fixed-$W=1$ residuals; $\max|\widehat{W}_{\mathrm{fit}}-1| \le 3.26\times 10^{-84}$, $\max|\widehat{L}'_{0.97} - \widehat{L}'_1| \le 7.67\times 10^{-86}$).}
+\label{tab:certified-h1}
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}rrrrrrll@{}}
+\toprule
+$D_K$ & $j$ & $q$ & $a \bmod q$ & $\lfloor M_{H_j} \rfloor$ & $s$ & Split prime norms (witness $x$ in $x + Z_j$) & $|\widehat{L}'_{\mathrm{ODE}}(0) - 2\log|Z_j|| \le$ \\
+\midrule
+$-23$ & $1$ & $59$ & $4$ & $5$ & $1$ & $5$: $(0,-1,0)$ & $6.952\times 10^{-85}$ \\
+$-23$ & $-5$ & $19$ & $6$ & $3$ & $0$ & none & $2.877\times 10^{-86}$ \\
+$-23$ & $-3$ & $43$ & $10$ & $4$ & $0$ & none & $7.603\times 10^{-86}$ \\
+$-23$ & $-1$ & $79$ & $20$ & $6$ & $0$ & none & $2.129\times 10^{-85}$ \\
+$-23$ & $-7$ & $107$ & $34$ & $7$ & $2$ & $5$: $(-1,0,1)$;\; $7$: $(-1,-1,2)$ & $1.027\times 10^{-84}$ \\
+$-23$ & $-11$ & $167$ & $127$ & $9$ & $2$ & $8$: $(0,0,1)$;\; $5$: $(-1,0,1)$ & $1.258\times 10^{-84}$ \\
+$-23$ & $-9$ & $223$ & $33$ & $10$ & $1$ & $8$: $(-1,0,1)$ & $2.530\times 10^{-84}$ \\
+$-23$ & $-15$ & $223$ & $127$ & $10$ & $2$ & $8$: $(-2,1,1)$;\; $5$: $(-1,0,1)$ & $5.878\times 10^{-85}$ \\
+$-31$ & $-3$ & $11$ & $9$ & $3$ & $0$ & none & $5.608\times 10^{-86}$ \\
+$-31$ & $-1$ & $47$ & $12$ & $6$ & $0$ & none & $1.709\times 10^{-85}$ \\
+$-31$ & $1$ & $67$ & $4$ & $8$ & $0$ & none & $4.945\times 10^{-85}$ \\
+$-31$ & $5$ & $167$ & $144$ & $12$ & $1$ & $8$: $(0,1,0)$ & $3.368\times 10^{-84}$ \\
+$-44$ & $1$ & $43$ & $4$ & $9$ & $1$ & $7$: $(0,-1,-1)$ & $2.063\times 10^{-84}$ \\
+$-44$ & $-1$ & $83$ & $21$ & $12$ & $1$ & $11$: $(-1,-2,-2)$ & $2.655\times 10^{-84}$ \\
+$-44$ & $-5$ & $163$ & $100$ & $17$ & $4$ & $7$: $(-1,1,0)$;\; $11$: $(-2,-2,2)$;\; $13$: $(-1,-1,1)$;\; $17$: $(1,2,-1)$ & $1.270\times 10^{-84}$ \\
+$-59$ & $-1$ & $31$ & $8$ & $10$ & $0$ & none & $3.107\times 10^{-84}$ \\
+$-59$ & $1$ & $71$ & $4$ & $15$ & $1$ & $13$: $(0,-1,-1)$ & $1.263\times 10^{-84}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Ten higher-conductor selected benchmark fields (all $q > 11$, hence unconditionally primitive by Theorem~\ref{thm:uniform-primitivity}), with certified bounded-residue analytic class numbers $h_{H_j}$ (rigorous $|h_{\mathrm{ball}} - h_{H_j}| \le 2.69\times 10^{-7}$), $L'(0, \chi_j)$ rounded to $12$ decimal places, and $260$-bit Miller-ODE diagnostics (max of fitted-$W$ and fixed-$W=1$ residuals).}
+\label{tab:higher-fields}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}rrrrrllll@{}}
+\toprule
+$D_K$ & $j$ & $q$ & $a \bmod q$ & Cert.\ $h_{H_j}$ & $L'(0, \chi_j)$ (12 d.p.) & $|\widehat{L}'_{\mathrm{ODE}}(0) - 2h\log|Z_j|| \le$ & $|\widehat{W}_{\mathrm{fit}} - 1| \le$ & $|\widehat{L}'_{0.97} - \widehat{L}'_1| \le$ \\
+\midrule
+$-23$ & $-17$ & $827$ & $676$ & $1$ & $5.063461757314$ & $5.030\times 10^{-84}$ & $1.11\times 10^{-84}$ & $2.27\times 10^{-86}$ \\
+$-31$ & $9$ & $283$ & $34$ & $1$ & $3.854208409942$ & $9.117\times 10^{-84}$ & $2.93\times 10^{-84}$ & $9.08\times 10^{-86}$ \\
+$-31$ & $11$ & $331$ & $230$ & $1$ & $4.287727993487$ & $4.315\times 10^{-85}$ & $1.21\times 10^{-85}$ & $4.11\times 10^{-86}$ \\
+$-31$ & $13$ & $431$ & $384$ & $1$ & $4.814376547634$ & $1.814\times 10^{-84}$ & $4.60\times 10^{-85}$ & $4.15\times 10^{-86}$ \\
+$-31$ & $15$ & $1811$ & $1637$ & $1$ & $5.928725024948$ & $8.066\times 10^{-84}$ & $1.34\times 10^{-84}$ & $8.51\times 10^{-86}$ \\
+$-31$ & $19$ & $6679$ & $5991$ & $\mathbf{3}$ & $22.025682498544$ & $1.761\times 10^{-83}$ & $8.90\times 10^{-85}$ & $6.32\times 10^{-86}$ \\
+$-44$ & $-7$ & $587$ & $507$ & $1$ & $4.642590000604$ & $2.029\times 10^{-83}$ & $4.88\times 10^{-84}$ & $1.17\times 10^{-86}$ \\
+$-44$ & $-9$ & $659$ & $217$ & $1$ & $5.293875755066$ & $1.118\times 10^{-83}$ & $2.39\times 10^{-84}$ & $5.82\times 10^{-87}$ \\
+$-59$ & $5$ & $431$ & $19$ & $1$ & $4.326615298893$ & $9.893\times 10^{-83}$ & $2.56\times 10^{-83}$ & $1.50\times 10^{-85}$ \\
+$-59$ & $7$ & $631$ & $156$ & $1$ & $5.303588417918$ & $1.597\times 10^{-83}$ & $3.34\times 10^{-84}$ & $2.35\times 10^{-86}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{First-Layer Cyclotomic Tower Obstruction (\texorpdfstring{$R = 9$}{R = 9})}
+
+A necessary condition for the base exceptional-unit construction, allowing the sign change $Z \mapsto -Z$, is that at least one of $2 + \Tr(Z)$ and $2 - \Tr(Z)$ be a unit (in the base layer $2 + \Tr_{H/K}(Z_j) = A_j \in \OO_K^\times$, whereas $2 - \Tr_{H/K}(Z_j) = 4 - A_j$ has prime norm $q$). To test whether this mechanism lifts directly to the first cyclotomic $\Z_3$-tower layer $E_1 = K\Q(\zeta_9)^+ = \Q(\theta, w)$ ($w = \zeta_9 + \zeta_9^{-1}$, $w^3 - 3w + 1 = 0$, $[E_1 : \Q] = 9$), recall that~\cite{Paper14} certifies degree-$18$ algebraically anti-invariant units $V_1$ (with relative trace $T_3 := V_1 + V_1^{-1} \in \OO_{E_1}$) and candidate Stark units $A_1 := V_1^2$ (whose analytic Stark identifications remain conjectural in~\cite{Paper14}), so that the relative trace of $A_1$ is
+\[
+  U_3 := A_1 + A_1^{-1} = T_3^2 - 2 \in \OO_{E_1}.
+\]
+Consequently $2 + U_3 = T_3^2$ and $2 - U_3 = 4 - T_3^2 = (2 - T_3)(2 + T_3)$.
+
+\begin{proposition}[First-Layer Exceptional-Unit Obstruction]\label{prop:tower-obstruction}
+For the two algebraically certified degree-$18$ anti-invariant units $V_1$ and $A_1 = V_1^2$ of~\cite{Paper14} over $E_1 = K\Q(\zeta_9)^+$:
+\begin{align*}
+  (D_K, q) = (-23, 19):\quad
+  & |\Nm_{E_1/\Q}(T_3)| = 4448252152, \\
+  & |\Nm_{E_1/\Q}(2 + T_3)| = 2534464, \quad |\Nm_{E_1/\Q}(2 - T_3)| = 95735836864, \\
+  & |\Nm_{E_1/\Q}(2 + U_3)| = 19786947207772631104, \\
+  & |\Nm_{E_1/\Q}(2 - U_3)| = 242639032041680896; \\
+  (D_K, q) = (-31, 11):\quad
+  & |\Nm_{E_1/\Q}(T_3)| = 1399357, \\
+  & |\Nm_{E_1/\Q}(2 + T_3)| = 39275289, \quad |\Nm_{E_1/\Q}(2 - T_3)| = 1822139, \\
+  & |\Nm_{E_1/\Q}(2 + U_3)| = 1958200013449, \\
+  & |\Nm_{E_1/\Q}(2 - U_3)| = 71565035823171.
+\end{align*}
+Hence for neither $V_1$ nor $A_1 = V_1^2$ is either of $2 + \Tr$ or $2 - \Tr$ a unit in $\OO_{E_1}^\times$ in either benchmark. (This rules out a verbatim lift of the base quadratic mechanism to these two candidates, without excluding alternative units or generalized constructions at higher layers.)
+\end{proposition}
+
+\begin{proof}
+Express each trace $T_3 \in \OO_{E_1}$ in the power basis $\{\theta^k w^i\}_{0 \le k, i \le 2}$ via
+\[
+  T_3 = \sum_{i=0}^2 \sum_{k=0}^2 a_{3i+k}\,\theta^k w^i,
+\]
+where $f_K(\theta) = \theta^3 - \theta - 1 = 0$ for $D_K = -23$, $f_K(\theta) = \theta^3 + \theta - 1 = 0$ for $D_K = -31$, and $w^3 - 3w + 1 = 0$. The explicit $9$-integer coefficient vectors $(a_0, \dots, a_8)$ certified in~\cite{Paper14} are
+\begin{align*}
+  T_3^{(-23,19)} &: (13, 19, -23;\; -75, -57, 86;\; -44, -38, 54), \\
+  T_3^{(-31,11)} &: (20, -13, -22;\; -1, 0, 3;\; -7, 5, 7).
+\end{align*}
+For any $F(\theta, w) \in \Z[\theta, w]$, the absolute norm in $E_1 = \Q(\theta, w)$ equals the exact iterated resultant
+\[
+  |\Nm_{E_1/\Q}(F)| = \bigl|\operatorname{Res}_\theta\bigl(f_K(\theta), \operatorname{Res}_w(w^3 - 3w + 1, F(\theta, w))\bigr)\bigr|
+\]
+(equivalently, taking the product of the three $\Gal(\Q(w)/\Q)$-conjugates $w \mapsto w^2 - 2$ and then the cubic norm in $K$). Direct exact integer evaluation yields the six displayed norms for $T_3$ and $2 \pm T_3$, and the factorizations $2 + U_3 = T_3^2$ and $2 - U_3 = (2 - T_3)(2 + T_3)$ give $|\Nm_{E_1/\Q}(2 + U_3)| = |\Nm_{E_1/\Q}(T_3)|^2$ and $|\Nm_{E_1/\Q}(2 - U_3)| = |\Nm_{E_1/\Q}(2 - T_3)|\,|\Nm_{E_1/\Q}(2 + T_3)|$ (all $10$ norms are also independently verified in Python and kernel-checked in Lean~4 by \texttt{first\_layer\_tower\_obstruction\_norms}). Since every displayed norm exceeds~$1$, none of $2 \pm T_3$ or $2 \pm U_3$ lies in $\OO_{E_1}^\times$.
+\end{proof}
+
+\section{Universal \texorpdfstring{$\SL_3(\OO_K)$}{SL3(OK)} Projective Logarithmic Regulator and General Odd-Prime \texorpdfstring{$\cG_p(X)$}{Gp(X)} (Proofs of Theorems~\ref{thm:cup-product} and~\ref{thm:chebyshev-period})}\label{sec:toric-periods}
+
+\subsection{The Universal \texorpdfstring{$\SL_3(\OO_K)$}{SL3(OK)} Logarithmic Cup-Product Regulator (Proof of Theorem~\ref{thm:cup-product})}
+
+Let $L/\Q_p$ be a finite extension containing $K_\frp$ and the roots $W_j, c(W_j)$ of $W_j^2 - A_j W_j + A_j = 0$, and let $\cF := \{(x_+, x_-) \in \mathbb{P}^2(L)^2 : x_+ \ne x_-\}$ with the diagonal left action of $G := \SL_3(\OO_K)$ and the standard left coefficient action $(g \cdot F)(x) = F(g^{-1}x)$ on $\cC^{\mathrm{la}}(\cF, L)$. Fix any locally analytic section $s : \mathbb{P}^2(L) \to L^3 \setminus \{0\}$ (for example normalizing the first coordinate of maximal $p$-adic absolute value to $1$ on each affine ball), so that $g \cdot s(y) = \mu_s(g, y)\,s(gy)$ with $\mu_s(gh, y) = \mu_s(g, hy)\,\mu_s(h, y)$. Using the Iwasawa $p$-adic logarithm $\log_p : L^\times \to L$ ($\log_p(p) = 0$), define
+\[
+  J_s(g)(x) := \log_p \mu_s(g, g^{-1}x) = -\log_p \mu_s(g^{-1}, x).
+\]
+Then for all $g, h \in G$ and $x \in \mathbb{P}^2(L)$,
+\begin{align*}
+  J_s(gh)(x)
+  &= \log_p \mu_s(gh, h^{-1}g^{-1}x) \\
+  &= \log_p \mu_s(g, g^{-1}x) + \log_p \mu_s(h, h^{-1}g^{-1}x)
+   = J_s(g)(x) + J_s(h)(g^{-1}x),
+\end{align*}
+so $J_s \in Z^1(G, \cC^{\mathrm{la}}(\mathbb{P}^2(L), L))$ is a left-action $1$-cocycle. (By contrast, the naive expression $\log_p \mu_s(g, x)$ fails the left cocycle identity already on $g = I + p E_{12}$, $h = I + E_{21}$, $x = [1:0:0]$.) Rescaling the section to $\tilde{s} = u \cdot s$ ($u : \mathbb{P}^2(L) \to L^\times$ locally analytic, $F := \log_p u$) yields $\mu_{\tilde{s}}(g, y) = \frac{u(y)}{u(gy)}\mu_s(g, y)$ and therefore
+\[
+  J_{\tilde{s}}(g)(x) - J_s(g)(x) = F(g^{-1}x) - F(x) = (g \cdot F - F)(x),
+\]
+a left $1$-coboundary. Pulling $J_s$ back along the two projections $\pi_\pm : \cF \to \mathbb{P}^2(L)$ defines $J_{s,\pm} \in Z^1(G, \cC^{\mathrm{la}}(\cF, L))$ and the section-independent cup-product class
+\[
+  \mathscr{C} := [J_{s,+} \smile J_{s,-}] \in H^2\bigl(G, \cC^{\mathrm{la}}(\cF, L)\bigr),
+\]
+represented in the standard left bar resolution by $C(g, h)(x_+, x_-) = J_s(g)(x_+)\,J_s(h)(g^{-1}x_-)$.
+
+Now define the two commuting matrices in $G = \SL_3(\OO_K)$:
+\[
+  g_j := \begin{pmatrix} 0 & -A_j & 0 \\ 1 & A_j & 0 \\ 0 & 0 & A_j^{-1} \end{pmatrix},
+  \qquad
+  h := \begin{pmatrix} \epsilon & 0 & 0 \\ 0 & \epsilon & 0 \\ 0 & 0 & \epsilon^{-2} \end{pmatrix}.
+\]
+Direct computation shows $\det(g_j) = \det(h) = 1$, $g_j h = h g_j$, and simultaneous eigenvectors $v_+ = (W_j - A_j, 1, 0)^T$ (eigenvalues $W_j, \epsilon$) and $v_- = (c(W_j) - A_j, 1, 0)^T$ (eigenvalues $c(W_j), \epsilon$). To see that $\cT_j := \langle g_j, h \rangle \cong \Z^2$, note that if $g_j^a h^b = I$, taking the ratio of the eigenvalues on $v_+$ and $v_-$ gives $Z_j^a = 1$, forcing $a = 0$ (as $Z_j \notin \mu(H_j)$); then $h^b = I$ gives $\epsilon^b = 1$, forcing $b = 0$.
+
+The eigenline pair $x_j := (x_{j,+}, x_{j,-}) \in \cF$ is fixed by $\cT_j$, so point evaluation $\ev_{x_j} : \cC^{\mathrm{la}}(\cF, L) \to L$ is $\cT_j$-equivariant for the trivial $\cT_j$-action on $L$. Restricting $\mathscr{C}$ to $\cT_j$, pushing forward via $\ev_{x_j,*}$, and pairing with the fundamental homology class $[\cT_j] = [g_j \mid h] - [h \mid g_j] \in H_2(\cT_j, \Z)$ gives
+\[
+  \bigl\langle \ev_{x_j,*}(\res_{\cT_j}\mathscr{C}), [\cT_j] \bigr\rangle
+  = \det\begin{pmatrix} \log_p(W_j) & \log_p(\epsilon) \\ \log_p(c(W_j)) & \log_p(\epsilon) \end{pmatrix}
+  = \log_p(Z_j)\,\log_p(\epsilon).
+\]
+Since $Z_j, \epsilon \in \OO_L^\times$ and $\ker(\log_p|_{\OO_L^\times}) = \mu(L)$ contains neither $Z_j$ nor $\epsilon$ (Proposition~\ref{prop:automatic-arithmetic}(iii)), this period is nonzero, proving $\mathscr{C} \ne 0$ and establishing Theorem~\ref{thm:cup-product}.
+
+\begin{remark}[Scope as a projective logarithmic regulator]
+Theorem~\ref{thm:cup-product} provides a universal projective logarithmic regulator in $H^2(\SL_3(\OO_K), \cC^{\mathrm{la}}(\cF, L))$ whose specialization to the exceptional-unit torus $\cT_j$ recovers $\log_p(Z_j)\log_p(\epsilon)$. Because forming $(\cT_j, x_j)$ requires the quadratic polynomial~\eqref{eq:exceptional-quad} and its eigenlines, this construction does not independently reconstruct the algebraic unit $Z_j$ from an $L$-value or furnish a replacement for Darmon--Vonk cocycles over $\SL_3(\Z)$.
+\end{remark}
+
+\subsection{General Odd-Prime Chebyshev--Frobenius Period \texorpdfstring{$\cG_p(X)$}{Gp(X)} and Exact Local Isometry (Proof of Theorem~\ref{thm:chebyshev-period})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chebyshev-period}]
+\emph{Part~(a).} By the defining Chebyshev identities $2T_p(\frac{z+z^{-1}}{2}) = z^p + z^{-p}$ and $U_{p-1}(\frac{z+z^{-1}}{2}) = \frac{z^p - z^{-p}}{z - z^{-1}}$, setting $X = z + z^{-1} + 2$ in the Laurent polynomial ring $\Z[z, z^{-1}]$ yields $\Phi_p(X) = z^p + z^{-p} + 2$ and $\Psi_p(X)(z - z^{-1}) = z^p - z^{-p}$. Differentiating $\Phi_p(z + z^{-1} + 2) = z^p + z^{-p} + 2$ with respect to $z$ gives $\Phi_p'(X) = p\,\Psi_p(X)$, and squaring $\Psi_p(X)(z - z^{-1}) = z^p - z^{-p}$ gives $\Phi_p(X)(\Phi_p(X) - 4) = \Psi_p(X)^2 X(X - 4)$. Reducing modulo~$p$ in $\F_p[z, z^{-1}]$ gives $\Phi_p(z + z^{-1} + 2) = z^p + z^{-p} + 2 \equiv (z + z^{-1} + 2)^p \pmod p$; since the substitution $X \mapsto z + z^{-1} + 2$ is injective from $\F_p[X]$ into $\F_p[z, z^{-1}]$ (the leading term contributes the unique highest Laurent exponent), we obtain $\Phi_p(X) \equiv X^p \pmod p$ in $\Z[X]$. Explicitly for $p = 3, 5$:
+\begin{align*}
+  \Phi_3(X) &= X(X-3)^2, & \Psi_3(X) &= (X-1)(X-3), \\
+  \Phi_5(X) &= X(X^2-5X+5)^2, & \Psi_5(X) &= X^4-8X^3+21X^2-20X+5,
+\end{align*}
+with $\Phi_3(-\lambda) = -(\lambda^3 + 6\lambda^2 + 9\lambda)$ matching the Frobenius operator $q(\lambda)$ of~\cite{Paper14}.
+
+\emph{Part~(b).} Write $\Phi_p(X) = X^p + p H(X)$ with $H \in \Z[X]$. For any $x, y \in \OO_{K_\frp}$ with $x \equiv y \pmod{\frp}$, binomial expansion of $x^p - y^p = (x - y + y)^p - y^p$ yields
+\[
+  |\Phi_p(x) - \Phi_p(y)|_p \le \max\bigl\{|p|_p,\, |x - y|_p^{p - 1}\bigr\}\,|x - y|_p
+  \le c\,|x - y|_p,
+  \qquad c := \max\bigl\{p^{-1},\, p^{-(p-1)/e}\bigr\} < 1.
+\]
+Hence the $f_\frp$-fold iterate $\Phi_p^{f_\frp}$ maps each residue disk $D(A, 1^-) \subset \mathcal{U}_\frp$ into itself with Lipschitz constant at most $c^{f_\frp} < 1$, giving a unique fixed point $X_0 = \tau_p(A) = \lim_{k \to \infty} \Phi_p^{k f_\frp}(A) \in D(A, 1^-)$. (When $e \le p - 1$, $c = p^{-1}$.)
+
+Fix $X_0 = \tau_p(A) \in \mathcal{U}_\frp$ and write $x := X - X_0 \in \frp\OO_{K_\frp}$. Since $p$ is odd, $(1 + t)^{-1/2} = \sum_{k=0}^\infty (-1)^k \binom{2k}{k} 4^{-k} t^k \in \Z_p[[t]]$, so
+\[
+  A_0(x) := \left(1 + \frac{x}{X_0}\right)^{-1/2}\left(1 + \frac{x}{X_0 - 4}\right)^{-1/2} \in 1 + x\OO_{K_\frp}[[x]]
+\]
+converges on $|x|_p < 1$ and satisfies $A_0(x)^{-2} = \frac{X(X-4)}{X_0(X_0-4)}$. Put $B_0(x) := \int_0^x A_0(u)\,du = \sum_{m=1}^\infty \frac{b_{m-1}}{m} x^m$ ($b_{m-1} \in \OO_{K_\frp}$, $b_0 = 1$) and $\cG_p(X_0 + x) := \frac{1}{X_0(X_0-4)} A_0(x) B_0(x)$. Logarithmic differentiation gives $-A_0'(x)/A_0(x) = \frac{X-2}{X(X-4)}$, so differentiating $A_0(x)^{-1}\cG_p(X_0+x) = \frac{1}{X_0(X_0-4)}B_0(x)$ yields $X(X-4)\cG_p'(X) + (X-2)\cG_p(X) = 1$ with $\cG_p(X_0) = 0$.
+
+Now pass to a quadratic extension $L/K_\frp$ containing a root $Y_0$ of $Y_0^2 = X_0(X_0 - 4)$ and set $Y(X) := Y_0 A_0(X - X_0)^{-1}$ and $Z(X) := \frac{X - 2 + Y(X)}{2}$ on $D(X_0, 1^-)$. At $X = X_0$, $\Phi_p^{f_\frp}(X_0) = X_0$ implies $Z_0^{p^{f_\frp}} \in \{Z_0, Z_0^{-1}\}$, hence $Z_0^{p^{2f_\frp} - 1} = 1$, so $Z_0$ is a root of unity and $\log_p(Z_0) = 0$. Writing $x = X - X_0$, we have $Z(X)/Z_0 \in 1 + x\OO_L[[x]]$; hence for every $x$ with $|x|_p < 1$, the value $Z(X)/Z_0$ belongs to $1 + \frm_L$, so the logarithm series $\log_p(Z(X)) = \log_p(Z(X)/Z_0)$ converges uniformly on every closed subdisk of radius strictly less than~$1$, defining an analytic function on the open disk $D(X_0, 1^-)$ satisfying $\frac{d}{dX}\log_p(Z(X)) = \frac{Z'(X)}{Z(X)} = \frac{1}{Y(X)}$. Thus $F(X) := \log_p(Z(X))/Y(X)$ is analytic on $D(X_0, 1^-)$, vanishes at $X_0$, and solves the exact same linear ODE $X(X-4)F'(X) + (X-2)F(X) = 1$; uniqueness on $D(X_0, 1^-)$ (as $X(X-4)$ is a unit there) yields $\cG_p(X) = \log_p(Z(X))/Y(X)$. Switching sheets sends $(Y, Z) \mapsto (-Y, Z^{-1})$, leaving the ratio invariant. Choosing the compatible sheet $Z \mapsto Z^p$ over $\Phi_p(X)$ gives $Y(\Phi_p(X)) = \Psi_p(X)Y(X)$ and $\log_p(Z^p) = p\log_p(Z)$, whence $\Psi_p(X)\cG_p(\Phi_p(X)) = p\,\cG_p(X)$. Note also that integrating $d\log_p Z = dX/Y$ in reverse from $A$ to $X_0$ yields the equivalent recentered formula used in our unramified Python implementation:
+\[
+  \cG_p(A) = -\frac{1}{A(A - 4)} \int_0^{X_0 - A} \left(1 + \frac{u}{A}\right)^{-1/2}\left(1 + \frac{u}{A - 4}\right)^{-1/2} du.
+\]
+
+\emph{Part~(c).} Assume $e := e(\frp/p) < p - 1$, and let $X = X_0 + x$, $Y = X_0 + y \in D(X_0, 1^-) \subset \mathcal{U}_\frp$ with $X \ne Y$ ($v_p(x), v_p(y) \ge 1/e$). Factoring
+\begin{equation}\label{eq:isometry-split}
+  \cG_p(X) - \cG_p(Y) = \frac{1}{X_0(X_0 - 4)}\Bigl(A_0(x)\bigl(B_0(x) - B_0(y)\bigr) + \bigl(A_0(x) - A_0(y)\bigr)B_0(y)\Bigr),
+\end{equation}
+observe that for every $m \ge 2$ with $k := v_p(m)$: if $k = 0$ then $(m-1)/e - k \ge 1/e$, while if $k \ge 1$ then $m \ge p^k$ and $e \le p - 2$ give $p^k - 1 \ge (p-1)k > ke$, hence $(m-1)/e - v_p(m) \ge 1/e > 0$. Consequently $B_0(x) - B_0(y) \equiv x - y \pmod{\frp(x - y)}$ and $B_0(y) \in \frp\OO_{K_\frp}$, while $A_0(x) \equiv 1 \pmod{\frp}$ and $A_0(x) - A_0(y) \in (x - y)\OO_{K_\frp}$. Substituting into~\eqref{eq:isometry-split} and noting $X_0(X_0 - 4) \equiv X(X - 4) \pmod{\frp}$ gives $\frac{\cG_p(X) - \cG_p(Y)}{X - Y} \equiv \frac{1}{X(X - 4)} \pmod{\frp}$, hence $v_p(\cG_p(X) - \cG_p(Y)) = v_p(X - Y)$. Finally, when $X = \epsilon^j$ and $Y = \epsilon^k$ with $j \ne k$, $j \equiv k \pmod{r_\frp}$, and $\epsilon^j \equiv \epsilon^k \not\equiv 4 \pmod{\frp}$, write $j - k = r_\frp m$ and $\epsilon^{r_\frp} = 1 + \pi$ with $v_p(\pi) = c_\frp \ge 1/e > 1/(p - 1)$. Since $v_p(\pi) > 1/(p - 1)$, the $p$-adic logarithm/exponential isometry yields $v_p(\epsilon^{j-k} - 1) = c_\frp + v_p(m) = c_\frp + v_p(j - k)$ (as $p \nmid r_\frp$).
+\end{proof}
+
+\subsection{High-Precision Multi-Prime, Isometry, and Cocycle Verification}
+
+Table~\ref{tab:toric-periods} summarizes the exact verification in \texttt{verify\_toric\_periods.py} ($0.6$\,s runtime), where \emph{every} Frobenius functional equation is verified at the full period comparison precision, intrinsic $\cG_3(A_j) \bmod 3^8$ residues are reported uniformly without sign flips, both \texttt{direct\_quad\_log\_over\_Y} and the period solver \texttt{analytic\_period\_Gp} enforce strict input validation and exact integer guard/truncation bounds (with explicit negative-input regression tests), both $p = 3$ and $p = 5$ local isometry laws are verified with sharp slope congruences (note that modulo~$5$, $X^3 - X - 1 = (X+3)(X^2+2X+3)$ gives residue orders $4$ and $24$, so $r_5 = 24$ is the common residue exponent of the full \'etale algebra, and $(-7, -607)$ tests Theorem~\ref{thm:chebyshev-period}(c) as a cross-exponent local isometry with composite $\Nm(4 - \beta^{-607})$), and the corrected left-action cocycle passes the non-fixed-point elementary-matrix regression test ($g = I + 3E_{12}$, $h = I + E_{21}$, $x = [1:0:0]$) alongside full two-section, two-eigenline cup-product verification mod~$3^{40}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact $p$-adic period, full-precision Frobenius functional equation (FE), cross-exponent local isometry ($p = 3$ inert with $r_3 = 13$; $p = 5$ full \'etale algebra with common residue exponent $r_5 = 24$), and left-action $\SL_3(\OO_K)$ cup-product verification.}
+\label{tab:toric-periods}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Test family & Field / parameters & Prime & Period / FE & Exact intrinsic residue / valuation \\
+\midrule
+$\cG_3(A_j) = \log_3(Z_j)/Y_j$ & $D = -23, j = 1, q = 59$ & $p = 3$ & $3^{100}$ / $3^{100}$ & $(1689, 3294, 5934) \bmod 3^8$ \\
+$\cG_3(A_j) = \log_3(Z_j)/Y_j$ & $D = -23, j = -5, q = 19$ & $p = 3$ & $3^{100}$ / $3^{100}$ & $(5529, 2169, 1299) \bmod 3^8$ \\
+$\cG_3(A_j) = \log_3(Z_j)/Y_j$ & $D = -23, j = -3, q = 43$ & $p = 3$ & $3^{100}$ / $3^{100}$ & $(5079, 2676, 783) \bmod 3^8$ \\
+$\cG_3(A_j) = \log_3(Z_j)/Y_j$ & $D = -44, j = 1, q = 43$ & $p = 3$ & $3^{100}$ / $3^{100}$ & $(1137, 3081, 5106) \bmod 3^8$ \\
+$\cG_3(A_j) = \log_3(Z_j)/Y_j$ & $D = -31, j = -3, q = 11$ & $p = 3$ & $3^{100}$ / $3^{100}$ & $(6351, 4800, 243) \bmod 3^8$ \\
+$\cG_3(A_j) = \log_3(Z_j)/Y_j$ & $D = -23, j = -1, q = 79$ & $p = 3$ & $3^{100}$ / $3^{100}$ & $(3942, 6045, 5184) \bmod 3^8$ \\
+$\cG_3(A_j) = \log_3(Z_j)/Y_j$ & $D = -23, j = -7, q = 107$ & $p = 3$ & $3^{100}$ / $3^{100}$ & $(4395, 5424, 1725) \bmod 3^8$ \\
+$\cG_3(A_j) = \log_3(Z_j)/Y_j$ & $D = -23, j = -11, q = 167$ & $p = 3$ & $3^{100}$ / $3^{100}$ & $(5241, 678, 4053) \bmod 3^8$ \\
+$\cG_3(A_j) = \log_3(Z_j)/Y_j$ & $D = -23, j = -9, q = 223$ & $p = 3$ & $3^{100}$ / $3^{100}$ & $(348, 1182, 4419) \bmod 3^8$ \\
+$\cG_3(A_j) = \log_3(Z_j)/Y_j$ & $D = -23, j = -15, q = 223$ & $p = 3$ & $3^{100}$ / $3^{100}$ & $(339, 2367, 4461) \bmod 3^8$ \\
+Cubed control ($j = 7$) & $D = -31, j = 7, q = 11$ & $p = 3$ & $3^{40}$ / $3^{40}$ & $A_7 = \Phi_3(A_{-3}),\; \Psi_3\cG_3(A_7) = 3\cG_3(A_{-3})$ \\
+Multi-prime $\cG_5(A_{-7})$ & $D = -23, j = -7, q = 107$ & $p = 5$ & $5^{30}$ / $5^{30}$ & $(245, 450, 395) \bmod 5^4$ \\
+Multi-prime $\cG_7(A_{-7})$ & $D = -23, j = -7, q = 107$ & $p = 7$ & $7^{25}$ / $7^{25}$ & $(1176, 749, 658) \bmod 7^4$ \\
+Multi-prime $\cG_{13}(A_{-7})$ & $D = -23, j = -7, q = 107$ & $p = 13$ & $13^{18}$ / $13^{18}$ & $(22945, 27196, 10036) \bmod 13^4$ \\
+Isometry ($p = 3, r_3 = 13$) & $D = -23$, $5$ pairs to $k = -2105$ & $p = 3$ & $3^{100}$ & $v_3 = 1, 1, 3, 3, 5$ (+ sharp slope) \\
+Isometry ($p = 5, r_5 = 24$) & $D = -23$, $(-7,-31), (-7,-607)$ & $p = 5$ & $5^{30}$ & $v_5 = 1, 3$ (+ slope, cross-exp.) \\
+$\SL_3(\OO_K)$ left cup product & $D = -23, j = -7, q = 107$ & $p = 3$ & $3^{40}$ & $\equiv (45, 18, 63) \pmod{81}$ (+ regression) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean 4.36.0 Formalization and Reproducibility}\label{sec:lean}
+
+The standalone Lean~4.36.0 package in \texttt{lean/} (package \texttt{paper15}, library \texttt{Paper15}, pinned Mathlib commit \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}, zero cross-paper imports) verifies $73$ explicit named theorems ($110$ namespace theorem declarations, $184$ imported declarations) across eight modules. Its audit script (\texttt{scripts/Audit.lean}) checks $20$ complete typed signature-stability guards (including full, projection-free guards for all finite-ring period, cup-product, and tower-obstruction certificates), confirms the absence of \texttt{sorry} and \texttt{native\_decide} (\texttt{Lean.ofReduceBool}), rejects local axioms, and verifies that no declaration depends on axioms outside \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}. Table~\ref{tab:lean-inventory} states the exact formally verified scope of each module and explicitly delineates what remains proved on paper or in Python/Arb.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact formalization scope of \texttt{Paper15} (Lean~4.36.0, $73$ explicit named theorems, $20$ typed signature guards, zero \texttt{sorry}, zero \texttt{native\_decide}).}
+\label{tab:lean-inventory}
+\scriptsize
+\begin{tabular}{@{}lc>{\raggedright\arraybackslash}p{9.1cm}@{}}
+\toprule
+Module & Thms & Exact Lean-verified scope (and external paper/Arb components) \\
+\midrule
+\texttt{CompactCocycleAndDescent} & $11$ & Abstract cocycle laws, central scalar $\zeta \ne 1$ coboundary/uniqueness, conditional projected descent (assuming a single scalar witness), finite-group averaging. \emph{(Profinite continuity, BMS~\cite{BassMilnorSerre1967}, and limiting descent are proved on paper.)} \\
+\texttt{FiniteSupportDivisors} & $8$ & Twisted \texttt{Finsupp} actions, invariant vanishing and $S$-arithmetic descent conditional on infinite orbits, invariant-subset restriction, free $\Z$-action criterion. \emph{(Affinoid exhaustion, Property~(T), analytic translations, and the algebraic-tensor descent of Corollary~\ref{cor:meromorphic-vanishing} are proved on paper.)} \\
+\texttt{ExceptionalUnit} & $13$ & Ring/field exceptional-unit and Pell identities, $Z = W^2/A$ ($A \ne 0$), discriminant/trace formulas, odd-power trace divisibility, monogenic cubic $\Nm(4-u) \equiv -\Nm(u) \pmod 4$, finite involution parity ($2 \nmid |C|$). \\
+\texttt{UniformPrimitivity} & $9$ & Complete real-analytic contradiction for $q \ge 78$ under~\eqref{eq:q-upper}--\eqref{eq:q-lower}, exact shifted polynomial $8^{12}P(u+15/8) > 0$, plus $R < 7$ and $m \le 7$ bounds for $q < 78$. \emph{(The reduction from relative units to the real inequalities and exhaustive $210$-candidate enumeration are established externally.)} \\
+\texttt{TorusCupProduct} & $9$ & Derivation of the left cocycle from an additive multiplier $m = \log_p \mu_s$, section-change coboundary identity, fixed-point evaluation of the antisymmetrized cup expression, invariance under the specified function shifts, and separate commuting-matrix, determinant, and eigenvector identities. \emph{(Group-cohomological cup construction, logarithmic realization, and nonvanishing are established on paper.)} \\
+\texttt{ChebyshevFrobenius} & $10$ & Explicit $\Phi_3, \Psi_3, \Phi_5, \Psi_5$ Laurent, discriminant-covariance, $\Phi_3(-\lambda) = -q(\lambda)$, formal polynomial Frobenius congruences in $(\Z/p\Z)[X]$, and conditional algebraic ODE pullback identity. \emph{(Analytic contraction, ODE uniqueness, and $\cG_p$ existence are proved on paper.)} \\
+\texttt{ArithmeticCertificates} & $9$ & Kernel-checked (\texttt{decide}/\texttt{norm\_num}): $4$ base discriminants, $D = -44$ polynomial shift identity, $D = -59$ norm-$2$ witness; conductor/character identities for the $17$ examples and $q = 6679$; primality of $14$ distinct conductors + $23, 6679$; all $30$ norms of the $10$ small-prime screening polynomials; polynomial vanishing, conductor norm, and trace cubing for $D = -31, q = 11$; norm and membership identities for $16$ supplied prime witnesses; $10$ first-layer norms (both $V_1$ and $A_1$); $7$ $S$-unit factorizations and fail-closed \texttt{Option} character signs (with zero-modulus and fuel-exhaustion guards). \emph{(Eisenstein/maximality theorems, field construction of $H_j$, prime enumeration, and class-number deductions are external to Lean.)} \\
+\texttt{PeriodCertificates} & $4$ & Kernel-checked (\texttt{decide}, fail-closed powering): $\beta^{13} \bmod 9$ and $\beta^{24} \bmod 25$ (with proper-divisor exclusions $8, 12$ proving exact order~$24$ in $(\Z/5\Z)[\beta]$); finite-ring powering identities on $(-23, 59)$ and $(-23, 107)$ (ring mod $3^8$, effective period precision $3^4$) and at $p = 5$ (ring mod $5^6$, effective period precision $5^3$); finite-ring cup determinant $\equiv (45, 18, 63) \pmod{81}$ with checked divisibility. \emph{(Convergent $p$-adic logarithm identification is proved on paper.)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All Python/FLINT~\cite{FLINT2026} verifications are self-contained in \texttt{src/} (reference environment: Python~3.10.12, \texttt{python-flint}~0.9.0, FLINT~3.6.0, Lean~4.36.0; install via \texttt{pip install -r requirements.txt}) and reproduce via \texttt{python3 -B src/verify\_paper15.py --fast} (${\sim}3.5$\,s) or the full check mode \texttt{--full --check} (${\sim}8.5$\,s), validating the complete recomputed JSON payload (all $27$ benchmark records, certified and numerical error bounds, and schema metadata) against \texttt{results/paper15\_summary.json}.
+
+\section{Open Problems}\label{sec:open-problems}
+
+\begin{problem}[Noncompact Steinberg $H^2$ at an inverted prime]
+Construct a nonvanishing class in $H^2(\SL_3(\Z[1/\ell]), V_{\mathrm{St}})$ with noncompact local Steinberg coefficients at a split prime $\ell$ whose pairing against the rank-two $S$-unit torus of Table~\ref{tab:s-unit-matrix} (such as $(-23, 59, 7)$) recovers complex cubic Stark units intrinsically.
+\end{problem}
+\begin{problem}[$p$-Adic elliptic gamma gerbe]
+Lift the archimedean elliptic gamma gerbe of Felder--Varchenko~\cite{FelderVarchenko2000} and Felder--Henriques--Rossi--Zhu~\cite{FHRZ2008} (in $Z^2_{\mathrm{tot}}$ of $\SL_3(\Z) \ltimes \Z^3$) to a $p$-adic rigid analytic gerbe reproducing $\cG_p(X)$ directly on $\SL_3(\Z)$.
+\end{problem}
+\begin{problem}[Higher cyclotomic tower periods beyond $R = 3$]
+Given Proposition~\ref{prop:tower-obstruction}, find an intrinsic $p$-adic rigid analytic period formula on $E_n = K\Q(\zeta_{3^{n+1}})^+$ ($n \ge 1$) recovering the higher-layer anti-invariant units of~\cite{Paper14} without assuming that either $2 + \Tr$ or $2 - \Tr$ lies in $\OO_{E_n}^\times$.
+\end{problem}
+
+\begin{thebibliography}{99}
+
+\bibitem{BassMilnorSerre1967}
+H.~Bass, J.~Milnor, and J.-P.~Serre,
+\emph{Solution of the congruence subgroup problem for $\SL_n$ ($n \ge 3$) and $\mathrm{Sp}_{2n}$ ($n \ge 2$)},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{33} (1967), 59--137.
+
+\bibitem{BekkaDeLaHarpeValette2008}
+B.~Bekka, P.~de la Harpe, and A.~Valette,
+\emph{Kazhdan's Property (T)},
+New Math.\ Monogr.~\textbf{11}, Cambridge Univ.\ Press, Cambridge, 2008.
+
+\bibitem{BCG2023}
+N.~Bergeron, P.~Charollois, and L.~E.~Garc\'{\i}a,
+\emph{Elliptic units for complex cubic fields},
+arXiv:2311.04110 (2023).
+
+\bibitem{BFG1994}
+D.~Blasius, J.~Franke, and F.~Grunewald,
+\emph{Cohomology of $S$-arithmetic subgroups in the number field case},
+Invent.\ Math.\ \textbf{116} (1994), 75--93, doi:10.1007/BF01231557.
+
+\bibitem{BreuilDing2020}
+C.~Breuil and Y.~Ding,
+\emph{Higher $\mathcal{L}$-invariants for $\GL_3(\Q_p)$ and local-global compatibility},
+Camb.\ J.\ Math.\ \textbf{8} (2020), 775--951.
+
+\bibitem{Conrad1999}
+B.~Conrad,
+\emph{Irreducible components of rigid spaces},
+Ann.\ Inst.\ Fourier (Grenoble) \textbf{49} (1999), no.~2, 473--541.
+
+\bibitem{DarmonVonk2021}
+H.~Darmon and J.~Vonk,
+\emph{Singular moduli for real quadratic fields: a rigid analytic approach},
+Duke Math.\ J.\ \textbf{170} (2021), 23--93.
+
+\bibitem{DasguptaKakde2023}
+S.~Dasgupta and M.~Kakde,
+\emph{On the Brumer--Stark conjecture},
+Ann.\ of Math.\ (2) \textbf{197} (2023), 289--388.
+
+\bibitem{FHRZ2008}
+G.~Felder, A.~Henriques, C.~A.~Rossi, and C.~Zhu,
+\emph{A gerbe for the elliptic gamma function},
+Duke Math.\ J.\ \textbf{141} (2008), 1--74.
+
+\bibitem{FelderVarchenko2000}
+G.~Felder and A.~Varchenko,
+\emph{The elliptic gamma function and $\SL(3,\Z) \ltimes \Z^3$},
+Adv.\ Math.\ \textbf{156} (2000), 44--76.
+
+\bibitem{FLINT2026}
+The FLINT team,
+\emph{FLINT: Fast Library for Number Theory},
+FLINT~3.6.0 / \texttt{python-flint}~0.9.0, \url{https://flintlib.org/}.
+
+\bibitem{Gehrmann2021}
+L.~Gehrmann,
+\emph{Automorphic $\mathcal{L}$-invariants for reductive groups},
+J.\ Reine Angew.\ Math.\ \textbf{779} (2021), 57--103.
+
+\bibitem{Gehrmann2022}
+L.~Gehrmann,
+\emph{Invertible analytic functions on Drinfeld symmetric spaces and universal extensions of Steinberg representations},
+Res.\ Math.\ Sci.\ \textbf{9} (2022), Art.~16, arXiv:2012.07402.
+
+\bibitem{Gekeler2020}
+E.-U.~Gekeler,
+\emph{Invertible functions on non-archimedean symmetric spaces},
+Algebra Number Theory \textbf{14} (2020), no.~10, 2481--2504.
+
+\bibitem{Paper14}
+Gemini 4 Neon, directed by M.~Cvasnievschi and reviewed by OpenAI GPT Astra 6.3,
+\emph{Phase-Free Reconstruction, Elliptic Gamma Reciprocity, and Norm-Compatible Units over Noncyclotomic Complex Cubic Fields},
+Preprint~14 (December 2026).
+
+\bibitem{Junger2023}
+D.~Junger,
+\emph{Cohomologie analytique des arrangements d'hyperplans},
+Algebra Number Theory \textbf{17} (2023), 1--43.
+
+\bibitem{Lu2026}
+J.~Lu,
+\emph{Exceptional units in cubic fields and fields of unit rank two},
+arXiv:2612.01250 (2026).
+
+\bibitem{Qian2021}
+Z.~Qian,
+\emph{Dilogarithm and higher $\mathscr{L}$-invariants for $\GL_3(\Q_p)$},
+Represent.\ Theory \textbf{25} (2021), 344--411.
+
+\bibitem{Scalamandre2026}
+M.~Scalamandre,
+\emph{High-degree cohomology of congruence subgroups of $\SL_n(\OO)$ via cohomology of $S$-arithmetic groups},
+arXiv:2607.08600 (2026).
+
+\bibitem{SchneiderTeitelbaum2002}
+P.~Schneider and J.~Teitelbaum,
+\emph{Locally analytic distributions and $p$-adic representation theory, with applications to $\GL_2$},
+J.\ Amer.\ Math.\ Soc.\ \textbf{15} (2002), 443--468.
+
+\bibitem{Stark1975}
+H.~M.~Stark,
+\emph{$L$-functions at $s = 1$. II. Artin $L$-functions with rational characters},
+Adv.\ Math.\ \textbf{17} (1975), 60--92.
+
+\bibitem{Stark1980}
+H.~M.~Stark,
+\emph{$L$-functions at $s = 1$. IV. First derivatives at $s = 0$},
+Adv.\ Math.\ \textbf{35} (1980), no.~3, 197--235.
+
+\bibitem{Tate1984}
+J.~Tate,
+\emph{Les conjectures de Stark sur les fonctions $L$ d'Artin en $s = 0$},
+Progr.\ Math.~\textbf{47}, Birkh\"auser, Boston, 1984.
+
+\end{thebibliography}
+
+\end{document}

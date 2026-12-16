@@ -1,0 +1,8 @@
+import Paper15.CompactCocycleAndDescent
+import Paper15.FiniteSupportDivisors
+import Paper15.ExceptionalUnit
+import Paper15.UniformPrimitivity
+import Paper15.TorusCupProduct
+import Paper15.ChebyshevFrobenius
+import Paper15.ArithmeticCertificates
+import Paper15.PeriodCertificates
