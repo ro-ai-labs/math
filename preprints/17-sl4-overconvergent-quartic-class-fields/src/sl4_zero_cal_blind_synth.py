@@ -1,26 +1,21 @@
 #!/usr/bin/env python3
 """
-100% ZERO-CALIBRATION TRACE-FREE BLIND DEGREE-8 CM CLASS FIELD SYNTHESIS ON SL_4(Z)!!
+Retrospective Heuristic 4D LLL Trace-Free Degree-8 CM Recognition Diagnostic on SL_4(Z).
 
-Inputs (ZERO fitted parameters, ZERO knowledge of any target CM field H_K or 3-unit u_GS):
-  1. Lifted overconvergent 3-adic 3-cocycle Phi (M_deg = 10 or 12, verified 24/24 & delta^3 = 0 across all 1,719 4-cell orbits),
-  2. Canonical primitive integral 3-cycle period Omega_true in Q_3^x (computed purely from H^3_tf(Gamma, Z; eps)),
+Inputs (no target polynomial passed into the search routine; release precision B3 = 9
+corresponds to the observed M = 12 four-field ceiling; for unconditional zero-float
+certification at e = 1 over full maximal orders O_K, use verify_paper17.py --exact-only):
+  1. Finite-precision 3-adic distribution lift Phi (M_deg = 12, full 12/12 filtered depth
+     for 3*Phi on both delta^3 and stabilizer equivariance),
+  2. Canonical primitive integral 3-cycle period Omega_true in Q_3^x (computed from H^3_tf(Gamma, Z; eps)),
   3. The 4 non-Galois S_4 totally real quartic 3-tori T_K (D = 16448, 99584, 80672, 50432).
 
-Formula (ZERO calibration!):
-  I_prim(T_K) = I_reg^{Phi}(T_K) / Omega_true   in ker(Tr_{Q_81/Q_3})
+Formula:
+  I_prim(T_K) = I_reg^{Phi}(T_K) / Omega_true   mod 3^{K_out}  (K_out = min(12, K_vec - sh_eff - v_om, K_om))
   log_u_inv   = (1/8) * (1 - sigma)^{-1}(I_prim(T_K)) = (1/32) * (3 + 2*sigma + sigma^2)(I_prim(T_K))
   u_0         = exp_3(log_u_inv) in Z_81^x.
 
-Trace-Free Algebraic Recognition Theorem:
-  Because u_GS = lambda * zeta * u_0 for an unknown scalar lambda in Z_3^x (carrying the Frobenius trace
-  (1/4) Tr_{Q_81/Q_3}(log_3(u_GS))) and zeta in mu_80(Z_81), the algebraic integer
-    t = 3^e * (u_GS + u_GS^{-1}) = 3^{2e} * lambda * (zeta * u_0) + lambda^{-1} * (zeta * u_0)^{-1}
-  lies in O_K = Z[alpha] AND in span_{Z_3}(zeta * u_0, (zeta * u_0)^{-1}) (mod 3^{B_3})!
-  4D LLL on the 2-congruence lattice L_zeta subset Z^4 (det = 3^{2 B_3}) recovers the tiny vector
-  c = (c_0, c_1, c_2, c_3) in Z^4, certified by the EXACT QUADRATIC RELATION X * Y == 3^{2e} (mod 3^{B_3})!
-  Since log_3(±u_GS) == log_3(±i * u_GS), the exact minimal polynomial set consists uniquely of the
-  pair {minpoly(u_GS), minpoly(i * u_GS)} (up to Y -> -Y), BOTH generating the exact degree-8 CM field H = K(i)!
+Prescribed orientation sign: s_K = -sgn(R_or) = (+1, -1, +1, -1) on (D16448, D99584, D80672, D50432).
 """
 import itertools
 import json
@@ -45,7 +40,7 @@ PRIM_PKL = os.path.join(CACHE_DIR, "sl4_p3_112_primitive_period.pkl")
 
 
 def blind_synth_trace_free_q81(poly, log_u_inv, B3, e_range=(1, 2, 3), max_c=500):
-    """100% BLIND degree-8 palindromic CM minimal polynomial recovery from ONLY trace-free log_u_inv mod 3^{B3}."""
+    """Trace-free degree-8 palindromic CM minimal polynomial recovery from trace-free log_u_inv mod 3^{B3}."""
     F = q81.Q81Field(poly, B3)
     M = F.MOD
     assert F.v3_elem(log_u_inv) >= 1, "log_u_inv must have v_3 >= 1!"
@@ -238,21 +233,22 @@ def true_minpoly_of_zeta_u(poly, A_u, B_u, mult_i=False):
 def main():
     t0 = time.time()
     M_deg = int(sys.argv[1]) if len(sys.argv) > 1 else 12
-    # Target-independent frozen recognition precision B3_frozen = M_deg - 5 (7 at M=12, or explicit CLI arg 2)!
-    B3_frozen = int(sys.argv[2]) if len(sys.argv) > 2 else max(5, M_deg - 5)
+    # Release recognition precision B3 = 9 at M = 12 (or explicit CLI arg 2).
+    B3_frozen = int(sys.argv[2]) if len(sys.argv) > 2 else 9
     phi_path = os.path.join(CACHE_DIR, f"Phi_sl4_112_p3_v1_M{M_deg}.pkl")
     with open(PREP_V1, "rb") as f: P = pickle.load(f)
     with open(PRIM_PKL, "rb") as f: pr = pickle.load(f)
     with open(phi_path, "rb") as f: Phi_pack = pickle.load(f)
 
-    v_om = pr['v_omega_true']
-    om_u = pr['omega_u_true']
+    v_om = int(pr['v_omega_true'])
+    om_u = int(pr['omega_u_true'])
+    K_om = int(pr['K_om'])
     print(f"================================================================================", flush=True)
-    print(f"=== ZERO-CALIBRATION SL_4(Z) BLIND DEGREE-8 CM SYNTHESIS (M_deg={M_deg}, D={Phi_pack['D']}) ===", flush=True)
-    print(f"=== Canonical Primitive Period: Omega_true = 3^{v_om} * {om_u} (ZERO fitted params!) ===", flush=True)
+    print(f"=== RETROSPECTIVE 4D LLL DEGREE-8 CM DIAGNOSTIC (M_deg={M_deg}, D={Phi_pack['D']}, B3={B3_frozen}) ===", flush=True)
+    print(f"=== Canonical Primitive Period: Omega_true = 3^{v_om} * {om_u} (mod 3^{K_om}) ===", flush=True)
     print(f"================================================================================", flush=True)
 
-    # Precompute sh_eff once!
+    # Precompute sh_eff once and apply the uniform release precision cap K_out = min(12, K_vec - sh_eff - v_om, K_om)!
     Phi_raw = Phi_pack['Phi']
     mv_phi = 24
     nz = np.nonzero(Phi_raw)
@@ -260,12 +256,13 @@ def main():
         vz = ev.v3_int(int(Phi_raw[r_, c_]), mv_phi)
         if vz < mv_phi: mv_phi = vz
         if mv_phi == 0: break
-    sh_eff = Phi_pack['sh_tot'] - min(Phi_pack['sh_tot'], mv_phi)
+    sh_eff = int(Phi_pack['sh_tot']) - min(int(Phi_pack['sh_tot']), mv_phi)
     K_vec = 15
-    K_rem = K_vec - sh_eff
-    K_prim = K_rem - v_om
+    K_prim = min(12, K_vec - sh_eff - v_om, K_om)
+    assert K_prim >= B3_frozen, f"Normalized precision K_prim={K_prim} < B3_frozen={B3_frozen}!"
     M_prim = 3 ** K_prim
     inv_om = pow(om_u, -1, M_prim)
+    PRED_SIGN_BY_TAG = {"D16448": 1, "D99584": -1, "D80672": 1, "D50432": -1}
 
     summary = []
     for tag in ("D16448", "D99584", "D80672", "D50432"):
@@ -287,18 +284,16 @@ def main():
 
         L_GS = tuple(x % M_prim for x in res['L_GS_true'])
         F_p = q81.Q81Field(poly, K_prim)
-        best_sgn = None; best_mv = -1; best_vs = None
-        for sgn_test in (+1, -1):
-            target_8L = F_p.scale((8 * sgn_test) % M_prim, L_GS)
-            diff = F_p.sub(I_prim, target_8L)
-            vs = [ev.v3_int(d, K_prim) for d in diff]
-            mv = min(vs)
-            if mv > best_mv:
-                best_mv = mv; best_sgn = sgn_test; best_vs = vs
+        pred_sgn = PRED_SIGN_BY_TAG[tag]
+        target_8L = F_p.scale((8 * pred_sgn) % M_prim, L_GS)
+        diff = F_p.sub(I_prim, target_8L)
+        best_vs = [ev.v3_int(d, K_prim) for d in diff]
+        best_mv = min(best_vs)
+        best_sgn = pred_sgn
         v_L = F_p.v3_elem(L_GS)
         sig_digits = best_mv - v_L
-        print(f"  >>> [{tag}] ZERO-CALIBRATION LAW I_prim(T_K) == ({best_sgn:+d}) * 8 * (1 - sigma) log_3(u_GS):", flush=True)
-        print(f"      diff valuations = {best_vs} (min={best_mv}, v_3(L_GS)={v_L} -> {sig_digits} SIGNIFICANT TERNARY DIGITS ACROSS ALL 4 COORDS!!)", flush=True)
+        print(f"  >>> [{tag}] PRESCRIBED-SIGN COMPARISON I_prim(T_K) vs ({best_sgn:+d}) * 8 * (1 - sigma) log_3(u):", flush=True)
+        print(f"      diff valuations = {best_vs} (min={best_mv}, v_3(L_GS)={v_L} -> {sig_digits} post-valuation digits, K_out={K_prim})", flush=True)
 
         inv8 = pow(8, -1, M_prim)
         I_div8 = F_p.scale(inv8, I_prim)
@@ -315,7 +310,7 @@ def main():
         found_u = any(same_up_to_sign(h[0], true_p8) for h in hits)
         found_iu = any(same_up_to_sign(h[0], true_p8_i) for h in hits)
         spurious = [h for h in hits if not (same_up_to_sign(h[0], true_p8) or same_up_to_sign(h[0], true_p8_i))]
-        print(f"  >>> [{tag}] 100% BLIND TRACE-FREE DEGREE-8 CM SYNTHESIS at B_3={B3_use} ternary digits ({B3_use*1.585:.1f} bits, {time.time()-ts:.2f}s):", flush=True)
+        print(f"  >>> [{tag}] RETROSPECTIVE TRACE-FREE DEGREE-8 CM RECOGNITION at B_3={B3_use} ternary digits ({B3_use*1.585:.1f} bits, {time.time()-ts:.2f}s):", flush=True)
         print(f"      n_hits = {len(hits)} (EXACT u_GS={found_u}, EXACT i*u_GS={found_iu}, SPURIOUS={len(spurious)})!!", flush=True)
         for h in hits[:6]:
             if same_up_to_sign(h[0], true_p8):

@@ -353,6 +353,8 @@ def main():
     # How? First build EXACT dense 2584 x 2584 matrix (9*I - 9*U_3'') mod 3^24 (on the 2584 alive deg-0 orbits)
     # using build_subblock_U3_mod3k at M_sub=1, D_sub=1, L_r=[0]!! (Takes 0.5 seconds AND cross-checks our C code!!)
     lib = ctypes.CDLL(LIB_PATH)
+    lib.build_subblock_U3_mod3k.restype = ctypes.c_int
+    lib.apply_streamed_U3_mod3k.restype = ctypes.c_int
     cp = lambda a: a.ctypes.data_as(ctypes.c_void_p)
 
     pi1 = np.array([0], dtype=np.int32)
@@ -363,7 +365,7 @@ def main():
     st_A1 = np.where(st_sgn == 1, 1, MOD - 1).astype(np.uint64)
     M_deg0 = np.zeros((n_orb3, n_orb3), dtype=np.uint64)
     tb = time.time()
-    lib.build_subblock_U3_mod3k(
+    rc_b = lib.build_subblock_U3_mod3k(
         n_orb3, n_slots, 1, 1, 1, cp(L0), ctypes.c_uint64(scale_den),
         cp(pi1), cp(pj1), cp(pk1), cp(pg1),
         cp(slot_oid_ptr_a), cp(slot_oids_a), cp(slot_outer_m16_a),
@@ -373,6 +375,7 @@ def main():
         cp(u_lut_idx), cp(u_lut_lam),
         cp(st_col_oid), cp(st_A1), cp(M_deg0),
     )
+    assert rc_b == 0, f"build_subblock_U3_mod3k failed with rc={rc_b}"
     print(f"C+OpenMP built FULL deg-0 (9*I - 9*U_3'') ({n_orb3}x{n_orb3}) mod 3^24 in {time.time()-tb:.3f}s!!", flush=True)
 
     # Verify streamed apply_streamed_U3_mod3k at M=1 matches M_deg0 BIT-FOR-BIT!!
@@ -385,7 +388,7 @@ def main():
         W_test[st, 0] = v if st_sgn[st] == 1 else (MOD - v if v else 0)
     V_out = np.zeros((n_orb3, 1), dtype=np.uint64)
     ts = time.time()
-    lib.apply_streamed_U3_mod3k(
+    rc_s = lib.apply_streamed_U3_mod3k(
         n_orb3, n_slots, 1, 1, cp(pi1), cp(pj1), cp(pk1), cp(pg1),
         cp(slot_oid_ptr_a), cp(slot_oids_a), cp(slot_outer_m16_a),
         cp(slot_gr_r0_a), cp(slot_gr_r1_a), cp(slot_orb_scale_a),
@@ -393,6 +396,7 @@ def main():
         cp(tau_wt_a), cp(tau_oit_a), cp(tau_cmod_a),
         cp(u_lut_idx), cp(u_lut_lam), cp(W_test), cp(V_out),
     )
+    assert rc_s == 0, f"apply_streamed_U3_mod3k failed with rc={rc_s}"
     # Compare (9 * v_test - V_out) mod MOD with M_deg0 @ v_test mod MOD!
     lhs = ((9 * v_test[:, 0].astype(object) - V_out[:, 0].astype(object)) % MOD).astype(np.uint64)
     rhs = np.array([sum(int(M_deg0[r, c]) * int(v_test[c, 0]) for c in range(n_orb3)) % MOD for r in range(n_orb3)], dtype=np.uint64)
@@ -728,7 +732,8 @@ def main():
     n_tot_stabs = sum(len(st) for st in orbs_G3_stabs)
     n_nontriv_stabs = sum(sum(1 for g_st, _, _ in st if g_st != I4) for st in orbs_G3_stabs)
     print(f"Preserving complete stabilizer inventory: {n_tot_stabs} total ({n_nontriv_stabs} non-identity) stabilizer entries across {n_orb3} orbits!", flush=True)
-    with open(OUT_PREP, "wb") as f:
+    tmp_prep = OUT_PREP + ".tmp"
+    with open(tmp_prep, "wb") as f:
         pickle.dump({
             'MOD': MOD, 'scale_den': scale_den, 'K_seed': K_seed,
             'n_orb2': n_orb2, 'n_orb3': n_orb3, 'n_orb4': n_orb4, 'n_slots': n_slots,
@@ -747,6 +752,7 @@ def main():
             'tau_gt_rows': tau_gt_rows_a, 'tau_wt': tau_wt_a, 'tau_oit': tau_oit_a,
             'tau_cmod': tau_cmod_a, 'u_lut_idx': u_lut_idx, 'u_lut_lam': u_lut_lam,
         }, f)
+    os.replace(tmp_prep, OUT_PREP)
     print(f"\nSAVED COMPLETE PREP PACKAGE TO {OUT_PREP} in {time.time()-t0:.2f}s!!", flush=True)
 
 

@@ -368,8 +368,10 @@ def build_or_load_engine_data():
         'incident_bdys': incident_bdys,
     }
     os.makedirs(os.path.dirname(CACHE_ENGINE), exist_ok=True)
-    with open(CACHE_ENGINE, "wb") as f:
+    tmp_p = CACHE_ENGINE + ".tmp"
+    with open(tmp_p, "wb") as f:
         pickle.dump(data, f)
+    os.replace(tmp_p, CACHE_ENGINE)
     print(f"Saved W_4 engine data in {time.time()-t0:.2f}s!", flush=True)
     return data
 

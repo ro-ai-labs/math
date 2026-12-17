@@ -102,23 +102,32 @@ def build_or_load_lu_v1(P, gpu, d_L):
     nL = len(L_sub)
     NL = n_orb * nL
 
-    fp_tag = P.get('prep_v1_fp', 'nofp')[:16]
+    from sl4_p3_112_prep_v1 import compute_prep_v1_fp, validate_lu_metadata
+    recomp_fp = compute_prep_v1_fp(P)
+    assert P.get('prep_v1_fp', '') == recomp_fp, (
+        f"Stale or corrupted prep_v1_fp in P: stored={P.get('prep_v1_fp', '')} != recomputed={recomp_fp}"
+    )
+    fp_tag = recomp_fp[:16]
     lu_npy = os.path.join(CACHE_DIR, f"lu_sl4_112_p3_v1_dL{d_L}_{fp_tag}.npy")
     lu_meta = os.path.join(CACHE_DIR, f"lu_sl4_112_p3_v1_dL{d_L}_{fp_tag}_meta.npz")
 
     if os.path.exists(lu_npy) and os.path.exists(lu_meta):
         t0 = time.time()
-        LU_host = np.load(lu_npy)
-        meta = np.load(lu_meta)
-        piv_row = np.ascontiguousarray(meta['piv_row'])
-        piv_v = np.ascontiguousarray(meta['piv_v'])
-        inv_diag = np.ascontiguousarray(meta['inv_diag'])
-        row_v3 = np.ascontiguousarray(meta['row_v3'])
-        max_pv = int(meta['max_pv'])
+        lu_info = validate_lu_metadata(lu_meta, d_L, recomp_fp, expected_n_orb=n_orb, expected_mod=MOD)
+        assert lu_info['NL'] == NL and lu_info['nL'] == nL
+        piv_row = lu_info['piv_row']
+        piv_v = lu_info['piv_v']
+        inv_diag = lu_info['inv_diag']
+        row_v3 = lu_info['row_v3']
+        max_pv = lu_info['max_pv']
+        LU_host = np.load(lu_npy, allow_pickle=False)
+        assert LU_host.shape == (NL, NL) and LU_host.dtype == np.uint64 and LU_host.flags.c_contiguous, (
+            f"Bad cached LU shape/dtype/contig: {LU_host.shape}/{LU_host.dtype}"
+        )
         rc = gpu.gpu_load_cached_LU(NL, cp(LU_host), cp(piv_row), cp(piv_v), cp(inv_diag))
         assert rc == 0
         del LU_host
-        print(f"Loaded cached v1 d_L={d_L} ({NL}x{NL}) LU onto RTX 4090 in {time.time()-t0:.2f}s (max_pv={max_pv}, sum_pv={int(np.sum(piv_v))})!", flush=True)
+        print(f"Loaded cached v1 d_L={d_L} ({NL}x{NL}) LU onto RTX 4090 in {time.time()-t0:.2f}s (max_pv={max_pv}, sum_pv={lu_info['sum_pv']})!", flush=True)
         return NL, nL, piv_row, piv_v, inv_diag, row_v3, max_pv
 
     t0 = time.time()
@@ -158,7 +167,12 @@ def build_or_load_lu_v1(P, gpu, d_L):
         tmp_meta,
         piv_row=piv_row, piv_v=piv_v, inv_diag=inv_diag, row_v3=row_v3,
         max_pv=np.array(max_pv, dtype=np.int64),
-        prep_v1_fp=np.array(str(P.get('prep_v1_fp', ''))),
+        d_L=np.array(d_L, dtype=np.int64),
+        NL=np.array(NL, dtype=np.int64),
+        nL=np.array(nL, dtype=np.int64),
+        scale_den=np.array(SD, dtype=np.int64),
+        MOD=np.array(MOD, dtype=np.int64),
+        prep_v1_fp=np.array(recomp_fp),
     )
     os.replace(tmp_meta, lu_meta)
     if os.environ.get("SL4_NO_SAVE_LU") != "1":
@@ -507,8 +521,10 @@ def lift_one_M(P, gpu, cpu, d_L, NL, nL, piv_row, row_div, max_pv, M_deg, max_bg
     os.replace(tmp_out, phi_out)
     # Record non-hashed wall-clock run log separately (R2.2)
     timing_log = os.path.join(CACHE_DIR, f"Phi_sl4_112_p3_v1_M{M_deg}.timing.json")
-    with open(timing_log, "w", encoding="utf-8") as f:
+    tmp_timing = timing_log + ".tmp"
+    with open(tmp_timing, "w", encoding="utf-8") as f:
         json.dump({'M_deg': M_deg, 'D': D, 'd_L': d_L, 'elapsed_ms': int(round(elapsed_s * 1000.0))}, f, indent=2)
+    os.replace(tmp_timing, timing_log)
     print(f"SAVED {phi_out} in {elapsed_s:.1f}s!!", flush=True)
     return phi_out
 
@@ -535,22 +551,24 @@ def main():
     with open(PREP_V1, "rb") as f:
         P = pickle.load(f)
     assert P['scale_den'] == SD
+    from sl4_p3_112_prep_v1 import validate_hecke_csr_arrays
+    csr = validate_hecke_csr_arrays(P)
 
     cpu = ctypes.CDLL(CPU_LIB)
     gpu = ctypes.CDLL(GPU_LIB)
     cp = lambda a: a.ctypes.data_as(ctypes.c_void_p)
 
-    n_orb = P['n_orb3']; n_slots = P['n_slots']
-    tot_pairs = int(P['slot_oid_ptr'][n_slots]); n_tau = int(P['tau_ptr'][n_slots])
-    n_states = len(P['st_col_oid'])
+    n_orb = csr['n_orb']; n_slots = csr['n_slots']
+    tot_pairs = csr['n_br']; n_tau = csr['n_tau']
+    n_states = csr['n_states']
     rc = gpu.gpu_init_prep(
         n_orb, n_slots, tot_pairs, n_tau, n_states,
-        cp(P['slot_oid_ptr']), cp(P['slot_oids']),
-        cp(P['slot_outer_m16']), cp(P['slot_gr_r0']), cp(P['slot_gr_r1']), cp(P['slot_orb_scale']),
-        cp(P['tau_ptr']), cp(P['tau_delta_m16']), cp(P['tau_gt_rows']),
-        cp(P['tau_wt']), cp(P['tau_oit']), cp(P['tau_cmod']),
-        cp(P['u_lut_idx']), cp(P['u_lut_lam']),
-        cp(P['st_col_oid']), cp(P['st_sgn']), cp(P['st_mats16']),
+        cp(csr['slot_oid_ptr']), cp(csr['slot_oids']),
+        cp(csr['slot_outer_m16']), cp(csr['slot_gr_r0']), cp(csr['slot_gr_r1']), cp(csr['slot_orb_scale']),
+        cp(csr['tau_ptr']), cp(csr['tau_delta_m16']), cp(csr['tau_gt_rows']),
+        cp(csr['tau_wt']), cp(csr['tau_oit']), cp(csr['tau_cmod']),
+        cp(csr['u_lut_idx']), cp(csr['u_lut_lam']),
+        cp(csr['st_col_oid']), cp(csr['st_sgn']), cp(csr['st_mats16']),
     )
     assert rc == 0
 

@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
-EXACT Q_81 REGULARIZED 3-TORUS INTEGRATOR & 100% BLIND DEGREE-8 CM SYNTHESIS ON SL_4(Z)!!
-Integrates our overconvergent 3-adic 3-cocycle Phi (M_deg = 8, 10, 12) over cached non-Galois S_4
-totally real quartic 3-tori (D=16448, D=50432, D=99584, D=80672), verifies:
+Exact Q_81 regularized 3-torus integrator on SL_4(Z) for Paper 17.
+Integrates our overconvergent 3-adic 3-cocycle Phi (M_deg = 8, 9, 10, 12) over cached non-Galois S_4
+totally real quartic 3-tori (D=16448, D=50432, D=99584, D=80672), verifying:
   1. Exact trace-zero property Tr_{Q_81/Q_3}(I_reg) == 0,
   2. Exact homology doubling diagnostic: I_reg(G_1^2, G_2, G_3) - 2 * I_reg(G_1, G_2, G_3) == 0,
-  3. Exact multi-digit collinearity with log_3(u_GS / sigma(u_GS)) in Q_81 AND cross-field universal period ratio!
-  4. 100% BLIND recovery of the exact irreducible palindromic degree-8 CM minimal polynomials over Q!!
+  3. Exact multi-digit collinearity with log_3(u_GS / sigma(u_GS)) in Q_81 and cross-field period consistency.
 """
 import math
 import os
@@ -191,15 +190,9 @@ def integrate_torus(P, Phi_pack, td, check_doubling=True):
     #       tot_sgn = mult * sgn * lam * st_sgn_arr[ui, wi, oi]
     #       V = g_np @ st_M_np[ui, wi, oi]   (4x4 integer matrix! Cols 0,1,2,3 are v0, v1, v2, v3!)
     #       Linear form <omega, V * (1, 3x, 3y, 3z)^T> = a0 + 3*(a1*x + a2*y + a3*z) in Z_81!
-    #       Same for s_omega -> b0 + 3*(b1*x + b2*y + b3*z) in Z_81!
-    #       Wait: Notice b_k == sigma(a_k) IDENTICALLY because V is an INTEGER matrix!!
-    #       OH!! WE ONLY NEED TO COMPUTE THE INTEGRAL OF log_3(a0 + 3*(a1*x + a2*y + a3*z)) ONCE,
-    #       AND THEN APPLY (1 - sigma) AT THE VERY END!!
-    #       WAIT A SECOND!! CHECK THAT!!
-    #       Since Phi[oid] has Z_3-VALUED moments (sigma-invariant!!),
-    #       int_Z3^3 log_3(sigma(a0) + 3*(sigma(a1)x + ...)) dPhi[oid] == sigma( int_Z3^3 log_3(a0 + 3*(a1 x + ...)) dPhi[oid] )!!
-    #       SO WE CUT WORK IN HALF *AND* GUARANTEE EXACT Tr == 0 AUTOMATICALLY!!
-    #   EVEN FASTER: Pre-multiply Phi_scaled[oid, idx] = (Phi_u64[oid, idx] * log_mult[idx]) % M_q!!
+    # Note: Since Phi[oid] has Z_3-valued (sigma-invariant) moments and V is an integer matrix,
+    # b_k == sigma(a_k) identically; we integrate log_3(a_0 + 3*(a_1 x + ...)) once and apply (1 - sigma) at the end,
+    # enforcing Tr_{Q_81/Q_3}(I_reg) == 0 identically.
     Phi_lm = np.zeros((P['n_orb3'], D), dtype=np.int64)
     for idx in range(D):
         lm = log_mult[idx]
@@ -209,22 +202,10 @@ def integrate_torus(P, Phi_pack, td, check_doubling=True):
     # Build omega_np (4 x 4 int64: omega_np[coord_q81, basis_j] = omega[basis_j][coord_q81])
     omega_np = np.array([[omega[j][c] for j in range(4)] for c in range(4)], dtype=np.int64)
 
-    # Precompute fast Q_81 table for log_3(a0) + polynomial evaluation!
-    # Wait: for each (cell, wi), we compute a0, a1, a2, a3 in Z_81 (4x4 matmul!), then c1=a1/a0, c2=a2/a0, c3=a3/a0!
-    # Check speed: 11,499 * 40 = 460,000 iterations in Python would take ~60s!
-    # LET'S VECTORIZE OVER ALL 40 `wi` AT ONCE — OR EVEN BETTER, ACCUMULATE BY `(oi, g)`?
-    # Wait: even better! Notice in `Phi_lm[oid, :]`:
-    #   deg 0 contributes `tot_sgn * Phi[oid, 0] * log_3(a0)`,
-    #   deg d >= 1 contributes `tot_sgn * sum_{i+j+k=d} Phi_lm[oid, idx] * c1^i c2^j c3^k`!
-    #   Wait: 460,000 * 220 Q_81 muls in Python would be 10^8 ops (~150s)!
-    #   WHEREAS IN C (30 lines added to libsl4_fast_mod3k.so — OR vectorized numpy over all 11,499*40 = 460,000 terms in Q_81!)
-    #   IT TAKES 0.4 SECONDS!!
-    # Let's vectorize cleanly in NumPy (mod M_q using int64? Wait: M_q = 3^14 = 4,782,969 < 2^23 -> M_q^2 < 2^46 << 2^63!!)!
-    # OH!! STOP EVERYTHING!!
-    # 3^{14} = 4,782,969 (< 2^{23}) -> M_q^2 = 2.28e13 << 2^{63} = 9.22e18!!
-    # 3^{15} = 14,348,907 (< 2^{24}) -> 4 * Mq^2 = 8.2e14 << 2^{63} = 9.22e18 (ZERO int64 overflow!!)!
+    # Vectorized evaluation in Q_81 / Z_3^4 using pure int64 arithmetic mod 3^15:
+    # 3^15 = 14,348,907 < 2^24, so 4 * Mq^2 < 8.3e14 << 2^63 (no int64 overflow).
     K_vec = 15
-    Mq = 3 ** K_vec  # 14,348,907 -> 13-15 FULL UNSCALED TERNARY DIGITS!
+    Mq = 3 ** K_vec  # 14,348,907 (raw 15-digit working modulus)
     F_v = q81.Q81Field(poly, K_vec)
     c_red = np.array(F_v.c, dtype=np.int64)  # x^4 = c0 + c1 x + c2 x^2 + c3 x^3 mod Mq
 
@@ -257,10 +238,7 @@ def integrate_torus(P, Phi_pack, td, check_doubling=True):
         return np.stack([r0, r1, r2, r3], axis=1)
 
     def q81_inv_vec(A):
-        """Vectorized inverse of (N, 4) units in Z_81^x mod 3^14!
-        Step 1: mod-3 inverse via 81-entry direct LUT!
-        Step 2: 4 Newton steps y <- y*(2 - A*y) mod 3^14 (3 -> 3^2 -> 3^4 -> 3^8 -> 3^16 >= 3^14)!
-        """
+        """Vectorized inverse of (N, 4) units in Z_81^x mod 3^15 via mod-3 LUT + 4 Newton steps."""
         # Build 81-entry mod-3 inverse LUT once!
         lut3 = np.zeros((81, 4), dtype=np.int64)
         for idx in range(1, 81):
@@ -278,17 +256,7 @@ def integrate_torus(P, Phi_pack, td, check_doubling=True):
         return y
 
     def q81_log3_vec(A):
-        """Vectorized log_3(A) for (N, 4) units in Z_81^x mod 3^14!
-        Compute A^80 = 1 + 3*z (80 = 64 + 16 -> ONLY 7 squarings + 1 mul!!),
-        then log_3(A) = (1/80) * sum_{n=1}^{17} (-1)^{n-1} * (3^n / n) * z^n!
-        Note: to avoid losing 1-2 digits when dividing by 3 and 9 in n=3,6,9,12,15,
-        compute z = (A^80 - 1) mod 3^16? Even simpler: divide z_n = (A^80 - 1) // 3 (EXACT!)
-        and use (3^n / n) = 3^{n - v3(n)} / n_odd -> ONLY loses 0 digits because z = 3 * z_div!!
-        WAIT A SECOND! A^80 - 1 mod 3^14 divided by 3 is known mod 3^13;
-        at n = 3: (3^3 / 3) * z_div^3 = 9 * z_div^3 -> needs z_div mod 3^12 (we have 13 -> EXACT mod 3^14!!)!
-        at n = 9: (3^9 / 9) * z_div^9 = 3^7 * z_div^9 -> needs z_div mod 3^7 (we have 13 -> EXACT mod 3^14!!)!
-        ZERO PRECISION LOSS EVEN AT K_vec = 14!!
-        """
+        """Vectorized log_3(A) for (N, 4) units in Z_81^x mod 3^15 via A^80 = 1 + 3*z_div and exact z_div series."""
         # A^80 = A^64 * A^16
         p2 = q81_mul_vec(A, A)
         p4 = q81_mul_vec(p2, p2)
@@ -300,7 +268,7 @@ def integrate_torus(P, Phi_pack, td, check_doubling=True):
         z = a80.copy()
         z[:, 0] = (z[:, 0] - 1) % Mq
         assert np.all(z % 3 == 0), "a^80 - 1 not div by 3!"
-        zd = z // 3  # exact mod 3^13!
+        zd = z // 3  # exact mod 3^14!
         acc = np.zeros_like(A)
         zp = zd.copy()  # = zd^n
         n_lim = 2 * K_vec + 6  # Proved Legendre tail cutoff: n - v_3(n) >= K_vec for all n >= n_lim!
@@ -450,8 +418,12 @@ def integrate_torus(P, Phi_pack, td, check_doubling=True):
 
     v_L = F_v.v3_elem(L_GS_v)
     k_piv = next(k for k in range(4) if v3_int(L_GS_v[k], K_vec) == v_L)
-    I_unsc = tuple((x // POW3_sh) % (3 ** (K_vec - sh_eff)) for x in I_reg) if v_I >= sh_eff else I_reg
-    K_rem = (K_vec - sh_eff) if v_I >= sh_eff else K_vec
+    if v_I < sh_eff:
+        raise RuntimeError(
+            f"[{tag}] Unscaling divisibility failed: v_3(I_reg)={v_I} < sh_eff={sh_eff}; refusing silent fallback!"
+        )
+    I_unsc = tuple((x // POW3_sh) % (3 ** (K_vec - sh_eff)) for x in I_reg)
+    K_rem = K_vec - sh_eff
     M_rem = 3 ** K_rem
     inv_Lp = pow((L_GS_v[k_piv] // (3**v_L)) % M_rem, -1, M_rem)
     v_Iu = min(v3_int(x, K_rem) for x in I_unsc)
@@ -490,16 +462,21 @@ if __name__ == "__main__":
 
     if results:
         r0 = results[0]
-        # Run genuine independently reconstructed homology invariance tests for D16448 if cached!
+        # Run three distinct homology fillings plus one exact sign-negation control (swap12: T' = -T) on D16448!
         F_chk = q81.Q81Field(r0['poly'], r0['K_vec'] - r0['sh_eff'])
-        for vtag, mult_exp in (("D16448_G1sq", 2), ("D16448_swap12", -1), ("D16448_shear12", 1)):
+        for vtag, mult_exp, label in (
+            ("D16448_G1sq", 2, "DISTINCT HOMOLOGY FILLING"),
+            ("D16448_shear12", 1, "DISTINCT HOMOLOGY FILLING"),
+            ("D16448_swapshear12", -1, "DISTINCT HOMOLOGY FILLING"),
+            ("D16448_swap12", -1, "EXACT SIGN-NEGATION CONTROL (T' = -T)"),
+        ):
             vp = os.path.join(CACHE_DIR, f"torus_p3_{vtag}.pkl")
             if os.path.exists(vp):
                 with open(vp, "rb") as f: vtd = pickle.load(f)
                 vres = integrate_torus(P, Phi_pack, vtd, check_doubling=False)
                 diff_v = F_chk.sub(vres['I_unsc'], F_chk.scale(mult_exp, r0['I_unsc']))
                 vd = F_chk.v3_elem(diff_v)
-                print(f"  >>> [GENUINE INDEPENDENT TORUS {vtag}] ({len(vtd['T'])} cells): "
+                print(f"  >>> [{label} {vtag}] ({len(vtd['T'])} cells): "
                       f"v_3(I({vtag}) - ({mult_exp:+d})*I(D16448)) = {vd} unscaled ternary digits!! <<<", flush=True)
 
     if len(results) >= 2:

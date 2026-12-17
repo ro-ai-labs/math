@@ -1310,33 +1310,59 @@ BENCHMARK_FIELDS = [
 # 8. Published Witness Verification (results/paper17_exact_witnesses.json.gz & Phi_M12_cert.npz)
 # ---------------------------------------------------------------------------
 
-def load_and_verify_published_witnesses(flint, results_dir: str) -> dict:
-    gz_path = os.path.join(results_dir, "paper17_exact_witnesses.json.gz")
-    npz_path = os.path.join(results_dir, "Phi_M12_cert.npz")
-    _require(os.path.exists(gz_path), f"Missing published witness file: {gz_path}")
-    _require(os.path.exists(npz_path), f"Missing published M=12 moment witness: {npz_path}")
+def v3_int(x: int, cap: int = 24) -> int:
+    x = int(x)
+    if x == 0:
+        return cap
+    v = 0
+    while v < cap and x % 3 == 0:
+        v += 1
+        x //= 3
+    return v
 
-    with gzip.open(gz_path, "rt", encoding="utf-8") as f:
-        w = json.loads(f.read(), parse_constant=_reject_nonfinite)
+
+def verify_exact_witness_archive(flint, w: dict) -> dict:
     assert_strict_json(w, "witnesses")
-    _require(w.get("schema_version") == "paper17.witnesses.v3", f"Unexpected witness schema: {w.get('schema_version')}")
+    _require(w.get("schema_version") == "paper17.witnesses.v4", f"Unexpected witness schema: {w.get('schema_version')}")
 
-    # Verify complete 18-entry SHA-256 manifest presence (including tau2 and all 4 spectrum certs)
-    req_manifest = [
+    def _check_sha_hex(val, label):
+        _require(
+            isinstance(val, str) and len(val) == 64
+            and all(c in "0123456789abcdef" for c in val)
+            and val != "0" * 64 and len(set(val)) > 4,
+            f"Missing or malformed SHA-256 digest for {label}",
+        )
+
+    _check_sha_hex(w.get("prep_v1_fp", ""), "prep_v1_fp")
+    _check_sha_hex(w.get("prep_v1_complete_fp", ""), "prep_v1_complete_fp")
+    fp_tag = w["prep_v1_fp"][:16]
+
+    # Verify complete 31-entry SHA-256 manifest (9 two-seed CPU + w4_morse_k3 + 4 spectrum certs
+    # + exact rational seed + 2 LU meta + 4 GPU lifts + 8 tori + blind M12 JSON + Phi_M12_cert.npz)
+    two_seed_expected = [
         "w4_complex.pkl", "w4_engine_data_v2.pkl", "w4_ryshkov_morse.pkl",
         "sl4_tau2_G0dbl_p3.pkl", "sl4_tau3_G0dbl_p3.pkl", "sl4_tau3_G0dbl_p3_v1.pkl",
-        "sl4_p3_112_prep.pkl", "sl4_p3_112_prep_v1.pkl",
+        "sl4_p3_112_prep.pkl", "sl4_p3_112_prep_v1.pkl", "sl4_p3_112_primitive_period.pkl",
+    ]
+    _require(w.get("two_seed_verified_cpu_artifacts") == two_seed_expected, "two_seed_verified_cpu_artifacts mismatch")
+    req_manifest = two_seed_expected + [
+        "w4_morse_k3.pkl",
         "sl4_112_p3_spectrum_cert_orig_P1000003.pkl", "sl4_112_p3_spectrum_cert_orig_P1000033.pkl",
         "sl4_112_p3_spectrum_cert_v1_P1000003.pkl", "sl4_112_p3_spectrum_cert_v1_P1000033.pkl",
-        "sl4_p3_112_primitive_period.pkl",
+        "sl4_p3_112_exact_rational_seed.pkl",
+        f"lu_sl4_112_p3_v1_dL1_{fp_tag}_meta.npz", f"lu_sl4_112_p3_v1_dL2_{fp_tag}_meta.npz",
         "Phi_sl4_112_p3_v1_M8.pkl", "Phi_sl4_112_p3_v1_M9.pkl",
         "Phi_sl4_112_p3_v1_M10.pkl", "Phi_sl4_112_p3_v1_M12.pkl",
+        "torus_p3_D16448.pkl", "torus_p3_D99584.pkl", "torus_p3_D80672.pkl", "torus_p3_D50432.pkl",
+        "torus_p3_D16448_G1sq.pkl", "torus_p3_D16448_shear12.pkl",
+        "torus_p3_D16448_swapshear12.pkl", "torus_p3_D16448_swap12.pkl",
+        "sl4_p3_112_blind_results_M12.json",
         "results/Phi_M12_cert.npz",
     ]
+    _require(set(w["cold_build_sha256"].keys()) == set(req_manifest),
+             f"Manifest key set mismatch (got {len(w['cold_build_sha256'])}, expected {len(req_manifest)})")
     for rk in req_manifest:
-        dig = w["cold_build_sha256"].get(rk, "")
-        _require(isinstance(dig, str) and len(dig) == 64 and all(c in "0123456789abcdef" for c in dig),
-                 f"Missing or malformed SHA-256 digest for {rk}")
+        _check_sha_hex(w["cold_build_sha256"].get(rk, ""), rk)
 
     # Independent exact over-Q recomputation on published 7x7 rational matrices U_H_Q and T_H_Q!
     spec = w["spectrum_exact_Q"]
@@ -1384,8 +1410,147 @@ def load_and_verify_published_witnesses(flint, results_dir: str) -> dict:
     ul = spec["upper_level"]
     _require(ul["dims"] == [2152, 2584, 1503] and ul["ranks"] == [1431, 1146] and ul["dim_H3"] == 7, "Upper-level dims/ranks mismatch")
 
-    # Verify homology variant inventory (3 genuinely independent fillings + 1 exact sign control)
+    # Internal consistency of pole-reduction witness metadata (Section 6.3 + Round 4 §4)
+    pr_w = w["pole_reduction"]
+    bw_list = pr_w.get("bad_slots_witness_summary", [])
+    _require(int(pr_w["n_bad_branch_orbits"]) == 15 and int(pr_w["n_bad_individual_slots"]) == 22,
+             "pole_reduction orbit/slot count mismatch")
+    _require(isinstance(bw_list, list) and len(bw_list) == 15, f"Expected 15 pole witness summaries, got {len(bw_list)}")
+    bw_keys = set()
+    bw_all_slots = set()
+    for x in bw_list:
+        oi_b = int(x["orbit"])
+        rb_b = int(x["rep_branch"])
+        br_b = x.get("branch_orbit")
+        _require(0 <= oi_b < 46 and 0 <= rb_b < 27, f"Invalid pole witness (orbit={oi_b}, rep_branch={rb_b})")
+        _require(isinstance(br_b, list) and len(br_b) >= 1 and all(isinstance(b, int) and 0 <= b < 27 for b in br_b),
+                 f"Invalid branch_orbit in pole witness summary: {br_b}")
+        _require(len(set(br_b)) == len(br_b) and rb_b in br_b, f"Malformed branch_orbit for ({oi_b}, {rb_b}): {br_b}")
+        _require((oi_b, rb_b) not in bw_keys, f"Duplicate (orbit, rep_branch) in pole_reduction witness summary")
+        bw_keys.add((oi_b, rb_b))
+        for b in br_b:
+            _require((oi_b, b) not in bw_all_slots, f"Overlapping pole slot ({oi_b}, {b}) across summaries")
+            bw_all_slots.add((oi_b, b))
+        mp_b = int(x["m_prime"])
+        _require(mp_b >= 1 and mp_b % 3 != 0 and int(x["stab_order"]) == 3 * mp_b,
+                 f"Invalid m_prime/stab_order in pole summary ({oi_b}, {rb_b})")
+        _require(int(x["X_int_len"]) > 0 and int(x["F_old_len"]) > 0 and int(x["F_new_len"]) > 0,
+                 f"Invalid chain lengths in pole summary ({oi_b}, {rb_b})")
+    _require(len(bw_all_slots) == 22, f"Pole witness summary total distinct slots {len(bw_all_slots)} != 22")
+
+    # Internal consistency of exact over-Q rational seed summary (Section 4.4)
+    sat_w = w["saturation_and_period"]
+    v_om = int(sat_w["canonical_primitive_period_v3"])
+    om_u = int(sat_w["canonical_primitive_period_unit_mod3_K"])
+    K_om = int(sat_w["canonical_primitive_period_unit_prec_K"])
+    _require(v_om == 1 and K_om == 22 and om_u % 3 != 0, "Invalid canonical primitive period header")
+    rs_w = sat_w.get("exact_rational_seed", {})
+    _require(int(rs_w.get("n3", -1)) == 2584 and int(rs_w.get("den_Q_bit_length", -1)) == 1513, "exact_rational_seed n3/bit_length mismatch")
+    _require(int(rs_w.get("gcd_den_Q_3", -1)) == 1 and rs_w.get("exact_match_cold_seed_2584") is True, "exact_rational_seed flags failed")
+    _require(rs_w.get("verified_D3_Uv1_Uorig_Tr_over_Z") is True, "exact_rational_seed over-Z verification flag missing")
+    om24_i = int(rs_w["omega_mod3_24"])
+    u23_i = int(rs_w["u_omega_mod3_23"])
+    u22_i = int(rs_w["u_omega_mod3_22"])
+    _require(om24_i == 269510577936 and (3 * u23_i) % (3 ** 24) == om24_i, "exact_rational_seed Omega mod 3^24 mismatch")
+    _require(u23_i % (3 ** 22) == u22_i and u22_i == om_u,
+             "exact_rational_seed u_Omega reduction mismatch")
+
+    # Internal consistency of streamed S_M vs directly composed D_M audit & orbit-1379 regression (Section 3)
+    gl_w = w["gpu_lifts"]
+    for level, dim in (("dL1", 8178), ("dL2", 24534)):
+        dim_val = gl_w["lu_summary"][level].get("dim")
+        _require(type(dim_val) is int and dim_val == dim,
+                 f"LU {level} dimension mismatch in witness")
+    _require(gl_w.get("outer_and_B_col_div3_verified") is True, "Missing outer_and_B_col_div3_verified flag")
+    svc = gl_w.get("streamed_vs_composed_audit", {})
+    for M_str, exp_comp in (("M8", 11), ("M9", 12), ("M10", 13), ("M12", 15)):
+        _require(M_str in svc and M_str in gl_w["M_runs"], f"Missing {M_str} in streamed_vs_composed_audit")
+        sc_m = svc[M_str]
+        mr_m = gl_w["M_runs"][M_str]
+        _require(int(sc_m["streamed_min_res_scaled"]) == 22 and int(sc_m["streamed_min_res_unscaled"]) == 17,
+                 f"{M_str}: streamed residual mismatch")
+        _require(int(sc_m["composed_min_res_scaled"]) == exp_comp and int(sc_m["composed_min_res_unscaled"]) == exp_comp - 5,
+                 f"{M_str}: composed residual mismatch")
+        _require(int(mr_m["composed_min_res_scaled"]) == exp_comp and int(mr_m["streamed_min_res_scaled"]) == 22,
+                 f"{M_str}: M_runs residual mismatch")
+    reg1379 = gl_w.get("orbit_1379_M12_regression", {})
+    MOD24 = 3 ** 24
+    _require(int(reg1379.get("orbit", -1)) == 1379 and int(reg1379.get("col", -1)) == 1, "orbit_1379 regression key mismatch")
+    _require(int(reg1379["X_mod3_24"]) == 125124273909 and int(reg1379["D12_X_mod3_24"]) == 102514006215, "orbit_1379 D12 value mismatch")
+    _require((3 * int(reg1379["X_mod3_24"]) - int(reg1379["D12_X_mod3_24"])) % MOD24 == int(reg1379["res_D12_mod3_24"]) == 272858815512,
+             "orbit_1379 D12 residual arithmetic mismatch")
+    _require((3 * int(reg1379["X_mod3_24"]) - int(reg1379["S12_X_mod3_24"])) % MOD24 == int(reg1379["res_S12_mod3_24"]) == 219667417263,
+             "orbit_1379 S12 residual arithmetic mismatch")
+    _require(v3_int(int(reg1379["res_D12_mod3_24"]), 24) == 15 and v3_int(int(reg1379["res_S12_mod3_24"]), 24) == 22,
+             "orbit_1379 valuations mismatch")
+
+    # Internal consistency across ALL 4 benchmark fields and ALL 4 cutoffs M in {8,9,10,12} at prescribed sign (Section 6.3 + Round 4 §4!)
+    bf_w = w["torus_evaluations"]["benchmark_fields"]
+    _require(set(bf_w.keys()) == {cfg["tag"] for cfg in BENCHMARK_FIELDS}, "benchmark_fields key set mismatch")
+    pred_sgn_by_tag = {}
+    M_unsc_bound = 3 ** 14
+    for cfg in BENCHMARK_FIELDS:
+        tag = cfg["tag"]
+        poly = cfg["poly"]
+        reg_sgn, _ = certify_oriented_regulator_sign(flint, poly, cfg["B_basis"], cfg["Gs"])
+        pred_sgn = PRED_SIGN_FACTOR * reg_sgn
+        pred_sgn_by_tag[tag] = pred_sgn
+        fe = bf_w[tag]
+        _require(fe["poly"] == poly and int(fe["n_3cells"]) > 0, f"{tag}: poly/n_3cells invalid")
+        F_p1 = ExactQ81(poly, 13)
+        M_p1 = F_p1.MOD
+        i_root = next(v for v in itertools.product(range(3), repeat=4)
+                      if tuple(x % 3 for x in F_p1.mul(v, v)) == (2, 0, 0, 0))
+        for _ in range(5):
+            i2p1 = F_p1.add(F_p1.mul(i_root, i_root), (1, 0, 0, 0))
+            i_root = F_p1.sub(i_root, F_p1.mul(i2p1, F_p1.inv(F_p1.scale(2, i_root))))
+        _require(F_p1.mul(i_root, i_root) == (M_p1 - 1, 0, 0, 0), f"{tag}: sqrt(-1) lift failed")
+        A_e = tuple(x % M_p1 for x in cfg["A_u"])
+        B_e = tuple(x % M_p1 for x in cfg["B_u"])
+        num_e = F_p1.add(A_e, F_p1.mul(B_e, i_root))
+        den_e = F_p1.sub(A_e, F_p1.mul(B_e, i_root))
+        if F_p1.v3_elem(den_e) > F_p1.v3_elem(num_e):
+            num_e, den_e = den_e, num_e
+        _require(F_p1.v3_elem(num_e) == 1 and F_p1.v3_elem(den_e) == 0, f"{tag}: unexpected v_3(A+-Bi)")
+        F_12 = ExactQ81(poly, 12)
+        u_e = F_12.mul(tuple((x // 3) % F_12.MOD for x in num_e), F_12.inv(tuple(x % F_12.MOD for x in den_e)))
+        lu_e = F_12.log3(u_e)
+        L_GS_12 = F_12.sub(lu_e, F_12.frob(lu_e))
+        F_unsc = ExactQ81(poly, 14)
+        for M_str in ("M8", "M9", "M10", "M12"):
+            _require(M_str in fe["by_M"], f"{tag}: missing {M_str}")
+            bm = fe["by_M"][M_str]
+            K_out_m = int(bm["K_out"])
+            _require(10 <= K_out_m <= 12, f"{tag} {M_str}: invalid K_out={K_out_m}")
+            M_out_m = 3 ** K_out_m
+            I_u = [int(x) for x in bm["I_unsc"]]
+            _require(len(I_u) == 4 and all(0 <= x < M_unsc_bound for x in I_u) and any(x != 0 for x in I_u),
+                     f"{tag} {M_str}: invalid or zero I_unsc vector")
+            _require(F_unsc.trace(tuple(I_u)) == 0, f"{tag} {M_str}: I_unsc has nonzero trace mod 3^14")
+            _require(all(x % (3 ** v_om) == 0 for x in I_u), f"{tag} {M_str}: I_unsc not divisible by 3^{v_om}")
+            inv_om_m = pow(om_u, -1, M_out_m)
+            I_p_exp = [((x // (3 ** v_om)) * inv_om_m) % M_out_m for x in I_u]
+            I_p = [int(x) for x in bm["I_prim"]]
+            _require(len(I_p) == 4 and all(0 <= x < M_out_m for x in I_p) and any(x != 0 for x in I_p),
+                     f"{tag} {M_str}: invalid or zero I_prim vector")
+            _require(I_p == I_p_exp, f"{tag} {M_str}: I_prim != (I_unsc / 3^{v_om}) * u_Omega^-1 mod 3^{K_out_m}")
+            _require(int(bm["sign"]) == pred_sgn, f"{tag} {M_str}: sign {bm['sign']} != prescribed {pred_sgn}")
+            F_m = ExactQ81(poly, K_out_m)
+            _require(F_m.trace(tuple(I_p)) == 0, f"{tag} {M_str}: I_prim has nonzero trace {F_m.trace(tuple(I_p))}")
+            L_m = tuple(x % M_out_m for x in L_GS_12)
+            diff_m = F_m.sub(tuple(I_p), F_m.scale((8 * pred_sgn) % M_out_m, L_m))
+            vs_m = [v3_int(d, K_out_m) for d in diff_m]
+            _require(vs_m == [int(v) for v in bm["match_v3"]],
+                     f"{tag} {M_str}: recomputed match_v3 {vs_m} != archive {bm['match_v3']}")
+            _require(min(vs_m) == int(bm["min_match_v3"]) and int(bm["v_L"]) == F_m.v3_elem(L_m)
+                     and int(bm["sig_digits"]) == min(vs_m) - int(bm["v_L"]),
+                     f"{tag} {M_str}: min_match_v3/v_L/sig_digits inconsistency")
+
+    # Verify homology variant inventory, trace zero, AND raw/unsc/prim consistency across ALL 4 cutoffs!
     hv = w["torus_evaluations"]["homology_variants"]
+    _require(set(hv.keys()) == {"D16448_G1sq", "D16448_shear12", "D16448_swapshear12", "D16448_swap12"},
+             f"Unexpected homology_variants key set: {sorted(hv.keys())}")
+    d16_poly = BENCHMARK_FIELDS[0]["poly"]
     for htag, det_e, is_ctrl in (
         ("D16448_G1sq", 2, False),
         ("D16448_shear12", 1, False),
@@ -1396,6 +1561,126 @@ def load_and_verify_published_witnesses(flint, results_dir: str) -> dict:
         _require(int(hv[htag]["expected_det"]) == det_e, f"{htag}: expected_det mismatch")
         _require(bool(hv[htag]["is_exact_sign_control"]) == is_ctrl, f"{htag}: sign_control flag mismatch")
         _require(bool(hv[htag]["support_differs_from_base_pm"]) == (not is_ctrl), f"{htag}: support_differs mismatch")
+        for M_str in ("M8", "M9", "M10", "M12"):
+            hm = hv[htag]["by_M"][M_str]
+            bm_base = bf_w["D16448"]["by_M"][M_str]
+            K_h = int(hm["K_out"])
+            _require(K_h == int(bm_base["K_out"]), f"{htag} {M_str}: K_out mismatch vs D16448")
+            M_h = 3 ** K_h
+            Ih = [int(x) for x in hm["I_prim"]]
+            Ib = [int(x) for x in bm_base["I_prim"]]
+            _require(len(Ih) == 4 and all(0 <= x < M_h for x in Ih) and any(x != 0 for x in Ih),
+                     f"{htag} {M_str}: invalid or zero homology I_prim vector")
+            F_h = ExactQ81(d16_poly, K_h)
+            _require(F_h.trace(tuple(Ih)) == 0, f"{htag} {M_str}: homology I_prim has nonzero trace")
+            recomp_dv = [v3_int((Ih[k] - det_e * Ib[k]) % M_h, K_h) for k in range(4)]
+            _require(recomp_dv == [int(v) for v in hm["prim_diff_v3"]] and min(recomp_dv) == int(hm["min_prim_diff_v3"]),
+                     f"{htag} {M_str}: recomputed prim_diff_v3 {recomp_dv} != archive {hm['prim_diff_v3']}")
+            raw_dv = [int(v) for v in hm["raw_diff_v3"]]
+            unsc_dv = [int(v) for v in hm["unsc_diff_v3"]]
+            _require(len(raw_dv) == 4 and len(unsc_dv) == 4, f"{htag} {M_str}: raw/unsc diff_v3 length != 4")
+            _require(all(1 <= v <= 15 for v in raw_dv) and all(0 <= v <= 14 for v in unsc_dv),
+                     f"{htag} {M_str}: raw/unsc diff_v3 out of valid range")
+            _require(min(raw_dv) == int(hm["min_raw_diff_v3"]) and min(unsc_dv) == int(hm["min_unsc_diff_v3"]),
+                     f"{htag} {M_str}: raw/unsc min_diff_v3 mismatch")
+            _require(unsc_dv == [v - 1 for v in raw_dv],
+                     f"{htag} {M_str}: unsc_diff_v3 {unsc_dv} != raw_diff_v3 - 1 ({raw_dv})")
+            _require(recomp_dv == [min(K_h, max(0, v - v_om)) for v in unsc_dv],
+                     f"{htag} {M_str}: prim_diff_v3 {recomp_dv} inconsistent with unsc_diff_v3 {unsc_dv}")
+            if is_ctrl:
+                _require(raw_dv == [15, 15, 15, 15] and unsc_dv == [14, 14, 14, 14] and recomp_dv == [K_h, K_h, K_h, K_h],
+                         f"{htag} {M_str}: exact sign control requires saturated [15]/[14]/[{K_h}] caps")
+
+    # Validate blind_synthesis_M12_release inventory, hits, signs, precision, and exact polynomial classes!
+    bs_rel = w.get("blind_synthesis_M12_release", {})
+    bs_fields = bs_rel.get("fields", [])
+    _require(int(bs_rel.get("M_deg", -1)) == 12 and int(bs_rel.get("B3_frozen", -1)) == FROZEN_B3,
+             "blind_synthesis_M12_release M_deg/B3_frozen mismatch")
+    _require(int(bs_rel.get("v_omega_true", -1)) == v_om and int(bs_rel.get("omega_u_true", -1)) == om_u,
+             "blind_synthesis_M12_release period mismatch")
+    _require(isinstance(bs_fields, list) and [f.get("tag") for f in bs_fields] == [c["tag"] for c in BENCHMARK_FIELDS],
+             "blind_synthesis_M12_release field inventory incomplete or out of order")
+    def _same_p8_mod_sign(p, q):
+        return p == q or p == [c * ((-1) ** k) for k, c in enumerate(q)]
+    for cfg, bf_item in zip(BENCHMARK_FIELDS, bs_fields):
+        tag = cfg["tag"]
+        bm12 = bf_w[tag]["by_M"]["M12"]
+        _require(bf_item.get("poly") == cfg["poly"], f"blind_synthesis {tag}: poly mismatch")
+        _require(int(bf_item.get("B3_used", -1)) == FROZEN_B3, f"blind_synthesis {tag}: B3_used != {FROZEN_B3}")
+        _require(int(bf_item.get("sign", 0)) == pred_sgn_by_tag[tag], f"blind_synthesis {tag}: sign mismatch")
+        _require(int(bf_item.get("v_L", -1)) == int(bm12["v_L"])
+                 and bf_item.get("zero_cal_diff_v3") == bm12["match_v3"]
+                 and int(bf_item.get("zero_cal_min_v3", -1)) == int(bm12["min_match_v3"])
+                 and int(bf_item.get("sig_digits", -1)) == int(bm12["sig_digits"]),
+                 f"blind_synthesis {tag}: comparison profile mismatch vs M12 witness")
+        _require(bf_item.get("found_u_GS") is True and bf_item.get("found_iu_GS") is True
+                 and int(bf_item.get("n_spurious", -1)) == 0 and int(bf_item.get("n_blind_hits", -1)) == 2,
+                 f"blind_synthesis_M12_release failure on {tag}")
+        u_c = exact_minpoly_of_unit(flint, cfg["poly"], cfg["A_u"], cfg["B_u"], mult_i=False)
+        iu_c = exact_minpoly_of_unit(flint, cfg["poly"], cfg["A_u"], cfg["B_u"], mult_i=True)
+        _require(_same_p8_mod_sign(bf_item.get("true_p8"), u_c["p8_asc"])
+                 and _same_p8_mod_sign(bf_item.get("true_p8_i"), iu_c["p8_asc"]),
+                 f"blind_synthesis {tag}: true_p8/true_p8_i mismatch vs exact unit minpoly")
+        hits_l = bf_item.get("hits")
+        _require(isinstance(hits_l, list) and len(hits_l) == 2, f"blind_synthesis {tag}: hits list length != 2")
+        Ap_f = comp_powers(flint, cfg["poly"])
+        F_b = ExactQ81(cfg["poly"], FROZEN_B3)
+        M_b = F_b.MOD
+        inv8_b = pow(8, -1, M_b)
+        L_tgt_b = F_b.scale(inv8_b, tuple(int(x) % M_b for x in bm12["I_prim"]))
+        L_neg_b = F_b.sub((0, 0, 0, 0), L_tgt_b)
+        hit_u = False
+        hit_iu = False
+        for h_ent in hits_l:
+            p8_h = h_ent.get("p8")
+            c_h = h_ent.get("c")
+            _require(
+                isinstance(p8_h, list) and len(p8_h) == 9
+                and isinstance(c_h, list) and len(c_h) == 4
+                and all(isinstance(x, int) and not isinstance(x, bool) for x in c_h)
+                and any(x != 0 for x in c_h)
+                and int(h_ent.get("e", -1)) == 1,
+                f"blind_synthesis {tag}: malformed hit entry",
+            )
+            T_mat_h = mul_mat_of_vec(flint, Ap_f, c_h)
+            cp4_h = T_mat_h.charpoly()
+            cs_h = [int(cp4_h[j]) for j in range(5)]
+            p8_from_c = _expand_p8_from_p4_and_check(flint, cs_h, 3)
+            _require(p8_from_c is not None and list(p8_from_c) == p8_h,
+                     f"blind_synthesis {tag}: hit trace coords {c_h} do not generate stored p8")
+            t_q_h = tuple(x % M_b for x in c_h)
+            _require(F_b.v3_elem(t_q_h) == 0, f"blind_synthesis {tag}: hit trace {c_h} not a local 3-adic unit")
+            x_it_h = F_b.inv(t_q_h)
+            for _ in range((FROZEN_B3 + 3) // 2 + 2):
+                x_it_h = F_b.inv(F_b.sub(t_q_h, F_b.scale(9, x_it_h)))
+            _require(F_b.add(F_b.scale(9, x_it_h), F_b.inv(x_it_h)) == t_q_h,
+                     f"blind_synthesis {tag}: Hensel lift residual nonzero for {c_h}")
+            lu_h = F_b.log3(x_it_h)
+            L_cand_h = F_b.sub(lu_h, F_b.frob(lu_h))
+            _require(L_cand_h == L_tgt_b or L_cand_h == L_neg_b,
+                     f"blind_synthesis {tag}: hit trace {c_h} fails local Q_81 logarithm congruence")
+            if _same_p8_mod_sign(p8_h, u_c["p8_asc"]):
+                hit_u = True
+            elif _same_p8_mod_sign(p8_h, iu_c["p8_asc"]):
+                hit_iu = True
+            else:
+                _require(False, f"blind_synthesis {tag}: unexpected spurious hit {p8_h}")
+        _require(hit_u and hit_iu, f"blind_synthesis {tag}: hits did not cover both u and iu classes")
+    return w
+
+
+def load_and_verify_published_witnesses(flint, results_dir: str):
+    gz_path = os.path.join(results_dir, "paper17_exact_witnesses.json.gz")
+    npz_path = os.path.join(results_dir, "Phi_M12_cert.npz")
+    _require(os.path.exists(gz_path), f"Missing published witness file: {gz_path}")
+    _require(os.path.exists(npz_path), f"Missing published M=12 moment witness: {npz_path}")
+
+    gz_sha = sha256_file(gz_path)
+    with gzip.open(gz_path, "rb") as f:
+        raw_json_bytes = f.read()
+    json_sha = hashlib.sha256(raw_json_bytes).hexdigest()
+    w = json.loads(raw_json_bytes.decode("utf-8"), parse_constant=_reject_nonfinite)
+    verify_exact_witness_archive(flint, w)
 
     # Verify results/Phi_M12_cert.npz SHA-256, allow_pickle=False, dtype, shape, value range, and metadata!
     npz_sha = sha256_file(npz_path)
@@ -1414,7 +1699,7 @@ def load_and_verify_published_witnesses(flint, results_dir: str) -> dict:
     _require([int(x) for x in npz["min_stab_unscaled"]] == m12_meta["min_stab_unscaled"], "Phi NPZ min_stab mismatch vs witness")
     _require([int(x) for x in npz["min_phi_unscaled_by_deg"]] == m12_meta["min_phi_unscaled_by_deg"], "Phi NPZ min_phi mismatch vs witness")
 
-    return w
+    return w, gz_sha, json_sha
 
 
 def verify_one_benchmark_field(flint, cfg, witness_field_entry, B3_use: int, skip_lll: bool = False) -> dict:
@@ -1733,12 +2018,66 @@ def _load_src_env(cache_dir: str):
 def check_geometry_cache(flint, cache_dir: str, witness: dict) -> dict:
     _load_src_env(cache_dir)
     import sl4_w4_engine as w4
-    from sl4_p3_112_prep_v1 import compute_prep_v1_fp
+    import sl4_u3_spectrum_112 as sp3
+    from sl4_p3_112_prep_v1 import compute_prep_v1_fp, compute_prep_v1_complete_fp
 
     with open(os.path.join(cache_dir, "w4_complex.pkl"), "rb") as f:
         orbits, cofaces = pickle.load(f)
     counts = [len(orbits[10 - k]) for k in range(7)]
     _require(counts == [2, 2, 2, 4, 4, 3, 1], f"W_4 orbit counts mismatch: {counts}")
+    # Independently rebuild orientation conversions and ALL 16 boundary tables (181 entries) from w4_complex.pkl cofaces!
+    from scout_sl4_voronoi import sym_vec
+    _require(isinstance(cofaces, dict) and len(cofaces) == 16, f"w4_complex cofaces missing or corrupted ({len(cofaces) if isinstance(cofaces, dict) else type(cofaces)})")
+    conv_rebuilt = {}
+    for k in range(7):
+        d = 10 - k
+        conv_rebuilt[k] = []
+        _require(len(orbits[d]) == len(w4.ORBITS[k]), f"Orbits length mismatch at k={k}")
+        for j, rep in enumerate(orbits[d]):
+            rays = tuple(sorted(rep["rays"]))
+            _require(rays == w4.ORBITS[k][j]["key"], f"Orbit rays mismatch at k={k}, j={j}")
+            if k == 0:
+                B_z = flint.fmpz_mat([[int(x) for x in row] for row in rep["B"]])
+                detB = int(B_z.det())
+                _require(detB != 0, f"Singular B at k=0, j={j}")
+                c_sgn = 1 if detB > 0 else -1
+            else:
+                P_q = flint.fmpq_mat([[int(x) for x in sym_vec(v)] for v in rays])
+                B_q = flint.fmpq_mat([[int(x) for x in row] for row in rep["B"]])
+                B_rref, rkB = B_q.rref()
+                _require(rkB == d, f"Rank mismatch for B at k={k}, j={j}")
+                piv_cols = []
+                cp_i = 0
+                for r_i in range(d):
+                    while B_rref[r_i, cp_i] == 0:
+                        cp_i += 1
+                    piv_cols.append(cp_i)
+                    cp_i += 1
+                B_sq = flint.fmpq_mat([[B_q[r_i, c_i] for c_i in piv_cols] for r_i in range(d)])
+                P_sq = flint.fmpq_mat([[P_q[r_i, c_i] for c_i in piv_cols] for r_i in range(d)])
+                T_q = P_sq * B_sq.inv()
+                _require(T_q * B_q == P_q and T_q.det() != 0, f"Orientation transition failed at k={k}, j={j}")
+                c_sgn = 1 if T_q.det() > 0 else -1
+            conv_rebuilt[k].append(c_sgn)
+    n_coface_entries = 0
+    for k in range(6):
+        d = 10 - k
+        for i in range(len(orbits[d - 1])):
+            cf_list = cofaces.get((d - 1, i))
+            _require(isinstance(cf_list, list) and len(cf_list) > 0, f"Missing/empty cofaces for dim_v={d-1}, oi={i}")
+            rebuilt_blist = []
+            for ent in cf_list:
+                _require(isinstance(ent, (tuple, list)) and len(ent) == 3, f"Malformed coface entry at ({d-1}, {i}): {ent!r}")
+                j_cf, G_np, sgn_old = ent
+                _require(isinstance(j_cf, int) and 0 <= j_cf < len(w4.ORBITS[k]) and sgn_old in (-1, 1),
+                         f"Invalid coface target/sign at ({d-1}, {i})")
+                G_t = tuple(tuple(int(G_np[r_g, c_g]) for c_g in range(4)) for r_g in range(4))
+                _require(int(flint.fmpz_mat(G_t).det()) == 1, f"Non-SL4 coface transport at ({d-1}, {i})")
+                sgn_new = sgn_old * conv_rebuilt[k + 1][i] * conv_rebuilt[k][j_cf]
+                img_key, s_act = w4.act_cell(k, G_t, w4.ORBITS[k][j_cf]["key"])
+                rebuilt_blist.append((j_cf, G_t, sgn_new, img_key, sgn_new * s_act))
+                n_coface_entries += 1
+            _require(rebuilt_blist == w4.BDY[(k + 1, i)], f"Rebuilt cofaces boundary != w4.BDY[({k+1}, {i})]!")
     expected_stabs = [[120, 576], [12, 72], [8, 8], [48, 8, 8, 48], [16, 144, 12, 48], [48, 48, 120], [192]]
     n_stab_verified = 0
     for k in range(7):
@@ -1765,43 +2104,185 @@ def check_geometry_cache(flint, cache_dir: str, witness: dict) -> dict:
 
     with open(os.path.join(cache_dir, "sl4_p3_112_prep_v1.pkl"), "rb") as f:
         P = pickle.load(f)
+    expected_prep_keys = {
+        "MOD", "scale_den", "den_prime3_lcm", "K_seed", "n_orb2", "n_orb3", "n_orb4", "n_slots",
+        "alive3", "alive4", "u_list", "u_idx", "w_list", "w_idx",
+        "h_u_map", "p_w_map", "h_u_inv", "p_w_inv", "orbs_G3", "orbs_G3_stabs",
+        "map_G3", "bdy4_terms", "bN", "Phi0_full", "M0_N", "w0_star", "min_v3_wdef",
+        "st_col_oid", "st_sgn", "st_mats16", "slot_oid_ptr", "slot_oids", "slot_outer_m16",
+        "slot_gr_r0", "slot_gr_r1", "slot_orb_scale", "tau_ptr", "tau_delta_m16", "tau_gt_rows",
+        "tau_wt", "tau_oit", "tau_cmod", "u_lut_idx", "u_lut_lam", "prep_v1_fp",
+    }
+    _require(set(P.keys()) == expected_prep_keys, f"Unexpected prep_v1 key set ({len(P)} keys)")
     recomp_fp = compute_prep_v1_fp(P)
+    recomp_full_fp = compute_prep_v1_complete_fp(P)
     _require(recomp_fp == str(P.get("prep_v1_fp", "")) and recomp_fp == str(witness["prep_v1_fp"]),
              "Recomputed prep_v1_fp mismatch in check_geometry_cache")
+    _require(recomp_full_fp == str(witness["prep_v1_complete_fp"]),
+             "Recomputed prep_v1_complete_fp mismatch in check_geometry_cache")
     _require(int(P["n_orb2"]) == 2240, f"Gamma n_orb2={P['n_orb2']} != 2240")
     _require(int(P["n_orb3"]) == 2726 and len(P["alive3"]) == 2584, "Gamma 3-cell orbit/surviving counts mismatch")
     _require(int(P["n_orb4"]) == 1719 and len(P["alive4"]) == 1503, "Gamma 4-cell orbit/surviving counts mismatch")
 
-    # Verify Gamma-orbit partition of all 105 * 40 * 4 = 16,800 degree-3 coset-orbit triples & stabilizers!
-    total_triples = 0
-    for o, stab_g in zip(P["orbs_G3"], P["orbs_G3_stabs"]):
-        j = int(o[2])
-        sl_ord = len(w4.ORBITS[3][j]["sl_auts"])
-        st_ord = len(stab_g)
-        _require(st_ord > 0 and sl_ord % st_ord == 0, f"Invalid Gamma stabilizer order {st_ord} | {sl_ord}")
-        total_triples += sl_ord // st_ord
-        for g_st, s_ori, s_eps in stab_g:
-            _require(int(flint.fmpz_mat(g_st).det()) == 1, "Gamma 3-cell stabilizer det != 1")
-            _require(g_st[1][0] % 3 == 0 and g_st[2][0] % 3 == 0 and g_st[3][0] % 3 == 0 and g_st[0][0] % 3 != 0,
-                     "Gamma 3-cell stabilizer not in Gamma_0''(3)")
-            _require(coset_112_2(g_st)[0] == ((1, 0, 0, 0), (0, 1, 0, 0)), "Gamma 3-cell stabilizer not in Gamma_112(2)")
-            _require(s_ori in (-1, 1) and s_eps == (1 if g_st[1][0] % 2 == 0 else -1), "Stabilizer sign mismatch")
-    _require(total_triples == 16800, f"Gamma 3-cell orbit partition sum {total_triples} != 16800")
+    # Section 6.1 + Round 4 §4: Verify u_idx, w_idx, h_u_inv, p_w_inv explicitly, reconstruct ALL 16,800 degree-3 triples,
+    # require unique disjoint ownership, verify map_G3 transports & orientations, orbs_G3_stabs, AND all 1,719 bdy4_terms!
+    h_u_map = P["h_u_map"]
+    p_w_map = P["p_w_map"]
+    h_u_inv = P["h_u_inv"]
+    p_w_inv = P["p_w_inv"]
+    u_list = P["u_list"]
+    w_list = P["w_list"]
+    u_idx = P["u_idx"]
+    w_idx = P["w_idx"]
+    I4_g = ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))
+    _require(len(u_list) == 105 and len(w_list) == 40, "Coset list lengths mismatch")
+    _require(u_idx == {u: i for i, u in enumerate(u_list)}, "u_idx mismatch vs u_list")
+    _require(w_idx == {w: i for i, w in enumerate(w_list)}, "w_idx mismatch vs w_list")
+    _require(set(h_u_map.keys()) == set(u_list) and set(h_u_inv.keys()) == set(u_list), "h_u_map/h_u_inv key set mismatch")
+    _require(set(p_w_map.keys()) == set(w_list) and set(p_w_inv.keys()) == set(w_list), "p_w_map/p_w_inv key set mismatch")
+    for u in u_list:
+        _require(w4.mat_mul(h_u_map[u], h_u_inv[u]) == I4_g, f"h_u_map * h_u_inv != I4 for {u}")
+    for w in w_list:
+        _require(w4.mat_mul(p_w_map[w], p_w_inv[w]) == I4_g, f"p_w_map * p_w_inv != I4 for {w}")
+
+    unique_mats = set()
+    for k in (2, 3, 4):
+        for orb in w4.ORBITS[k]:
+            for s in orb["sl_auts"]:
+                unique_mats.add(s)
+    for i in range(len(w4.ORBITS[4])):
+        for _, G, _, _, _ in w4.BDY[(4, i)]:
+            unique_mats.add(G)
+    u_act = {}
+    w_act = {}
+    for M in unique_mats:
+        ur = []
+        for ui in range(105):
+            u2, _ = sp3.coset_112_2(w4.mat_mul(h_u_map[u_list[ui]], M))
+            ur.append(u_idx[u2])
+        u_act[M] = ur
+        Mi = w4.mat_inv_sl4(M)
+        wr = []
+        for w in w_list:
+            v = [(Mi[r][0]*w[0] + Mi[r][1]*w[1] + Mi[r][2]*w[2] + Mi[r][3]*w[3]) % 3 for r in range(4)]
+            for x in v:
+                if x != 0:
+                    if x == 2:
+                        v = [(2 * y) % 3 for y in v]
+                    break
+            wr.append(w_idx[tuple(v)])
+        w_act[M] = wr
+
+    I4_g = ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))
+    map_G3 = P.get("map_G3")
+    _require(isinstance(map_G3, dict) and len(map_G3) == 16800, f"map_G3 missing or wrong size: {len(map_G3) if isinstance(map_G3, dict) else None}")
+
+    # Reconstruct exact Gamma-orbit partition of all 16,800 degree-3 triples & compare with P["orbs_G3"], map_G3, orbs_G3_stabs!
+    owner3 = {}
+    _require(len(P["orbs_G3"]) == 2726 and len(P["orbs_G3_stabs"]) == 2726, "orbs_G3 / orbs_G3_stabs length != 2726")
+    for oid, (orb_rec, stab_g) in enumerate(zip(P["orbs_G3"], P["orbs_G3_stabs"])):
+        ui, wi, j, h_rep, deg0_alive = orb_rec
+        exp_h_rep = w4.mat_mul(h_u_map[u_list[ui]], p_w_map[w_list[wi]])
+        _require(h_rep == exp_h_rep, f"orbs_G3[{oid}] h_rep mismatch")
+        h_rep_inv = w4.mat_inv_sl4(h_rep)
+        auts = w4.ORBITS[3][j]["sl_auts"]
+        oris = w4.ORBITS[3][j]["ori_signs"]
+        rebuilt_stab = []
+        orbit_members = {}
+        for s, s_ori in zip(auts, oris):
+            ui2 = u_act[s][ui]
+            wi2 = w_act[s][wi]
+            if ui2 == ui and wi2 == wi:
+                g_st = w4.mat_mul(w4.mat_mul(h_rep, s), h_rep_inv)
+                e_st = sp3.chi_112_2(g_st)
+                _require(g_st[1][0] % 3 == 0 and g_st[2][0] % 3 == 0 and g_st[3][0] % 3 == 0 and g_st[0][0] % 3 != 0,
+                         f"Stabilizer not in Gamma_0''(3) on oid={oid}")
+                _require(coset_112_2(g_st)[0] == ((1, 0, 0, 0), (0, 1, 0, 0)), f"Stabilizer not in Gamma_112(2) on oid={oid}")
+                rebuilt_stab.append((g_st, s_ori, e_st))
+            if (ui2, wi2, j) not in orbit_members:
+                orbit_members[(ui2, wi2, j)] = (s, s_ori)
+        _require(len(stab_g) == len(rebuilt_stab) and set(stab_g) == set(rebuilt_stab),
+                 f"orbs_G3_stabs[{oid}] mismatch against direct reconstruction")
+        exp_alive = all((s_ori * e_st == 1) for _, s_ori, e_st in rebuilt_stab)
+        _require(bool(deg0_alive) == exp_alive, f"orbs_G3[{oid}] deg0_alive flag mismatch")
+        for triple in orbit_members:
+            _require(triple not in owner3, f"Overlapping Gamma 3-cell orbits: {triple} in both {owner3.get(triple)} and {oid}!")
+            owner3[triple] = oid
+            m_ent = map_G3.get(triple)
+            _require(m_ent is not None, f"map_G3 missing triple {triple}")
+            m_oid, g_tr, ori_s, eps_tr = m_ent
+            _require(m_oid == oid, f"map_G3[{triple}] oid={m_oid} != {oid}")
+            _require(g_tr[1][0] % 3 == 0 and g_tr[2][0] % 3 == 0 and g_tr[3][0] % 3 == 0 and g_tr[0][0] % 3 != 0,
+                     f"map_G3[{triple}] g_tr not in Gamma_0''(3)")
+            _require(coset_112_2(g_tr)[0] == ((1, 0, 0, 0), (0, 1, 0, 0)), f"map_G3[{triple}] g_tr not in Gamma_112(2)")
+            _require(eps_tr == sp3.chi_112_2(g_tr) and ori_s in (-1, 1), f"map_G3[{triple}] sign mismatch")
+            # Verify exact geometric transport identity: h_{triple} * rep_j == ori_s * g_tr * h_rep * rep_j!
+            h_tr = w4.mat_mul(h_u_map[u_list[triple[0]]], p_w_map[w_list[triple[1]]])
+            # Equivalently, s_eff = h_rep^{-1} * g_tr^{-1} * h_tr fixes rep_j with sign ori_s!
+            s_eff = w4.mat_mul(h_rep_inv, w4.mat_mul(w4.mat_inv_sl4(g_tr), h_tr))
+            img_t, sg_t = w4.act_cell(3, s_eff, w4.ORBITS[3][j]["key"])
+            _require(img_t == w4.ORBITS[3][j]["key"] and sg_t == ori_s,
+                     f"map_G3[{triple}] transport matrix/orientation failed on oid={oid}")
+    _require(len(owner3) == 16800, f"Gamma 3-cell unique ownership count {len(owner3)} != 16800")
+
+    # Independently reconstruct ALL 1,719 4-cell orbits and bdy4_terms and compare against P["bdy4_terms"]!
+    orbs_G4_rebuilt = []
+    for j, orb in enumerate(w4.ORBITS[4]):
+        auts = orb["sl_auts"]
+        vis4 = set()
+        for ui in range(105):
+            for wi in range(40):
+                if (ui, wi) in vis4:
+                    continue
+                h_rep4 = w4.mat_mul(h_u_map[u_list[ui]], p_w_map[w_list[wi]])
+                vis4.add((ui, wi))
+                for s in auts:
+                    vis4.add((u_act[s][ui], w_act[s][wi]))
+                orbs_G4_rebuilt.append((ui, wi, j, h_rep4))
+    _require(len(orbs_G4_rebuilt) == 1719, f"Rebuilt n_orb4={len(orbs_G4_rebuilt)} != 1719")
+    bdy4_stored = P.get("bdy4_terms")
+    _require(isinstance(bdy4_stored, list) and len(bdy4_stored) == 1719, "bdy4_terms missing or wrong length")
+    bdy4_rebuilt_count = 0
+    for oid4, (ui, wi, i, h_rep4) in enumerate(orbs_G4_rebuilt):
+        exp_terms = []
+        for j, G, sgn, _, _ in w4.BDY[(4, i)]:
+            ui2 = u_act[G][ui]
+            wi2 = w_act[G][wi]
+            h2_inv = w4.mat_mul(p_w_inv[w_list[wi2]], h_u_inv[u_list[ui2]])
+            g_step = w4.mat_mul(w4.mat_mul(h_rep4, G), h2_inv)
+            oid3, g_tr, ori_s, _ = map_G3[(ui2, wi2, j)]
+            g_tot = w4.mat_mul(g_step, g_tr)
+            coef = sgn * ori_s * sp3.chi_112_2(g_tot)
+            exp_terms.append((coef, g_tot, oid3))
+        _require(bdy4_stored[oid4] == exp_terms, f"bdy4_terms[{oid4}] mismatch against independent reconstruction")
+        bdy4_rebuilt_count += len(exp_terms)
 
     return {
         "status": "PASS",
         "W4_orbits": counts,
+        "W4_cofaces_verified": len(cofaces),
+        "W4_coface_entries_rebuilt": n_coface_entries,
         "W4_stabilizers_verified": n_stab_verified,
         "W4_partial2_zero_checked": n_bdy2_checked,
         "Gamma_orbits_C2_C3_C4": [int(P["n_orb2"]), int(P["n_orb3"]), int(P["n_orb4"])],
-        "Gamma_3cell_partition_sum": total_triples,
-        "prep_v1_fp_recomputed_match": True,
+        "Gamma_3cell_unique_triples_verified": len(owner3),
+        "bdy4_transports_verified": bdy4_rebuilt_count,
+        "prep_v1_fp_and_complete_fp_match": True,
     }
 
 
 def check_spectrum_cache(flint, cache_dir: str, witness: dict) -> dict:
-    _load_src_env(cache_dir)
+    src_dir = _load_src_env(cache_dir)
     import sl4_w4_engine as w4
+    from sl4_build_tau3_p3 import hecke_action_U3dbl_tilde, R
+    from sl4_exact_rational_seed import build_exact_cochain_operators
+
+    def v3_den(fr):
+        d, v = fr.denominator, 0
+        while d % 3 == 0:
+            v += 1
+            d //= 3
+        return v
 
     def recompute_t3(path):
         with open(path, "rb") as f:
@@ -1814,10 +2295,7 @@ def check_spectrum_cache(flint, cache_dir: str, witness: dict) -> dict:
             for r in range(27):
                 for _, _, c in decomp[o][r]:
                     lcm_den = math.lcm(lcm_den, c.denominator)
-                    d, v = c.denominator, 0
-                    while d % 3 == 0:
-                        v += 1
-                        d //= 3
+                    v = v3_den(c)
                     if v > max_v3:
                         max_v3 = v
         return t3, n_terms, lcm_den, max_v3
@@ -1832,30 +2310,105 @@ def check_spectrum_cache(flint, cache_dir: str, witness: dict) -> dict:
     _require(v_v == 1 and n_v == pr_w["tau3_v1"]["terms"] and l_v == pr_w["tau3_v1"]["lcm_den"],
              f"tau3_v1 mismatch: ({n_v}, {l_v}, v3={v_v})")
 
-    # Reconstruct & independently verify ALL sparse pole-reduction witnesses (R5 / M4)!
+    # Section 6.2: Independently enumerate ALL pole-bearing slots & branch orbits from tau3_orig!
+    orbits_3 = t3_o["orbits_3"][3]
+    expected_bad_orbits = {}  # (oidx, frozenset(orb_r)) -> set(orb_r)
+    expected_bad_slots = set()
+    for oidx in range(len(orbits_3)):
+        _, _, _, stab_G = orbits_3[oidx]
+        vis_r = set()
+        for r in range(R):
+            if r in vis_r:
+                continue
+            Fr = t3_o["tau_3"][oidx][r]
+            if not Fr or max(v3_den(c) for c in Fr.values()) < 2:
+                continue
+            orb_r = set()
+            for s, _ in stab_G:
+                rp, _ = hecke_action_U3dbl_tilde(s, r)
+                orb_r.add(rp)
+            vis_r |= orb_r
+            expected_bad_orbits[(oidx, frozenset(orb_r))] = orb_r
+            for rp in orb_r:
+                expected_bad_slots.add((oidx, rp))
+    _require(len(expected_bad_orbits) == 15 and len(expected_bad_slots) == 22,
+             f"Enumerated bad orbits/slots mismatch: {len(expected_bad_orbits)}/{len(expected_bad_slots)}")
+
+    # Require DISTINCT witnesses covering 100% of all 15 bad branch orbits (22 individual slots)!
     wits = t3_v.get("bad_slots_witnesses", [])
-    _require(len(wits) == int(pr_w["n_bad_branch_orbits"]) and len(wits) > 0,
-             f"Missing or incomplete bad_slots_witnesses ({len(wits)})")
+    _require(len(wits) == len(expected_bad_orbits), f"Expected {len(expected_bad_orbits)} witnesses, got {len(wits)}")
+    I4_s = ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))
+    seen_wit_orbits = set()
+    seen_wit_keys = set()
+    propagated_slots = set()
     for bw in wits:
         oidx, r0 = int(bw["oidx"]), int(bw["r0"])
-        m_prime = int(bw["m_prime"])
+        _require((oidx, r0) not in seen_wit_keys, f"Duplicate pole-reduction witness for (oidx={oidx}, r0={r0})!")
+        seen_wit_keys.add((oidx, r0))
+        _, _, _, stab_G = orbits_3[oidx]
+        # Independently reconstruct H_r0 and orb_r from stab_G!
+        orb_r_rebuilt = set()
+        H_r0_rebuilt = []
+        for s, sc in stab_G:
+            rp, sr = hecke_action_U3dbl_tilde(s, r0)
+            orb_r_rebuilt.add(rp)
+            if rp == r0:
+                H_r0_rebuilt.append((sr, int(sc)))
+        orb_key = (oidx, frozenset(orb_r_rebuilt))
+        _require(orb_key in expected_bad_orbits and orb_key not in seen_wit_orbits,
+                 f"Witness (oidx={oidx}, r0={r0}) does not cover a unique bad branch orbit!")
+        seen_wit_orbits.add(orb_key)
         H_r0 = bw["H_r0"]
+        _require(len(H_r0) == len(H_r0_rebuilt) and set(H_r0) == set(H_r0_rebuilt),
+                 f"Stored H_r0 mismatch vs reconstructed stabilizer at oidx={oidx}, r0={r0}")
+        m_prime = int(bw["m_prime"])
+        _require(len(H_r0_rebuilt) == 3 * m_prime and m_prime > 0 and (m_prime % 3) != 0,
+                 f"Invalid m_prime={m_prime} for |H_r0|={len(H_r0_rebuilt)} at oidx={oidx}, r0={r0}")
+        # Require & verify order-3 generator sigma in H_r0 with chi(sigma) == +1!
+        _require("sigma" in bw and bw["sigma"] is not None, f"Missing sigma in witness oidx={oidx}, r0={r0}")
+        sigma = bw["sigma"]
+        _require((sigma, 1) in set(H_r0_rebuilt) and sigma != I4_s, f"sigma not valid in H_r0 at oidx={oidx}, r0={r0}")
+        sig2 = w4.mat_mul(sigma, sigma)
+        sig3 = w4.mat_mul(sig2, sigma)
+        _require(sig3 == I4_s, f"sigma^3 != I_4 at oidx={oidx}, r0={r0}")
+
         F_old = t3_o["tau_3"][oidx][r0]
         F_new = t3_v["tau_3"][oidx][r0]
+        # Verify sigma acts freely on supp(9*F_old mod 3) and directly check partial_4(N_P X) == 9*F_old (mod 3)!
+        C_m3 = {}
+        for ck, cf in F_old.items():
+            cf9 = cf * 9
+            if cf9.denominator % 3 == 0:
+                raise RuntimeError(f"v_3(den(F_old)) > 2 at oidx={oidx}, r0={r0}")
+            v_m3 = (cf9.numerator * pow(cf9.denominator, -1, 3)) % 3
+            if v_m3 != 0:
+                C_m3[ck] = v_m3
+                c_img, _ = w4.act_cell(3, sigma, ck)
+                _require(c_img != ck, f"sigma fixes 3-cell in supp(C_m3) at oidx={oidx}, r0={r0}")
+
         X_int = defaultdict(int)
         for oi4, g4, coef4 in bw["X_int_decomp"]:
             ck4, s4 = w4.act_cell(4, g4, w4.ORBITS[4][oi4]["key"])
             X_int[ck4] += int(coef4) * s4
         X_int = {k: v for k, v in X_int.items() if v != 0}
-        # Form full signed H_r0 average B_tilde = sum_{(h, sc) in H_r0} sc * (h . X_int)
+        # Directly check partial_4((1 + sigma + sigma^2) X_int) == 9*F_old (mod 3)!
+        NP_X = defaultdict(int)
+        for g_p in (I4_s, sigma, sig2):
+            for c4, v4 in X_int.items():
+                ik, si = w4.act_cell(4, g_p, c4)
+                NP_X[ik] += v4 * si
+        d4_NP = w4.partial_W(4, {k: Fraction(v) for k, v in NP_X.items() if v != 0})
+        d4_NP_m3 = {k: (int(v) % 3) for k, v in d4_NP.items() if (int(v) % 3) != 0}
+        _require(d4_NP_m3 == C_m3, f"Direct partial_4(N_P X) != 9*F_old (mod 3) at oidx={oidx}, r0={r0}")
+
+        # Reconstruct full H_r0 average B_tilde, verify full equivariance, F_new, partial_3!
         B_tilde = defaultdict(int)
-        for h, sc in H_r0:
+        for h, sc in H_r0_rebuilt:
             for c4, v4 in X_int.items():
                 ik, si = w4.act_cell(4, h, c4)
                 B_tilde[ik] += int(sc) * v4 * si
         B_tilde = {k: v for k, v in B_tilde.items() if v != 0}
-        # Verify full H_r0 equivariance on ALL elements of H_r0!
-        for h, sc in H_r0:
+        for h, sc in H_r0_rebuilt:
             lhs = defaultdict(int)
             for c4, v4 in B_tilde.items():
                 ik, si = w4.act_cell(4, h, c4)
@@ -1866,18 +2419,166 @@ def check_spectrum_cache(flint, cache_dir: str, witness: dict) -> dict:
         dB = w4.partial_W(4, {k: Fraction(v) for k, v in B_tilde.items()})
         F_rebuilt = defaultdict(Fraction, F_old)
         for ck, val in dB.items():
-            F_rebuilt[ck] -= Fraction(m_prime, 9) * val
+            F_rebuilt[ck] -= Fraction(1, 9 * m_prime) * val
         F_rebuilt = {k: v for k, v in F_rebuilt.items() if v != 0}
         _require(F_rebuilt == F_new, f"Reconstructed F_new != stored tau_3_v1 at oidx={oidx}, r0={r0}")
         _require(w4.partial_W(3, F_rebuilt) == w4.partial_W(3, F_old), f"Boundary preservation failed at oidx={oidx}, r0={r0}")
+        _require(all(type(bw[k]) is int for k in ("X_int_len", "F_old_len", "F_new_len")),
+                 f"Noninteger pole support length at oidx={oidx}, r0={r0}")
+        _require(isinstance(bw["orb_r"], list) and all(type(x) is int for x in bw["orb_r"])
+                 and bw["orb_r"] == sorted(orb_r_rebuilt),
+                 f"Stored orb_r mismatch vs reconstructed branch orbit at oidx={oidx}, r0={r0}")
+        _require(bw["X_int_len"] == len(X_int),
+                 f"Stored X_int_len={bw['X_int_len']} != len(X_int)={len(X_int)} at oidx={oidx}, r0={r0}")
+        _require(bw["F_old_len"] == len(F_old),
+                 f"Stored F_old_len={bw['F_old_len']} != len(F_old)={len(F_old)} at oidx={oidx}, r0={r0}")
+        _require(bw["F_new_len"] == len(F_rebuilt),
+                 f"Stored F_new_len={bw['F_new_len']} != len(F_new)={len(F_rebuilt)} at oidx={oidx}, r0={r0}")
 
-    # Verify ALL FOUR exact over-Q spectrum certificates ({orig, v1} x {1000003, 1000033})!
+        # Propagate F_rebuilt to ALL rp in orb_r and verify tau_3_v1 AND tau_3_decomp!
+        done_rp = set()
+        for s, sc in stab_G:
+            rp, sr = hecke_action_U3dbl_tilde(s, r0)
+            if rp in done_rp:
+                continue
+            done_rp.add(rp)
+            Fp = defaultdict(Fraction)
+            for ck, val in F_rebuilt.items():
+                ik, si = w4.act_cell(3, sr, ck)
+                Fp[ik] += Fraction(sc) * val * si
+            Fp = {k: v for k, v in Fp.items() if v != 0}
+            _require(Fp == t3_v["tau_3"][oidx][rp], f"Propagated Fp != tau_3_v1 at oidx={oidx}, rp={rp}")
+            # Also verify tau_3_decomp reconstructs Fp identically!
+            Fp_dec = defaultdict(Fraction)
+            for oi_t, g_t, c_fr in t3_v["tau_3_decomp"][oidx][rp]:
+                ck_t, sg_t = w4.act_cell(3, g_t, w4.ORBITS[3][oi_t]["key"])
+                Fp_dec[ck_t] += c_fr * sg_t
+            Fp_dec = {k: v for k, v in Fp_dec.items() if v != 0}
+            _require(Fp_dec == Fp, f"tau_3_decomp reconstruction failed at oidx={oidx}, rp={rp}")
+            propagated_slots.add((oidx, rp))
+        _require(done_rp == orb_r_rebuilt, f"Propagated branch set mismatch on oidx={oidx}, r0={r0}")
+    _require(seen_wit_orbits == set(expected_bad_orbits.keys()) and propagated_slots == expected_bad_slots,
+             "Pole-reduction witnesses failed to cover all 15 orbits / 22 slots!")
+    # Compare all 15 live witnesses directly against exported bad_slots_witness_summary!
+    live_wit_summary = [
+        {
+            "orbit": int(bw["oidx"]),
+            "rep_branch": int(bw["r0"]),
+            "branch_orbit": [int(x) for x in bw["orb_r"]],
+            "stab_order": int(len(bw["H_r0"])),
+            "m_prime": int(bw["m_prime"]),
+            "X_int_len": int(bw["X_int_len"]),
+            "F_old_len": int(bw["F_old_len"]),
+            "F_new_len": int(bw["F_new_len"]),
+        }
+        for bw in wits
+    ]
+    _require(live_wit_summary == pr_w["bad_slots_witness_summary"],
+             "Live bad_slots_witnesses summary mismatch vs exported witness archive!")
+    # Expand ALL 1,242 slots across BOTH orig and v1 to guarantee raw tau_3 == expanded tau_3_decomp everywhere!
+    n_slots_expanded = 0
+    for oidx in range(len(orbits_3)):
+        for r in range(R):
+            dec_o = defaultdict(Fraction)
+            for oi_t, g_t, c_fr in t3_o["tau_3_decomp"][oidx][r]:
+                ck_t, sg_t = w4.act_cell(3, g_t, w4.ORBITS[3][oi_t]["key"])
+                dec_o[ck_t] += c_fr * sg_t
+            dec_o = {k: v for k, v in dec_o.items() if v != 0}
+            _require(dec_o == t3_o["tau_3"][oidx][r], f"tau3_orig tau_3_decomp != tau_3 at (oidx={oidx}, r={r})")
+            if (oidx, r) not in expected_bad_slots:
+                _require(t3_v["tau_3"][oidx][r] == t3_o["tau_3"][oidx][r]
+                         and t3_v["tau_3_decomp"][oidx][r] == t3_o["tau_3_decomp"][oidx][r],
+                         f"Unmodified slot (oidx={oidx}, r={r}) changed unexpectedly!")
+            n_slots_expanded += 1
+    _require(n_slots_expanded == 1242, f"Expected 1242 slots expanded, got {n_slots_expanded}")
+    # Release large transfer dicts before live cochain operator assembly to reduce peak resident memory!
+    import gc
+    del t3_o, t3_v
+    gc.collect()
+
+    # LIVE OVER-Z DESCENT & RATIONAL 7x7 PROJECTION REPLAY ACROSS ALL FOUR SPECTRUM CERTS (Section 6.2)!
+    lib_dir = os.environ.get("SL4_LIB_DIR", src_dir)
+    lib_so = os.path.join(lib_dir, "libsl4_fast_mod3k.so")
+    _require(os.path.exists(lib_so), f"Missing {lib_so} for live spectrum descent replay")
+    ops = build_exact_cochain_operators(cache_dir=cache_dir, lib_path=lib_so)
+    n2, n3, n4 = ops["n2"], ops["n3"], ops["n4"]
+    D2_rows_z = ops["D2_rows_z"]
+    D3_rows_z = ops["D3_rows_z"]
+    Tr_rows_z = ops["Tr_rows_z"]
+
+    def _sparse_mat_mul_dense_cols(rows_z, cols_list):
+        # rows_z: list of [(c, v)] of len R_out; cols_list: list of K column vectors of len C_in -> R_out x K list
+        K = len(cols_list)
+        out = []
+        for row in rows_z:
+            out.append([sum(v * cols_list[k][c] for c, v in row) for k in range(K)])
+        return out
+
+    def _check_sparse_D3_S_D2(S_mat_np_or_rows, is_dense_np: bool):
+        # Verify D3 * S * D2 == 0 identically over Z!
+        # Compute M_D3S (n4 x n3) = D3 * S, then check (D3*S) * D2 == 0!
+        import numpy as np
+        if is_dense_np:
+            D3_dense = np.zeros((n4, n3), dtype=np.int64)
+            for r, row in enumerate(D3_rows_z):
+                for c, v in row:
+                    D3_dense[r, c] = v
+            D2_dense = np.zeros((n3, n2), dtype=np.int64)
+            for r, row in enumerate(D2_rows_z):
+                for c, v in row:
+                    D2_dense[r, c] = v
+            # Use exact Python object matmul via sparse rows to avoid any int64 overflow!
+            # Compute S_D2[:, c] or row-wise D3S:
+            # First compute D3 * S (n4 x n3) using sparse D3 rows (at most ~16 nnz per row -> exact in int64 since |S| <= 8e7, 16*8e7 < 2e9 << 2^63!)
+            D3S = np.zeros((n4, n3), dtype=np.int64)
+            for r, row in enumerate(D3_rows_z):
+                acc = np.zeros(n3, dtype=np.int64)
+                for c, v in row:
+                    acc += v * S_mat_np_or_rows[c]
+                D3S[r] = acc
+            # Now check D3S * D2 == 0 (max column nnz of D2 is tiny -> exact in int64: sum <= 30 * 2e9 = 6e10 << 9e18!)
+            D2_cols = [[] for _ in range(n2)]
+            for r, row in enumerate(D2_rows_z):
+                for c, v in row:
+                    D2_cols[c].append((r, v))
+            for c2 in range(n2):
+                acc = np.zeros(n4, dtype=np.int64)
+                for r3, v in D2_cols[c2]:
+                    acc += v * D3S[:, r3]
+                _require(not np.any(acc), f"Over-Z descent D3 * U_sc * D2 != 0 at col {c2}!")
+        else:
+            # S = Tr_rows_z (sparse, entries <= 40)
+            D3S = np.zeros((n4, n3), dtype=np.int64)
+            for r, row in enumerate(D3_rows_z):
+                for c, v in row:
+                    for c2, sv in S_mat_np_or_rows[c]:
+                        D3S[r, c2] += v * sv
+            D2_cols = [[] for _ in range(n2)]
+            for r, row in enumerate(D2_rows_z):
+                for c, v in row:
+                    D2_cols[c].append((r, v))
+            for c2 in range(n2):
+                acc = np.zeros(n4, dtype=np.int64)
+                for r3, v in D2_cols[c2]:
+                    acc += v * D3S[:, r3]
+                _require(not np.any(acc), f"Over-Z descent D3 * Tr_3'' * D2 != 0 at col {c2}!")
+
+    # Check universal D3 * S * D2 == 0 once for U_orig, U_v1, and Tr_3''!
+    _check_sparse_D3_S_D2(ops["U_orig"], True)
+    _check_sparse_D3_S_D2(ops["U_v1"], True)
+    _check_sparse_D3_S_D2(Tr_rows_z, False)
+
+    # Verify ALL FOUR exact over-Q spectrum certificates ({orig, v1} x {1000003, 1000033}) by live replay!
     sp_w = witness["spectrum_exact_Q"]
     sha_orig = sha256_file(p_orig)
     sha_v1 = sha256_file(p_v1)
     certs_checked = []
-    for tx_tag, exp_sha, exp_B in (("orig", sha_orig, int(sp_w["row_sum_bound_B_orig"])),
-                                   ("v1", sha_v1, int(sp_w["row_sum_bound_B_v1"]))):
+    for tx_tag, exp_sha, exp_B, exp_lcm, U_int in (
+        ("orig", sha_orig, ops["B_orig"], ops["lcm_orig"], ops["U_orig"]),
+        ("v1", sha_v1, ops["B_v1"], ops["lcm_v1"], ops["U_v1"]),
+    ):
+        _require(exp_B == int(sp_w[f"row_sum_bound_B_{tx_tag}"]) and 2 * exp_B < 1000000007,
+                 f"Recomputed row_sum_bound_B mismatch for {tx_tag}")
         for prime in (1000003, 1000033):
             fn = f"sl4_112_p3_spectrum_cert_{tx_tag}_P{prime}.pkl"
             fp = os.path.join(cache_dir, fn)
@@ -1886,17 +2587,73 @@ def check_spectrum_cache(flint, cache_dir: str, witness: dict) -> dict:
                 sc = pickle.load(f)
             _require(int(sc["P"]) == prime and sc["transfer_tag"] == tx_tag, f"Tag/prime mismatch in {fn}")
             _require(sc["transfer_sha256"] == exp_sha, f"Transfer SHA-256 mismatch in {fn}")
-            _require(int(sc["row_sum_bound_B"]) == exp_B and 2 * exp_B < 1000000007, f"row_sum_bound_B mismatch in {fn}")
-            _require(sc["descent_verified_Z"] is True and int(sc["rk_U27"]) == 5, f"Descent/rk_U27 failed in {fn}")
-            _require(sc["charpoly_Q"] == sp_w["charpoly_Q"] and sc["U_H_Q"] == sp_w["U_H_Q"] and sc["T_H_Q"] == sp_w["T_H_Q"],
-                     f"Spectrum cert matrix mismatch in {fn}")
+            _require(int(sc["lcm_den"]) == exp_lcm, f"lcm_den mismatch in {fn}: {sc.get('lcm_den')} != {exp_lcm}")
+            _require(int(sc["row_sum_bound_B"]) == exp_B, f"row_sum_bound_B mismatch in {fn}")
+            Z_rows = sc.get("Z_rows")
+            H_cols = sc.get("H_cols")
+            _require(isinstance(Z_rows, list) and len(Z_rows) == 7 and all(len(z) == n3 for z in Z_rows),
+                     f"Missing or malformed Z_rows in {fn}")
+            _require(isinstance(H_cols, list) and len(H_cols) == 7 and all(len(h) == n3 for h in H_cols),
+                     f"Missing or malformed H_cols in {fn}")
+            # Live verify Z * D2 == 0 and D3 * H == 0 over Z!
+            for zi, zv in enumerate(Z_rows):
+                acc_z = defaultdict(int)
+                for r, val in enumerate(zv):
+                    if val:
+                        for c, d2v in D2_rows_z[r]:
+                            acc_z[c] += val * d2v
+                _require(all(v == 0 for v in acc_z.values()), f"Z * D2 != 0 in {fn} row {zi}")
+            D3H = _sparse_mat_mul_dense_cols(D3_rows_z, H_cols)
+            _require(all(v == 0 for row in D3H for v in row), f"D3 * H != 0 in {fn}")
+            # Live verify D3 * S * H == 0 and Z * S * D2 == 0 for BOTH S = U_int and S = Tr_rows_z!
+            UH_cols = [[sum(int(U_int[r, c]) * H_cols[k][c] for c in range(n3) if U_int[r, c] != 0) for r in range(n3)] for k in range(7)]
+            TH_cols = [[sum(v * H_cols[k][c] for c, v in Tr_rows_z[r]) for r in range(n3)] for k in range(7)]
+            _require(all(v == 0 for row in _sparse_mat_mul_dense_cols(D3_rows_z, UH_cols) for v in row),
+                     f"Over-Z descent D3 * U_sc * H != 0 in {fn}")
+            _require(all(v == 0 for row in _sparse_mat_mul_dense_cols(D3_rows_z, TH_cols) for v in row),
+                     f"Over-Z descent D3 * Tr_3'' * H != 0 in {fn}")
+            for zi, zv in enumerate(Z_rows):
+                zu = [0] * n3
+                zt = [0] * n3
+                for r, val in enumerate(zv):
+                    if val:
+                        row_u = U_int[r]
+                        for c in range(n3):
+                            if row_u[c] != 0:
+                                zu[c] += val * int(row_u[c])
+                        for c, tv in Tr_rows_z[r]:
+                            zt[c] += val * tv
+                acc_zu = defaultdict(int)
+                acc_zt = defaultdict(int)
+                for r in range(n3):
+                    if zu[r]:
+                        for c, d2v in D2_rows_z[r]:
+                            acc_zu[c] += zu[r] * d2v
+                    if zt[r]:
+                        for c, d2v in D2_rows_z[r]:
+                            acc_zt[c] += zt[r] * d2v
+                _require(all(v == 0 for v in acc_zu.values()), f"Over-Z descent Z * U_sc * D2 != 0 in {fn} row {zi}")
+                _require(all(v == 0 for v in acc_zt.values()), f"Over-Z descent Z * Tr_3'' * D2 != 0 in {fn} row {zi}")
+            # Live recompute exact over-Q 7x7 matrices U_H = (1/k)(ZH)^{-1} Z U_sc H and T_H = (ZH)^{-1} Z Tr_3'' H!
+            ZH_q = flint.fmpq_mat([[flint.fmpq(sum(Z_rows[i][r] * H_cols[j][r] for r in range(n3)), 1) for j in range(7)] for i in range(7)])
+            _require(ZH_q.det() != 0, f"ZH singular in {fn}")
+            ZH_inv = ZH_q.inv()
+            ZUH_q = flint.fmpq_mat([[flint.fmpq(sum(Z_rows[i][r] * UH_cols[j][r] for r in range(n3)), exp_lcm) for j in range(7)] for i in range(7)])
+            ZTH_q = flint.fmpq_mat([[flint.fmpq(sum(Z_rows[i][r] * TH_cols[j][r] for r in range(n3)), 1) for j in range(7)] for i in range(7)])
+            U_H_live = ZH_inv * ZUH_q
+            T_H_live = ZH_inv * ZTH_q
+            U_H_pairs = [[[int(U_H_live[i, j].p), int(U_H_live[i, j].q)] for j in range(7)] for i in range(7)]
+            T_H_pairs = [[[int(T_H_live[i, j].p), int(T_H_live[i, j].q)] for j in range(7)] for i in range(7)]
+            _require(U_H_pairs == sc["U_H_Q"] and U_H_pairs == sp_w["U_H_Q"], f"Recomputed U_H_Q mismatch in {fn}")
+            _require(T_H_pairs == sc["T_H_Q"] and T_H_pairs == sp_w["T_H_Q"], f"Recomputed T_H_Q mismatch in {fn}")
             certs_checked.append(fn)
     return {
         "status": "PASS",
         "tau3_orig": [n_o, l_o, v_o],
         "tau3_v1": [n_v, l_v, v_v],
         "pole_witnesses_reconstructed": len(wits),
-        "spectrum_certs_verified": len(certs_checked),
+        "pole_slots_propagated_and_decomp_verified": len(propagated_slots),
+        "spectrum_certs_live_descent_and_Q_projected": len(certs_checked),
     }
 
 
@@ -2011,9 +2768,41 @@ def check_saturation_cache(flint, cache_dir: str, witness: dict) -> dict:
         for c, v in rd.items():
             col_d[c][r] = v
 
+    # Section 4.4 + Round 4 §3: Load exact over-Q pinned fixed-seed cert BEFORE unimodular elimination
+    # so the SINGLE unified numerator is verified across BOTH bases, all operators (D3, U_orig, U_v1, Z*Tr_3''),
+    # AND passed directly through ALL 1,153 saturated HNF cycle pairings over Z!
+    rat_seed_p = os.path.join(cache_dir, "sl4_p3_112_exact_rational_seed.pkl")
+    _require(os.path.exists(rat_seed_p), f"Missing required exact rational seed cert: {rat_seed_p}")
+    with open(rat_seed_p, "rb") as f:
+        rs = pickle.load(f)
+    den_Q = int(rs["den_Q"])
+    num_Q = [int(x) for x in rs["num_Q"]]
+    num_Q_alive = [int(x) for x in rs["num_Q_alive"]]
+    _require(den_Q > 0 and math.gcd(den_Q, 3) == 1 and den_Q.bit_length() == 1513,
+             f"Exact rational seed den_Q invalid (bits={den_Q.bit_length()}, gcd3={math.gcd(den_Q, 3)})")
+    _require(len(num_Q) == n3 and len(num_Q_alive) == n3 and num_Q[0] == den_Q, "Exact rational seed length/pivot mismatch")
+    _require(math.gcd(*[abs(x) for x in num_Q if x != 0]) == 1, "Exact rational seed num_Q is not primitive!")
+
+    src_dir = _load_src_env(cache_dir)
+    lib_dir = os.environ.get("SL4_LIB_DIR", src_dir)
+    lib_so = os.path.join(lib_dir, "libsl4_fast_mod3k.so")
+    _require(os.path.exists(lib_so), f"Missing {lib_so} for exact rational seed fixed-point check")
+    from sl4_exact_rational_seed import build_exact_cochain_operators
+    import numpy as np
+    ops_rat = build_exact_cochain_operators(cache_dir=cache_dir, lib_path=lib_so)
+    # Enforce EXACT single-numerator signed basis correspondence between num_Q (spectrum basis) and num_Q_alive (prep basis)!
+    for i_al, oid_al in enumerate(alive3):
+        key_al = tuple(orbs_G3[oid_al][:3])
+        bid_al, c_eff_al = ops_rat["bm3"][key_al]
+        ui_al = orbs_G3[oid_al][0]
+        exp_val_al = c_eff_al * ops_rat["lam_h_u"][ui_al] * num_Q[bid_al]
+        _require(num_Q_alive[i_al] == exp_val_al,
+                 f"Exact rational seed basis correspondence FAILED at i={i_al}, oid={oid_al}!")
+
     alive_r, alive_c = set(range(n3)), set(range(n2))
     unit_pivs = 0
     psi_vec = list(psi_orig)
+    rat_vec = list(num_Q_alive)
     MOD24 = 3 ** 24
     phi0_vec = [int(P["Phi0_full"][oid]) % MOD24 for oid in alive3]
     while True:
@@ -2053,9 +2842,11 @@ def check_saturation_cache(flint, cache_dir: str, witness: dict) -> dict:
             del row_d[r][pc_i]
         p_psi = psi_vec[pr_i]
         p_phi0 = phi0_vec[pr_i]
+        p_rat = rat_vec[pr_i]
         for r, rv in pcol.items():
             fac = rv * pv
             psi_vec[r] -= fac * p_psi
+            rat_vec[r] -= fac * p_rat
             phi0_vec[r] = (phi0_vec[r] - fac * p_phi0) % MOD24
             rd = row_d[r]
             for c, cv in prow.items():
@@ -2145,6 +2936,61 @@ def check_saturation_cache(flint, cache_dir: str, witness: dict) -> dict:
     _require(U_q * v_H3 == v_H3, "Exact over-Q check FAILED: U_3'' [Psi_prim] != [Psi_prim] in H^3!")
     _require(all((T_q * v_H3)[i, 0] == 0 for i in range(7)), "Exact over-Q check FAILED: Tr_3'' [Psi_prim] != 0 in H^3!")
 
+    # Section 4.4 + Round 4 §3: Verify D3, U_v1, U_orig, direct Z*Tr_3'', cold mod-3^24 match,
+    # AND direct exact over-Z pairings across ALL 1,153 saturated HNF cycles on the unified numerator!
+    # Check D3 * num_Q == 0 (spectrum basis) AND D3 * num_Q_alive == 0 (prep basis)!
+    for r4_i, row4 in enumerate(ops_rat["D3_rows_z"]):
+        _require(sum(v * num_Q[c] for c, v in row4) == 0, f"Exact rational seed D3 * num_Q != 0 at row {r4_i}")
+    al3_idx = {oid: i for i, oid in enumerate(alive3)}
+    for oid4 in P["alive4"]:
+        s4_r = sum(coef * num_Q_alive[al3_idx[oid3]] for coef, _, oid3 in P["bdy4_terms"][oid4] if oid3 in al3_idx)
+        _require(s4_r == 0, f"Exact rational seed D3 * num_Q_alive != 0 at oid4={oid4}")
+    # Check mod 3^24 equality against cold seed Phi0_full across all 2,584 alive + 142 dead orbits!
+    seed_piv = int(P["Phi0_full"][alive3[0]]) % MOD24
+    _require(num_Q_alive[0] % 3 != 0, "num_Q_alive[0] divisible by 3")
+    sc_rat = (seed_piv * pow(num_Q_alive[0] % MOD24, -1, MOD24)) % MOD24
+    rebuilt_phi0 = [((x % MOD24) * sc_rat) % MOD24 for x in num_Q_alive]
+    _require(rebuilt_phi0 == [int(P["Phi0_full"][o]) % MOD24 for o in alive3],
+             "Exact rational fixed seed mod 3^24 != cold seed Phi0_full!")
+    alive3_set = set(alive3)
+    _require(all(int(P["Phi0_full"][o]) == 0 for o in range(len(P["Phi0_full"])) if o not in alive3_set),
+             "Nonzero dead orbit in Phi0_full")
+    # Replay exact over-Z fixed-point equations U_v1 * num_Q == k_v1 * num_Q and U_orig * num_Q == k_orig * num_Q!
+    for lbl_u, U_m, k_m in (("v1", ops_rat["U_v1"], ops_rat["lcm_v1"]), ("orig", ops_rat["U_orig"], ops_rat["lcm_orig"])):
+        for r_i in range(n3):
+            row_u = U_m[r_i]
+            nz_c = np.nonzero(row_u)[0]
+            s_u = sum(int(row_u[c_i]) * num_Q[c_i] for c_i in nz_c)
+            _require(s_u == k_m * num_Q[r_i], f"Exact rational seed U_{lbl_u} * num_Q != {k_m} * num_Q at row {r_i}")
+    # Replay DIRECT trace identity Z * (Tr_3'' * num_Q) == 0 over Z!
+    Tr_num_Q = [sum(v * num_Q[c] for c, v in row_tr) for row_tr in ops_rat["Tr_rows_z"]]
+    for zi, z_row in enumerate(Z_rows):
+        _require(sum(z_row[r_i] * Tr_num_Q[r_i] for r_i in range(n3)) == 0,
+                 f"Direct trace identity Z[{zi}] * Tr_3'' * num_Q != 0 over Z!")
+    # Direct exact over-Z pairings of the unified rational seed across ALL 1,153 saturated HNF cycles!
+    # (Annihilation by all 1,153 saturated cycles characterizes sat_Z(im(D_2)), certifying exact equality
+    # of classes in H^3_{cell,tf} = ker(D_3)/sat_Z(im(D_2)) and exact period Omega_Q over Q.)
+    om_q_num = int(rs["omega_Q_num"])
+    om_q_den = int(rs["omega_Q_den"])
+    _require(om_q_den > 0 and (om_q_den % 3) != 0, "Invalid omega_Q_den")
+    om_mod24_chk = ((om_q_num % MOD24) * pow(om_q_den % MOD24, -1, MOD24)) % MOD24
+    _require(om_mod24_chk == 269510577936 and (om_mod24_chk // 3) == 89836859312,
+             f"Exact rational period mod 3^24 mismatch: {om_mod24_chk}")
+    psi_pairs_all = [a for a, _ in pairs]
+    rat_pairs_all = sat_pairings(rat_vec)
+    _require(len(rat_pairs_all) == 1153, f"Expected 1153 rational cycle pairings, got {len(rat_pairs_all)}")
+    for idx_c in range(1153):
+        lhs_q = 576 * seed_piv * om_q_den * rat_pairs_all[idx_c]
+        rhs_q = num_Q_alive[0] * om_q_num * psi_pairs_all[idx_c]
+        _require(lhs_q == rhs_q, f"Direct exact over-Z rational pairing failed at saturated cycle {idx_c}!")
+    # Cross-check proportional class in H^3(Gamma, Q; eps) via (Z H)^{-1} Z as well!
+    num_spec = [lam_h_u[orbs_G3[oid][0]] * num_Q_alive[i] for i, oid in enumerate(alive3)]
+    Znum_q = flint.fmpq_mat([[flint.fmpq(sum(Z_rows[i][r] * num_spec[r] for r in range(n3)), 1) for j in range(1)] for i in range(7)])
+    v_num_H3 = ZH_q.inv() * Znum_q
+    ratio_expected = flint.fmpq(om_q_num * num_Q_alive[0], 576 * seed_piv * om_q_den)
+    _require(all(v_num_H3[i, 0] == ratio_expected * v_H3[i, 0] for i in range(7)),
+             "Exact rational fixed seed class != (Omega_Q / 576) * [Psi_prim] in H^3(Gamma, Q; eps)!")
+
     return {
         "status": "PASS",
         "D2_rank_Z": rk_D2,
@@ -2155,22 +3001,36 @@ def check_saturation_cache(flint, cache_dir: str, witness: dict) -> dict:
         "saturated_nonzero_cycles": len(nz_a),
         "saturated_period_mod_3_pow": K_chk,
         "exact_Q_hecke_eigenclass_U1_kerT": True,
+        "exact_Q_fixed_seed_den_bits": den_Q.bit_length(),
+        "exact_Q_direct_1153_cycle_pairings_Z": True,
+        "exact_Q_direct_Z_Tr3_zero": True,
+        "exact_Q_period_mod_3_24": om_mod24_chk,
     }
 
 
 def check_lifts_live_cpu(cache_dir: str, results_dir: str, witness: dict) -> dict:
     """LIVE CPU RECOMPUTATION (NO GPU NEEDED!) from published results/Phi_M12_cert.npz + prep_v1:
-      1. Recompute prep_v1_fp, validate array dtypes/shapes/bounds, verify deg-0 seed specialization,
-      2. Exact streamed 3*Phi - 3*U_3''(Phi) mod 3^24 fixed-point residual (BOTH deg=0 and deg>=1),
-      3. Exact delta^3(Phi) across all 1,719 4-cell orbits,
-      4. Exact stabilizer equivariance across all 4,338 non-identity stabilizer checks!"""
+      1. Recompute prep_v1_fp & prep_v1_complete_fp, check keyed LU metadata, validate bounds & C negative controls,
+      2. Verify deg-0 seed specialization and O[:, :, 1:] == B[:, 0, 1:] == 0 (mod 3) divisibility,
+      3. Exact streamed S_12 residual 3*Phi - S_12(Phi) mod 3^24 (deg-0 24/24, higher 22/24, orbit 1379 col 1),
+      4. Dual verification of directly composed D_12 regression at orbit 1379 col 1 (102514006215 / 272858815512, v3=15)
+         via BOTH C apply_composed_U3_orbits_mod3k AND independent pure-Python multinomial expansion,
+      5. Exact delta^3(Phi) across all 1,719 4-cell orbits,
+      6. Exact stabilizer equivariance across all 4,338 non-identity stabilizer checks!"""
     import numpy as np
     src_dir = _load_src_env(cache_dir)
-    from sl4_p3_112_prep_v1 import compute_prep_v1_fp
+    from sl4_p3_112_prep_v1 import (
+        compute_prep_v1_fp, compute_prep_v1_complete_fp,
+        validate_lu_metadata, validate_hecke_csr_arrays,
+    )
     lib_dir = os.environ.get("SL4_LIB_DIR", src_dir)
     cpu_so = os.path.join(lib_dir, "libsl4_fast_mod3k.so")
     _require(os.path.exists(cpu_so), f"Missing compiled CPU shared library {cpu_so} (compile src/sl4_fast_mod3k.c)")
     cpu = ctypes.CDLL(cpu_so)
+    cpu.apply_streamed_U3_mod3k.restype = ctypes.c_int
+    cpu.apply_composed_U3_orbits_mod3k.restype = ctypes.c_int
+    cpu.build_subblock_U3_mod3k.restype = ctypes.c_int
+    cpu.build_subblock_sel_U3_mod3k.restype = ctypes.c_int
     cp = lambda a: a.ctypes.data_as(ctypes.c_void_p)
     MOD = 3 ** 24
 
@@ -2197,8 +3057,79 @@ def check_lifts_live_cpu(cache_dir: str, results_dir: str, witness: dict) -> dic
     with open(os.path.join(cache_dir, "sl4_p3_112_prep_v1.pkl"), "rb") as f:
         P = pickle.load(f)
     recomp_fp = compute_prep_v1_fp(P)
+    recomp_full_fp = compute_prep_v1_complete_fp(P)
     _require(recomp_fp == str(P.get("prep_v1_fp", "")) and recomp_fp == str(witness["prep_v1_fp"]),
              "Recomputed prep_v1_fp mismatch in check_lifts_live_cpu")
+    _require(recomp_full_fp == str(witness["prep_v1_complete_fp"]),
+             "Recomputed prep_v1_complete_fp mismatch in check_lifts_live_cpu")
+
+    # Verify keyed dL=1 and dL=2 LU metadata files via shared strict validator (scalar/vector dtypes, shapes, ranges, histograms)!
+    fp_tag = recomp_fp[:16]
+    for dL in (1, 2):
+        meta_p = os.path.join(cache_dir, f"lu_sl4_112_p3_v1_dL{dL}_{fp_tag}_meta.npz")
+        lu_info = validate_lu_metadata(meta_p, dL, recomp_fp, expected_n_orb=int(P["n_orb3"]), expected_mod=MOD)
+        dim_val = witness["gpu_lifts"]["lu_summary"][f"dL{dL}"].get("dim")
+        _require(type(dim_val) is int and lu_info["NL"] == dim_val
+                 and lu_info["piv_v_hist"] == witness["gpu_lifts"]["lu_summary"][f"dL{dL}"]["piv_v_hist"]
+                 and lu_info["row_v3_hist"] == witness["gpu_lifts"]["lu_summary"][f"dL{dL}"]["row_v3_hist"]
+                 and lu_info["max_pv"] == int(witness["gpu_lifts"]["lu_summary"][f"dL{dL}"]["max_pv"])
+                 and lu_info["sum_pv"] == int(witness["gpu_lifts"]["lu_summary"][f"dL{dL}"]["sum_pv"]),
+                 f"LU dL={dL} summary mismatch vs exported witness")
+
+    # Verify structural O and B mod-3 column divisibility proving v_3((S_M - D_M) X) >= M + 3!
+    O_mats = P["slot_outer_m16"].reshape(-1, 4, 4)
+    B_mats = P["tau_delta_m16"].reshape(-1, 4, 4)
+    _require(bool(np.all((O_mats[:, :, 1:] % 3) == 0)), "Outer matrices O cols 1..3 not all div by 3!")
+    _require(bool(np.all((B_mats[:, 0, 1:] % 3) == 0)), "Transfer matrices B row 0 cols 1..3 not all div by 3!")
+
+    # Verify C API rejects out-of-bounds subblock dims (M_sub=4), 26-branch CSR, tau_wt=40, and tau_oit=4 (Section 6.5 + Round 4 §5)!
+    z64 = np.zeros(16, dtype=np.uint64)
+    z32 = np.zeros(16, dtype=np.int32)
+    rc_bad_sub = cpu.build_subblock_U3_mod3k(
+        1, 1, 4, 20, 3, cp(z32), ctypes.c_uint64(3),
+        cp(z32), cp(z32), cp(z32), cp(z32), cp(z32), cp(z32), cp(z64),
+        cp(z64), cp(z64), cp(z64), cp(z32), cp(z64), cp(z64), cp(z32), cp(z32),
+        cp(z64), cp(z32), cp(z64), cp(z32), cp(z64), cp(z64),
+    )
+    rc_bad_sel = cpu.build_subblock_sel_U3_mod3k(
+        1, 1, 4, 20, 3, cp(z32), ctypes.c_uint64(3),
+        cp(z32), cp(z32), cp(z32), cp(z32), cp(z32), cp(z32), cp(z64),
+        cp(z64), cp(z64), cp(z64), cp(z32), cp(z64), cp(z64), cp(z32), cp(z32),
+        cp(z64), cp(z32), cp(z64), cp(z32), cp(z64), cp(z64),
+    )
+    _require(rc_bad_sub < 0 and rc_bad_sel < 0, f"C subblock API failed to reject M_sub=4: {rc_bad_sub}, {rc_bad_sel}")
+    t_pi = np.array([0], dtype=np.int32)
+    t_sp26 = np.array([0, 26], dtype=np.int32)
+    t_sp27 = np.array([0, 27], dtype=np.int32)
+    t_oids = np.zeros(27, dtype=np.int32)
+    t_I16 = np.array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1], dtype=np.uint64)
+    t_out = np.tile(t_I16, (27, 1))
+    t_r0 = np.ones(27, dtype=np.uint8)
+    t_r1 = np.full(27, 2, dtype=np.uint8)
+    t_osc = np.ones(27, dtype=np.uint64)
+    t_tp = np.array([0, 1], dtype=np.int32)
+    t_gt = np.array([[1, 2, 4, 8]], dtype=np.uint8)
+    t_wt0 = np.array([0], dtype=np.int32); t_wt40 = np.array([40], dtype=np.int32)
+    t_oi0 = np.array([0], dtype=np.int32); t_oi4 = np.array([4], dtype=np.int32)
+    t_cm = np.array([1], dtype=np.uint64)
+    t_ui = np.zeros(256, dtype=np.int32); t_ul = np.ones(256, dtype=np.uint64)
+    t_W = np.ones((16800, 1), dtype=np.uint64); t_V = np.zeros((1, 1), dtype=np.uint64)
+    rc_26 = cpu.apply_streamed_U3_mod3k(
+        1, 1, 1, 1, cp(t_pi), cp(t_pi), cp(t_pi), cp(t_pi),
+        cp(t_sp26), cp(t_oids), cp(t_out), cp(t_r0), cp(t_r1), cp(t_osc),
+        cp(t_tp), cp(t_I16), cp(t_gt), cp(t_wt0), cp(t_oi0), cp(t_cm), cp(t_ui), cp(t_ul), cp(t_W), cp(t_V)
+    )
+    rc_wt = cpu.apply_streamed_U3_mod3k(
+        1, 1, 1, 1, cp(t_pi), cp(t_pi), cp(t_pi), cp(t_pi),
+        cp(t_sp27), cp(t_oids), cp(t_out), cp(t_r0), cp(t_r1), cp(t_osc),
+        cp(t_tp), cp(t_I16), cp(t_gt), cp(t_wt40), cp(t_oi0), cp(t_cm), cp(t_ui), cp(t_ul), cp(t_W), cp(t_V)
+    )
+    rc_oi = cpu.apply_streamed_U3_mod3k(
+        1, 1, 1, 1, cp(t_pi), cp(t_pi), cp(t_pi), cp(t_pi),
+        cp(t_sp27), cp(t_oids), cp(t_out), cp(t_r0), cp(t_r1), cp(t_osc),
+        cp(t_tp), cp(t_I16), cp(t_gt), cp(t_wt0), cp(t_oi4), cp(t_cm), cp(t_ui), cp(t_ul), cp(t_W), cp(t_V)
+    )
+    _require(rc_26 < 0 and rc_wt < 0 and rc_oi < 0, f"C streamed API failed contract guards: 26={rc_26}, wt40={rc_wt}, oit4={rc_oi}")
 
     npz = np.load(os.path.join(results_dir, "Phi_M12_cert.npz"), allow_pickle=False)
     Phi = np.ascontiguousarray(npz["Phi"], dtype=np.uint64)
@@ -2220,16 +3151,14 @@ def check_lifts_live_cpu(cache_dir: str, results_dir: str, witness: dict) -> dic
             Phi_pkl = pickle.load(f)
         _require(np.array_equal(Phi, np.asarray(Phi_pkl["Phi"], dtype=np.uint64)), "Phi_M12_cert.npz != cache Phi_M12.pkl")
 
-    # Validate array bounds before crossing C API!
-    n_orb = int(P["n_orb3"])
-    n_slots = int(P["n_slots"])
+    # Validate ALL Hecke CSR, LUT, and state arrays/endpoints/contiguity before crossing C API!
+    csr = validate_hecke_csr_arrays(P, expected_mod=MOD)
+    n_orb = csr["n_orb"]
+    n_slots = csr["n_slots"]
     _require(n_orb == 2726 and n_slots == 1242, f"Unexpected n_orb={n_orb}, n_slots={n_slots}")
-    st_col_oid = np.ascontiguousarray(P["st_col_oid"], dtype=np.int32)
-    st_sgn = np.ascontiguousarray(P["st_sgn"], dtype=np.int8)
-    st_mats16 = np.ascontiguousarray(P["st_mats16"], dtype=np.uint64)
-    _require(st_col_oid.ndim == 1 and int(np.min(st_col_oid)) >= 0 and int(np.max(st_col_oid)) < n_orb, "st_col_oid out of range")
-    _require(st_mats16.shape == (len(st_col_oid), 16) and int(np.max(st_mats16)) < MOD, "st_mats16 shape/range error")
-    _require(len(P["slot_oid_ptr"]) == n_slots + 1 and len(P["tau_ptr"]) == n_slots + 1, "CSR pointer length mismatch")
+    st_col_oid = csr["st_col_oid"]
+    st_sgn = csr["st_sgn"]
+    st_mats16 = csr["st_mats16"]
 
     # Build triple index map (pi, pj, pk, pgrid) matching apply_vec_batch_mod3k / apply_streamed_U3_mod3k
     triples = [(i, j, d - i - j) for d in range(M_deg) for i in range(d + 1) for j in range(d - i + 1)]
@@ -2299,7 +3228,7 @@ def check_lifts_live_cpu(cache_dir: str, results_dir: str, witness: dict) -> dic
 
     # 1. LIVE CPU streamed 3*U_3''(Phi) and residual 3*Phi - 3*U_3''(Phi) mod 3^24 (BOTH deg=0 and deg>=1)!
     t_res = time.time()
-    n_states = len(st_col_oid)
+    n_states = csr["n_states"]
     W_state = np.zeros((n_states, D), dtype=np.uint64)
     cpu.apply_vec_batch_mod3k(
         ctypes.c_int(n_states), cp(st_mats16), cp(st_col_oid),
@@ -2312,33 +3241,136 @@ def check_lifts_live_cpu(cache_dir: str, results_dir: str, witness: dict) -> dic
         W_neg = W_state[neg_mask]
         W_state[neg_mask] = np.where(W_neg == 0, np.uint64(0), np.uint64(MOD) - W_neg)
     Y = np.zeros((n_orb, D), dtype=np.uint64)
-    cpu.apply_streamed_U3_mod3k(
+    rc_stream = cpu.apply_streamed_U3_mod3k(
         ctypes.c_int(n_orb), ctypes.c_int(n_slots), ctypes.c_int(M_deg), ctypes.c_int(D),
         cp(pi), cp(pj), cp(pk), cp(pgrid),
-        cp(np.ascontiguousarray(P["slot_oid_ptr"], dtype=np.int32)),
-        cp(np.ascontiguousarray(P["slot_oids"], dtype=np.int32)),
-        cp(np.ascontiguousarray(P["slot_outer_m16"], dtype=np.uint64)),
-        cp(np.ascontiguousarray(P["slot_gr_r0"], dtype=np.uint8)),
-        cp(np.ascontiguousarray(P["slot_gr_r1"], dtype=np.uint8)),
-        cp(np.ascontiguousarray(P["slot_orb_scale"], dtype=np.uint64)),
-        cp(np.ascontiguousarray(P["tau_ptr"], dtype=np.int32)),
-        cp(np.ascontiguousarray(P["tau_delta_m16"], dtype=np.uint64)),
-        cp(np.ascontiguousarray(P["tau_gt_rows"], dtype=np.uint8)),
-        cp(np.ascontiguousarray(P["tau_wt"], dtype=np.int32)),
-        cp(np.ascontiguousarray(P["tau_oit"], dtype=np.int32)),
-        cp(np.ascontiguousarray(P["tau_cmod"], dtype=np.uint64)),
-        cp(np.ascontiguousarray(P["u_lut_idx"], dtype=np.int32)),
-        cp(np.ascontiguousarray(P["u_lut_lam"], dtype=np.uint64)),
+        cp(csr["slot_oid_ptr"]), cp(csr["slot_oids"]), cp(csr["slot_outer_m16"]),
+        cp(csr["slot_gr_r0"]), cp(csr["slot_gr_r1"]), cp(csr["slot_orb_scale"]),
+        cp(csr["tau_ptr"]), cp(csr["tau_delta_m16"]), cp(csr["tau_gt_rows"]),
+        cp(csr["tau_wt"]), cp(csr["tau_oit"]), cp(csr["tau_cmod"]),
+        cp(csr["u_lut_idx"]), cp(csr["u_lut_lam"]),
         cp(W_state), cp(Y),
     )
+    _require(rc_stream == 0, f"apply_streamed_U3_mod3k failed rc={rc_stream}")
     SD_Phi = (np.uint64(SD) * Phi) % np.uint64(MOD)
     res_arr = (SD_Phi + np.uint64(MOD) - Y) % np.uint64(MOD)
     live_min_res_deg0 = min_v3_arr(res_arr[:, 0], 24)
     _require(live_min_res_deg0 == 24, f"LIVE CPU deg-0 residual {live_min_res_deg0} != 24")
     live_min_res = min_v3_arr(res_arr[:, 1:], 24)
     expected_res = int(witness["gpu_lifts"]["M_runs"]["M12"]["min_res_scaled"])
-    _require(live_min_res == expected_res, f"LIVE CPU residual {live_min_res} != witness {expected_res}")
+    _require(live_min_res == expected_res, f"LIVE CPU streamed residual {live_min_res} != witness {expected_res}")
+    # Verify Section 3 orbit-1379 col-1 streamed residual!
+    _require(int(res_arr[1379, 1]) == 219667417263, f"Orbit 1379 col 1 streamed residual mismatch: {int(res_arr[1379, 1])}")
     dt_res = time.time() - t_res
+
+    # 1b. Section 3 DUAL VERIFICATION of directly composed D_12 regression at orbit 1379, col 1 (z_3):
+    #     Method 1: C apply_composed_U3_orbits_mod3k (O*B*C mod 3^24 -> single truncation)
+    #     Method 2: Pure-Python integer multinomial expansion of (O*B*C) . z_3 (ZERO C moment calls!)
+    t_oid_arr = np.array([1379], dtype=np.int32)
+    D12_1379_c = np.zeros((1, D), dtype=np.uint64)
+    rc_comp = cpu.apply_composed_U3_orbits_mod3k(
+        1, cp(t_oid_arr), ctypes.c_int(n_orb), ctypes.c_int(n_slots), ctypes.c_int(n_states),
+        ctypes.c_int(M_deg), ctypes.c_int(D),
+        cp(pi), cp(pj), cp(pk), cp(pgrid),
+        cp(csr["slot_oid_ptr"]), cp(csr["slot_oids"]), cp(csr["slot_outer_m16"]),
+        cp(csr["slot_gr_r0"]), cp(csr["slot_gr_r1"]), cp(csr["slot_orb_scale"]),
+        cp(csr["tau_ptr"]), cp(csr["tau_delta_m16"]), cp(csr["tau_gt_rows"]),
+        cp(csr["tau_wt"]), cp(csr["tau_oit"]), cp(csr["tau_cmod"]),
+        cp(csr["u_lut_idx"]), cp(csr["u_lut_lam"]),
+        cp(st_col_oid), cp(np.ascontiguousarray(st_sgn, dtype=np.int32)), cp(st_mats16),
+        cp(Phi), cp(D12_1379_c),
+    )
+    _require(rc_comp == 0, f"apply_composed_U3_orbits_mod3k failed rc={rc_comp}")
+    d12_c_val = int(D12_1379_c[0, 1])
+    res_d12_c = (3 * int(Phi[1379, 1]) - d12_c_val) % MOD
+    _require(d12_c_val == 102514006215 and res_d12_c == 272858815512 and v3_int(res_d12_c, 24) == 15,
+             f"C composed orbit-1379 regression mismatch: D12={d12_c_val}, res={res_d12_c}")
+
+    # Independent pure-Python integer multinomial expansion for orbit 1379, col 1 = z_3 (ZERO C calls!):
+    facts = [math.factorial(k) for k in range(M_deg + 1)]
+    mult_c = [facts[i + j + k] // (facts[i] * facts[j] * facts[k]) for (i, j, k) in triples]
+    prev_i = [pgrid[(i - 1) * M_deg * M_deg + j * M_deg + k] if i > 0 else -1 for (i, j, k) in triples]
+    prev_j = [pgrid[i * M_deg * M_deg + (j - 1) * M_deg + k] if j > 0 else -1 for (i, j, k) in triples]
+    prev_k = [pgrid[i * M_deg * M_deg + j * M_deg + (k - 1)] if k > 0 else -1 for (i, j, k) in triples]
+    # Collect all prepared terms for orbit 1379 and compute exact row-1 expansion via vectorized numpy object/uint64?
+    # Pure Python integer arithmetic on the 6,945 terms (exploiting a1, a2, a3 divisible by 3 -> exact pow tables):
+    acc_py = 0
+    n_terms_1379 = 0
+    s_oid_ptr = P["slot_oid_ptr"]; s_oids = P["slot_oids"]
+    s_outer = P["slot_outer_m16"]; s_r0 = P["slot_gr_r0"]; s_r1 = P["slot_gr_r1"]; s_osc = P["slot_orb_scale"]
+    t_ptr = P["tau_ptr"]; t_delta = P["tau_delta_m16"]; t_gt = P["tau_gt_rows"]
+    t_wt = P["tau_wt"]; t_oit = P["tau_oit"]; t_cmod = P["tau_cmod"]
+    u_li = P["u_lut_idx"]; u_ll = P["u_lut_lam"]
+    st_co = P["st_col_oid"]; st_sg = P["st_sgn"]; st_m = P["st_mats16"]
+    Phi_lists = [[int(x) for x in Phi[r_]] for r_ in range(n_orb)]
+    for s_i in range(n_slots):
+        for pidx_i in range(int(s_oid_ptr[s_i]), int(s_oid_ptr[s_i + 1])):
+            if int(s_oids[pidx_i]) != 1379:
+                continue
+            Om = [int(x) for x in s_outer[pidx_i]]
+            m0_i, m1_i = int(s_r0[pidx_i]), int(s_r1[pidx_i])
+            osc_i = int(s_osc[pidx_i])
+            for t_i in range(int(t_ptr[s_i]), int(t_ptr[s_i + 1])):
+                grw_i = t_gt[t_i]
+                v0_i = ((m0_i & 1) and int(grw_i[0]) or 0) ^ ((m0_i & 2) and int(grw_i[1]) or 0) ^ ((m0_i & 4) and int(grw_i[2]) or 0) ^ ((m0_i & 8) and int(grw_i[3]) or 0)
+                v1_i = ((m1_i & 1) and int(grw_i[0]) or 0) ^ ((m1_i & 2) and int(grw_i[1]) or 0) ^ ((m1_i & 4) and int(grw_i[2]) or 0) ^ ((m1_i & 8) and int(grw_i[3]) or 0)
+                key_i = (v0_i << 4) | v1_i
+                ui_i = int(u_li[key_i])
+                st_i = (ui_i * 40 + int(t_wt[t_i])) * 4 + int(t_oit[t_i])
+                col_oid_i = int(st_co[st_i])
+                if col_oid_i < 0:
+                    continue
+                ct_i = int(t_cmod[t_i])
+                if int(u_ll[key_i]) != 1:
+                    ct_i = (MOD - ct_i) % MOD
+                if osc_i != 1:
+                    ct_i = (MOD - ct_i) % MOD
+                if int(st_sg[st_i]) < 0:
+                    ct_i = (MOD - ct_i) % MOD
+                if ct_i == 0:
+                    continue
+                n_terms_1379 += 1
+                Bm = [int(x) for x in t_delta[t_i]]
+                Cm = [int(x) for x in st_m[st_i]]
+                # Only rows 0 and 3 of OBC are needed for coordinate z_3!
+                # Compute rows 0 and 3 of OB first, then rows 0 and 3 of OBC!
+                ob0 = [sum(Om[k] * Bm[k * 4 + j] for k in range(4)) % MOD for j in range(4)]
+                ob3 = [sum(Om[12 + k] * Bm[k * 4 + j] for k in range(4)) % MOD for j in range(4)]
+                r0_m = [sum(ob0[k] * Cm[k * 4 + j] for k in range(4)) % MOD for j in range(4)]
+                r3_m = [sum(ob3[k] * Cm[k * 4 + j] for k in range(4)) % MOD for j in range(4)]
+                ia = pow(r0_m[0], -1, MOD)
+                a1 = (-r0_m[1] * ia) % MOD
+                a2 = (-r0_m[2] * ia) % MOD
+                a3 = (-r0_m[3] * ia) % MOD
+                c0 = (r3_m[0] * ia) % MOD
+                c1 = (r3_m[1] * ia) % MOD
+                c2 = (r3_m[2] * ia) % MOD
+                c3 = (r3_m[3] * ia) % MOD
+                p1 = [1] * M_deg; p2 = [1] * M_deg; p3 = [1] * M_deg
+                for e_ in range(1, M_deg):
+                    p1[e_] = (p1[e_ - 1] * a1) % MOD
+                    p2[e_] = (p2[e_ - 1] * a2) % MOD
+                    p3[e_] = (p3[e_ - 1] * a3) % MOD
+                # G[idx] = [z^{i,j,k}] 1 / (1 - a1 z1 - a2 z2 - a3 z3)
+                G = [(mult_c[idx_] * p1[i_] * p2[j_] * p3[k_]) % MOD for idx_, (i_, j_, k_) in enumerate(triples)]
+                phi_v = Phi_lists[col_oid_i]
+                dot_i = 0
+                for idx_ in range(D):
+                    coeff_idx = c0 * G[idx_]
+                    pi_ = prev_i[idx_]
+                    if pi_ >= 0:
+                        coeff_idx += c1 * G[pi_]
+                    pj_ = prev_j[idx_]
+                    if pj_ >= 0:
+                        coeff_idx += c2 * G[pj_]
+                    pk_ = prev_k[idx_]
+                    if pk_ >= 0:
+                        coeff_idx += c3 * G[pk_]
+                    dot_i += (coeff_idx % MOD) * phi_v[idx_]
+                acc_py = (acc_py + ct_i * (dot_i % MOD)) % MOD
+    _require(n_terms_1379 == 6945, f"Orbit 1379 term count {n_terms_1379} != 6945")
+    _require(acc_py == d12_c_val == 102514006215,
+             f"Pure-Python multinomial orbit-1379 D_12 mismatch: py={acc_py} vs C={d12_c_val}")
 
     # 2. LIVE CPU delta^3(Phi) across ALL 1,719 4-cell orbits!
     t_b4 = time.time()
@@ -2401,10 +3433,15 @@ def check_lifts_live_cpu(cache_dir: str, results_dir: str, witness: dict) -> dic
     return {
         "status": "PASS",
         "c_lib_selftest_C1_2_and_Fil6": True,
-        "prep_v1_fp_recomputed_match": True,
+        "c_api_bounds_negative_control": True,
+        "prep_v1_fp_and_complete_fp_match": True,
+        "lu_meta_dL1_dL2_fp_and_hist_match": True,
+        "outer_and_B_col_div3": True,
         "deg0_seed_specialization_exact": True,
-        "live_min_res_deg0": live_min_res_deg0,
-        "live_min_res_scaled": live_min_res,
+        "live_streamed_min_res_deg0": live_min_res_deg0,
+        "live_streamed_min_res_scaled": live_min_res,
+        "orbit_1379_col1_D12_C_and_py_multinomial_match": True,
+        "orbit_1379_col1_D12_res_v3": 15,
         "live_min_b4_unscaled": live_b4,
         "live_min_stab_unscaled": live_stab,
         "n_bdy4_orbits_checked": n_orb4,
@@ -2413,7 +3450,7 @@ def check_lifts_live_cpu(cache_dir: str, results_dir: str, witness: dict) -> dic
     }
 
 
-def check_integrals_cache(cache_dir: str, results_dir: str, witness: dict, all_tori: bool = False) -> dict:
+def check_integrals_cache(flint, cache_dir: str, results_dir: str, witness: dict, all_tori: bool = False) -> dict:
     import numpy as np
     _load_src_env(cache_dir)
     import sl4_w4_engine as w4
@@ -2437,8 +3474,8 @@ def check_integrals_cache(cache_dir: str, results_dir: str, witness: dict, all_t
         Gs, Ps, Fs, T = td["Gs"], td["Ps"], td["Fs"], td["T"]
         for i in range(3):
             bP = w4.partial_W(1, Ps[i])
-            g_v0, _ = w4.act_cell(0, Gs[i], w4.V0_KEY)
-            exp_bP = {w4.V0_KEY: Fraction(1), g_v0: Fraction(-1)}
+            g_v0, sg = w4.act_cell(0, Gs[i], w4.V0_KEY)
+            exp_bP = {g_v0: Fraction(sg), w4.V0_KEY: Fraction(-1)}
             _require(bP == exp_bP, f"{label}: path P_{i+1} boundary mismatch")
         for i in range(3):
             for j in range(i + 1, 3):
@@ -2452,13 +3489,40 @@ def check_integrals_cache(cache_dir: str, results_dir: str, witness: dict, all_t
             (1, _act_ch(2, Gs[2], Fs[(0, 1)])), (-1, Fs[(0, 1)]),
         )
         _require(bT == z2, f"{label}: 3-torus T boundary mismatch")
-        # Also verify T_decomp reconstructs T identically!
+        # Also verify T_decomp reconstructs T, Fs_decomp reconstructs ALL 3 faces Fs, AND det(g)==1 on all transport matrices!
+        checked_sl4 = set()
         T_rec = defaultdict(Fraction)
         for (oi, g, s), mult in td["T_decomp"]:
+            if g not in checked_sl4:
+                _require(int(flint.fmpz_mat(g).det()) == 1, f"{label}: non-SL4 transport matrix in T_decomp")
+                checked_sl4.add(g)
             ck, sg = w4.act_cell(3, g, w4.ORBITS[3][oi]["key"])
             T_rec[ck] += Fraction(mult * s * sg)
         T_rec = {k: v for k, v in T_rec.items() if v != 0}
         _require(T_rec == T, f"{label}: T_decomp does not reconstruct T")
+        _require("Fs_decomp" in td and set(td["Fs_decomp"].keys()) == {(0, 1), (0, 2), (1, 2)},
+                 f"{label}: missing or incomplete Fs_decomp")
+        for pair_k in ((0, 1), (0, 2), (1, 2)):
+            F_rec = defaultdict(Fraction)
+            for (oi, g, s), mult in td["Fs_decomp"][pair_k]:
+                if g not in checked_sl4:
+                    _require(int(flint.fmpz_mat(g).det()) == 1, f"{label}: non-SL4 transport matrix in Fs_decomp[{pair_k}]")
+                    checked_sl4.add(g)
+                fk, sg = w4.act_cell(2, g, w4.ORBITS[2][oi]["key"])
+                F_rec[fk] += Fraction(mult * s * sg)
+            F_rec = {k: v for k, v in F_rec.items() if v != 0}
+            _require(F_rec == Fs[pair_k], f"{label}: Fs_decomp[{pair_k}] does not reconstruct Fs[{pair_k}]")
+
+    def _verify_torus_metadata(td, cfg_ref, exp_Gs_lists, exp_tag):
+        _require(str(td.get("tag", "")) == exp_tag, f"{exp_tag}: torus tag mismatch ({td.get('tag')!r})")
+        _require([int(x) for x in td["poly"]] == cfg_ref["poly"] and int(td["r"]) == cfg_ref["r2"],
+                 f"{exp_tag}: torus poly/r mismatch vs Layer-2 benchmark")
+        _require([int(x) for x in td["A_u"]] == cfg_ref["A_u"] and [int(x) for x in td["B_u"]] == cfg_ref["B_u"],
+                 f"{exp_tag}: torus A_u/B_u mismatch vs Layer-2 benchmark")
+        td_B_lists = [[int(x) for x in row] for row in td["B"]]
+        _require(td_B_lists == cfg_ref["B_basis"], f"{exp_tag}: torus chart basis B mismatch vs Layer-2 B_basis")
+        td_Gs_lists = [[[int(x) for x in row] for row in mat] for mat in td["Gs"]]
+        _require(td_Gs_lists == exp_Gs_lists, f"{exp_tag}: torus Gs matrices mismatch vs certified generators")
 
     with open(os.path.join(cache_dir, "sl4_p3_112_prep_v1.pkl"), "rb") as f:
         P = pickle.load(f)
@@ -2477,22 +3541,28 @@ def check_integrals_cache(cache_dir: str, results_dir: str, witness: dict, all_t
     K_om = int(sat_w["canonical_primitive_period_unit_prec_K"])
     om_u = int(sat_w["canonical_primitive_period_unit_mod3_K"])
 
+    cfg_by_tag = {c["tag"]: c for c in BENCHMARK_FIELDS}
     tags = ["D16448", "D99584", "D80672", "D50432"] if all_tori else ["D16448"]
     matched = []
     base_I_prim = None
+    base_res = None
     base_T_map = None
+    base_Gs = None
     base_K_out = None
     for tag in tags:
+        cfg_t = cfg_by_tag[tag]
         tp = os.path.join(cache_dir, f"torus_p3_{tag}.pkl")
         _require(os.path.exists(tp), f"Missing required torus cache: {tp}")
         with open(tp, "rb") as f:
             td = pickle.load(f)
+        _verify_torus_metadata(td, cfg_t, cfg_t["Gs"], tag)
         _verify_torus_boundaries(td, tag)
         res = ev.integrate_torus(P, Phi12, td, check_doubling=(tag == "D16448"))
         I_unsc = [int(x) for x in res["I_unsc"]]
         K_out = min(12, int(res["K_vec"]) - int(res["sh_eff"]) - v_om, K_om)
         m12_w = witness["torus_evaluations"]["benchmark_fields"][tag]["by_M"]["M12"]
         _require(K_out == int(m12_w["K_out"]), f"{tag}: live K_out={K_out} != witness {m12_w['K_out']}")
+        _require(I_unsc == [int(x) for x in m12_w["I_unsc"]], f"{tag}: live M=12 I_unsc mismatch vs witness")
         M_out = 3 ** K_out
         inv_om = pow(om_u, -1, M_out)
         _require(all(x % (3 ** v_om) == 0 for x in I_unsc), f"I_unsc not divisible by 3^{v_om} on {tag}")
@@ -2500,7 +3570,9 @@ def check_integrals_cache(cache_dir: str, results_dir: str, witness: dict, all_t
         _require(I_prim_live == m12_w["I_prim"], f"Live M=12 integration mismatch on {tag}")
         if tag == "D16448":
             base_I_prim = I_prim_live
+            base_res = res
             base_T_map = td["T"]
+            base_Gs = td["Gs"]
             base_K_out = K_out
             exp_dbl_raw = int(m12_w["concat_doubling_v3_raw_at_least"])
             exp_dbl_unsc = int(m12_w["concat_doubling_v3_unscaled_at_least"])
@@ -2511,33 +3583,73 @@ def check_integrals_cache(cache_dir: str, results_dir: str, witness: dict, all_t
     hom_checked = []
     if all_tori:
         neg_base_T = {k: -v for k, v in base_T_map.items()}
-        for htag, det_exp, is_ctrl in (
-            ("D16448_G1sq", 2, False),
-            ("D16448_shear12", 1, False),
-            ("D16448_swapshear12", -1, False),
-            ("D16448_swap12", -1, True),
+        seen_indep_T = [("D16448", base_T_map, neg_base_T)]
+        G1_b, G2_b, G3_b = base_Gs
+        I4_m = ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))
+
+        def _mat_pow4(M, e):
+            res_m = I4_m
+            for _ in range(e):
+                res_m = w4.mat_mul(res_m, M)
+            return res_m
+
+        def _apply_exp_mat(M_exp):
+            out_g = []
+            for row in M_exp:
+                prod = I4_m
+                for g_i, e_i in zip((G1_b, G2_b, G3_b), row):
+                    if e_i > 0:
+                        prod = w4.mat_mul(prod, _mat_pow4(g_i, e_i))
+                out_g.append(prod)
+            return tuple(out_g)
+
+        for htag, M_exp, is_ctrl in (
+            ("D16448_G1sq", [[2, 0, 0], [0, 1, 0], [0, 0, 1]], False),
+            ("D16448_shear12", [[1, 1, 0], [0, 1, 0], [0, 0, 1]], False),
+            ("D16448_swapshear12", [[0, 1, 0], [1, 0, 0], [0, 1, 1]], False),
+            ("D16448_swap12", [[0, 1, 0], [1, 0, 0], [0, 0, 1]], True),
         ):
+            det_exp = int(flint.fmpz_mat(M_exp).det())
+            exp_Gs = _apply_exp_mat(M_exp)
+            exp_Gs_lists = [[[int(x) for x in row] for row in mat] for mat in exp_Gs]
             tp = os.path.join(cache_dir, f"torus_p3_{htag}.pkl")
             _require(os.path.exists(tp), f"Missing required homology torus cache: {tp}")
             with open(tp, "rb") as f:
                 td = pickle.load(f)
+            # Shared metadata check (tag, poly, r, A_u, B_u, chart basis B, and derived Gs)!
+            _verify_torus_metadata(td, cfg_by_tag["D16448"], exp_Gs_lists, htag)
             _verify_torus_boundaries(td, htag)
             if is_ctrl:
                 _require(td["T"] == neg_base_T, f"{htag}: expected exact sign-control T' == -T")
             else:
-                _require(td["T"] != base_T_map and td["T"] != neg_base_T,
-                         f"{htag}: support unexpectedly matches +-base T")
+                for prev_tag, prev_T, prev_neg_T in seen_indep_T:
+                    _require(td["T"] != prev_T and td["T"] != prev_neg_T,
+                             f"{htag}: support unexpectedly matches +-{prev_tag} T")
+                seen_indep_T.append((htag, td["T"], {k: -v for k, v in td["T"].items()}))
             res_h = ev.integrate_torus(P, Phi12, td, check_doubling=False)
             I_unsc_h = [int(x) for x in res_h["I_unsc"]]
-            K_out_h = min(12, int(res_h["K_vec"]) - int(res_h["sh_eff"]) - v_om, K_om)
+            K_raw_h = int(res_h["K_vec"])
+            M_raw_h = 3 ** K_raw_h
+            K_unsc_h = K_raw_h - int(res_h["sh_eff"])
+            M_unsc_h = 3 ** K_unsc_h
+            K_out_h = min(12, K_unsc_h - v_om, K_om)
             hm12_w = witness["torus_evaluations"]["homology_variants"][htag]["by_M"]["M12"]
             _require(K_out_h == int(hm12_w["K_out"]) and K_out_h == base_K_out, f"{htag}: K_out mismatch")
+            live_raw_dv = [
+                ev.v3_int((int(res_h["I_reg_raw"][k]) - det_exp * int(base_res["I_reg_raw"][k])) % M_raw_h, K_raw_h)
+                for k in range(4)
+            ]
+            live_unsc_dv = [
+                ev.v3_int((I_unsc_h[k] - det_exp * int(base_res["I_unsc"][k])) % M_unsc_h, K_unsc_h)
+                for k in range(4)
+            ]
+            _require(live_raw_dv == hm12_w["raw_diff_v3"], f"{htag}: live raw_diff_v3 {live_raw_dv} != witness {hm12_w['raw_diff_v3']}")
+            _require(live_unsc_dv == hm12_w["unsc_diff_v3"], f"{htag}: live unsc_diff_v3 {live_unsc_dv} != witness {hm12_w['unsc_diff_v3']}")
             M_out_h = 3 ** K_out_h
             inv_om_h = pow(om_u, -1, M_out_h)
             _require(all(x % (3 ** v_om) == 0 for x in I_unsc_h), f"I_unsc not div by 3^{v_om} on {htag}")
             I_prim_h = [((x // (3 ** v_om)) * inv_om_h) % M_out_h for x in I_unsc_h]
             _require(I_prim_h == hm12_w["I_prim"], f"Live homology torus mismatch on {htag}")
-            # R7: Actively use det_exp to recompute live I_prim(T') - det_exp * I_prim(T) valuation vector!
             live_diff_v3 = [
                 ev.v3_int((I_prim_h[k] - det_exp * base_I_prim[k]) % M_out_h, K_out_h)
                 for k in range(4)
@@ -2545,6 +3657,14 @@ def check_integrals_cache(cache_dir: str, results_dir: str, witness: dict, all_t
             _require(live_diff_v3 == hm12_w["prim_diff_v3"],
                      f"{htag}: live I(T') - ({det_exp})*I(T) v3={live_diff_v3} != witness {hm12_w['prim_diff_v3']}")
             hom_checked.append({"tag": htag, "det_exp": det_exp, "is_sign_control": is_ctrl, "prim_diff_v3": live_diff_v3})
+
+        # Require and compare cached sl4_p3_112_blind_results_M12.json against embedded witness release!
+        bm_cache_p = os.path.join(cache_dir, "sl4_p3_112_blind_results_M12.json")
+        _require(os.path.exists(bm_cache_p), f"Missing required cached blind results JSON: {bm_cache_p}")
+        with open(bm_cache_p, "r", encoding="utf-8") as bf_f:
+            bm_cached = json.loads(bf_f.read(), parse_constant=_reject_nonfinite)
+        _require(bm_cached == witness["blind_synthesis_M12_release"],
+                 "Cached sl4_p3_112_blind_results_M12.json != embedded witness blind_synthesis_M12_release!")
 
     return {"status": "PASS", "benchmark_fields_reintegrated": matched, "homology_variants_reintegrated": hom_checked}
 
@@ -2602,7 +3722,7 @@ def main():
     voronoi = verify_voronoi_A4_D4(flint)
     print(f"[3/5] Voronoi A_4 (det=5, 10 rays) & D_4 (det=4, 12 rays) verified.", flush=True)
 
-    witness = load_and_verify_published_witnesses(flint, results_dir)
+    witness, witness_gz_sha, witness_json_sha = load_and_verify_published_witnesses(flint, results_dir)
     B3_release = int(witness["blind_synthesis_M12_release"]["B3_frozen"])
     _require(B3_release == FROZEN_B3, f"Release B3 mismatch: witness has {B3_release} vs FROZEN_B3={FROZEN_B3}")
     print(f"[4/5] Published exact witnesses verified over Q (charpoly_Q, rk(U-27)=5, rk((U-27)T)=2, H^2=0, Phi_M12_cert.npz).", flush=True)
@@ -2632,7 +3752,7 @@ def main():
     geom_w = witness["w4_and_gamma_geometry"]
 
     summary = {
-        "schema_version": "paper17.v3",
+        "schema_version": "paper17.v4",
         "q81_exp_log_selftest": q81_self,
         "miracle_level": miracle,
         "voronoi_and_W4": voronoi,
@@ -2656,10 +3776,15 @@ def main():
             "primes_verified_identical": sp["primes_verified_identical"],
             "both_transfers_U_H_Q_identical": sp["both_transfers_U_H_Q_identical"],
             "Phi_M12_cert_npz_sha256": witness["cold_build_sha256"]["results/Phi_M12_cert.npz"],
+            "witness_archive_gz_sha256": witness_gz_sha,
+            "witness_archive_json_sha256": witness_json_sha,
+            "manifest_total_entries": len(witness["cold_build_sha256"]),
         },
         "recorded_cold_build_experiments": {
             "provenance": "recorded_experiment",
             "prep_v1_fp": witness["prep_v1_fp"],
+            "prep_v1_complete_fp": witness["prep_v1_complete_fp"],
+            "two_seed_verified_cpu_artifacts": witness["two_seed_verified_cpu_artifacts"],
             "w4_and_gamma_geometry": geom_w,
             "pole_reduction": {
                 "tau3_initial": pr_w["tau3_initial"],
@@ -2694,8 +3819,11 @@ def main():
             "explicit_named_theorems": 76,
             "typed_signature_stability_coverage_theorems": 76,
             "pinned_public_definitions": 29,
+            "enumerated_compiler_auxiliaries": 7,
             "namespace_theorem_declarations": 197,
             "imported_declarations": 261,
+            "exit_code_gated_wrapper": "lean/scripts/run_audit.sh",
+            "negative_mutation_controls": 7,
             "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
         },
     }
@@ -2703,6 +3831,19 @@ def main():
     assert_strict_json(summary)
     canonical_json = json.dumps(summary, indent=2, sort_keys=True) + "\n"
     out_path = os.path.join(results_dir, "paper17_summary.json")
+
+    # Section 6.4: When --check-all is active, verify EVERY ONE of the 30 cache files in the 31-entry SHA-256 manifest!
+    if args.check_all:
+        n_manifest_ok = 0
+        for rel_fn, exp_dig in sorted(witness["cold_build_sha256"].items()):
+            if rel_fn == "results/Phi_M12_cert.npz":
+                continue
+            fp_m = os.path.join(args.cache_dir, rel_fn)
+            _require(os.path.exists(fp_m), f"Missing manifest cache artifact: {fp_m}")
+            got_dig = sha256_file(fp_m)
+            _require(got_dig == exp_dig, f"SHA-256 manifest mismatch on {rel_fn}: {got_dig} != {exp_dig}")
+            n_manifest_ok += 1
+        print(f"  [--check-manifest]    {{'status': 'PASS', 'cold_cache_sha256_verified': {n_manifest_ok}, 'total_manifest_entries': {n_manifest_ok + 1}}}", flush=True)
 
     if run_geom:
         print("  [--check-geometry]   ", check_geometry_cache(flint, args.cache_dir, witness), flush=True)
@@ -2713,7 +3854,7 @@ def main():
     if run_lift:
         print("  [--check-lifts CPU]  ", check_lifts_live_cpu(args.cache_dir, results_dir, witness), flush=True)
     if run_int:
-        print("  [--check-integrals]  ", check_integrals_cache(args.cache_dir, results_dir, witness, all_tori=args.all_tori), flush=True)
+        print("  [--check-integrals]  ", check_integrals_cache(flint, args.cache_dir, results_dir, witness, all_tori=args.all_tori), flush=True)
 
     if args.write_results:
         os.makedirs(results_dir, exist_ok=True)

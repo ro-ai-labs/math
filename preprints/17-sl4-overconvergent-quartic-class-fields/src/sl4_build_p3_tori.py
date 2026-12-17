@@ -96,11 +96,12 @@ def build_one_torus(tag, poly, r, A_u, B_u, true_p8, build_homology_variants=Fal
         G1, G2, G3 = Gs
         G1sq = w4.mat_mul(G1, G1)
         G1G2 = w4.mat_mul(G1, G2)
+        G2G3 = w4.mat_mul(G2, G3)
         variants = [
             (f"{tag}_G1sq", (G1sq, G2, G3)),
             (f"{tag}_swap12", (G2, G1, G3)),
             (f"{tag}_shear12", (G1G2, G2, G3)),
-            (f"{tag}_swapshear12", (G2, G1G2, G3)),
+            (f"{tag}_swapshear12", (G2, G1, G2G3)),
         ]
         for vtag, vGs in variants:
             vpath = os.path.join(CACHE_DIR, f"torus_p3_{vtag}.pkl")

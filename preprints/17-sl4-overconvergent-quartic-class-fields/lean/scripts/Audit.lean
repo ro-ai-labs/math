@@ -5,10 +5,14 @@ open Lean
 
 /-- Strict axiom, inventory, 100% public-definition pinning, and 100% typed signature-stability
     audit across all declarations in `Paper17`.
-    Fails elaboration with a hard error (and NEVER prints `AUDIT PASS`) if:
-    - any earlier signature-stability or public-definition pinning `example` failed,
+    Run via `scripts/run_audit.sh` (which executes both `lake build` and
+    `lake env lean scripts/Audit.lean` under `set -euo pipefail`, and prints the definitive
+    `AUDIT PASS` banner ONLY after both Lean processes exit with status 0).
+    Fails elaboration with a nonzero exit code if:
+    - any signature-stability or public-definition pinning `example` fails,
     - any expected theorem is missing or is not a theorem,
-    - any public helper definition in `Paper17` drifts from its pinned body, or
+    - any public helper definition in `Paper17` drifts from its pinned body or lies outside
+      the exact 29 pinned definitions plus the exact 7-entry compiler-auxiliary allowlist, or
     - any declaration in the imported `Paper17` modules introduces a local axiom or depends on
       `sorryAx`, `Lean.ofReduceBool`, or any axiom outside `{propext, Classical.choice, Quot.sound}`. -/
 def expectedTheorems : List Name := [
@@ -814,10 +818,17 @@ example :
 
 end SignatureStability
 
+def expectedCompilerAuxDefs : List Name := [
+  `Paper17.Torus3Data.mk.noConfusion,
+  `Paper17.Torus3Data.casesOn,
+  `Paper17.Torus3Data.noConfusionType,
+  `Paper17.Torus3Data.ctorIdx,
+  `Paper17.Torus3Data.recOn,
+  `Paper17.Torus3Data.noConfusion,
+  `Paper17.s4ClassSizes.match_1
+]
+
 #eval show MetaM Unit from do
-  -- Fail immediately (and NEVER print AUDIT PASS) if any earlier check logged an error.
-  if (← getThe Core.State).messages.hasErrors then
-    throwError "AUDIT FAILURE: earlier signature-stability or public-definition pinning check failed"
   let env ← getEnv
   if expectedTheorems.eraseDups.length != expectedTheorems.length then
     throwError "AUDIT FAILURE: duplicate theorem names in expectedTheorems"
@@ -827,6 +838,10 @@ end SignatureStability
     throwError "AUDIT FAILURE: duplicate names in expectedPublicDefs"
   if expectedPublicDefs.length != 29 then
     throwError "AUDIT FAILURE: expected 29 public definitions, got {expectedPublicDefs.length}"
+  if expectedCompilerAuxDefs.eraseDups.length != expectedCompilerAuxDefs.length then
+    throwError "AUDIT FAILURE: duplicate names in expectedCompilerAuxDefs"
+  if expectedCompilerAuxDefs.length != 7 then
+    throwError "AUDIT FAILURE: expected 7 compiler auxiliary definitions, got {expectedCompilerAuxDefs.length}"
   let mut checked := 0
   for decl in expectedTheorems do
     unless (env.find? decl).any (fun c => c matches .thmInfo _) do
@@ -839,6 +854,9 @@ end SignatureStability
   for dname in expectedPublicDefs do
     unless (env.find? dname).any (fun c => c matches .defnInfo _) do
       throwError "AUDIT FAILURE: public definition {dname} is missing or is not a def"
+  for aname in expectedCompilerAuxDefs do
+    unless (env.find? aname).any (fun c => c matches .defnInfo _) do
+      throwError "AUDIT FAILURE: expected compiler auxiliary {aname} is missing"
   let mut totalThms : Nat := 0
   let mut totalDecls : Nat := 0
   let mut unpinnedDefs : List Name := []
@@ -852,15 +870,8 @@ end SignatureStability
       if let .thmInfo _ := info then
         if n.getRoot == `Paper17 then totalThms := totalThms + 1
       if let .defnInfo _ := info then
-        let lastStr := match n with
-          | .str _ s => s
-          | _ => ""
-        let isCompilerAux :=
-          isAuxRecursor env n || isNoConfusion env n ||
-          lastStr == "ctorIdx" || lastStr == "noConfusionType" ||
-          lastStr.startsWith "match_"
         if n.getRoot == `Paper17 && !isPrivateName n && !env.isProjectionFn n &&
-           !n.isInternal && !isCompilerAux && !expectedPublicDefs.contains n then
+           !n.isInternal && !expectedPublicDefs.contains n && !expectedCompilerAuxDefs.contains n then
           unpinnedDefs := n :: unpinnedDefs
       let axs ← collectAxioms n
       for ax in axs do
@@ -868,4 +879,4 @@ end SignatureStability
           throwError "AUDIT FAILURE: declaration {n} in {modName} uses disallowed axiom {ax}"
   if !unpinnedDefs.isEmpty then
     throwError "AUDIT FAILURE: unpinned public definitions in Paper17: {unpinnedDefs}"
-  IO.println s!"AUDIT PASS: {checked}/{checked} explicit named theorems and {expectedPublicDefs.length}/{expectedPublicDefs.length} public definitions verified (100% typed signature-stability & definition-pinning coverage). {totalThms} namespace theorem declarations and {totalDecls} imported Paper17 declarations checked. No axioms outside [propext, Classical.choice, Quot.sound]."
+  IO.println s!"AUDIT INVENTORY OK: {checked}/{checked} explicit named theorems, {expectedPublicDefs.length}/{expectedPublicDefs.length} pinned public definitions, {expectedCompilerAuxDefs.length}/{expectedCompilerAuxDefs.length} enumerated compiler auxiliaries ({totalThms} namespace theorems, {totalDecls} imported Paper17 declarations; axioms subset of [propext, Classical.choice, Quot.sound])."

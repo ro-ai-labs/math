@@ -485,8 +485,10 @@ def main():
     else:
         orbits, cofaces = build_W4_complex()
         os.makedirs(os.path.dirname(cache_path), exist_ok=True)
-        with open(cache_path, "wb") as f:
+        tmp_p = cache_path + ".tmp"
+        with open(tmp_p, "wb") as f:
             pickle.dump((orbits, cofaces), f)
+        os.replace(tmp_p, cache_path)
         print(f"Cached W_4 complex to {cache_path}", flush=True)
     mod_p = 1000003  # 1000003 == 1 mod 3! So cube roots of unity exist mod 1000003!
     # Find primitive cube root of unity mod 1000003

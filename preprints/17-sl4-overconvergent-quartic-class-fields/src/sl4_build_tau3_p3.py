@@ -420,12 +420,15 @@ def build_or_load_tau3_p3():
         max_v3_2 = max(v3_of_frac(c) for o in tau_2 for d in o for c in d.values())
         print(f"  tau_2 built (32 orbs x 27): max_v3={max_v3_2} ({time.time()-t2:.2f}s)!", flush=True)
 
-        with open(CACHE_TAU2_P3, "wb") as f:
+        os.makedirs(os.path.dirname(CACHE_TAU2_P3), exist_ok=True)
+        tmp_t2 = CACHE_TAU2_P3 + ".tmp"
+        with open(tmp_t2, "wb") as f:
             pickle.dump({
                 'p3_reps': p3_reps, 'orbits_3': orbits_3, 'cell_to_orb3': cell_to_orb3,
                 'tau_0': tau_0, 'tau_1': tau_1, 'tau_2': tau_2,
                 'max_v3_012': (max_v3_0, max_v3_1, max_v3_2),
             }, f)
+        os.replace(tmp_t2, CACHE_TAU2_P3)
         print(f"  Saved tau_0..tau_2 checkpoint to {CACHE_TAU2_P3}!", flush=True)
 
     # 4. tau_3 (16-core parallel across 46 orbits!)
@@ -464,8 +467,10 @@ def build_or_load_tau3_p3():
         'max_v3': (max_v3_0, max_v3_1, max_v3_2, max_v3_3),
     }
     os.makedirs(os.path.dirname(CACHE_TAU3_P3), exist_ok=True)
-    with open(CACHE_TAU3_P3, "wb") as f:
+    tmp_t3 = CACHE_TAU3_P3 + ".tmp"
+    with open(tmp_t3, "wb") as f:
         pickle.dump(pack, f)
+    os.replace(tmp_t3, CACHE_TAU3_P3)
     print(f"  Saved FULL transfer to {CACHE_TAU3_P3}!", flush=True)
     return pack
 

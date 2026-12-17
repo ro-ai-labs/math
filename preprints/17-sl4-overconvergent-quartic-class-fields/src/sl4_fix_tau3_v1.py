@@ -120,8 +120,11 @@ def build_or_load_morse_k3():
         }
         print(f"  0-cell j0={j0}: {len(cells)} incident 4-cells, {len(v_list)} star vertices", flush=True)
 
-    with open(CACHE_MORSE_K3, "wb") as f:
+    os.makedirs(os.path.dirname(CACHE_MORSE_K3), exist_ok=True)
+    tmp_mk3 = CACHE_MORSE_K3 + ".tmp"
+    with open(tmp_mk3, "wb") as f:
         pickle.dump(stars_k3, f)
+    os.replace(tmp_mk3, CACHE_MORSE_K3)
     print(f"Saved {CACHE_MORSE_K3} in {time.time()-t0:.2f}s!", flush=True)
     return stars_k3
 

@@ -476,7 +476,87 @@ void build_U3_112_deg0_modP(
  *
  * ZERO gigabyte block storage! ~50 MB RAM total! Linear 16-core scaling!
  */
-void apply_streamed_U3_mod3k(
+/*
+ * Shared pre-processing validator for all four Hecke CSR routines.
+ * Enforces:
+ *   - Non-null pointers, valid n_orb, n_slots, M, D, and consistent pi/pj/pk/pgrid/predecessors.
+ *   - Monotonic CSR pointers with slot_oid_ptr[0]==0, slot_oid_ptr[n_slots]==n_orb*27, tau_ptr[0]==0.
+ *   - Every slot_oids[pidx] in [0, n_orb) with EXACTLY 27 occurrences per orbit, and slot_gr_r0/r1 <= 15.
+ *   - Every tau_wt[t] in [0, 39], tau_oit[t] in [0, 3], and tau_gt_rows[4*t+k] <= 15.
+ * Returns 0 on success, negative error code (-1..-5) on violation.
+ */
+static int validate_hecke_csr_inputs(
+    int n_orb, int n_slots, int M, int D, int max_M,
+    const int32_t *pi, const int32_t *pj, const int32_t *pk, const int32_t *pgrid,
+    const int32_t *slot_oid_ptr, const int32_t *slot_oids,
+    const uint64_t *slot_outer_m16, const uint8_t *slot_gr_r0, const uint8_t *slot_gr_r1,
+    const uint64_t *slot_orb_scale,
+    const int32_t *tau_ptr, const uint64_t *tau_delta_m16, const uint8_t *tau_gt_rows,
+    const int32_t *tau_wt, const int32_t *tau_oit, const uint64_t *tau_cmod,
+    const int32_t *u_lut_idx, const uint64_t *u_lut_lam,
+    int32_t *prev_r_out, int32_t *prev_s_out, int32_t *prev_t_out,
+    int32_t *oid_pidx_out, int32_t *oid_slot_out
+) {
+    if (n_orb <= 0 || n_slots <= 0 || M < 1 || M > max_M || D != M * (M + 1) * (M + 2) / 6) return -1;
+    if (!pi || !pj || !pk || !pgrid || !slot_oid_ptr || !slot_oids || !slot_outer_m16 ||
+        !slot_gr_r0 || !slot_gr_r1 || !slot_orb_scale || !tau_ptr || !tau_delta_m16 ||
+        !tau_gt_rows || !tau_wt || !tau_oit || !tau_cmod || !u_lut_idx || !u_lut_lam) return -1;
+    if (slot_oid_ptr[0] != 0 || (int64_t)slot_oid_ptr[n_slots] != (int64_t)n_orb * 27 ||
+        tau_ptr[0] != 0 || tau_ptr[n_slots] < 0) return -2;
+
+    int M2 = M * M;
+    for (int c = 0; c < D; c++) {
+        int a = pi[c], b = pj[c], g = pk[c];
+        int64_t deg_sum = (int64_t)a + (int64_t)b + (int64_t)g;
+        if (a < 0 || b < 0 || g < 0 || deg_sum >= (int64_t)M) return -5;
+        if (c == 0 && (a != 0 || b != 0 || g != 0)) return -5;
+        if (pgrid[a * M2 + b * M + g] != c) return -5;
+        int pr = (a > 0) ? pgrid[(a - 1) * M2 + b * M + g] : -1;
+        int ps = (b > 0) ? pgrid[a * M2 + (b - 1) * M + g] : -1;
+        int pt = (g > 0) ? pgrid[a * M2 + b * M + (g - 1)] : -1;
+        if ((a > 0 && (pr < 0 || pr >= c)) || (b > 0 && (ps < 0 || ps >= c)) || (g > 0 && (pt < 0 || pt >= c))) return -5;
+        if (prev_r_out) prev_r_out[c] = pr;
+        if (prev_s_out) prev_s_out[c] = ps;
+        if (prev_t_out) prev_t_out[c] = pt;
+    }
+
+    int32_t *oid_cnt = (int32_t *)calloc((size_t)n_orb, sizeof(int32_t));
+    if (!oid_cnt) return -4;
+    for (int s = 0; s < n_slots; s++) {
+        if (slot_oid_ptr[s + 1] < slot_oid_ptr[s] || tau_ptr[s + 1] < tau_ptr[s]) {
+            free(oid_cnt);
+            return -2;
+        }
+        for (int pidx = slot_oid_ptr[s]; pidx < slot_oid_ptr[s + 1]; pidx++) {
+            int oid = slot_oids[pidx];
+            if (oid < 0 || oid >= n_orb || oid_cnt[oid] >= 27 ||
+                slot_gr_r0[pidx] > 15 || slot_gr_r1[pidx] > 15) {
+                free(oid_cnt);
+                return -3;
+            }
+            int k = oid_cnt[oid]++;
+            if (oid_pidx_out) oid_pidx_out[oid * 27 + k] = pidx;
+            if (oid_slot_out) oid_slot_out[oid * 27 + k] = s;
+        }
+    }
+    for (int oid = 0; oid < n_orb; oid++) {
+        if (oid_cnt[oid] != 27) {
+            free(oid_cnt);
+            return -3;
+        }
+    }
+    free(oid_cnt);
+
+    int n_tau = tau_ptr[n_slots];
+    for (int t = 0; t < n_tau; t++) {
+        if (tau_wt[t] < 0 || tau_wt[t] >= 40 || tau_oit[t] < 0 || tau_oit[t] >= 4) return -3;
+        const uint8_t *grw = tau_gt_rows + (size_t)t * 4;
+        if (grw[0] > 15 || grw[1] > 15 || grw[2] > 15 || grw[3] > 15) return -3;
+    }
+    return 0;
+}
+
+int apply_streamed_U3_mod3k(
     int n_orb, int n_slots, int M, int D,
     const int32_t *pi, const int32_t *pj, const int32_t *pk, const int32_t *pgrid,
     /* Per-slot orbit batch (CSR over slots 0..1241) */
@@ -501,24 +581,22 @@ void apply_streamed_U3_mod3k(
     /* Output: [n_orb * D] mod 3^24 */
     uint64_t *V_out
 ) {
-    /* Allocate per-thread private accumulation buffer? Better: loop over slots in parallel,
-       write pushed[n_orb * 27, D] (or reduce per-oid cleanly with ZERO atomics!).
-       Wait: n_orb * 27 * D * 8 bytes at D=220 is 2700 * 27 * 220 * 8 = 128 MB -> ZERO atomics, 100% deterministic! */
-    if (n_orb <= 0 || n_slots <= 0 || M < 1 || M > 14 || D != M * (M + 1) * (M + 2) / 6) return;
+    if (!W_state || !V_out) return -1;
+    int32_t prev_r[560], prev_s[560], prev_t[560];
+    int vrc = validate_hecke_csr_inputs(
+        n_orb, n_slots, M, D, 14, pi, pj, pk, pgrid,
+        slot_oid_ptr, slot_oids, slot_outer_m16, slot_gr_r0, slot_gr_r1, slot_orb_scale,
+        tau_ptr, tau_delta_m16, tau_gt_rows, tau_wt, tau_oit, tau_cmod,
+        u_lut_idx, u_lut_lam, prev_r, prev_s, prev_t, NULL, NULL
+    );
+    if (vrc != 0) return vrc;
+    (void)prev_r; (void)prev_s; (void)prev_t;
     size_t tot_pairs = (size_t)slot_oid_ptr[n_slots];
     uint64_t *pushed_all = (uint64_t *)calloc(tot_pairs * (size_t)D, sizeof(uint64_t));
-    if (!pushed_all) return;
+    if (!pushed_all) return -4;
 
-    /* Precompute compressed monomial predecessor tables prev_r, prev_s, prev_t! */
-    int32_t prev_r[560], prev_s[560], prev_t[560];
-    int M2 = M * M;
-    for (int c = 0; c < D; c++) {
-        prev_r[c] = (pi[c] > 0) ? pgrid[(pi[c] - 1) * M2 + pj[c] * M + pk[c]] : -1;
-        prev_s[c] = (pj[c] > 0) ? pgrid[pi[c] * M2 + (pj[c] - 1) * M + pk[c]] : -1;
-        prev_t[c] = (pk[c] > 0) ? pgrid[pi[c] * M2 + pj[c] * M + (pk[c] - 1)] : -1;
-    }
-    (void)prev_r; (void)prev_s; (void)prev_t;
-
+    int alloc_err = 0;
+    int bad_idx = 0;
     #pragma omp parallel
     {
         size_t DD = (size_t)D * D;
@@ -528,9 +606,17 @@ void apply_streamed_U3_mod3k(
         uint64_t *W_pan = (uint64_t *)aligned_alloc(64, (size_t)B_cap * D * sizeof(uint64_t));
         uint64_t *v_push = (uint64_t *)malloc((size_t)D * sizeof(uint64_t));
         uint64_t *v_in_orb = (uint64_t *)malloc((size_t)D * sizeof(uint64_t));
+        if (!A_batch || !tmp_batch || !W_pan || !v_push || !v_in_orb) {
+            #pragma omp atomic write
+            alloc_err = 1;
+        }
 
         #pragma omp for schedule(dynamic, 1)
         for (int s = 0; s < n_slots; s++) {
+            int err_flag = 0;
+            #pragma omp atomic read
+            err_flag = alloc_err;
+            if (err_flag) continue;
             int p0 = slot_oid_ptr[s], p1 = slot_oid_ptr[s + 1];
             int B = p1 - p0;
             if (B <= 0) continue;
@@ -545,6 +631,11 @@ void apply_streamed_U3_mod3k(
                 free(W_pan);
                 tmp_batch = (uint64_t *)aligned_alloc(64, (size_t)B_cap * D * sizeof(uint64_t));
                 W_pan = (uint64_t *)aligned_alloc(64, (size_t)B_cap * D * sizeof(uint64_t));
+                if (!tmp_batch || !W_pan) {
+                    #pragma omp atomic write
+                    alloc_err = 1;
+                    continue;
+                }
             }
             memset(tmp_batch, 0, (size_t)B_pad * D * sizeof(uint64_t));
 
@@ -589,10 +680,17 @@ void apply_streamed_U3_mod3k(
                                            ^ ((m1 & 4) ? grw[2] : 0) ^ ((m1 & 8) ? grw[3] : 0);
                                 int key = ((int)v0 << 4) | (int)v1;
                                 int ui = u_lut_idx[key];
-                                uint64_t lam = u_lut_lam[key];
-                                ws_ptrs[lane] = W_state + (size_t)((ui * 40 + wt) * 4 + oit) * D;
-                                ws_neg[lane] = (lam != 1ULL);
-                                active++;
+                                if (ui < 0 || ui >= 105) {
+                                    #pragma omp atomic write
+                                    bad_idx = 1;
+                                    ws_ptrs[lane] = NULL;
+                                    ws_neg[lane] = 0;
+                                } else {
+                                    uint64_t lam = u_lut_lam[key];
+                                    ws_ptrs[lane] = W_state + (size_t)((ui * 40 + wt) * 4 + oit) * D;
+                                    ws_neg[lane] = (lam != 1ULL);
+                                    active++;
+                                }
                             } else {
                                 ws_ptrs[lane] = NULL;
                                 ws_neg[lane] = 0;
@@ -601,7 +699,7 @@ void apply_streamed_U3_mod3k(
                         for (int col = 0; col < D; col++) {
                             uint64_t *dst8 = wp + (size_t)col * 8;
                             for (int lane = 0; lane < 8; lane++) {
-                                if (lane < active) {
+                                if (ws_ptrs[lane]) {
                                     uint64_t v = ws_ptrs[lane][col];
                                     dst8[lane] = (ws_neg[lane] && v) ? (MOD3_24 - v) : v;
                                 } else {
@@ -609,6 +707,7 @@ void apply_streamed_U3_mod3k(
                                 }
                             }
                         }
+                        (void)active;
                     }
 
 #ifdef __AVX512IFMA__
@@ -715,6 +814,8 @@ void apply_streamed_U3_mod3k(
     }
 
     /* Deterministic reduction across all pairs into V_out[n_orb, D]! */
+    if (alloc_err) { free(pushed_all); return -4; }
+    if (bad_idx) { free(pushed_all); memset(V_out, 0, (size_t)n_orb * D * sizeof(uint64_t)); return -3; }
     memset(V_out, 0, (size_t)n_orb * D * sizeof(uint64_t));
     for (size_t pidx = 0; pidx < tot_pairs; pidx++) {
         int oid = slot_oids[pidx];
@@ -725,6 +826,140 @@ void apply_streamed_U3_mod3k(
         }
     }
     free(pushed_all);
+    return 0;
+}
+
+static inline void mat4_mul_m3(const uint64_t *A, const uint64_t *B, uint64_t *C) {
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            __uint128_t acc = 0;
+            for (int k = 0; k < 4; k++) {
+                acc += (__uint128_t)A[i * 4 + k] * B[k * 4 + j];
+            }
+            C[i * 4 + j] = barrett_m3(acc);
+        }
+    }
+}
+
+/*
+ * DIRECTLY COMPOSED (SINGLE-TRUNCATION) U_3'' OPERATOR D_M FOR TARGET ORBITS:
+ *   (D_M Phi)[oid] = sum c * A_M(O * B * C) * Phi[col_oid] (mod 3^24),
+ * multiplying the three 4x4 conjugated matrices O, B, C before a single truncation to total degree < M.
+ * Returns 0 on success, negative error code on invalid bounds/indices/OOM.
+ */
+int apply_composed_U3_orbits_mod3k(
+    int n_target, const int32_t *target_oids,
+    int n_orb, int n_slots, int n_states, int M, int D,
+    const int32_t *pi, const int32_t *pj, const int32_t *pk, const int32_t *pgrid,
+    const int32_t *slot_oid_ptr,
+    const int32_t *slot_oids,
+    const uint64_t *slot_outer_m16,
+    const uint8_t *slot_gr_r0,
+    const uint8_t *slot_gr_r1,
+    const uint64_t *slot_orb_scale,
+    const int32_t *tau_ptr,
+    const uint64_t *tau_delta_m16,
+    const uint8_t *tau_gt_rows,
+    const int32_t *tau_wt,
+    const int32_t *tau_oit,
+    const uint64_t *tau_cmod,
+    const int32_t *u_lut_idx,
+    const uint64_t *u_lut_lam,
+    const int32_t *st_col_oid,
+    const int32_t *st_sgn,
+    const uint64_t *st_mats16,
+    const uint64_t *Phi,
+    uint64_t *V_out
+) {
+    if (n_target <= 0 || n_states <= 0 || !target_oids || !st_col_oid || !st_sgn || !st_mats16 || !Phi || !V_out) return -1;
+    for (int i = 0; i < n_target; i++) {
+        if (target_oids[i] < 0 || target_oids[i] >= n_orb) return -3;
+    }
+    int32_t *oid_pidx = (int32_t *)malloc((size_t)n_orb * 27 * sizeof(int32_t));
+    int32_t *oid_slot = (int32_t *)malloc((size_t)n_orb * 27 * sizeof(int32_t));
+    if (!oid_pidx || !oid_slot) {
+        free(oid_pidx); free(oid_slot);
+        return -4;
+    }
+    int vrc = validate_hecke_csr_inputs(
+        n_orb, n_slots, M, D, 14, pi, pj, pk, pgrid,
+        slot_oid_ptr, slot_oids, slot_outer_m16, slot_gr_r0, slot_gr_r1, slot_orb_scale,
+        tau_ptr, tau_delta_m16, tau_gt_rows, tau_wt, tau_oit, tau_cmod,
+        u_lut_idx, u_lut_lam, NULL, NULL, NULL, oid_pidx, oid_slot
+    );
+    if (vrc != 0) {
+        free(oid_pidx); free(oid_slot);
+        return vrc;
+    }
+
+    memset(V_out, 0, (size_t)n_target * (size_t)D * sizeof(uint64_t));
+    int bad_idx = 0;
+    for (int ti = 0; ti < n_target; ti++) {
+        int oid = target_oids[ti];
+        uint64_t *dst = V_out + (size_t)ti * (size_t)D;
+        uint64_t *branch_acc = (uint64_t *)calloc((size_t)27 * (size_t)D, sizeof(uint64_t));
+        if (!branch_acc) { free(oid_pidx); free(oid_slot); return -4; }
+        #pragma omp parallel for schedule(dynamic, 1)
+        for (int k = 0; k < 27; k++) {
+            uint64_t *bacc = branch_acc + (size_t)k * (size_t)D;
+            uint64_t v_tmp[560];
+            uint64_t OB[16], OBC[16];
+            int pidx = oid_pidx[oid * 27 + k];
+            int s = oid_slot[oid * 27 + k];
+            int t0 = tau_ptr[s], t1 = tau_ptr[s + 1];
+            const uint64_t *O_mat = slot_outer_m16 + (size_t)pidx * 16;
+            uint8_t m0 = slot_gr_r0[pidx];
+            uint8_t m1 = slot_gr_r1[pidx];
+            uint64_t osc = slot_orb_scale[pidx];
+            for (int t = t0; t < t1; t++) {
+                const uint8_t *grw = tau_gt_rows + (size_t)t * 4;
+                uint8_t v0 = ((m0 & 1) ? grw[0] : 0) ^ ((m0 & 2) ? grw[1] : 0)
+                           ^ ((m0 & 4) ? grw[2] : 0) ^ ((m0 & 8) ? grw[3] : 0);
+                uint8_t v1 = ((m1 & 1) ? grw[0] : 0) ^ ((m1 & 2) ? grw[1] : 0)
+                           ^ ((m1 & 4) ? grw[2] : 0) ^ ((m1 & 8) ? grw[3] : 0);
+                int key = ((int)v0 << 4) | (int)v1;
+                int ui = u_lut_idx[key];
+                if (ui < 0 || ui >= 105) {
+                    #pragma omp atomic write
+                    bad_idx = 1;
+                    continue;
+                }
+                uint64_t lam = u_lut_lam[key];
+                int st = (ui * 40 + tau_wt[t]) * 4 + tau_oit[t];
+                if (st < 0 || st >= n_states) {
+                    #pragma omp atomic write
+                    bad_idx = 1;
+                    continue;
+                }
+                int col_oid = st_col_oid[st];
+                if (col_oid < 0) continue;
+                if (col_oid >= n_orb) {
+                    #pragma omp atomic write
+                    bad_idx = 1;
+                    continue;
+                }
+                uint64_t ct = tau_cmod[t];
+                if (lam != 1ULL) ct = ct ? (MOD3_24 - ct) : 0ULL;
+                if (osc != 1ULL) ct = ct ? (MOD3_24 - ct) : 0ULL;
+                if (st_sgn[st] < 0) ct = ct ? (MOD3_24 - ct) : 0ULL;
+                if (ct == 0ULL) continue;
+                mat4_mul_m3(O_mat, tau_delta_m16 + (size_t)t * 16, OB);
+                mat4_mul_m3(OB, st_mats16 + (size_t)st * 16, OBC);
+                apply_one_A_3d_vec_m3(OBC, M, D, pi, pj, pk, pgrid, Phi + (size_t)col_oid * (size_t)D, v_tmp);
+                for (int d = 0; d < D; d++) {
+                    bacc[d] = add_m3(bacc[d], mul_m3(ct, v_tmp[d]));
+                }
+            }
+        }
+        for (int k = 0; k < 27; k++) {
+            const uint64_t *bacc = branch_acc + (size_t)k * (size_t)D;
+            for (int d = 0; d < D; d++) dst[d] = add_m3(dst[d], bacc[d]);
+        }
+        free(branch_acc);
+    }
+    free(oid_pidx);
+    free(oid_slot);
+    return bad_idx ? -3 : 0;
 }
 
 static inline int v3_u64(uint64_t x) {
@@ -749,7 +984,7 @@ static const uint64_t POW3_TAB[25] = {
  * restricted to moments L_r[0..nL-1] (e.g. d=1 -> M_sub=2, D_sub=4, nL=3; or d=1..2 -> M_sub=3, D_sub=10, nL=9)!
  * Uses exact D_sub x D_sub matrix products (tiny 4x4 or 10x10!) -> runs in 1-3 seconds on 16 cores!!
  */
-void build_subblock_U3_mod3k(
+int build_subblock_U3_mod3k(
     int n_orb, int n_slots, int M_sub, int D_sub, int nL, const int32_t *L_r,
     uint64_t scale_den,
     const int32_t *pi, const int32_t *pj, const int32_t *pk, const int32_t *pgrid,
@@ -772,7 +1007,30 @@ void build_subblock_U3_mod3k(
     const uint64_t *st_A_sub,       /* [105*40*4 * D_sub * D_sub] (includes st_sgn!) */
     uint64_t *M_out                 /* [N_L * N_L] where N_L = n_orb * nL, filled with (scale_den * I - scale_den * U) */
 ) {
-    if (n_orb <= 0 || n_slots <= 0 || M_sub < 1 || M_sub > 14 || D_sub != M_sub * (M_sub + 1) * (M_sub + 2) / 6 || nL <= 0 || nL > D_sub) return;
+    /* Fixed scratch P_mat[10*10] strictly requires M_sub <= 3 (D_sub <= 10). */
+    if (!L_r || !st_col_oid || !st_A_sub || !M_out) return -1;
+    if (n_orb <= 0 || n_slots <= 0 || M_sub < 1 || M_sub > 3 ||
+        D_sub != M_sub * (M_sub + 1) * (M_sub + 2) / 6 || D_sub > 10 ||
+        nL <= 0 || nL > D_sub) return -1;
+    for (int ri = 0; ri < nL; ri++) {
+        if (L_r[ri] < 0 || L_r[ri] >= D_sub) return -2;
+    }
+    int32_t *oid_pidx = (int32_t *)malloc((size_t)n_orb * 27 * sizeof(int32_t));
+    int32_t *oid_slot = (int32_t *)malloc((size_t)n_orb * 27 * sizeof(int32_t));
+    if (!oid_pidx || !oid_slot) {
+        free(oid_pidx); free(oid_slot);
+        return -4;
+    }
+    int vrc = validate_hecke_csr_inputs(
+        n_orb, n_slots, M_sub, D_sub, 3, pi, pj, pk, pgrid,
+        slot_oid_ptr, slot_oids, slot_outer_m16, slot_gr_r0, slot_gr_r1, slot_orb_scale,
+        tau_ptr, tau_delta_m16, tau_gt_rows, tau_wt, tau_oit, tau_cmod,
+        u_lut_idx, u_lut_lam, NULL, NULL, NULL, oid_pidx, oid_slot
+    );
+    if (vrc != 0) {
+        free(oid_pidx); free(oid_slot);
+        return vrc;
+    }
     size_t NL = (size_t)n_orb * nL;
     memset(M_out, 0, NL * NL * sizeof(uint64_t));
 
@@ -780,37 +1038,23 @@ void build_subblock_U3_mod3k(
     int tot_pairs = slot_oid_ptr[n_slots];
     size_t DD = (size_t)D_sub * D_sub;
     uint64_t *A_outer = (uint64_t *)malloc((size_t)tot_pairs * DD * sizeof(uint64_t));
-    if (!A_outer) return;
+    if (!A_outer) { free(oid_pidx); free(oid_slot); return -4; }
     #pragma omp parallel for schedule(static)
     for (int pidx = 0; pidx < tot_pairs; pidx++) {
         compute_one_A_3d_m3(slot_outer_m16 + (size_t)pidx * 16, M_sub, D_sub, pi, pj, pk, pgrid, A_outer + (size_t)pidx * DD);
     }
 
-    /* Parallelize over output orbit `oid` (ZERO write conflicts since each oid owns its nL rows of M_out!!)!
-       Build inverse map: for each oid, list of (s, pidx) pairs (exactly 27 pairs per oid!). */
-    int32_t *oid_pidx = (int32_t *)malloc((size_t)n_orb * 27 * sizeof(int32_t));
-    int32_t *oid_slot = (int32_t *)malloc((size_t)n_orb * 27 * sizeof(int32_t));
-    int32_t *oid_cnt = (int32_t *)calloc((size_t)n_orb, sizeof(int32_t));
-    for (int s = 0; s < n_slots; s++) {
-        for (int pidx = slot_oid_ptr[s]; pidx < slot_oid_ptr[s + 1]; pidx++) {
-            int oid = slot_oids[pidx];
-            int k = oid_cnt[oid]++;
-            oid_pidx[oid * 27 + k] = pidx;
-            oid_slot[oid * 27 + k] = s;
-        }
-    }
-    free(oid_cnt);
-
     /* Wait: computing A(delta_t) once per tau term is much faster than per oid!
        Since D_sub <= 10 (DD <= 100), storing A(delta_t) for ALL n_tau ~ 1M terms would be 800 MB -> FITS IN RAM EASILY!! */
     int n_tau = tau_ptr[n_slots];
     uint64_t *A_tau = (uint64_t *)malloc((size_t)n_tau * DD * sizeof(uint64_t));
-    if (!A_tau) { free(A_outer); free(oid_pidx); free(oid_slot); return; }
+    if (!A_tau) { free(A_outer); free(oid_pidx); free(oid_slot); return -4; }
     #pragma omp parallel for schedule(static)
     for (int t = 0; t < n_tau; t++) {
         compute_one_A_3d_m3(tau_delta_m16 + (size_t)t * 16, M_sub, D_sub, pi, pj, pk, pgrid, A_tau + (size_t)t * DD);
     }
 
+    int bad_idx = 0;
     #pragma omp parallel for schedule(dynamic, 4)
     for (int oid = 0; oid < n_orb; oid++) {
         uint64_t P_mat[10 * 10];
@@ -831,10 +1075,20 @@ void build_subblock_U3_mod3k(
                            ^ ((m1 & 4) ? grw[2] : 0) ^ ((m1 & 8) ? grw[3] : 0);
                 int key = ((int)v0 << 4) | (int)v1;
                 int ui = u_lut_idx[key];
+                if (ui < 0 || ui >= 105) {
+                    #pragma omp atomic write
+                    bad_idx = 1;
+                    continue;
+                }
                 uint64_t lam = u_lut_lam[key];
                 int st = (ui * 40 + tau_wt[t]) * 4 + tau_oit[t];
                 int col_oid = st_col_oid[st];
                 if (col_oid < 0) continue;
+                if (col_oid >= n_orb) {
+                    #pragma omp atomic write
+                    bad_idx = 1;
+                    continue;
+                }
 
                 uint64_t ct = tau_cmod[t];
                 if (lam != 1ULL) ct = ct ? (MOD3_24 - ct) : 0ULL;
@@ -881,13 +1135,14 @@ void build_subblock_U3_mod3k(
     free(A_tau);
     free(oid_pidx);
     free(oid_slot);
+    return bad_idx ? -3 : 0;
 }
 
 /*
  * Generalized subset subblock builder: sel_map[oid * D_sub + m] gives index in [0..NL-1] (or -1 if excluded)!
- * Lets us build L = (ALL orbs, d=1) U (156 BAD orbs, d=2) [NL = 9,114, 0.66 GB] in ~3 seconds!!
+ * Fixed scratch arrays strictly require M_sub <= 3 (D_sub <= 10). Returns 0 on success, <0 on invalid args/OOM.
  */
-void build_subblock_sel_U3_mod3k(
+int build_subblock_sel_U3_mod3k(
     int n_orb, int n_slots, int M_sub, int D_sub, int NL, const int32_t *sel_map,
     uint64_t scale_den,
     const int32_t *pi, const int32_t *pj, const int32_t *pk, const int32_t *pgrid,
@@ -909,31 +1164,44 @@ void build_subblock_sel_U3_mod3k(
     const uint64_t *st_A_sub,
     uint64_t *M_out
 ) {
+    if (!sel_map || !st_col_oid || !st_A_sub || !M_out) return -1;
+    if (n_orb <= 0 || n_slots <= 0 || M_sub < 1 || M_sub > 3 ||
+        D_sub != M_sub * (M_sub + 1) * (M_sub + 2) / 6 || D_sub > 10 || NL <= 0) return -1;
+    for (int oid = 0; oid < n_orb; oid++) {
+        for (int m = 0; m < D_sub; m++) {
+            int idx = sel_map[oid * D_sub + m];
+            if (idx < -1 || idx >= NL) return -2;
+        }
+    }
+    int32_t *oid_pidx = (int32_t *)malloc((size_t)n_orb * 27 * sizeof(int32_t));
+    int32_t *oid_slot = (int32_t *)malloc((size_t)n_orb * 27 * sizeof(int32_t));
+    if (!oid_pidx || !oid_slot) {
+        free(oid_pidx); free(oid_slot);
+        return -4;
+    }
+    int vrc = validate_hecke_csr_inputs(
+        n_orb, n_slots, M_sub, D_sub, 3, pi, pj, pk, pgrid,
+        slot_oid_ptr, slot_oids, slot_outer_m16, slot_gr_r0, slot_gr_r1, slot_orb_scale,
+        tau_ptr, tau_delta_m16, tau_gt_rows, tau_wt, tau_oit, tau_cmod,
+        u_lut_idx, u_lut_lam, NULL, NULL, NULL, oid_pidx, oid_slot
+    );
+    if (vrc != 0) {
+        free(oid_pidx); free(oid_slot);
+        return vrc;
+    }
     memset(M_out, 0, (size_t)NL * (size_t)NL * sizeof(uint64_t));
     int tot_pairs = slot_oid_ptr[n_slots];
     size_t DD = (size_t)D_sub * D_sub;
     uint64_t *A_outer = (uint64_t *)malloc((size_t)tot_pairs * DD * sizeof(uint64_t));
-    if (!A_outer) return;
+    if (!A_outer) { free(oid_pidx); free(oid_slot); return -4; }
     build_A_3d_batch_mod3k(tot_pairs, slot_outer_m16, M_sub, D_sub, pi, pj, pk, pgrid, A_outer);
-
-    int32_t *oid_pidx = (int32_t *)malloc((size_t)n_orb * 27 * sizeof(int32_t));
-    int32_t *oid_slot = (int32_t *)malloc((size_t)n_orb * 27 * sizeof(int32_t));
-    int32_t *oid_cnt = (int32_t *)calloc((size_t)n_orb, sizeof(int32_t));
-    for (int s = 0; s < n_slots; s++) {
-        for (int pidx = slot_oid_ptr[s]; pidx < slot_oid_ptr[s + 1]; pidx++) {
-            int oid = slot_oids[pidx];
-            int k = oid_cnt[oid]++;
-            oid_pidx[oid * 27 + k] = pidx;
-            oid_slot[oid * 27 + k] = s;
-        }
-    }
-    free(oid_cnt);
 
     int n_tau = tau_ptr[n_slots];
     uint64_t *A_tau = (uint64_t *)malloc((size_t)n_tau * DD * sizeof(uint64_t));
-    if (!A_tau) { free(A_outer); free(oid_pidx); free(oid_slot); return; }
+    if (!A_tau) { free(A_outer); free(oid_pidx); free(oid_slot); return -4; }
     build_A_3d_batch_mod3k(n_tau, tau_delta_m16, M_sub, D_sub, pi, pj, pk, pgrid, A_tau);
 
+    int bad_idx = 0;
     #pragma omp parallel for schedule(dynamic, 4)
     for (int oid = 0; oid < n_orb; oid++) {
         int r_moms[10], r_idxs[10], n_rm = 0;
@@ -961,10 +1229,20 @@ void build_subblock_sel_U3_mod3k(
                            ^ ((m1 & 4) ? grw[2] : 0) ^ ((m1 & 8) ? grw[3] : 0);
                 int key = ((int)v0 << 4) | (int)v1;
                 int ui = u_lut_idx[key];
+                if (ui < 0 || ui >= 105) {
+                    #pragma omp atomic write
+                    bad_idx = 1;
+                    continue;
+                }
                 uint64_t lam = u_lut_lam[key];
                 int st = (ui * 40 + tau_wt[t]) * 4 + tau_oit[t];
                 int col_oid = st_col_oid[st];
                 if (col_oid < 0) continue;
+                if (col_oid >= n_orb) {
+                    #pragma omp atomic write
+                    bad_idx = 1;
+                    continue;
+                }
 
                 int c_moms[10], c_idxs[10], n_cm = 0;
                 for (int m = 0; m < D_sub; m++) {
@@ -1008,6 +1286,7 @@ void build_subblock_sel_U3_mod3k(
         }
     }
     free(A_outer); free(A_tau); free(oid_pidx); free(oid_slot);
+    return bad_idx ? -3 : 0;
 }
 
 /*

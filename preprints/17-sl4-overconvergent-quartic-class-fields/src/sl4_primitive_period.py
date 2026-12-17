@@ -64,6 +64,8 @@ def main():
     t0 = time.time()
     with open(PREP_V1, "rb") as f:
         P = pickle.load(f)
+    from sl4_p3_112_prep_v1 import validate_hecke_csr_arrays
+    validate_hecke_csr_arrays(P)
 
     u_list = P['u_list']; u_idx = P['u_idx']
     w_list = P['w_list']; w_idx = P['w_idx']
@@ -313,12 +315,13 @@ def main():
 
     # Build exact integer M_int = 1536*(I - U_3'') on alive3 (0.15s) and compute exact 1D nullspace mod P1, P2!
     lib = ctypes.CDLL(os.path.join(os.environ.get("SL4_LIB_DIR", os.path.dirname(os.path.abspath(__file__))), "libsl4_fast_mod3k.so"))
+    lib.build_subblock_U3_mod3k.restype = ctypes.c_int
     cp = lambda a: a.ctypes.data_as(ctypes.c_void_p)
     n_orb3 = P['n_orb3']
     pi1 = np.array([0], dtype=np.int32); L0 = np.array([0], dtype=np.int32)
     st_A1 = np.where(P['st_sgn'] == 1, 1, MOD - 1).astype(np.uint64)
     M_deg0 = np.zeros((n_orb3, n_orb3), dtype=np.uint64)
-    lib.build_subblock_U3_mod3k(
+    rc_b = lib.build_subblock_U3_mod3k(
         n_orb3, P['n_slots'], 1, 1, 1, cp(L0), ctypes.c_uint64(3),
         cp(pi1), cp(pi1), cp(pi1), cp(pi1),
         cp(P['slot_oid_ptr']), cp(P['slot_oids']), cp(P['slot_outer_m16']),
@@ -328,6 +331,7 @@ def main():
         cp(P['u_lut_idx']), cp(P['u_lut_lam']),
         cp(P['st_col_oid']), cp(st_A1), cp(M_deg0),
     )
+    assert rc_b == 0, f"build_subblock_U3_mod3k failed with rc={rc_b}"
     M_al = M_deg0[np.ix_(alive3, alive3)]
     den_p3 = int(P['den_prime3_lcm'])
     M_int = (M_al.astype(object) * den_p3) % MOD

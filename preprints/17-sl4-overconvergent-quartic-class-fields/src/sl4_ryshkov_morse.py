@@ -85,8 +85,10 @@ def build_or_load_morse_data():
             'stars': stars_k,
         }
     os.makedirs(os.path.dirname(CACHE_MORSE), exist_ok=True)
-    with open(CACHE_MORSE, "wb") as f:
+    tmp_p = CACHE_MORSE + ".tmp"
+    with open(tmp_p, "wb") as f:
         pickle.dump(morse_stars, f)
+    os.replace(tmp_p, CACHE_MORSE)
     print(f"Cached vectorized Ryshkov Morse tables in {time.time()-t0:.2f}s!", flush=True)
     return morse_stars
 
