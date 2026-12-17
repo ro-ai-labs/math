@@ -179,7 +179,7 @@ def main() -> None:
     ]
     ax2.legend(handles=legend_handles, loc="lower right", frameon=True, framealpha=0.95, edgecolor="#cccccc", fontsize=7.3)
 
-    out_pdf = ROOT / "preprints" / "09-overconvergent-eisenstein-gross-stark" / "figures" / "fig11_overconvergent_gross_stark.pdf"
+    out_pdf = ROOT / "preprints" / "explicit-class-field-theory" / "09-overconvergent-eisenstein-gross-stark" / "figures" / "fig11_overconvergent_gross_stark.pdf"
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_pdf, format="pdf", dpi=300)
     print(f"Wrote Figure 11 to {out_pdf}")

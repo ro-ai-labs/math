@@ -753,7 +753,7 @@ def verify_exact_symbolic_tables_Q(repo_root: Path | None = None) -> dict[str, A
     Paper7/GaussianExtremality.lean."""
     if repo_root is None:
         repo_root = Path(__file__).resolve().parents[3]
-    tower_lean = (repo_root / "preprints" / "07-modular-curve-reciprocity-tower" / "lean" / "Paper7" / "ModularCurveTower.lean").read_text(encoding="utf-8")
+    tower_lean = (repo_root / "preprints" / "explicit-class-field-theory" / "07-modular-curve-reciprocity-tower" / "lean" / "Paper7" / "ModularCurveTower.lean").read_text(encoding="utf-8")
 
     t = RF_X
     one = RF_ONE
@@ -920,8 +920,8 @@ def verify_exact_symbolic_tables_Q(repo_root: Path | None = None) -> dict[str, A
 
     # --- Gaussian E_{-4} tables independently derived over exact Q(i) and matched against Lean ---
     wp4_q, z2_q, f24_q, fac_q, st11_q = _derive_gaussian_e4_tables_exact_Qi()
-    gauss_lean = (repo_root / "preprints" / "07-modular-curve-reciprocity-tower" / "lean" / "Paper7" / "GaussianTables.lean").read_text(encoding="utf-8")
-    ext_lean = (repo_root / "preprints" / "07-modular-curve-reciprocity-tower" / "lean" / "Paper7" / "GaussianExtremality.lean").read_text(encoding="utf-8")
+    gauss_lean = (repo_root / "preprints" / "explicit-class-field-theory" / "07-modular-curve-reciprocity-tower" / "lean" / "Paper7" / "GaussianTables.lean").read_text(encoding="utf-8")
+    ext_lean = (repo_root / "preprints" / "explicit-class-field-theory" / "07-modular-curve-reciprocity-tower" / "lean" / "Paper7" / "GaussianExtremality.lean").read_text(encoding="utf-8")
 
     def _parse_gint_tab(text: str, name: str, count: int) -> list[tuple[int, int]]:
         m = re.search(rf"^def {re.escape(name)}\b.*?\n(.*?)(?=\n(?:def |@\[|theorem |lemma ))", text, re.M | re.S)

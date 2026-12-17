@@ -111,7 +111,7 @@ def main() -> None:
     ax2.legend(loc="lower left", fontsize=7.4, frameon=True, framealpha=0.92)
 
     plt.tight_layout()
-    out_pdf = ROOT / "preprints" / "06-higher-rank-elliptic-sczech-cocycles" / "figures" / "fig8_higher_rank_sl3_shintani.pdf"
+    out_pdf = ROOT / "preprints" / "automorphic-cohomology" / "06-higher-rank-elliptic-sczech-cocycles" / "figures" / "fig8_higher_rank_sl3_shintani.pdf"
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_pdf, format="pdf", bbox_inches="tight")
     plt.close(fig)

@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "preprints" / "08-overconvergent-sczech-stark-heegner" / "figures" / "fig10_overconvergent_stark_heegner.pdf"
+OUT = ROOT / "preprints" / "explicit-class-field-theory" / "08-overconvergent-sczech-stark-heegner" / "figures" / "fig10_overconvergent_stark_heegner.pdf"
 
 
 def draw_geodesic(ax, x1: float, x2: float, color: str, lw: float = 1.6, ls: str = "-", label: str | None = None) -> None:

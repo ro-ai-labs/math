@@ -95,6 +95,7 @@ def _extract_disjoint_bsp_cells_from_lean() -> list[tuple[str, list[tuple[Fracti
     lean_path = (
         ROOT
         / "preprints"
+        / "explicit-class-field-theory"
         / "07-modular-curve-reciprocity-tower"
         / "lean"
         / "Paper7"
@@ -290,7 +291,8 @@ def main() -> None:
     ax_in.legend(loc="lower right", fontsize=6.4, frameon=True, framealpha=0.9)
 
     plt.tight_layout()
-    out_pdf = ROOT / "preprints" / "07-modular-curve-reciprocity-tower" / "figures" / "fig9_modular_tower_and_voronoi.pdf"
+    out_pdf = ROOT / "preprints" / "explicit-class-field-theory" / "explicit-class-field-theory"
+        / "07-modular-curve-reciprocity-tower" / "figures" / "fig9_modular_tower_and_voronoi.pdf"
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_pdf, format="pdf", bbox_inches="tight")
     plt.close(fig)

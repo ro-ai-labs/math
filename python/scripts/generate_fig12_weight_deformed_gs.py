@@ -153,7 +153,7 @@ def main() -> None:
     ax2.legend(loc="lower center", frameon=True, framealpha=0.95, fontsize=7.1)
 
     fig.tight_layout()
-    out_dir = ROOT / "preprints" / "10-weight-deformed-overconvergent-gross-stark" / "figures"
+    out_dir = ROOT / "preprints" / "explicit-class-field-theory" / "10-weight-deformed-overconvergent-gross-stark" / "figures"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_pdf = out_dir / "fig12_weight_deformed_gross_stark.pdf"
     fig.savefig(out_pdf, format="pdf", bbox_inches="tight", metadata={"CreationDate": None})

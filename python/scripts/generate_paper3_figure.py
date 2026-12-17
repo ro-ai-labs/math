@@ -4,7 +4,7 @@ Generate publication-quality vector Figure 5 (PDF + PNG preview) for Paper 3:
   "Universal Elliptic Sczech 1-Cocycles, Pure-Integer D = -7 Reciprocity,
    and Complete O(log ||gamma||) Linking Formulas for All Arithmetic Two-Bridge Links"
 
-Outputs in preprints/03-universal-bianchi-sczech-cocycles/figures/:
+Outputs in preprints/automorphic-cohomology/03-universal-bianchi-sczech-cocycles/figures/:
   - fig5_universal_two_bridge_links.pdf (+ .png)
 
 Every plotted point is read directly from the certified deterministic JSON artifacts:
@@ -24,7 +24,7 @@ import numpy as np
 
 PKG_DIR = Path(__file__).resolve().parent.parent
 RES_DIR = PKG_DIR / "results"
-FIG_DIR = PKG_DIR.parent / "preprints" / "03-universal-bianchi-sczech-cocycles" / "figures"
+FIG_DIR = PKG_DIR.parent / "preprints" / "automorphic-cohomology" / "03-universal-bianchi-sczech-cocycles" / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({

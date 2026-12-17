@@ -259,7 +259,7 @@ def main() -> None:
     ax2.legend(lines, labels, loc="upper center", frameon=True, framealpha=0.95, fontsize=6.9)
 
     fig.tight_layout()
-    out_dir = ROOT / "preprints" / "11-all-orders-weight-deformed-sczech-hida" / "figures"
+    out_dir = ROOT / "preprints" / "explicit-class-field-theory" / "11-all-orders-weight-deformed-sczech-hida" / "figures"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_pdf = out_dir / "fig13_sczech_hida_families.pdf"
     fig.savefig(out_pdf, format="pdf", bbox_inches="tight", metadata={"CreationDate": None})

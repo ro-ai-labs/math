@@ -18,7 +18,7 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 AUDIT_PATH = ROOT / "results" / "bianchi_torsion_and_lvalues_audit.json"
-FIG_DIR = ROOT.parent / "preprints" / "05-bianchi-sczech-torsion-and-bsd" / "figures"
+FIG_DIR = ROOT.parent / "preprints" / "automorphic-cohomology" / "05-bianchi-sczech-torsion-and-bsd" / "figures"
 OUT_PDF = FIG_DIR / "fig7_bianchi_torsion_and_bsd.pdf"
 OUT_PNG = FIG_DIR / "fig7_bianchi_torsion_and_bsd.png"
 

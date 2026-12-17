@@ -4,7 +4,7 @@ Generate publication-quality vector Figure 6 (PDF + PNG preview) for Paper 4:
   "Cup Products of Pure-Integer Elliptic Sczech Cocycles into Cuspidal Bianchi
    Cohomology and Direct Bar-Resolution Hecke Extraction"
 
-Outputs in preprints/04-bianchi-sczech-cup-products-cuspidal/figures/:
+Outputs in preprints/automorphic-cohomology/04-bianchi-sczech-cup-products-cuspidal/figures/:
   - fig6_bianchi_sczech_cup_products.pdf (+ .png)
 
 Every plotted value is read directly from the certified deterministic JSON artifact:
@@ -24,7 +24,7 @@ import numpy as np
 
 PKG_DIR = Path(__file__).resolve().parent.parent
 RES_DIR = PKG_DIR / "results"
-FIG_DIR = PKG_DIR.parent / "preprints" / "04-bianchi-sczech-cup-products-cuspidal" / "figures"
+FIG_DIR = PKG_DIR.parent / "preprints" / "automorphic-cohomology" / "04-bianchi-sczech-cup-products-cuspidal" / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({

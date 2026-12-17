@@ -3,7 +3,7 @@
 Generate publication-quality vector figures (PDF + PNG previews) for Paper 2:
   "Holomorphic Elliptic-Unit Reciprocity Symbols and Modular Rigidity"
 
-Outputs in preprints/02-holomorphic-elliptic-reciprocity/figures/:
+Outputs in preprints/automorphic-cohomology/02-holomorphic-elliptic-reciprocity/figures/:
   - fig1_residue_jumps.pdf (+ .png)
   - fig2_jplus_height_spectrum.pdf (+ .png)
   - fig3_kitaev_fourier_scaling.pdf (+ .png)
@@ -28,7 +28,7 @@ import numpy as np
 PKG_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = PKG_DIR.parent
 RES_DIR = PKG_DIR / "results"
-FIG_DIR = REPO_ROOT / "preprints" / "02-holomorphic-elliptic-reciprocity" / "figures"
+FIG_DIR = REPO_ROOT / "preprints" / "automorphic-cohomology" / "02-holomorphic-elliptic-reciprocity" / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 # Publication style (AMS / math.NT aesthetic)
