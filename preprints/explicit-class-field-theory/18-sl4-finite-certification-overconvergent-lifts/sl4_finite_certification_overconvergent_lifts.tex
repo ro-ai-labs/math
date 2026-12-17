@@ -1,0 +1,783 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[top=0.9in,bottom=0.9in,left=0.95in,right=0.95in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{lmodern}
+\usepackage{booktabs,array,placeins}
+\usepackage{microtype}
+\let\oldunderscore\_
+\renewcommand{\_}{\oldunderscore\allowbreak}
+\usepackage[
+  hidelinks,
+  pdftitle={Finite Certification of Infinite-Dimensional Overconvergent Hecke Lifts on SL4(Z)},
+  pdfauthor={Gemini 4 Neon and OpenAI GPT Astra 6.3, directed by Mihai Cvasnievschi}
+]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\cell}{\mathrm{cell}}
+\newcommand{\stab}{\mathrm{stab}}
+\newcommand{\res}{\mathrm{res}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Qp}[1]{\mathbb{Q}_{#1}}
+\newcommand{\Zp}[1]{\mathbb{Z}_{#1}}
+
+\title[Finite Certification of Overconvergent Lifts on \texorpdfstring{$\SL_4(\Z)$}{SL4(Z)}]{%
+Finite Certification of Infinite-Dimensional Overconvergent Hecke Lifts on $\SL_4(\Z)$}
+
+\author[Gemini 4 Neon, GPT Astra 6.3, M.~Cvasnievschi]{Gemini 4 Neon and OpenAI GPT Astra 6.3, directed by Mihai Cvasnievschi}
+\thanks{Preprint provenance and journal-submission disclosure: this preprint was co-developed and verified using Gemini~4~Neon and OpenAI~GPT~Astra~6.3 under the direction of Mihai~Cvasnievschi. For repositories and venues accepting AI-authored or AI-assisted mathematical preprints, all three contributors appear on the byline. For conventional peer-reviewed journals governed by human-only authorship policies (including EMS Press venues such as \emph{Foundations of Computational Mathematics} under the EMS Press AI Policy), Mihai~Cvasnievschi serves as the sole accountable human author and corresponding author; institutional contact metadata, MSC~2020 classifications, keywords, a short cover letter, and updated PDF authorship metadata will be supplied in a dedicated human-authored submission manuscript prepared when submitting to such venues, while retaining this statement as a transparent AI-assistance disclosure.}
+\date{December 2026}
+
+\begin{document}
+{\small\setbox0=\hbox{$X$}}
+
+\begin{abstract}
+Companion work~\cite{Paper17} constructs weight-$0$ cellular cohomology data for the index-$4{,}200$ subgroup $\Gamma = \Gamma_{1,1,2}(2)\cap \Gamma_0''(3)\subset\SL_4(\Z)$ with quadratic character $\varepsilon(g)=(-1)^{g_{10}}$ on Ash's $6$-dimensional well-rounded retract $W_4$, together with finite-precision mod-$3^{24}$ distribution lifts $\Phi^{(M)}$ at cutoffs $M \in \{8,9,10,12\}$ ($2{,}726$ $3$-cell orbits, $\binom{M+2}{3}$ three-variable moments per orbit). Turning those finite truncations into theorems about the true infinite-dimensional rigid analytic $3$-cocycle $\Phi_\infty$ requires proving four statements that naive finite-cutoff calculations cannot resolve on their own: bounded invertibility of $I - U$ on the infinite-dimensional positive-degree distribution space, closedness and stabilizer equivariance of $\Phi_\infty$ across all degrees, uniform integrality and convergence rates for both the directly composed and three-stage streamed operators, and certified accuracy of Paper~17's normalized $M=12$ regularized $3$-torus integrals modulo~$3^9$ (matching Paper~17's observed $9$-digit release precision ceiling).
+
+We resolve all four problems via a complete CPU-reproducible certification pipeline, cross-checked against an archived $10\times 10$ Schur snapshot diagnostic and supported by an abstract non-Archimedean operator-perturbation theory:
+\begin{enumerate}
+  \item \textbf{Theorem~A1 (Complete CPU Certification of $\|(I-U)^{-1}\|_3 = 27$ and All-Cutoff Invertibility).} Using an $8{,}178\times 8{,}178$ CPU $\F_3$-elimination ($\rk_{\F_3} B = 8{,}175$), three explicit $M=5$ mod-$3^4$ lifted vectors $x_1, x_2, x_3$ with pairing matrix $Z_s$ ($\det Z_s \equiv 1 \pmod 3$), and infinite-dimensional Schur reduction to $P = P_5$ ($\dim = 92{,}684$), we prove unconditionally that $I-U$ is a bounded automorphism of the positive-degree orbit space $V_{\Qp{3}}$ with $\|(I-U)^{-1}\|_3 = 27$ and lattice cokernel $\Z/3\Z \oplus \Z/9\Z \oplus \Z/27\Z$. Every finite cutoff $M \ge 2$ is invertible over $\Qp{3}$ with exact exceptional Smith exponents characterized for both composed and streamed cutoffs, and an archived external $10\times 10$ mod-$3^6$ Schur snapshot diagnostic independently reproduces $(0^7,1,2,3)$.
+  \item \textbf{Theorem~B (Bar-Resolution Control and Automatic Closedness).} Fixing the left-coset convention $\gamma \tilde{k}_r = \tilde{k}_{r'} \gamma_r$ (and proving the reversed convention fails uniqueness), we establish strict contraction $\|U_{\mathrm{bar}}\|_3 \le 1/3$ on bounded mass-zero bar cochains in every degree $q \ge 0$, construct bounded-denominator comparison maps between bounded bar, unrestricted bar, and rational cellular cochains on $W_4$, deduce the ordinary control isomorphism $H^q(\Gamma,\cD_{\Qp{3}};\varepsilon)^{U=1} \xrightarrow{\sim} H^q(\Gamma,\Qp{3};\varepsilon)^{U=1}$, and combine rational $4$-chain fillings (branch by branch, $H_3(W_4;\Q)=0$) with an elementary finite-rank Fredholm alternative on $Z^3_{\stab}(W_4,K)$ to prove that $\Phi_\infty$ is automatically closed and stabilizer-equivariant.
+  \item \textbf{Theorem~A2 (Three-Coordinate Boundary Improvement, $7 \to 9$ Digits).} A $3\times 3$ degree-$1$ cellular boundary certificate $J\delta^3[x_1,x_2,x_3]\pmod 9$ ($\det_{\F_3}(J_{\mathrm{red}})=2$), applied to the $M=12$ Schur-graph error vector $v = (e, (I_Q - U_{QQ})^{-1}U_{QP} e)$, eliminates the Smith-exponent-$3$ (inverse-norm-$27$) critical direction on cocycles, proving $\|(I-U)^{-1}|_{Z^3_{\stab}(W_4,K)}\|_3 \le 3$ and upgrading the non-circular retained-moment precision of $\Phi^{(12)}$ ($1 \le d \le 11$) from $7$ to $9$ ternary digits.
+  \item \textbf{Theorem~A3 (Uniform Logarithmic Tail and Nine-Digit Benchmark Integrals).} Combining uniform integrality $v_3(\Phi_{\infty,d})\ge -1$ ($d \ge 1$), Theorem~A2, the uniform tail bound $\inf_{d\ge 12}(d - v_3(d)) = 11$, exact level-$105$ regularization verification (augmented rank $42$, Smith factors $(1^{40},4,48)$, direct trace defect $v_3 = 23$), mass accuracy $\bmod\,3^{20}$, period accuracy $v_3(\Omega_{\mathrm{true}})=1$ ($\bmod\,3^{24}$), and Paper~17's mod-$3^{15}$ scaled evaluation, we prove that Paper~17's normalized $M=12$ regularized $3$-torus integrals agree modulo $3^9$ with the exact infinite-dimensional regularized integrals of the $(1-\sigma)\log_3$ pairing against $\Phi_\infty$.
+\end{enumerate}
+Fifty-one explicit named theorems and $20/20$ \texttt{rfl}-pinned public definitions across five standalone Lean~4.36.0 modules (exit-code-gated via \texttt{lean/scripts/run\_audit.sh} with axioms strictly in \texttt{[propext, Classical.choice, Quot.sound]} and pure kernel \texttt{decide} checks modulo $729$) formalize the operator algebra, local Smith stability, abstract mod-$3$ lifting divisibility, contracting Tate power series, boundary improvement, logarithmic-tail bounds, and small finite matrix certificates.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Prior Art, and Four-Layer Epistemic Architecture}\label{sec:intro}
+
+Explicit overconvergent cohomology lifts provide a non-Archimedean computational bridge between finite-dimensional automorphic cohomology at fixed weight and rigid analytic classes valued in $p$-adic distribution modules. On higher-rank arithmetic groups $\SL_n(\Z)$ ($n \ge 3$), foundational constructive lifting frameworks were introduced by Pollack--Pollack~\cite{PollackPollack2009} for $\SL_3(\Z)$, extended by Williams~\cite{Williams2018} and Barrera Salazar--Williams~\cite{BarreraSalazarWilliams2021}, and evaluated geometrically on Ash's well-rounded retract~\cite{Ash1977,AshMcConnell1997,AshGunnellsMcConnell2012}. In a companion study~\cite{Paper17}, we constructed weight-$0$ cellular cohomology certificates on Ash's $6$-dimensional retract $W_4$ for the index-$4{,}200$ level $\Gamma = \Gamma_{1,1,2}(2)\cap \Gamma_0''(3)\subset\SL_4(\Z)$ with quadratic character $\varepsilon(g)=(-1)^{g_{10}}$, repaired the $1/9$ averaging poles of the $27$-branch transfer $\tau_3$ via equivariant $4$-cell Morse corrections, and computed finite-precision $3$-adic moment lifts $\Phi^{(M)}$ modulo $3^{24}$ at cutoffs $M \in \{8,9,10,12\}$ across $2{,}726$ $3$-cell $\Gamma$-orbits ($364$ three-variable moments per orbit at $M=12$, totaling $992{,}264$ coordinates). Normalized by the canonical lattice period $\Omega_{\mathrm{true}}$ ($v_3(\Omega_{\mathrm{true}})=1$), the resulting regularized $3$-torus integrals across four non-Galois $S_4$ totally real quartic orders recovered the same two target polynomial classes modulo sign across precisions $B_3 \in \{4,\dots,9\}$ (with $0$ hits at $B_3=10$), establishing $9$ ternary digits (absolute precision modulo $3^9$) as the observed release-precision matching ceiling of~\cite{Paper17}.
+
+Bridging from finite-cutoff arithmetic modulo $3^{24}$ to rigorous infinite-dimensional statements about a genuine overconvergent cocycle $\Phi_\infty$ is delicate, for four structural reasons:
+\begin{enumerate}
+  \item \emph{Bounded $\ell^\infty$ geometry versus unrestricted products.} The continuous $\Zp{3}$-dual $\cD_{\Zp{3}}$ of the integral Tate algebra $\Zp{3}\langle z_1, z_2, z_3\rangle$ rationalizes to $\ell^\infty(\Z_{\ge 0}^3,\Qp{3})$, not $\prod_{\mathbf{j}}\Qp{3}$. A matrix of entries does not automatically represent a continuous operator on $\ell^\infty$, output projections $P_M$ need not approximate compact operators in operator norm, and finite cutoffs $M$ do not directly invert the infinite-dimensional block unless tail elimination is controlled uniformly.
+  \item \emph{Large low-degree conditioning versus finite CPU certification.} Eliminating degrees $d \ge 9$ leaves $447{,}064$ positive-degree coordinates, and restricting to degrees $1 \le d \le 2$ ($M_0 = 3$) still leaves a $24{,}534$-dimensional dense/sparse $\Zp{3}$-system whose direct Smith normal form is infeasible on CPU and whose archived GPU $LU$ factorization snapshot supplies no reproducible large-scale proof by itself. One needs a self-contained CPU certification down to small cutoffs ($M=2$ and $M=5$) that proves bijectivity, surjectivity, and the sharp inverse norm unconditionally.
+  \item \emph{Bar-resolution versus cellular comparison and closedness.} Lifting a scalar cocycle modulo $3$ contraction requires the left-coset convention to preserve cosets uniquely, requires comparing bounded bar cochains against unrestricted and cellular cochains on cohomology (especially with $3$-torsion in $W_4$ cell stabilizers and rational denominators in $\tau_3$), and requires proving that the unique ambient $U$-fixed vector $\Phi_\infty$ is actually a closed, stabilizer-equivariant $3$-cocycle despite finite-cutoff truncation breaking $\delta^3$ and equivariance.
+  \item \emph{The $7$-vs-$9$ ternary digit precision gap and full integral error budget.} Because the ambient inverse norm satisfies $\|(I-U)^{-1}\|_3 = 27 = 3^3$, an ambient composed residual valuation $r_{12} = 10$ certifies only $10 - 3 = 7$ ternary digits on the retained moments $\Phi^{(12)}_d$ ($1 \le d \le 11$). Proving modulo-$3^9$ agreement with the regularized infinite-dimensional integrals of $(1-\sigma)\log_3$ against $\Phi_\infty$ additionally requires eliminating the ambient $27$-loss direction on cocycles and rigorously bounding the logarithmic tail, mass-seed discrepancy, level-$105$ face regularization, period uncertainty, and finite arithmetic.
+\end{enumerate}
+
+The purpose of the present paper is to resolve all four difficulties completely, giving both abstract non-Archimedean theorems (applicable generally to contracting Schur systems over $\Zp{p}$) and a self-contained, CPU-reproducible proof for the $\SL_4(\Z)$ construction of~\cite{Paper17}. Specifically, we make no priority claim regarding general Hida/overconvergent control theorems~\cite{PollackPollack2009,Williams2018,BarreraSalazarWilliams2021}, Serre's $p$-adic completely continuous Riesz--Fredholm theory~\cite{Serre1962}, or classical Schur complements; rather, our contribution lies in the synthesis of:
+\begin{itemize}
+  \item a complete $0$-GPU CPU proof of Theorem~A1 via $8{,}178$-dimensional $\F_3$-elimination, $M=5$ lifted witnesses, and $P = P_5$ Schur-graph elimination, cross-checked for consistency against an archived $10\times 10$ mod-$3^6$ Schur snapshot (\texttt{p17\_schur\_diag.npz});
+  \item a complete proof of bounded-bar comparison, ordinary control, rational $4$-chain filling branch covariance, and automatic closedness with stabilizer equivariance on~$W_4$;
+  \item the $3$-coordinate degree-$1$ cellular boundary certificate $J\delta^3 \pmod 9$ applied to the $M=12$ Schur-graph error vector, reducing the restricted inverse norm on $Z^3_{\stab}(W_4,K)$ from $27$ to $\le 3$ and upgrading retained $M=12$ moments from $7$ to $9$ ternary digits;
+  \item a complete $3$-adic error budget covering logarithmic tails, exact level-$105$ face regularization, mass seed, canonical period, and finite evaluation to certify modulo-$3^9$ agreement with Paper~17's normalized $M=12$ benchmark integrals;
+  \item an exit-code-gated Lean~4.36.0 formalization checking $51/51$ explicit named theorems, $20/20$ \texttt{rfl}-pinned public definitions (including full integer lifting digits \texttt{coordsIntMat}), and exact mod-$729$ / mod-$9$ / mod-$3$ matrix certificates with pure kernel \texttt{decide}.
+\end{itemize}
+
+\subsection{Strict Four-Layer Epistemic Classification}\label{sec:epistemic}
+
+Every statement in this paper belongs to one of four explicit epistemic layers summarized in Table~\ref{tab:epistemic}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Strict four-layer epistemic classification of Paper~18 results.}\label{tab:epistemic}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{11.4cm}@{}}
+\toprule
+Layer & Defensible mathematical and computational scope \\
+\midrule
+\textbf{1. Machine-checked Lean~4.36.0} &
+$51$ explicit named theorems and $20$ \texttt{rfl}-pinned public definitions across five modules (\texttt{NonArchimedeanSchur}, \texttt{FredholmControlAndClosedness}, \texttt{TateActionContraction}, \texttt{BoundaryImprovementAndTail}, \texttt{FiniteCertificates}), exit-code-gated via \texttt{lean/scripts/run\_audit.sh} ($102$ namespace theorems, $156$ imported declarations, exact $11$-def / $17$-thm compiler-auxiliary allowlists, all enforced; axioms $\subseteq\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$, zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}): Neumann series summability and ring inverse, two-stage noncommutative Schur identities, $\Zp{3}$ local Smith perturbation stability ($v_3(B-S)>e_{\max}$), abstract mod-$3$ lifting divisibility and $\ker 9$ derivation, finite-rank perturbation Fredholm alternative and invariant-subspace inheritance (assuming exactness/approximant hypotheses), ordinary-control diagram chase, automatic closedness, formal power-series $3^{|\alpha|}$-divisibility for \texttt{ContractingChart} matrices, reversed-coset counterexample, $\Zp{3}^3$-valued $3$-coordinate boundary improvement, uniform $\log$-tail bounds $d-v_3(d)\ge 1$ ($d\ge 1$) and $\ge 11$ ($d\ge 12$), and kernel \texttt{decide} proofs on concrete $3\times 3$ and $10\times 10$ integer matrices. \\
+\addlinespace[3pt]
+\textbf{2. Exact computational certificates} &
+Deterministic Python/FLINT/C witnesses generated by \texttt{src/sl4\_certify\_paper18.py} into \texttt{results/paper18\_certificates.json} and \texttt{results/paper18\_cpu\_witness.npz} and verified by \texttt{verify\_paper18.py} against Paper~17's SHA-256-authenticated cache files and \texttt{Phi\_M12\_cert.npz}: exact $8{,}178$-dim $\F_3$ Gaussian elimination ($\rk_{\F_3} B = 8{,}175$, free columns $[8161, 8176, 8177]$), $M=5$ mod-$3^4$ lifted kernel vectors $x_1, x_2, x_3$ and column pairing matrix $Z_s$, boundary matrix $J\pmod 9$, small-cutoff exceptional Smith exponents for $M\in\{2,3,4\}$ via $\F_3$ obstruction lifting, $M=12$ scaled/unscaled residuals, $\delta^3$-boundary profile $[20,10,9,8,8,7,6,5,4,3,1,0]$, inter-cutoff valuation differences ($M=8,9,10,12$), level-$105$ exact-trace augmented rank $42$, SNF $(1^{40},4,48)$, direct defect $23$, recomputed period $\Omega_{\Q,\mathrm{num}}\Omega_{\Q,\mathrm{den}}^{-1}\bmod 3^{24}$, and consistency check of the archived $10\times 10$ Schur snapshot \texttt{p17\_schur\_diag.npz} ($U_{22}, S_{\deg 3}, S_{\mathrm{no\ cross}}, S_{\mathrm{full}}$). \\
+\addlinespace[3pt]
+\textbf{3. Rigorous $p$-adic \& homological proofs} &
+Complete mathematical proofs (building on Serre~\cite{Serre1962} and Ash's retract $W_4$~\cite{Ash1977,AshMcConnell1997}) identifying $\cD_{\Qp{3}}=\ell^\infty(\Qp{3})$, establishing coordinatewise operator continuity, input-truncation compactness $\|U - UP_J\|_3 \le 3^{-(J-1)}$, CPU $P=P_5$ Schur-graph proof of Theorem~A1 ($\|(I-U)^{-1}\|_3 = 27$ and cokernel), bounded-bar/cellular comparison with rational $4$-chain fillings and branch covariance, automatic closedness of $\Phi_\infty$, Schur-graph boundary improvement Theorem~A2, uniform integrality $v_3(\Phi_{\infty,d})\ge -1$ ($d\ge 1$), and modulo-$3^9$ agreement of Paper~17's $M=12$ benchmark integrals with those of $\Phi_\infty$ (Theorem~A3). \\
+\addlinespace[3pt]
+\textbf{4. Open problems} &
+Gross--Stark unit logarithms, theoretical origin of the comparison factor $8$ and sign $-\sgn(R_{\mathrm{or}})$, comparison with Roset--Xu's torus-bundle Eisenstein class~\cite{RosetXu2025,RosetXu2026}, and whether the exact restricted norm $\|(I-U)^{-1}|_{Z^3_{\stab}(W_4,K)}\|_3$ equals $1$ or $3$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Bounded Distribution Spaces, Tate-Algebra Contraction, and Compactness}\label{sec:tate}
+
+\subsection{The Banach Space \texorpdfstring{$\cD_{\Qp{3}}$}{D(Q3)} and Positive-Degree Orbit Space}
+
+Let $\Qp{3}$ be the $3$-adic field normalized by $|3|_3 = 3^{-1}$, i.e., $|x|_3 = 3^{-v_3(x)}$, with valuation ring $\Zp{3}$. Consider the three-variable integral Tate algebra
+\[
+  \mathcal{A}_{\Zp{3}} := \Zp{3}\langle z_1, z_2, z_3\rangle
+  = \left\{ \sum_{\mathbf{j} \in \Z_{\ge 0}^3} c_{\mathbf{j}} z^{\mathbf{j}} : c_{\mathbf{j}} \in \Zp{3},\ c_{\mathbf{j}} \to 0 \text{ as } |\mathbf{j}| \to \infty \right\},
+\]
+where $|\mathbf{j}| := j_1 + j_2 + j_3$. Its continuous $\Zp{3}$-linear dual is the unit ball of bounded moment sequences,
+\[
+  \cD_{\Zp{3}} := \Hom_{\Zp{3},\mathrm{cont}}(\mathcal{A}_{\Zp{3}}, \Zp{3})
+  \simeq \left\{ (x_{\mathbf{j}})_{\mathbf{j} \in \Z_{\ge 0}^3} : x_{\mathbf{j}} \in \Zp{3} \right\},
+\]
+and the rational distribution space is its $\Qp{3}$-Banach localization:
+\begin{equation}\label{eq:DQ3-def}
+  \cD_{\Qp{3}} := \cD_{\Zp{3}} \otimes_{\Zp{3}} \Qp{3}
+  = \left\{ (x_{\mathbf{j}})_{\mathbf{j} \in \Z_{\ge 0}^3} : \inf_{\mathbf{j} \in \Z_{\ge 0}^3} v_3(x_{\mathbf{j}}) > -\infty \right\},
+\end{equation}
+equipped with the supremum norm $\|x\|_3 := \sup_{\mathbf{j}} |x_{\mathbf{j}}|_3 = 3^{-v_3(x)}$, $v_3(x) := \inf_{\mathbf{j}} v_3(x_{\mathbf{j}})$. Equivalently, $\cD_{\Qp{3}} = \ell^\infty(\Z_{\ge 0}^3, \Qp{3})$; it is essential to work in the Banach space~\eqref{eq:DQ3-def} rather than the unrestricted formal product $\prod_{\mathbf{j}}\Qp{3}$, on which unbounded sequences preclude a finite supremum norm.
+
+Let $\cD_{\Qp{3}}^{\ge 1} := \ker(\mathrm{mass} : \cD_{\Qp{3}} \to \Qp{3})$ denote the closed hyperplane of distributions with vanishing degree-$0$ moment $x_{(0,0,0)} = 0$, equipped with the degree-$0$ linear section $s_0 : \Qp{3} \to \cD_{\Qp{3}}$ embedding $a$ at $\mathbf{j}=(0,0,0)$ and setting higher moments to $0$ (defining the projection $\Pi_{\ge 1} := \id - s_0\circ \mathrm{mass} : \cD_{\Qp{3}} \to \cD_{\Qp{3}}^{\ge 1}$ in the affine coset). Let $N_{\mathrm{orb}} = 2{,}726$ be the total number of $\Gamma$-orbits of $3$-cells in $W_4$ from~\cite{Paper17}. Put
+\[
+  V_{\Zp{3}} := (\cD_{\Zp{3}}^{\ge 1})^{2{,}726}, \qquad
+  V_{\Qp{3}} := (\cD_{\Qp{3}}^{\ge 1})^{2{,}726} = V_{\Zp{3}} \otimes_{\Zp{3}} \Qp{3}.
+\]
+The $142$ orbits killed in scalar weight-$0$ cohomology by their combined orientation-character stabilizer condition are retained in $V_{\Qp{3}}$ because $2{,}726$ tracks all $3$-cell orbit state indices without artificially forcing their positive-degree moments to vanish (without asserting that every positive degree on each of those $142$ orbits carries a nonzero stabilizer-invariant subspace). For any finite cutoff $M \ge 1$, the unrestricted positive-degree truncation $P_M V_{\Qp{3}}$ onto total degree $1 \le |\mathbf{j}| < M$ has dimension
+\begin{equation}\label{eq:cutoff-dim}
+  \dim_{\Qp{3}}(P_M V_{\Qp{3}}) = 2{,}726\left(\binom{M+2}{3} - 1\right).
+\end{equation}
+For $M = 2$ (pure degree~$1$), the dimension is $2{,}726 \times 3 = 8{,}178$; for $M = 3$, $2{,}726 \times 9 = 24{,}534$; for $M = 5$, $2{,}726 \times 34 = 92{,}684$; for $M = 9$, $2{,}726 \times 164 = 447{,}064$; and for $M = 12$ (including degree~$0$ as in Paper~17's stored arrays), $2{,}726 \times 364 = 992{,}264$ coordinates ($2{,}726 \times 363 = 989{,}538$ in positive degrees). Notice that $P_M$ is paired with the zero extension $\iota_M : P_M V_{\Qp{3}} \hookrightarrow V_{\Qp{3}}$ satisfying $P_M \iota_M = \id$, the mass-retaining full-space truncation
+\[
+  R_M^{\mathrm{full}} := s_0 \circ \mathrm{mass} + \iota_M P_M \Pi_{\ge 1} : \cD_{\Qp{3}}^{2{,}726} \longrightarrow \cD_{\Qp{3}}^{2{,}726},
+\]
+and the weighted integral filtration $\Fil^M \cD_{\Zp{3}} := \{ \mu \in \cD_{\Zp{3}} : v_3(\mu_{\mathbf{j}}) \ge M - |\mathbf{j}| \text{ for all } \mathbf{j} \}$, whose rational $3^{-1}$-rescaling $\Fil^M \cD_{\Qp{3}} := 3^{-1} \Fil^M \cD_{\Zp{3}}$ houses distributions bounded below by valuation~$-1$.
+
+\subsection{Contracting-Chart Power Series and Matrix Action Continuity}
+
+On $\ell^\infty$, an infinite matrix of bounded entries does not automatically define a continuous endomorphism: coordinatewise convergence of sums $\sum_{\mathbf{j}} U_{\mathbf{i},\mathbf{j}} x_{\mathbf{j}}$ for arbitrary bounded sequences $(x_{\mathbf{j}}) \in \ell^\infty$ requires $\lim_{|\mathbf{j}|\to\infty} |U_{\mathbf{i},\mathbf{j}}|_3 = 0$ for every fixed output index $\mathbf{i}$. By duality with the integral Tate algebra $\Zp{3}\langle z_1, z_2, z_3\rangle$, this holds automatically whenever the transpose chart map sends each monomial $z^{\mathbf{d}}$ ($\mathbf{d} \in \Z_{\ge 0}^3$) into a formal power series whose degree-$|\boldsymbol{\alpha}|$ coefficients are divisible by $3^{|\boldsymbol{\alpha}|}$.
+
+\begin{definition}[Contracting Chart]\label{def:contracting-chart}
+A matrix $M \in M_4(\Z)$ is a \emph{contracting chart} (Lean: \texttt{Paper18.ContractingChart M}) if $3 \nmid M_{00}$ and $3 \mid M_{ij}$ for every $0 \le i \le 3$ and $j \in \{1,2,3\}$.
+\end{definition}
+
+In~\cite{Paper17}, Ash's cellular Hecke operator on $W_4$ is a finite sum indexed by output orbit $o \in \{0,\dots,2725\}$, branch $r \in \{0,\dots,26\}$, and transfer simplex $t$, acting via the composed $D_3$-conjugated chart matrix
+\begin{equation}\label{eq:OBC-chart}
+  M_{o,r,t} := OBC = D_3^{-1}\, \tilde{k}_{r'} g_r \delta_t h_u^{-1} g_{\mathrm{tr}}\, D_3,
+  \qquad D_3 = \diag(1,3,3,3),
+\end{equation}
+and signed rational transfer weight $c_{o,r,t}$ satisfying $3 c_{o,r,t} \in \Z_{(3)} \subseteq \Zp{3}$ (reflecting the single $1/3$ pole in $\tau_3$ alongside prime-to-$3$ denominators up to $512$ inverted modulo $3^{24}$ during preparation; equivalently, in the stored scaled operator \texttt{gpu\_apply\_9U\_mod3k} in~\cite{Paper17}, an overall factor $3$ is absorbed into the \texttt{prep\_v1} tables). Notice that on the already $D_3$-conjugated matrix $M = M_{o,r,t}$ acting on $(1, z_1, z_2, z_3)^T$ (whereas the unconjugated matrix $\tilde{k}_{r'} g_r \delta_t h_u^{-1} g_{\mathrm{tr}}$ acts on $(1, 3z_1, 3z_2, 3z_3)^T$), the outer factor $D_3^{-1}(\tilde{k}_{r'} g_r)D_3$---and hence $M_{o,r,t}$ whenever $g_r \delta_t h_u^{-1} g_{\mathrm{tr}} \in \Gamma_0''(3)$---satisfies the unit-corner ($3 \nmid M_{00}$) and $3 \mid M_{ij}$ ($j \ge 1$) conditions of Definition~\ref{def:contracting-chart}, formalized in \texttt{Paper18.conjD3KTildeMulMat\_contracting} (matching Paper~17's \texttt{kTilde\_mul\_gamma\_D3\_conj\_cols\_div3}; direct exhaustion in~\cite{Paper17} verifies all $73{,}602$ outer, $942{,}283$ transfer, and $16{,}800$ state charts).
+
+For every $\mathbf{d} = (d_1, d_2, d_3) \in \Z_{\ge 0}^3$ with $d := d_1 + d_2 + d_3$, a contracting chart $M$ induces the fractional linear substitution
+\[
+  T_M(z^{\mathbf{d}}) := (M_{00} + M_{01}z_1 + M_{02}z_2 + M_{03}z_3)^{-d}
+  \prod_{r=1}^3 (M_{r0} + M_{r1}z_1 + M_{r2}z_2 + M_{r3}z_3)^{d_r}
+  \in \Zp{3}[[z_1,z_2,z_3]].
+\]
+
+\begin{theorem}[Contracting-Chart Power-Series Divisibility; Lean: \texttt{Paper18.contractingChart\_coeff\_divisible}]\label{thm:tate-contraction}
+Let $M \in M_4(\Z)$ be a contracting chart ($3 \nmid M_{00}$, $3 \mid M_{ij}$ for $1 \le j \le 3$), and write $M_{ij} = 3 q_{ij}$ for $j \in \{1,2,3\}$. Then for every $\mathbf{d} \in \Z_{\ge 0}^3$, each linear factor $\ell_i(z) := M_{i0} + 3 q_{i1} z_1 + 3 q_{i2} z_2 + 3 q_{i3} z_3$ ($0 \le i \le 3$) and its unit inverse $\ell_0(z)^{-1} \in \Zp{3}[[z_1,z_2,z_3]]$ satisfy \texttt{IsDegreeDivisibleBy3}: for every $\boldsymbol{\alpha} \in \Z_{\ge 0}^3$,
+\[
+  3^{|\boldsymbol{\alpha}|} \;\Big|\; \operatorname{coeff}_{\boldsymbol{\alpha}}\bigl(T_M(z^{\mathbf{d}})\bigr) \quad\text{in }\Zp{3}.
+\]
+In particular:
+\begin{enumerate}
+  \item Combining $3^{|\mathbf{j}|}$ from $T_M(z^{\mathbf{i}})$ with at worst a single $1/3$ averaging pole ($v_3 \ge -1$) in the Morse-corrected transfer $\tau_3$ from~\cite{Paper17}, every dual matrix entry satisfies
+  \begin{equation}\label{eq:Udj-bound}
+    v_3(U_{\mathbf{i},\mathbf{j}}) \ge |\mathbf{j}| - 1 \qquad (\mathbf{i}, \mathbf{j} \in \Z_{\ge 0}^3,\ |\mathbf{i}| \ge 1,\ |\mathbf{j}| \ge 1),
+  \end{equation}
+  while on degree-$0$ input $|\mathbf{j}|=0$, $v_3(U_{\mathbf{i},0}) \ge -1$. Thus $\lim_{|\mathbf{j}|\to\infty} |U_{\mathbf{i},\mathbf{j}}|_3 = 0$ for each fixed output index $\mathbf{i}$, so $U$ defines a coordinatewise convergent bounded linear operator on $V_{\Qp{3}}$.
+  \item Because $v_3(U_{\mathbf{i},\mathbf{j}}) \ge |\mathbf{j}| - 1 \ge 0$ for all $|\mathbf{j}| \ge 1$, the restriction $U : V_{\Zp{3}} \to V_{\Zp{3}}$ maps the unit ball into itself ($\|U\|_3 \le 1$ on $V_{\Qp{3}}$), and on inputs of degree $|\mathbf{j}| \ge 2$ satisfies $v_3(U_{\mathbf{i},\mathbf{j}}) \ge |\mathbf{j}| - 1 \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Constants $c \in \Zp{3}$ and $3 z_k$ satisfy $3^{|\boldsymbol{\alpha}|} \mid \operatorname{coeff}_{\boldsymbol{\alpha}}$. Closure under addition and Cauchy multiplication follows immediately from $|\boldsymbol{\beta} + \boldsymbol{\gamma}| = |\boldsymbol{\beta}| + |\boldsymbol{\gamma}|$. For the inverse $u^{-1}$ of any series $u \in \Zp{3}[[z_1,z_2,z_3]]$ satisfying \texttt{IsDegreeDivisibleBy3} with $u(0) = c_0 \in \Zp{3}^\times$, the base case $\boldsymbol{\alpha} = 0$ gives $\operatorname{coeff}_0(u^{-1}) = u(0)^{-1} \in \Zp{3}^\times$; for $\boldsymbol{\alpha} \ne 0$, strong induction on $n = |\boldsymbol{\alpha}|$ rearranges
+\[
+  u(0)\operatorname{coeff}_{\boldsymbol{\alpha}}(u^{-1})
+  = -\sum_{\substack{\boldsymbol{\beta}+\boldsymbol{\gamma}=\boldsymbol{\alpha}\\ \boldsymbol{\beta}\ne 0}} \operatorname{coeff}_{\boldsymbol{\beta}}(u)\operatorname{coeff}_{\boldsymbol{\gamma}}(u^{-1}),
+\]
+where $\boldsymbol{\beta} \ne 0$ forces $|\boldsymbol{\gamma}| < n$ and hence $3^{|\boldsymbol{\beta}|+|\boldsymbol{\gamma}|} = 3^n$ divides every summand; dividing by $u(0)\in\Zp{3}^\times$ completes the induction (\texttt{Paper18.isDegreeDivisibleBy3\_invOfUnit}, \texttt{chartLinearFactor\_eq\_raw}). Dually, the $(\mathbf{i},\mathbf{j})$ matrix coefficient pairs output index $\mathbf{i}$ with the $z^{\mathbf{j}}$-coefficient of $T_M(z^{\mathbf{i}})$ (factor $3^{|\mathbf{j}|}$) times a scalar weight of valuation $\ge -1$ (after the Morse $4$-cell boundary repair of~\cite{Paper17}). Thus $v_3(U_{\mathbf{i},\mathbf{j}}) \ge |\mathbf{j}| - 1$ for $|\mathbf{j}| \ge 1$, giving coordinatewise convergence on $\ell^\infty$ and $\|U\|_3 \le 1$ on $V_{\Qp{3}}$.
+\end{proof}
+
+\begin{proposition}[Input-Truncation Compactness]\label{prop:input-trunc}
+For every $M \ge 2$, using $P_M$ to denote both the projection $V_{\Qp{3}} \to P_M V_{\Qp{3}}$ and $P_M$ followed by zero extension $\iota_M P_M : V_{\Qp{3}} \to V_{\Qp{3}}$, Theorem~\ref{thm:tate-contraction} immediately yields the \emph{input-truncation estimate}:
+\begin{equation}\label{eq:input-trunc-norm}
+  \|U - U P_M\|_3 \le 3^{-(M-1)} \qquad \text{on } V_{\Qp{3}},
+\end{equation}
+because every column of $U(I - P_M)$ corresponds to an input degree $|\mathbf{j}| \ge M$ and hence has entries of valuation $\ge M - 1$. In particular, for $M = 3$, $\|U_{HH}\|_3 \le 3^{-2} = 1/9$ ($v_3(U_{HH}) \ge 2$), and for $M = 5$, $v_3(U(I - P_5)) \ge 4$. Moreover, each $U P_M$ has finite-dimensional range (even though its outputs generally carry infinitely many nonzero moments).
+\end{proposition}
+
+\begin{remark}[Failure of Output Truncation on $\ell^\infty$]\label{rem:output-trunc-fails}
+It is vital to truncate on the \emph{input} side ($U P_M$) rather than the \emph{output} side ($P_M U$). On $\ell^\infty$, the rank-$1$ bounded operator $T(x_1, x_2, \dots) := (x_1, x_1, x_1, \dots)$ satisfies $\|(I - P_M)T\|_3 = 1$ for every $M$. Moreover, for Paper~17's stored lift, orbit~$2$, column~$20$ ($z_3^4$) satisfies $3^4\Phi^{(12)}_{z_3^4} \equiv 27 \pmod{81}$, so $3\Phi_{\infty,z_3^4} \in \Zp{3}^\times$; in the fixed-point equation $3\Phi_\infty \equiv 3U\Phi_\infty \pmod 3$, only mass and degree-$1$ inputs survive, and for pure output $z_3^d$ ($d \ge 2$) the coefficients of $a^d$ and $d a^{d-1}$ repeat with period $6$ in $d$, producing infinitely many moments of valuation~$-1$. Hence zero-extending $\iota_M P_M \Phi^{(M)}$ (or $R_M^{\mathrm{full}}\Phi^{(M)}$) does not approximate $\Phi_\infty$ in the global $\ell^\infty$ norm; instead, exact cutoffs (or approximations with error tending to~$0$) converge coordinatewise, against Tate-algebra test functions, and after multiplying by $3$ in the weighted integral filtration $\Fil^M \cD_{\Zp{3}}$ (i.e.\ in the rational filtration $\Fil^M \cD_{\Qp{3}}$).
+\end{remark}
+
+\subsection{Composed Operator \texorpdfstring{$U_M^D$}{UD} Versus Three-Stage Streamed Operator \texorpdfstring{$U_M^S$}{US}}\label{sec:streamed-vs-composed}
+
+In Paper~17's implementation~\cite{Paper17}, two discrete operators act on $R_M^{\mathrm{full}}\cD_{\Qp{3}}^{2{,}726}$ (and on $P_M V_{\Qp{3}}$ after mass restriction): the \emph{directly composed} operator $U_M^D$ (using exact expanded degree-$<M$ affine charts) and the \emph{three-stage streamed} operator $U_M^S$ (applying state, transfer, and outer coset transformations sequentially modulo $z^M$), along with their scaled integer tables $D_M = 3 U_M^D$, $S_M = 3 U_M^S$ and linear systems $I - U_M^D$, $I - U_M^S$. With the full mass-retaining projection $R := R_M^{\mathrm{full}}$, each omitted middle-truncation summand in $U_M^D - U_M^S$ has the form
+\[
+  R\bigl( A(O B)(I - R)A(C) + A(O)(I - R)A(B) R A(C) \bigr)\big|_{R\cD_{\Qp{3}}^{2{,}726}}.
+\]
+Since the downstream factors $A(O B)$ and $A(O)$ contract omitted input of degree $\ge M$ by $3^M$ before dividing by the single $1/3$ averaging pole (even when degree-$0$ mass input is present), we obtain the exact valuation comparisons in Table~\ref{tab:scaled-unscaled}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Lower bounds for $U_M^S - U_M^D$ and Paper~17's scaled operators $S_M - D_M = 3(U_M^S - U_M^D)$.}\label{tab:scaled-unscaled}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Input normalization & Unscaled $(U_M^S - U_M^D)$ lower bound & Paper~17 scaled $(S_M - D_M)$ lower bound \\
+\midrule
+Integral input of valuation $0$ & $M - 1$ & $M$ \\
+$X = 3^4 \Phi$ with $v_3(\Phi) \ge 0$ & $M + 3$ & $M + 4$ \\
+$X = 3^4 \Phi$ with $v_3(\Phi) = -1$ & $M + 2$ & $M + 3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Note that~\cite{Paper17} solves the finite streamed system approximately, whereas here we evaluate composed residuals directly on orbit $1379$ and establish global bounds for both operators. On positive-degree inputs $x \in P_M V_{\Zp{3}}$, $\|U_M^S - U_M^D\|_3 \le 3^{-(M-1)}$ simultaneously on all degree blocks.
+
+\section{Abstract Non-Archimedean Finite-to-Infinite Certification Framework}\label{sec:abstract}
+
+We now formulate the algebraic and $p$-adic theorems allowing a finite certificate (via $P = P_5$ Schur reduction + mod-$3$ lifting obstruction, or block Schur elimination at small $M_0$) to certify bounded invertibility and sharp inverse operator norms on an infinite-dimensional $\ell^\infty$ space.
+
+\subsection{Two-Stage Integral Block Schur Elimination}\label{sec:schur-algebra}
+
+Let $V_{\Zp{3}} = L_{\Zp{3}} \oplus H_{\Zp{3}}$ be an orthogonal splitting of our complete $\Zp{3}$-module with $\rk_{\Zp{3}}(L_{\Zp{3}}) = N_L < \infty$, and write $A = I - U$ in $2\times 2$ block form on $L \oplus H$:
+\[
+  A = \begin{pmatrix} A_{LL} & -U_{LH} \\ -U_{HL} & D \end{pmatrix},
+  \qquad D := I_H - U_{HH}.
+\]
+Suppose $v_3(U_{HH}) \ge 2$ (so $\|U_{HH}\|_3 \le 3^{-2} < 1$). By the non-Archimedean Neumann series (\texttt{Paper18.neumann\_isUnit\_of\_norm\_lt\_one}), $D$ is an isometric automorphism of $H_{\Qp{3}}$ preserving $H_{\Zp{3}}$, with $D^{-1} = \sum_{k=0}^\infty U_{HH}^k$ and $\|D^{-1}\|_3 = 1$.
+
+Setting $\Delta := U_{LH} D^{-1} U_{HL}$ and defining the unipotent integral operators
+\[
+  L_{\mathrm{elim}} := \begin{pmatrix} I_L & U_{LH} D^{-1} \\ 0 & I_H \end{pmatrix}, \qquad
+  R_{\mathrm{elim}} := \begin{pmatrix} I_L & 0 \\ D^{-1} U_{HL} & I_H \end{pmatrix},
+\]
+both of which preserve $V_{\Zp{3}}$ with inverses obtained by negating their off-diagonal blocks (\texttt{Paper18.schur\_stage1\_unimodular}), direct noncommutative multiplication (\texttt{Paper18.schur\_stage1\_elimination}) yields
+\begin{equation}\label{eq:stage1-elim}
+  L_{\mathrm{elim}}\, A\, R_{\mathrm{elim}} = \begin{pmatrix} A_{LL} - \Delta & 0 \\ 0 & D \end{pmatrix}.
+\end{equation}
+Notice that both off-diagonal signs in $L_{\mathrm{elim}}$ and $R_{\mathrm{elim}}$ are positive because $A$'s off-diagonal blocks are $-U_{LH}$ and $-U_{HL}$. Moreover, for $M_0 = 3$ ($H = \{|\mathbf{j}| \ge 3\}$) every entry in $U_{LH}$ has $v_3 \ge 2$, while for $M_0 = 5$ ($H = \{|\mathbf{j}| \ge 5\}$) $v_3(U_{LH}) \ge 4$ and $U_{HL}$ is integral ($v_3 \ge 0$), so $v_3(\Delta) \ge 2$ (for $M_0=3$) or $v_3(\Delta) \ge 4$ (for $M_0=5$).
+
+When a further Stage~2 left-right equivalence reduces $A_{LL} \in M_{N_L}(\Zp{3})$ to a $k$-dimensional block $U_{22}$ via $F A_{LL} R = \left(\begin{smallmatrix} I & 0 \\ 0 & U_{22} \end{smallmatrix}\right)$ where $F := L_f^{-1} P$, $R := \left(\begin{smallmatrix} U_{11}^{-1} & -U_{11}^{-1} U_{12} \\ 0 & I_k \end{smallmatrix}\right)$, and unit pivots ensure $L_f, U_{11} \in \GL(\Zp{3})$ (so $\|F\|_3 = \|F^{-1}\|_3 = \|R\|_3 = \|R^{-1}\|_3 = 1$), setting $E := F \Delta R = \left(\begin{smallmatrix} E_{11} & E_{12} \\ E_{21} & E_{22} \end{smallmatrix}\right)$ gives $\|E_{ij}\|_3 \le 3^{-2} < 1$ and Stage~2 elimination (\texttt{Paper18.schur\_stage2\_elimination}):
+\begin{equation}\label{eq:stage2-elim}
+  L_2\, F (A_{LL} - \Delta) R\, R_2 = \begin{pmatrix} I - E_{11} & 0 \\ 0 & S_\infty \end{pmatrix},
+  \qquad
+  S_\infty := U_{22} - E_{22} - E_{21}(I - E_{11})^{-1} E_{12} \in M_k(\Zp{3}),
+\end{equation}
+with unimodular integral multipliers $L_2 = \left(\begin{smallmatrix} I & 0 \\ E_{21}(I-E_{11})^{-1} & I_k \end{smallmatrix}\right)$ and $R_2 = \left(\begin{smallmatrix} I & (I-E_{11})^{-1}E_{12} \\ 0 & I_k \end{smallmatrix}\right)$.
+
+\subsection{Local Smith Perturbation Stability and Abstract \texorpdfstring{Mod-$3$}{Mod-3} Lifting Obstruction}
+
+\begin{theorem}[Local Smith Perturbation Stability; Lean: \texttt{Paper18.smith\_perturbation\_stability}, \texttt{inverse\_valuation\_of\_smith\_diag}]\label{thm:smith-stability}
+Let $U, S, V, B \in M_k(\Zp{3})$ satisfy $U, V \in \GL_k(\Zp{3})$ and
+\[
+  U S V = \diag(3^{e_1}, \dots, 3^{e_k}), \qquad e_{\max} := \max_{1 \le i \le k} e_i.
+\]
+If $B \equiv S \pmod{3^{e_{\max} + 1}}$ entrywise (strict inequality $v_3(B - S) > e_{\max}$), then there exists $V' \in \GL_k(\Zp{3})$ such that
+\[
+  U B V' = \diag(3^{e_1}, \dots, 3^{e_k}).
+\]
+Consequently, $B$ has the exact same $\Zp{3}$ Smith normal form as $S$, $B$ is invertible over $\Qp{3}$, and $\|B^{-1}\|_3 = 3^{e_{\max}}$ (i.e.\ $v_3(v) \ge v_3(Bv) - e_{\max}$ for every $v \in \Qp{3}^k$).
+\end{theorem}
+
+\begin{proof}
+Write $B = S + 3^{e_{\max}+1} E$ with $E \in M_k(\Zp{3})$, and put $P := U E V \in M_k(\Zp{3})$ and $D_{\mathrm{snf}} := \diag(3^{e_1},\dots,3^{e_k})$. Define $M_{\mathrm{corr}}$ by $(M_{\mathrm{corr}})_{ij} := 3^{e_{\max}+1-e_i} P_{ij} \in 3\Zp{3}$. Then $W := I_k + M_{\mathrm{corr}} \equiv I_k \pmod 3$, so $\det(W) \equiv 1 \pmod 3$ and hence $W \in \GL_k(\Zp{3})$ (\texttt{Paper18.padicInt\_unit\_of\_equiv\_one\_mod3}). Moreover $D_{\mathrm{snf}} M_{\mathrm{corr}} = 3^{e_{\max}+1} P$, so
+\[
+  U B V = U S V + 3^{e_{\max}+1} U E V = D_{\mathrm{snf}}(I_k + M_{\mathrm{corr}}) = D_{\mathrm{snf}} W.
+\]
+Setting $V' := V W^{-1} \in \GL_k(\Zp{3})$ yields $U B V' = D_{\mathrm{snf}}$. Note that strict inequality $v_3(B-S) > e_{\max}$ is essential: equality permits $S = 27$, $B = 81$ or $B = 0$.
+\end{proof}
+
+Next, an abstract mod-$3$ lifting obstruction theorem extracts the inverse-on-image bound directly from three lifted vectors and a mod-$3$ cokernel pairing.
+
+\begin{theorem}[Abstract Mod-$3$ Lifting Obstruction; Lean: \texttt{Paper18.finite\_mod3\_lifting\_obstruction}, \texttt{mod3\_obstruction\_implies\_ker9}]\label{thm:mod3-obstruction}
+Let $V$ be a torsion-free $\Z$-module (or $\Zp{3}$-module), $A : V \to V$ an additive endomorphism, and $H : V \to \F_3^3$ an additive functional vanishing on $\im A$. Suppose:
+\begin{enumerate}
+  \item Every $v \in V$ with $A v \in 3 V$ admits a decomposition $v = a_0 x_1 + a_1 x_2 + a_2 x_3 + 3 u$ ($a_i \in \Z$, $u \in V$);
+  \item The kernel vectors satisfy $A x_1 = 3 r_1$, $A x_2 = 9 r_2$, $A x_3 = 27 r_3$ for elements $r_1, r_2, r_3 \in V$;
+  \item The $3\times 3$ pairing matrix $M_{\mathrm{obs}} := [H(r_1), H(r_2), H(r_3)] \in M_3(\F_3)$ satisfies $\det M_{\mathrm{obs}} \ne 0$ in $\F_3$.
+\end{enumerate}
+Then:
+\begin{enumerate}
+  \item[(a)] Whenever $A v \in 9 V$, there exist $a, b, c \in \Z$ and $u' \in V$ with $v = 3 a x_1 + b x_2 + c x_3 + 9 u'$.
+  \item[(b)] Whenever $A v \in 81 V$, we have $v \in 3 V$. In particular, on a separated $\Zp{3}$-Banach lattice $V$, $A$ is injective and its inverse on $\im(A)$ satisfies $v_3(v) \ge v_3(Av) - 3$, i.e.\ $\|A^{-1}|_{\im A}\|_3 \le 27$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $H$ vanishes on $\im(A) + 3V$, any relation $c_0 r_1 + c_1 r_2 + c_2 r_3 + A w \in 3V$ projects under $H$ to $M_{\mathrm{obs}} (c_0, c_1, c_2)^T = 0$ in $\F_3^3$, forcing $3 \mid c_0, c_1, c_2$. Given $A v = 81w$ (or $9w$ in~(a)), write $v = a_0 x_1 + a_1 x_2 + a_2 x_3 + 3u_1$. Applying $A$, cancelling $3$ via torsion-freeness, and pairing with $H$ yields $3 \mid a_0$. Absorbing $(a_0/3)x_1$ into $u_1' := (a_0/3)x_1 + u_1$ leaves $3(a_1 r_2) + 9(a_2 r_3) + A u_1' = 27w$ (respectively $3w$), whence $A u_1' \in 3V$. Decomposing $u_1' = b_0 x_1 + b_1 x_2 + b_2 x_3 + 3u_2$ immediately gives~(a) by setting $a := b_0$, $b := a_1 + 3b_1$, $c := a_2 + 3b_2$, and $u' := u_2$ (\texttt{mod3\_obstruction\_implies\_ker9}). When $Av = 81w$, cancelling $3$ in the second step and applying $H$ gives $3 \mid b_0$ and $3 \mid a_1$; absorbing only $(b_0/3)x_1$ into $u_2' := (b_0/3)x_1 + u_2$ (keeping $(a_1/3)r_2$ explicit) leaves $3((a_1/3 + b_1)r_2 + a_2 r_3) + 9 b_2 r_3 + A u_2' = 9w$. Decomposing $u_2'$ a third time, cancelling $3$, and applying $H$ forces $3 \mid a_2$, so $v \in 3V$.
+\end{proof}
+
+\begin{remark}[Non-Surjectivity on Arbitrary Lattices]
+Theorem~\ref{thm:mod3-obstruction} is strictly an injectivity and inverse-on-image bound; it does not imply surjectivity of $A \otimes \Qp{3}$ on arbitrary complete lattices. For example, on $V = \Zp{3}^3 \oplus \ell^\infty(\Z_{\ge 0}, \Zp{3})$, $A = \diag(3,9,27) \oplus R$ (with $R$ the right shift inserting $0$), taking $x_1, x_2, x_3$ as the first three basis vectors and $H$ as mod-$3$ projection onto $\F_3^3$ satisfies hypotheses~(1)--(3) yet $A$ fails to be surjective over $\Qp{3}$. In our $\SL_4(\Z)$ application, surjectivity and exact cokernel structure follow from Section~\ref{sec:cpu-proof} via Schur elimination onto the finite lattice $P_5 V_{\Zp{3}}$.
+\end{remark}
+
+\section{Certification of \texorpdfstring{$\|(I-U)^{-1}\|_3 = 27$}{||inv(I-U)||3 = 27} and All-Cutoff Invertibility (Theorem~A1)}\label{sec:theorem-a1}
+
+\subsection{Primary CPU Proof: \texorpdfstring{$8{,}178$}{8,178}-Dim \texorpdfstring{$\F_3$}{F3} Elimination and \texorpdfstring{$P = P_5$}{P=P5} Schur-Graph Reduction}\label{sec:cpu-proof}
+
+Our unconditional proof of Theorem~A1 runs entirely on CPU from Paper~17's immutable prepared operator \texttt{prep\_v1} (\texttt{src/sl4\_certify\_paper18.py}, replayed from scratch by \texttt{verify\_paper18.py --check-cpu --small}). Modulo $3$, Theorem~\ref{thm:tate-contraction} implies $U_{\mathbf{i},\mathbf{j}} \equiv 0 \pmod 3$ whenever $|\mathbf{j}| \ge 2$. Ordering degree-$1$ coordinates first ($\dim = 2{,}726 \times 3 = 8{,}178$), the ambient operator $A = I - U$ takes the lower-triangular block form modulo $3$:
+\[
+  A \bmod 3 = \begin{pmatrix} B & 0 \\ C & I \end{pmatrix}, \qquad B \in M_{8{,}178}(\F_3).
+\]
+Direct CPU assembly and packed $\F_3$ bitplane Gaussian elimination of $B$ yield
+\[
+  \rk_{\F_3}(B) = 8{,}175,
+\]
+with exact zero-based free columns $[8161, 8176, 8177]$ and an explicit three-row cokernel matrix $H \in M_{3\times 8{,}178}(\F_3)$ satisfying $H B = 0 \pmod 3$ (saved in \texttt{results/paper18\_cpu\_witness.npz}).
+
+Taking integer lifting-digit parameter matrix
+\[
+  \texttt{coords} = \begin{pmatrix} 1 & 7 & 7 \\ 0 & 5 & 0 \\ 0 & 5 & 5 \end{pmatrix} \in \GL_3(\F_3)
+\]
+for the three free coordinates, successive obstruction lifting over $\F_3$ computes three finite $M = 5$ integer-coefficient witness vectors $x_1, x_2, x_3 \in P_5 V_{\Zp{3}}$ satisfying $A_5^S x_i \in 3^i P_5 V_{\Zp{3}}$ ($i = 1, 2, 3$), where $A_5^S = I - U_5^S$ is the streamed cutoff-$5$ system and $A_5^D \equiv A_5^S \pmod{81}$ by Table~\ref{tab:scaled-unscaled} (for low-degree $M=5$, three lifting stages modulo $3, 9, 27$ suffice since $A_5^S$ agrees with the infinite action modulo $81$). Setting $r_i^{(5)} := (A_5^S x_i)/3^i \in P_5 V_{\Zp{3}}$ and extending $H$ by $0$ on degrees $2, 3, 4$, we obtain the verified column pairing matrix
+\begin{equation}\label{eq:Zs-obs}
+  Z_s = [H(r_1^{(5)}),\, H(r_2^{(5)}),\, H(r_3^{(5)})] \bmod 3
+  = \begin{pmatrix} 0 & 0 & 2 \\ 0 & 1 & 0 \\ 1 & 0 & 0 \end{pmatrix},
+  \qquad \det(Z_s) \equiv 1 \pmod 3.
+\end{equation}
+Notice why one must \emph{not} naively extend the finite $35$-coordinate vectors $x_i$ by zero to infinite vectors in $V_{\Zp{3}}$: because input truncation does not bound high-degree outputs, direct evaluation on cutoff $6$ at orbit $0$, degree-$5$ coordinate $z_3^5$ (column $35$) produces unit residues $(53, 4, 37) \pmod{81}$ for $(x_1, x_2, x_3)$ respectively.
+
+To upgrade the finite $M=5$ data to the exact infinite-dimensional operator $A = I - U$ on $V_{\Qp{3}}$ and uniformly to all finite cutoffs $M \ge 5$, split $V_{\Qp{3}} = L_5 \oplus Q$ via $P = P_5$ (degrees $1 \le d \le 4$, $\rk_{\Zp{3}} L_{5,\Zp{3}} = N_5 = 92{,}684$) and $Q = I - P_5$ (degrees $d \ge 5$). By Theorem~\ref{thm:tate-contraction} and Proposition~\ref{prop:input-trunc}, $v_3(U_{PQ}) \ge 4$ and $v_3(U_{QQ}) \ge 4$, so Stage~1 Schur elimination (Section~\ref{sec:schur-algebra}) gives
+\[
+  L_{\mathrm{elim}}\, A\, R_{\mathrm{elim}} = \begin{pmatrix} T & 0 \\ 0 & D_Q \end{pmatrix},
+  \qquad D_Q := I_Q - U_{QQ}, \qquad T := A_{PP} - U_{PQ} D_Q^{-1} U_{QP},
+\]
+where $D_Q$ is an isometric automorphism of $Q_{\Zp{3}}$ and $Q_{\Qp{3}}$, $L_{\mathrm{elim}}, R_{\mathrm{elim}}$ are unimodular integral isometries on $V_{\Zp{3}}$, and $v_3(U_{PQ} D_Q^{-1} U_{QP}) \ge 4$ gives
+\begin{equation}\label{eq:T-mod81}
+  T \equiv A_5^D \equiv A_5^S \pmod{81}.
+\end{equation}
+We now lift the finite $M=5$ data to $T$ and $A$:
+\begin{enumerate}
+  \item \emph{Spanning basis and $\Zp{3}$ Smith normal form of $T$.} Viewed modulo $3$, $T \equiv \left(\begin{smallmatrix} B & 0 \\ * & I \end{smallmatrix}\right)$, so $\rk_{\F_3}(T \bmod 3) = 92{,}681$ and $x_1, x_2, x_3 \pmod 3$ span $\ker_{\F_3}(T \bmod 3)$ (from the free coordinates $8161, 8176, 8177$ and lower identity block). Complete $x_1, x_2, x_3$ by $92{,}681$ vectors $y_j \in L_{5,\Zp{3}}$ to a $\Zp{3}$-basis of $L_{5,\Zp{3}}$. Then $T y_j \bmod 3$ form an $\F_3$-basis of $\im_{\F_3}(T \bmod 3) = \ker(H_{\mathrm{ext}})$ (where $H_{\mathrm{ext}}$ extends $H$ by $0$ on degrees $2, 3, 4$). Setting $r_i := T x_i / 3^i \in L_{5,\Zp{3}}$ (which exist in $L_{5,\Zp{3}}$ by~\eqref{eq:T-mod81} since $A_5^S x_i \in 3^i L_{5,\Zp{3}}$ and $i \le 3 < 4$), Eq.~\eqref{eq:Zs-obs} gives $[H_{\mathrm{ext}}(r_1), H_{\mathrm{ext}}(r_2), H_{\mathrm{ext}}(r_3)] \equiv Z_s \pmod 3$ with $\det Z_s \equiv 1 \pmod 3$. Therefore $(T y_1, \dots, T y_{92{,}681}, r_1, r_2, r_3)$ is an $\F_3$-basis of $L_{5,\F_3}$, and by Nakayama's lemma (complete $\Zp{3}$-module) a $\Zp{3}$-basis of $L_{5,\Zp{3}}$. Since $T$ maps the basis $(y_1, \dots, y_{92{,}681}, x_1, x_2, x_3)$ onto $(T y_1, \dots, T y_{92{,}681}, 3 r_1, 9 r_2, 27 r_3)$, $T$ has exact $\Zp{3}$ Smith normal form $\diag(1^{92{,}681}, 3, 9, 27)$.
+  \item \emph{Exact ambient witnesses and Theorem~\ref{thm:mod3-obstruction} hypotheses.} By~\eqref{eq:stage1-elim}, the true ambient kernel witnesses are the Schur-graph lifts $\widehat{x}_i := R_{\mathrm{elim}}(x_i, 0) = (x_i, D_Q^{-1} U_{QP} x_i) \in V_{\Zp{3}}$, which satisfy $A \widehat{x}_i = (T x_i, 0) \in 3^i V_{\Zp{3}}$, with $v_3(\widehat{x}_3) = 0$ and $v_3(A \widehat{x}_3) = 3$. Crucially, the added tail $D_Q^{-1} U_{QP} x_i$ lies in degrees $d \ge 5$, so its degree-$1$ cellular boundary image vanishes modulo $9$ ($j - 1 \ge 4 \ge 2$). Defining $H_{\mathrm{amb}}(v) := H(v_{\deg 1}) \bmod 3$ verifies all three hypotheses of Theorem~\ref{thm:mod3-obstruction} directly on $(V_{\Zp{3}}, A, H_{\mathrm{amb}}, \widehat{x}_1, \widehat{x}_2, \widehat{x}_3)$: $H_{\mathrm{amb}}$ vanishes on $\im(A)$ since $(Au)_{\deg 1} \equiv B u_{\deg 1} \pmod 3$; any $v$ with $Av \in 3V_{\Zp{3}}$ satisfies $R_{\mathrm{elim}}^{-1} v = (a_0 x_1 + a_1 x_2 + a_2 x_3 + 3u_P,\, 3u_Q)$, whence $v = a_0 \widehat{x}_1 + a_1 \widehat{x}_2 + a_2 \widehat{x}_3 + 3 R_{\mathrm{elim}}(u_P, u_Q)$; and $H_{\mathrm{amb}}((A\widehat{x}_i)/3^i) = H(r_i \bmod 3) = H(r_i^{(5)} \bmod 3)$ since $T \equiv A_5^S \pmod{81}$ and $i \le 3$, supplying the exact mod-$9$ kernel representation (\texttt{hker9}) used in Theorem~\ref{thm:A2}.
+  \item \emph{All finite cutoffs $M \ge 5$.} For any finite cutoff $M \ge 5$ and either operator ($A_M^D = I - U_M^D$ or $A_M^S = I - U_M^S$), applying Stage~1 Schur reduction from $P_M V_{\Zp{3}}$ down to $L_{5,\Zp{3}}$ eliminates $P_M Q$ via $D_{Q,M} := I_{Q_M} - U_{Q_M Q_M}$ (since $v_3 \ge 4$ on columns with $|\mathbf{j}| \ge 5$ for both $U_M^D$ and $U_M^S$) and produces $92{,}684 \times 92{,}684$ reduced blocks $T_M^D, T_M^S \equiv T \pmod{81}$. Since $81 = 3^4 > 27 = 3^3$, Theorem~\ref{thm:smith-stability} (applied to the explicit $N_5 \times N_5$ basis change above) forces identical Smith factors $(1^{92{,}681}, 3, 9, 27)$ for every cutoff $M \ge 5$.
+\end{enumerate}
+
+This completes the proof of Theorem~A1:
+
+\begin{theorem}[Theorem~A1 --- Exact Infinite-Dimensional Inverse and All-Cutoff Invertibility]\label{thm:A1}
+For Paper~17's prepared Morse-corrected $\Gamma$-orbit operator $U$ on the positive-degree space $V_{\Qp{3}} = (\cD_{\Qp{3}}^{\ge 1})^{2{,}726}$:
+\begin{enumerate}
+  \item $I - U$ is a bounded automorphism of $V_{\Qp{3}}$, with sharp inverse operator norm
+  \[
+    \|(I - U)^{-1}\|_3 = 27
+    \qquad\text{and}\qquad
+    \coker_{\Zp{3}}\bigl((I-U)|_{V_{\Zp{3}}}\bigr) \simeq \Z/3\Z \oplus \Z/9\Z \oplus \Z/27\Z.
+  \]
+  \item Every finite cutoff $M \ge 2$---for both the directly composed system $I - U_M^D$ and the three-stage streamed system $I - U_M^S$---is invertible over $\Qp{3}$, with exact positive Smith valuation exponents summarized in Table~\ref{tab:small-cutoffs} (and all remaining Smith invariant factors equal to~$1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Exact exceptional $\Zp{3}$ Smith valuation exponents across all finite positive-degree cutoffs $M \ge 1$.}\label{tab:small-cutoffs}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Cutoff $M$ & Composed $I - U_M^D$ positive exponents & Streamed $I - U_M^S$ positive exponents \\
+\midrule
+$1$ & \multicolumn{2}{c}{Positive-degree space has dimension $0$} \\
+$2$ & $(1, 1, 1)$ & $(1, 1, 2)$ \\
+$3$ & $(1, 2, 2)$ & $(1, 2, 3)$ \\
+$4$ & $(1, 2, 3)$ & $(1, 2, 3)$ \\
+Every $M \ge 5$ & $(1, 2, 3)$ & $(1, 2, 3)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The small-cutoff rows ($M \in \{2,3,4\}$) in Table~\ref{tab:small-cutoffs} are verified directly in \texttt{verify\_paper18.py --small} by successive $\F_3$ obstruction lifting modulo $3^6 = 729$ (starting from the mod-$3$ kernel basis, extracting normalized cokernel classes, enumerating coefficient tuples via \texttt{itertools.product} and eliminating dependent obstruction classes by explicit linear combinations, lifting surviving vectors, and recording the stage at which independent obstruction classes appear), with composed cutoffs evaluated via the projected cutoff-$5$ streamed action $P_M A_5^S \iota_M \equiv A_M^D \pmod{81}$ (which agrees modulo $3^4 > 3^3$, sufficient for all exponents $\le 3$). Notice that at $M=2$ and composed $M=3$, the streamed/composed truncation discrepancy produces strictly smaller exponents ($(1,1,1)$ and $(1,2,2)$).
+
+\subsection{Secondary Consistency Diagnostic: Archived \texorpdfstring{$10\times 10$}{10x10} Mod-\texorpdfstring{$3^6$}{729} Schur Snapshot}\label{sec:schur-diagnostic}
+
+As a secondary heuristic consistency diagnostic (rather than a proof of Theorem~A1, since neither the package nor Paper~17's replay archive bundles the $24{,}534$-dimensional GPU LU factors or derives `S\_full` from the large system), we inspect the archived $M_0 = 3$ ($N_L = 24{,}534$) Schur snapshot \texttt{p17\_schur\_diag.npz} (SHA-256 \texttt{d142a209...}). \emph{Conditionally on} this archived matrix matching the two-stage reduction~\eqref{eq:stage1-elim}--\eqref{eq:stage2-elim} at cutoff $M = 9$ (using $k_{\max} = 6$ Neumann iterates of $D_9^{-1}$, dropping cross-terms $E_{21} E_{11}^m E_{12}$ with $m \ge 1$, and defining $E_{22,\deg 3}$ as the bottom-right $10\times 10$ block of $F(U_{LH,\bullet}(d=3) U_{HL})R$), the analytic error budget in Table~\ref{tab:schur-budget} would yield $S_\infty \equiv S_{\mathrm{full}} \pmod{3^6}$ (while $S_{\mathrm{no\ cross}} := U_{22} - E_{22}$ would already differ by $\ge 4 > 3$).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Analytic error budget for $S_\infty \equiv S_{\mathrm{full}} \pmod{3^6}$ conditional on the $M_0 = 3$ reduction of Section~\ref{sec:schur-algebra}.}\label{tab:schur-budget}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{6.4cm}c@{}}
+\toprule
+Error source omitted in $S_{\mathrm{full}}$ & Analytic proof of valuation bound & Min $v_3$ \\
+\midrule
+Infinite high degrees $d \ge 9$ & Input truncation $\|U - U P_9\|_3 \le 3^{-(9-1)}$ (Eq.~\eqref{eq:input-trunc-norm}) & $8$ \\
+Streamed vs composed $U_9^S - U_9^D$ & Table~\ref{tab:scaled-unscaled} + resolvent $D_S^{-1} - D_D^{-1} = D_S^{-1}(U_{HH}^S - U_{HH}^D)D_D^{-1}$ & $8$ \\
+Neumann tail $U_{LH} \sum_{k \ge 7} U_{HH}^k U_{HL}$ & $v_3(U_{LH}) \ge 2$, $v_3(U_{HH}^k) \ge 2k \ge 14$, $v_3(U_{HL}) \ge 0$ & $16$ \\
+Cross-terms $-E_{21} \sum_{m \ge 1} E_{11}^m E_{12}$ & $\|E_{ij}\|_3 \le 3^{-2} \implies v_3(E_{21} E_{11}^m E_{12}) \ge 2(m+2)$ & $6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the archived snapshot \texttt{p17\_schur\_diag.npz} itself (while Paper~17's separate $M_0 = 3$ $LU$ metadata file \texttt{lu\_sl4\_112\_p3\_v1\_dL2\_3c4bf64b432eb8a3\_meta.npz} places the three nonunit pivots at zero-based indices $24{,}524$, $24{,}532$, $24{,}533$ with valuations $1, 2, 2$, and \texttt{dL1\_...\_meta.npz} records the degree-$1$ pivots $8{,}161, 8{,}176, 8{,}177$ with valuations $1, 1, 1$), we directly verify $S_{\mathrm{full}} \equiv U_{22} - E_{22,\mathrm{full}} - E_{21}X_{12} \pmod{3^{24}}$ (with $v_3(E_{22,\mathrm{full}})=2$, $v_3(E_{21}X_{12})=4$, and raw bottom-right entries $198$ and $711 \pmod{729}$ in $U_{22}$ and $S_{\mathrm{full}}$). FLINT integral SNF of the least nonnegative mod-$3^{12}$ representatives yields Table~\ref{tab:schur-stages}, and Lean's kernel verifies $U_{\mathrm{tr}}\, S_{\mathrm{full}}\, V_{\mathrm{tr}} \equiv \diag(1^7, 3, 9, 27) \pmod{729}$ (\texttt{schur\_smith\_eq\_mod729}), conditionally matching Theorem~\ref{thm:A1}. Note that the $10$th units mod $27$ ($7, 11, 23, 19$) depend on the chosen least nonnegative mod-$3^{12}$ integral representatives rather than being canonical local Smith invariants (whereas the positive integer Smith diagonal of any fixed integral representative is unique).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{$10 \times 10$ archived Schur-snapshot Smith diagnostic ($e_{\max} = 3$, consistent with $\|(I-U)^{-1}\|_3 = 27$).}\label{tab:schur-stages}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Snapshot matrix & Integral SNF $v_3$ (least nonneg.\ mod $3^{12}$) & 10th unit mod $27$ (artifact) \\
+\midrule
+$U_{22}$ (raw $M=3$ bottom-right $LU$ block) & $(0^7, 1, 2, 2)$ & $7$ \\
+$S_{\deg 3} = U_{22} - E_{22,\deg 3}$ & $(0^7, 1, 2, 3)$ & $11$ \\
+$S_{\mathrm{no\ cross}} = U_{22} - E_{22,\mathrm{full}}$ & $(0^7, 1, 2, 3)$ & $23$ \\
+$S_{\mathrm{full}} = U_{22} - E_{22,\mathrm{full}} - E_{21} X_{12}$ & $(0^7, 1, 2, 3)$ & $19$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Bar-Resolution Ordinary Control and Automatic Closedness (Theorem~B)}\label{sec:theorem-b}
+
+Having proved $(I-U)^{-1}$ exists uniquely on ambient mass-zero $3$-cell cochains $V_{\Qp{3}}$, we prove two cohomological facts: first, every fixed weight-$0$ class lifts uniquely to an overconvergent cohomology class; second, the unique ambient $U$-fixed vector $\Phi_\infty$ with scalar specialization $\Phi_0^*$ actually satisfies $\delta^3 \Phi_\infty = 0$ and stabilizer $\varepsilon$-equivariance.
+
+\subsection{Coset Convention and Contraction on Bounded Bar Cochains}
+
+Paper~17 proves (\cite[Theorem~1.1(2)]{Paper17}) that every $g \in \Gamma_0''(3)$ and $r \in \{-1,0,1\}^3$ admit \emph{unique} $r' \in \{-1,0,1\}^3$ and $g' \in \Gamma_0''(3)$ with
+\begin{equation}\label{eq:left-coset}
+  g\, \tilde{k}_r = \tilde{k}_{r'}\, g', \qquad g' \equiv g \pmod 2,
+\end{equation}
+because every coset representative satisfies $\tilde{k}_r \equiv I \pmod 2$; when $g \in \Gamma \subset \Gamma_0''(3)$, this also places $g' \in \Gamma$ and forces $\varepsilon(g') = \varepsilon(g)$ for $\varepsilon(g) = (-1)^{g_{10}}$.
+
+\begin{remark}[Why the Reversed Coset Convention Fails; Lean: \texttt{Paper18.reversed\_coset\_product\_mem\_gamma0dbl3}]\label{rem:reversed-coset}
+Multiplying in the reversed order $\tilde{k}_{a_1,b_1,c_1} \cdot \tilde{k}_{a_2,b_2,c_2}^{-1}$ fails uniqueness already at $\gamma = I$: indeed,
+\[
+  \tilde{k}_{a_1,b_1,c_1} (3 \tilde{k}_{a_2,b_2,c_2}^{-1})
+  = 3 \begin{pmatrix} 1 & 0 & 0 & 0 \\ 6(a_1 - a_2) & 1 & 0 & 0 \\ 6(b_1 - b_2) & 0 & 1 & 0 \\ 6(c_1 - c_2) & 0 & 0 & 1 \end{pmatrix},
+\]
+so $\tilde{k}_r \tilde{k}_s^{-1} \in \Gamma$ for every pair $r, s \in \{-1,0,1\}^3$ (as the lower-left differences are divisible by $6$). Consequently, inhomogeneous bar cochains must propagate the left-coset decomposition~\eqref{eq:left-coset}.
+\end{remark}
+
+For inhomogeneous left-module bar cochains $f : \Gamma^q \to M$, start with $r_q = r \in \{-1,0,1\}^3$ and recursively decompose $\gamma_i \tilde{k}_{r_i} = \tilde{k}_{r_{i-1}} \gamma_i'$ ($i = q, \dots, 1$, with $r_0 = r$ when $q = 0$), setting
+\[
+  (U_{\mathrm{bar}} f)(\gamma_1, \dots, \gamma_q) := \sum_{r \in \{-1,0,1\}^3} \rho(\tilde{k}_{r_0})\, f(\gamma_1', \dots, \gamma_q')
+\]
+(carrying scalar twist $\varepsilon(\tilde{k}_{r_0}) = 1$ since $\tilde{k}_{r_0} \equiv I \pmod 2$ on every chosen representative). The cocycle-product identity makes $U_{\mathrm{bar}}$ commute with the inhomogeneous bar differential $\delta_{\mathrm{bar}}$. Unlike the $27$-branch cellular transfer $\tau_3$ (which introduces $1/3$ denominators), $U_{\mathrm{bar}}$ involves no averaging denominators at all: every $\rho(\tilde{k}_{r_0})$ has \texttt{ContractingChart} matrix $D_3^{-1} \tilde{k}_{r_0} D_3$ (modulo row/column dual conventions) and therefore maps mass-zero integral distributions into $3 \cD_{\Zp{3}}^{\ge 1}$ (\texttt{Paper18.contractingChart\_massZero\_div3}). By the ultrametric triangle inequality, for $f \in C^q_b(\Gamma, \cD_{\Qp{3}}^{\ge 1}(\varepsilon))$ ($\sup_{\Gamma^q} \|f(\gamma_1,\dots,\gamma_q)\|_3 < \infty$),
+\begin{equation}\label{eq:Ubar-contraction}
+  \|U_{\mathrm{bar}}\|_3 \le \frac{1}{3} \qquad\text{in every degree } q \ge 0.
+\end{equation}
+Thus $I - U_{\mathrm{bar}}$ is invertible on bounded bar cochains via the Neumann series $\sum_{n \ge 0} U_{\mathrm{bar}}^n$, so $I - U_{\mathrm{bar}}$ acts bijectively on bounded bar cohomology $H^q_b(\Gamma, K;\varepsilon)$ for $K := \cD_{\Qp{3}}^{\ge 1}$.
+
+\subsection{Bounded-Bar to Cellular Comparison and Ordinary Control}
+
+Ordinary group cohomology uses \emph{all} maps $\Gamma^q \to M$, which for $M = \cD_{\Qp{3}}$ need not be bounded. A bounded-denominator comparison lemma bridges bounded bar cochains, unrestricted bar cochains, and $\Gamma$-equivariant rational cellular cochains on cohomology.
+
+\begin{lemma}[Bounded-Bar / Unrestricted-Bar / Cellular Comparison]\label{lem:comparison}
+Let $C_* := C_*(W_4; \Z)$ be the integral augmented cellular chain complex of Ash's well-rounded retract $W_4$, and let $B_* := B_*(\Gamma; \Z)$ be the integral bar resolution of $\Z$ over $\Z[\Gamma]$. Then bounded bar cochains, unrestricted bar cochains, and rational $\Gamma$-equivariant cellular cochains admit comparison maps inducing canonical isomorphisms on cohomology with $\cD_{\Qp{3}}(\varepsilon)$, $\cD_{\Qp{3}}^{\ge 1}(\varepsilon)$, and $\Qp{3}(\varepsilon)$ coefficients, compatibly with the Hecke action $U$ on cohomology.
+\end{lemma}
+
+\begin{proof}
+Ash's well-rounded retract $W_4$~\cite{Ash1977,AshMcConnell1997} is contractible, locally finite, and admits finitely many $\Gamma$-orbits of cells in each dimension $q \ge 0$, all with finite stabilizers $\Gamma_\sigma$ and isometric action on coefficients. Inductively using $\Z[\Gamma]$-freeness of $B_*$ constructs an augmentation-preserving $\Z[\Gamma]$-chain map $f : B_* \to C_*$. Conversely, lifting cell orbit representatives and averaging over each finite stabilizer $\Gamma_\sigma$ with its orientation sign constructs a $\Q[\Gamma]$-chain map $g : C_* \to B_*$ (stabilizer $3$-torsion causes no obstruction over $\Qp{3}$, since $\operatorname{char}(\Qp{3})=0$ ensures $C_q(W_4;\Qp{3}) \simeq \bigoplus_\sigma \operatorname{Ind}_{\Gamma_\sigma}^\Gamma \mathrm{or}_\sigma$ is projective over $\Qp{3}[\Gamma]$). Because there are finitely many cell orbits in each degree $q$, the denominators of $g_q$ are uniformly bounded in degree $q$. For $gf \sim \id_{B_*}$, recursively filling on free $\Z[\Gamma]$-bar generators via the integral contracting homotopy of $B_*$ and extending $\Z[\Gamma]$-equivariantly gives a homotopy with uniformly bounded denominators in each degree $q$; for $fg \sim \id_{C_*}$, projectivity of $C_q(W_4;\Q)$ over $\Q[\Gamma]$ and finiteness of cell orbits yield a homotopy with uniformly bounded denominators in each degree $q$.
+
+Dually, for $M \in \{\cD_{\Qp{3}}, \cD_{\Qp{3}}^{\ge 1}, \Qp{3}\}$, applying $\Hom_\Gamma(-, M)$ sends every cellular cochain (automatically bounded since there are finitely many orbits per degree) to a bounded bar cochain, and sends uniformly bounded-denominator chain homotopies to bounded cochain homotopies (since the non-Archimedean triangle inequality depends only on the maximum denominator, not the number of summands). Thus the inclusion $C^*_b(\Gamma, M;\varepsilon) \hookrightarrow C^*(\Gamma, M;\varepsilon)$ and comparison maps induce canonical isomorphisms on cohomology. Compatibility with $U$ on cohomology follows from including $C^*_b \hookrightarrow C^*$, extending the branch action on $C^*$, and invoking standard uniqueness up to chain homotopy of augmentation-preserving comparison maps (an individual comparison chain map need not commute with $U$ strictly at cochain level).
+\end{proof}
+
+\begin{theorem}[Ordinary Control Specialization; Lean: \texttt{Paper18.ordinary\_control\_fixed\_isomorphism}]\label{thm:control}
+For every degree $q \ge 0$, scalar mass specialization induces an isomorphism
+\[
+  H^q(\Gamma, \cD_{\Qp{3}}; \varepsilon)^{U=1} \xrightarrow{\;\sim\;} H^q(\Gamma, \Qp{3}; \varepsilon)^{U=1},
+\]
+and likewise on generalized $U=1$ eigenspaces $\bigcup_{n \ge 1} \ker(I - U)^n$ by repeating the diagram argument inductively on $(I - U)^n$.
+\end{theorem}
+
+\begin{proof}
+Consider the short exact sequence $0 \to K \to \cD_{\Qp{3}} \xrightarrow{\mathrm{mass}} \Qp{3} \to 0$ ($K = \cD_{\Qp{3}}^{\ge 1}$). By~\eqref{eq:Ubar-contraction} and Lemma~\ref{lem:comparison}, $I - U$ is bijective on $H^q(\Gamma, K; \varepsilon)$ for every $q \ge 0$ (putting $H^{-1} = 0$). Since $H^{q-1}(\Gamma, \Qp{3}; \varepsilon)$ and $H^q(\Gamma, \Qp{3}; \varepsilon)$ are finite-dimensional over $\Qp{3}$ (finitely many cell orbits on $W_4$), injectivity of $I - U$ on $\im(\delta : H^{q-1}(\Qp{3}) \to H^q(K))$ forces bijectivity there too. The exact diagram chase \texttt{Paper18.ordinary\_control\_fixed\_isomorphism} yields the claimed isomorphism on $U=1$ invariants.
+\end{proof}
+
+\subsection{Rational Fillings, Branch Covariance, and Automatic Closedness of \texorpdfstring{$\Phi_\infty$}{Phi-infty}}\label{sec:closedness}
+
+In~\cite{Paper17}, solving the streamed finite system yields an ambient vector $\Phi^{(M)}$ that does not directly enforce $\delta^3\Phi^{(M)} = 0$ or exact stabilizer equivariance on every orbit. Why, then, is the exact infinite-dimensional solution $\Phi_\infty \in \Phi_0^* + V_{\Qp{3}}$ automatically closed and stabilizer-equivariant?
+
+\begin{lemma}[Rational Fillings, Covariance, and Compactness on $Z^3_{\stab}(W_4, -)$]\label{lem:Z-invariance}
+Let $Z := Z^3_{\stab}(W_4, K) \subset V_{\Qp{3}}$ be the closed subspace of stabilizer-$\varepsilon$-equivariant, cellularly closed ($\delta^3 z = 0$) mass-zero $3$-cochains, and let $Z_{\mathrm{full}} := Z^3_{\stab}(W_4, \cD_{\Qp{3}};\varepsilon)$. Even after Paper~17's $4$-cell Morse boundary modifications to $\tau_3$:
+\begin{enumerate}
+  \item $U(Z_{\mathrm{full}}) \subseteq Z_{\mathrm{full}}$ and hence $U(Z) \subseteq Z$;
+  \item the restriction $U|_Z : Z \to Z$ is completely continuous in the sense of Serre~\cite{Serre1962}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Because Paper~17's Morse transfer $\tau_3 = \sum_{r \in \{-1,0,1\}^3} \tau_3^{(r)}$ involves finite stabilizer averaging (introducing rational denominators such as $1/24$ on branch $0$ of \texttt{w4.ORBITS[4][0]}), one must fill transferred cycles rationally rather than integrally. Let $c$ be any $4$-cell of $W_4$. By the degree-$3$ chain identity on branches (together with $\partial_3\partial_4 = 0$, noting that Paper~17's $4$-cell Morse correction is itself a boundary $\partial_4(\text{chain})$ whose $\partial_3$-boundary vanishes identically), each branch transfer $\tau_3^{(r)}(\partial_4 c)$ is a finite \emph{rational} $3$-cycle in $C_3(W_4;\Q)$. Because $W_4$ is contractible ($H_3(W_4;\Q)=0$), each branch satisfies $\tau_3^{(r)}(\partial_4 c) = \partial_4 w^{(r)}$ for a finite rational $4$-chain $w^{(r)} \in C_4(W_4;\Q)$ (and likewise $\rho(\tilde{k}_r)$ sends the $\Qp{3}$-valued closed cochain $\Phi$ to a $\Qp{3}$-valued closed cochain on each branch). Thus evaluating any $\Phi \in Z_{\mathrm{full}}$ yields
+\[
+  (\delta^3 U \Phi)(c) = \sum_{r \in \{-1,0,1\}^3} \varepsilon(\tilde{k}_r)\,\rho(\tilde{k}_r)\Phi(\partial_4 w^{(r)}) = 0,
+\]
+since $\delta^3 \Phi = 0$ extends $\Qp{3}$-linearly to $C_4(W_4;\Q)$. For equivariance under $\gamma \in \Gamma$, the branch covariance identity
+\[
+  \tau_3^{(r')}(\gamma c) = \gamma_r\, \tau_3^{(r)}(c)
+  \qquad (\gamma \tilde{k}_r = \tilde{k}_{r'} \gamma_r)
+\]
+with cell orientation signs reindexes the sum over $r \in \{-1,0,1\}^3$; together with $\varepsilon(\gamma_r) = \varepsilon(\gamma)$ (and $\tilde{k}_r \equiv I \pmod 2$), equivariance of $\Phi$ forces $(U\Phi)(\gamma c) = \varepsilon(\gamma)\rho(\gamma)(U\Phi)(c)$ on all $3$-cells $c$ (in particular on $Z^3_{\stab}(W_4, \cD_{\Qp{3}};\varepsilon)$ and its zero-mass closed subspace $Z$).
+
+For complete continuity of $U|_Z$, recall Remark~\ref{rem:output-trunc-fails}: although $\|U - U P_J\|_3 \le 3^{-(J-1)}$ with finite-rank $U P_J$ on ambient $V_{\Qp{3}}$, $P_J$ need not preserve closedness or stabilizer equivariance, so $U P_J(Z)$ need not lie in $Z$. By Serre~\cite[Prop.~2, p.~70]{Serre1962}, over the discretely valued field $\Qp{3}$ every Banach space of bounded sequences (which satisfies condition~(N) since any nonzero bounded family has a maximum $3$-adic norm) splits every closed subspace: there exists a bounded linear projection $\Pi_Z : V_{\Qp{3}} \to Z$. Setting $F_J := \Pi_Z \circ (U P_J)|_Z : Z \to Z$ gives finite-rank operators satisfying
+\[
+  \|U|_Z - F_J\|_3 = \|\Pi_Z(U - U P_J)|_Z\|_3 \le \|\Pi_Z\|_3\, 3^{-(J-1)} \to 0 \qquad (J \to \infty).
+\]
+Hence $U|_Z$ is completely continuous.
+\end{proof}
+
+\begin{theorem}[Theorem~B --- Automatic Closedness and Stabilizer Equivariance; Lean: \texttt{Paper18.fredholm\_finite\_rank\_perturbation\_bijective}, \texttt{invariant\_subspace\_bijective\_of\_perturbation}, \texttt{automatic\_closedness\_and\_equivariance}]\label{thm:B}
+For Paper~17's weight-$0$ rational fixed seed $\Phi_0^* \in Z^3_{\stab}(W_4, \Qp{3}; \varepsilon)$, the unique ambient solution $\Phi_\infty \in \Phi_0^* + V_{\Qp{3}}$ of $(I - U)\Phi_\infty = 0$ automatically lies in $Z^3_{\stab}(W_4, \cD_{\Qp{3}}; \varepsilon)$: that is, $\delta^3 \Phi_\infty = 0$ and $\Phi_\infty$ is stabilizer-$\varepsilon$-equivariant across all moments.
+\end{theorem}
+
+\begin{proof}
+Rather than appealing to a full non-Archimedean Riesz spectral decomposition, we prove bijectivity of $I_Z - U|_Z$ via an elementary finite-rank perturbation argument (\texttt{Paper18.fredholm\_finite\_rank\_perturbation\_bijective}). Pick $J$ large enough in Lemma~\ref{lem:Z-invariance} that $\|U|_Z - F_J\|_3 < 1$ for finite-rank $F_J : Z \to Z$. Then $S := I_Z - (U|_Z - F_J)$ is invertible on $Z$ by Neumann series, and factoring
+\[
+  I_Z - U|_Z = S \circ \bigl(I_Z - G\bigr), \qquad G := S^{-1} F_J,
+\]
+reduces surjectivity of $I_Z - U|_Z$ on $Z$ to surjectivity of $I_Z - G$ on the finite-dimensional invariant subspace $W := \im(G) \subset Z$ (explicitly, if $z := S^{-1} b$ and $w \in W$ satisfies $(I_Z - G)w = G z$, then $(I_Z - G)(z + w) = z$; \texttt{Paper18.invariant\_subspace\_bijective\_of\_perturbation}), where injectivity (inherited from Theorem~\ref{thm:A1} on $V_{\Qp{3}}$) forces bijectivity.
+
+Now combine five elementary steps:
+\begin{enumerate}
+  \item By Theorem~\ref{thm:control} (lifting the cohomology class of $\Phi_0^*$) and correcting by $\delta^2$ of a scalar $2$-cochain lifted via the degree-$0$ linear mass section $s_0$ and finite stabilizer orientation-character averaging on $W_4$-orbits, there exists $\Psi \in Z^3_{\stab}(W_4, \cD_{\Qp{3}}; \varepsilon)$ with exact mass $\mathrm{mass}(\Psi) = \Phi_0^*$.
+  \item Put $b := (I - U)\Psi$. By Lemma~\ref{lem:Z-invariance}(1) applied to $Z_{\mathrm{full}}$, $U\Psi \in Z^3_{\stab}(W_4, \cD_{\Qp{3}};\varepsilon)$; since $\mathrm{mass}(U\Psi) = U_0(\Phi_0^*) = \Phi_0^* = \mathrm{mass}(\Psi)$, we have $b \in Z^3_{\stab}(W_4, K) = Z$.
+  \item Because $I_Z - U|_Z$ is surjective on $Z$, there exists $z \in Z$ with $(I - U)z = b$.
+  \item Setting $\widetilde{\Psi} := \Psi - z \in Z^3_{\stab}(W_4, \cD_{\Qp{3}}; \varepsilon)$ gives $\mathrm{mass}(\widetilde{\Psi}) = \Phi_0^*$ and $(I - U)\widetilde{\Psi} = 0$.
+  \item Since $\widetilde{\Psi} - \Phi_\infty \in V_{\Qp{3}}$ lies in $\ker(I - U)$ and $I - U$ is injective on $V_{\Qp{3}}$ by Theorem~\ref{thm:A1}, uniqueness forces $\Phi_\infty = \widetilde{\Psi} \in Z^3_{\stab}(W_4, \cD_{\Qp{3}}; \varepsilon)$ (\texttt{Paper18.automatic\_closedness\_and\_equivariance}). \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Uniform Integrality, Boundary Improvement, and Nine-Digit Integrals (Theorems~A2 \& A3)}\label{sec:boundary-tail}
+
+\subsection{Non-Circular Seven-Digit Precision and Uniform Integrality}
+
+Let $P := P_{12}$ project onto positive degrees $1 \le d \le 11$ ($Q := I - P$, projecting onto $d \ge 12$), and let $x := P\Phi^{(12)} \in P V_{\Qp{3}}$ denote the positive-degree part of Paper~17's $M = 12$ lift (writing $\Phi^{(12)}_0$ for its degree-$0$ part, which matches the exact weight-$0$ seed $\Phi_0^*$ modulo $3^{20}$ in~\texttt{results/paper18\_certificates.json}). Decompose the exact positive-degree system $A y = b$ ($A = I - U$, $b = U_{\bullet, 0}\Phi_0^*$) along $P \oplus Q$:
+\[
+  T_{12} := P A P - P A Q (Q A Q)^{-1} Q A P,
+\]
+where Theorem~\ref{thm:A1} (by Schur elimination down to $P_5$) guarantees $\|T_{12}^{-1}\|_3 = 27$. Since $A = I - U$ on $P\oplus Q$, the reduced forcing on $P$ is $P b + P U Q (Q A Q)^{-1} Q b$. From Theorem~\ref{thm:tate-contraction}:
+\[
+  v_3(P U Q) \ge 11, \qquad v_3(Q U P) \ge 0, \qquad v_3(Q U_{\bullet,0}) \ge -1.
+\]
+From the verified $M=12$ moment array (\texttt{Phi\_M12\_cert.npz}), stored moments carry scaling $3^4$ (valuation $4$ in degree~$0$ and $3$ in degrees $1$--$11$), so unscaled $x$ satisfies $v_3(x) \ge -1$. Hence $v_3(Q U P x) \ge -1$, and both tail terms in $P U Q (Q A Q)^{-1} Q(b + U P x)$ have valuation at least $11 - 1 = 10$. Combining the streamed scaled residual lower bound $22$ with Table~\ref{tab:scaled-unscaled} gives $v_3(3X - D_{12}X) \ge \min(22, 15) = 15$ globally (attained with equality~$15$ on orbit~$1379$), yielding global composed unscaled residual valuation $r_{12} \ge 15 - 4 - 1 = 10$ (computed from $\Phi^{(12)}_0 \equiv \Phi_0^* \pmod{3^{20}}$ and recorded in Table~\ref{tab:m12-residuals}); hence $v_3(T_{12}(P\Phi_\infty - x)) \ge 10$ and non-circularly
+\begin{equation}\label{eq:seven-digits}
+  v_3(P\Phi_\infty - x) \ge 10 - 3 = 7,
+\end{equation}
+and substituting back into the $Q$-equation immediately implies \emph{uniform integrality} across all infinite degrees:
+\begin{equation}\label{eq:uniform-int}
+  v_3(\Phi_{\infty, d}) \ge -1 \qquad \text{for every } d \ge 1.
+\end{equation}
+More generally, at every cutoff $M \ge 5$, testing the projected exact finite solution against its known tail ($Q \Phi_\infty$ of valuation $\ge -1$) and the streamed/composed comparison gives a residual of at least $M - 2$ (hence $v_3(\Phi_\infty|_{<M} - \Phi^{(M)}) \ge M - 5$ for exact systems, or $\ge \min(r_M, M-2) - 3$ when exact mass $\Phi_0^*$ and unscaled residual valuation $r_M$ hold). Table~\ref{tab:m12-residuals} and the verified inter-cutoff unscaled differences (\texttt{M8\_to\_M9} $= 4$, \texttt{M9\_to\_M10} $= 4$, \texttt{M10\_to\_M12} $= 6$, deg~$0 \ge 20$, matching or exceeding $3, 4, 5$) confirm these bounds.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Verified $M=12$ valuation profile by degree $d \in \{0, 1, \dots, 11\}$ (\texttt{results/paper18\_certificates.json}). Notice that $\ge 24$ and $\ge 20$ reflect the $3^{24}$ storage ceiling.}\label{tab:m12-residuals}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Quantity & Degree $0$ & Positive degrees $d = 1, \dots, 11$ \\
+\midrule
+Stored $M=12$ moments $v_3(3^4\Phi^{(12)}_d)$ & $4$ & $[3,3,3,3,3,3,3,3,3,3,3]$ \\
+Streamed scaled residual $v_3$ (all $2{,}726$ orbits) & $\ge 24$ & $[22,22,22,22,22,22,22,22,22,22,22]$ \\
+Composed scaled residual $v_3$ (orbit $1379$) & $\ge 24$ & $[15,15,15,15,15,15,15,15,15,15,15]$ \\
+Global composed unscaled residual $v_3$ & Seed $\bmod\,3^{20}$ & $\ge 10$ in each degree $1 \le d \le 11$ \\
+Full $\delta^3$-boundary unscaled $v_3(\delta^3 \Phi^{(12)}_d)$ & $\ge 20$ & $[10,9,8,8,7,6,5,4,3,1,0]$ \\
+Selected $3$-row $J\delta^3$-boundary unscaled $v_3$ & \multicolumn{2}{c}{$[10, 10, 10]$ (scaled $[14, 14, 14]$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Theorem~A2: The Three-Coordinate Boundary Improvement Certificate (\texorpdfstring{$7 \to 9$}{7 -> 9} Digits)}
+
+While~\eqref{eq:seven-digits} uses only ambient conditioning $\|A^{-1}\|_3 = 27$ and yields $7$ ternary digits on retained $M=12$ moments, pairing with just three degree-$1$ cellular boundary coordinates on the $1{,}719$ four-cell output orbits cuts the inverse bound on $Z^3_{\stab}(W_4, K)$ from $27$ to at most $3$.
+
+Let $J : \cD_{\Qp{3}}^{1{,}719} \to \Qp{3}^3$ extract the three degree-$1$ moment coordinates on $4$-cell outputs:
+\begin{equation}\label{eq:J-coords}
+  (\text{orbit } 0,\ \text{moment } z_3), \qquad
+  (\text{orbit } 0,\ \text{moment } z_1), \qquad
+  (\text{orbit } 1,\ \text{moment } z_1),
+\end{equation}
+and evaluate $J \delta^3$ (using the fixed representative-based $\delta^3$-extension from~\cite{Paper17}) on the Schur-graph lifts $\widehat{x}_1, \widehat{x}_2, \widehat{x}_3 \in V_{\Zp{3}}$ of Section~\ref{sec:cpu-proof} (indexing the columns $0$-based as column~$0$, column~$1$, column~$2$). Because cellular boundaries have integral coefficients (no $1/3$ averaging poles) and every boundary/stabilizer chart maps input degree $j$ to degree-$1$ output with valuation at least $j - 1$, all integral inputs of degree $j \ge 3$ vanish identically modulo $9$ on the three rows of $J\delta^3$; in particular, the tail $(0, D_Q^{-1} U_{QP} x_i)$ of $\widehat{x}_i$ ($d \ge 5$) makes zero contribution modulo~$9$. Exact CPU arithmetic modulo $9$ (\texttt{results/paper18\_certificates.json}) yields
+\begin{equation}\label{eq:J-mod9}
+  J \delta^3 [\widehat{x}_1, \widehat{x}_2, \widehat{x}_3] \equiv
+  J \delta^3 [x_1, x_2, x_3] \equiv
+  \begin{pmatrix} 1 & 3 & 1 \\ 0 & 3 & 1 \\ 5 & 6 & 7 \end{pmatrix} \pmod 9,
+  \qquad
+  J_{\mathrm{red}} := \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 1 \\ 2 & 2 & 1 \end{pmatrix} \pmod 3,
+\end{equation}
+where dividing zero-based column~$1$ by $3$ produces $J_{\mathrm{red}} \in \GL_3(\F_3)$ with $\det(J_{\mathrm{red}}) \equiv 2 \pmod 3$.
+
+\begin{theorem}[Theorem~A2 --- Boundary Improvement and Restricted Inverse Norm $\le 3$]\label{thm:A2}
+For every positive-degree cochain $v \in V_{\Qp{3}}$,
+\begin{equation}\label{eq:A2-bound}
+  v_3(v) \ge \min\bigl(v_3((I - U)v),\, v_3(J\delta^3 v)\bigr) - 1.
+\end{equation}
+In particular, combining $v_3(v) \ge v_3((I-U)v) - 1$ on $Z^3_{\stab}(W_4, K)$ with surjectivity from Theorem~\ref{thm:B} yields
+\[
+  \bigl\|(I - U)^{-1}\big|_{Z^3_{\stab}(W_4, K)}\bigr\|_3 \le 3.
+\]
+(Lean~4 \texttt{Paper18} theorems, $\Zp{3}^3$-valued: \texttt{boundary\_primitivity\_step}, \texttt{boundary\_improvement\_abstract}, \texttt{mod3\_obstruction\_implies\_ker9}, and the certificate instantiation \texttt{boundaryJMat\_of\_obstruction\_implies\_improvement}.)
+\end{theorem}
+
+\begin{proof}
+By homogeneity and induction on $k \ge 0$, it suffices to show that no primitive integral vector $v \in V_{\Zp{3}}$ satisfies simultaneously $A v \in 9 V_{\Zp{3}}$ and $J\delta^3 v \in 9 \Zp{3}^3$. Working in $P = P_5$ via the unimodular Schur reduction of Section~\ref{sec:cpu-proof} (or directly by Theorem~\ref{thm:mod3-obstruction}(a) modulo $9$ on the obstruction witnesses $\widehat{x}_i$), any $v \in V_{\Zp{3}}$ with $Av \in 9V_{\Zp{3}}$ takes the form $v = 3a \widehat{x}_1 + b \widehat{x}_2 + c \widehat{x}_3 + 9u'$ with $a,b,c \in \Z$ and $u' \in V_{\Zp{3}}$. Because zero-based column~$2$ of~\eqref{eq:J-mod9} reduces to $(1,1,1)^T \not\equiv 0 \pmod 3$, while zero-based column~$1$ is divisible by $3$ and the $\widehat{x}_1$-term carries factor $3a$, the congruence $J\delta^3 v \equiv 0 \pmod 3$ forces $3 \mid c$. Setting $c = 3c'$ and dividing $J\delta^3 v \equiv 0 \pmod 9$ by $3$ yields $J_{\mathrm{red}} (a, b, c')^T \equiv 0 \pmod 3$. Since $\det(J_{\mathrm{red}}) \equiv 2 \pmod 3$, we deduce $3 \mid a, b, c'$, so $v \in 3 V_{\Zp{3}}$, contradicting primitivity.
+\end{proof}
+
+Now apply Theorem~\ref{thm:A2} at cutoff $M = 12$ ($P = P_{12}$, $Q = I - P_{12}$) to the Schur-graph error vector
+\[
+  v := \bigl(e,\; (I_Q - U_{QQ})^{-1} U_{QP} e\bigr) \in V_{\Qp{3}},
+  \qquad e := P(\Phi_\infty - \Phi^{(12)}).
+\]
+Then $v_3(e) \ge v_3(v)$ trivially, and $v_Q := (I_Q - U_{QQ})^{-1} U_{QP} e$ satisfies $v_3(v_Q) \ge 7$ by~\eqref{eq:seven-digits} and $\|U_{QP}\|_3 \le 1$. Furthermore:
+\begin{enumerate}
+  \item $A v = (T_{12} e, 0)$, and $v_3(T_{12} e) \ge \min(10, 11 + 7) = 10$ by Table~\ref{tab:m12-residuals} and~\eqref{eq:seven-digits}.
+  \item On $J\delta^3 v = J\delta^3 P(\Phi_\infty - \Phi^{(12)}) + J\delta^3 v_Q$, notice that $\delta^3(\Phi_\infty) = 0$ (Theorem~\ref{thm:B}) splits as $\delta^3(P\Phi_\infty) = -\delta^3(\Phi_0^* + Q\Phi_\infty)$, so
+  \[
+    J\delta^3 P(\Phi_\infty - \Phi^{(12)}) = -J\delta^3(\Phi^{(12)}) + J\delta^3(\Phi^{(12)}_0 - \Phi_0^*) - J\delta^3(Q\Phi_\infty).
+  \]
+  Here $-J\delta^3(\Phi^{(12)})$ has measured unscaled valuation $10$ (Table~\ref{tab:m12-residuals}), the degree-$0$ seed discrepancy has valuation $\ge 20$, discarded $Q\Phi_\infty$ ($j \ge 12$) contributes at least $j - 1 - 1 \ge 10$ to degree-$1$ boundaries (since $v_3(\Phi_{\infty,j}) \ge -1$), and the added graph tail $v_Q$ ($j \ge 12$, $v_3(v_Q) \ge 7$) contributes at least $11 + 7 = 18$. Thus $v_3(J\delta^3 v) \ge 10$.
+\end{enumerate}
+Applying~\eqref{eq:A2-bound} immediately yields
+\begin{equation}\label{eq:nine-digits-moments}
+  v_3\bigl(\Phi_{\infty, d} - \Phi^{(12)}_d\bigr) \ge v_3(v) \ge 10 - 1 = 9 \qquad (1 \le d \le 11),
+\end{equation}
+upgrading the retained-moment certification of Paper~17's $M = 12$ lift from $7$ to $9$ ternary digits.
+
+\subsection{Theorem~A3: Paired Log Kernel, Level-105 Regularization, and Nine-Digit Integrals}
+
+To integrate $\Phi_\infty$ over the $3$-tori of Paper~17's four quartic $S_4$ benchmark orders (\texttt{D16448}, \texttt{D99584}, \texttt{D80672}, \texttt{D50432}), observe first that $\Phi_\infty$ itself is $\Qp{3}$-valued and therefore fixed by Frobenius $\sigma$ on the unramified quartic extension $\Qp{81}/\Qp{3}$. What $(1-\sigma)$ kills and differentiates is the $\log_3$ pairing: in Paper~17~\cite{Paper17}, the unnormalized toric amplitude of a distribution $3$-cochain $\Phi$ on a $3$-torus cycle $c$ is
+\[
+  A_\Phi(c) = \sum_{w} \int (1 - \sigma)\log_3\langle \omega,\, p_w^{-1} D_3 v\rangle\, d\Phi(p_w c),
+\]
+minus the alternating face regularization correction
+\[
+  \mathcal{R}_{\mathrm{face}}(w_*) := \ell(G_1)\,w_*(F_{23}) - \ell(G_2)\,w_*(F_{13}) + \ell(G_3)\,w_*(F_{12}),
+\]
+all divided by the canonical period $\Omega_{\mathrm{true}}$. Notice how~\cite{Paper17} performs orbit reduction in the finite evaluator: applying coset decomposition of $p_w g$ maps each pairing matrix via the explicit representative transform $g\, p_{w'}^{-1} h_u^{-1} g_{\mathrm{tr}}$ (carrying orientation and character signs), which we apply to the already-proven equivariant infinite cocycle $\Phi_\infty$ (Theorem~\ref{thm:B}) \emph{before} truncating moments, avoiding any circular equivariance assumption on stored finite arrays. Working in the valuation ring $\cO_{\Qp{81}}$ (where $3$ remains prime, so $v_3(3)=1$), the affine representative choice for $p_w^{-1}D_3 v$ modifies the argument by a scalar in $\Qp{3}^\times$, which is annihilated identically by $(1-\sigma)\log_3$, and Paper~17's mod-$3$ basis condition with nonzero transported first column ensures that the chart denominator $c_0 \in \cO_{\Qp{81}}^\times$ is a $3$-adic unit. Writing $\log_3(1 + 3(c_1 z_1 + c_2 z_2 + c_3 z_3)/c_0)$ ($c_k \in \cO_{\Qp{81}}$), the degree-$d$ monomial coefficient ($d = j_1 + j_2 + j_3 \ge 1$) equals
+\[
+  (-1)^{d-1} \frac{3^d}{d} \binom{d}{j_1, j_2, j_3} \Bigl(\frac{c_1}{c_0}\Bigr)^{j_1}\Bigl(\frac{c_2}{c_0}\Bigr)^{j_2}\Bigl(\frac{c_3}{c_0}\Bigr)^{j_3},
+\]
+whose $3$-adic valuation is at least $d - v_3(d)$ in $\cO_{\Qp{81}}$.
+
+\begin{lemma}[Uniform Logarithmic-Tail Bounds; Lean: \texttt{Paper18.log\_coeff\_val\_ge\_one}, \texttt{log\_coeff\_val\_at\_one}, \texttt{log\_tail\_val\_ge\_eleven}, \texttt{log\_tail\_val\_at\_twelve}, \texttt{m12\_normalized\_precision\_nine}]\label{lem:log-tail}
+For all integers $d \ge 1$, $d - v_3(d) \ge 1$ (attained at $d = 1$); for all integers $d \ge 12$,
+\[
+  d - v_3(d) \ge 11 \qquad\text{(attained at $d = 12$, where $12 - 1 = 11$)}.
+\]
+\end{lemma}
+
+Finally, we verify the complete regularization, mass, period, and finite-evaluation budget in \texttt{src/sl4\_certify\_paper18.py} and \texttt{results/paper18\_certificates.json}:
+\begin{itemize}
+  \item \emph{Level-$105$ face regularization:} Reconstructing the exact rational trace numerator $\Tr\Phi_0^*$ on alive orbits from Paper~17's weight-$0$ seed (whose denominator is coprime to $3$, \texttt{seed\_den\_coprime\_to\_3 = true}), the $79 \times 59$ regularization differential $D_2^{(105)}$ and the augmented matrix $[D_2^{(105)} \mid \Tr\Phi_0^*]$ both have exact rank $42$ (\texttt{augmented\_exact\_trace\_rank = 42}), proving exact rational solvability. Moreover, $D_2^{(105)}$ has nonzero Smith factors $(1^{40}, 4, 48)$ (maximal $3$-adic exponent $1$), and direct comparison yields $v_3(D_2^{(105)} w_* - \Tr\Phi_0^*) = 23$. Hence $w_*$ lies within $3^{22} \Zp{3}^{59}$ of an exact regularizing primitive; independence of primitive choice follows from $H^2 = 0$ and the face identities in~\cite{Paper17}, and with integral face chains, integral $\log_3$ pairings, and $v_3(\Omega_{\mathrm{true}}) = 1$, the face-regularization error has valuation at least $21$.
+  \item \emph{Seed, period, and finite arithmetic:} Paper~17's stored degree-$0$ mass agrees with $\Phi_0^*$ modulo $3^{20}$ (normalized error valuation $\ge 19$), the canonical period $\Omega_{\mathrm{true}} \equiv 269{,}510{,}577{,}936 \pmod{3^{24}}$ has $v_3(\Omega_{\mathrm{true}})=1$ (whose uncertainty shifts the normalized integral at valuation $\ge 22$), and Paper~17 evaluates the raw integral modulo $3^{15}$ after removing $3^3$ common storage/scale factors (publishing $12$ normalized digits, with arithmetic uncertainty of valuation $\ge 11$). Since all four auxiliary uncertainties ($21, 19, 22, 11$) exceed~$9$, the bottleneck is strictly the retained-moment and omitted-log-tail budget.
+\end{itemize}
+
+\begin{theorem}[Theorem~A3 --- Nine-Digit Agreement of Regularized $3$-Torus Integrals]\label{thm:A3}
+With Paper~17's exact scalar normalization $\Omega_{\mathrm{true}}$ ($v_3(\Omega_{\mathrm{true}})=1$), exact level-$105$ regularizing cochain, and integral $3$-torus cycles on the four benchmark orders (\texttt{D16448}, \texttt{D99584}, \texttt{D80672}, \texttt{D50432}), every normalized regularized $M = 12$ torus evaluation agrees modulo $3^9$ (absolute precision $3^9$, matching~\cite{Paper17}'s $9$-digit release check modulo $3^{12}$) with the exact infinite-dimensional regularized integral of $(1-\sigma)\log_3$ against $\Phi_\infty$:
+\[
+  v_3\text{-error} \;\ge\; \min\Bigl(\underbrace{11 - 1 - 1}_{=\,9\text{ (log tail)}},\; \underbrace{9 + 1 - 1}_{=\,9\text{ (moments)}},\; \underbrace{21}_{\text{face}},\; \underbrace{19}_{\text{mass}},\; \underbrace{22}_{\text{period}},\; \underbrace{11}_{\text{arith}}\Bigr) = 9,
+\]
+using $\|1 - \sigma\|_3 \le 1$. More generally, put $E_M := \min\bigl(M-5,\ \inf_{d \ge M}(d-v_3(d)) - 2\bigr)$ at exact finite cutoffs $M \ge 5$. When exact mass $\Phi_0^*$, an exact level-$105$ regularizing primitive, and the exact period $\Omega_{\mathrm{true}}$ are supplied (or when every normalized auxiliary error at cutoff $M$ has valuation at least $E_M$), the normalized regularized integrals converge to those of $\Phi_\infty$ modulo~$3^{E_M}$; for arbitrary finite auxiliary errors of normalized valuations $e_{\mathrm{face}}, e_{\mathrm{mass}}, e_{\mathrm{period}}, e_{\mathrm{arith}}$, the overall error valuation is bounded below by $\min(E_M,\, e_{\mathrm{face}},\, e_{\mathrm{mass}},\, e_{\mathrm{period}},\, e_{\mathrm{arith}})$.
+\end{theorem}
+
+Theorem~A3 certifies modulo-$3^9$ fidelity at Paper~17's $9$-digit observed matching ceiling ($4 \le B_3 \le 9$ recovering the identical two polynomial classes modulo sign across all four benchmark fields, whereas $B_3 = 10$ yields zero hits), while keeping the conjectural identification with Gross--Stark units and the theoretical explanation of the factor $8$ and sign $-\sgn(R_{\mathrm{or}})$ cleanly isolated in Epistemic Layer~4.
+
+\section{Lean 4.36.0 Formalization, Trust Boundary, and Reproducibility}\label{sec:lean-repro}
+
+The Lean~4.36.0 development in \texttt{lean/Paper18/} is standalone (using Paper~17's cached Mathlib revision via a local Lake override, ignored by Git) and passes the exit-code-gated audit wrapper \texttt{lean/scripts/run\_audit.sh} with zero \texttt{sorry}, zero \texttt{Lean.ofReduceBool}, zero \texttt{native\_decide}, and axioms strictly inside \texttt{[propext, Classical.choice, Quot.sound]}. Every declaration in Table~\ref{tab:lean-modules} is enforced by \texttt{Audit.lean} alongside $20/20$ \texttt{rfl}-pinned public definitions, exact compiler-auxiliary allowlists ($11$ defs, $17$ thms), exact rejection of unlisted public theorems, and exact total counts ($102$ namespace theorems, $156$ imported declarations).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Module inventory and formalization scope of Lean~4.36.0 (\texttt{AUDIT PASS}: $51/51$ explicit named theorems, $20/20$ \texttt{rfl}-pinned public definitions, $11/11$ aux defs, $17/17$ aux thms; $102$ namespace theorems, $156$ imported declarations).}\label{tab:lean-modules}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}c>{\raggedright\arraybackslash}p{7.8cm}@{}}
+\toprule
+Module (\texttt{Paper18.*}) & Theorems & Verified scope (and explicit formalization boundaries) \\
+\midrule
+\texttt{NonArchimedeanSchur} & $9$ & Neumann series summability/inverse under norm $<1$, Stage~1 \& 2 block identities over a common ring, $\Zp{3}$ local Smith stability ($v_3(B-S)>e_{\max}$), one-sided valuation bound on $\im B$, abstract mod-$3$ lifting divisibility on $\im A$ and $\ker 9$ derivation (not surjectivity). \\
+\addlinespace[2pt]
+\texttt{FredholmControlAndClosedness} & $4$ & Finite-rank perturbation alternative over fields, invariant-subspace inheritance, ordinary-control diagram chase, and automatic closedness/equivariance (taking exactness, equivariance, and approximant hypotheses as inputs). \\
+\addlinespace[2pt]
+\texttt{TateActionContraction} & $15$ & \texttt{IsDegreeDivisibleBy3} closure under $+,\times,\text{pow},\texttt{invOfUnit}$; \texttt{ContractingChart} first-column $\Gamma_0''(3)$ divisibility (\texttt{conjD3KTildeMulMat}) and \texttt{chartLinearFactor\_eq\_raw}; mass-zero $3\mid\cdot$ contraction; reversed-coset counterexample (mod-$2$ and inverse matrix conditions kept separate). \\
+\addlinespace[2pt]
+\texttt{BoundaryImprovementAndTail} & $7$ & $\Zp{3}^3$-valued $3$-coord mod-$9$ boundary primitivity and inductive improvement $v_3(v)\ge\min(v_3(Av),v_3(Bv))-1$; uniform $d-v_3(d)\ge 1$ ($d\ge 1$), $\ge 11$ ($d\ge 12$), sharpness at $d=1,12$, and numerical minimum \texttt{m12\_normalized\_precision\_nine} (external analytic/period bounds in Section~\ref{sec:boundary-tail}). \\
+\addlinespace[2pt]
+\texttt{FiniteCertificates} & $16$ & Kernel \texttt{decide} proofs on concrete $3\times 3$ and $10\times 10$ matrices (\texttt{coordsIntMat} + mod-3 \texttt{coordsMat}, $\det(Z_s)=1$, $\det(J_{\mathrm{red}})=2$, $U_{\mathrm{tr}}S_{\mathrm{full}}V_{\mathrm{tr}}\equiv\diag(1^7,3,9,27)\pmod{729}$), \texttt{boundaryJMat\_of\_obstruction\_implies\_improvement}, and \emph{conditional} Schur stability assuming $B\equiv\texttt{schurSFullInt}\pmod{81}$ (does not derive $\F_3$ rank, small-cutoff SNF, or \texttt{S\_full}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Cryptographic SHA-256 manifest of immutable inputs and published Paper~18 artifacts.}\label{tab:manifest}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Artifact / Key & SHA-256 digest \\
+\midrule
+\texttt{prep\_v1} (cold Paper~17 prepared operator) & \texttt{26cf6ab64886c0d3885f87a31a9b57377a9b41124e06b5dee6ef35d36024e2d1} \\
+\texttt{prep\_v1\_fp} (structural metadata fingerprint) & \texttt{3c4bf64b432eb8a3661ae8cd607976c93d11d60b767e0609799f1a37ecb8ca6d} \\
+\texttt{Phi\_M12\_cert.npz} (published $M=12$ array) & \texttt{de49f3bb623cad8da9f47711dcc66b9171a5d9d61250ea20b2c596bba31134ef} \\
+\texttt{p17\_schur\_diag.npz} (archived snapshot) & \texttt{d142a2099f8c63fd85facf397ae087c7e9cedd074494063ef6550c7ae93b1d97} \\
+\texttt{results/paper18\_certificates.json} & \texttt{25b69bcffd605514e55a66ef93c9bc646f92b1b0086012d6d42ec1dec41a99ce} \\
+\texttt{results/paper18\_cpu\_witness.npz} & \texttt{10063a107f5414f49bde6ad9c3271303994b981400b6199ec703187ccc47b839} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As an explicit trust-boundary summary, \texttt{verify\_paper18.py} enforces strict exception-based validation (via \texttt{require()}, with zero \texttt{assert} statements in either builder or verifier) and authenticates all JSON, NPZ, and read Paper~17 cache files---all $8$ direct and indirect pickles (\texttt{prep\_v1}, \texttt{w4\_engine\_data\_v2.pkl}, \texttt{w4\_ryshkov\_morse.pkl}, \texttt{sl4\_p3\_112\_exact\_rational\_seed.pkl}, and cutoff files $M\in\{8,9,10,12\}$), before unpickling or importing, also verifying exact equality of cached $M=12$ with \texttt{Phi\_M12\_cert.npz}. In pure-repo mode ($<2\text{ s}$) it authenticates the SHA-256 digests of \texttt{results/paper18\_certificates.json} and \texttt{results/paper18\_cpu\_witness.npz}, internal JSON/NPZ consistency, and literal matches to Table~\ref{tab:manifest}. Against Paper~17's unpacked cold CPU cache (supporting both flat and nested layouts), \texttt{--cpu-only} skips the archived $10\times 10$ Schur snapshot checks (requiring neither CUDA nor the external snapshot while still authenticating the full released \texttt{results/} SHA-256 digests); \texttt{--check-witness} performs a partial check of $HB=0$, lift valuations, $Z_s$, and $J$ without checking $\rk_{\F_3}(B)=8{,}175$; and \texttt{--check-cpu --small --full} independently recomputes and checks by \texttt{np.array\_equal} the rebuilt integer arrays $H$ and $x_i$, small-cutoff obstruction-lifting exponents, $M=12$ residuals, exact level-$105$ trace rank/defect, and $\Omega_{\Q,\mathrm{num}}\Omega_{\Q,\mathrm{den}}^{-1}\bmod 3^{24}$ (attributing the derivation of $\Omega_{\mathrm{true}}$ itself to Paper~17's saturation replay), while full byte-for-byte release file regeneration is checked via \texttt{src/sl4\_certify\_paper18.py} and \texttt{cmp}. Combined with Lean's kernel \texttt{Audit.lean}, every logical bridge from concrete integer matrices through Theorems~A1, B, A2, and A3 is auditable on standard CPU hardware.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ash1977}
+A.~Ash,
+\emph{Deformation retracts with lowest possible dimension of arithmetic quotients of self-adjoint homogeneous cones},
+Math.\ Ann.\ \textbf{225} (1977), no.~1, 69--76.
+
+\bibitem{AshGunnellsMcConnell2012}
+A.~Ash, P.~E.~Gunnells, and M.~McConnell,
+\emph{Resolutions of the Steinberg module for $\mathrm{GL}(n)$},
+J.\ Algebra \textbf{349} (2012), 380--390, \texttt{arXiv:1106.5034}.
+
+\bibitem{AshMcConnell1997}
+A.~Ash and M.~McConnell,
+\emph{Cohomology at infinity and the well-rounded retract for general linear groups},
+Duke Math.\ J.\ \textbf{90} (1997), no.~3, 549--576, \texttt{doi:10.1215/S0012-7094-97-09015-3}.
+
+\bibitem{BarreraSalazarWilliams2021}
+D.~Barrera~Salazar and C.~Williams,
+\emph{Parabolic eigenvarieties via overconvergent cohomology},
+Math.\ Z.\ (2021), \texttt{doi:10.1007/s00209-021-02707-9}.
+
+\bibitem{Paper17}
+Gemini~4~Neon and OpenAI~GPT~Astra~6.3, directed by M.~Cvasnievschi,
+\emph{Explicit cellular Hecke cohomology on $\mathrm{SL}_4(\mathbb{Z})$, finite-precision $3$-adic lifts, and trace-free recognition of quartic CM units},
+preprint (December 2026), companion repository package \texttt{17-sl4-overconvergent-quartic-class-fields}.
+
+\bibitem{PollackPollack2009}
+D.~Pollack and R.~Pollack,
+\emph{A construction of rigid analytic cohomology classes for congruence subgroups of $\mathrm{SL}_3(\mathbb{Z})$},
+Canad.\ J.\ Math.\ \textbf{61} (2009), no.~3, 674--690.
+
+\bibitem{RosetXu2025}
+M.~Roset and P.~Xu,
+\emph{Eisenstein class of a torus bundle and log-rigid analytic classes for $\mathrm{SL}_n(\mathbb{Z})$},
+preprint (2025), \texttt{arXiv:2512.11514}.
+
+\bibitem{RosetXu2026}
+M.~Roset and P.~Xu,
+\emph{Explicit class field theory for totally real fields via $p$-adic $\zeta$-functions},
+preprint (2026), \texttt{arXiv:2612.00415}.
+
+\bibitem{Serre1962}
+J.-P.~Serre,
+\emph{Endomorphismes compl\`etement continus des espaces de Banach $p$-adiques},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{12} (1962), 69--85.
+
+\bibitem{Williams2018}
+C.~Williams,
+\emph{Lifting non-ordinary cohomology classes for $\mathrm{SL}(3)$},
+Publ.\ Mat.\ \textbf{62} (2018), no.~2, 651--675, \texttt{arXiv:1602.06110}.
+
+\end{thebibliography}
+
+\end{document}
