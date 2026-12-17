@@ -1,0 +1,688 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[top=0.9in,bottom=0.9in,left=0.95in,right=0.95in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{lmodern}
+\usepackage{booktabs,array,placeins}
+\usepackage{microtype}
+\let\oldunderscore\_
+\renewcommand{\_}{\oldunderscore\allowbreak}
+\usepackage[
+  hidelinks,
+  pdftitle={Explicit Cellular Hecke Cohomology on SL4(Z), Finite-Precision 3-Adic Lifts, and Trace-Free Recognition of Quartic CM Units},
+  pdfauthor={Gemini 4 Neon and OpenAI GPT Astra 6.3, directed by Mihai Cvasnievschi}
+]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{algorithm}[theorem]{Algorithm}
+\newtheorem{finding}[theorem]{Computational Finding}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\fP}{\mathfrak{P}}
+\newcommand{\ff}{\mathfrak{f}}
+\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\cell}{\mathrm{cell}}
+\newcommand{\tf}{\mathrm{tf}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\GS}{\mathrm{GS}}
+
+\title[Cellular Hecke Cohomology on $\SL_4(\Z)$, $3$-Adic Lifts, and Quartic CM Units]{%
+Explicit Cellular Hecke Cohomology on $\SL_4(\Z)$, Finite-Precision $3$-Adic Lifts, and Trace-Free Recognition of Quartic CM Units}
+
+\author[Gemini 4 Neon, GPT Astra 6.3, M.~Cvasnievschi]{Gemini 4 Neon and OpenAI GPT Astra 6.3, directed by Mihai Cvasnievschi}
+\thanks{Preprint provenance notice: this independent preprint was co-developed and verified using Gemini~4~Neon and OpenAI~GPT~Astra~6.3 under the direction of Mihai~Cvasnievschi, and is distributed for repositories and venues accepting AI-authored or AI-assisted proofs. For conventional journals with human-only authorship policies, Mihai~Cvasnievschi serves as the accountable corresponding human author and this attribution is retained as a full AI-assistance disclosure.}
+\date{December 2026}
+
+\begin{document}
+{\small\setbox0=\hbox{$X$}}
+
+\begin{abstract}
+We construct explicit cellular Hecke cohomology data at the index-$4{,}200$ level $\Gamma = \Gamma_{1,1,2}(2) \cap \Gamma_0''(3) \subset \SL_4(\Z)$ with quadratic character $\varepsilon(g) = (-1)^{g_{10}}$ on Ash's $6$-dimensional well-rounded retract $W_4$, compute finite-precision $3$-adic distribution lifts at cutoffs $M \in \{8, 9, 10, 12\}$ modulo a weighted filtration, and perform exact trace-free degree-$8$ CM unit recognition for four non-Galois $S_4$ totally real quartic benchmark orders. Algebraically, we prove that the $27$ balanced even left-coset Hecke representatives $\tilde{k}_{a,b,c} \equiv I_4 \pmod 2$ ($\det = 27$) yield unique decompositions preserving $\Gamma$ and $\varepsilon$, and that Pascal Taylor-basis conjugation embeds the norm-$1$ units of every monogenic quartic order $\Z[\alpha]$ possessing an $\F_2$-rational repeated root into $\Gamma_{1,1,2}(2)$.
+
+At weight $0$, exact over-$\Q$ cycle--cocycle certificates (with a priori row-sum bounds and exact over-$\Z$ descent verification) establish $\dim H^2(\Gamma_{1,1,2}(2),\Q;\varepsilon) = 0$, $\dim H^3(\Gamma_{1,1,2}(2),\Q;\varepsilon) = 2$, and $\dim H^3(\Gamma,\Q;\varepsilon) = 7$, with exact rational Hecke polynomial $P_U(X) = (X-1)(X-3)(X+3)^2(X-9)(X-27)^2$, $\rk_\Q(U_3'' - 27) = 5$, exact trace isomorphism $\Tr_3'' : \ker(U_3'' - 27) \xrightarrow{\sim} \operatorname{im}(\Tr_3'')$ ($\rk((U_3''-27)\Tr_3'') = 2$), a unique slope-$0$ eigenline in $\ker(\Tr_3'')$, and a unique cochain-level fixed line in $\ker(D_3)\cap\ker(U_3''-I)$. Unconditional over-$\Z$ Smith normal form certifies $H^3_{\cell}(W_4/\Gamma,\Z;\varepsilon) \simeq \Z^7 \oplus (\Z/2\Z)^{17} \oplus (\Z/4\Z)^4 \oplus \Z/16\Z \oplus (\Z/3\Z)^3$ and exact global content $576 = 2^6 \cdot 3^2$ for the chosen primitive cocycle class $[\Psi_{\prim}]$, fixing a canonical lattice period $\Omega_{\mathrm{true}}$ verified across all $1{,}153$ saturated integral $3$-cycles on our worker-independent, two-seed-deterministic cold reference build.
+
+To eliminate $1/9$ averaging poles from the $27$-branch $\Gamma_0''(3)$ transfer $\tau_3$, we apply $P_3$-equivariant Ryshkov Morse $4$-cell boundary corrections across all 15 pole-bearing branch-orbit representatives (covering 22 of $1{,}242$ individual slots), lowering $\max v_3(\mathrm{den}(\tau_0,\dots,\tau_3))$ from $(1,1,1,2)$ to $(1,1,1,1)$ and proving the input-degree contraction bound $v_3(U_{d,j}) \ge j - 1$. Defining the weighted filtration $\Fil^M\cD$ on the continuous dual of the integral Tate algebra $\Z_3\langle z_1, z_2, z_3\rangle$, we compute exact mod-$3^{24}$ GPU lifts at $M \in \{8, 9, 10, 12\}$ ($D = 120, 165, 220, 364$) and publish the compressed $M = 12$ moment array (\texttt{results/Phi\_M12\_cert.npz}) so that its fixed-point residual (deg-$0$ exact mod $3^{24}$, higher-degree 22/24 scaled / 17 unscaled), all $1{,}719$ filtered $\delta^3$-defects, and all $4{,}338$ non-identity stabilizer defects can be independently recomputed on a CPU. Normalized by $\Omega_{\mathrm{true}}$ at rigorously bounded precision $K_{\mathrm{out}} = 12$, regularized $3$-torus integrals across four retrospective $3$-inert $S_4$ quartic benchmark orders ($D = 16{,}448$, index-$4$ order $D = 99{,}584 = 4^2 \cdot 6{,}224$, two-prime $D = 80{,}672$, shifted-root $D = 50{,}432$) match $- 8\,\sgn(R_{\mathrm{or}})(1-\sigma)\log_3(u)$ to $B_3 = 9$ ternary digits at $M = 12$ and pass three genuinely independent homology basis-change tests ($\det \in \{+2, +1, -1\}$) plus one exact sign-negation control. At release precision $B_3 = 9$, an exhaustive zero-float $4$D trace-ellipsoid certification over full maximal orders $\OO_K$ proves unconditionally that for $e = 1$ exactly two irreducible palindromic degree-$8$ polynomial classes modulo $Y \mapsto -Y$ match each supplied trace-free vector, recovering $\{P_8(u), P_8(iu)\}$. Seventy-six explicit named theorems and $29/29$ pinned public definitions across five standalone Lean~4.36.0 modules formalize the algebraic, group-theoretic, Taylor-basis, denominator-reduction, regularization, Voronoi-completeness, and matrix-polynomial cores.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Context, and Four-Layer Epistemic Architecture}\label{sec:intro}
+
+Explicit $p$-adic analytic constructions of abelian extensions of totally real number fields $K$ of degree $n \ge 2$ originate in the conjectures of Stark~\cite{Stark1975,Stark1980,Tate1984} and Gross~\cite{Gross1982}. For real quadratic fields ($n = 2$), Darmon and Dasgupta~\cite{DarmonDasgupta2006} constructed conjectural Stark--Heegner $p$-units via $\SL_2(\Z)$ Eisenstein cocycles (explicitly distinguishing local $p$-adic construction from conjectural algebraicity), and Darmon--Vonk~\cite{DarmonVonk2021} developed rigid analytic singular moduli for real quadratic fields. Subsequent breakthroughs proved the Gross--Stark conjecture for real quadratic narrow ring class characters and, more generally, under Leopoldt's conjecture together with either multiple primes above $p$ or a condition on the two $\mathcal{L}$-invariants~\cite{DasguptaDarmonPollack2011}, followed by the unconditional Gross--Stark leading-term formula~\cite{DasguptaKakdeVentullo2018}, the Brumer--Stark conjecture away from $2$~\cite{DasguptaKakde2023}, and the odd-$p$ integral Gross--Stark conjecture~\cite{DasguptaKakde2024}. None of these theorems identifies the normalization of our cellular experiment. In higher degree ($n \ge 3$), theoretical cohomological constructions for totally real fields include Sczech's Eisenstein cocycles~\cite{Sczech1993}, Charollois--Dasgupta~\cite{CharolloisDasgupta2014}, Dasgupta--Spie\ss~\cite{DasguptaSpiess2018}, and Dasgupta--Honnor--Spie\ss~\cite{DasguptaHonnorSpiess2025}, while Bergeron--Charollois--Garc\'ia~\cite{BergeronCharolloisGarcia2023} studied elliptic units for complex cubic fields.
+
+Recently, Mart\'i~Roset and Peter~Xu~\cite{RosetXu2025,RosetXu2026} sharpened the cohomological frontier for $\SL_n(\Z)$ and totally real fields of degree $n \ge 2$:
+\begin{itemize}
+  \item In~\cite{RosetXu2025}, starting from the topological Eisenstein class of a torus bundle, they construct \emph{log-rigid analytic classes} for $\SL_n(\Z)$ valued in log-rigid functions on Drinfeld's $p$-adic symmetric domain $\cH_p^{n-1}$, prove a trace identity relating them to $p$-adic $L$-functions (Theorem~1.5), conjecture a full logarithmic equality for Gross--Stark units in the \emph{narrow Hilbert class field} (Conjecture~1.6), and prove a Galois case under an ideal stability hypothesis (Theorem~1.7).
+  \item In~\cite{RosetXu2026}, they establish an explicit split-prime construction of abelian extensions of totally real fields via $p$-adic $\zeta$-functions using admissible CM extensions and auxiliary square roots of sign-spanning elements (Theorem~1.7), together with a rationality statement in the $p$-inert case under additional cyclicity, Galois, stability, and conjugation-invariance hypotheses (Theorem~1.10).
+\end{itemize}
+By contrast, the computational regime in which \emph{$p$ is inert and $K/\Q$ is non-Galois}---such as non-Galois $S_4$ totally real quartic fields ($\operatorname{Aut}(K/\Q) = \{1\}$, $K_{\fp_3} \simeq \Q_{81}$)---lies outside the direct scope of the cyclic inert rationality theorem of~\cite{RosetXu2026}. In this regime, ordinary $\Q_p$-valued $p$-adic $\zeta$-function derivatives see only the $1$-dimensional trace $\Tr_{\Q_{p^4}/\Q_p}(\log_p u) \in \Q_p$, missing the $3$-dimensional trace-free sector $\ker(\Tr_{\Q_{p^4}/\Q_p}) \simeq \Q_p^3$. Furthermore, because all four CM extensions $K(i)/K$ studied below carry finite dyadic ramification (conductors $\fp_2^2\infty$, $\fp_2^4\infty$, or $\fp_1^2\infty$), they do not instantiate the unramified narrow-Hilbert-class-field setting of~\cite[Conjecture~1.6]{RosetXu2025}; rather, our computations provide finite-precision evidence for a \emph{ramified, character-refined analogue} inspired by Roset--Xu, leaving the cohomological comparison between our cellular lift and the torus-bundle Eisenstein class of~\cite{RosetXu2025} as an explicit open problem.
+
+On the explicit cellular-cohomology side, rigid analytic and overconvergent cohomology computations for congruence subgroups of $\SL_n(\Z)$ build on Ash's well-rounded retract~\cite{Ash1977,AshGunnellsMcConnell2012}, Pollack--Pollack~\cite{PollackPollack2009}, and Williams~\cite{Williams2018} (who implemented non-ordinary overconvergent cohomology lifts for $\SL_3(\Z)$). Carrying out explicit three-variable distribution lifts and regularized $3$-torus pairings on $\SL_4(\Z)$ at level $\Gamma = \Gamma_{1,1,2}(2) \cap \Gamma_0''(3)$ introduces four concrete obstructions:
+\begin{enumerate}
+  \item Ash's retract $W_4$ has real dimension $6$ (dual to $10$-dimensional Voronoi cones of $A_4$ and $D_4$), while $3$-tori attached to totally positive units lie in cellular degree $3$.
+  \item The universal $27$-branch $\Gamma_0''(3)$ chain transfer $\tau_3$ develops $1/9$ averaging poles that prevent the degree-$j$ contraction bound from yielding strict contraction at input moment degree $j = 2$.
+  \item The three-variable moment truncation space has dimension $D = \binom{M+2}{3} = 364$ at $M = 12$ across $2{,}726$ $3$-cell $\Gamma$-orbits ($992{,}264$ coordinates mod $3^{24}$), and naive polynomial truncation is not a group representation---requiring a weighted filtration $\Fil^M\cD$.
+  \item Over $\Q_{81}$, the presence of $i = \sqrt{-1} \in \Q_9 \subset \Q_{81}$ (since $3^4 \equiv 1 \pmod 4$) with $\sigma(i) = -i$ permits $\Tr_{\Q_{81}/\Q_3}(\log_3 u) \ne 0$, preventing direct recovery of $\log_3(u)$ from $(1-\sigma)\log_3(u)$.
+\end{enumerate}
+
+\subsection{Four-Layer Epistemic Architecture}\label{sec:epistemic}
+
+To prevent conjectural interpretations from mixing with proved theorems or exact computations, every claim in this paper is assigned to one of four strict epistemic layers (Table~\ref{tab:epistemic}).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Strict four-layer epistemic classification of every result in this paper.}\label{tab:epistemic}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{11.5cm}@{}}
+\toprule
+Layer & Defensible scope established in this paper \\
+\midrule
+\textbf{1. Machine-checked Lean~4.36.0} &
+$76$ explicit named theorems and $29/29$ pinned public definitions ($100\%$ typed signature-stability and public-definition coverage, $197$ namespace theorems, $261$ imported declarations, axioms strictly in \texttt{[propext, Classical.choice, Quot.sound]}): mod-$2$/mod-$3$ matrix congruences, $\Gamma_{1,1,2}(2)$ character closure, Hecke decomposition existence/uniqueness, Pascal Taylor-coordinate embedding, conditional signed-average, transversal bijection, \& $1/9 \to 1/3$ cancellation, $D_3$-conjugate divisibility, equivariant $A - \delta B$ invariance/closedness/evaluation \& cellular $w \mapsto w + \delta h$ invariance, Frobenius numerator/inversion \& palindromic algebra, sum-of-squares \& complete $A_4/D_4$ minimal-vector proofs, positive mod-$3$ factorization controls, and all $8$ concrete $M_4(\Z)$ unit \& $iu$ polynomial identities. \\
+\addlinespace[3pt]
+\textbf{2. Exact computational mathematics} &
+Zero-float exact verifications via \texttt{python-flint} (with heuristic floating-point Morse/LLL discovery strictly separated from exact integer/rational verification): $W_4$ cellular ranks and unconditional over-$\Z$ SNF ($[2^{17},4^2,12^2,48]$, content $576$ for $[\Psi_{\prim}]$, $1{,}153$ saturated unimodular row-HNF cycles), exact over-$\Q$ $7\times 7$ matrices $U_H, T_H$ and $P_U(X)$ with a priori row-sum bounds and over-$\Z$ descent, $\rk(U-27)=5$, $\rk((U-27)T)=2$, $H^2(\Gamma_{1,1,2}(2),\Q;\varepsilon)=0$, cochain fixed-line uniqueness ($\rk A = 2{,}583$, $\rk A D_2 = 1{,}431$), pole-reduced transfer $\tau_3$ and sparse $X$-witnesses, exact Galois $S_4$ / Sturm / Round-$2$ / full \texttt{D99584} basis change / FLINT HNF local dyadic conductors (including \texttt{D80672} $\fp_2$-inertness), pure-integer convex-trace fundamental \& positive-unit completeness on all $5$ orders, zero-float Sturm/interval oriented regulator signs $R_{\mathrm{or}}$, exact pure-$3$-unit polynomials, and the \emph{Exhaustive $4$D Trace-Ellipsoid Certification} on full $\OO_K$ for $e = 1$ at release precision $B_3 = 9$. \\
+\addlinespace[3pt]
+\textbf{3. Finite-precision $3$-adic experiments} &
+Exact mod-$3^{24}$ GPU lifts at four cutoffs $M \in \{8, 9, 10, 12\}$ on our worker-independent, two-seed-deterministic cold reference build: scaled/unscaled Hecke residuals, measured filtered depths of $\delta^3(\Phi)$ and stabilizer defects (independently CPU-recomputable via \texttt{verify\_paper17.py --check-lifts} from published \texttt{results/Phi\_M12\_cert.npz}), pairwise inter-cutoff retained-moment differences, three genuinely independent homology basis-change tests ($\det \in \{+2,+1,-1\}$) plus one exact sign-negation control and concatenated translation diagnostic, and retrospective logarithmic congruences across four benchmark $S_4$ orders at bounded precision $K_{\mathrm{out}} = 12$. \\
+\addlinespace[3pt]
+\textbf{4. Conjectural interpretation} &
+Existence of an infinite-precision rigid analytic $3$-cocycle as $M \to \infty$ (and its Shapiro coinduction to $\SL_4(\Z)$), an analytic tail convergence law for all $M$, theoretical derivation of the comparison factor $8$ and sign formula $-\sgn(R_{\mathrm{or}})$, prospective validation on withheld fields, full $(S,T)$-smoothed Gross--Stark datum identification of our explicit pure $3$-units, and comparison with the Eisenstein class of Roset--Xu~\cite{RosetXu2025}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Summary of Main Theorems and Computational Findings}
+
+Throughout this paper, matrix indices $(i, j)$ of $4\times 4$ matrices are \textbf{zero-based} ($0 \le i, j \le 3$); thus $E_{ij}$ denotes the elementary matrix with $1$ at row $i$, column $j$ ($0 \le i, j \le 3$), and $g_{10}$ is the $(1,0)$-entry (second row, first column).
+
+\begin{theorem}[Miracle Level $\Gamma$, Mod-$2$-Trivial Hecke Operators, and Taylor-Basis Embedding]\label{thm:miracle}
+Let $\Gamma_{1,1,2}(2) \subset \SL_4(\Z)$ be the subgroup of matrices whose first row is congruent to $(1,0,0,0) \pmod 2$ and whose second row is congruent to $(*,1,0,0) \pmod 2$, equipped with $\varepsilon(g) := (-1)^{g_{10}}$, and let $\Gamma := \Gamma_{1,1,2}(2) \cap \Gamma_0''(3)$, where $\Gamma_0''(3) = \{g \in \SL_4(\Z) : g_{10} \equiv g_{20} \equiv g_{30} \equiv 0 \pmod 3\}$.
+\begin{enumerate}
+  \item $[\SL_4(\Z) : \Gamma_{1,1,2}(2)] = 105$, $[\SL_4(\Z) : \Gamma_0''(3)] = 40$, $[\SL_4(\Z) : \Gamma] = 4{,}200$, and $\varepsilon : \Gamma_{1,1,2}(2) \to \{\pm 1\}$ is a multiplicative homomorphism descending to the image of $\Gamma_{1,1,2}(2)$ in $\PSL_4(\Z)$.
+  \item For $(a,b,c) \in \{-1,0,1\}^3$, define the $27$ balanced even left-coset Hecke representatives
+  \[
+    \tilde{k}_{a,b,c} := \diag(1,3,3,3)\bigl(I_4 + 2a E_{10} + 2b E_{20} + 2c E_{30}\bigr).
+  \]
+  Each $\tilde{k}_{a,b,c}$ has $\det = 27$, satisfies $\tilde{k}_{a,b,c} \equiv I_4 \pmod 2$, and the left cosets $\tilde{k}_{a,b,c}\Gamma$ give the complete disjoint decomposition $\Gamma \diag(1,3,3,3) \Gamma = \bigsqcup_{a,b,c \in \{-1,0,1\}} \tilde{k}_{a,b,c}\Gamma$. For every $g \in \Gamma_0''(3)$ and $(a,b,c) \in \{-1,0,1\}^3$, there exist \emph{unique} $(a',b',c') \in \{-1,0,1\}^3$ and $g' \in \Gamma_0''(3)$ such that $g \tilde{k}_{a,b,c} = \tilde{k}_{a',b',c'} g'$. Moreover $g' \equiv g \pmod 2$ entrywise; in particular $g \in \Gamma \implies g' \in \Gamma$ and $\varepsilon(g') = \varepsilon(g)$.
+  \item Let $f(x) = x^4 + b_1 x^3 + b_2 x^2 + b_3 x + b_4 \in \Z[x]$ be a monic quartic (taken either as the minimal polynomial of $\alpha$ or via the free rank-$4$ algebra $\Z[x]/(f)$) possessing an $\F_2$-rational repeated root $r \in \Z$ ($f(r) \equiv f'(r) \equiv 0 \pmod 2$). Let $T_r \in \SL_4(\Z)$ be the upper-triangular Pascal matrix with $(i,j)$-entry $\binom{j}{i} r^{j-i}$ for $i \le j$ and $0$ for $i > j$ (with $0^0 := 1$ at $r = 0$), converting standard polynomial coordinates to Taylor coordinates in $\{1, x-r, (x-r)^2, (x-r)^3\}$ (inverse basis matrix $B_{\mathrm{basis}} = T_{-r} = T_r^{-1}$). For any $u = \sum_{k=0}^3 u_k \alpha^k \in \Z[\alpha]$ with companion multiplication matrix $M_u$ satisfying $u(r) \equiv 1 \pmod 2$, the conjugate matrix $G_u := T_r M_u T_r^{-1} \in M_4(\Z)$ satisfies the $\Gamma_{1,1,2}(2)$ congruences modulo $2$ with $(G_u)_{10} \equiv u'(r) \pmod 2$. Restricting to norm-$1$ units $u \in \Z[\alpha]^{\times, \Nm=1}$ embeds them into $\Gamma_{1,1,2}(2) \subset \SL_4(\Z)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope of Part~(3)]
+Part~(3) requires an $\F_2$-rational repeated linear root of $f(x) \bmod 2$; $2$-ramified quartics with reduction $(x^2+x+1)^2 \bmod 2$ have no $\F_2$-rational root and are outside its hypotheses. Likewise, $u(r) \equiv 1 \pmod 2$ ensures only the mod-$2$ parabolic congruences, not $\det(G_u) = 1$ (e.g.\ $u = 3$ has $\det(M_3) = 81$); determinant one requires $\Nm_{K/\Q}(u) = 1$ (a unimodular matrix can have determinant $-1$).
+\end{remark}
+
+\begin{theorem}[Quartic Signature Vanishing-Order and Unit-Rank Dichotomy]\label{thm:dichotomy}
+Among all signatures $(r_1, r_2) \in \Z_{\ge 0}^2$ of degree-$4$ number fields ($r_1 + 2 r_2 = 4$), the three possibilities are $(4,0)$, $(2,1)$, and $(0,2)$. The totally real signature $(4,0)$ is uniquely characterized by each of:
+\begin{enumerate}
+  \item $r_2 + 1 = 1$, i.e.\ minimal order-$1$ vanishing at $s = 0$ of the $S$-imprimitive complex Artin $L$-function $L_S(s,\chi)$ ($S = S_\infty \cup \{\fp_3\}$) for a $3$-inert quartic field $K$ and a nontrivial totally odd quadratic character $\chi$ split at the unique prime $\fp_3 \mid 3$;
+  \item Dirichlet unit rank $r_1 + r_2 - 1 = 3$, matching the totally positive unit-torus degree $3$ inside the $6$-dimensional retract $W_4$.
+\end{enumerate}
+Whenever $r_2 \ge 1$, one has both $r_2 + 1 \ge 2$ (forcing $L_S'(0,\chi) = 0$) and $r_1 + r_2 - 1 \le 2$.
+\end{theorem}
+
+\begin{theorem}[Conditional $P_3$-Equivariant Denominator Reduction and Input-Degree Contraction]\label{thm:denom-red}
+Fix a $\Gamma_0''(3)$-orbit of $3$-cells and a branch index $r \in \{0,\dots,26\}$ with stabilizer $H = \{s \in \Stab_{\Gamma_0''(3)}(\sigma) : s \tilde{k}_r = \tilde{k}_r s_r \text{ for } s_r \in \Gamma_0''(3)\}$. Let $H$ act on $C_*(W_4;\Z)$ via the conjugated integral cellular automorphisms $s \mapsto s_r := \tilde{k}_r^{-1} s \tilde{k}_r \in \Gamma_0''(3)$ with target cellular orientation signs, and let $\chi : H \to \{\pm 1\}$ be the source cellular orientation character. Suppose $P = \langle \sigma \rangle \le H$ is a cyclic subgroup of order $3$ with $d_1 := [H : P]$ prime to $3$ and $\chi(\sigma) = +1$.
+\begin{enumerate}
+  \item Suppose $F \in C_3(W_4;\Q)$ is $\chi$-equivariant ($s_r \cdot F = \chi(s) F$ for all $s \in H$) with $\max v_3(\mathrm{den}(F)) = 2$, let $d_0 \in \Z$ ($3 \nmid d_0$) clear denominators of $9F$ away from $3$, and suppose there exists an integral $4$-chain $X \in C_4(W_4;\Z)$ whose $P$-norm $N_P X := X + \sigma X + \sigma^2 X$ satisfies $\partial_4(N_P X) \equiv 9 F \pmod{3}$ in $C_3(W_4;\Z_{(3)})$. Setting $B := \frac{1}{d_1} \sum_{h \in H} \chi(h)\, h X \in C_4(W_4;\Q)$ and $F' := F - \frac{1}{9}\partial_4 B$, the modified $3$-chain $F'$ satisfies $\partial_3 F' = \partial_3 F$, preserves $\chi$-equivariance ($s_r \cdot F' = \chi(s) F'$ for all $s \in H$), and has denominator dividing $3 d_0 d_1$ (hence $v_3(\mathrm{den}(F')) \le 1$).
+  \item For every $g \in \Gamma_0''(3)$ and $(a,b,c) \in \{-1,0,1\}^3$, the $D_3$-conjugate $M := D_3^{-1} \tilde{k}_{a,b,c} g D_3$ is integral with $3 \nmid M_{00}$ and $3 \mid M_{ij}$ for all $j \ge 1$. Consequently, on three-variable moments of input degree $j$ and output degree $d$, every matrix entry of the $U_3''$ block $U_{d,j}$ built from a transfer $\tau_3$ with $\max v_3(\mathrm{den}(\tau_3)) \le 1$ satisfies
+  \[
+    v_3(U_{d, j}) \ge j - 1 \qquad (\text{strictly positive } \ge +1 \text{ for every input degree } j \ge 2).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Conditional $3$-Torus Regularization and Trace-Free Degree-$8$ Algebra]\label{thm:torus-synth}
+The following algebraic and cohomological theorems hold over any commutative ring $R$:
+\begin{enumerate}
+  \item \emph{Conditional equivariant $A - \delta B$ regularization:} Let $E \simeq \Z^3$ act freely on an augmented contractible cellular chain complex $C_*(W_4) \to \Z$ with $E$-equivariant boundary $\partial$ ($\partial^2 = 0$), and let $\ell : E \to R$ be an additive homomorphism. Suppose $A \in C^3(W_4; R)$ is \emph{closed} ($\delta A = 0$), $w \in C^2(W_4; R)$ is \emph{$E$-invariant} ($w(g F) = w(F)$), and $A$ satisfies the shift law $A(g c) - A(c) = \ell(g)\, w(\partial c)$ for all $g \in E$, $c \in C_3(W_4)$. Choosing one representative $F_0$ per $E$-orbit of $2$-cells and setting $B(g F_0) := \ell(g)\, w(F_0)$ defines a $2$-cochain $B \in C^2(W_4; R)$ satisfying $B(g F) - B(F) = \ell(g)\, w(F)$ for all $g \in E$, $F \in C_2(W_4)$. Then $\widetilde{A} := A - \delta B$ is both strictly $E$-invariant and \emph{closed} ($\delta\widetilde{A} = \delta A = 0$), and any two choices of initial values for $B$ differ by an $E$-invariant $2$-cochain whose coboundary vanishes on $E$-coinvariant $3$-cycles. Moreover, given generators $G_1, G_2, G_3 \in E$, a base vertex $v_0 \in C_0(W_4)$, paths $P_i \in C_1(W_4)$ with $\partial_1 P_i = (1 - G_i) v_0$, faces $F_{ij} \in C_2(W_4)$ with $\partial_2 F_{ij} = (G_i - 1) P_j - (G_j - 1) P_i$ ($1 \le i < j \le 3$), and a $3$-chain $T \in C_3(W_4)$ with $\partial_3 T = (G_1 - 1) F_{23} - (G_2 - 1) F_{13} + (G_3 - 1) F_{12}$, these chains define an augmentation-preserving $E$-equivariant chain map from the standard cubical resolution of $\Z^3$ to $C_*(W_4)$, and
+  \[
+    \widetilde{A}(T) = A(T) - \ell(G_1)\, w(F_{23}) + \ell(G_2)\, w(F_{13}) - \ell(G_3)\, w(F_{12}).
+  \]
+  Hence $\widetilde{A}(T)$ depends only on the pushforward of the fundamental class in $H_3(E, \Z) \simeq \bigwedge^3 E$, implying alternation ($S_3$ skew-symmetry), tri-additivity, homology doubling, and the exact $3 \times 3$ determinant law $I(M\mathbf{u}) = \det(M)\, I(\mathbf{u})$ for every $M \in M_3(\Z)$ (including non-invertible $M$). Finally, shifting $w \mapsto w + \delta h$ for any $E$-invariant $1$-cochain $h \in C^1(W_4; R)$ leaves $\widetilde{A}(T)$ unchanged because $(\delta h)(F_{ij}) = h(\partial_2 F_{ij}) = 0$.
+  \item \emph{Degree-$4$ Frobenius inversion:} For any additive endomorphism $\sigma : R \to R$,
+  \[
+    (1 - \sigma)(3w + 2\sigma w + \sigma^2 w) = 4w - (w + \sigma w + \sigma^2 w + \sigma^3 w).
+  \]
+  When $4 \in R^\times$ (and $\sigma$ commutes with $4^{-1}$), $w \mapsto 4^{-1}(3w + 2\sigma w + \sigma^2 w)$ is a right inverse to $(1 - \sigma)$ on $\ker(\Tr_\sigma)$ (and maps $\ker(\Tr_\sigma)$ into itself whenever $\sigma^4 = \mathrm{id}$).
+  \item \emph{Trace-free quadratic certification and palindromic expansion:} In any commutative ring $R$ with $a b = 1$ and $\lambda \lambda^{-1} = 1$, setting $X := s^2 \lambda$, $Y := \lambda^{-1}$, $t := X a + Y b$, and $u := s \lambda a$ yields $X Y = s^2$, $u(\lambda^{-1} b) = s$, and $s u^2 - t u + s = 0$. For any monic quartic $P_4(T) = \sum_{j=0}^4 c_j T^j \in R[T]$ ($c_4 = 1$), define the expanded palindromic degree-$8$ polynomial
+  \[
+    P_8(Y) := \sum_{j=0}^4 c_j\, Y^{4-j} \bigl[s(Y^2 + 1)\bigr]^j \in R[Y]
+  \]
+  (shorthand $Y^4 P_4(s(Y + Y^{-1}))$ when $Y \in R^\times$). Whenever $s, t, Y \in R$ satisfy \emph{both} $s(Y^2 + 1) = t Y$ \emph{and} $P_4(t) = 0$, one has $P_8(Y) = 0$. Over $\C$ with real $s > 0$, if $P_4 \in \R[T]$ has all four roots strictly in $(-2s, 2s)$, then all eight roots of $P_8(Y)$ lie strictly on $|Y| = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{finding}[Exact Over-$\Q$ Spectrum, Over-$\Z$ Torsion, Cold $M \in \{8,9,10,12\}$ Lifts, and Exhaustive Recognition]\label{find:main}
+On our worker-independent, two-seed-verified cold reference build (Layer~2 exact certificates + Layer~3 finite-precision GPU experiments):
+\begin{enumerate}
+  \item \emph{Exact over-$\Q$ degree-$0$ spectra and over-$\Z$ torsion (Layer~2):} $\dim H^2(\Gamma_{1,1,2}(2),\Q;\varepsilon) = 0$, $\dim H^3(\Gamma_{1,1,2}(2),\Q;\varepsilon) = 2$, $\dim H^3(\Gamma,\Q;\varepsilon) = 7$, exact over-$\Q$ $7\times 7$ Hecke polynomial $P_U(X) = (X-1)(X-3)(X+3)^2(X-9)(X-27)^2$ (with a priori row-sum bounds $B_{\mathrm{row}} = 80{,}039{,}424, 26{,}725{,}632$ and exact over-$\Z$ descent), $\rk_\Q(U_3'' - 27) = 5$, exact trace isomorphism $\Tr_3'' : \ker(U_3'' - 27) \xrightarrow{\sim} \operatorname{im}(\Tr_3'')$ ($\rk((U_3''-27)\Tr_3'') = 2$), unique ordinary line $\dim(\ker(U_3''-1)\cap\ker(\Tr_3'')) = 1$, unique cochain fixed line ($\rk(A) = 2{,}583$, $\rk(A D_2) = 1{,}431$), unconditional over-$\Z$ SNF $H^3_{\cell}(W_4/\Gamma,\Z;\varepsilon) \simeq \Z^7 \oplus (\Z/2\Z)^{17} \oplus (\Z/4\Z)^4 \oplus \Z/16\Z \oplus (\Z/3\Z)^3$, and global content $576 = 2^6 \cdot 3^2$ for $[\Psi_{\prim}]$, fixing $\Omega_{\mathrm{true}} = 3^{1} u_\Omega$ with $u_\Omega \equiv 27{,}074{,}740{,}094 \pmod{3^{22}}$ across all $1{,}153$ saturated integral $3$-cycles.
+  \item \emph{Exact $1/9$-pole elimination (Layer~2) and $M \in \{8, 9, 10, 12\}$ GPU lifts (Layer~3):} Applying Theorem~\ref{thm:denom-red}(1) across all 15 pole-bearing branch-orbit representatives (covering 22 individual slots) reduces $\max v_3(\mathrm{den}(\tau_3))$ from $2$ to $1$, transfer terms from 958{,}559 to 942{,}283 ($\operatorname{lcm}\mathrm{den} : 4{,}608 \to 1{,}536$), and $v_3 = -2$ entries of $U_3''|_{C^3}$ from 85{,}761 to $0$. GPU mod-$3^{24}$ LU ($d_L = 2$: $24{,}534 \times 24{,}534$) and restarted Krylov refinement lift $\Phi$ across $M = 8, 9, 10, 12$ ($D = 120, 165, 220, 364$), reaching deg-$0$ residual $24/24$ and higher-degree residual 22/24 scaled (17 unscaled) at $M = 12$, with measured filtered depths $(6, 6, 9, 12)$ for $\delta^3(3\Phi)$ and $(8, 8, 10, 12)$ for stabilizer equivariance across all $1{,}719$ $4$-cell orbits and $4{,}338$ non-identity stabilizer pairs (independently CPU-recomputable from \texttt{results/Phi\_M12\_cert.npz}).
+  \item \emph{Four-field retrospective benchmark comparison (Layer~3) and exhaustive recognition (Layer~2):} Across the four $3$-inert $S_4$ totally real quartic orders ($D = 16{,}448$, index-$4$ order $D = 99{,}584 = 4^2 \cdot 6{,}224$, two-prime $D = 80{,}672$, shifted-root $D = 50{,}432$), all local dyadic conductors, full positive-unit generation, and oriented regulator signs $\sgn(R_{\mathrm{or}}) = (-1, +1, -1, +1)$ are certified without floats. Normalized by $\Omega_{\mathrm{true}}$ at rigorously bounded precision $K_{\mathrm{out}} = 12$, the $M = 12$ integrals match $- 8\,\sgn(R_{\mathrm{or}})(1-\sigma)\log_3(u)$ to $B_3 = 9$ ternary digits ($8$, $8$, $7$, $8$ post-valuation digits across the $3$-dimensional trace-free sector; 93 total post-valuation matching trace-free coordinates) and satisfy three genuinely independent homology basis-change tests ($\det \in \{+2, +1, -1\}$) plus one exact sign-negation control on \texttt{D16448}. At release precision $B_3 = 9$, exhaustive zero-float $4$D trace-ellipsoid enumeration over full maximal orders $\OO_K$ ($773, 1{,}287, 357, 431$ points) proves unconditionally that for $e = 1$ \emph{exactly two} irreducible palindromic degree-$8$ polynomial classes modulo $Y \mapsto -Y$ match each supplied vector: precisely $\{P_8(u), P_8(iu)\}$.
+\end{enumerate}
+\end{finding}
+
+\section{Miracle Level, Taylor-Basis Embeddings, and Quartic Signatures}\label{sec:level}
+
+\subsection{The Congruence Subgroup \texorpdfstring{$\Gamma = \Gamma_{1,1,2}(2) \cap \Gamma_0''(3)$}{Gamma}}
+
+The subgroup $\Gamma_{1,1,2}(2) \subset \SL_4(\Z)$ is the preimage of the $(1,1,2)$-parabolic stabilizer in $\SL_4(\F_2)$:
+\[
+  \Gamma_{1,1,2}(2) := \left\{ g \in \SL_4(\Z) : g \equiv \begin{pmatrix} 1 & 0 & 0 & 0 \\ * & 1 & 0 & 0 \\ * & * & * & * \\ * & * & * & * \end{pmatrix} \pmod{2} \right\}.
+\]
+In $\SL_4(\F_2)$ (order $20{,}160$), the right cosets $\Gamma_{1,1,2}(2) \backslash \SL_4(\Z)$ correspond to partial flags $(L_1 \subset L_2)$ in $\F_2^4$ ($15$ choices for $L_1$, $7$ for $L_2/L_1$), giving index $15 \times 7 = 105$. On $\Gamma_{1,1,2}(2)$, the $(1,0)$-entry is additive modulo $2$:
+\[
+  (gh)_{10} = g_{10} h_{00} + g_{11} h_{10} + g_{12} h_{20} + g_{13} h_{30} \equiv g_{10} + h_{10} \pmod{2},
+\]
+so $\varepsilon(g) := (-1)^{g_{10}}$ is a quadratic character (\texttt{Paper17.inGamma112\_mul\_and\_g10}, \texttt{epsChar\_mul}). Since $-I_4 \in \Gamma_{1,1,2}(2)$ has $\varepsilon(-I_4) = +1$, $\varepsilon$ descends to the image of $\Gamma_{1,1,2}(2)$ in $\PSL_4(\Z)$, and $\Gamma_{1,1,2}(2) \subset \SL_4(\Z)$ preserves $W_4$.
+
+At $p = 3$, $\Gamma_0''(3) = \{g \in \SL_4(\Z) : g_{10} \equiv g_{20} \equiv g_{30} \equiv 0 \pmod 3\}$ stabilizes $[1:0:0:0] \in \PP^3(\F_3)$, of index $(3^4-1)/2 = 40$. By Chinese remaindering, $[\SL_4(\Z) : \Gamma] = 105 \times 40 = 4{,}200$ (arithmetic identities checked in \texttt{Paper17.miracle\_level\_indices}, with explicit CRT coset enumeration from $\Gamma(3)$ and $\Gamma(2)$ transvections verified in \texttt{verify\_paper17.py}). Every right coset of $\Gamma \backslash \SL_4(\Z)$ is represented deterministically by a product $h_u p_w$ ($h_u \equiv I_4 \pmod 3$, $p_w \equiv I_4 \pmod 2$) obtained via fixed-order BFS on the row-major elementary transvections with sorted coset labels.
+
+\begin{proof}[Proof of Theorem~\ref{thm:miracle}]
+Part~(1) is proved above. For Part~(2), set $D_3 := \diag(1,3,3,3)$, $n_{a,b,c} := I_4 + 2a E_{10} + 2b E_{20} + 2c E_{30}$, and
+\[
+  \tilde{k}_{a,b,c} := D_3 n_{a,b,c} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 6a & 3 & 0 & 0 \\ 6b & 0 & 3 & 0 \\ 6c & 0 & 0 & 3 \end{pmatrix}, \qquad a,b,c \in \{-1,0,1\}.
+\]
+Clearly $\det(\tilde{k}_{a,b,c}) = 27$ and $\tilde{k}_{a,b,c} \equiv I_4 \pmod 2$ (\texttt{Paper17.kTilde\_mod2\_and\_det}). Since $D_3 n_{a,b,c} D_3^{-1} = I_4 + 6a E_{10} + 6b E_{20} + 6c E_{30} \in \Gamma$, we have $\tilde{k}_{a,b,c} = (D_3 n_{a,b,c} D_3^{-1}) D_3 \in \Gamma D_3 \Gamma$, so all $27$ left cosets $\tilde{k}_{a,b,c}\Gamma$ lie in the single double coset $\Gamma D_3 \Gamma$. Now let $g \in \Gamma_0''(3)$ and $P := g \tilde{k}_{a,b,c}$. Since $g_{00} \not\equiv 0 \pmod 3$ and $g_{j0} \equiv 0 \pmod 3$ ($j \ge 1$), one has $P_{00} = g_{00} + 6(a g_{01} + b g_{02} + c g_{03}) \equiv g_{00} \not\equiv 0 \pmod 3$ and $P_{j0} = g_{j0} + 6a g_{j1} + 6b g_{j2} + 6c g_{j3} \equiv 0 \pmod 3$ for $j \in \{1, 2, 3\}$. Set
+\[
+  a'_j \equiv \frac{P_{j0}}{3}\,(2 P_{00})^{-1} \pmod{3} \qquad (j \in \{1, 2, 3\}),
+\]
+choosing the unique balanced representative $a'_j \in \{-1, 0, 1\}$. Then $g' := \tilde{k}_{a'_1, a'_2, a'_3}^{-1} P$ has row $0$ equal to row $0$ of $P$ (so $g'_{00} = P_{00} \not\equiv 0 \pmod 3$), and for $j \ge 1$ its $(j, c)$-entry is $(P_{jc} - 6 a'_j P_{0c})/3$. For $c \ge 1$, $P_{jc} = 3 g_{jc}$ and $6 a'_j P_{0c} \equiv 0 \pmod 3$, so $g'_{jc} \in \Z$. For $c = 0$, $P_{j0} - 6 a'_j P_{00} = 3(P_{j0}/3 - 2 a'_j P_{00}) \equiv 0 \pmod{9}$ by the choice of $a'_j$, proving both integrality $g'_{j0} \in \Z$ and $g'_{j0} \equiv 0 \pmod 3$. Since $\det(g') = \det(P)/27 = \det(g) = 1$, we have $g' \in \Gamma_0''(3)$. Uniqueness follows immediately because $9 \mid (P_{j0} - 6 a'_j P_{00})$ determines $a'_j \bmod 3$ uniquely (\texttt{Paper17.hecke\_decomp\_exists\_unique}, formalized over $\{0,1,2\}$). Reducing $g \tilde{k}_{a,b,c} = \tilde{k}_{a',b',c'} g'$ modulo $2$ gives $g' \equiv g \pmod 2$ entrywise, preserving $\Gamma_{1,1,2}(2)$ and $\varepsilon$ (\texttt{Paper17.hecke\_decomp\_preserves\_mod2}). Left-stability under $\Gamma$ shows $\bigsqcup_{a,b,c} \tilde{k}_{a,b,c}\Gamma$ covers $\Gamma D_3 \Gamma$, and uniqueness of $(a',b',c')$ proves disjointness of the $27$ left cosets.
+
+For Part~(3), $T_r$ has $\det(T_r) = 1$ and $T_r^{-1} = T_{-r}$ (\texttt{Paper17.taylorBasis\_det\_and\_inv}). Because $f(r) \equiv f'(r) \equiv 0 \pmod 2$, the order ideal $J := (2, (\alpha - r)^2) \subset \Z[\alpha]$ (working in $\Z[x]/(f)$ without assuming maximality) satisfies $\Z[\alpha]/J \simeq \F_2[\epsilon]/(\epsilon^2)$ via $\alpha - r \mapsto \epsilon$. In the Taylor basis $\{1, \alpha-r, (\alpha-r)^2, (\alpha-r)^3\}$, multiplication by $u \in \Z[\alpha]$ acts on $\Z[\alpha]/J$ via $1 \mapsto u(r) + u'(r)\epsilon$ and $\epsilon \mapsto u(r)\epsilon$. Hence whenever $u(r) \equiv 1 \pmod 2$, the conjugate matrix $G_u = T_r M_u T_r^{-1}$ has top two rows congruent to $(1,0,0,0)$ and $(u'(r), 1, 0, 0) \pmod 2$ (\texttt{Paper17.taylor\_basis\_embedding}). If additionally $\Nm_{K/\Q}(u) = \det(M_u) = 1$, then $G_u \in \Gamma_{1,1,2}(2) \subset \SL_4(\Z)$.
+\end{proof}
+
+\subsection{Quartic Signature Obstruction and \texorpdfstring{$S_4$}{S4} Artin Decomposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dichotomy}]
+For a degree-$4$ number field $K$ of signature $(r_1, r_2)$ ($r_1 + 2 r_2 = 4$), $(r_1, r_2) \in \{(4,0), (2,1), (0,2)\}$. Let $K$ be inert at $3$ (unique prime $\fp_3 \mid 3$ of residue degree $4$) and let $\chi$ be a nontrivial totally odd quadratic character of $K$ split at $\fp_3$ (for example $\chi_{K(i)/K}$, where $3^4 = 81 \equiv 1 \pmod 4$ implies $-1$ is a square in $\F_{81}^\times$ and Hensel lifts to $i \in \Z_{81}^\times$, so $\fp_3$ splits in $K(i)/K$). For $S = S_\infty \cup \{\fp_3\}$, Tate's vanishing-order formula~\cite{Tate1984} for the $S$-imprimitive complex Artin $L$-function gives $\ord_{s=0} L_S(s,\chi) = |\{v \in S : \chi_v = 1\}| = r_2 + 1$, while Dirichlet's unit theorem gives $\rk(\OO_K^\times) = r_1 + r_2 - 1$. Direct inspection yields $r_2 + 1 = 1 \iff (r_1, r_2) = (4,0)$ and $r_1 + r_2 - 1 = 3 \iff (r_1, r_2) = (4,0)$ (\texttt{Paper17.quartic\_signature\_dichotomy}). For an $S_4$ quartic field $K$ with Galois closure $\widetilde{K}$, the $4$-dimensional permutation character of $S_4$ decomposes as $\mathbf{1} + \chi_{\mathrm{std}}$ (\texttt{Paper17.s4\_artin\_decomposition}), giving the Artin factorization $L_K(s, \chi_{K(i)/K}) = L(s, \chi_{-4})\, L(s, V_{\mathrm{std}} \otimes \chi_{-4})$.
+\end{proof}
+
+\section{The Well-Rounded Retract \texorpdfstring{$W_4$}{W4}, Exact Spectra, and Denominator Reduction}\label{sec:w4}
+
+\subsection{Voronoi Root Systems \texorpdfstring{$A_4, D_4$}{A4, D4} and the Cellular Complex \texorpdfstring{$C^*(W_4)$}{C*(W4)}}
+
+Ash's $\SL_4(\Z)$-equivariant well-rounded retract $W_4 \subset X_4 = \SL_4(\R)/\mathrm{SO}_4(\R)$~\cite{Ash1977} has dimension $6$ and is dual to the Voronoi cone decomposition~\cite{Voronoi1908} of the $10$-dimensional cone of positive definite quaternary quadratic forms. By the classical classification of perfect quaternary forms due to Korkine and Zolotarev~\cite{KorkineZolotarev1877} (see also the modern Voronoi-complex classification~\cite{AshGunnellsMcConnell2012,DEKM2019}), there are exactly two $\GL_4(\Z)$-classes of perfect quaternary forms: the root lattices $A_4$ ($\det G_{A_4} = 5$, $20$ minimal vectors / $10$ rays of norm $2$, $|\Stab_{\SL_4}| = 120$) and $D_4$ ($\det G_{D_4} = 4$, $24$ minimal vectors / $12$ rays of norm $2$, $|\Stab_{\SL_4}| = 576$). Because both root lattices possess determinant-$-1$ root reflections in $\mathrm{Aut}_{\GL_4(\Z)}$, neither $\GL_4(\Z)$-orbit splits into two $\SL_4(\Z)$-orbits. Both real positive-definiteness (via explicit sum-of-squares identities and leading principal minors) and complete exhaustion of all minimal vectors of $A_4$ and $D_4$ over $\Z^4$ are formally verified in Lean~4.36.0 (\texttt{Paper17.voronoi\_A4\_D4\_gram\_invariants}, \texttt{voronoi\_A4\_D4\_sum\_of\_squares}, \texttt{voronoi\_A4\_complete\_minimal}, \texttt{voronoi\_D4\_complete\_minimal}; note that the Python verifier indexes the central node of the $D_4$ Dynkin diagram at index $0$, while Lean indexes it at index $1$---related by swapping coordinates $0$ and $1$).
+
+Our deterministic construction of $W_4$ in \texttt{src/scout\_sl4\_cohom.py} and \texttt{src/sl4\_w4\_engine.py} (using unique lexicographic stabilizer canonicalization \texttt{canonicalize\_rep} to eliminate all worker-history dependence, verified bit-for-bit identical by SHA-256 across \texttt{PYTHONHASHSEED=1} and \texttt{999999} as well as across serial/shuffled worker schedules) recovers:
+\begin{itemize}
+  \item $\SL_4(\Z)$-orbit counts for $k = 0,\dots,6$: $[2, 2, 2, 4, 4, 3, 1]$, with $\SL_4(\Z)$-stabilizer orders $[120,576]$, $[12,72]$, $[8,8]$, $[48,8,8,48]$, $[16,144,12,48]$, $[48,48,120]$, $[192]$.
+  \item Exact integer boundary maps $\partial_k : C_k(W_4) \to C_{k-1}(W_4)$ satisfying $\partial_{k-1} \circ \partial_k = 0$ identically over $\Z$ for $k = 2,\dots,6$ (re-verified together with every stabilizer determinant, action, and orientation in \texttt{verify\_paper17.py --check-geometry}).
+  \item Passing to $\Gamma$-orbits yields $(2{,}240,\, 2{,}726,\, 1{,}719)$ total orbits in degrees $k = 2, 3, 4$ (partitioning all $4 \times 4{,}200 = 16{,}800$ degree-$3$ coset-orbit triples), of which $(2{,}152,\, 2{,}584,\, 1{,}503)$ survive the degree-$0$ orientation-character relation. Across all $2{,}726$ $3$-cell $\Gamma$-orbits, the stabilizer-order distribution is $\{2: 2{,}236,\; 4: 376,\; 6: 8,\; 8: 78,\; 12: 8,\; 16: 20\}$, giving $2{,}726$ central checks ($g = -I_4$, which acts trivially on weight-$0$ projective coordinates with $\varepsilon(-I_4) = +1$ and positive cellular orientation) plus $1{,}612$ noncentral stabilizer pairs ($g \ne \pm I_4$) across $1{,}434$ distinct noncentral matrices in $\Gamma$, for $4{,}338$ total non-identity stabilizer checks ($g \ne I_4$). We retain all $2{,}726$ orbits in the distribution lift because noncentral signed stabilizers can support nonzero higher moments $d \ge 1$.
+\end{itemize}
+
+\subsection{Exact Over-\texorpdfstring{$\Q$}{Q} Spectra and Unconditional Over-\texorpdfstring{$\Z$}{Z} Torsion}
+
+Let $C^k_{\cell}(W_4/\Gamma, \Z; \varepsilon) \simeq \Z^{n_k}$ ($n_2 = 2{,}152$, $n_3 = 2{,}584$, $n_4 = 1{,}503$) denote the degree-$0$ $\Gamma$-equivariant cellular cochain complex with integer differentials $D_2 : \Z^{n_2} \to \Z^{n_3}$ and $D_3 : \Z^{n_3} \to \Z^{n_4}$ ($D_3 D_2 = 0$), cellular cohomology $H^3_{\cell}(W_4/\Gamma, \Z; \varepsilon) := \ker(D_3)/\operatorname{im}(D_2)$, and torsion-free quotient $H^3_{\cell,\tf} := \ker(D_3)/\operatorname{sat}_\Z(\operatorname{im}(D_2))$. Because finite cell stabilizers in $\Gamma$ have orders dividing $2^4 \cdot 3$, $H^k_{\cell}(W_4/\Gamma, R; \varepsilon) \simeq H^k(\Gamma, R; \varepsilon)$ whenever $6 \in R^\times$ (in particular over $\Q$); over $\Z$, $H^3_{\cell,\tf}$ is a canonical full-rank $\Z$-lattice in $H^3(\Gamma,\Q;\varepsilon)$ whose $2$- and $3$-primary saturation can differ from $H^3(\Gamma,\Z;\varepsilon)_{\tf}$ by powers of $2$ and $3$.
+
+\begin{lemma}[Exact Over-$\Z$ Torsion and Content via Smith Normal Form]\label{lem:snf-content}
+Let $D_2 : \Z^{n_2} \to \Z^{n_3}$ and $D_3 : \Z^{n_3} \to \Z^{n_4}$ satisfy $D_3 D_2 = 0$ with $\rk(D_2) = r$.
+\begin{enumerate}
+  \item $H^3_{\cell,\tors} = (\Z^{n_3}/\operatorname{im}(D_2))_{\tors}$ is determined identically by the non-unit invariant factors of the Smith normal form of $D_2$.
+  \item For any $\Psi \in \ker_\Z(D_3) \setminus \operatorname{sat}_\Z(\operatorname{im}(D_2))$, its global content $g := \mathrm{content}_{H^3_{\cell,\tf}}([\Psi]) \in \Z_{\ge 1}$ equals
+  \[
+    g = \frac{\prod_{i=1}^{r+1} d_i\bigl([D_2 \mid \Psi]\bigr)}{\prod_{i=1}^{r} d_i(D_2)}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) follows because $\Z^{n_3}/\ker(D_3) \simeq \operatorname{im}(D_3) \subseteq \Z^{n_4}$ is torsion-free. For Part~(2), pick $U \in \GL_{n_3}(\Z)$, $V \in \GL_{n_2}(\Z)$ with $U D_2 V = \diag(d_1,\dots,d_r,0,\dots,0)$ and set $z = U\Psi$; then $g = \gcd(z_{r+1},\dots,z_{n_3})$ and a unimodular row operation reduces $U[D_2 \mid \Psi]\diag(V,1)$ to an $(r+1)\times(r+1)$ upper-triangular block whose unique nonzero $(r+1)$-minor is $g \prod_{i=1}^r d_i = \prod_{i=1}^{r+1} d_i([D_2 \mid \Psi])$.
+\end{proof}
+
+\begin{proposition}[Exact Over-$\Q$ Spectra, Trace Isomorphism, and Over-$\Z$ Torsion]\label{prop:spectra}
+Certified unconditionally over $\Q$ and $\Z$ in \texttt{src/sl4\_u3\_spectrum\_112.py}, \texttt{src/sl4\_exact\_saturation.py}, and \texttt{verify\_paper17.py} (with published $7\times 7$ rational matrices in \texttt{results/paper17\_exact\_witnesses.json.gz}):
+\begin{enumerate}
+  \item \emph{Lower-level cohomology and $H^2$-vanishing:} At level $\Gamma_{1,1,2}(2)$, the surviving cochain dimensions in degrees $k = 1, 2, 3, 4$ are $(20, 59, 79, 43)$ with exact ranks $\rk(D_1) = 17$, $\rk(D_2) = 42$, and $\rk(D_3) = 35$. Consequently,
+  \[
+    H^2(\Gamma_{1,1,2}(2), \Q; \varepsilon) = 0, \qquad \dim H^3(\Gamma_{1,1,2}(2), \Q; \varepsilon) = 2.
+  \]
+  \item \emph{Exact over-$\Q$ combined-level spectrum and $+27$-eigenspace isomorphism:} At level $\Gamma$, $(n_2, n_3, n_4) = (2{,}152,\, 2{,}584,\, 1{,}503)$ with exact ranks $\rk(D_2) = 1{,}431$, $\rk(D_3) = 1{,}146$, and $\dim H^3(\Gamma,\Q;\varepsilon) = 7$. Clearing transfer denominators by $k = \operatorname{lcm}\mathrm{den}(\tau_3)$, the exact a priori row-sum bound $B_{\mathrm{row}} = \max_o \sum_{r,t} |k c_{ort}|$ equals $80{,}039{,}424$ (initial) and $26{,}725{,}632$ (\texttt{v1}), both strictly below $(10^9 + 7)/2$, so centered lifting from the exact C assembly modulo $P_1 = 10^9 + 7$ (corroborated against $P_2 = 10^9 + 9$) recovers the exact integer cochain operator $U_{\mathrm{sc}} = k U_3''$ over $\Z$. Constructing exact integer cycle rows $Z$ ($Z D_2 = 0$) and cocycle columns $H$ ($D_3 H = 0$, $Z H \in \GL_7(\Q)$) and verifying exact over-$\Z$ descent ($D_3 S H = 0$, $Z S D_2 = 0$, and $D_3 S D_2 = 0$ for both $S = U_{\mathrm{sc}}$ and $S = \Tr_3''$) yields exact $7 \times 7$ rational matrices $U_H = \frac{1}{k}(ZH)^{-1} Z U_{\mathrm{sc}} H$ and $T_H = (ZH)^{-1} Z \Tr_3'' H$ (identical across all four certificates $\{\text{orig}, \text{v1}\} \times \{1{,}000{,}003,\, 1{,}000{,}033\}$), with exact rational characteristic polynomial
+  \[
+    \begin{aligned}
+      P_U(X) = \det(X I_7 - U_H)
+      &= X^7 - 61 X^6 + 1077 X^5 - 3393 X^4 - 26541 X^3 \\
+      &\quad + 55161 X^2 + 150903 X - 177147 \\
+      &= (X - 1)(X - 3)(X + 3)^2(X - 9)(X - 27)^2.
+    \end{aligned}
+  \]
+  The trace endomorphism $T_H = \res \circ \cor$ satisfies $T_H^2 = 40 T_H$, $\rk_\Q(T_H) = 2$, and $\dim\ker(T_H) = 5$. Crucially, $(U_H - 27 I_7) T_H$ is \emph{nonzero} and has full rank $\rk_\Q((U_H - 27 I_7) T_H) = 2$ (so $\ker(U_H - 27 I_7)$ is \emph{not} equal to the pullback subspace $\operatorname{im}(T_H)$); moreover $\rk_\Q(U_H - 27 I_7) = 5$ (establishing $\dim_\Q \ker(U_H - 27 I_7) = 2$, ruling out a $2\times 2$ Jordan block) and $\rk_\Q([T_H;\, U_H - 27 I_7]) = 7$ (establishing $\ker(U_H - 27 I_7) \cap \ker(T_H) = \{0\}$). Therefore corestriction induces an exact isomorphism
+  \[
+    T_H : \ker(U_H - 27 I_7) \xrightarrow{\;\sim\;} \operatorname{im}(T_H) \simeq H^3(\Gamma_{1,1,2}(2), \Q; \varepsilon).
+  \]
+  At slope $0$, $\dim_\Q(\ker(U_H - I_7) \cap \ker(T_H)) = 1$. On the full cochain space $C^3$, $A = k(U_3'' - I)$ satisfies $\rk(A) = 2{,}583$ and $\rk(A D_2) = 1{,}431 = \rk(D_2)$: hence $A$ is bijective on $\operatorname{im}(D_2)$, so lifting the unique ordinary class to a cocycle $h$ and subtracting the unique boundary $b \in \operatorname{im}(D_2)$ solving $A b = A h$ establishes $\dim_\Q(\ker(D_3) \cap \ker(U_3'' - I)) = 1$.
+  \item \emph{Unconditional over-$\Z$ torsion and cold-build canonical period:} Exact unimodular $\pm 1$-pivot elimination followed by FLINT over-$\Z$ Smith normal form certifies $\rk_\Z(D_2) = 1{,}431$ and exact invariant factors $[2^{17}, 4^2, 12^2, 48]$, proving
+  \[
+    H^3_{\cell}(W_4/\Gamma,\Z;\varepsilon) \simeq \Z^7 \oplus (\Z/2\Z)^{17} \oplus (\Z/4\Z)^4 \oplus \Z/16\Z \oplus (\Z/3\Z)^3
+  \]
+  (zero torsion at all primes $p \ge 5$). For our reconstructed coordinate-primitive integer cocycle $\Psi_{\prim} \in \ker_\Z(D_3)$ ($\gcd(\Psi_{\prim}) = 1$, $D_3 \Psi_{\prim} = 0$, independently verified over $\Q$ via $(Z H)^{-1} Z \Psi_{\prim}$ to satisfy $U_H [\Psi_{\prim}] = [\Psi_{\prim}]$ and $T_H [\Psi_{\prim}] = 0$ with $[\Psi_{\prim}] \ne 0$), Lemma~\ref{lem:snf-content}(2) certifies exact global content $576 = 2^6 \cdot 3^2$ for the class $[\Psi_{\prim}]$, so $[\Psi_{\prim}]/576$ is a primitive generator of the rank-$1$ intersection of the ordinary line with $H^3_{\cell,\tf}$. Pinning the seed pivot at the first alive nonzero coordinate of the mod-$1{,}000{,}003$ null vector (alive index and orbit $0$, initialized at $3^{12}$ in the scaled solve and then divided by the global power of $3$ so that $\min v_3(\Phi_0^*) = 0$) determines our cold-build lattice period
+  \[
+    \Omega_{\mathrm{true}} = 3^{1}\, u_\Omega, \qquad u_\Omega \equiv 27{,}074{,}740{,}094 \pmod{3^{22}},
+  \]
+  independently verified in \texttt{verify\_paper17.py --check-saturation} across a unimodular FLINT row-HNF basis of all $1{,}153$ saturated integral $3$-cycles ($a = \langle \Psi_{\prim}, z\rangle$ with $\gcd(a) = 576$, $576 \mid a$, and $\langle \Phi_0^*, z\rangle \equiv 3^{1} u_\Omega (a/576) \pmod{3^{\min(24, 22+1)}}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Invariant vs.\ Construction-Dependent Quantities]
+The cohomology dimensions, rational matrices $U_H, T_H$ (up to basis change), characteristic polynomial $P_U(X)$, integral SNF torsion factors $[2^{17},4^2,12^2,48]$, and the content $576$ of the chosen class $[\Psi_{\prim}]$ (note that replacing a coordinate-primitive representative on the same rational line without saturating its boundary class can change its $2$-content) are invariant across valid chain-homotopy reconstructions. By contrast, transfer term counts, denominator LCMs, and \emph{both the $3$-adic valuation $v_3(\Omega_{\mathrm{true}})$ and the unit $u_\Omega$} of the fixed-seed period depend on the specific deterministic cellular representatives, boundary orientations, and chain homotopy $\tau_3$ (only the within-run $4$-boundary correction $\tau_3 \mapsto \tau_3 + \partial_4 B$ preserves $\Phi_0^*$ identically because $\delta^3 \Phi_0^* = 0$). All numbers reported here come from a single deterministic, worker-history-independent, two-seed-verified cold build (\texttt{results/paper17\_exact\_witnesses.json.gz} records the complete $18$-file SHA-256 manifest, including \texttt{sl4\_tau2\_G0dbl\_p3.pkl} and all four spectrum certificates).
+\end{remark}
+
+\subsection{\texorpdfstring{$P_3$}{P3}-Equivariant Ryshkov Morse \texorpdfstring{$4$}{4}-Cell Denominator Reduction}\label{sec:denom-red}
+
+The universal $\Gamma_0''(3)$-equivariant chain transfer $\tau_k = \{\tau_k^{(r)}\}_{r=0}^{26}$ ($k = 0,1,2,3$) lifts the $27$-branch Hecke action $\tilde{k}_r$ to $C_k(W_4;\Q)$ inductively via $\partial_k \tau_k^{(r)}(\sigma) = \tau_{k-1}^{(r)}(\partial_k \sigma)$ by Ryshkov Morse homotopy contraction (\texttt{src/sl4\_ryshkov\_morse.py}; heuristic floating-point candidate scoring followed by exact rational boundary checks and deterministic tie-breaking) and stabilizer averaging (\texttt{src/sl4\_build\_tau3\_p3.py}). At $k = 3$, among the $46 \times 27 = 1{,}242$ individual $(\text{orbit}, \text{branch})$ slots of $\tau_3$, exactly 15 stabilizer-orbit representatives---covering 22 individual slots---acquire $1/9$ denominators ($\max v_3(\mathrm{den}(\tau_0,\dots,\tau_3)) = (1,1,1,2)$, $\operatorname{lcm}\mathrm{den} = 4{,}608$), producing 85{,}761 matrix entries of $U_3''|_{C^3}$ with $v_3 = -2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:denom-red}]
+For Part~(1), pick a left transversal $T \subset H$ for $H/P$ ($|T| = d_1 = [H:P]$ prime to $3$, with multiplication bijection $T \times \{0,1,2\} \simeq H$). Since $\chi(\sigma) = 1$, $B = d_1^{-1} \sum_{g \in T} \chi(g)\, g (N_P X) = d_1^{-1} \sum_{h \in H} \chi(h)\, h X$ is $\chi$-equivariant (\texttt{Paper17.left\_coset\_term\_expand}, \texttt{left\_coset\_bijection\_sum}, \texttt{group\_average\_equivariant}), and since $\partial_4(N_P X) \equiv 9 F \pmod 3$ with $9F$ $\chi$-equivariant, $\partial_4 B \equiv d_1^{-1} \sum_{g \in T} \chi(g)^2 (9F) = 9 F \pmod 3$ (\texttt{Paper17.signed\_orientation\_norm\_boundary\_reduction}). Thus $\partial_3 F' = \partial_3 F$ (as $\partial_3 \partial_4 = 0$), $F'$ stays $\chi$-equivariant (\texttt{Paper17.boundary\_correction\_preserves\_bdy\_and\_equiv}), and every $1/9$-pole coefficient $u_0/(9 d_0)$ cancels against $u_1/(9 d_1)$ to denominator dividing $3 d_0 d_1$ (\texttt{Paper17.denom\_reduction\_nine\_to\_three}).
+
+For Part~(2), direct matrix multiplication shows $M = D_3^{-1} \tilde{k}_{a,b,c} g D_3$ has entries $M_{00} = g_{00} \not\equiv 0 \pmod 3$, $M_{0j} = 3 g_{0j}$ ($j \ge 1$), $M_{i0} = 2a_i g_{00} + g_{i0} \in \Z$ ($i \ge 1$, where the $1/3$ from $D_3^{-1}$ cancels the factor $3$ of $\tilde{k}_{a,b,c} = \diag(1,3,3,3)(I_4 + 2\sum a_i E_{i0})$ before simplification), and $M_{ij} = 3(2a_i g_{0j} + g_{ij}) \equiv 0 \pmod 3$ ($i, j \ge 1$) (\texttt{Paper17.kTilde\_mul\_gamma\_D3\_conj\_cols\_div3}). Under the point-ball chart action $z_i \mapsto (M_{i0} + \sum_{k=1}^3 M_{ik} z_k)/(M_{00} + \sum_{k=1}^3 M_{0k} z_k)$, every $z_k$-coefficient in both numerator and denominator is divisible by $3$ while $3 \nmid M_{00}$. Expanding in power series, each factor of $z_k$ in the monomial $z^{\mathbf{j}}$ carries valuation at least $1$, so $[z^{\mathbf{j}}](M \cdot z^{\mathbf{d}})$ has valuation at least $|\mathbf{j}| = j$ (for instance $(2 + 3z)^2 = 4 + 12z + 9z^2$ acquires $3^j$ on the degree-$j$ input coefficient, rather than uniformly $3^d$ on the whole degree-$d$ polynomial). Combining the dual chart bound $v_3([z^{\mathbf{j}}](M \cdot z^{\mathbf{d}})) \ge j$ with the transfer denominator bound $\max v_3(\mathrm{den}(\tau_3)) \le 1$ yields $v_3(U_{d, j}) \ge j - 1$, which is strictly positive ($\ge +1$) for every input moment degree $j \ge 2$ (\texttt{Paper17.moment\_contraction\_threshold}).
+\end{proof}
+
+Executing this $P_3$-equivariant Ryshkov Morse $4$-cell contraction across all 15 bad branch-orbit representatives (\texttt{src/sl4\_fix\_tau3\_v1.py}, checking full $H_{r_0}$-equivariance on every element of $H_{r_0}$, exporting complete sparse integral witnesses $X$ for independent replay in \texttt{verify\_paper17.py --check-spectrum}, propagating to all 22 individual slots, and verifying exact $\partial_3$ preservation and stabilizer equivariance over $\Q$ across \emph{all} $46 \times 27 = 1{,}242$ slots) yields \texttt{sl4\_tau3\_G0dbl\_p3\_v1.pkl}; Table~\ref{tab:denom-red} summarizes the cold-build impact.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Cold-build before-and-after impact of $P_3$-equivariant $4$-cell denominator reduction on $\tau_3$ (15 branch-orbit representatives covering 22 individual slots of $1{,}242$).}\label{tab:denom-red}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Transfer version & $\max v_3(\mathrm{den})$ & $\tau_3$ terms & $\operatorname{lcm}(\mathrm{den})$ & $\#\{v_3(U_3''|_{C^3})=-2\}$ & Input-degree slope bound \\
+\midrule
+Initial (\texttt{tau3\_p3}) & $(1,1,1,2)$ & 958{,}559 & 4{,}608 & 85{,}761 & Bound $v_3 \ge 0$ at $j=2$ (unproved) \\
+Pole-reduced (\texttt{v1}) & $(1,1,1,1)$ & 942{,}283 & 1{,}536 & $0$ & Strict $v_3(U_{d,j}) \ge j-1 \ge 1$ ($j \ge 2$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Weighted Filtration, GPU \texorpdfstring{$3$}{3}-Adic Lifts, and Regularized \texorpdfstring{$3$}{3}-Torus Pairings}\label{sec:lift}
+
+\subsection{Weighted Filtration \texorpdfstring{$\Fil^M\cD$}{Fil M D} and Why Naive Truncation Is Not a Representation}
+
+Let $B_0 = \{[1 : 3 z_1 : 3 z_2 : 3 z_3] \in \PP^3(\Q_3) : z_1, z_2, z_3 \in \Z_3\}$ be the $3$-dimensional point-ball, preserved (possibly by a proper inclusion) by the semigroup $\Delta_3 = \{g \in M_4(\Z) \cap \GL_4(\Q) : g_{10}, g_{20}, g_{30} \in 3\Z,\; 3 \nmid g_{00}\}$. Let $\mathcal{A}^\circ(B_0) := \Z_3\langle z_1, z_2, z_3\rangle$ denote the integral Tate algebra of $3$-adically convergent power series with coefficients in $\Z_3$ equipped with the Gauss-norm topology, and let $\cD := \Hom_{\mathrm{cont}}(\mathcal{A}^\circ(B_0), \Z_3)$ be its continuous $\Z_3$-linear dual (so that $\cD \otimes_{\Z_3} \Q_3$ is the rational weight-$0$ distribution space, with $\cD$ serving as the integral lattice; the pushforward $(g \cdot \mu)(f) := \mu(f \circ g)$ uses the weight-$0$ fractional-linear action with no extra twist). For $g \in \Delta_3$, the $D_3$-conjugate $M = D_3^{-1} g D_3$ satisfies $M_{00} \in \Z_3^\times$, $M_{i0}, M_{ij} \in \Z_3$ ($i, j \ge 1$), and $M_{0j} \in 3\Z_3$ ($j \ge 1$). Expanding the fractional-linear action $(M \cdot z^{\mathbf{d}}) = \prod_{r=1}^3 \bigl(\frac{M_{r0} + \sum_k M_{rk} z_k}{M_{00} + \sum_k M_{0k} z_k}\bigr)^{d_r}$ as a power series in $z_1, z_2, z_3$:
+
+\begin{proposition}[Weighted Filtration Stability and Truncation Counterexample]\label{prop:filtration}
+For the point-ball action of $\Delta_3$:
+\begin{enumerate}
+  \item \emph{Coefficient valuation estimate:} For every $g \in \Delta_3$ and multi-indices $\mathbf{d}, \mathbf{j} \in \Z_{\ge 0}^3$,
+  \[
+    v_3\!\left([z^{\mathbf{j}}](g \cdot z^{\mathbf{d}})\right) \ge \max(0,\, |\mathbf{j}| - |\mathbf{d}|).
+  \]
+  \item \emph{Weighted filtration:} On the integral distribution lattice $\cD = \Hom_{\mathrm{cont}}(\Z_3\langle z_1, z_2, z_3\rangle, \Z_3)$ with moment coordinates $\mu_{\mathbf{j}} = \int_{B_0} z^{\mathbf{j}}\, d\mu$, define for each $M \ge 1$ the $\Z_3$-submodule
+  \[
+    \Fil^M \cD := \left\{ \mu \in \cD : v_3(\mu_{\mathbf{j}}) \ge M - |\mathbf{j}| \text{ for all } |\mathbf{j}| < M \right\}.
+  \]
+  By Part~(1), $\Delta_3$ preserves $\Fil^M \cD$, so $\cD / \Fil^M \cD$ is a well-defined finite $\Delta_3$-module (with $D = \binom{M+2}{3}$ moment coordinates $|\mathbf{j}| < M$). When $\max v_3(\mathrm{den}(\tau_3)) = 1$, $3 U_3''$ maps $\Fil^M\cD$ into $\Fil^M\cD$ (and unscaled $U_3''$ loses at most $1$ valuation unit).
+  \item \emph{Counterexample to naive moment truncation:} Ordinary truncation of power series to total degree $< M$ does \emph{not} define a representation of $\Gamma$. Indeed, take $g = I_4 + 2 E_{01}$ and $h = I_4 + 6 E_{10}$ in $\Gamma$ (zero-based indices), with $1$-variable chart actions $g(z) = z/(1 + 6z)$ and $h(z) = z + 2$. At cutoff $M = 2$, in the moment matrix entry at output row $\mathbf{d} = (1,0,0)$ and input column $\mathbf{j} = (0,0,0)$ (acting on the Dirac delta $e_{(0,0,0)}$), the composed truncated operator $A_2(g) A_2(h)$ produces $2$, whereas $A_2(gh)$ produces $2/13 \equiv 238{,}978{,}838{,}561 \pmod{3^{24}}$, differing by valuation $v_3(2 - 2/13) = 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In the denominator $(M_{00} + \sum_{k=1}^3 M_{0k} z_k)^{-|\mathbf{d}|}$, every coefficient of $z_k$ is divisible by $3$ ($M_{0k} \in 3\Z_3$), so every term of degree $r$ in the geometric series acquires valuation at least $r$. In the numerator $\prod_{r=1}^3 (M_{r0} + \sum_k M_{rk} z_k)^{d_r}$, every term has degree $\le |\mathbf{d}|$ and $3$-integral coefficients. Multiplying the two, any monomial $z^{\mathbf{j}}$ with $|\mathbf{j}| > |\mathbf{d}|$ must draw at least $|\mathbf{j}| - |\mathbf{d}|$ degrees from the denominator series, giving valuation $\ge |\mathbf{j}| - |\mathbf{d}|$. Hence if $\mu \in \Fil^M\cD$ and $|\mathbf{d}| < M$, then for $|\mathbf{j}| < M$ we have $v_3([z^{\mathbf{j}}](g \cdot z^{\mathbf{d}}) \mu_{\mathbf{j}}) \ge \max(0, |\mathbf{j}| - |\mathbf{d}|) + (M - |\mathbf{j}|) \ge M - |\mathbf{d}|$, while for $|\mathbf{j}| \ge M$ we have $v_3([z^{\mathbf{j}}](g \cdot z^{\mathbf{d}})) \ge |\mathbf{j}| - |\mathbf{d}| \ge M - |\mathbf{d}|$, proving $g \cdot \mu \in \Fil^M\cD$. Part~(3) is direct calculation.
+\end{proof}
+
+Proposition~\ref{prop:filtration} frames the exact mathematical meaning of our finite-precision lift diagnostics: on our cold reference build, the unscaled moments satisfy $\min v_3(\Phi_0) = 0$ and $\min v_3(\Phi_d) = -1$ for $d \ge 1$, so the minimal integral rescaling $3\Phi$ lies in $\cD$ (and the stored array $3^4 \Phi$ lies in $3^3 \cD$). For an unscaled defect profile $\{e_d\}_{d=0}^{M-1}$, the exact filtered depth of the defect of the integral rescaling $3\Phi$ is $\min(M,\, \min_{0 \le d < M} (1 + d + e_d))$. Across $M = 8, 9, 10, 12$, the measured filtered depths of $3\Phi$ are $(6, 6, 9, 12)$ for $\delta^3(3\Phi)$ and $(8, 8, 10, 12)$ for stabilizer equivariance (so extending the retained moments integrally yields cocycles in the corresponding lower filtered quotients $\cD/\Fil^m\cD$, while the stored rescaling $3^4\Phi$ satisfies both boundary and stabilizer congruences to full depth $M$ at all four cutoffs). Neither $\delta^3\Phi$ nor stabilizer equivariance is a coordinatewise equality modulo $3^{24}$, and Table~\ref{tab:lifts} reports the complete unscaled degree-minimum defect profiles at every degree.
+
+\subsection{CUDA Exact \texorpdfstring{Mod-$3^{24}$}{3-Adic} Lifting and Cochain-Space Conditioning}
+
+After pole reduction ($\mathrm{scale\_den} = 3$), the linear system $(3 I - 3 U_3'') \Phi = 0$ (with fixed degree-$0$ specialization $\Phi_0^*$ entering as a separate forcing term) splits into a low-degree block $L = \{1 \le d \le d_L\}$ and a high-degree block $H = \{d_L < d < M\}$ where Theorem~\ref{thm:denom-red}(2) gives $v_3(U_{d,j}) \ge j - 1 \ge +1$ on $H$-to-$H$ blocks. Because $L$ and $H$ remain coupled (with general higher moments feeding back into low degrees), high-degree contraction alone does not establish invertibility of the full system; we combine an exact GPU $3$-adic LU preconditioner on $L$ with Block Gauss--Seidel + Restarted $3$-Adic Krylov iterative refinement against the streamed operator $3 U_3''$ (\texttt{src/sl4\_cuda\_mod3k.cu}, \texttt{src/sl4\_gpu\_lift\_v1.py}, exact $64$-bit arithmetic modulo $3^{24} = 282{,}429{,}536{,}481$ on an NVIDIA RTX~4090, with LU metadata bound to the recomputed SHA-256 fingerprint \texttt{prep\_v1\_fp} and wall-clock runtimes stored in separate non-hashed \texttt{.timing.json} logs). By Proposition~\ref{prop:filtration}(2), on zero-extended low-degree inputs in the integral lattice $\cD$, the direct low-block matrix agrees modulo $\Fil^M\cD$ with the low-degree projection of the streamed operator $3 U_3''$ (whereas the full streamed operator also populates higher degrees and receives feedback from $H$).
+
+\begin{remark}[Cochain-Space Pivot Profiles and Residual Accounting]
+Modifying $\tau_3 \mapsto \tau_3 + \partial_4 \eta_4$ leaves $U_3''$ invariant on $\ker(\delta^3)$ (verified bit-for-bit on $U_H$ and $\Phi_0^*$), while altering non-cocycle entries on $C^3 / \ker(\delta^3)$. On our cold reference build, the normalized low-block matrix $(3I - 3U_3'')|_L$ has uniform row valuation $v_3 = 1$, with GPU LU pivot valuations \{0: 8{,}175,\; 1: 3\} for $d_L = 1$ ($8{,}178 \times 8{,}178$) and \{0: 24{,}531,\; 1: 1,\; 2: 2\} for $d_L = 2$ ($24{,}534 \times 24{,}534$). Distinguishing the integral scaled operator $3(I - U_3'')$ from the rational action $(I - U_3'')$ (which loses $1$ digit) and noting that non-unit pivots reduce triangular-solve precision, a scaled residual $3(I - U_3'')(3^4 \Phi) \equiv 0 \pmod{3^r}$ certifies only the unscaled residual valuation $\ge r - 5$; we never infer solution precision or boundary defect mechanisms from low-block pivot histograms alone, and instead measure $\delta^3(\Phi)$, stabilizer defects, pairwise inter-cutoff differences, and multi-cutoff integrals directly.
+\end{remark}
+
+Table~\ref{tab:lifts} records our cold-build GPU lifts across \textbf{four} cutoffs $M \in \{8, 9, 10, 12\}$ (specifically including $M = 9$ where $n - v_3(n)$ drops). We publish the full compressed $M = 12$ moment array ($2{,}726 \times 364$, \texttt{results/Phi\_M12\_cert.npz}, ~5--6~MiB), enabling any CPU-only referee to independently recompute the degree-$0$ and higher-degree residuals of $3\Phi - 3 U_3''(\Phi)$, all $1{,}719$ $\delta^3(\Phi)$ defects, and all $4{,}338$ non-identity stabilizer defects via \texttt{verify\_paper17.py --check-lifts --cache-dir <DIR>} using the portable C library (\texttt{src/sl4\_fast\_mod3k.c}, selecting AVX-512IFMA at compile time via \texttt{\#ifdef \_\_AVX512IFMA\_\_} or compiling a bit-for-bit verified scalar fallback with \texttt{-mno-avx512ifma}).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\caption{Cold-build exact mod-$3^{24}$ GPU lifts at $M \in \{8, 9, 10, 12\}$ ($d_L = 2$ GPU LU, $\mathrm{scale\_den} = 3$, $\mathrm{sh\_tot} = 4$; deg-$0$ residual is $24/24$ at every cutoff). Runtimes come from separate non-hashed \texttt{.timing.json} logs; defects are unscaled, with $3\Phi$ filtered depths $(\delta^3/\text{stab})$ in parentheses.}\label{tab:lifts}
+\begin{tabular}{@{}rrrrrll@{}}
+\toprule
+$M$ & $D$ & Time (s) & Res.\ (sc./unsc.) & $K_{\mathrm{eff}}$ & $\delta^3(\Phi)$ unscaled $\min v_3$ (depth) & Stabilizer equiv.\ ($4{,}338$ checks, depth) \\
+\midrule
+$8$  & $120$ & 65.5  & 22/24 (17)   & 21  & \texttt{[20,4,4,4,3,2,2,0]} (6)  & \texttt{[20,6,5,5,3,2,2,0]} (8) \\
+$9$  & $165$ & 115.1  & 22/24 (17)   & 21  & \texttt{[20,4,4,4,4,3,2,1,0]} (6)  & \texttt{[20,6,6,5,4,3,2,1,0]} (8) \\
+$10$ & $220$ & 180.6 & 22/24 (17) & 21 & \texttt{[20,7,7,7,6,6,5,3,3,2]} (9) & \texttt{[20,8,8,8,6,6,5,3,3,2]} (10) \\
+$12$ & $364$ & 678.4 & 22/24 (17) & 21 & \texttt{[20,10,9,8,8,7,6,5,4,3,1,0]} (12) & \texttt{[20,10,9,8,8,7,6,5,4,3,1,0]} (12) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cohomological Proof of Regularized \texorpdfstring{$3$}{3}-Torus Pairings}\label{sec:torus-reg}
+
+Let $K/\Q$ be a $3$-inert totally real quartic field with $2$-ramified monogenic order $\OO = \Z[\alpha]$ embedded via Theorem~\ref{thm:miracle}(3) into $\Gamma_{1,1,2}(2)$, and let $E = \langle G_1, G_2, G_3 \rangle \simeq \Z^3 \subset \ker(\varepsilon) \subset \Gamma_{1,1,2}(2)$ be the totally positive unit subgroup (for each benchmark order, $\det G_i = 1$ and $\varepsilon(G_i) = +1$ are verified explicitly on the generators; since $E$ is torsion-free and $W_4$ cell stabilizers are finite, $E$ acts freely on $W_4$). Fixing an embedding $K \hookrightarrow \Q_{81}$ selects a common left eigenvector $\omega \in (\Z_{81}^4)^\vee$ (primitive modulo $3$, since $3$ is inert and $1, \alpha, \alpha^2, \alpha^3$ form an integral basis at $3$) with $\omega G_j = u_j \omega$ and $\sigma(\omega) \ne \omega$, and defines the additive logarithm homomorphism $\ell(g) := (1 - \sigma)\log_3(u_g) \in \ker(\Tr_{\Q_{81}/\Q_3})$ with branch $\log_3(3) = 0$.
+
+On $W_4$, choose a basepoint $v_0 \in W_4^{(0)}$, paths $P_i \in C_1(W_4)$ with $\partial_1 P_i = (1 - G_i) v_0$, $2$-chains $F_{ij} \in C_2(W_4)$ with $\partial_2 F_{ij} = (G_i - 1) P_j - (G_j - 1) P_i$ ($1 \le i < j \le 3$), and a $3$-chain $T_K \in C_3(W_4)$ filling the $2$-cycle
+\[
+  \partial_3 T_K = (G_1 - 1) F_{23} - (G_2 - 1) F_{13} + (G_3 - 1) F_{12}.
+\]
+For the $40$ right-coset representatives $p_w \in \Gamma_0''(3) \backslash \SL_4(\Z)$ ($p_w \equiv I_4 \pmod 2$, whose inverse first columns $p_w^{-1} e_0 \bmod 3$ sweep all $40$ lines of $\PP^3(\F_3)$) and $v = (1, z_1, z_2, z_3)^T$, define the raw $3$-chain pairing
+\[
+  A(c) := \sum_{w=0}^{39} \int_{B_0} (1 - \sigma)\log_3\!\langle \omega, p_w^{-1} D_3 v \rangle\, d\Phi(p_w c).
+\]
+Because $K$ is unramified at $3$ and $\omega \bmod 3$ is an $\F_3$-basis of $\F_{81}$, the constant term $\langle \omega, p_w^{-1} e_0 \rangle$ is a unit in $\Z_{81}^\times$ for every $w \in \{0,\dots,39\}$, so $\log_3\langle \omega, p_w^{-1} D_3 v \rangle$ converges on $B_0$ with $(1 - \sigma)$ making $\Tr_{\Q_{81}/\Q_3}(A(c)) = 0$ identically (\texttt{Paper17.frob4\_trace\_one\_sub\_zero}). Since $[\Tr_3''(\Phi_0^*)] = 0$ in $H^3(\Gamma_{1,1,2}(2), \Q; \varepsilon)$, there exists a lower-level $\Gamma_{1,1,2}(2)$-equivariant $2$-cochain $w_0 \in C^2(W_4/\Gamma_{1,1,2}(2), \Q; \varepsilon)$ with $\delta^2 w_0 = \Tr_3''(\Phi_0^*)$; by Proposition~\ref{prop:spectra}(1), $H^2(\Gamma_{1,1,2}(2), \Q; \varepsilon) = 0$, so any two \emph{lower-level $\Gamma_{1,1,2}(2)$-equivariant} rational (or $\Q_3$, by extension of scalars) choices of $w_0$ differ by an exact coboundary $\delta^1 h$ ($h \in C^1(W_4/\Gamma_{1,1,2}(2), \Q; \varepsilon)$). (Separately, on our finite-precision mod-$3^{24}$ cold seed $\Phi_0^*$, solving the $79$ lower-level rows yields $w_0^*$ with measured degree-$0$ regularization modulus $\min v_3(\delta^2 w_0^* - \Tr_3'' \Phi_0^*) = 23 / 24$.)
+
+\begin{proof}[Proof of Theorem~\ref{thm:torus-synth}(1) and its application to $A$]
+For the abstract theorem, choosing $B(g F_0) := \ell(g)\, w(F_0)$ on representatives $F_0$ of the free $E$-orbits in $C_2(W_4)$ and using $E$-invariance of $w$ gives $B(g F) - B(F) = \ell(g)\, w(F)$ for every $g \in E$ and $F \in C_2(W_4)$. Hence $\widetilde{A} := A - \delta B$ satisfies $\widetilde{A}(g c) - \widetilde{A}(c) = (A(g c) - A(c)) - (B(g \partial c) - B(\partial c)) = \ell(g)\, w(\partial c) - \ell(g)\, w(\partial c) = 0$ ($E$-invariance), $\delta\widetilde{A}(d) = A(\partial_4 d) - B(\partial_3 \partial_4 d) = 0$ (closedness from $\delta A = 0$ and $\partial^2 = 0$), and evaluates on $T$ to
+\[
+  \widetilde{A}(T) = A(T) - \ell(G_1)\, w(F_{23}) + \ell(G_2)\, w(F_{13}) - \ell(G_3)\, w(F_{12})
+\]
+(\texttt{Paper17.equivariant\_cocycle\_regularization}). The vertex, path, face, and top cubical boundary relations define an augmentation-preserving $E$-equivariant chain map from the standard cubical resolution of $\Z^3$ to the contractible free $E$-complex $C_*(W_4)$, sending the top cube to the pushforward of the fundamental class in $H_3(E, \Z) \simeq \bigwedge^3 E$; naturality of $H_3(-, \Z)$ yields the $3\times 3$ determinant law for all $M \in M_3(\Z)$ (algebraic consequences are also formalized in \texttt{Paper17.Torus3Data.I\_matrix\_det}). Two choices of $B$ differ by an $E$-invariant $2$-cochain whose coboundary pairs to $0$ against the $E$-coinvariant cycle $T$, and shifting $w \mapsto w + \delta h$ for any $E$-invariant $h \in C^1(W_4; R)$ leaves $\widetilde{A}(T)$ unchanged because $(\delta h)(F_{ij}) = h((G_i - 1)P_j - (G_j - 1)P_i) = 0$ (\texttt{Paper17.cellular\_w\_coboundary\_shift}).
+
+In our application, assume $\Phi$ is an \emph{exact} $\Gamma$-equivariant distribution $3$-cocycle ($\delta^3 \Phi = 0$) with total-mass trace $M_0 = \Tr_3''(\Phi_0^*) = \delta^2 w_0$. Linearity of integration gives $\delta A = 0$ directly from $\delta^3 \Phi = 0$. For $g \in E \subset \ker(\varepsilon)$ and each $w \in \{0,\dots,39\}$, write $p_w g = \gamma p_{w'}$ with $\gamma \in \Gamma$ ($\varepsilon(\gamma) = 1$) and $p_w^{-1} \gamma = g p_{w'}^{-1}$. By $\Gamma$-equivariance of $\Phi$ and reindexing over $w'$,
+\[
+  \int_{B_0} (1-\sigma)\log_3\!\langle \omega, p_w^{-1} D_3 v\rangle\, d\Phi(p_w g c)
+  = \int_{B_0} (1-\sigma)\log_3\!\langle \omega, g p_{w'}^{-1} D_3 v'\rangle\, d\Phi(p_{w'} c),
+\]
+where the projective normalization scalar relating $D_3 v$ and $\gamma^{-1} D_3 v'$ lies in $\Q_3^\times$ and disappears under $(1-\sigma)\log_3$, while $\omega g = u_g \omega$ contributes $\ell(g) \int_{B_0} d\Phi(p_{w'} c)$. Summing over $w'$ yields $A(g c) - A(c) = \ell(g)\, M_0(c) = \ell(g)\, w_0(\partial c)$, so the theorem applies verbatim. For our finite-precision arrays $\Phi$, the measured boundary, stabilizer, and homology defects replace exact vanishing.
+\end{proof}
+
+\section{Trace-Free Algebraic Recognition and Exhaustive \texorpdfstring{$4$}{4}D Trace-Ellipsoid Theorem}\label{sec:blind}
+
+Because $i \in \Q_9 \subset \Q_{81}$ satisfies $\sigma(i) = -i$, an explicit pure $3$-unit $u = (A + Bi)/(A - Bi) \in K(i)^\times$ can have $\Tr_{\Q_{81}/\Q_3}(\log_3 u) \ne 0$ (recomputed explicitly on all four benchmark fields in \texttt{verify\_paper17.py}). Let $I_{\prim} \in \ker(\Tr_{\Q_{81}/\Q_3}) \pmod{3^{B_3}}$ be a trace-free vector hypothesized to satisfy $I_{\prim} \equiv \pm 8(1 - \sigma)\log_3(u) \pmod{3^{B_3}}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:torus-synth}(2)--(3)]
+Direct expansion gives $(1-\sigma)(3w + 2\sigma w + \sigma^2 w) = 4w - (w + \sigma w + \sigma^2 w + \sigma^3 w)$ over any commutative ring $R$ (\texttt{Paper17.frob4\_inversion\_identity}). When $4 \in R^\times$ and $\Tr_\sigma(w) = 0$, $z = 4^{-1}(3w + 2\sigma w + \sigma^2 w)$ satisfies $z - \sigma z = w$ (\texttt{Paper17.frob4\_inv\_right\_on\_ker\_trace}), and if $\sigma^4 = \mathrm{id}$ then $\Tr_\sigma(z) = \frac{1}{4}(3+2+1)\Tr_\sigma(w) = 0$. Part~(3) follows from direct expansion (\texttt{Paper17.trace\_free\_quadratic\_cert}, \texttt{palin8\_expansion\_identity}, \texttt{palin8\_root\_of\_quartic}): if $s(Y^2 + 1) = t Y$ and $P_4(t) = 0$, then $P_8(Y) = Y^4 P_4(t) = 0$; over $\C$ with $s > 0$, each real root $t_j \in (-2s, 2s)$ produces conjugate roots $Y_{j,\pm} = (t_j \pm i\sqrt{4s^2 - t_j^2})/(2s)$ strictly on $|Y| = 1$.
+\end{proof}
+
+Orient the embedding $i \in \Z_{81}$ so that $e := v_3(u) > 0$ (specifically $v_3(A+Bi) = e = 1$, $v_3(A-Bi) = 0$ on all four benchmark fields). Setting $z_0 := \frac{1}{32}(3 + 2\sigma + \sigma^2)(I_{\prim}) \pmod{3^{B_3}}$ (distinct from the regularizing $2$-cochain $w_0$), we have
+\[
+  3^{-e} u \equiv \lambda \zeta \exp_3(\pm z_0) \pmod{3^{B_3}}
+\]
+for an unknown scalar $\lambda \in \Z_3^\times$ (carrying the missing $\Q_3$-trace) and a Teichm\"uller root of unity $\zeta \in \mu_{80}(\Z_{81})$. Writing $s := 3^e$ and $a := \zeta \exp_3(\pm z_0) \in \Z_{81}^\times$ (keeping the sign inside $\exp_3(\pm z_0)$ without additionally swapping), the real trace $t := s(u + u^{-1}) \in \OO_K$ ($3 \nmid t$) satisfies $t \equiv X a + Y a^{-1} \pmod{3^{B_3}}$ with $(X, Y) \equiv (s^2 \lambda, \lambda^{-1}) \pmod{3^{B_3}}$ (equivalently, fixing $a := \zeta \exp_3(+z_0)$ swaps $(X, Y)$ to $(\lambda^{-1}, s^2 \lambda)$ when the sign is $-1$).
+
+\begin{proposition}[Exact $\mu_4$ Root-of-Unity Fiber]\label{prop:mu4-fiber}
+Let $K/\Q$ be a totally real quartic field with $\Gal(\widetilde{K}/\Q) \simeq S_4$, and let $H = K(i)$. Then $\mu(H) = \mu_4 = \{\pm 1, \pm i\}$. Consequently, if $u_1, u_2 \in H^\times$ are pure $3$-units having the same oriented prime-ideal divisor $\fP_3 / \overline{\fP}_3$ and all archimedean conjugates on $|Y| = 1$, then $u_2 / u_1 \in \{\pm 1, \pm i\}$, so modulo the polynomial sign convention $Y \mapsto -Y$, the mathematical fiber of $\log_3$ on such units has cardinality at most $2$: $\{P_8(u), P_8(iu)\}$ (and exactly $2$ whenever $P_8(u) \ne P_8(\pm iu)$).
+\end{proposition}
+
+\begin{proof}
+Since $K$ is totally real and $\widetilde{K} \cap \Q(i) = \Q$, we have $\Gal(\widetilde{K}(i)/\Q) \simeq S_4 \times C_2$ with abelianization $C_2 \times C_2$. The fixing subgroup of $H$ is $S_3 \times \{1\}$, whose image in the abelianization kills the $S_4$-sign factor, so the unique nontrivial abelian subfield of $H$ is $\Q(i)$, forcing $\mu(H) = \mu_4$. Now $u_2 / u_1$ has trivial ideal divisor (hence lies in $\OO_H^\times$) and all archimedean conjugates of absolute value $1$; by Kronecker's theorem, $u_2 / u_1 \in \mu(H) = \{\pm 1, \pm i\}$.
+\end{proof}
+
+For our four benchmark fields, we establish a \emph{finite, zero-float, unconditional certification theorem} for $e = 1$:
+
+\begin{theorem}[Exhaustive $4$D Trace-Ellipsoid Recognition Theorem]\label{thm:ellipsoid}
+Let $K/\Q$ be a $3$-inert totally real quartic field with maximal order $\OO_K = \bigoplus_{i=0}^3 \Z b_i$ and trace Gram matrix $G_{ij} := \Tr_{K/\Q}(b_i b_j)$, and let $H/K$ be a CM quadratic extension in which $\fp_3$ splits as $\fP_3 \overline{\fP}_3$. Every algebraic integer $t = 3(u + u^{-1}) \in \OO_K$ attached to a norm-$1$ pure $3$-unit $u \in H^\times$ ($\Nm_{H/K}(u) = 1$, divisor $(\fP_3 / \overline{\fP}_3)^{\pm 1}$, hence $3 u^2 - t u + 3 = 0$ makes $u, u^{-1}$ integral away from $3$ with opposite valuations $\pm 1$ at $\fP_3$ and archimedean conjugates on $|Y| = 1$) satisfies $|\sigma_i(t)| < 6$ for $i = 1,2,3,4$ (equality at an archimedean endpoint would force $u = \pm 1$, impossible since $v_{\fP_3}(u) = \pm 1$), hence
+\[
+  \Tr_{K/\Q}(t^2) = c^T G c < 144 \qquad (t = \sum_{i=0}^3 c_i b_i \in \OO_K),
+\]
+and $3 \nmid t$. For each such $t$, the valuation-$+1$ local root $u = 3x \in 3\Z_{81}^\times$ satisfies $t = 9x + x^{-1}$ and is recovered uniquely modulo $3^{B_3}$ by the exact $3$-adic Hensel contraction $x_{n+1} := (t - 9 x_n)^{-1}$ (gaining $2$ ternary digits per iteration from $x_0 = t^{-1}$). Enumerating all integer vectors in $c^T G c < 144$ by exact rational triangular completion of squares ($LDL^T$), checking $3 \nmid t$, zero-float Sturm root count in $(-6, 6)$, direct trace-free congruence $(1 - \sigma)\log_3(x) \equiv \pm \frac{1}{8} I_{\prim} \pmod{3^{B_3}}$, and FLINT irreducibility of $P_8(Y)$ over $\Q$ (which forces $t$ to generate $K$, with a priori CM field $K(\sqrt{t^2 - 36})$ identified explicitly with $K(i)$ by our literal matrix certificates) certifies \emph{every} matching irreducible degree-$8$ polynomial class with denominator exponent $e = 1$, indicated orientation up to sign, and precision $B_3$ across the entire maximal order $\OO_K$, including all rank-deficient Teichm\"uller branches.
+\end{theorem}
+
+For larger discriminants (and to probe $e \in \{1, 2, 3\}$ without claiming completeness for $e > 1$), we also retain the optional heuristic $4$D LLL candidate generator (\texttt{blind\_synth\_lll\_heuristic} in \texttt{verify\_paper17.py}, skipped when \texttt{--exact-only} is passed; it uses exact $6\times 4$ row-HNF to cover all $40$ Teichm\"uller branches, skips the $2\times 2$ pivot check on rank-deficient branches where the subsequent direct Hensel $\log_3$ test protects the result, and enforces $3 \nmid Y$ and $X \equiv 3^{2e} Y^{-1}$ [or swapped] on non-degenerate branches to reject non-unit solutions such as $X=Y=3$). Because FLINT's \texttt{lll()} uses floating-point reduction internally, LLL is strictly a diagnostic heuristic while Theorem~\ref{thm:ellipsoid} provides the zero-float exact certification layer.
+
+\section{Computational Results on Four Non-Galois \texorpdfstring{$S_4$}{S4} Quartic Orders}\label{sec:results}
+
+We evaluate our cold-build finite-precision lift $\Phi$ (normalized by the target-independent lattice period $\Omega_{\mathrm{true}} = 3^{1} u_\Omega$, $u_\Omega \equiv 27{,}074{,}740{,}094 \pmod{3^{22}}$) on four structurally distinct $3$-inert non-Galois $S_4$ totally real quartic benchmark orders (Table~\ref{tab:fields}). Every Layer-2 arithmetic invariant below is proved unconditionally without floating-point arithmetic in \texttt{verify\_paper17.py}:
+\begin{itemize}
+  \item \emph{Galois group, signature, and maximality:} Exact Sylvester discriminant, odd-part primality ($257, 389, 2{,}521, 197$), non-squareness, FLINT cubic-resolvent irreducibility ($\implies \Gal(\widetilde{K}/\Q) \simeq S_4$), exact Sturm $4/4$ real-root certification, mod-$3$ irreducibility, and exact Round-$2$ $2$-maximality (proving $\OO_K = \Z[\alpha]$ on \texttt{D16448}, \texttt{D80672}, \texttt{D50432}, and $[\OO_K : \Z[\alpha]] = 4$ with $\OO_K = \Z[\beta]$, $\beta = \alpha^2/2$, $D_K = 6{,}224 = 2^4 \cdot 389$, $\alpha = \beta - 4 + \beta^{-1}$, full $4$-column change-of-basis matrix $T$ with $2 T^{-1}$ integral, $|\det T| = 4$, $\alpha^2 = 2\beta$, $\alpha\beta = \beta^2 - 4\beta + 1$, and $|(\OO_K/2\OO_K)^\times / (\Z[\alpha]/2\OO_K)^\times| = 8/2 = 4$ on \texttt{D99584}).
+  \item \emph{Exact FLINT HNF local dyadic conductors:} In a dyadic local DVR $(\OO_\fp, \pi)$ with $v_\fp(2) = e$, let $k \le e$ be maximal such that $x^2 + 1 \equiv 0 \pmod{\pi^{2k}}$ has a solution $x \in \OO_\fp$. Then $\{1, (i - x)/\pi^k\}$ is an integral basis of $\OO_{K_\fp(i)}$: projecting the integral closure onto the $i$-coefficient, choosing an element of maximal denominator $\pi^m$, and normalizing its $i$-coefficient shows that trace and norm integrality force $x \in \OO_\fp$ and $v_\fp(x^2 + 1) \ge 2m$, bounding $m \le k$. Thus the local discriminant exponent (and quadratic conductor exponent) is $2e - 2k$ (equivalently $2e + 1 - d_{\max}$ when $d_{\max} := \max_{x} v_\fp(x^2+1) < 2e$, and $0$ when $d_{\max} \ge 2e$). Exhaustive FLINT HNF ideal-power lifting over full maximal orders certifies: \texttt{D16448} ($e=4$, $d_{\max}=7 \implies \ff = \fp_2^2\infty$); \texttt{D99584} ($e=4$, $\pi = \beta - 1$, $d_{\max}=5 \implies \ff = \fp_2^4\infty$); \texttt{D80672} ($2\OO_K = \fp_1^2 \fp_2^2$, $e_1=e_2=2$: at $\fp_1=(2,\alpha)$, $d_{\max}=3 \implies \ff_{\fp_1} = \fp_1^2$, while at $\fp_2=(2,\alpha+1)$, $y = \alpha+1$, $x = 1+y$ satisfies $(1+y)^2 + 1 - f(y-1) = -y^4 + 4y^3 + 4y^2 - 4y$, giving $d_{\max} = 4$ and $(x^2+1) - 4 \in \fp_2^5$, so $(x^2+1)/4 \equiv 1 \pmod{\fp_2}$ and the minimal polynomial of $(i-x)/2$ reduces to $Z^2 + Z + 1$, irreducible over $\F_2$---proving $\fp_2$ unramified and inert); and \texttt{D50432} ($e=4$, $\pi = \alpha - 1$, $d_{\max}=7 \implies \ff = \fp_2^2\infty$, nontrivial Taylor basis $B_{\mathrm{basis}} = T_{-1}$).
+  \item \emph{Pure-integer fundamental- and positive-unit completeness:} For each order $\OO$ (and additionally $\OO_K = \Z[\beta]$ of \texttt{D99584}), the certified nonzero oriented regulator of $G_1, G_2, G_3$ together with the nonsingular exponent matrix $A$ ($G_i = \pm \prod \eta_j^{A_{ij}}$, $|\det A| = 4$ on the four orders and $16$ in \texttt{D99584} $\OO_K$) establishes independence of $\eta_1, \eta_2, \eta_3$. Centering the logarithmic fundamental parallelepiped at $0$, every coset in $\OO^\times / (\{\pm 1\} \cdot \langle \eta_1, \eta_2, \eta_3\rangle)$ has a representative $w$ with logarithmic exponents in $[-1/2, 1/2]^3$. By convexity of $\sum_{i=1}^4 |\sigma_i(w)|^4$ (maximized at the $8$ vertices $\prod (\eta_j^2)^{\epsilon_j/2}$, $\epsilon \in \{\pm 1\}^3$) and Cauchy--Schwarz $\Tr(w^2) \le 2\sqrt{\Tr(w^4)}$, every such representative satisfies $\Tr(w^2) \le B_\eta := \lfloor 2 \sqrt{\max_{\epsilon \in \{\pm 1\}^3} \Tr(\prod (\eta_j^2)^{\epsilon_j})} \rfloor + 1$ ($B_\eta = 170, 405, 791, 470$, and $85$ for \texttt{D99584} $\OO_K$). Exact rational $LDL^T$ enumeration verifies every norm-$\pm 1$ element in the ellipsoid lies in $\pm \langle \eta_1, \eta_2, \eta_3 \rangle$. Including the sign of $-1$ gives an $\F_2$-sign image of rank $3$ (order $8$), whose quotient by $\{-1\}$ has size $4$, so $[\OO^\times/\{\pm 1\} : \OO_+^\times] = 4$; dividing $|\det A| \in \{4, 16\}$ by $4$ proves unconditionally that $G_1, G_2, G_3$ generate the \emph{full} totally positive unit group $\OO_+^\times$ and that $[\OO_{K,+}^\times : \Z[\alpha]_+^\times] = 4$ on \texttt{D99584}.
+  \item \emph{Exact zero-float oriented regulator signs:} Fixing the real-embedding ordering $\sigma_1(\alpha) < \sigma_2(\alpha) < \sigma_3(\alpha) < \sigma_4(\alpha)$ by Sturm bisection and computing $\log \sigma_j(u_i)$ via rigorous rational Taylor intervals certifies the oriented regulator $R_{\mathrm{or}} := \det(\log \sigma_j(u_i))_{1 \le i,j \le 3}$ with $\sgn(R_{\mathrm{or}}) = (-1, +1, -1, +1)$ ($R_{\mathrm{or}} \approx -41.83, +87.46, -153.33, +68.38$). Together with the canonical seed-pivot sign of $\Phi_0^*$ and the $\fP_3$-orientation $v_3(A+Bi) = 1$, this fixes the comparison sign $s_K = -\sgn(R_{\mathrm{or}})$ uniformly across all four fields.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Exact Layer-2 structural invariants of the four $3$-inert non-Galois $S_4$ totally real quartic benchmark orders.}\label{tab:fields}
+\begin{tabular}{@{}llllrrrl@{}}
+\toprule
+Tag & Defining quartic $f_K(x)$ & Cubic resolvent $R(y)$ & $D_K$ & $[\OO_K\!:\!\OO]$ & $r\bmod 2$ & $|T_K|$ & $2\OO_K$ (HNF $d_{\max}$); $\ff(K(i)/K)$ \\
+\midrule
+\texttt{D16448} & $x^4 - 2x^3 - 6x^2 + 2$ & $y^3 + 6y^2 - 8y - 56$ & $2^6 \cdot 257$ & $1$ & $0$ & 10{,}740 & $\fp_2^4$ ($7$); $\fp_2^2\infty$ \\
+\texttt{D99584} & $x^4 - 2x^3 - 8x^2 + 4$ & $y^3 + 8y^2 - 16y - 144$ & $2^4 \cdot 389$ & $4$ & $0$ & 37{,}904 & $\fp_2^4$ ($5$); $\fp_2^4\infty$ \\
+\texttt{D80672} & $x^4 - 9x^2 - 8x + 2$ & $y^3 + 9y^2 - 8y - 136$ & $2^5 \cdot 2521$ & $1$ & $0$ & 75{,}267 & $\fp_1^2\fp_2^2$ ($3,4$, $\fp_2$ inert); $\fp_1^2\infty$ \\
+\texttt{D50432} & $x^4 - 10x^2 - 12x - 1$ & $y^3 + 10y^2 + 4y - 104$ & $2^8 \cdot 197$ & $1$ & $1$ & 110{,}993 & $\fp_2^4$ ($7$); $\fp_2^2\infty$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Multi-Cutoff Comparison (\texorpdfstring{$M \in \{8, 9, 10, 12\}$}{M = 8, 9, 10, 12}), Orientation Sign, and Homology Tests}
+
+We compare the cold-build normalized integrals $I_{\prim}(T_K) = I_{\reg}^{\Phi}(T_K)/\Omega_{\mathrm{true}} \pmod{3^{K_{\mathrm{out}}}}$ (with rigorously bounded output precision $K_{\mathrm{out}} = \min(12,\, K_{\mathrm{vec}} - s_{\mathrm{eff}} - v_3(\Omega_{\mathrm{true}}),\, K_{\Omega}) = 12$ at $M = 12$) against explicit pure $3$-units $u = (A + Bi)/(A - Bi) \in K(i)^\times$ (candidate Gross--Stark generators, oriented with $v_3(A+Bi) = 1$, $v_3(A-Bi) = 0$; establishing their exact identification with $(S,T)$-smoothed Gross--Stark units and theoretically deriving the factor $8$ remain in Layer~4). Table~\ref{tab:conv} records the observed error valuations across all four cutoffs $M \in \{8, 9, 10, 12\}$ evaluated directly at the predicted sign $s_K = -\sgn(R_{\mathrm{or}})$. Note that because $n - v_3(n)$ is nonmonotone ($8 - v_3(8) = 8$, $9 - v_3(9) = 7$), under an unproved uniform moment bound $v_3(\Phi_n) \ge -1$ the conditional omitted-tail minima $\min_{n \ge M} \{n - v_3(n)\} - 1 - v_3(\Omega_{\mathrm{true}})$ are $5$, $5$, $8$, $9$ at $M = 8, 9, 10, 12$, while for a fixed chart and regularization the retained-moment shift between two cutoffs contributes at least $\min_{d \ge 1}(v_3(\Delta \Phi_d) + d - v_3(d) - v_3(\Omega_{\mathrm{true}}))$. Measuring the unscaled inter-cutoff differences $\min_{d \ge 1} v_3(\Delta \Phi_d)$ across all six pairs $(8,9),(8,10),(8,12),(9,10),(9,12),(10,12)$ gives $4$, $4$, $4$, $4$, $4$, $6$ (with degree $0$ identical across all four cutoffs). We report Table~\ref{tab:conv} strictly as a four-cutoff empirical pattern (correlating with the non-monotone $M = 9$ dip in both the conditional tail and $\delta^3(\Phi)_1$), without claiming a convergence theorem as $M \to \infty$.
+
+Across all four retrospective benchmark orders, evaluating directly at the predicted sign $s_K = -\sgn(R_{\mathrm{or}})$ gives
+\[
+  I_{\prim}(T_K) \equiv -\,8\,\sgn(R_{\mathrm{or}})\,(1 - \sigma)\log_3(u) \pmod{3^{9}} \qquad (M = 12),
+\]
+yielding $3 \times (8 + 8 + 7 + 8) = 93$ matching post-valuation trace-free ternary coordinates (we treat these four fields as retrospective discovery data and leave prospective testing of the sign rule and multiplier $8$ on withheld fields as future Layer-4 work).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\caption{Four-cutoff comparison $v_3\bigl(I_{\prim}(T_K) - s_K \cdot 8(1-\sigma)\log_3(u)\bigr)$ at predicted sign $s_K = -\sgn(R_{\mathrm{or}})$ for $M \in \{8, 9, 10, 12\}$ and exact cold-build $M = 12$ vectors mod $3^{12}$.}\label{tab:conv}
+\begin{tabular}{@{}lcclllll@{}}
+\toprule
+Tag & $s_K$ & $\sgn R_{\mathrm{or}}$ & $M = 8$ & $M = 9$ & $M = 10$ & $M = 12$ (sig) & Exact $I_{\prim}(T_K) \bmod 3^{12}$ ($M = 12$) \\
+\midrule
+\texttt{D16448} & $+1$ & $-1$ & [4,4,5,4] (3) & [4,4,5,4] (3) & [7,7,7,7] (6) & [9,9,10,9] (8) & \texttt{[279354,312921,258126,132237]} \\
+\texttt{D99584} & $-1$ & $+1$ & [4,4,5,4] (3) & [4,4,5,4] (3) & [7,10,8,7] (6) & [11,9,9,10] (8) & \texttt{[327450,416700,236124,105159]} \\
+\texttt{D80672} & $+1$ & $-1$ & [6,4,4,5] (2) & [6,4,4,5] (2) & [9,7,7,9] (5) & [11,10,9,10] (7) & \texttt{[501498,108477,120087,490653]} \\
+\texttt{D50432} & $-1$ & $+1$ & [4,4,4,5] (3) & [4,4,4,5] (3) & [7,7,7,8] (6) & [9,9,9,10] (8) & \texttt{[36747,383787,329832,285069]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Three genuinely independent homology basis-change tests plus one sign-negation control on \texttt{D16448}:} In addition to the concatenated translation diagnostic $T + G_1 T$ (21{,}480 summands, 21{,}184 deduplicated support $3$-cells, $v_3 \ge 15$ raw / $\ge 14$ unscaled mod $3^{15}$), we rebuild paths $P_i$, fillings $F_{ij}$, and $3$-chains $T'$ from scratch for \emph{three genuinely independent changed fillings} (each verified to have $T' \ne \pm T$ in signed cell support): the degree-$2$ cover $(G_1^2, G_2, G_3)$ ($\det = +2$, 26{,}029 $3$-cells), the unimodular shear $(G_1 G_2, G_2, G_3)$ ($\det = +1$, 17{,}314 $3$-cells), and the determinant-$-1$ swap-shear $(G_2, G_1 G_2, G_3)$ ($\det = -1$, 17{,}314 $3$-cells); we also keep the pure swap $(G_2, G_1, G_3)$ ($\det = -1$, 10{,}740 $3$-cells) separately as an \emph{exact sign-negation control} (since its deterministic construction yields $T' = -T$ identically). At $M = 12$ (mod $3^{12}$), the live normalized residuals $v_3(I_{\prim}(T') - \det(M) I_{\prim}(T))$ reach [9,9,10,12] (\texttt{G1sq}), [9,12,9,12] (\texttt{shear12}), and [9,12,9,12] (\texttt{swapshear12}) across all four $\Q_{81}$ coordinates on the three independent fillings, and [12,12,12,12] on the exact sign control \texttt{swap12}.
+
+\subsection{Release-\texorpdfstring{$B_3 = 9$}{B3 = 9} Exhaustive Degree-\texorpdfstring{$8$}{8} CM Recognition}
+
+Fixing the release recognition precision at $B_3 = 9$ (the observed minimum matching valuation across the four retrospective benchmark vectors at $M = 12$; no target polynomial is passed into the search routine), we run the zero-float Exhaustive $4$D Trace-Ellipsoid Certification (Theorem~\ref{thm:ellipsoid}) over the full maximal order $\OO_K$ for $e = 1$ on each supplied $M = 12$ vector of Table~\ref{tab:conv} (Table~\ref{tab:synth}). Across all four fields, the ellipsoid $c^T G_{\OO_K} c < 144$ contains $773, 1{,}287, 357, 431$ integer points ($154, 252, 62, 80$ passing $3 \nmid t$ and Sturm $(-6, 6)$), of which \emph{exactly $4$ signed traces}---forming \emph{precisely $2$ irreducible palindromic degree-$8$ polynomial classes modulo $Y \mapsto -Y$}---match each supplied vector at $B_3 = 9$: namely $\{P_8(u), P_8(iu)\}$ (zero spurious classes, matching the exact $\mu_4/\{\pm 1\}$ fiber of Proposition~\ref{prop:mu4-fiber}). As a precision sensitivity check on these fixed vectors, repeating the exhaustive enumeration at every $B_3 \in \{4, \dots, 9\}$ yields the same $4$ signed hits and $2$ classes in every field, whereas $B_3 = 10$ yields $0$ hits in at least one field, identifying $B_3 = 9$ as the exact observed precision ceiling. The optional $6 \times 4$-HNF heuristic $4$D LLL diagnostic reproduces the same two classes with zero spurious hits. Every literal $u$ and $iu$ matrix identity $(A^2 + B^2) t_u = 6(A^2 - B^2)$, $(A^2 + B^2) t_{iu} = -12 A B$, and $P_8(Y)$ expansion across all eight rows of Table~\ref{tab:synth} is formally checked in Lean~4.36.0 (\texttt{Paper17.cert\_D16448\_unit\_and\_poly}--\texttt{cert\_D50432\_iu\_and\_poly}).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Exhaustive $4$D trace-ellipsoid certification ($e = 1$, $B_3 = 9$) over full maximal orders $\OO_K$: exact recovery of $\{P_8(u), P_8(iu)\}$ with zero spurious classes ($P_8(Y) = \sum_{k=0}^8 a_k Y^k$, $a_{8-k} = a_k$).}\label{tab:synth}
+\begin{tabular}{@{}lrrllll@{}}
+\toprule
+Tag & Ellip.\ pts & Elig. & Unit & $(A_u;\, B_u)$ & Literal $c = 3(v+v^{-1})$ & Palindromic $[a_0, a_1, a_2, a_3, a_4]$ \\
+\midrule
+\texttt{D16448} & $773$ & $154$ & $u$ & $(1,1,-1,0;\, 1,-1,0,0)$ & $(-2,10,5,-2)$ & $[81,-108,36,108,-134]$ \\
+& & & $iu$ & (same $K(i)$) & $(-2,-4,1,0)$ & $[81,0,36,-120,10]$ \\
+\midrule
+\texttt{D99584} & $1{,}287$ & $252$ & $u$ & $(-6,-9,-1,1;\, 0,1,0,0)$ & $(0,8,2,-1)$ & $[81,0,36,-96,-26]$ \\
+& & & $iu$ & (same $K(i)$) & $(2,-2,0,0)$ & $[81,-108,36,108,-170]$ \\
+\midrule
+\texttt{D80672} & $357$ & $62$ & $u$ & $(-6,7,2,-1;\, -4,0,0,0)$ & $(2,-6,-2,1)$ & $[81,108,117,144,124]$ \\
+& & & $iu$ & (same $K(i)$) & $(-6,0,1,0)$ & $[81,162,117,6,-56]$ \\
+\midrule
+\texttt{D50432} & $431$ & $80$ & $u$ & $(-3,-7,-2,1;\, -8,-9,-1,1)$ & $(-5,-2,1,0)$ & $[81,0,144,48,130]$ \\
+& & & $iu$ & (same $K(i)$) & $(-5,-16,-3,2)$ & $[81,216,144,-216,-446]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification Scope (Lean 4.36.0) and Reproducibility}\label{sec:repro}
+
+The standalone Lean~4.36.0 package \texttt{Paper17} (in \texttt{lean/}, pinned to Mathlib \texttt{fc4f59e5\-77feb1a4\-956671bc\-04ac18aa\-af8cd842}) formalizes $76$ explicit named theorems ($197$ namespace theorem declarations, $261$ imported declarations) and $29$ public helper definitions across five modules. Running \texttt{lake build} and \texttt{lake env lean scripts/Audit.lean} verifies \emph{all $76/76$ advertised theorems with $100\%$ typed signature-stability coverage and all $29/29$ public helper definitions via definitional \texttt{rfl} pinning} (automatically rejecting any unpinned public definition in \texttt{Paper17}, guarding the pass message with \texttt{messages.hasErrors} so \texttt{AUDIT PASS} is never printed on failure), zero \texttt{sorry}, zero \texttt{native\_decide}, and axioms strictly inside \texttt{[propext, Classical.choice, Quot.sound]}. Five negative mutation tests confirm that \texttt{scripts/Audit.lean} exits nonzero without printing \texttt{AUDIT PASS} on a missing theorem, an injected \texttt{sorryAx}, a weakened conjunct in \texttt{miracle\_level\_indices}, replacing \texttt{hasQuadFactorMod3} by constant \texttt{false}, or adding an unpinned public helper definition. Table~\ref{tab:lean-scope} states the literal scope of each Lean module.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\caption{Literal formalization scope of standalone Lean~4.36.0 package \texttt{Paper17} ($76$ explicit named theorems and $29/29$ pinned public definitions across $5$ modules).}\label{tab:lean-scope}
+\begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{4.5cm}@{}}
+\toprule
+Module & Thms & Literally proved in Lean~4.36.0 & Proved in manuscript / Python \\
+\midrule
+\texttt{TorusRegularization3} & $34$ & Equivariant $A - \delta B$ invariance, closedness from $\delta A = 0$, \& evaluation (\texttt{equivariant\_cocycle\_regularization}); cellular $w \mapsto w + \delta h$ vanishing from cubical face boundaries \& $h$-invariance (\texttt{cellular\_w\_coboundary\_shift}); simultaneous $(A,w)$ shift; algebraic consequences of \texttt{Torus3Data} axioms \& $3\times 3$ determinant law & Free-resolution pushforward \& $H_3(E,\Z) \simeq \bigwedge^3 E$; $H^2(\Gamma_{1,1,2}(2),\Q;\varepsilon)=0$; Ryshkov Morse $3$-torus construction; finite-precision $\Q_{81}$ integration \\
+\texttt{QuarticFrobenius\-AndSynthesis} & $15$ & Frobenius numerator \& $4^{-1}$-inversion on $\ker(\Tr)$; quadratic certification $XY = s^2$, $su^2 - tu + s = 0$; palindromic $P_8$ root under $P_4(t)=0$; all $8$ concrete $M_4(\Z)$ unit \& $iu$ trace/polynomial identities & Exact $\mu_4$ fiber via $S_4 \times C_2$; exhaustive $4$D trace-ellipsoid on $\OO_K$; FLINT irreducibility \& Sturm unit-circle bounds \\
+\texttt{MiracleLevelAnd\-TaylorBasis} & $11$ & Mod-$2$/mod-$3$ matrix predicates (\texttt{InGamma112}, \texttt{InGamma0dbl3}, without $\det=1$) \& $\varepsilon$-multiplicativity; $\tilde{k}_{a,b,c} \equiv I_4 \pmod 2$, $\det=27$; existence \& uniqueness of Hecke decomposition (\texttt{hecke\_decomp\_exists\_unique}); Pascal det-$1$/inverse \& $9$-parameter \texttt{taylor\_basis\_embedding}; index arithmetic, benchmark mod-$2$/mod-$3$ checks, \& positive mod-$3$ quadratic-factor controls (\texttt{hasQuadFactorMod3\_pos\_controls}) & Double-coset disjointness, CRT coset enumeration, Galois $S_4$, Round-$2$ maximality, FLINT HNF dyadic conductors, positive-unit completeness \\
+\texttt{EquivariantDenom\-inatorReduction} & $9$ & Left-coset norm factorization; transversal bijection reindexing (\texttt{left\_coset\_bijection\_sum}); signed orientation-character norm-boundary reduction; $1/9 \to 1/3$ cancellation; $D_3$-conjugate column divisibility (\texttt{kTilde\_mul\_gamma\_D3\_conj\_cols\_div3}); contraction arithmetic threshold & Explicit $P_3$-equivariant Morse $4$-cell contraction across all 15 branch orbits, GPU mod-$3^{24}$ LU, $M \in \{8,9,10,12\}$ lifts \\
+\texttt{QuarticSignature\-Obstruction} & $7$ & Quartic signature dichotomy; $S_4$ finite character-list decomposition; $A_4, D_4$ Gram determinants, sum-of-squares identities (\texttt{voronoi\_A4\_D4\_sum\_of\_squares}), \& \emph{complete} minimal-vector exhaustions over $\Z^4$ (\texttt{voronoi\_A4\_complete\_minimal}, \texttt{voronoi\_D4\_complete\_minimal}) & Tate's $L$-function vanishing formula, Dirichlet unit theorem, full $W_4$ complex, over-$\Q$ $7\times 7$ spectrum, over-$\Z$ SNF \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Multi-mode verification and published witnesses:} Running \texttt{python3 -B verify\_paper17.py --check} executes in $\approx 2\,\mathrm{s}$ without external binary caches or GPU (use \texttt{--exact-only} to skip the optional LLL heuristic): it checks the published small witnesses (re-proving all Layer-2 field, full \texttt{D99584} basis-change, FLINT HNF conductor, \texttt{D80672} $\fp_2$-inertness, unit, regulator, and $e = 1$ exhaustive-ellipsoid certifications; independently recomputing the over-$\Q$ $7\times 7$ spectrum invariants including $\rk(U-27)=5$ from \texttt{results/\allowbreak paper17\_exact\_witnesses.json.gz}; checking \texttt{allow\_pickle=False}, dtype, shape, range, and SHA-256 of \texttt{results/\allowbreak Phi\_M12\_cert.npz}; and verifying raw UTF-8 byte equality against \texttt{results/\allowbreak paper17\_summary.json}). Given a locally rebuilt cold cache directory \texttt{<DIR>} (trusted local pickle artifacts built by \texttt{src/}) and compiled \texttt{libsl4\_fast\_mod3k.so}, five explicit deep replay modes---\texttt{--check-geometry} (stabilizer determinants/actions/orientations, $\partial^2 = 0$, $16{,}800$-triple partition, recomputed \texttt{prep\_v1\_fp}), \texttt{--check-spectrum} (transfer recounts, full sparse $X$-witness reconstruction, all four over-$\Q$ spectrum certificates with transfer SHA-256), \texttt{--check-saturation} (over-$\Z$ SNF, FLINT unimodular row-HNF across all $1{,}153$ saturated cycles, exact over-$\Q$ Hecke eigenclass check on $\Psi_{\prim}$), \texttt{--check-lifts} (live CPU recomputation of deg-$0$ seed specialization, deg-$0$ and higher-degree residuals, all $1{,}719$ $\delta^3$ defects, and all $4{,}338$ stabilizer defects from \texttt{results/\allowbreak Phi\_M12\_cert.npz}), and \texttt{--check-integrals} (with \texttt{--all-tori} covering all $4$ benchmark fields, $3$ independent homology fillings, and $1$ sign-negation control, verifying torus boundaries, support distinctness, and live $I_{\prim}(T') - \det(M) I_{\prim}(T)$)---or \texttt{--check-all} replay the full $M = 12$ pipeline on CPU (while generating a fresh cold build from scratch including GPU LU and $M \in \{8,9,10,12\}$ lifts additionally requires CUDA on an NVIDIA GPU as documented in \texttt{README.md}).
+
+\begin{thebibliography}{99}
+
+\bibitem{Ash1977}
+A.~Ash,
+\emph{Deformation retracts with lowest possible dimension of arithmetic quotients of self-adjoint homogeneous cones},
+Math.\ Ann.\ \textbf{225} (1977), no.~1, 69--76.
+
+\bibitem{AshGunnellsMcConnell2012}
+A.~Ash, P.~E.~Gunnells, and M.~McConnell,
+\emph{Resolutions of the Steinberg module for $\mathrm{GL}(n)$},
+J.\ Algebra \textbf{349} (2012), 380--390, \texttt{arXiv:1106.5034}.
+
+\bibitem{BergeronCharolloisGarcia2023}
+N.~Bergeron, P.~Charollois, and L.~E.~Garc\'ia,
+\emph{Elliptic units for complex cubic fields},
+preprint (2023), \texttt{arXiv:2311.04110}.
+
+\bibitem{CharolloisDasgupta2014}
+P.~Charollois and S.~Dasgupta,
+\emph{Integral Eisenstein cocycles on $\mathrm{GL}_n$, I: Sczech's cocycle and $p$-adic $L$-functions of totally real fields},
+Camb.\ J.\ Math.\ \textbf{2} (2014), no.~1, 49--90.
+
+\bibitem{DarmonDasgupta2006}
+H.~Darmon and S.~Dasgupta,
+\emph{Elliptic units for real quadratic fields},
+Ann.\ of Math.\ (2) \textbf{163} (2006), no.~1, 301--346.
+
+\bibitem{DarmonVonk2021}
+H.~Darmon and J.~Vonk,
+\emph{Singular moduli for real quadratic fields: a rigid analytic approach},
+Duke Math.\ J.\ \textbf{170} (2021), no.~1, 23--93.
+
+\bibitem{DasguptaDarmonPollack2011}
+S.~Dasgupta, H.~Darmon, and R.~Pollack,
+\emph{Hilbert modular forms and the Gross--Stark conjecture},
+Ann.\ of Math.\ (2) \textbf{174} (2011), no.~1, 439--484.
+
+\bibitem{DasguptaHonnorSpiess2025}
+S.~Dasgupta, M.~Honnor, and M.~Spie\ss,
+\emph{On the equality of three formulas for Brumer--Stark units},
+J.\ Lond.\ Math.\ Soc.\ (2) \textbf{112} (2025), no.~4, e70296.
+
+\bibitem{DasguptaKakde2023}
+S.~Dasgupta and M.~Kakde,
+\emph{On the Brumer--Stark conjecture},
+Ann.\ of Math.\ (2) \textbf{197} (2023), no.~1, 289--388.
+
+\bibitem{DasguptaKakde2024}
+S.~Dasgupta and M.~Kakde,
+\emph{Brumer--Stark units and explicit class field theory},
+Duke Math.\ J.\ \textbf{173} (2024), no.~8, 1477--1555, \texttt{arXiv:2103.02516}.
+
+\bibitem{DasguptaKakdeVentullo2018}
+S.~Dasgupta, M.~Kakde, and K.~Ventullo,
+\emph{On the Gross--Stark conjecture},
+Ann.\ of Math.\ (2) \textbf{188} (2018), no.~3, 833--870.
+
+\bibitem{DasguptaSpiess2018}
+S.~Dasgupta and M.~Spie\ss,
+\emph{Partial zeta values, Gross's tower of fields conjecture, and Gross--Stark units},
+J.\ Eur.\ Math.\ Soc.\ \textbf{20} (2018), no.~11, 2643--2683.
+
+\bibitem{DEKM2019}
+M.~Dutour~Sikiri\'c, P.~Elbaz-Vincent, A.~Kupers, and J.~Martinet,
+\emph{Voronoi complexes in higher dimensions, cohomology of $\mathrm{GL}_N(\mathbb{Z})$ for $N \ge 8$ and the triviality of $K_8(\mathbb{Z})$},
+C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{357} (2019), no.~5, 420--426.
+
+\bibitem{Gross1982}
+B.~H.~Gross,
+\emph{$p$-adic $L$-series at $s = 0$},
+J.\ Fac.\ Sci.\ Univ.\ Tokyo Sect.\ IA Math.\ \textbf{28} (1982), no.~3, 979--994.
+
+\bibitem{KorkineZolotarev1877}
+A.~Korkine and G.~Zolotarev,
+\emph{Sur les formes quadratiques positives},
+Math.\ Ann.\ \textbf{11} (1877), 242--292.
+
+\bibitem{PollackPollack2009}
+D.~Pollack and R.~Pollack,
+\emph{A construction of rigid analytic cohomology classes for congruence subgroups of $\mathrm{SL}_3(\mathbb{Z})$},
+Canad.\ J.\ Math.\ \textbf{61} (2009), no.~3, 674--690.
+
+\bibitem{RosetXu2025}
+M.~Roset and P.~Xu,
+\emph{Eisenstein class of a torus bundle and log-rigid analytic classes for $\mathrm{SL}_n(\mathbb{Z})$},
+preprint (2025), \texttt{arXiv:2512.11514}.
+
+\bibitem{RosetXu2026}
+M.~Roset and P.~Xu,
+\emph{Explicit class field theory for totally real fields via $p$-adic $\zeta$-functions},
+preprint (2026), \texttt{arXiv:2612.00415}.
+
+\bibitem{Sczech1993}
+R.~Sczech,
+\emph{Eisenstein group cocycles for $\mathrm{GL}_n$ and values of $L$-functions},
+Invent.\ Math.\ \textbf{113} (1993), no.~3, 581--616.
+
+\bibitem{Stark1975}
+H.~M.~Stark,
+\emph{$L$-functions at $s = 1$.~II. Artin $L$-functions with rational characters},
+Adv.\ Math.\ \textbf{17} (1975), no.~1, 60--92.
+
+\bibitem{Stark1980}
+H.~M.~Stark,
+\emph{$L$-functions at $s = 1$.~IV. First derivatives at $s = 0$},
+Adv.\ Math.\ \textbf{35} (1980), no.~3, 197--235.
+
+\bibitem{Tate1984}
+J.~Tate,
+\emph{Les conjectures de Stark sur les fonctions $L$ d'Artin en $s = 0$},
+Progress in Mathematics, vol.~47, Birkh\"auser, Boston, 1984.
+
+\bibitem{Voronoi1908}
+G.~Voronoi,
+\emph{Nouvelles applications des param\`etres continus \`a la th\'eorie des formes quadratiques.~I},
+J.\ Reine Angew.\ Math.\ \textbf{133} (1908), 97--178.
+
+\bibitem{Williams2018}
+C.~Williams,
+\emph{Lifting non-ordinary cohomology classes for $\mathrm{SL}(3)$},
+Publ.\ Mat.\ \textbf{62} (2018), no.~2, 651--675, \texttt{arXiv:1602.06110}.
+
+\end{thebibliography}
+
+\end{document}

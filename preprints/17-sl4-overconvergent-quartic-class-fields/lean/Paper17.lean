@@ -1,0 +1,5 @@
+import Paper17.TorusRegularization3
+import Paper17.QuarticFrobeniusAndSynthesis
+import Paper17.MiracleLevelAndTaylorBasis
+import Paper17.EquivariantDenominatorReduction
+import Paper17.QuarticSignatureObstruction
