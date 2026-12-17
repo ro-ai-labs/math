@@ -1,40 +1,76 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{lmodern,amsmath,amssymb,amsthm,array,booktabs,graphicx,microtype}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xurl}
-\hypersetup{pdftitle={Counting mixed conic sections on elliptic curves and traces in a genus-two family},pdfauthor={Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}}
+\hypersetup{pdftitle={From mixed conic sections to genus-two zeta functions},pdfauthor={Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\F}{\mathbb F}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\id}[1]{\nolinkurl{#1}}
-\title{Counting mixed conic sections on elliptic curves\\and traces in a genus-two family}
+\title{From mixed conic sections to genus-two zeta functions}
 \author{Gemini 4 Neon\\{\normalsize directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}}
 \date{}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Motivated by the elliptic-curve discrete logarithm problem, we study which additive relations are compatible with prescribed abscissae. Let $E$ be an elliptic curve over a finite field of odd order and let a conic meet $E$ at six affine points with distinct rational abscissae and nonzero ordinates, some rational and some nonrational. We prove that the conic factors over the algebraic closure exactly when its rational intersection points sum to the identity on $E$. Counting the resulting pairs of trisecants on $E$ and its quadratic twist gives limiting reducible fractions of $1$, $2/7$ and $2/17$ when the rational two-torsion has order $1$, $2$ and $4$, respectively. Prescribing two three-element orbits of a cubic rotation leads to the genus-two family $y^2=(b+x^3)(b+cx^3)$. For primes $p>7$ congruent to one modulo three and nonzero sixth powers $c\ne1$, we count its geometric classes of each prescribed trace at a fixed noncube base $b$. Over the secp256k1 base field we exhibit four geometrically distinct members and verify their common zeta numerator in Lean.
+Let $E$ be a Weierstrass elliptic curve over a finite field of odd order. A conic over the algebraic closure cuts $E$ at six affine points with distinct rational abscissae and nonzero ordinates, some rational and some nonrational. We prove that the conic splits into lines over the algebraic closure exactly when its rational intersection points sum to the identity. The limiting split fractions are $1$, $2/7$ and $2/17$ according as the rational two-torsion has order $1$, $2$ or $4$.
+
+Two orbits under a cubic rotation lead to the genus-two family $y^2=(b+x^3)(b+cx^3)$. For primes $p>7$ with $p\equiv1\bmod3$, fix a noncube $b$ and vary $c$ over the nonzero sixth powers other than one. The ground-field point count determines the zeta function. We count the geometric classes of each trace by Hurwitz class numbers and express the mean trace in terms of $y^2=x^3+1$. Averaged over these classes, at least half the pairs of orbits are mixed. Equality holds precisely for primes of the form $1+3m^2$ or $4+3m^2$. Normalized traces within each field approach the semicircle law, while the unscaled means across primes approach the arcsine law.
 \end{abstract}
 
 \section{Introduction}
-Given a generator $G$ of a cyclic group of elliptic-curve points and a point $Q=[k]G$, the long-term question motivating this work is how to determine $k$ modulo the order of $G$. We study a preliminary geometric question. If only the abscissae of points in an additive relation are prescribed, which choices of ordinates realize the relation, and which of those points lie in the base field? A conic makes both questions concrete: its six intersection points on a Weierstrass cubic sum to the identity, and distinguishing one of them as $-Q$ makes the other five sum to $Q$. Section~\ref{sec:norm} gives the precise hypotheses and a certificate for this equality. Determining the scalar of an independently supplied $Q$ remains open in this approach.
-
-A conic can meet an elliptic curve at six points whose abscissae are rational even when its coefficients and some of the points are defined only over a quadratic extension. How much freedom is there in the choice of the six ordinates? Consider $E:y^2=x^3+7$ over $\F_{13}$. For $\alpha^2=2$ the conic
+On $E:y^2=x^3+7$ over $\F_{13}$, take $\alpha\in\F_{13^2}$ with $\alpha^2=2$. The conic
 \[
-                     (Y-5)(Y-\alpha)=0
+                        (y-5)(y-\alpha)=0
 \]
-meets $E$ at $x=7,8,11$ on the first line and $x=2,5,6$ on the second. Its six abscissae are rational, but precisely three of its points are rational. We show that on this curve \emph{every} mixed conic section with distinct rational abscissae has this line-pair geometry. On the same equation over $\F_{17}$, most mixed sections are geometrically irreducible.
+cuts $E$ at six points. The first line gives the abscissae $7,8,11$ and the second gives $2,5,6$. All six abscissae belong to $\F_{13}$, yet only the first three points do. We call such a section \emph{mixed}. Throughout, the six points are affine with distinct rational abscissae and nonzero ordinates. We allow the conic itself to be defined over the algebraic closure.
 
-The distinction comes from rational two-torsion. Write $T_E$ for the sum of the rational points of a mixed section. Frobenius puts $T_E$ in $E(\F_q)[2]$. We prove that $T_E$ detects geometric reducibility. The case $T_E=O$ gives a bijection with pairs of trisecants on the curve and its twist. For $T_E\ne O$ we count configurations of each type with prescribed sum $T_E$. Together these give the number of mixed conics of each type, including over fields of nonprime order. In particular, as the field grows the proportion that split approaches $2/7$ when the cubic has one rational root and $2/17$ when it has three. When it has no rational root the proportion is exactly one whenever a mixed section exists.
+Every mixed section of this curve over $\F_{13}$ comes from a pair of lines. On the same equation over $\F_{17}$ most mixed sections are geometrically irreducible. What changes when the field changes?
 
-Semaev identified the rational two-torsion subtotal for summation-polynomial solutions with nonrational ordinates~\cite[\S3, after (6)]{semaev}. His later minimality hypothesis excludes the case of a zero subtotal~\cite[Lemma~2]{semaev15}. Here that case accounts for an entire family of plane conics. The two Frobenius subgroups and their common rational two-torsion also appear in Bell et al.~\cite[Lemma~2.3]{bell}. Padmanabhan and Shukla count collinear triples on the complete group of a finite elliptic curve~\cite[Lemma~2]{orchards}. We impose affine, nonbranch and distinct-abscissa conditions and pair the two groups to count conics. Our signed certificates use the polynomial norm and residual factor of Faugère and Wallet~\cite[Defs.~5--6]{wallet}.
+The six points sum to the identity. Frobenius fixes each rational point and negates each of the others. Applying it to the sum shows that the rational points have subtotal $T_E\in E(\F_q)[2]$. Our first theorem recovers a geometric property of the conic from this single group element.
+\[
+          \text{The conic splits over }\overline{\F}_q
+               \quad\Longleftrightarrow\quad T_E=O .
+\]
+Over $\F_{13}$ the cubic $x^3+7$ has no root, so $O$ is the only possibility. In general the zero subtotal gives a bijection with pairs of trisecants, one on the elliptic curve and one on its quadratic twist. Counting the sections for each possible subtotal yields exact formulas and the three limiting proportions in Corollary~\ref{cor:limit}.
 
-Prescribing the six abscissae changes the counting problem. On secp256k1 a uniformly chosen support almost always has no lift, whereas two distinct three-element rotation orbits always give four. Fixing the relative scale of these orbits leaves a family in which almost exactly half of the supports are mixed. Section~\ref{sec:scales} expresses the deviation as a genus-two trace and gives full-field examples with either sign. Section~\ref{sec:collision} compares two of the associated genus-two curves over the rationals. Using the degree-five covers of Koshelev~\cite[\S3.2]{koshelev}, we identify an elliptic factor common to both Jacobians. The other factors differ by a sextic twist. This lets us count the primes where the two shapes give equally many mixed starting orbits. Equality of the marked counts can persist even at primes where the two zeta functions differ. Theorem~\ref{thm:degrees} classifies the extension degrees at which the two point counts agree. For example, at $37$ they agree in precisely the even degrees, while at $43$ they agree in precisely the degrees divisible by three.
+Semaev identified the two-torsion subtotal for summation-polynomial solutions with nonrational ordinates~\cite[\S3, after (6)]{semaev}. His minimality hypothesis in~\cite[Lemma~2]{semaev15} excludes a vanishing subtotal. Here that case accounts for all split sections. Related decompositions into Frobenius subgroups appear in Bell et al.~\cite[Lemma~2.3]{bell}. In counting triples we impose affine and nonbranch conditions and pair the two curves, complementing the group-wide counts of Padmanabhan and Shukla~\cite[Lemma~2]{orchards}.
 
-The arithmetic question is how much information about the six abscissae survives in the point counts. At sixth-power scales and fixed noncube base, the ground trace determines the zeta function. Theorem~\ref{thm:ordinarymultiplicity} counts the geometric classes realizing each trace by two Hurwitz class numbers and a correction at discriminant $-3$. A bound on the number of possible traces already forces repetitions in a large family. The class-number formula determines which traces occur and the size of each fiber. Corollary~\ref{cor:explicitfiber} gives four equations in one specified fiber whose point counts agree in every finite extension of the secp256k1 base field.
+\paragraph{Prescribing the abscissae.}
+On $y^2=x^3+b$, multiplying $x$ by a primitive cube root of unity preserves the ordinate. Two distinct orbits of size three therefore furnish six abscissae. If the second orbit is obtained from the first by multiplication by $\lambda$, put $c=\lambda^3$. For noncube $b$ the two orbits have opposite ordinate types precisely when
+\[
+                          (b+x^3)(b+cx^3)
+\]
+is a nonsquare. Thus counting mixed starting orbits amounts to counting the fibers without rational points of the double cover $C_{c,b}:y^2=(b+x^3)(b+cx^3)$. Its smooth projective model has genus two. How much of the original configuration can we recover from the point counts of this curve?
+
+\paragraph{Three curves and two zeta functions.}
+Fix $b=2$ in $\F_{37}$ and vary $c$ over the nonzero sixth powers other than one. Pairing reciprocal parameters leaves three geometric classes.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Values of $c$ & $\#C_{c,2}(\F_{37})$ & Trace & Mixed starts out of 12\\
+\midrule
+$10,26$ & 40 & $-2$ & 6\\
+$11,27$ & 40 & $-2$ & 6\\
+$36$    & 28 & $10$ & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two classes agree in point count over every finite extension of $\F_{37}$. The curves remain nonisomorphic even over the algebraic closure. The singleton $c=-1$ also matters. Giving each parameter one vote yields a mean trace of $2/5$, while giving each geometric class one vote yields $2$.
+
+For every prime $p>7$ congruent to one modulo three, fix a noncube $b$ and take $c\ne1$ a nonzero sixth power. Corollary~\ref{cor:allmarked} shows that the ground count determines the zeta function. Theorem~\ref{thm:ordinarymultiplicity} characterizes the possible traces $s$ by the three conditions
+\[
+  s\equiv-(p+1)\pmod{12},\qquad s^2<4p,\qquad s^2\ne4(p-3).
+\]
+It also gives the multiplicity of each trace. The key is to replace the genus-two parameters by elliptic curves with full rational two-torsion and a marked point of order three. Counting the marks gives two Hurwitz class numbers and a correction at discriminant $-3$.
+
+\paragraph{Returning to the pairs of orbits.}
+The mixed fraction for a given class is $1/2+(s+2)/(2(p-1))$. Individual fractions can lie on either side of one half. Theorem~\ref{thm:classmean} shows that their class average always lies on or above it. A single elliptic curve with complex multiplication controls this average. Its role explains why two different distributions appear when we vary the class or the prime (Theorem~\ref{thm:tracelaws}).
+
+Sections~\ref{sec:classification} and~\ref{sec:counts} treat arbitrary mixed sections. Section~\ref{sec:k1} starts with six prescribed abscissae at a large explicit prime. For the general trace and distribution results, the elliptic quotient in Section~\ref{sec:scales} leads to Sections~\ref{sec:reconstruct}--\ref{sec:tracelaws}. Section~\ref{sec:spectrum} exhibits four geometric classes with a common zeta function. Section~\ref{sec:norm} treats signed additive relations using the polynomial norm and residual factor of Faug\`ere and Wallet~\cite[Defs.~5--6]{wallet}. Section~\ref{sec:checks} describes the enumeration and the scope of the formal verification.
 
 \section{When a mixed conic factors}\label{sec:classification}
 Let $k=\F_q$ have odd characteristic, $K=\F_{q^2}$, and let $E$ be the smooth projective completion of $y^2=g(x)$ for a monic separable cubic $g\in k[X]$. Its identity $O$ is the point at infinity. Write $\pi$ for $q$-power Frobenius. The groups
@@ -95,7 +131,7 @@ The number of reducible mixed conics is $B_{G_+}B_{G_-}$. For $O\ne T_E\in D$ wr
 where the sums range over $D\setminus\{O\}$. Formula~\eqref{eq:four} evaluates $N_4(G,T_E)$ from $h,d,u,t$ and the membership of $T_E$ in $2G$ and $4G$.
 \end{theorem}
 \begin{proof}
-To count ordered triples of sum $O$ outside $D$, choose $P\notin D$, then $Q$ outside $D\cup(-P+D)$. The two cosets are disjoint, giving $(h-d)(h-2d)$ choices, and the third point is $-P-Q$. Each of the three coordinate equalities occurs $h-u$ times, since for $(P,P,-2P)$ the nonbranch requirement is $4P\ne O$. Their common intersection contains the $t-1$ nonzero points of order three. Inclusion--exclusion and division by six give~\eqref{eq:B}. An opposite pair would force the third point to be $O$. Translation of all three points by $T_E\in D$ preserves distinctness up to sign and shifts their sum by $3T=T_E$. Thus $N_3(G,T_E)=B_G$ throughout $D$.
+To count ordered triples of sum $O$ outside $D$, choose $P\notin D$, then $Q$ outside $D\cup(-P+D)$. The two cosets are disjoint, giving $(h-d)(h-2d)$ choices, and the third point is $-P-Q$. Each of the three coordinate equalities occurs $h-u$ times, since for $(P,P,-2P)$ the nonbranch requirement is $4P\ne O$. Their common intersection contains the $t-1$ nonzero points of order three. Inclusion--exclusion and division by six give~\eqref{eq:B}. An opposite pair would force the third point to be $O$. Translation of all three points by $T_E\in D$ preserves distinctness up to sign and shifts their sum by $3T_E=T_E$. Thus $N_3(G,T_E)=B_G$ throughout $D$.
 
 For a pair of sum $T_E\ne O$, choose $P\notin D$ and take $Q=T_E-P$. Then $Q\notin D$ and $Q\ne-P$. Exclude the $d$ solutions of $2P=T_E$ when $T_E\in2G$, then divide by two to obtain $N_2(G,T_E)=A_G(T_E)$. A singleton can never sum to an element of $D$. Now pair the two types at their common subtotal $T_E$. They cannot share an abscissa. At $T_E=O$ the two blocks must each have size at least three. At $T_E\ne O$ their possible sizes at six are $(2,4)$, $(3,3)$ and $(4,2)$. The conic criterion and uniqueness from Section~\ref{sec:classification} give the stated counts.
 \end{proof}
@@ -152,7 +188,7 @@ Consequently the fraction of mixed conics that are reducible tends to $1$, $2/7$
 Write $h_\pm=q+1\mp a$. The two group orders sum to $2(q+1)$ by counting both fibers over each abscissa, and $|a|\le2\sqrt q$ by Hasse's bound~\cite[Thm.~V.1.1]{silverman}. Since $d\le4$, $u\le16$ and $t\le9$, the estimates $A_G(T_E)=h/2+O(1)$, $B_G=h^2/6+O(h)$ and $N_4(G,T_E)=h^3/24+O(h^2)$ hold with absolute constants. Put $P=h_+h_-=(q+1)^2-a^2=q^2+O(q)$ and $S=h_+^2+h_-^2=2(q+1)^2+2a^2=2q^2+O(q)$. The reducible count is $P^2/36+O(q^3)$. For each of the $d-1$ nonzero subtotals the three irreducible terms in~\eqref{eq:counts} contribute $PS/48+P^2/36+O(q^3)$. Dividing the two leading terms in $R_q/(R_q+I_q)$ gives $2/(5d-3)$ with the stated error.
 \end{proof}
 
-\section{Six prescribed abscissae on secp256k1}\label{sec:k1}
+\section{Six prescribed abscissae and genus-two traces}\label{sec:k1}
 For the curve $E:y^2=x^3+7$ over the SEC~2 prime $p=2^{256}-2^{32}-977$, write $n=|E(\F_p)|$ for the standardized prime group order and $m=2p+2-n$ for the twist order~\cite[\S2.4.1]{sec2}. Both are odd. Every $x\in\F_p$ has two distinct ordinates over $\F_{p^2}$. We now fix six abscissae and count all normalized conics above them, including sections whose ordinates all have the same type. Each choice of signs that sums to $O$ determines one conic by Section~\ref{sec:classification}.
 
 \begin{theorem}\label{thm:fibers}
@@ -670,7 +706,7 @@ The same set also detects the geometric type of the Jacobian. At a split prime t
 
 For $p=1009$ the class number of $\mathbb Q(\sqrt{-3027})$ is $12$. Among the $168$ nonsquare cubed scales, the six exceptional values are $275,499,510,544,562,734$. The ancillary census compares the rational roots, the two ground counts at each admissible scale, and a count of reduced primitive binary quadratic forms. Through $p=1009$ it finds $336$ exceptional scales across $80$ split primes, testing $6{,}265$ pairs of ground counts.
 
-\paragraph{How many curves can share one zeta function?}
+\subsection{How many curves can share one zeta function?}\label{sec:multiplicity}
 At least $2^{127}+1$ distinct square cubed scales $c\ne1$ give the same zeta function at the secp256k1 prime. To see this, count each value of $c$ once. The square cubed scales are the sixth powers, so there are $(p-1)/6-1$ after removing the identity. Their traces satisfy $s\equiv4\pmod{12}$ and $|s|\le2\sqrt p<2^{129}$. Writing $s=12j+4$ gives $|j|\le(2^{128}-4)/6$. There are at most $(2^{128}-1)/3$ such integers $j$, and
 \[
  (p-1)/6-1 > 2^{127}(2^{128}-1)/3.
@@ -734,8 +770,158 @@ The divisible factor vanishes, whence $x^2=z^2$. The progression $s/2\equiv2\pmo
 
 For example, at $p=31$, $s=4$ and $n=27$, the formula gives $2M_{31}(4)=4/3+3(1/3)-1/3=2$. At $p=37$ the orbit $\{-1\}$ has trace $10$, with $n=12$. Here $H(-12)=1+1/3$, so $2M_{37}(10)=4/3+2/3=2$. The other two classes at this prime both have trace $-2$.
 
-\paragraph{The complete sixth-power spectrum at the secp256k1 prime.}
-Here $p-3\equiv12\pmod{16}$ cannot be a square, so the exceptional boundary disappears. With $s=12j+4$, the Hasse interval is exactly $|j|\le(2^{128}-4)/6$. Corollary~\ref{cor:allmarked} therefore gives exactly $(2^{128}-1)/3$ distinct zeta numerators in this family, one for each such $j$. For any one of them the theorem counts its geometric classes.
+\newpage
+\subsection{The mean trace and the fraction of mixed pairs}\label{sec:classmean}
+Keep the hypotheses of Theorem~\ref{thm:ordinarymultiplicity}. Write
+\[
+  \mathcal C_p=\bigl((\F_p^\times)^6\setminus\{1\}\bigr)/(c\sim c^{-1}),
+  \qquad s(c)=p+1-\#C_{c,b}(\F_p).
+\]
+For each $c$ choose $\lambda^3=c$. Let $P_c$ be the fraction of starting orbits $x\mu_3$, $x\ne0$, for which $x\mu_3$ and $\lambda x\mu_3$ have opposite ordinate types on $y^2=x^3+b$. Reversing the pair does not change this fraction. Both $P_c$ and $s(c)$ thus make sense on $\mathcal C_p$. Write $\overline P_p$ and $\overline s_p$ for their means, counting each class once.
+
+\begin{theorem}[Class averages]\label{thm:classmean}
+Let $a_p=p+1-\#E_1(\F_p)$ for $E_1:y^2=x^3+1$ and let $\eta_p=[p\equiv1\bmod12]$. Then
+\begin{equation}\label{eq:classmean}
+ |\mathcal C_p|=\frac{p-7+6\eta_p}{12},
+ \qquad
+ \overline s_p=\frac{a_p^2+(2-6\eta_p)a_p+6-2p}{p-7+6\eta_p}.
+\end{equation}
+The average mixed fraction satisfies
+\begin{equation}\label{eq:classbias}
+  2(p-1)(\overline P_p-\tfrac12)=\overline s_p+2
+  =\begin{cases}
+     (a_p-2)^2/(p-1) & p\equiv1\pmod{12},\\
+     (a_p-2)(a_p+4)/(p-7) & p\equiv7\pmod{12}.
+   \end{cases}
+\end{equation}
+In particular $\overline P_p\ge1/2$. Equality holds exactly when $p=1+3m^2$ or $p=4+3m^2$ for some integer $m$.
+\end{theorem}
+
+\begin{proof}
+\emph{Count all scales first.}
+Let $G=(\F_p^\times)^3$, $H=(\F_p^\times)^6$ and $h=|H|=(p-1)/6$. For the quadratic character $\chi$, extended by $\chi(0)=0$, put
+\[
+ f(u)=\chi(b+u),\qquad S=\sum_{u\in G}f(u),\qquad
+ D=\sum_{u\in G}\chi(u)f(u),\qquad R(c)=\sum_{u\in G}f(u)f(cu).
+\]
+Since $-1$ is a cube and $b$ is not, $f$ takes values $\pm1$ on $G$. For $c\in H\setminus\{1\}$ there are two points each at zero and infinity, and three abscissae for every $u=x^3\in G$. Hence
+\[
+ s(c)=-2-3R(c),\qquad P_c=\frac{|G|-R(c)}{2|G|}
+                =\frac12+\frac{s(c)+2}{2(p-1)} .
+\]
+This is the count in~\eqref{eq:markedmixed} for a general noncube base and a sixth-power scale.
+
+As $(c,u)$ runs through $H\times G$, the pairs $(u,cu)$ run once through all ordered pairs in the same coset of $H$ in $G$. The sums of $f$ on the two cosets are $(S+D)/2$ and $(S-D)/2$, so $\sum_{c\in H} R(c)=(S^2+D^2)/2$. The singular scale $1$ contributes $R(1)=2h$. Removing it gives
+\begin{equation}\label{eq:scalesum}
+ \sum_{c\in H\setminus\{1\}}s(c)=4h+2-\tfrac32(S^2+D^2).
+\end{equation}
+
+\emph{Three cubic twists.}
+Set $Z_t=-\sum_{x\in\F_p}\chi(1+tx^3)$ for $t\ne0$. It is constant on each cube coset. Denote the three values by $a=Z_1=a_p$, $u=Z_{1/b}$ and $v=Z_{1/b^2}$. Counting preimages under cubing gives $3S=-\chi(b)(1+u)$. Also
+\[
+ 3D=\sum_{x\ne0}\chi\bigl(x^3(b+x^3)\bigr)
+     =\sum_{z\ne0}\chi(z^3+b^2)=-1-v ,
+ \qquad z=b/x,
+\]
+since the arguments of $\chi$ in the two sums differ by the square $(b/x^3)^2$.
+
+We claim that
+\begin{equation}\label{eq:twistmoments}
+                     a+u+v=0,\qquad a^2+u^2+v^2=6p .
+\end{equation}
+Include $t=0$ temporarily, so that $Z_0=-p$. In the sum of $-Z_t$ over all $t$, the term $x=0$ contributes $p$ and each $x\ne0$ contributes zero. This proves the first assertion. For the second, expand $\sum_t Z_t^2$ in $x,y$. The inner sum is
+\[
+ \sum_{t\in\F_p}\chi\bigl((1+tx^3)(1+ty^3)\bigr)
+    =p[x^3=y^3]-\chi(x)\chi(y).
+\]
+For distinct nonzero cubes, the ratio $(1+tx^3)/(1+ty^3)$ takes all finite values except $x^3/y^3$ as $t$ runs over the field off the pole. Equal nonzero cubes give $p-1$ directly. When one cube is zero the sum is zero unless both are zero, in which case it is $p$. Summing over $x,y$ kills the character term. There are $1+3(p-1)$ pairs with equal cubes, so
+\[
+ \sum_{t\ne0} Z_t^2=p\bigl(1+3(p-1)\bigr)-p^2=2p(p-1).
+\]
+Each cube coset has $(p-1)/3$ elements, which proves~\eqref{eq:twistmoments}. Substituting in~\eqref{eq:scalesum} now gives
+\[
+ \sum_{c\in H\setminus\{1\}}s(c)
+  =4h+2-\frac{(1+u)^2+(1+v)^2}{6}
+  =\frac{a^2+2a+6-2p}{6}.
+\]
+
+\emph{Pass to geometric classes.}
+The only possible singleton under inversion is $-1$, present exactly when $\eta_p=1$. At this scale the parameter $A=r^3+r^{-3}$ of the elliptic quotient is zero. In the proof of Theorem~\ref{thm:ordinarymultiplicity} we saw that $H_0$ is $2$-isogenous to $Y^2=X^3+64$, which becomes $E_1$ under $X=4x$, $Y=8y$. Thus $s(-1)=-a$. Adding the singleton once more before halving yields
+\[
+ 2|\mathcal C_p|=h-1+\eta_p,\qquad
+ 2\sum_{[c]\in\mathcal C_p}s(c)
+    =\frac{a^2+2a+6-2p}{6}-\eta_p a .
+\]
+This proves~\eqref{eq:classmean}, and completing the square or factoring gives~\eqref{eq:classbias}.
+
+\emph{The equality cases.}
+The three roots of $x^3+1$ are rational and $(0,1)$ is a flex of order three. Hence $12\mid\#E_1(\F_p)$ and $a\equiv p+1\bmod12$. In the second line of~\eqref{eq:classbias} this forces $a\le-4$ or $a\ge8$. Equality in the two cases occurs at $a=2$ and $a=-4$, respectively.
+
+The order-three automorphism of $E_1$ gives $p=(a/2)^2+3m^2$ by the discriminant argument in Theorem~\ref{thm:ordinarymultiplicity}. That proof also gives uniqueness of $(a/2)^2$ in such representations. If $p=1+3m^2$ then $m$ is even, $p\equiv1\bmod12$ and the congruence selects $a=2$. If $p=4+3m^2$ then $m$ is odd, $p\equiv7\bmod12$ and it selects $a=-4$.
+\end{proof}
+
+At $p=31$ the two traces are $4$ and $-8$. They give mixed fractions $6/10$ and $4/10$, whose mean is exactly one half. At $p=37$ the table in the introduction gives $\overline P_{37}=5/9$. The two prime forms in the theorem give only $O(\sqrt X)$ equality cases up to $X$.
+
+\paragraph{A first moment of class numbers.}
+Write $n=p-(s/2)^2$ and sum over $s\equiv-(p+1)\bmod12$ with $s^2<4p$, including $n=3$ if it occurs. Then
+\begin{equation}\label{eq:hurwitzmoment}
+ \sum_s s\bigl(H(-n)+3H(-n/9)\bigr)=\frac{a_p^2+6-2p}{6}.
+\end{equation}
+Indeed, $s=-a_p$ satisfies the congruence and is the unique index with $\delta_n=1$, by the same norm representation and sign argument. Multiply the formula for $2M_p(s)$ by $s$ and sum. The term $-a_p(\eta_p-1/3)$ cancels the linear term in twice the class sum, leaving~\eqref{eq:hurwitzmoment}.
+
+\newpage
+\subsection{Two ways to sample the traces}\label{sec:tracelaws}
+A trace can be of order $\sqrt p$, while~\eqref{eq:classmean} and Hasse's bound show that its class average stays bounded. These two scales give different limiting distributions.
+
+\begin{theorem}[Traces within fields and means across primes]\label{thm:tracelaws}
+Let $p$ run through primes greater than seven congruent to one modulo three. At each prime choose any noncube base.
+\begin{enumerate}
+\item As $p\to\infty$, the empirical measure giving mass $1/|\mathcal C_p|$ to $s(c)/\sqrt p$ for each $[c]\in\mathcal C_p$ converges weakly to the semicircle measure
+\[
+                        \frac{\sqrt{4-x^2}}{2\pi}\,dx,\qquad -2<x<2.
+\]
+\item Give equal mass to the primes $p\le X$ in this progression. As $X\to\infty$, the unscaled means $\overline s_p$ converge in distribution to the arcsine measure
+\[
+                        \frac{dx}{\pi\sqrt{4-x^2}},\qquad -2<x<2.
+\]
+In particular, positive and negative means each have relative density $1/2$. The rescaled excess $(p-1)(\overline P_p-1/2)$ has limiting density $1/(\pi\sqrt{y(2-y)})$ on $0<y<2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Vary the geometric class.}
+Let $C_j$ denote the cyclic group of order $j$. For a finite abelian group $B$, let $W_B(t)$ be the sum of $1/|\operatorname{Aut}_{\F_p}(E)|$ over $\F_p$-isomorphism classes of elliptic curves of trace $t$ with $B\hookrightarrow E(\F_p)$. Put $B_1=C_2\times C_6$ and $B_2=C_6\times C_6$. The marking argument in Theorem~\ref{thm:ordinarymultiplicity} gives, for any bounded continuous $g$,
+\begin{equation}\label{eq:massidentity}
+\begin{aligned}
+ \sum_{[c]\in\mathcal C_p}g\left(\frac{s(c)}{\sqrt p}\right)
+   &=\sum_t\bigl(W_{B_1}(t)+3W_{B_2}(t)\bigr)g\left(\frac{-t}{\sqrt p}\right)\\
+   &\quad+\frac{\eta_p-1/3}{2}\,g\left(\frac{-a_p}{\sqrt p}\right).
+\end{aligned}
+\end{equation}
+Indeed, full rational two-torsion and a nonzero rational point of order three give $B_1$. There are two choices of that point, or eight in the presence of $B_2$. Halving the mass of marks gives weights one and four. The excluded flex marks and the possible singleton both affect only $s=-a_p$, accounting for the last term.
+
+By Kaplan and Petrow~\cite[Cor.~1]{kaplanpetrow}, the elliptic traces $t/\sqrt p$ for each subgroup, normalized by the corresponding total mass, tend to the semicircle law. The orders of both subgroups are prime to $p$, and $p\equiv1\bmod6$ satisfies the congruence for both smaller invariant factors, $2$ and $6$. Reflection leaves the limiting measure unchanged. The two normalized measures have the same limit, so every convex combination does too. Taking $g=1$ in~\eqref{eq:massidentity} shows that their combined unnormalized mass differs from $|\mathcal C_p|$ by at most $1/3$. The single correction therefore disappears after normalization.
+
+\emph{Vary the prime.}
+Write $a_p=2\sqrt p\cos\theta_p$ with $0\le\theta_p\le\pi$. Equation~\eqref{eq:classmean} gives
+\[
+  \overline s_p=\frac{a_p^2}{p}-2+O(p^{-1/2})
+               =2\cos(2\theta_p)+O(p^{-1/2}).
+\]
+The curve $E_1$ has complex multiplication by $\mathbb Z[\zeta_3]$. The primes under consideration split in $\mathbb Q(\sqrt{-3})$. At these primes the angles $\theta_p$ are equidistributed on $[0,\pi]$ by Hecke equidistribution for CM elliptic curves~\cite[\S2.4]{sutherlandst}. Doubling the angle and taking twice its cosine gives the stated arcsine law. The vanishing error does not change the weak limit. The limit has no atom at zero, and~\eqref{eq:classbias} gives the last assertion by the change of variables $y=1+x/2$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/trace_distributions.pdf}
+\caption{The same 250 primes $1000<p\le5000$, $p\equiv1\bmod3$, enter both panels with equal weight. On the left each prime contributes its distribution over classes, with the semicircle density overlaid. On the right each prime contributes one class mean, with bin averages of the limiting arcsine density. Finite-prime means can exceed $2$.}\label{fig:tracelaws}
+\end{figure}
+
+\paragraph{Numerical checks.}
+The program \id{trace_statistics.py} counts points for both noncube cosets on $64{,}272$ geometric classes across all $329$ eligible primes through $5000$. Reduced binary quadratic forms give an independent check of every multiplicity and of~\eqref{eq:hurwitzmoment}, including the boundary $n=3$. For example, at $p=19$ the index $s=-8$ contributes $-8/3$ to that sum although $M_{19}(-8)=0$. Exactly $22$ primes in the census give $\overline P_p=1/2$. Through $p=127$ the program also checks~\eqref{eq:massidentity} trace by trace using all nonsingular short Weierstrass equations. Dividing the model counts by $p-1$ gives the automorphism weights. Figure~\ref{fig:tracelaws} uses the $61{,}245$ classes in the indicated subrange.
+
+\subsection{The complete sixth-power spectrum at the secp256k1 prime}\label{sec:spectrum}
+We return to $p=2^{256}-2^{32}-977$ and $b=7$. Here $p-3\equiv12\pmod{16}$ cannot be a square, so the exceptional boundary disappears. With $s=12j+4$, the Hasse interval is exactly $|j|\le(2^{128}-4)/6$. Corollary~\ref{cor:allmarked} therefore gives exactly $(2^{128}-1)/3$ distinct zeta numerators in this family, one for each such $j$. For any one of them the theorem counts its geometric classes.
 
 One multiplicity can be evaluated at the full prime using only five prime factors. In $p=x^2+3y^2$ choose $y>0$ and $x\equiv1\pmod3$, so that the trace $s=-2x$ has $s/2\equiv2\pmod3$. This gives
 \[
@@ -959,7 +1145,7 @@ Table~\ref{tab:scope} identifies the part of each numbered result checked by Lea
 
 \begin{table}[htbp]\centering\small
 \caption{Proof dependencies by statement. References in the last column name inputs to the indicated steps.}\label{tab:scope}
-\begin{tabular}{@{}p{.17\linewidth}p{.37\linewidth}p{.39\linewidth}@{}}\toprule
+\begin{tabular}{@{}p{.17\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}@{}}\toprule
 Statement & Checked in Lean & Paper argument or imported input\\\midrule
 \ref{thm:class}, \ref{cor:threshold} & Subtotal criterion, collinearity and mixed-block sizes & Plane-section interpretation by divisors.\\
 \ref{thm:counts}, \ref{cor:limit} & Finite-group counts through degree four and limiting constants & Identification with sections; Hasse and torsion bounds.\\
@@ -973,9 +1159,11 @@ Statement & Checked in Lean & Paper argument or imported input\\\midrule
 \ref{cor:twistdegrees}, \ref{cor:splittwists} & Twist comparisons and zero-trace criterion & Passage to zeta functions via extension counts.\\
 \ref{cor:exceptionalcount} & Rational root set and emptiness for $p\equiv7\pmod{12}$ & Karl--Morton, Theorem~3(a), for the class number.\\
 \ref{thm:ordinarymultiplicity} & Flex normalization, parameter fibers, orbit and class-sum identities & Marked-model correspondence, Waterhouse and Kaplan--Petrow counts, CM at the singleton.\\
-\ref{cor:sparsefamily} & Sparse response-set incidence bound & Capacity of sixteen by opposite signings.\\
+\ref{thm:classmean} & Autocorrelations, twist sums, class-sum algebra and bias from the trace congruence & Geometric interpretation, singleton trace and norm representation.\\
+\ref{thm:tracelaws} & No formalization & Marked elliptic masses, Kaplan--Petrow and CM equidistribution.\\
+\ref{cor:explicitfiber} & Eight scales, numerator and counts in every extension & Geometric distinction by the branch-set argument.\\
 \ref{thm:labeled} & Target-sign symmetry and union bound & Enumeration and sizes of the affine slices.\\
-\ref{cor:explicitfiber} & Eight scales, numerator and counts in every extension & Geometric distinction by the branch-set argument.\\\bottomrule
+\ref{cor:sparsefamily} & Sparse response-set incidence bound & Capacity of sixteen by opposite signings.\\\bottomrule
 \end{tabular}
 \end{table}
 
@@ -1025,6 +1213,7 @@ An elementary formal proof of the group law on Weierstrass elliptic curves in an
 \bibitem{schoofcubic} R.~Schoof. Nonsingular plane cubic curves over finite fields. \emph{J. Combin. Theory Ser.~A} 46 (1987), 183--211. \url{https://doi.org/10.1016/0097-3165(87)90003-3}.
 \bibitem{kaplanpetrow} N.~Kaplan and I.~Petrow. Elliptic curves over a finite field and the trace formula. \emph{Proc. Lond. Math. Soc.} (3) 115 (2017), 1317--1372. \url{https://arxiv.org/abs/1510.03980}.
 \bibitem{cox} D.~A. Cox. \emph{Primes of the Form $x^2+ny^2$}. 2nd ed., Wiley, 2013.
+\bibitem{sutherlandst} A.~V. Sutherland. Sato--Tate distributions. \emph{Contemporary Mathematics} 740 (2019), \S2.4. \url{https://doi.org/10.1090/conm/740/14904}.
 \bibitem{sutherlandcm} A.~V. Sutherland. Accelerating the CM method. \emph{LMS J. Comput. Math.} 15 (2012), 172--204. \url{https://arxiv.org/abs/1009.1082}.
 \bibitem{wegener} I.~Wegener. On separating systems whose elements are sets of at most $k$ elements. \emph{Discrete Math.} (1979). \url{https://doi.org/10.1016/0012-365X(79)90101-8}.
 \end{thebibliography}

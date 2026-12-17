@@ -99,5 +99,6 @@ import TraceCriterion.SupportHistogram
 import TraceCriterion.TargetHistogramSymmetry
 import TraceCriterion.ThinTracePrimes
 import TraceCriterion.TraceEvaluations
+import TraceCriterion.TraceMean
 import TraceCriterion.UnsignedTriples
 import TraceCriterion.WeilTraceReconstruction

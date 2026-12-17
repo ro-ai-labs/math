@@ -9,10 +9,10 @@ This repository collects **eighteen mathematics research manuscripts** (`00`–`
 
 - [`preprints/explicit-class-field-theory/`](preprints/explicit-class-field-theory/) — **Papers 07–11, 13–15, 17** (Hilbert's 12th problem, overconvergent $p$-adic cocycles, Gross–Stark / Stark–Heegner units, Coleman/elliptic-gamma reciprocity, higher-rank $\mathrm{SL}_3/\mathrm{SL}_4$ class fields, congruence rigidity)
 - [`preprints/automorphic-cohomology/`](preprints/automorphic-cohomology/) — **Papers 02–06, 16** (Sczech Eisenstein cocycles, Bianchi cohomology cup products & BSD/torsion, higher-rank $\mathrm{SL}_3$ cocycles, Iwahori cohomology & unitary Galois towers)
-- [`preprints/algebraic-geometry/`](preprints/algebraic-geometry/) — **Paper 00** (mixed conic sections on elliptic curves and traces in a genus-two family)
+- [`preprints/algebraic-geometry/`](preprints/algebraic-geometry/) — **Paper 00** (mixed conics, genus-two traces and their distributions)
 - [`preprints/computational-cryptography/`](preprints/computational-cryptography/) — **Papers 01, 12** (classical ECDLP obstructions and conditional deterministic tensor-contraction reductions)
 
-Across **Papers 00–12**, CI continuously audits `13` isolated Lean 4.36.0 packages (`144` zero-`sorry` proof modules, `7,998` kernel-checked theorem declarations, standard axioms only, zero `native_decide`), together with Palomar / [`comparator`](https://github.com/leanprover/comparator) specifications and deterministic Python verification suites (`49` SHA-256-certified datasets, `74` automated tests, `14` publication vector figures). **Papers 13–17** extend the research program with independent standalone Lean 4.36.0 formalizations, exact characteristic-$0$ / C+OpenMP / CUDA verification suites, and compact cryptographic witness bundles in each directory.
+Across **Papers 00–12**, CI continuously audits `13` isolated Lean 4.36.0 packages (`145` zero-`sorry` proof modules, `8,031` kernel-checked theorem declarations, standard axioms only, zero `native_decide`), together with Palomar / [`comparator`](https://github.com/leanprover/comparator) specifications and deterministic Python verification suites (`49` SHA-256-certified datasets, `74` automated tests, `15` publication vector figures). **Papers 13–17** extend the research program with independent standalone Lean 4.36.0 formalizations, exact characteristic-$0$ / C+OpenMP / CUDA verification suites, and compact cryptographic witness bundles in each directory.
 
 ---
 
@@ -49,7 +49,7 @@ See [`CONTENTS.md`](CONTENTS.md) for detailed abstracts and theorem summaries fo
 
 | # | Manuscript | Format & Figures | Isolated Lean 4 Package (`v4.36.0`) | Lake Dependency | Python Verification |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| **00** | [**Counting mixed conic sections on elliptic curves and traces in a genus-two family**](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/README.md) | [PDF](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/paper.pdf) · [TeX](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/paper.tex) · [HTML](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/visual_explainer/index.html) | [`lean/`](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/lean/lakefile.toml) (`118` modules, `3,480` kernel decls) | `mathlib` | [`paper0_conic_sections/`](python/paper0_conic_sections/) (`7,398` models) |
+| **00** | [**From mixed conic sections to genus-two zeta functions**](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/README.md) | [PDF](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/paper.pdf) · [TeX](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/paper.tex) · [HTML](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/visual_explainer/index.html) · [Distributions](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/figures/trace_distributions.pdf) | [`lean/`](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/lean/lakefile.toml) (`119` modules, `3,513` kernel decls) | `mathlib` | [`paper0_conic_sections/`](python/paper0_conic_sections/) (`7,398` models) · [Class means](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/trace_statistics.py) |
 
 ### Computational Cryptography (`preprints/computational-cryptography/`)
 

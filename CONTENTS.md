@@ -1,17 +1,18 @@
 # Manuscript Catalogue (`CONTENTS.md`)
 
-**13 isolated per-paper directories · 14 publication figures · 13 isolated Lean 4.36.0 Lake packages (`144` zero-`sorry` proof modules, `7,998` kernel theorem declarations) · 49 SHA-256-certified datasets · 74 automated tests.**
+**13 isolated per-paper directories · 15 publication figures · 13 isolated Lean 4.36.0 Lake packages (`145` zero-`sorry` proof modules, `8,031` kernel theorem declarations) · 49 SHA-256-certified datasets · 74 automated tests.**
 
 ---
 
-## 00. Counting mixed conic sections on elliptic curves and traces in a genus-two family
+## 00. From mixed conic sections to genus-two zeta functions
 
 - **Directory:** [`preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/`](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/README.md)
 - **Files:** [PDF](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/paper.pdf) · [LaTeX](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/paper.tex) · [Proof index](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/FORMAL_PROOFS.txt) · [Prior-art audit](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/prior_art_audit.txt) · [Interactive visual explainer](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/visual_explainer/index.html)
-- **Lean 4 (isolated package `paper00`):** [`lean/TraceCriterion.lean`](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/lean/TraceCriterion.lean) (`118` modules, `3,480` kernel theorem declarations, audited by [`lean/scripts/Audit.lean`](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/lean/scripts/Audit.lean); depends only on `mathlib`)
+- **Lean 4 (isolated package `paper00`):** [`lean/TraceCriterion.lean`](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/lean/TraceCriterion.lean) (`119` modules, `3,513` kernel theorem declarations, audited by [`lean/scripts/Audit.lean`](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/lean/scripts/Audit.lean); depends only on `mathlib`)
 - **Python verification:** [`python/paper0_conic_sections/sextic_zeta_reconstruction.py`](python/paper0_conic_sections/sextic_zeta_reconstruction.py) (`7,398` models, `14,796` direct point counts)
+- [Trace statistics](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/trace_statistics.py) · [Class multiplicities](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/trace_statistics.csv) · [Distribution figure](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/figures/trace_distributions.pdf)
 
-**Summary:** Characterizes when six points with rational abscissae on an elliptic curve form a reducible conic, counts these configurations over finite fields, relates their distribution on `secp256k1` to point counts and all-degree zeta series on a family of genus-two curves, and proves that four geometrically distinct genus-two curves have identical point counts over every finite extension of the `secp256k1` base field.
+The rational subtotal detects exactly when a mixed conic splits. Two rotation orbits lead to a genus-two family in which one point count determines the zeta function at sixth-power scales and noncube base. Hurwitz class numbers give the multiplicity of each trace. A single elliptic curve controls the mean over geometric classes and explains when exactly half the pairs are mixed on average. The final comparison gives a semicircle law within fields and an arcsine law across split primes. The census checks 64,272 geometric classes over 329 primes.
 
 ---
 

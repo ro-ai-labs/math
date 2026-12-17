@@ -1,11 +1,11 @@
-Lean proof index for “Conic sections of elliptic curves with rational abscissae”
+Lean proof index for “From mixed conic sections to genus-two zeta functions”
 
-Build with the pinned Lean and mathlib versions in the ancillary directory.
-Run lake build, then lake env lean AuditPaper.lean to check every theorem in
-the imported project modules, including auxiliary theorems, for undeclared
-logical assumptions. The audit accepts propext, Classical.choice and
-Quot.sound. The other Audit*.lean files print the transitive dependencies of
-named results. The README gives the certificate-replay and census commands.
+From the lean directory run
+    lake build TraceCriterion TraceCriterion.NonsquareMarkedQuotient TraceCriterion.RotationPairAgreement
+    lake env lean scripts/Audit.lean
+The audit checks the theorems in the imported project modules, including
+auxiliary theorems. It accepts propext, Classical.choice and Quot.sound.
+The README gives the census commands.
 
 Section 2. Classification
   TraceCriterion.Results.mixed_six_conic_irreducible_iff proves the geometric
@@ -363,7 +363,7 @@ Section 4.5. Recovering every scale from one coefficient
   at every nonzero nonidentity cubed scale, for every positive degree.
   This classification requires no Weil or elliptic-quotient hypotheses.
 
-Section 4. Multiplicity of a prescribed trace at sixth-power scales
+Section 4.6. Multiplicity of a prescribed trace at sixth-power scales
   OrdinaryTraceMultiplicity.flex_normal_form, origin_three_torsion_iff and
   normalized_discriminant give the translation to the marked Weierstrass
   model, its flex test in mathlib's point group, and its discriminant.
@@ -417,7 +417,31 @@ Section 4. Multiplicity of a prescribed trace at sixth-power scales
   ordered branch triples recovers all 3,528 geometric classes. Replay with
     python3 sextic_zeta_reconstruction.py --ordinary-traces
 
-Section 4. Four explicit geometric classes at the prescribed trace
+Section 4.7. The mean trace and the fraction of mixed pairs
+  In TraceCriterion.TraceMean, sum_correlation and even_correlation
+  evaluate the ordinary and sign-weighted sums on a finite group.
+  scale_sum removes the singular identity scale using the specified
+  group and kernel sizes and the sign condition on the summands.
+  twist_sum and twist_square_sum prove the two total character sums.
+  twist_pair includes the diagonal and the pairs with a zero coordinate.
+  twist_moments deduces the two identities for three representatives
+  given the cube-coset covering hypothesis.
+  class_sum proves the integer first-moment formula given the group
+  size, twist identities, two squared character sums, scale sum and
+  reciprocal orbit count with the fixed-point correction. The bias
+  theorem derives nonnegativity and the two equality traces from the
+  class count, trace total and congruence. Their interpretation via
+  elliptic quotients and the characterization by prime forms are
+  paper arguments. The Hurwitz first moment follows in the text.
+
+Section 4.8. Two ways to sample the traces
+  The transfer of elliptic masses and both limiting laws are proved
+  in the manuscript using Kaplan–Petrow and CM equidistribution.
+  No formalization of these analytic results is claimed. The program
+  trace_statistics.py checks the exact counts through 5000 and the
+  subgroup masses through 127. Its plots illustrate the limits.
+
+Section 4.9. Four explicit geometric classes at the prescribed trace
   SquareScaleQuotients.twice_ground_trace proves twice the actual projective
   genus-two trace equals minus the sum of the two elliptic traces, by
   finite-field character sums at every smooth sixth power and noncube base.

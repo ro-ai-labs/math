@@ -32,6 +32,12 @@ jobs:
         working-directory: python
         run: pip install -e ".[dev]"
 
+      - name: Reproduce Paper 00 trace statistics and check the class-number formulas
+        working-directory: preprints/algebraic-geometry/00-mixed-conic-sections-genus-two
+        run: |
+          python3 -I trace_statistics.py --output-dir "$RUNNER_TEMP/paper00"
+          cmp trace_statistics.csv "$RUNNER_TEMP/paper00/trace_statistics.csv"
+
       - name: Verify Paper 02 standalone zero-dependency verifier (isolated Python stdlib)
         run: python3 -I preprints/automorphic-cohomology/02-holomorphic-elliptic-reciprocity/verify_paper02.py --quick
 
