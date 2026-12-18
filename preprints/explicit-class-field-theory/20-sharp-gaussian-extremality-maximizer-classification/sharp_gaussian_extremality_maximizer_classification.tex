@@ -1,0 +1,670 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Nm}{\mathrm{N}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\Gmod}{G_8}
+\newcommand{\red}{\rho}
+\raggedbottom
+
+\title[Sharp Gaussian Extremality, Maximizer Classification, and the 4/5 Gap]{Sharp Extremality, Complete Maximizer Classification, and the \texorpdfstring{$4/5$}{4/5} Spectral Gap for Gaussian Elliptic Reciprocity Symbols}
+
+\author{Gemini 4 Neon and OpenAI GPT Astra 6.3}
+\thanks{Research directed by Mihai Cvasnievschi. No human coauthor is claimed; any future submission to a venue requiring human authorship would be prepared by a human author separately.}
+
+\begin{document}
+
+\begin{abstract}
+Let $\cK_+(k, c) \in \ZZ$ be the Gaussian elliptic-unit reciprocity symbol attached to $E_{-4} : y^2 = x^3 - x$ for primary moduli $c = r + si \equiv 1 \pmod{2(1+i)}$ and coprime residue classes $k \in (\ZZ[i]/c\ZZ[i])^\times$. While Paper~07 established the global half-square-root bound $|\cK_+(k, c)| < \sqrt{\Nm(c)}/2$, the sharp piecewise extremality conjecture $\max_k |\cK_+(k, c)| = M(c) := \max\bigl(|s|/2,\, |r-s-1|/4,\, |-r-s+1|/4\bigr)$ and the classification of its extremal classes remained open. We resolve both problems completely and determine the exact second-tier spectral gap.
+
+First, lifting the $128$-scaled Sczech map $W_{128}$ to a state-indexed $1$-cocycle on $\SL_2(\ZZ[i])$ with states indexed by the full $384$-element group $\Gmod = \SL_2(\ZZ[i]/(2+2i))$, we derive exact $O(1)$ closed-form generator laws $4s_g = \delta(ab)+\delta(cd)$ and $4L_g = L_{\mathrm{col}}(a, c)$, establish global $1/4$-integrality $W_{128,g}(P) = (32\,W_{4,g}(P), 0)$, prove that $4L_g$ takes values strictly in the $7$-element set $\{(0,0),(0,\pm 2),(\pm 1,\pm 1)\}$ (with exact counts $192$ and $6 \times 32$, never $(\pm 2, 0)$) and vanishes on all $16$ odd-odd first columns, and prove an $8$-fold left symmetry $H_8 = \langle S, D_i \rangle$ partitioning the $384$ states into exactly $48$ orbits. Second, defining the normalized remainder $F_g(P) = W_{4,g}(P)/4 - L_g(a/c) - L_{g\red(P)}(d/c)$ where $\red(P) := \operatorname{mod}_8(P)$, we prove the global bound $|F_g(P)| \le \sqrt{\Nm(c)}$ for all $g \in \Gmod$ and all $P \in \SL_2(\ZZ[i])$ with $c \neq 0$, combining an exact $S$-step recurrence with pure-kernel certification of $1 \le \Nm(c) \le 20$ ($5{,}808$ orbit-reduced evaluations) yielding exact sharp small-norm maxima $1/4, 3/4, 3/2, 6/5$ at $\Nm(c) = 1, 2, 4, 5$. Third, pairing a self-contained elementary $\ZZ[i]$-lattice shortest-vector theorem $(\Nm(n) + \Nm(r'))^2 \le 2\,\Nm(c)$ with an exact matrix splitting identity and a unified $3$-term factorization giving all $12$ closed forms for $n \in \{\pm 1, \pm i, \pm 1 \pm i, \pm 2, \pm 2i\}$, we uncover an infinite non-unit maximizer family at $(\pm 2i)^{-1}$ on $|s| \le 2$ and prove:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+\item \emph{Sharp extremality:} $|\cK_+(k, c)| \le M(c)$ for every primary $c$ with $\Nm(c) \ge 5$ and every $k \in (\ZZ[i]/c)^\times$, with $\max_{u \in \{-1, i, -i\}} |\cK_+(u, c)| = M(c)$ (proved in Lean~4 for all $\Nm(c) \ge 4{,}225$, and exhaustively certified in exact integer arithmetic across all $1{,}655$ moduli / $3{,}094{,}160$ classes in $5 \le \Nm(c) < 4{,}225$).
+\item \emph{Complete maximizer classification and exact $13$ sporadic moduli:} Every maximizer for $\Nm(c) > 289$ lies in the five-class set $S_5(c) = \{-1, i, -i, (2i)^{-1}, (-2i)^{-1}\}$ (pairwise distinct for $\Nm(c) > 9$), partitioning into five explicit geometric regimes of $(r, s)$ with multiplicities strictly in $\{1, 2, 4\}$ (purely Gaussian ring units whenever $|s| \ge 4$). Precisely $13$ primary moduli in all of $\ZZ[i]$ admit maximizers outside $S_5(c)$, terminating at $c = 17$ ($\Nm(c) = 289$).
+\item \emph{Exact $4/5$ second-tier spectral gap:} Unconditionally for every primary $c$ with $\Nm(c) \ge 5$ and every $k \notin S_5(c)$, $|\cK_+(k, c)| \le \frac{4}{5}M(c) + 2\,\Nm(c)^{1/4} + 2$, whose leading slope $4/5$ is attained identically along $c_m = 1 + 20m$ ($m \ge 1$) by $\cK_+((1+2i)^{-1}, c_m) = 4m = \frac{4}{5}M(c_m)$, proving $\limsup_{|c|\to\infty}\max_{k\notin S_5} |\cK_+(k,c)|/M(c) = 4/5$ directly inside the Lean~4 kernel.
+\end{enumerate}
+All asymptotic and universal infinite-family theorems (including $\Nm(c) \ge 4{,}225$, the general residue-class lifting bridge, the $1 \le \Nm(c) \le 20$ base case, the unconditional $4/5$ upper bound, the $c_m = 1+20m$ attaining family, and the exact $\limsup = 4/5$) are machine-checked in Lean~4.36.0 (zero \texttt{sorryAx}, standard axioms only), while the finite census on $5 \le \Nm(c) < 4{,}225$ (including the strict gap on $289 < \Nm(c) < 4{,}225$ and the $13$-modulus sporadic catalog) is certified in exact zero-float, zero-\texttt{assert} Python arithmetic with deterministic SHA-256 replay and a separate second implementation.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Elliptic Dedekind sums, introduced by Sczech~\cite{Sczech1984} and further studied by Ito~\cite{Ito1987a,Ito1987b}, provide the imaginary-quadratic analogue of classical Dedekind sums~\cite{RademacherGrosswald1972}. While recent analytic work has established a normal (Gaussian) limiting distribution for ordinary unweighted elliptic Dedekind sums over $\QQ(\sqrt{-D})$ with $D \in \{2, 7, 11\}$~\cite[Theorem~1.3]{BordignonMinelli2026} (ordinary unweighted sums vanish for $\ZZ[i]$ and $\ZZ[\omega]$), our weighted $2(1+i)$-torsion symbol on $E_{-4}$ lies outside that theorem; its extremal values, exact maximizer spectra, and large-value gaps govern integral lifting and explicit reciprocity in complex multiplication~\cite{Paper02,Paper02Bianchi,Paper03,Paper07}.
+
+For the Gaussian elliptic curve $E_{-4} : y^2 = x^3 - x$ with endomorphism ring $\ZZ[i]$, the companion papers~\cite{Paper02Bianchi,Paper03} constructed the $128$-scaled Sczech map $W_{128} : \SL_2(\ZZ[i]) \to \ZZ[i]$ at conductor $2(1+i)$—which arises as evaluation at the identity state $I$ of a state-indexed $1$-cocycle $\mathcal{W}_{128} : \SL_2(\ZZ[i]) \to \mathrm{Map}(\Gmod, \ZZ[i])$ (Section~\ref{sec:cocycle384}), restricting to a twisted scalar $1$-cocycle in $Z^1(H, \ZZ[i]_\chi)$ on $H := \langle \Gamma(2(1+i)), -I, J \rangle$ with sign character $\chi(P) = +1$ for $\red(P) \in \{\pm I\}$ and $\chi(P) = -1$ for $\red(P) \in \{\pm J\}$ (ordinary scalar additivity holds on $\pm\Gamma(2(1+i))$, though not on all of $\SL_2(\ZZ[i])$)—and Paper~07~\cite{Paper07} proved unconditionally inside the Lean~4 kernel that for every matrix $M \in \SL_2(\ZZ[i])$ whose first column $(a, c)$ consists of \emph{primary} Gaussian integers—meaning $a \equiv c \equiv 1 \pmod{2(1+i)}$, equivalently $r - s \equiv 1 \pmod 4$ and $2 \mid s$ for $c = r + si$—one has $W_{128}(M) = (128\,\cK_+(M), 0)$ with $\cK_+(M) \in \ZZ$ depending only on $a \bmod c$, and
+\begin{equation}\label{eq:paper07-bound}
+4\,\cK_+(a, c)^2 \;<\; \Nm(c), \qquad \text{i.e.,} \qquad |\cK_+(a, c)| \;<\; \frac{\sqrt{\Nm(c)}}{2}.
+\end{equation}
+Because every coprime residue class $k \in (\ZZ[i]/c\ZZ[i])^\times$ lifts to a matrix $M \in \SL_2(\ZZ[i])$ with primary first column $(M_a, c)$ and $M_a \equiv k \pmod c$, and all such lifts evaluate to the same integer $\cK_+(M)$ (Lemma~\ref{lem:cong-inv}, formalized by \texttt{lift\_coprime\_to\_primary\_SL2} and \texttt{exists\_unique\_KPlus\_of\_coprime}), we write $\cK_+(k, c) := \cK_+(M)$ unambiguously on $(\ZZ[i]/c\ZZ[i])^\times$.
+
+Paper~02~\cite{Paper02Bianchi} and Paper~07~\cite{Paper07} also evaluated the unit residues $\cK_+(1, c) = 0$, $\cK_+(-1, c) = s/2$, $\cK_+(i, c) = (r - s - 1)/4$, and $\cK_+(-i, c) = (-r - s + 1)/4$, leaving open the sharp piecewise extremality conjecture
+\begin{equation}\label{eq:M-def}
+\max_{k \in (\ZZ[i]/c)^\times} |\cK_+(k, c)| \;=\; M(c) \;:=\;
+\max\!\left(\frac{|s|}{2},\; \frac{|r - s - 1|}{4},\; \frac{|-r - s + 1|}{4}\right),
+\end{equation}
+together with the classification of all extremal residue classes and the size of the spectral gap below $M(c)$. By contrast with the Eisenstein ring $\ZZ[\omega]$, where for primary moduli $c \equiv 1 \pmod{2\theta}$ coprime to $2\theta$ with $\Nm(c) > 19$ Paper~02~\cite{Paper02} identifies the six maximal invertible residue classes $\{-\eta,\, -2\eta : \eta \in \mu_3\}$—three ring units $-\eta$ of norm $1$ and three norm-$4$ non-units $-2\eta$, all six attaining the maximum simultaneously—the Gaussian symbol exhibits a richer anisotropic regime structure: along the real axis $s = 0$ and the near-real strip $|s| = 2$, the norm-$4$ inverse classes $(\pm 2i)^{-1} \pmod c$ (non-units in $\ZZ[i]$, though invertible modulo $c$) tie the ring-unit maximum $M(c)$ infinitely often, whereas for $\Nm(c) > 289$ and $|s| \ge 4$ every maximizer is a Gaussian ring unit in $\{-1, i, -i\}$ and the multiplicity drops to $1$ or $2$ (the sole exceptions among smaller moduli with $|s| \ge 4$ being the sporadic pair $c = 5 \pm 4i$ of norm $41$, where $1 \mp 2i$ and $(1 \mp 2i)^{-1}$ also attain $M(c) = 2$; Table~\ref{tab:sporadic}).
+
+To state our classification precisely, define for primary $c = r + si$ the mod-$4$ parity indicator $\varepsilon_4(c) \in \{0, 1\}$ and the mod-$8$ sign indicator $\delta_2(c) \in \{-1, 0, 1\}$ by
+\begin{equation}\label{eq:eps-delta-def}
+\varepsilon_4(c) := \begin{cases} 0 & \text{if } 4 \mid s, \\ 1 & \text{if } s \equiv 2 \pmod 4, \end{cases}
+\qquad
+\delta_2(c) := \begin{cases} 0 & \text{if } 4 \mid s, \\ (-1)^{(r - s - 1)/4} & \text{if } s \equiv 2 \pmod 4, \end{cases}
+\end{equation}
+and define the five-class candidate superset
+\[
+S_5(c) \;:=\; \bigl\{-1,\; i,\; -i,\; (2i)^{-1},\; (-2i)^{-1}\bigr\} \;\subset\; (\ZZ[i]/c\ZZ[i])^\times,
+\]
+which is well-defined because $c$ is odd ($\gcd(2i, c) = 1$). Let $\cM(c) := \{k \in (\ZZ[i]/c)^\times : |\cK_+(k, c)| = M(c)\}$ denote the actual maximizer set modulo $c$ (which satisfies $\cM(c) \subseteq S_5(c)$ for all $\Nm(c) > 289$). (For the trivial primary modulus $c = 1$, $M(1) = 0 = |\cK_+(1, 1)|$; henceforth we consider $\Nm(c) \ge 5$.)
+
+\begin{theorem}[Sharp Piecewise Extremality]\label{thm:sharp-ext}
+For every primary Gaussian integer $c = r + si \equiv 1 \pmod{2(1+i)}$ with $\Nm(c) \ge 5$ and every coprime class $k \in (\ZZ[i]/c\ZZ[i])^\times$,
+\[
+|\cK_+(k, c)| \;\le\; M(c) \;=\; \max\!\left(\frac{|s|}{2},\; \frac{|r - s - 1|}{4},\; \frac{|-r - s + 1|}{4}\right),
+\]
+and equality is always attained by at least one unit $u \in \{-1, i, -i\}$, so $\max_{u \in \{-1, i, -i\}} |\cK_+(u, c)| = \max_{k \in (\ZZ[i]/c)^\times} |\cK_+(k, c)| = M(c)$.
+\end{theorem}
+
+\begin{theorem}[Complete Maximizer Classification and Exact $13$ Sporadic Moduli]\label{thm:classification}
+Let $c = r + si \equiv 1 \pmod{2(1+i)}$ be primary with $\Nm(c) \ge 5$.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+\item \emph{Pairwise distinctness of $S_5(c)$:} Whenever $\Nm(c) > 9$, the five classes $-1, i, -i, (2i)^{-1}, (-2i)^{-1}$ are pairwise distinct in $(\ZZ[i]/c\ZZ[i])^\times$.
+\item \emph{Complete five-regime classification for $\Nm(c) > 289$:} Whenever $\Nm(c) > 289$, every maximizer lies in $S_5(c)$, i.e., $\cM(c) \subseteq S_5(c)$, and $\cM(c)$ is determined explicitly by the five exhaustive regimes of $(r, s)$ in Table~\ref{tab:regimes}. In particular:
+\begin{itemize}[leftmargin=1.5em]
+\item If $s = 0$, then $\cM(c) = \{i, -i, (2i)^{-1}, (-2i)^{-1}\}$ (multiplicity $4$).
+\item If $|s| = 2$, then $\cM(c)$ consists of one unit from $\{i, -i\}$ (namely $i$ if $(r-1)s < 0$ and $-i$ if $(r-1)s > 0$) and one norm-$4$ inverse from $\{(2i)^{-1}, (-2i)^{-1}\}$ (namely $(2i)^{-1}$ if $(r-1)\delta_2(c) < 0$ and $(-2i)^{-1}$ if $(r-1)\delta_2(c) > 0$) (multiplicity $2$).
+\item If $|s| \ge 4$, then $\cM(c) \subseteq \{-1, i, -i\}$ consists purely of Gaussian units: a unique unit in $\{i, -i\}$ when $|r-1| > |s|$ (multiplicity $1$), $\{-1\}$ together with that unit when $|r-1| = |s|$ (multiplicity $2$), and $\{-1\}$ alone when $|r-1| < |s|$ (multiplicity $1$).
+\end{itemize}
+Thus $|\cM(c)| \in \{1, 2, 4\}$ for every primary modulus $c$ with $\Nm(c) > 289$.
+\item \emph{Exact catalog of all sporadic moduli ($\Nm(c) \le 289$):} Among all primary moduli $c$ with $\Nm(c) \ge 5$, precisely $13$ moduli admit any maximizer $k \notin S_5(c)$, namely
+\[
+c \;\in\; \bigl\{3 \pm 2i,\; 5 \pm 4i,\; -7,\; 7 \pm 2i,\; 9,\; -11,\; 11 \pm 2i,\; 13,\; 17\bigr\},
+\]
+of norms $13, 41, 49, 53, 81, 121, 125, 169, 289$ respectively (Table~\ref{tab:sporadic}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Exact five-regime classification of the maximizer set $\cM(c) \subseteq S_5(c)$ for all primary moduli $c = r + si$ with $\Nm(c) > 289$. The last column records the exact modulus counts observed in the finite census $289 < \Nm(c) < 4{,}225$ ($1{,}541$ moduli total, $0$ mismatches).}
+\label{tab:regimes}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}cllccr@{}}
+\toprule
+Regime & Condition on $(r, s)$ & Exact maximizer set $\cM(c)$ & Units only? & $|\cM(c)|$ & Count ($289 < \Nm < 4225$) \\
+\midrule
+1 & $s = 0$ & $\{i,\, -i,\, (2i)^{-1},\, (-2i)^{-1}\}$ & No & $4$ & $23$ \\
+2 & $|s| = 2$ & $\{\pm i\}_{\text{aligned}} \cup \{(\pm 2i)^{-1}\}_{\text{aligned}}$ & No & $2$ & $48$ \\
+3 & $|s| \ge 4,\; |r-1| > |s|$ & $\{\pm i\}_{\text{aligned}}$ & Yes & $1$ & $664$ \\
+4 & $|s| \ge 4,\; |r-1| = |s|$ & $\{-1\} \cup \{\pm i\}_{\text{aligned}}$ & Yes & $2$ & $68$ \\
+5 & $|s| \ge 4,\; |r-1| < |s|$ & $\{-1\}$ & Yes & $1$ & $738$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our third main theorem proves the sharp asymptotic second-tier spectral gap outside $S_5(c)$ unconditionally for \emph{all} $\Nm(c) \ge 5$, without any large-norm threshold.
+
+\begin{theorem}[Sharp $4/5$ Second-Tier Spectral Gap]\label{thm:spectral-gap}\leavevmode
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+\item \emph{Universal upper bound (all $\Nm(c) \ge 5$):} For every primary modulus $c$ with $\Nm(c) \ge 5$ and every coprime residue class $k \notin S_5(c)$,
+\begin{equation}\label{eq:four-fifths-upper}
+|\cK_+(k, c)| \;\le\; \frac{4}{5}\,M(c) \;+\; 2\,\Nm(c)^{1/4} \;+\; 2.
+\end{equation}
+Furthermore, $|\cK_+(k, c)| < M(c)$ strictly whenever $\Nm(c) > 289$ and $k \notin S_5(c)$.
+\item \emph{Exact matching infinite family:} For every integer $m \ge 1$, the primary real modulus $c_m = 1 + 20m$ has $M(c_m) = 5m$, the class $k_m \equiv (1+2i)^{-1} \pmod{c_m}$ satisfies $k_m \notin S_5(c_m)$, and
+\begin{equation}\label{eq:four-fifths-attained}
+\cK_+(k_m, c_m) \;=\; 4m \;=\; \frac{4}{5}\,M(c_m).
+\end{equation}
+\item \emph{Exact asymptotic constant:} Consequently,
+\[
+\limsup_{|c| \to \infty}\;\max_{\substack{k \in (\ZZ[i]/c)^\times \\ k \notin S_5(c)}}\;\frac{|\cK_+(k, c)|}{M(c)} \;=\; \frac{4}{5}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\noindent\textbf{Epistemic certification boundary.}
+Every mathematical step of our proof carries a sharp, explicit verification boundary:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Proved 100\% inside the pure Lean~4.36.0 kernel} (package \texttt{paper20}, importing \texttt{Paper7.\allowbreak Gaussian\allowbreak Extremality}; $133/133$ mechanically linked explicit named theorems, $46/46$ structurally verified pinned public definitions, $5/5$ pure-kernel \texttt{by decide} Paper~07 lookup-table equality proofs, $526$ namespace theorems, $1{,}022$ imported declarations, zero \texttt{Paper20} warnings, axioms in \texttt{[propext, Classical.\allowbreak choice, Quot.\allowbreak sound]}, zero \texttt{sorryAx}, zero \texttt{Lean.\allowbreak ofReduceBool}): the entire $384$-state cocycle theory with exact counts and $8 \times 48$ orbit partition (Section~\ref{sec:cocycle384}), the complete $1 \le \Nm(c) \le 20$ normalized remainder base case with sharp attainment at $\Nm \in \{1, 2, 4, 5\}$ and global bound $|F_g(P)| \le \sqrt{\Nm(c)}$ (Section~\ref{sec:remainder}), the self-contained shortest-vector theorem, matrix splitting identity, even-$r'$ vanishing lemma, and sharp norm-$5$ linear functional bound (Section~\ref{sec:splitting}), the general residue-class lifting bridge and all $12$ exact closed forms for $n \in \{\pm 1, \pm i, \pm 1 \pm i, \pm 2, \pm 2i\}$ (Section~\ref{sec:closedforms}), the pairwise distinctness of $S_5(c)$ for all $\Nm(c) > 9$, Theorems~\ref{thm:sharp-ext} and~\ref{thm:classification}(ii) for all $\Nm(c) \ge 4{,}225$, and all infinite-range statements of Theorem~\ref{thm:spectral-gap}(i)--(iii) (namely the universal bound~\eqref{eq:four-fifths-upper} for all $\Nm(c) \ge 5$, strict inequality in~(i) for all $\Nm(c) \ge 4{,}225$, the attaining family~\eqref{eq:four-fifths-attained} for all $m \ge 1$, and the exact $\limsup = 4/5$).
+\item \emph{Certified in exact zero-float Python} (Paper~20's zero-\texttt{assert} scripts \texttt{src/\allowbreak certify\_\allowbreak paper20.\allowbreak py} and \texttt{verify\_\allowbreak paper20.\allowbreak py}, checked automatically by AST inspection inside \texttt{verify\_\allowbreak paper20.py}, cross-checked against Paper~07's Lean tables by exact raw-byte SHA-256 authentication plus a secondary restricted-format lexical parser (with all five tables also proved by pure-kernel \texttt{by decide} theorems in \texttt{Audit.\allowbreak lean}) and pinned by SHA-256; Paper~07's upstream \texttt{symbolic\_\allowbreak tower.\allowbreak py} uses Python \texttt{assert} statements and lies outside Lean): the finite census across all $1{,}655$ primary moduli and $3{,}094{,}160$ coprime residue classes in $5 \le \Nm(c) < 4{,}225$, closing Theorems~\ref{thm:sharp-ext}, \ref{thm:classification}(ii)--(iii), and the strict gap in Theorem~\ref{thm:spectral-gap}(i) on $289 < \Nm(c) < 4{,}225$, establishing the exact $13$-modulus sporadic catalog (Table~\ref{tab:sporadic}), and computing the remaining $8$ exact maxima for $\Nm(c) \in \{8, 9, 10, 13, 16, 17, 18, 20\}$ in Table~\ref{tab:base-case}. In addition to deterministic full-census replay (\texttt{--full}), \texttt{verify\_\allowbreak paper20.py} includes a separate second implementation (alternative quotient coordinates, opposite tie-breaking, explicit matrix completion, centered fundamental square enumeration) cross-checking all $384$ states, all $12$ closed forms ($\Nm \le 300$), all $13$ sporadic moduli, norm-$5$ edge cases, witnesses $c = 37$ and $c = 101$, and all $9$ boundary moduli of norm $4{,}225$ ($25{,}536$ classes).
+\end{itemize}
+As in Paper~07~\cite{Paper07}, the Lean formalization takes Paper~07's embedded $E_{-4}$ generator lookup tables and $27$ initial states \texttt{st11} as its starting point (their derivation from $E_{-4} : Y^2 = 4X^3 - 4X$ over $\QQ(i)$ was verified in exact characteristic-$0$ arithmetic in Paper~07).
+
+\medskip
+\noindent\textbf{Why Paper~07's Voronoi method could not reach sharp extremality.}
+Paper~07 proved $|\cK_+| < \sqrt{\Nm(c)}/2$ alongside the integrality $W_{128}(M) = (128\,\cK_+(M), 0)$ by descending inside $H = \langle \Gamma(2(1+i)), -I, J \rangle$ via a $45$-disk covering of the Voronoi diamond $\{|x|+|y|\le 2\}$. That extremality descent loses a constant factor near the axes ($M(c) \approx |c|/4$ on the real axis versus $|c|/2$ on the imaginary axis), and cannot isolate the five-class candidate locus $S_5(c)$ or classify the exact maximizer set $\cM(c) \subseteq S_5(c)$. Our sharp-extremality and classification argument replaces Paper~07's Voronoi extremality descent by a four-stage architecture—while the Lean formalization still imports Paper~07's \texttt{gaussian\_\allowbreak unconditional\_\allowbreak integrality} (packaged upstream with Paper~07's Voronoi theorem \texttt{gaussian\_\allowbreak unconditional\_\allowbreak integrality\_\allowbreak and\_\allowbreak extremality}) to bridge $W_{4, I}(M) = 4\,\cK_+(M)$: (1)~lifting $W_{128}$ to a state-indexed cocycle on $\SL_2(\ZZ[i])$ with states indexed by the full $384$-element finite group $\Gmod = \SL_2(\ZZ[i]/(2+2i))$; (2)~controlling the global normalized remainder $|F_g(P)| \le |c|$ across all $384$ states; (3)~splitting any primary matrix $M$ as $M = PQ$ through a single $\ZZ[i]$-lattice shortest vector $(n, r')$ with $(\Nm(n) + \Nm(r'))^2 \le 2\Nm(c)$; and (4)~evaluating all small-norm classes $\Nm(n) \in \{1, 2, 4\}$ by a single $3$-term cocycle factorization. Pairing the discrete integrality constraint $L_{1,4}^2 + L_{i,4}^2 \le 4$ on $4L_g$ with the piecewise $\ell^1$ geometry of $M(c)$ directly lowers the norm-$5$ splitting slope from $2/\sqrt{5}$ to the exact $4/5$ second-tier spectral gap with no case explosion.
+
+\section{The \texorpdfstring{$384$}{384}-State Cocycle on \texorpdfstring{$\SL_2(\ZZ[i])$}{SL2(Z[i])} Indexed by \texorpdfstring{$\SL_2(\ZZ[i]/(2+2i))$}{SL2(Z[i]/(2+2i))}}\label{sec:cocycle384}
+
+Let $R_8 := \ZZ[i]/(2+2i)\ZZ[i]$, a finite commutative ring of cardinality $\Nm(2+2i) = 8$. Following Paper~07~\cite{Paper07}, we index $R_8$ by $\mathrm{Fin}\,8$ with canonical representatives
+\[
+0 \leftrightarrow 0,\quad 1 \leftrightarrow 1,\quad 2 \leftrightarrow 2,\quad 3 \leftrightarrow -1,\quad
+4 \leftrightarrow i,\quad 5 \leftrightarrow 1+i,\quad 6 \leftrightarrow -i,\quad 7 \leftrightarrow -1+i.
+\]
+The four units (Gaussian-odd elements) are $R_8^\times = \{1, 3, 4, 6\} \leftrightarrow \{\pm 1, \pm i\}$, while the four non-units (Gaussian-even elements) are $\{0, 2, 5, 7\} \leftrightarrow \{0, 2, 1+i, -1+i\}$, with $\operatorname{idx}_8(z) = 1$ iff $z$ is primary. Complex conjugation on $R_8$ fixes $\{0, 1, 2, 3\}$ and swaps $4 \leftrightarrow 6$ and $5 \leftrightarrow 7$.
+
+Let $\Gmod := \SL_2(R_8)$, and write $\red(P) := \operatorname{mod}_8(P) \in \Gmod$ for componentwise reduction modulo $2+2i$ and $\red(q) := \operatorname{idx}_8(q) \in R_8$ for $q \in \ZZ[i]$; throughout this paper, overbars ($\bar z$, $\bar P$, $\bar g$) denote complex conjugation exclusively. Counting solutions to $ad - bc \equiv 1 \pmod{2+2i}$ row-by-row yields $64$ matrices for each odd $a$ and $32$ for each even $a$, so $|\Gmod| = 4\cdot 64 + 4\cdot 32 = 384$ (\texttt{SL2Mod8.card\_SL2Mod8}, \texttt{allSL2Mod8\_length}, \texttt{allSL2Mod8\_nodup}, \texttt{mem\_allSL2Mod8}). Endow the additive group $\mathrm{Map}(\Gmod, \ZZ[i])$ with the left $\SL_2(\ZZ[i])$-module action $(P \cdot f)(g) := f(g\cdot\red(P))$. For $g \in \Gmod$ and $P \in \SL_2(\ZZ[i])$, define the twisted $128$-scaled Sczech symbol $\mathcal{W}_{128}(P)(g) := W_{128, g}(P)$ by
+\begin{equation}\label{eq:W128g-def}
+W_{128, g}(P) \;:=\; \sum_{(j, u, v, w) \in \texttt{st11}} w \cdot \mathrm{evalMat}\bigl(P,\, j,\, (u, v) \cdot g\bigr) \;\in\; \ZZ[i],
+\end{equation}
+where $\texttt{st11}$ is Paper~07's $27$-term initial state vector on $E_{-4}[2(1+i)]$, $(u, v)\cdot g$ is the right row-vector action of $\Gmod$ on $R_8^2$, and $\mathrm{evalMat}$ is Paper~07's exact state-indexed $\SL_2(\ZZ[i])$ $1$-cocycle. By the cocycle identity of $\mathrm{evalMat}$, $\mathcal{W}_{128} \in Z^1\bigl(\SL_2(\ZZ[i]),\, \mathrm{Map}(\Gmod, \ZZ[i])\bigr)$ satisfies
+\begin{equation}\label{eq:W128g-cocycle}
+W_{128, g}(PQ) \;=\; W_{128, g}(P) \;+\; W_{128, g\cdot\red(P)}(Q) \qquad (g \in \Gmod,\; P, Q \in \SL_2(\ZZ[i])).
+\end{equation}
+Paper~07's scalar function $W_{128}(P) = W_{128, I}(P)$ is evaluation of $\mathcal{W}_{128}(P)$ at $g = I$. On $H := \langle \Gamma(2(1+i)), -I, J \rangle$ (with $J := \bigl(\begin{smallmatrix} 0 & i \\ i & 0 \end{smallmatrix}\bigr)$), defining the sign character $\chi : H \to \{\pm 1\}$ by $\chi(P) := +1$ for $\red(P) \in \{\pm I\}$ and $\chi(P) := -1$ for $\red(P) \in \{\pm J\}$, the restriction $W_{128}|_H$ lies in the twisted scalar cocycle group $Z^1(H, \ZZ[i]_\chi)$, i.e., $W_{128}(PQ) = W_{128}(P) + \chi(P)\,W_{128}(Q)$ (ordinary scalar additivity holds on $\pm\Gamma(2(1+i))$, whereas for $U := T(2)S\,T(2+2i)\,(T(2)S)^{-1} \in \Gamma(2(1+i))$ one has $W_{128}(J) = 0$, $W_{128}(U) = 128$, and $W_{128}(JU) = -128$; on all of $\SL_2(\ZZ[i])$, $W_{128}$ is not a scalar cocycle, e.g., $W_{128}(T(i)) = W_{128}(S) = 0$ whereas $W_{128}(T(i)S) = -32$).
+
+Our first structural discovery is that evaluating~\eqref{eq:W128g-def} on the generators $S = \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr)$ and $T(q) = \bigl(\begin{smallmatrix} 1 & q \\ 0 & 1 \end{smallmatrix}\bigr)$ ($q \in \ZZ[i]$) collapses to exact $O(1)$ closed-form laws across all $384$ states.
+
+\begin{theorem}[Closed-Form $384$-State Generator Laws and Global $1/4$-Integrality]\label{thm:cocycle384}
+Define $\delta : R_8 \to \{-1, 0, 1\}$ by $\delta(i) = -1$, $\delta(-i) = +1$, and $\delta(x) = 0$ otherwise. For $g = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Gmod$, set
+\begin{equation}\label{eq:s-val-formula}
+s_4(g) \;:=\; \delta(ab) + \delta(cd) \;\in\; \{-1, 0, 1\}.
+\end{equation}
+Define $\ell_{\mathrm{pair}} : R_8 \times R_8 \to \ZZ^2$ by setting $\sigma(u) = +1$ for $u \in \{\pm 1\}$, $\sigma(u) = -1$ for $u \in \{\pm i\}$, $\sigma(u) = 0$ for even $u$, and
+\begin{equation}\label{eq:L-col-formula}
+\begin{aligned}
+\ell_{\mathrm{pair}}(u, v) &:= \begin{cases}
+(0,\; 2\sigma(u)) & \text{if } \sigma(u) \neq 0 \text{ and } v = 2, \\
+(-1,\; \sigma(u)) & \text{if } \sigma(u) \neq 0 \text{ and } v = 1+i, \\
+(1,\; \sigma(u)) & \text{if } \sigma(u) \neq 0 \text{ and } v = -1+i, \\
+(0,\; 0) & \text{otherwise},
+\end{cases} \\
+\bigl(L_{1,4}(g),\, L_{i,4}(g)\bigr) &:= \ell_{\mathrm{pair}}(a, c) + \ell_{\mathrm{pair}}(c, a).
+\end{aligned}
+\end{equation}
+Then:
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+\item \emph{Exact generator values:} For every $g \in \Gmod$ and every $q = q_1 + q_2 i \in \ZZ[i]$,
+\[
+W_{128, g}(S) = \bigl(32\,s_4(g),\, 0\bigr),
+\qquad
+W_{128, g}(T(q)) = \bigl(32\,(q_1 L_{1,4}(g) + q_2 L_{i,4}(g)),\, 0\bigr).
+\]
+\item \emph{Global $1/4$-integrality and universal cocycle:} For every $g \in \Gmod$ and $P \in \SL_2(\ZZ[i])$, there is a unique integer $W_{4,g}(P) := \operatorname{Re}(W_{128,g}(P))/32 \in \ZZ$ such that $W_{128, g}(P) = (32\,W_{4,g}(P),\, 0)$, satisfying
+\[
+W_{4,g}(PQ) = W_{4,g}(P) + W_{4, g\cdot\red(P)}(Q),
+\qquad
+W_{4,g}(1) = 0,
+\qquad
+W_{4,g}(D_u) = 0
+\]
+for all diagonal unit matrices $D_u = \operatorname{diag}(u, u^{-1})$ ($u \in \{\pm 1, \pm i\}$), and $W_{4, I}(M) = 4\,\cK_+(M)$ whenever $M \in \SL_2(\ZZ[i])$ has primary first column $(a, c)$.
+\item \emph{Exact generator image and vanishing:} Across the $384$ states of $\Gmod$, $s_4(g)$ takes values $-1, 0, +1$ with exact counts $64, 256, 64$ (so $|s_4(g)| \le 1$). The vector $(L_{1,4}(g), L_{i,4}(g))$ depends symmetrically on the first column $(a, c)$ alone, vanishes on all $16$ odd-odd first columns and all $8$ zero-entry first columns ($192$ states total), and takes values strictly in the $7$-element set
+\begin{equation}\label{eq:L-seven-values}
+\bigl\{(0, 0),\; (0, 2),\; (0, -2),\; (1, 1),\; (1, -1),\; (-1, 1),\; (-1, -1)\bigr\}
+\end{equation}
+(each of the $6$ nonzero vectors occurring $32$ times across $\Gmod$, and $4$ times across the $48$ distinct first columns). In particular, $(L_{1,4}(g))^2 + (L_{i,4}(g))^2 \le 4$ and $(L_{1,4}(g), L_{i,4}(g)) \neq (\pm 2, 0)$ for every $g \in \Gmod$.
+\item \emph{$8$-fold left symmetry and conjugation anti-symmetry:} For every $g \in \Gmod$ and $P \in \SL_2(\ZZ[i])$, with componentwise complex conjugation $\bar g, \bar P$,
+\[
+W_{4, S\cdot g}(P) = W_{4, g}(P), \qquad W_{4, D_i\cdot g}(P) = -W_{4, g}(P), \qquad W_{4, \bar g}(\bar P) = -W_{4, g}(P).
+\]
+Hence, with $J := \bigl(\begin{smallmatrix} 0 & i \\ i & 0 \end{smallmatrix}\bigr) = -D_i S$, the subgroup $H_8 = \langle S, D_i \rangle = \{\pm I, \pm S, \pm D_i, \pm J\} \le \Gmod$ acts on the left through the sign homomorphism $\chi : H_8 \to \{\pm 1\}$ sending $S \mapsto +1$ and $D_i \mapsto -1$ (so $\chi = +1$ on $\{\pm I, \pm S\}$ and $\chi = -1$ on $\{\pm D_i, \pm J\}$, agreeing on $\{\pm I, \pm J\}$ with the sign character of $H$), partitioning $\Gmod$ into $48$ disjoint size-$8$ orbits.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) is a finite identity on the $384$ matrices of $\Gmod$ (for $T(q)$, $\mathrm{stepVal}(T(q))$ is $\ZZ$-linear in $(q_1, q_2)$, so checking $T(1)$ and $T(i)$ suffices), certified directly against Paper~07's \texttt{st11} tables in \texttt{Paper20.\allowbreak StateCocycle384} (\texttt{W128g\_\allowbreak S\_\allowbreak exact}, \texttt{W128g\_\allowbreak T\_\allowbreak exact}). Because $\SL_2(\ZZ[i])$ is generated by $S$ and $T(q)$ via Euclidean word factorization (\texttt{Paper7.\allowbreak wordMat\_\allowbreak factorSL2}), induction on word length using~\eqref{eq:W128g-cocycle} proves $W_{128,g}(P) \in 32\ZZ \times \{0\}$ and the integer cocycle law for $W_{4,g}$ (\texttt{W128g\_\allowbreak eq\_\allowbreak 32\_\allowbreak W4g}, \texttt{W4g\_mul}). Expressing $D_{-1} = S^2$ and $D_{\pm i} = S T(\pm i) S T(\mp i) S T(\pm i)$ yields $W_{4,g}(D_u) = 0$ by direct finite verification over $\Gmod$ (\texttt{W4g\_Du\_zero}). At $g = I$ with primary $(M.a, M.c)$, Paper~07's unconditional integrality gives $(32\,W_{4,I}(M), 0) = W_{128}(M) = (128\,\cK_+(M), 0)$, whence $W_{4,I}(M) = 4\,\cK_+(M)$ (\texttt{W4g\_\allowbreak one\_\allowbreak eq\_\allowbreak four\_\allowbreak KPlus}). Part~(iii) follows directly from~\eqref{eq:s-val-formula}--\eqref{eq:L-col-formula} (\texttt{sVal4\_bound}, \texttt{sVal4\_\allowbreak counts\_\allowbreak exact}, \texttt{LVal4\_\allowbreak norm\_\allowbreak bound}, \texttt{LVal4\_\allowbreak odd\_\allowbreak odd\_\allowbreak zero}, \texttt{LVal4\_\allowbreak seven\_\allowbreak values}, \texttt{LVal4\_\allowbreak counts\_\allowbreak exact}): unimodularity forbids both $a$ and $c$ from being even, and every nonzero branch of $\ell_{\mathrm{pair}}(u, v)$ requires $u$ odd and $v$ even (so all $16$ odd-odd first columns give $(0, 0)$, and at most one of $\ell_{\mathrm{pair}}(a, c)$ and $\ell_{\mathrm{pair}}(c, a)$ is nonzero); the three nonzero branches yield exactly $(0, \pm 2)$ and $(\pm 1, \pm 1)$, with exact state counts $192$ for $(0, 0)$ and $32$ each for the $6$ nonzero vectors. Finally, left multiplication by $S$ preserves $s_4$ and $L_4$, left multiplication by $D_i$ negates both, and complex conjugation negates $s_4$ and $L_{1,4}$ while fixing $L_{i,4}$ (so it negates $q_1 L_{1,4} + q_2 L_{i,4}$ under $q \mapsto \bar q$); propagating along generator words and verifying the exact $8 \times 48 = 384$ disjoint orbit decomposition proves Part~(iv) (\texttt{W4g\_left\_S}, \texttt{W4g\_left\_Di}, \texttt{W4g\_conj}, \texttt{exists\_\allowbreak orbitRep48}, \texttt{orbit\_\allowbreak partition\_\allowbreak 384}).
+\end{proof}
+
+\begin{remark}\label{rem:why-four-fifths}
+The absence of $(\pm 2, 0)$ from the $7$-value image~\eqref{eq:L-seven-values} is a genuine structural anisotropy of $4L_g$, reflecting the fact that $\ell_{\mathrm{pair}}(u, 2) = (0, 2\sigma(u))$ places the factor $2$ strictly in the imaginary coordinate. Independently, as we show in Section~\ref{sec:splitting}, the sharp norm-$5$ splitting slope $4/5 = 0.8$ (improving on the Cauchy--Schwarz constant $2/\sqrt{5} \approx 0.8944$) follows already from the discrete integrality constraint $L_{1,4}^2 + L_{i,4}^2 \le 4$ paired with the piecewise $\ell^1$ geometry of $M(c)$: even a hypothetical slope vector $(\pm 2, 0)$ would satisfy $2|w_1 r + w_2 s| \le 4(|r| + |s|) \le 16\,M(c) + 4$.
+\end{remark}
+
+\section{The Global Normalized Remainder Bound \texorpdfstring{$|F_g(P)| \le \sqrt{\Nm(c)}$}{|F\_g(P)| <= sqrt(N(c))}}\label{sec:remainder}
+
+For $g \in \Gmod$ and $z = z_1 + z_2 i \in \ZZ[i]$, define the real-linear integer functional
+\[
+L_4(g, z) \;:=\; z_1 L_{1,4}(g) + z_2 L_{i,4}(g) \;\in\; \ZZ,
+\]
+and extend $L_g(w) := \frac{1}{4}\bigl(\operatorname{Re}(w) L_{1,4}(g) + \operatorname{Im}(w) L_{i,4}(g)\bigr)$ to $w \in \CC$. By Theorem~\ref{thm:cocycle384}(iii) and the Cauchy--Schwarz identity $(z_1 L_{1,4} + z_2 L_{i,4})^2 + (z_1 L_{i,4} - z_2 L_{1,4})^2 = \Nm(z)(L_{1,4}^2 + L_{i,4}^2)$,
+\begin{equation}\label{eq:L4-CS}
+L_4(g, z)^2 \;\le\; 4\,\Nm(z), \qquad \text{i.e.,} \qquad |L_g(w)| \;\le\; \frac{|w|}{2} \qquad (g \in \Gmod,\; w \in \CC).
+\end{equation}
+
+\begin{definition}[Normalized Remainder]\label{def:F-remainder}
+For $g \in \Gmod$ and $P = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \SL_2(\ZZ[i])$ with $c \neq 0$, define the integer-scaled normalized remainder
+\[
+F_{4N}(g, P) \;:=\; \Nm(c)\,W_{4,g}(P) - L_4(g, a\bar c) - L_4(g\red(P), d\bar c) \;\in\; \ZZ,
+\]
+where $\red(P) := \operatorname{mod}_8(P) \in \Gmod$, and its real normalization
+\[
+F_g(P) \;:=\; \frac{F_{4N}(g, P)}{4\,\Nm(c)} \;=\; \frac{W_{4,g}(P)}{4} - L_g\!\left(\frac{a}{c}\right) - L_{g\red(P)}\!\left(\frac{d}{c}\right) \;\in\; \RR.
+\]
+\end{definition}
+
+The subtractions $L_g(a/c)$ and $L_{g\red(P)}(d/c)$ cancel the linear shear growth of $W_{4,g}$ on both sides, producing exact invariance under right shears and unit rotations, exact equivariance under left shears, and an explicit $S$-step recurrence.
+
+\begin{proposition}[Symmetries and Exact $S$-Step Recurrence]\label{prop:F-sym-rec}
+For all $g \in \Gmod$, $P = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \SL_2(\ZZ[i])$, $q \in \ZZ[i]$, $u \in \{\pm 1, \pm i\}$, and $h \in H_8$:
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+\item \emph{Right invariance and column dependence:} $F_{4N}(g, P\,T(q)) = F_{4N}(g, P)$ and $F_{4N}(g, P\,D_u) = F_{4N}(g, P)$. In particular, $F_{4N}(g, P)$ depends only on $g$ and the first column $(a, c)$ of $P$.
+\item \emph{Left equivariance and signs:} $F_{4N}(g, T(q)P) = F_{4N}(g\,T(\red(q)), P)$, $F_{4N}(\bar g, \bar P) = -F_{4N}(g, P)$, and $F_{4N}(hg, P) = \chi(h)\,F_{4N}(g, P)$.
+\item \emph{Exact $S$-step recurrence:} Whenever $a \neq 0$ and $c \neq 0$, setting $P' := S^{-1}P = \bigl(\begin{smallmatrix} c & d \\ -a & -b \end{smallmatrix}\bigr)$,
+\begin{equation}\label{eq:S-recurrence}
+F_g(P) \;=\; \frac{s_4(g)}{4} + F_{gS}(P') - \frac{L_4(g, a\bar c)}{4\,\Nm(c)} - \frac{L_4(gS, c\bar a)}{4\,\Nm(a)} - \frac{L_4(g\red(P), \overline{ac})}{4\,\Nm(a)\Nm(c)}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $P\,T(q)$, the entries $(a, c)$ are unchanged, $d \mapsto d + cq$, $W_{4,g}(P\,T(q)) = W_{4,g}(P) + L_4(g\red(P), q)$, and $L_4(g\red(P) T(\red(q)), \cdot) = L_4(g\red(P), \cdot)$ because right multiplication by $T(\red(q))$ preserves the first column of $g\red(P)$; hence the $\Nm(c)\,L_4(g\red(P), q)$ terms cancel identically (\texttt{F4N\_\allowbreak mul\_\allowbreak T\_\allowbreak right}). Two matrices with the same first column differ on the right by $T(k)$ for $k = d_1 b_2 - b_1 d_2$, giving column-only dependence (\texttt{F4N\_\allowbreak eq\_\allowbreak of\_\allowbreak same\_\allowbreak col}). Right multiplication by $D_u$ adds $W_{4,g\red(P)}(D_u) = 0$, scales $a/c$ trivially, scales $d/c \mapsto u^{-2} d/c$, and multiplies $L_{g\red(P)}$ by $u^2 \in \{\pm 1\}$ (\texttt{LVal4\_\allowbreak mul\_\allowbreak Dm1}, \texttt{LVal4\_\allowbreak mul\_\allowbreak Di}, \texttt{LVal4\_\allowbreak mul\_\allowbreak Dmi}), leaving $F_{4N}$ invariant. Left shear equivariance, conjugation anti-symmetry, and $H_8$-action follow symmetrically from Theorem~\ref{thm:cocycle384}(iv) (\texttt{F4N\_\allowbreak T\_\allowbreak mul\_\allowbreak left}, \texttt{F4N\_\allowbreak conj}, \texttt{F4N\_\allowbreak leftSym}).
+
+For~(iii), write $P = S P'$ so $W_{4,g}(P) = s_4(g) + W_{4,gS}(P')$ and $(gS)\red(P') = g\red(P)$. Since $P'$ has entries $(c, d; -a, -b)$, we have $a'\overline{c'} = -c\bar a$ and $d'\overline{c'} = b\bar a$, while $\det P = ad - bc = 1$ implies the exact vector identity
+\[
+\Nm(c)\,(b\bar a) - \Nm(a)\,(d\bar c) \;=\; \overline{ac}\,(bc - ad) \;=\; -\overline{ac}.
+\]
+Applying the $\ZZ$-linear functional $L_4(g\red(P), \cdot)$ and dividing by $4\Nm(a)\Nm(c)$ produces~\eqref{eq:S-recurrence} (\texttt{FReal\_\allowbreak S\_\allowbreak recurrence}).
+\end{proof}
+
+\begin{theorem}[Global Normalized Remainder Bound and Sharp Small-Norm Values]\label{thm:F-global}
+For every $g \in \Gmod$ and every $P = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \SL_2(\ZZ[i])$ with $c \neq 0$,
+\begin{equation}\label{eq:F-global}
+|F_g(P)| \;\le\; \sqrt{\Nm(c)} \qquad \bigl(\text{equivalently } F_{4N}(g, P)^2 \le 16\,\Nm(c)^3\bigr).
+\end{equation}
+Moreover, on the smallest denominator norms $\Nm(c) \in \{1, 2, 4, 5\}$, the exact sharp maxima across all $g \in \Gmod$ and all $P$ are
+\begin{equation}\label{eq:F-sharp-small}
+|F_g(P)| \;\le\; \begin{cases}
+1/4 & \text{if } \Nm(c) = 1, \\
+3/4 & \text{if } \Nm(c) = 2, \\
+3/2 & \text{if } \Nm(c) = 4, \\
+6/5 & \text{if } \Nm(c) = 5.
+\end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Base case $1 \le \Nm(c) \le 20$.}
+Given any $(g, P)$ with $1 \le \Nm(c) \le 20$, left-shearing by $T(-q)$ with $q = \lfloor a/c \rceil$ reduces to $2\Nm(a') \le \Nm(c)$ while changing $g \mapsto g\,T(\red(q))$ and preserving $|F_{4N}|$. Applying right unit rotation $D_u$ and, if necessary, complex conjugation brings $c$ into the first octant $0 \le \operatorname{Im}(c) \le \operatorname{Re}(c)$ while preserving $|F_{4N}|$ and $2\Nm(a') \le \Nm(c)$. Finally, left multiplication by $H_8$ brings the state into the $48$-element transversal \texttt{orbitReps48} while preserving $|F_{4N}|$. Exactly $121$ coprime first-octant reduced columns $(a, c)$ exist with $1 \le \Nm(c) \le 20$ and $2\Nm(a) \le \Nm(c)$. Evaluating $F_{4N}(r, P)^2$ across all $121 \times 48 = 5{,}808$ pairs inside the pure Lean~4 kernel (\texttt{F4N\_base\_le\_20}) certifies~\eqref{eq:F-global} for all $1 \le \Nm(c) \le 20$ simultaneously with the sharp upper bounds~\eqref{eq:F-sharp-small}, while explicit Lean~4 attainment witnesses (\texttt{F4N\_\allowbreak sharp\_\allowbreak attained\_\allowbreak N1\_\allowbreak N2\_\allowbreak N4\_\allowbreak N5}) prove exact attainment of $1/4, 3/4, 3/2, 6/5$ at $\Nm(c) = 1, 2, 4, 5$. Table~\ref{tab:base-case} records the exact sharp maxima across all $12$ norms in $1 \le \Nm(c) \le 20$ (with the remaining $8$ exact maxima for $\Nm(c) \in \{8, 9, 10, 13, 16, 17, 18, 20\}$ computed across all $296{,}448$ triples in exact integer arithmetic by \texttt{certify\_\allowbreak paper20.py} and replayed by \texttt{verify\_\allowbreak paper20.py}).
+
+\emph{Step 2: Strong induction for $\Nm(c) > 20$.}
+Because no integer in $\{21, 22, 23, 24\}$ is a sum of two squares, $\Nm(c) > 20$ forces $\Nm(c) \ge 25$. Left-shearing $P$ to $P_1 = T(-q)P$ with $2\Nm(a_1) \le \Nm(c)$ gives $a_1 \neq 0$ (since $a_1 = 0$ would force $\Nm(c) = 1$) and $F_g(P) = F_{g_1}(P_1)$. Applying~\eqref{eq:S-recurrence} to $(g_1, P_1)$, bounding $|s_4(g_1)| \le 1$, each $L_4$ term by~\eqref{eq:L4-CS}, and $|F_{g_1 S}(S^{-1}P_1)| \le \sqrt{\Nm(a_1)}$ by the induction hypothesis (as $\Nm(a_1) \le \Nm(c)/2 < \Nm(c)$), and setting $x := \sqrt{\Nm(a_1)} \ge 1$ and $y := \sqrt{\Nm(c)} \ge 5$ (so $2x^2 \le y^2$, hence $1 \le x \le y/\sqrt{2}$), we obtain
+\[
+|F_g(P)| \;\le\; \frac{1}{4} + x + \frac{1}{2}\!\left(\frac{x}{y} + \frac{y}{x} + \frac{1}{xy}\right) \;=:\; \Phi_y(x).
+\]
+Enlarging the interval $[1, y/\sqrt{2}]$ to $[1, \alpha y]$ with $\alpha = 0.7072 > 1/\sqrt{2}$, we have $\Phi_y''(x) = (y + 1/y)/x^3 > 0$ throughout $[1, \alpha y]$, so $\Phi_y$ is strictly convex on $[1, \alpha y]$ and satisfies $\Phi_y(x) \le \max(\Phi_y(1),\, \Phi_y(\alpha y))$ for all $x \in [1, y/\sqrt{2}] \subset [1, \alpha y]$:
+\begin{itemize}[leftmargin=1.5em]
+\item At $x = 1$: $\Phi_y(1) = \frac{5}{4} + \frac{1}{2}y + \frac{1}{y} \le y$ for all $y \ge 5$, since $y - \Phi_y(1) = \frac{2y^2 - 5y - 4}{4y} \ge \frac{21}{20} > 0$.
+\item At $x = \alpha y$: $\Phi_y(\alpha y) = \bigl(\frac{1}{4} + \frac{\alpha}{2} + \frac{1}{2\alpha}\bigr) + \alpha y + \frac{1}{2\alpha y^2} \le 1.3107 + 0.7072\,y + \frac{0.7071}{25} < 0.7072\,y + 1.34 < y$ for all $y \ge 5$ (since $0.2928 \cdot 5 = 1.464 > 1.34$).
+\end{itemize}
+By convexity on $[1, \alpha y]$ (proved purely algebraically via quadratic factorization in \texttt{induction\_\allowbreak step\_\allowbreak real\_\allowbreak ineq}), $\Phi_y(x) \le y = \sqrt{\Nm(c)}$, closing the induction (\texttt{FReal\_\allowbreak global\_\allowbreak bound}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact sharp maxima of $|F_g(P)|$ across all $g \in \Gmod$ and all $P \in \SL_2(\ZZ[i])$ for every representable norm $1 \le \Nm(c) \le 20$. Lean~4 certifies $|F_g(P)| \le \sqrt{\Nm(c)}$ across all $121 \times 48 = 5{,}808$ orbit-reduced pairs (\texttt{F4N\_\allowbreak base\_\allowbreak le\_\allowbreak 20}) together with exact upper bounds and attainment witnesses at $\Nm(c) \in \{1, 2, 4, 5\}$ (\texttt{F4N\_\allowbreak sharp\_\allowbreak attained\_\allowbreak N1\_\allowbreak N2\_\allowbreak N4\_\allowbreak N5}); the exact maxima for all $12$ norms (in particular the remaining $8$ norms $\Nm \in \{8, 9, 10, 13, 16, 17, 18, 20\}$) are computed across all $296{,}448$ triples in exact integer arithmetic by Python.}
+\label{tab:base-case}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrrrrrrrrrr@{}}
+\toprule
+$\Nm(c)$ & $1$ & $2$ & $4$ & $5$ & $8$ & $9$ & $10$ & $13$ & $16$ & $17$ & $18$ & $20$ \\
+\midrule
+$\max |F_{4N}|$ & $1$ & $6$ & $24$ & $24$ & $32$ & $63$ & $70$ & $88$ & $128$ & $148$ & $126$ & $200$ \\
+$\max |F_g|$ & $1/4$ & $3/4$ & $3/2$ & $6/5$ & $1$ & $7/4$ & $7/4$ & $22/13$ & $2$ & $37/17$ & $7/4$ & $5/2$ \\
+$\sqrt{\Nm(c)}$ & $1.00$ & $1.41$ & $2.00$ & $2.24$ & $2.83$ & $3.00$ & $3.16$ & $3.61$ & $4.00$ & $4.12$ & $4.24$ & $4.47$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Elementary \texorpdfstring{$\ZZ[i]$}{Z[i]}-Lattice Shortest Vector, Matrix Splitting, and the \texorpdfstring{$4/5$}{4/5} Mechanism}\label{sec:splitting}
+
+Rather than invoking Minkowski's theorem or the $4$-dimensional Hermite constant $\gamma_4 = \sqrt{2}$, we give a completely self-contained $10$-line proof directly in $\ZZ[i]^2$ using complex Lagrange reduction.
+
+\begin{lemma}[Self-Contained {$\ZZ[i]$}-Lattice Shortest-Vector Theorem]\label{lem:short-vec}
+For any $a, c \in \ZZ[i]$ with $c \neq 0$, there exists $P = \bigl(\begin{smallmatrix} m & b \\ n & d \end{smallmatrix}\bigr) \in \SL_2(\ZZ[i])$ such that $r' := mc - na$ satisfies $(n, r') \neq (0, 0)$ and
+\begin{equation}\label{eq:short-vec}
+\bigl(\Nm(n) + \Nm(r')\bigr)^2 \;\le\; 2\,\Nm(c).
+\end{equation}
+If $(a, c)$ is the first column of $M \in \SL_2(\ZZ[i])$ and $\Nm(c) \ge 5$, then necessarily $n \neq 0$ and $r' \neq 0$.
+\end{lemma}
+
+\begin{proof}
+Among all $(m, n) \in \ZZ[i]^2$ with $(n, mc - na) \neq (0, 0)$, pick $(m_1, n_1)$ minimizing the positive integer $D := \Nm(n_1) + \Nm(r_1)$ where $r_1 := m_1 c - n_1 a$. By the Gaussian extended Euclidean algorithm (\texttt{egcdG\_spec}), let $g = \gcd(m_1, n_1)$ with $m_1 u + n_1 v = g$. If $\Nm(g) \ge 2$, then $(m_1/g, n_1/g)$ has strictly smaller value $D/\Nm(g) < D$, contradicting minimality; hence $\Nm(g) = 1$, so multiplying $(u, v)$ by $\bar g$ yields $P = \bigl(\begin{smallmatrix} m_1 & -v\bar g \\ n_1 & u\bar g \end{smallmatrix}\bigr) \in \SL_2(\ZZ[i])$.
+
+Set $m_2 := -v\bar g$, $n_2 := u\bar g$, and $r_2 := m_2 c - n_2 a$. Since $m_1 n_2 - n_1 m_2 = 1$, we have the complex determinant identity
+\[
+n_1 r_2 - r_1 n_2 \;=\; (n_1 m_2 - m_1 n_2)c \;=\; -c.
+\]
+Let $H := \overline{n_1} n_2 + \overline{r_1} r_2 \in \ZZ[i]$ and choose the nearest Gaussian integer $q = \lfloor H / D \rceil$ so that $\Nm(H - qD) \le \frac{1}{2} D^2$. Replacing $(m_2, n_2)$ by $(m_2', n_2') := (m_2 - q m_1,\, n_2 - q n_1)$ leaves $n_1 r_2' - r_1 n_2' = -c$ invariant (so $(n_2', r_2') \neq (0, 0)$ since $c \neq 0$) and replaces $H$ by $H' = H - qD$. Applying the polynomial Lagrange identity in $\ZZ[i]^2$,
+\[
+\bigl(\Nm(n_1) + \Nm(r_1)\bigr)\bigl(\Nm(n_2') + \Nm(r_2')\bigr)
+\;=\; \Nm(\overline{n_1} n_2' + \overline{r_1} r_2') + \Nm(n_1 r_2' - r_1 n_2')
+\;=\; \Nm(H - qD) + \Nm(c),
+\]
+together with minimality $\Nm(n_2') + \Nm(r_2') \ge D$, yields $D^2 \le \frac{1}{2}D^2 + \Nm(c)$, i.e., $D^2 \le 2\Nm(c)$ (\texttt{exists\_\allowbreak short\_\allowbreak gaussian\_\allowbreak vector}). Finally, if $M \in \SL_2(\ZZ[i])$ has first column $(a, c)$ with $\Nm(c) \ge 5$, then $n = 0$ would force $r' = m c$ with $m \neq 0$, giving $\Nm(c)^2 \le \Nm(r')^2 \le 2\Nm(c)$, impossible for $\Nm(c) \ge 5$; symmetrically, $r' = 0$ forces $c \mid n$ (via $n = c(m d_M - n b_M)$) with $n \neq 0$, again impossible (\texttt{short\_\allowbreak vector\_\allowbreak both\_\allowbreak nonzero}).
+\end{proof}
+
+Now let $M \in \SL_2(\ZZ[i])$ have primary first column $(a, c)$ with $\Nm(c) \ge 5$, let $P = \bigl(\begin{smallmatrix} m & b \\ n & d \end{smallmatrix}\bigr) \in \SL_2(\ZZ[i])$ be any matrix with $n \neq 0$ and $r' := mc - na \neq 0$, and set $Q := P^{-1} M$, whose bottom-left entry is $Q_c = r'$.
+
+\begin{proposition}[Exact Matrix Splitting Identity and Even-$r'$ Vanishing]\label{prop:splitting}
+\leavevmode
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+\item \emph{Exact splitting identity:}
+\begin{equation}\label{eq:splitting-id}
+\cK_+(M) \;=\; F_I(P) \;+\; F_{\red(P)}(Q) \;+\; \frac{L_4\bigl(\red(P),\; c\,\overline{n r'}\bigr)}{4\,\Nm(n)\,\Nm(r')}.
+\end{equation}
+Consequently, by~\eqref{eq:L4-CS},
+\begin{equation}\label{eq:splitting-bound}
+|\cK_+(M)| \;\le\; |F_I(P)| \;+\; |F_{\red(P)}(Q)| \;+\; \frac{\sqrt{\Nm(c)}}{2\sqrt{\Nm(n)\,\Nm(r')}}.
+\end{equation}
+\item \emph{Even-$r'$ vanishing lemma:} Whenever $2 \mid \Nm(r')$, both $m$ and $n$ are Gaussian-odd, so $L_4(\red(P), \cdot) \equiv 0$ identically and $|\cK_+(M)| \le |F_I(P)| + |F_{\red(P)}(Q)|$. In particular:
+\begin{itemize}[leftmargin=1.5em]
+\item $(\Nm(n), \Nm(r')) = (2, 2)$ is impossible;
+\item $(\Nm(n), \Nm(r')) \in \{(1, 2),\, (1, 4)\}$ forces $|\cK_+(M)| \le \frac{1}{4} + \frac{3}{2} = \frac{7}{4}$, hence $|\cK_+(M)| \le 1$.
+\end{itemize}
+\item \emph{Sharp norm-$5$ linear functional bound:} For every $g \in \Gmod$, every primary $c \in \ZZ[i]$, and every $w \in \ZZ[i]$ with $\Nm(w) = 5$,
+\begin{equation}\label{eq:L4-norm5}
+\bigl|L_4(g,\, c\bar w)\bigr| \;\le\; 16\,M(c) + 4.
+\end{equation}
+Hence whenever $\Nm(n)\Nm(r') = 5$,
+\begin{equation}\label{eq:norm5-four-fifths}
+|\cK_+(M)| \;\le\; \frac{4}{5}\,M(c) + \frac{33}{20}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), writing $M = PQ$ gives $4\,\cK_+(M) = W_{4,I}(P) + W_{4,\red(P)}(Q)$. Because $L_4(I, \cdot) = 0$ and $L_4(\red(M), \cdot) = 0$ (as $(a, c)$ is primary, hence odd-odd), expanding $F_I(P) + F_{\red(P)}(Q)$ leaves only the middle terms
+\[
+\frac{L_4(\red(P), d\bar n)}{4\,\Nm(n)} + \frac{L_4(\red(P), a_Q \overline{r'})}{4\,\Nm(r')}
+\;=\; \frac{L_4\bigl(\red(P),\; \Nm(r')\,d\bar n + \Nm(n)\,a_Q\overline{r'}\bigr)}{4\,\Nm(n)\,\Nm(r')}.
+\]
+From the $(2, 1)$ entry of $M = PQ$ we have $c = n a_Q + d r'$, whence $\Nm(r')\,d\bar n + \Nm(n)\,a_Q\overline{r'} = (d r' + n a_Q)\,\overline{n r'} = c\,\overline{n r'}$, proving~\eqref{eq:splitting-id} (\texttt{KPlus\_splitting\_identity}) and~\eqref{eq:splitting-bound} (\texttt{KPlus\_splitting\_bound}).
+
+For~(ii), since $a \equiv c \equiv 1 \pmod{2(1+i)}$, we have $r' = mc - na \equiv m - n \pmod{2(1+i)}$. If $2 \mid \Nm(r')$, then $m$ and $n$ have the same parity; they cannot both be even because $\det P = md - nb = 1$, so both $m$ and $n$ are Gaussian-odd (\texttt{even\_rprime\_odd\_col}). Theorem~\ref{thm:cocycle384}(iii) gives $L_4(\red(P), \cdot) \equiv 0$. Hence $\Nm(n) = 2$ is impossible when $\Nm(r') = 2$ (\texttt{norm2\_norm2\_impossible}), and when $\Nm(n) = 1$, $\Nm(r') \in \{2, 4\}$,~\eqref{eq:F-sharp-small} gives $|\cK_+(M)| \le 1/4 + 3/2 < 2$, so the integer $\cK_+(M)$ satisfies $|\cK_+(M)| \le 1$ (\texttt{even\_rprime\_norm1\_le\_one}).
+
+For~(iii), write $c = r + si$ and $w = w_1 + w_2 i$ with $w_1^2 + w_2^2 = 5$, so $\{|w_1|, |w_2|\} = \{1, 2\}$. From the definition~\eqref{eq:M-def} of $M(c)$,
+\[
+|r - 1| + |s| \;=\; \max\bigl(|r - s - 1|,\, |-r - s + 1|\bigr) \;\le\; 4\,M(c),
+\qquad
+2\,|s| \;\le\; 4\,M(c),
+\]
+and $|r| \le |r - 1| + 1$. Expanding $L_4(g, c\bar w) = (L_{1,4} w_1 - L_{i,4} w_2)\,r + (L_{1,4} w_2 + L_{i,4} w_1)\,s$ across the $7$ possible values~\eqref{eq:L-seven-values} of $(L_{1,4}(g), L_{i,4}(g))$:
+\begin{itemize}[leftmargin=1.5em]
+\item If $(L_{1,4}, L_{i,4}) = (0, 0)$, the sum is $0$.
+\item If $(L_{1,4}, L_{i,4}) = (0, \pm 2)$, then $|L_4(g, c\bar w)| = 2\,|w_2 r - w_1 s|$. When $|w_2| = 2, |w_1| = 1$, this is at most $4|r| + 2|s| \le 4(|r-1|+|s|) + 4 \le 16\,M(c) + 4$; when $|w_2| = 1, |w_1| = 2$, it is at most $2|r| + 4|s| \le 2(|r-1|+|s|) + 2|s| + 2 \le 12\,M(c) + 2 \le 16\,M(c) + 4$.
+\item If $(L_{1,4}, L_{i,4}) = (\pm 1, \pm 1)$, then both $|L_{1,4} w_1 - L_{i,4} w_2|$ and $|L_{1,4} w_2 + L_{i,4} w_1|$ are at most $|w_1| + |w_2| = 3$, so $|L_4(g, c\bar w)| \le 3|r| + 3|s| \le 3(|r-1|+|s|) + 3 \le 12\,M(c) + 3 \le 16\,M(c) + 4$.
+\end{itemize}
+This proves~\eqref{eq:L4-norm5} (\texttt{L4\_norm5\_sharp\_bound}). Substituting~\eqref{eq:L4-norm5} (divided by $4\cdot 5 = 20$) and $|F_I(P)| + |F_{\red(P)}(Q)| \le 1/4 + 6/5 = 29/20$ into~\eqref{eq:splitting-id} yields~\eqref{eq:norm5-four-fifths}.
+\end{proof}
+
+We also record the elementary envelope lower bound $M(c) \ge (\sqrt{\Nm(c)} - 1)/4$ (\texttt{MVal\_lower\_bound}), which follows immediately from $\sqrt{\Nm(c)} \le |r| + |s| \le |r-1| + |s| + 1 \le 4M(c) + 1$, and the strict splitting inequalities for $\Nm(c) \ge 4{,}225$ ($C := \sqrt{\Nm(c)} \ge 65$).
+
+\begin{lemma}[Asymptotic Strict Splitting Bounds for $\Nm(c) \ge 4{,}225$]\label{lem:strict-split}
+Let $M \in \SL_2(\ZZ[i])$ have primary first column $(a, c)$ with $\Nm(c) \ge 4{,}225$, and let $P \in \SL_2(\ZZ[i])$ be a shortest-vector matrix from Lemma~\ref{lem:short-vec} with $n = P_c$, $r' = (P^{-1}M)_c$.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+\item If $\Nm(n)\,\Nm(r') = 5$, then $|\cK_+(M)| < \frac{\sqrt{\Nm(c)} - 1}{4} \le M(c)$.
+\item If $\Nm(n)\,\Nm(r') \ge 8$, then $|\cK_+(M)| < \frac{\sqrt{\Nm(c)} - 1}{4} \le M(c)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $C := \sqrt{\Nm(c)} \ge 65$, $x := \sqrt{\Nm(n)} \ge 1$, $y := \sqrt{\Nm(r')} \ge 1$, and $t := xy$.
+For~(i),~\eqref{eq:splitting-bound} and~\eqref{eq:F-sharp-small} give $|\cK_+(M)| \le \frac{29}{20} + \frac{C}{2\sqrt{5}} < \frac{C-1}{4}$ for $C \ge 65$, as $(10C)^2 = 100C^2 < 5(5C - 34)^2 = 125C^2 - 1700C + 5780$ (\texttt{splitting\_bound\_norm5}).
+For~(ii),~\eqref{eq:splitting-bound} and Theorem~\ref{thm:F-global} give $|\cK_+(M)| \le x + y + \frac{C}{2t}$, with $t \ge \sqrt{8} > 2.828$ and $x^2 + y^2 \le \sqrt{2}\,C \le 1.415\,C$.
+\begin{itemize}[leftmargin=1.5em]
+\item If $\sqrt{8} \le t \le 7$, then $(x - 1)(y - 1) \ge 0$ implies $x + y \le t + 1$, and $t + 1 + \frac{C}{2t} < \frac{C-1}{4}$ reduces to the convex quadratic $4t^2 + (5 - C)t + 2C < 0$, which is strictly negative at both $t = 2.828$ and $t = 7$ for every $C \ge 65$.
+\item If $7 < t \le 0.7075\,C$, put $u := \frac{3}{2}\sqrt{C}$; AM--GM gives $x + y + \frac{C}{2t} \le \frac{(x+y)^2}{2u} + \frac{u}{2} + \frac{C}{2t} \le \frac{1.415\,C + 2t}{3\sqrt{C}} + \frac{3\sqrt{C}}{4} + \frac{C}{2t}$. Subtracting this full upper estimate from $\frac{C-1}{4}$ yields $-\bigl(8t^2 + (14.66\,C - 3\sqrt{C}(C-1))t + 6\sqrt{C}\,C\bigr)/(12\sqrt{C}\,t)$, whose negated numerator is a convex quadratic in $t$ taking strictly negative values at both $t = 7$ and $t = 0.7075\,C$ for every $C \ge 65$ (since $\sqrt{C} > 8$).
+\end{itemize}
+This establishes~(ii) (\texttt{splitting\_bound\_generic}).
+\end{proof}
+
+\section{Unified \texorpdfstring{$3$}{3}-Term Factorization of All \texorpdfstring{$12$}{12} Closed Forms and Proofs of Main Theorems}\label{sec:closedforms}
+
+By Lemma~\ref{lem:short-vec} and Proposition~\ref{prop:splitting}, the only splitting products $\Nm(n)\,\Nm(r') \notin \{5\} \cup [8, \infty)$ that are not immediately eliminated by even-$r'$ vanishing are the cases $\Nm(r') = 1$ with $\Nm(n) \in \{1, 2, 4\}$ (note that $3, 6, 7$ are not Gaussian norms). When $\Nm(r') = 1$, $r' = mc - na$ is a unit $u_0 \in \{\pm 1, \pm i\}$, so setting $n_0 := -\overline{u_0}\,n$ gives $\Nm(n_0) = \Nm(n) \in \{1, 2, 4\}$ and $n_0 a \equiv 1 \pmod c$, i.e., $a \equiv n_0^{-1} \pmod c$ across the $12$ nonzero Gaussian integers $n_0$ of norm $1, 2, 4$.
+
+\begin{lemma}[Residue-Class Lifting and Congruence Invariance of $\cK_+$]\label{lem:cong-inv}
+Let $c \in \ZZ[i]$ be primary.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+\item If $M_1, M_2 \in \SL_2(\ZZ[i])$ have primary first columns with $(M_1)_c = (M_2)_c = c$ and $c \mid ((M_1)_a - (M_2)_a)$, then $\cK_+(M_1) = \cK_+(M_2)$.
+\item For every invertible residue class $k \in (\ZZ[i]/c\ZZ[i])^\times$ (witnessed by $d k - 1 = q c$), there exists $M \in \SL_2(\ZZ[i])$ with primary first column $(M_a, c)$ and $M_a \equiv k \pmod c$, and every such lift yields the same integer $\cK_+(M) =: \cK_+(k, c)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), write $(M_1)_a - (M_2)_a = q c$. Since $(M_1)_a, (M_2)_a, c$ are all primary, $q \equiv 0 \pmod{2(1+i)}$, so $q = 2(1+i)w$ with $w \in \ZZ[i]$. Then $M_1' := T(2(1+i)w) M_2$ shares the first column of $M_1$, and Paper~07's shift and column-independence laws (\texttt{W128\_shift\_21i}, \texttt{W128\_eq\_of\_same\_col}) give $W_{128}(M_1) = W_{128}(M_1') = W_{128}(M_2)$ (\texttt{KPlusMat\_eq\_of\_cong}). For~(ii), given $dk - 1 = qc$, set $t := 1 - k$, $a := k + tc$, and $b := q + dt$; then $ad - bc = kd - qc = 1$, $a \equiv k \pmod c$, and $a \equiv k + (1 - k)\cdot 1 = 1 \pmod{2(1+i)}$ (\texttt{lift\_coprime\_to\_primary\_SL2}), and uniqueness of $\cK_+(M)$ follows from~(i) (\texttt{exists\_unique\_KPlus\_of\_coprime}).
+\end{proof}
+
+To evaluate all $12$ inverse classes in one stroke, observe that for any primary $c = r + si$ and any $n \in \ZZ[i]$ of norm $1, 2,$ or $4$, $c - 1 = (r - 1) + si$ is divisible by $2(1+i)$ (norm $8$), hence divisible by $n$ in $\ZZ[i]$: write $c = nt + 1$ with $t \in \ZZ[i]$. Let $u \in \ZZ[i]$ be the canonical representative of $1 + t \bmod 2(1+i)$, and form the unified $3$-term witness matrix
+\begin{equation}\label{eq:witness-mat}
+M(u, n, t) \;:=\; T(u) \begin{pmatrix} -1 & 0 \\ n & -1 \end{pmatrix} T(-t)\, S^{-1} \;\in\; \SL_2(\ZZ[i]).
+\end{equation}
+Direct multiplication gives first column $(u(nt + 1) - t,\; nt + 1) = (uc - t,\; c)$, which is primary since $uc - t \equiv (1+t)\cdot 1 - t \equiv 1 \pmod{2(1+i)}$, and satisfies $n(uc - t) - 1 = (un - 1)c$, so $n a \equiv 1 \pmod c$ (\texttt{matInvWitness\_valid}). Moreover, writing $\bigl(\begin{smallmatrix} -1 & 0 \\ n & -1 \end{smallmatrix}\bigr) = S D_{-1} T(n) S D_{-1}$ and $S^{-1} = S D_{-1}$, the $384$-state cocycle law of Theorem~\ref{thm:cocycle384}(ii) immediately yields the exact $5$-term affine formula (\texttt{W4g\_matInvWitness})
+\begin{equation}\label{eq:witness-eval}
+4\,\cK_+\bigl(M(u, n, t)\bigr) \;=\; s_4(g_u) + L_4(g_{uS}, n) + s_4(g_{uS}T(\red(n))) - L_4(g_{un}, t) + s_4(g_{unt}),
+\end{equation}
+where $g_u = T(\red(u))$, $g_{uS} = g_u S D_{-1}$, $g_{un} = g_{uS} T(\red(n)) S D_{-1}$, and $g_{unt} = g_{un} T(\red(-t))$ depend \emph{solely} on $n$ and the single finite class $\red(t) = \operatorname{idx}_8(t) \in \mathrm{Fin}\,8$! Evaluating~\eqref{eq:witness-eval} over $\mathrm{Fin}\,8$ by pure-kernel reduction produces all $12$ closed forms simultaneously.
+
+\begin{theorem}[All $12$ Exact Closed Forms for $\Nm(n) \in \{1, 2, 4\}$]\label{thm:12-closed}
+Let $c = r + si \equiv 1 \pmod{2(1+i)}$ be primary, and let $\varepsilon_4(c), \delta_2(c)$ be defined by~\eqref{eq:eps-delta-def}. Then:
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+\item \emph{Four unit classes ($\Nm(n) = 1$, \texttt{KPlus\_unit\_exact}):}
+\[
+\cK_+(1, c) = 0, \qquad
+\cK_+(-1, c) = \frac{s}{2}, \qquad
+\cK_+(i, c) = \frac{r - s - 1}{4}, \qquad
+\cK_+(-i, c) = \frac{-r - s + 1}{4}.
+\]
+\item \emph{Four norm-$2$ inverse classes ($\Nm(n) = 2$, \texttt{KPlus\_norm2\_inv\_exact}):}
+\[
+\cK_+\bigl((1 \pm i)^{-1}, c\bigr) = \frac{s \pm 2\varepsilon_4(c)}{4}, \qquad
+\cK_+\bigl((-1 \pm i)^{-1}, c\bigr) = \frac{-s \mp 2\varepsilon_4(c)}{4}.
+\]
+\item \emph{Four norm-$4$ inverse classes ($\Nm(n) = 4$, \texttt{KPlus\_norm4\_inv\_exact}):}
+\[
+\cK_+\bigl((\pm 2)^{-1}, c\bigr) = \frac{\mp s + 2\delta_2(c)}{4}, \qquad
+\cK_+\bigl((\pm 2i)^{-1}, c\bigr) = \frac{\pm(r - 1) - 2\delta_2(c)}{4}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Non-Unit Dominance and Suppression]\label{cor:norm24-bounds}
+Let $c = r + si$ be primary.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+\item For every $n \in \{\pm 1 \pm i, \pm 2\}$, $4\,|\cK_+(n^{-1}, c)| \le |s| + 2\varepsilon_4(c) \le 2M(c) + 2$, with strict inequality $|\cK_+(n^{-1}, c)| < M(c)$ for every primary $c$ with $\Nm(c) > 13$ (\texttt{KPlus\_nonS5\_norm24\_bound}, \texttt{KPlus\_nonS5\_norm24\_lt\_M}). (At $\Nm(c) = 13$, $c = 3 \pm 2i$, equality $|\cK_+| = 1 = M(c)$ occurs.)
+\item For both $n \in \{2i, -2i\}$, $|\cK_+(n^{-1}, c)| \le M(c)$ unconditionally for every primary $c$, with strict inequality $|\cK_+(n^{-1}, c)| < M(c)$ whenever $|s| \ge 4$ (\texttt{KPlus\_pm2i\_bound}).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For~(i), $4M(c) \ge 2|s|$ and $4M(c) \ge |r-1| + |s|$. If $4 \mid s$, then $4|\cK_+| \le |s| < 4M(c)$ whenever $s \neq 0$, and if $s = 0$ then $\Nm(c) > 13$ forces $|r-1| \ge 4$ so $M(c) \ge 1 > 0 = |\cK_+|$. If $s \equiv 2 \pmod 4$, then $4|\cK_+| \le |s| + 2$; this is $< 2|s| \le 4M(c)$ when $|s| \ge 4$, and when $|s| = 2$ the hypothesis $\Nm(c) > 13$ forces $r^2 > 9$, hence $|r-1| \ge 4$ and $4M(c) \ge |r-1| + 2 \ge 6 > 4 \ge 4|\cK_+|$.
+
+For~(ii), $4|\cK_+((\pm 2i)^{-1}, c)| \le |r - 1| + 2\varepsilon_4(c)$. Since $|s| \ge 2\varepsilon_4(c)$ always (and $|s| \ge 4 > 2 \ge 2\varepsilon_4(c)$ whenever $|s| \ge 4$), comparing against $|r - 1| + |s| \le 4M(c)$ yields $|\cK_+| \le M(c)$ unconditionally and strictly $|\cK_+| < M(c)$ whenever $|s| \ge 4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp-ext} and Theorem~\ref{thm:classification}]
+First, Theorem~\ref{thm:12-closed}(i) and the explicit witnesses $M(u, n, t)$ show that $M(c) = \max_{u \in \{-1, i, -i\}} |\cK_+(u, c)|$ is always attained by at least one unit $u \in \{-1, i, -i\}$ for every primary $c$ (\texttt{MVal\_attained\_on\_units}).
+
+Second, for pairwise distinctness of $S_5(c)$ when $\Nm(c) > 9$ (Theorem~\ref{thm:classification}(i)), any coincidence between two distinct elements of $\{-1, i, -i, (2i)^{-1}, (-2i)^{-1}\}$ modulo $c$ forces $c$ to divide one of the nonzero Gaussian integers $-1 \pm i$ (norm $2$), $2i$ (norm $4$), $-2$ (norm $4$), $1 \pm 2i$ (norm $5$), $-1$ (norm $1$), or $3$ (norm $9$), all of which have norm $\le 9$, impossible when $\Nm(c) > 9$ (\texttt{s5\_pairwise\_distinct}).
+
+Third, suppose $\Nm(c) \ge 4{,}225$ and let $M \in \SL_2(\ZZ[i])$ have primary first column $(a, c)$. Let $P$ be a shortest-vector matrix from Lemma~\ref{lem:short-vec} and $Q = P^{-1}M$, so $n = P_c \neq 0$, $r' = Q_c \neq 0$, and $\operatorname{prod} := \Nm(n)\,\Nm(r') \in \{1, 2, 4, 5\} \cup [8, \infty)$.
+\begin{itemize}[leftmargin=1.5em]
+\item If $\operatorname{prod} = 1$, then $a \equiv u \pmod c$ for a unit $u \in \{1, -1, i, -i\}$; Theorem~\ref{thm:12-closed}(i) gives $|\cK_+(M)| \le M(c)$, with $\cK_+(1, c) = 0 < 16 \le M(c)$.
+\item If $\operatorname{prod} \in \{2, 4\}$, then either $\Nm(n) = 1, \Nm(r') \in \{2, 4\}$ (so $|\cK_+| \le 1 < M(c)$ by Proposition~\ref{prop:splitting}(ii)), or $(\Nm(n), \Nm(r')) = (2, 2)$ (impossible), or $\Nm(r') = 1, \Nm(n) \in \{2, 4\}$, in which case $a \equiv n_0^{-1} \pmod c$ with $\Nm(n_0) \in \{2, 4\}$. Corollary~\ref{cor:norm24-bounds}(i) yields $|\cK_+| < M(c)$ for $n_0 \in \{\pm 1 \pm i, \pm 2\}$, while Corollary~\ref{cor:norm24-bounds}(ii) yields $|\cK_+| \le M(c)$ for $n_0 = \pm 2i$ (whose inverse classes $n_0^{-1} = (\pm 2i)^{-1}$ belong to $S_5(c)$).
+\item If $\operatorname{prod} = 5$ or $\operatorname{prod} \ge 8$, Lemma~\ref{lem:strict-split} yields $|\cK_+(M)| < (\sqrt{\Nm(c)} - 1)/4 \le M(c)$.
+\end{itemize}
+This proves $|\cK_+(M)| \le M(c)$ and that $|\cK_+(M)| = M(c) \implies a \bmod c \in S_5(c)$ for all $\Nm(c) \ge 4{,}225$ (\texttt{sharp\_gaussian\_extremality\_large}, \texttt{maximizer\_classification\_large}).
+
+Now for $\Nm(c) \ge 4{,}225$, comparing the five closed forms of $S_5(c)$ in Theorem~\ref{thm:12-closed} directly against $4M(c) = \max(2|s|,\, |r-1|+|s|)$ yields the exact equivalence (\texttt{maximizer\_iff\_large}) and the five-regime characterization (\texttt{maximizer\_five\_regimes\_large}):
+\begin{itemize}[leftmargin=1.5em]
+\item When $s = 0$, $\delta_2(c) = 0$ and $4M(c) = |r-1| > 0$, so $-1$ gives $0$, whereas all four classes $i, -i, (2i)^{-1}, (-2i)^{-1}$ give $\pm(r-1)/4$ and therefore attain $M(c)$.
+\item When $|s| = 2$, $\Nm(c) \ge 4{,}225$ forces $|r - 1| \ge 64 > 2 = |s|$, so $4M(c) = |r-1| + 2 > 4 = 2|s|$; thus $-1$ fails, exactly one of $|(r-1)-s|$ and $|(r-1)+s|$ equals $|r-1| + 2$ (according to the sign of $(r-1)s$), and since $\delta_2(c) \in \{\pm 1\}$, exactly one of $|(r-1)-2\delta_2|$ and $|(r-1)+2\delta_2|$ equals $|r-1| + 2$ (according to the sign of $(r-1)\delta_2$).
+\item When $|s| \ge 4$, Corollary~\ref{cor:norm24-bounds}(ii) strictly rules out $(\pm 2i)^{-1}$ (\texttt{maximizer\_\allowbreak purely\_\allowbreak unit\_\allowbreak of\_\allowbreak abs\_\allowbreak s\_\allowbreak ge\_4}), and the comparison between $2|s|$ and $|r-1| + |s|$ splits cleanly into $|r-1| > |s|$, $|r-1| = |s|$, and $|r-1| < |s|$.
+\end{itemize}
+By \texttt{exists\_S5\_witnesses}, every class in $S_5(c)$ is realized by an $\SL_2(\ZZ[i])$ matrix with primary first column, and by Theorem~\ref{thm:classification}(i) the five classes are pairwise distinct, establishing exact multiplicities $4, 2, 1, 2, 1$.
+
+Finally, for the finite range $5 \le \Nm(c) < 4{,}225$, the exhaustive zero-float census of Section~\ref{sec:census} checks all $1{,}655$ primary moduli and all $3{,}094{,}160$ coprime residue classes, certifying $0$ violations of $|\cK_+| \le M(c)$, $0$ regime mismatches across all $1{,}541$ moduli in $289 < \Nm(c) < 4{,}225$, and the exact $13$-modulus sporadic catalog in $5 \le \Nm(c) \le 289$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spectral-gap}]
+\emph{Part~(i), universal upper bound for all $\Nm(c) \ge 5$ (\texttt{second\_\allowbreak tier\_\allowbreak four\_\allowbreak fifths\_\allowbreak upper\_\allowbreak all}):}
+Let $M \in \SL_2(\ZZ[i])$ have primary first column $(a, c)$ with $\Nm(c) \ge 5$ and $a \bmod c \notin S_5(c)$, and apply Lemma~\ref{lem:short-vec} to obtain $P, Q = P^{-1}M$ with $\operatorname{prod} = \Nm(n)\,\Nm(r') \in \{1, 2, 4, 5\} \cup [8, \infty)$.
+\begin{itemize}[leftmargin=1.5em]
+\item If $\operatorname{prod} = 1$, then $a \notin S_5(c)$ forces $a \equiv 1 \pmod c$, so $\cK_+(M) = 0$.
+\item If $\operatorname{prod} \in \{2, 4\}$, then either $(\Nm(n), \Nm(r')) \in \{(1, 2), (1, 4)\}$ giving $|\cK_+(M)| \le 1$, or $\Nm(r') = 1$ with $n_0 \in \{\pm 1 \pm i, \pm 2\}$ (since $n_0 = \pm 2i$ is excluded by $a \notin S_5(c)$), in which case Corollary~\ref{cor:norm24-bounds}(i) gives $|\cK_+(M)| \le \frac{1}{2}M(c) + \frac{1}{2} \le \frac{4}{5}M(c) + 2\Nm(c)^{1/4} + 2$.
+\item If $\operatorname{prod} = 5$, Proposition~\ref{prop:splitting}(iii) directly yields~\eqref{eq:norm5-four-fifths}: $|\cK_+(M)| \le \frac{4}{5}M(c) + \frac{33}{20} < \frac{4}{5}M(c) + 2\Nm(c)^{1/4} + 2$.
+\item If $\operatorname{prod} \ge 8$, set $C := \sqrt{\Nm(c)}$, $x := \sqrt{\Nm(n)}$, $y := \sqrt{\Nm(r')}$. Because $(x^2 + y^2)^2 \le 2C^2 \le (\frac{3}{2}C)^2$, we have $x^2 + y^2 \le \frac{3}{2}C$, whence $(x + y)^2 \le 2(x^2 + y^2) \le 3C \le (2\sqrt{C})^2$ and $x + y \le 2\sqrt{C} = 2\Nm(c)^{1/4}$. Furthermore, $2\sqrt{\operatorname{prod}} \ge 2\sqrt{8} = \sqrt{32} > 5$, so~\eqref{eq:splitting-bound} and Theorem~\ref{thm:F-global} give
+\[
+|\cK_+(M)| \;\le\; x + y + \frac{C}{2\sqrt{\operatorname{prod}}} \;\le\; 2\,\Nm(c)^{1/4} + \frac{C}{5}
+\;\le\; \frac{4}{5}\,M(c) + 2\,\Nm(c)^{1/4} + \frac{1}{5},
+\]
+using $C \le 4M(c) + 1$.
+\end{itemize}
+This proves~\eqref{eq:four-fifths-upper} unconditionally for every $\Nm(c) \ge 5$, and the strict gap $|\cK_+| < M(c)$ for $\Nm(c) > 289$ follows from Theorem~\ref{thm:classification}(ii) (\texttt{second\_tier\_strict\_gap\_large} for $\Nm(c) \ge 4{,}225$, census for $289 < \Nm(c) < 4{,}225$).
+
+\emph{Part~(ii), exact matching infinite family (\texttt{second\_tier\_four\_fifths\_attained}):}
+For any integer $m \ge 1$, let $c_m := 1 + 20m$, which is primary with $M(c_m) = 20m/4 = 5m$ and $\Nm(c_m) = (1+20m)^2 \ge 441$. Setting $n := 1 + 2i$ and $t := 4m - 8mi$ gives $nt + 1 = (1+2i)(4m - 8mi) + 1 = 1 + 20m = c_m$ and $\operatorname{idx}_8(t) = 0$. The unified witness matrix $W = M(1, 1+2i, t)$ of~\eqref{eq:witness-mat} has primary first column $(1 + 16m + 8mi,\; 1 + 20m)$ with $(1+2i)W_a \equiv 1 \pmod{c_m}$. Evaluating~\eqref{eq:witness-eval} at $n = 1 + 2i$, $\operatorname{idx}_8(t) = 0$ gives linear coefficients $(0, -2)$ and constant $0$, so
+\[
+4\,\cK_+(W) \;=\; 0\cdot(4m) + (-2)\cdot(-8m) + 0 \;=\; 16m, \qquad \text{i.e.,} \qquad \cK_+(W) = 4m = \frac{4}{5}\,M(c_m).
+\]
+Finally, $W_a \bmod c_m \notin S_5(c_m)$ because any congruence $(1+2i)^{-1} \equiv k \pmod{c_m}$ for $k \in S_5(c_m)$ forces $c_m$ to divide one of $2+2i$ (norm $8$), $3-i$ (norm $10$), $-1+i$ (norm $2$), $1$ (norm $1$), or $1+4i$ (norm $17$), contradicting $\Nm(c_m) \ge 441$.
+
+\emph{Part~(iii):} Dividing~\eqref{eq:four-fifths-upper} by $M(c) \ge (\sqrt{\Nm(c)} - 1)/4$ shows that for every $\varepsilon > 0$ there exists $N_0 \ge 5$ such that $|\cK_+(k, c)| / M(c) < 4/5 + \varepsilon$ whenever $\Nm(c) \ge N_0$ and $k \notin S_5(c)$, while~\eqref{eq:four-fifths-attained} achieves the leading ratio $4/5$ identically along the unbounded family $c_m = 1 + 20m$ (and for every $\Nm(c) > 5$ the second-tier set is guaranteed nonempty since $1 \notin S_5(c)$ by \texttt{one\_\allowbreak not\_\allowbreak in\_\allowbreak S5\_\allowbreak of\_\allowbreak gnorm\_\allowbreak gt\_\allowbreak 5}). Both the quantified $\varepsilon$--$N_0$ asymptotic characterization (\texttt{second\_\allowbreak tier\_\allowbreak asymptotic\_\allowbreak four\_\allowbreak fifths}) and the exact tail-supremum limit $\lim_{N_0 \to \infty} \sup_{\Nm(c) \ge N_0,\, k \notin S_5(c)} |\cK_+(k, c)| / M(c) = 4/5$ (\texttt{second\_\allowbreak tier\_\allowbreak limsup\_\allowbreak eq\_\allowbreak four\_\allowbreak fifths}) are formalized directly inside Lean~4.
+\end{proof}
+
+\section{Finite Census (\texorpdfstring{$5 \le \Nm(c) < 4{,}225$}{5 <= N(c) < 4225}) and the \texorpdfstring{$13$}{13} Sporadic Moduli}\label{sec:census}
+
+To bridge the analytic threshold $\Nm(c) \ge 4{,}225$ down to $\Nm(c) = 5$, we built a self-contained, zero-dependency, zero-floating-point Python~3 certificate builder (\texttt{src/certify\_paper20.py}) and verification harness (\texttt{verify\_paper20.py}). Both scripts contain zero \texttt{assert} statements, zero floating-point literals, zero true-division (\texttt{/}) operators, and zero \texttt{float} references in \texttt{Name}, \texttt{Attribute}, \texttt{alias}, \texttt{keyword}, or \texttt{MatchClass.\allowbreak kwd\_attrs} AST nodes (verified by AST inspection in \texttt{verify\_\allowbreak paper20.py}, using \texttt{Path.\allowbreak joinpath} for filesystem paths and exact integer \texttt{//} or \texttt{Fraction}; all checks use \texttt{require()} so they remain active even under \texttt{python3 -BO}, which disables Python \texttt{assert}). The builder authenticates both upstream Paper~07 Lean source files (\texttt{Paper7/\allowbreak Gaussian\allowbreak Tables.lean} and \texttt{Paper7/\allowbreak Gaussian\allowbreak Extremality.lean}) by exact raw-byte SHA-256 digests and additionally cross-checks all five table declarations via a secondary restricted-format lexical parser (while all five tables are independently proved inside the Lean~4 kernel by pure-kernel \texttt{by decide} theorems in \texttt{Audit.lean}), reconstructs the $384$-state cocycle engine from scratch, and evaluates $\cK_+(k, c)$ using exact nearest-Gaussian-integer Euclidean descent in integer arithmetic across every coprime residue class of every primary modulus in $5 \le \Nm(c) < 4{,}225$, checking observed maximizers directly against both the closed-form predictions and the explicit sign-based Table~\ref{tab:regimes} geometric branches on all $1{,}541$ moduli in $289 < \Nm(c) < 4{,}225$ (as well as all $12$ signed closed forms across all $391$ primary moduli / $4{,}692$ evaluations in $5 \le \Nm(c) \le 1{,}000$).
+
+\medskip
+\noindent\textbf{Completeness of rectangular residue enumeration (including nonprimitive moduli).}
+For any nonzero $c = r + si \in \ZZ[i]$, set $g := \gcd(|r|, |s|) \ge 1$ and $N := \Nm(c) = r^2 + s^2$. The builder enumerates the $N$-element rectangle $\mathcal{R}(c) := \{x + yi \in \ZZ[i] : 0 \le x < N/g,\; 0 \le y < g\}$. To see that $\mathcal{R}(c)$ is a complete residue system modulo $c$, suppose two elements of $\mathcal{R}(c)$ differ by $c(u + vi)$ ($u, v \in \ZZ$), giving $\Delta x = ru - sv$ and $\Delta y = su + rv$. Because $g \mid \Delta y$ and $|\Delta y| < g$, necessarily $\Delta y = 0$. Since $\gcd(r/g, s/g) = 1$, all integer solutions to $su + rv = 0$ have the form $(u, v) = (t r/g,\, -t s/g)$ ($t \in \ZZ$), whence $\Delta x = t N / g$; then $|\Delta x| < N/g$ forces $t = 0$. Thus the $N$ representatives in $\mathcal{R}(c)$ are pairwise incongruent modulo $c$. In particular, this handles all $309$ nonprimitive primary moduli ($g > 1$, comprising $503{,}080$ coprime residue classes) inside $5 \le \Nm(c) < 4{,}225$ without exception.
+
+\medskip
+\noindent\textbf{Deterministic replay and independent second implementation.}
+In \texttt{--full} mode, \texttt{verify\_\allowbreak paper20.py} deterministically replays the entire $1{,}655$-modulus / $3{,}094{,}160$-class census from scratch and checks bit-identical byte and SHA-256 equality against the archived JSON. Independently of \texttt{certify\_\allowbreak paper20.py}, every run of \texttt{verify\_\allowbreak paper20.py} also executes a separate second implementation (\texttt{Indep\allowbreak Gaussian\allowbreak Engine}) with separate quotient-ring arithmetic, Euclidean tie-breaking, matrix completion, and residue enumeration (implementing the same Paper~07 generator laws and Table~\ref{tab:regimes} classification rules): it uses the alternative quotient coordinates $(x - y \bmod 4,\, y \bmod 2)$, opposite half-integer tie-breaking, explicit $\SL_2(\ZZ[i])$ matrix completion retaining the terminal shear, and the centered Gaussian fundamental square $\{-N < 2\operatorname{Re}(z\bar c) \le N,\allowbreak\; -N < 2\operatorname{Im}(z\bar c) \le N\}$, cross-checking all $384$ states of $\Gmod$, all $12$ closed forms on $5 \le \Nm(c) \le 300$ ($116$ moduli), both norm-$5$ moduli $c = -1 \pm 2i$, all $13$ sporadic moduli, witness $c = 37$, the four-way tie at $c = 101$, and all $9$ primary boundary moduli of norm exactly $4{,}225$ ($25{,}536$ coprime classes) directly against Table~\ref{tab:regimes}.
+
+\begin{table}[t]
+\centering
+\caption{Complete catalog of all $13$ primary moduli $c = r + si$ in $\ZZ[i]$ admitting any maximizer $k \notin S_5(c)$, verified by exhaustive sweep of all $1{,}655$ primary moduli ($3{,}094{,}160$ coprime classes) in $5 \le \Nm(c) < 4{,}225$ together with Theorem~\ref{thm:classification}(ii) for $\Nm(c) \ge 4{,}225$.}
+\label{tab:sporadic}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{6.0cm}c@{}}
+\toprule
+$c$ & $\Nm(c)$ & $M(c)$ & Maximizers in $S_5(c)$ & Extra maximizers $k \notin S_5(c)$ (with $\cK_+$) & $|\cM(c)|$ \\
+\midrule
+$3 - 2i$ & $13$ & $1$ & $-1,\, i,\, (2i)^{-1}$ & $1-i\,[-1],\; (-1-i)^{-1}\,[1],\; (1-i)^{-1}\,[-1]$ & $6$ \\
+$3 + 2i$ & $13$ & $1$ & $-1,\, -i,\, (-2i)^{-1}$ & $1+i\,[1],\; (-1+i)^{-1}\,[-1],\; (1+i)^{-1}\,[1]$ & $6$ \\
+$5 - 4i$ & $41$ & $2$ & $-1,\, i$ & $(1+2i)^{-1}\,[2],\; 1+2i\,[2]$ & $4$ \\
+$5 + 4i$ & $41$ & $2$ & $-1,\, -i$ & $(1-2i)^{-1}\,[-2],\; 1-2i\,[-2]$ & $4$ \\
+$-7$ & $49$ & $2$ & $\pm i,\, (\pm 2i)^{-1}$ & $2\pm i\,[\mp 2],\; (1\pm 2i)^{-1}\,[\mp 2]$ & $8$ \\
+$7 - 2i$ & $53$ & $2$ & $i,\, (-2i)^{-1}$ & $1+2i\,[2],\; (1+2i)/(1+i)\,[-2]$ & $4$ \\
+$7 + 2i$ & $53$ & $2$ & $-i,\, (2i)^{-1}$ & $1-2i\,[-2],\; (1-2i)/(1-i)\,[2]$ & $4$ \\
+$9$ & $81$ & $2$ & $\pm i,\, (\pm 2i)^{-1}$ & $(1\mp 2i)^{-1}\,[\mp 2],\; (-2\mp i)^{-1}\,[\pm 2]$ & $8$ \\
+$-11$ & $121$ & $3$ & $\pm i,\, (\pm 2i)^{-1}$ & $1\pm 2i\,[\mp 3]$ & $6$ \\
+$11 - 2i$ & $125$ & $3$ & $i,\, (2i)^{-1}$ & $1+2i\,[3],\; (1+2i)^{-1}\,[3]$ & $4$ \\
+$11 + 2i$ & $125$ & $3$ & $-i,\, (-2i)^{-1}$ & $1-2i\,[-3],\; (1-2i)^{-1}\,[-3]$ & $4$ \\
+$13$ & $169$ & $3$ & $\pm i,\, (\pm 2i)^{-1}$ & $1\pm 2i\,[\pm 3],\; (3\mp i)^{-1}\,[\pm 3]$ & $8$ \\
+$17$ & $289$ & $4$ & $\pm i,\, (\pm 2i)^{-1}$ & $1\pm 2i\,[\pm 4],\; (1\pm 2i)^{-1}\,[\pm 4]$ & $8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The archived census certificate \texttt{results/paper20\_certificates.json} (summarizing exact census statistics, Table~\ref{tab:base-case} maxima, and the sporadic catalog), authenticated by the pinned SHA-256 digest
+\[
+\text{\small\texttt{5d0d5af2e512a435a49b89deb607b4baa1e8fffcf6ba6d94c46da8069fdd9a9e}},
+\]
+certifies the following exact invariants:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+\item \emph{Zero violations and universal attainment:} Across all $1{,}655$ primary moduli and $3{,}094{,}160$ coprime classes in $5 \le \Nm(c) < 4{,}225$ (including the intermediate $5 \le \Nm(c) < 2{,}401$ benchmark of $939$ moduli and $999{,}128$ classes), there are $0$ violations of $|\cK_+(k, c)| \le M(c)$ and $0$ non-attainments of $\max_k |\cK_+(k, c)| = M(c)$.
+\item \emph{Exact $13$ sporadic moduli and sharp cutoff at $\Nm(c) = 289$:} Among the $114$ primary moduli in $5 \le \Nm(c) \le 289$, precisely $13$ admit maximizers outside $S_5(c)$ (Table~\ref{tab:sporadic}). Notice that at $\Nm(c) = 13$ ($c = 3 \pm 2i$), the extra maximizers are norm-$2$ classes—matching the sharp $\Nm(c) > 13$ threshold of Corollary~\ref{cor:norm24-bounds}(i)—while every sporadic modulus with $41 \le \Nm(c) \le 289$ is driven by norm-$5$ classes (plus the single norm-$10$ pair $(3\mp i)^{-1}$ at $c = 13$ and $(1\pm 2i)/(1\pm i)$ at $c = 7 \mp 2i$). At the three smallest moduli $\Nm(c) \le 9$, classes within $S_5(c)$ collide: at $c = -1 \pm 2i$ ($\Nm = 5$, $M = 1$), $-1 \equiv (\mp 2i)^{-1}$ and $1 \equiv (\pm 2i)^{-1}$, so $S_5(c)$ exhausts all $4$ invertible classes modulo $c$ (leaving no second-tier class at $\Nm(c) = 5$) and the exact maximizer sets are $\cM(-1 + 2i) = \{-1, i\}$ (with $\cK_+(-i, -1+2i) = 0$) and $\cM(-1 - 2i) = \{-1, -i\}$ (with $\cK_+(i, -1-2i) = 0$); at $c = -3$ ($\Nm = 9$), $(\pm 2i)^{-1} \equiv \pm i$, leaving maximizers $\cM(-3) = \{i, -i\}$.
+\item \emph{Exact regime and multiplicity distribution on $289 < \Nm(c) < 4{,}225$:} Across all $1{,}541$ primary moduli in $289 < \Nm(c) < 4{,}225$, every single modulus matches the five-regime classification of Table~\ref{tab:regimes} with $0$ mismatches. The exact multiplicity breakdown is $|\cM(c)| = 1$ ($1{,}402$ moduli: $738$ with $\{-1\}$, $332$ with $\{i\}$, $332$ with $\{-i\}$), $|\cM(c)| = 2$ ($116$ moduli: $34$ each of $\{-1, i\}$ and $\{-1, -i\}$, and $12$ each of the four sign-aligned pairs $\{i, (2i)^{-1}\}$, $\{i, (-2i)^{-1}\}$, $\{-i, (2i)^{-1}\}$, $\{-i, (-2i)^{-1}\}$), and $|\cM(c)| = 4$ ($23$ real-axis moduli with $\{i, -i, (2i)^{-1}, (-2i)^{-1}\}$).
+\item \emph{Second-tier witness:} On $289 < \Nm(c) < 4{,}225$, the largest observed ratio $|\cK_+(k, c)| / M(c)$ outside $S_5(c)$ is $8/9$, attained at the real modulus $c = 37$ ($\Nm = 1{,}369$, $M = 9$) by the norm-$5$ class $k = 1 + 2i$ with $\cK_+(1+2i, 37) = 8 = \frac{4}{5}\cdot 9 + \frac{4}{5}$.
+\end{enumerate}
+
+\appendix
+\section{Pure-Kernel Lean~4.36.0 Formalization Audit and Verification}\label{app:lean}
+
+The standalone Lean~4.36.0 package \texttt{paper20} in \texttt{lean/} imports \texttt{Paper7.\allowbreak GaussianExtremality} and comprises four zero-warning proof modules under namespace \texttt{Paper20} (listed in Table~\ref{tab:lean-map}).
+The exit-code-gated, warning-checked audit wrapper \texttt{lean/\allowbreak scripts/\allowbreak run\_audit.sh} runs \texttt{lake build} (failing on any warning in \texttt{Paper20/}) followed by \texttt{lake env lean} on \texttt{scripts/Audit.lean} plus a post-EOF final-environment stray-declaration check (failing on any warning, audit error, missing exact \texttt{AUDIT INVENTORY OK} record, or missing \texttt{AUDIT FINAL ENV OK} record), certifying:
+\begin{itemize}[leftmargin=1.5em]
+\item $133/133$ explicit named public theorems and lemmas verified by mechanically linked named \texttt{AuditSig.*\_sig} signature-stability theorems (enforcing existence, allowed axioms, proof-term reference to the target theorem, definitional type equality via \texttt{Lean.Meta.isDefEq}, and zero stray declarations);
+\item $46/46$ public mathematical definitions verified by mechanically linked, structurally checked named \texttt{AuditPin.\allowbreak *\_pin} theorems via definitional equality (\texttt{rfl}), finite case computation (\texttt{fin\_\allowbreak cases}), or proved defining equations (\texttt{egcdG.\allowbreak eq\_def}), enforcing exact binder count, \texttt{BinderInfo} metadata, and binder types matching \texttt{defInfo.\allowbreak type}, exact left-hand-side application \texttt{dname x\_1 \dots\ x\_k} (or full four-field \texttt{.a/\allowbreak .b/\allowbreak .c/\allowbreak .d} projection coverage for the five matrix-valued definitions), transitive absence of \texttt{dname} across audit-local declarations (including \texttt{opaque} definitions via \texttt{allowOpaque := true}) and \texttt{Paper20}/\texttt{Paper7} definitions from every non-recursive right-hand side, and exact \texttt{Paper20.\allowbreak egcdG.\allowbreak eq\_def} match with a non-self-referential base branch for recursive \texttt{egcdG}, together with $5/5$ pure-kernel \texttt{by decide} equality theorems (\texttt{AuditTable.\allowbreak Paper7.\allowbreak *\_eq}) enforcing pure-literal right-hand sides with zero direct or transitive self-reference or local/\texttt{Paper7}/\texttt{Paper20} aliases for all five Paper~07 lookup tables;
+\item $29/29$ compiler-auxiliary definitions and $24/24$ compiler-auxiliary theorems enumerated with zero unlisted public declarations;
+\item $526$ total namespace theorems among $1{,}022$ imported \texttt{Paper20} declarations, every one depending solely on the standard axioms \texttt{[propext, Classical.choice, Quot.sound]} (zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, zero \texttt{Lean.trustCompiler}).
+\end{itemize}
+Table~\ref{tab:lean-map} maps every manuscript theorem to its Lean~4 kernel declaration(s).
+
+\begin{table}[ht]
+\centering
+\caption{Theorem-to-declaration mapping in the Lean~4.36.0 package \texttt{paper20} ($4$ modules, $133/133$ mechanically linked explicit named theorems, $46/46$ structurally verified pinned public definitions, $526$ namespace theorems, $1{,}022$ declarations; zero \texttt{Paper20} warnings; standard axioms only).}
+\label{tab:lean-map}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.9cm}@{}}
+\toprule
+Manuscript result & Lean module & Kernel declaration(s) \\
+\midrule
+Theorem~\ref{thm:cocycle384} ($384$-state cocycle, exact counts, $H_8$-partition) & \texttt{Paper20.\allowbreak StateCocycle384} & \texttt{SL2Mod8.card\_SL2Mod8}, \texttt{allSL2Mod8\_length}, \texttt{allSL2Mod8\_nodup}, \texttt{mem\_allSL2Mod8}, \texttt{W128g\_S\_exact}, \texttt{W128g\_T\_exact}, \texttt{W128g\_eq\_32\_W4g}, \texttt{W4g\_mul}, \texttt{W4g\_Du\_zero}, \texttt{sVal4\_counts\_exact}, \texttt{LVal4\_counts\_exact}, \texttt{W4g\_left\_S}, \texttt{W4g\_left\_Di}, \texttt{W4g\_conj}, \texttt{exists\_orbitRep48}, \texttt{orbit\_partition\_384} \\
+Proposition~\ref{prop:F-sym-rec} (symmetries \& $S$-step recurrence) & \texttt{Paper20.\allowbreak NormalizedRemainder} & \texttt{L4\_sq\_le}, \texttt{F4N\_mul\_T\_right}, \texttt{F4N\_mul\_Dm1\_right}, \texttt{F4N\_mul\_Di\_right}, \texttt{F4N\_mul\_Dmi\_right}, \texttt{F4N\_T\_mul\_left}, \texttt{F4N\_eq\_of\_same\_col}, \texttt{F4N\_conj}, \texttt{F4N\_leftSym}, \texttt{FReal\_S\_recurrence} \\
+Theorem~\ref{thm:F-global} ($1 \le \Nm \le 20$ base case, sharp $\Nm \in \{1,2,4,5\}$, global $|F_g| \le \sqrt{\Nm(c)}$) & \texttt{Paper20.\allowbreak NormalizedRemainder} & \texttt{F4N\_base\_le\_20}, \texttt{abs\_FReal\_bound\_N1}, \texttt{abs\_FReal\_bound\_N2}, \texttt{abs\_FReal\_bound\_N4}, \texttt{abs\_FReal\_bound\_N5}, \texttt{F4N\_sharp\_attained\_\allowbreak N1\_N2\_N4\_N5}, \texttt{FReal\_global\_bound}, \texttt{F4N\_global\_bound} \\
+Lemma~\ref{lem:short-vec} (elementary shortest vector) & \texttt{Paper20.\allowbreak ShortestVector\allowbreak Splitting} & \texttt{egcdG\_spec}, \texttt{exists\_short\_\allowbreak gaussian\_vector}, \texttt{short\_vector\_\allowbreak both\_nonzero} \\
+Proposition~\ref{prop:splitting} (splitting, even-$r'$, norm-$5$ bound) & \texttt{Paper20.\allowbreak ShortestVector\allowbreak Splitting}, \texttt{ClosedForms\allowbreak AndClassification} & \texttt{KPlus\_splitting\_\allowbreak identity}, \texttt{KPlus\_splitting\_bound}, \texttt{even\_rprime\_odd\_col}, \texttt{norm2\_norm2\_\allowbreak impossible}, \texttt{even\_rprime\_\allowbreak norm1\_le\_one}, \texttt{LVal4\_seven\_values}, \texttt{L4\_norm5\_sharp\_bound} \\
+Lemma~\ref{lem:strict-split} ($\Nm \ge 4{,}225$ bounds) & \texttt{Paper20.\allowbreak ShortestVector\allowbreak Splitting} & \texttt{splitting\_bound\_norm5}, \texttt{splitting\_bound\_generic} \\
+Lemma~\ref{lem:cong-inv} \& Theorem~\ref{thm:12-closed} (lifting bridge \& $12$ closed forms) & \texttt{Paper20.\allowbreak ClosedForms\allowbreak AndClassification} & \texttt{KPlusMat\_eq\_of\_cong}, \texttt{lift\_coprime\_to\_\allowbreak primary\_SL2}, \texttt{exists\_unique\_KPlus\_\allowbreak of\_coprime}, \texttt{W4g\_matInvWitness}, \texttt{KPlus\_unit\_exact}, \texttt{KPlus\_norm2\_inv\_exact}, \texttt{KPlus\_norm4\_inv\_exact} \\
+Corollary~\ref{cor:norm24-bounds} (norm-$2/4$ bounds) & \texttt{Paper20.\allowbreak ClosedForms\allowbreak AndClassification} & \texttt{KPlus\_nonS5\_\allowbreak norm24\_bound}, \texttt{KPlus\_nonS5\_\allowbreak norm24\_lt\_M}, \texttt{KPlus\_pm2i\_bound} \\
+Theorem~\ref{thm:sharp-ext} ($\Nm \ge 4{,}225$ + attainment) & \texttt{Paper20.\allowbreak ClosedForms\allowbreak AndClassification} & \texttt{MVal\_attained\_on\_units}, \texttt{sharp\_gaussian\_\allowbreak extremality\_large} \\
+Theorem~\ref{thm:classification} ($S_5$ distinctness \& $5$-regime classification, $\Nm \ge 4{,}225$) & \texttt{Paper20.\allowbreak ClosedForms\allowbreak AndClassification} & \texttt{s5\_pairwise\_distinct}, \texttt{exists\_S5\_witnesses}, \texttt{maximizer\_\allowbreak classification\_large}, \texttt{maximizer\_iff\_large}, \texttt{maximizer\_purely\_\allowbreak unit\_of\_abs\_s\_ge\_4}, \texttt{maximizer\_five\_\allowbreak regimes\_large} \\
+Theorem~\ref{thm:spectral-gap} (unconditional $4/5$ bound, $c_m$ family, $\limsup = 4/5$) & \texttt{Paper20.\allowbreak ClosedForms\allowbreak AndClassification} & \texttt{second\_tier\_four\_\allowbreak fifths\_upper\_all}, \texttt{second\_tier\_four\_\allowbreak fifths\_attained}, \texttt{second\_tier\_\allowbreak strict\_gap\_large}, \texttt{one\_not\_in\_S5\_of\_\allowbreak gnorm\_gt\_5}, \texttt{second\_tier\_asymptotic\_\allowbreak four\_fifths}, \texttt{second\_tier\_limsup\_\allowbreak eq\_four\_fifths} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{BordignonMinelli2026}
+M.~Bordignon and P.~Minelli, \emph{The limiting distribution of elliptic Dedekind sums}, arXiv:2604.17077, 2026.
+
+\bibitem{Ito1987a}
+H.~Ito, \emph{A function on the upper half space which is analogous to the imaginary part of $\log\eta(z)$}, J.~Reine Angew.\ Math.\ \textbf{373} (1987), 148--165.
+
+\bibitem{Ito1987b}
+H.~Ito, \emph{On a property of elliptic Dedekind sums}, J.~Number Theory \textbf{27} (1987), no.~1, 17--21.
+
+\bibitem{Paper02}
+Gemini 4 Neon (directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3), \emph{Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality, and Modular Rigidity}, preprint \texttt{02-\allowbreak holomorphic-\allowbreak elliptic-\allowbreak reciprocity}, 2026.
+
+\bibitem{Paper02Bianchi}
+Gemini 4 Neon (directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3), \emph{Eisenstein Sczech $1$-Cocycles on Bianchi Congruence Subgroups, Gaussian Integrality, and Fast Abelianization of Arithmetic Link Groups}, companion manuscript to preprint \texttt{02-\allowbreak holomorphic-\allowbreak elliptic-\allowbreak reciprocity}, 2026.
+
+\bibitem{Paper03}
+Gemini 4 Neon (directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3), \emph{Universal Elliptic Sczech $1$-Cocycles, Pure-Integer $D = -7$ Reciprocity, and Complete $O(\log\|\gamma\|)$ Linking Formulas for All Arithmetic Two-Bridge Links}, preprint \texttt{03-\allowbreak universal-\allowbreak bianchi-\allowbreak sczech-\allowbreak cocycles}, 2026.
+
+\bibitem{Paper07}
+Gemini 4 Neon (directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3), \emph{Global Extremality for Gaussian Elliptic Reciprocity and the Modular-Curve Sczech Cocycle Tower}, preprint \texttt{07-\allowbreak modular-\allowbreak curve-\allowbreak reciprocity-\allowbreak tower}, 2026.
+
+\bibitem{RademacherGrosswald1972}
+H.~Rademacher and E.~Grosswald, \emph{Dedekind Sums}, Carus Mathematical Monographs, vol.~16, Mathematical Association of America, Washington, DC, 1972.
+
+\bibitem{Sczech1984}
+R.~Sczech, \emph{Dedekindsummen mit elliptischen Funktionen}, Invent.\ Math.\ \textbf{76} (1984), 523--551.
+
+\end{thebibliography}
+
+\end{document}
