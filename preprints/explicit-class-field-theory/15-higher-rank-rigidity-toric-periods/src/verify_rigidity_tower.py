@@ -16,9 +16,10 @@ Verifies (zero floats, exact Python int/Fraction arithmetic, active even under p
   3. Exhaustive verification of the cyclotomic norm criterion Nm_{Q(zeta_m)/Q}(1 - zeta_m)
      = Phi_m(1) for 2 <= m <= 20 via recursive polynomial division (equals 1 iff m has >= 2
      distinct prime factors; equals ell when m = ell^a).
-  4. Explicit finite-level verification of the non-product-closure counterexample (Remark 3.2):
+  4. Explicit finite-level verification of the non-product-closure counterexample (Proposition 3.2(b)):
      d = 3, p = 2, N = 3, signed orbit sums w_r on Y_r = {[2a : 1 : 2b] mod 2^r} obeying
-     (pi_{r+1, r})_* w_{r+1} = 4 w_r for r = 2, 3, 4, 5.
+     twisted Delta-invariance on explicit orbit generators, (pi_{r+1, r})_* w_{r+1} = 4 w_r,
+     and mass(w_r) = 0 for r = 2, 3, 4, 5.
 
 Note: These finite-instance checks corroborate the combinatorial, character, and period
 identities; group-cohomological lifting, Borel-bundle transfer integrality, and
@@ -108,13 +109,26 @@ def verify_finite_tower_divisor_identities(d: int, p: int, n: int) -> int:
     return pts
 
 
+def bernoulli_poly_recurrence(d: int, x: Fraction) -> Fraction:
+    """Exact Bernoulli polynomial B_d(x) from the defining integral recurrence
+    B_0(x) = 1, B_j(x) = x^j - (1/(j+1)) sum_{k=0}^{j-1} C(j+1, k) B_k(x)."""
+    vals = [Fraction(1)]
+    for j in range(1, d + 1):
+        s = sum(math.comb(j + 1, k) * vals[k] for k in range(j))
+        vals.append(x ** j - Fraction(1, j + 1) * s)
+    return vals[d]
+
+
 def bernoulli_poly(d: int, x: Fraction) -> Fraction:
-    """Exact Bernoulli polynomial B_d(x) for d = 3, 4."""
+    """Exact Bernoulli polynomial B_d(x) for d = 3, 4, cross-checked against recurrence."""
     if d == 3:
-        return x * (x - 1) * (x - Fraction(1, 2))
-    if d == 4:
-        return x * x * (x - 1) * (x - 1) - Fraction(1, 30)
-    raise ValueError(f"unsupported degree d={d}")
+        closed = x * (x - 1) * (x - Fraction(1, 2))
+    elif d == 4:
+        closed = x * x * (x - 1) * (x - 1) - Fraction(1, 30)
+    else:
+        raise ValueError(f"unsupported degree d={d}")
+    require(closed == bernoulli_poly_recurrence(d, x), f"Bernoulli polynomial mismatch at d={d}, x={x}")
+    return closed
 
 
 def dirichlet_char_mod(N: int, order: int) -> dict[int, tuple[int, int]]:
@@ -141,14 +155,23 @@ def canonical_line(v: tuple[int, ...], p: int, mod: int) -> tuple[int, ...]:
     return tuple((a * inv) % mod for a in v)
 
 
-def verify_character_tower_and_periods(d: int, N: int, order: int, p: int, depth: int) -> None:
+def verify_character_tower_and_periods(
+    d: int,
+    N: int,
+    order: int,
+    p: int,
+    depth: int,
+    expected_period: tuple[Fraction, Fraction],
+    expected_a: tuple[int, int],
+) -> None:
     """
     Character-sensitive check of Theorem 1.4(b) for admissible (d, N, p) with chi(-1) = (-1)^d
     and chi(p) = 1:
       - verifies exact primitive-generator pushforward compatibility across levels 1..depth,
       - verifies exact level-1 total mass = 0,
-      - verifies exact cusp period at [e_2] equals (phi(p^j)/d) * B_{d,chi} != 0,
-      - verifies single-denominator scalar a = chi(c)^{-1} - c^d != 0 for smallest c > 1 coprime to Np.
+      - verifies exact cusp period at [e_2] equals (phi(p^j)/d) * B_{d,chi} and matches expected_period,
+      - verifies tame pushforward eigenvalue [c]_* D_chi = chi(c)^{-1} D_chi, exact clearing scalar
+        a = chi(c)^{-1} - c^d == expected_a, and Z[i]-integrality of a * level-1 period.
     """
     require(math.gcd(p, N) == 1, f"p={p} must be coprime to N={N}")
     chi = dirichlet_char_mod(N, order)
@@ -165,15 +188,32 @@ def verify_character_tower_and_periods(d: int, N: int, order: int, p: int, depth
 
     base = (weight(0, 0, 0), weight(0, 0, 1))
     require(base != (0, 0), f"B_{{d,chi}}/d vanished for {(d, N, order)}")
+    level1_period = ((p - 1) * base[0], (p - 1) * base[1])
+    require(level1_period == expected_period,
+            f"level-1 period mismatch for {(d, N, p)}: got {level1_period}, expected {expected_period}")
 
     # Smallest smoothing integer c > 1 coprime to N*p
     c = 2
     while math.gcd(c, N * p) != 1:
         c += 1
+    # Verify [c]_* D_chi = chi(c)^{-1} D_chi directly on the tame residue coordinates
     chi_c = chi[c % N]
     chi_c_inv = (chi_c[0], -chi_c[1])
+    for a in chi:
+        # [c]_* sends a -> c*a mod N, so new coeff at u is chi(c^{-1} u) = chi(c)^{-1} chi(u)
+        u = (c * a) % N
+        # Complex multiplication chi_c_inv * chi[u] must equal chi[a]
+        prod_re = chi_c_inv[0] * chi[u][0] - chi_c_inv[1] * chi[u][1]
+        prod_im = chi_c_inv[0] * chi[u][1] + chi_c_inv[1] * chi[u][0]
+        require((prod_re, prod_im) == chi[a], f"[c]_* eigenvalue check failed at a={a}")
     a_scalar = (chi_c_inv[0] - c ** d, chi_c_inv[1])
+    require(a_scalar == expected_a, f"clearing scalar mismatch for {(d, N, p)}: got {a_scalar}, expected {expected_a}")
     require(a_scalar != (0, 0), f"smoothing scalar vanished at c={c}")
+    # Verify integrality of a_scalar * level1_period in Z[i]
+    aP_re = a_scalar[0] * level1_period[0] - a_scalar[1] * level1_period[1]
+    aP_im = a_scalar[0] * level1_period[1] + a_scalar[1] * level1_period[0]
+    require(aP_re.denominator == 1 and aP_im.denominator == 1,
+            f"a * P not integral in Z[i] for {(d, N, p)}: {(aP_re, aP_im)}")
 
     fixed = (0, 1) + (0,) * (d - 2)
     prev_sums = None
@@ -264,20 +304,54 @@ def verify_cyclotomic_unit_criterion() -> None:
 
 def verify_non_product_counterexample() -> None:
     """
-    Verify the non-product-closure counterexample (Remark 3.2):
+    Verify the non-product-closure counterexample (Proposition 3.2(b)):
     d = 3, p = 2, N = 3, signed orbit sums w_r = sum_{a,b mod 2^(r-1)} (-1)^a [2a : 1 : 2b]
-    on Y_r subset P^2(Z/2^r Z)^vee satisfy (pi_{r+1, r})_* w_{r+1} = 4 w_r and mass(w_r) = 0
-    for r = 2, 3, 4, 5.
+    on Y_r subset P^2(Z/2^r Z)^vee satisfy:
+      - twisted Delta-invariance g ._eta w_r = w_r under the three displayed orbit generators
+        I + 2 E_{23}, I + 12 E_{21}, and g_0 = [[5,4,0],[6,5,0],[0,0,1]] in Delta,
+      - transitivity on Y_r,
+      - mass(w_r) = 0 and (pi_{r+1, r})_* w_{r+1} = 4 w_r for r = 2, 3, 4, 5.
     """
+    # Three explicit generators of Delta <= Gamma'_0(3) cap Gamma(2) with chi(g11) = (-1)^(g21/2):
+    # Each entry is (name, g, g_inv_T, eta(g))
+    gens = [
+        ("I+2E23", ((1, 0, 0), (0, 1, 2), (0, 0, 1)), ((1, 0, 0), (0, 1, 0), (0, -2, 1)), 1),
+        ("I+12E21", ((1, 0, 0), (12, 1, 0), (0, 0, 1)), ((1, -12, 0), (0, 1, 0), (0, 0, 1)), 1),
+        ("g0", ((5, 4, 0), (6, 5, 0), (0, 0, 1)), ((5, -6, 0), (-4, 5, 0), (0, 0, 1)), -1),
+    ]
+    for name, g, git, eta_g in gens:
+        # Verify g * git^T = I (so git = g^{-T}) and Delta membership
+        for i in range(3):
+            for j in range(3):
+                s = sum(g[i][k] * git[j][k] for k in range(3))
+                require(s == (1 if i == j else 0), f"inverse-transpose mismatch for {name}")
+        require(g[1][0] % 3 == 0 and g[2][0] % 3 == 0, f"{name} not in Gamma'_0(3)")
+        chi_g11 = 1 if g[0][0] % 3 == 1 else -1
+        require(eta_g == chi_g11 and eta_g == (1 if (g[1][0] // 2) % 2 == 0 else -1), f"Delta sign fail for {name}")
+
     for r in range(2, 6):
         mod_r = 1 << r
-        mod_r1 = 1 << (r + 1)
         w_r: dict[tuple[int, int], int] = {}
         for a in range(1 << (r - 1)):
             for b in range(1 << (r - 1)):
                 w_r[(2 * a, 2 * b)] = 1 if a % 2 == 0 else -1
         require(sum(w_r.values()) == 0, f"mass(w_{r}) != 0")
 
+        # Verify exact twisted dual-action invariance g ._eta w_r == w_r for all 3 generators
+        for name, _, git, eta_g in gens:
+            transformed: dict[tuple[int, int], int] = {}
+            for (x0, x2), coeff in w_r.items():
+                v = (x0, 1, x2)
+                nv = tuple(sum(git[i][k] * v[k] for k in range(3)) % mod_r for i in range(3))
+                require(nv[1] % 2 == 1, f"middle coordinate not unit for {name} at r={r}")
+                inv_mid = pow(nv[1], -1, mod_r)
+                nx0 = (nv[0] * inv_mid) % mod_r
+                nx2 = (nv[2] * inv_mid) % mod_r
+                require(nx0 % 2 == 0 and nx2 % 2 == 0, f"left Y_{r} under {name}")
+                transformed[(nx0, nx2)] = eta_g * coeff
+            require(transformed == w_r, f"twisted invariance failed for {name} at r={r}")
+
+        # Verify exact pushforward (pi_{r+1, r})_* w_{r+1} == 4 w_r
         pushed: dict[tuple[int, int], int] = defaultdict(int)
         for a in range(1 << r):
             for b in range(1 << r):
@@ -286,7 +360,7 @@ def verify_non_product_counterexample() -> None:
         require(set(pushed.keys()) == set(w_r.keys()), f"support mismatch at r={r}")
         for key, val in w_r.items():
             require(pushed[key] == 4 * val, f"pushforward factor != 4 at r={r}, key={key}")
-    print("  OK: non-product level-12 counterexample verified for r = 2, 3, 4, 5: (pi_{r+1,r})_* w_{r+1} = 4 w_r, mass = 0")
+    print("  OK: non-product level-12 counterexample verified for r = 2..5: Delta-invariance on generators, (pi_{r+1,r})_* w_{r+1} = 4 w_r, mass = 0")
 
 
 def main() -> None:
@@ -299,10 +373,22 @@ def main() -> None:
     require(total_pts == 43430, f"expected 43430 total torsion points, got {total_pts}")
 
     print("2. Character-sensitive primitive-generator distribution, zero-mass & Bernoulli cusp period checks...")
-    verify_character_tower_and_periods(d=3, N=11, order=2, p=3, depth=3)
-    verify_character_tower_and_periods(d=3, N=11, order=2, p=5, depth=2)
-    verify_character_tower_and_periods(d=3, N=13, order=4, p=3, depth=3)
-    verify_character_tower_and_periods(d=4, N=5, order=2, p=11, depth=1)
+    verify_character_tower_and_periods(
+        d=3, N=11, order=2, p=3, depth=3,
+        expected_period=(Fraction(12), Fraction(0)), expected_a=(-9, 0),
+    )
+    verify_character_tower_and_periods(
+        d=3, N=11, order=2, p=5, depth=2,
+        expected_period=(Fraction(24), Fraction(0)), expected_a=(-9, 0),
+    )
+    verify_character_tower_and_periods(
+        d=3, N=13, order=4, p=3, depth=3,
+        expected_period=(Fraction(108, 13), Fraction(240, 13)), expected_a=(-8, -1),
+    )
+    verify_character_tower_and_periods(
+        d=4, N=5, order=2, p=11, depth=1,
+        expected_period=(Fraction(-20), Fraction(0)), expected_a=(-17, 0),
+    )
 
     print("3. Cyclotomic unit criterion Nm_{Q(zeta_m)/Q}(1 - zeta_m) = Phi_m(1) for 2 <= m <= 20...")
     verify_cyclotomic_unit_criterion()
