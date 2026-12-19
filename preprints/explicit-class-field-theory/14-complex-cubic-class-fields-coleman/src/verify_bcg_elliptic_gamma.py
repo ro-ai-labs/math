@@ -226,15 +226,21 @@ def eval_bcg_level(p_smooth, R, dps=146, workers=15):
         for x in range(x_start, Q, 11):
             tasks_x.append((x, h))
 
-    if R <= 9 or workers <= 1:
+    if workers < 1:
+        raise ValueError("workers must be positive")
+    if R <= 9:
         res_s, counts = _bcg_worker((p_smooth, R, dps, tasks_x))
         ctx.dps = dps
         logs = [acb(arb(re_s), arb(im_s)) for re_s, im_s in res_s]
     else:
-        chunks = [tasks_x[i::workers] for i in range(workers)]
-        chunks = [c for c in chunks if c]
-        with ProcessPoolExecutor(max_workers=min(workers, len(chunks))) as ex:
-            results = list(ex.map(_bcg_worker, [(p_smooth, R, dps, c) for c in chunks]))
+        # Arb radii depend on the summation order. Keep the 15 partial
+        # sums used for the published bounds even on a single worker.
+        batches = [(p_smooth, R, dps, tasks_x[i::15]) for i in range(15)]
+        if workers == 1:
+            results = list(map(_bcg_worker, batches))
+        else:
+            with ProcessPoolExecutor(max_workers=min(workers, len(batches))) as ex:
+                results = list(ex.map(_bcg_worker, batches))
         ctx.dps = dps
         logs = [acb(0) for _ in range(m)]
         counts = [0] * m

@@ -125,7 +125,55 @@ def lift(a, b, k, q=17):
     return new_a, new_b
 
 
+def fixed_support():
+    """Verify the seed and every local case in the four-ideal lift."""
+    from itertools import product
+
+    states = ((0, 0), (1, 0), (-1, 0), (1, -1), (2, -1), (-1, 1), (-2, 1))
+    digits = (
+        "023204215421045142220001505023144121426322242050202560204032205036340221322506005"
+        "132200236036426030451005005014532636005300030002005515334501545000132400110510520"
+        "344122130040340000450006502400601540040011121351125205402613532245321310361200516"
+    )
+    require(len(digits) == 243, "seed size")
+    a, b = map(list, zip(*(states[int(t)] for t in digits)))
+    require((a[0], b[0]) in ((0, 0), (-1, 0)), "origin")
+    double = [2*(i == 0) + 13*a[i] + a[i-1] + 17*b[i] - b[i-156] for i in range(243)]
+    require(all(v % 2 == 0 for v in double), "seed parity")
+    c = [v//2 for v in double]
+    for m, k, heights in [(243, 156, (2, 1, 8)), (81, 75, (3, 2, 7)), (27, 21, (8, 6, 0))]:
+        require(pow(13, k, 3*m) == -17 % (3*m), "seed shift")
+        u, v, w = [project(x, m) for x in (a, b, c)]
+        require(tuple(map(height, (u, v, w))) == heights, "seed heights")
+        require(check(u, [(17, k, v), (-1, 0, w)]), "four-ideal identity")
+    require((u, v, w) == (A, B, [0]*27), "prescribed column")
+
+    for u, v in states:
+        require(abs(13*u+17*v) <= 13, "coefficient bound")
+        for bits in product(range(2), repeat=3):
+            if (sum(bits)-u) % 2:
+                continue
+            for pos in range(3):
+                fibre = [v if j == pos else 0 for j in range(3)]
+                choices = [[e for e, f in states if f == t and e % 2 == h]
+                           for h, t in zip(bits, fibre)]
+                values = [t for t in product(*choices) if sum(t) == u]
+                require(values, "no local lift")
+                if v == 0 and u in (0, -1):
+                    require(any(t[0] in (0, -1) for t in values), "origin lift")
+
+    for q, triples in [(47, ((2, 2, -1), (3, 0, -1))),
+                       (67, ((1, 3, -2), (3, 0, -2)))]:
+        for i, (x, y, z) in enumerate(triples):
+            norm = (x**3 - 2*x*x*z + x*(y*y - 3*y*z + z*z)
+                    + y**3 + y*z*z + z**3)
+            require(norm == q and pow(x+9*y+81*z, 5, 11) == [1, 10][i],
+                    "norm and sign")
+    print("Fixed support: seed heights (2,1,8), all fibre cases verified.")
+
+
 def main():
+    fixed_support()
     a, b = A, B
     k = 0
     for n in range(1, 12):

@@ -8,7 +8,9 @@ This directory is a self-contained source package (zero source-level dependencie
 
 [Compatible integral smoothing in a cyclic tower](companions/compatible_smoothing.pdf) · [LaTeX source](companions/compatible_smoothing.tex)
 
-The companion extends the calculation of Gemini Neon’s revision `1196ea9`. Its first two results lift the signed exponents and bound their heights. [Theorem 3 and Corollary 4](companions/compatible_smoothing.pdf#page=3) give exact complex norms and reduce the finite algebraicity and base sign assertions to the 27 complex equalities at conductor 81. [Theorem 6 and Corollary 7](companions/compatible_smoothing.pdf#page=7) establish independence of the auxiliary primes on positive layers and construct a compatible square root with the prescribed product. Algebraicity remains open. These are manuscript proofs pending external review.
+The companion extends Gemini Neon’s calculation in revision `1196ea9`. [Theorem 3](companions/compatible_smoothing.pdf#page=3) and [Corollary 4](companions/compatible_smoothing.pdf#page=5) give exact complex norms and reduce the finite algebraicity and base sign assertions to the 27 complex equalities at conductor 81. [Theorem 6](companions/compatible_smoothing.pdf#page=7) and [Corollary 7](companions/compatible_smoothing.pdf#page=8) establish independence of the auxiliary primes on positive layers and give an explicit compatible square root.
+
+[Theorem 8](companions/compatible_smoothing.pdf#page=8) identifies the logarithmic absolute values at all positive layers. [Theorem 9](companions/compatible_smoothing.pdf#page=10) lifts the original column through the entire tower with coefficients of absolute value at most eight, using the original ideals and two more over 47. Without the prescribed starting column, the two over 47 already suffice with height one.
 
 Run from this directory. The first two commands use only the Python standard library. The last uses python-flint 0.9.0. The checks cover finite arithmetic, the partition of the gamma factors and a rigorous interval isolating the base sign conditional on its fourth power.
 
@@ -24,12 +26,29 @@ python3 -BO companions/verify_base_phase.py
 
 For the half-vector of predicted logarithms the ratio of covolumes equals twice the order of the cokernel of extension of ideal classes. If this vector belongs to the lattice of logarithms of norm-one units, the corresponding unit generates the full layer over the rationals. Containment and equality of complex phases remain open.
 
-[Corollary 3](companions/relative_regulator.pdf#page=3) gives unconditional multiplicative independence for the algebraic candidates in ranks 3, 9 and 27. At conductor 9 the index in the norm-one unit lattice modulo signs is 2 for the candidates and 16 for their squares. Run both checks from this directory. The first uses python-flint 0.9.0 with assertions enabled. The second uses PARI/GP with full certification.
+[Corollary 3](companions/relative_regulator.pdf#page=3) proves multiplicative independence in ranks 3, 9 and 27. [Theorems 4 and 5](companions/relative_regulator.pdf#page=4) prove the exact candidate index formula through conductor 81. The index is 2 at conductors 9 and 27, and the respective squared indices are 16 and 1024. At conductor 81 the formula still involves an unevaluated relative class group order. [Theorem 6](companions/relative_regulator.pdf#page=7) proves that membership of the predicted vector is equivalent to membership of its half.
+
+Run the checks from this directory with python-flint 0.9.0, assertions enabled, and PARI/GP. The conductor-27 check tests 131,443 primes.
 
 ```bash
 python3 -B companions/verify_unit_determinants.py
 gp -fq -s 512M companions/verify_relative_index.gp
+python3 -B companions/verify_conductor_27.py
 ```
+
+## Transfer to a quartic field
+
+[An integral transfer of relative units and ideal classes](companions/quartic_transfer.pdf) · [LaTeX source](companions/quartic_transfer.tex)
+
+The quartic field has defining polynomial $x^4+2x^3-5x^2+5x-2$. [Theorem 1](companions/quartic_transfer.pdf#page=1) identifies the relative unit log lattices integrally at every level. [Theorem 6](companions/quartic_transfer.pdf#page=4) splits the relative ideal class groups, including the 2-primary part. [Theorem 7](companions/quartic_transfer.pdf#page=5) converts the cubic derivative vector into a cyclotomic one over the quartic field.
+
+[Corollary 10 and Theorem 11](companions/quartic_transfer.pdf#page=7) give separate tests for exact absolute values and for complex phases at conductor 81. The latter uses three degree-nine polynomials over the conductor-nine layer. The arithmetic conditions in both tests remain open. The companions are manuscript proofs awaiting external review. The finite computations do not constitute a Lean formalization of these results.
+
+```bash
+python3 -B companions/verify_quartic_transfer.py
+```
+
+The check uses the stored conductor-81 log intervals. To recompute them from scratch, run `python3 -B src/verify_bcg_elliptic_gamma.py --workers 15 --skip-hecke` in a scratch copy first. Worker counts now share a fixed order of summation.
 
 ## Contents
 
