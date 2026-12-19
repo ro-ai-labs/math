@@ -524,6 +524,29 @@ def test_order3_elliptic_recursion_iterated_torsion_and_congruence_boundary() ->
             cur = apply_V(apply_V(cur))
             assert all(val % (p_t ** m_step) == 0 for val in cur)
 
+    # (2b) Sharp ONE-STEP U_p torsion annihilation on (T, L)-invariant primitives mod p^m
+    # for p in {2, 3, 5, 7}, d in {1, 2, 4, 6}, verifying nu | g_b == 0 (mod p^m) individually!
+    from math import gcd as _gcd
+
+    for p_t, N_t, d_t, m_t in [(2, 3, 4, 3), (3, 2, 4, 3), (5, 2, 6, 2), (7, 1, 1, 3)]:
+        mod_t = p_t**m_t
+        e_vals = [((mod_t // _gcd(mod_t, i + 1)) * (2 * i + 1)) % mod_t for i in range(d_t)]
+        S = [[0] * (d_t + 1) for _ in range(d_t + 1)]
+        S[0][0] = 1
+        for r in range(1, d_t):
+            for i in range(1, r + 1):
+                S[r][i] = i * S[r - 1][i] + S[r - 1][i - 1]
+        nu_t = [sum(S[r][i] * e_vals[i] for i in range(r + 1)) % mod_t for r in range(d_t)]
+        nu_t.append((mod_t // p_t) * 3 % mod_t)
+        for k in range(d_t + 1):
+            t_k = sum(comb(k, i) * nu_t[i] for i in range(k + 1)) % mod_t
+            assert (t_k - nu_t[k]) % mod_t == 0
+        assert (N_t * p_t * nu_t[d_t]) % mod_t == 0
+        for b in range(p_t):
+            for j in range(d_t + 1):
+                val = sum(comb(j, r) * (b ** (j - r)) * (p_t**r) * nu_t[r] for r in range(j + 1))
+                assert val % mod_t == 0
+
     # (3) Sharp Eisenstein congruence prime boundary at p = 5 on Gamma_0(55):
     # f_{E_11a1}(tau) = q * prod_{n>=1} (1 - q^n)^2 (1 - q^{11n})^2 satisfies a_ell == 1 + ell (mod 5)
     max_n = 30

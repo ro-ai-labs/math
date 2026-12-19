@@ -27,6 +27,7 @@ def expectedPaper11Theorems : List Lean.Name := [
   `Paper11.coboundary_V_fil_contraction_all_k,
   `Paper11.coboundary_V_sq_Vk_contraction,
   `Paper11.coboundary_V_iterated_torsion_kill,
+  `Paper11.coboundary_one_step_Up_kills_all_torsion,
   `Paper11.eisenstein_stabilization_eigenvalue_identity,
   `Paper11.T_invariants_zero,
   `Paper11.ordinary_control_Up_ker_contraction,
@@ -104,6 +105,21 @@ example (p : ℕ) :
         ∑ i ∈ Finset.range (j + 1), (Nat.choose j i : ℤ) * (b : ℤ) ^ (j - i) * (p : ℤ) ^ i * μ i
     ∀ (m : ℕ) (ν : ℕ → ℤ) (j : ℕ), (p : ℤ) ^ m ∣ (V^[2 * m] ν) j :=
   Paper11.coboundary_V_iterated_torsion_kill p
+
+example (p d m N : ℕ) (hp : p.Prime) (hd : 1 ≤ d) (hNp : Nat.Coprime p N)
+    (ν : ℕ → ℤ)
+    (hT : ∀ k : ℕ, k ≤ d →
+      (p : ℤ) ^ m ∣ (∑ i ∈ Finset.range (k + 1), (Nat.choose k i : ℤ) * ν i) - ν k)
+    (hL : (p : ℤ) ^ m ∣ (N : ℤ) * (p : ℤ) * ν d) :
+    (∀ r : ℕ, r ≤ d → (p : ℤ) ^ m ∣ (p : ℤ) ^ r * ν r) ∧
+    (∀ (b : ℤ) (j : ℕ), j ≤ d →
+      (p : ℤ) ^ m ∣
+        ∑ r ∈ Finset.range (j + 1), (Nat.choose j r : ℤ) * b ^ (j - r) * (p : ℤ) ^ r * ν r) ∧
+    (∀ j : ℕ, j ≤ d →
+      (p : ℤ) ^ m ∣
+        ∑ b ∈ Finset.range p,
+          ∑ r ∈ Finset.range (j + 1), (Nat.choose j r : ℤ) * (b : ℤ) ^ (j - r) * (p : ℤ) ^ r * ν r) :=
+  Paper11.coboundary_one_step_Up_kills_all_torsion p d m N hp hd hNp ν hT hL
 
 example {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     (Tq Uq Vq : M →ₗ[R] M) (c : R) (f : M)
@@ -222,8 +238,8 @@ run_cmd do
   ]
   if expectedPaper11Theorems.eraseDups.length != expectedPaper11Theorems.length then
     throwError "AUDIT FAILURE: duplicate entries in expectedPaper11Theorems"
-  if expectedPaper11Theorems.length != 42 then
-    throwError "AUDIT FAILURE: expected 42 explicit named theorems, got {expectedPaper11Theorems.length}"
+  if expectedPaper11Theorems.length != 43 then
+    throwError "AUDIT FAILURE: expected 43 explicit named theorems, got {expectedPaper11Theorems.length}"
   for decl in expectedPaper11Theorems do
     unless (env.find? decl).any (fun c => c matches .thmInfo _) do
       throwError "AUDIT FAILURE: declaration {decl} is missing or is not a theorem"
@@ -249,6 +265,6 @@ run_cmd do
         theorems := theorems + 1
   if modules != 2 then
     throwError "Expected 2 target module(s), found {modules}"
-  if theorems != 159 then
+  if theorems != 182 then
     throwError "Expected exact audited theorem count in Paper 11, found {theorems}"
-  logInfo m!"[OK] Paper 11: {expectedPaper11Theorems.length}/42 explicit named theorems, 20 typed signature guards, and {theorems} kernel-audited declarations across {modules} module(s): 0 nonstandard axioms, 0 sorryAx."
+  logInfo m!"[OK] Paper 11: {expectedPaper11Theorems.length}/43 explicit named theorems, 21 typed signature guards, and {theorems} kernel-audited declarations across {modules} module(s): 0 nonstandard axioms, 0 sorryAx."
