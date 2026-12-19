@@ -5,10 +5,11 @@ Exact integer/rational certification engine for Paper 21:
   and Reciprocal Projection (Integers, Primes, and Distinct Represented Values)
 
 Zero floating-point arithmetic, zero true float division (`/`), and zero bare
-`assert` statements are used anywhere in this file: every algebraic identity,
-analytic Section 5 inequality at d >= 512, uniform range check for 5 <= d <= 511,
-and full 1,598-case small-k record table (k = 2..20) is certified in exact
-Python `int` and `fractions.Fraction` arithmetic.
+`assert` statements are used anywhere in this file: the finite algebraic checks,
+endpoint analytic constants for d >= 512 (paired with mathematical monotonicity
+arguments in Section 5), the quartic degree-4 endpoints (2,4,2) and (1,4,4),
+the uniform range check for 5 <= d <= 511, and the full 1,598-case small-k record
+table (k = 2..20) are certified in exact Python `int` and `fractions.Fraction`.
 
 Produces: results/paper21_certificates.json
 """
@@ -62,14 +63,15 @@ def fmt_scaled(n: int, scale: int = SCALE) -> str:
 
 
 def frac_to_dec_up(x: Fraction, digits: int = 6) -> str:
-    """Exact upward-rounded decimal string from Fraction (zero float)."""
-    neg = x < 0
-    ax = -x if neg else x
+    """Exact upward-rounded (toward +infinity) decimal string from Fraction (zero float)."""
     sc = pow(10, digits)
-    scaled = (ax.numerator * sc + ax.denominator - 1) // ax.denominator
+    # Ceiling of x * sc = -((-x.numerator * sc) // x.denominator)
+    scaled = -((-x.numerator * sc) // x.denominator)
+    if scaled < 0:
+        whole, frac = divmod(-scaled, sc)
+        return f"-{whole}.{frac:0{digits}d}"
     whole, frac = divmod(scaled, sc)
-    prefix = "-" if neg else ""
-    return f"{prefix}{whole}.{frac:0{digits}d}"
+    return f"{whole}.{frac:0{digits}d}"
 
 
 def frac_mul(a: Fraction, b: Fraction) -> Fraction:
@@ -133,9 +135,9 @@ def ruled_sum(d: int, h: int) -> int:
 
 
 def balanced_degree_lb(d: int, k: int, h: int) -> int:
-    """Proved lower bound D_h on D(A) = (k H_1 + H_2)^h . A."""
+    """Proved lower bound D_h on D(A) = (k H_1 + H_2)^h . A (d >= 4, k >= 2)."""
     if h == 1:
-        return 2 * k
+        return 2 * k - 1 if d == 4 else 2 * k
     finite, ambient = vandermonde_coeffs(h)
     if h == d:
         return pow(k, d - 1) * ambient
@@ -160,7 +162,7 @@ def enclose_delta(D: int, h: int, r: int) -> int:
 
 def enclose_L(d: int, k: int, r: int) -> int:
     """Exact upper enclosure of L_r(d, k) * SCALE (overestimate < d)."""
-    must(d >= 5 and k >= 2 and r in (1, 2), f"enclose_L domain d={d}, k={k}, r={r}")
+    must(d >= 4 and k >= 2 and r in (1, 2), f"enclose_L domain d={d}, k={k}, r={r}")
     total = 0
     peak = 0
     for h in range(d, 0, -1):
@@ -240,7 +242,7 @@ def certify_stage1() -> Dict[str, object]:
 
     # Certify endpoint correction e^{x(512)} * (2^{1/512} - 1) < 0.75 / 512
     # x(512) < (1.5 * L_hi + 0.32) / 512 < 19/1000; exp(19/1000) < 102/100;
-    # 2^{1/512} < 1 + 7/(5120) since (1 + 7/5120)^512 > 1 + 512*(7/5120) + ... = 1 + 0.7 + 0.245 + ... > 2
+    # 2^{1/512} < 1 + 70/51200 verified exactly by binary exponentiation below (since exp(0.7) > 2)
     x512_up = frac_div(Fraction(3, 2) * L_hi + Fraction(32, 100), Fraction(512))
     must(x512_up < Fraction(19, 1000), "x(512) < 0.019")
     verify_exp_lt(Fraction(19, 1000), Fraction(102, 100))
@@ -257,7 +259,7 @@ def certify_stage1() -> Dict[str, object]:
     # Sufficient: exp(2/3) - 1 - 2/3 <= 0.64 * (2/3)^2  <=>  exp(2/3) <= 1 + 2/3 + 0.64 * 4/9 = 1 + 2/3 + 64/225 = 439/225
     verify_exp_lt(Fraction(2, 3), Fraction(439, 225))
 
-    # Certify final remainder at L = 6.2, u > 2.51:
+    # Certify final remainder at d = 512 using certified bounds L <= 6.239 and u >= 2.51:
     # 4.85 + (2.91 - u) * L - 0.32 * u - u^2 / 4 < 5
     rem_up = (
         Fraction(485, 100)
@@ -267,6 +269,15 @@ def certify_stage1() -> Dict[str, object]:
     )
     must(rem_up < Fraction(5), f"final remainder < 5 failed: {rem_up}")
 
+    # Certify internal quartic (d = 4) endpoints: (r=2, d=4, k=2) and (r=1, d=4, k=4)
+    # with D_1(4, k) = 2k - 1 and (D_2, D_3, D_4) = (4k, 10k^2, 20k^3)
+    must([balanced_degree_lb(4, 2, h) for h in (1, 2, 3, 4)] == [3, 8, 40, 160], "quartic bin D_h")
+    must([balanced_degree_lb(4, 4, h) for h in (1, 2, 3, 4)] == [7, 16, 160, 1280], "quartic uni D_h")
+    q_bin = enclose_L(4, 2, 2)
+    q_uni = enclose_L(4, 4, 1)
+    must(q_bin < 2 * SCALE, f"quartic binary (4,2) failed: {q_bin}")
+    must(q_uni < 1 * SCALE, f"quartic univariate (4,4) failed: {q_uni}")
+
     return {
         "vandermonde_and_Rdh_checked_d_up_to": 60,
         "curve_bound_checked_up_to": [50, 50],
@@ -275,6 +286,8 @@ def certify_stage1() -> Dict[str, object]:
         "s4_upper_bound": frac_to_dec_up(s4_up, 6),
         "d512_final_remainder_upper_bound": frac_to_dec_up(rem_up, 6),
         "d512_final_remainder_target": "5.000000",
+        "quartic_d4_binary_k2_upper_bound": fmt_scaled(q_bin),
+        "quartic_d4_univariate_k4_upper_bound": fmt_scaled(q_uni),
     }
 
 

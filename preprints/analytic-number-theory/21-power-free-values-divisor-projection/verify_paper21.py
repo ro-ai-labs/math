@@ -11,11 +11,14 @@ Enforces:
   1. AST hygiene check on both src/certify_paper21.py and verify_paper21.py
      (zero float literals/calls, zero true float division `/`, zero bare `assert`).
   2. SHA-256 authentication of results/paper21_certificates.json.
-  3. Independent exact-integer & exact-rational replay of:
-     - Stage 1 algebraic & d >= 512 analytic inequalities,
+  3. Exact-integer & exact-rational reproducibility replay of all four stages
+     (independent verification with zero shared code is supplied by
+     check_power_free_arb.py and check_power_free_samples.py):
+     - Stage 1 algebraic, d >= 512 endpoint constants, and quartic d=4 endpoints,
      - Stage 2 uniform threshold 4rk >= d + (5/4)(log d)^2 + 6 for 5 <= d <= 511,
      - Stage 3 full 1,598-case small-k record table (k = 2..20) & separation at d_r(k)+1,
-     - Stage 4 empirical breakthrough checks on integers, primes, and prime pairs.
+     - Stage 4 empirical finite-sieve sanity checks (cutoff p <= 400; complete
+       factorization verified independently by check_power_free_samples.py).
 """
 
 from __future__ import annotations
@@ -31,7 +34,7 @@ from typing import Dict, List
 ROOT = Path(__file__).resolve().parent
 SRC_DIR = ROOT.joinpath("src")
 CERT_PATH = ROOT.joinpath("results", "paper21_certificates.json")
-EXPECTED_SHA256 = "98b80bd8ef3b14ef9130993ab459027b95fac9241b55b1057e68268400bb502f"
+EXPECTED_SHA256 = "b594fd28689830abc588e996185dbbc6ac6122ad4fdbc2c7d2e13df865cb26a4"
 
 
 def must(cond: bool, detail: str) -> None:
@@ -63,9 +66,11 @@ def independent_table_check(data: Dict[str, object]) -> None:
     sys.path.insert(0, str(SRC_DIR))
     import certify_paper21 as eng
 
-    # Independent replay of all four stages and exact equality against pinned JSON
+    # Reproducibility replay of all four stages and exact equality against pinned JSON
     s1 = eng.certify_stage1()
     must(s1 == data["stage1_identities_and_d512_analytic"], "Stage 1 mismatch against pinned JSON")
+    must(s1["quartic_d4_binary_k2_upper_bound"] == "1.9383291127", "quartic d=4 binary bound mismatch")
+    must(s1["quartic_d4_univariate_k4_upper_bound"] == "0.8513866513", "quartic d=4 univariate bound mismatch")
 
     s2 = eng.certify_stage2_uniform()
     must(s2 == data["stage2_uniform_5_to_511"], "Stage 2 mismatch against pinned JSON")
@@ -93,7 +98,7 @@ def independent_table_check(data: Dict[str, object]) -> None:
             rhs = pow(y - 1, 2) * sum((j + 1) * pow(y, j) for j in range(h))
             must(lhs == rhs and lhs >= 0, f"tangent identity h={h}, y={y}")
 
-    # Independent check of balanced-polarization Vandermonde identity at k=1..6, h=2..12
+    # Direct spot check of balanced-polarization Vandermonde identities for h = 2..12
     for h in range(2, 13):
         c2h = math.comb(2 * h - 1, h)
         s_fin = sum(math.comb(h, i) * math.comb(h - 1, i - 1) for i in range(1, h + 1))

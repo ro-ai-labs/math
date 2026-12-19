@@ -303,6 +303,11 @@ theorem curve_balanced_degree (d k : Nat) (hd : 5 ≤ d) (hk : 2 ≤ k) :
   have h1 : 5 * (k - 1) ≤ d * (k - 1) := Nat.mul_le_mul_right (k - 1) hd
   omega
 
+/-- Quartic curve balanced-degree identity: `1 + 4(k - 1)/2 = 2k - 1` for all `k >= 2`. -/
+theorem curve_balanced_degree_quartic (k : Nat) (hk : 2 ≤ k) :
+    2 * (2 * k - 1) = 2 + 4 * (k - 1) := by
+  omega
+
 /-- Exact homogenized `T_0`-filtration tangent-line polynomial identity over `Int`. -/
 theorem tangent_line_identity (p q : Int) :
     ∀ h : Nat,

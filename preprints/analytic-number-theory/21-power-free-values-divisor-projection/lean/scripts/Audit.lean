@@ -5,7 +5,7 @@ open Lean
 
 /-!
 Strict audit script for Paper 21:
-- Verifies exact typed signatures of all 12 core universal theorems.
+- Verifies exact typed signatures of all 13 core universal algebraic/combinatorial theorems.
 - Verifies every theorem uses ONLY standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`)
   — ZERO `sorryAx`, ZERO `Lean.ofReduceBool` (`native_decide`).
 -/
@@ -36,6 +36,8 @@ private def allowedAxioms : List Name :=
   ∀ (d h : Nat), 1 ≤ h → h ≤ d → (d - h) * (2 ^ h - 1 - h) ≤ Paper21.ruledSum d h)
 #check (Paper21.curve_balanced_degree :
   ∀ (d k : Nat), 5 ≤ d → 2 ≤ k → 4 * k - 1 ≤ 2 + d * (k - 1))
+#check (Paper21.curve_balanced_degree_quartic :
+  ∀ (k : Nat), 2 ≤ k → 2 * (2 * k - 1) = 2 + 4 * (k - 1))
 #check (Paper21.tangent_line_identity :
   ∀ (p q : Int) (h : Nat),
     (h : Int) * p ^ (h + 1) + q ^ (h + 1) - ((h : Int) + 1) * p ^ h * q =
@@ -62,6 +64,7 @@ private def targets : List Name :=
     `Paper21.ruled_sum_ge_central,
     `Paper21.ruled_sum_ge_linear,
     `Paper21.curve_balanced_degree,
+    `Paper21.curve_balanced_degree_quartic,
     `Paper21.tangent_line_identity,
     `Paper21.tangent_line_T0_nonneg,
     `Paper21.central_binom_step,
