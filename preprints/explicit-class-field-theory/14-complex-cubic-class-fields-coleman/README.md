@@ -163,6 +163,23 @@ gp -fq -s 512M companions/tame_pairs.gp
 gp -fq -s 512M companions/tame_obstacle.gp
 ```
 
+## Which fields can supply the Stark derivative?
+
+[Which fields can supply a rank-one Artin factor?](companions/artin_rigidity.pdf) · [LaTeX source](companions/artin_rigidity.tex)
+
+[Theorem 1](companions/artin_rigidity.pdf#page=1) classifies linear inductions from fields with at most one complex place that contain a given irreducible induction from a field with one complex place and symmetric Galois group. The alternative need not have the same degree. [Section 4](companions/artin_rigidity.pdf#page=3) distinguishes the classical equal-degree reflection group classification from the restrictions imposed by the full Galois action.
+
+For the discriminant $-31$ tower, [Corollary 9](companions/artin_rigidity.pdf#page=7) shows that the quartic partner in the earlier transfer is forced in any expression for the Hecke function as a product of integer powers of cyclotomic Hecke functions of order at most one at zero. Its net exponent is one, even allowing changes to finitely many Euler factors. This constrains identities of functions. It does not exclude other identities of special values or prove the elliptic gamma conjecture.
+
+[Theorem 10](companions/artin_rigidity.pdf#page=8) gives the classification over the maximal totally real subfield in relative degree at least three. [Theorem 11 and Proposition 12](companions/artin_rigidity.pdf#page=9) characterize infinite occurrence by the action of complex conjugations and give an example in relative degree two.
+
+The standard-library check enumerates the three exceptional projective actions. PARI/GP checks ray characters can be prescribed at 1117, 607 and 1973. These finite computations accompany a manuscript proof awaiting external review.
+
+```bash
+python3 -IBO companions/verify_artin_rigidity.py
+gp -fq -s 256M companions/artin_examples.gp
+```
+
 ## Contents
 
 - `complex_cubic_class_fields_coleman.tex` / `.pdf` — Complete preprint manuscript.
