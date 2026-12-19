@@ -112,6 +112,21 @@ python3 -BO companions/verify_robert_seeds.py
 gp -fq -s 512M companions/verify_tame_elliptic.gp
 ```
 
+## Completing the abelian pro-$3$ extension
+
+[The abelian pro-$3$ extension of the cubic of discriminant $-31$ from elliptic units and Jacobi sums](companions/cubic_three_completion.pdf) · [LaTeX source](companions/cubic_three_completion.tex)
+
+[Theorem 1](companions/cubic_three_completion.pdf#page=1) gives a construction of the missing order-three factors for the same cubic. [Section 3](companions/cubic_three_completion.pdf#page=5) uses a Frobenius sum at inert primes and gives an explicit rule for choosing the prime of the quadratic resolvent. At split primes and primes of type $(1,2)$, [Sections 5–6](companions/cubic_three_completion.pdf#page=9) match the valuations of an elliptic-unit derivative to those of a Jacobi sum before taking a cube root in a known field. The unit correction uses only the cyclotomic root and translates of a single elliptic unit.
+
+Together with the previous companion, [Corollary 7](companions/cubic_three_completion.pdf#page=12) gives a finite prescription for the abelian extensions of degree $2^a3^b$ of this field. The result uses radicals and fixed fields. Algebraicity of the conjectural elliptic gamma values and the general twelfth problem remain open. This research draft awaits external review.
+
+[Section 8](companions/cubic_three_completion.pdf#page=12) gives explicit cyclic nonics over the cubic at 97 and 1117 using prime generators. PARI/GP checks their conductors, discriminants and defining polynomials. The Python check uses python-flint 0.9.0 for the real trace, then tests both prime choices at all 71 eligible inert primes below 3,000, 234 Jacobi sums and the finite group ring calculations. These checks do not evaluate the general higher derivatives or formalize the proof in Lean.
+
+```bash
+python3 -BO companions/verify_cubic_three.py
+gp -fq -s 512M companions/missing_nines.gp
+```
+
 ## Contents
 
 - `complex_cubic_class_fields_coleman.tex` / `.pdf` — Complete preprint manuscript.

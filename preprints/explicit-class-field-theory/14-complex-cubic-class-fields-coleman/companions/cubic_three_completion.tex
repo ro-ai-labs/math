@@ -1,0 +1,1205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=1in,vmargin=0.98in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Cor}{\operatorname{Cor}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\Tor}{\mathcal T}
+\newcommand{\inv}{\mathrm{inv}}
+\newcommand{\N}{\mathrm N}
+\newcommand{\A}{\mathfrak a}
+\newcommand{\q}{\mathfrak q}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{The abelian pro-$3$ extension of the cubic of discriminant $-31$\\
+from elliptic units and Jacobi sums}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $K=\Q(\theta)$ with $\theta^3+\theta=1$. An earlier
+construction by derivatives of elliptic units misses one
+factor of order three at each rational prime in a set of
+density $5/18$. We give a construction of the missing factors.
+At an inert prime we take a Frobenius sum before Hilbert 90
+and increase the radical exponent afterwards. At split primes
+and primes of type $(1,2)$ we retain the entire array of
+valuations in the cyclotomic layer. A group ring calculation
+matches this array modulo three to that of a Jacobi sum.
+A unit correction then permits division by three inside the
+known field. The construction uses CM ray values, finite
+field sums, radicals and fixed fields. It requires no principal
+generator of an input ideal.
+\end{abstract}
+
+\section{The missing characters}
+
+Fix the real embedding of $K$. Write $N$ for its normal
+closure, $D=\Q(\sqrt{-31})$, $H=\Gal(N/D)=\langle\tau\rangle$
+and $\Gal(N/K)=\langle s\rangle$. Thus $N/D$ is the Hilbert
+class field, $|H|=3$ and $s$ is ordinary complex conjugation
+on $N$. For $m=3^n$ put
+\[
+  C=\Q(\mu_m),\qquad L=KC,\qquad F=NC,\qquad
+  \Delta=\Gal(F/N)=\langle c\rangle\times\Gamma.
+\]
+Use the direct product $\Gal(F/\Q)=S_3\times\Delta$ to extend
+$s,\tau$ trivially on $C$. Here $c$ inverts the roots of
+unity in $C$ and $\Gamma=\langle\gamma\rangle$ acts by powers
+of $4$, with $h=|\Gamma|=3^{n-1}$. Ordinary complex conjugation
+on $F$ is $sc$. Let $K^{\rm ab}(3)$ be the maximal abelian
+pro-$3$ extension. The family of characters in
+\cite[Theorem 1]{Tame} gives a subfield $M_3$ with
+\begin{equation}\label{eq:old}
+ \Gal(K^{\rm ab}(3)/M_3)\simeq
+              \prod_{l\in\mathcal L}\Z/3 .
+\end{equation}
+The set $\mathcal L$ consists of inert primes $l\equiv1\bmod3$
+and primes $l\equiv1\bmod9$ split completely or of type
+$(1,2)$ in $K$. It excludes $3$ and $31$.
+
+For a field $E$ containing $\mu_m$ let $[x]_{E,m}$ denote
+the Kummer character of $x\in E^\times$ with a fixed primitive
+$\epsilon_m$ identified with $1\in\Z/m$. Characters are
+corestricted with trivial coefficients. We take compatible
+roots of unity. The additional characters have one of the forms
+\[
+     \Cor_{F/K}[a]_{F,m},\qquad
+     \Cor_{L/K}[x]_{L,m}.
+\]
+
+\begin{theorem}\label{th:main}
+For every $l\in\mathcal L$ put $k=v_3(l-1)$. The following
+construction gives a character $\chi_l$ ramified on the
+$l$-factor of \eqref{eq:old} and trivial on all other factors.
+\begin{enumerate}
+\item At inert $l$ use $n=k+1$. The first character above
+is given by a single modified derivative in
+Section~\ref{sec:inert}.
+\item At the other $l$ use $n=k$. The second character uses
+a Jacobi sum over $\F_l$, first or second derivatives and
+one cube division in $L$, as in Section~\ref{sec:division}.
+\end{enumerate}
+Writing $T_l$ for the field of $\chi_l$, one has
+\[
+ K^{\rm ab}(3)=M_3\prod_{l\in\mathcal L}T_l,\qquad
+ [M_3\prod_{l\in S}T_l:M_3]=3^{|S|}
+\]
+for each finite $S\subset\mathcal L$. Every finite abelian
+extension of $K$ of $3$-power degree is thus obtained as
+a subfield. A finite prescription for ray fields is given
+in Section~\ref{sec:rays}.
+\end{theorem}
+
+The earlier obstruction applies to the characters defined there,
+including their linear combinations and changes of precision.
+At an inert prime the earlier derivatives require splitting in
+$N/D$, which fails. In the other case corestriction too early
+loses information. We instead compare the valuations modulo three
+\emph{before} transfer and take a cube root after a correction.
+The division enlarges the class of allowed inputs to transfer.
+
+The ingredients are classical. We use Robert's distribution
+relations \cite{Vig}, the derivative method of Euler systems
+\cite{Rubin,Ohshita}, and the elementary ideal calculation for
+Jacobi sums. General algorithms for computing class fields by
+Kummer theory are available \cite{FHS}. Our question concerns
+the specific values from the imaginary quadratic resolvent and
+the removal of the explicit obstruction \eqref{eq:old}.
+This is a radical construction. It does not prove algebraicity
+of the conjectural elliptic gamma values of \cite{BCG} or give
+an analogue of the Kronecker--Weber theorem by special values
+alone.
+
+\subsection{Testing a single coordinate}\label{sec:testing}
+
+Let $E_3$ be the maximal abelian pro-$3$ extension of $K$
+unramified at finite places away from three. The group over
+$E_3$ in $K^{\rm ab}(3)$ is the product of the $3$-primary
+residue-unit groups over all $v\nmid3$, by the ray exact
+sequence \cite[Section 8]{Tame}. For $l\in\mathcal L$ let
+$g_l$ be the reciprocity image of a primitive cubic root of
+unity in $\Q_l$, placed diagonally at all $v\mid l$.
+It has order three. It generates the $l$-factor in
+\eqref{eq:old}. Indeed at an inert prime the rational
+cyclotomic characters kill it by the residue norm of degree
+three. In the split case the three tame coordinates have sum
+zero modulo three, and in type $(1,2)$ the two coordinates
+are equal modulo three in the common tame inertia convention
+of \cite[Section 4]{Tame}. The diagonal unit in this latter
+pair evaluates with multipliers $1,2$ since the local degrees
+are $1,2$. Equivalently, if $l-1$ has $3$-valuation $k$,
+$(l^2-1)/3^k$ is $2(l-1)/3^k$ modulo three.
+The respective local spans have index three, proving the claim.
+Each cyclic residue $3$-group at such primes has order at least nine,
+so any character with inertia of order at most three at $l$
+kills $g_l$.
+
+Here is a useful test on $C$. For $l'\in\mathcal L$, there
+are two orbits of primes above $l'$ under $\Gamma$,
+interchanged by $c$, since $l'\equiv1\bmod3$.
+For $z\in C^\times$ write
+\[
+    S_{l'}(z)=\sum_{W\in\mathcal O}v_W(z)-
+                   \sum_{W\in c\mathcal O}v_W(z)
+\]
+for either choice of the first orbit $\mathcal O$.
+If $\chi=\Cor_{L/K}[x]_{L,m}$, the value $\chi(g_{l'})$
+is nonzero exactly when
+\begin{equation}\label{eq:test}
+ v_3(l'-1)\le n \quad\text{and}\quad
+ S_{l'}(\N_{L/C}x)\ne0\bmod3.
+\end{equation}
+Indeed, by functoriality this is evaluation of
+$\Cor_{C/\Q}[\N_{L/C}x]_{C,m}$ on the original local unit.
+For $f=\ord_m(l')$ the tame symbol at $W$ raises the unit to
+$-v_W(\N_{L/C}x)(l'^f-1)/m$. Its exponent is a unit multiple
+of the valuation modulo three precisely when $v_3(l'-1)\le n$,
+by lifting the exponent. Reading the root of unity relative
+to $\epsilon_m$ changes the sign across $c$ and is constant
+within each $\Gamma$-orbit. This proves \eqref{eq:test}.
+
+\section{The inputs from complex multiplication}
+
+We recall the precise facts used from \cite[Sections 2--6]{Tame}.
+Let $\omega=(1+\sqrt{-31})/2$, $\A=(5,\omega-2)$, and
+$D(\mathfrak f)$ denote the ray field of $D$ of modulus
+$\mathfrak f$. For a set $S$ of up to two primes of $D$
+over distinct rational primes away from $2,3,5,31$, set
+$\mathfrak f_S=(m)\prod_{i\in S}i$. In the ray group over
+$N$ take the image of the norm kernel on $(\OO_D/m)^\times$
+for the norm to $(\Z/m)^\times$, times independent signs
+in the other factors. Its fixed field $F_S$ has
+\[
+ F_\emptyset=F,\qquad
+ \Gal(F_S/F)=\prod_{i\in S}\langle\sigma_i\rangle,\qquad
+ |\langle\sigma_i\rangle|=d_i=(\N i-1)/2.
+\]
+The indicated factors are inertia at $i$. Use the Robert values
+\[
+ \beta_S=\N_{D(\mathfrak f_S)/F_S}
+     \psi(1\mathbin{;}\mathfrak f_S,\A^{-1}\mathfrak f_S)^{-1}.
+\]
+The fields $F_S$ are abelian over $D$. For $i\in S$,
+$S'=S\setminus\{i\}$ and $g_i$ arithmetic Frobenius at $i$
+on $F_{S'}/D$, we have
+\begin{equation}\label{eq:euler}
+ \N_{F_S/F_{S'}}\beta_S=\beta_{S'}^{1-g_i^{-1}},\qquad
+ \beta_S\equiv(\beta_{S'}^{g_i^{-1}})^2\bmod\mathfrak P
+      \quad(\mathfrak P\mid i).
+\end{equation}
+These identities apply also when $i$ does not split in $F/D$.
+Indeed the distribution relation \cite[(3.3)]{Vig} uses the
+actual Frobenius. The proof of the congruence by reduction of
+the quotient isogeny in \cite[Section 2]{Tame} uses the inverse
+of the residue Frobenius, which is defined without splitting.
+The $\beta_S$ are units for $S\ne\emptyset$ and are units
+away from three for $S=\emptyset$.
+
+The relative unit used throughout is
+\[
+   U_n=\beta_\emptyset^{(1+s)(1-c)}\in L^\times .
+\]
+The ideal of $\beta_\emptyset$ is fixed by $c$, so $U_n$ is
+a unit. Norms between consecutive layers take $U_n$ to
+$U_{n-1}$ by distribution.
+
+\subsection{Two character sums at the first layer}\label{sec:limit}
+
+We give exact evaluations for both components needed below.
+Write $C_1=\Q(\mu_3)$, $L_1=KC_1$, $F_0=NC_1$. Take $\tau$
+to be the Artin symbol of $\A$ on $N$. In the ray group
+of modulus $(3)$ let $\delta$ be the sign of the action on
+$\mu_3$, and $\rho$ either nontrivial character of $H$, pulled
+back from the class group. For a ray class $\mathfrak b$
+put $g_{\mathfrak b}=\log|\varphi_{(3)}(\mathfrak b)|/36$
+for the Robert--Ramachandra invariant
+in the normalization of \cite[(3)]{Oukhaba}. Set
+\[
+ h_j=\sum_{\mathfrak b\mapsto\tau^j}
+               \delta(\mathfrak b)g_{\mathfrak b}.
+\]
+Ordinary conjugation gives $h_1=h_2$. The Kronecker limit
+formula \cite[(6)]{Oukhaba} gives
+\begin{equation}\label{eq:limit}
+ -2(h_0+2h_1)=L'_D(0,\delta),\qquad
+ -2(h_0-h_1)=L'_D(0,\delta\rho).
+\end{equation}
+Both conductors are $(3)$, with no unit except $1$ congruent
+to $1$ modulo $(3)$. This accounts for the factor two from
+the log of the squared absolute value. By the smoothing
+formula \cite[(9)]{Oukhaba} the inverse Robert value uses
+$g_{\A\mathfrak b}-5g_{\mathfrak b}$. Thus the logarithm for
+$\tau^j\beta_\emptyset^{1-c}$ at $n=1$ is
+$-h_{j+1}-5h_j$, as $\delta(\A)=-1$. In particular
+\[
+       \log|\tau U_1|=h_0-h_1 ,
+\]
+using $s\tau s=\tau^{-1}$ and ordinary conjugation $sc$.
+
+Here is an independent proof of the primitivity needed from
+\cite[Lemma 6]{Tame}. By Artin formalism
+\[
+ L_D(z,\delta\rho)=
+ \frac{\zeta_{L_1}(z)\zeta_\Q(z)}{\zeta_K(z)\zeta_{C_1}(z)} .
+\]
+Indeed induction of $\rho$ gives the standard representation of
+$S_3$, and $\delta$ twists it by the quadratic character of
+$C_1$. Both $K$ and $L_1$ have class number one. For $L_1$
+the absolute discriminant is $31^2\cdot 3^3$ by coprimality,
+so the Minkowski bound is less than six. The only possible
+prime ideal of norm at most five lies over three, since two
+and five are inert in $K$. There is just one of norm three,
+generated by $\theta+\zeta_3$ of norm three. The bound for $K$
+is less than two. The roots of unity of $L_1$ are $\mu_6$,
+since any larger cyclotomic subfield together with $C_1$ would
+give $L_1$ itself, contrary to nonnormality. The analytic
+class number formula at zero now gives
+\[
+ L'_D(0,\delta\rho)=R_{L_1}/R_K
+\]
+for the usual regulators.
+
+The norms of units from $L_1$ to $K$ are precisely the squares.
+They are positive at the real place and have square residue
+at the degree-one prime above three by ramification. The
+positive units are infinite cyclic and $\theta$ has residue
+$-1$ there, so the two conditions force a square. Conversely
+squares are norms. Let $e$ generate the norm-one group modulo
+torsion. A fundamental unit of $K$ and $e$ therefore give a
+basis modulo torsion in $L_1$. In the regulator determinant
+the row over the real embedding has entries $\pm2R_K,0$,
+and a second row has entry $2\log|\tau e|$ for $e$. Hence
+\[
+ R_{L_1}/R_K=4\big|\log|\tau e|\big|,\qquad
+                 U_1\in\mu_6\, e^{\pm2}.
+\]
+This proves primitivity modulo cubes and roots of unity
+without computing a unit basis. Further, the norm-one unit
+$w=\theta^2-\theta\zeta_3^2$ satisfies $\N_H w=-\zeta_3^2$
+by the cubic equation. Since $\N_H$ cubes the roots of unity
+in $L_1$, $\N_H e$ and $\N_H U_1$ both have order divisible
+by three.
+
+We can also identify the generator without a unit computation.
+First $\theta$ is fundamental. Otherwise there is a positive
+unit $x$ with $4/5<\sqrt\theta\le x<1$ and norm one.
+Its other conjugates have modulus $1/\sqrt x$, which gives
+the contradiction
+\[
+ 0<|\N_{K/\Q}(1-x)|<(1+\sqrt{5/4})^2/5<1.
+\]
+
+Now suppose $w=\xi e^d$ with $\xi\in\mu_6$ and $|d|\ge2$.
+After multiplying $e$ by a sixth root of unity we may assume
+$|\arg e|\le\pi/6$ in the chosen embedding. Write
+$e=A+B\zeta_3$ with $A,B\in\OO_K$ by coprimality of
+discriminants. Then $\sqrt{-3}\,B=e-e^{-1}$ and $|B|\le1/\sqrt3$.
+For $y=|\tau w|$, the identity $w-cw=\theta(\zeta_3-\zeta_3^2)$
+gives $|y-y^{-1}|\le\sqrt{3/\theta}$, so $y+y^{-1}<3$
+since $\theta>2/3$. Thus
+\[
+ 3|\tau B|^2\le (|\tau e|+|\tau e|^{-1})^2
+       \le 2+y+y^{-1}<5.
+\]
+It follows that $|\N_{K/\Q} B|<5/(3\sqrt3)<1$, forcing
+$B=0$ and $e=\pm1$, a contradiction. Since $w$ is nontorsion
+by its $H$-norm, it generates the relative units modulo roots
+of unity.
+
+\subsection{Division by three in the tower}
+
+In particular $\N_H U_n=\prod_{j=0}^2\tau^j U_n$ is a root
+of unity of $3$-primary order $m$. In fact it is a unit of
+$C$ inverted by $c$, hence a root of unity, and its norm to
+$C_1$ has order divisible by three. The norm exponent on the
+$3$-power roots is $\sum_{j=0}^{h-1}4^j$, of $3$-valuation
+$n-1$.
+
+Write $Y_3(B)$ for the space of $\F_3$-valued characters
+of a number field $B$ unramified at finite places away from
+three. We use \cite[Lemma 5 and Section 5.3]{Tame} for the
+following facts. The dimensions for $B=K,D,N$ are respectively
+$2,2,4$, the class number of $N$ is one, and $Y_3(D)$ is
+generated by the Hilbert and cyclotomic cubic characters.
+
+\begin{lemma}\label{minus3}
+Let $n\ge2$, $C_1=\Q(\mu_3)$, $C=\Q(\mu_m)$ and $L=KC$. For
+$T=C,L$ let $W(T)$ be the classes in $T^\times/T^{\times3}$
+with valuations divisible by three at all finite places away
+from three. Then
+\[
+ W(C)^-=\langle\epsilon_m\rangle,\qquad
+ W(L)^-=\langle\epsilon_m,\gamma^i U_n\ (0\le i<h)\rangle ,
+\]
+where the superscript denotes the minus part for $c$.
+The displayed lists are bases, so the unit correction exponents
+are unique modulo three.
+\end{lemma}
+\begin{proof}
+Write $T=B C$ with $B=\Q$ or $K$ and let $E=T^{\langle c\rangle}$.
+Kummer theory identifies $W(T)^-$ with
+$Y_3(E)$ as a $\Gamma$-module. Indeed $c$ inverts $\mu_3$,
+$[T:E]=2$ and $T/E$ is unramified outside three at finite
+places. Since $\Gal(E/B)=\Gamma$, inflation and restriction give
+\[
+ 0\longrightarrow H^1(\Gamma,\F_3)\longrightarrow Y_3(B)
+ \longrightarrow Y_3(E)^\Gamma\longrightarrow H^2(\Gamma,\F_3).
+\]
+Here one can use the Galois groups unramified outside three,
+since $E/B$ is itself unramified outside three. Both end terms
+have dimension one, by cyclicity. Thus the invariant space
+has dimension at most $\dim Y_3(B)$, which is one for $\Q$
+and two for $K$ by \cite[Section 5.3]{Tame} and the rational cyclotomic
+description. The same holds for the coinvariants, by taking
+kernel and cokernel of $\gamma-1$ on a finite-dimensional
+space. Finiteness follows from the unit theorem and the
+finiteness of the class group.
+
+Norm to $BC_1$ factors through the coinvariants and takes
+$\epsilon_m$ to a primitive cubic root. For $B=K$ it takes $U_n$ to
+$U_1$ by distribution. These two classes are
+independent by Section~\ref{sec:limit}. Hence the indicated classes
+span the coinvariants. They generate the module because
+$(\gamma-1)^h=0$ over $\F_3$.
+
+For independence, the only cubic subfield of $L/L_1$ is
+$L_1(\mu_9)$, so the kernel on cube classes from $L_1$ to
+$L$ is the line of $\epsilon_3$. Thus
+$(\gamma-1)^{h-1}U_n=U_1\ne0$ in additive notation on
+$W(L)$, since the operator is the group sum. The cyclic
+module generated by $U_n$ has dimension $h$, and its norm to
+$L_1$ lies in the line of $U_1$. The norm of $\epsilon_m$
+lies outside this line. The case $C$ follows already by norm.
+\end{proof}
+
+Thus a class as in the lemma can be made a cube by trying
+unit corrections with exponents $0,1,2$. No ideal generator
+is needed. The test can be made by adjoining a cube root
+and checking whether it lies in the prescribed field.
+Since $\mu_3\subset T$, the choice of root is immaterial.
+
+\section{The inert primes}\label{sec:inert}
+
+Here the inertia order used for descent will be smaller in
+its $3$-part than the eventual radical order. Write
+\[
+  B_0=\Cor_{F/N}[\beta_\emptyset]_{F,3},\qquad f_0=\Cor_{N/D} B_0 .
+\]
+These do not depend on $n$, by norm compatibility.
+
+\begin{lemma}\label{hilbertcomponent}
+The character $(1-s)f_0$ is a
+nonzero multiple of the character of $N/D$.
+\end{lemma}
+\begin{proof}
+By Section~2 $Y_3(D)$ is spanned by the cyclotomic cubic and the Hilbert class character, with
+$s$ acting by $+1$ and $-1$ respectively. It suffices to check
+nonvanishing. Write $R=D(\mu_3)$, $R^+=\Q(\sqrt{93})$ and
+$F_0=N(\mu_3)$. Let $b_3$ be $\beta_\emptyset$ at $n=1$. By distribution and transitivity of transfer
+the restriction of $f_0$ to $R$ is represented, with the
+$\epsilon_3$ identification, by
+\[
+ \alpha=(\N_{F_0/R} b_3)^{1-c}.
+\]
+Indeed transfer down to $R$ first takes the norm of the
+radicand, and restriction after transfer from $R$ to $D$
+acts by $1-c$. The ideal invariance in \cite[Lemma 6]{Tame}
+makes $\alpha$ a unit. Since $s$ fixes $\mu_3$ and $sc$ is
+ordinary conjugation, the restriction of $(1-s)f_0$ is
+represented by $U=\alpha^{1-s}=\alpha\overline\alpha$.
+This is a unit of $R^+$ with $U^c=U^{-1}$.
+
+The first formula in \eqref{eq:limit} now gives an exact
+evaluation. Multiplication by $\A$ permutes the classes in
+$H$ and reverses the cyclotomic sign. Thus
+\[
+ \log|\alpha|=-6(h_0+2h_1)=3 L'_D(0,\delta).
+\]
+By the biquadratic factorization,
+$L_D(z,\delta)=L(z,\chi_{-3})L(z,\chi_{93})$, where
+$\chi_d$ denotes the quadratic Dirichlet character of
+discriminant $d$. We have $L(0,\chi_{-3})=1/3$ and
+$L'(0,\chi_{93})=\log\varepsilon$ for
+$\varepsilon=(29+3\sqrt{93})/2$. Indeed $R^+$ has class
+number one by the Minkowski bound below five, inertness
+of two, and the element $(9+\sqrt{93})/2$ of norm $-3$.
+The unit $\varepsilon$ is fundamental by testing $y=1,2,3$
+in $x^2-93y^2=\pm4$ for the least unit greater than one.
+The derivative follows by the analytic class number formula.
+Consequently
+\[
+ U=\varepsilon^2,\qquad \Tr_{R^+/\Q} U=29^2-2=839 .
+\]
+This is a noncube in $R^+$, hence in $R$ by the quadratic
+norm. The separate interval calculation in
+\texttt{verify\_cubic\_three.py} recovers the trace with
+absolute error below $2^{-170}$.
+\end{proof}
+
+Let $l$ be inert in $K$ with $l\equiv1\bmod3$. Set
+\[
+ k=v_3(l-1),\quad m=3^{k+1},\quad F=N(\mu_m),
+ \qquad d=(l-1)/2.
+\]
+There are two primes $\q,\bar\q$ of $D$ over $l$, with
+opposite nontrivial classes in $H$. By
+Lemma~\ref{hilbertcomponent} we may choose $\q$ with
+$f_0(\Fr_\q)\ne0$. The following rule specifies it explicitly.
+
+\paragraph{Which prime to take.}
+Choose positive imaginary square roots for the negative
+discriminants and $\zeta_3=\exp(2\pi i/3)$, so
+$\sqrt{93}=-\sqrt{-31}(1+2\zeta_3)$. Let $b>0$ satisfy
+$b^3=\varepsilon$. Then
+\[
+ b+b^{-1}=2+3\theta^2,\qquad
+ b-b^{-1}=\frac{\varepsilon-\varepsilon^{-1}}
+                  {(2+3\theta^2)^2-1}.
+\]
+Indeed the first expression is the unique real root of
+$X^3-3X-29$, by the cubic equation for $\theta$. In
+particular $b\in F_0$ and $cb=b^{-1}$. On $F_0/D$ the
+arithmetic Frobenius of $\A$ is $\tau c$. Consequently
+\[
+ \frac{\tau b}{b}\equiv b^{-6}=\varepsilon^{-2}
+                  \equiv\zeta_3\pmod{\A},
+\]
+where one reduces at any prime above $\A$, using
+$\sqrt{-31}\equiv3$ and $\varepsilon\equiv\zeta_3$.
+Since the ratio belongs to $\mu_3$, injectivity of reduction
+gives $\tau b/b=\zeta_3$ in $F_0$.
+Hence $\tau(2+3\theta^2)=\zeta_3 b+\zeta_3^{-1} b^{-1}$
+has positive imaginary part. Since $\Re(\tau\theta)<0$,
+$\tau\theta$ lies in the lower half-plane. It is closer to
+$\zeta_3^2$ than to $\zeta_3$, giving $|\tau w|<1$.
+
+The sign of $\log|\tau U_1|$ in Section~\ref{sec:limit} is
+negative, so $U_1\in\mu_6 w^2$. Thus
+$\alpha^2/U=\N_H U_1=\pm\zeta_3$. The negative sign is
+impossible since $(\alpha/\varepsilon)^2$ is a square in
+$R$, whose quadratic subfields $D,C_1,R^+$ exclude $i$. It follows that
+$\alpha=\pm\zeta_3^2\varepsilon$.
+
+For $\Fr_\q|_N=\tau^j$ we therefore obtain
+\begin{equation}\label{eq:choose}
+  \epsilon_3^{f_0(\Fr_\q)}=\zeta_3^{\,2(l-1)/3+j}.
+\end{equation}
+Indeed $\q$ splits in $R/D$ and the cubic residue symbol of
+$\varepsilon$ is read from the action on $b$. The sign of
+$\alpha$ disappears since $(l-1)/3$ is even. Thus choose
+$j\ne(l-1)/3\bmod3$. Both primes work when $l\equiv1\bmod9$,
+and exactly one otherwise.
+
+\paragraph{Descent.}
+Write $Q$
+for the unique prime of $N$ over $\q$. Then
+\begin{equation}\label{inertfrob}
+ B_0(\Fr_Q)=f_0(\Fr_\q)\ne0.
+\end{equation}
+Indeed transfer at this unramified prime sends Frobenius to its
+cube, which is Frobenius over $N$. Since $v_3(l^3-1)=k+1$,
+$Q$ splits in $F/N$ and $g=\Fr_\q$ has order three in $F/D$.
+
+In $F_{\{\q\}}$ choose a lift $\tilde g$ of $g$ over $D$
+and a generator $\sigma$ of the inertia group of order $d$.
+Set
+\[
+ \rho=\beta_{\{\q\}}^{1+\tilde g+\tilde g^2},\qquad
+ D_\sigma=\sum_{j=0}^{d-1} j\sigma^j .
+\]
+The norm of $\rho$ to $F$ is one by \eqref{eq:euler} and
+$(1-g^{-1})(1+g+g^2)=0$. Solve $\sigma y/y=\rho$ by
+Hilbert 90 and put
+\[
+ a=\rho^{D_\sigma}/y^d,\qquad
+ \chi_l=\Cor_{F/K}[a]_{F,m}.
+\]
+For fixed $\tilde g,\sigma$, varying $y$ changes $a$ by a
+$d$-th power. The inertia assertion holds for every choice.
+
+\begin{proposition}
+The character $\chi_l$ has inertia of order $m$ over $l$
+and of order at most three at every other finite place away
+from three.
+\end{proposition}
+\begin{proof}
+The identity $(\sigma-1)D_\sigma=d-\sum_j\sigma^j$ proves
+that $a$ lies in $F$. Its valuations away from three and
+$\q$ are multiples of $d$, by unramifiedness and the unit
+property of $\rho$. The corresponding local Kummer inertia
+orders divide $m/\gcd(d,m)=3$, a bound preserved by transfer
+on local units.
+
+Take $P$ of $F$ over $\q$, with lift $\mathfrak P$ to
+$F_{\{\q\}}$. For a uniformizer $\pi$ at $\mathfrak P$ put
+$\xi=(\sigma\pi/\pi)\bmod\mathfrak P$. As in
+\cite[Lemma 4]{Tame}, $\xi$ has order $d$ and is independent of
+the lift and of $P$, since it belongs to $\F_l^\times$ and
+the extension of $D$ is abelian. We have
+$v_P(a)=-v_{\mathfrak P}(y)$, so
+\[
+ \xi^{v_P(a)}=\rho^{-1}
+    =\beta_\emptyset^{-2(1+l+l^2)}\bmod\mathfrak P.
+\]
+For the last equality apply \eqref{eq:euler} to each translate.
+On $F$ the sum of exponents $g^{-1}(1+g+g^2)$ is $1+g+g^2$,
+and $g$ acts by $l$-th power on residues. Raising to $d/3$ gives
+\[
+ (\xi^{d/3})^{v_P(a)}
+      =\beta_\emptyset^{-(l^3-1)/3}\bmod P.
+\]
+Apply the same formula at $\delta^{-1}P$ and transport by
+$\delta\in\Delta$. Let $\kappa$ denote the cyclotomic character on $\Delta$ and
+$Z(b)=\prod_{\delta\in\Delta}\delta(b)^{\kappa(\delta)^{-1}\bmod 3}$.
+This gives
+\[
+ (\xi^{d/3})^{\sum_{\delta\in\Delta}
+     \kappa(\delta)^{-1}v_{\delta^{-1}P}(a)}
+ = Z(\beta_\emptyset)^{-(l^3-1)/3}
+ = \epsilon_3^{-B_0(\Fr_Q)}\bmod P .
+\]
+The last equality uses the splitting of $Q$ in $F/N$ and the formula
+for restriction after corestriction. By \eqref{inertfrob} the exponent on the
+left is nonzero modulo three. The $s\Delta$ terms of the
+transfer to $K$ lie over $\bar\q$ and have valuations divisible
+by $d$. Thus the full valuation of the transferred Kummer
+class is prime to three. Here $s$ fixes $\mu_m$. The place of $K$ splits in $F/K$
+as its residue degree over $\Q$ is already three, so the tame
+symbol gives inertia of order $m$.
+
+In particular $\chi_l(g_l)\ne0$, since the entire residue
+$3$-part has order $m$. The other $g_{l'}$ are killed by
+the inertia bound and Section~\ref{sec:testing}.
+\end{proof}
+
+\section{Keeping the valuations before transfer}\label{sec:arrays}
+
+For the rest of the proof let $l\in\mathcal L$ be split or of
+type $(1,2)$, $n=k=v_3(l-1)\ge2$, and choose $\q\mid l$ in
+$D$. Thus $\N\q=l$ or $l^2$, respectively, and $\q$ splits
+completely in $F/D$. Every prime $i$ used in this section
+splits completely in $F/D$ and satisfies $m\mid d_i$.
+
+\subsection{Symmetric derivatives}
+
+We use the family
+\[
+ b_S=(\beta_S\,s\beta_{\bar S})^{1-c},\qquad b_\emptyset=U_n .
+\]
+Here $\bar S$ denotes conjugation on $D$. To specify the lifts
+observe that the kernel of restriction to $N$ in
+$\Gal(F_S/D)$ is $\Delta\times\prod_{i\in S}\langle\sigma_i\rangle$
+by the ray description. Lift $c$ using its first factor.
+This involution is compatible with restriction and is carried to
+the analogous lift for $\bar S$ by ordinary complex conjugation,
+since conjugation preserves the residue norm at three. Composing
+the latter conjugation with $c$ gives the required $s$.
+In particular $c b_S=b_S^{-1}$ and $s b_S=b_{\bar S}$.
+Both identities in \eqref{eq:euler} hold for $b$ in place of
+$\beta$, by commutation over $D$ and transport of Frobenius by $s$.
+
+We recall the formulas of \cite[Section 3]{Tame}. Put
+$D_i=\sum_{j=0}^{d_i-1}j\sigma_i^j$ and $a_\emptyset=U_n$.
+For $S=\{i\}$ use $z_i=b_S^{d_i/m}$. For $S=\{i,j\}$ write
+$g_i^{-1}=\sigma_j^{e_i}$ on $F_{\{j\}}$ with $0\le e_i<d_j$
+and take
+\[
+ z_i=b_S^{(d_i/m)D_j}
+     b_{\{j\}}^{(d_j/m)\sum_{a=0}^{e_i-1}\sigma_j^a},
+\]
+and similarly for $z_j$. Solve $\sigma_i y/y=z_i$ for $i\in S$
+and put
+\[
+ a_S=b_S^{\prod_{i\in S}D_i}/y^m .
+\]
+We omit braces in subscripts. By \cite[Lemma 4]{Tame}, which
+uses only \eqref{eq:euler}, the inertia groups and the unit
+property, these are elements of $F^\times$ well defined modulo
+$m$-th powers. In both this descent and the preceding one,
+for the cocycle $z_g$ determined by the prescribed ratios one
+can take $y=\sum_g z_g^{-1}g(w')$, testing a spanning set for
+$w'$ until the sum is nonzero. Traces of monomials in singular
+moduli and Weber values suffice by complex multiplication
+\cite[Theorem II.5.6]{Silverman}.
+
+The valuations of $a_S$ away from $3,S$ are multiples of $m$.
+For $i\in S$ and $P\mid i$ in $F$, write $\xi_i$ for the tame
+root of order $d_i$ attached to $\sigma_i$ as in
+Section~\ref{sec:inert}. It is in $k_i^\times$ for
+$k_i=\OO_D/i$, independent of $P$. The local identity is
+\begin{equation}\label{eq:local}
+ (\xi_i^{d_i/3})^{v_P(a_S)}
+       =a_{S\setminus\{i\}}^{-(\N i-1)/3}\bmod P.
+\end{equation}
+One first removes local $m$-th powers to get a unit on the
+right. This is the identity of \cite[Lemma 4]{Tame} raised to
+$m/3$. The classes $a_S$ are inverted by $c$, since applying
+$c$ in the descent replaces $z_i$ by $z_i^{-1}$. If $i\ne\bar i$
+choose generators at $i,\bar i$ transported by $s$, so that
+$a_{\bar i}=s a_i$ modulo powers. To have exact inversion by
+$c$ one may replace each representative by $a_S^{d(1-c)}$,
+where $2d\equiv1\bmod m$. This preserves the local identities.
+We use these representatives from now on.
+
+\subsection{Two arrays and their sums}
+
+Choose a prime $P$ of $F$ over $i$. Use the group ring
+\[
+ R=\F_3[H\times\Gamma]
+   =\F_3[t,u]/(t^3,u^h),\qquad t=\tau-1,\quad u=\gamma-1 .
+\]
+There are two orbits of primes above $i$ under $H\times\Gamma$,
+interchanged by $c$. Define two arrays on the first orbit,
+with coefficients in $\F_3$,
+\[
+ V_i(a)=\sum_{\sigma\in H\times\Gamma}v_{\sigma P}(a)\,\sigma,
+ \qquad
+ B_i(a)=\sum_{\sigma\in H\times\Gamma}b_{\sigma P}(a)\,\sigma,
+ \qquad
+ \epsilon_3^{b_{P'}(a)}\equiv a^{(\N i-1)/3}\bmod P'.
+\]
+For $B_i$ assume valuations divisible by three and remove
+local cubes first. Both arrays are equivariant under
+$H\times\Gamma$, which fixes $\epsilon_3$. For classes inverted
+by $c$ the valuation array on the opposite orbit is the
+negative, whereas the residue exponents are unchanged because
+$c$ also inverts $\epsilon_3$. Equation~\eqref{eq:local} gives
+\begin{equation}\label{eq:arrays}
+ V_i(a_S)=\lambda_i B_i(a_{S\setminus\{i\}}),
+ \qquad \lambda_i\in\F_3^\times
+\end{equation}
+with the same scalar for all $S$ containing $i$.
+
+The specialization $u=0$ sums the columns indexed by $\Gamma$,
+retaining a triple indexed by $H$. For
+$A(a)=\Cor_{F/N}[a]_{F,3}$ with $c a=a^{-1}$,
+the three Frobenius values at the
+primes of $N$ below $\tau^j P$ are twice this triple for $B_i(a)$
+when the character is unramified there and the local classes
+come from units. Its three inertia coefficients, using the
+same residue root at all three places, are twice the triple
+for $V_i(a)$ up to a common sign. Indeed all these primes split
+in $F/N$. For residue exponents the two orbits contribute
+equally, and for valuations the opposite sign is canceled by
+the inverse cyclotomic weight on $c$.
+
+Call $i$ good if $B_i(U_n)|_{u=0}$ is a nonconstant triple.
+The sums in the other direction are particularly simple.
+Since $1+\tau+\tau^2=t^2$ and $\sum_{\delta\in\Gamma}\delta=u^{h-1}$,
+the norm $\N_H U_n$ of Section~2 gives
+\begin{equation}\label{eq:one}
+ V_i(a_i)=t b+\lambda u^{h-1},\qquad b\in R,\quad \lambda\in\F_3 .
+\end{equation}
+Indeed, summing over $H$ gives the residue exponent of the
+same root of unity for every $\Gamma$-column. The exponent is
+constant because $\Gamma$ fixes $\epsilon_3$. It is nonzero
+for $i=\q$ and zero if $3m\mid\N i-1$. As $h\ge3$,
+goodness is equivalent to $b$ being a unit, since the constant
+triples form the line $\F_3 t^2$ in $\F_3[H]$.
+
+\section{Producing a nonconstant triple}
+
+\begin{proposition}\label{pr:array}
+One can construct $a\in F^\times$ inverted by $c$ with
+\[
+ V_\q(a)=t b+\lambda u^{h-1},\qquad b\in R^\times,\quad
+ \lambda\in\F_3 .
+\]
+Away from three and $\q$ the valuations are divisible by
+$m$ except possibly over a good auxiliary prime $\rr$ and its
+conjugate. The rational prime $r$ under $\rr$ splits completely
+in $F(\mu_{3m})$. At every auxiliary prime $i$ used,
+$V_i(a)$ has augmentation zero and $V_i(a_i)=t b_i$
+with $b_i$ a unit.
+\end{proposition}
+\begin{proof}
+If $\q$ is good take $a=a_\q$. Otherwise put $B=A(U_n)$.
+This character belongs to $Y_3(N)$ and
+$(1+\tau+\tau^2)B\ne0$. Indeed its restriction to $N(\mu_3)$
+after summing over $H$ is represented by $(\N_H U_1)^2$,
+a noncube since $\mu_9\not\subset N(\mu_3)$.
+Thus the three translates of $B$ span a block of length
+three under $\tau-1$. Together with the $H$-invariants they
+span $Y_3(N)$, which has dimension four. This follows by the
+Jordan form of $\tau-1$, whose cube vanishes.
+
+Write $Q_j$ for the primes of $N$ below $\tau^j P$ with
+$P\mid\q$. Since $\q$ is not good, the Frobenius values at
+these primes agree on $B$ and all its translates, hence on
+$Y_3(N)$. There exists a generator $\pi$ of $Q_0/Q_1$ in $N$
+which is a local cube at every prime over three. Indeed $N$
+has class number one, and by reciprocity the local units over
+three modulo cubes and global units are dual to $Y_3(N)$.
+The principal idele of any generator thus permits adjustment
+by a unit. Put
+\[
+ \pi_*=\begin{cases}
+  \pi\,s\pi & \text{if }l\text{ splits},\\
+  \pi & \text{in type }(1,2).
+ \end{cases}
+\]
+This generator is used only to prove existence.
+
+\paragraph{Choice of the auxiliary prime.}
+Over $F'=F(\mu_{3m})$ adjoin cube roots of all conjugates of
+$U_n$. In this extension we can prescribe a Frobenius giving
+a good prime $\rr$. To see this, $(\tau-1)B$ remains nonzero
+on restriction to $F'$. Otherwise it would factor through
+$\Gal(F'/N)$ on which $H$ acts trivially, contrary to
+$(\tau-1)^2B\ne0$. Its restriction is represented by a product
+of the conjugates in question. Choose an automorphism on which
+it is nonzero. The resulting inertia triple $(D_j)$ of
+$\alpha=A(a_\rr)$ above $\rr$ is nonconstant by
+\eqref{eq:arrays}, fixed up to common nonzero scalar by this
+prescription. The same holds at $\bar\rr$ for $s a_\rr$ with
+transported indexing.
+
+We can simultaneously prescribe a nontrivial action on a
+cube root of
+\[
+     \prod_{j=0}^2(\tau^{-j}\pi_*)^{D_j}.
+\]
+Indeed the valuations at $Q_0,Q_1,Q_2$ are the cyclic
+differences of the $D_j$ up to indexing and sign. In the split
+case the extra divisor of $s\pi$ lies over $\bar\q$, disjoint
+from these primes. Some valuation is therefore prime to three,
+also over $F'$. This cubic extension ramifies at $l$ and is
+disjoint over $F'$ from the former extension, which is
+unramified there. Extend to a normal closure over $\Q$ and
+apply Chebotarev, choosing a prime giving the specified element
+of the conjugacy class. This yields $r$ split in $F'$, avoiding
+all excluded primes, and a choice of $\rr$ and of a prime
+above it. In practice one tests primes successively for
+goodness and the nonconstant triple below.
+
+Apply global reciprocity for $\alpha$ to $\pi_*$. Over three
+there is no contribution. The contribution at $r$ is nonzero,
+since the tame pairing sums the cubic symbols of
+$\tau^{-j}\pi_*$ with coefficients $D_j$. No other primes
+can contribute except those in the divisor of $\pi_*$.
+Consequently the values at $\Fr_{Q_0}$ and $\Fr_{Q_1}$ differ
+for $\alpha+s\alpha$ in the split case and for $\alpha$ in
+type $(1,2)$. With compatible generators, take
+\[
+ (a,w')=
+ \begin{cases}
+ (a_{\q,\rr}a_{\q,\bar\rr},\,a_\rr\,s a_\rr)&
+                   \text{if }l\text{ splits},\\
+ (a_{\q,\rr},\,a_\rr)&\text{in type }(1,2).
+ \end{cases}
+\]
+Now $V_\q(a)=\lambda_\q B_\q(w')$ by \eqref{eq:arrays}.
+Its specialization at $u=0$ is nonconstant by the preceding
+Frobenius calculation.
+
+\paragraph{The sums over $H$.}
+By \eqref{eq:one}, $V_\rr(a_\rr)=t b_\rr$ with $b_\rr$
+a unit, and likewise at $\bar\rr$ for its own first derivative.
+Thus $v=\N_H a_\rr\in DC$ has valuations divisible by three
+away from three. The class of $v^{1+s}\in C$ is inverted by
+$c$ and satisfies the same divisibility, by the norm from
+$DC$ to $C$. By Lemma~\ref{minus3} it is a power of
+$\epsilon_m$ modulo cubes. In the split case this gives the
+class of $\N_H w'$ directly. In type $(1,2)$ the automorphism
+$s$ fixes each prime of $DC$ above $\q$ and acts there by the
+$l$-power map. It fixes $\epsilon_3$, so the residue exponent
+of $v^{1+s}$ is twice that of $v$ at each such prime.
+In either case the column sums of $B_\q(w')$ over $H$ are
+constant. Hence $V_\q(a)$ has the claimed form, with $b$
+a unit by nonconstancy.
+
+\paragraph{The auxiliary augmentations.}
+The character $f=\Cor_{F/D}[a_\q]_{F,3}$ lies in $Y_3(D)$.
+In fact the augmentation of \eqref{eq:one} at $\q$ is zero,
+so summing the three inertia coefficients gives zero there.
+All other tame places are unramified. Since $r$ splits in
+$N(\mu_9)$, $f(\Fr_i)=0$ for $i=\rr,\bar\rr$. This value is
+twice the augmentation of $B_i(a_\q)$. Equation~\eqref{eq:arrays}
+now gives augmentation zero for $V_i(a)$ at each auxiliary
+prime used, as required.
+\end{proof}
+
+\section{Matching a Jacobi sum and dividing by three}\label{sec:division}
+
+Choose a character $\chi:\F_l^\times\to\mu_m$ of exact
+order $m$, extended by zero. Put
+\[
+ J_0=\sum_{x\in\F_l}\chi(x)\chi(1-x),\qquad J=J_0^{1-c}\in C^\times .
+\]
+
+\begin{lemma}\label{lem:jacobi}
+The divisor of $J$ is supported over $l$, with $S_l(J)=\pm2$.
+In the array at $\q$ we have $V_\q(J)=t^2 j$ with
+$j\in\F_3[\Gamma]^\times$.
+\end{lemma}
+\begin{proof}
+The Jacobi norm identity gives $J_0 c(J_0)=l$ since both
+$\chi$ and $\chi^2$ are nontrivial. For instance multiply the
+Gauss sum for $\chi$ by itself, grouping by the sum of the two
+arguments to get $J_0$ times the Gauss sum for $\chi^2$,
+and use absolute value $\sqrt l$ for each Gauss sum.
+Choose a prime $W$ of $C$ over $l$ at which $\chi(x)$ reduces
+to $x^{(l-1)/m}$. For $1\le a<m$ prime to three, reducing the
+conjugate given by the $a$-power automorphism gives
+\[
+ \sum_{x\in\F_l}x^d(1-x)^d,\qquad d=a(l-1)/m .
+\]
+This vanishes exactly when $2d<l-1$. Otherwise the term of
+degree $l-1$ contributes a single nonzero binomial coefficient
+up to sign, since $d<l-1$. The valuation of the corresponding
+conjugate of $J$ is therefore $+1$ for $a<m/2$ and $-1$ for
+$a>m/2$. Among $a\equiv1\bmod3$ there are $(h+1)/2$ of the
+former and $(h-1)/2$ of the latter. Thus the two orbit sums are
+$1,-1$. Since $H$ fixes $J$ and $F/C$ is unramified at $l$,
+the array has the given form with $j$ of augmentation $\pm1$,
+hence invertible.
+\end{proof}
+
+We now exploit the difference between division of a divisor
+modulo three and taking a cube root of an element. Begin with
+$a$ of Proposition~\ref{pr:array}. The ring $R$ has maximal
+ideal $\mathfrak m=(t,u)$. Put
+\[
+ T=t-\lambda u^{h-1}b^{-1}\in\mathfrak m .
+\]
+The cross terms cancel, giving
+\[
+ T V_\q(a)=t^2 b,\qquad (u^{h-1})^2=0.
+\]
+At each auxiliary prime $i$ used, $E_i=V_i(a)\in\mathfrak m$.
+Modulo $t$ the product $T E_i$ is zero because $u^h=0$.
+Hence $T E_i\in tR\cap\mathfrak m^2$. Solve
+\[
+ P_i t b_i=-T E_i .
+\]
+Every such $P_i$ belongs to $\mathfrak m$ by reduction
+modulo $\mathfrak m^2$, since $b_i$ is a unit.
+Consequently multiplication by these operators removes the
+auxiliary valuations modulo three without changing the array
+at $\q$.
+
+Set $d=1$ for split $l$ and $d=2^{-1}$ in $\F_3$ for type
+$(1,2)$. Multiply all operators by
+$W=d j (b\bmod t)^{-1}\in\F_3[\Gamma]^\times$.
+Lift $WT$ and $WP_i$ to operators $\widetilde T,\widetilde P_i$
+in $\Z[H\times\Gamma]$ of \emph{exactly} zero augmentation.
+This is possible by changing the coefficient of the identity
+by a multiple of three. Put
+\[
+ Y=a^{\widetilde T}\prod_i a_i^{\widetilde P_i}\in F^\times .
+\]
+Its array at $\q$ is $d V_\q(J)$, and the same comparison
+holds on the opposite orbit by the $c$-sign. Away from three
+and $\q$ all valuations are zero modulo three. In the split
+case $s$ carries the array to $\bar\q$, which had zero array
+in $Y$. In type $(1,2)$ it permutes the primes above $\q$
+and fixes $J$, doubling the comparison for $Y^{1+s}$.
+In both cases
+\[
+ Z=Y^{1+s}/J\in L^\times,\qquad c Z= Z^{-1}
+\]
+has valuations divisible by three away from three. This
+divisibility descends from $F$ to $L$ since $[F:L]=2$.
+
+By Lemma~\ref{minus3} we can choose a unit $\eta$, a product
+of powers of $\epsilon_m$ and the $\gamma^i U_n$, and find
+$x\in L$ such that
+\[
+                      x^3=\eta Z.
+\]
+Take $\chi_l=\Cor_{L/K}[x]_{L,m}$. To see why this division
+reveals the missing character, recall $C_1=\Q(\mu_3)$.
+The zero integral augmentations imply
+$\N_{F/C_1}Y=1$ since $H\times\Gamma$ fixes $C_1$. Thus
+\begin{equation}\label{eq:after}
+ (\N_{L/C_1}x)^3=(\N_{C/C_1}J)^{-3}\N_{L/C_1}\eta .
+\end{equation}
+The exponent on the Jacobi norm is $-3$ because $[L:C]=3$.
+For $l'\in\mathcal L$, if $f=\ord_m(l')$, the valuation of
+a norm from $C$ to $C_1$ at a prime over $l'$ is $f$ times
+the sum over the corresponding orbit. Taking differences in
+\eqref{eq:after} and canceling $3f$ over the integers gives
+\[
+ S_{l'}(\N_{L/C}x)=-S_{l'}(J).
+\]
+By Lemma~\ref{lem:jacobi} and \eqref{eq:test} the character
+detects exactly $g_l$ among the missing generators. This
+argument permits arbitrary choices of the unit correction and
+of the cube root.
+
+\section{Extracting a ray field}\label{sec:rays}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:main}]
+The characters just obtained and those of
+Section~\ref{sec:inert} separate the coordinates of
+\eqref{eq:old}. On that product each restricts to a generator
+of the dual of its own factor. This proves both compositum
+assertions.
+
+For a finite modulus, take the rational primes underneath its
+tame part. Use the independent local spans of
+\cite[Sections 7--8]{Tame} for these primes, including the
+remaining places above them. At each deficient prime add the
+corresponding $\chi_l$. Its extra tame components belong to
+the earlier spans at their primes, since they annihilate the
+missing generators there. Only finitely many occur. Add the
+earlier independent generators for these spans as well and
+subtract the unwanted components. Thus every prescription of
+tame inertia on the original support can be made with zero
+inertia away from that support and three.
+
+For clarity, let $3^e$ be divisible by the orders of the
+finitely many characters used, by $3^a$ if the wild modulus
+divides $3^a\OO_K$, and by the $3$-parts of $\N v-1$ at the
+requested tame places. Every desired ray character has order
+dividing $3^e$ by the ray exact sequence, class number one
+and the principal unit filtration at three. After matching
+inertia the difference is a character of $E_3$ killed by
+$3^e$. Use the cyclotomic character and the empty-set
+transfer at that precision as in \cite[Section 5.3]{Tame}.
+In the resulting finite compositum take the fixed field of
+the images of the local ray subgroups. This gives exactly the
+requested $3$-primary ray field. The auxiliary search terminates
+by Chebotarev, without an asserted bound on the first prime.
+\end{proof}
+
+\begin{corollary}
+For this $K$ every finite abelian extension of degree
+$2^a3^b$ is a subfield of a finite compositum constructed by
+the operations above and those in \cite[Theorem 1]{Tame}.
+\end{corollary}
+\begin{proof}
+Apply the two constructions to the primary factors of the
+Galois group.
+\end{proof}
+
+\section{Two ordinary nonics from prime generators}\label{sec:nines}
+
+Here are two independent examples at primes where the earlier
+family misses the full ordinary quotient \cite[Section 9]{Tame}.
+We use short prime generators in $L=K(z)$, $z=\zeta_9$.
+These formulas provide direct checks on the target fields.
+They do not require evaluating the derivatives above.
+Let $\mathfrak q_A=(1117,\theta-252)$ and $\mathfrak q_B=(97)$.
+The respective orders of $\theta$ in the residue fields are $31$
+and $3169$. Since $\theta$ is fundamental and $h(K)=1$, the ordinary
+ray groups are cyclic of orders $18$ and $144$.
+
+\begin{proposition}\label{pr:nines}
+For $i=A,B$ let $T_i$ be the unique nonic subfield of the ordinary
+ray field of modulus $\mathfrak q_i$. Put
+\begin{align*}
+ f_A(W)={}&-(W^4+W^2)\theta^2+(W^3+1)\theta+W^5-W^4+W^3-W,\\
+ f_B(W)={}&(W^3+W^2+W-1)\theta^2+(-2W^5+W^4+W^3+1)\theta\\
+           &\hspace{35mm}+W^5-W^4+2W^2+W .
+\end{align*}
+Write $G=(\Z/9)^\times$ and use brackets for least nonnegative
+residues. Then
+\[
+  T_i L=L\left(\sqrt[9]{\prod_{d\in G} f_i(z^d)^{[d^{-1}]}}\right),
+  \qquad
+  \mathfrak d_{T_i/K}=\mathfrak q_i^8 .
+\]
+\end{proposition}
+\begin{proof}
+The relative norms of $\pi=f_i(z)$ in the two cases are
+$9\theta^2-3\theta+7$ and $97\theta^8$, respectively, by reduction
+modulo $z^6+z^3+1$. They generate $\mathfrak q_i$.
+The prime $(\pi)$ selects the reductions $z=777$ in case $A$
+and $z=22\theta^2-32\theta+47$ in case $B$. These follow by
+substitution in the residue fields. In particular both primes
+split completely in $L/K$.
+
+Let $\chi$ be the corestriction of the ninth Kummer character of
+$\pi$, identifying $z$ with $1$. Restriction to $L$ gives the
+weighted radical displayed above. Its valuation at $(\pi)$ is
+one, so $\chi$ has full inertia of order nine at $\mathfrak q_i$.
+It remains to check that the choice of generator removes all
+ramification at three.
+
+Put $a=\theta+2$, $b=\theta^2-2$, of norms $11,-17$.
+On $\prod_{v\mid3}\OO_{K_v}^\times$ the sum of the local
+characters is determined by its values on $\theta,a,b$.
+Indeed the product of the residue groups has exponent eight, and
+\[
+      (u^8-1)/3\bmod3,\quad u=\theta,a,b,
+       \qquad\text{gives}\qquad
+       \theta+2,\quad \theta^2+\theta+2,\quad 1 .
+\]
+These form a basis modulo three, so the eighth powers generate
+the principal units topologically by the logarithm.
+
+Here are all residue computations for the reciprocity check.
+At $\mathfrak q_i$ write $e(u)$ for the exponent of the selected
+$z$ in $u^{(\N\mathfrak q_i-1)/9}$. At a prime $P$ of $L$
+above $(a)$ or $(b)$ take the exponent of $z$ in
+$\pi^{(\N P-1)/9}$. Above $(a)$ use $\theta=-2$ and the single
+field of size $11^6$. Above $(b)$ use $\theta=6$ and the three
+fields of size $17^2$, ordered by $z+z^{-1}=7,13,14$.
+\[
+ \begin{array}{c|ccc|c|ccc}
+ &e(\theta)&e(a)&e(b)&(a)&\multicolumn{3}{c}{(b)}\\ \hline
+ A&0&2&4&2&4&4&5\\
+ B&0&4&1&4&6&6&7
+ \end{array}
+\]
+With arithmetic Frobenius the tame local value on $u$ at
+$\mathfrak q_i$ is $-e(u)$. At $(a)$ and $(b)$ the corestriction
+on Frobenius sums the corresponding entries. They sum to $e(a)$
+and $e(b)$ modulo nine. Global reciprocity on each principal
+id\`ele therefore gives zero for the sum at three. The character
+is unramified there, as claimed. Total tame ramification at
+$\mathfrak q_i$ gives the relative discriminant.
+\end{proof}
+
+\paragraph{Small integral generators.}
+For either row put $\pi_d=f_i(z^d)$, choose $b_d^9=\pi_d$ and
+write $Z_s=\prod_{d\in G}b_d^{[sd^{-1}]}$ for $s\in\Z/9$.
+Use the following coefficients.
+\[
+\begin{array}{c|ccc}
+ i&C_0&C_1&C_3\\ \hline
+ A&\theta^2-\theta+3&\theta(z^4-z^3)+z^8&z^6\\
+ B&5\theta^2+19&-\theta^{-5}z^3-\theta^{-4}z^5&
+                 -\theta^{-5}z^3-\theta^{-4}
+\end{array}
+\]
+Complete them by $C_{hs}=\sigma_h C_s$, where $\sigma_h z=z^h$
+and $h\in G$. This is well-defined since $C_3\in K(z^3)$.
+Then $\beta_i=\sum_s C_s Z_s/9$ generates $T_i/K$.
+Indeed the six distinct prime divisors give independent Kummer
+coordinates $a_d$ acting by $b_d\mapsto z^{a_d}b_d$.
+The lifts permuting $b_d\mapsto b_{hd}$ fix $\beta_i$ and have
+transfer zero. In fact these lifts form a subgroup mapping
+isomorphically to $G$. Using it as the set of coset
+representatives in corestriction, each factor for a lift in
+this subgroup is the identity. The $Z_s$ have distinct characters
+$s\sum_d d^{-1}a_d$ modulo nine. Since $C_1\ne0$, the orbit of
+$\beta_i$ has size nine, proving the assertion.
+
+The following table gives the coefficients of the monic minimal
+polynomials, listing $a+b\theta+c\theta^2$ as $(a,b,c)$.
+It follows by expanding $\det(XI-M/9)$, with rows and columns
+indexed modulo nine and
+\[
+ M_{s+t,s}=C_t\!\!\prod_{\substack{d\in G\\
+     [sd^{-1}]+[td^{-1}]\ge9}}\!\!\pi_d .
+\]
+This is the matrix of multiplication by $9\beta_i$ in the basis
+$Z_s$ over $L$.
+\[
+\begin{array}{c|rrr|rrr}
+ &\multicolumn{3}{c|}{A}&\multicolumn{3}{c}{B}\\
+ X^8&-3&1&-1&-19&0&-5\\
+ X^7&2&-8&0&85&-32&41\\
+ X^6&2&8&0&291&354&129\\
+ X^5&1&-5&15&-1653&-1176&-592\\
+ X^4&-5&4&-9&-319&-935&-2127\\
+ X^3&-13&18&-4&1503&3604&2094\\
+ X^2&13&-12&-6&2766&309&2140\\
+ X&5&-4&-4&413&-800&826\\
+ 1&-1&-5&9&2526&-3073&-1070
+\end{array}
+\]
+The script \texttt{missing\_nines.gp} checks the two determinants,
+evaluates both polynomials in the single-radical algebras and
+independently computes conductors and relative discriminants.
+
+\paragraph{The cyclotomic intersection.}
+Put $F=E_3\Q^{\rm ab}$, with $E_3/K$ the maximal abelian pro-$3$
+extension unramified away from three. Then
+$\Gal(FT_AT_B/F)\simeq\Z/9\times\Z/3$.
+Indeed the three primes over $1117$ are split. A local ninth
+root at $\mathfrak q_A$ paired with its inverse at another prime
+over $1117$ has norm one and gives a generator on $T_A$ alone.
+At $97$ the cubic subfield of $\Q(\mu_{97})$ gives the unique
+cubic subfield of $T_B$ after compositing with $K$, by its conductor.
+The cube of a primitive ninth root at $(97)$ has norm one, since
+$3\parallel96$. It acts with order three on $T_B$ alone.
+Both tuples fix $F$ by reciprocity.
+
+
+\paragraph{Scope of the checks.}
+The companion script \texttt{verify\_cubic\_three.py} encloses
+the trace in Section~\ref{sec:inert} by the Siegel products
+with the tail bound of \cite[Section 5.1]{Tame}. It checks the
+initial symbols at $67,379$ and checks \eqref{eq:choose}
+against the two ideal classes for all $71$ eligible inert
+primes below $3000$. It also computes all conjugate Jacobi
+sums modulo $l^2$ for nine primes with $n=2,3,4$. For $n=2$
+it tests all $1458$ target arrays in Proposition~\ref{pr:array}
+and all $6561$ augmentation-zero auxiliary arrays, checking
+the $118098$ distinct pairs of a correction right hand side
+and an auxiliary first derivative. At $n=3$ it tests $1000$
+samples. These finite checks do not certify the existence
+argument or compute the higher CM derivatives.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{3pt}
+\bibitem{Tame}
+\emph{Abelian extensions of the cubic of discriminant $-31$
+from derivatives of elliptic units}, companion to Paper 14,
+\href{https://github.com/ro-ai-labs/math/blob/8776eda/preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions/tame_elliptic.pdf}{repository version 8776eda}.
+
+\bibitem{BCG}
+N. Bergeron, P. Charollois and L. E. Garc\'ia,
+\href{https://arxiv.org/abs/2311.04110}{Elliptic units for complex cubic fields},
+arXiv:2311.04110.
+
+\bibitem{FHS}
+C. Fieker, T. Hofmann and C. Sircana,
+\href{https://doi.org/10.2140/obs.2019.2.239}{On the construction of class fields},
+\emph{Open Book Series} \textbf{2} (2019), 239--255.
+
+\bibitem{Oukhaba}
+H.~Oukhaba,
+\href{https://www.jstage.jst.go.jp/article/tmj/61/2/61_253/_pdf}{The
+index of elliptic units in $\Z_p$-extensions, II},
+Tohoku Math. J. \textbf{61} (2009), 253--265.
+
+\bibitem{Vig}
+S.~Vigui\'e,
+\href{https://jtnb.centre-mersenne.org/item/10.5802/jtnb.808.pdf}
+{\emph{Invariants and coinvariants of semilocal units modulo
+elliptic units}}, J. Th\'eor. Nombres Bordeaux \textbf{24}
+(2012), 487--504.
+
+\bibitem{Silverman}
+J.~H.~Silverman, \emph{Advanced Topics in the Arithmetic of
+Elliptic Curves}, Graduate Texts in Mathematics \textbf{151},
+Springer, 1994.
+
+\bibitem{Rubin}
+K.~Rubin, \emph{Euler Systems}, Annals of Mathematics Studies
+\textbf{147}, Princeton University Press, 2000.
+
+\bibitem{Ohshita}
+T.~Ohshita,
+\href{https://doi.org/10.1215/21562261-2366118}{\emph{On higher
+Fitting ideals of Iwasawa modules of ideal class groups over
+imaginary quadratic fields and Euler systems of elliptic units}},
+Kyoto J. Math. \textbf{53} (2013).
+\end{thebibliography}
+\end{document}
