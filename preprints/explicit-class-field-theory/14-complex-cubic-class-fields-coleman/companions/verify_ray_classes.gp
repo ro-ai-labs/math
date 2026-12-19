@@ -77,6 +77,7 @@ ringcheck(J) = {
   p=polcompositum(fK,fJ,1)[1];
   fieldcheck("KJ",p[1],2,[[1,1],[1,1],[1,2],[1,2]]);
   unitcheck(p[2],p[3]);
+  fieldcheck("E3",polcompositum(fK,x^3-3*x+1)[1],1,[[3,1],[3,2]]);
   \\ (t+2)(t^2-2t+5) = 11.
   fB=polresultant(y^3+y-1,x^2-(y^2-2*y+5),y);
   check(poldegree(fB)==6 && polisirreducible(fB),"sextic base");

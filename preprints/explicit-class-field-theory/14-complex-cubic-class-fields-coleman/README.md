@@ -69,9 +69,13 @@ The second term removes the extra quadratic extension carried by the first. [Cor
 
 [Theorem 2 and Corollaries 3–4](companions/split_ray_classes.pdf#page=2) give a finite criterion for vanishing of the unramified pro-$p$ group in a two-variable ray tower pulled back from an imaginary quadratic field. [Proposition 7](companions/split_ray_classes.pdf#page=7) exhibits two sextic fields where ordinary unit norm logs give identical data but a second trace distinguishes the outcomes. This construction is independent of the conjectural elliptic gamma identities.
 
+[Theorem 8](companions/split_ray_classes.pdf#page=8) computes the full indices of two norm-compatible systems of units for the imaginary quadratic factor. [Corollary 9 and Proposition 10](companions/split_ray_classes.pdf#page=11) identify the norm limit at 3 and give an explicit integral generator at the first positive layer. The degree-18 field $KJF_3$ has class number six. This calculation uses a degree-nine class certificate, unit saturation and an analytic bound.
+
 ```bash
 gp -fq -s 512M companions/verify_ray_classes.gp
 python3 -BO companions/verify_ray_traces.py
+python3 -BO companions/verify_split_unit.py
+python3 -B companions/verify_rank81_index.py
 ```
 
 PARI/GP certifies the class numbers and local data in the proof. Check the final PASS line and the absence of GP errors. Python with python-flint 0.9.0 recovers the integer trace polynomials at conductors 3, 9, 27 and 81. These checks cover finite inputs and examples. The uniform results are manuscript proofs awaiting review.
