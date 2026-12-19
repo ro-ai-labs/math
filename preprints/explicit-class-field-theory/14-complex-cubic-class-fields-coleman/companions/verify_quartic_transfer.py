@@ -10,7 +10,7 @@ from math import factorial, prod
 from pathlib import Path
 import sys
 
-from flint import acb, arb, arb_mat, ctx, fmpz_poly
+from flint import acb, arb, arb_mat, ctx, fmpz_mpoly_ctx, fmpz_poly, nmod_poly
 
 PAPER = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(PAPER / "companions"), str(PAPER / "src")]
@@ -52,6 +52,34 @@ def signed_actions():
     e = (arb(1)/40).exp()
     require((e-1)*(e+1)**5 < 1, "log gap")
     print("All 48 signed permutations, the quartic and the local identity pass.")
+
+
+def signed_base():
+    """Clear denominators in the full unit identity, then check its sign at 11."""
+    ring = fmpz_mpoly_ctx.get(("a", "b", "c", "s", "t"), ordering="lex")
+    a, b, c, s, t = ring.gens()
+    radicals = (a, b, c)
+    theta = (t, s, -s-t)
+    z = a*b+a*c+b*c-1  # 2 beta
+    lhs = 22*prod(2+r+r*r+d for r, d in zip(theta, radicals))
+    rhs = 11*(-8+12*z-6*z*z-z**3) + a*b*c*(z**3+6*z*z-4*z+40)
+    delta = lhs-rhs
+    for d, r in zip(radicals, theta):
+        delta %= d*d+2+r
+    delta %= s*s+t*s+t*t+1
+    delta %= t**3+t-1
+    require(not delta, "quartic base unit expansion")
+    x = fmpz_poly([0, 1])
+    require((x**3+x-1).resultant(x**2+x+2) == 1, "unit normalization")
+    beta = nmod_poly([0, 1], 11)
+    g = beta**2+beta-3
+    trace = (-1+3*beta-3*beta**2-beta**3) % g
+    require(trace == 2*beta+4, "residue trace")
+    prev, now = 2, trace
+    for _ in range(2, 62):
+        prev, now = now, (trace*now-prev) % g
+    require(now == nmod_poly([2], 11), "residue sign")
+    print("Signed base unit, its norm and the square condition at 11 pass.")
 
 
 def operator(m, expected):
@@ -123,6 +151,7 @@ def estimates():
 if __name__ == "__main__":
     ctx.prec = 256
     signed_actions()
+    signed_base()
     for m, order in [(3, 3), (9, 9*199), (27, 27*199*582229800307)]:
         operator(m, order)
     estimates()

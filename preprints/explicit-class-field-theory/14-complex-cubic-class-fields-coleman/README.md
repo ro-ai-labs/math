@@ -26,7 +26,7 @@ python3 -BO companions/verify_base_phase.py
 
 For the half-vector of predicted logarithms the ratio of covolumes equals twice the order of the cokernel of extension of ideal classes. If this vector belongs to the lattice of logarithms of norm-one units, the corresponding unit generates the full layer over the rationals. Containment and equality of complex phases remain open.
 
-[Corollary 3](companions/relative_regulator.pdf#page=3) proves multiplicative independence in ranks 3, 9 and 27. [Theorems 4 and 5](companions/relative_regulator.pdf#page=4) prove the exact candidate index formula through conductor 81. The index is 2 at conductors 9 and 27, and the respective squared indices are 16 and 1024. At conductor 81 the formula still involves an unevaluated relative class group order. [Theorem 6](companions/relative_regulator.pdf#page=7) proves that membership of the predicted vector is equivalent to membership of its half.
+[Corollary 3](companions/relative_regulator.pdf#page=3) proves multiplicative independence in ranks 3, 9 and 27. [Theorem 4](companions/relative_regulator.pdf#page=4) and [Theorem 5](companions/relative_regulator.pdf#page=6) prove the exact candidate index formula through conductor 81. The index is 2 at conductors 9 and 27, and the respective squared indices are 16 and 1024. At conductor 81 the formula still involves an unevaluated relative class group order. [Theorem 6](companions/relative_regulator.pdf#page=7) proves that membership of the predicted vector is equivalent to membership of its half.
 
 Run the checks from this directory with python-flint 0.9.0, assertions enabled, and PARI/GP. The conductor-27 check tests 131,443 primes.
 
@@ -40,9 +40,9 @@ python3 -B companions/verify_conductor_27.py
 
 [An integral transfer of relative units and ideal classes](companions/quartic_transfer.pdf) · [LaTeX source](companions/quartic_transfer.tex)
 
-The quartic field has defining polynomial $x^4+2x^3-5x^2+5x-2$. [Theorem 1](companions/quartic_transfer.pdf#page=1) identifies the relative unit log lattices integrally at every level. [Theorem 6](companions/quartic_transfer.pdf#page=4) splits the relative ideal class groups, including the 2-primary part. [Theorem 7](companions/quartic_transfer.pdf#page=5) converts the cubic derivative vector into a cyclotomic one over the quartic field.
+The quartic field has defining polynomial $x^4+2x^3-5x^2+5x-2$. [Theorem 1](companions/quartic_transfer.pdf#page=1) identifies the relative unit log lattices integrally at every level. [Corollary 4](companions/quartic_transfer.pdf#page=3) fixes both signs by reduction at 11 and gives an explicit base unit. [Theorem 7](companions/quartic_transfer.pdf#page=5) splits the relative ideal class groups, including the 2-primary part. [Theorem 8](companions/quartic_transfer.pdf#page=6) converts the cubic derivative vector into a cyclotomic one over the quartic field.
 
-[Corollary 10 and Theorem 11](companions/quartic_transfer.pdf#page=7) give separate tests for exact absolute values and for complex phases at conductor 81. The latter uses three degree-nine polynomials over the conductor-nine layer. The arithmetic conditions in both tests remain open. The companions are manuscript proofs awaiting external review. The finite computations do not constitute a Lean formalization of these results.
+[Corollary 11](companions/quartic_transfer.pdf#page=7) and [Theorem 12](companions/quartic_transfer.pdf#page=8) give separate tests for exact absolute values and for complex phases at conductor 81. The latter uses three degree-nine polynomials over the conductor-nine layer. The arithmetic conditions in both tests remain open. The companions are manuscript proofs awaiting external review. The finite computations do not constitute a Lean formalization of these results.
 
 ```bash
 python3 -B companions/verify_quartic_transfer.py
