@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Classical torsion at Iwahori level and its Hecke action}
+\author{A companion to Paper 11}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every odd prime dividing the level we compute the torsion in
+degree one with coefficients in the integral dual of a symmetric
+power. The coefficient functionals in the falling factorial basis
+give a direct sum of cyclic Hecke modules. A single application of
+$U_p$ annihilates the whole torsion subgroup, even though its
+exponent is unbounded as the weight increases.
+\end{abstract}
+
+\section{The formula}
+
+Fix an odd prime $p$, an integer $L$ with $a=v_p(L)\ge1$ and
+an even integer $d=k-2>0$. Put $\Gamma=\Gamma_0(L)$,
+$P=\Z_p[z]_{\le d}$ and $D=\operatorname{Hom}_{\Z_p}(P,\Z_p)$.
+As in Paper 11, the right action on $D$ is dual to
+\[
+  \begin{pmatrix}A&B\\C&E\end{pmatrix} f(z)
+         =(A+Cz)^d f\left(\frac{B+Ez}{A+Cz}\right).
+\]
+Write $e_i=z(z-1)\cdots(z-i+1)$, $e_0=1$, and let $\lambda_i$
+extract the coefficient of $e_i$. This is an integral basis
+change since the polynomials are monic. Using the integral dual
+matters when $d\ge p$. The center $\{\pm I\}$ acts trivially,
+and dividing $\Gamma$ by it does not change cohomology since
+two is invertible.
+
+\begin{theorem}\label{th:main}
+For $0\le i\le d$ with $p-1\mid d-2i$, put
+\[
+ r_i=
+ \begin{cases}
+  \min\{v_p(i+1),1+v_p(d+2)\},&i<d,\\
+  \min\{a,1+v_p(d)\},&i=d .
+ \end{cases}
+\]
+Omit indices with $r_i=0$. Then
+\[
+  \Tor H^1(\Gamma,D)=\bigoplus_i
+   (\Z/p^{r_i})\,c_i,\qquad
+ c_i=\partial\big[p^{-r_i}\lambda_i\big],
+\]
+where $\partial$ is the connecting map from $(D\otimes\Q_p)/D$.
+With the unnormalized double cosets of Paper 11 the action is
+\[
+ T_\ell c_i=(1+\ell)\ell^i c_i\quad(\ell\nmid L),\qquad
+ U_\ell c_i=\ell^{i+1}c_i\quad(\ell\mid L,\ \ell\ne p),\qquad
+ U_p c_i=0 .
+\]
+\end{theorem}
+
+For $d=0$ the cohomology in question is torsion-free since
+it is a group of homomorphisms into $\Z_p$.
+The theorem refines the $U_p^{2m}$ bound for $p^m$-torsion
+in the contraction lemma of Paper 11 (revision \texttt{db77947}).
+That bound applies the contraction to an arbitrary primitive.
+For a torsion class the primitive has an additional invariance
+property modulo $p^m$. For a related use of coefficient
+invariants at principal congruence level with symmetric power
+coefficients see Callegaro, Cohen and Salvetti~\cite{CCS}.
+
+\section{Invariant functionals}
+
+Put $J=\Q_p/\Z_p$. Over $\Q_p$ no nonzero functional is fixed
+by $\Gamma$. Indeed translation by one applied to $e_{i+1}$
+kills the first $d$ coefficients of an invariant functional,
+and the lower unipotent of parameter $L$ applied to $z^{d-1}$
+kills the last. The exact coefficient sequence therefore gives
+\[
+  \operatorname{Hom}(P,J)^\Gamma
+           \ \xrightarrow{\ \partial\ }\ \Tor H^1(\Gamma,D)
+\]
+as an isomorphism, with $\operatorname{Hom}$ over $\Z_p$.
+Here the kernel of rationalization is exactly torsion, since
+a rational primitive can be multiplied by a power of $p$ to
+make it integral. The construction is Hecke equivariant by
+naturality of restriction, coefficient action and transfer.
+
+The closure of $\Gamma$ in $\mathrm{SL}_2(\Z_p)$ consists of
+matrices with $C\in p^a\Z_p$. Indeed any prescribed reduction
+modulo $p^s$, $s\ge a$, can be combined with the identity
+modulo the prime-to-$p$ part of $L$, then lifted by surjectivity
+of reduction for $\mathrm{SL}_2(\Z)$. The latter follows from
+elementary generation over finite local rings and the Chinese
+remainder theorem. Every functional under consideration has
+finite order, so we may test this closure. By triangular
+factorization its generators are translations, diagonal elements
+$\diag(u,u^{-1})$ for units $u$, and lower unipotents with
+parameter in $p^a\Z_p$.
+
+\begin{lemma}\label{lem:stirling}
+If $p^r\mid i+1$ and $S(j,i)=\lambda_i(z^j)$, then for every
+unit $u$ and $j\ge i$,
+\[
+   (u^{j-i}-1)S(j,i)\equiv0\pmod{p^r}.
+\]
+\end{lemma}
+\begin{proof}
+The relation $ze_i=e_{i+1}+ie_i$ gives the Stirling recurrence,
+hence
+\[
+ \sum_{j\ge i} S(j,i)t^{j-i}
+       =\prod_{b=0}^i(1-bt)^{-1}.
+\]
+The residues of $0,\ldots,i$ modulo $p^r$ comprise an integral
+number of complete residue systems. Multiplication by $u$
+permutes them, proving the assertion coefficient by coefficient.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Let $\nu$ be invariant and take the least index $i$ such that
+$\nu(z^i)\ne0$. Diagonal invariance gives
+$(u^{d-2i}-1)\nu(z^i)=0$ for every unit $u$. Thus
+$p-1\mid d-2i$ by reduction modulo $p$, and $u=1+p$ bounds
+its order by $p^{1+v_p(d-2i)}$, with $v_p(0)=\infty$.
+For $i<d$, translation gives
+\[
+  0=\nu(e_{i+1}(z+1)-e_{i+1}(z))=(i+1)\nu(e_i)
+                                      =(i+1)\nu(z^i).
+\]
+Since $d-2i=d+2-2(i+1)$, the smaller of the two bounds has
+exponent $r_i$ as stated. For $i=d$ the lower unipotent
+on $z^{d-1}$ gives $p^a\nu(z^d)=0$, yielding the top bound.
+
+Conversely fix a retained $i$ and put $r=r_i$. We show that
+$\lambda_i$ is invariant modulo $p^r$. Translation follows
+from the same falling factorial difference, since $e_{d+1}$
+is absent at the top. For $i<d$, Lemma~\ref{lem:stirling}
+shows that multiplication of $z^j$ by $u^{d-2j}$ has the
+same effect on the functional as multiplication by $u^{d-2i}$.
+The latter is $1$ modulo $p^r$ by the choice of $r$.
+At the top the claim is immediate.
+
+For the lower unipotent we first show
+\[
+             p^a(d+1-j)S(j,i)=0\bmod p^r\qquad (0\le j\le d).
+\]
+For $i=d$ only $j=d$ contributes and $r\le a$. For $i<d$,
+$p^{r-1}\mid d+1-i$, since $p^{r-1}\mid d+2$ and $p^r\mid i+1$.
+Taking $u=1+p$ in Lemma~\ref{lem:stirling} gives
+$p^{r-1}\mid(j-i)S(j,i)$ by the valuation of $(1+p)^{j-i}-1$
+for $j>i$. These yield the desired divisibility. Now the
+coefficient of $z^j$ in the lower unipotent difference on $z^b$,
+for $j=b+h>b$ and parameter $x\in p^a\Z_p$, is
+\[
+        x^h\binom{d-b}{h}=
+          \frac{x^h}{h}\binom{d-b}{h-1}(d+1-j).
+\]
+The factor $x^h/h$ lies in $p^a\Z_p$, so every term is killed
+by the functional modulo $p^r$. This proves invariance.
+
+Subtracting $\nu(z^i)\lambda_i$ eliminates the leading moment
+without changing any earlier one. Induction gives the claimed
+direct sum, with exact orders by the unit diagonal of the
+basis change.
+
+For $\ell\ne p$ the representatives
+$\left(\begin{smallmatrix}1&b\\0&\ell\end{smallmatrix}\right)$,
+$0\le b<\ell$, act on the functional by $\ell^i$ each.
+Indeed translation by $b$ acts trivially and the dilation
+acts by $\ell^i$ by Lemma~\ref{lem:stirling}, or directly for
+$i=d$. When $\ell\nmid L$ the extra representative
+$\diag(\ell,1)$ acts by the same scalar by diagonal invariance.
+This gives the first two eigenvalues.
+
+Finally, each representative at $p$ annihilates the invariant
+functional separately. On $z^j$ after translation the dilation
+gives $p^j S(j,i)$, zero modulo $p^r$ since $j\ge i$ for
+a nonzero term and
+\[
+ r_i\le v_p(i+1)\le i\quad(i<d),\qquad
+ r_d\le 1+v_p(d)\le d .
+\]
+This proves the assertion about $U_p$.
+\end{proof}
+
+\section{Examples and checks}
+
+For any $t\ge1$ put $d=2p^t-2$. The middle index $i=p^t-1$
+contributes an element of order $p^t$ and no index gives a
+larger order. Thus the exponent is unbounded already at
+$L=p$, including on the classical branch $p-1\mid d$.
+At $p=5$, $L=25$, $d=48$ the nonzero indices are
+$4,14,24,34,44,48$. The middle factor at $24$ has order
+$25$ and the other five have order five. At $p=3$, $d=54$
+the top factor alone grows from $3$ to $81$ as the level
+changes from $3$ to $81$.
+
+Run \texttt{python3 -BO verify\_classical\_torsion.py} with
+\texttt{python-flint}. The script uses monomial matrices for
+translation, the lower unipotent and a generator of the unit
+group modulo the working precision. It takes the Smith form
+of the relation lattice after adjoining a power of $p$ larger
+than every predicted factor. The calculation is independent
+of the falling factorial change of basis. A separate check
+tests each proposed functional against those matrices and
+evaluates the Hecke representatives directly. The $232$ cases
+include $685$ nontrivial cyclic summands. These finite checks
+do not establish the general theorem.
+
+\small
+\begin{thebibliography}{1}
+\bibitem{CCS} F.~Callegaro, F.~R.~Cohen and M.~Salvetti,
+\href{https://arpi.unipi.it/bitstream/11568/363868/3/2014quarterly.pdf}{Cohomology
+of braids, principal congruence subgroups and geometric representations},
+Quart. J. Math. \textbf{65} (2014), 1165--1177.
+\end{thebibliography}
+\end{document}

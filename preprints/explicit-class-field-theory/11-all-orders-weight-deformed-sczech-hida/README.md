@@ -4,6 +4,12 @@
 
 **Author:** Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3
 
+## Classical torsion at primes dividing the level
+
+[Companion manuscript](companions/classical_torsion.pdf) · [LaTeX source](companions/classical_torsion.tex) · [Smith and Hecke checks](companions/verify_classical_torsion.py)
+
+For the integral dual polynomial lattice, the companion computes every cyclic torsion summand in degree one and its Hecke character at odd primes dividing the level. One application of $U_p$ kills the entire torsion subgroup. The exponents remain unbounded as the weight varies. The manuscript proof uses falling factorials. Run `python3 -BO companions/verify_classical_torsion.py` with python-flint for a separate monomial calculation in 232 cases. The new general formula awaits external review.
+
 ## Key Results
 
 1. **Analytic Divided-Power Ring $\mathcal{A}_p \subset \mathcal{R} = \mathbb{Z}_p\langle\varepsilon\rangle$ & Elementary Ordinary Control (Theorem 2.4):**
