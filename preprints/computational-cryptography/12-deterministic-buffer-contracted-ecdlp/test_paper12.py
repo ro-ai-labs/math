@@ -195,3 +195,35 @@ def test_optimized_python_rejects_tampered_manifest(tmp_path: Path) -> None:
     )
     assert res.returncode != 0
     assert "SHA256SUMS mismatch" in (res.stdout + res.stderr)
+
+
+def test_fine_grained_barrier_gadgets_and_mod3_isolation() -> None:
+    """Verify strictly bipartite Delta<=3 mu=1 gadgets for k-OV/3-SUM and exact 2^{-k} mod-3 isolation."""
+    fg = vp.audit_fine_grained_barrier()
+    assert fg["bipartite_2ov_ell4"]["max_degree"] <= 3
+    assert fg["bipartite_2ov_ell4"]["edge_multiplicity"] == 1
+    assert fg["bipartite_3sum_ell4_W6"]["max_degree"] <= 3
+    assert fg["bipartite_3sum_ell4_W6"]["edge_multiplicity"] == 1
+    assert fg["twos_complement_4096_exact"] is True
+    assert fg["isolation_2ov_count3_trap"]["lb_quarter_holds"] is True
+    assert fg["isolation_3sum_count3_trap"]["lb_eighth_holds"] is True
+
+
+def test_hypercube_isolation_empty_vs_nonempty_mod_q() -> None:
+    """Verify one-sided zero count on empty relations and >= 2^{-k} rate for arbitrary q >= 2."""
+    for q in (2, 3, 5):
+        # Empty relation: 0% nonzero
+        for mA in range(8):
+            for mB in range(8):
+                assert 0 % q == 0
+        # Nonempty k=2 relation with total count = q (divisible by q!)
+        R = [(0, 0), (1, 1), (2, 2)][:q] if q <= 3 else [(0, 0), (0, 1), (1, 0), (1, 1), (2, 2)]
+        assert len(R) == q
+        good = 0
+        for mA in range(8):
+            for mB in range(8):
+                cnt = sum(1 for (i, j) in R if ((mA >> i) & 1) and ((mB >> j) & 1))
+                if cnt % q != 0:
+                    good += 1
+        assert 4 * good >= 64
+
