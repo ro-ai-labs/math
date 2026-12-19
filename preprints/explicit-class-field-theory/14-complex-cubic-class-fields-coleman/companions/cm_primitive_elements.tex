@@ -1,0 +1,797 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\N}{\mathrm N}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\GalQ}{\Gal(\overline{\Q}/\Q)}
+\newcommand{\norm}[1]{\left\lvert#1\right\rvert}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Primitive elements and multiplicative\\independence of singular moduli}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $x_1,\ldots,x_r$ be singular moduli from pairwise distinct
+imaginary quadratic fields. Every signed sum of their $m$th
+powers generates $\Q(x_1,\ldots,x_r)$ for $m\ge1$. We obtain the
+sharp bound on the spread of rational coefficients and an exact
+classification for products of nonzero moduli with arbitrary nonzero
+integral exponents. We deduce multiplicative independence for any
+number of nonrational singular moduli from distinct CM fields.
+In the latter problem all possible losses come from eight discriminants
+and one real quadratic field. There is no bound on $r$ and the ring
+class fields may intersect. The proof combines dihedral representations,
+two theorems of Fowler, mixed differences at a possible exceptional
+discriminant and finite certificates for the elementary class groups.
+\end{abstract}
+
+\section{Primitive elements}
+
+For each $i=1,\ldots,r$ let $x_i=j(\tau_i)$, where $\tau_i$
+in the upper half-plane is imaginary quadratic. Write
+\[
+  K_i=\Q(\tau_i),\quad
+  \OO_i=\operatorname{End}(\C/(\Z+\Z\tau_i)),\quad
+  A_i=\operatorname{Pic}(\OO_i),\quad H_i=K_i(x_i).
+\]
+Throughout the $K_i$ are pairwise distinct. One may use
+nonmaximal orders and choose conjugates independently.
+Write $-d_i$ for the discriminant of $\OO_i$ and put
+$X=\Q(x_1,\ldots,x_r)$. Call an index elementary if $A_i^2=1$.
+
+\begin{theorem}\label{headline}
+Let $a_i\in\Q^\times$ and $m_i\in\Z_{>0}$. Suppose $m_i$ is nondecreasing with $d_i$
+among the nonrational elementary terms. Then
+\[
+ \Q\left(\sum_i a_i x_i^{m_i}\right)=X
+ \quad\text{if}\quad
+ \frac{\max_i |a_i|}{\min_i |a_i|}<
+ C=\frac{12690432}{3560549}.
+\]
+Equality at the threshold can fail for four terms with $m_i=1$.
+If all $x_i\ne0$, for any integer $m\ge1$ one has
+\[
+ \Q\left(\prod_i x_i^{n_i}\right)=X
+ \quad\text{whenever}\quad |n_i|\in\{m,2m\}.
+\]
+Allowing $3m$ as well can cause failure. For nonzero moduli and
+arbitrary nonzero integral exponents the index in $X$ is at
+most two, with the exact field given by Theorem~\ref{product}.
+\end{theorem}
+
+In particular every signed sum of equal positive powers
+suffices. The examples below include fields with common
+quadratic subfields. A second consequence gives one explicit
+generator over the rationals for the entire compositum $H$
+of the $H_i$. Write $K_i=\Q(\sqrt{-k_i})$ with $k_i>0$ squarefree.
+
+\begin{corollary}\label{simple}
+For any $m\in\Z_{>0}$ and any signs $\epsilon_i,\eta_i$,
+\[
+ \Q\left(\sum_i\epsilon_i x_i^m+
+                    \sum_i\eta_i\sqrt{-k_i}\right)=H.
+\]
+\end{corollary}
+
+This construction belongs to the imaginary quadratic case of
+Hilbert's twelfth problem. It presupposes the main theorem of
+complex multiplication. The algebraicity problem for the cubic
+gamma products in Paper~14 remains separate.
+
+Faye and Riffaut \cite{FR} treated sums and products of two
+singular moduli, Bilu, Faye and Zhu \cite{BFZ} treated rational
+coefficients for two terms, and Fowler \cite{Fowler} extended
+the two-value theorems to powers. Pila and Tsimerman \cite{PT} proved finiteness of minimally
+dependent tuples of each fixed size. Bilu, Gun and Tron
+\cite{BGT} gave effective bounds for three terms. For sums
+and differences see also \cite{Uniform,FT}. Here we impose distinctness of the
+quadratic fields to get exact field statements for arbitrary
+length. A bound on intersections alone allows ambiguities
+at higher powers of two \cite{Kuehne,Sharp}. The key is to
+separate individual representations in a relation even when
+the fields intersect.
+
+\section{The nonabelian part}
+
+By complex multiplication \cite{Cox}, $H_i$ is the ring
+class field, with
+\[
+  \Gal(H_i/K_i)=A_i,\qquad
+  \Gal(H_i/\Q)=A_i\rtimes\langle c\rangle,\qquad
+  cac^{-1}=a^{-1}.
+\]
+Here $c$ is complex conjugation. The conjugates of $x_i$
+form a simply transitive $A_i$-set. Thus $H_i^{A_i^2}$ is
+the maximal abelian subfield over $\Q$. In particular
+$x_i$ lies in $\Q^\ab$ if and only if $A_i^2=1$.
+In this case $\Q(x_i)$ is totally real and multiquadratic,
+since the principal singular modulus is real and all
+automorphisms of $H_i$ commute with $c$.
+
+Partition the indices into $I=\{i:A_i^2\ne1\}$ and its
+complement $J$. We allow an extra abelian summand or factor.
+
+\begin{theorem}\label{main}
+Let $b\in\Q^\ab$, $a_i\in\Q^\times$ and $m_i\in\Z_{>0}$. Put
+\[
+  S=b+\sum_i a_i x_i^{m_i},\qquad S_0=b+\sum_{j\in J}a_jx_j^{m_j}.
+\]
+Then
+\[
+                 \boxed{\Q(S)=\Q(S_0,x_i:i\in I).}
+\]
+If $b\ne0$, all $x_i\ne0$ and $n_i\in\Z\setminus\{0\}$, put
+\[
+  P=b\prod_i x_i^{n_i},\qquad P_0=b\prod_{j\in J}x_j^{n_j}.
+\]
+Then
+\[
+                 \boxed{\Q(P)=\Q(P_0,x_i:i\in I).}
+\]
+\end{theorem}
+
+Let $L/\Q$ be finite Galois containing the $H_i$. Put
+$G=\Gal(L/\Q)$ and let $G'$ denote its commutator subgroup.
+
+\begin{lemma}\label{lem:separate}
+Let $V$ be a characteristic-zero rational representation of $G$.
+For each $i$ suppose the cyclic submodule generated by $v_i$
+factors through $\Gal(H_i/\Q)$. If $\sum_i v_i$ is fixed by
+$G'$, then each $v_i$ is fixed by $G'$.
+\end{lemma}
+\begin{proof}
+It suffices to work on the finite-dimensional sum of the
+cyclic submodules and to extend scalars to $\C$. We show
+that a nonlinear irreducible constituent in one summand
+determines $K_i$.
+
+On restriction to $A_i$, take an eigenvector of character
+$\chi$. Its translate by $c$ has character $\chi^{-1}$ and
+the two vectors span by irreducibility. If $\chi=\chi^{-1}$,
+then $A_i$ acts by scalars and diagonalizing $c$ gives
+dimension one. Otherwise, in this basis the image consists
+of the diagonal rotations
+$\operatorname{diag}(\chi(a),\chi(a)^{-1})$ and their
+products with the matrix exchanging the two vectors.
+It is a dihedral group of order $2d$ with $d=\operatorname{ord}
+\chi>2$. The determinant is precisely the quadratic
+character cutting out $K_i$.
+
+Consequently any nonlinear irreducible type can occur in
+at most one of the indicated summands. Projection onto
+its isotypic component kills the sum, since the $G'$-fixed
+space has only linear constituents. The projection therefore
+kills every individual vector. This leaves only the linear
+constituents, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $L$ containing also $b$. We use the following specific
+cases of \cite[Theorems 3.4 and 3.5]{Fowler}. For two distinct
+singular moduli $x,y$ and any $m\in\Z_{>0}$ one has
+\[
+  \Q(y^m-x^m)=\Q(x,y),\qquad
+  \Q((y/x)^m)=\Q(x,y)\quad(xy\ne0).
+\]
+The minus sign in the difference and the inverse in the ratio
+are important here because $x,y$ will have the same discriminant.
+
+Let $g\in G$ fix $S$. The vectors
+$v_i=a_i((gx_i)^{m_i}-x_i^{m_i})$ in the additive group of $L$
+have sum $b-gb$ fixed by $G'$. Each lies in $H_i$ since this
+field is normal over $\Q$. By Lemma~\ref{lem:separate} each
+difference belongs to $\Q^\ab$. If $gx_i\ne x_i$, the first
+formula would force $x_i\in\Q^\ab$. It follows that $g$ fixes
+every $x_i$ for $i\in I$, and hence fixes $S_0$. The reverse
+inclusion of stabilizers follows from the definition of $S$.
+
+If $g$ fixes $P$, work in the rational representation
+$L^\times\otimes_{\Z}\Q$, writing $[u]$ for the image of $u$.
+The sum of $n_i[(gx_i)/x_i]$ is $[b/(gb)]$, fixed by $G'$.
+The lemma shows that for every $h\in G'$ and $z=(gx_i)/x_i$,
+$h(z)/z$ is torsion. For a common positive multiple $m$ of
+the orders of these roots of unity, $z^m$ is fixed by $G'$.
+The second formula again forces $gx_i=x_i$ for $i\in I$.
+This proves the product assertion in the same way.
+\end{proof}
+
+It is enough that a particular $K_i$ occur just once to
+recover $x_i$ when $A_i^2\ne1$, even if other fields occur
+repeatedly. For this variant take a common ring class field
+for the orders belonging to each other quadratic field,
+using the least common multiple of their conductors.
+The sum of their vectors factors through this dihedral group.
+The proof then applies to the singled-out index.
+
+\section{Removing a possible exceptional field}\label{exception}
+
+Write $-d=Df^2$ with $D$ fundamental. Put $h_d=h(-d)$.
+We use the unconditional alternative of Bilu, Gun and Tron
+\cite[Proposition 2.11 and its proof]{BGT}. For elementary
+orders there are the 101 discriminants with $d\le7392$, and
+possibly orders over a single further fundamental discriminant
+$D_*$ with $h(D_*)\ge128$. Indeed their enumeration for
+$|D|\le693067$ gives precisely this small list and their proof
+excludes other elementary orders away from the one exception.
+The maximal order class group is a quotient of the order class
+group. In particular $D_*$ itself must be elementary if it occurs.
+No assumption on the existence of this field will be needed.
+
+Let $\mathcal D$ be the small list with $h_d>1$. Reduction
+of primitive positive binary forms gives respectively
+$29,34,21,4$ orders of class numbers $2,4,8,16$.
+Here and below we use the convention $|b|\le a\le c$
+for $[a,b,c]$, with $b\ge0$ on either equality. An order
+is elementary exactly when every reduced form satisfies
+$b=0$, $b=a$ or $a=c$, by inversion. The union of the prime
+supports of $d\in\mathcal D$ is
+\[
+ \mathcal P=\{2,3,5,7,11,13,17,19,23,29,31,37,41,47,53,59,61,89\}.
+\]
+No $d$ in this list has two distinct prime divisors at least $29$.
+Let $E=\Q(\sqrt p:p\in\mathcal P)$. All the small elementary
+singular moduli belong to $E$, since their fields are real
+multiquadratic and can ramify only at primes dividing $d$.
+From here on enlarge $L$ to contain $E$ as well.
+
+\begin{lemma}\label{extra}
+In a rational linear combination of positive powers with
+nonzero coefficients, or a product of nonzero integral powers
+of nonzero singular moduli, every term from the possible
+exceptional field is recovered individually. Here there is
+no added abelian term or factor.
+\end{lemma}
+\begin{proof}
+After Theorem~\ref{main} there can be only one such term $x$,
+by distinctness of the $K_i$. Suppose $g$ fixes the expression
+but moves $x$. Then $(gx)^m-x^m$ or $(gx/x)^m$ belongs to
+$E$ for some $m>0$. Fowler's theorems give $\Q(x)\subseteq E$.
+We show that this containment together with the relation is impossible.
+
+First, $|D_*|$ cannot be supported entirely on $\mathcal P$.
+For every odd squarefree product $w$ of primes from $\mathcal P$,
+test the absolute fundamental discriminants $8w$ and either
+$w$ if $w\equiv3\bmod4$, or $4w$ otherwise. For each of the
+$261742$ entries above $5460$ there is a split prime
+$\ell\le107$ with $4\ell^2<|D|$, as checked by
+\texttt{verify\_cm\_elementary.py}. Such a prime ideal cannot
+have principal square. A generator of norm $\ell^2$ would have
+to be rational by the norm form, whereas $(\ell)$ uses both
+primes over $\ell$. The smaller discriminants are covered by
+the elementary census.
+
+By genus theory \cite{Cox}, the square roots of the prime
+discriminants of $D_*$ lie in its Hilbert class field, hence
+in $K(x)$ for $K=\Q(\sqrt{D_*})$. Its maximal real subfield
+is $\Q(x)$ by the class number of the order and total reality.
+Thus every positive prime discriminant, and every product
+of two negative ones, has square root in $E$. The only
+possibility is a single negative prime discriminant $-q$
+with $q\notin\mathcal P$, $q\equiv3\bmod4$ and $q\ge43$.
+All other factors are drawn from
+\[
+                         8,5,13,17,29,37,41,53,61,89.
+\]
+There are at least seven of these factors, since $h(D_*)=2^{t-1}$ for $t$ prime
+discriminants by genus theory. Thus $d\ge |D_*|>10^{10}$, and at
+least three of the positive factors are primes $\ge29$.
+
+We record the small leading coefficients that can occur.
+The order class group contains the kernel
+$(\OO_K/f\OO_K)^\times/(\Z/f\Z)^\times$ of extension of ideals
+since the only units are $\pm1$. For any odd $\ell\mid f$
+the local quotient modulo $\ell$ is cyclic of order
+$\ell-(D_*/\ell)$, using the additive group in the ramified case.
+Consequently only a split $3$ could occur. A split $2$ or $3$
+is impossible by the same norm argument. An inert $2$ cannot
+divide $f$ since the quotient modulo two has order three. In the
+ramified case write $D_*=-8w$ with $w$ odd. Then $4\nmid f$,
+since $(1+\sqrt{-2w})^2$ is nonscalar modulo four. Thus
+$d=|D_*|$ or $d=4|D_*|$ with $8\mid D_*$ in the latter case.
+
+For any four distinct nonprincipal reduced forms the sum of
+the reciprocals of their leading coefficients is less than $0.88$.
+Indeed for $a<13$ the boundary $a=c$ is impossible. The other
+two possibilities $b=0,a$ force $a\mid d$. For odd $d$ the
+only possibility with $1<a<13$ is $5$. For $8\parallel d$
+the possibilities are $2,5,10$, each at most once by
+$4ac=b^2+d$ and primitivity. In these cases use
+$1/2+1/5+1/10+1/13<0.88$. For $32\parallel d$ there is
+no primitive form with $a=2$, and the only possibilities below
+eight are $4,5$, each at most once. Use $1/4+1/5+2/8$.
+The same estimates hold with fewer forms.
+
+For each of three large positive primes let its involution
+on $E$ negate just that square root. Their restrictions to
+$\Q(x)$ are independent. Select two, $u,v$, such that
+$g\ne uv$ on $\Q(x)$, possible because the three pairwise
+products are distinct. Here $g$ denotes also its restriction
+to $E$. Each small term is fixed by at least one of $u,v$,
+by the support calculation. Hence
+\[
+                        (1-u)(1-v)(1-g)F=0
+\]
+on $\Gal(E/\Q)$, where $F(h)=(hx)^m$ for the sum and
+$F(h)=\log|hx|$ for the product. This follows by applying
+all embeddings to the original equality with its $g$-translate
+and cancelling the nonzero coefficient or exponent. The
+involutions act by translation. If $g=u$ or $v$ on $\Q(x)$,
+divide out the factor two from the repeated difference.
+Otherwise the three involutions are independent on $\Q(x)$.
+In either case there are at most eight distinct conjugates
+in the resulting identity, with coefficients $\pm1$.
+
+Evaluate at an embedding sending $x$ to the principal root.
+For the conjugate $z$ belonging to $[a,b,c]$, we use
+\cite[(2.1), Lemma 2.4]{Fowler}
+\begin{equation}\label{jbound}
+ \big|\,|z|-e^{\pi\sqrt d/a}\,\big|\le2079,\qquad
+ |z|\ge\min(4.4\cdot10^{-5},3500d^{-3})\quad(z\ne0).
+\end{equation}
+The principal magnitude to the power $m$ exceeds the sum
+of the other seven by the first estimate. For the logarithms
+\eqref{jbound} gives $|\log|z|-\pi\sqrt d/a|\le3\log d+10$
+by separating $e^{\pi\sqrt d/a}\ge4158$ from smaller values.
+The four or fewer negative terms are nonprincipal. Thus the
+signed sum of logarithms is at least
+\[
+              0.12\pi\sqrt d-8(3\log d+10)>0
+              \qquad(d>10^{10}).
+\]
+Both contradictions prove the lemma.
+\end{proof}
+
+\section{The sharp additive constant}
+
+For $d\in\mathcal D$ put $F_d=\Q(x_d)$, now using subscripts
+$d$ to index by absolute discriminant. Write $V_d$ for the
+squarefree integers $a>1$ with $\sqrt a\in F_d$ and
+$\delta(t)=\operatorname{disc}(\Q(\sqrt t))$ for nonsquare $t$.
+We use two independent finite determinations of $V_d$. First
+\[
+ a\mid d,\qquad \delta(a)|\delta(-da)|\mid d.
+\]
+Indeed $K(\sqrt a)/K$, $K=\Q(\sqrt{-d})$, is a quadratic
+subextension of a ring class field, so its relative discriminant
+divides $f\OO_K$ by the conductor--discriminant formula.
+The biquadratic discriminant is
+$|D|\delta(a)|\delta(-da)|$, proving the second divisibility.
+For every $d$ the test gives exactly $h_d-1$ candidates, the
+number of nontrivial characters of $\Gal(F_d/\Q)$, so all
+occur. The polynomial identities in Section~\ref{finiteprod}
+give the same 338 incidences with 80 distinct $a$.
+
+\begin{proof}[Proof of the additive assertion of Theorem~\ref{headline}]
+Suppose $g$ fixes the sum and moves some input. By
+Theorem~\ref{main} and Lemma~\ref{extra} only small elementary
+terms can move. Cancel all terms outside $\mathcal D$ from the
+equality of the sum with its $g$-translate before projecting. Let $d$ be the largest moved discriminant
+in absolute value. Exactly $h_d/2$ labels $a\in V_d$ have
+$\chi_a(g)=-1$, where $\chi_a$ is the sign on $\sqrt a$.
+For any such label the $\chi_a$-projection of the remaining
+sum must vanish. Concretely, the projection is the average
+of the conjugates weighted by $\chi_a$, over the group of $E$.
+Terms fixed by $g$ vanish separately in it, as do terms from
+$F_e$ with $a\notin V_e$. For $a\in V_e$ the projection of
+$x_e^m$ is a signed sum of the $h_e$ conjugates divided by
+$h_e$, with one principal term.
+
+Set $q_e=e^{\pi\sqrt e}$, $R_e=\sqrt{q_e}+2079$. By
+\eqref{jbound} the absolute value of this last projection is
+bounded below and above by
+\[
+ L_e(m)=\frac{(q_e-2079)^m-(h_e-1)R_e^m}{h_e},\qquad
+ U_e(m)=\frac{(q_e+2079)^m+(h_e-1)R_e^m}{h_e}.
+\]
+In computing the following sums omit $e=228$ when $d=240$.
+Indeed $V_{228}=\{3,19,57\}$, and neither $19$ nor $57$
+occurs for any other $e\le240$. If this term moved, at
+least one of those two projections would contradict
+$L_{228}(m)>0$.
+
+The following finite inequalities are certified by
+\texttt{verify\_cm\_elementary.py}. For each row and each
+indicated $d$, at least $h_d/2$ labels $a\in V_d$ satisfy
+the displayed test.
+\[
+ \begin{array}{c|c|c}
+ m&d &\displaystyle\sum_{e<d,\,a\in V_e} U_e(m)\\ \hline
+ 1 & d\ne40 & <(4/25)L_d(1)\\
+ 2 & \text{all} & <(1/10)L_d(2)
+ \end{array}
+\]
+The script uses 256-bit Arb enclosures and also checks
+$L_d(1)>0$ and $q_e+2079<q_d-2079$ for all $e<d$ on the
+list. Thus the second test persists for all $m\ge2$ by
+dividing through by $(q_d-2079)^m$. Each smaller exponent
+can only decrease the upper bound. Since $|V_d|=h_d-1$,
+at least one certified label is negative on $g$.
+As $C<4$, the largest term strictly dominates in that
+projection, except possibly for $d=40$ and $m=1$.
+
+Here $V_{40}=\{5\}$ and all earlier contributors have
+exponent one. For the two conjugates of each contributing
+order, the exact values from the quadratic class polynomials
+are
+\[
+ \begin{array}{c|rrrr}
+ e&15&20&35&40\\ \hline
+ |x_e-x'_e|/\sqrt5&85995&565760&52756480&190356480 .
+ \end{array}
+\]
+The last entry divided by the sum of the first three is
+$C$. This proves strict dominance under the stated condition.
+For sharpness take the larger real root in each case.
+Then $x_{40}-C(x_{15}+x_{20}+x_{35})$ is rational, while
+the four roots generate $\Q(\sqrt5)$ and their CM fields
+are pairwise distinct.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{simple}]
+Theorem~\ref{main} first recovers the nonelementary terms.
+Every conjugate of the remaining sum of singular moduli is
+real, and every conjugate of the radical sum is purely imaginary.
+An automorphism fixing the total must therefore fix both
+sums. The additive assertion recovers the elementary terms.
+The radicals are linearly independent over $\Q$ since they
+belong to distinct quadratic characters, even when their
+square classes are dependent. Hence each radical is fixed
+and we recover $H_i=K_i(x_i)$ for all $i$.
+\end{proof}
+
+\section{Products with unrestricted integral exponents}\label{finiteprod}
+
+Consider the ordered list
+\[
+                       B=(15,20,35,40,60,75,115,235).
+\]
+For $d\in B$ take $k_d=0$ if absent. Otherwise put $k_d=n_i$
+for the principal root of discriminant $-d$, and $k_d=-n_i$
+for its conjugate. All these pairs generate $\Q(\sqrt5)$.
+Let $P_B$ be the product of the actual factors for $d_i\in B$.
+
+\begin{theorem}\label{product}
+For $P=\prod_i x_i^{n_i}$ with $x_i\ne0$ and $n_i\in\Z\setminus\{0\}$,
+\[
+                     \Q(P)=\Q(P_B,x_i:d_i\notin B).
+\]
+Moreover $P_B\in\Q$ exactly when
+\begin{align*}
+ -k_{15}+k_{20}-k_{75}+k_{115}&=0,\\
+ k_{40}=k_{60}&=k_{235},\\
+ 8k_{15}+6k_{20}+12k_{35}+67k_{60}+21k_{75}+27k_{115}&=0,\\
+ k_{15}+k_{20}+k_{35}&\equiv0\pmod2 .
+\end{align*}
+Otherwise $\Q(P_B)=\Q(\sqrt5)$. A loss of degree occurs
+precisely when $B$ contributes, $P_B$ is rational and the
+other terms do not already generate a field containing $\sqrt5$.
+\end{theorem}
+
+\begin{proof}
+Suppose $g$ fixes $P$. Theorem~\ref{main} and Lemma~\ref{extra}
+leave only $\mathcal D$. Cancel all other factors. For each
+$a\in V_d$ let $M_{d,a}$ be a relative norm of a root from
+$F_d$ to $\Q(\sqrt a)$, known up to conjugation, denoted by
+a prime. If $g$ negates $\sqrt a$, norm the remaining product
+from $E$ to $\Q(\sqrt a)$ and divide by its conjugate. This gives
+\begin{equation}\label{column}
+ \prod_{d:\, a\in V_d,\ d\ \mathrm{present}}
+ \left(\frac{M_{d,a}}{M'_{d,a}}\right)^{\pm n_i [E:F_d]}=1,
+ \qquad d_i=d .
+\end{equation}
+Terms from fields not containing $\sqrt a$ have rational norm
+in this calculation. Indeed the subgroup fixing $\sqrt a$
+then maps onto their full Galois group.
+
+\smallskip\noindent\textbf{Certifying the norms.}
+For each $d$ the checker \texttt{verify\_cm\_products.py}
+takes the monic ring class polynomial $H_d(T)$ and verifies
+irreducibility and degree $h_d$. For each of the $338$ pairs
+it constructs $A,B_1\in\Z[T]$ with
+\[
+       4H_d=A^2-aB_1^2,\qquad
+       \gcd(H_d,B_1)=1,\qquad
+       \deg A=h_d/2,\qquad \deg B_1<h_d/2
+\]
+and leading coefficient two for $A$. Evaluating at a root
+recovers $\sqrt a$ up to sign. Each factor divided by two
+is its monic minimal polynomial over the quadratic field.
+Thus one may take
+$2M_{d,a}=(-1)^{h_d/2}(A(0)+B_1(0)\sqrt a)$.
+The candidate polynomials are obtained by sorting the reduced
+forms by the quadratic symbol of $\delta(a)$ at a represented
+integer prime to $2d$ and enclosing the two root products as
+polynomials using Acb. Only the exact identities are needed.
+Changing a sign or conjugating an individual norm does not
+affect the independence tests.
+
+\smallskip\noindent\textbf{Odd valuations.}
+For every $d$ maintain the subgroup of square classes in
+$\{1\}\cup V_d$ proved fixed by $g$ if $d$ occurs. Start
+with $\{1\}$. In column $a$ retain only pairs not yet fixed.
+If a prime $p\nmid\delta(a)$ divides $H_d(0)$ to odd order
+and divides none of the other retained constants in this
+column, then $a$ must be fixed whenever $d$ occurs.
+Indeed $M_{d,a}M'_{d,a}=H_d(0)$, so $p$ must split and
+the two valuations differ. This contradicts \eqref{column}
+if $g$ moves $a$, since any already fixed pair in this
+column would have to be absent. Close each subgroup under
+multiplication after each simultaneous round. Four rounds
+give respectively $225,35,9,4$ new pairs before closure.
+
+\smallskip\noindent\textbf{Remaining valuation matrices.}
+Process the following columns in order, closing the subgroups
+after each row of the table. The matrix has one column per
+listed $d$ and one row per prime. Its entries are the
+differences of the two valuations of $M_{d,a}$ over that
+prime. Write $2M=x+y\sqrt a$. The checker uses
+the principal root for $h_d=2$ and
+$(x,y)=(A(0),|B_1(0)|)$ for $h_d>2$.
+\[
+ \begin{array}{c|l|l|c|l}
+ a &d &p&\text{rank}&\text{kernel generator}\\\hline
+ 3&36,48,192&11,23&2&(1,3,-1)\\
+ 17&51,187&2&1&(-2,-1)\\
+ 10&120,280&41,89&2&\text{none}\\
+ 2&24,32,88,120,280&17,23,41,89&4&(2,2,2,-1,1)
+ \end{array}
+\]
+To reproduce a matrix lift one root of the quadratic equation
+modulo $p^{v+1}$, $v=v_p(H_d(0))$, consistently across a row.
+Use the integral generator $(1+\sqrt{17})/2$ at two. If the
+valuation there is $k$, the entry is $2k-v$. Reversing the
+prime negates a row. For each primitive kernel vector $w$ the
+checker forms
+\[
+ Z=\prod_{w_d>0}(2M_{d,a})^{w_d}
+    \prod_{w_d<0}(2M'_{d,a})^{-w_d}.
+\]
+Both rational coordinates of $Z$ in the basis $1,\sqrt a$ are
+nonzero. Therefore $Z/Z'\ne\pm1$ and no nonzero multiple of
+$w$ gives a relation. This proves independence for each row
+and fixes all its remaining pairs.
+
+\smallskip\noindent\textbf{The last quadratic field.}
+Only column $5$ with the eight rows $B$ remains. For every
+other $d$ the fixed square classes generate $F_d$. This proves
+the field formula by stabilizers. To compute its remainder set
+\[
+ \varepsilon=(1+\sqrt5)/2,\qquad
+ \pi_p=(t_p+\sqrt5)/2,\qquad
+ (t_{11},t_{29},t_{41})=(7,11,13).
+\]
+For the principal roots the following table gives the exact
+identities
+\[
+ \frac{x_d}{x'_d}=(-1)^s\varepsilon^{2u}
+                 \prod_{p=11,29,41}(\pi_p/\pi'_p)^{3v_p}.
+\]
+\[
+\begin{array}{r|rrr|rr}
+d&v_{11}&v_{29}&v_{41}&u&s\\\hline
+15&-1&0&0&8&1\\
+20&1&0&0&6&1\\
+35&0&0&0&12&1\\
+40&0&1&0&9&0\\
+60&0&-1&-1&19&0\\
+75&-1&0&0&21&0\\
+115&1&0&0&27&0\\
+235&0&0&1&39&0
+\end{array}
+\]
+The larger absolute root is principal by \cite[Proposition
+2.2]{Fowler}. The checker verifies every row by multiplication
+in $\Q(\sqrt5)$. Since $\pi_p$ has norm $p$ and each $p$ splits,
+the first three column sums against $k$ must vanish for rationality.
+The unit $\varepsilon>1$ then forces the fourth sum to vanish
+and the sign gives the parity test. Substitution gives exactly
+the stated equations, which conversely suffice.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{headline}]
+The index bound follows from Theorem~\ref{product}. For
+$|n_i|\in\{m,2m\}$ divide the homogeneous equations by $m$.
+The checker enumerates $\{-2,-1,0,1,2\}^8$ with the restriction
+$k_{15}k_{60}=0$ since these two orders have the same quadratic
+field. Even without the parity condition only zero survives.
+With absolute exponents up to three, the vector
+$(3,-3,-2,0,0,-3,3,0)$ satisfies all the tests and the five
+nonzero entries come from distinct CM fields. Taking the
+principal roots gives a rational product instead of the full
+quadratic field. Another rational example has only three terms,
+with vector $(0,0,4,0,0,-1,-1,0)$.
+\end{proof}
+
+\begin{corollary}
+Any family of nonzero nonrational singular moduli from distinct
+quadratic fields, all of whose absolute discriminants lie
+outside $B$, is multiplicatively independent modulo $\Q^\times$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{product} on the support of a putative relation.
+\end{proof}
+
+\section{Multiplicative independence}
+
+Adding the valuations of the absolute norms eliminates the last
+possibility for a relation with product one.
+
+\begin{theorem}\label{ind}
+Nonrational singular moduli from pairwise distinct imaginary
+quadratic fields are multiplicatively independent.
+\end{theorem}
+\begin{proof}
+Suppose $\prod_i x_i^{n_i}=1$. Drop zero exponents.
+By Theorem~\ref{product} every remaining $d_i$ lies in $B$.
+Write $n$ for the eight actual exponents, padded with zeros.
+Unlike $k$, these do not change sign on choosing a conjugate.
+Taking absolute norms to $\Q$ gives $Nn=0$, where the rows
+are the valuations of $|H_d(0)|$ at $2,3,5,11,29,41$ and
+the columns follow $B$.
+\[
+ N=\begin{pmatrix}
+ 0&12&30&12&0&30&30&30\\
+ 6&0&0&6&6&6&6&6\\
+ 3&3&3&3&3&1&3&3\\
+ 3&3&0&0&0&3&3&6\\
+ 0&0&0&3&3&0&0&0\\
+ 0&0&0&0&3&0&0&3
+ \end{pmatrix}.
+\]
+The orders of discriminants $-15,-60$ share a CM field. Imposing $n_{15}=0$
+or $n_{60}=0$ gives in each case a one-dimensional kernel,
+spanned respectively by
+\[
+ (0,2,0,-2,2,3,-1,-2),\qquad (2,0,2,0,0,3,-5,0).
+\]
+But $\sum u_d k_d=0$ by the unit column of Theorem~\ref{product}.
+For a nonzero multiple of the first vector this would require a
+signed sum of $12,18,38,63,27,78$ to vanish. There is no subset
+of sum $118$, as is seen by checking the $64$ subsets.
+For the second vector the weights are $16,24,63,135$ and the
+last exceeds the sum of the others. Neither case is possible.
+\end{proof}
+
+If rational inputs are also allowed, the classification still
+gives a finite test for any dependence. Every nonrational
+term with nonzero exponent must come from $B$. In addition
+to the four conditions of Theorem~\ref{product}, impose $Nn$
+plus twice the valuation vector of the rational part equal to
+zero, including zero rows for any new primes. This tests that
+the product is $\pm1$. Squaring gives a relation, or one may
+check the real sign to test the original vector itself.
+
+\section{How far can the coefficients vary?}
+
+\begin{proposition}\label{twist}
+Let $F/\Q$ be finite abelian, $a_i\in F^\times$ and $m_i\ge1$
+integral. Then $F(\sum_i a_i x_i^{m_i})$ contains $x_i$ whenever
+$A_i^4\ne1$. It also contains each $x_i$ with $A_i^2\ne1$ for
+which no product of the quadratic characters of $K_i$ and $K_j$,
+$j\ne i$, is a square of a character factoring through $F$.
+In particular the latter conclusion holds for all nonelementary
+indices when $F$ is multiquadratic.
+\end{proposition}
+\begin{proof}
+Take $L$ containing $F$, and $g$ fixing $F$ and the sum.
+In the proof of Theorem~\ref{main} the vectors are now products
+of elements of $F$ and $H_i$. Multiplication is equivariant
+from the tensor product. Each nonlinear constituent is therefore
+a twist of a dihedral constituent by a character $\psi$ of $F$.
+Its determinant acquires the factor $\psi^2$, proving the
+second assertion by the same separation argument, since the
+coefficient is fixed by $G'$.
+
+For the first assertion consider the projective image. A rotation
+character of order $d>2$ gives projective rotations of order
+$d/\gcd(d,2)$, and each element outside the rotations has order
+two. Unless $d=4$ the cyclic subgroup of index two is unique
+and its preimage determines $K_i$. Thus only linear types and
+twists with $d=4$ can survive in an individual vector. They are
+trivial on the subgroup generated by squares of elements of
+$G'$, which maps onto $A_i^4$. Dividing out the coefficient
+and applying Fowler's difference theorem, if $gx_i\ne x_i$
+then this subgroup fixes $x_i$. The free action of $A_i$
+would imply $A_i^4=1$.
+\end{proof}
+
+The exponent-four qualification is necessary. For $-55$ and
+$-275$ the class groups are cyclic of order four by reduction.
+The two dihedral ring class fields $H_1,H_2$ have common maximal
+abelian subfield $E_1=\Q(\sqrt5,\sqrt{-11})$. Indeed their
+abelianizations are four-groups and the only possible nontrivial
+quadratic discriminants unramified outside $5,11$ are
+$5,-11,-55$. The fields are distinct since the cyclic rotation
+subgroup determines the CM field. Write $t_i$ for the central
+involution of $\Gal(H_i/\Q)$. The commutator pairing on
+$\Gal(E_1/\Q)$ into $\langle t_i\rangle$ is nonzero and
+alternating, hence unique after identifying the two targets.
+Consequently the derived subgroup of $\Gal(H_1H_2/\Q)$
+is generated by $t=(t_1,t_2)$. With
+\[
+           b=\frac{x_1-t_1x_1}{x_2-t_2x_2}
+\]
+both $b$ and $x_1-bx_2$ belong to the abelian field
+$(H_1H_2)^{\langle t\rangle}$, while neither $x_i$ does.
+
+\section{Examples and verification}
+
+For principal roots one has
+$8704x_{15}+1323x_{20}=4795200$.
+With $S=2x_{68}-3x_{136}^2$, the two quartic root fields
+in $S$ share $\Q(\sqrt{17})$ and the compositum has degree
+eight. The four-root compositum has degree sixteen, whereas
+adding the displayed rational combination to $S$ leaves degree
+eight. By contrast $2x_{23}-3x_{31}^2+5x_{59}^3$ has degree
+twenty-seven. The program \texttt{verify\_cm\_sums.py}
+checks these examples by class polynomials and characteristic
+polynomials on tensor products. In the quartic case it certifies
+the common quadratic field by an identity at every root, and
+the two irreducible factors of degree eight give the matching
+lower bound. It also checks the cyclic groups in the preceding
+counterexample.
+
+The finite parts of the proofs use the companion programs
+\texttt{verify\_cm\_elementary.py} and
+\texttt{verify\_cm\_products.py}. Run all three with
+\texttt{python3 -BO} and \texttt{python-flint 0.9.0} in this
+directory. The programs use exact arithmetic and rigorous
+ball enclosures. An independent check with
+\texttt{gp -fq -s 256M verify\_cm\_independence.gp}
+recomputes the small census, the eight ratios and $N$ in
+PARI/GP. It tests full rank after imposing either missing
+coordinate and any of the $256$ signed unit rows. The analytic estimates, class field theory
+and representation arguments above are mathematical proofs
+outside the programs. No Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BFZ} Y.~Bilu, B.~Faye and H.~Zhu,
+\href{https://arxiv.org/abs/1903.07126}{Separating singular
+moduli and the primitive element problem}.
+\bibitem{BGT} Y.~Bilu, S.~Gun and E.~Tron,
+\href{https://arxiv.org/abs/2207.05183v4}{Effective multiplicative
+independence of 3 singular moduli}. Numbering follows version four.
+\bibitem{Cox} D.~A.~Cox, \emph{Primes of the Form $x^2+ny^2$},
+second edition, Wiley, 2013.
+\bibitem{FR} B.~Faye and A.~Riffaut,
+\href{https://doi.org/10.1016/j.jnt.2018.03.015}{Fields generated
+by sums and products of singular moduli}, J. Number Theory
+\textbf{192} (2018), 37--46.
+\bibitem{Fowler} G.~Fowler,
+\href{https://arxiv.org/abs/2105.12696v2}{Equations in three
+singular moduli: the equal exponent case}. Numbering follows version two.
+\bibitem{Uniform} G.~Fowler,
+\href{https://arxiv.org/abs/2405.06456}{Some uniform effective
+results on Andr\'e--Oort for sums of powers in $\C^n$}.
+\bibitem{FT} G.~Fowler and E.~Tron,
+\href{https://arxiv.org/abs/2503.19686}{Distinct differences of singular moduli}.
+\bibitem{Kuehne} L.~K\"uhne,
+\href{https://doi.org/10.4064/aa180717-9-6}{Intersection of class fields},
+Acta Arith. \textbf{198} (2021), 109--127.
+\bibitem{PT} J.~Pila and J.~Tsimerman,
+\href{https://arxiv.org/abs/1412.8260}{Multiplicative relations among singular moduli}.
+\bibitem{Sharp} Paper~14, companion on sharp intersection exponents,
+\texttt{class\_field\_exponents.tex}.
+\end{thebibliography}
+\end{document}

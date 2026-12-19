@@ -86,6 +86,23 @@ python3 -IBO companions/verify_kuhne_dependence.py
 python3 -IBO companions/verify_prime_exponents.py
 ```
 
+## Singular moduli from distinct imaginary quadratic fields
+
+[Primitive elements and multiplicative independence of singular moduli](companions/cm_primitive_elements.pdf) · [LaTeX source](companions/cm_primitive_elements.tex)
+
+[Theorem 1 and Corollary 2](companions/cm_primitive_elements.pdf#page=1) give one generator for any finite compositum of ring class fields from pairwise distinct imaginary quadratic fields. A signed sum of equal positive powers of the singular moduli recovers every input. Adding a square root of the negative squarefree radicand for each CM field recovers the full compositum over the rationals. For rational coefficients the sharp strict bound on the ratio of the largest to smallest absolute coefficient is $12690432/3560549$.
+
+[Theorem 6](companions/cm_primitive_elements.pdf#page=6) classifies products of arbitrary nonzero integral powers of nonzero inputs. The only possible loss comes from eight discriminants and $\mathbf Q(\sqrt5)$. [Theorem 8](companions/cm_primitive_elements.pdf#page=8) proves multiplicative independence for nonrational singular moduli under the distinct-field hypothesis. This work concerns the imaginary quadratic case. It does not establish algebraicity for the cubic gamma products.
+
+The proof uses Fowler’s two-value theorems and the unconditional exceptional-discriminant alternative of Bilu, Gun and Tron. The Python checks use python-flint 0.9.0. PARI/GP independently checks the last eight ratios, the norm matrix and all 512 signed rank tests.
+
+```bash
+python3 -BO companions/verify_cm_sums.py
+python3 -BO companions/verify_cm_elementary.py
+python3 -BO companions/verify_cm_products.py
+gp -fq -s 256M companions/verify_cm_independence.gp
+```
+
 ## Transfer to a quartic field
 
 [An integral transfer of relative units and ideal classes](companions/quartic_transfer.pdf) · [LaTeX source](companions/quartic_transfer.tex)
