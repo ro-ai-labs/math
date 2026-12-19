@@ -24,6 +24,19 @@ python3 -BO companions/verify_base_phase.py
 python3 -BO companions/verify_smoothing_ideals.py --full
 ```
 
+## Bernoulli corrections to the cubic gamma products
+
+[Bernoulli corrections to cubic elliptic gamma products](companions/bernoulli_defect.pdf) · [LaTeX source](companions/bernoulli_defect.tex)
+
+[Theorems 1 and 3](companions/bernoulli_defect.pdf#page=2) show why ordinary elliptic gamma products require a correction. For each of the edges at 13 and 17, the coefficient of $\theta$ in the Bernoulli sum has valuation $-1-v_3(R)$ at every positive layer and in every norm class. The correction has transcendental absolute value. Each product of uncorrected absolute values over an entire layer is transcendental. Algebraicity of the corrected products remains open.
+
+[Corollary 5](companions/bernoulli_defect.pdf#page=6) gives multiplicative rank two modulo positive algebraic numbers for each family of comparisons. The first script checks the exact tables through conductor 81. The second uses python-flint 0.9.0 to evaluate the original infinite products independently at conductor 9.
+
+```bash
+python3 -IBO companions/verify_bernoulli_defect.py
+python3 -BO companions/verify_bernoulli_values.py
+```
+
 ## Regulator and unit lattices
 
 [Relative regulator test](companions/relative_regulator.pdf) · [LaTeX source](companions/relative_regulator.tex)
