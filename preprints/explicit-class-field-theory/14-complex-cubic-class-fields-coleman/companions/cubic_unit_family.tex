@@ -1,0 +1,623 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Cor}{\operatorname{Cor}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\Tor}{\mathcal T}
+\newcommand{\inv}{\mathrm{inv}}
+\newcommand{\N}{\mathrm N}
+\title{Cyclic extensions from a single cubic unit}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\theta$ be the real root of $X^3+X-1$. The values
+$\theta-\zeta_{p^n}$ give cyclic extensions of degree $p^n$
+of $\Q(\theta)$ for $p=2,3$ and every $n\ge1$. Starting at
+$n=3$ for two and $n=2$ for three these fields remain jointly
+linearly disjoint over the compositum of all cyclotomic fields
+and the maximal abelian pro-$p$ extension unramified outside
+$p$ and infinity. We determine the exceptions by two short
+recurrences. We also obtain split products using small powers
+of $\theta$ at odd primes satisfying a local unit test.
+The constructions give relative polynomials and exact conductors.
+\end{abstract}
+
+\section{A new tame prime at each level}
+
+Write $K=\Q(\theta)$, so $\operatorname{disc}K=-31$,
+$\OO_K=\Z[\theta]$ and $\theta$ is a positive unit of norm one.
+Write $E_p$ for the maximal abelian pro-$p$ extension of $K$
+unramified at finite primes away from $p$. Set $F_p=E_p\Q^{\rm ab}$.
+Use $m=p^n$ for $n\ge1$, $\epsilon_n=\zeta_m$, $L_n=K(\epsilon_n)$
+and $G=(\Z/m)^\times=\Gal(L_n/K)$. The last equality holds because
+$K$ is nonnormal of prime degree. For $u\in\OO_K$ put
+\[
+ q(m,u)=\Phi_m(u)=\prod_{d\in G}(u-\epsilon_n^d),\qquad
+ R_m(u)=\prod_{d\in G}(u-\epsilon_n^d)^{[d^{-1}]},
+\]
+where $\Phi_m$ is the cyclotomic polynomial and $[\,]$ denotes
+least nonnegative residue modulo $m$. Let $T(m,u)$ be the field
+of the character $\psi(m,u)$ obtained by identifying $\epsilon_n$
+with $1\in\Z/m$ in the Kummer character of $u-\epsilon_n$ over
+$L_n$ and taking corestriction to $K$ with trivial coefficients.
+We assume $q(m,u)\ne0$. Thus $T(m,u)/K$ is cyclic and
+\[
+             T(m,u)L_n=L_n(R_m(u)^{1/m})
+\]
+by restriction of corestriction. Section~\ref{sec:polynomials}
+gives an explicit generator and a determinant over $K$.
+
+A related octic with input $1+\theta\epsilon_3$ was treated in \cite[Section 11]{CC}. The main
+question here is whether the entire sequence produces new
+extensions even after including both the $p$-ramified tower
+and the cyclotomic fields. Sections~\ref{sec:small}
+and~\ref{sec:product} vary the argument of $\Phi_m$ to
+prescribe direct factors of the abelian Galois group. The
+abstract structure of that group has a substantial literature
+\cite{AS}. Our concern is with explicit generators and
+inertia. These results do not give a special-value construction
+of all the abelian extensions or establish the elliptic gamma
+conjecture of \cite{BCG}.
+
+For this section only write $\psi_n=\psi(p^n,\theta)$,
+$q_n=\Phi_{p^n}(\theta)$ and $T_n=T(p^n,\theta)$, indexing
+by the exponent $n$. We first record the tame calculation.
+Every prime $v\mid q_n$ lies away from $p$ since $\theta-1$
+is a unit. The order of $\theta$ in its residue field is
+exactly $p^n$. Thus $v$ splits completely in $L_n$, and at a
+prime above it just one difference $\theta-\epsilon_n^d$ has
+nonzero valuation, namely $v(q_n)$. The inverse weight is a
+unit modulo $p^n$. The inertia order in the quotient of
+exponent $p^j$, $1\le j\le n$, is therefore
+$p^j/\gcd(p^j,v(q_n))$ by tame Kummer theory. At other finite
+primes away from $p$ the character is unramified. The real place
+splits by positivity when $m=2$, and otherwise by transfer
+from complex places. The same calculation works for any $u$
+with $q(m,u)$ prime to $p$ and positive $u$ at the real place.
+
+\begin{theorem}\label{th:fixedtheta}
+Let $p=2$ or $3$. The fields $T_n/K$ are cyclic of degree $p^n$. For $1\le j\le n$
+the conductor of the degree-$p^j$ subfield is
+\[
+        p^{j+1}\OO_K\prod_{v\mid q_n,\ p^j\nmid v(q_n)}v .
+\] Except at $(p,n)=(2,2),(3,1)$, there is a tame prime
+with inertia of order $p^n$. For $p=2$ put $r=3$ and for
+$p=3$ put $r=2$. Then restriction induces an isomorphism
+\[
+ \Gal\left(F_p\prod_{n\ge r}T_n\,\big/F_p\right)
+     \simeq\prod_{n\ge r}\Gal(T_n/K).
+\]
+At two, $T_2\subset E_2$ and $F_2T_1$ is the unique quadratic
+subfield of $F_2T_3/F_2$. At three, $T_1\subset E_3$.
+\end{theorem}
+
+\begin{proof}
+Put $x=\theta^{p^{n-1}}$. By transitivity of corestriction the
+reduction of $\psi_n$ modulo $p$, restricted to $L_1$, has Kummer
+class
+\[
+ B_n=
+ \begin{cases}
+  x+1 & p=2,\\
+  (x-z)/(x-z^2) & p=3,\quad z=\epsilon_1 .
+ \end{cases}
+\]
+Indeed the norm of $\theta-\epsilon_n$ down to $L_1$ is
+$x-\epsilon_1$, and the nonidentity automorphism at three has
+weight $-1$.
+
+At two the polynomial $X^2-(x+1)$ becomes Eisenstein on translating
+by $1+\theta^{2^{n-2}}$ for $n\ge2$. For $n=1$ translate by
+$(1+\theta)^4$, since $1+\theta-(1+\theta)^8\equiv
+2(\theta^2+1)\bmod4$. At each prime over three the element
+$x-1$ is a unit, since $\theta-1=-\theta^3$ and powering by
+three induces Frobenius. Hence $v_{z-1}(B_n-1)=1$ because
+$B_n-1=(z^2-z)/(x-z^2)$. The translate of $X^3-B_n$ by one
+is Eisenstein. Thus the reduction modulo $p$ ramifies at every
+place over $p$, proving surjectivity of the principal units onto
+$\Z/p^n\Z$. The depth-$n$ group acts nontrivially by taking
+$p^{n-1}$th powers. At three depth $n+1$ consists of $3^n$th
+powers of principal units. At two depth two acts trivially on
+the quadratic subfield by its discriminant, and depth $n+1$
+consists of $2^{n-1}$th powers of depth-two units. The same proof applies with $j$
+in place of $n$ to all the subfields.
+
+We show that the reductions modulo $p$ are linearly independent on
+the absolute Galois group of $F_p$ for the indicated indices.
+First we record a norm obstruction. Write
+$A=\operatorname{Tr}(x)$ and $B=\operatorname{Tr}(x^{-1})$.
+Starting from $(0,1)$ the iteration and norm formulas are
+\[
+\begin{array}{c|c|c}
+ p & (A',B') & \N(q_n)\\ \hline
+ 2&(A^2-2B,B^2-2A)&2+A+B\\
+ 3&(A^3-3AB+3,B^3-3AB+3)&A^2+AB+B^2 .
+\end{array}
+\]
+They follow from $\N(x)=1$, using
+$\N(x^3-1)/\N(x-1)=(A'-B')/(A-B)$ at three.
+In the first row modulo three, $(0,1),(1,1),(2,2)$ lead to the
+fixed point $(0,0)$. Thus $\N(q_n)\equiv2\bmod3$ for $n\ge4$.
+In the second row modulo $31$, the initial state leads to the cycle
+$(3,4),(25,0),(4,3),(0,25)$. The norms alternate between $6$
+and $5$, both noncubes modulo $31$. Thus $\N(q_n)$ is not a
+$p$th power for $n\ge4$ at two and $n\ge2$ at three.
+
+Suppose a nonzero finite linear combination of the reductions
+vanishes over $F_p$, and let $n$ be the largest index occurring,
+with coefficient $c\ne0$. For any rational prime $l\ne p,31$
+the three restrictions of this combination to rational inertia
+at $l$, one for each embedding of $K$ into $\overline{\Q}_l$,
+are equal. Indeed $K$ is unramified at $l$, so inertia fixes all
+three images of $K$. Its action on $E_p$ is trivial, and its
+action on $\Q^{\rm ab}$ is independent of the embedding because
+conjugation acts trivially there. These two actions determine
+its restriction to $F_p$.
+
+Except for $p=2,n=3$, choose $l$ with
+$p\nmid v_l(\N(q_n))$ by the norm obstruction. It is away from
+$p$ since $\theta-1$ is a unit, and away from $31$ since the
+roots $28,17$ modulo $31$ have orders $15,30$.
+Let $\theta_i$ be the three $l$-adic conjugates and fix the same
+image of $\epsilon_1$ for each embedding. In the maximal unramified
+extension of $\Q_l$ every unit is a $p$th power. Thus evaluating
+on an inertia element taking $l^{1/p}$ to $\epsilon_1 l^{1/p}$
+gives the valuation of the corresponding radical modulo $p$.
+Write $d$ for the common value for the proposed combination.
+A conjugate contributes at level $j$ only when its reduction
+has order exactly $p^j$. At least one conjugate contributes
+nontrivially at $n$ by the choice of $l$, so $d\ne0$.
+Consequently every reduced conjugate has order dividing $p^n$.
+Define $s_i\in\mathbf F_p$ by
+$\bar\theta_i^{p^{n-1}}=\bar\epsilon_1^{s_i}$.
+Their sum is zero since $\prod_i\theta_i=1$.
+If $s_i\ne0$ then
+\[
+ d=c\,s_i\,v_l\bigl(\Phi_{p^n}(\theta_i)\bigr)\pmod p ,
+\]
+since the numerator and denominator at three have opposite
+weights. If $s_i=0$ the displayed valuation vanishes. As
+$s_i^{-1}=s_i$ for nonzero $s_i$ we obtain
+\[
+ v_l(\N(q_n))\equiv (d/c)\sum_i s_i=0\pmod p ,
+\]
+a contradiction. In the remaining case only the single index
+$n=3$ at two occurs. Its quadratic radical $1+\theta^4$ generates
+the degree-two prime over three and has unequal valuation parities
+at the two primes over three, again contradicting equality on inertia.
+This proves independence. The chosen primes also give full
+inertia. At $p=2,n=1$ the norm is three, giving full inertia there. For every finite subfamily with $n\ge r$ the joint
+image is therefore full modulo $p$ and hence full by Nakayama.
+Taking inverse limits proves the isomorphism.
+
+Finally $\Phi_4(\theta)=\theta^{-1}$ and
+$\Phi_3(\theta)=\theta^{-2}$, so the two exceptional input
+radicals are units, giving the asserted inclusions in $E_p$.
+At two, $(1+\theta)(1+\theta^4)=3\theta$, and both $\sqrt3$
+and $\sqrt\theta$ lie in $F_2$. Thus the two quadratic classes
+at $n=1,3$ agree over $F_2$, proving the last assertion.
+\end{proof}
+
+\begin{proposition}\label{pr:nonsplit}
+The surjection $\Gal(K^{\rm ab}/F_2)\to\Gal(T_4/K)$ of
+Theorem~\ref{th:fixedtheta} has no section.
+\end{proposition}
+\begin{proof}
+Here $1+\theta^8=3\theta-1$ has norm $17$. Modulo $17$ the
+cubic factors as $(X-6)(X^2+6X+3)$ with irreducible quadratic
+factor. Thus $T_4$ has a single tame prime, of degree one
+over $17$, with inertia of order $16$.
+
+Pass to the pro-$2$ part. By the ray exact sequence the group
+over $E_2$ in the maximal abelian pro-$2$ extension is the
+product of the $2$-primary residue-unit groups at odd places.
+Indeed the completed global units inject at two, since the free
+unit rank is one and a nontorsion unit has nonzero logarithm.
+Thus no diagonal unit relation remains on the tame factors
+alone. Fixing $\Q^{\rm ab}$ imposes norm one separately at
+each odd rational prime by cyclotomic reciprocity.
+At $17$ the local part is therefore
+\[
+ \ker(C_{16}\times C_{32}\longrightarrow C_{16})
+       =\{(\N(y)^{-1},y):y\in C_{32}\},
+\]
+where $C_d$ denotes a cyclic group of order $d$. The residue
+norm is surjective. Every element killed by $16$ in this kernel
+projects to a square in the first factor. The other tame factors
+act trivially on $T_4$. Therefore no element killed by $16$
+maps to a generator.
+\end{proof}
+
+\section{Relative polynomials in degrees nine and sixteen}\label{sec:polynomials}
+
+For an ideal $\mathfrak f$ write $K(\mathfrak f)$ for its
+ordinary ray class field. Here we allow the more general input
+$f(\zeta)$ in the definition of the transfer in place of
+$u-\zeta$.
+
+The weights at higher levels are inverses. Let $m=p^n$,
+$\zeta=\zeta_m$, $G=(\Z/m\Z)^\times$ and $[u]$ denote the
+least nonnegative residue of $u$ modulo $m$. Take
+$\pi_d=f(\zeta^d)$ and $q=\prod_{d\in G}\pi_d$ from either row
+of the table.
+\[
+\begin{array}{c|c|c|c|c}
+ m& f(W)&q&\N(q)&c\\ \hline
+ 9&\theta-W&\theta^2-3\theta+3&37&1\\
+ 16&1+\theta W+\theta^2W^2+W^3&7\theta^2-5\theta+4&23^2&2
+\end{array}
+\]
+Here is a compact form of the two relative polynomials. Write
+$w_d=[d^{-1}]$ and take $M$ with rows and columns indexed by
+$\Z/m\Z$, zero except for
+\[
+ M_{s+h,s}=\prod_{\substack{d\in G\\ [sw_d]+[hw_d]\ge m}}\pi_d
+ \quad(h\in G),\qquad P_m(X)=\det(XI-M/c).
+\]
+The script \texttt{tame\_examples.gp} prints their coefficients.
+
+\begin{proposition}\label{pr:tameexamples}
+Each $P_m$ is irreducible over $K$ with cyclic splitting field
+of degree $m$. Its subfield $T_j$ of degree $p^j$, $1\le j\le n$,
+has conductor $p^{j+1}(q)$. For every $a\ge2$ the maximal
+$p$-subfield over $K$ of the ordinary ray field modulo $p^a(q)$
+is the compositum of the maximal $p$-subfield of $K(p^a)$ and
+$T_{\min(a-1,n)}$.
+\end{proposition}
+\begin{proof}
+The norms in the table follow by taking resultants with
+$\Phi_m$. The two ideals $(q)$ are $(37,\theta-12)$ and
+$(23,\theta^2-4\theta+17)$, respectively. Both are prime and
+split completely in $K(\zeta)$ since $m\mid\N(q)-1$. Thus the
+$\pi_d$ generate distinct primes. Choose $b_d^m=\pi_d$ and put
+\[
+ Z_s=\prod_{d\in G} b_d^{[sw_d]},\qquad
+ \alpha=c^{-1}\sum_{h\in G} Z_h .
+\]
+By the valuations at those distinct primes the classes of
+$\pi_d$ generate a free $(\Z/m)$-module of rank $|G|$ modulo
+$m$th powers. Thus the independent Kummer coordinates $a_d$
+act by $b_d\mapsto\zeta^{a_d}b_d$. The lifts $b_d\mapsto b_{hd}$
+of $\zeta\mapsto\zeta^h$ permute $Z_s\mapsto Z_{hs}$.
+Conjugation sends $a_d$ to $ha_d$ in slot $hd$, so
+$\ell(a)=\sum_d w_da_d$ is invariant. The character on $Z_s$ is
+$\zeta^{s\ell(a)}$. These distinct characters give a basis
+$Z_s$ of the cyclic extension over $K(\zeta)$ cut out by $\ell$.
+Multiplication by $\alpha$ in this basis has matrix $M/c$.
+Its orbit has size $m$ since the summand $Z_1$ has faithful
+character. Hence $\alpha$ generates the cyclic quotient over $K$
+extending $\ell$ by zero on the lifts. This is the transfer
+character. Indeed for an automorphism inducing $h$ on the roots
+of unity write $g b_d=\zeta^{hd c_d}b_{hd}$. The corestriction
+formula gives $\sum_d c_d$, agreeing with $\ell$ on the Kummer
+coordinates and vanishing on the permutation lifts.
+Each coordinate inertia
+over $(q)$ surjects on this quotient. Away from $p(q)$ there is
+no finite ramification, and $b_{-d}=\overline{b_d}$ ensures
+splitting at the real place.
+
+For $m=9$ the cubic subfield has polynomial
+\[
+ H(X)=X^3-3qX-q(3-2\theta).
+\]
+Indeed the products of the $\pi_d$ for $d\equiv\pm1\bmod3$
+are $A_\pm=\theta^3-\zeta_3^{\pm1}$. The element $Z_3+Z_6$
+satisfies this equation since $Z_3^3=A_+A_-^2$, $Z_6^3=A_+^2A_-$
+and $Z_3Z_6=q$. At both primes over three, $H(X+\theta)$ is
+Eisenstein, with constant term $3(2\theta-3)$ and
+$\N(2\theta-3)=-31$. For $m=16$ the quadratic subfield is
+$K(Z_8)=K(\sqrt q)$, and $(X+q^4)^2-q$ is Eisenstein at two
+since $q-q^8\equiv2\theta\bmod4$.
+
+Thus at every prime over $p$ the principal units surject onto
+$\Gal(T_j/K)$. Raising a generator of their image to $p^{j-1}$
+shows that the depth-$j$ group still acts nontrivially.
+For odd $p$ the depth-$(j+1)$ group consists of $p^j$th powers
+of principal units. At two the depth-two group acts trivially
+on the quadratic field by its discriminant, and its $2^{j-1}$th
+powers give depth $j+1$. This proves the conductor formula.
+
+Finally, the relative $p$-part added by the tame prime to the
+ordinary ray of depth $a$ is a quotient of the cyclic $p$-part
+of the residue units of order $p^n$. The image of $\theta$
+generates that part, having order $9$ and $528$, respectively.
+At $p$ its principal unit part raised to $p^{a-1}$ is trivial
+modulo $p^a$. Hence the relative order divides $p^{\min(n,a-1)}$
+by diagonal reciprocity. Total tame ramification of the stated
+subfield attains the bound.
+\end{proof}
+
+
+The same matrix with $c=1$ and $f(W)=u-W$ works whenever
+$q(m,u)$ is prime to $p$ and some $v(q(m,u))$ is prime to
+$p$. Above that $v$ the valuations supply the same independence
+of the conjugate Kummer classes. At $m=2$ take the positive
+square root if the argument is positive. For smaller subfields
+of a general example, replace $f(\zeta)$ by its norm to the
+smaller cyclotomic level, by transitivity of transfer.
+The script checks both polynomials in the single-radical
+algebra, the six nontrivial subfields including the two top
+fields, and their conductors, discriminants and ray indices.
+
+\section{Wild conductors for other arguments}
+
+\begin{lemma}\label{lem:wild}
+For odd $p$ suppose $u-1$ is a unit at every place over $p$.
+Then $T(p^n,u)$ has degree $p^n$. At every $\mathfrak p\mid p$
+the conductor exponent of its degree-$p^j$ subfield is
+$1+je(\mathfrak p/p)$.
+\end{lemma}
+\begin{proof}
+Set $a=u^{p^{n-1}}$, $\xi=\epsilon_n^{p^{n-1}}$. As in
+Theorem~\ref{th:fixedtheta}, the reduction modulo $p$ of
+the character over $K(\xi)$ has Kummer class
+\[
+   A=\prod_{d=1}^{p-1}(a-\xi^d)^{[d^{-1}]_p},
+\]
+where the subscript specifies least residues modulo $p$.
+Fix a completion $F$ of $K$ at $p$ and
+write $e=e(F/\Q_p)$. The element $t=\xi-1$ is a uniformizer
+of $L=F(\xi)$. Indeed $F$ is unramified except possibly at
+$p=31$ where the ramified completion is quadratic. In that case
+adjoining it to $\Q_{31}(\xi)$ requires at most the square root
+of a unit, since $v_t(31)=30$. Thus $L/F$ is tame of ramification
+index $D=(p-1)/e$. Since $a-1$ is a local unit, dividing $A$ by the
+$p$th power $(a-1)^{p(p-1)/2}$ gives
+\[
+  1-\frac{\sum_{d=1}^{p-1}d[d^{-1}]_p}{a-1}t
+       \equiv 1+\frac{t}{a-1}\pmod{t^2}.
+\]
+Hence a $p$th root minus one satisfies an Eisenstein equation
+over $L$. Its derivative gives different exponent $p(p-1)$.
+Write $T/F$ for the local degree-$p$ subfield. Since $TL/L$
+is totally ramified of degree $p$, so is $T/F$, and $TL/T$
+is tame of ramification index $D$. Comparing the two towers
+of differents gives
+\[
+ p(p-1)+p(D-1)=(D-1)+D\,d(T/F),\qquad
+ d(T/F)=(p-1)(e+1).
+\]
+Thus $T/F$ has conductor exponent $e+1$. The depth-$e$ units
+therefore surject on the full cyclic group. Their $p^{n-1}$th
+powers give depth $ne$, while the $p^n$th powers of the
+principal units give depth $ne+1$, by the logarithm since
+$e<p-1$. The same argument works in each quotient of order $p^j$.
+\end{proof}
+
+\section{A choice between two powers of the unit}\label{sec:small}
+
+For $p\ge5$, $p\ne31$, let $h$ be the least common multiple of
+the residue degrees at $p$. Consider the test
+\begin{equation}\label{eq:localunit}
+ \theta^{p^h-1}\not\equiv1\bmod p^2\OO_K.
+\end{equation}
+It asks whether at least one local principal unit component is
+nontrivial modulo $p^2$. No hypothesis on the frequency of
+these primes will be used.
+
+\begin{theorem}\label{th:small}
+Let $p$ be an odd prime. For $p\ge5$, $p\ne31$ assume
+\eqref{eq:localunit}. For every $n\ge1$ choose $k_n$ from
+the following list so that
+\begin{equation}\label{eq:normcriterion}
+       v_p\big(\N q(p^n,\theta^{k_n})-1\big)=n .
+\end{equation}
+Such choices always exist.
+\[
+ \begin{array}{c|c}
+ p&k_n\\ \hline
+ 3&5\ (n\text{ odd}),\quad 1\ (n\text{ even})\\
+ 31&1\\
+ \text{other odd primes}&1\ \text{or}\ 2
+ \end{array}
+\]
+For $p\ge5$, $p\ne31$, failure of \eqref{eq:localunit} makes
+\eqref{eq:normcriterion} impossible for both choices at every
+level. With successful choices restriction gives a split
+surjection
+\[
+ \Gal(K^{\rm ab}/F_p)\longrightarrow
+       \prod_{n\ge1}\Gal(T(p^n,\theta^{k_n})/K)
+                \simeq\prod_{n\ge1}\Z/p^n .
+\]
+The section uses only local roots of unity. Each factor has
+wild conductor as in Lemma~\ref{lem:wild}.
+\end{theorem}
+
+\begin{proof}
+First suppose $p$ is unramified. In an unramified splitting
+field at $p$ write the conjugates as
+$\theta_i=z_i(1+p t_i)$ with $z_i$ Teichm\"uller units.
+The $z_i$ are distinct modulo $p$ and their product is one,
+so $\sum_i t_i\equiv0\bmod p$. Take $k$ from the indicated
+choices. None of the reductions of $\theta_i^k$ is one.
+Indeed $\theta-1$ is a unit and $\N(1+\theta)=3$, while at
+three the reductions of $\theta$ have orders two and eight.
+Put $w_i=z_i^{p^{n-1}}$. From the quotient formula for
+$\Phi_{p^n}$ we obtain
+\begin{equation}\label{eq:teich}
+ \N q(p^n,\theta^k)\equiv
+ 1-kp^n\sum_i t_i\frac{w_i^k}{w_i^k-1}\pmod{p^{n+1}} .
+\end{equation}
+Indeed the numerator contains $\theta_i^{kp^n}-1$ and the
+denominator $\theta_i^{kp^{n-1}}-1$. Their Teichm\"uller
+terms cancel after multiplication since Frobenius permutes
+the $w_i$.
+
+For $p\ge5$ both coefficients vanish exactly when all $t_i$
+vanish modulo $p$. To see this, the three functions
+\[
+                1,\qquad \frac{X}{X-1},\qquad
+                   \frac{X^2}{X^2-1}
+\]
+give an invertible evaluation matrix at the three $\bar w_i$.
+Clearing denominators gives a basis of the polynomials of
+degree at most two. This proves both directions since the
+$t_i$ vanish together precisely when \eqref{eq:localunit}
+fails. For example, at $37$ the normalized differences for
+$k=1,2$ are $(0,14)$ at odd levels and $(28,25)$ at even
+levels modulo $37$. Thus using the second power can be necessary
+for this test. At $p=3$, \eqref{eq:teich} has period dividing two
+in $n$ after subtracting one and dividing by $p^n$ modulo $p$.
+For $(n,k)=(1,5),(2,1)$ these residues are both one, by
+reduction using $\theta^3=1-\theta$.
+
+At $p=31$ the residues of the three conjugates are $28,17,17$.
+Their Teichm\"uller lifts belong to $\Z_p$.
+Write $\theta_i=z_i\exp(\lambda_i)$, with
+$v_p(\lambda_i)\ge1/2$. For $n\ge2$ the same quotient gives
+\[
+ \N q(p^n,\theta)\equiv
+   1+(p-1)p^{n-1}\sum_i\lambda_i\frac{z_i}{z_i-1}
+                         \pmod{p^{n+1}} .
+\]
+Indeed the exponential arguments have valuation at least
+$n-1/2$, and the terms of degree at least two have valuation
+at least $2n-1\ge n+1$. The sum is rational over $\Q_p$
+and has valuation at least one. Thus the residue of the
+normalized difference is constant for $n\ge2$. At $n=1,2$
+direct calculation gives $9,24$ respectively.
+
+It remains to construct the section. Write $q=q(p^n,\theta^{k_n})$
+and $u=\theta^{k_n}$. Each $v\mid q$ has $\N v\equiv1\bmod p^n$
+and the $p$-part of the order of $\theta$ at $v$ is $p^n$.
+In particular the supports for different $n$ are disjoint.
+Expanding the norm product gives
+\[
+ 0\ne\frac{\N q-1}{p^n}\equiv
+          \sum_{v\mid q}v(q)\frac{\N v-1}{p^n}\pmod p .
+\]
+Choose a rational prime $l$ for which the partial sum over
+$v\mid l$ is nonzero. At every place $v\mid l$ where the
+$p$-part of the order of $\theta$ is exactly $p^n$, take the
+Teichm\"uller lift of the $p$-primary component of $\bar u$.
+At the other places take one. This tuple has order $p^n$.
+It acts trivially on every other factor and on $E_p$. At
+$v\mid q$ over $l$ choose a prime of $L_n$ where $\epsilon_n$
+reduces to $\bar u$. The tame symbol there evaluates the
+character on this local unit as
+$-v(q)(\N v-1)/p^n$ modulo $p^n$ with arithmetic Frobenius.
+The nonzero partial sum thus gives a generator of our factor.
+
+We can make the tuple have local norm one without changing
+the generator modulo $p$. If $p\nmid l-1$ this is automatic.
+Otherwise put $a=v_p(l-1)$. For a place of residue degree $f$,
+$v_p(l^f-1)=a+v_p(f)$. A nonzero summand requires this number
+to equal $n$. If $p\mid f$, then $p=f=3$ and there is only
+one place. Its unit has norm one because $\N\theta=1$.
+Otherwise $a=n$. If there is a place of degree three above
+$l$ then it is again the only place, and the same norm argument
+applies. In all remaining cases every residue group has
+$p$-part of order $p^n$. The omitted components of $\bar u$
+have order on the $p$-part dividing $p^{n-1}$. Thus the norm
+of the tuple has order dividing $p^{n-1}$, since taking all
+components would have norm one. At any selected place the norm
+on the $p$-primary roots of unity is surjective, because the
+local degree is prime to $p$. Correct the norm there by a
+$p$th power in this group. This leaves the other factors
+unchanged and preserves primitivity. By functoriality of
+reciprocity the corrected tuple fixes $\Q^{\rm ab}$.
+Taking the product of these cyclic sections is continuous in
+the finite id\`ele units, since their supports are disjoint.
+This proves the assertion.
+\end{proof}
+
+\section{Infinitely many factors of each order}\label{sec:product}
+
+With a variable integral argument one can remove the test at
+$p$ and prescribe a prime that supplies a section.
+
+\begin{theorem}\label{th:tameproduct}
+For every prime $p$, $n\ge1$ and $i\ge1$ one can construct
+$T_{p,n,i}=T(p^n,u_{p,n,i})$ of degree $p^n$ with
+$u_{p,n,i}\in\OO_K$. The real place splits. For fixed $p$ their
+tame ramification sets are nonempty and pairwise disjoint.
+At every $\mathfrak p\mid p$ the conductor exponent is
+$1+ne(\mathfrak p/p)$. Restriction induces a split surjection
+\[
+  \Gal(K^{\rm ab}/F_*)\longrightarrow
+       \prod_p\prod_{n\ge1}\prod_{i\ge1}\Z/p^n,
+ \qquad F_*=\Q^{\rm ab}\prod_p E_p .
+\]
+\end{theorem}
+\begin{proof}
+Enumerate the triples. Choose a new rational prime $l$ splitting
+completely in $K$ with $v_p(l-1)=n$, avoiding all earlier
+tame supports and $p$. Such primes exist by Chebotarev.
+The normal closure of $K$ has group $S_3$ and maximal abelian
+subfield $\Q(\sqrt{-31})$. For $p\ne31$ it is therefore
+disjoint from $\Q(\mu_{p^{n+1}})$. At $31$ the automorphism
+$1+p^n$ is trivial on the quadratic intersection.
+
+At a chosen prime $v$ over $l$ require $u$ to reduce to a
+primitive $p^n$th root of unity, with $v(q(p^n,u))=1$.
+This excludes just one lift modulo $v^2$ by separability.
+Impose $u\equiv0$ at the other primes over $l$, at all previous
+tame primes for this $p$ and at every prime above every earlier
+selected rational prime for this $p$. At $p$ require
+$u\equiv\theta\bmod4$ for $p=2$, and $u\equiv-1\bmod p$
+otherwise. Use the Chinese remainder theorem and positivity
+at the real embedding. Previous tame primes for this $p$ are
+away from $p$, so these conditions are compatible.
+The wild assertion follows from Lemma~\ref{lem:wild} at odd $p$
+and the quadratic translates in Theorem~\ref{th:fixedtheta}
+at two. At $v$ the inertia group has order $p^n$.
+
+At $v$ and a second prime over $l$ take the tuple consisting
+of a primitive local $p^n$th root of unity and its inverse,
+using the identifications with $\Q_l$. This tuple has norm
+one, so it fixes $\Q^{\rm ab}$. It also fixes $E_p$ by
+unramifiedness and all $E_{p'}$ for $p'\ne p$ by coprimality.
+It acts by a generator at the selected factor since
+$v_p(l-1)=n$ and the second prime is unramified there.
+It acts trivially on every other factor by the reserved pair
+of places for the same $p$ and by coprimality otherwise. Products in the
+finite id\`ele units now give a continuous section.
+\end{proof}
+
+\paragraph{Finite checks.}
+The standalone script \texttt{verify\_cubic\_unit\_family.py}
+checks the two norm recurrences, the exceptional identities
+and the small-prime arithmetic of Theorem~\ref{th:small}.
+The PARI/GP script \texttt{tame\_examples.gp} checks the two
+determinants and their subfields. The proofs of independence
+and of the infinite product statements are manuscript arguments.
+
+\enlargethispage{1.6\baselineskip}
+\small
+\begin{thebibliography}{9}
+\bibitem{CC}
+Paper 14 companion,
+\emph{Elliptic units and $\Z_p$-extensions of complex cubic fields},
+\href{https://github.com/ro-ai-labs/math/blob/9fc55fc/preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions/cubic_characters.pdf}{repository version 9fc55fc}.
+\bibitem{AS}
+P. Stevenhagen, written by A. Angelakis,
+\href{https://www.rnta.eu/FirstRNTA/stevenhagenangelakis.pdf}{Adelic points of elliptic curves},
+\emph{Proc. Roman Number Theory Assoc.} \textbf{1} (2016), 7--15.
+\bibitem{BCG}
+N. Bergeron, P. Charollois and L. E. Garc\'ia,
+\href{https://arxiv.org/abs/2311.04110}{Elliptic units for complex cubic fields},
+arXiv:2311.04110.
+\end{thebibliography}
+\end{document}

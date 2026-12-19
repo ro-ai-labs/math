@@ -78,6 +78,25 @@ python3 -IBO companions/verify_cubic_twist.py
 gp -fq -s 384M companions/verify_cubic_characters.gp
 ```
 
+## Tame inertia and minimum degrees
+
+[The least degree for prescribed tame inertia over complex cubic fields](companions/tame_transfer.pdf) · [LaTeX source](companions/tame_transfer.tex)
+
+Allow ramification over $p$ and at infinity. [Theorem 6](companions/tame_transfer.pdf#page=5) gives a cyclotomic class group test and a radical at the minimum degree for odd $p$. [Theorems 7–8](companions/tame_transfer.pdf#page=7) compute minimum degrees from unit residues and give their distribution. [Theorem 9](companions/tame_transfer.pdf#page=10) constructs infinitely many complex cubic fields where inertia of order $p$ requires arbitrarily large degree, simultaneously for any prescribed finite set of rational primes. The checks compare 418 prime ideals against ray groups and verify an explicit case where inertia of order three first occurs in degree nine.
+
+[Cyclic extensions from a single cubic unit](companions/cubic_unit_family.pdf) · [LaTeX source](companions/cubic_unit_family.tex)
+
+In discriminant $-31$, [Theorem 1](companions/cubic_unit_family.pdf#page=2) gives independent fields from $\theta-\zeta_{p^n}$ even over the compositum of the $p$-ramified tower and the cyclotomic fields, starting at $n=3$ for two and $n=2$ for three. It accounts for the lower layers separately. [Proposition 2](companions/cubic_unit_family.pdf#page=3) gives a degree-16 example where restriction has no section. [Theorem 5](companions/cubic_unit_family.pdf#page=5) gives explicit sections using small powers of $\theta$ for odd primes subject to a local test. [Theorem 6](companions/cubic_unit_family.pdf#page=7) allows a varying integral argument at every prime.
+
+These are draft proofs. The finite checks cover the stated arithmetic examples, norm recurrences and relative polynomials. They do not verify the general arguments or prove algebraicity of the conjectural elliptic gamma values. Run the scripts from this directory. Check for a final `PASS` line and no PARI errors in each GP run.
+
+```bash
+gp -fq -s 512M companions/verify_tame_torsion.gp
+gp -fq -s 512M companions/tame_nine.gp
+python3 -IBO companions/verify_cubic_unit_family.py
+gp -fq -s 512M companions/tame_examples.gp
+```
+
 ## Contents
 
 - `complex_cubic_class_fields_coleman.tex` / `.pdf` — Complete preprint manuscript.
