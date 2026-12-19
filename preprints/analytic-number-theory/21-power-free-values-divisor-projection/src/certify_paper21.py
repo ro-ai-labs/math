@@ -352,9 +352,11 @@ def certify_stage3_table() -> Dict[str, object]:
     bin_rows: List[Dict[str, object]] = []
     uni_rows: List[Dict[str, object]] = []
     total_cases = 0
+    total_excluded_populated = 0
+    total_excluded_dashed = 0
 
     for k, d_bin, d_uni in SMALL_K_TABLE:
-        # Binary (r = 2): certify EVERY 5 <= d <= d_bin + separation at d_bin + 1
+        # Binary (r = 2): certify EVERY 5 <= d <= d_bin and EVERY excluded d_bin < d <= 8k
         worst_b = 0
         for d in range(5, d_bin + 1):
             val = enclose_L(d, k, 2)
@@ -364,18 +366,22 @@ def certify_stage3_table() -> Dict[str, object]:
             total_cases += 1
         nxt_b = d_bin + 1
         val_nxt_b = enclose_L(nxt_b, k, 2)
-        must(val_nxt_b - nxt_b >= 2 * SCALE, f"binary separation k={k}, d={nxt_b} failed")
+        for d in range(nxt_b, 8 * k + 1):
+            val_ex = enclose_L(d, k, 2)
+            must(val_ex - d >= 2 * SCALE, f"binary exclusion k={k}, d={d} failed")
+            total_excluded_populated += 1
+        # Supplied historical benchmark formulas (Xiao/Hooley/Greaves) for reference only
         prev_bin = max((18 * k - 1) // 7, 2 * k + 2 if k <= 3 else (18 * k - 1) // 7)
         bin_rows.append({
             "k": k,
             "d_max": d_bin,
-            "prev_literature_max_d": prev_bin,
-            "gain_over_prev": d_bin - prev_bin,
+            "supplied_benchmark_max_d": prev_bin,
+            "gain_over_benchmark": d_bin - prev_bin,
             "max_L2_upper_bound": fmt_scaled(worst_b),
             "next_d_lower_bound": fmt_scaled(val_nxt_b - nxt_b),
         })
 
-        # Univariate (r = 1): certify EVERY 5 <= d <= d_uni + separation at d_uni + 1
+        # Univariate (r = 1): certify EVERY 5 <= d <= d_uni and EVERY excluded d_uni < d <= 4k
         if d_uni is not None:
             worst_u = 0
             for d in range(5, d_uni + 1):
@@ -386,21 +392,34 @@ def certify_stage3_table() -> Dict[str, object]:
                 total_cases += 1
             nxt_u = d_uni + 1
             val_nxt_u = enclose_L(nxt_u, k, 1)
-            must(val_nxt_u - nxt_u >= 1 * SCALE, f"univariate separation k={k}, d={nxt_u} failed")
+            for d in range(nxt_u, 4 * k + 1):
+                val_ex = enclose_L(d, k, 1)
+                must(val_ex - d >= 1 * SCALE, f"univariate exclusion k={k}, d={d} failed")
+                total_excluded_populated += 1
+            # Supplied historical benchmark formulas (Browning/Lapkova-Xiao/OpenAI) for reference only
             browning_max = (4 * k - 1) // 3
             prev_uni = max(browning_max, k + 2 if k <= 6 else browning_max)
             uni_rows.append({
                 "k": k,
                 "d_max": d_uni,
-                "prev_uncond_max_d": prev_uni,
-                "gain_over_prev_uncond": d_uni - prev_uni,
+                "supplied_benchmark_max_d": prev_uni,
+                "gain_over_benchmark": d_uni - prev_uni,
                 "max_L1_upper_bound": fmt_scaled(worst_u),
                 "next_d_lower_bound": fmt_scaled(val_nxt_u - nxt_u),
             })
+        else:
+            for d in range(5, 4 * k + 1):
+                val_ex = enclose_L(d, k, 1)
+                must(val_ex - d >= 1 * SCALE, f"univariate dashed exclusion k={k}, d={d} failed")
+                total_excluded_dashed += 1
 
     must(total_cases == 1598, f"expected 1598 table cases, got {total_cases}")
+    must(total_excluded_populated == 746, f"expected 746 excluded populated cases, got {total_excluded_populated}")
+    must(total_excluded_dashed == 12, f"expected 12 excluded dashed cases, got {total_excluded_dashed}")
     return {
         "total_cases_certified": total_cases,
+        "total_excluded_populated_certified": total_excluded_populated,
+        "total_excluded_dashed_certified": total_excluded_dashed,
         "binary_table": bin_rows,
         "univariate_table": uni_rows,
     }
@@ -419,7 +438,8 @@ def sieve_primes(limit: int) -> List[int]:
     return [i for i, v in enumerate(is_p) if v]
 
 
-def is_kfree_exact(val: int, k: int, primes: List[int]) -> bool:
+def is_kfree_up_to_primes(val: int, k: int, primes: List[int]) -> bool:
+    """Finite prime-cutoff sieve helper (checks p^k | val only for supplied primes)."""
     v = abs(val)
     if v == 0:
         return False
@@ -435,7 +455,7 @@ def is_kfree_exact(val: int, k: int, primes: List[int]) -> bool:
 def certify_stage4_empirical() -> Dict[str, object]:
     small_p = sieve_primes(400)
 
-    # 1. Binary cubefree d=10: F(s, t) = s^10 + 2*t^10 (beyond Hooley d<=8, Xiao d<=7!)
+    # 1. Binary cubefree d=10: F(s, t) = s^10 + 2*t^10 (finite sieve p <= 400)
     W_bin = 50
     bin_tot = 0
     bin_ok = 0
@@ -443,18 +463,18 @@ def certify_stage4_empirical() -> Dict[str, object]:
         s10 = pow(s, 10)
         for t in range(1, W_bin + 1):
             bin_tot += 1
-            if is_kfree_exact(s10 + 2 * pow(t, 10), 3, small_p):
+            if is_kfree_up_to_primes(s10 + 2 * pow(t, 10), 3, small_p):
                 bin_ok += 1
 
-    # 2. Univariate 5-free d=9: f(n) = n^9 + 2 (beyond OpenAI d<=7, Browning d<=6, Tomar conditional d<=8!)
+    # 2. Univariate 5-free d=9: f(n) = n^9 + 2 (finite sieve p <= 400)
     W_uni = 2000
-    uni_ok = sum(1 for n in range(1, W_uni + 1) if is_kfree_exact(pow(n, 9) + 2, 5, small_p))
+    uni_ok = sum(1 for n in range(1, W_uni + 1) if is_kfree_up_to_primes(pow(n, 9) + 2, 5, small_p))
 
-    # 3. Prime arguments 5-free d=9: f(q) = q^9 + 2 for primes q <= 25000
+    # 3. Prime arguments 5-free d=9: f(q) = q^9 + 2 for primes q <= 25000 (finite sieve p <= 400)
     primes_25k = sieve_primes(25000)
-    prime_uni_ok = sum(1 for q in primes_25k if is_kfree_exact(pow(q, 9) + 2, 5, small_p))
+    prime_uni_ok = sum(1 for q in primes_25k if is_kfree_up_to_primes(pow(q, 9) + 2, 5, small_p))
 
-    # 4. Prime pairs cubefree d=10: F(q1, q2) = q1^10 + 2*q2^10 for primes q1, q2 <= 400
+    # 4. Prime pairs cubefree d=10: F(q1, q2) = q1^10 + 2*q2^10 for primes q1, q2 <= 400 (finite sieve p <= 400)
     primes_400 = sieve_primes(400)
     pp_tot = 0
     pp_ok = 0
@@ -462,7 +482,7 @@ def certify_stage4_empirical() -> Dict[str, object]:
         q1_10 = pow(q1, 10)
         for q2 in primes_400:
             pp_tot += 1
-            if is_kfree_exact(q1_10 + 2 * pow(q2, 10), 3, small_p):
+            if is_kfree_up_to_primes(q1_10 + 2 * pow(q2, 10), 3, small_p):
                 pp_ok += 1
 
     must(bin_ok > 1400 and uni_ok > 1900 and prime_uni_ok > 2600 and pp_ok > 5000,

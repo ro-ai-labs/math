@@ -5,8 +5,10 @@ Run with:
 
 Reads Table 1 directly from `power_free_values_divisor_projection.tex`.
 Uses no functions or constants from `src/certify_paper21.py` or `verify_paper21.py`.
-Checks all 1,598 table cases, all 36 first excluded degrees, and the exact
-ceilings of the uniform logarithmic threshold for 5 <= d <= 511.
+Checks both degree-4 quartic endpoints, all 1,598 table cases, all 746 excluded
+degrees d_r(k) < d <= 4rk in populated rows plus the 12 cases in the two dashed
+univariate rows (k=2,3), and the exact ceilings of the uniform logarithmic
+threshold for 5 <= d <= 511.
 """
 
 from functools import lru_cache
@@ -31,7 +33,9 @@ def rows():
         r = {"$d_1(k)$": 1, "$d_2(k)$": 2}[label]
         for k, field in zip(powers, fields):
             f = field.strip()
-            if f and f != "--":
+            if f == "--":
+                yield r, k, None
+            elif f:
                 yield r, k, int(f)
 
 
@@ -47,7 +51,7 @@ def corrections(h):
 
 
 def cost(r, k, d):
-    if not 5 <= d <= 511:
+    if not 4 <= d <= 511:
         raise ValueError(d)
     current = arb(0)
     total = arb(0)
@@ -56,7 +60,7 @@ def cost(r, k, d):
             coefficient = sum(comb(d, i) * comb(d - 2, i - 1)
                               for i in range(1, d))
         elif h == 1:
-            coefficient = 2 * k
+            coefficient = (2 * k - 1) if d == 4 else (2 * k)
         else:
             extra = sum(weight * max(0, d - start)
                         for weight, start in corrections(h))
@@ -69,20 +73,39 @@ def cost(r, k, d):
 
 def main():
     ctx.prec = 128
+    # Internal degree-4 quartic endpoints
+    q_bin = cost(2, 2, 4)
+    q_uni = cost(1, 4, 4)
+    if not (q_bin < 2 and q_uni < 1):
+        raise ArithmeticError(("quartic", q_bin, q_uni))
+    print(f"ARB PASS: quartic endpoints L_2(4,2) = {q_bin}, L_1(4,4) = {q_uni}")
+
     checked = 0
-    first_excluded = 0
+    excluded_populated = 0
+    excluded_dashed = 0
     for r, k, last in rows():
+        if last is None:
+            for d in range(5, 4 * r * k + 1):
+                if not cost(r, k, d) > r:
+                    raise ArithmeticError(("dashed_excluded", r, k, d))
+                excluded_dashed += 1
+            continue
         for d in range(5, last + 1):
             bound = cost(r, k, d)
             if not bound < r:
                 raise ArithmeticError(("table", r, k, d, bound))
             checked += 1
-        if not cost(r, k, last + 1) > r:
-            raise ArithmeticError(("endpoint", r, k, last + 1))
-        first_excluded += 1
-    if (checked, first_excluded) != (1598, 36):
-        raise ArithmeticError(("table size", checked, first_excluded))
-    print("ARB PASS: table cases =", checked, "first excluded endpoints =", first_excluded)
+        for d in range(last + 1, 4 * r * k + 1):
+            if not cost(r, k, d) > r:
+                raise ArithmeticError(("excluded", r, k, d))
+            excluded_populated += 1
+    if (checked, excluded_populated, excluded_dashed) != (1598, 746, 12):
+        raise ArithmeticError(("table size", checked, excluded_populated, excluded_dashed))
+    print(
+        "ARB PASS: table cases =", checked,
+        "excluded populated =", excluded_populated,
+        "excluded dashed =", excluded_dashed,
+    )
     for r in (1, 2):
         peak = arb(0)
         for d in range(5, 512):

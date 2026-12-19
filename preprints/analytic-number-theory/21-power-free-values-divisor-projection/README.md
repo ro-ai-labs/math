@@ -30,5 +30,5 @@ PYTHONPATH=/home/mihai/ai-labs/math/.pylibs python3 -B check_power_free_samples.
 (cd lean && bash scripts/run_audit.sh)
 ```
 
-- **Pinned JSON SHA-256:** `b594fd28689830abc588e996185dbbc6ac6122ad4fdbc2c7d2e13df865cb26a4` (`results/paper21_certificates.json`).
+- **Pinned JSON SHA-256:** `4ad830b7c3aeace1d8fbef688552cd077beaac16101dbb307534094f4be19c33` (`results/paper21_certificates.json`).
 - **Lean scope:** Formalizes the 13 supporting algebraic, Vandermonde, reciprocal-sum, curve-rounding (including degree-$4$), tangent-line, and central-binomial lemmas; the arithmetic, geometric, determinant-descent, and analytic sieve arguments are proved in the manuscript.

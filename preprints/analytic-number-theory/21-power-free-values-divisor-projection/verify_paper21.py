@@ -16,7 +16,7 @@ Enforces:
      check_power_free_arb.py and check_power_free_samples.py):
      - Stage 1 algebraic, d >= 512 endpoint constants, and quartic d=4 endpoints,
      - Stage 2 uniform threshold 4rk >= d + (5/4)(log d)^2 + 6 for 5 <= d <= 511,
-     - Stage 3 full 1,598-case small-k record table (k = 2..20) & separation at d_r(k)+1,
+     - Stage 3 full 1,598-case small-k record table (k = 2..20) & all 746+12 excluded degrees through 4rk,
      - Stage 4 empirical finite-sieve sanity checks (cutoff p <= 400; complete
        factorization verified independently by check_power_free_samples.py).
 """
@@ -34,7 +34,7 @@ from typing import Dict, List
 ROOT = Path(__file__).resolve().parent
 SRC_DIR = ROOT.joinpath("src")
 CERT_PATH = ROOT.joinpath("results", "paper21_certificates.json")
-EXPECTED_SHA256 = "b594fd28689830abc588e996185dbbc6ac6122ad4fdbc2c7d2e13df865cb26a4"
+EXPECTED_SHA256 = "4ad830b7c3aeace1d8fbef688552cd077beaac16101dbb307534094f4be19c33"
 
 
 def must(cond: bool, detail: str) -> None:
