@@ -226,11 +226,15 @@ PARI/GP certifies the class numbers and local data in the proof. Check the final
 
 [Theorem 1](companions/cubic_ray_tower.pdf#page=1) gives a first-layer class-number test and explicit compatible traces for the maximal abelian pro-$p$ extension unramified outside an odd unramified prime $p$. [Proposition 3](companions/cubic_ray_tower.pdf#page=4) computes the exact relative unit index. [Theorem 8](companions/cubic_ray_tower.pdf#page=6) covers the entire ordinary and signed ray class fields at every power of three for the cubic field of discriminant $-31$. At modulus nine two explicit cyclic cubic polynomials suffice.
 
-This manuscript uses complex multiplication over the quadratic resolvent and Kummer radicals. The construction leaves the original elliptic gamma phase identities open. The Python check uses the standard library. The separate PARI/GP check certifies the class numbers, ray groups, explicit cubics, and a case where the hypothesis fails. Look for the final PASS line and check for GP errors.
+[Section 7](companions/cubic_ray_tower.pdf#page=7) shows how to prescribe a finite initial segment of the unit sequence and realize every compatible lift of its transferred character under the stated class group condition. For the cubic of discriminant $-31$ the second unit is $(1+\theta\zeta_9)/(1+\theta\zeta_9^{-1})$. Five inputs determine the [level-27 sample](companions/cubic_ray_tower.pdf#page=11) of the entire function above. It generates a degree-486 field over the rationals. The least distance between its 162 relative conjugates lies between $10^{-497}$ and $10^{-496}$.
+
+This manuscript uses complex multiplication over the quadratic resolvent and Kummer radicals. The elliptic gamma phase identities remain open. The sample calculation uses python-flint 0.9.0. The independent PARI/GP checks cover class numbers, ray groups, explicit polynomials, transfer labels and a case where the hypothesis fails. Look for the final PASS lines and check for GP errors.
 
 ```bash
 python3 -IBO companions/verify_cubic_twist.py
 gp -fq -s 512M companions/verify_cubic_ray.gp
+gp -fq companions/verify_cubic_norm.gp
+python3 -BO companions/verify_cubic_sample27.py
 ```
 
 ## Elliptic units and all $\mathbf Z_p$-extensions
