@@ -145,6 +145,24 @@ g++ -O3 -std=c++17 companions/cubic_p_rational.cpp -o /tmp/cubic_p_rational
 /tmp/cubic_p_rational
 ```
 
+## Tame inertia over arbitrary number fields
+
+[Tame inertia and the Northcott property over number fields](companions/tame_northcott.pdf) · [LaTeX source](companions/tame_northcott.tex)
+
+[Theorem 1](companions/tame_northcott.pdf#page=1) constructs a split quotient of the abelian Galois group of any number field. Its cyclic coordinates have two-prime conductors. The extension has maximal tame abelian inertia at every finite place and finite local degrees. The section agrees with local reciprocity outside an arbitrarily sparse set of degree-one primes. [Proposition 3](companions/tame_northcott.pdf#page=3) characterizes when a single prime suffices with real splitting.
+
+[Theorem 4](companions/tame_northcott.pdf#page=4) computes the Galois group of the normal closure over the rationals and gives a lower bound for heights at every new layer. In particular only finitely many elements have bounded height. Residue degrees can grow arbitrarily slowly, although each fixed integer divides them on a set of density one. [Section 5](companions/tame_northcott.pdf#page=6) constructs countably many independent realizations with the same bounds on their compositum.
+
+[Theorem 8](companions/tame_northcott.pdf#page=7) gives normal bases and their trace duals for powers of the product of the ramified primes. [Proposition 9](companions/tame_northcott.pdf#page=9) identifies a subextension with compatible normal integral bases and a class group obstruction in the full tower. This construction selects a part of the abelian closure. It leaves the special-value problem open.
+
+The Python check uses the standard library. The PARI/GP scripts check degree-seven and degree-eight fields over the cubic of discriminant $-31$, two one-prime cases, and a biquadratic nonfree example over $\mathbb Q(\sqrt{-5})$. Require the final PASS in each run. These finite checks accompany manuscript proofs awaiting external review.
+
+```bash
+python3 -IBO companions/verify_tame_section.py
+gp -fq -s 512M companions/tame_pairs.gp
+gp -fq -s 512M companions/tame_obstacle.gp
+```
+
 ## Contents
 
 - `complex_cubic_class_fields_coleman.tex` / `.pdf` — Complete preprint manuscript.

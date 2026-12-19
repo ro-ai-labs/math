@@ -1,0 +1,816 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\N}{\mathrm N}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Cor}{\operatorname{Cor}}
+\title{Tame inertia and the Northcott property\\
+over number fields}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every number field $K$ we construct a continuous split quotient of
+its absolute abelian Galois group indexed by the multiplicative
+groups of all finite residue fields. Each nontrivial cyclic factor
+has conductor a product of two primes. Off an arbitrarily sparse
+set of degree-one primes the section is local reciprocity itself.
+The corresponding abelian extension has maximal tame inertia
+everywhere, finite local degrees and the Northcott property.
+The residue degrees can grow arbitrarily slowly, although
+each fixed integer divides them on a set of density one.
+The normal closure over the rationals still has the Northcott
+property. We give explicit normal integral bases for the cyclic
+factors and a class group obstruction to combining them.
+\end{abstract}
+
+\section{The result}
+Can one prescribe maximal tame abelian ramification at every
+prime of a number field and still have only finitely many
+elements of bounded height? The two requirements pull in
+different directions. A single prime modulus can lose most
+of its ray group to the global units. Introducing more primes
+can recover the missing inertia, but the new primes have
+local requirements of their own. In the main construction we use each auxiliary prime
+twice. It detects a new cyclic extension by ramification and
+later becomes the designated prime for another extension.
+A congruence on its norm makes the resulting system split.
+
+
+Write $G=\Gal(K^{\rm ab}/K)$ and let $v$ run over the finite
+places of $K$. Write the cyclic groups $A_v=k_v^\times$ additively
+when working with homomorphisms, and put
+\[
+ m_v=\N v-1,\qquad A=\prod_v A_v.
+\]
+Let $\iota:A\to G$ be global reciprocity on the Teichm\"uller
+lifts of these local units. This map is continuous, since each
+finite abelian extension has only finitely many ramified primes.
+We write $\iota_v$ for the individual maps.
+
+\begin{theorem}\label{main}
+Let $g:[1,\infty)\to[1,\infty)$ be nondecreasing and unbounded.
+Let $B_j$ and $H_j$ be any two positive sequences tending to infinity.
+Enumerate the places with $m_v>1$ as $v_1,v_2,\ldots$ in order of
+nondecreasing norm. Given also a set of finite places of density zero,
+there are cyclic fields $F_j/K$ of degree $m_{v_j}$ and distinct
+degree-one places $u_j$ off that set, with strictly increasing
+norms $\N u_j>B_j$, satisfying the following.
+\begin{enumerate}
+\item $F_j$ has conductor $v_j u_j$ and is totally ramified at
+both places. All real places split. The $F_j$ are linearly
+disjoint as a family. Each admits an explicit normal integral
+basis (Theorem~\ref{th:paired-bases}).
+\item Put $E_j=F_1\cdots F_j$, $E_0=K$ and $E=\bigcup_j E_j$.
+Restriction $q:G\to\Gal(E/K)=A$, with coordinates normalized
+by inertia at $v_j$, has a continuous homomorphic section
+$\sigma:A\to G$ factoring through $\iota$.
+For $v\notin R=\{u_j:j\ge1\}$ it agrees with $\iota_v$ on $A_v$.
+Consequently $K^{\rm ab}$ is the direct compositum of $E$
+and a field whose tame inertia is trivial off $R$.
+\item At every finite $v$ the extension $E/K$ has ramification
+index $m_v$ and finite residue degree at most $g(\N v)$.
+\item Every $x\in E_j\setminus E_{j-1}$ has absolute logarithmic
+Weil height $h(x)\ge H_j$. In particular $E$ has the Northcott
+property. The same height bounds hold for the successive
+normal closures over $\Q$ (Theorem~\ref{normal}).
+\end{enumerate}
+\end{theorem}
+
+Density zero may mean natural or Dirichlet density zero among
+the primes of $K$. For example, choosing $B_j\ge2^j$ makes
+the norms in $R$ have summable reciprocals.
+The complement in the theorem may still have wild ramification
+outside $R$. We make no assertion about generating all of
+$K^{\rm ab}$ by special values.
+
+Gras \cite[Proposition 2.1]{Gras} describes the abstract product
+$A$ in terms of cyclotomic invariants. Our question concerns
+a splitting inside $G$ with specified local maps and conductors.
+No form of Leopoldt's conjecture enters the construction.
+Checcoli and Fehm \cite[Theorem 1.2]{CF} realize products of
+finite solvable groups over $\Q$ with finite local degrees
+and the Northcott property by forcing a local series to diverge.
+In the present construction that series necessarily converges.
+
+\section{A cyclic field with two ramified primes}
+
+\begin{lemma}\label{pair}
+Let $m=\N v-1>1$. Given any finite collection $S$ of finite
+places of $K$ not containing $v$, there is a cyclic field $F/K$
+of degree $m$ with conductor $vu$, totally ramified at both
+places and split at all real places, all places over $m$ and
+all places of $S$. We may take $u$ of degree one and arbitrarily
+large norm, outside a given set of density zero, with
+\[
+          \N u-1=md,\qquad d\equiv-1\pmod m.
+\]
+We may prescribe the completion at $v$ to be
+$K_v(\sqrt[m]{\pi_v})$ for any uniformizer $\pi_v$.
+\end{lemma}
+\begin{proof}
+Put $M=K(\mu_m)$. The place $v$ splits completely in $M$
+since $\N v\equiv1\bmod m$. Fix $w\mid v$. In $M$ use the
+ray modulus consisting of all real places, the ideal
+$m^3\OO_M$, and the primes above $S$ not dividing $m$, each
+of these last primes to the first power. Choose a degree-one
+prime $W$ in the inverse ray class of $w$ and put $u=W\cap K$.
+The prime ideal theorem for ray classes gives a positive density
+of choices in $M$. Primes of residue degree greater than one
+over $\Q$ have density zero, and among degree-one primes the
+map to $K$ preserves norms and has bounded fibers. Thus we can
+impose the indicated exclusions and any lower bound on $\N u$.
+In particular $u$ is unramified in $M$ and splits completely
+since $M/K$ is Galois, the residue degree is one and
+we exclude primes ramified in $M/\Q$.
+
+Now $wW=(y)$ with $y$ totally positive and congruent to one
+for the finite part of the ray modulus. Hensel's lemma applied
+at one to $X^m-y$ makes $y$ an $m$-th power at every place
+above $m$ and $S$. Positivity gives
+\[
+ (\N v)(\N u)=\N_{M/\Q}y\equiv 1\bmod m^2 .
+\]
+Since $\N v=1+m$, this gives $\N u\equiv1-m\bmod m^2$,
+as required.
+
+With a primitive $m$-th root identifying $\mu_m$ with $\Z/m$
+over $M$, take the character
+\[
+             \Cor_{M/K}[y]_{M,m}
+\]
+where $[y]_{M,m}$ is the Kummer character of $y$ and transfer
+uses trivial coefficients. At $v$ the local sum has precisely
+one ramified term, of valuation one, so tame inertia maps onto
+$\Z/m$. The same holds at $u$. Elsewhere away from $m$ units
+give unramified Kummer characters and transfer preserves
+unramifiedness by local reciprocity on units. At the specified
+places the local characters vanish, also at real places by
+positivity or complexification.
+
+Since $v$ splits in $M$, choose a totally positive $a\in M^\times$
+by weak approximation, in the local class $\pi_v M_w^{\times m}$
+of valuation one at $w$, a unit and a local $m$-th power at
+all other primes above $v$, and congruent to one for the former
+finite ray modulus. Adjoin all primes over $v$ to that modulus.
+The fractional ideal $I=(a)/w$ is prime to this enlarged modulus.
+Choose the degree-one prime $W$ in the ray class of $I$, so
+$W=(b)I$ with $b$ totally positive and congruent to one for the
+enlarged modulus. Then $y=ab$ has $(y)=wW$ as before. At primes
+over $v$ the principal units are $m$-th powers, so the local
+transfer has exactly the prescribed Kummer character. The norm
+congruence of the lemma is unchanged.
+\end{proof}
+
+The lemma also gives an elementary termination test for a search when no local prescription at $v$ is needed.
+Enumerate integral $y$ satisfying the congruences and sign
+conditions until $(y)/w$ is a prime with the required properties.
+This avoids a principal ideal test for a specified prime.
+An algorithm with extra exclusions requires an effective way
+to implement them. Arbitrary sets of density zero are allowed
+in the existence statement only.
+
+\subsection{When can one prime suffice?}
+
+\begin{proposition}\label{single}
+Let $m=\N v-1>1$. Choose ideals $\mathfrak a_i$ prime to $v$
+representing generators of a direct decomposition of the
+ordinary class group into cyclic factors of orders $h_i$, and
+write $\mathfrak a_i^{h_i}=(\alpha_i)$. A cyclic extension
+of degree $m$ with conductor $v$, totally ramified there and
+split at the real places, exists exactly when
+\begin{enumerate}
+\item every global unit reduces to one at $v$ and
+\item $\alpha_i\bmod v$ is an $h_i$-th power in $k_v^\times$
+for every $i$.
+\end{enumerate}
+In particular two finite ramified primes are optimal at every
+$v$ of odd residue characteristic, even without the extra
+finite splitting conditions of Lemma~\ref{pair}, with real
+splitting retained.
+\end{proposition}
+\begin{proof}
+The ordinary ray sequence is
+\[
+  \OO_K^\times\longrightarrow k_v^\times
+   \longrightarrow \operatorname{Cl}_v(K)
+   \longrightarrow \operatorname{Cl}(K)\longrightarrow 1.
+\]
+Use the map taking the residue of $a$ to the class of $(a)$.
+Full inertia forces the first map to be trivial, which fails
+for $-1$ in odd characteristic. Given this condition, the
+desired quotient is equivalent to a retraction of the second
+map. To extend the identity to the lifts $\mathfrak a_i$,
+their images must be $h_i$-th roots of the indicated residues.
+These relations suffice since any relation among the lifts
+modulo inertia has each exponent divisible by $h_i$.
+\end{proof}
+
+Both outcomes occur over two. In $\Q(\sqrt{-11})$ the prime
+$(2)$ is inert, the units are $\{\pm1\}$ and the class number
+is one by the Minkowski bound and inertness. Thus the cubic
+extension exists. In $\Q(\sqrt{-59})$ put
+$\omega=(1+\sqrt{-59})/2$. Again $(2)$ is inert and the units
+reduce to one, but $(3,\omega)^3=(3+\omega)$ by reduction and
+norm $27$. The residue of $3+\omega$ is not one in
+$\mathbb F_4^\times$, hence cannot be a cube. This single
+relation precludes a retraction.
+
+\section{The section and the local bounds}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We prove the splitting and local bounds here. The height bound
+will follow from Theorem~\ref{normal}, and the integral bases
+from Theorem~\ref{th:paired-bases}.
+
+At step $j$ choose $b_j$ strictly increasing, larger than
+$B_j,\N v_j$ and the earlier $\N u_i$, and so large that
+\[
+             g(b_j)\ \ge\ \prod_{i\le j}m_{v_i}.
+\]
+Apply Lemma~\ref{pair} to $v_j$ with $S$ consisting of every
+other place above a rational prime at most $b_j$. When the
+rational prime under $v_j$ is unramified in the normal closure
+of $K$, use that rational prime as uniformizer in the prescribed
+completion. Otherwise choose any uniformizer. Take the rational
+prime $\N u_j>b_j$ unramified in the normal closure of $K$, with
+\begin{equation}\label{height}
+       \log\N u_j\ge [K:\Q]m_{v_j}(2H_j+\log2).
+\end{equation}
+In particular the earlier compositum is unramified at $u_j$.
+Total ramification there in $F_j$ proves linear disjointness
+and shows that the inertia in $E_j/K$ at each place above
+$u_j$ equals $\Gal(E_j/E_{j-1})$. This gives the stated product
+of cyclic groups with coordinates normalized by $\iota_{v_j}$.
+
+Draw an arrow from $v_j$ to $u_j$. Every vertex of norm greater
+than two has one successor, and at most one predecessor.
+The norms increase strictly along each arrow. Consequently the
+components are one-sided infinite sequences, since no strictly decreasing
+infinite sequence of positive integer norms exists. On a component
+$(w_0,w_1,\ldots)$ set $D_i=A_{w_i}$ and write $x_i\in D_i$.
+The composite $q\iota$ acts there by
+\[
+                 (q\iota x)_i=x_i+a_i(x_{i+1}).
+\]
+Here $a_i:D_{i+1}\to D_i$ is surjective by total ramification
+at the successor. Its kernel has order prime to $|D_i|$ by
+Lemma~\ref{pair}, so the unique subgroup of $D_{i+1}$ of order
+$|D_i|$ gives a homomorphic right inverse $s_i$ of $a_i$.
+
+For prescribed $z_i\in D_i$ take
+\[
+ x_0=z_0,\qquad x_1=0,\qquad
+ x_{i+1}=s_i(z_i-x_i)\quad(i\ge1).
+\]
+Then $q\iota x=z$. The map $z\mapsto x$ is a continuous
+homomorphism, since each output coordinate depends on finitely
+many input coordinates. Composing with $\iota$ gives the desired
+section. In particular a tuple supported on the initial vertices
+is unchanged before applying $\iota$. These are exactly the
+places outside $R$ with nontrivial residue group.
+We have $G=\sigma(A)\times\ker q$. The field fixed by $\sigma(A)$
+is the asserted complement to $E$, since the Teichm\"uller
+subgroups at places outside $R$ map trivially to its Galois group.
+
+At a fixed place $v$, all factors split locally except possibly
+the factor indexed by $v$ and those with $b_i<\N v$.
+The latter have total degree at most $g(\N v)$ by construction,
+while the factor indexed by $v$ is totally ramified. All factors
+are tame and abelian, so their local ramification index is at
+most $|k_v^\times|$ by local reciprocity. It equals this number
+by the factor indexed by $v$ whenever $m_v>1$. Dividing the local
+degree bound by $m_v$ proves the assertion on residue degrees,
+including $m_v=1$.
+
+The remaining height assertion follows from \eqref{gap} below
+since $E_j\cap L_{j-1}=E_{j-1}$ by the same fresh inertia at
+$u_j$ ($L_{j-1}$ denotes the normal closure of $E_{j-1}$).
+\end{proof}
+
+\section{Normal closure, local degrees and heights}
+
+Put $N=K^{\rm nor}$, $\Gamma=\Gal(N/\Q)$ and
+$\Sigma=\operatorname{Hom}_{\Q}(K,N)$. For $\tau\in\Sigma$
+write $F_i^\tau$ for the image under any extension of $\tau$.
+It is independent of the extension since $F_i/K$ is normal. Set
+\[
+  L_0=N,\qquad L_j=N\prod_{i\le j,\,\tau\in\Sigma}F_i^\tau,
+  \qquad L=\bigcup_j L_j .
+\]
+Thus $L_j$ and $L$ are the normal closures over $\Q$ of $E_j$
+and $E$, respectively.
+
+\begin{theorem}\label{normal}
+With the choices in the proof of Theorem~\ref{main},
+\[
+    \Gal(L/\Q)\simeq A^\Sigma\rtimes\Gamma
+\]
+where $\Gamma$ permutes the copies through its action on $\Sigma$.
+Every local degree of $L$ is finite. At each rational prime
+$\ell$ unramified in $N$ we have
+\[
+  e_\ell(L)=\operatorname{lcm}_{v\mid\ell}(\N v-1),
+  \qquad f_\ell(L)\le f_\ell(N)g(\ell).
+\]
+For every $x\in L_j\setminus L_{j-1}$ we have
+\begin{equation}\label{gap}
+   2h(x)+\log 2\ \ge\ \frac{\log r_j}{[K:\Q]m_{v_j}},
+           \qquad r_j=\N u_j.
+\end{equation}
+In particular $h(x)\ge H_j$, and $L$ has the Northcott property.
+\end{theorem}
+
+\begin{proof}
+Fix a prime $\mathfrak R$ of $N$ over $r_j$. Exactly one
+$\tau\in\Sigma$ pulls it back to $u_j$. Indeed, identify the
+embeddings with the $\Q$-embeddings into $N_{\mathfrak R}$.
+Those inducing $u_j$ extend uniquely to embeddings of $K_{u_j}$
+over $\Q_{r_j}$, and $K_{u_j}=\Q_{r_j}$. Conversely for each
+$\tau$ there is a prime above $\tau u_j$.
+For this $\tau$ the field $NF_j^\tau/N$ is totally ramified
+of degree $m_{v_j}$ at $\mathfrak R$ since the local base change
+is unramified. All other conjugates at step $j$ are unramified
+there, as is $L_{j-1}/N$ by the choice of $r_j$.
+In particular each new field intersects the compositum of
+all the others and $L_{j-1}$ in $N$. This proves disjointness
+over $N$ inductively and identifies inertia at $\mathfrak R$
+in $L_j/N$ with the single cyclic coordinate $(j,\tau)$.
+
+The splitting over $\Gamma$ is simultaneous at all levels.
+Over $N$ the tensor product of the copies
+$N\otimes_{K,\tau}F_i$ for $i\le j$ and $\tau\in\Sigma$
+is a field and identifies with $L_j$ by multiplication using
+chosen embeddings. An element $\gamma\in\Gamma$ sends
+$b\otimes c$ in copy $(i,\tau)$ to $\gamma(b)\otimes c$
+in copy $(i,\gamma\tau)$. These semilinear maps give a group
+action compatible with inclusion. They transport the cyclic
+coordinates by permutation alone, proving the displayed
+semidirect product.
+
+Locally $L$ is the compositum of finitely many conjugates of
+$E$ and $N$, each of finite local degree. At $\ell$ unramified
+in $N$, fix a completion $N_{\mathfrak P}$. The conjugate
+completions at their designated places $v\mid\ell$ together
+generate over it exactly
+\[
+  N_{\mathfrak P}(\ell^{1/c}),\qquad
+  c=\operatorname{lcm}_{v\mid\ell} m_v .
+\]
+Indeed, every $v$ occurs, the local prescription gives the
+individual radicals, $N_{\mathfrak P}$ contains each $\mu_{m_v}$ and hence $\mu_c$ and
+the integers $c/m_v$ have greatest common divisor one.
+This extension is totally ramified by Eisenstein. All other contributions
+come from indices with $b_i<\ell$. For each such $i$ the
+compositum of its conjugate completions over $N_{\mathfrak P}$
+has exponent dividing $m_{v_i}$. Its inertia has order dividing
+$c$, since each conjugate restricts to a tame abelian extension
+over some $K_v$ with $v\mid\ell$. Tame inertia is cyclic and
+the projections jointly separate elements. This proves the
+ramification formula. Inertia maps onto the group of the radical
+extension, so the subgroup fixing that extension surjects onto
+the cyclic residue quotient over $N_{\mathfrak P}$ and embeds
+in the remaining product. Its exponent divides
+$\prod_{b_i<\ell}m_{v_i}\le g(\ell)$, as desired.
+
+Choose a generator $\rho$ of a new cyclic coordinate $(j,\tau)$
+moving $x$. Such a coordinate exists since they generate
+$\Gal(L_j/L_{j-1})$. At \emph{every} prime $P$ of $L_j$
+above $\tau u_j$ the automorphism $\rho$ is in inertia, by the
+description above. For each place $P$ consider
+\[
+   \frac{|x-\rho x|_P}
+        {\max(1,|x|_P)\max(1,|\rho x|_P)} .
+\]
+Use $|z|_P=(\N P)^{-v_P(z)}$ at finite places and count the
+ordinary complex absolute values twice. The quotient is at
+most two at infinity and at most one at finite places. At
+$P\mid\tau u_j$ it is at most $(\N P)^{-1}$ by reduction,
+using the identical quotient for $1/x$ if $v_P(x)<0$.
+Taking the product and using $h(\rho x)=h(x)$ gives
+\[
+ 2h(x)+\log 2\ \ge\
+ \frac{\sum_{P\mid\tau u_j}\log\N P}{[L_j:\Q]}
+       =\frac{\log r_j}{[K:\Q]m_{v_j}}.
+\]
+The last equality uses the common ramification index $m_{v_j}$
+over $\tau u_j$ in $L_j/\tau K$. Now apply \eqref{height}.
+Each set of bounded height is contained in a finite layer,
+so is finite by Northcott's theorem.
+\end{proof}
+
+The local series of Bombieri and Zannier converges here. Indeed,
+outside the discriminant of $N$ we have $e_\ell(L)\ge\ell-1$,
+so the summand
+\[
+    \frac{\log\ell}{e_\ell(L)(\ell^{f_\ell(L)}+1)}
+      \le \frac{\log\ell}{\ell^2-1}
+\]
+is summable. Thus the sufficient divergence criterion does not
+explain the height bound. See Jenvrin \cite[Criterion 1.1 and
+\S8]{J} for this distinction and earlier examples.
+
+We can impose much stronger height growth without changing
+the local bounds. Given any function $\Phi:\Z_{\ge1}\to\mathbb R_{>0}$,
+put $d_j=[N:\Q](\prod_{i\le j}m_{v_i})^{|\Sigma|}$, known
+before choosing $u_j$. Taking $H_j\ge j\max_{n\le d_j}\Phi(n)$
+gives the Northcott property on $L$ even for the function
+$x\mapsto h(x)/\Phi([\Q(x):\Q])$. This is a separate choice
+of field for each prescribed weight.
+
+\begin{corollary}\label{divisibility}
+For each fixed $a\ge1$, the rational primes $\ell$ for which
+$a\mid f_\ell(L)$ have natural density one. The analogous
+assertion holds for $E/K$ with prime ideals of $K$.
+\end{corollary}
+\begin{proof}
+Infinitely many $m_v$ are multiples of $a$, by splitting in
+$K(\mu_a)/K$. Use $t$ such coordinates. For $E/K$ project each
+to $\Z/a$. For $L/\Q$ first sum each coordinate over $\Sigma$,
+a $\Gamma$-invariant map which extends by zero on $\Gamma$.
+Both yield a quotient $(\Z/a)^t$. Away from its finitely many
+ramified primes, the Frobenius order divides the residue
+degree upstairs, even at primes ramifying upstairs.
+By Chebotarev the density of primes with no generating
+coordinate in this finite quotient is
+$(1-\varphi(a)/a)^t$. Let $t$ tend to infinity.
+\end{proof}
+
+\section{Countably many independent realizations}
+
+The construction allows countably many independent copies with
+the same bounds even on their full compositum. The additional
+point is to fix the local extension at a target each time it
+occurs.
+
+\begin{corollary}
+For every $g$ as in Theorem~\ref{main} there is a family
+$(E^{(a)})_{a\ge1}$ of jointly linearly disjoint realizations
+of the theorem. Their compositum $E^*$ has the Northcott
+property and at every finite $v$ it has ramification index
+$m_v$ and residue degree at most $g(\N v)$. The restriction
+\[
+ q^*:G\longrightarrow\Gal(E^*/K)=\prod_{a\ge1} A
+\]
+has a continuous homomorphic section through $\iota$.
+Off a single arbitrarily sparse set of degree-one places,
+the section takes the diagonal copy of $A_v$ to $\iota_v(A_v)$
+by local reciprocity.
+\end{corollary}
+\begin{proof}
+Enumerate all pairs $(v,a)$ with $m_v>1$ and $a\ge1$. At step
+$j$ apply Lemma~\ref{pair} to the current $v$ with the same
+uniformizer at every occurrence, as in Theorem~\ref{main}. Use the
+cutoffs, fresh auxiliary primes and height inequalities of the theorem, with the current
+$m_v$ in the product of degrees. One may increase the bounds to
+meet prescribed sequences separately within each family, by
+enumerating in nondecreasing order of the sum of the place index
+and $a$. The auxiliary prime is new to all earlier fields.
+This proves joint linear disjointness. The proof of
+Theorem~\ref{normal} only uses freshness of the rational
+auxiliary prime and the local prescriptions, so it gives the
+same height bound for the full tower and its normal closure.
+At a fixed $v$ every occurrence contributes
+the same local field of degree $m_v$. The remaining factors with
+potentially nontrivial local degree are those before the cutoff
+at $\N v$, so the bound on residue degree is unchanged.
+
+Write $u(v,a)$ for the fresh auxiliary prime and
+$b_{v,a}:A_{u(v,a)}\to A_v$ for its surjective inertia map,
+with right inverse $s_{v,a}$ as before. The arrows from $v$
+to $u(v,a)$ have at most one incoming arrow at each vertex.
+Backward paths are finite since norms decrease. Given target
+coordinates $z_{v,a}$, put $x_v=z_{v,1}$ when $v$ has no
+incoming arrow and define recursively
+\[
+      x_{u(v,a)}=s_{v,a}(z_{v,a}-x_v).
+\]
+Each $x_v$ depends on only finitely many target coordinates.
+Since $(q^*\iota x)_{v,a}=x_v+b_{v,a}(x_{u(v,a)})$, this gives
+the asserted section. If a tuple is diagonal at an initial
+vertex and zero elsewhere, all successor values vanish.
+The single exceptional set consists of the auxiliary primes
+in the joint construction. For any one family the original
+section also applies to the arrows carrying its index alone.
+\end{proof}
+
+\section{Two limitations and a consequence}
+
+For the theorem as stated the exceptional set $R$ must be infinite
+for every $K$. Indeed $q\iota$ is surjective because the section
+factors through $\iota$. It acts as the identity on the product
+outside $R$. If $R$ were finite the induced surjection on
+$\prod_{v\in R} A_v$ would be an automorphism, so $q\iota$ would
+be injective. But the diagonal residues of $-1$ form a nontrivial
+kernel element by reciprocity, tameness and splitting at infinity.
+
+Even if one asks only for a quotient indexed by the places
+outside $R$, a related obstruction remains.
+If $K$ has a nontorsion unit, the exceptional set for the local
+section cannot be finite. Otherwise let $\eta$ be such a unit.
+In a totally tame quotient split at infinity, the image of its
+diagonal residue tuple is trivial by reciprocity. Off the
+exceptional set, $q\iota$ is the identity on the corresponding
+product by continuity. The contribution from finitely many
+exceptional places has bounded exponent, say $d$. It would
+follow that $\eta^d-1$ vanishes modulo every other prime, a
+contradiction. The same argument allows arbitrary signs at
+infinity after replacing $d$ by $2d$.
+
+\begin{corollary}
+There is a topological group isomorphism $G\simeq G\times A$.
+\end{corollary}
+\begin{proof}
+Every prime-power cyclic factor in the primary decomposition
+of $A$ occurs infinitely often, since its exact order persists
+along all successors by the coprimality in Lemma~\ref{pair}.
+Thus $A\simeq A\times A$. Apply the splitting of the theorem.
+\end{proof}
+
+\section{Normal bases from the two primes}\label{sec:paired-bases}
+
+The same ray prime can control the integral structure of the extension.
+For general criteria in cyclic Kummer extensions see
+\href{https://doi.org/10.1016/j.jpaa.2009.06.019}{Del Corso and Rossi}.
+Here the base field need not contain the roots of unity. We give
+the conjugate basis elements over the base field itself.
+
+Let $m\ge2$, $M=K(\zeta)$ with $\zeta$ a primitive $m$-th root,
+and $D=\operatorname{Gal}(M/K)\subseteq(\mathbb Z/m)^\times$,
+where $\sigma_d\zeta=\zeta^d$. Take two distinct primes $v,u$
+away from $m$ splitting completely in $M/K$, and a totally positive
+generator $(y)=wW$ with $w\mid v$, $W\mid u$. Impose the congruence
+\begin{equation}\label{eq:paired-close}
+ v_P(y-1)>v_P(m)+\frac{v_P(p)}{p-1}
+            \qquad(P\mid p,\ p\mid m).
+\end{equation}
+This holds for the modulus $m^3\OO_M$ of Lemma~\ref{pair}
+since $2v_P(m)>v_P(p)/(p-1)$. The weaker condition here also
+covers the two small examples below.
+Let $T/K$ be the cyclic field of degree $m$ given by corestriction
+of the Kummer character of $y$, identifying $\zeta$ with $1$.
+Write $J=\mathfrak V\mathfrak U$ for the product of the unique
+primes of $T$ over $v,u$.
+
+\begin{theorem}\label{th:paired-bases}
+Choose $b_d^m=\sigma_d y$ for each $d\in D$.
+For $k\in\mathbb Z$ write $[a]_k$ for the representative of
+$a\bmod m$ in $[k,k+m-1]$. Put
+\[
+ Z_t(k)=\prod_{d\in D} b_d^{[td^{-1}]_k},\qquad
+ A_i(k)=\frac1m\sum_{t\bmod m}\zeta^{it}Z_t(k)
+       \quad(i\bmod m).
+\]
+The $A_i(k)$ form a normal $\mathcal O_K$-basis of $J^k$.
+The trace-dual basis is $A_i(1-m-k)$, in the same order.
+Thus $A_0(0)$ generates a normal integral basis of $T/K$.
+For odd $m$ the choice $k=(1-m)/2$ gives a self-dual normal
+basis of the square root of the inverse different.
+\end{theorem}
+
+\begin{proof}
+At the prime $\sigma_d w$ only $\sigma_d y$ has nonzero
+valuation, and it has valuation one. Thus the Kummer classes
+are independent over $\Z/m$, even for composite $m$. In the
+field $M(b_d:d\in D)$ this gives independent coordinates
+$a_d\in\mathbb Z/m$ acting by $b_d\mapsto\zeta^{a_d}b_d$.
+Hence the lifts $\sigma_h:b_d\mapsto b_{hd}$ exist and form a
+subgroup. These lifts have transfer zero, as one sees by using
+the subgroup itself for coset representatives. On the Kummer
+coordinates the transferred character is $\sum_d d^{-1}a_d$, since
+$\sigma_d^{-1}$ sends $\zeta^{a_d}b_d$ to
+$\zeta^{d^{-1}a_d}b_1$.
+The lifts fix $A_i(k)$ by reindexing $t\mapsto ht$, and a
+Kummer automorphism adds its character value to $i$. Thus the
+displayed elements belong to $T$ and are conjugate.
+
+At either ramified prime, extend the valuation of $T$ normalized
+to have value group $\mathbb Z$. Exactly one $b_d$ has value
+one and all others have value zero, by total ramification in
+$T/K$ and splitting in $M/K$. Hence $A_i(k)$ has value at
+least $k$. At all other places away from $m$ it is integral.
+
+Fix $P\mid p\mid m$. For any $d$, put $h=v_P(\sigma_d y-1)$.
+By \eqref{eq:paired-close}, the local logarithm and exponential
+give an $m$-th root $b$ with $v_P(b-1)=h-v_P(m)$.
+Every other root has distance from $1$ of valuation at most
+this large, since a nontrivial root of unity $\xi$ satisfies
+$v_P(1-\xi)\le v_P(p)/(p-1)$. The normalized Fourier transform
+of each factor of $Z_t(k)$ is therefore integral. Indeed, for
+$c=\zeta^{id}b_d$ it equals
+\[
+ \frac1m\sum_{t\bmod m}\zeta^{it}b_d^{[td^{-1}]_k}
+   =\frac{c^k(\sigma_d y-1)}{m(c-1)} .
+\]
+The normalized transform takes pointwise products to convolution,
+so $A_i(k)$ is integral here as well.
+
+Finally $k'=1-m-k$ gives $Z_t(k)Z_{-t}(k')=1$.
+By orthogonality,
+\[
+ \operatorname{Tr}_{T/K}(A_i(k)A_j(k'))
+   =\frac1m\sum_{t\bmod m}\zeta^{(i-j)t}=\delta_{ij}.
+\]
+The different is $J^{m-1}$ by tame total ramification, so the
+trace dual of $J^k$ is $J^{k'}$. The inclusions just proved
+and the identity pairing give equality of both basis lattices.
+Indeed for $x\in J^k$ the coordinates in the first basis are
+$\operatorname{Tr}_{T/K}(x A_i(k'))\in\OO_K$.
+\end{proof}
+
+\paragraph{Prescribed local bases.}
+At any finite set of places $x$ of $K$ disjoint from $v$, one can
+require splitting and make the bases simultaneously agree with
+the coordinate idempotents modulo $x^a$, for any fixed $a\ge1$.
+Choose $u$ outside the set. At every $P\mid x$ require
+$y-1\in m^2 x^a\mathcal O_{M,P}$ in addition to
+\eqref{eq:paired-close}, increasing the precision if necessary.
+All $b_d$ then have local choices in $1+m x^a\mathcal O_{M,P}$,
+by Hensel's lemma. The independent Kummer coordinates allow
+these choices simultaneously at one place over $P$. The
+local Kummer characters vanish, so corestriction gives splitting
+at $x$. At the chosen place the Fourier formula yields
+$A_i(k)\equiv\delta_{i0}\bmod x^a$ for every $k$, since
+$Z_t(k)\equiv1\bmod m x^a$. Taking conjugates gives the
+coordinate idempotents in the product of the completions.
+
+\subsection{A septic and an octic over a complex cubic}
+\label{sec:tame-pairs}
+
+Take $K=\mathbb Q(\theta)$ with $\theta^3+\theta=1$.
+For $m=7$ take $v=(2)$, inert of norm $8$. For $m=8$ take
+$v=(3,\theta^2-\theta-1)$ of norm $9$. The following choices use
+$u=(q,\theta-r)$ and the reductions $\zeta=\theta^j$ at $w$,
+$\zeta=s$ at $W$.
+\[
+\begin{array}{c|r|r}
+ m&7&8\\ \hline
+ y&1+7\theta(1-\zeta)^2&1-16\theta^6(1-\zeta)\\
+ j&1&5\\
+ q&21374865688416398047&126189968047609\\
+ r&2820721991042705131&36710373235601\\
+ s&14505196509635312569&48939411996401
+\end{array}
+\]
+In each case the indicated reductions kill $y$ and have $\zeta$
+of exact order $m$. The absolute norms of $y$ are respectively
+$8q$ and $9q$, proving $(y)=wW$. These norms can be found by
+taking the product over $\zeta\mapsto\zeta^d$ and then reducing
+via $\theta^3=1-\theta$. The valuations of $y-1$ over $7$ and
+$2$ are $8$ and $17$ respectively, exceeding the thresholds
+$7$ and $16$ of \eqref{eq:paired-close}. The resulting fields
+are cyclic of degrees $7$ and $8$, with conductor $vu$ and
+relative discriminant $(vu)^{m-1}$. All places over $m$ split
+completely.
+
+The two primes are essential even after allowing composita of
+the ordinary ray fields of the individual prime moduli. Indeed,
+the ordinary ray group orders at $v,u,vu$ are respectively
+$(1,3,21)$ and $(1,1,8)$. To see this, $K$ has class number
+one and unit group generated by $-1,\theta$. The order of
+$\theta$ at $v$ is $m$, and at $u$ it is $(q-1)/6$ and $q-1$
+in the respective columns. In the first case $(q-1)/6$ is odd and
+divisible by $7$. In the second case $8\parallel q-1$, so
+$\theta^{(q-1)/2}$ gives $-1$ at both primes. The ray exact
+sequence now gives the three orders in each case.
+
+\paragraph{Verification.}
+The script \texttt{tame\_pairs.gp} checks the primality,
+divisors, local powers, ray groups, splitting and relative
+discriminants. It prints a defining polynomial for each
+$A_0(0)$ by computing $\det(XI-C/m)$, where the matrix of
+multiplication by $mA_0(0)$ in the $M$-basis $Z_s(0)$ of $TM$
+is given by
+\[
+ C_{s+t,s}=\prod_{\substack{d\in D\\
+ [sd^{-1}]_0+[td^{-1}]_0\ge m}}\sigma_d y
+ \qquad(s,t\bmod m).
+\]
+It also evaluates each polynomial in the single-radical
+algebra with $Z_1(0)^m=\prod_d(\sigma_d y)^{[d^{-1}]_0}$,
+checks the trace pairing for $k=0,-\lfloor m/2\rfloor$, and
+computes the cyclic quotient and conductor from the polynomial.
+
+\section{When integral bases pass to subfields}
+
+\begin{proposition}\label{integral}
+Let $E^\circ$ be generated by the $F_j$ indexed by $v_j\notin R$.
+It has ramification index $m_v$ at each $v\notin R$, and its
+finite subextensions over $K$ have normal integral bases with
+generators compatible under trace. If the class number of $K$
+exceeds one, the full $E$ has a biquadratic subextension whose
+ring of integers is not even free over $\OO_K$.
+\end{proposition}
+\begin{proof}
+The indices retained are exactly the initial vertices of the
+chains. Distinct retained pairs have disjoint conductors.
+In any finite compositum of these pairs the tensor product of
+the rings of integers is the full ring of integers. Indeed, after
+localization at each prime all but at most one factor are finite
+\'etale. Their tensor product over the remaining ring is again
+finite \'etale, hence normal, and the generic fiber is a field by
+disjointness. Thus the product of the elements $A_0(0)$ of
+Theorem~\ref{th:paired-bases} is a normal integral basis generator.
+Each factor has trace one by the Fourier formula. These generators
+are therefore compatible under trace when further pairs are added.
+For a subfield take the relative trace of a generator from any
+such finite compositum containing it. The conjugate orbit sums
+give a basis of the subgroup invariants and trace transitivity
+gives independence of the compositum.
+
+Now choose a nonprincipal prime $v$ of odd norm by the prime
+ideal theorem in ideal classes, and follow two arrows
+$v\to u\to w$. Both degrees $m_v,m_u$ are even. The quadratic
+subfields of these two cyclic fields have conductors $vu,uw$,
+respectively, by total ramification. The ideals $vu$ and $uw$
+are principal by taking the norm to $K$ of the corresponding
+ray generators. Their product divided by $u$ gives $vuw$ with
+class $[u]^{-1}=[v]\ne1$.
+
+The two quadratic fields generate a biquadratic extension $B/K$.
+Its inertia at each of $v,u,w$ is cyclic of order two by tameness
+and exponent two. Its relative discriminant is therefore
+$(vuw)^2$. Given a free integral basis $x_1,\ldots,x_4$, the
+determinant $\det(\sigma x_i)_{\sigma\in\Gal(B/K),i}$ would lie
+in $K$ since the regular action of the Klein four group consists
+of even permutations. Its square would generate $(vuw)^2$,
+so the determinant itself would generate $vuw$, a contradiction.
+\end{proof}
+
+\subsection{Two normal bases with a nonfree compositum}
+
+Sharing a ramified prime can prevent normal integral bases from
+passing to a compositum. The following example concerns the
+quadratic conductor pattern alone.
+
+Let $t=\sqrt{-5}$, $K=\mathbb Q(t)$ and $\mathcal O_K=\mathbb Z[t]$.
+Take
+\[
+ v=(3,t-1),\qquad u=(107,t-40),\qquad w=(163,t-22).
+\]
+Use the elements
+\[
+ a=1+8t,\qquad b=-111-32t .
+\]
+The three primes have norms $3,107,163$. The norms of $a,b$
+are $321,17441$, and reduction gives $(a)=vu$, $(b)=uw$.
+All three primes and $vuw$ are nonprincipal, since their norms
+are nonsquares modulo five whereas $x^2+5y^2$ is a square
+modulo five.
+
+For $c=a,b$ the extension $K(\sqrt c)/K$ splits at two by
+$c\equiv1\bmod8\mathcal O_K$ and Hensel's lemma. It has a
+normal integral basis
+\[
+                 \frac{1+\sqrt c}{2},\qquad \frac{1-\sqrt c}{2}.
+\]
+Indeed these conjugates are integral and their discriminant
+is $c$, whose ideal is squarefree. The conductors are therefore
+$vu$ and $uw$. The square classes are independent by their
+valuations at $v$ and $w$. The third quadratic field has conductor
+$vw$, since the valuation at $u$ in $ab$ is even and $u$ is odd.
+
+By the conductor--discriminant formula the biquadratic compositum
+$L$ has relative discriminant $(vuw)^2$. As in
+Proposition~\ref{integral}, nonprincipality of $vuw$ rules out
+a free integral basis.
+
+\paragraph{Reproducibility and scope.}
+The script \texttt{tame\_obstacle.gp} checks nonfreeness from
+a relative integral pseudobasis and verifies the ordinary ray
+groups modulo two in Section~2.1, cyclic of orders three and
+nine respectively. In addition to \texttt{tame\_pairs.gp},
+the standard-library script \texttt{verify\_tame\_section.py}
+recomputes the two absolute norms in Section~\ref{sec:tame-pairs}
+by integer determinants. It tests the right inverse on 2,518
+cyclic maps and 1,140 generators of finite chains and branching
+trees. The simulated orders satisfy the congruence in
+Lemma~\ref{pair} without assuming they come from residue fields.
+These are finite checks. The results on infinite extensions
+rest on the proofs above.
+
+\begin{thebibliography}{9}
+\bibitem{Gras} G.~Gras,
+\href{https://doi.org/10.5802/jtnb.883}{On the structure of the
+Galois group of the Abelian closure of a number field},
+J. Th\'eor. Nombres Bordeaux \textbf{26} (2014), 635--654.
+\bibitem{CF} S.~Checcoli and A.~Fehm,
+\href{https://arxiv.org/abs/2005.10609}{On the Northcott
+property and local degrees}.
+\bibitem{J} J.~Jenvrin,
+\href{https://arxiv.org/abs/2502.07727}{On a local property
+of infinite Galois extensions implying the Northcott property}.
+\end{thebibliography}
+\end{document}
