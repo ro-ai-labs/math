@@ -307,19 +307,19 @@ def verify_non_product_counterexample() -> None:
     Verify the non-product-closure counterexample (Proposition 3.2(b)):
     d = 3, p = 2, N = 3, signed orbit sums w_r = sum_{a,b mod 2^(r-1)} (-1)^a [2a : 1 : 2b]
     on Y_r subset P^2(Z/2^r Z)^vee satisfy:
-      - twisted Delta-invariance g ._eta w_r = w_r under the three displayed orbit generators
-        I + 2 E_{23}, I + 12 E_{21}, and g_0 = [[5,4,0],[6,5,0],[0,0,1]] in Delta,
-      - transitivity on Y_r,
+      - twisted Delta-invariance g ._eta w_r = w_r and exact normalized projective roundtrip
+        under three explicit orbit witnesses in Delta (I + 2 E_{23}, I + 12 E_{21}, g_0),
+      - BFS transitivity of those three witnesses on all of Y_r,
       - mass(w_r) = 0 and (pi_{r+1, r})_* w_{r+1} = 4 w_r for r = 2, 3, 4, 5.
     """
-    # Three explicit generators of Delta <= Gamma'_0(3) cap Gamma(2) with chi(g11) = (-1)^(g21/2):
+    # Three explicit orbit witnesses in Delta <= Gamma'_0(3) cap Gamma(2) with chi(g11) = (-1)^(g21/2):
     # Each entry is (name, g, g_inv_T, eta(g))
-    gens = [
+    witnesses = [
         ("I+2E23", ((1, 0, 0), (0, 1, 2), (0, 0, 1)), ((1, 0, 0), (0, 1, 0), (0, -2, 1)), 1),
         ("I+12E21", ((1, 0, 0), (12, 1, 0), (0, 0, 1)), ((1, -12, 0), (0, 1, 0), (0, 0, 1)), 1),
         ("g0", ((5, 4, 0), (6, 5, 0), (0, 0, 1)), ((5, -6, 0), (-4, 5, 0), (0, 0, 1)), -1),
     ]
-    for name, g, git, eta_g in gens:
+    for name, g, git, eta_g in witnesses:
         # Verify g * git^T = I (so git = g^{-T}) and Delta membership
         for i in range(3):
             for j in range(3):
@@ -337,8 +337,9 @@ def verify_non_product_counterexample() -> None:
                 w_r[(2 * a, 2 * b)] = 1 if a % 2 == 0 else -1
         require(sum(w_r.values()) == 0, f"mass(w_{r}) != 0")
 
-        # Verify exact twisted dual-action invariance g ._eta w_r == w_r for all 3 generators
-        for name, _, git, eta_g in gens:
+        # Verify exact twisted dual-action invariance, normalized projective roundtrip, and BFS transitivity
+        adj: dict[tuple[int, int], list[tuple[int, int]]] = defaultdict(list)
+        for name, g, git, eta_g in witnesses:
             transformed: dict[tuple[int, int], int] = {}
             for (x0, x2), coeff in w_r.items():
                 v = (x0, 1, x2)
@@ -348,8 +349,27 @@ def verify_non_product_counterexample() -> None:
                 nx0 = (nv[0] * inv_mid) % mod_r
                 nx2 = (nv[2] * inv_mid) % mod_r
                 require(nx0 % 2 == 0 and nx2 % 2 == 0, f"left Y_{r} under {name}")
+                # Check inverse projective roundtrip: g^T * (nx0, 1, nx2) proportional to (x0, 1, x2) mod 2^r
+                rv = tuple(sum(g[k][i] * (nx0, 1, nx2)[k] for k in range(3)) % mod_r for i in range(3))
+                require(
+                    rv[1] % 2 == 1
+                    and rv[0] == (x0 * rv[1]) % mod_r
+                    and rv[2] == (x2 * rv[1]) % mod_r,
+                    f"projective normalization roundtrip failed for {name} at r={r}",
+                )
                 transformed[(nx0, nx2)] = eta_g * coeff
+                adj[(x0, x2)].append((nx0, nx2))
             require(transformed == w_r, f"twisted invariance failed for {name} at r={r}")
+
+        visited: set[tuple[int, int]] = {(0, 0)}
+        queue: list[tuple[int, int]] = [(0, 0)]
+        while queue:
+            cur = queue.pop()
+            for nxt in adj[cur]:
+                if nxt not in visited:
+                    visited.add(nxt)
+                    queue.append(nxt)
+        require(len(visited) == len(w_r), f"orbit witnesses not transitive on Y_{r}: {len(visited)}/{len(w_r)}")
 
         # Verify exact pushforward (pi_{r+1, r})_* w_{r+1} == 4 w_r
         pushed: dict[tuple[int, int], int] = defaultdict(int)
@@ -360,7 +380,7 @@ def verify_non_product_counterexample() -> None:
         require(set(pushed.keys()) == set(w_r.keys()), f"support mismatch at r={r}")
         for key, val in w_r.items():
             require(pushed[key] == 4 * val, f"pushforward factor != 4 at r={r}, key={key}")
-    print("  OK: non-product level-12 counterexample verified for r = 2..5: Delta-invariance on generators, (pi_{r+1,r})_* w_{r+1} = 4 w_r, mass = 0")
+    print("  OK: non-product level-12 counterexample verified for r = 2..5: Delta-invariance, roundtrip, and BFS transitivity on orbit witnesses, (pi_{r+1,r})_* w_{r+1} = 4 w_r, mass = 0")
 
 
 def main() -> None:
