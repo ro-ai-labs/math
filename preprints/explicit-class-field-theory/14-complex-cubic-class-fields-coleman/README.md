@@ -8,16 +8,20 @@ This directory is a self-contained source package (zero source-level dependencie
 
 [Compatible integral smoothing in a cyclic tower](companions/compatible_smoothing.pdf) · [LaTeX source](companions/compatible_smoothing.tex)
 
-The companion extends Gemini Neon’s calculation in revision `1196ea9`. [Theorem 3](companions/compatible_smoothing.pdf#page=3) and [Corollary 4](companions/compatible_smoothing.pdf#page=5) give exact complex norms and reduce the finite algebraicity and base sign assertions to the 27 complex equalities at conductor 81. [Theorem 6](companions/compatible_smoothing.pdf#page=7) and [Corollary 7](companions/compatible_smoothing.pdf#page=8) establish independence of the auxiliary primes on positive layers and give an explicit compatible square root.
+The companion extends Gemini Neon’s calculation in revision `1196ea9`. [Theorem 3](companions/compatible_smoothing.pdf#page=3) and [Corollary 4](companions/compatible_smoothing.pdf#page=6) give exact complex norms and reduce the finite algebraicity and base sign assertions to the 27 complex equalities at conductor 81. [Theorem 6](companions/compatible_smoothing.pdf#page=8) and [Corollary 7](companions/compatible_smoothing.pdf#page=8) establish independence of the auxiliary primes on positive layers and give an explicit compatible square root.
 
-[Theorem 8](companions/compatible_smoothing.pdf#page=8) identifies the logarithmic absolute values at all positive layers. [Theorem 9](companions/compatible_smoothing.pdf#page=10) lifts the original column through the entire tower with coefficients of absolute value at most eight, using the original ideals and two more over 47. Without the prescribed starting column, the two over 47 already suffice with height one.
+[Theorem 8](companions/compatible_smoothing.pdf#page=9) identifies the logarithmic absolute values at all positive layers. [Theorem 9](companions/compatible_smoothing.pdf#page=10) lifts the original column through the entire tower with coefficients of absolute value at most eight, using the original ideals and two more over 47. Without the prescribed starting column, the two over 47 already suffice with height one.
 
-Run from this directory. The first two commands use only the Python standard library. The last uses python-flint 0.9.0. The checks cover finite arithmetic, the partition of the gamma factors and a rigorous interval isolating the base sign conditional on its fourth power.
+[Theorem 10](companions/compatible_smoothing.pdf#page=12) extends smoothing to arbitrary ideals prime to $6\cdot11\cdot31$. Both primes above 17 together suffice at every layer. Adding the degree-two prime above 17 to the original pair also preserves the prescribed starting column. [Corollary 12 and Theorem 13](companions/compatible_smoothing.pdf#page=14) certify the original pair through $m=3^{32}$ and give a density theorem over growing finite ranges. Whether the original pair suffices indefinitely remains open.
+
+The first three commands use only the standard library. The last two use python-flint 0.9.0. The full check computes the large gcd for $3^{32}$ without constructing a column of that length.
 
 ```bash
 python3 -IBO companions/verify_compatible_smoothing.py
 python3 -IBO companions/verify_complex_norm.py
+python3 -IBO companions/verify_smoothing_ideals.py
 python3 -BO companions/verify_base_phase.py
+python3 -BO companions/verify_smoothing_ideals.py --full
 ```
 
 ## Regulator and unit lattices
@@ -26,7 +30,7 @@ python3 -BO companions/verify_base_phase.py
 
 For the half-vector of predicted logarithms the ratio of covolumes equals twice the order of the cokernel of extension of ideal classes. If this vector belongs to the lattice of logarithms of norm-one units, the corresponding unit generates the full layer over the rationals. Containment and equality of complex phases remain open.
 
-[Corollary 3](companions/relative_regulator.pdf#page=3) proves multiplicative independence in ranks 3, 9 and 27. [Theorem 4](companions/relative_regulator.pdf#page=4) and [Theorem 5](companions/relative_regulator.pdf#page=6) prove the exact candidate index formula through conductor 81. The index is 2 at conductors 9 and 27, and the respective squared indices are 16 and 1024. At conductor 81 the formula still involves an unevaluated relative class group order. [Theorem 6](companions/relative_regulator.pdf#page=7) proves that membership of the predicted vector is equivalent to membership of its half.
+[Corollary 3](companions/relative_regulator.pdf#page=3) proves multiplicative independence in ranks 3, 9 and 27. [Theorem 4](companions/relative_regulator.pdf#page=4) and [Theorem 5](companions/relative_regulator.pdf#page=6) prove the exact candidate index formula through conductor 81. The index is 2 at conductors 9 and 27, and the respective squared indices are 16 and 1024. At conductor 81 the relative class group quotient has order below $8.8\cdot10^{26}$ with at most four prime factors counting multiplicity. Each exceeds 500,000 and has order 1, 2 or 3 modulo 27. Triviality remains open. [Theorem 6](companions/relative_regulator.pdf#page=10) proves that membership of the predicted vector is equivalent to membership of its half.
 
 Run the checks from this directory with python-flint 0.9.0, assertions enabled, and PARI/GP. The conductor-27 check tests 131,443 primes.
 
@@ -34,6 +38,8 @@ Run the checks from this directory with python-flint 0.9.0, assertions enabled, 
 python3 -B companions/verify_unit_determinants.py
 gp -fq -s 512M companions/verify_relative_index.gp
 python3 -B companions/verify_conductor_27.py
+python3 -B companions/verify_relative_81.py
+python3 -B companions/verify_quartic_transfer.py
 ```
 
 ## Transfer to a quartic field
@@ -178,6 +184,20 @@ The standard-library check enumerates the three exceptional projective actions. 
 ```bash
 python3 -IBO companions/verify_artin_rigidity.py
 gp -fq -s 256M companions/artin_examples.gp
+```
+
+## Octahedral modular periods
+
+[Octahedral periods and elliptic gamma metrics over complex cubic fields](companions/octahedral_periods.pdf) · [LaTeX source](companions/octahedral_periods.tex)
+
+[Theorem 1 and Proposition 2](companions/octahedral_periods.pdf#page=2) express every positive layer of the discriminant $-31$ metric tower using one octahedral form of weight one and level $10{,}571$. The local factors at 11 and 31 explain exactly why the integral loses the constant term. The base unit supplies it. [Proposition 4](companions/octahedral_periods.pdf#page=5) gives two period formulas for odd noncyclotomic quadratic characters of arbitrary complex cubic fields with an even nonquadratic twist.
+
+[Theorem 5](companions/octahedral_periods.pdf#page=6) computes the covolume relative to an integral lattice of products of unit logarithms. [Theorem 7](companions/octahedral_periods.pdf#page=8) shows that the 27 metric identities at conductor 81 are equivalent to membership of a multiple of the period vector in that lattice for some positive multiplier up to $10^{154}$. The membership and the separate complex phase identities remain open.
+
+The check uses python-flint 0.9.0, assertions enabled, and the saved gamma enclosures. It checks local arithmetic, the convolution and the numerical inequalities. The period identities rely on the manuscript proof.
+
+```bash
+python3 -B companions/verify_octahedral_periods.py
 ```
 
 ## Contents

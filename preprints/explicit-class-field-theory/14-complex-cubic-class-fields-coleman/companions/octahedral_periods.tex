@@ -1,0 +1,807 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Octahedral periods and elliptic gamma metrics over complex cubic fields}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\N}{\mathrm N}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Octahedral periods and elliptic gamma metrics\\
+over complex cubic fields}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We express the elliptic gamma metrics in the discriminant
+$-31$ tower using one octahedral weight-one form of level
+$11\cdot31^2$, Siegel functions and a real cyclotomic unit.
+The identity holds at every positive layer. We compute the
+covolume of the modular periods relative to an integral lattice
+of products of logarithms. At conductor $81$ we give a bounded
+denominator criterion for all $27$ proposed metric equalities.
+For a general complex cubic and an odd noncyclotomic quadratic
+character, we give a twisted period formula that also works
+when omitted Euler factors vanish at zero. The arithmetic
+membership condition and the complex phases remain open.
+\end{abstract}
+
+
+\section{The identity}
+
+The quartic transfer \cite{Transfer} and the induction theorem
+\cite{Rigidity} single out an $S_4$ representation in the
+rank-one problem of Paper 14. The same representation, twisted
+by a real quadratic character, is an adjoint. This opens a
+different calculation of the derivatives. A modular integral
+recovers their product with Dirichlet derivatives, and these
+additional derivatives are logarithms of known units.
+
+Put $K=\Q(\theta)$ with $\theta^3+\theta=1$ and let $\chi$ be
+the character of $H=K(\sqrt{-2-\theta})$ over $K$. Write
+$\eta_D$ for the quadratic character of discriminant $D$ and set
+\[
+  \eta=\eta_{341}=\eta_{-11}\eta_{-31},\qquad
+  m=3^n,\quad R=3m,\quad C=341R,\quad T=C^2,\qquad n\ge1 .
+\]
+For $a$ prime to three define $l(a)\in\Z/m$ by
+$a\equiv\pm2^{l(a)}\bmod R$. Write $\xi=\exp(2\pi i/m)$ and
+$\psi(a)=\xi^{l(a)}$. On $K$ we pull back by the norm.
+Use primitive finite $L$-functions unless indicated otherwise.
+On vectors indexed by $\Z/m$ take
+\[
+ \widehat x_b=\sum_j x_j\xi^{jb},\qquad
+ (Sx)_j=x_{j-1},\qquad (x*y)_j=\sum_i x_i y_{j-i}.
+\]
+Thus $S$ acts on Fourier components by $\xi^b$.
+Define the real vector $r$ by
+\[
+ \widehat r_0=4 L'_K(0,\chi),\qquad
+ \widehat r_b=L'_K(0,\chi\psi^b)\quad (b\ne0).
+\]
+Here $r_j=\log|\mathcal A_{R,j}|^2$ with $\mathcal A_{R,j}$
+the $j$-th component of the smoothing companion's
+$\mathcal A_m$, by \cite[Theorem 8]{Smoothing}, using the limit
+formula of Bergeron, Charollois and Garc\'ia \cite{BCG}. The
+four in the constant term comes from excluding the two primes
+over three. We use this normalization only at positive layers.
+
+Let $F=\Q(\zeta_R)^+$, $J=F(\sqrt{341})$, and let $\tau$ be
+the nonidentity automorphism over $F$. Lift the squaring
+action on $F$ to $\sigma$ fixing $\sqrt{341}$. Define
+\[
+ W=\N_{\Q(\zeta_C)/J}(1-\zeta_C),\qquad
+ U=W/\tau W,\qquad u_j=\log|\sigma^j U|.
+\]
+Take $\zeta_C=\exp(2\pi i/C)$. These are units since $C$
+has more than one prime divisor.
+
+Let $f=\sum_{h\ge1}a_h q^h$, $q=\exp(2\pi iz)$, be any
+normalized weight-one newform of Proposition~\ref{lift}
+below with character $\eta_{-11}$. Write
+\[
+ f_j(z)=\sum_{\substack{h\ge1,\ (h,C)=1\\l(h)=j}}\eta(h)a_h q^h.
+\]
+Let $g_{(x,t)}$ denote the Siegel function of Section~\ref{limit}.
+For $z=x+iy$, $d\mu=dx\,dy/y^2$, put
+\begin{equation}\label{period}
+ P_j=-\frac12\int_{\Gamma_0(T)\backslash\HH}
+ y\overline{f(z)}\sum_{a\in(\Z/T)^\times}
+ f_{j-2l(a)}(z)\log|g_{(0,a/T)}(z)|^2\,d\mu .
+\end{equation}
+Only the sum in the integrand needs to descend to this quotient.
+The measure is not divided by the index of the group.
+
+\begin{theorem}\label{identity}
+The integrals converge, are real and satisfy
+\begin{equation}\label{formula}
+ \boxed{\quad P=-u*B(S)(r/2),\qquad
+ B(S)=(1+S^{2l(11)})(1-S^{2l(31)}).\quad}
+\end{equation}
+The shifts of $P$ span the sum-zero hyperplane. In particular
+\eqref{period} and the known constant term determine every $r_j$.
+Summing the entries of $P$ over the three lifts of each label
+gives the corresponding period at the preceding positive layer.
+\end{theorem}
+
+The construction uses the Rankin--Selberg method and the
+Kronecker limit formula. For related uses of weight-one forms
+and units see Stark \cite{Stark} and Zhang \cite{HV}. Here
+the twist is essential, and the two bad local factors determine
+the integral operator $B$. We retain both of them throughout.
+
+
+\section{The octahedral form}
+
+\begin{proposition}\label{lift}
+There is a normalized cuspidal eigenform $f$ of weight one,
+new of level $N=11\cdot31^2=10571$ and character $\eta_{-11}$,
+whose Artin representation $V_f$ satisfies
+\[
+    \rho=\Ind_{K}^{\Q}\chi\simeq \eta\otimes\Ad^0 V_f .
+\]
+This is the smallest conductor of a lift of the octahedral
+projective representation used here. If $D_p(X)$ denotes
+$\det(1-X\operatorname{Fr}_p\mid \rho^{I_p})$ with $I_p$ inertia,
+then
+\[
+                    D_{11}(X)=1+X^2,\qquad D_{31}(X)=1-X^2.
+\]
+\end{proposition}
+\begin{proof}
+The quartic field with polynomial
+$h=x^4+2x^3-5x^2+5x-2$ has group $S_4$ and discriminant
+$-31\cdot11^2$. The computation in \cite[Section 2]{Transfer}
+or \cite[Section 6]{Rigidity} gives
+$\rho=\eta_{-11}\otimes\mathrm{Std}$, where $\mathrm{Std}$
+is the sum-zero part of the permutation representation on
+four letters. Embed $S_4$ into $\operatorname{PGL}_2(\C)$ by
+the rotation group of the cube. Its adjoint is the rotation
+representation $\mathrm{Std}\otimes\operatorname{sgn}$, as
+is seen from traces on rotations of orders $2,3,4$,
+respectively $-1,0,1$. The sign character here is $\eta_{-31}$.
+Complex conjugation interchanges two letters, so every lift is
+odd since a nonscalar involution in dimension two has
+determinant $-1$.
+
+At $11$ we have $h=(x^2+x-3)^2+11(x-1)$, with the quadratic
+irreducible modulo $11$. The residue and ramification degrees
+are both two. Inertia is generated by a double transposition
+and Frobenius swaps the two inertia orbits. Its image in $S_3$
+on the three partitions is a transposition by the cubic
+factorization $(x+2)(x^2-2x+5)$ modulo $11$. Thus it is odd.
+An odd permutation exchanging the two orbits of size two is
+a four-cycle. The decomposition group is cyclic of order four.
+Lift a generator to $\operatorname{diag}(1,i)$ in suitable coordinates.
+The inertia eigenvalues are $1,-1$, giving conductor exponent
+one. Twisting the standard representation by $\eta_{-11}$
+selects the negative eigenspace of the double transposition
+for inertia invariants. Frobenius there has eigenvalues $i,-i$
+up to common sign, giving $D_{11}$.
+
+At $31$ we find $(x+22)^2(x^2+20x+26)$ with the quadratic
+irreducible. Inertia swaps one pair and we can take Frobenius
+swapping the complementary pair. On the plane of inertia
+invariants of $\mathrm{Std}$ it has eigenvalues $1,-1$,
+yielding $D_{31}$ even after the unramified twist.
+The projective local group is a Klein four group. A tame
+generator and a lift of Frobenius can be sent respectively to
+\[
+  \begin{pmatrix}i&0\\0&-i\end{pmatrix},\qquad
+  i\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Indeed $31\equiv-1\bmod4$, and reducing projectively gives
+the required commuting involutions. To see the conjugacy,
+diagonalize the first projective involution. Its centralizer
+consists of the diagonal torus and its antidiagonal coset,
+and a second distinct commuting involution must be antidiagonal.
+The determinant on inertia is trivial. The conductor exponent
+is two and cannot be lowered. Wild inertia in any lift is
+scalar. If trivial, the two distinct tame eigenlines are
+exchanged by Frobenius, so neither can be an inertia-fixed
+line. Nontrivial scalar wild inertia also excludes invariants.
+
+Tate's lifting theorem with specified inertia
+\cite[Theorem 5]{Serre}, \cite[p.~10]{Buzzard} gives a finite
+global lift with these inertia restrictions and no other
+ramification. Its determinant is $\eta_{-11}$ by the restrictions
+at the finite primes. The projective image excludes a reducible
+lift. The Langlands--Tunnell theorem gives the asserted weight-one
+newform \cite{Tunnell}. This also proves minimality, since the
+projective inertia at $11$ is nontrivial.
+\end{proof}
+
+\section{Two evaluations of a modular period}\label{limit}
+
+In this section let $f$ be any normalized cuspidal weight-one
+newform of level $N$, with nebentypus $\nu$ and Artin
+representation $V$. Let $\delta$ be an even character modulo
+$C$ with $C$ divisible by every prime of $N$. Choose $T>1$
+with the same prime divisors as $C$, divisible by $N,C^2$
+and $C\operatorname{cond}\nu$. Use $\lambda=\delta^2$ on
+$(\Z/T)^\times$, extending characters by zero on nonunits.
+Then
+\[
+ f_\delta=\sum_h\delta(h)a_h q^h
+       \in S_1(\Gamma_0(T),\nu\lambda).
+\]
+Indeed finite Fourier inversion writes this twist as a sum
+of $f(z+b/C)$ with coefficients proportional to
+$\sum_t\delta(t)\e(-bt/C)$, where $\e(t)=\exp(2\pi it)$.
+For $\gamma=\left(\begin{smallmatrix}a&b'\\c&d\end{smallmatrix}\right)
+\in\Gamma_0(T)$, moving the translation by $b/C$ across $\gamma$
+leaves a translation by $bd^2/C$ modulo integers. The intervening
+matrix belongs to $\Gamma_0(N)$ with lower right entry congruent
+to $d$ modulo $\operatorname{cond}\nu$. Permuting the coefficients
+contributes $\delta(d)^2$. Rational translations preserve
+cuspidality on the common subgroup.
+
+For $v=(x,t)\in(\Q/\Z)^2$ introduce
+\[
+ Z_v(z,s)=\sum_{h,k\in\Z}'\frac{y^s}{|(h+x)z+k+t|^{2s}},
+\]
+omitting a zero denominator. For $v\ne0$, $0\le x<1$,
+use the Siegel function up to a constant of absolute value one
+\[
+ g_v=q^{(x^2-x+1/6)/2}(1-q^x\e(t))
+ \prod_{h\ge1}(1-q^{h+x}\e(t))(1-q^{h-x}\e(-t)).
+\]
+For $Tv=0$ its $12T$-th power with the usual phase is a modular
+unit on the full level $T$ curve \cite{KL}. We only need
+\begin{equation}\label{kl}
+ Z_v(z,0)=0,\qquad Z_v'(z,0)=-\log|g_v(z)|^2\qquad (v\ne0).
+\end{equation}
+For clarity, Poisson summation in $k$ on the rows $h+x\ne0$
+gives a constant frequency
+\[
+ \frac{\sqrt\pi\,\Gamma(s-1/2)}{\Gamma(s)}y^{1-s}
+ \big(\zeta(2s-1,x)+\zeta(2s-1,1-x)\big)
+\]
+for $x>0$, with the parenthesis replaced by $2\zeta(2s-1)$
+at $x=0$. Its derivative at zero is $2\pi y(x^2-x+1/6)$.
+The nonzero frequencies $j$ vanish at zero with derivatives
+\[
+ |j|^{-1}\exp(-2\pi|j(h+x)|y)\,
+ \e(j((h+x)\Re z+t)).
+\]
+These follow by Mellin integration of the Gaussian and
+$K_{1/2}(w)=\sqrt{\pi/(2w)}e^{-w}$. For $x=0$ the remaining
+row gives $y^s(\zeta(2s,t)+\zeta(2s,1-t))$ with $0<t<1$.
+It vanishes at zero with derivative $-2\log|1-\e(t)|$ by
+the Hurwitz formula at zero and gamma reflection. Summation
+gives \eqref{kl}.
+
+Set
+\begin{align*}
+ \mathcal E_\lambda(z,s)
+ &=\frac12\sum_{\substack{(c,d)\ne(0,0)\\T\mid c}}
+   \lambda(d)\frac{y^s}{|cz+d|^{2s}}
+ =\frac{T^{-2s}}2\sum_{a\bmod T}\lambda(a)Z_{(0,a/T)}(z,s),\\
+ \mathcal I_\delta(s)&=\int_{\Gamma_0(T)\backslash\HH}
+     y f_\delta\overline f\,\mathcal E_\lambda(z,s)\,d\mu .
+\end{align*}
+Here and below terms with zero coefficient can simply be omitted.
+The transformation character of the series is $\bar\lambda$.
+The integral continues meromorphically with the series.
+Indeed at any cusp the shifts of $Z$ are merely permuted under
+$\mathrm{SL}_2(\Z)$. The preceding expansion has polynomial
+growth in $y$ away from poles, locally uniformly in $s$, since
+the nonzero frequencies on nonzero rows decay exponentially.
+For zero shift the exceptional row instead contributes
+$2y^s\zeta(2s)$. The cusp forms decay exponentially in cusp
+coordinates, allowing differentiation at regular points.
+
+\begin{lemma}\label{RS}
+Write $L^{(C)}$ for deletion of the Euler factors at $p\mid C$.
+Then
+\begin{equation}\label{rankin}
+ \mathcal I_\delta(s)=\frac{\Gamma(s)}{(4\pi)^s}
+ L^{(C)}(s,\delta)L^{(C)}(s,\Ad^0 V\otimes\delta).
+\end{equation}
+In particular $\mathcal I_\delta'(0)$ is the integral with
+$\mathcal E_\lambda$ replaced by
+$-\tfrac12\sum_{a\bmod T}\lambda(a)\log|g_{(0,a/T)}|^2$.
+If $\lambda\ne1$, then $\mathcal I_\delta(1)$ is the integral
+with $\mathcal E_\lambda$ replaced by
+\[
+ -\frac{\pi}{2T^2}\sum_{\substack{h,k\bmod T\\h\ne0}}
+ G_\lambda(h)\log|g_{(h/T,k/T)}|^2,\qquad
+ G_\lambda(h)=\sum_{a\bmod T}\lambda(a)\e(ha/T).
+\]
+\end{lemma}
+
+\begin{proof}
+For $\Re s$ large, separating the positive common divisor
+of $c,d$ contributes $L(2s,\lambda)$, computed modulo $T$.
+Primitive bottom rows up to sign parametrize
+$\Gamma_\infty\backslash\Gamma_0(T)$, with $\Gamma_\infty$
+the full stabilizer of infinity. The factor $\lambda(d)$
+cancels the inverse change of character of $y f_\delta\bar f$.
+Unfolding to the strip and integrating in $\Re z$ gives
+\[
+ \frac{\Gamma(s)}{(4\pi)^s}L(2s,\lambda)
+       \sum_{h\ge1}\frac{\delta(h)|a_h|^2}{h^s}.
+\]
+At $p\nmid C$ let $\alpha,\beta$ be the two finite-order
+Frobenius eigenvalues and $X=\delta(p)p^{-s}$. Summing the
+squared absolute values of
+$\sum_{j=0}^k\alpha^{k-j}\beta^j$ with weights $X^k$ gives
+\[
+ \frac{1-X^2}{(1-X)^2(1-\alpha X/\beta)(1-\beta X/\alpha)}.
+\]
+This follows by geometric summation, including the coincident
+case by continuity. The numerator cancels against the local
+factor of $L(2s,\lambda)$, proving \eqref{rankin}.
+
+The derivative follows from \eqref{kl}. For the value at one,
+Poisson summation on the area-one lattice
+$(\Z z+\Z)/\sqrt y$ gives
+\[
+ \pi^{-s}\Gamma(s) Z_v(z,s)=
+ \pi^{s-1}\Gamma(1-s)\sum_{(c,d)\ne(0,0)}
+ \e(ct-dx)\frac{y^{1-s}}{|cz+d|^{2(1-s)}} .
+\]
+This identity uses continuation on both sides. Indeed the dual
+lattice is the original one rotated by a right angle, giving
+the displayed alternating pairing up to a harmless overall sign.
+Split the Gaussian Mellin integral at one and invert the small
+variable by Poisson summation. The dual zero term gives
+$1/(s-1)$ and the omitted primal zero contributes
+$-\mathbf1_{v=0}/s$ on both sides. Grouping by residues gives
+\[
+ \pi^{-s}\Gamma(s)\mathcal E_\lambda(z,s)=
+ \frac{\pi^{s-1}\Gamma(1-s)}{2T^2}
+ \sum_{h,k\bmod T}G_\lambda(h) Z_{(h/T,k/T)}(z,1-s).
+\]
+Since $G_\lambda(0)=0$ for nontrivial $\lambda$, the value
+follows by \eqref{kl}.
+\end{proof}
+
+\subsection*{Arbitrary complex cubic fields}
+
+\begin{proposition}\label{general}
+Let $K'$ have signature $(1,1)$, and let $\chi'$ be quadratic,
+odd at the real place and not the restriction of a Dirichlet
+character. Let $\beta$ be even with $\beta^2\ne1$, and write
+$\rho'=(\Ind_{K'}^{\Q}\chi')\otimes\beta$.
+There are an octahedral weight-one form $f$ independent of
+$\beta$ and an even character $\delta$ with $\delta^2=\beta^2$
+such that, for the levels just specified,
+\begin{align}
+ \mathcal I_\delta'(0)&=A(0)L'(0,\delta)L'_{K'}(0,\chi'\beta),\label{at0}\\
+ \mathcal I_\delta(1)&=
+ \frac{\pi A(1)w_\delta w_{\rho'}}{\sqrt{Q_\delta Q_{\rho'}}}
+     L'(0,\bar\delta)L'_{K'}(0,\overline{\chi'\beta})\ne0.\label{at1}
+\end{align}
+Here $A(s)$ is the product over $p\mid C$ of the reciprocal
+local factors for $\delta$ and $\rho'$, $Q$ is the conductor
+and $w$ the root number for the equation from $s$ to $1-s$.
+In particular \eqref{at1} applies even if $A(0)=0$.
+\end{proposition}
+\begin{proof}
+The induced representation is irreducible. A reducible
+three-dimensional representation has a one-dimensional
+constituent, excluded here by Frobenius reciprocity.
+By \cite[Proposition 7]{Rigidity}, taking the square character
+trivial, $\Ind\chi'=\kappa\otimes\mathrm{Std}$ for an $S_4$
+quotient, with $\kappa$ quadratic. Conjugation is a transposition
+in the quotient and the trace of the induction is $-1$, so
+$\kappa$ is odd. The octahedral embedding, Tate's lift and
+Langlands--Tunnell give $f$ with $\Ad^0 V=\operatorname{sgn}
+\otimes\mathrm{Std}$. Taking
+$\delta=\kappa\operatorname{sgn}\beta$ gives
+$\rho'=\Ad^0 V\otimes\delta$.
+
+Both primitive $L$-functions have simple zeros at zero by
+their functional equations and nonvanishing at one for
+nontrivial finite order Hecke characters. Indeed, writing
+$\Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2)$, their archimedean factors
+are $\Gamma_\R(s)$ and $\Gamma_\R(s)\Gamma_\R(s+1)^2$.
+The pole of $\Gamma(s)$ in \eqref{rankin} gives \eqref{at0}.
+At one the two functional equations supply factors $2$ and
+$2\pi^2$, respectively, besides the root numbers and inverse
+square roots of the conductors. Indeed $\Gamma_\R(2)=1/\pi$ occurs twice.
+Multiplication by $1/(4\pi)$ in \eqref{rankin} leaves $\pi$,
+proving \eqref{at1}. Finite-order Euler
+polynomials cannot vanish at $p^{-1}$.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{identity}]
+Take $\delta=\eta\psi^b$ modulo $C=341R$. Fourier transformation
+of the sum in \eqref{period} gives $f_\delta$ with weight
+$\psi^{2b}(a)=\lambda(a)$, so
+$\widehat P_b=\mathcal I_\delta'(0)$ by Lemma~\ref{RS}.
+This also proves descent and convergence by inversion. At
+$b\ne0$, $\delta$ and $\rho\otimes\psi^b$ have no inertia
+invariants at three. The primitive character underlying
+$\delta$ is ramified at both $11$ and $31$, so by
+Proposition~\ref{lift} the omitted factor at zero is exactly
+\[
+ A(0)=(1+\xi^{2bl(11)})(1-\xi^{2bl(31)}).
+\]
+At $b=0$ the two primitive functions still have simple zeros
+at zero, and $D_{31}(1)=0$ gives $\widehat P_0=0$ by
+\eqref{rankin}.
+
+Grouping residues according to their restriction to $J$ gives
+\[
+ \widehat u_b=\sum_{a\in(\Z/C)^\times}
+    \eta(a)\psi(a)^b\log|1-\zeta_C^a|
+    =-2(L^{(C)})'(0,\eta\psi^b).
+\]
+The second equality follows by pairing $a$ with $C-a$ in the
+Hurwitz formula. For $b\ne0$ this is $-2L'(0,\delta)$. For
+$b=0$ it is $-4L'(0,\eta)$ since $\eta(3)=-1$.
+Equation \eqref{at0} proves \eqref{formula} and hence reality.
+The first factor of $B$ has no zero on the odd-order group,
+and $v_3(31^2-1)=1$ makes $2l(31)$ a generator. Thus only the
+constant component vanishes. The Fourier coefficients on
+characters inflated from a lower positive layer are unchanged.
+This proves the assertion on sums over fibres.
+\end{proof}
+
+\section{An integral comparison}
+
+Write $E=KF$, $M=HF$, $J_0=\Q(\sqrt{341})$ and $G=\langle S\rangle$.
+For $D/D'$ equal to $M/E$ or $J/F$ let
+\[
+ U_D=\OO_D^\times,\quad U^-_{D/D'}=\ker(\N_{D/D'}:U_D\to U_{D'}),
+ \qquad C_D=\Cl(D)/j\Cl(D')
+\]
+with $j$ extension of ordinary ideal classes. Use the lattices
+\[
+ \Delta=\{(\log|\sigma^j v|)_j:v\in U^-_{J/F}\},\qquad
+ \Lambda=\{\ell(w):w\in U^-_{M/E}\},\quad
+ \ell(w)_j=\log|\iota(\sigma^j w)|^2 .
+\]
+On $M$ take $\sigma$ fixing $H$ and squaring on roots of unity
+before restriction to $F$. The embedding $\iota$ is the one
+of Paper 14 over the nonreal root of positive imaginary part,
+taking $\zeta_R+\zeta_R^{-1}$ to $2\cos(2\pi/R)$ and choosing
+the sign of $\sqrt{-2-\theta}$ so the image of
+$(\theta+\theta^2+\sqrt{-2-\theta})/2$ has modulus above one.
+In both definitions the index $j$ runs modulo $m$. Put
+\[
+ \mathcal T=\sum_{x\in\Delta,\ y\in\Lambda}\Z(x*y),\qquad
+ \mathcal P=\Z[G]P .
+\]
+Convolution is taken in $\R[G]$. We will show that $\mathcal T$
+is discrete, an issue for arbitrary sums of products of logs.
+
+\begin{theorem}\label{volume}
+The group $\mathcal T$ is a full lattice and
+\[
+ \boxed{\quad\frac{\covol\mathcal P}{\covol(1-S)\mathcal T}
+       =2^{m-1}|C_J|\,|C_M| .\quad}
+\]
+The two covolumes use the same measure on the sum-zero
+hyperplane. Moreover
+\[
+  P\in\Q\mathcal T\quad\Longleftrightarrow\quad
+  r\in\Q\Lambda .
+\]
+This is a rationality condition. The integer on the right
+of the boxed formula is an index if containment holds.
+\end{theorem}
+
+
+\begin{lemma}\label{index}
+The shifts of $u$ generate a sublattice of $\Delta$ of index
+$I=2^{m+1}|C_J|$, prime to three.
+\end{lemma}
+\begin{proof}
+The field $J_0$ has class number one. The Minkowski bound
+is less than ten, $2,3,7$ are inert and
+$(19+\sqrt{341})/2$ has norm five. In $J/J_0$ only the
+unique prime at three ramifies, and it is totally ramified.
+By the ambiguous class number formula the group of invariant
+classes is trivial. Indeed the ramification product cancels
+the degree, leaving the reciprocal of a unit index.
+A nontrivial $3$-primary subgroup would have a nontrivial
+fixed point under the $3$-group by orbit counting. Hence
+$3\nmid h_J$.
+
+In $J/F$ the primes above $11,31$ ramify. Each is unique
+since $v_3(p^2-1)=1$ for both primes. They are principal
+by extension from $J_0$ and there is no other ramification.
+Also $-1$ is not a unit norm by reduction at $11$, since
+$11^m\equiv3\bmod4$. With $R_D$ denoting a regulator, write
+$D_0=[U_J:U_F U^-_{J/F}]$. The norm and the quotient by
+$\tau$ give
+\[
+ [U_F:\N U_J]=2^m/D_0,\qquad
+ [U^-_{J/F}:(1-\tau)U_J]=2^{m+1}/D_0.
+\]
+Indeed the respective images of $U_F U^-_{J/F}$ are the
+squares in $U_F$ and $U^-_{J/F}$, with ranks $m-1,m$ and
+torsion of order two. By Hilbert 90 the second index counts
+invariant principal ideals modulo those extended from principal
+ideals of $F$, by sending $(v)$ to $v/\tau v$ modulo
+$(1-\tau)U_J$. Invariant ideals modulo extended ideals are
+generated freely modulo two by the two ramified primes, both
+principal. Thus the index equals $4|\ker j|$, the kernel
+accounting for extended ideals that become principal.
+Consequently
+\[
+ R_J/R_F=[U_F:\{\pm1\}\N U_J]\covol\Delta
+         =|\ker j|\covol\Delta .
+\]
+For the first equality add the logarithms in each real pair
+and retain one of the original entries. This change, deleting
+one original entry and its corresponding sum, has determinant
+of absolute value one. The kernel of the log norm is exactly
+$\Delta$ since norm $-1$ is impossible.
+
+Finally $\prod_b L(s,\eta\psi^b)=\zeta_J(s)/\zeta_F(s)$.
+The constant component of $\widehat u$ has the extra factor
+two computed above, so the analytic class number formula gives
+\[
+ |\det(u_{j-i})|=2^{m+1}h_J R_J/(h_F R_F).
+\]
+As $|C_J|=h_J|\ker j|/h_F$, this proves the claim.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{volume}]
+By Lemma~\ref{index},
+\[
+ u*\Lambda\ \subseteq\ \mathcal T\ \subseteq\
+ I^{-1}(u*\Lambda).
+\]
+Since convolution by $u$ is invertible, this proves discreteness
+and full rank. We claim $[\mathcal T:u*\Lambda]=I$. At three
+the displayed inclusions suffice. At every other prime $p$,
+$\Z_p[G]$ is a product of discrete valuation rings and
+$\Lambda\otimes\Z_p$ is free of rank one over this product.
+Indeed the rational representation on $\Q\Lambda$ is regular
+since this holds after extending to $\R$. Each local factor
+is therefore torsion free of rank one. Identify $\Q\Delta$
+with $\Q[G]$ by sending $u$ to $1$, and $\Q\mathcal T$ with
+$\Q\Lambda$ by dividing out convolution by $u$. Locally
+$\mathcal T$ then corresponds to the product of the fractional
+ideal representing $\Delta$ with the free rank-one module.
+Thus the local index is the $p$-part of $[\Delta:\Z[G]u]$,
+as claimed.
+
+Write $a=L'_K(0,\chi)$ and $b=L'(0,\eta)$. The invariant
+lines in $\Lambda,\Delta$ are respectively $a\Z\mathbf1$
+and $b\Z\mathbf1$. Indeed an invariant log vector comes from
+a base unit, since the ratios of its translates to the unit
+are signs and $m$ is odd. The base lattice calculations follow
+from \cite[Theorem 1 and its base case]{Regulator} and
+$h_{J_0}=1$, with $-1$ excluded as a norm in $J_0/\Q$.
+Coordinate sums are norms, so they lie in $a\Z,b\Z$,
+respectively. The latter sums attain $b\Z$ because they
+include $mb$ and $-4b$. Consequently
+\[
+  \mathcal T^G=ab\Z\mathbf1.
+\]
+Indeed the right side is obtained by convolving with a constant
+in $\Lambda$. In the opposite direction the value of an
+invariant vector belongs to $(ab/m)\Z$ by taking sums and
+to $(4ab/I)\Z$ by $I\mathcal T\subseteq u*\Lambda$.
+These two groups intersect in $ab\Z$.
+
+Now put $\mathcal D=\Z[G](u*(r/2))$. By
+\cite[Theorem 1]{Regulator}, cancelling convolution by $u$,
+\[
+  \covol\mathcal D/\covol\mathcal T=2I|C_M|.
+\]
+The shifts generating $\mathcal D$ are independent, so their
+sum generates $\mathcal D^G$. Its value is $-8ab$. Passing
+to the quotient by the constant line therefore divides the
+covolume ratio by eight. On this quotient $B$ gives an
+isomorphism to the real sum-zero hyperplane. Its Jacobian
+cancels, and $B\mathcal D=\mathcal P$. Also
+$B\mathcal T=(1-S)\mathcal T$. Indeed $S^{2l(31)}$ generates
+$G$, while $1+S^{2l(11)}$ has determinant one on the sum-zero
+hyperplane by evaluation of $(X^m-1)/(X-1)$ at $-1$.
+This proves the formula.
+
+Finally $\Q\mathcal T=u*(\Q\Lambda)$. On the sum-zero
+hyperplane $B$ has inverse in $\Q[G]$ by the polynomial
+Euclidean algorithm. Since the constant projection of $r$
+belongs to $\Q\Lambda$, \eqref{formula} proves the last
+equivalence.
+\end{proof}
+
+
+\section{Recognizing all 27 metrics}
+
+At $R=81$ write $A_3=V_3^2$ for the explicit algebraic unit of
+Paper 14. Let $\mathcal H$ be the subgroup of the compact torus
+$\R^{27}/\mathcal T$ generated by the shifts of $P$.
+
+\begin{theorem}\label{test}
+The following are equivalent.
+\begin{enumerate}
+\item All $27$ metric identities $r=\ell(A_3)$ hold.
+\item $P\in(1-S)\mathcal T$.
+\item $kP\in\mathcal T$ for some integer $1\le k\le10^{154}$.
+\item $\mathcal H$ is finite of order at most $10^{308}$.
+\end{enumerate}
+More precisely, if the identities fail, take the first
+$d=3,9,27$ for which summing the error over labels modulo $d$
+gives a nonzero vector. In the corresponding lower torus the
+projected subgroup is either dense in the subtorus of dimension
+$2d/3$ coming from the norm kernel, or finite of order greater
+than $10^{308},10^{930},10^{2777}$ respectively.
+\end{theorem}
+
+\begin{proof}
+Use a subscript $d$ for the layer of size $d$ and write
+$\pi_d x=(\sum_{j\equiv i\bmod d}x_j)_{i\bmod d}$.
+The map preserves convolution and takes the log lattices
+into their counterparts by norms. In particular it induces
+a map of tori since $\pi_d\mathcal T\subseteq\mathcal T_d$.
+We have $\pi_d u=u_d$ by the Fourier formula.
+By \cite[proof of Corollary 11]{Transfer} and the base norm
+identity of Paper 14,
+\[
+ e=r-\ell(A_3),\qquad \|e\|_\infty<5\cdot10^{-156},
+       \qquad\sum_j e_j=0 .
+\]
+Here the enclosure uses the single smoothing at $13$,
+avoiding large integral coefficients in the reconstruction.
+The proposed half-vector is $\ell(V_3)\in\Lambda$. Hence
+(1) implies (2) by \eqref{formula}, and (2) implies both
+(3) and (4).
+
+Suppose $e\ne0$ and choose $d$ as in the statement. In $\R^d$
+let $W_d$ be the kernel of summation to $d/3$, of dimension
+$h=2d/3$. Convolution by $u_d$ identifies the torus at this
+level with the quotient by
+\[
+  L_d=(u_d*)^{-1}\mathcal T_d\supseteq\Lambda_d,
+       \qquad [L_d:\Lambda_d]=I_d .
+\]
+Under this identification the projected period is represented
+by $z=-B(S)\pi_d e/2$ since the algebraic part lies in
+$\Lambda_d$. Thus $0\ne z\in W_d$ and
+\begin{equation}\label{small}
+  \|\pi_d e/2\|_2 < t_d=\frac{27}{4\sqrt d}\,10^{-155}.
+\end{equation}
+The lattice $L_d\cap W_d$ has full rank in $W_d$ since this
+space is the kernel of $1+S^{d/3}+S^{2d/3}$.
+Its rational span is irreducible under $S$ since the
+annihilating polynomial is $\Phi_d$ of degree $h$.
+The identity component of the closure of the subgroup generated
+by the shifts of $z$ is an invariant subtorus. Its tangent
+space is rational for this lattice, so the component is either
+the full subtorus or zero. In the latter case the closed subgroup
+is finite by the closed subgroup theorem.
+
+If the subgroup has finite order $N_d$, the shifts of $z$
+belong to the rational span just described, hence span $W_d$.
+Take $h$ independent shifts. Their lattice is contained in the
+overlattice of $L_d\cap W_d$ of index $N_d$ obtained by
+adjoining all shifts. Both $2l(11)$ and $2l(31)$ are prime
+to three, so the determinant of $B$ on $W_d$ has absolute
+value $\Phi_d(1)\Phi_d(-1)=3$. Applying Hadamard's inequality
+to the shifts \emph{before} applying $B$ gives
+\begin{equation}\label{recognition}
+ N_d > \frac{\covol(L_d\cap W_d)}{3 t_d^h}.
+\end{equation}
+Also $N_d\le k^h$ if (3) holds, by the size of the $k$-torsion
+of this subtorus.
+
+
+Here are details certifying the sizes. Let $c_d=\covol\Lambda_d$,
+with $c_1=a$. Summation takes $\Lambda_d$ onto
+$\Lambda_{d/3}$. Its image contains $3\Lambda_{d/3}$ and the
+lattice of the candidate units below, of index two, by the
+norm identities and \cite[Theorems 4 and 5]{Regulator}.
+At the bottom the sum of $\ell(V_1)$ is $2a$.
+The orthogonal projection onto the repeated lower coordinates
+divides lengths of the sums by $\sqrt3$. Therefore
+\[
+  \covol(\Lambda_d\cap W_d)=3^{d/6}c_d/c_{d/3}.
+\]
+In fact summation takes $L_d$ onto $L_{d/3}$ as well. At
+$d/3=1$ use $u_1=-4b$, $\mathcal T_1=ab\Z$ and
+$L_1=(a/4)\Z$, so $I_1=4$. The image lies in $L_{d/3}$
+by compatibility of convolution and contains $\Lambda_{d/3}$.
+It also contains $9L_{d/3}$ since repeating both log vectors
+in a convolution gives three times each vector upon summation.
+As $3\nmid I_{d/3}$, this proves surjectivity. Comparing the
+two kernels gives
+\[
+  \covol(L_d\cap W_d)=\frac{I_{d/3}}{I_d}
+  \covol(\Lambda_d\cap W_d),\qquad I_{d/3}\ge2^{1+d/3}.
+\]
+We have $a<0.56$ by summing $\ell(V_1)$. The same regulator
+theorems give $c_3=D_3/2$, $c_9=D_9/2$ and
+$c_{27}>D_{27}/(1.76\cdot10^{27})$, where $D_d$ is the
+absolute circulant determinant of the candidate half-vector.
+The enclosures in \cite[Corollary 3]{Regulator} are
+\[
+ 138.36<D_3<138.37,\quad 12556<D_9/10^9<12557,\quad
+ 73319<D_{27}/10^{54}<73321 .
+\]
+
+To bound $I_d$ take any nonzero vector $x$ of $\Delta_d$
+coming from $v$. The integer $v-v^{-1}=v-\tau v$ is nonzero
+and belongs to both ramified primes of $J/F$ at this layer.
+Consequently
+\[
+ \prod_j(2\sinh|x_j|)^2\ \ge\ 341^d,\qquad
+ \|x\|_2\ \ge\ b_d=\sqrt d\,\operatorname{arsinh}(\sqrt{341}/2).
+\]
+The second inequality uses concavity of $\log\sinh$ on the
+positive axis and Cauchy--Schwarz. On a translate of this
+lattice the sum of $\max(1-2\|x\|^2/b_d^2,0)$ is at most
+one. Indeed for the $k>0$ points contributing,
+$k\sum_i\|x_i\|^2\ge\sum_{i<j}\|x_i-x_j\|^2\ge\binom{k}{2}b_d^2$.
+Integrating over a fundamental region gives Blichfeldt's bound
+\[
+ I_d\le\frac{|\det((u_d)_{j-i})|\,\Gamma(2+d/2)}
+                  {(\pi b_d^2/2)^{d/2}} .
+\]
+Evaluating the finite sine sums for $u_d$ by real ball arithmetic
+gives the following strict bounds. The last column uses
+\eqref{recognition} when the subgroup is finite.
+\[
+\begin{array}{c|r|r|r}
+ d & I_d\text{ below} &\covol(\Lambda_d\cap W_d)/I_d
+    \text{ above} & N_d\text{ above}\\ \hline
+ 3 &824 &0.259 &10^{308}\\
+ 9 &5.4\cdot10^9 &87 &10^{930}\\
+ 27 &6.47\cdot10^{33} &1.43\cdot10^{-13} &10^{2777}
+\end{array}
+\]
+In each row the last entry is at least $10^{154h}$.
+Since projection cannot increase finite order, both (3)
+and (4) are impossible. This completes the proof.
+\end{proof}
+
+\subsection*{Reproduction and scope}
+With \texttt{python-flint} 0.9.0 installed, run the following
+command in the companion directory.
+\begin{verbatim}
+python3 -B verify_octahedral_periods.py
+\end{verbatim}
+The script checks local identities, cyclotomic log sums, the
+arithmetic bounds and the convolution using the saved elliptic
+gamma enclosures. For regeneration and the separate unit-index
+checks see \cite{Transfer,Regulator}. It does not evaluate
+a high-level modular integral numerically. The integral identity
+is an analytic theorem. Proving any of the four equivalent
+arithmetic statements of Theorem~\ref{test} remains open.
+Even an exact metric leaves the complex phases to be determined.
+
+
+\begin{thebibliography}{99}
+\bibitem{BCG} N.~Bergeron, P.~Charollois and L.~E.~Garc\'ia,
+\href{https://arxiv.org/abs/2311.04110}{Elliptic units for complex
+cubic fields}.
+\bibitem{Buzzard} K.~Buzzard,
+\href{https://arxiv.org/abs/1205.5077}{Computing weight one
+modular forms over $\C$ and $\overline{\mathbb F}_p$}.
+\bibitem{KL} D.~Kubert and S.~Lang, \emph{Modular Units},
+Grundlehren 244, Springer, 1981.
+\bibitem{Serre} J.-P.~Serre, Modular forms of weight one and
+Galois representations, in \emph{Algebraic Number Fields},
+Durham symposium, Academic Press, 1977.
+\bibitem{Stark} H.~M.~Stark,
+\href{https://people.mpim-bonn.mpg.de/zagier/files-restricted/doi/10.1007/BFb0063941/fulltext.pdf\#page=273}{Class
+fields and modular forms of weight one}, in \emph{Modular Functions
+of One Variable V}, Lecture Notes in Mathematics 601, Springer, 1977, 277--287.
+\bibitem{Tunnell} J.~Tunnell,
+\href{https://doi.org/10.1090/S0273-0979-1981-14936-3}{Artin's
+conjecture for representations of octahedral type},
+Bull. Amer. Math. Soc. \textbf{5} (1981), 173--175.
+\bibitem{HV} R.~Zhang,
+\href{https://arxiv.org/abs/2305.08956}{The Harris--Venkatesh
+conjecture for derived Hecke operators II, a unified Stark conjecture}.
+\bibitem{Smoothing} Paper 14, \emph{Compatible integral smoothing
+in a cyclic tower}, companion manuscript.
+\bibitem{Regulator} Paper 14, \emph{A relative regulator test in
+the discriminant $-31$ tower}, companion manuscript.
+\bibitem{Transfer} Paper 14, \emph{An integral transfer of relative
+units and ideal classes from a complex cubic to a quartic field},
+companion manuscript.
+\bibitem{Rigidity} Paper 14, \emph{Which fields can supply a
+rank-one Artin factor?}, companion manuscript.
+\end{thebibliography}
+\end{document}
