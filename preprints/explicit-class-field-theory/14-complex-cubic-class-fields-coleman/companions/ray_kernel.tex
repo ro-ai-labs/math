@@ -1,0 +1,1114 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\N}{\mathrm N}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\GalQ}{\Gal(\overline{\Q}/\Q)}
+\newcommand{\norm}[1]{\left\lvert#1\right\rvert}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tm}{\mathfrak m}
+\newcommand{\tn}{\mathfrak n}
+\newcommand{\tf}{\mathfrak f}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\hG}{\widehat G}
+\newcommand{\Art}{\operatorname{Art}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\dd}{\partial}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\Om}{\Omega}
+\newcommand{\bmu}{\boldsymbol\mu}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\e}{\mathrm e}
+\title{Entire functions and compatible normal bases\\for signed ray class fields}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix an embedded number field $K$. We construct an entire function of
+exponential type $\pi$, bounded on the real axis, whose values at positive
+integers $m$ generate the ray fields of $m\mathcal O_K$ with all real
+places included. No smaller type with the same boundedness can give
+the same samples. A lattice version realizes all signed moduli and
+their labelled conjugates. Averages over ideals act by arithmetic
+Frobenius and delete the common prime support. After division by the
+degree the generators are compatible under trace and completely normal.
+The functions use arithmetic in cyclotomic algebras over $K$, power
+residue symbols and finite ray groups. We give their analytic germs,
+error bounds and the extent to which the construction uses interpolation.
+For the cubic field of discriminant $-31$, every sample at a multiple
+of nine generates its full ray field even over $\Q$.
+\end{abstract}
+
+\section{What the functions give}
+Let $K\subset\C$ have degree $d$, integer ring $\OO$ and real places
+$\Sigma$. For a nonzero integral ideal $\tm$ and $S\subseteq\Sigma$
+write $G_{\tm,S}$ for the signed ray group, using positivity at $S$.
+We identify it with the Galois group of $L_{\tm,S}/K$ by arithmetic
+reciprocity. A completely normal element of a Galois extension $L/K$
+has a basis of conjugates over every intermediate field, using the
+subgroup fixing that field.
+
+\begin{theorem}\label{main}
+There is an explicitly convergent entire function $H_K$ with
+$|H_K(z)|\le 2\exp(\pi|\Im z|)$ and a system $(y_L)$ for the finite
+abelian extensions of $K$ in $\C$ such that
+\[
+           H_K(m)=[L:K]y_L,\qquad L=L_{m\OO,\Sigma},\quad
+                    m=1,2,\ldots .
+\]
+These values together generate $K^{\ab}$ over $K$.
+For $K\subseteq E\subseteq L$ we have
+\[
+ y_K=1,\qquad \Tr_{L/E}y_L=y_E,\qquad
+ y_L\in\OO_L[1/[L:K]],
+ \qquad y_L\text{ completely normal}.
+\]
+The entire function is a sum of finite geometric progressions of
+exponentials. If an entire function agrees at the positive integers
+and is bounded by $C\exp(\tau|\Im z|)$, then $\tau\ge\pi$.
+\end{theorem}
+
+Theorem~\ref{means} gives a second realization by means on lattices.
+It includes arbitrary ideals, signs and orbit labels, and gives a
+formula for the action of ideals. Theorem~\ref{system} also gives an
+undamped trace system with dimension-independent bounds on all
+principal submatrices of its orbit matrices. Both constructions
+start from the same analytic functions over a slit disc. At integral
+arguments their Taylor coefficients in $w$ at zero belong to $K$.
+Analytic continuation to the marked parameter supplies the algebraic
+values. Theorem~\ref{abs} gives an absolute generation criterion
+for base fields with symmetric Galois group. Its application in
+Corollary~\ref{allnine} includes a degree-$54$ example computed
+from just three inputs.
+
+\paragraph{Relation to explicit class field theory.}
+Kummer constructions of class fields are classical, including
+effective algorithms that use arithmetic in cyclotomic extensions
+\cite[\S4]{FHS}. Existence of compatible completely normal bases
+is known in much greater generality \cite{Lund}. In \cite{Normal}
+we used a finite search for a suitable rational cocycle for each
+cyclic quotient. Here one list independent of the requested modulus
+supplies every character at once. We never choose a defining polynomial,
+a generator or a cocycle for the requested ray field.
+
+The immediate inspiration is the proposed solution framework of Howe,
+Huffman, Kohlmeyer and Kruer \cite{HHKK}. We use the cyclotomic
+exponents of their \S3.5, the transfer formula of their \S4.1,
+the common half-plane and the idea of averaging along ideals. We
+give the needed proofs, using the descent in \cite{Transfer}.
+The changes here are an explicit binomial estimate, normalized finite
+averages over \emph{all} representations of a character at its first
+stage, and two summations of those averages. This avoids taking
+a projection at a pole of a zeta function. The trace and denominator
+statements concern the resulting specific generators.
+
+There is an important limitation in interpreting Theorem~\ref{main}
+in connection with Hilbert's twelfth problem. The scalar function
+interpolates \emph{divisibility tests} on the integers. It uses
+finite ray arithmetic, including conductor calculations, in its
+coefficients. The lattice formula makes that information visible
+as additive frequencies. These are explicit constructions relative
+to class field theory. They do not prove a conjectural reciprocity
+law for elliptic gamma values or the algebraicity of a Stark unit.
+We make no claim that the choice of function is canonical.
+
+\section{A single list of cyclotomic inputs}
+Write $\cR=\varprojlim G_{\tm,S}$, $X=\widehat{\cR}$ its continuous
+character group. Regard its elements as finite order characters
+of the absolute Galois group via reciprocity \cite{Milne}.
+Write $\tf_\chi$ for the finite conductor of $\chi$ and $S_\chi$
+for its set of real signs. Let $c\in\cR$ be complex conjugation
+at the designated embedding if it is real, and the identity otherwise.
+
+If the embedding is real, start with a special input $n=2,u=-1$,
+of character $\lambda$ cutting out $K(i)$. For the ordinary inputs
+take every prime power $n=p^a\ge 2$, put
+$E=K(\zeta_n)$, $\zeta_n=e^{2\pi i/n}$, and
+$\Delta=\Gal(E/K)\subseteq(\Z/n)^\times$. Take
+\[
+ t\in\OO_E[1/p],\qquad \max_{\delta\in\Delta}|\delta t|\le 1/2,
+                         \qquad u=1-t.
+\]
+Only the absolute values over the designated embedding occur in
+this test. List the pairs in order of increasing integer bound on
+$n$, $p^\ell$ and the house of $p^\ell t\in\OO_E$ ($\ell\ge0$
+minimal). Here house means the maximum over all embeddings.
+Use any fixed integral bases and lexicographic tie rule. Each
+bounded list is finite by discreteness of the Minkowski lattice.
+We can also prescribe finitely many ordinary pairs first.
+
+Attach the character
+\begin{equation}\label{transfer}
+ \lambda=\cor_{E/K}\psi,\qquad
+ \psi(\tau)=\tau(u^{1/n})/u^{1/n}\quad(\tau\in\Gal(\overline\Q/E)).
+\end{equation}
+Use ordinary transfer of characters with trivial action on the
+target, after identifying $\mu_n$ with complex roots of unity.
+The displayed root is needed only for the proof. Outside primes
+dividing $n$ and the support of $(u)$, compute
+\[
+             \lambda(\pp)=\prod_{\mathfrak P\mid\pp}
+                   \left(\frac{u}{\mathfrak P}\right)_n.
+\]
+Indeed the cycles of arithmetic Frobenius on the cosets give the
+Frobenii of $E$ at $\mathfrak P$ in the transfer product. The
+factor reduces to $u^{(\N\mathfrak P-1)/n}$, determining it uniquely.
+A common modulus includes all real places and the excluded finite
+primes $\pp$ with exponents $2v_\pp(n)+1$. Local Hensel lifting
+makes the corresponding higher units $n$th powers in $K_\pp$,
+hence trivial under transfer by extension of ideles. At the other
+finite primes the cyclotomic and Kummer extensions are unramified.
+Factoring integral representatives prime to this modulus therefore
+gives the character on a finite ray group. The minimal conductor
+is found by testing descent to divisors of the modulus.
+
+\begin{lemma}\label{all}
+The listed characters generate $X$. Every ordinary input has
+$\lambda(c)=1$.
+\end{lemma}
+\begin{proof}
+For odd $n$ a prime power, every character killed by $n$ comes by
+transfer from $E$. For the $2$-part, at exponent $2^a\ge4$ we
+can use transfer at $2^{a+1}$ and a quadratic character of $K$.
+These are consequences of \cite[Theorem 1]{Transfer}, since the
+local test elements at the doubled exponent are $2^a$th powers.
+At exponent two use $E=K$. The larger level can genuinely be
+needed \cite[\S4]{Transfer}.
+
+By Kummer theory each input character over $E$ has an integral
+representative $\omega\ne0$, after multiplication by an $n$th
+power. Choose $a\in\OO_E[1/p]$ approximating an inverse $n$th
+root of $\omega$ simultaneously at the embeddings above the
+designated embedding of $K$. This is possible by completing the
+targets to a conjugate-compatible vector and rounding in
+$p^{-\ell}\OO_E$ in Minkowski space as $\ell$ tends to infinity.
+Over a real embedding and $n>2$ choose the targets in conjugate
+pairs. For $n=2$ at a real embedding first change the sign of
+$\omega$ if needed, accounting for it by the special input.
+Then $u=\omega a^n$ satisfies the required inequalities. The
+ordinary character at a real embedding is trivial on $c$ by
+positivity for $n=2$, and for $n>2$ because the local extension
+of ideles lands in connected complex multiplicative groups.
+\end{proof}
+
+\section{Binomial approximation and descent}
+Index the list by $i\ge1$. At stage $j$ use all $i\le j$ and set
+\[
+ P_j=\prod_{i\le j} n_i,\qquad
+ N_j=16+4j+4\sum_{i\le j}\lceil\log_2 n_i\rceil .
+\]
+For each ordinary input (suppress $i$), put $N=N_j$ and
+\[
+ c_l=\frac{(1/n)(1/n+1)\cdots(1/n+l-1)}{l!},\qquad
+ f(z)=\sum_{l=0}^N c_l z^l,\quad c_0=1,\qquad u_j=u f(t)^n.
+\]
+\begin{lemma}\label{flat}
+The replacement $u_j$ is in $\OO_E[1/p]$, gives the same Kummer
+character and satisfies $|\delta u_j-1|\le 2^{-N-1}$ for every
+$\delta\in\Delta$.
+\end{lemma}
+\begin{proof}
+The binomial coefficients $(-1)^l\binom{-1/n}{l}$ are integral
+at each prime $q\ne p$ by approximation of $-1/n$ by nonnegative
+integers in $\Z_q$. For $R(z)=1-(1-z)f(z)^n$ the recurrence gives
+\[
+                    R'(z)=(nN+1)c_N z^N f(z)^{n-1}.
+\]
+Thus $R$ has nonnegative coefficients starting in degree $N+1$,
+of sum $R(1)=1$. This gives the estimate and also $f(t)\ne0$.
+\end{proof}
+
+Use the connected parameter domain
+\[
+ \Om=\{|w|<2\}\setminus\{1/2+iy:y\ge0\},\qquad
+ r(w)=\sqrt{1-2w},\quad r(0)=1.
+\]
+Continuation below the cut gives $r(1)=i$. For $a\in\Z/n$ and
+$[\,\cdot\,]_n$ the least nonnegative residue put
+\begin{equation}\label{input}
+ b_{i,a,j}(w)=\prod_{\delta\in\Delta}
+     \big(1+w^j(\delta u_j-1)\big)^{[a\delta^{-1}]_n/n}.
+\end{equation}
+Use the logarithm series at one, valid on the whole disc by
+Lemma~\ref{flat}. For the special input use $b_{i,a,j}(w)=r(w)^{[a]_2}$.
+
+\begin{lemma}\label{action}
+Let $\sigma\in\Gal(\overline\Q/K)$ have cyclotomic multiplier
+$v\in\widehat\Z^\times$. Suppressing $i,j$, we have
+\[
+        \sigma b_a(1)=\lambda(\sigma)^{va} b_{va}(1).
+\]
+On Taylor coefficients at zero the rule is instead
+$\sigma [w^k]b_a=[w^k]b_{va}$.
+\end{lemma}
+\begin{proof}
+For the special input these are the action on $i$ and the rational
+binomial series. For ordinary inputs the Taylor assertion follows
+by reindexing $\delta\mapsto v\delta$. At the endpoint choose lifts
+$s_\delta$ of $\delta$ and initially use the roots $s_\delta R$,
+$R^n=u_j$. Relative to $s_{v\delta}R$ the factor from applying
+$\sigma$ to $s_\delta R$ is
+$\psi(s_{v\delta}^{-1}\sigma s_\delta)^{v\delta}$. Raised to
+$[a\delta^{-1}]_n$ the exponent on $\psi$ becomes $va$ modulo
+$n$. Their product gives exactly the transfer factor, while
+$[va(v\delta)^{-1}]_n=[a\delta^{-1}]_n$. Changing the roots
+multiplies $b_a(1)$ by $\xi^a$ for a fixed $\xi\in\mu_n$.
+Since $\sigma\xi=\xi^v$, the identity persists for the analytic
+choices. This proves the specialization of \cite[(29)]{HHKK}
+used here.
+\end{proof}
+
+\section{One coefficient for every character}
+At stage $j$ let $Y_{p,j}$ be generated by the characters already
+listed with $n_i$ a power of $p$. Put $Y_j=\prod_p Y_{p,j}$,
+$Y_0=\{1\}$. This is an internal direct product. All computations
+with these groups may be done at a common finite ray modulus.
+For every occurring $p$ expand the function of $g\in\cR$
+\begin{equation}\label{kernel}
+ |Y_{p,j}|\prod_{\substack{i\le j\\p\mid n_i}}
+ \left(\frac1{n_i}\sum_{a\bmod n_i}
+                  b_{i,a,j}(w)\lambda_i(g)^a\right)
+\end{equation}
+in characters, with convention $\sum M_\chi\chi(g)$. Replace its
+constant Fourier coefficient by one. Multiply the resulting
+functions over $p$. Retain the coefficient $m_\chi(w)$ of each
+$\chi\in Y_j\setminus Y_{j-1}$, permanently, and put $m_1=1$.
+Equivalently the new part is the product minus its average over
+translations by the annihilator of $Y_{j-1}$. All earlier inputs
+are recomputed to the new precision $N_j$ in \eqref{kernel}.
+No choice among representations of a character is necessary.
+
+Write $j(\chi)$ for the first stage containing $\chi$, and put
+\[
+ C_\chi(w)=
+ \begin{cases}
+ 1 & \chi(c)=1,\\
+ r(w) & \chi(c)=-1.
+ \end{cases}
+\]
+\begin{proposition}\label{bounds}
+For every $j\ge1$ and $w\in\Om$,
+\begin{equation}\label{tail}
+ \sum_{\chi\in Y_j\setminus Y_{j-1}}
+          |m_\chi(w)-C_\chi(w)|<2^{-10-j}.
+\end{equation}
+Each such difference vanishes to order at least $j$ at zero.
+The number $m_\chi(1)$ is integral away from primes dividing
+$\mathrm{ord}(\chi)$, and
+\begin{align*}
+ \sigma m_\chi(1)&=\chi(\sigma)^v m_{\chi^v}(1),&
+ \sigma [w^k]m_\chi&=[w^k]m_{\chi^v}.
+\end{align*}
+\end{proposition}
+\begin{proof}
+At a single prime the coefficient before replacement is the
+average of $\prod_i b_{i,a_i,j}$ over the fibre of
+$(a_i)\mapsto\prod_i\lambda_i^{a_i}$, since each fibre has size
+$\prod_{i:p\mid n_i}n_i/|Y_{p,j}|$ with $i\le j$. This is a
+power of $p$. Each factor at one is integral after inverting $p$,
+by Lemma~\ref{flat} and integrality of roots of monic polynomials.
+Replacing the trivial coefficient by one removes even this possible
+denominator when the $p$-part of $\chi$ is trivial. The product
+over primes has just one combination of primary characters for
+each $\chi$. Multiplication by $v$ on the exponents bijects fibres,
+preserves each stage and gives both actions by Lemma~\ref{action}.
+
+Each product being averaged has the same special factor $C_\chi$
+by Lemma~\ref{all}, including when the $2$-part was replaced.
+After removing this factor the product is the exponential of a
+function vanishing to order at least $j$. Its absolute logarithm
+is at most
+\[
+  2\sum_{i\le j}n_i\,2^{j-N_j-1}\le P_j\,2^{j-N_j}=:\rho_j,
+\]
+by $|\log(1+z)|\le2|z|$ for $|z|\le1/2$ and $\sum n_i\le P_j$
+for integers $n_i\ge2$. The error is at most
+$2\sqrt5\,\rho_j$ for each coefficient, since $|r(w)|\le\sqrt5$.
+There are at most $P_j$ coefficients and
+$2\sqrt5\,P_j^2 2^{j-N_j}<2^{-10-j}$.
+\end{proof}
+
+For a second, absolutely summable family put $a_1=1$ and, for
+$\chi\ne1$, take $\ell_\chi$ the smallest prime dividing its
+order and set
+\begin{equation}\label{damp}
+ d_\chi=\ell_\chi^{-N_{j(\chi)}},\qquad
+ a_\chi(w)=d_\chi w^{j(\chi)}m_\chi(w),\qquad d_1=1.
+\end{equation}
+The same two action rules and integrality statement hold.
+Uniformly on $\Om$ the sum of absolute values over each new
+stage is at most $3P_j 2^{j-N_j}<2^{-10-j}$.
+Thus for both $a_\chi$ and $m_\chi-C_\chi$ truncation through
+stage $J$ costs at most $2^{-10-J}$ in total, and the Taylor
+coefficients through degree $J$ are exact.
+
+\section{Trace systems and complete normality}
+For $L/K$ finite abelian put $G=\Gal(L/K)$, $h=|G|$. Identify
+$\widehat G$ with its inflation in $X$ and write $c$ also for
+its image in $G$. Set
+\[
+ x_{L,g}=\frac1h\sum_{\chi\in\widehat G}m_\chi(1)\chi(g),
+ \qquad
+ y_{L,g}=\frac1h\sum_{\chi\in\widehat G}a_\chi(1)\chi(g)
+ \qquad(g\in G).
+\]
+Write $x_L=x_{L,1}$ and $y_L=y_{L,1}$.
+\begin{theorem}\label{system}
+Both families give trace-compatible completely normal elements
+in $\OO_L[1/h]$, with $x_{L,g}=g x_L$ and $y_{L,g}=g y_L$.
+Moreover
+\[
+ \left|x_{L,g}-\frac{\mathbf1_{g=1}+\mathbf1_{g=c}}2
+               -i\,\frac{\mathbf1_{g=1}-\mathbf1_{g=c}}2\right|
+   <\frac{2^{-10}}h .
+\]
+All singular values of all nonempty principal submatrices of
+$(x_{L,g^{-1}k})_{g,k\in G}$ belong to
+$[1/\sqrt2-2^{-10},1+2^{-10}]$.
+\end{theorem}
+\begin{proof}
+Under $\sigma$ the character values acquire the exponent $v$.
+The action in Proposition~\ref{bounds} and reindexing by $\chi^v$
+give the label $\sigma|_L\,g$. This proves membership and the
+orbit identities. The denominator claim follows from the same
+proposition since each character order divides $h$. Summing over
+a subgroup retains precisely the characters trivial on it and
+changes $1/h$ to the reciprocal quotient order. This proves trace
+compatibility, including trace one. Character orthogonality applied
+to $C_\chi(1)$ and \eqref{tail} gives the displayed approximation.
+
+The full matrix is unitarily diagonalized by the finite Fourier
+transform with eigenvalues $m_\chi(1)$ in some order. On rotation
+by $e^{-i\pi/4}$ its Hermitian part is at least
+$(1/\sqrt2-2^{-10})I$, since the reference values are $1,i$.
+This lower bound and the upper operator norm bound pass to every
+principal compression. Cauchy--Schwarz gives the singular value
+claim. For $y$ the rotated lower bound is multiplied by
+$\min_{\widehat G} d_\chi>0$. For either family the compression
+to a subgroup is the embedding matrix of its orbit, with inverse
+row indexing. Thus the orbit is a basis over the fixed field.
+\end{proof}
+
+There is also a measure description of $x$. On $\cR$ with
+probability Haar measure $dg$ and point masses $\delta_g$ put
+\[
+ \frac{1+r(w)}2\delta_1+\frac{1-r(w)}2\delta_c+
+ \left(\sum_{\chi\in X}(m_\chi(w)-C_\chi(w))\chi(g)\right)dg.
+\]
+The density series is uniformly absolutely convergent. Its Taylor
+coefficients are locally constant and $K$-valued by the action
+rule. At $w=1$ the mass of the coset labelled $g$ in any finite
+quotient is $x_{L,g}$. The atoms explain why bounded conditioning
+is compatible with an infinite system. A summable Fourier series
+alone would have coefficients tending to zero.
+
+\section{A scalar entire function of sharp type}
+Let $b_\chi$ be the positive generator of $\tf_\chi\cap\Z$.
+Use the finite exponential sum
+\[
+ S_b(z)=\frac1b\sum_{-b/2<k\le b/2}\exp(2\pi i k z/b).
+\]
+Define
+\begin{equation}\label{scalar}
+ H(w,z)=\sum_{\chi\in X} a_\chi(w)S_{b_\chi}(z),
+                    \qquad H_K(z)=H(1,z).
+\end{equation}
+This is holomorphic on $\Om\times\C$. The tail after stage $J$
+is bounded by $2^{-10-J}\exp(\pi|\Im z|)$. At integral $z$ the
+Taylor coefficients in $w$ belong to $K$ since $S_b(z)$ is
+rational there and $b_{\chi^v}=b_\chi$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At each positive integer $m$ the sum $S_b(m)$ is the indicator
+of $b\mid m$. Thus $H_K(m)$ retains exactly the characters of
+$G_{m\OO,\Sigma}$. Apply Theorem~\ref{system}. These moduli are
+cofinal since every nonzero integral ideal contains a positive
+integer. The bound follows from \eqref{damp} and $S_1=1$.
+
+For sharpness take the alternating average. Dominated convergence
+and the elementary mean on multiples of $b$ give
+\begin{equation}\label{alternate}
+ \lim_{M\to\infty}\frac1M\sum_{m=1}^M(-1)^m H_K(m)
+     =\sum_{2\mid b_\chi} \frac{a_\chi(1)}{b_\chi}\ne0.
+\end{equation}
+In fact the rotated real parts are strictly positive. There is
+at least one such character since $K(\mu_{2^r})/K$ is abelian
+and ramified above two for large $r$. Locally its absolute
+ramification index is at least $2^{r-1}$ by the Eisenstein
+polynomial of $\zeta_{2^r}-1$, whereas the base indices are fixed.
+Some character is nontrivial on inertia.
+
+If $F$ had the stated bound with $\tau<\pi$, integrate
+$F(z)/\sin(\pi z)$ on the rectangle with vertical sides
+$1/2,M+1/2$ and horizontal sides at heights $\pm T$. For fixed
+$M$ the horizontal integrals vanish as $T\to\infty$. Each
+vertical integral is bounded independently of $M$ by
+$C\int_\R e^{\tau|t|}/\cosh(\pi t)\,dt$. The residues give
+$\sum_{m=1}^M(-1)^m F(m)=O(1)$, contradicting
+\eqref{alternate}. This is optimality for these prescribed
+values, not a lower bound for arbitrary choices of generators.
+\end{proof}
+
+\section{Entire functions on ideal lattices}\label{lattice}
+Here the conductor condition will follow from orthogonality under
+translation. Fix $S\subseteq\Sigma$. For each class in $G_{\OO,S}$
+choose an integral ideal $\bb$, including $\OO$ for the identity.
+Use $B=\bb^{-1}$ and identify $B\otimes_\Z\C$ with $\C^d$ in a
+fixed lattice basis. Write $\e(t)=\exp(2\pi i t)$.
+
+\subsection{The additive spectrum of an ideal character}
+Take $\chi$ with $S_\chi\subseteq S$ and $\tf=\tf_\chi$. On the
+rank-one free $\OO/\tf$-module $B/\tf B$ define
+\[
+ V_{\chi,\bb}(u)=
+ \begin{cases}
+  \chi([(\alpha)\bb])& u\text{ generates }B/\tf B,\\
+  0 &\text{otherwise}.
+ \end{cases}
+\]
+Here $\alpha\in B$ represents $u$ and is positive at $S$.
+Such a nonzero lift exists by lattice approximation, for example
+by adding a large positive rational integer in $\tf B$.
+A generator has exactly the valuations of $B$ at the primes of
+$\tf$, so $(\alpha)\bb$ is integral and coprime to $\tf$.
+Two lifts have ratio congruent to one there to the required orders
+and positive at $S$. This proves independence. For $\tf=\OO$
+the unique residue is a generator. Freeness at every finite
+modulus follows by local principality and the Chinese remainder
+theorem, even for nonprincipal $\bb$.
+
+For an additive character $\xi$ on $B/\tf B$ let $\tilde\xi$ be
+its coordinate lift in $[-1/2,1/2)^d$, so
+$\xi(u)=\e(\langle\tilde\xi,u\rangle)$. Use the entire functions
+\begin{align}
+ D_{B,\tf}(z)&=\frac1{\N\tf}\sum_{\xi\in(B/\tf B)^\vee}
+                           \e(\langle\tilde\xi,z\rangle),\notag\\
+ W_{\chi,\bb}(z)&=\sum_{u\in B/\tf B}
+       V_{\chi,\bb}(u)D_{B,\tf}(z-u)D_{B,\tf}(u-z).\label{interp}
+\end{align}
+All choices of representatives give the same functions. On $B$
+these are respectively the indicator of $\tf B$ and the function
+$V_{\chi,\bb}$. By finite Parseval,
+\[
+ \sum_u|D_{B,\tf}(z-u)|^2
+   =\frac1{\N\tf}\sum_{\xi}
+        |\e(\langle\tilde\xi,z\rangle)|^2
+   \le \exp(2\pi\|\Im z\|_1).
+\]
+Cauchy--Schwarz therefore bounds $|W_{\chi,\bb}(z)|$ by the
+same exponential, independently of the ideal and conductor.
+
+\begin{lemma}\label{primitive}
+Every frequency in $W_{\chi,\bb}$ with nonzero coefficient
+restricts to an additive character of $B$ with exact annihilator
+$\tf_\chi$ as an $\OO$-module element.
+\end{lemma}
+\begin{proof}
+Put $\rho(a)=\chi([(a)])$ on $(\OO/\tf)^\times$, using lifts
+positive at $S$. This is primitive. Otherwise for some proper
+divisor $\mathfrak d\mid\tf$ the character $\chi$ would kill the
+kernel of $G_{\tf,S}\to G_{\mathfrak d,S}$, since that kernel is
+the image of unit residues congruent to one modulo $\mathfrak d$.
+This contradicts minimality of the finite conductor.
+We have $V_{\chi,\bb}(au)=\rho(a)V_{\chi,\bb}(u)$ on the whole
+module. If $\xi$ is trivial on $\mathfrak d B$ for a proper
+divisor, multiplication by a unit residue $a$ congruent to one
+modulo $\mathfrak d$ with $\rho(a)\ne1$ fixes $\xi$. A change
+of variables now kills the finite Fourier coefficient of $V$ there.
+In \eqref{interp} each pair of lifted frequencies contributes
+precisely a multiple of that Fourier coefficient at their
+difference. For $\tf=\OO$ the statement holds for constants.
+\end{proof}
+
+\subsection{Extraction and the action of ideals}
+For functions of $z$ let $M_\Lambda$ average translations by the
+full lattice $\Lambda$, taking the limit over integer boxes
+$[-R,R]^d$ in any fixed basis of $\Lambda$. For rational-frequency
+exponential polynomials this is a finite period average independent
+of the basis. It keeps exactly the frequencies trivial on $\Lambda$.
+The same limits exist for uniform limits on real translates by
+the norm-one bound on the averaging operators.
+
+Put
+\begin{equation}\label{T}
+ T_{\bb,S}(w,z)=\sum_{\chi:\ S_\chi\subseteq S}
+                        a_\chi(w)W_{\chi,\bb}(z).
+\end{equation}
+This finite collection of functions is holomorphic on
+$\Om\times\C^d$. Truncation through stage $J$ gives error at most
+$2^{-10-J}\exp(2\pi\|\Im z\|_1)$. At $z\in B$ the Taylor
+coefficients in $w$ belong to $K$ since powering the character by
+$v$ preserves its conductor and sends each nonzero value of $V$
+to its $v$th power.
+
+For $\tm$ integral and $t\in B$ generating $B/\tm B$, the same
+positive lift rule gives $g=[(\alpha)\bb]\in G_{\tm,S}$.
+Every class occurs. Indeed take an integral ideal $\mathfrak a$
+coprime to $\tm$ in the class, choose $\bb$ representing its
+image in $G_{\OO,S}$, and write $\mathfrak a=(\alpha)\bb$
+with $\alpha$ positive at $S$. Then $\alpha\in B$ gives the desired
+residue.
+
+\begin{theorem}\label{means}
+With these labels, $L=L_{\tm,S}$ and $h=[L:K]$,
+\[
+           (M_{\tm B}T_{\bb,S})(1,t)=h\,g y_L .
+\]
+More generally, for a nonzero integral ideal $\qq$ write
+$\qq\bb=(\beta)\bb'$ with $\bb'$ in our list and $\beta$
+positive at $S$. Let $\tn$ be the largest divisor of $\tm$
+coprime to $\qq$, $E=L_{\tn,S}$ and $\bar g$ the reduced label.
+Then
+\[
+ \av_{u\in\tm B} T_{\bb',S}(1,\beta(t+u))
+          =[E:K]\,[\qq]\,\bar g\,y_E .
+\]
+Here $\av$ is the same box limit. For $\qq$ coprime to $\tm$
+this implements arithmetic Frobenius at $\qq$ on the whole orbit.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{primitive} the first mean keeps exactly
+$\tf_\chi\mid\tm$, for which $V_{\chi,\bb}(t)=\chi(g)$.
+Apply Theorem~\ref{system}. For the second, put $B'=(\bb')^{-1}$.
+Since $\beta B=\qq B'$, the mean keeps exactly
+$\tf_\chi\mid\tm\qq$. If a prime of $\qq$ divides $\tf_\chi$
+the remaining term is zero at $\beta t$, which does not generate
+locally there. The surviving conductors thus divide $\tn$.
+For those characters the lift $\beta\alpha$ represents $\beta t$
+modulo $\tf_\chi B'$ and
+$(\beta\alpha)\bb'=\qq(\alpha)\bb$. Summing gives the formula.
+\end{proof}
+
+Two useful consequences follow. First,
+\[
+      H(w,m)=(M_{m\OO} T_{\OO,\Sigma})(w,1)\qquad(m\ge1)
+\]
+where the second argument on the right is the lattice element
+$1\in\OO$. Thus the scalar samples can also be taken by lattice
+means. Second, replace $a_\chi$ by $m_\chi-C_\chi$ in \eqref{T}.
+The same analytic and error bounds apply to this correction
+series. For each mean in the theorem the result at $w=1$ is
+$h(x_{L,g}-C_{L,g})$ for the first mean, where $C_{L,g}$ is
+the two-point reference in Theorem~\ref{system}. For the second
+replace $L,h,g$ by $E,[E:K],[\qq]\bar g$, respectively.
+
+\subsection{Ordinary point values for every signed modulus}
+Means can also be replaced by evaluation in extra variables.
+For each $S,\bb$ set
+\[
+ U_{\bb,S}(w,z_1,z_2,t)=\sum_{\chi:\ S_\chi\subseteq S}
+  a_\chi(w) D_{\OO,\tf_\chi}(z_1)D_{\OO,\tf_\chi}(z_2)
+                                     W_{\chi,\bb}(t).
+\]
+The bound for $T$ acquires at most the factor
+$\exp(\pi\|\Im z_1\|_1+\pi\|\Im z_2\|_1)$. For any nonzero
+$\tm$ choose two generators $z_1,z_2\in\OO$. Indeed start with
+any nonzero $z_1\in\tm$ and choose $z_2\in\tm$ by the Chinese
+remainder theorem with the exact valuations of $\tm$ at primes
+dividing $(z_1)$. The two $D$ factors then test $\tf_\chi\mid\tm$.
+At $w=1$ and the same $t$ as in Theorem~\ref{means}, the value
+of $U_{\bb,S}$ is $[L:K]g y_L$.
+
+\paragraph{Finite evaluation.}
+For a specified signed modulus one may stop as soon as
+$Y_j$ contains its character group, by Lemma~\ref{all}. Test
+this by inflation to a common modulus. All later stages contribute
+zero to the specified mean or marked point. Thus exact answers
+can be expressed by finite arithmetic with specified branches of
+radicals. This last assertion concerns marked values. For general
+complex arguments the uniform tails are essential. Neither
+enumerating all small elements in the cyclotomic algebras nor
+forming the finite products is proposed as an efficient algorithm.
+
+\section{Arithmetic examples}
+\label{examples}
+\subsection{A redundant multiquadratic block}
+The maximal elementary abelian $2$-quotient of the signed ray group
+of $\Q$ modulo $420\infty$ cuts out $L=\Q(i,\sqrt3,\sqrt5,\sqrt7)$.
+Indeed $420=4\cdot3\cdot5\cdot7$, so the square quotient has
+order $16$ by the Chinese remainder theorem, and the four independent
+quadratic discriminants $-4,12,5,28$ divide $420$.
+Use five successive inputs, counting the sign bit first, followed by
+\[
+                  3/4,\qquad 5/4,\qquad 15/16,\qquad 63/64 .
+\]
+Here $63/64=7(3/8)^2$. At step $j$ recompute all positive inputs
+with truncation $16+8j$. The subgroup orders are $2,4,8,8,16$.
+At step four the input character is the product of the preceding two.
+At step five each of the eight new coefficients therefore averages two
+distinct radical products. For instance the coefficient for $7$ is
+$b_5(1+b_2b_3b_4)/2$, with all factors evaluated at the fifth step.
+
+Run \texttt{python3 -IBO verify\_ray\_kernel.py}.
+The certificate computes the product kernel in the radical basis,
+then compares its Fourier transform with an independent sum over
+all exponent tuples. After retaining first occurrences, the Fourier
+coefficient for a squarefree signed radicand $d$ is $z\sqrt d$,
+where $z>0$ is dyadic and the root is positive or positive imaginary.
+Exact squaring gives
+\[
+           (1-2^{-60})^2<|d|z^2<(1+2^{-60})^2 .
+\]
+Thus every inverse Fourier coefficient differs from its reference
+by less than $2^{-60}$ on every quotient. The common dyadic scale
+$2^{1232}$ clears all denominators in the radical basis.
+The program verifies all $1196$ coset trace identities for the $446$
+strict inclusions among the $67$ subfields, and the arithmetic Frobenius
+congruence for one unramified prime in each of the $16$ classes.
+
+\subsection{A nonprincipal ideal}
+
+Put $s=\sqrt{-5}$, $\mathcal O=\mathbf Z[s]$ and
+$\mathfrak p=(2,1+s)$. We have $\mathfrak p^2=(2)$, and
+$\mathfrak p$ is nonprincipal since $x^2+5y^2=2$ has no integral
+solution. The Minkowski bound $2\sqrt{20}/\pi<3$ shows that
+$\mathcal O$ and $\mathfrak p$ represent all ordinary ideal classes.
+Use the charts $B_0=\mathcal O$ and
+$B_1=\mathfrak p^{-1}=\mathbf Z+\mathbf Z\alpha$, where
+$\alpha=(1+s)/2$. The ideal $\mathfrak a=(\alpha)\mathfrak p$
+has norm three and $\mathfrak a^2=(s-2)$.
+In chart one the coordinates of $\alpha(a+bs)$ are $(-3b,a+b)$,
+an invertible change modulo four.
+
+For modulus $\mathfrak p^4=(4)$ the local unit group is generated
+by $s$ and $1+2s$, of orders four and two, and $s^2\equiv-1$
+modulo four. The global units are $\{\pm1\}$. Since
+$s-2\equiv s(1+2s)\pmod4$, the eight ray characters are given by
+\[
+  \chi([(s)])=(-1)^u,\qquad
+  \chi([(1+2s)])=(-1)^v,\qquad
+  \chi([\mathfrak a])=i^{u+v+2w},\qquad u,v,w\in\{0,1\}.
+\]
+The ray exact sequence gives order eight, so the displayed relations
+suffice. There are two characters of finite conductor $\mathcal O$,
+two of conductor $\mathfrak p^2$ and four of conductor
+$\mathfrak p^4$. In particular the mean over the nonprincipal
+$\mathfrak p^3B_j$ keeps the first four and removes the last four.
+
+Run \texttt{python3 -IBO verify\_ray\_means.py}. Working in
+$\mathbf Z[\zeta_8]$ after clearing denominators, the program
+compares direct interpolation with grouped Fourier coefficients on
+$(\tfrac12 B_j)/4B_j$. It tests all sixteen spectra, $1024$ values
+and $5120$ mean identities for the five moduli $\mathfrak p^k$,
+$0\le k\le4$. The grid distinguishes all frequencies of the product
+kernel since their coordinates are $a/4$ with $-3\le a\le3$.
+The resulting character columns separate respectively $2,2,4,4,8$
+ray classes.
+
+\subsection{Cubic transfer at conductor nine}
+
+We first work out the unmodified radical for a single cubic
+character, before applying Lemma~\ref{flat}. This also gives
+a concrete instance of the finite construction of \cite{Normal}.
+Take $K=\mathbb Q(\theta)$ with $\theta^3+\theta=1$ at the embedding
+$\Im\theta>0$. Work in $F=K[\zeta]$ with $\zeta^2+\zeta+1=0$.
+A prime on an element of $F$ denotes the substitution
+$\zeta\mapsto\zeta^2$ fixing $\theta$, not complex conjugation.
+Set
+\[
+ \omega=\theta^2-\theta\zeta^2,\qquad
+ k=\frac{250+46\theta+146\theta^2+(33+20\theta+4\theta^2)\zeta}{81},
+ \qquad u=\omega k^3,\quad v=u'.
+\]
+Here $\omega\omega'=1$. The factor $k$ is a small-denominator choice bringing
+both Kummer representatives near one. The following check of
+$|u-1|,|v-1|<1/800$ uses only rational arithmetic.
+Write $u-1=P_0+Q_0\zeta$ with $P_0,Q_0\in K$, and put
+$D(a)=N_{K/\mathbb Q}(a)/a$ for $a\ne0$, $D(0)=0$.
+The real embedding of
+\[
+ S=\tfrac12\big(D(2P_0-Q_0)+3D(Q_0)\big)
+\]
+is $|u-1|^2+|v-1|^2$ since the real embedding of $D(a)$ gives
+the squared modulus under the complex embedding. Direct calculation
+gives $N_{K/\mathbb Q}(1/640000-S)>0$, which certifies the claim
+as the two other embeddings are conjugate.
+
+Take $\zeta=\exp(2\pi i/3)$. Let $G=\langle s\rangle$ have order three and $\chi(s)=\zeta$.
+In character coordinates ordered $1,\chi,\chi^2$, take the tensor
+\[
+ J=\begin{pmatrix}1&1&1\\1&v&uv\\1&uv&u\end{pmatrix}.
+\]
+It descends to $K[G\times G]$ since the prime operation
+simultaneously interchanges the last two rows and columns. Each
+primitive character idempotent has coefficient norm one, so
+$\|J-1\|_1\le 6/800+2/800^2<1/128$. For the principal cube
+roots $r_1=u^{1/3}$ and $r_2=v^{1/3}$ the logarithmic average gives
+\[
+ A=(1,r_1r_2^2,r_1^2r_2),\qquad
+ x_j=\tfrac13\left(1+\zeta^j r_1r_2^2+\zeta^{2j}r_1^2r_2\right),
+ \quad j=0,1,2 .
+\]
+Indeed $\log(uv)=\log u+\log v$ in this neighbourhood.
+Directly $J(\eta,\nu)=A(\eta)A(\nu)/A(\eta\nu)$, proving the cocycle identity.
+The $x_j$ are the coefficients at $[s^{-j}]$. They sum to one
+and the orbit array is at coefficient distance at most
+$2/799$ from the identity since the absolute logarithms of
+the two nontrivial entries of $A$ are at most $-\log(1-1/800)$.
+Here coefficient distance means the sum of absolute differences
+in group coordinates.
+
+To see the field and the action, put $b=r_1^2r_2/(k^2k')$.
+Then $b^3=\omega$ and
+\[
+ A(\chi)=k(k')^2/b,\qquad A(\chi^2)=k^2k'b.
+\]
+At $(37,\theta-12,\zeta-10)$ we have $\omega^{12}\equiv26\ne1$, so
+the Kummer character has exact order three. The maps
+\[
+ s(b)=\zeta^{-1}b,\quad s|_F=1,\qquad
+ c(b)=b^{-1},\quad c(\zeta)=\zeta^{-1}
+\]
+commute and generate $\operatorname{Gal}(F(b)/K)$.
+In particular $c$ fixes all $x_j$ and $s x_j=x_{j+1}$ with
+indices modulo three. On this group, transfer to $\langle s\rangle$
+is squaring. Thus the character $g\mapsto g(b)/b$ on $\langle s\rangle$
+transfers to the character taking $s$ to $\zeta$ and $c$ to one.
+The fixed field of $c$ is generated over $K$ by $b+b^{-1}$,
+with polynomial
+\[
+ X^3-3X-(\theta+2\theta^2),\qquad
+ \operatorname{disc}=81\theta^2 .
+\]
+Its conductor divides $9\mathcal O_K$ by conductor--discriminant.
+The orbit matrix differs from the identity by operator norm
+at most $2/799$ by the coefficient bound. Thus it and all its
+principal compressions are invertible, giving complete normality.
+
+Here is a direct conductor and Frobenius check. The class number is one
+by Minkowski's bound. Modulo three the defining cubic has a linear and
+an irreducible quadratic factor. Thus $(\mathcal O_K/3)^\times$ has
+order $16$ and exponent eight, and is generated by $\theta,-1$ since
+$\theta^8=3\theta-2$ and $\theta^4=\theta-\theta^2\ne\pm1\bmod3$.
+For $(\alpha,3)=1$ write
+\[
+ \ell(\alpha)=(\alpha^8-1)/3\bmod3.
+\]
+This homomorphism on units modulo nine is onto the additive group
+$\mathcal O_K/3$ by its values on $1+3a$. Its kernel has order $16$,
+and reduction modulo three identifies this kernel with
+$(\mathcal O_K/3)^\times$. The units of $K$ have image exactly
+$\langle\theta-1\rangle$ under $\ell$, by unit rank one.
+It follows that
+\[
+ \operatorname{Cl}_9(K)\simeq
+   (\mathcal O_K/3)/\langle\theta-1\rangle .
+\]
+Indeed the image of the global units modulo nine also contains
+the kernel of $\ell$ by taking cubes.
+
+For each of the following degree-one primes $(\alpha)$, reduce
+at the indicated values of $\theta,\zeta$. As $q\equiv1\bmod3$,
+$V_q(\chi)=A(\chi)^{q-1}=(uv^2)^{(q-1)/3}$. Its reduction is
+$\zeta^j$, giving arithmetic Frobenius $s^j$.
+\[
+\begin{array}{c|l|rrrr|c|c}
+ q&\alpha&\theta&\zeta&u&v&\ell(\alpha)\text{ in the quotient}&j\\\hline
+ 13&1+2\theta&6&3&5&1&1-\theta^2&0\\
+ 37&1+3\theta&12&10&9&33&-1&1\\
+ 43&1+2\theta+3\theta^2&5&6&14&5&\theta^2&2
+\end{array}
+\]
+The first two classes generate the ray group. The resulting exponent
+on $a+b\theta+c\theta^2$ modulo the unit line is $-a-b-c$.
+To see that the conductor is exactly nine, let $\mathfrak q$ run
+over the two primes above three. Dropping one power at $\mathfrak q$
+would require the character to vanish on the corresponding summand
+of $\mathcal O_K/3\simeq\mathbb F_3\times\mathbb F_9$. The linear
+factor summand contains $\theta^2-\theta-1$, and the quadratic
+factor summand contains $(\theta+1)^2$. The exponent is nonzero
+on each. Hence neither power can be dropped.
+
+All computations are exact in \texttt{verify\_cubic\_c3\_twist.gp}.
+The program also checks the conductor by relative number field
+arithmetic. Each $3^{13}x_j$ is integral by the formula in $b$
+since $b$ is a unit. The tensor fits the finite box of \cite[\S5]{Normal}. There
+$Q=3^{13}$, $M=3^{14}$, $3^{26}J$ has integral coefficients by Fourier inversion,
+and their house is at most $3^{26}\cdot 2\cdot10^8$ since
+$|\theta|<2$, $|k|<13$, $|\omega|<6$ at all embeddings. The script checks
+$3^{26}\cdot 2\cdot10^8<4(2M)^7$. The independent ball computation
+\texttt{verify\_cubic\_c3\_balls.py} also checks all seven nonempty
+principal minors.
+
+
+\subsection{The complete signed sample at nine}\label{full}
+Continue with the cubic and its complex embedding. Prescribe
+the first three ordinary inputs in the list as follows, specifying
+$u_i$ (so $t_i=1-u_i$).
+\[
+ (3,u),\qquad
+ \left(3,\zeta\left(\frac{1-2\zeta}{3}\right)^3\right),\qquad
+ \left(2,-3\left(\frac{1+2\theta}{4}\right)^2\right).
+\]
+The first bound was proved above. For the second,
+$|1-u_2|^2=73/729<1/4$ by multiplication with its conjugate, and for
+the third $N_{K/\Q}(1/4-D(1-u_3))=1096119/16777216>0$. Thus the three inputs
+really occur. Use the actual truncations $N_1=28,N_2=40,N_3=48$
+in \eqref{input}.
+
+The first character $\lambda_1$ is the cubic just calculated.
+The second is transferred from adjoining a cube root of $\zeta$,
+so comes from $K(\mu_9)$ and factors through the ordinary ray
+group modulo nine. Indeed on a prime of norm $q\equiv1\bmod3$
+its exponent is $2(q-1)/3\bmod3$ by the two factors in transfer.
+For $q\equiv-1\bmod3$ it is $(q^2-1)/3\bmod3$ by the single
+degree-two factor. Thus it depends just on $q$ up to sign modulo
+nine. On the primes of norms $13,37$ its exponents are $2,0$,
+whereas the first gives $0,1$. They generate the ordinary dual.
+The remaining input cuts out $K(\sqrt{-3})$ and has the nontrivial
+sign at the real place. Since a single real place adds at most
+a factor of two, we have
+\[
+ G_{9\OO,\Sigma}\simeq C_3\times C_3\times C_2 .
+\]
+The signed levels at one and three have orders one and two by
+the ordinary groups, the unit $-1$ and the third character.
+
+For a degree-one prime $(\alpha)$ of norm $q$ write the three
+values as $(\zeta^{j_1},\zeta^{j_2},(-1)^c)$ and put
+$e=1$ or $-1$ according as $q\equiv1$ or $-1\pmod3$. Then
+$j_2=2(eq-1)/3\bmod3$ and $(-1)^c=e$.
+For either cubic input, at $q\equiv1\pmod3$ reduce
+$(u_i(u_i')^2)^{(q-1)/3}$ at the indicated root of unity.
+At $11$ reduce $u_i^{40}$ in $\F_{121}$, where $\zeta^2+\zeta+1=0$.
+There $u_1=10+4\zeta$ and $u_2=8+2\zeta$.
+At $13$ the displayed square in $u_3$ vanishes modulo the prime,
+so use the equivalent representative $-3$ before reduction.
+The data are
+\[
+\begin{array}{c|l|rr|rrr}
+ q&\alpha&\theta&\zeta&j_1&j_2&c\\\hline
+ 13&1+2\theta&6&3&0&2&0\\
+ 37&1+3\theta&12&10&1&0&0\\
+ 43&1+2\theta+3\theta^2&5&6&2&1&0\\
+ 11&2+\theta&9&\zeta&2&1&1
+\end{array}
+\]
+Call these ideals $\mathfrak p_q$. The first two rows have cubic
+rank two, and the last supplies the sign. In particular
+$\mathfrak p_{13}\mathfrak p_{37}^2\mathfrak p_{43}^2\mathfrak p_{11}$
+has label $(2,2,1)$, whereas
+$\mathfrak p_{13}\mathfrak p_{37}\mathfrak p_{11}$ has label
+$(0,0,1)$ and is ray-equivalent to $(8)$.
+
+For $\alpha$ positive at the real place write
+$\ell(\alpha)=(\alpha^8-1)/3=A+B\theta+C\theta^2\bmod3$.
+The table gives
+\[
+ j_1=-A-B-C,\qquad j_2=C,\qquad
+ (-1)^c\equiv N_{K/\Q}(\alpha)\pmod3.
+\]
+Indeed these homomorphisms on the residue units kill $\theta$,
+which generates the positive unit image since the signed index is $18$ in $16\cdot27$ and $\theta$ has order $24$ modulo nine,
+and agree on the generating prime classes.
+
+Write $3\OO=\mathfrak l\mathfrak r$ in residue degrees one and two.
+For $0\le a,b<3$, $0\le c<2$, the signed conductor of
+$\lambda_1^a\lambda_2^b\lambda_3^c$ has infinity part $c\Sigma$
+and finite part
+\[
+ \mathfrak l^{d_1}\mathfrak r^{d_2},\qquad
+ d_1=\begin{cases}2&a+b\not\equiv0\pmod3,\\c&\text{otherwise},\end{cases}
+ \quad d_2=\begin{cases}2&(a,b)\ne(0,0),\\c&\text{otherwise}.\end{cases}
+\]
+Indeed $\ell(1+3t)=2t$ modulo three. On the linear summand
+generated by $\theta^2-\theta-1$ the two cubic forms agree and
+are nonzero. On the quadratic summand they are independent since
+their common kernel is the line $\langle\theta-1\rangle$,
+which has nonzero projection to the linear summand. There is no
+tame cubic part at three. The quadratic character is the residue
+norm on both factors and is odd at the real place.
+
+Write $B_{i,j}=\sum_{a=1}^{n_i-1}b_{i,a,j}(1)$.
+There are no collisions among the exponent tuples at these stages.
+The exact sample, including the damping of \eqref{damp}, is
+\begin{align*}
+ H_K(9)=1&+3^{-28}B_{1,1}
+ +3^{-40}(1+B_{1,2})B_{2,2}\\
+ &+2^{-48}(1+B_{1,3})(1+B_{2,3})B_{3,3}.
+\end{align*}
+Indeed all the new characters of stage three have even order.
+No later stage contributes. The other conjugates are obtained by
+inserting $\lambda_i(g)^a$ in the sums defining $B_{i,j}$.
+We have $H_K(1)=1$ and $H_K(3)=1+2^{-48}B_{3,3}$.
+
+The PARI/GP script \texttt{verify\_cubic\_full.gp} checks the
+residue symbols, both mixed ideal labels and all eighteen conductors.
+Independently, \texttt{verify\_cubic\_ray\_kernel.py} evaluates
+the three analytic stages with 768-bit complex balls. It separates
+the eighteen conjugates in each system and checks all twelve
+subgroup determinants per system. For example
+\[
+ 1.19399\cdot10^{-13}<|H_K(9)-1|<1.19400\cdot10^{-13}.
+\]
+It tests the truncated trigonometric sum at eighteen integers.
+The complete series is certified by this truncation at divisors
+of nine. The checks at other integers concern only the first three
+stages.
+
+\begin{corollary}\label{outside}
+The field $L=K(H_K(9))$ has degree $18$ over $K$ and satisfies
+$L\cap\Q^{\ab}=\Q(\mu_9)$. In particular the sample is outside
+$K\Q^{\ab}$.
+\end{corollary}
+\begin{proof}
+The ordinary cubic from $\zeta$ together with the quadratic
+character supplies $K(\mu_9)$, since $K$ is non-Galois of prime
+degree and $K\cap\Q^{\ab}=\Q$. Let $M=L\cap\Q^{\ab}$. Its
+Galois group over $\Q$ is a quotient of $\Gal(L/K)$ by
+disjointness. Its maximal $3$-power subextension is unramified
+outside three. Indeed $L/K$ is unramified there, and at each
+rational prime other than three the ramification indices in
+$K/\Q$ are at most two since the discriminant is $-31$.
+By Kronecker--Weber an abelian extension of exponent three
+unramified outside three has degree at most three, since
+$(\Z/3^a)^\times$ is cyclic. Thus $[M:\Q]\le6$, proving equality.
+If $L\subseteq K\Q^{\ab}$, the isomorphism
+$\Gal(K\Q^{\ab}/K)\simeq\Gal(\Q^{\ab}/\Q)$ would give $L=KM$,
+which has degree only six over $K$.
+\end{proof}
+
+
+\section{When the sample already generates over the rationals}
+The distinction between relative and absolute generation matters
+here. There is a simple criterion for the symmetric group.
+
+\begin{theorem}\label{abs}
+Suppose the normal closure $P$ of a degree-$d$ number field $K$
+acts as $S_d$ on its embeddings, $d\ge3$. For a finite abelian
+extension $L/K$, every $z$ with $K(z)=L$ satisfies $\Q(z)=L$
+if and only if $L\not\subseteq K\Q^{\ab}$.
+\end{theorem}
+\begin{proof}
+The point stabilizer is maximal, so $K$ has no proper intermediate
+field other than $\Q$, and $K\cap\Q^{\ab}=\Q$. If $L$ is contained
+in the indicated compositum, Galois correspondence gives $L=KM$
+for a finite abelian $M/\Q$ with $[M:\Q]=[L:K]$. A generator of
+$M$ supplies a counterexample.
+
+We first show that if $L/\Q$ is Galois then $L\subseteq K\Q^{\ab}$.
+Indeed $P\subseteq L$, and $S_{d-1}$ must be abelian as a quotient
+of $\Gal(L/K)$. Thus $d=3$. Put $A=\Gal(L/\Q)$ and
+$Z=\Gal(L/P)$. The conjugates of $\Gal(L/K)$ are abelian,
+contain $Z$ and generate $A$, so $Z$ is central. Take lifts $a,b$
+of two different transpositions. They generate $A$ together with
+$Z$, and $a^2,b^2,(ab)^3$ are central. The commutator
+\[
+             t=ab(ba)^{-1}=(ab)^2(a^2b^2)^{-1}
+\]
+is inverted by both $a$ and $b$. Since $ab$ and $ba$ commute and
+their cubes are equal by conjugacy and centrality, $t^3=1$.
+Thus $\langle t\rangle=[A,A]$ has order three and maps isomorphically
+onto $A_3$. Its intersection with $\Gal(L/K)$ is trivial, giving
+$L=K L^{[A,A]}$ as asserted.
+
+Now suppose $L\not\subseteq K\Q^{\ab}$ and put $E=\Q(z)$.
+Consider a primitive element $\gamma$ of $K$ and its minimal
+polynomial over $E$. Its coefficients lie in $E\cap P$, since
+its roots form a subset of the $d$ conjugates. For $d\ge4$ the
+group $\Gal(P/(P\cap L))$ contains $A_{d-1}$ since $P\cap L$
+is abelian over $K$. Thus it acts transitively on the other
+$d-1$ roots. The subset contains $\gamma$ and is stable under
+this action, so $[L:E]$ is one or $d$. For $d=3$ the only other
+possibility is $[L:E]=2$. Then the quadratic involution would
+move $\gamma$. Together with $\Gal(L/K)$ this would generate a
+strictly larger subgroup of $\operatorname{Aut}_\Q L$. As the
+fixed field of the larger group is strictly smaller than $K$,
+it is $\Q$. This would make $L/\Q$ Galois, which was excluded.
+
+If $[L:E]=d$, then $K,E$ are linearly disjoint. Every embedding
+of $E$ extends fixing $K$ and hence has image in $L$, by normality
+over $K$. The normal closure $F$ of $E$ lies in $L$. It cannot
+contain $K$, since then it would equal $L$. Thus $F\cap K=\Q$.
+As $F/\Q$ is Galois we have
+$[F:\Q]=[KF:K]=[L:K]=[E:\Q]$. It follows that $E=F$ and
+$\Gal(E/\Q)\simeq\Gal(L/K)$ is abelian, also impossible.
+This leaves $E=L$.
+\end{proof}
+
+\begin{corollary}\label{allnine}
+For $K=\Q(\theta)$ as in Section~\ref{full}, every positive
+multiple $m$ of nine satisfies
+\[
+                   \Q(H_K(m))=L_{m\OO,\Sigma}.
+\]
+In particular $\Q(H_K(9))$ has degree $54$, and the samples at
+multiples of nine alone generate $K^{\ab}$ over $\Q$. For $a\ge1$,
+\[
+ G_{3^a\OO,\Sigma}\simeq C_2\times(C_{3^{a-1}})^2,\qquad
+ L_{3^a\OO,\Sigma}\cap\Q^{\ab}=\Q(\mu_{3^a}).
+\]
+\end{corollary}
+\begin{proof}
+The discriminant $-31$ gives $S_3$. Every level divisible by nine
+contains the extension of Corollary~\ref{outside}. Apply
+Theorems~\ref{main} and~\ref{abs} and use cofinality.
+
+For the additional formulas, the class number is one and the
+positive units have rank one. The residue units at three have
+order $16$ with the image of the positive units of order eight,
+by the signed calculation at three. The $3$-part of the residue
+units at $3^a$ identifies by the $3$-adic logarithm with
+$3\OO_3/3^a\OO_3$, where $\OO_3=\OO\otimes\Z_3$.
+Indeed the logarithm and exponential converge on the corresponding
+principal groups and are mutually inverse, preserving the filtration
+since three is unramified. The logarithm of
+$\theta^8=1+3(\theta-1)$ is primitive in $3\OO_3$, since
+$\theta-1$ is nonzero modulo three. Thus the positive unit image
+removes exactly one full cyclic factor from the $3$-part and
+leaves the indicated group. Finally $K(\mu_{3^a})$ lies in this
+signed ray field by the norm on ideals. As in Corollary~\ref{outside},
+the rational abelian intersection has $3$-part unramified away
+from three, hence cyclic, here of exponent dividing $3^{a-1}$.
+Its $2$-part has order at most two. This gives equality by degree.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{FHS} C.~Fieker, T.~Hofmann and C.~Sircana,
+\href{https://msp.org/obs/2019/2-1/obs-v2-n1-p15-p.pdf}{On the
+construction of class fields}, Open Book Ser. \textbf{2} (2019).
+\bibitem{HHKK} W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/2612.02201v1}{Division points and arithmetic
+Frobenius for signed ray class fields}, Hexagon 2612.02201v1,
+15 December 2026.
+\bibitem{Lund} P.~Lundstr\"om,
+\href{https://arxiv.org/abs/2610.22247}{An infinite completely normal
+basis theorem}, 2026.
+\bibitem{Milne} J.~S.~Milne,
+\href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{Class Field Theory},
+course notes.
+\bibitem{Normal} \emph{Compatible completely normal elements in
+all ray class fields}, Paper 14 companion,
+\href{https://github.com/ro-ai-labs/math/blob/4742916/preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions/ray_normal.pdf}{revision 4742916}.
+\bibitem{Transfer} \emph{The dyadic obstruction to transfer of ray
+characters}, Paper 14 companion,
+\href{https://github.com/ro-ai-labs/math/blob/df597a8/preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions/ray_transfers.pdf}{revision df597a8}.
+\end{thebibliography}
+\end{document}

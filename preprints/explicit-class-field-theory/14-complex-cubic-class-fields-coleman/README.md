@@ -153,6 +153,27 @@ gp -fq companions/verify_cubic_c2_twist.gp
 
 [Section 4](companions/ray_transfers.pdf#page=5) gives tame examples over $\mathbf Q(\sqrt{-7})$ that require the extra dyadic level at every power of two from eight onwards. Run `gp -fq companions/verify_ray_transfers.gp` for the first five exponents and check the final PASS.
 
+## Entire functions and compatible normal bases for signed ray class fields
+
+[Research draft](companions/ray_kernel.pdf) · [LaTeX source](companions/ray_kernel.tex)
+
+[Theorem 1](companions/ray_kernel.pdf#page=1) constructs a single entire function $H_K$ for each embedded number field. At every positive integer $m$ its value generates the ray field of $m\mathcal O_K$ with all real places included. The exponential type $\pi$ is sharp for these samples. [Theorem 6](companions/ray_kernel.pdf#page=5) gives trace compatibility and complete normality. [Theorem 8](companions/ray_kernel.pdf#page=7) recovers arbitrary signed ray orbits from ideal averages, including the Frobenius action and the reduction at common primes.
+
+[Sections 8.4 and 9](companions/ray_kernel.pdf#page=11) give three inputs for the full signed level nine over the cubic of discriminant $-31$. The sample at nine generates a field of degree 54 over the rationals. The same absolute generation conclusion holds at every multiple of nine. Theorem 10 gives a general criterion for base fields with symmetric Galois group.
+
+The construction uses finite ray groups, cyclotomic inputs and interpolation of divisibility and residue tests. It draws on [Howe, Huffman, Kohlmeyer and Kruer](https://hexagonmath.org/2612.02201v1). The explicit formula does not establish a reciprocity law for the elliptic gamma values in Paper 14. The algebraic and analytic proofs in the draft are separate from the example checks below.
+
+Use python-flint 0.9.0 for the two ball computations. Check the final PASS lines, including both PARI/GP runs.
+
+```bash
+python3 -IBO companions/verify_ray_kernel.py
+python3 -IBO companions/verify_ray_means.py
+python3 -BO companions/verify_cubic_c3_balls.py
+python3 -BO companions/verify_cubic_ray_kernel.py
+gp -fq companions/verify_cubic_c3_twist.gp
+gp -fq companions/verify_cubic_full.gp
+```
+
 ## Transfer to a quartic field
 
 [An integral transfer of relative units and ideal classes](companions/quartic_transfer.pdf) · [LaTeX source](companions/quartic_transfer.tex)
