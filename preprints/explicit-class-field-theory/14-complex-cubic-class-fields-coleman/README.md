@@ -94,12 +94,15 @@ python3 -IBO companions/verify_prime_exponents.py
 
 [Theorem 6](companions/cm_primitive_elements.pdf#page=6) classifies products of arbitrary nonzero integral powers of nonzero inputs. The only possible loss comes from eight discriminants and $\mathbf Q(\sqrt5)$. [Theorem 8](companions/cm_primitive_elements.pdf#page=8) proves multiplicative independence for nonrational singular moduli under the distinct-field hypothesis. This work concerns the imaginary quadratic case. It does not establish algebraicity for the cubic gamma products.
 
+[Theorem 10](companions/cm_primitive_elements.pdf#page=10) allows several orders from the same CM field. Choose the principal singular moduli, omit zero and multiply any positive powers. Multiplying this product by an explicit sum of quadratic radicals gives an element whose conjugates form a basis over every intermediate field of the full compositum. The proof works for nonabelian Galois groups. The verifier checks 384 determinants for an $S_3\times C_2$ example.
+
 The proof uses Fowler’s two-value theorems and the unconditional exceptional-discriminant alternative of Bilu, Gun and Tron. The Python checks use python-flint 0.9.0. PARI/GP independently checks the last eight ratios, the norm matrix and all 512 signed rank tests.
 
 ```bash
 python3 -BO companions/verify_cm_sums.py
 python3 -BO companions/verify_cm_elementary.py
 python3 -BO companions/verify_cm_products.py
+python3 -BO companions/verify_cm_normal.py
 gp -fq -s 256M companions/verify_cm_independence.gp
 ```
 
