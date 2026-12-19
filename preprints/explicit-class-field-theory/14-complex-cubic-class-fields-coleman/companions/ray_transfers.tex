@@ -54,7 +54,13 @@ and none otherwise. An explicit local element reads each
 coordinate. We give bounds on the number of auxiliary primes
 independent of the exponent, and show that the extra dyadic
 level is necessary even for tame characters of every order
-$2^a\ge8$ over $\Q(\sqrt{-7})$.
+$2^a\ge8$ over $\Q(\sqrt{-7})$. The corrected transfer subgroup is
+the class of zero for $R$-equivalence, connecting the calculation
+to the Brauer group formula of Krashen and Neftin. For prescribed
+abelian torsors we determine the smallest abelian enlargement
+allowing all of them as fibres of one regular cover, the least
+number of generators of its quotient, and the worst case for a
+fixed number of fibres.
 \end{abstract}
 
 \section{The local pairing}
@@ -70,7 +76,8 @@ give an argument for surjectivity of ordinary transfer for odd $p$ and coverage 
 $X_{n/2}(K)$ by transfer and a quadratic term for $p=2$. Here corestriction of characters is dual to extension
 of ideles, with arithmetic reciprocity as in \cite{Milne}. Our
 proof below includes the descent argument we need. We compute
-the cokernel at the original dyadic exponent. The factor specifying
+the cokernel at the original dyadic exponent. Section~\ref{families} compares
+the resulting quotient with \cite{KN}. The factor specifying
 the single possible relation is the classical Grunwald--Wang element
 \cite[Proposition 2.1]{Wang}.
 
@@ -406,12 +413,338 @@ the local generator and the two local signs in the ray groups for
 $a=3,\dots,7$. Run it using PARI/GP and check the final PASS.
 The proof for all $a$ uses the density argument above.
 
+\section{Specializations and transfer}\label{families}
+For a finite abelian group $G$ with trivial Galois action we regard
+$H^1(K,G)$ as continuous homomorphisms into $G$. A label specifies this
+homomorphism, including the identification of its image in $G$.
+A specialization means the fibre of a torsor at a point of its
+\'etale locus. Fibres may be disconnected.
+Write $C_d=\tfrac1d\Z/\Z$. For an infinite field $k$ of characteristic
+zero, write $R_n(k)\subset X_n(k)=H^1(k,C_n)$ for the subgroup of
+differences of the specializations at $1$ and $0$ of classes over
+$k(t)$ unramified at these points. Addition of families makes this a
+subgroup. Its cosets are precisely the $R$-equivalence classes.
+
+Krashen and Neftin \cite[Theorem 1.1 and Lemma 4.1]{KN} already
+give the binary count and relation of Theorem~\ref{ob} for
+$R$-equivalence, via a relative Brauer group. They also obtain
+simultaneous specialization within a class. We identify the subgroup
+by transfer and use the explicit evaluations to study a different
+minimum. Given several labels, what is the least index of a common
+inclusion into a finite abelian group in which one regular cover
+realizes all of them?
+
+\begin{lemma}\label{residues}
+For every $n\ge2$,
+\[
+ R_n(k)=\sum_{d\mid n}\cor_{k(\mu_d)/k}X_d(k(\mu_d)).
+\]
+For number fields and $n=2^a\ge4$ this is
+$\cor_{E/K}X_n(E)+X_2(K)$. For odd prime powers it is $X_n(K)$.
+\end{lemma}
+\begin{proof}
+Over a field containing $\mu_d$, identify $\mu_d$ with $C_d$
+by a primitive root, and write $[u]_d$ for the resulting Kummer
+character. Transferring $[1+t(u-1)]_d$ gives the inclusion from
+right to left. Specialization at a unit commutes with transfer
+along a constant extension, by taking the sum over embeddings.
+
+Conversely, take a family and a geometric finite branch point
+$\alpha$ of inertia order $d$. It is different from $0,1$.
+The inertia map factors through the action on
+$(t-\alpha)^{1/d}$, giving an injection $\mu_d\to C_n$.
+It is equivariant under the absolute Galois group of $k(\alpha)$
+because the target is constant and abelian. Hence $k(\alpha)$
+contains $\mu_d$. Choose the identification with $C_d$ to match
+the inertia map. The transfer from $k(\alpha)(t)$ of
+$[1-t/\alpha]_d$ has exactly this inertia at $\alpha$, since
+over $\bar k(t)$ it is the sum of the conjugate classes and only
+one summand ramifies there. Subtract it once per orbit, matching
+all finite inertia. The remainder is geometrically trivial.
+Indeed over $\bar k(t)$ its Kummer representative has all finite
+valuations divisible by $n$, hence is an $n$th power by
+factorization. The remainder is therefore inflated from $k$ and
+has equal specializations. Transitivity through $k(\mu_d)$ puts
+every subtracted difference on the right.
+
+For $2^a$ each proper-divisor summand is killed by all the
+tests in Theorem~\ref{ob}, since $d_v$ is an $(n/2)$th power.
+Both summands of the stated subgroup occur in the sum.
+The odd case also follows from Theorem~\ref{ob}.
+\end{proof}
+
+Thus equality of the local test vectors is exactly $R$-equivalence.
+This identifies the equivalence relation without choosing a
+representative of a Brauer class. A useful quantitative form of
+interpolation follows.
+
+\begin{proposition}\label{branch}
+Let $G=\bigoplus_j C_{n_j}$ with prime powers $n_j>1$ and put
+$E_j=K(\mu_{n_j})$. Let $\chi_1,\ldots,\chi_m$ be labels with
+$m\ge1$ and prescribe distinct $t_i\in K$. A geometrically connected
+$G$-cover of $\mathbb P^1_K$ with these labels at $t_i$ exists
+exactly when the labels are componentwise $R$-equivalent. It can
+be chosen with at most
+\[
+  1+\max(1,m-1)\sum_j[E_j:K]+(m-1)\#\{j:4\mid n_j\}
+\]
+geometric branch points.
+\end{proposition}
+\begin{proof}
+Necessity follows by a linear change of variable for each pair.
+In each component decompose $\chi_i-\chi_1$ by
+Lemma~\ref{residues} into a transferred Kummer character of
+radicand $u_{ij}\in E_j^\times$ and, if $4\mid n_j$, a quadratic
+character of radicand $v_{ij}\in K^\times$. For $n_j=2$ the first
+term alone suffices. Interpolate these by polynomials $P_j,Q_j$
+of degree $<m$ over the respective fields. Use the constant
+$\chi_1$ plus the transfers of $[P_j]_{n_j}$ and the
+corresponding $[Q_j]_2$ in their components.
+
+We can make every conjugate of each $P_j$ have degree
+$\max(1,m-1)$ and simple roots, with all these zero sets
+pairwise disjoint and avoiding the zeros of every $Q_j$.
+For $m\ge2$ replace $u_{ij}$ by $u_{ij}z_{ij}^{n_j}$ before
+interpolation with independently variable $z_{ij}\in E_j^\times$.
+After extending scalars to $\bar K$, the coordinates at the
+different embeddings are independent since $E_j\otimes_K\bar K$
+splits as a product. Taking powers is dominant, and interpolation
+from $m$ values is a linear isomorphism. The conditions thus
+cut out a nonempty open subset of the parameter space, with
+a rational point over the infinite field $K$. For $m=1$ take
+$P_j=u_{1j}+z_j(t-t_1)$ with generic slope $z_j\in E_j$,
+using the same independence of embeddings.
+
+At a root of $P_j$ only one geometric summand ramifies, with
+inertia the whole $j$th factor. These inertia groups generate
+$G$, which proves geometric connectedness. Counting all possible
+finite roots and infinity gives the bound.
+\end{proof}
+
+\section{The smallest common abelian group}\label{minindex}
+For the same labels minimize $[B:h(G)]$ over finite abelian
+groups $B$ and injections $h:G\to B$ for which a geometrically
+connected $B$-cover realizes all $h\chi_i$ at the prescribed points.
+Use the same injection at every point. A $G$-field at a point then
+becomes a product of $[B:h(G)]$ copies of that field.
+
+Write $\D_a$ for the noncyclic places at exponent $2^a$, taking
+$\D_1=\D_2=\varnothing$. These sets increase with $a$.
+For any $v$ occurring, the local cyclotomic image in $\Z_2^\times$
+is $\langle-1\rangle\times(1+2^{s_v}\Z_2)$. Indeed a closed subgroup
+omitting $-1$ injects into the procyclic positive quotient and
+could have no noncyclic finite image. The positive part is open.
+Thus $v\in\D_a$ exactly when $a>s_v$, and we can use the same
+element
+\[
+ x_v=2+\zeta_{2^{s_v}}+\zeta_{2^{s_v}}^{-1}\in K_v^\times
+\]
+at all these levels. For $\psi$ a label write $\psi_v(x)$ for
+evaluation by local reciprocity. In $V(G)=G/2G$ form two flags
+\[
+ F_a(G)=\operatorname{im}(G[2^a]\to V(G)),\qquad
+ W_a=\left\langle (\chi_i-\chi_1)_v(x_v)\bmod 2G:
+     v\in\D_a,\ 1\le i\le m\right\rangle_{\F_2}.
+\]
+Here $F_0(G)=0$. Write $F_a=F_a(G)$ and put
+\[
+ k_a=\dim(W_a\cap F_a)-\dim(W_a\cap F_{a-1})\qquad(a\ge1).
+\]
+Only exponents present among the elementary divisors of $G$
+can contribute.
+
+\begin{theorem}\label{minimum}
+The least index is $2^{\sum_a k_a}$. The isomorphism type of
+every minimizing $B$ is obtained from $G$ by replacing precisely
+$k_a$ summands $C_{2^a}$ by $C_{2^{a+1}}$ at each $a$, simultaneously.
+There is a minimizing inclusion with elementary abelian quotient.
+\end{theorem}
+\begin{proof}
+A homomorphism $h:G\to B$ sends the labels into a single
+$R$-class precisely when its reduction $\bar h$ satisfies
+\begin{equation}\label{flagtest}
+ \bar h W_a\subset F_{a-1}(B)\qquad\text{for all }a.
+\end{equation}
+Indeed, on a cyclic factor of order $2^b$ the test at $v\in\D_b$
+multiplies the value at $x_v$ by $2^{b-1}$, so reads exactly
+its parity. Every factor with $b\ge a$ must therefore vanish
+modulo two on $W_a$. Conversely take $a=b$ for each factor,
+using Lemma~\ref{residues}. Odd factors give no tests.
+Proposition~\ref{branch} converts this criterion into the
+required cover condition.
+
+For the lower bound put $T_a(G)=(2^{a-1}G)[2]$. Multiplication by
+$2^{a-1}$ on $G[2^a]$ induces a natural isomorphism
+\[
+ F_a/F_{a-1}\ \simeq\ T_a(G)/T_{a+1}(G).
+\]
+Indeed changing a lift by $2g$ changes the image by an element
+of $T_{a+1}$, and on cyclic summands both sides pick out just
+those of order $2^a$. By \eqref{flagtest} the map on this
+quotient has kernel dimension at least $k_a$. As $h$ is injective
+on $T_a(G)$, that kernel embeds into
+$T_{a+1}(B)/hT_{a+1}(G)$. Hence
+\[
+ \dim T_{a+1}(B)-\dim T_{a+1}(G)\ge k_a .
+\]
+The corresponding difference at $T_1$ is nonnegative.
+Summing gives the lower bound since $\sum_a\dim T_a(G)=v_2(|G|)$.
+Equality in the index forces equality in every bound and no
+change of the odd part. The dimensions of $T_a$ count cyclic
+summands of order at least $2^a$ in the two-primary part, giving
+the asserted uniqueness.
+
+Choose a basis of $V(G)$ simultaneously adapted to both flags.
+At level $b$ extend a basis of $F_{b-1}$ by lifting
+a basis adapted to the images of $W_a\cap F_b$ in $F_b/F_{b-1}$,
+choosing each lift in the first such intersection containing a
+representative, or in $F_b$ if there is none. This spans every
+intersection by induction. Lift each new vector to a generator
+in $G[2^b]$. These lifts give a cyclic decomposition of the
+two-primary part, since they generate modulo two and the product
+of their orders is the order of that part.
+
+For each basis vector of level $b$ belonging to $W_b$, double
+the order of its cyclic summand and send its generator to twice
+the enlarged generator. Keep all other factors unchanged.
+There are exactly $k_b$ changes at level $b$. Each vector in the
+adapted basis of $W_a$ either has level $<a$ or belongs to
+$W_b$ at its own level $b\ge a$. In the second case its image
+modulo two is zero. This proves \eqref{flagtest} and attains
+all bounds.
+\end{proof}
+
+\paragraph{Example.}
+Take $K=\Q(\sqrt{-7})$, $G=C_8\oplus C_{16}$ and the order
+sixteen character $\psi$ of Section~4. Prescribe zero and
+$(2\psi,\psi)$, using $C_8\subset\Q/\Z$ in the first component.
+Both projections fail their cyclic test. At both dyadic places
+$x_v=2$ and $\psi_v(2)$ is primitive, so $W_3=W_4$ is the
+diagonal line. Thus $k_3=0$, $k_4=1$. Subtracting twice the
+second coordinate from the first leaves only the order sixteen
+obstruction. The minimum index is two.
+
+\begin{theorem}\label{generators}
+Put $k_0=0$. The smallest number of generators of $B/h(G)$ is
+\[
+ \max_{t\ge0}\left\{k_t+\dim(F_t+W_{t+1})-\dim F_t\right\}.
+\]
+It is attained at the least index.
+\end{theorem}
+\begin{proof}
+The quotient needs at least $\dim V(B)-\operatorname{rank}\bar h$
+generators. By \eqref{flagtest}, $\bar h(F_t+W_{t+1})\subset F_t(B)$.
+The rank is thus at most $\dim F_t(B)+\dim V(G)-\dim(F_t+W_{t+1})$.
+Use $\dim V(B)-\dim F_t(B)=\dim T_{t+1}(B)$ and the preceding
+lower bound on this dimension to get the claimed inequality.
+
+For each changed vector in the adapted basis let $b$ be its level
+and $c$ the first index at which it belongs to $W_c$. Mark the
+closed interval $[c-1,b]$. At integer $t$ the intervals ending there
+number $k_t$, and those covering $t$ and ending later are counted by
+$\dim(F_t+W_{t+1})-\dim F_t$. Partition the intervals into as many
+chains of disjoint intervals as their maximum overlap, by processing
+left endpoints in order and reusing a chain whenever its last right
+endpoint is strictly smaller.
+
+Within each chain, order the changed generators from left to right.
+Write $g_j$ for the old and $e_j$ for the enlarged generators.
+Use $h(g_j)=2e_j+e_{j-1}$, with $e_0=0$. The predecessor has
+level $b_{j-1}+1<c_j$ in $B$, so the map respects orders and
+\eqref{flagtest}. Projection onto the last changed summand and
+then successively onto earlier ones proves injectivity.
+The relations in the quotient make each chain cyclic, generated
+by its last $e_j$. Hence both minima are attained.
+\end{proof}
+
+\subsection{The worst case for a fixed number of fibres}
+Write $m_a$ for the multiplicity of $C_{2^a}$ in $G$ and let $e$
+be the largest such $a$, or zero for odd order. Write $r_a$ for
+the dimension of the obstruction space in Theorem~\ref{ob} at
+$2^a$, setting $r_0=r_1=r_2=0$.
+
+\begin{corollary}\label{worst}
+Among lists of $m$ labels the maximum of the minimum index is
+\[
+ 2^{\,\min_{0\le a\le e}\{(m-1)r_a+\sum_{b>a}m_b\}} .
+\]
+\end{corollary}
+\begin{proof}
+For each $a$ let $U_a$ consist of $m-1$ copies of the test
+space on $\D_a$ with its possible relation, viewed by zero
+extension in the common coordinate space on $\D_e$. These
+subspaces increase. Indeed once some noncyclic local group
+occurs, the global cyclotomic image also contains $-1$, with
+positive part $1+2^s\Z_2$ for some $s<a$. Full groups are
+then exactly those with $s_v=s$, a fixed set for all later levels.
+In particular restriction from later levels also respects the
+relation.
+
+Fix a decomposition of $G$. Arrange the tests as rows indexed by
+differences and places, with one column per cyclic two-power
+factor of $G$. For the columns of level $b$ use only rows on
+$\D_b$, extending by zero elsewhere. Each column varies freely
+in $U_b$ by Theorem~\ref{ob}. On the rows through $\D_a$ all
+columns of levels $\ge a$ are the actual parity evaluations.
+Consequently $k_a$ is the rank gain from adding level $a$ columns
+to the higher columns restricted to these rows. Indeed this
+difference of projection ranks of $W_a$ equals the difference of
+intersection dimensions defining $k_a$. In the full matrix the
+rank gain is at least this large, by restriction. Thus
+$\sum k_a$ is bounded by the full rank, at most
+$(m-1)r_a+\sum_{b>a}m_b$ for every $a$.
+
+For equality choose a basis adapted to the $U_a$. In increasing
+order of $a$ assign as many unused basis vectors of $U_a$ as
+possible to its $m_a$ columns, leaving surplus columns zero.
+The number assigned by level $a$ is the minimum of $(m-1)r_a$
+and the previous number plus $m_a$. Iterating gives the stated
+minimum. Choose the adapted basis by extending earlier vectors
+by zero and taking new vectors supported only on new places,
+possible by the fixed relation. In the rank gain at $a$ each
+assigned level $a$ column then contributes one, since later
+columns restrict either to zero or to distinct other basis
+vectors. Realize these columns with first label zero and take
+the odd components zero.
+\end{proof}
+
+\paragraph{Exhaustion in small ranks.}
+Run \texttt{python3 -IBO verify\_ray\_families.py}.
+For all $19$ nontrivial abelian $2$-groups of rank at most three
+and exponent at most eight, the program tests all $1350$ increasing
+families $W_1\subseteq\cdots\subseteq W_e$ with $2^e=\exp G$.
+Doubling every cyclic factor gives an upper bound $2^r$ for rank $r$.
+The program enumerates every possible target type up to this index.
+An entry from order $2^a$ to order $2^b$ is
+$2^{\max(b-a,0)}u$ with $u$ taken modulo $2^{\min(a,b)}$.
+Its low bit determines the maps both modulo two and on elements
+killed by two. The latter map detects injectivity.
+The $1492283$ injective bit matrices represent $103119311715$
+injections, counting one target per isomorphism type.
+The minimum indices $1,2,4,8$ occur respectively
+$52,496,636,166$ times. In every case the only optimal target type
+is the one from the adapted basis, whose construction is checked
+on all elements. The dimension of the kernel modulo two gives
+the number of quotient generators after adding the difference
+of target and source ranks. Its minimum at the least index is
+checked in each case. The program also exhausts the column
+choices of Corollary~\ref{worst} for all $272$ combinations of
+these source types and nondecreasing abstract test dimensions
+through three. These tests include flags beyond those possible
+arithmetically at small exponents. For $G=C_2\oplus C_4\oplus C_8$ and all $W_a$
+equal to the line spanned by $(1,1,1)$, index two suffices, with
+target $C_2\oplus C_4\oplus C_{16}$. Doubling the three original
+coordinates separately would cost index eight.
+
 \begin{thebibliography}{9}
 \raggedright
 \bibitem{HHKK} W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
 \href{https://hexagonmath.org/2612.02201v1}{Division points and arithmetic
 Frobenius for signed ray class fields}, Hexagon 2612.02201v1,
 15 December 2026.
+\bibitem{KN} D.~Krashen and D.~Neftin,
+\href{https://arxiv.org/abs/2502.15674}{On rational connectedness
+and parametrization of finite Galois extensions}, 2025.
 \bibitem{Milne} J.~S.~Milne,
 \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{Class Field Theory},
 course notes.

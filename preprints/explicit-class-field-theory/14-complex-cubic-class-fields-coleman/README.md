@@ -153,6 +153,10 @@ gp -fq companions/verify_cubic_c2_twist.gp
 
 [Section 4](companions/ray_transfers.pdf#page=5) gives tame examples over $\mathbf Q(\sqrt{-7})$ that require the extra dyadic level at every power of two from eight onwards. Run `gp -fq companions/verify_ray_transfers.gp` for the first five exponents and check the final PASS.
 
+[Section 5](companions/ray_transfers.pdf#page=5) identifies corrected transfer with the zero class for $R$-equivalence, connecting the local tests to [Krashen and Neftin’s Brauer group formula](https://arxiv.org/abs/2502.15674). [Theorems 5 and 6](companions/ray_transfers.pdf#page=7) determine the smallest abelian group containing a given group in which one regular cover can realize all prescribed labels. The same inclusion can minimize both index and the number of quotient generators. [Corollary 7](companions/ray_transfers.pdf#page=8) gives the worst case for a fixed number of fibres. The labels use a common embedding and the induced fibres may be disconnected.
+
+Run `python3 -IBO companions/verify_ray_families.py` to check the optimization on 1,350 flags and 272 profiles of test dimensions.
+
 ## Entire functions and compatible normal bases for signed ray class fields
 
 [Research draft](companions/ray_kernel.pdf) · [LaTeX source](companions/ray_kernel.tex)
