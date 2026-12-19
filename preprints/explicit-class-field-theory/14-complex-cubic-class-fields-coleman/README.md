@@ -42,6 +42,18 @@ python3 -B companions/verify_relative_81.py
 python3 -B companions/verify_quartic_transfer.py
 ```
 
+## Recovering the field from one complex absolute value
+
+[What a single complex absolute value determines in an abelian extension](companions/abelian_intersections.pdf) · [LaTeX source](companions/abelian_intersections.tex)
+
+[Theorem 1](companions/abelian_intersections.pdf#page=1) gives one local reciprocity automorphism at 11 for the entire tower. If $Z$ is in an abelian extension of the cubic and has the same absolute value as a primitive relative unit $W$, then $Z/\tau Z=W^2$ generates the predicted field over $\mathbf Q$. [Theorems 2 and 3](companions/abelian_intersections.pdf#page=2) compute intersections of maximal abelian extensions using finite groups. [Theorem 5](companions/abelian_intersections.pdf#page=4) explains the cubic case and gives a quartic exception with quaternion Galois group.
+
+Given the metric identity, [Corollary 6](companions/abelian_intersections.pdf#page=6) reduces the analytic equality to abelian membership of some positive power and an absolute degree indivisible by four. The base metric is known. At the three positive layers [Theorem 8 and Proposition 9](companions/abelian_intersections.pdf#page=7) also give tests using the external logarithmic independence input (L). Membership for the analytic products remains open. The finite checks use the Python standard library.
+
+```bash
+python3 -IBO companions/verify_abelian_intersections.py
+```
+
 ## Transfer to a quartic field
 
 [An integral transfer of relative units and ideal classes](companions/quartic_transfer.pdf) · [LaTeX source](companions/quartic_transfer.tex)
