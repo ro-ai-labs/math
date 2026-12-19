@@ -106,6 +106,28 @@ python3 -BO companions/verify_cm_normal.py
 gp -fq -s 256M companions/verify_cm_independence.gp
 ```
 
+## Rational products of three singular moduli
+
+[Research draft](companions/cm_triples.pdf) · [LaTeX source](companions/cm_triples.tex)
+
+[Theorem 1](companions/cm_triples.pdf#page=1) classifies $x^m y^n z^r \in \mathbf Q^\times$ for distinct nonzero singular moduli and arbitrary nonzero integral exponents. The sharp upper bound on the absolute discriminants is 907, attained by the cubic orbit of discriminant $-907$. The proof uses the companion above for the finite calculation on elementary orders.
+
+[Table 1](companions/cm_triples.pdf#page=2) gives ten additional triples of discriminants beyond the three types suggested by [Bilu, Gun and Tron, p. 1074](https://msp.org/ant/2026/20-6/ant-v20-n6-p01-p.pdf#page=4). For example, the principal roots satisfy $j_{35}^4/(j_{75}j_{115})=671088640000/970299$, where $j_d$ has discriminant $-d$. This example is consistent with their proved bound.
+
+[Corollary 2](companions/cm_triples.pdf#page=2) lists exactly five multiplicatively dependent triples up to permutation, all rational. [Proposition 10](companions/cm_triples.pdf#page=12) gives four eight-term dependencies up to conjugation among the 88 nonrational elementary orders through absolute discriminant 7392, allowing one root per order.
+
+This is a computer-assisted proof awaiting external review. The Python checks use NumPy and python-flint 0.9.0. PARI/GP independently checks the two tables on page 2. Run these commands from the Paper 14 directory.
+
+```bash
+python3 -BO companions/verify_cm_products.py
+python3 -BO companions/verify_cm_signed_kernels.py
+python3 -BO companions/verify_cm_same_order.py
+python3 -BO companions/verify_cm_duplicate.py
+python3 -BO companions/verify_cm_mixed.py
+python3 -BO companions/verify_cm_index_two.py
+gp -fq -s 256M companions/verify_cm_triples.gp
+```
+
 ## Transfer to a quartic field
 
 [An integral transfer of relative units and ideal classes](companions/quartic_transfer.pdf) · [LaTeX source](companions/quartic_transfer.tex)
