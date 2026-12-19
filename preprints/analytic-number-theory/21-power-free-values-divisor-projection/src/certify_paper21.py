@@ -530,7 +530,7 @@ def main() -> None:
     print(f"  OK: {s4}")
 
     out = {
-        "schema_version": "2.0.0",
+        "schema_version": "2.1.0",
         "paper": (
             "Paper 21: Power-Free Values of Polynomials and Binary Forms via "
             "Balanced Polarization and Reciprocal Projection"

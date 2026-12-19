@@ -34,7 +34,7 @@ from typing import Dict, List
 ROOT = Path(__file__).resolve().parent
 SRC_DIR = ROOT.joinpath("src")
 CERT_PATH = ROOT.joinpath("results", "paper21_certificates.json")
-EXPECTED_SHA256 = "4ad830b7c3aeace1d8fbef688552cd077beaac16101dbb307534094f4be19c33"
+EXPECTED_SHA256 = "f7a8aa3842509fefc00790be56afee99f38120f5e18bec154174842af78a300e"
 
 
 def must(cond: bool, detail: str) -> None:

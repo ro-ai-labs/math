@@ -117,6 +117,33 @@ def main():
             peak = peak.max(bound)
         print(f"ARB PASS: r={r} maximum at prescribed ceilings =", peak)
     print("ARB PASS: binary degree 50 at k=12 =", cost(2, 12, 50))
+    # Independent 128-bit Arb check of the d = 512 analytic endpoint constants (Proposition 5.1 Part 2)
+    L512 = arb(512).log()
+    H512 = 2 * L512
+    u512 = H512.log()
+    T512 = L512 + arb(32) / 100 + u512 / 2
+    s4_arb = (
+        arb(4)
+        + 4 * (arb(1) / 3).root(2) * arb(3) / 2
+        + 4 * (arb(1) / 10).root(3) * arb(4) / 3
+        + 4 * (arb(1) / 35).root(4) * arb(5) / 4
+    )
+    rem512 = (
+        arb(485) / 100
+        + (arb(291) / 100 - u512) * L512
+        - arb(32) / 100 * u512
+        - u512**2 / 4
+    )
+    if not (
+        L512 > arb(62) / 10
+        and u512 > arb(251) / 100
+        and T512 / H512 < arb(63) / 100
+        and T512 / L512 < arb(126) / 100
+        and s4_arb < arb(121) / 10
+        and rem512 < 5
+    ):
+        raise ArithmeticError(("d512_analytic", L512, u512, T512 / H512, T512 / L512, s4_arb, rem512))
+    print(f"ARB PASS: d=512 analytic endpoints s4 = {s4_arb}, remainder = {rem512}")
 
 
 if __name__ == "__main__":
