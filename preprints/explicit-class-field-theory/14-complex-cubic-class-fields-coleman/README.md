@@ -94,9 +94,12 @@ The quartic field has defining polynomial $x^4+2x^3-5x^2+5x-2$. [Theorem 1](comp
 
 [Corollary 11](companions/quartic_transfer.pdf#page=7) and [Theorem 12](companions/quartic_transfer.pdf#page=8) give separate tests for exact absolute values and for complex phases at conductor 81. The latter uses three degree-nine polynomials over the conductor-nine layer. [Theorem 13](companions/quartic_transfer.pdf#page=9) reduces the phase question, given the absolute values, to whether a single quadratic extension occurs in the field of real coefficients of a reciprocal polynomial. [Corollary 14](companions/quartic_transfer.pdf#page=10) gives an equivalent exclusion of a specific splitting field when the coefficients are algebraic. These arithmetic tests remain open. The companions are manuscript proofs awaiting external review. The finite computations do not constitute a Lean formalization of these results.
 
+[Theorem 15](companions/quartic_transfer.pdf#page=11) tests the sums of triples and of their reciprocals as the embeddings of one element of the preceding field at each step. The test allows absolute multiplicative heights above $10^{102}$. It requires neither predicted absolute values nor a transcendence conjecture. The trace conditions themselves are open. [Lemma 16](companions/quartic_transfer.pdf#page=13) proves a finiteness statement for odd tuples by logarithmic monodromy.
+
 ```bash
 python3 -B companions/verify_quartic_transfer.py
 python3 -B companions/verify_phase_obstruction.py
+python3 -B companions/verify_paired_traces.py
 ```
 
 The phase check covers 3,200 ordered pairs at conductors 1, 9, 27 and 81. It uses the stored conductor-81 log intervals. To recompute them from scratch, run `python3 -B src/verify_bcg_elliptic_gamma.py --workers 15 --skip-hecke` in a scratch copy first. Worker counts now share a fixed order of summation.
@@ -115,8 +118,11 @@ The second term removes the extra quadratic extension carried by the first. [Cor
 
 [Theorem 8](companions/split_ray_classes.pdf#page=8) computes the full indices of two norm-compatible systems of units for the imaginary quadratic factor. [Corollary 9 and Proposition 10](companions/split_ray_classes.pdf#page=11) identify the norm limit at 3 and give an explicit integral generator at the first positive layer. The degree-18 field $KJF_3$ has class number six. This calculation uses a degree-nine class certificate, unit saturation and an analytic bound.
 
+[Theorem 11](companions/split_ray_classes.pdf#page=12) gives an exterior square criterion for partially split primes. In an octic field with Galois closure of group $S_8$, the full 19-primary ray layers have trivial 19-class groups. The degree-$19^n$ cyclotomic layers have class groups with 19-primary part $(\mathbf Z/19^n)^2$. [Corollary 12](companions/split_ray_classes.pdf#page=14) computes the maximal unramified pro-19 group over almost every $\mathbf Z_{19}$-extension of this field and gives a correction for delayed ramification.
+
 ```bash
 gp -fq -s 512M companions/verify_ray_classes.gp
+gp -fq -s 256M companions/verify_ray_wedges.gp
 python3 -BO companions/verify_ray_traces.py
 python3 -BO companions/verify_split_unit.py
 python3 -B companions/verify_rank81_index.py
