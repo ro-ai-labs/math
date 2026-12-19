@@ -47,6 +47,30 @@ jobs:
           python3 -O preprints/computational-cryptography/12-deterministic-buffer-contracted-ecdlp/verify_paper12.py --dry-run
           pytest -v preprints/computational-cryptography/12-deterministic-buffer-contracted-ecdlp/test_paper12.py
 
+      - name: Check Paper 14 smoothing, norm partitions and base phase
+        working-directory: preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions
+        run: |
+          python3 -IBO verify_compatible_smoothing.py
+          python3 -IBO verify_complex_norm.py
+          python3 -BO verify_base_phase.py
+
+      - name: Check Paper 16 split-prime generation
+        working-directory: preprints/automorphic-cohomology/16-unitary-galois-tower-iwahori-sl3/companions
+        run: python3 -IBO verify_split_generation.py
+
+      - name: Check Paper 19 denominators, distributions, signatures and integral group lattices
+        working-directory: preprints/explicit-class-field-theory/19-sl3-primitive-eisenstein-periods-gaussian-denominator/companions
+        run: |
+          python3 -IBO verify_denominators.py
+          python3 -IBO verify_signatures.py
+          python3 -IBO verify_distribution_lifts.py
+          python3 -IBO verify_adelic_transfer.py
+          python3 -IBO verify_mirabolic_comparison.py
+          python3 -IBO verify_tame_comparison.py
+          python3 -IBO verify_parabolic_torsion.py
+          python3 -IBO verify_degree_one.py
+          python3 -BO verify_group_lattice.py
+
       - name: Verify Paper 05 Comparator specification & zero-sorry gate (Papers 01-05)
         run: python3 preprints/automorphic-cohomology/05-bianchi-sczech-torsion-and-bsd/lean/scripts/verify_comparator_spec.py
 

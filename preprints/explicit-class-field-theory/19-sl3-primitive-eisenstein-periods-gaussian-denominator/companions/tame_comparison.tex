@@ -1,0 +1,797 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\ct}{\mathrm{ct}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\bigperp}{\mathop{\perp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\ind}{\operatorname{ind}_{\ell}}
+\newcommand{\Witt}{\operatorname{wi}}
+\title{Profinite comparison and the index of a central extension\\
+       for $\SL_n(\Z)$}
+\author{A companion to Paper 19}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A virtual central extension of an arithmetic group can have
+representatives on subgroups of very different indices. We compute
+the least $\ell$-part of the index for a family attached to
+finite-field quotients of $\SL_n(\Z)$. The answer involves the
+Witt index of a quadratic form on a Sylow subgroup. It allows
+cancellation between primes and depends on the coefficient ring
+even for a class of fixed order. The input is a calculation of the
+full comparison kernels in degrees three and four for principal
+levels prime to $\ell$, with coefficients $\Z/\ell^s$ and
+$\ell>n+1$. We also determine the finite residual of every central
+extension representing an invariant virtual class.
+\end{abstract}
+
+\section{Two questions about finite index}
+
+Fix
+\[
+  n\ge3,\qquad \Gamma=\SL_n(\Z),\qquad \ell>n+1\text{ prime},
+  \qquad R_s=\Z/\ell^s,\quad s\ge1 .
+\]
+All coefficients have trivial action. Put
+$\Gamma(m)=\ker(\Gamma\to\SL_n(\Z/m))$, with $\Gamma(1)=\Gamma$.
+For a finite-index subgroup $\Delta$ we consider the map
+\[
+ c^i_\Delta:H^i_{\ct}(\wh\Delta,R_s)\longrightarrow H^i(\Delta,R_s)
+\]
+induced by the homomorphism to its profinite completion. Continuous
+cochains use discrete finite coefficients.
+
+What classes does comparison lose? And on which subgroups can
+one represent the corresponding virtual central extensions?
+The second question concerns
+\[
+  \cV_s=\varinjlim_{\Delta\leq_f\Gamma}H^2(\Delta,R_s),
+  \qquad K=\wh\Gamma ,
+\]
+where the maps are restrictions and $\leq_f$ means finite index.
+The action by conjugation extends to $K$ since normal finite-index
+subgroups are cofinal and act trivially on their own cohomology.
+A representative of $v\in\cV_s$ on $\Delta$ is a class mapping
+to $v$. Define
+\[
+  \ind(v)=\min_{\Delta\ \mathrm{supporting}\ v}
+                        v_\ell([\Gamma:\Delta]).
+\]
+Only the $\ell$-part of the index is minimized. We impose no
+normality condition.
+
+For each prime $q\ne\ell$ write
+\[
+  a_q=v_\ell(q^2-1),\qquad A_q(s)=\Z/\ell^{\min(a_q,s)} .
+\]
+A summand with $a_q=0$ is zero.
+
+\begin{theorem}\label{th:comparison}
+For $(m,\ell)=1$, both $c^3_{\Gamma(m)}$ and $c^4_{\Gamma(m)}$
+are zero. Their domains are
+\begin{align*}
+ H^3_{\ct}(\wh{\Gamma(m)},R_s)
+     &\simeq R_s\oplus\bigoplus_{q\nmid m\ell}A_q(s),\\
+ H^4_{\ct}(\wh{\Gamma(m)},R_s)
+     &\simeq \bigoplus_{q\nmid m\ell}A_q(s).
+\end{align*}
+The first summand in degree three comes from $\SL_n(\Z_\ell)$.
+In each degree restriction from $K$ drops exactly the summands
+at primes dividing $m$.
+\end{theorem}
+
+\begin{theorem}\label{th:virtual}
+Transgression identifies $\cV_s^K$ with
+$R_s\oplus\bigoplus_{q\ne\ell}A_q(s)$ as in degree three above.
+For $(m,\ell)=1$ the natural map to $\cV_s$ embeds
+\[
+ H^2(\Gamma(m),R_s)^{\Gamma/\Gamma(m)}
+       \ \simeq\ \bigoplus_{q\mid m}A_q(s)
+\]
+as the indicated summands. In particular a class with zero
+$\ell$-component has least principal level prime to $\ell$
+equal to the product of the primes in its support.
+
+Suppose $v\in\cV_s^K$ has order $\ell^k$. For every representative
+on any $\Delta\leq_f\Gamma$, the finite residual of the corresponding
+central extension by $R_s$ is precisely the subgroup
+$\ell^{s-k}R_s$ of the kernel.
+\end{theorem}
+
+Here the finite residual is the intersection of all finite-index
+subgroups. In particular, if $q\equiv\pm1\bmod\ell^s$, a generator
+of the $q$-summand has a representative on $\Gamma(q)$ for which
+every finite-index subgroup of the extension contains the whole
+central kernel.
+
+\subsection*{The index formula}
+
+Suppose $v\in\cV_s^K$ and the exact support of its transgression
+is a nonempty finite set $T$ of primes $q\ne\ell$. For $q\in T$ put
+\[
+ (D_q,Q_q)=
+ \begin{cases}
+  \big(\{x\in(\Z/\ell^{a_q})^n:\sum x_i=0\},\,\sum x_i^2\big),
+                                      &q\equiv 1\bmod\ell,\\
+  \big((\Z/\ell^{a_q})^{\lfloor n/2\rfloor},\,\sum x_i^2\big),
+                                      &q\equiv-1\bmod\ell .
+ \end{cases}
+\]
+We use the same symbol for the symmetric bilinear form with
+$Q_q(x,x)=Q_q(x)$. Both forms are nonsingular since $\ell>n$.
+Let $r_q$ denote the rank of $D_q$ and set $r=\sum_{q\in T}r_q$.
+
+Choose cyclic coordinates in the Sylow groups as in
+Section~\ref{sec:finite}. At each $q$ a class of order
+$\ell^{k_q}$ has a unit coefficient $u_q$ in the normalization
+of~\eqref{eq:localclass}. Changing the chosen cyclic generator
+rescales the form by a square. We write $\Witt(Q)$ for the
+largest dimension of a totally isotropic subspace over $\F_\ell$,
+and use $\Witt(0)=0$ for the zero-dimensional space.
+
+\begin{theorem}\label{th:index}
+\leavevmode
+\begin{enumerate}
+\item Suppose $a_q=a$ and $k_q=k$ for every $q\in T$. Put
+$c=\min(a,s)$ and
+$w=\Witt\big(\bigperp_{q\in T}\overline{u_q Q_q}\big)$, where
+the bar denotes reduction modulo $\ell$. Then
+\begin{equation}\label{eq:index}
+ \boxed{\quad\ind(v)= r k-w\max(0,c+k-a).\quad}
+\end{equation}
+This applies to a single prime at every coefficient precision.
+\item For $s=1$ the depths $a_q$ can be arbitrary. Then
+\begin{equation}\label{eq:mixed}
+ \ind(v)=r-\Witt\left(\mathop{\perp}_{q\in T,\ a_q=1}
+                                  \overline{u_q Q_q}\right).
+\end{equation}
+\end{enumerate}
+In both cases a minimizing subgroup can be taken to contain
+$\Gamma(\prod_{q\in T}q)$.
+\end{theorem}
+
+\begin{example}\label{ex:two}
+Take $n=3$, $\ell=5$ and $s=1$. At $q=19$ and $29$ we have
+$a_q=r_q=1$. Each separate summand requires index divisible by
+$5$. Choosing both unit coefficients equal to one gives the
+hyperbolic plane $x^2+y^2$ of Witt index one over $\F_5$. Thus the two classes
+together still require only one factor of $5$. One may use the
+line generated by $(1,2)$ in the product of the two Sylow groups.
+\end{example}
+
+\paragraph{Related work.}
+Hill \cite[\S\S4--5]{Hill} relates degree-three comparison to
+virtual extensions and uses finite groups of Lie type to obtain
+infinitely many such classes. We use his exact sequence and
+compute its terms at the specified levels. The finite-field
+classes are related to Quillen's calculation for general linear
+groups \cite{Quillen}. We work directly on Sylow groups to keep
+track of restrictions at different coefficient precisions.
+Dotto and Le Hung \cite[Theorem~1.1]{DLH} supply the factor at
+$\ell$. The rank is fixed throughout. For a different range,
+with rank large relative to cohomological degree, see
+Randal-Williams \cite[Theorem~A and \S9]{RW}. For levels
+growing at the coefficient prime see the companion
+\emph{Integral comparison in the mirabolic tower of $\SL_n$}.
+
+\section{The factors away from the coefficient prime}\label{sec:finite}
+
+Let $q\ne\ell$ be prime, $G_q=\SL_n(\F_q)$, and
+$f=\ord_\ell(q)$. The kernel of reduction from $\SL_n(\Z_q)$
+is pro-$q$, so inflation preserves all cohomology considered here.
+
+\begin{lemma}\label{lem:finite}
+In degrees one and two $H^i(G_q,R_s)$ vanishes. In degrees
+three and four it is cyclic of order $\ell^{\min(a_q,s)}$.
+Conjugation by $\GL_n(\F_q)$ acts trivially on these groups.
+\end{lemma}
+
+\begin{proof}
+Write $b=v_\ell(q^f-1)$. For $1\le j\le n$ the factor $q^j-1$
+has valuation $b$ if $f\mid j$ and zero otherwise, since
+$j<\ell$. Thus for $f=1$ a Sylow $\ell$-subgroup $D$ is
+the product-one diagonal group on the $\ell$-primary roots.
+For $f>1$ take $t=\lfloor n/f\rfloor$ copies of the $\ell$-part
+of $\F_{q^f}^\times$ acting by multiplication on disjoint
+$f$-dimensional blocks, and the identity on the complement.
+The norm of each such element is one. Counting the factors
+in $|G_q|$ proves the Sylow assertion, including $D=1$ if $f>n$.
+For $f=1,2$ these groups are exactly $D_q$ after choosing a
+generator of the cyclic group of roots and writing its powers
+additively. Here $b=a_q$.
+
+The automorphisms of $D$ induced by its normalizer form
+$W=S_n$ if $f=1$, and $W=(C_f)^t\rtimes S_t$ otherwise.
+Indeed over an algebraic closure the weights for $f=1$ are
+the distinct coordinate characters on the product-one group.
+For $f>1$ the nonzero weights are the disjoint Frobenius orbits
+of the coordinate characters. A normalizer permutes these orbits
+and acts on each by a Frobenius power. All the indicated
+permutations and powers occur. Their determinants can be
+corrected in the centralizer of $D$ using a diagonal coordinate
+or the surjective field norm.
+
+We recall why restriction identifies cohomology with the
+$W$-invariants on $D$. If $B\le D$ and $gBg^{-1}\le D$, then
+$D$ and $gDg^{-1}$ are Sylow subgroups of the centralizer of
+$gBg^{-1}$ since $D$ is abelian. Conjugating one to the other
+there replaces $g$ on $B$ by a normalizer element. For an
+invariant class, the double coset formula for restriction after
+transfer therefore gives multiplication by $[G_q:D]$, a unit.
+Transfer after restriction gives the same scalar on $G_q$.
+The determinant correction also shows that $\GL_n(\F_q)$
+acts trivially on the resulting classes.
+
+With $\F_\ell$ coefficients write $V=(D/\ell D)^\vee$.
+The cyclic resolutions and K\"unneth formula give
+\[
+ H^*(D,\F_\ell)=\Lambda(V[1])\otimes\Sym(V[2]).
+\]
+The second copy is the reduction of the integral degree-two
+character classes in $H^2(D,\Z_\ell)=
+\operatorname{Hom}(D,\Q_\ell/\Z_\ell)$, using coordinates of
+equal order. Denote the two sets of variables by $x$ and $y$.
+For $f>1$ each coordinate has an independent scalar of order
+$f$, acting alike on its $x_i$ and $y_i$. In positive degrees
+through four the only possible invariant monomials under the
+scalars occur for $f=2$, namely $x_i y_i$ and $y_i^2$.
+Block permutations leave their sums.
+
+For $f=1$, $V$ is the sum-zero representation. It has no fixed
+vector. For each basis wedge of length at least two in the full
+permutation representation, a transposition of two of its
+indices negates it. Thus all positive exterior powers of $V$
+have zero invariants.
+Invariant bilinear forms on $V$ are multiples of the dot
+product, by the diagonal and off-diagonal orbits in the full
+permutation representation. Finally $(V\otimes\Lambda^2 V)^W=0$.
+Indeed a map from the permutation representation to $\Lambda^2 V$
+is determined by a vector fixed by $S_{n-1}$. On this subgroup
+$V$ is a permutation representation on $n-1$ letters, so no
+such nonzero vector exists. Here $V$ is self-dual and splits
+off from the permutation representation. This proves that the
+invariants through degree four in positive degrees are precisely
+the lines $Q_q(x,y)$ and $Q_q(y,y)$ in degrees three and four
+when $f=1,2$.
+
+For clarity we pass through integral cohomology. The positive
+degree groups $H^i(D,\Z_\ell)$ are killed by $\ell^b$, by the
+cyclic calculation and the split additive K\"unneth sequence
+over the PID $\Z_\ell$. This assertion passes to $G_q$.
+If $f>2$ the mod-$\ell$ vanishing already suffices. Otherwise
+$H^1,H^2,H^3$ over $\Z_\ell$ vanish by the coefficient sequence,
+using the mod-$\ell$ vanishing in degrees one and two and the
+absence of homomorphisms to $\Z_\ell$. The class $Q_q(y,y)$
+with integral character classes is invariant and has order
+$\ell^{a_q}$. Restrict to a difference of two coordinates when
+$f=1$, or to one coordinate when $f=2$, to obtain a unit times
+the square of the cyclic degree-two generator. The coefficient
+sequence and the mod-$\ell$ dimensions now give
+\[
+ H^4(G_q,\Z_\ell)=\Z/\ell^{a_q},\qquad
+ H^5(G_q,\Z_\ell)[\ell]=0 .
+\]
+Reduction modulo $\ell^s$ and the connecting map give the result.
+\end{proof}
+
+Here is the promised normalization. Put $a=a_q>0$ and choose a
+basis of $D_q$ over $\Z/\ell^a$. Let $y_j$ correspond to the
+character taking the $j$th basis vector to $\ell^{-a}\bmod\Z_\ell$
+and the others to zero. Let $x_i^{(k)}:D_q\to R_s$ take the
+$i$th basis vector to $\ell^{s-k}$ and the others to zero.
+For $1\le k\le\min(a,s)$ the classes of order $\ell^k$ in
+degree three restrict to
+\begin{equation}\label{eq:localclass}
+ z_q=u_q\sum_{i,j}(Q_q)_{ij}\,x_i^{(k)}\smile y_j ,
+ \qquad u_q\in(\Z/\ell^k)^\times ,
+\end{equation}
+where the cup product uses reduction of the integral second
+factor. Indeed the connecting homomorphism for multiplication by
+$\ell^s$ sends the right hand side to
+$u_q\ell^{a-k}Q_q(y,y)$. The formula itself is invariant under
+$W$ because both sets of variables transform by the dual
+coordinate action. Thus restriction, followed by the connecting
+map, identifies exactly the classes claimed.
+
+\section{From the local groups to the comparison map}
+
+\begin{lemma}\label{lem:local}
+For $L=\SL_n(\Z_\ell)$ one has
+\[
+  H^1_{\ct}(L,R_s)=H^2_{\ct}(L,R_s)=H^4_{\ct}(L,R_s)=0,\qquad
+  H^3_{\ct}(L,R_s)\simeq R_s .
+\]
+The action of $\operatorname{diag}(-1,1,\dots,1)$ on the
+degree-three group is trivial.
+\end{lemma}
+\begin{proof}
+Theorem~1.1 of Dotto and Le Hung \cite{DLH} applies since the
+Coxeter number is $n$ and $\ell>n+1$. For $L$ it gives the
+exterior algebra over $\F_\ell$ on generators of degrees
+$3,5,\dots,2n-1$. The three vanishings follow by induction on
+$s$. In degree three reduction to $R_{s-1}$ is onto and its
+kernel has order $\ell$. A lift of a mod-$\ell$ generator has
+order $\ell^s$, since multiplication by $\ell^{s-1}$ factors
+through reduction modulo $\ell$ and the injective map induced
+by $\F_\ell\hookrightarrow R_s$.
+
+For $\GL_n(\Z_\ell)$ the same theorem adds an exterior generator
+in degree one. The determinant quotient $\Z_\ell^\times$ has
+$\ell$-cohomological dimension one. In degree three the extension
+spectral sequence with $\F_\ell$ coefficients consequently
+identifies the one-dimensional group for $\GL_n$ with the
+invariants for $L$, since $H^2_{\ct}(L,\F_\ell)=0$.
+The involution in the statement acts trivially modulo $\ell$,
+hence trivially on the cyclic lift, as $\ell$ is odd.
+\end{proof}
+
+We give details of the low-degree discrete input, in particular
+the direction of homological stability needed for degree three.
+
+\begin{lemma}\label{lem:discrete}
+One has $H^2(\Gamma,R_s)=0$ and
+$H^3(\GL_n(\Z),R_s)=0$.
+\end{lemma}
+\begin{proof}
+For the first assertion we include an elementary splitting
+argument. In a central extension by $R_s$, the determinant-one
+diagonal sign group acts by conjugation through arbitrary lifts.
+The conjugations commute. For each elementary matrix $X_{ij}$
+with entry one choose its lift inverted by a diagonal sign
+inverting $X_{ij}$. Such a sign exists since $n\ge3$, and
+the lift is unique since two is invertible on the kernel.
+Commutativity and uniqueness then imply that every diagonal
+sign acts on this lift by the same exponent $1$ or $-1$ as
+on $X_{ij}$.
+
+Commuting elementary matrices have commuting lifts. For two
+distinct roots sharing a row or column, a sign inverts one
+and fixes the other, so their central commutator is its own
+inverse. For disjoint roots the even permutation exchanging
+the two ordered pairs gives the same conclusion, since central
+factors do not affect a commutator. For three distinct indices
+write $X,Y,Z$ for the chosen lifts of $X_{ij},X_{jk},X_{ik}$.
+Then $[X,Y]$ differs from $Z$ by a central factor and commutes
+with $X,Y$. A sign inverting $X,Z$ and fixing $Y$ shows that
+the central factor is its own inverse. Finally the fourth power
+of the word lifting $X_{12}X_{21}^{-1}X_{12}$ is central and a
+sign inverts the word. This fourth power too is trivial.
+These are the defining relations of the Steinberg presentation
+\cite[Theorem~7]{Sury}, so the extension splits.
+
+For degree three the rank-three input is
+$H^3(\SL_3(\Z),R_s)=0$, also a consequence of
+Soul\'e's calculation \cite[Theorem~4]{Soule}.
+Here is a direct duality argument. Take the principal subgroup
+of level three unless $\ell=13$, in which case take level four.
+It is torsion-free by Minkowski's lemma and has index prime to
+$\ell$, by the orders of $\SL_3(\F_3)$ and $\SL_3(\F_2)$.
+By Borel--Serre duality \cite[\S11]{BS} the top cohomology
+of this subgroup in degree three is the coinvariant module
+of the Steinberg module tensored with $R_s$. The orientation
+character on $\SL_3$ is trivial. Taking invariants under the
+finite quotient agrees with taking coinvariants by averaging.
+Hence it suffices to show that the full group coinvariants
+of the Steinberg module over $R_s$ vanish.
+
+In the incidence graph of rational lines and planes in $\Q^3$
+the first homology is generated by triangles of lines joined
+through their pairwise spans. Indeed a polygon can be triangulated
+using such paths, and a coplanar triple contributes zero.
+Choose primitive integral vectors on the three lines.
+If their absolute determinant exceeds one, take a nonzero
+lattice point of their half-open fundamental parallelepiped.
+Subdividing the triangle from its line expresses it as a sum
+of triangles of strictly smaller absolute determinant, after
+making the new vector primitive. This follows by cancellation
+of the three internal paths. Thus integral bases suffice.
+Swapping two vectors and changing the sign of the third
+preserves the determinant and negates the oriented triangle.
+This kills its coinvariant class since two is invertible.
+
+Transfer gives the vanishing for $\GL_3(\Z)$ as well.
+By Kupers, Miller and Patzt \cite[Theorem~A]{KMP}, stabilization
+from rank $j-1$ to $j$ with $\Z[1/2]$ coefficients is surjective
+in homology through degree $j-1$ and an isomorphism through
+degree $j-2$. In particular, starting at $j=4$ we have a
+surjection in degree three and an isomorphism in degree two.
+The natural universal coefficient sequence over $\Z[1/2]$
+makes restriction on degree-three cohomology with coefficients
+$R_s$ injective at every such step. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:comparison}]
+By the congruence subgroup theorem
+\cite[Corollary~4.3 and Chapter~IV]{BMS},
+$K=\prod_q\SL_n(\Z_q)$, and $\wh{\Gamma(m)}$ is the open
+subgroup given by the level condition. Surjectivity onto the
+finite congruence quotients also follows by elementary matrices
+over the local factors and the Chinese remainder theorem.
+For $q\mid m$ the local group is pro-$q$ and has no positive
+cohomology with these coefficients.
+
+For a finite product of the remaining factors, only the axes
+contribute in degrees one through four in the product extension
+spectral sequence. Indeed degrees one and two vanish in each
+factor, also for every finite trivial $\ell$-primary module by
+additivity. Both axes survive by the projections and inclusions.
+This argument avoids a tensor product formula over $R_s$.
+Each continuous finite-valued cochain on the infinite product
+depends on finitely many factors by compactness, so taking the
+direct limit and applying Lemmas~\ref{lem:finite}
+and~\ref{lem:local} gives the stated domains and restriction maps.
+
+It remains to check comparison at level one. In degree three
+the image lies in the invariants under $\GL_n(\Z)/\Gamma$ by
+the conjugation assertions of the two local lemmas. Since two
+is invertible, these invariants are restrictions from
+$\GL_n(\Z)$, and Lemma~\ref{lem:discrete} makes them zero.
+This works for all $s$. In degree four each contributing
+factor is the reduction of an integral class obtained by the
+connecting map from degree three with coefficients $R_{a_q}$.
+Naturality of this operation, first on $G_q$ and then on
+the discrete group $\Gamma$, gives zero again. Finally every
+class at level $m$ is a restriction from level one.
+\end{proof}
+
+\section{Which virtual extensions occur at a given level?}
+
+For $\Delta\leq_f\Gamma$ write $U=\wh\Delta\subset K$.
+The low-degree comparison sequence used by Hill
+\cite[Proposition~4 and equation~(2)]{Hill} is
+\begin{equation}\label{eq:hill}
+\begin{aligned}
+0\longrightarrow H^2_{\ct}(U,R_s)
+&\longrightarrow H^2(\Delta,R_s)
+ \longrightarrow \cV_s^U\\
+&\xrightarrow{\ \tau_U\ }H^3_{\ct}(U,R_s)
+ \longrightarrow H^3(\Delta,R_s).
+\end{aligned}
+\end{equation}
+For these compact levels one can take the direct limit of the
+Hochschild--Serre sequences for normal finite-index subgroups
+$N\triangleleft\Delta$. At the second page this gives
+\[
+ E_2^{i,j}=H^i_{\ct}\left(U,\varinjlim_N H^j(N,R_s)\right)
+       \Longrightarrow H^{i+j}(\Delta,R_s).
+\]
+Indeed each continuous cochain into the discrete limit takes
+finitely many values, which can be lifted to one common stage,
+and its arguments factor through a finite quotient. Equalities
+between finitely many values also hold at a common stage.
+Filtered colimits are exact, and in each total degree the
+filtration is finite. The row $j=1$ vanishes because every
+homomorphism into $R_s$ vanishes on a finite-index subgroup.
+This gives~\eqref{eq:hill}, naturally in $U$ and in the coefficients.
+In particular $v\in\cV_s^K$ has a representative on $\Delta$ if
+and only if $\res^K_U\tau_K(v)=0$.
+
+\begin{proof}[Proof of Theorem~\ref{th:virtual}]
+At $U=K$, Lemma~\ref{lem:discrete} and
+Theorem~\ref{th:comparison} make $\tau_K$ an isomorphism.
+At $U=\wh{\Gamma(m)}$ with $(m,\ell)=1$, the initial group
+in~\eqref{eq:hill} vanishes by the same product calculation as
+in Theorem~\ref{th:comparison}. Hence the map into $\cV_s$ is
+injective and $K$-equivariant, with image the kernel of $\tau_U$
+in $\cV_s^U$. Intersecting that image with $\cV_s^K$ and using
+naturality identifies $H^2(\Gamma(m),R_s)^{\Gamma/\Gamma(m)}$ with the kernel
+of restriction from degree three at $K$. This is precisely the
+direct sum over $q\mid m$.
+
+We record the effect of coefficient reduction $R_s\to R_t$ for
+$0\le t\le s$, with $R_0=0$. A class of order $\ell^k$ in
+$\cV_s^K$ reduces to zero exactly when $t\le s-k$.
+At $\ell$ this follows from the compatible cyclic lifts in
+Lemma~\ref{lem:local}. At $q\ne\ell$, by~\eqref{eq:localclass}
+an order-$\ell^{k_q}$ component
+has first factors divisible by $\ell^{s-k_q}$ and reduces,
+when nonzero, to the formula with order $\ell^{t-s+k_q}$.
+Take the maximum of the component orders.
+
+Now let $E$ be a central extension of $\Delta$ representing $v$.
+Its finite residual lies in $R_s$ since $\Delta$ is residually
+finite. A finite-index subgroup of $E$ meeting the kernel in
+a subgroup of $\ell^t R_s$ gives a splitting modulo $\ell^t R_s$
+over its image in $\Delta$. Conversely a splitting over a
+finite-index subgroup modulo $\ell^t R_s$ gives, by taking the
+preimage of the section, a finite-index subgroup of $E$
+meeting $R_s$ in exactly $\ell^t R_s$. Such a splitting exists
+precisely when the reduction of $v$ to $\cV_t$ vanishes
+(with $\cV_0=0$). The largest possible $t$ is $s-k$.
+\end{proof}
+
+\begin{corollary}
+Under coefficient reduction,
+$\varprojlim_s\cV_s^K\simeq\Z_\ell$, entirely from the
+$\ell$-factor.
+\end{corollary}
+\begin{proof}
+For fixed $q\ne\ell$, reduction through $a_q$ additional
+coefficient powers kills the $q$-component. Each coordinate
+of a compatible system away from $\ell$ therefore vanishes.
+The remaining cyclic lifts give $\Z_\ell$.
+\end{proof}
+
+\section{Reducing the minimum index to a Sylow subgroup}
+
+With $T$ as in Theorem~\ref{th:index} put
+\[
+  G_T=\prod_{q\in T}G_q,\qquad
+  D=\prod_{q\in T}D_q .
+\]
+Write $z\in H^3(G_T,R_s)$ for the sum of the classes whose
+restrictions are given by~\eqref{eq:localclass}. Its inflation
+to $K$ is $\tau_K(v)$.
+
+\begin{lemma}\label{lem:min}
+One has
+\[
+ \ind(v)=\min\{\log_\ell[D:B] : B\le D,\ z|_B=0\}.
+\]
+\end{lemma}
+\begin{proof}
+Suppose $\Delta$ supports $v$, and let $U=\wh\Delta$.
+Intersect $U$ with the normal factor
+$L_T=\prod_{q\in T}\SL_n(\Z_q)$ of $K$. Its image $P$ under
+reduction to $G_T$ satisfies
+\[
+   [G_T:P]\mid [L_T:L_T\cap U]=[L_TU:U]\mid [K:U].
+\]
+The kernel of $L_T\cap U\to P$ has only finite quotients of
+order prime to $\ell$, so inflation is an isomorphism. The
+vanishing of $\tau_K(v)|_U$ implies $z|_P=0$. Conjugate a Sylow
+$\ell$-subgroup of $P$ into $D$ to obtain $B$ with
+$\log_\ell[D:B]=v_\ell([G_T:P])$. Using the intersection
+with $L_T$ here avoids any assumption that $U$ is a product.
+
+In the other direction take the inverse image of $B$ under
+$\Gamma\to G_T$. Its index has $\ell$-valuation $\log_\ell[D:B]$,
+and~\eqref{eq:hill} gives a representative on it since $z|_B=0$.
+This subgroup contains $\Gamma(\prod_{q\in T}q)$.
+\end{proof}
+
+\subsection*{Equal depths and arbitrary coefficient precision}
+
+Suppose now that $a_q=a$ and $k_q=k$ throughout $T$.
+Write $Q=\perp_{q\in T}u_q Q_q$, lifting the units arbitrarily
+to $\Z_\ell^\times$. Set
+\[
+      A=a-k,\qquad c=\min(a,s),\qquad D=(\Z/\ell^a)^r .
+\]
+The connecting homomorphism applied to $z|_D$ gives
+$\ell^A Q(y,y)$. This integral obstruction already bounds the
+number of long cyclic factors of $B$. For the sharp bound we
+also need a mixed term with coefficients in $R_s$.
+
+Choose a basis $v_1,\dots,v_r$ of $\Z_\ell^r$ putting $B$ in
+elementary divisor form
+\[
+   B=\bigoplus_i\langle g_i\rangle,\qquad
+   g_i=\ell^{a-b_i}v_i\bmod\ell^a,\qquad 0\le b_i\le a .
+\]
+A zero exponent denotes the trivial group. Put
+$Q_{ij}=Q(v_i,v_j)$. Use the cyclic resolutions with their
+usual generator in each degree. On the factor of order $\ell^{b_i}$
+the character classes $y_j$ from $D$ restrict with coefficients
+the coordinates of $v_i$, since the character on $g_i$ has
+denominator $\ell^{b_i}$. The degree-one characters restrict
+with the same coordinates multiplied by $\ell^{s+A-b_i}$.
+
+For $i\ne j$ and $b_i,b_j>0$, the part of $z$ on these two
+factors in bidegrees $(1,2),(2,1)$ is therefore the pair
+\begin{equation}\label{eq:pair}
+   Q_{ij}\big(\ell^{s+A-b_i},\ell^{s+A-b_j}\big)\ \in R_s^2 .
+\end{equation}
+Its boundary ambiguity is precisely the multiples of
+\begin{equation}\label{eq:boundary}
+                     (-\ell^{b_j},\ell^{b_i}) .
+\end{equation}
+Indeed, tensor the two periodic free resolutions over $\Z$.
+With trivial coefficients the cochain differential in each
+factor is zero in even degrees and multiplication by the group
+order in odd degrees. The two cross products are represented by
+the tensors of the indicated one- and two-cochains, with
+positive signs since two is even. Only bidegree $(1,1)$ can
+give a boundary in these positions. The same tensors and
+boundaries extend to all of $B$ by projection to the two factors.
+
+\begin{proof}[Proof of Theorem~\ref{th:index}, part 1]
+Assume $z|_B=0$. Let $I=\{i:b_i>A\}$.
+Restriction of the integral connecting class to each cyclic
+factor gives $\ell^A Q_{ii}=0\bmod\ell^{b_i}$.
+On two distinct factors the mixed integral class has coefficient
+$2\ell^A Q_{ij}$ modulo $\ell^{\min(b_i,b_j)}$, by the integral
+K\"unneth injection in bidegree $(2,2)$. Hence the reductions of
+the $v_i$ for $i\in I$ span a totally isotropic subspace for
+$\overline Q$. In particular $|I|\le w$.
+
+Since $Q$ is unimodular, a nonzero determinant term modulo
+$\ell$ assigns to these $i$ distinct partners $j\notin I$
+with $Q_{ij}$ a unit. Each pair satisfies
+\begin{equation}\label{eq:bound}
+                       b_i+b_j\le A+c .
+\end{equation}
+When $s\ge a$ this follows from $b_i\le a$ and $b_j\le A$.
+Otherwise the first entry in~\eqref{eq:pair} is nonzero
+since $b_i>A$, and must be divisible by $\ell^{b_j}$
+by~\eqref{eq:boundary}. Thus $s+A-b_i\ge b_j$. The same
+inequality for $b_j=0$ follows from $b_i\le a\le s+A$.
+
+All unpaired indices have $b_i\le A$. Consequently
+\[
+  \log_\ell|B|=\sum_i b_i
+       \le rA+|I|(c-A)\le rA+w\max(0,c-A).
+\]
+If $c\le A$, equality in the last bound is attained by taking
+$B=\ell^kD$. Every degree-one factor then vanishes.
+
+Suppose $c>A$. Lift a basis of a maximal totally isotropic
+space to $v_1,\dots,v_w$ with $Q_{ij}=0$ over $\Z_\ell$
+for $i,j\le w$. To see that such lifts exist, suppose the
+Gram matrix is $\ell^j E$ with $j\ge1$. Choose vectors dual
+to the given basis under $Q$ modulo $\ell$. Adding
+$\ell^j$ times their linear combinations with matrix $-E/2$
+kills the Gram matrix modulo $\ell^{j+1}$. Iteration converges,
+and the resulting independent vectors extend to a basis.
+Take $b_i=c$ for $i\le w$ and $b_j=A$ otherwise.
+The terms on the first block vanish by isotropy, and those
+on the second block have zero degree-one factor. When $A>0$
+the remaining pairs are
+\[
+   Q_{ij}(\ell^{s+A-c},0)
+       =-Q_{ij}\ell^{s-c}(-\ell^A,\ell^c)
+                              \qquad\text{in }R_s^2 .
+\]
+They are boundaries. When $A=0$ there is no second block.
+Thus $z|_B=0$ with $\log_\ell|B|=rA+w(c-A)$.
+Lemma~\ref{lem:min} gives~\eqref{eq:index}.
+\end{proof}
+
+\begin{example}\label{ex:precision}
+Take $n=3$, $\ell=7$, $q=197$. Then $a=2$, $r=2$, and the
+sum-zero plane contains the isotropic vector $(1,30,-31)$
+modulo $49$. Hence $w=1$. The three possibilities are
+\[
+\begin{array}{ccc}
+ \text{coefficient group}&\text{order of }v&\ind(v)\\ \midrule
+ \Z/7 &7&2\\
+ \Z/49&7&1\\
+ \Z/49&49&2
+\end{array}
+\]
+The inclusion $\Z/7\hookrightarrow\Z/49$ carries a generator
+in the first row to a class in the second row, by
+\eqref{eq:localclass}. The change in index is explained by
+\eqref{eq:boundary}. With factors of orders $49$ and $7$,
+the pair $(1,0)$ over $\Z/7$ cannot be a boundary, whereas
+$(7,0)$ over $\Z/49$ is a boundary.
+\end{example}
+
+\subsection*{Different depths with field coefficients}
+
+Now $s=1$. Write $D=E\oplus D'$ where $E$ is the product of
+the summands of exponent $\ell$ and $D'$ contains the higher
+exponents. There is a perfect pairing
+\[
+ \langle\ ,\ \rangle:
+        D/\ell D\times D[\ell]\longrightarrow\F_\ell .
+\]
+On each summand use $\overline{u_q Q_q}$, identifying
+$D_q/\ell D_q$ with $D_q[\ell]$ by multiplication by
+$\ell^{a_q-1}$, and make the summands orthogonal. The
+restriction to $E\times E$ is the form in~\eqref{eq:mixed}.
+
+\begin{lemma}\label{lem:orthogonal}
+For $B\le D$, let $U$ be its image in $D/\ell D$ and
+$V=B[\ell]\subset D[\ell]$. Then $z|_B=0$ if and only if
+$\langle U,V\rangle=0$.
+\end{lemma}
+\begin{proof}
+For a finite abelian $\ell$-group $B$, the degree-one classes
+are dual to $B/\ell B$. The reductions of integral degree-two
+classes are canonically dual to $B[\ell]$ by restricting the
+characters $B\to\Q_\ell/\Z_\ell$ to $B[\ell]$. A character
+trivial there is an $\ell$-multiple, as can be checked on
+cyclic factors. The cup product of these two vector spaces
+embeds their tensor product into $H^3(B,\F_\ell)$. Indeed
+in cyclic coordinates its images are the independent monomials
+$x_i y_j$, including $i=j$, by periodicity and K\"unneth.
+In~\eqref{eq:localclass} the tensor for $D$ is the displayed
+pairing. Its restriction to $B$ is its pullback by the two
+maps with images $U,V$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:index}, part 2]
+Put $C=\ell D=\ell D'$, $A'=B\cap C$ and $P=C/A'$.
+Assume $z|_B=0$, and put $U_1=U\cap E$. The projection $U_0$
+of $V$ onto $E$ lies in $U_1$, since $D'[\ell]\subset C$.
+By Lemma~\ref{lem:orthogonal} this $U_0$ is totally isotropic
+in $E$.
+
+The image of $C[\ell]$ in $P$ has dimension at least
+$\dim U-\dim U_1$. Indeed its kernel $V\cap C$ is orthogonal
+to the projection of $U$ on $D'/\ell D'$, under the perfect
+pairing with $C[\ell]=D'[\ell]$. For a second contribution,
+map $U_1$ to $P$ by writing a lift in $B$ as $x+y$ with
+$x\in U_1$ and $y\in C$, and sending $x$ to $y\bmod A'$.
+This is well defined and additive. Modulo the preceding image
+of $C[\ell]$ its kernel consists of those $x$ for which one
+can change $y$ by an element of $A'$ to have order dividing
+$\ell$. This says exactly that $x$ is the projection of an
+element of $V$, so the kernel is $U_0$.
+Thus
+\[
+ \log_\ell|P|\ \ge\ \dim U-\dim U_0,\qquad
+ \log_\ell[D:B]=r-\dim U+\log_\ell|P|\ \ge\ r-\dim U_0.
+\]
+Equality at the claimed minimum is attained by $B=W\oplus C$,
+where $W\subset E$ is maximal totally isotropic. Here
+$U=W$ and $V=W\oplus C[\ell]$, so the orthogonality criterion
+holds. Apply Lemma~\ref{lem:min}.
+\end{proof}
+
+\paragraph{Scope.}
+The comparison calculation concerns trivial coefficients at
+principal levels prime to $\ell$. The index calculation concerns
+virtual classes supported away from $\ell$. It leaves open the
+minimum index for classes involving the $\ell$-factor and,
+at higher coefficient precision, the general case of unequal
+depths and orders.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{BMS} H.~Bass, J.~Milnor and J.-P.~Serre,
+\href{https://doi.org/10.1007/BF02684586}{Solution of the congruence
+subgroup problem for $\SL_n$ ($n\ge3$) and $\mathrm{Sp}_{2n}$ ($n\ge2$)},
+Publ. Math. IH\'ES \textbf{33} (1967), 59--137.
+\bibitem{BS} A.~Borel and J.-P.~Serre,
+\emph{Corners and arithmetic groups},
+Comment. Math. Helv. \textbf{48} (1973), 436--491.
+\bibitem{DLH} A.~Dotto and B.~V.~Le Hung,
+\href{https://arxiv.org/abs/2507.13500}{Cohomology of $p$-adic
+Chevalley groups}, arXiv:2507.13500.
+\bibitem{Hill} R.~M.~Hill,
+\href{https://arxiv.org/abs/1807.11449}{Non-residually finite
+extensions of arithmetic groups}, Res. Number Theory \textbf{5}
+(2019), article~2. Numbering follows the arXiv version.
+\bibitem{KMP} A.~Kupers, J.~Miller and P.~Patzt,
+\href{https://arxiv.org/abs/2106.12363}{Improved homological
+stability for certain general linear groups}, Theorem~A,
+\href{https://doi.org/10.1112/plms.12463}{Proc. Lond. Math. Soc.}
+(2022).
+\bibitem{Quillen} D.~Quillen,
+\href{https://doi.org/10.2307/1970825}{On the cohomology and
+$K$-theory of the general linear groups over a finite field},
+Ann. of Math. \textbf{96} (1972), 552--586.
+\bibitem{RW} O.~Randal-Williams,
+\href{https://arxiv.org/abs/2203.01697}{Stable cohomology of
+congruence subgroups}, arXiv:2203.01697.
+\bibitem{Soule} C.~Soul\'e,
+\href{https://doi.org/10.1016/0040-9383(78)90009-5}{The cohomology
+of $\SL_3(\Z)$}, Topology \textbf{17} (1978), 1--22.
+\bibitem{Sury} B.~Sury,
+\href{https://www.isibang.ac.in/~sury/mysteinberg.pdf}{Chapters 6
+and 7 of Steinberg's Yale Notes}, ATM workshop on Chevalley groups,
+IISER Pune (2013), Theorem~7, p.~33.
+\end{thebibliography}
+\end{document}

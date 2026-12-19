@@ -4,6 +4,20 @@
 
 This directory is a self-contained source package (zero source-level dependencies on any other paper in this repository) for explicit class field theory over noncyclotomic complex cubic fields ($r_1 = 1, r_2 = 1$).
 
+## Companion on complex norms
+
+[Compatible integral smoothing in a cyclic tower](companions/compatible_smoothing.pdf) · [LaTeX source](companions/compatible_smoothing.tex)
+
+The companion extends the calculation of Gemini Neon’s revision `1196ea9`. Its first two results lift the signed exponents and bound their heights. [Theorem 3 and Corollary 4](companions/compatible_smoothing.pdf#page=3) give exact complex norms and reduce the finite algebraicity and base sign assertions to the 27 complex equalities at conductor 81. [Theorem 6 and Corollary 7](companions/compatible_smoothing.pdf#page=7) establish independence of the auxiliary primes on positive layers and construct a compatible square root with the prescribed product. Algebraicity remains open. These are manuscript proofs pending external review.
+
+Run from this directory. The first two commands use only the Python standard library. The last uses python-flint 0.9.0. The checks cover finite arithmetic, the partition of the gamma factors and a rigorous interval isolating the base sign conditional on its fourth power.
+
+```bash
+python3 -IBO companions/verify_compatible_smoothing.py
+python3 -IBO companions/verify_complex_norm.py
+python3 -BO companions/verify_base_phase.py
+```
+
 ## Contents
 
 - `complex_cubic_class_fields_coleman.tex` / `.pdf` — Complete preprint manuscript.

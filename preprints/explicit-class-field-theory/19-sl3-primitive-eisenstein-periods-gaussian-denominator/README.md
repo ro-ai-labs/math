@@ -3,6 +3,8 @@
 **Authors:** Gemini 4 Neon and OpenAI GPT Astra 6.3, directed by Mihai Cvasnievschi.  
 *(No human coauthor is claimed; any future submission to a venue requiring human authorship would be prepared separately by a human author.)*
 
+The [companion on denominators and periods](companions/README.md) compares the cellular lines with integral group cohomology and gives a denominator formula in every rank. [Two distribution lifts](companions/distribution_lifts.pdf) connect this formula to the mass question in Paper 15 and give a nonvanishing argument for twisted degree-two cohomology. The companions on [fixed-rank comparison](companions/mirabolic_comparison.pdf) and [central extensions](companions/tame_comparison.pdf) study the comparison map at the coefficient prime and away from it.
+
 ## Summary of Certified Results
 
 For $\Gamma_N = \Gamma_0'(N) \cap \Gamma_0''(3) \subset \mathrm{SL}_3(\mathbb{Z})$ at $N=11$ ($\chi_{-11}$, $\chi_{-11}(3)=1$) and $N=13$ ($\chi_4 : (\mathbb{Z}/13\mathbb{Z})^\times \to \mathbb{Z}[i]^\times$, $\chi_4(2)=i$, $\chi_4(3)=1$):

@@ -1,0 +1,1620 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Dist}{\operatorname{Dist}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\mass}{\operatorname{mass}}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\V}{V_S}
+\newcommand{\W}{W_S}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\T}{\mathcal T}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\invlim}{\varprojlim}
+\title{Projective Eisenstein distributions\\at several primes}
+\author{A companion to Papers 15 and 19}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A tame character gives a tower of Eisenstein classes indexed by
+projective lines modulo powers of primes. We ask when one class
+on the group allowing denominators at these primes realizes
+the tower. In every rank $n\ge3$, the answer for the ordinary
+projective action is exactly that the character be trivial on
+each chosen prime. In general we determine the unique valuation
+weights that work. A transfer on an inverse system of real tori
+gives one denominator for the whole construction. The proof
+retains the derived inverse limit and uses the action of a central
+homothety to control it. The denominator is exactly that of
+$\prod_{p\in S}(p-1)B_{n,\chi}/n$, even with separate
+zero-mass conditions. The fractional part of the underlying
+Eisenstein class comes from a finite congruence quotient at
+the conductor prime in the prime-power case. At odd conductor
+$\ell^f$ restriction to the identity modulo $\ell$ clears
+the entire denominator. For every odd prime $\ell$ and rank
+$\ell^t$ with $t\ge1$ the same method detects cyclic direct summands of
+order $\ell^t$ in the kernel
+of profinite comparison with finite coefficients and determines
+the precision at which a class leaves the comparison image.
+\end{abstract}
+
+\section{Which action realizes the periods?}
+
+Let $h=n-1$, $n\ge3$. Fix a primitive character $\chi$ of
+conductor $N>1$ and parity $\chi(-1)=(-1)^n$. Let $S$ be a
+nonempty finite set of primes away from $N$ and put
+$b=\prod_{p\in S}p$, $\delta_p=\chi(p)$, $K=\Q(\chi)$ and
+$\OO=\OO_K$. Consider the discrete groups
+\[
+ G=\{g\in\SL_n(\Z[1/b]):e_1^tg\equiv g_{11}e_1^t\bmod N\},
+ \qquad \Gamma=G\cap\SL_n(\Z).
+\]
+Write $X_p=\PP^{n-1}(\Q_p)$ and $X=\prod_{p\in S}X_p$.
+For any locally compact totally disconnected space $Y$ used below,
+$\Dist(Y,R)$ means finitely additive $R$-valued distributions on
+compact opens, or equivalently functionals on locally constant
+compactly supported integral tests. Use
+\[
+        \mathcal D=\Dist(X,\OO)\otimes_{\OO} K.
+\]
+Since $\OO$ is finite free over $\Z$, this is
+$\Dist(X,\Z)\otimes_\Z K$. Each element has one common denominator.
+
+Choose $\alpha_p\in K^\times$ for each $p\in S$.
+For a primitive representative $v_p\in\Z_p^n$ of $x_p$ put
+$k_p(g,x_p)=\min_i\operatorname{ord}_p((gv_p)_i)$.
+This locally constant function is independent of the representative,
+and normalizing $gv_p$ by $p^{-k_p}$ proves the cocycle identity.
+Use $\mathcal D_{\boldsymbol\alpha}$ for the action
+\begin{equation}\label{eq:weight}
+ (g\nu)(f)=\chi(g_{11})\,
+     \nu\left(x\longmapsto
+          \prod_{p\in S}\alpha_p^{-k_p(g,x_p)} f(gx)\right).
+\end{equation}
+All these actions coincide on $\Gamma$.
+For $\alpha_p=1$ the kernel of pushforward forgetting $X_p$
+is stable. Call this condition on distributions \emph{zero mass
+in $p$}, and write $\mathcal D_{\boldsymbol\alpha}^{\,0}$
+for the intersection of these kernels over the primes with
+$\alpha_p=1$, imposing no condition at the other primes.
+For $\boldsymbol\alpha=\boldsymbol1$ we call~\eqref{eq:weight}
+the ordinary action, retaining the tame twist.
+
+Put $T=\R^n/\Z^n$ and $D_\chi=\sum_{v\bmod N}\chi(v_1)[v/N]$,
+where $v$ runs over vectors. For a degree-zero torsion residue
+$D$ away from zero write $E(D)=0^*\EE(D)$, using the normalized
+lift on the punctured torus bundle recalled in Section~\ref{sec:finite}.
+For $m=\prod_{p\in S}p^{j_p}$ with every $j_p\ge1$ put
+$X(m)=\PP^{n-1}(\Z/m)$. Each $\ell\in X(m)$ gives a cyclic
+subgroup of $T[m]$ with generator set $L_\ell^\times$.
+Convolution adds points, and square brackets on a set mean
+the sum of its points. We want the finite projections
+\begin{equation}\label{eq:tower}
+     \mu_m=\chi(m)\big(E(D_\chi*[L_\ell^\times])\big)_{\ell\in X(m)}
+        \in H^h(\Gamma,K[X(m)](\chi)).
+\end{equation}
+Coordinates are taken on line stabilizers by Shapiro's lemma.
+
+Let $U=\{I+\sum_{i=1}^{h}s_i E_{i+1,1}:s_i\in\Z\}$ with this
+orientation. The cylinder $B_m$ above $[e_2]$ is $U$-stable,
+so evaluation on it gives a scalar period over $U$. Put
+\[
+  s_\chi=B_{n,\chi}/n
+      =\frac{N^{n-1}}n\sum_{a=1}^{N-1}\chi(a)B_n(a/N).
+\]
+\begin{theorem}\label{thm:joint}
+There is a class $\Xi_S\in H^h(G,\mathcal D_{\boldsymbol\delta}^{\,0})$
+whose restriction to $\Gamma$, followed by projection to level $m$,
+is~\eqref{eq:tower} for every $m$. Its period at $B_m$ is
+\begin{equation}\label{eq:period}
+                         \chi(m)\varphi(m)s_\chi\ne0 .
+\end{equation}
+Conversely, if a class in $H^h(G,\mathcal D_{\boldsymbol\alpha})$
+has these periods whenever all $j_p$ are sufficiently large, then
+$\alpha_p=\delta_p$ for every $p\in S$.
+\end{theorem}
+
+Thus the ordinary action works exactly when every $\chi(p)=1$.
+In this case the class has zero mass separately in every variable.
+For example the quadratic character modulo $11$ in rank three
+has $s_\chi=6$. At $S=\{3,5\}$ the first joint period is $48$.
+Adjoining $2$ leaves that first numerical magnitude unchanged
+and forces the weight $-1$ at $2$.
+
+For a singleton $S$, the rank-three building argument in
+\cite[Theorem~3]{DL} already gives the ordinary criterion.
+Here the existence assertion specifies a choice of lift in
+all ranks. We do not assume that finite rational projections
+detect every class in the algebraic tensor. Nor does the
+obstruction assert vanishing of the ambient cohomology.
+
+\paragraph{Context.}
+Roset and Xu \cite[pp.~6--7 and \S4]{RX} discuss the passage
+to groups with denominators at a prime and construct compatible
+torsion specializations. Xu \cite[p.~57, RX2]{Xu} lists a
+further joint work on rigid analytic Eisenstein cocycles for
+$\SL_n(\Z[1/p])$ as in preparation. Galanakis and Spie\ss{}
+\cite[\S\S3--4]{GS} develop adelic Eisenstein classes using
+sheaves of distributions. For the use of joint distributions
+annihilating tests constant in one variable see also
+Fornea and Gehrmann \cite[Remark~3.7 and (9)]{FG} in a
+different geometric setting. Our argument works directly with
+cochains on real tori. We first keep the origin in the space of
+local vectors, where central descent is exact. Only then do we
+restrict to primitive vectors. This order explains both the
+valuation weights and the zero masses. A comparison of the
+resulting classes with the adelic polylogarithm and an assessment
+of priority remain open.
+
+\section{A test using one diagonal matrix per prime}\label{sec:diag}
+
+We prove the converse first. Fix $p\in S$ and set
+\[
+       g=\operatorname{diag}(p^{n-1},p^{-1},\ldots,p^{-1}).
+\]
+In additive coordinates $gUg^{-1}=p^{-n}U$ contains $U$ with
+index $p^{nh}$. The set $gB_m$ is stable under the larger
+group. On $B_m$ we have $k_p(g,x_p)=-1$ and the other
+valuations are zero. For $u\in U$ and $x\in B_m$ the cocycle
+identity gives $k_q(gug^{-1},gx)=k_q(g,ux)-k_q(g,x)=0$
+at every $q$, writing the local coordinates implicitly.
+The tame character of the conjugate shear is one. Evaluation on
+$gB_m$ is therefore invariant under $gUg^{-1}$ even with the
+weights. For an extending class, conjugation
+therefore gives the factor $\chi(p)^h\alpha_p$ on the oriented
+period over $gUg^{-1}$ at $gB_m$, by~\eqref{eq:weight}. Indeed
+inner conjugation together with coefficient transport fixes
+group cohomology. Restricting this scalar period back to $U$
+multiplies it by $p^{nh}$.
+
+At the other primes $g$ fixes the chosen cylinders. At $p$,
+in the chart with second coordinate one, the first coordinate
+of $gB_m$ lies in $p^{j_p+n}\Z_p$, the last $n-2$ in
+$p^{j_p}\Z_p$. This gives $p^{n(n-2)}$ cylinders at level $mp^n$.
+The lower-right $\SL_h(\Z)$ takes $B_{mp^n}$ to each of them
+by adding multiples of the second coordinate to the last
+$n-2$ coordinates. Choose the multiples zero modulo the other
+prime powers by the Chinese remainder theorem. These maps
+preserve the orientation of $U$ and the twist. Consequently
+the period ratio computed from~\eqref{eq:period} is
+\[
+ p^{n(n-2)}\chi(p)^n\frac{\varphi(mp^n)}{\varphi(m)}
+   =p^{nh}\chi(p)^n .
+\]
+Equating the ratios gives $\alpha_p=\chi(p)$ as claimed.
+
+\section{Transfers before projection}\label{sec:transfer}
+
+Let $\V=\prod_{p\in S}\Q_p^n$, $A_0=\prod_{p\in S}\Z_p^n$,
+$C=\prod_{p\in S}\langle pI\rangle$ and $G^+=G\times C$.
+The generators of $C$ are rational scalar matrices acting
+diagonally at every place. The character on $G^+$ is $\chi(g_{11})$ on the whole matrix,
+so $pI$ acts on the twist by $\delta_p$.
+For each product $A$ of full local lattices put
+\[
+  \Lambda_A=A\cap\Z[1/b]^n,\qquad
+  T_A=\R^n/\Lambda_A,\qquad
+  D_A=\sum_{v\in\Lambda_A/N\Lambda_A}\chi(v_1)[v/N].
+\]
+The intersection uses the diagonal embedding. Indeed
+$b^r A_0\subseteq A\subseteq b^{-r}A_0$ for some $r$, giving
+the same bounds on $\Lambda_A$ with $\Z^n$ in place of $A_0$.
+Reduction identifies $\Lambda_A/N\Lambda_A$ with $(\Z/N)^n$.
+Density and the lattice bounds identify
+$\V/A=\Z[1/b]^n/\Lambda_A$ with the torsion of $T_A$ supported
+at primes in $S$. We call the torsion of order prime to $b$
+\emph{tame}. If $B\subseteq A$, the map $\pi:T_B\to T_A$ has
+degree $[A:B]$ and is a bijection on tame torsion.
+
+Write $Z_A=\operatorname{supp}D_A$. We allow other finite families
+of tame points identified under the maps $\pi$, stable under the
+group in use and avoiding zero. With singular cochains put
+\[
+ \F_A=C^\bullet(T_A,\OO),\qquad
+ \A_A=C^\bullet(T_A\setminus Z_A,\OO),\qquad
+ \B_A=\ker(\F_A\longrightarrow\A_A).
+\]
+The transition on full cochains sums over all lifts of a
+singular simplex. On punctured cochains first restrict off
+$\pi^{-1}Z_A$ and then sum. These maps compose strictly and
+preserve relative cochains. All three are surjective in each
+cochain degree. For the relative assertion, any simplex meeting
+$Z_A$ has a lift through the prescribed tame preimage of a
+point where it meets $Z_A$. Choose one such lift per simplex.
+Different downstairs simplices have disjoint sets of lifts.
+On the punctured side every lift of a simplex avoiding $Z_A$
+avoids $Z_B$.
+
+Take inverse limits, dropping the subscripts. We have an exact
+sequence of complexes
+\[
+                  0\longrightarrow\B\longrightarrow\F
+                    \longrightarrow\A\longrightarrow0.
+\]
+Indeed restriction at each level is onto and the sequence
+$A_r=b^r A_0$, $r\ge0$, is cofinal with surjective relative
+transitions. On the full index set transport along $A\mapsto gA$,
+multiplied by the character, acts on the complexes. We write
+$\HH^d_H$ for the cohomology of the total complex of group
+cochains of $H$ with values in a complex, using this twist.
+For $H=G^+$ all real orientations are preserved.
+
+By excision $\B_A$ has cohomology only in degree $n$, freely
+generated by the oriented local residues. Transfer there matches
+the tame labels since each has one selected preimage of local
+degree one. The same holds in the limit. In particular
+$\HH^n_{G^+}(\B)$ is the group of invariant residues with the
+twist, and contains $D=(D_A)_A$. Transport multiplies its
+untwisted coefficients by $\chi(g_{11})^{-1}$.
+
+\begin{lemma}\label{lem:central}
+Let $c>1$ and let $T_c$ be transfer by multiplication by $c$.
+For $d=h,n$ the integral group $\HH^d_{G^+}(\F)$ is killed by
+\[
+             P(T_c),\qquad P(t)=\prod_{a=1}^n(t-c^a).
+\]
+Both groups vanish after tensoring with $K$.
+\end{lemma}
+
+\begin{proof}
+The transfer commutes with the transitions by summing over
+the lifts under the composite covering. For the cofinal tower
+the degree-$q$ cohomology transitions are multiplication by
+$b^{n-q}$ in the scaled bases, since the maps of tori become
+multiplication by $b$. The same calculation gives $c^{n-q}$
+for $T_c$. The exact sequence
+\[
+ 0\longrightarrow\invlim{}^1 H^{q-1}(\F_{A_r})
+   \longrightarrow H^q(\F)\longrightarrow
+              \invlim H^q(\F_{A_r})\longrightarrow0
+\]
+follows by taking the kernel of one minus shift on the
+product of the complexes. That operator is onto degreewise
+by surjectivity of the transitions. This argument also
+justifies the preceding calculation for $\B$.
+For $q<n$ the ordinary limit vanishes by integral divisibility.
+For $q=n$ it is the orientation line, with $T_c=1$. The
+derived term for $1\le q\le n$ has $T_c=c^{n-q+1}$.
+
+Apply the first quadrant spectral sequence
+$H^i(G^+,H^q(\F))\Rightarrow\HH^{i+q}_{G^+}(\F)$.
+In total degrees $h,n$ the row $q=n$ contributes only
+invariants, and then only in degree $n$. The orientation
+quotient has no twisted $G^+$-invariants because
+$\chi|_\Gamma$ is nontrivial. Indeed the diagonal pair
+$(a,a^{-1})$ modulo $N$ lifts in $\SL_2(\Z)$ for every
+unit $a$. Each remaining row has its own scalar as above.
+Multiplying the annihilators of the filtration quotients proves
+the identities, without a splitting assumption.
+
+On the inverse complex the action of $bI$ is exactly
+$\chi(b)T_b$. To compute the component at $A$, transport to
+$bA$ and transfer back to $A$. The composite covering is
+multiplication by $b$. A central element acts as the identity
+on equivariant cohomology, by the bar homotopy for inner
+conjugation. Thus $T_b$ acts there by $\chi(b)^{-1}$, distinct
+from every $b^a$ for $a\ge1$. Take $c=b$ in the first assertion.
+\end{proof}
+
+For $(c,N)=1$ the same operator acts on the punctured complex
+by first restricting off $[c]^{-1}Z_A$. It acts on the residue
+$D$ by $u_c=\chi(c)^{-1}$. The long exact sequence and
+Lemma~\ref{lem:central} give a unique class
+\begin{equation}\label{eq:beta}
+  \beta\in\HH^h_{G^+}(\A)\otimes_{\OO}K,\qquad
+  \res(\beta)=D,\qquad T_c\beta=u_c\beta .
+\end{equation}
+In fact $P(u_c)D$ lifts integrally by the first assertion of the
+lemma. Any such lift represents $P(u_c)\beta$ after tensoring,
+by the second assertion. This order of operations avoids any
+exchange of rationalization and inverse limits.
+
+\section{Descent through the centre}\label{sec:descent}
+
+There is an equivariant map of complexes
+\[
+ \A\longrightarrow \Dist(\V,\OO)(\chi)[0],\qquad
+          f\longmapsto\big(x+A\longmapsto f_A(x\bmod A)\big)
+             \quad\text{in degree zero}.
+\]
+It is zero in positive degrees. The point on $T_A$ avoids
+$Z_A$ since the orders are coprime and $0\notin Z_A$.
+The lifts on $T_B$ of this point are exactly the cosets modulo
+$B$ in $x+A$, proving finite additivity.
+Push forward under the proper quotient
+\[
+      \V\longrightarrow\W=\prod_{p\in S}W_p,\qquad
+            W_p=\Q_p^n/\Z_p^\times .
+\]
+This commutes with $G^+$. In particular $pI$ now acts trivially
+on the other spaces $W_q$. Each $W_p$ consists of the origin
+and shells $p^i X_p$ for $i\in\Z$, using primitive vectors for
+the shell at $i=0$.
+
+\begin{lemma}\label{lem:desc}
+For $M=\Dist(\W,\OO)(\chi)$ the groups $H^r(C,M)$ vanish
+for $r>0$. Restriction to the product of the primitive shells
+maps $M^C$ equivariantly into the integral module defining
+$\mathcal D_{\boldsymbol\delta}^{\,0}$.
+\end{lemma}
+
+\begin{proof}
+Compact open rectangles and finite disjoint refinement identify
+distributions on a product with distributions in one variable
+valued in distributions in the other variables. For an arbitrary
+$\OO$-module $L$ consider the $p$ variable with operator
+$t=\delta_p(pI)_*$. We have an exact sequence
+\[
+ 0\longrightarrow L\, [0]\longrightarrow \Dist(W_p,L)
+    \longrightarrow \prod_{i\in\Z}\Dist(X_p,L)\longrightarrow0.
+\]
+To extend a family of shell values, prescribe any mass on the
+unit ball and use additivity to obtain all ball masses.
+The product is coinduced for $\langle t\rangle$, since scaling
+the $i$th component by $\delta_p^{-i}$ turns the action into
+a shift. An invariant family with primitive mass $a$ and
+unit-ball mass chosen zero has mass $\delta_p^{-1}a$ on
+shell $-1$. Its $(t-1)$-difference therefore has mass $a$
+on the unit ball. Thus the connecting map onto
+$L/(\delta_p-1)L$ is surjective, proving vanishing in degree
+one. The infinite cyclic group has cohomological dimension one.
+
+The invariants consist of pairs $(d,\lambda)$, with $d$ the
+unit-ball mass and $\lambda$ the primitive distribution,
+satisfying
+\[
+           \lambda(X_p)=(1-\delta_p)d,\qquad
+                \lambda_i=\delta_p^i\lambda .
+\]
+Subtracting $(1-\delta_p)d$ times a fixed Dirac mass identifies
+this module with $L\oplus\Dist_0(X_p,L)$, equivariantly for the
+remaining central factors. The second summand is a direct summand
+of $\Dist(X_p,L)$. Induction on the number of factors, using
+the group extension spectral sequence and the rectangle
+identification with $X_p$ as an extra coefficient variable,
+proves the higher vanishing.
+
+Invariants satisfy $\nu(pU)=\delta_p\nu(U)$ on the product.
+On a piece where $k_p(g,x_p)=k_p$ is fixed, the shell mapping
+to the primitive one under $g$ has index $-k_p$. Its value
+brings the factor $\delta_p^{-k_p}$. Finite subdivision proves
+\eqref{eq:weight}. The formula for $\lambda(X_p)$ gives every
+required zero mass, including after testing in all other variables.
+\end{proof}
+
+Inflation is therefore an isomorphism
+$H^h(G,M^C)\simeq H^h(G^+,M)$. Apply evaluation and pushforward
+to~\eqref{eq:beta}, invert inflation and restrict to the primitive
+shells. We tensor the integral cohomology groups with $K$ and
+use the natural map to cohomology with extended coefficients.
+This defines $\Xi_S$ in the stated module. The construction
+requires neither surjectivity onto all integral angular
+distributions nor a tensor factorization of joint distributions.
+
+\section{Comparison with the finite tower}\label{sec:finite}
+
+We compute on $\Gamma$, where all primitive shells are stable.
+Inverting inflation and then including invariant coefficients
+into $M$ agrees with restriction along $G\hookrightarrow G^+$.
+It therefore suffices to evaluate $\beta$ directly.
+The vectors over $\ell\in X(m)$ form a union of cosets of
+$mA_0$. Multiplication by $m^{-1}$ identifies $T_{mA_0}$
+with $T$, carrying the evaluation points to $L_\ell^\times$
+and $D_{mA_0}$ to $\chi(m)D_\chi$. Indeed the first entry
+of a lattice vector $mw$ contributes $\chi(m)\chi(w_1)$.
+
+For clarity, project~\eqref{eq:beta} to this level and use
+$r>1$, $r\equiv1\bmod mN$. It is a lift fixed by $T_r$.
+At a single level equivariant singular cohomology in our
+cochain model agrees with cohomology on the Borel bundle
+by the bar resolution and the product chain equivalence.
+Transfer sums the lifts in each torus fibre, and evaluation at
+a fixed point is pullback along its section. The lift with
+given residues fixed by $T_r$ is unique over $K$. Two lifts
+differ by a full class in degree $h$, where the fibre spectral
+sequence has only scalars $r^{n-q}$ with $q\le h$.
+This is the normalization of \cite[\S2]{Den}.
+Enlarging the deleted set by restriction preserves the
+normalization when $r$ fixes the new points as well.
+
+On the stabilizer of $\ell$ take the sum of the pullbacks by
+translations $t\mapsto t+y$ for $y\in L_\ell^\times$.
+The sum is equivariant, since the stabilizer permutes the
+translations. It commutes with the normalizing transfer since
+$ry=y$. The residues are translated by $-y$, and negation
+permutes the generators. Evaluating at zero now gives precisely
+the $\ell$ coordinate of~\eqref{eq:tower}. This calculation
+uses a single factor $\chi(m)$.
+
+At the line $[e_2]$ each generator $y$ has a lift $\widetilde y$
+with first coordinate zero. The path $t\widetilde y\bmod\Z^n$,
+$0\le t\le1$, is fixed pointwise by $U$ and avoids the tame
+support. Evaluation at $y$ therefore agrees on $U$ with
+evaluation at zero. By \cite[\S3]{Den} the latter period
+for $D_\chi$ is $s_\chi$. Summing over the $\varphi(m)$
+generators and inserting $\chi(m)$ proves~\eqref{eq:period}.
+The primitive Dirichlet functional equation and the parity
+hypothesis give nonvanishing, since $L(n,\overline\chi)\ne0$.
+This proves~\eqref{eq:period} and completes
+Theorem~\ref{thm:joint}.
+
+\begin{corollary}\label{cor:units}
+Let $S=\{p\}$ and $\chi(p)=1$. On the first-column subgroup
+$\Delta=\{g\in\SL_n(\Z[1/p]):ge_1\equiv g_{11}e_1\bmod N\}$
+there is a nonzero class in
+\[
+  H^{n-1}\left(\Delta,
+  (\OO(\Omega^{n-1}_{\mathbb C_p})^\times/\mathbb C_p^\times)
+                       \otimes_\Z K(\chi^{-1})\right),
+\]
+where $\Omega^{n-1}$ is Drinfeld's upper half-space.
+\end{corollary}
+\begin{proof}
+Inverse transpose takes $\Delta$ to $G$, replacing $\chi$ by
+$\chi^{-1}$ and projective points by hyperplanes. Apply
+the equivariant identification of integral distributions of
+mass zero on hyperplanes with analytic units modulo constants
+\cite[Th\'eor\`eme~2.1]{J}. The period proves nonvanishing.
+\end{proof}
+
+For $n=3$ and one prime with $\chi(p)=1$, the restriction
+agrees with the class in \cite[Theorem~3]{DL} by the
+finite-level detection lemma there and the vanishing of
+$H^1(\Gamma,K(\chi))$. Its meromorphic consequence uses the
+divisor result of Paper~15. In larger ranks the necessary
+divisor group in degree $n-2$ is a separate question.
+
+\section{The exact denominator}\label{sec:den}
+
+Write $\overline\Xi_S$ for the image of $\Xi_S$ after forgetting
+the zero-mass conditions. The integral module for either action
+uses $\OO$-valued distributions with the same conditions.
+For a rational class $x$ write $\mathfrak d(x)$ for the ideal
+of $a\in\OO$ for which $ax$ comes from cohomology with the
+integral module. Use the same convention for numbers in $K$.
+
+\begin{theorem}\label{thm:den}
+With all the hypotheses of Theorem~\ref{thm:joint},
+\[
+  \boxed{\quad\mathfrak d(\Xi_S)=\mathfrak d(\overline\Xi_S)
+                =\mathfrak d\big(\varphi(b)s_\chi\big).\quad}
+\]
+In particular a single transverse period detects the entire
+denominator even with the separate zero-mass conditions.
+\end{theorem}
+
+For the quadratic character modulo $3$ in rank three,
+$s_\chi=2/9$. The denominator at $S=\{2\}$ is $9$, at
+$\{7\}$ it is $3$, and at $\{19\}$ it is $1$. The last
+two are cases with the ordinary action and zero mass.
+At $S=\{7,13\}$ the two factors together also clear the pole.
+
+The denominator is unchanged on restricting to $\Gamma$
+and on taking any of the finite projections~\eqref{eq:tower}.
+Indeed these maps preserve the lattices, and the period at $m$
+differs from that at $b$ by $\chi(m/b)m/b$.
+At every possible pole this is a unit by the reduction below.
+In particular the analytic unit class of Corollary~\ref{cor:units}
+and its restriction to $\Delta\cap\SL_n(\Z)$ have exact denominator
+$\mathfrak d((p-1)s_\chi)$ for the lattice obtained by tensoring
+units modulo constants with $\OO$, since the identification
+used there is integral.
+
+The period at $m=b$ proves one direction. For the other, the
+difficulty is that vanishing after forgetting a zero-mass condition
+need not imply vanishing before it. The connecting homomorphism
+for mass can intervene. We will show that the entire obstruction
+comes from a finite coefficient class at the conductor, with no
+cohomology in the scalar directions. It can then be killed by
+counting primitive vectors, inside the required module.
+
+\subsection*{Reduction to a power of one prime}
+
+Fix a prime $\lambda$ of $\OO$ of residue characteristic $\ell$.
+If $\ell\nmid N$, take $c=\ell$ in Lemma~\ref{lem:central}.
+Then $P(u_c)$ is a unit at $\lambda$, giving local integrality
+before descent. If $\ell\mid N$ and a different prime $r$
+divides $N$, enlarge $Z_A$ to the $N$-torsion of order divisible
+by $\ell$. This set is stable under $[r]$ and avoids zero.
+Primitivity gives a unit modulo $N$ congruent to one modulo
+$N/r$ with nontrivial character. It permutes each fibre of $[r]$
+on $N$-torsion and shows $[r]_*D=0$. Thus $T_r$ kills the
+obstruction. It is invertible on the localized full group by
+Lemma~\ref{lem:central}, since the polynomial has unit constant
+term there. This yields a local integral lift. By uniqueness
+after rationalization it gives the same evaluation.
+
+Henceforth let $N=\ell^f$. Put
+\[
+ O=\widehat{\OO}_\lambda,\qquad F=\operatorname{Frac}(O),\qquad
+ J=F/O,\qquad R_t=O/\pi^t O,\qquad J_t=J[\pi^t]
+\]
+for a uniformizer $\pi\in\OO$ at $\lambda$. Write $v$ for the
+valuation with $v(\pi)=1$. Set
+\[
+ \mathcal K=\{g\in\SL_n(\Z_\ell):
+           e_1^tg\equiv g_{11}e_1^t\bmod N\},\qquad
+ d_0=\max(0,-v(s_\chi)).
+\]
+The following more precise assertion explains why the upper
+bound is independent of the number of primes in $S$.
+
+\begin{theorem}\label{thm:local}
+There is a class
+\[
+  \theta_\lambda\in H^h_{\rm ct}(\mathcal K,J_{d_0}(\chi))
+\]
+whose restriction to $\Gamma$, followed by inclusion into $J$,
+is the image of $E_\chi=E(D_\chi)$ under $K\to F/O$.
+Its order ideal is $(\pi^{d_0})$ over $O$. In particular the
+fractional part of $E_\chi$ at $\lambda$ factors through a
+finite congruence quotient at $\ell$.
+
+The same $\theta_\lambda$ controls all $S$. Write $L_S$
+for the integral angular module with all required masses zero.
+The image of $\Xi_S$ in $H^h(G,L_S\otimes_{\OO}J)$ is obtained
+by restricting $\theta_\lambda$ to $G$ and sending a coefficient
+$t\in J_{d_0}(\chi)$ to the distribution with value
+$t\,\varphi(m)m^{-n}$ on every level-$m$ cylinder.
+\end{theorem}
+
+Here $\mathcal K$ has its compact topology and $J$ is discrete.
+Restriction to the arithmetic subgroup always uses discrete
+cochains. We shall construct the class and prove both theorems
+together. The finite quotient assertion follows from compactness
+applied to a continuous cocycle, and the period $s_\chi$ on $U$
+forces the stated order once the lift has been obtained.
+
+\subsection*{Choice of residue}
+
+At odd $\ell$ take $D^*=D$, $\epsilon(g)=1$ and $\kappa=1$.
+At two we use a half of the divisor and set $\kappa=2$.
+In both cases the geometric action is $g\mapsto\epsilon(g)g$
+and the original twist $\chi(g_{11})$ is retained.
+Write $\beta^*$ for the rationalized lift of $D^*$
+and $\Xi^*_S$ for its angular image.
+
+For $N=2^f$ we have $f\ge2$. We adapt the pairing of opposite
+residues in \cite[Lemma~4]{Den} to the inverse system. Put
+$\epsilon(g)=\chi_{-4}(g_{11})$ on $G^+$, where $\chi_{-4}$
+is the nontrivial character modulo four. Use at each lattice the half-residue
+\[
+  D_+=\sum_{\substack{v\bmod N\\v_1\equiv1\bmod4}}
+                     \chi(v_1)[v/N],\qquad
+  D^*=R_+=
+  \begin{cases}
+     D_+,& f\ge3,\\
+     D_+-2^{n-1}\displaystyle\sum_{\substack{a\bmod2\\a_1=1}}[a/2],
+                  & f=2 .
+  \end{cases}
+\]
+The modified geometric action preserves the selected half.
+Transport of its point coefficients contributes
+$\epsilon(g)^n\chi(g_{11})^{-1}$ and the orientation of
+the Thom class contributes another $\epsilon(g)^n$. Thus
+$R_+$ is invariant with the twist. For $f=2$ the character
+equals $\epsilon$, $n$ is odd and the correction is likewise
+invariant. Its degree $2^{2(n-1)}$ cancels the degree of $D_+$.
+For $f\ge3$ primitivity makes the character nontrivial on
+the units congruent to one modulo four, so the degree is
+already zero.
+
+Here the orientation quotient in Lemma~\ref{lem:central}
+can have invariants. In degree $n$ use the kernel of projection
+to that quotient instead. The same polynomial kills this
+kernel, by exactly the same filtration, and the obstruction
+maps to zero in the quotient by degree zero. In degree $h$
+nothing changes. For rational vanishing on these groups take
+the central scalar $b^2I$ whose modified action is positive.
+Thus $R_+$ has a unique rationalized lift. On $\W$ the action
+is unchanged, since the quotient removes the sign.
+
+To compare, restrict to $\ker\epsilon$, where the two geometric
+actions agree. On oriented residues inversion acts by
+$I_-=(-1)^n[-1]_*$ and
+$R_++I_-R_+=D_\chi$. The correction in conductor four cancels
+because inversion fixes the order-two points. On the complement of the union of the supports the normalized
+lifts satisfy the same relation by uniqueness in degree $h$
+on this subgroup, again using $b^2I$. Inversion acts trivially
+after evaluation and projection to $\W$. Therefore the original
+projected class is twice the modified one on $\ker\epsilon$.
+Restriction is injective after tensoring with $K$ by finite-index
+transfer, so the equality holds on $G^+$ before central descent.
+This gives
+\begin{equation}\label{eq:kappa}
+                        \Xi_S=\kappa\Xi^*_S .
+\end{equation}
+The same identity holds for the evaluations on the unit ball
+$A_0$, after restricting to $\Gamma$, which preserves this ball.
+For the original class this evaluation is $E_\chi$, by the
+level-$A_0$ comparison of Section~\ref{sec:finite} at zero.
+
+\section{The obstruction at the conductor}\label{sec:conductor}
+
+Put $M=\Z[1/b]^n$, $M_\ell=\Z_\ell^n$ and
+\[
+  U_\ell=
+  \begin{cases}
+     \Z_\ell^\times,&\ell\ne2,\\
+     1+4\Z_2,&\ell=2 ,
+  \end{cases}
+ \quad H=\mathcal K\times U_\ell,\qquad
+ \rho(g,u)=\chi(g_{11})\chi(u)u^n .
+\]
+On $M_\ell$ the pair $(g,u)$ acts by $u\epsilon(g)g$.
+For $(g,sI)\in G^+$, use the map to $H$ given by
+$(g,\epsilon(sI)s)$. The geometric action agrees, and
+\[
+          \rho(g,\epsilon(sI)s)=\chi(g_{11})\chi(s)s^n
+\]
+by parity. This is exactly the twist on the additive Haar
+line of $\V$ with the original coefficient character.
+
+The method is related to the calculation of the cohomology
+of the logarithm sheaf in Beilinson, Kings and Levin
+\cite[Theorem~1.6.1]{BKL} and to the comparison in Galanakis
+and Spie\ss{} \cite[Proposition~4.13]{GS}. Here the order
+of the marked points is a power of the residue characteristic.
+We keep all lifts of the marked points in a module of measures
+and track the trace maps explicitly.
+
+\subsection*{A module with just one cohomology group}
+
+Let $Z\subset N^{-1}M_\ell/M_\ell$ be the labels in $D^*$,
+including the order-two correction when present. Write $c_z$
+for the corresponding coefficient. Let $Y$ be their inverse
+image in $N^{-1}M_\ell$. Put
+\[
+ P_k=R_k[Y/\ell^kM_\ell],\qquad
+ P=\invlim_{k\ge1}P_k .
+\]
+The maps reduce coefficients and push points forward. The
+group $M_\ell$ acts by translation, $H$ acts linearly, and
+$P\to O[Z]\to O$ are the label map and total augmentation.
+We always use continuous cochains for $M_\ell,H$ and ordinary
+cochains for the discrete subgroups $M,\Lambda_A,G^+$.
+
+\begin{lemma}\label{lem:top}
+For $P$, $O$ and $R_t$, restriction from $M_\ell$ to $M$
+and then to $\Lambda_A$ gives isomorphisms on cohomology.
+For $P$ this cohomology vanishes outside degree $n$.
+In degree $n$ the label map gives the isomorphism
+\[
+ H^n_{\rm ct}(M_\ell,P)\ \simeq\
+           O[Z]\otimes\det\nolimits_{M_\ell}^{-1}
+\]
+as $H$-modules, where the geometric determinant of $(g,u)$
+is $\epsilon(g)^n u^n$.
+\end{lemma}
+
+\begin{proof}
+First use trivial finite coefficients of $\ell$-power order.
+For $\Z_\ell$ with such coefficients continuous cohomology
+agrees by restriction with that of $\Z$. Indeed continuous
+cochains factor through finite cyclic quotients. In the
+two-periodic resolutions, inflation from order $\ell^a$ to
+order $\ell^{a+1}$ multiplies degree $i$ cochains by
+$\ell^{\lfloor i/2\rfloor}$, by comparison of the norm and
+generator-minus-one differentials. Hence the direct limit
+has only degrees zero and one. For the product $\Z_\ell^n$
+use the tensor product of these cyclic resolutions on the
+finite quotients. Only exterior degrees in the individual
+factors survive, with the usual coordinate classes. This
+also gives the determinant action in top degree.
+
+For $M$ use the union of the free lattices $b^{-j}\Z^n$.
+The restriction maps between their cochains are surjective
+and induce isomorphisms in cohomology, since the indices
+are products of primes in $S$. The same exterior calculation
+applies to $\Lambda_A$, whose completion at $\ell$ is $M_\ell$.
+These arguments also apply to the subgroups obtained by
+multiplication by $\ell^k$.
+
+For each of the three groups, each label of $P_k$ gives a
+transitive permutation module with stabilizer the corresponding
+$\ell^k$ multiple. Indeed $M/\ell^kM$ and
+$\Lambda_A/\ell^k\Lambda_A$ both map isomorphically to
+$M_\ell/\ell^kM_\ell$. Thus Shapiro's lemma gives the finite
+comparison, with restriction matching on stabilizers.
+In degree $i$ the map from $k+1$ to $k$ is reduction and
+corestriction, multiplication by $\ell^{n-i}$ in scaled
+bases. This last assertion can be computed on $\Z^n$ first
+over the integers, where restriction multiplies by $\ell^i$
+and transfer after restriction by $\ell^n$, and then reduced
+to the finite coefficients. No cancellation in $R_k$ is
+required.
+
+The cochain maps in the coefficient towers are onto
+degreewise, using arbitrary sections on finite values.
+The cohomology groups are finite, so the derived limits vanish.
+The factors $\ell^{n-i}$ leave only the top degree for $P$.
+There the label map is the identity in the scaled coordinates,
+again by corestriction. This proves the assertion, including
+the action, since translations act trivially on the labels.
+The same inverse-limit argument for $R_k$ gives the comparison
+for $O$.
+\end{proof}
+
+\subsection*{Comparison with the full torus tower}
+
+For $B=P,O,R_t$ use on $T_A$ the local system with fibre $B$
+and translation action of $\Lambda_A\subset M_\ell$.
+In the universal cover our convention for a cochain is
+$f(m+\sigma)=m\cdot f(\sigma)$. For lattices $A'\subset A$
+the trace on cochains is
+\begin{equation}\label{eq:trace}
+        (\operatorname{Tr} f)(\sigma)
+   =\sum_{m\in\Lambda_A/\Lambda_{A'}}(-m)\cdot f(m+\sigma).
+\end{equation}
+Let $\F(B)$ denote the full inverse complex with these
+coefficients and with the original external twist $\chi$.
+For constant coefficients $O$ or $R_t$ this is the construction
+of Section~\ref{sec:transfer} over that ring.
+
+\begin{lemma}\label{lem:compare}
+Normalize additive Haar volume on $\V$ by $\operatorname{vol}(A_0)=1$.
+There is a $G^+$-equivariant quasi-isomorphism
+\begin{equation}\label{eq:scaled}
+ \operatorname{Hom}_{M}(C_*(\R^n),B)(\rho)
+       \longrightarrow\F(B),\qquad
+ f\longmapsto
+     \big(\operatorname{vol}(A)\operatorname{res}_{\Lambda_A}f\big)_A .
+\end{equation}
+For constant coefficients, evaluation on $\V$ on the right
+corresponds to evaluation at zero followed by the Haar inclusion
+on the left.
+\end{lemma}
+
+\begin{proof}
+The volumes are units in $O$. Trace after restriction in
+\eqref{eq:trace} multiplies by $[A:A']$, exactly the ratio
+of the two volumes. Transport by $(g,sI)$ multiplies the
+preimage volume by $s^n$, giving the external twist $\rho$.
+The chains of $\R^n$ form a free resolution for the discrete
+translation group $M$ because the action on singular simplices
+is free and the space is contractible. The straight simplex
+on vertices in $M$ gives an equivariant comparison from the
+homogeneous bar resolution, compatible with linear maps and
+preserving augmentation. Thus the maps to each full level are
+quasi-isomorphisms by Lemma~\ref{lem:top}. The trace maps are
+onto degreewise by choosing lifts, and are isomorphisms on
+cohomology by this comparison. Passing to the inverse limit
+proves~\eqref{eq:scaled}.
+
+For constant coefficients, each $x+A$ has a representative in
+$M$. The corresponding value of an $M$-invariant zero-cochain
+is $f(0)$, so after scaling it is $\operatorname{vol}(A)f(0)$.
+Both evaluations are zero in positive fibre degrees.
+\end{proof}
+
+\subsection*{Lifting the marked points}
+
+For a coefficient module $B$ as above use the continuous double
+complex with terms
+\[
+  C^i_{\rm ct}\big(H,C^j_{\rm ct}(M_\ell,B)(\rho)\big).
+\]
+Here cochains are continuous functions on the product of the
+two sets of arguments, with the usual transport on the inner
+cochains. Evaluation at the zero section means keeping only
+the row $j=0$. On restriction to $G^+$ and $M$ the analogous
+discrete double complex computes the equivariant cohomology in
+Lemma~\ref{lem:compare} by the straight-simplex comparison.
+
+\begin{lemma}\label{lem:extend}
+The image of $D^*$ in $\HH^n_{G^+}(\F(O))$, projected by
+\eqref{eq:scaled} to the zero section, is the restriction of
+a class
+\[
+                         e^\sharp\in H^n_{\rm ct}(H,O(\rho))
+\]
+constructed independently of $S$.
+\end{lemma}
+
+\begin{proof}
+First take $B=P$. In each column the vertical cohomology is
+concentrated in degree $n$ and equals continuous cochains of
+$H$ with values in the top module of Lemma~\ref{lem:top},
+twisted by $\rho$. Indeed for $P_k$ one curries locally
+constant functions on the compact product as locally constant
+functions of the outer variables with values in the discrete
+inner cochain group. This functor is exact by lifting the
+finitely many values. Passing to $P$ gives the assertion:
+the transition maps on cochains are surjective and images on
+vertical cohomology stabilize since the inner cohomology is
+finite at each level. Indeed the images on outer cochains are
+all locally constant functions into the inner images, again
+by lifting their finitely many values. The inverse limit of the top row has
+exactly the indicated continuity.
+
+Total cohomology in degree $n$ is consequently identified by
+the edge map with
+\[
+        \left(O[Z]\otimes\rho\det\nolimits_{M_\ell}^{-1}\right)^H .
+\]
+This contains $D_Z=\sum_{z\in Z}c_z[z]$. Indeed the remaining
+twist is $\epsilon(g)^n\chi(g_{11})\chi(u)$, which cancels
+transport on the labels, including the correction at four.
+Apply total augmentation $P\to O$ to the unique class with
+edge value $D_Z$ and evaluate at the zero section. This defines
+$e^\sharp$.
+
+We verify that the restriction has the claimed geometric
+meaning. Use the same relative complexes as before with the
+local system $P$. At a marked lift
+$w\in N^{-1}\Lambda_A$ with label $z=w\bmod M_\ell$ take
+the oriented local residue
+\[
+                              c_z[w]\in P .
+\]
+Replacing $w$ by $w+m$ for $m\in\Lambda_A$ gives exactly
+translation of the coefficient. In~\eqref{eq:trace} there
+is a unique coset $m$ such that $N(w+m)\in\Lambda_{A'}$,
+since multiplication by $N$ is invertible on the quotient.
+Its contribution is $c_z(-m)\cdot[w+m]=c_z[w]$. The
+orientation and external twist give invariance as in
+Section~\ref{sec:den}. Excision and the relative trace
+surjectivity argument of Section~\ref{sec:transfer} apply with
+these coefficients: the chosen lift now transports its value
+by an isomorphism of fibres. Thus we have an equivariant relative
+class mapping by augmentation to $D^*$.
+
+Its full image with coefficients in $P$ is determined by the
+degree-$n$ edge value, by Lemmas~\ref{lem:top} and~\ref{lem:compare}.
+Compute that value at $A_0$, whose volume is one. Projection
+to $O[Z]$ sends the local classes to their respective point
+classes times $c_z[z]$. Every oriented point class maps to
+the positive generator of the top torus cohomology.
+Thus the edge value is precisely $D_Z$. By naturality of the
+edge map this full image agrees with the restriction of the
+continuous class before augmentation. Augmentation and
+zero-section evaluation now prove the lemma.
+\end{proof}
+
+\section{Removing the scalar directions}\label{sec:scalar}
+
+Write $\psi(u)=\chi(u)u^n$ on $U_\ell$. Put
+\[
+      d=\min_{u\in U_\ell}v(\psi(u)-1),\qquad
+      w=v\big(\varphi(b)\big).
+\]
+This minimum is finite. We record the relation with the
+Bernoulli denominator in \cite[\S4]{Den}:
+\begin{equation}\label{eq:locald}
+                  d_0=\max(0,d-v(\kappa)).
+\end{equation}
+For odd $\ell$ we have $d=0$ if $\bar\chi_\lambda(a)a^n$
+is nontrivial on the units. Otherwise $\psi$ is trivial on
+the Teichm\"uller factor, and $c=1+\ell$ topologically
+generates the principal units. The congruence
+$(\chi(c)^{-1}-c^n)s_\chi\equiv1\bmod\lambda$
+gives the equality. At two use $c=5$, which generates
+$1+4\Z_2$ topologically. The corresponding congruence for
+$s_\chi/2$ gives $d=2$ for $f=2$ and $d=1$ for $f\ge3$.
+
+\begin{lemma}\label{lem:scalars}
+There is a unique class
+$\theta^*\in H^h_{\rm ct}(\mathcal K,J_d(\chi))$
+whose inflation to $H$ and inclusion in $J(\rho)$ has
+Bockstein $e^\sharp$ for $0\to O\to F\to J\to0$.
+\end{lemma}
+\begin{proof}
+Continuous cochains are exact for this sequence, since a
+continuous map from a compact space to $J$ has finite image.
+The cohomology with coefficients $F(\rho)$ vanishes in every
+degree: a central element $u$ with $\psi(u)\ne1$ acts as the
+identity in cohomology and by the indicated scalar on coefficients.
+The usual inner automorphism homotopy is continuous. Thus
+the Bockstein is an isomorphism.
+
+On $J(\psi)$ the invariants of $U_\ell$ are $J_d$ and all
+higher continuous cohomology vanishes. For the procyclic part
+with generator $c$ the first cohomology vanishes because
+$\psi(c)-1$ acts surjectively on $J$. Subtract a coboundary
+to kill the value at $c$ and use density. For degrees above
+one, the procyclic computation for finite $\ell$-primary
+modules follows by the same periodic resolutions as in
+Lemma~\ref{lem:top}: once the action factors through the cyclic
+quotient, comparison with the next quotient still multiplies
+by $\ell^{\lfloor i/2\rfloor}$ on degree $i$ cochains.
+Take the union of finite coefficient modules, permissible
+by compactness. At odd $\ell$ the remaining finite factor
+has order prime to $\ell$, so taking its invariants is exact.
+The extension spectral sequence for continuous cohomology
+now gives the desired inflation isomorphism.
+\end{proof}
+
+\subsection*{Returning to a finite coefficient level}
+
+Take a nonzero $a\in\OO$ and an integral class $y$ in the
+punctured tower lifting $aD^*$, as in Lemma~\ref{lem:central}
+and Section~\ref{sec:den}. It represents $a\beta^*$ rationally.
+Increase $a$ and $y$ by the same factor if needed so that
+$t=v(a)\ge\max(1,d)$. On reducing modulo $aO$ the class of
+$y$ comes from a unique full class in degree $h$, because
+the relative cohomology in that degree vanishes. Identify
+$O/aO$ with $J_t$ by $x\mapsto x/a\bmod O$.
+Let $\gamma_t\in H^h(G^+,J_t(\rho))$ be the zero-section
+projection of this full class under~\eqref{eq:scaled}.
+
+\begin{lemma}\label{lem:promotion}
+In $H^h(G^+,J_{t+s}(\rho))$ for some $s\ge0$, the image of
+$\gamma_t$ equals the inflation from $G$ of the restriction
+of $\theta^*$, with coefficients included from $J_d$.
+\end{lemma}
+\begin{proof}
+First work in $J$. Represent $D^*$ by a relative cocycle $D'$
+and lift a cocycle for $y$ to a full cochain $z$. Its differential
+represents $aD^*$ in the relative complex. Subtracting a
+relative cochain we can arrange $dz=aD'$ exactly.
+The reduction of $z$ is the unique full antecedent above.
+The coefficient Bockstein for $O/aO$ with multiplication
+by $a$ consequently gives the full image of $D^*$. Coefficient
+reduction on full cochains is onto even after taking the tower
+limit, since its kernel is a copy of the full tower over $O$
+with surjective transitions. The comparisons and zero-section
+maps commute with coefficients. Hence after projection the
+Bockstein of the image of $\gamma_t$ in $J$ is the restriction
+of $e^\sharp$ by Lemma~\ref{lem:extend}. This Bockstein is
+injective on $G^+$ too, since the central scalar $bI$ acts on
+$F(\rho)$ by $\chi(b)b^n\ne1$. Lemma~\ref{lem:scalars} gives
+the claimed equality in $J$.
+
+For finite promotion, the difference at level $t$ is therefore
+a connecting image from $H^{h-1}(G^+,J(\rho))$ for
+\[
+           0\longrightarrow J_t\longrightarrow J
+                  \xrightarrow{\pi^t} J\longrightarrow0 .
+\]
+Under inclusion into level $t+s$ this connecting image is
+obtained by multiplying its source by $\pi^s$, by naturality.
+Take $s=v(\chi(b)b^n-1)$: the same central element annihilates
+the source by this power. This proves the lemma without
+assuming that cohomology commutes with an infinite union.
+\end{proof}
+
+\subsection*{Conclusion of both proofs}
+
+Apply evaluation, passage to unit orbits and central descent
+at the finite coefficient level of Lemma~\ref{lem:promotion}.
+By Lemma~\ref{lem:compare} the evaluation of the reduced
+class is precisely the Haar inclusion of $\gamma_t$.
+By promotion we can represent it by a cocycle inflated from
+$G$ with coefficients in $J_d$ times Haar measure.
+These measures are already $C$-invariant since $\psi$ on
+the scalar subgroup acts trivially on $J_d$. Thus the inverse
+of inflation in Section~\ref{sec:descent} simply keeps that
+cocycle. This is the step that rules out contributions of
+positive scalar degree.
+
+On restricting to $\Gamma$ and evaluating at $A_0$, the
+Haar factor is one. On the other hand this procedure on $y$
+is integral evaluation divided by $a$, modulo $O$.
+By the unit-ball comparison following~\eqref{eq:kappa},
+$\kappa$ times the resulting class is the reduction of
+$E_\chi$. Consequently the image of $\theta^*$ under
+multiplication by $\kappa:J_d\to J_{d_0}$ gives
+$\theta_\lambda$ in Theorem~\ref{thm:local}. The construction
+at $H$ did not use $S$.
+
+On the primitive shells the measure of a product of cylinders
+above lines of level $m=\prod p^{j_p}$ is
+\begin{equation}\label{eq:haar}
+              \prod_{p\in S}\varphi(p^{j_p})p^{-nj_p}
+                  =\varphi(m)m^{-n}.
+\end{equation}
+This has valuation $w$. When $\chi(p)=1$, the mass in
+that variable is $1-p^{-n}$, which annihilates $J_d$ by
+the scalar action. Thus the cocycle takes values in the
+required module of zero partial masses. Multiplication by
+$\pi^{\max(0,d-w)}$ kills it there. No division of a
+mass-zero measure by $\varphi(b)$ has been made. Multiplying
+by $\kappa$ gives the coefficient formula of
+Theorem~\ref{thm:local} through $J_{d_0}$. These distributions
+have bounded torsion and so lie in $L_S\otimes_{\OO}J$,
+by the finite reduction description below.
+
+For clarity let $L$ be the integral module with those mass
+conditions and $y_X\in H^h(G,L)$ the angular image of $y$.
+The reduction $L\to L(R_j)$ onto the corresponding distributions
+over $R_j$ has kernel $\lambda^j L$. Indeed the integral test
+functions are free abelian, by choosing successive splittings
+of the finite partition refinements. The zero-mass conditions
+give a direct summand as coefficient modules, by splitting each
+pushforward with a fixed Dirac mass in the omitted variable.
+These splittings commute and need no equivariance. Use also
+that $\lambda^j$ is finite projective over $\OO$ and $L$ is
+torsion-free, hence flat. Tensor by this ideal commutes with
+group cohomology by the finite direct summand description.
+Therefore a class reducing to zero belongs to
+$\lambda^j H^h(G,L)$ by the coefficient sequence.
+
+Under $J_{t+s}\simeq R_{t+s}$ the inclusion from $O/aO$
+multiplies by $\pi^{t+s}/a$, of valuation $s$.
+The vanishing just proved therefore gives, after localization,
+\[
+   \pi^{s+\max(0,d-w)} y_X
+                  \in \lambda^{t+s} H^h(G,L)_{(\lambda)} .
+\]
+As $y_X$ represents $a\Xi^*_S$ rationally, this bounds
+the denominator exponent of $\Xi^*_S$ by $\max(0,d-w)$.
+Equations~\eqref{eq:kappa} and~\eqref{eq:locald} give
+$\max(0,d_0-w)$ for $\Xi_S$. The period at $b$ forces
+equality, even after forgetting the mass conditions.
+This proves Theorems~\ref{thm:den} and~\ref{thm:local}.
+\hfill$\square$
+
+\section{Integral restriction by finite differences}\label{sec:restriction}
+
+For odd prime-power conductor, requiring the matrix to be
+the identity only modulo the underlying prime already clears
+the entire denominator. We give a more general statement,
+since the number of fixed directions needed can be small.
+
+\begin{theorem}\label{thm:principal}
+Suppose $N=\ell^f$ and put $q=\ell$ for odd $\ell$, $q=4$
+for $\ell=2$. Then $\theta_\lambda$ restricts to zero on
+$\mathcal K\cap\ker(\SL_n(\Z_\ell)\to\SL_n(\Z/q))$.
+Consequently $E_\chi$ and $\Xi_S$ are integral on the
+subgroups of $\Gamma$ and $G$ congruent to the identity
+modulo $q$, respectively.
+
+More generally, let $B$ be a closed subgroup of $\mathcal K$
+and take $Q=q$ or $Q=N$. Suppose there is a $B$-stable splitting
+\[
+       (\Z/Q)^n=W\oplus W',\quad W\subset\ker e_1^t,\quad
+          r=\operatorname{rank}W,\quad r(Q-1)>n .
+\]
+Suppose either that $g|_W=g_{11}I$ modulo $Q$ for all $g\in B$,
+or that $Q=q$ and $\epsilon(g)g|_W=I$ modulo $q$ for all $g\in B$.
+Then the same vanishing and integrality hold on $B$ and its
+inverse images. The first assertion takes $Q=q$ and $r=n-1$.
+\end{theorem}
+
+For example, if $N>n+1$ one transverse coordinate suffices
+when it splits off and transforms by $g_{11}$ modulo $N$.
+At an odd prime $\ell>n+1$ a fixed transverse summand of rank
+one modulo $\ell$ also suffices. All congruences are imposed
+within the original tame subgroup. When $N$ has two distinct
+prime divisors the classes were already integral there.
+
+The splitting matters. The closure of the shear group $U$
+fixes the whole transverse hyperplane pointwise, but a
+complement would require a fixed vector with first coordinate
+one. If $d_0>0$, the period $s_\chi$ detects a nonzero
+restriction of $\theta_\lambda$ to this very group.
+
+\subsection*{A polynomial on the labels}
+
+We use the continuous cohomology of a semidirect product
+$M_\ell\rtimes D$ with $D$ profinite acting linearly.
+The double complex of Section~\ref{sec:conductor} computes
+this cohomology. Indeed, take the product of the homogeneous
+bar spaces of $M_\ell$ and $D$. On the first space the
+semidirect product acts by affine maps, and on the second
+through $D$ by translation. The diagonal is its homogeneous
+bar space via the two group coordinates. Equivariant
+continuous cochains on the product in bidegrees give the
+displayed double complex. The Alexander--Whitney and shuffle
+maps and their homotopies use finite sums of faces and
+degeneracies, hence preserve continuity. The edge map in
+degree $n$ restricts to $M_\ell$, and keeping the zero row
+pulls back along the section of $D$.
+
+\begin{lemma}\label{lem:poly}
+Let $R$ be a finite coefficient ring of $\ell$-power order,
+with a rank-one coefficient module on which $M_\ell$ acts
+trivially. For a class $\alpha$ in degree $n$ of
+$M_\ell\rtimes D$, its pullback by
+$x\mapsto (z(x),x)$ is a polynomial of additive degree at
+most $n$ in the continuous $1$-cocycle $z:D\to M_\ell$.
+That is, every $(n+1)$-fold additive difference vanishes.
+The pullback depends only on the class of $z$.
+\end{lemma}
+
+\begin{proof}
+A coboundary changes the section by inner conjugation by a
+translation. Fix a base cocycle $z$ and $n+1$ increments.
+On $M_\ell^{n+1}\rtimes D$ pull back $\alpha$ by the map
+\[
+     ((m_i),x)\longmapsto\big(z(x)+\textstyle\sum_i m_i,x\big).
+\]
+For each $i$ let $P_i$ be pullback by setting the $i$th
+coordinate to zero. The commuting idempotents give an
+idempotent $\prod_i(1-P_i)$. On the spectral sequence for
+the normal translation subgroup every fibre row of degree
+$j\le n$ is exterior in the coordinate classes, by the
+calculation of Lemma~\ref{lem:top}. Each summand misses
+at least one of the $n+1$ blocks. Thus the product acts by
+zero on these rows and hence on all filtration quotients
+in total degree $n$. An idempotent lowering a finite
+filtration is zero. Restrict along the section given by
+the increments to get the claimed alternating difference.
+\end{proof}
+
+\subsection*{Reducing the labels}
+
+Suppose $d_0>0$, set $R=R_{d_0}$ and take
+$D=B\times U_+$, where $U_+=1+\ell\Z_\ell$ at odd $\ell$
+and $U_+=1+4\Z_2$ at two. Work with $e^\sharp|_D$ modulo
+$\pi^{d_0}$. For any finite $D$-stable set of local labels
+and invariant weighted sum of those labels with the determinant
+twist, we may repeat Lemma~\ref{lem:extend} with $R$ in place
+of $O$. The same single-row calculation holds with coefficients
+$R$ fixed while the partitions of the lifts are refined.
+The construction is natural in reduction of coefficients
+and additive in the sum of labels.
+
+At odd $\ell$ with $Q=\ell$ we may replace $N$ by $\ell$ in the label set,
+using the weights of the character reduced to $R$ and keeping
+the group $D$ and its coefficient action. Only $f>1$ needs
+explanation. Here $d_0=1$ by \cite[\S4]{Den}, so the
+character reduces to one factoring modulo $\ell$. Put
+$m=\ell^{f-1}$. On the semidirect product use the map
+$(x,g)\mapsto(mx,g)$. Multiplication by $m$ identifies
+the space of all lifts of the level-$N$ labels with that
+of the level-$\ell$ labels, and intertwines the translation
+actions via this map. On the top cohomology of translations,
+pullback replaces a label by the sum of all its inverse
+images. To check the multiplicity, restrict to $\Z^n$ as in
+Lemma~\ref{lem:top}. For the $i$th infinite cyclic factor,
+restriction along multiplication by $m$ on degree-one
+cochains of the two-term resolution is
+$1+T_i+\cdots+T_i^{m-1}$, with $T_i$ translation by the
+$i$th basis vector. The product in top degree therefore
+adds every coset modulo $m$ exactly once. In label coordinates
+these are precisely the inverse images under multiplication
+by $m$. The single top row identifies the resulting total
+class uniquely. Augmentation commutes with the identification,
+and the zero section is fixed. This proves the replacement.
+
+At two, $d_0>0$ requires $N=4$, $d_0=1$. The order-two
+correction vanishes in $R$. We retain the first-coordinate
+condition $v_1=1\bmod4$ on the half-residue.
+Thus we can use labels $v/Q$ with $v\in(\Z/Q)^n$ in either
+case. The weights depend only on $v_1$ and are supported on
+unit first coordinates.
+
+\subsection*{The norm in the transverse directions}
+
+Take one representative $v$ of each $D$-orbit in the support
+inside $W'$, and write $D_v$ for its open stabilizer.
+Each element $(g,u)$ of $D_v$ satisfies
+$u\epsilon(g)g_{11}=1\bmod Q$ since $v_1$ is a unit.
+Thus $D_v$ fixes $W$ pointwise for the geometric action
+under the first hypothesis of the theorem. Under the second
+hypothesis this follows from $u=1\bmod q$. By the splitting,
+the $v+w$ for $w\in W$ now give distinct orbit representatives,
+all with stabilizer $D_v$ and the same weight. Taking all $v$
+accounts for every label exactly once up to $D$.
+
+It is enough to sum the contributions of these representatives
+on $D_v$ and then corestrict to $D$. Indeed, with coefficients
+in measures on the lifts, transfer from $M_\ell\rtimes D_v$
+to $M_\ell\rtimes D$ acts on the top edge by the twisted orbit
+sum. This follows by restriction to $M_\ell$, with coset
+representatives in $D/D_v$. Every translate has precisely its
+prescribed weight by invariance of the label sum. Augmentation
+commutes with transfer. Restriction to the zero section then
+commutes with transfer from $D_v$ to $D$, since the same coset
+representatives work. All sums are finite.
+
+Over $D_v$ let $\alpha$ in degree $n$ on $M_\ell\rtimes D_v$
+be the class of the single weighted label $v/Q$ after
+augmentation, before restriction to the zero section.
+For $w\in W$ take a lift $\widetilde w\in M_\ell$ and put
+\[
+             z_w(x)=(x-1)\widetilde w/Q\in M_\ell ,
+                    \qquad x\in D_v ,
+\]
+where $x$ acts geometrically. The value is integral since
+$D_v$ fixes $W$ modulo $Q$. The map $w\mapsto[z_w]$ is additive
+and independent of the lifts.
+
+The contribution of $(v+w)/Q$ to the zero-section class on
+$D_v$ is the pullback of $\alpha$ by the section $z_w$.
+Indeed, identify the lifts of $(v+w)/Q$ with those of $v/Q$
+by subtracting $\widetilde w/Q$. Under this identification the
+action of $(m,x)$ becomes the original action of
+$(m+z_w(x),x)$. This automorphism fixes the translations,
+matches the top label classes and preserves augmentation.
+Uniqueness in the single-row calculation proves the assertion.
+Consequently the sum for each $v$ before transfer is the sum
+over $W$ of a polynomial of degree at most $n$ by
+Lemma~\ref{lem:poly}.
+
+Let $I$ be the augmentation ideal of $R[W]$. We claim that
+$\sum_{w\in W}[w]\in I^{n+1}$, which annihilates this
+polynomial by finite differences. For $R$ of characteristic
+$\ell$, this follows immediately by writing the sum as
+$\prod_{i=1}^r (T_i-1)^{Q-1}$ in generators of the cyclic
+factors. Otherwise $\ell$ is odd, $N=Q=\ell$, and
+$d_0=1+v_\ell(n)$ with $\ell$ unramified in $O$.
+In this case $\ell I\subset I^\ell$. Indeed with $X=T_i-1$
+the equation $(1+X)^\ell=1$ gives
+$\ell X\in (X^\ell)$ since the factor multiplying $\ell X$
+has constant term one and $X$ is nilpotent modulo $\pi^{d_0}$.
+Thus
+\[
+           1+T_i+\cdots+T_i^{\ell-1}
+                      \in \ell+I^{\ell-1}.
+\]
+In the product every term other than the constant $\ell^r$
+lies in $I^{r(\ell-1)}$, since $\ell I^j\subset I^{j+\ell-1}$
+for $j\ge1$. The constant vanishes as well:
+$r(\ell-1)>n\ge\ell^{d_0-1}\ge1+(d_0-1)(\ell-1)$ forces
+$r\ge d_0$. This proves the claim in every case.
+
+\subsection*{Back to the fractional class}
+
+Let $c=1+\ell$ at odd $\ell$ and $c=5$ at two.
+The assumption $d_0>0$ implies $v(\psi(c)-1)=d$.
+In the product cochain complex for $B\times U_+$ represent
+the restriction of $\theta^*$ by an inflated $J_d$-valued
+cocycle and lift it to an $F$-valued cochain on $B$.
+Its differential represents $e^\sharp|_D$. In bidegree
+$(h,1)$ evaluation at $c$ is, up to sign, multiplication
+of the lifted cochain by $\psi(c)-1$. After reduction to $R$
+this operation on the differential represents, up to a unit,
+$\theta_\lambda|_B$ under $J_{d_0}\simeq R$: indeed the
+identification multiplies by $\pi^{d_0}$, and
+$v(\kappa)+d_0=d$. Evaluation of the degree-one scalar
+component kills coboundaries modulo coboundaries on $B$,
+since the scalar action is trivial on $R$.
+We have just proved that $e^\sharp|_D$ is zero over $R$.
+This proves the asserted vanishing.
+
+Finally Lemma~\ref{lem:promotion} and the unit-ball and
+primitive-shell calculations work on restriction as well.
+After multiplication by $\kappa$ the finite coefficient
+cocycle factors through $\theta_\lambda$. Its vanishing
+on $B$ therefore makes the reductions of the two integral
+numerators zero at the promoted level. The same cancellation
+of the extra $\pi^s$ proves local integrality, and all
+places away from the conductor were settled in
+Section~\ref{sec:den}. This proves Theorem~\ref{thm:principal}.
+\hfill$\square$
+
+\subsection*{Restriction levels and inflation levels}
+
+Put $P_j=\mathcal K\cap(1+\ell^j M_n(\Z_\ell))$ for $j\ge1$
+and $P_0=\mathcal K$. Two different questions about the level
+of the class arise.
+
+\begin{corollary}\label{cor:sharp}
+Suppose $d_0>0$. The least $j$ for which
+$\theta_\lambda|_{P_j}=0$ with coefficients in $J_{d_0}(\chi)$
+is $1$ for odd $\ell$ and $2$ for $\ell=2$.
+If $\theta_\lambda$ inflates from $\mathcal K/P_j$, then
+$j\,v(\ell)\ge d_0$. In particular the class for $n=N=3$
+vanishes on $P_1$ but cannot inflate from $\mathcal K/P_1$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:principal} gives the upper bounds for
+restriction, and Theorem~\ref{thm:local} excludes $j=0$.
+To see the constraint on inflation, take the period over $U$
+after passage to $J$. Its order ideal is $(\pi^{d_0})$.
+The character on $U$ is trivial, and its oriented cycle
+maps in the quotient to a cross product of $h$ cyclic
+degree-one classes, killed by $\ell^j$. This gives the bound.
+
+For the remaining restriction at two, necessarily $N=4$ and
+$n$ is odd. Take $B=\langle\operatorname{diag}(1,-1,\ldots,-1)
+\rangle\subset P_1$. Over $\mathbb F_2$ let $a$ be the generator
+of $H^1(B,\mathbb F_2)$ and $b'$ the continuous character of
+$U_+=1+4\Z_2$ taking $5$ to one. We claim that
+\[
+        e^\sharp|_{B\times U_+}\bmod 2 = b'\smile a^h .
+\]
+Indeed the half-residue modulo two is the product of the
+point $1/4$ in the first coordinate and the sums over all
+four labels in each remaining coordinate. The measure
+construction here factors as a cup product of rank-one
+constructions. Use the coordinate maps of the semidirect
+products and the exterior product of measures on the lifts.
+On the translation subgroup their product has precisely
+the required top label sum, by the product orientation of
+$\Z^n$. Uniqueness in the single top row gives the equality
+before augmentation. The sum over all four labels gives
+the same zero-section class as the point zero, by the
+multiplication argument above with $m=4$.
+
+Here is a direct rank-one calculation. Identify the measures
+on $\Z_2$ over $\mathbb F_2$ with $\mathbb F_2[[T]]$ by
+$[x]=(1+T)^x$, using the finite quotients by $T^{2^k}$.
+For translation $m$ and odd linear multiplier $s$ the action is
+$f(T)\mapsto[m]f([s]-1)$. The cocycle
+\[
+                   (m,s)\longmapsto
+                       \frac{[m]}{[s]-1}-\frac1T
+\]
+is the coboundary of $1/T$ in Laurent series. Its poles cancel
+and its value at translation by one is one, so it represents
+the marked class at zero. For a fixed label $z\bmod\Z_2$,
+substitution of $m=(s-1)z$ and augmentation give
+$\binom{s}{2}+(s-1)z\bmod2$ by expansion at $T=0$.
+For $z=1/4$ in the first coordinate this gives $b'$. For
+$z=0$ in each remaining coordinate it gives $a$, proving
+the claim. Taking the scalar component at $5$ as above
+now gives $a^h\ne0$, since the cohomology ring of $B$ over
+$\mathbb F_2$ is polynomial on $a$ by its periodic resolution.
+\end{proof}
+
+The sharpness at two concerns the finite coefficient class.
+Its restriction to this $B$ becomes zero in $J$ since
+$h>0$ is even, $B$ acts trivially and $J/2J=0$.
+The example gives no sharpness assertion for the arithmetic
+denominator at level two.
+
+\section{A kernel and a cokernel for profinite comparison}\label{sec:comparison}
+
+The denominator predicts a change in the comparison map between
+two consecutive coefficient precisions. Take the quadratic
+character modulo three, $n=3^t$ with $t\ge1$, and the
+projective lines modulo $7^a$ for any $a\ge1$.
+Use the augmentation submodule of the permutation module
+on these lines, twisted by $\chi$. With coefficients modulo
+$3^{t+1}$, the map from the cohomology of the profinite completion
+of $\Gamma$ to that of $\Gamma$ has a split cyclic summand
+of order $3^t$ in its kernel in degree $n$ and a split summand
+of order three in its cokernel in degree $n-1$. The lower-degree
+class comes from continuous cohomology modulo $3^t$.
+This gives a finite coefficient counterpart to the characteristic
+zero comparison in \cite[Theorem~1.4]{P15}.
+
+Suppose $N=\ell^f$ for odd $\ell$ and $d=d_0>0$.
+Let $L$ be one of the following finite free $O$-modules, with
+the indicated rational cohomology class $x$ over $F$:
+\begin{itemize}
+\item $L=O(\chi)$ and $x=E_\chi$. Set $w=0$ and $b_*=d$.
+\item $L\subset O[X(m)](\chi)$ consists of vectors with
+zero partial masses at all $p\in S$ with $\chi(p)=1$,
+and $x$ is the level-$m$ projection of $\Xi_S|_\Gamma$
+in this module after inverting $\pi$. Its image in the full
+module is $\mu_m$. Use $w=v(\varphi(b))$ as before and set
+\[
+ b_*=\min\big(\{d\}\cup
+  \{v(\#X(p^{j_p})) : p\in S,\ \chi(p)=1\}\big).
+\]
+Here $X(p^{j_p})$ denotes the single local factor.
+\end{itemize}
+Put $k=d-w$ and assume $k>0$. Then $k\le b_*$, since
+$v(p^n-1)\ge d$ when $\chi(p)=1$ and
+$\#X(p^a)=p^{(a-1)h}(p^n-1)/(p-1)$.
+For $A=L$ or $L_j=L/\pi^jL$ use the comparison map
+\[
+ \operatorname{comp}^i_A:H^i_{\rm ct}(\widehat\Gamma,A)
+                          \longrightarrow H^i(\Gamma,A).
+\]
+Continuous cochains on the left use the natural topology
+of $A$. Cohomology on the right uses the discrete group.
+
+\begin{theorem}\label{thm:comparison}
+The kernel of $\operatorname{comp}^n_A$ contains a copy of
+$R_k$ for $A=L$ and for every $A=L_j$ with $j\ge d$.
+If $k=b_*$ this copy is a direct summand, even in the source.
+
+There is an integral lift $y\in H^h(\Gamma,L)$ of $\pi^k x$
+whose reductions come from continuous cohomology for $1\le j\le k$.
+For $k=b_*$, this holds exactly in that range. For every $j>k$
+in this case the image of $y$ in the cokernel of
+$\operatorname{comp}^h_{L_j}$ generates a direct summand
+isomorphic to $R_{j-k}$.
+\end{theorem}
+
+\begin{proof}
+The congruence subgroup theorem for $\SL_n(\Z)$, $n\ge3$
+\cite{BMS}, gives
+\[
+       \widehat\Gamma=\mathcal K\times
+                 \prod_{p\ne\ell}\SL_n(\Z_p).
+\]
+Indeed $\Gamma$ has finite index and the indicated closure
+by surjectivity of reduction, using elementary matrices and
+the Chinese remainder theorem. Write $K'$ for the product
+away from $\ell$. By Theorem~\ref{thm:local} the fractional
+part of $x$ is the comparison image, after coefficient inclusion,
+of a class
+\[
+       \xi\in H^h_{\rm ct}(\widehat\Gamma,L\otimes_O J_k).
+\]
+In the first case use $\theta_\lambda$. In the second,
+multiply each coefficient by $\varphi(m)m^{-n}$ in every
+coordinate. This sends $J_d$ into $J_k$ and respects the
+mass conditions. The partial mass kernels commute with
+coefficient change by the splittings of Section~\ref{sec:scalar}.
+The period on $U$ at the distinguished coordinate (the sole
+coordinate for $E_\chi$) has order ideal $(\pi^k)$
+by~\eqref{eq:period} and the period of $E_\chi$.
+
+\smallskip
+\noindent\emph{Detection in degree $n$.}
+Let $U_\ell^{\rm sh}=\Z_\ell^h$ be the lower shears in
+$\mathcal K$ and put
+\[
+  c=1+\ell,\qquad A_c=\operatorname{diag}(c,c^{-1},1,\ldots,1),
+  \qquad T_c=U_\ell^{\rm sh}\rtimes\overline{\langle A_c\rangle}.
+\]
+The final factor is procyclic, isomorphic to $\Z_\ell$.
+Shears act trivially on $L$, and conjugation by $A_c$
+on them has determinant $c^{-n}$. Hence the action on the
+oriented top row in degree $h$ is $\psi(c)=\chi(c)c^n$.
+For $A=L$ or $L_j$ with $j\ge d$ we obtain
+\begin{equation}\label{eq:detect}
+ H^n_{\rm ct}(T_c,A)
+ =H^1_{\rm ct}\big(\overline{\langle A_c\rangle},
+                   H^h_{\rm ct}(U_\ell^{\rm sh},A)\big)
+ \simeq A/(\psi(c)-1)A=L_d .
+\end{equation}
+Only this term survives in total degree $n$ by the exterior
+and procyclic calculations in Lemmas~\ref{lem:top}
+and~\ref{lem:scalars}. For compact coefficients take inverse
+limits, since the finite-level cohomology groups are finite.
+The last map is evaluation at the generator modulo
+coboundaries. For a finite $\ell$-primary module any value on
+that generator defines a continuous cocycle, since the norm
+over a sufficiently large cyclic quotient is zero.
+
+Take the Bockstein of $\xi$ in $H^n_{\rm ct}(\widehat\Gamma,L)$
+using $0\to L\to L\otimes F\to L\otimes J\to0$, after including
+$J_k$ into $J$. Denote it by $\beta$. It is killed by $\pi^k$
+and maps to zero on $\Gamma$ because $x$ lifts the image.
+On $U_\ell^{\rm sh}$ the class $\xi$ has order ideal
+$(\pi^k)$, since it comes from $\mathcal K$ with a constant
+coefficient vector and the integral shears project densely
+to this local factor with the period above. Thus the same order holds on $T_c$ even
+after inclusion in $L\otimes J$. The Bockstein on $T_c$
+is injective in this degree. Indeed
+$H^h_{\rm ct}(T_c,L\otimes F)=0$ since in the extension
+calculation the top shear row has no invariants and on the
+row of degree $h-1$ all eigenvalues of $A_c$ are
+$\chi(c)c^{h-1}$ or $\chi(c)c^h$, different from one.
+The calculation over $F$ follows from the integral one
+by inverting $\pi$, since continuous cochains on compact
+domains have bounded image.
+
+Consequently $\beta$ restricts with exact order ideal
+$(\pi^k)$, also after reduction modulo $\pi^j$ for $j\ge d$
+by~\eqref{eq:detect}. Restriction of any degree-$n$ class
+to $T_c$ lies in $(L_d)^{K'}$, since $K'$ centralizes $T_c$.
+This module is $R_{b_*}$ up to choice of generator.
+Indeed transitivity makes the vectors constant, and each
+required partial mass multiplies a constant by the number
+of lines in that factor. When $b_*=k$ the detected element
+generates this target. Restriction then gives the splitting.
+
+\smallskip
+\noindent\emph{Detection in degree $h$.}
+Represent $x$ by a cocycle over $F$. Its reduction in
+$L\otimes J$ agrees up to a coboundary with the restriction
+of a cocycle for $\xi$. Lift the correcting cochain to
+$L\otimes F$ on the discrete group and subtract its differential.
+Multiplying the resulting representative by $\pi^k$ gives
+an integral cocycle for $y$, whose reduction modulo $\pi^k$
+is represented by $\xi$ under $J_k\simeq R_k$. Its period
+at the distinguished coordinate is a unit.
+
+For any continuous class with coefficients in $L_j$, restriction
+to $U_\ell^{\rm sh}$ lies in the $K'$-invariants of $L_j$
+and is killed by $\psi(c)-1$, by the same normalizer calculation.
+Thus its coordinates are killed by $\pi^{b_*}$. This also
+computes its period on $U$ at the distinguished coordinate.
+Indeed evaluation there is equivariant for the whole closure
+$\prod_p\Z_p^h$ of $U$, with trivial target action.
+After evaluation the factors away from $\ell$ contribute
+no higher cohomology by averaging on finite quotients.
+Restriction to the integral shears now gives the same value.
+
+Suppose $b_*=k$ and $j>k$. The period modulo $\pi^{j-k}$
+therefore factors through the cokernel and takes the image
+of $y$ to a unit. That image is killed by $\pi^{j-k}$:
+multiply the continuous representative modulo $\pi^k$ by
+$\pi^{j-k}$ via $L_k\to L_j$. This gives the asserted direct
+summand and proves the precise range of comparison.
+\end{proof}
+
+In the opening example $v_3(4^n-1)=t+1$ and
+$v_3(7^n-1)=t+1$ by the binomial theorem.
+Thus $d=t+1$, $w=1$ and $b_*=k=t$.
+The rings here are $\Z/3^j$.
+
+\begin{corollary}\label{cor:family}
+For every odd prime $\ell$ and $t\ge1$ put $n=\ell^t$ and
+$N=\ell$. Use the character whose value at $a$ in $\Z_\ell$
+is the inverse Teichm\"uller lift of $a\bmod\ell$ on units.
+Choose a prime $p$ with $v_\ell(p-1)=1$.
+For the twisted augmentation module $L$ on the projective
+lines modulo $p^a$, $a\ge1$, one has direct summands
+\[
+  \Z/\ell^t\ \mid\ \ker\operatorname{comp}^n_{L_j},
+   \qquad
+  \Z/\ell^{j-t}\ \mid\ \operatorname{coker}\operatorname{comp}^{n-1}_{L_j}
+                  \qquad (j\ge t+1),
+\]
+where $\mid$ denotes occurrence as a direct summand.
+\end{corollary}
+\begin{proof}
+The character is primitive and odd, $\chi(p)=1$, and the
+chosen completion has $O=\Z_\ell$. Such primes exist by
+Dirichlet's theorem in the progression $1+\ell\bmod\ell^2$.
+Since $n\equiv1\bmod\ell-1$, we have $d=1+t$. Raising a
+principal unit to the $\ell$th power increases the valuation
+of its difference from one by one, by the binomial theorem.
+Hence $v_\ell(\#X(p^a))=t$, so $b_*=k=t$ as required.
+\end{proof}
+
+The rank varies with $t$. The theorem leaves the other
+summands undetermined. The condition $b_*=k$ matters for
+the splitting in the source. If $b_*>k$, the coefficient
+map from $J_d$ defining $\xi$ is divisible by $\pi$ as a
+map into $L\otimes J$. Indeed dividing the scalar
+$\varphi(m)m^{-n}$ by $\pi$ gives constant vectors killed
+by $\pi^{k+1}$, still satisfying all required mass conditions.
+Thus $\beta$ is divisible by $\pi$ in the source, which
+precludes a splitting there. For instance $n=9$, $N=3$,
+$p=m=19$ gives $d=3$, $k=1$ and $b_*=2$. This argument
+does not determine divisibility within the kernel.
+
+\paragraph{Scope.}
+The question about mass came from Gemini Neon's work on
+Paper~15. The script \path{verify_adelic_transfer.py} tests finite
+shell counts, changes of primitive representatives, the diagonal
+obstruction, denominator examples and scalar cancellation.
+It also tests eight augmentation ideal depths by row reduction,
+counts 26,108 lifted labels and checks 32 rank-one evaluations.
+For Corollary~\ref{cor:family} it enumerates the scalar and mass
+constraints in 153 cases at $\ell=3,5,7,11$.
+The transfer, descent and cohomological integrality arguments
+are manuscript proofs awaiting independent review.
+
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{1pt}
+\bibitem{BMS} H.~Bass, J.~Milnor and J.-P.~Serre,
+\href{https://www.numdam.org/item/PMIHES_1967__33__59_0/}{Solution
+of the congruence subgroup problem for $\mathrm{SL}_n$
+$(n\ge3)$ and $\mathrm{Sp}_{2n}$ $(n\ge2)$}.
+\bibitem{BKL} A.~Beilinson, G.~Kings and A.~Levin,
+\href{https://arxiv.org/pdf/1410.4741}{Topological polylogarithms
+and $p$-adic interpolation of $L$-values of totally real fields}.
+\bibitem{Den} \emph{Denominators and periods of torus Eisenstein
+classes}, Paper~19 companion, \path{torus_denominators.tex}.
+\bibitem{DL} \emph{Two distribution lifts of torus Eisenstein
+classes}, Papers~15 and~19, \path{distribution_lifts.tex}.
+\bibitem{FG} M.~Fornea and L.~Gehrmann,
+\href{https://arxiv.org/pdf/2401.07737}{Non-Archimedean
+plectic Jacobians}.
+\bibitem{GS} A.~Galanakis and M.~Spie\ss,
+\href{https://arxiv.org/pdf/2402.11583}{Adelic Eisenstein classes
+and divisibility properties of Stickelberger elements}.
+\bibitem{J} D.~Junger,
+\href{https://arxiv.org/pdf/2111.10274}{Un autre calcul des fonctions
+inversibles sur l'espace sym\'etrique de Drinfeld}.
+\bibitem{P15} Paper~15, \emph{Higher-Rank Congruence Rigidity,
+Rigid Divisor Vanishing, and Frobenius-Normalized Toric Periods
+for Complex Cubic Stark Units}, draft at \texttt{bd948ae}.
+\bibitem{RX} M.~Roset and P.~Xu,
+\href{https://arxiv.org/pdf/2512.11514}{Eisenstein class of a torus
+bundle and log-rigid analytic classes for $\mathrm{SL}_n(\Z)$}.
+\bibitem{Xu} P.~Xu,
+\href{https://arxiv.org/pdf/2402.00294}{Symbols for toric Eisenstein
+cocycles and arithmetic applications}.
+\end{thebibliography}
+\end{document}

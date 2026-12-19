@@ -1,0 +1,802 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\ct}{\mathrm{ct}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\comp}{\operatorname{comp}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\lie}{\mathfrak{sl}}
+\title{Integral comparison in the mirabolic tower of $\SL_n$}
+\author{A companion to Papers 15 and 19}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix the rank, the prime and the trivial coefficient system.
+At row level $p^t$ (with $t\ge2$ for $p=2$) we construct a cyclic direct summand of order
+$p^{t+v_p(n)}$ in the kernel of the map from local continuous
+to arithmetic cohomology in degree $n$. An integral arithmetic
+class in degree $n-1$ comes from continuous cohomology modulo
+precisely the first $t+v_p(n)$ powers of $p$. Both statements
+hold also for the full profinite completion. We compute the local
+class on a solvable subgroup by a Bernoulli polynomial. In the
+direct limit its products generate the entire divisible torsion
+in local integral cohomology. This ideal has square zero and
+vanishes on the arithmetic tower.
+\end{abstract}
+
+\section{Comparison at a single prime}
+
+Fix $n\ge3$, $h=n-1$ and a prime $p$. Put
+$O=\Z_p$, $F=\Q_p$, $J=F/O$, $R_j=O/p^j$.
+For $t\ge1$ put $N=p^t$, and use
+\[
+ K_t=\{g\in\SL_n(O):e_1^tg\equiv e_1^t\bmod N\},\qquad
+ \Gamma_t=K_t\cap\SL_n(\Z),\qquad
+ d_t=t+v_p(n).
+\]
+Throughout require $t\ge2$ if $p=2$. The group $K_t$ fixes
+a row vector modulo $N$, including its scale. This is the
+mirabolic condition. The lower shears $U=\Z^h$ lie in
+every $\Gamma_t$. Orient them in increasing row order.
+Write
+\[
+ \comp^i_{t,A}:H^i_{\ct}(K_t,A)\longrightarrow H^i(\Gamma_t,A)
+\]
+for restriction with trivial coefficients $A=O$ or $R_j$.
+Continuous cochains have the indicated coefficient topology.
+The target uses ordinary group cohomology.
+A period in degree $h$ means evaluation on the oriented cycle
+of $U$. The full comparison uses $\widehat\Gamma_t$ as source
+group in place of $K_t$.
+
+\begin{theorem}\label{thm:finite}
+There are classes $\beta_t\in H^n_{\ct}(K_t,O)$ with the
+following properties.
+\begin{enumerate}
+\item $\beta_t$ generates a direct summand $R_{d_t}$ of the
+source contained in $\ker\comp^n_{t,O}$. Its reduction modulo
+$p^j$ generates a direct summand $R_{\min(j,d_t)}$ contained
+in the corresponding kernel for every $j\ge1$.
+\item There is $y_t\in H^h(\Gamma_t,O)$ of period one whose
+reduction modulo $p^j$ comes from continuous cohomology
+exactly for $j\le d_t$. For $j>d_t$ its image generates
+a direct summand $R_{j-d_t}$ of $\coker\comp^h_{t,R_j}$.
+Its integral image generates a direct summand $O$ of the
+integral cokernel.
+\item Both conclusions hold for the full comparison using
+inflation of $\beta_t$ and the same $y_t$.
+\end{enumerate}
+\end{theorem}
+
+For example, at $n=p=3$ and row level nine the kernel
+contains a cyclic summand of order 27. The degree-two class
+comes from continuous cohomology modulo 27 and fails to do so
+modulo 81. A local calculation at three detects both assertions.
+
+Hill \cite[Propositions~4 and~7, Theorems~3--5 and~10]{Hill}
+relates degree-three comparison kernels to invariants in
+degree two and constructs classes using infinitely many
+finite field quotients. We work in a single local factor,
+including for the lower bound. Roset and Xu
+\cite[Proposition~4.2]{RX} obtain corestriction-compatible
+arithmetic Eisenstein classes at primitive-vector stabilizers.
+Our classes are continuous, one degree higher, and compatible
+up to a specified factor under restriction. The comparison
+in \cite[Theorem~15]{AT} uses a character on the first row.
+Here the growing depth comes entirely from the subgroup.
+Section~\ref{sec:limit} describes the torsion in the direct
+limit, and Section~\ref{sec:completed} gives the consequence
+for completed cohomology in rank three. The companion
+\emph{Profinite comparison and the index of a central extension
+for $\SL_n(\Z)$} treats principal levels prime to $p$.
+
+\section{A class from a set of marked points}\label{sec:marked}
+
+Let $M=O^n$. For a compact subgroup $K$ of $\SL_n(O)$
+and a finite $K$-stable set $Z\subset F^n/M$ let $Y$ be
+its inverse image in $F^n$. On the module of measures
+\[
+             P_Z=O[[Y]]=\varprojlim_r R_r[Y/p^r M]
+\]
+the group $M\rtimes K$ acts by affine transformations.
+Transition maps reduce coefficients and push forward point
+masses. Denote by $[z]$ the basis element for a label in $Z$.
+
+\begin{lemma}\label{lem:edge}
+Restriction to $M$ followed by projection to the labels gives
+\[
+ H^n_{\ct}(M\rtimes K,P_Z)\simeq O[Z]^K.
+\]
+We use the standard ordered basis to identify the top translation
+cohomology with the coefficient module for constant coefficients.
+The same assertion holds with $O$ replaced throughout by $R_j$.
+\end{lemma}
+\begin{proof}
+For each label the module at step $r$ is induced from
+the subgroup $p^r M$ of $M$. Shapiro identifies translation
+cohomology with one copy per label of the exterior cohomology
+of $p^r M$ on trivial coefficients $R_r$. One way to obtain
+this calculation is to use the periodic resolution for finite
+cyclic quotients and take inflation. In each procyclic factor
+only degrees zero and one survive. Restriction to $\Z^n$
+in the scaled basis gives the same answer.
+
+In degree $i$ the map to step $r$ from step $r+1$ is
+corestriction and coefficient reduction. In scaled bases
+this is multiplication by $p^{n-i}$ followed by reduction,
+as is seen one coordinate at a time on the integral lattices.
+Thus all rows die in the limit except degree $n$, where
+the label projection gives the stated identification.
+The determinant action on that row is trivial apart from
+permutation of the labels. The finite groups of inner
+cohomology satisfy the Mittag--Leffler condition.
+In the extension double complex the same reasoning works
+column by column. Locally constant outer cochains with
+values in the discrete inner cochains preserve exact sequences
+by lifting finitely many values. Images on vertical cohomology
+stabilize by the finite inner calculation, and the cochain
+maps in the tower are surjective. Thus no derived limit
+contributes. The continuous double complex computes the
+semidirect product by the product bar construction, as in
+\cite[Sections~7 and~9]{AT}. Keeping $R_j$ fixed throughout
+the refinements gives the last assertion.
+\end{proof}
+
+Take the inverse image of $\sum_{z\in Z}[z]$ in the lemma,
+apply augmentation $P_Z\to O$, and pull back by the zero
+section $K\to M\rtimes K$. Write the result as $e_K(Z)$.
+This construction is additive on disjoint stable sets
+and commutes with restriction. Put
+\[
+ Z_t=\{(1,b)/N\bmod M:b\in(O/N)^h\},\qquad
+                   \beta_t=e_{K_t}(Z_t).
+\]
+
+\begin{lemma}\label{lem:vanish}
+The restriction of $\beta_t$ to $\Gamma_t$ is zero.
+\end{lemma}
+\begin{proof}
+On the real torus $\mathbb R^n/\Z^n$ the labels of $Z_t$ give
+the corresponding points of order $N$. The torus bundle over
+$B\Gamma_t$ has fundamental group $\Z^n\rtimes\Gamma_t$ and
+contractible universal cover. Use the local system $P_{Z_t}$
+with the restricted action. To each marked lift
+$w\in N^{-1}\Z^n$ assign the point mass $[w]\in P_{Z_t}$.
+This assignment respects translations and the action of
+$\Gamma_t$, which preserves orientation. Thus it gives a
+Thom class relative to the complement of the marked points,
+by excision and the oriented Thom isomorphism.
+
+Its full image is the restriction of the class in
+Lemma~\ref{lem:edge}. Indeed the same single-row calculation
+works on the discrete translation lattice $\Z^n$ using
+$p^r\Z^n$ at step $r$. Projection to the labels sends each
+local Thom class to the positive point class with its label,
+giving precisely the prescribed edge value. Uniqueness
+proves the identification. The zero section misses the
+marked set, so pullback of the full class to that section
+is zero even before augmentation.
+\end{proof}
+
+\begin{lemma}\label{lem:scaling}
+Set $c_t=1+p^t$. One has
+\[
+ (c_t^n-1)\beta_t=0,\qquad
+ \res^{K_t}_{K_s}\beta_t=
+     \left(\sum_{b=0}^{p^{s-t}-1}(1+bp^t)^n\right)\beta_s
+                      \qquad(s>t).
+\]
+\end{lemma}
+\begin{proof}
+Multiplication by $a\in O^\times$ identifies the lift spaces
+of $Z$ and $aZ$ and acts on the translation group by $a$.
+After this identification pullback of the latter top class
+has edge value $a^n$ times the former, by the determinant
+on top cohomology. It fixes the zero section. Hence
+$e_K(aZ)=a^n e_K(Z)$ and the first assertion follows.
+
+Multiplication by $m=p^{s-t}$ likewise identifies the space
+of lifts of the full inverse image of $Z_t$ with the space
+of lifts of $Z_t$, intertwining translation via $x\mapsto mx$.
+On top cohomology pullback replaces each label by the sum of
+all its inverse images with multiplicity one. Indeed on $\Z^n$
+restriction along $m$ in the $i$th cyclic resolution is given
+in degree one by $1+T_i+\cdots+T_i^{m-1}$, with $T_i$
+translation by the $i$th basis vector. The product in degree
+$n$ runs over each coset of $m\Z^n$ once. After identifying
+the lifts this lists exactly the inverse labels. By the
+single-row calculation and augmentation we obtain the
+zero-section class of the full inverse image. The latter is
+the disjoint union of $(1+bp^t)Z_s$ over the stated range,
+which proves the formula.
+\end{proof}
+
+\section{Detection and a Bernoulli formula}\label{sec:detect}
+
+Write $V=O^h$ for the lower shears $u(b)=1+\sum b_iE_{i+1,1}$.
+Put
+\[
+ A(c)=\diag(c,c^{-1},1,\ldots,1),\qquad
+ C_t=\overline{\langle A(c_t)\rangle},\qquad T_t=V\rtimes C_t .
+\]
+Then $C_t\simeq O$ and $v_p(c_t^n-1)=d_t$, by the binomial
+theorem. The determinant of $A(c)$ on $V$ is $c^{-n}$.
+Thus $A(c)$ acts by $c^n$ on the oriented top shear row.
+In total degree $n$ only bidegree $(1,h)$ contributes, giving
+\begin{equation}\label{eq:retract}
+ H^n_{\ct}(T_t,A)=H^1_{\ct}(C_t,H^h_{\ct}(V,A))
+                        \simeq A/(c_t^n-1)A
+\end{equation}
+for $A=O$ or $R_j$. The isomorphism evaluates a crossed
+homomorphism at $A(c_t)$. This follows from the procyclic
+resolution for finite coefficients and passage to the limit
+in the finite cohomology groups. We use the convention that
+a cup with the scalar character first, then the ordered shear
+coordinates, has positive sign. Denote the value of
+$\beta_t|_{T_t}$ by $\tau_t\in R_{d_t}$.
+
+\begin{theorem}\label{thm:period}
+With $B_1(X)=X-1/2$ one has
+\[
+ \boxed{\qquad
+   \frac{\tau_t}{c_t^n-1}
+       =\frac{N^{n-1}}n B_n(1/N)\quad\text{in }J .
+ \qquad}
+\]
+In particular $\tau_t$ generates $R_{d_t}$.
+\end{theorem}
+
+The starting point is a normalization at arbitrarily deep
+levels. It uses no division by a factorial.
+
+\begin{lemma}\label{lem:deep}
+For each $r\ge1$ we have $\tau_s=1\bmod p^r$ for all sufficiently
+large $s$.
+\end{lemma}
+\begin{proof}
+The labels $Z_s$ form one $T_s$-orbit. The stabilizer of
+$z=e_1/p^s\bmod M$ is $T'_s=p^s V\rtimes C_s$.
+The restriction of $\beta_s$ to $T_s$ is the corestriction
+of $e_{T'_s}(\{z\})$. Indeed include the measures for this
+single label into those for the whole orbit, then transfer
+from $M\rtimes T'_s$ to $M\rtimes T_s$. On restriction to
+$M$ this takes the single label to the orbit sum, by the
+coset formula. The same coset representatives in $T_s$
+apply after augmentation and restriction to the zero section.
+
+Let $\alpha$ be the augmented top class for the label zero on
+$M\rtimes\SL_n(O)$ before zero-section restriction.
+Identifying lifts of $z$ with $M$ by subtracting $e_1/p^s$
+shows that the single-label contribution is the pullback of
+$\alpha$ along
+\[
+        g\longmapsto ((g-1)e_1/p^s,g),\qquad g\in T'_s .
+\]
+Indeed the induced map of semidirect products adds this
+translation term and fixes $M$, hence matches the edge values.
+
+Fix $r$. Modulo $p^r$, the class $\alpha$ comes from a finite
+quotient obtained by reducing both coordinates modulo $p^b$.
+After increasing $b\ge r$, its restriction to the finite
+translation subgroup equals the ordered cup of coordinate
+functions modulo $p^r$. To justify the increase, on $M$ the
+two classes agree by Lemma~\ref{lem:edge}. A cochain witnessing
+that equality factors through a finite quotient by compactness.
+
+For $s\ge b$ the linear part of the graph is trivial in that
+quotient. Write $g=u(p^s x) A(c_s)^a$ with $x\in V$, $a\in O$.
+The translation argument of the cup is
+\[
+       ((c_s^a-1)/p^s,c_s^a x)\equiv (a,x)\pmod{p^r},
+\]
+by binomial expansion and continuity. This gives one in
+the scaled version of~\eqref{eq:retract} for $T'_s$.
+Transfer gives one for $T_s$ as well. In detail the scalar
+character pulls out by the projection formula. Restricting
+the transferred product of the other $h$ coordinates to $V$
+gives top transfer from $p^s V$ to $V$ by the coset formula.
+It sends the scaled orientation to one, first on integral
+lattices by restriction and index and then modulo $p^r$.
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:period}]
+Restriction from $T_t$ to $T_s$ multiplies the scalar
+coordinate in~\eqref{eq:retract} by
+$(c_s^n-1)/(c_t^n-1)$. This is the geometric sum formula
+for a crossed homomorphism, extended from integer powers
+by continuity since $C_s\subset C_t$.
+By Lemma~\ref{lem:scaling}, writing $m=p^{s-t}$,
+\[
+ \frac{\tau_t}{c_t^n-1}
+   =\frac{\tau_s}{c_s^n-1}\sum_{b=0}^{m-1}(1+bN)^n\quad\text{in }J.
+\]
+Use any integral representatives of $\tau_s$. The sum equals
+\[
+   \frac{N^n}{n+1}
+       \big(B_{n+1}(m+1/N)-B_{n+1}(1/N)\big).
+\]
+As $s\to\infty$ we have $m\to0$ in $F$ and $\tau_s\to1$
+by Lemma~\ref{lem:deep}. Dividing numerator and denominator
+by $m$ and taking the limit in $F$ gives the asserted formula
+in $J$, since $c_s=1+mN$.
+
+Finally $N^n B_n(1/N)$ is a unit. The leading term is one,
+the linear correction is $-nN/2$, and the terms in $N^j$
+for $j\ge2$ have valuation at least $tj-1$ by the
+von Staudt--Clausen theorem. Our range ensures the linear
+correction also vanishes modulo $p$. This proves the order.
+\end{proof}
+
+\paragraph{The exceptional first level at two.}
+The normalization argument still applies with $p=2,t=1$
+when comparing to $s\ge3$, since the closure of the powers
+of $3$ contains $1+8\Z_2$ by squaring. In the detector use
+$v_2(3^n-1)$ in place of $d_t$. The Bernoulli formula gives
+zero for odd $n$, since $B_n(1/2)=0$. For even $n$ the
+detected order is $2^{1+v_2(n)}$, since $2^n B_n(1/2)$
+is odd, whereas $v_2(3^n-1)=2+v_2(n)$. This is why the
+full-order assertion omits this level. The calculation
+concerns restriction to $T_1$.
+
+\section{The comparison maps}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Lemmas~\ref{lem:vanish} and~\ref{lem:scaling} put $\beta_t$
+in the kernel and bound its order by $p^{d_t}$.
+Theorem~\ref{thm:period} and~\eqref{eq:retract} give a
+retraction after multiplication by a unit. The same holds
+after reduction since~\eqref{eq:retract} commutes with
+coefficient change.
+
+Take a preimage $\xi_t\in H^h_{\ct}(K_t,R_{d_t})$ of
+$\beta_t$ under the Bockstein for multiplication by $p^{d_t}$
+on $O$. Its restriction to $V$ is a generator. To see this,
+work on $T_t$. In the extension spectral sequence the kernel
+of restriction in degree $h$ is
+$H^1_{\ct}(C_t,H^{h-1}_{\ct}(V,R_{d_t}))$.
+This entire term lifts over $O$ since it is a group of
+coinvariants and the shear cohomology is exterior. Consequently
+the Bockstein factors through the restriction to $V$.
+As its value on $\xi_t$ has order $p^{d_t}$, the assertion
+follows.
+
+Since $\beta_t$ vanishes arithmetically, the image of $\xi_t$
+lifts to an integral arithmetic class. Restriction from $V$
+to $U$ preserves the orientation generator, so this lift has
+unit period. Scale it and $\xi_t$ by the same unit to obtain
+$y_t$ of period one. Its reductions through $d_t$ come
+from continuous cohomology. For the converse, the period of
+any continuous class must be fixed by $A(c_t)$, hence killed
+by $p^{d_t}$. It vanishes over $O$, and for $j>d_t$ vanishes
+modulo $p^{j-d_t}$. This gives the stated retractions on
+cokernels. The order bound on the image of $y_t$ follows
+by using $R_{d_t}\to R_j$, multiplication by $p^{j-d_t}$,
+on the continuous representative.
+
+Finally the congruence subgroup theorem \cite{BMS} identifies
+$\widehat\Gamma_t$ with
+$K_t\times\prod_{q\ne p}\SL_n(\Z_q)$, by the Chinese
+remainder theorem and surjectivity of reduction. Restriction
+to $K_t$ splits inflation. The closure of $U$ is the product
+of its local shear groups. On coefficients $R_j$ the factors
+away from $p$ have zero higher cohomology by averaging on
+finite quotients, and the same follows over $O$ by passage
+to the limit. The period of a profinite class is therefore
+computed on $V$ and satisfies the same upper bound.
+\end{proof}
+
+\section{Divisibility and multiplication in the tower}\label{sec:limit}
+
+Take direct limits under restriction and set
+\[
+ X^i=\varinjlim_t H^i_{\ct}(K_t,O),\qquad
+ H=\bigcap_t K_t=V\rtimes L,\qquad L=\SL_h(O),\qquad
+ I^i=H^i_{\ct}(H,O).
+\]
+Thus $H$ fixes the row exactly. The order of taking the
+direct limit and completing the coefficients matters here.
+Let $b_i$ be the coefficient of $z^i$ in
+$\prod_{a=2}^h(1+z^{2a-1})$, zero for negative $i$.
+For an $O$-module, $\Tor$ denotes its torsion subgroup and
+$\Div$ its largest divisible subgroup.
+
+\begin{theorem}\label{thm:tower}
+The ideal $D=\ker(X^*\to I^*)$ is the maximal divisible
+subgroup in each degree and satisfies $D\cdot D=0$.
+There are additive isomorphisms
+\[
+       D^i\simeq J^{b_{i-n}}\oplus F^{b_{i-(2n-1)}} ,
+ \qquad
+       \Tor X^i/\Tor D^i\simeq\Tor I^i .
+\]
+The entire divisible torsion ideal $\Tor D^*$ is generated
+as a module over $H^*_{\ct}(\SL_n(O),O)$ by the images of
+the $\beta_t$. In particular it goes to zero in
+$\varinjlim_t H^*(\Gamma_t,O)$.
+\end{theorem}
+
+Here $D\cdot D=0$ in the ring assertion means that all products
+of two elements of $D$ vanish. The claim about arithmetic
+restriction concerns the torsion part of $D$.
+
+\subsection*{The cohomology of the intersection}
+
+We record the comparison facts used below. For compact
+$p$-adic analytic groups the cohomology with coefficients
+$R_j$ is finite in every degree. Indeed one can take an
+open normal uniform subgroup, use its exterior mod-$p$
+cohomology \cite[V.2.5]{Laz}, and then pass to higher
+precisions and the finite quotient. Consequently continuous
+integral cohomology is the inverse limit over $j$ and is
+finitely generated over $O$. For the latter assertion the
+limit is compact, its quotient modulo $p$ embeds into
+mod-$p$ cohomology, and lifts of generators generate by
+successive approximation. Inverting $p$ computes continuous
+cohomology over $F$ since cochains on compact domains are
+bounded.
+
+Write $A^*=H^*(\lie_n(F),F)$ and $B^*=H^*(\lie_h(F),F)$.
+Rational Lazard comparison \cite{Laz,HKN} for the compact
+open subgroups of the connected algebraic groups in use gives
+\[
+ H^*_{\ct}(K_t,F)=A^*,\qquad H^*_{\ct}(L,F)=B^*,\qquad
+ H^*_{\ct}(H,F)=B^*\oplus e B^{*-h}.
+\]
+In the last formula $e$ is the shear orientation, $e^2=0$.
+For details, Lie algebra cochains of the split extension by
+the abelian ideal $F^h$ split by exterior degree $r$ on
+that ideal. The intermediate terms are cohomology of
+$\lie_h(F)$ with coefficients in $\bigwedge^r(F^h)^*$,
+zero for $0<r<h$ by the vanishing theorem for nontrivial
+irreducible modules of a semisimple Lie algebra
+\cite{HS}. The two remaining degrees have trivial coefficients.
+The top class can be taken integrally on $H$. Use the
+construction of Lemma~\ref{lem:edge} on $V\rtimes L$ for
+the label zero in dimension $h$, augmenting before any
+zero-section restriction. It restricts to the integral
+orientation of $V$.
+
+Subtract its restriction to $L$ inflated back to $H$ to
+obtain a lift with zero Levi component.
+
+The rational algebras $A^*,B^*$ are exterior on the primitive
+classes in degrees $3,5,\ldots,2n-1$ and $3,5,\ldots,2h-1$,
+respectively. This follows from the trace description for
+$\mathfrak{gl}$ in \cite[Example~0.4.4 and Definition~0.4.5]{HK}
+by removing the central factor. The alternating traces restrict
+to the corresponding generators on the smaller block.
+The top primitive has zero restriction by the standard
+polynomial identity in degree $2h$ for $h$ by $h$ matrices
+\cite{AL}. Thus the image of $A^*$ on $L$ is $B^*$ with
+kernel the ideal generated by the last primitive, denoted
+$\omega$. There is no orientation component in its image
+on $H$. Indeed conjugation by $\diag(c^{-h},c,\ldots,c)$
+for $c=1+p$ normalizes every $K_t$, fixes the trace classes,
+and acts on $V$ by $c^n$. Thus it scales the orientation
+component on pullback by $c^{nh}\ne1$.
+
+\subsection*{Proof of Theorem~\ref{thm:tower}}
+
+For the discrete module $J$, restriction gives
+$\varinjlim_t H^i_{\ct}(K_t,J)=H^i_{\ct}(H,J)$.
+Continuous cochains on the closed subgroup are locally constant
+and extend to a neighbourhood by a finite clopen partition.
+A cocycle or coboundary identity holding on $H$ then holds
+on a sufficiently small $K_t$, by compactness. This proves
+both directions of the assertion.
+
+Put $W^i=H^i_{\ct}(H,F)$, let $\Lambda^i$ be the image
+of $I^i$ in $W^i$, and write $j:A^i\to W^i$ for restriction.
+Use the coefficient sequence $0\to O\to F\to J\to0$
+on the tower and on $H$. It gives the exact sequence
+\begin{equation}\label{eq:seq}
+ A^{i-1}\oplus I^{i-1}\longrightarrow W^{i-1}
+ \longrightarrow X^i\longrightarrow A^i\oplus I^i
+ \xrightarrow{\,j-{\rm rat}\,} W^i .
+\end{equation}
+Here $\mathrm{rat}$ denotes change to $F$ and the map from $W$
+uses reduction to $J$ followed by the tower Bockstein.
+For example a pair with equal rational restrictions lifts
+first on the tower since its $J$-image vanishes on $H$.
+The remaining discrepancy in $I^i$ is torsion. It can be
+corrected by a $J$-class of degree $i-1$ on $H$, which
+extends to some level by the preceding paragraph. Exactness
+at the other terms follows from the same coefficient sequences.
+
+In particular
+\[
+ 0\longrightarrow W^{i-1}/(B^{i-1}+\Lambda^{i-1})
+ \longrightarrow D^i\longrightarrow
+                 \omega B^{i-(2n-1)}\longrightarrow0 .
+\]
+The left side is an $F$-space modulo a full lattice after
+projection onto the orientation component. It is isomorphic
+to $J^{b_{i-n}}$. As a divisible $O$-module it is injective,
+so the sequence splits additively. Since $I^i$ is finitely
+generated, it contains no nonzero divisible subgroup.
+This proves maximality. Applying the same argument to the
+torsion of $X^i$ gives the quotient assertion: its elements
+are precisely those mapping to zero in $A^i$, and every
+torsion element of $I^i$ lifts with this property.
+
+To see generation, the consecutive restriction factor in
+Lemma~\ref{lem:scaling} is $p\bmod p^2$ by expansion.
+Thus each image of $\beta_t$ in $X^n$ belongs to a nested
+sequence of cyclic groups, with the next generator mapping
+under multiplication by $p$ to a unit multiple of the
+preceding one. Their orders are exactly $p^{d_t}$ in the
+limit by Theorem~\ref{thm:finite} and the restriction factors.
+Their union is divisible, hence is the entire single copy of
+$J$ in $D^n$. In~\eqref{eq:seq} multiplication by an integral
+class on $\SL_n(O)$ corresponds on this torsion to multiplication
+by its rational restriction on $H$, by the cochain product
+rule for the Bockstein. These restrictions span $B^*$ over
+$F$. Multiplying all elements of the degree-$n$ copy of $J$
+therefore fills the indicated quotient of the orientation
+component in every degree. Lemma~\ref{lem:vanish} gives
+arithmetic vanishing.
+
+Finally $D$ annihilates torsion by divisibility. Modulo
+torsion, every element of $D$ is a sum of products of
+elements above $F\omega$ with integral classes on $\SL_n(O)$
+by the same spanning argument. Choose an $O$-linear lift
+of $F\omega$ in $D$. Products of two elements in this lift
+factor through $F\otimes_O F=F$, on which interchange is
+trivial. The odd degree gives the opposite sign. The image
+is both divisible and killed by two, hence zero even for
+$p=2$. This proves the square-zero assertion.\hfill$\square$
+
+\section{The full ring for large primes}\label{sec:ring}
+
+Let $\mathcal B=\bigwedge_O(x_3,x_5,\ldots,x_{2n-3})$,
+where subscripts record degrees. For an $O$-module $P$
+write $P[a]$ for a copy placed in degree $a$ in the following
+ring formula.
+
+\begin{theorem}\label{thm:ring}
+If $p>n+1$ there is a noncanonical isomorphism of graded rings
+\[
+  \boxed{\quad X^*\simeq
+   \mathcal B\ltimes
+    \big(\mathcal B\otimes_O(J[n]\oplus F[2n-1])\big) .\quad}
+\]
+The term following $\ltimes$ is an ideal with zero product,
+with the natural graded action of $\mathcal B$. The map
+$X^*\to H^*_{\ct}(L,O)$ has a canonical section once we
+require its image to be invariant under conjugation by
+$\diag(a,1,\dots,1)$ for $a\in\mu_{p-1}(O)$. All torsion
+in this ring maps to zero on the discrete arithmetic tower.
+\end{theorem}
+
+We first exclude intermediate shear degrees. This is the step
+that allows the large-prime formula without any condition on
+$\gcd(h,p-1)$.
+
+\begin{lemma}\label{lem:weights}
+For $p>h+2$ and $0<r<h$,
+\[
+      H^*_{\ct}(L,\textstyle\bigwedge^r(\F_p^h)^*)=0 .
+\]
+\end{lemma}
+\begin{proof}
+Restrict to the Iwahori subgroup $I_L$ upper triangular
+modulo $p$. Its index is the number of full flags, prime to
+$p$, so restriction is injective by transfer. Let $I_1$
+be its pro-$p$ radical and $\Delta=I_L/I_1$ the diagonal
+torus of determinant one over $\F_p$.
+The coefficient module restricted to $I_L$ has a filtration
+with one-dimensional subquotients of weights
+$-\sum_{i\in S}\epsilon_i$, $|S|=r$, using the standard flag
+and coordinate characters $\epsilon_i$. It suffices to treat
+each subquotient separately. Since $\Delta$ has order prime
+to $p$, its invariants in the cohomology of $I_1$ tensored
+with the subquotient compute the required cohomology.
+
+By the torus-equivariant spectral sequence of Dotto and
+Le Hung \cite[(4.1)--(4.2)]{DLH}, the weights occurring
+in $H^*_{\ct}(I_1,\F_p)$ are among those of the exterior
+algebra of the dual of the graded Lie algebra there.
+Indeed the first page is Lie algebra cohomology and every
+page is a subquotient as a torus module. In type $A_{h-1}$
+over $\Q_p$ the Lie algebra has one copy of each root
+$\epsilon_i-\epsilon_j$, $i\ne j$, and zero weights.
+Only this weight list is needed.
+
+Up to reversing signs, any weight after twisting therefore
+has a representative
+\[
+ w_i={\bf1}_{i\in S}+
+       \#\{\text{arrows out of }i\}-
+       \#\{\text{arrows into }i\}
+\]
+from a directed graph on $h$ vertices, with at most one
+arrow for each ordered pair. Triviality on $\Delta$ requires
+all $w_i$ congruent modulo $p-1$. If they are not equal,
+separate two successive distinct values, with $k$ vertices
+on the upper side. The two averages differ by at least $p-1$.
+At most $k(h-k)$ arrows cross in the positive direction,
+so this difference is at most
+\[
+              1+k(h-k)(1/k+1/(h-k))=h+1<p-1 .
+\]
+Equal values are also impossible since $\sum_i w_i=r$.
+Thus no invariant weight occurs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ring}]
+By \cite[Theorem~1.1]{DLH}, the mod-$p$ cohomology of $L$
+is exterior on generators of the degrees of $\mathcal B$.
+Its dimensions equal the rational Betti numbers. Finiteness
+and the coefficient sequences imply that $H^*_{\ct}(L,O)$
+is torsion-free and surjects onto mod-$p$ cohomology.
+Lifting the odd generators gives the exterior algebra over
+$O$ by reduction and Nakayama's lemma. Here $2$ is a unit.
+
+By Lemma~\ref{lem:weights} the extension spectral sequence
+for $H$ modulo $p$ has only rows $0,h$. Both survive by the
+splitting over $L$ and the integral orientation class on $H$.
+Thus $I^*$ is likewise torsion-free, by comparison of dimensions
+with the rational computation. Its lattice splits as
+$\mathcal B\oplus e\mathcal B$ by reduction and Nakayama.
+
+By~\eqref{eq:seq}, $X^*/D$ is exactly the inflated integral
+Levi algebra $E=H^*_{\ct}(L,O)$, since its image in $I^*$ is
+the inverse image of $B^*$ under rationalization. Let
+$\Delta_0=\mu_{p-1}(O)$ act by pullback under conjugation by
+$\diag(a,1,\dots,1)$. It fixes $A^*$ by the trace formulas and
+fixes the Levi pointwise. It acts on the shear orientation by
+$a^{-h}$, a nontrivial character since $h<p-1$.
+Thus the torsion in $D$, the quotient of the rational orientation
+part by its integral lattice shifted up by one degree, has this
+character. All other terms of~\eqref{eq:seq} contributing to
+$X^*$ have trivial character. Averaging over $\Delta_0$ gives
+a ring identification
+\[
+        (X^*)^{\Delta_0}\ \simeq\ A^*\times_{B^*} E .
+\]
+Below degree $2n-1$ projection of this fibre product to $E$
+is an isomorphism. The odd exterior generators therefore have
+unique invariant lifts. Their squares vanish since two is
+invertible, so they define a section as rings. Any invariant
+section agrees on these generators, giving independence of
+their choice.
+
+Multiplication by the lifted generators acts through their
+Levi restrictions by Bockstein compatibility. This gives
+$\mathcal B\otimes J[n]$ with the usual graded convention.
+For the remaining summand use the invariant lift of
+$F\omega$ in degree $2n-1$ with zero Levi restriction. Multiplication by
+the chosen exterior generators projects isomorphically onto
+the ideal $(\omega)$ in $A^*$, since their rational restrictions
+give a basis algebra modulo $(\omega)$ and $\omega^2=0$.
+This realizes $\mathcal B\otimes F[2n-1]$ as a complementary
+module. Theorem~\ref{thm:tower} supplies the product and
+the arithmetic assertion.
+\end{proof}
+
+\section{Completed degree two in rank three}\label{sec:completed}
+
+Let $n=3$ and $\Gamma(p^s)$ denote the full principal
+congruence subgroup. Set
+\[
+ \widetilde H^i(R_j)=\varinjlim_s H^i(\Gamma(p^s),R_j),\qquad
+ \widetilde H^i(O)=\varprojlim_j\widetilde H^i(R_j).
+\]
+Here the tower used to define completed cohomology is principal.
+We then take invariants for the different groups $K_t$.
+
+\begin{corollary}\label{cor:completion}
+For $A=O$ or $R_j$ the group
+\[
+ Q_t(A)=
+ \widetilde H^2(A)^{K_t}/\operatorname{im} H^2(\Gamma_t,A)
+\]
+contains a cyclic direct summand of order $p^{d_t}$ for $O$
+and $p^{\min(j,d_t)}$ for $R_j$, where $d_t=t+v_p(3)$.
+The maximal divisible torsion subgroup of
+$\varinjlim_t Q_t(O)$ is one copy of $J$. For $p\ge5$
+this is its entire torsion subgroup.
+\end{corollary}
+\begin{proof}
+We detail the local version of the argument of
+\cite[Propositions~4 and~7]{Hill}. The group
+$\widetilde H^1(R_j)$ is zero. Indeed any homomorphism
+from a principal subgroup to $R_j$ factors through its
+profinite completion by finiteness of the target. The
+factors away from $p$ are perfect. Continuity at $p$ kills
+the homomorphism on a sufficiently deep principal subgroup.
+
+Take the direct limit in $s\ge t$ of the extension spectral
+sequences for $\Gamma(p^s)\lhd\Gamma_t$. The quotient is
+$K_t/\ker(\SL_3(O)\to\SL_3(O/p^s))$ by surjectivity of
+reduction. The limit of the second pages is
+\[
+ H^a_{\ct}(K_t,\widetilde H^b(R_j))
+                     \ \Longrightarrow\ H^{a+b}(\Gamma_t,R_j).
+\]
+Indeed continuous cochains with discrete values are locally
+constant and their finitely many values can be represented
+at one level. Equalities are witnessed at a sufficiently
+large common level as well. Filtered limits here are direct
+and exact, with finitely many filtration terms per degree.
+The vanishing in degree one gives
+\[
+ 0\to H^2_{\ct}(K_t,R_j)\to H^2(\Gamma_t,R_j)
+ \to\widetilde H^2(R_j)^{K_t}
+ \to H^3_{\ct}(K_t,R_j)\to H^3(\Gamma_t,R_j).
+\]
+These terms are finite. For the arithmetic terms one may
+use the cocompact contractible well-rounded retract with
+finite stabilizers \cite{Ash}, and for the middle term use
+exactness. Thus the same sequence holds on passing to inverse
+limits in $j$, including at the invariant term. Cohomology
+at each fixed group commutes with this inverse limit by
+surjectivity on cochains and finiteness of cohomology.
+
+The transgression therefore identifies $Q_t(A)$ with the
+degree-three local comparison kernel, compatibly with
+restriction. Apply Theorem~\ref{thm:finite} at each $t$.
+For the direct limit take the kernel of the direct limit
+map by exactness. It contains $\Tor D^3\simeq J$ by
+Theorem~\ref{thm:tower}, which already exhausts the divisible
+torsion of $X^3$. For $p\ge5$ use Theorem~\ref{thm:ring}.
+\end{proof}
+
+\paragraph{Verification and scope.}
+The accompanying \path{verify_mirabolic_comparison.py}
+tests the restriction factors, the finite graph calculation,
+the Bernoulli formula and the torus weights. The group
+cohomology results are manuscript proofs. Their external
+verification and a full comparison with prior work remain open.
+
+\small
+\begin{thebibliography}{10}
+\bibitem{AL} S.~A.~Amitsur and J.~Levitzki,
+\emph{Minimal identities for algebras}.
+\bibitem{Ash} A.~Ash, \emph{Small-dimensional classifying spaces for
+arithmetic subgroups of general linear groups}.
+\bibitem{AT} \emph{Projective Eisenstein distributions at several
+primes}, companion to Papers~15 and~19, \path{adelic_transfer.tex}.
+\bibitem{BMS} H.~Bass, J.~Milnor and J.-P.~Serre,
+\href{https://www.numdam.org/item/PMIHES_1967__33__59_0/}{Solution
+of the congruence subgroup problem for $\mathrm{SL}_n$
+$(n\ge3)$ and $\mathrm{Sp}_{2n}$ $(n\ge2)$}.
+\bibitem{DLH} A.~Dotto and B.~V.~Le Hung,
+\href{https://arxiv.org/pdf/2507.13500}{Cohomology of
+$p$-adic Chevalley groups}.
+\bibitem{Hill} R.~Hill,
+\href{https://arxiv.org/pdf/1807.11449}{Non-residually
+finite extensions of arithmetic groups}.
+\bibitem{HS} G.~Hochschild and J.-P.~Serre,
+\emph{Cohomology of Lie algebras}.
+\bibitem{HK} A.~Huber and G.~Kings,
+\href{https://arxiv.org/pdf/math/0612611}{A $p$-adic analogue
+of the Borel regulator and the Bloch--Kato exponential map}.
+\bibitem{HKN} A.~Huber, G.~Kings and N.~Naumann,
+\href{https://arxiv.org/pdf/0904.3863}{Some complements to the
+Lazard isomorphism}.
+\bibitem{Laz} M.~Lazard,
+\href{https://numdam.org/item/PMIHES_1965__26__5_0/}{Groupes
+analytiques $p$-adiques}.
+\bibitem{RX} M.~Roset and P.~Xu,
+\href{https://arxiv.org/pdf/2512.11514}{Eisenstein class of a torus
+bundle and log-rigid analytic classes for $\mathrm{SL}_n(\Z)$}.
+\end{thebibliography}
+\end{document}

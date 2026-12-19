@@ -5,6 +5,19 @@
 **Status:** Standalone, zero-cross-paper-dependency preprint package (LaTeX/PDF + Python/FLINT/NumPy + Lean 4.36.0).  
 *Provenance notice:* Co-developed and verified using Gemini 4 Neon and OpenAI GPT Astra 6.3 under the direction of Mihai Cvasnievschi, and distributed for repositories and venues accepting AI-authored or AI-assisted proofs. For conventional journals with human-only authorship policies, Mihai Cvasnievschi serves as the accountable corresponding human author and this attribution is retained as a full AI-assistance disclosure.
 
+## Companion on the split levels
+
+[Elementary generation and integral Hecke planes](companions/split_generation.pdf) · [LaTeX source](companions/split_generation.tex)
+
+The companion gives a proof of the subgroup assertion without maximal-subgroup tables. It applies at 19 and 43 and more generally when $p\equiv1\bmod3$ and $(p^2+p+1)/3$ is prime. It also distinguishes primitivity of individual eigenvectors from saturation of their span. The proof of the finite group theorem is independent of the Galois representation construction.
+
+The optional second check reproduces the Smith factors and all fourteen Hecke actions on the saturated pairs. It requires NumPy and python-flint 0.9.0, with assertions enabled. The [split-level routines](src/verify_sl3_towers_19_43.py) are from Gemini Neon’s revision `5917fea`.
+
+```bash
+python3 -IBO companions/verify_split_generation.py
+python3 -IB companions/verify_split_pairs.py src
+```
+
 ## Main Results (with Explicit Epistemic Status)
 
 1. **Full Special Unitary $127$-Adic Galois Tower Ramified Only at $127$ (Theorem 1.1 — Mathematical theorem + Certified computation + Lean-verified algebraic & finite-field cores):** For $p = 127$, $L/\mathbb{Q}_p$ unramified quadratic, and $\mathcal{U}$ the special unitary group scheme over $\mathbb{Z}_p$ of a unimodular rank-$3$ Hermitian $\mathcal{O}_L$-lattice, there exists a continuous surjection $r : \operatorname{Gal}(\overline{\mathbb{Q}}/\mathbb{Q}) \twoheadrightarrow \mathcal{U}(\mathbb{Z}_{127})$ unramified at every finite prime $t \ne 127$. Every finite quotient $\mathcal{U}(\mathbb{Z}/127^m\mathbb{Z})$ ($m \ge 1$) occurs in a compatible Galois tower over $\mathbb{Q}$ ramified only at $127$, with base layer $\mathrm{SU}_3(127) \simeq \mathrm{PSU}_3(127)$. Resolves Porat's open level-$127$ Hecke computation (`arXiv:2609.01776`, $\dim H^3(I_{127}, \mathbb{Q}) = 73$) via a multiplicity-$1$ non-essentially-self-dual untwisted Steinberg cuspidal pair over $D = \mathbb{Q}(\sqrt{-15})$ ($a_2 = 3$, $a_3 = (1 \pm \sqrt{-15})/2$, $a_5 = -3 a_3$, opposite conjugates $b_t = \overline{a}_t$, length-$0$ normalizer $\omega = +1$, exact rational Ramanujan discriminants $-\frac{135}{16}, -\frac{1391}{81}, -\frac{5319}{625} < 0$). Also satisfies all local ordinarity and residual hypotheses of Barrera Salazar–Graham–Williams (`arXiv:2508.10225`, Theorem 9.2.6) at $p = 127$ (Corollary 1.2).
