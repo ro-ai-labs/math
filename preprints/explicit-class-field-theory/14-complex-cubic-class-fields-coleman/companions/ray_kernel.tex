@@ -63,6 +63,8 @@ residue symbols and finite ray groups. We give their analytic germs,
 error bounds and the extent to which the construction uses interpolation.
 For the cubic field of discriminant $-31$, every sample at a multiple
 of nine generates its full ray field even over $\Q$.
+Over an arbitrary number field every relative generator of a signed
+ray field is absolute for a density-one set of ideal moduli.
 \end{abstract}
 
 \section{What the functions give}
@@ -105,7 +107,9 @@ Analytic continuation to the marked parameter supplies the algebraic
 values. Theorem~\ref{abs} gives an absolute generation criterion
 for base fields with symmetric Galois group. Its application in
 Corollary~\ref{allnine} includes a degree-$54$ example computed
-from just three inputs.
+from just three inputs. Finally Theorem~\ref{rigid} recovers
+the base using inertia. Corollary~\ref{counts} applies it to
+almost all moduli, without restrictions on the base field.
 
 \paragraph{Relation to explicit class field theory.}
 Kummer constructions of class fields are classical, including
@@ -1089,8 +1093,205 @@ from three, hence cyclic, here of exponent dividing $3^{a-1}$.
 Its $2$-part has order at most two. This gives equality by degree.
 \end{proof}
 
+\section{Absolute generation for almost all moduli}\label{dens}
+Here the base field is arbitrary. We recover it inside a
+compositum from the conjugation action on inertia. Put
+$r=r_1+r_2$, the number of archimedean places of $K$. Write
+$P$ for the normal closure of $K$, $G=\Gal(P/\Q)$ and
+$H=\Gal(P/K)$.
+
+\begin{theorem}\label{rigid}
+Fix a rational prime $\ell$ and put
+$r_\ell=r-1+\mathbf1_{\mu_\ell\subset K}$.
+Suppose that for more than $r_\ell$
+distinct rational primes $p\ne\ell$ unramified in $P$ there is
+a divisor $\pp\mid\tm$ above $p$ of residue degree
+$f_\pp=\operatorname{ord}_{\ell^{a_p}}(p)$ for some $a_p\ge1$. Let
+$L=L_{\tm,S}=K(z)$ and $E=\Q(z)$. Then $L/E$ is Galois and
+restriction induces an isomorphism
+\[
+ \Gal(L/E)\simeq
+ \{\tau\in\operatorname{Aut}_\Q K:\tau F=F\},
+ \qquad F=\operatorname{minpol}_{K}(z).
+\]
+In particular $E=L$ if $\operatorname{Aut}_\Q K$ is trivial or
+if $\Tr_{L/K}(z)$ generates $K$ over $\Q$.
+
+If more than $r$ odd rational primes unramified in $P$ have
+just one prime divisor in $\tm$ above them, of degree one,
+then $E=L$ for every relative generator, with no trace condition.
+\end{theorem}
+
+\begin{proof}
+Choose more than $r_\ell$ of the indicated primes $p$, using
+$\ell=2$, $a_p=1$ and only the single-divisor primes for the last assertion.
+For each chosen $p$ put
+\[
+ V_p=\bigoplus_{\substack{\pp\mid\tm\\\pp\mid p}}
+   (\OO/\pp)^\times/\big((\OO/\pp)^\times\big)^{\ell^{a_p}},\quad
+ V=\bigoplus_p V_p,\quad W=\mathrm{im}(\OO^\times\to V).
+\]
+By the ray exact sequence the kernel of the map to the ordinary
+class group is the product of the residue unit groups and the
+specified sign groups, modulo global units. This kernel maps
+onto $V/W$. We take this quotient inside the kernel, since
+passing to power classes of the whole ray group might lose
+information. The image of inertia at $\pp$ is the corresponding
+coordinate modulo $W$, by local reciprocity. At most $r_\ell$ of
+the summands $V_p$ can meet $W$ nontrivially. Each nonzero
+intersection would supply an independent element of order $\ell$
+and $\dim_{\F_\ell} W[\ell]=\dim_{\F_\ell}W/\ell W\le r_\ell$
+by the unit theorem. Choose a remaining
+$p$ and the specified $\pp$ above it. Its inertia subgroup in
+$L/K$ has order divisible by $\ell^{a_p}$ and differs from the inertia
+subgroup at every other prime of $K$ above $p$, since the
+coordinate at $\pp$ has order $\ell^{a_p}$.
+
+Put $A=\Gal(LP/P)$. Base change to $P$ preserves these inertia
+subgroups under the injection $A\hookrightarrow\Gal(L/K)$,
+since $P/K$ is unramified over $p$. Indeed local unramified base
+change preserves the ramification index. Thus the primes of $P$
+with the same inertia in $A$ as a fixed prime $v$ over $\pp$,
+among primes over $p$, are precisely its $H$-orbit.
+
+Let $J$ be the image in $G$ of the centralizer of $A$ in
+$\operatorname{Aut}_\Q(LP)$. This restriction is defined because
+$P/\Q$ is normal. We have $H\subseteq J$, since every lift
+fixing $K$ preserves $L$ and centralizes $A$ by abelianness of
+$L/K$. For the decomposition group $D$ of $v$ in $P/\Q$ the
+orbit observation gives $J\subseteq HD$. We show $J\cap D\subseteq H$.
+
+Write an element of $J\cap D$ as the $k$th power of arithmetic
+Frobenius at $v$ over $\Q$. Choose a centralizing lift and adjust
+it by an element of $A$ to fix a prime of $LP$ over $v$.
+This preserves centralization since $A$ is abelian. On the residue
+field the lift acts by a power $p^u$ with $u\equiv k\bmod |D|$.
+It conjugates tame inertia by this same power. Indeed the tame
+quotient embeds in the residue multiplicative group by
+$\tau\mapsto\overline{\tau(\pi)/\pi}$ for a uniformizer $\pi$,
+independently of its choice. The kernel is wild inertia, a
+$p$-group. Centralization therefore forces $p^u\equiv1\bmod\ell^{a_p}$.
+Hence $f_\pp\mid u$ and $f_\pp\mid k$, giving membership in
+$H$ since $[D:D\cap H]=f_\pp$ and $D$ is cyclic. Thus $J=H$.
+
+For $\sigma\in\Gal(\overline\Q/E)$ one has
+$\sigma(LP)=\sigma(EP)=EP$, and $\sigma$ normalizes $A$.
+Consequently $s=\sigma|_P$ normalizes $J=H$, so $\sigma K=K$.
+It follows that $\sigma L=L$, proving normality over $E$.
+Restriction is injective since $L=K(z)$. Conversely each
+automorphism fixing the coefficients of $F$ extends fixing $z$
+by the presentation $K[X]/(F)$. This proves the isomorphism
+and the trace assertion. In the single-divisor case $\sigma$
+must preserve the unique supported prime $\pp$ since it is the
+only ramified prime over $p$ in $L/K$. The induced automorphism
+of $K$ is trivial because $K_\pp=\Q_p$.
+\end{proof}
+
+There is a reason for the distinction between the two statements.
+For $K=\Q(i)$ and a rational modulus the ray field is stable under
+complex conjugation. A generator over $\Q$ of its real fixed field
+generates the ray field over $K$ but fails to do so over $\Q$.
+
+For the discriminant $-31$ cubic, $r_7=1$. As an example using
+only inert primes take $m=107\cdot109$ and $\ell=7$.
+The defining cubic has no root modulo either prime
+(by direct reduction), and they are $2,4$ modulo seven,
+both of order three. Thus every relative generator is absolute
+for every multiple of $m$.
+
+\begin{corollary}\label{counts}
+Fix $b\in K^\times$ with $K=\Q(b)$ and $0<\eps<1$.
+\begin{enumerate}
+\item Except for $O_{K,\eps}(X/(\log X)^{1-\eps})$ positive
+integers $m\le X$,
+\[
+                 \Q(b H_K(m))=L_{m\OO,\Sigma}.
+\]
+The multiplier can be omitted when $\operatorname{Aut}_\Q K=1$.
+\item Except for $O_K(X(\log\log X)^r/\log X)$ integral ideals
+$\tm$ of norm at most $X$, every relative generator of $L_{\tm,S}$
+is absolute, simultaneously for all choices of $S$.
+\end{enumerate}
+In particular the unscaled samples at the indicated ideal arguments
+of $U_{\bb,S}$ generate the fields over $\Q$ in the second assertion.
+\end{corollary}
+\begin{proof}
+For the integer assertion choose a finite set $B$ of primes $\ell$
+so that, for a proportion $\delta>1-\eps/2$ of the invertible
+residue classes modulo $\prod_{\ell\in B}\ell$, each integer
+$f=1,\ldots,d$ occurs as $\operatorname{ord}_\ell$ of the residue
+for some $\ell\in B$. Indeed for fixed $f$ use primes
+$\ell\equiv1\bmod f$. The proportion missing $f$ is at most
+\[
+           \prod_{\ell\in B,\ \ell\equiv1\bmod f}
+                 (1-\varphi(f)/(\ell-1)).
+\]
+It tends to zero by the Chinese remainder theorem and divergence
+of the reciprocal prime sum in this progression. Take a union
+bound over $f$.
+
+Call a rational prime in the selected classes, unramified in $P$,
+good. If $m$ has more than $r|B|$ distinct good prime divisors,
+choose one prime of $K$ over each. For more than $r$ of them
+the residue degree is realized by the same $\ell$. Apply
+Theorem~\ref{rigid}, since the relative trace of $b H_K(m)$ is
+$b[L_{m\OO,\Sigma}:K]$ by Theorem~\ref{system}.
+For ideals apply the last part of Theorem~\ref{rigid} as soon
+as more than $r$ odd primes unramified in $P$ occur to exponent
+exactly one in $\N\tm$.
+
+Here are counting details for both assertions. Let $a(n)$ count
+objects of size $n$ failing the respective sufficient test.
+For the first test size means the integer itself. For the second
+it means ideal norm. For $s=1+1/\log X$, the first test gives
+\[
+ \sum_n a(n)n^{-s}\le
+ \prod_{p\ \mathrm{not\ good}}(1-p^{-s})^{-1}
+ \sum_{j=0}^{r|B|}\frac1{j!}
+       \left(\sum_{p\ \mathrm{good}}\frac1{p^s-1}\right)^j
+ \ll_{K,\eps}(\log X)^{1-\delta}(\log\log X)^{r|B|}.
+\]
+Here we used the classical Dirichlet estimate
+$\sum_{p\ \mathrm{good}}p^{-s}=\delta\log(1/(s-1))+O(1)$,
+obtained by taking logarithms of the Euler products for Dirichlet
+characters and using nonvanishing at one \cite{Davenport}.
+For the second test, the number of ideals of norm $p^k$ is at
+most $\binom{k+d-1}{d-1}$ by prime ideal factorization.
+Thus the product admitting exponents zero and $k\ge2$ everywhere
+is bounded, since each factor is $1+O_d(p^{-2s})$. Allow all
+powers at the finitely many excluded primes and at most $r$ primes
+with exponent one elsewhere. This gives
+$\sum_n a(n)n^{-s}\ll_K(\log\log X)^r$.
+
+Finally removing any entire rational prime part preserves failure
+of either test. Decomposing $\log n$ by exact prime powers gives
+\[
+ \sum_{n\le X}a(n)\log n
+ \le\sum_{m\le X}a(m)\sum_{p^k\le X/m}
+        \binom{k+d-1}{d-1} k\log p
+ \ll_d X\sum_{m\le X}\frac{a(m)}m .
+\]
+The inner estimate follows from Chebyshev's bound for $k=1$,
+while $k\ge2$ contributes $O_d(\sqrt y(1+\log y)^{d+1})$
+for $y=X/m$. The last sum is at most $e\sum_m a(m)m^{-s}$.
+Divide by $\tfrac12\log X$ above $\sqrt X$ and bound the
+remaining count by $\sqrt X\sum_{m\le X}a(m)/m$.
+Absorbing the fixed powers of $\log\log X$ in the first case
+proves the bounds.
+\end{proof}
+
+If $[P:\Q]$ is a power of two, the integer exception count also
+satisfies the second bound. For every odd $p$ unramified in $P$
+all residue degrees are powers of two. Each occurs among
+$\operatorname{ord}_{2^a}(p)$ since these orders start at one,
+at most double at each step and are unbounded. Thus a single
+choice $\ell=2$ works with varying $a_p$ and only finitely many
+rational primes are excluded.
+
 \begin{thebibliography}{9}
 \raggedright
+\bibitem{Davenport} H.~Davenport, \emph{Multiplicative Number
+Theory}, third edition, revised by H.~L.~Montgomery, Springer, 2000.
 \bibitem{FHS} C.~Fieker, T.~Hofmann and C.~Sircana,
 \href{https://msp.org/obs/2019/2-1/obs-v2-n1-p15-p.pdf}{On the
 construction of class fields}, Open Book Ser. \textbf{2} (2019).

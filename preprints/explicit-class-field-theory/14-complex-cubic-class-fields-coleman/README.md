@@ -161,6 +161,8 @@ gp -fq companions/verify_cubic_c2_twist.gp
 
 [Sections 8.4 and 9](companions/ray_kernel.pdf#page=11) give three inputs for the full signed level nine over the cubic of discriminant $-31$. The sample at nine generates a field of degree 54 over the rationals. The same absolute generation conclusion holds at every multiple of nine. Theorem 10 gives a general criterion for base fields with symmetric Galois group.
 
+[Theorem 12 and Corollary 13](companions/ray_kernel.pdf#page=14) apply over every number field. For a density-one set of ideal moduli, every relative generator of the signed ray field generates it over the rationals. For integer arguments a fixed primitive multiplier from the base field suffices outside $O_{K,\varepsilon}(X/(\log X)^{1-\varepsilon})$ exceptions up to $X$. The multiplier can be omitted if the base has no nonidentity automorphism.
+
 The construction uses finite ray groups, cyclotomic inputs and interpolation of divisibility and residue tests. It draws on [Howe, Huffman, Kohlmeyer and Kruer](https://hexagonmath.org/2612.02201v1). The explicit formula does not establish a reciprocity law for the elliptic gamma values in Paper 14. The algebraic and analytic proofs in the draft are separate from the example checks below.
 
 Use python-flint 0.9.0 for the two ball computations. Check the final PASS lines, including both PARI/GP runs.
