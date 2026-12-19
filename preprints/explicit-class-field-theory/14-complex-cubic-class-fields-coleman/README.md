@@ -48,13 +48,14 @@ python3 -B companions/verify_quartic_transfer.py
 
 The quartic field has defining polynomial $x^4+2x^3-5x^2+5x-2$. [Theorem 1](companions/quartic_transfer.pdf#page=1) identifies the relative unit log lattices integrally at every level. [Corollary 4](companions/quartic_transfer.pdf#page=3) fixes both signs by reduction at 11 and gives an explicit base unit. [Theorem 7](companions/quartic_transfer.pdf#page=5) splits the relative ideal class groups, including the 2-primary part. [Theorem 8](companions/quartic_transfer.pdf#page=6) converts the cubic derivative vector into a cyclotomic one over the quartic field.
 
-[Corollary 11](companions/quartic_transfer.pdf#page=7) and [Theorem 12](companions/quartic_transfer.pdf#page=8) give separate tests for exact absolute values and for complex phases at conductor 81. The latter uses three degree-nine polynomials over the conductor-nine layer. The arithmetic conditions in both tests remain open. The companions are manuscript proofs awaiting external review. The finite computations do not constitute a Lean formalization of these results.
+[Corollary 11](companions/quartic_transfer.pdf#page=7) and [Theorem 12](companions/quartic_transfer.pdf#page=8) give separate tests for exact absolute values and for complex phases at conductor 81. The latter uses three degree-nine polynomials over the conductor-nine layer. [Theorem 13](companions/quartic_transfer.pdf#page=9) reduces the phase question, given the absolute values, to whether a single quadratic extension occurs in the field of real coefficients of a reciprocal polynomial. [Corollary 14](companions/quartic_transfer.pdf#page=10) gives an equivalent exclusion of a specific splitting field when the coefficients are algebraic. These arithmetic tests remain open. The companions are manuscript proofs awaiting external review. The finite computations do not constitute a Lean formalization of these results.
 
 ```bash
 python3 -B companions/verify_quartic_transfer.py
+python3 -B companions/verify_phase_obstruction.py
 ```
 
-The check uses the stored conductor-81 log intervals. To recompute them from scratch, run `python3 -B src/verify_bcg_elliptic_gamma.py --workers 15 --skip-hecke` in a scratch copy first. Worker counts now share a fixed order of summation.
+The phase check covers 3,200 ordered pairs at conductors 1, 9, 27 and 81. It uses the stored conductor-81 log intervals. To recompute them from scratch, run `python3 -B src/verify_bcg_elliptic_gamma.py --workers 15 --skip-hecke` in a scratch copy first. Worker counts now share a fixed order of summation.
 
 ## Ray class towers from elliptic units
 

@@ -1,4 +1,6 @@
 \documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
@@ -31,8 +33,9 @@ its integral lattice. A square root of a product of three units gives
 the inverse. The same construction yields a splitting on relative
 ideal class groups, including the $2$-primary parts. We compute the
 integral operator on the corresponding Stark derivatives. We reduce the finite complex identities to a condition on three
-degree-nine polynomials over a lower layer. Proving this
-arithmetic condition remains open.
+degree-nine polynomials over a lower layer. Given the absolute
+values, we also prove a criterion for the phases in terms of a
+single square class. Both arithmetic tests remain open.
 \end{abstract}
 
 \section{Two fields with the same logarithmic lattice}
@@ -697,12 +700,188 @@ The real-place restriction matters because the projections
 of the ring of integers to the complex places alone do not
 form a discrete lattice.
 
+\section{A single quadratic obstruction to the complex phases}
+\label{sec:phase-obstruction}
+
+The preceding recognition test uses bounds at the real places.
+If the metrics are known, one can instead test whether a specific
+quadratic extension occurs in a field of real coefficients.
+The field in the test need not be algebraic over $\Q$.
+
+Take any one of the conductors $R=1,9,27,81$ of Paper~14.
+For $R=3m>1$ put $m=3^n$ and write
+\[
+  Z_j=\mathcal A_{R,j},\qquad W_j=\sigma^j A_n\quad (j\bmod m).
+\]
+At $R=1$ use $m=1$, $F=\Q$, $Z_0=P_{13,1,0}^9P_{17,1,0}^{-8}$ and
+$W_0=-u=-(\theta_1+\theta_1^2+a_1)/2$.
+The metric condition is
+\begin{equation}\label{eq:phase-metric}
+      Z_j\overline{Z_j}=W_j\overline{W_j}\qquad(j\bmod m).
+\end{equation}
+At positive layers this is exactly $r=\ell(A_n)$ since
+$\log|Z_j|^2=r_j$. At the base it holds unconditionally by
+the base derivative formula and the smoothed metric formula
+of \cite{Paper,Smoothing}. In particular the factor four in
+the positive-layer constant term is absent at the base.
+
+Define two monic polynomials and a real field by
+\[
+ \begin{aligned}
+   p_Z(x)&=\prod_{j\bmod m}(x-Z_j-Z_j^{-1}),&
+   q_Z(x)&=p_Z(x)\overline{p_Z}(x),\\
+   K_0&=\Q(\theta_3),&
+   D_Z&=K_0(\text{coefficients of }q_Z).
+ \end{aligned}
+\]
+The bar on a polynomial conjugates its coefficients.
+At conductor $81$ we have $p_Z=p_0p_1p_2$ in the notation of
+Theorem~\ref{th:phase}. The single polynomial $q_Z$ also
+forgets the distinction between the two complex embeddings.
+
+\begin{theorem}\label{th:phase-square}
+Assume \eqref{eq:phase-metric}. The following are equivalent.
+\begin{enumerate}
+\item $Z_j=W_j$ for all $j$.
+\item $p_Z\in K[x]$.
+\item $q_Z\in K_0[x]$.
+\item $11/(2+\theta_3)$ is not a square in $D_Z$.
+\end{enumerate}
+In particular the oddness of $[D_Z:K_0]$, if finite, suffices.
+No height or integrality bound is required.
+\end{theorem}
+
+\begin{proof}
+If (1) holds, $W_0+W_0^{-1}$ lies in $KF$ by the relative
+norm-one condition, and $p_Z$ is the product over the shifts on
+$F$. Its coefficients are in $\OO_K$. If (2) holds then $q_Z$
+is real and belongs to the cubic splitting field
+$N=K_0(\sqrt{-31})$, so (3) follows. Now put
+\[
+   b=a_1a_2=|a_1|^2>0,\qquad b^2=\frac{11}{2+\theta_3}.
+\]
+This radicand has valuation one at the degree-two prime of
+$K_0$ above eleven, since $2+\theta_3$ generates the degree-one
+prime. Thus (3) implies (4). The same nonsquareness holds in
+any odd-degree extension of $K_0$.
+
+For the converse we record two separation estimates.
+Write $\rho(w)=w/\bar w$ for $w\ne0$. For distinct indices
+$(j,e),(k,f)$, where $e,f\in\{1,-1\}$, put
+$w=W_j^e$ and $v=W_k^f$. The following lower bounds hold
+for all such pairs. The last column is an upper bound.
+\[
+ \begin{array}{c|c|c|c}
+ R & \big||w/v|-1\big| &
+    |\rho(w)/\rho(v)-1| & \max_j|Z_j/W_j-1|\\ \hline
+ 1       & 2/5   & 1      & 1/500\\
+ 9,27,81 & 1/50  & 1/1000 & 10^{-148}
+ \end{array}
+\]
+The first two columns are direct evaluations of the algebraic
+units in complex balls. For the last column at $81$ use the
+bound $10^{-150}$ in the proof of Theorem~\ref{th:phase}.
+The exact complex product norms between positive layers
+\cite[Theorem~3]{Smoothing} and the matching algebraic norms
+give the result at $9,27$, since
+$(1+10^{-150})^9-1<10^{-148}$. At $1$ the direct truncation
+bound is in \cite[proof of Corollary~4]{Smoothing}.
+
+In particular the $2m$ radii $|Z_j^e|$ are distinct by
+\eqref{eq:phase-metric}. Also $\rho(W_j)\ne1$ by comparison
+with $W_j^{-1}$. If $\epsilon$ denotes the last column then
+\[
+ \left|\frac{\rho(Z_j^e)}{\rho(W_j^e)}-1\right|
+       \le\frac{2\epsilon}{1-\epsilon}.
+\]
+This follows by dividing $Z_j/W_j$ by its conjugate, and
+inversion on the unit circle preserves distance to one.
+Consequently
+\begin{equation}\label{eq:match-phase}
+     \rho(Z_k^f)=\rho(W_j^e)\quad\Longrightarrow\quad
+                         (k,f)=(j,e).
+\end{equation}
+
+Suppose (4) holds. Since $D_Z$ and $b$ are real,
+$b\notin D_Z(\sqrt{-31})$. Work in the compositum of
+$D_ZLF$ and the splitting field over $D_Z$ of
+\[
+                       x^{2m} q_Z(x+x^{-1}).
+\]
+This is a finite Galois extension of $D_Z$ even if the
+coefficients of $q_Z$ are transcendental. It contains $N$
+and all $Z_j,\bar Z_j$. Choose $g$ fixing $D_Z(\sqrt{-31})$
+and sending $b$ to $-b$. In particular $g$ fixes all cubic
+roots and changes exactly one sign among $a_1,a_2$.
+On $F$ it acts by $\sigma^s$ for some $s\bmod m$.
+Since negating the relevant radical inverts a relative unit,
+\[
+      g(W_j\overline{W_j})=\rho(W_{j+s}^e)
+\]
+for a fixed $e\in\{1,-1\}$. This calculation uses the two
+algebraic factors separately. There is no assumption that
+$g$ commutes with complex conjugation.
+
+On the analytic side $g$ permutes the roots of the displayed
+polynomial. Hence $g(Z_j)$ is $Z_k^f$ or $\bar Z_k^f$ and
+$g(\bar Z_j)$ is $Z_l^{f'}$ or $\bar Z_l^{f'}$.
+Their product has modulus one by \eqref{eq:phase-metric}
+and the preceding formula. The distinct radii force $k=l$
+and $f'=-f$. The two factors cannot both be conjugated or
+both unconjugated, since then their product would be one.
+The product is therefore $\rho(Z_k^{\pm1})$.
+By \eqref{eq:match-phase} this gives
+$\rho(Z_{j+s})=\rho(W_{j+s})$. The indices $j+s$ run
+over all labels. Each $Z_j/W_j$ is thus real of modulus
+one, and the last column excludes $-1$. This proves (1).
+\end{proof}
+
+\begin{corollary}\label{cor:phase-octahedral}
+Under \eqref{eq:phase-metric}, exact equality of the complex
+values is also equivalent to the following condition.
+The coefficients of $q_Z$ are algebraic and the normal closure
+over $\Q$ of the field they generate does not contain the
+splitting field of $f_P$. The same statement holds with
+$p_Z$ in place of $q_Z$.
+\end{corollary}
+\begin{proof}
+Write $L_4=L^{\langle c\rangle}$ for the splitting field of
+$f_P$, with group $S_4$ by Section~2. It is the normal closure
+of $\Q(b)$, since the conjugates of $b$ are the signed pair
+products of the $a_i$, whose common stabilizer in
+$\Gal(L/\Q)$ is $\langle c\rangle$.
+If the values agree, both coefficient fields have normal
+closures contained in $N$, which has degree six.
+
+Conversely, let $E$ be the normal closure in either condition.
+Then $D_Z\subset EN$ since $E$ is stable under conjugation.
+If $b\in D_Z$, the normal field $EN$ contains $L_4$.
+But $\Gal(EN/E)$ embeds in $S_3$, so its image in $S_4$ is
+a normal subgroup of order dividing six. Only the trivial
+subgroup is possible, as every nontrivial normal subgroup of
+$S_4$ contains the Klein four group. This would give
+$L_4\subset E$, a contradiction.
+Apply Theorem~\ref{th:phase-square}.
+\end{proof}
+
+The field $K_0(b)$ is the real copy of the sextic base in
+\texttt{rank\_two.tex}. At conductor $81$ its exclusion from
+$D_Z$, together with the metric test of
+Corollary~\ref{cor:recognize}, is equivalent to all the
+complex identities. Even at conductor $1$ the exclusion is
+an open arithmetic problem. The finite computations verify
+the separations used in the implication.
+
 \section{Reproducing the finite checks}
 Use Python with \texttt{python-flint} 0.9.0. In this directory run
 \begin{verbatim}
 python3 -B verify_quartic_transfer.py
+python3 -B verify_phase_obstruction.py
 \end{verbatim}
-The script verifies the signed actions, quartic polynomial and base unit,
+The second script checks the two separation bounds of
+Theorem~\ref{th:phase-square} on all $3200$ ordered pairs
+and checks the numerical inputs to the approximation bounds.
+The first script verifies the signed actions, quartic polynomial and base unit,
 the integral operators through $R=81$, and the single-prime log bounds used in
 Corollary~\ref{cor:recognize} from the interval logs of Paper~14.
 It tests the full complex ratios, height product and
@@ -722,6 +901,8 @@ a derivative by assuming any Stark identity.
 \raggedright
 \bibitem{Paper} Paper~14, \emph{Phase-Free Reconstruction, Elliptic Gamma Reciprocity,
 and Norm-Compatible Units over Noncyclotomic Complex Cubic Fields}, main manuscript, metric formula and algebraic certificates.
+\bibitem{Smoothing} Paper~14, \emph{Compatible integral smoothing in
+a cyclic tower}, companion, \texttt{compatible\_smoothing.tex}.
 \bibitem{Reg} Paper~14, \emph{A relative regulator test in the
 discriminant $-31$ tower}, companion, \texttt{relative\_regulator.tex}.
 \bibitem{Dummit} D.~S. Dummit,
