@@ -18,6 +18,19 @@ python3 -IBO companions/verify_complex_norm.py
 python3 -BO companions/verify_base_phase.py
 ```
 
+## Regulator and unit lattices
+
+[Relative regulator test](companions/relative_regulator.pdf) · [LaTeX source](companions/relative_regulator.tex)
+
+For the half-vector of predicted logarithms the ratio of covolumes equals twice the order of the cokernel of extension of ideal classes. If this vector belongs to the lattice of logarithms of norm-one units, the corresponding unit generates the full layer over the rationals. Containment and equality of complex phases remain open.
+
+[Corollary 3](companions/relative_regulator.pdf#page=3) gives unconditional multiplicative independence for the algebraic candidates in ranks 3, 9 and 27. At conductor 9 the index in the norm-one unit lattice modulo signs is 2 for the candidates and 16 for their squares. Run both checks from this directory. The first uses python-flint 0.9.0 with assertions enabled. The second uses PARI/GP with full certification.
+
+```bash
+python3 -B companions/verify_unit_determinants.py
+gp -fq -s 512M companions/verify_relative_index.gp
+```
+
 ## Contents
 
 - `complex_cubic_class_fields_coleman.tex` / `.pdf` — Complete preprint manuscript.
