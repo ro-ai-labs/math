@@ -857,16 +857,22 @@ integers $p, q, u, v \in \Z$ satisfying $u(p^m + 1) + v(q - 1) = 2$, the explici
 \]
 satisfy $a(X)(-p - X) + b(X)(1 - q) \equiv 2 \pmod{X^m - 1}$ identically (kernel-verified for
 arbitrary commutative rings in \texttt{all\_layers\_two\_prime\_bezout}).
-\item \emph{All-layers Chebotarev existence:} Keep $\fra_{13}$ fixed. For every $n \ge 0$
-($m = 3^n$, $R = 3^{n+1}$), $v_2(13^m + 1) = 1$, $M_n \coloneqq (13^m + 1)/2$ is odd, and
+\item \emph{All-layers Chebotarev existence:} Keep $\fra_{13}$ fixed. Set $R_0 \coloneqq 1$ at the
+base layer $n = 0$ (where Theorem~\ref{thm:two-prime-bezout} already removes smoothing via
+$9(-14) - 8(-16) = 2$ to give $\log|\mathscr{A}_{1,0}|^2 = r^{\mathrm{an}}_{0,0} = L'(0, \chi)$;
+imposing modulus $R = 3$ instead excludes both primes above $3$ and scales the derivative to
+$4 L'(0, \chi)$), and for every positive layer $n \ge 1$ set $m = 3^n$ and $R_n = 3^{n+1}$. Then
+$v_2(13^m + 1) = 1$, $M_n \coloneqq (13^m + 1)/2$ is odd, and
 $\gcd(M_n,\, 3 \cdot 11 \cdot 31) = 1$ (kernel-verified for all $n \in \mathbb{N}$ in
-\texttt{thirteen\_pow\_three\_pow\_coprime}). Consequently, there exist infinitely many rational
-primes $q_n$ splitting completely in the Galois closure $\widetilde{H}_n$ (yielding degree-$1$
-primes $\fra_{q_n}$ of $K$ with $\chi(\fra_{q_n}) = +1$ and trivial Artin shift
-$\ell_{q_n} \equiv 0 \pmod{3^n}$, hence constant smoothing operator $1 - q_n$) such that
-$\gcd(13^m + 1, q_n - 1) = 2$. Substituting any such $q_n$ into~(1) yields an unsmoothed complex
-elliptic gamma product $\mathscr{A}_{3^{n+1},j}$ satisfying
-$\log|\mathscr{A}_{3^{n+1},j}|^2 = r^{\mathrm{an}}_{n,j}$ for all $j \bmod 3^n$.
+\texttt{thirteen\_pow\_three\_pow\_coprime}). Consequently, for every $n \ge 1$ there exist
+infinitely many rational primes $q_n \nmid 6\Nm(R_n\frq_{11})\cdot 13$ splitting completely in the
+Galois closure $\widetilde{H}_n$ (yielding degree-$1$ primes $\fra_{q_n}$ of $K$ with
+$\chi(\fra_{q_n}) = +1$ and trivial Artin shift $\ell_{q_n} \equiv 0 \pmod{3^n}$, hence constant
+smoothing operator $1 - q_n$) such that $\gcd(13^m + 1, q_n - 1) = 2$. Forming the smoothed BCG
+products $P_{\fra, R_n, j}$ for $\fra \in \{\fra_{13}, \fra_{q_n}\}$ via~\cite[\S2.2, Thm.~3.2]{BCG2023}
+and substituting any such $q_n$ into~(1) yields an unsmoothed complex elliptic gamma product
+$\mathscr{A}_{R_n,j}$ satisfying $\log|\mathscr{A}_{R_n,j}|^2 = r^{\mathrm{an}}_{n,j}$ for all
+$j \bmod 3^n$.
 \end{enumerate}
 For instance, at layer $n = 4$ ($R = 243, m = 81$), the prime $q_4 = 30133 \equiv 1 \pmod{243}$
 splits completely in $\widetilde{H}_4$ (cubic roots $3949, 11458, 14726 \bmod 30133$, with
@@ -898,8 +904,20 @@ $\Q(\zeta_{\operatorname{rad}(M_n)})$ are linearly disjoint over $\Q$. By Chebot
 theorem, infinitely many rational primes $q_n$ split completely in $\widetilde{H}_n$ and satisfy
 $q_n \equiv -1 \pmod{\operatorname{rad}(M_n)}$; then $q_n - 1 \equiv -2 \pmod{\operatorname{rad}(M_n)}$
 is coprime to the odd integer $M_n$ while even, giving $\gcd(13^m + 1, q_n - 1) = \gcd(2M_n, q_n - 1) = 2$.
-Applying~(1) to the BCG metric identity~\eqref{eq:bcg-metric-smoothed} for $\fra_{13}$ and $\fra_{q_n}$
-gives $\log|\mathscr{A}_{3^{n+1},j}|^2 = r^{\mathrm{an}}_{n,j}$.
+Applying~(1) to the BCG metric identity for $\fra \in \{\fra_{13}, \fra_{q_n}\}$ at any positive
+layer $n \ge 1$ ($\frf = R_n \frq_{11}$) proceeds as follows: choose admissible BCG elliptic gamma
+factors~\cite[\S2.2, Thm.~3.2]{BCG2023} on each narrow ray class modulo $\frf\infty$ (whose ray
+class field contains $H$ and hence complexifies the real place of $K$) for $\fra$ coprime to
+$6\Nm(\frf)$, and define $P_{\fra, R_n, j}$ as the product over narrow ray classes in bin $j$ with
+$\chi(\frb) = +1$. Because every nontrivial even character of $\Gal(E_n/K)$ vanishes to order at
+least~$2$ at $s = 0$ (by~\cite[Ch.~I, Prop.~3.4]{Tate1984}, since $r_1^+ + r_2 = 1 + 1 = 2$) while
+$\zeta_{K,\frf}(s)$ also vanishes to order $\ge 2$ at $s = 0$ (the extra Euler factor at $\frq_{11}$
+supplies a second zero), the unsigned sum of partial zeta derivatives (and hence of smoothed partial
+zeta derivatives) over each bin vanishes identically. Thus the positive-class sum equals half the
+signed sum; reindexing $\frb \mapsto \fra\frb$ yields
+$2\log|P_{\fra, R_n, j}|^2 = \chi(\fra)\, r^{\mathrm{an}}_{n, j + \ell_\fra} - \Nm(\fra)\, r^{\mathrm{an}}_{n, j}$
+for both $\fra_{13}$ and $\fra_{q_n}$, and applying~(1) gives
+$\log|\mathscr{A}_{R_n,j}|^2 = r^{\mathrm{an}}_{n,j}$ (making no assertion about complex phases).
 \end{proof}
 
 \section{General Global Minus-Unit Freeness and Local Coleman Isomorphism}
@@ -1009,8 +1027,11 @@ of Theorem~\ref{thm:deg162-cert} extends to an infinite compatible generator sys
 \item On the inert-at-$3$ field $D = -23, \frq_{19}$, $|d_{H'}| = 23^2 \cdot 19$ ($3 \nmid d_{H'}$),
 $(3)$ is inert in $K'$ and in $H'/K'$ ($\chi((3)) = (3/19) = -1$), and the Minkowski bound is
 $\frac{6!}{6^6}(4/\pi)^3 \cdot 23\sqrt{19} < 3.20$ with no primes of norm $\le 3$ in $K'$, forcing
-$h_{H'} = 1$. Writing any anti-unit $y \in B'_0$ with $1 \le |y_1| \le |u'_1|$ as $y = a + b u'$
-gives $|\Nm_{K'/\Q}(b)| < 2.091 < 3$, forcing $b = 0$ or $b = \pm \beta^j$ with $j \in \{0, 1, 2\}$;
+$h_{H'} = 1$. Writing any anti-unit $y \in B'_0$ with $1 \le |y_1| \le |u'_1|$ as $y = (T + b\sqrt{\delta})/2$
+gives $b\sqrt{\delta} = y - y^{-1}$ and hence separate archimedean bounds
+$|b_0| \le 2/\sqrt{4 - \beta_0^4} < 2.085$ and
+$|b_1| \le (|u'_1| + |u'_1|^{-1})/\sqrt{|\delta_1|} < 1.002$, whence $|\Nm_{K'/\Q}(b)| < 2.091 < 3$
+so $b = 0$ or $b = \pm \beta^j$ with $|\beta_1| = \beta_0^{-1/2}$ restricting $j \in \{0, 1, 2\}$;
 since $\Nm(4 + \delta\beta^2) = 53$ is prime (nonsquare) and $4 + \delta\beta^4 = (\beta^2 + \beta - 2)^2$
 yields $\pm u'^{\pm 2}$ (exceeding $|u'_1|$), we obtain $B'_0 = \langle -1, u'\rangle$ and
 $U_0'^- = \Z_3 \cdot u'^2$. Hence the verified degree $6 \to 18 \to 54$ segment $(u'^2, A_1, A_2)$
@@ -1037,8 +1058,8 @@ $\lambda = X^2/(1+X)$ and $q_p(\lambda) = ((1+X)^p + (1+X)^{-p} - 2) \in \Z[\lam
 \item For every $n \ge 0$, localization away from residue torsion induces an isomorphism
 $U_n^- \xrightarrow{\;\sim\;} (U^1_{L_n})^-$ of free rank-one $\Z_p[G_n]$-modules, and hence an
 isomorphism $\varprojlim U_n^- \xrightarrow{\;\sim\;} \varprojlim (U^1_{L_n})^-$.
-\item Defining the tame-normalized principal units $A'_n \coloneqq A_n^{2/(p-1)} \in (U^1_{L_n})^-$
-(using $(p-1)/2 \in \Z_p^\times$), the unique Coleman unit power series
+\item Defining the tame-normalized principal units $A'_n \coloneqq \langle A_n\rangle^{2/(p-1)} \in (U^1_{L_n})^-$
+(where $\langle \cdot \rangle$ denotes projection onto $U^1_{L_n}$, equal to $A_n$ itself once $A_0 \in U^1_L$ by the norm relation, using $(p-1)/2 \in \Z_p^\times$), the unique Coleman unit power series
 $f(X) = F(\lambda) \in \OO_L[[\lambda]]^\times$ interpolating $\varphi^{n+1}(A'_n)$ at
 $\zeta_{p^{n+1}} - 1$ satisfies $F^\varphi = F^{-1}$, $F(0) = A_0$, and is invariant under
 $\Delta_p = \Gal(\Q(\zeta_p)/\Q)$; its integral Coleman logarithm
@@ -1051,8 +1072,11 @@ has unit constant term
 \[
   \mathcal{L}(F)(0) = \frac{p + 1}{p}\log_p(A_0) \in \OO_L^\times.
 \]
-Consequently, the associated $\Delta_p$-invariant local Coleman measure on
-$\Z_p^\times / \Delta_p \simeq 1 + p\Z_p$ is a unit in the Iwasawa algebra, forcing
+Consequently, the associated $\Delta_p$-invariant local Coleman measure on $\Z_p^\times$ (pushed
+forward to $\Z_p^\times / \Delta_p \simeq 1 + p\Z_p$ with total mass $\mathcal{L}(F)(0) \in \OO_L^\times$,
+or equivalently restricted to $1 + p\Z_p$ with mass $\frac{1}{p-1}\mathcal{L}(F)(0) \in \OO_L^\times$)
+is a unit in the Iwasawa algebra $\OO_L[[1 + p\Z_p]]$ (and in $\Z_p[[1 + p\Z_p]]$ after dividing by
+a trace-zero unit of $\OO_L^\times$), forcing
 $\mu = \lambda_{\mathrm{Iw}} = 0$.
 \item \emph{Specialization to $D = -31, \frq = (11, \theta - 9), p = 3$:} Completing $H$ at
 $\frp_1 = (1 + \theta)$ to $L = \Q_3(i)$ ($i^2 = -1$, $u \equiv i \pmod 3$, $d = ki$ with
