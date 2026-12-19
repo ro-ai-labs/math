@@ -1,4 +1,5 @@
 import Paper15.CompactCocycleAndDescent
+import Paper15.IntegralRigidityAndTower
 import Paper15.FiniteSupportDivisors
 import Paper15.ExceptionalUnit
 import Paper15.UniformPrimitivity

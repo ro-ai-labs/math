@@ -92,6 +92,7 @@ def main():
             )
 
     t_all = time.monotonic()
+    run_step("verify_rigidity_tower.py", use_repo_pylibs=use_pylibs)
     run_step("verify_exceptional_family.py", use_repo_pylibs=use_pylibs)
     run_step("verify_toric_periods.py", use_repo_pylibs=use_pylibs)
     hecke_args = []
