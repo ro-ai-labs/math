@@ -97,6 +97,21 @@ python3 -IBO companions/verify_cubic_unit_family.py
 gp -fq -s 512M companions/tame_examples.gp
 ```
 
+## Elliptic-unit derivatives and the full abelian extensions at two
+
+[Abelian extensions of the cubic of discriminant $-31$ from derivatives of elliptic units](companions/tame_elliptic.pdf) · [LaTeX source](companions/tame_elliptic.tex)
+
+For the real root of $\theta^3+\theta=1$, [Theorem 1](companions/tame_elliptic.pdf#page=1) and [Section 8](companions/tame_elliptic.pdf#page=12) give a construction of every abelian extension of $\mathbf Q(\theta)$ of degree a power of two. It uses Robert values over $\mathbf Q(\sqrt{-31})$, finite Hilbert 90 sums, cyclotomic fields, radicals and fixed fields. A second derivative supplies inertia when the first one fails. A modulus supported at just one of the two dyadic primes handles split primes congruent to three modulo four.
+
+At three the same family misses a group of order three at each rational prime in a set of density $5/18$. [Proposition 8](companions/tame_elliptic.pdf#page=12) and [Section 9](companions/tame_elliptic.pdf#page=14) identify the smaller set where this prevents constructing an ordinary ray quotient of prime modulus. Its density is $581/8424$. These are limits of the specified construction.
+
+[Section 5.1](companions/tame_elliptic.pdf#page=7) checks the initial units directly by Siegel products and certified unit bases. The Python script requires python-flint 0.9.0. PARI/GP checks the finite class and ray calculations, including 83 ordinary/signed pairs, 88 mixed comparisons and both auxiliary-prime examples. These scripts do not construct the higher derivative fields or verify the general proof. This research draft awaits independent external review. It leaves the elliptic gamma conjecture and Hilbert’s twelfth problem open.
+
+```bash
+python3 -BO companions/verify_robert_seeds.py
+gp -fq -s 512M companions/verify_tame_elliptic.gp
+```
+
 ## Contents
 
 - `complex_cubic_class_fields_coleman.tex` / `.pdf` — Complete preprint manuscript.
