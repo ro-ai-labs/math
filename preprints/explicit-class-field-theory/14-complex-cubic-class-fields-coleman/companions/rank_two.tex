@@ -30,18 +30,15 @@
 \begin{abstract}
 We reduce the $27$ proposed elliptic gamma metrics at conductor
 $81$ over the cubic field of discriminant $-31$ to one instance of
-Rubin's integral rank-two conjecture. The extension is cyclotomic
-over a sextic field. We construct a candidate in the ordinary
-exterior square from an imaginary quadratic Stark unit and an
-explicit cubic relative unit. We prove integrality for every
-admissible auxiliary set by a smoothing lemma for ordinary
-exterior powers over cyclic group rings. The converse allows inversion of
-six and an additional common denominator up to $10^{153}$.
-It uses exact relative regulator indices and a norm comparison
-across the primitive characters. A separate argument at conductor
-nine uses only one angle. The equivalent assertions remain open.
-They concern absolute values and leave the phases of the elliptic
-gamma products undetermined.
+Rubin's integral rank-two conjecture. Two relative units give
+a candidate in the ordinary exterior square. A smoothing lemma
+over cyclic group rings proves its integrality for every admissible
+auxiliary set. The converse allows inversion of six and a common
+denominator up to $10^{153}$. Under an explicit independence
+hypothesis for logarithms we also reduce the complex identities
+to algebraicity of the coefficients of one polynomial and
+exclusion of a fixed quartic splitting field. These arithmetic
+conditions remain open.
 \end{abstract}
 
 \section{The fields and the first layer}
@@ -1354,6 +1351,521 @@ The restriction is specific to the stated operations. Tensoring
 an arbitrary real-valued character with a nonreal one can already
 produce $\rho$, by its defining cubic twist.
 
+\section{Algebraicity without a prescribed Galois action}
+\label{sec:metric-log-rigidity}
+
+The determinant identities also admit a different converse. Here the
+input concerns the exponentials of the real metrics, with no specified
+relation among their embeddings. The argument in this section is
+conditional on the following transcendence statement.
+\[
+ \tag{L}\label{log-dep}
+ \begin{gathered}
+ \text{If }x_1,\ldots,x_k\in\R\text{ are linearly independent over }\Q
+ \text{ and each }e^{x_i}\text{ is algebraic,}\\
+ \text{then }x_1,\ldots,x_k\text{ are algebraically independent
+ over }\overline{\Q}.
+ \end{gathered}
+\]
+This is the finite real case of the following Lean statement.
+\begin{center}\small
+\texttt{OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent\_logarithms}
+\end{center}
+See the \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean}{OpenAI source}
+and \href{https://math.mit.edu/~drew/schanuel/}{A.~Sutherland's verification record},
+entry \texttt{ComplexLogarithms}. We state the precise external
+input separately. Our computations do not check it.
+
+For $s=3^n\in\{3,9,27\}$ set $l_s=\ell_s(A_n)$ and let
+$\Omega_s$ be the normal closure of $M_s$ over $\Q$. Write
+$g_j=\exp((r_s)_j)$ for $0\le j<s$. The distinction between
+$\Omega_s(g_j)$ and an arbitrary normal field containing $g_j$
+will be important.
+
+\begin{theorem}\label{th:metric-log-rigidity}
+Assume \eqref{log-dep}. Then $r_s=l_s$ if and only if all $g_j$
+are algebraic and for at least one $j$ the extension
+$\Omega_s(g_j)/\Omega_s$ is Galois or has degree at most $H_s$, where
+\[
+           H_3=10^{150},\qquad H_9=10^{130},\qquad H_{27}=10^{117}.
+\]
+It suffices to assume algebraicity for $s-1$ of the $g_j$.
+In particular one entry in an abelian extension of $\Omega_s$
+suffices once the algebraicity condition is met.
+\end{theorem}
+
+The Galois alternative permits a nonabelian group. Neither
+alternative requires that an automorphism carry one specified
+entry to another. At conductor nine a conclusion about absolute
+degrees follows at once. If two entries are algebraic but the
+metric identity fails, all three have degree exceeding $10^{150}$
+over $\Q$.
+
+\subsection*{Factorization of the determinant}
+
+Let $\theta_1=\theta$, $\theta_2=\bar\theta$, and let $\theta_3$
+be the real root. Choose $a_i^2=-2-\theta_i$ with $a_1$ our
+chosen square root and $a_2=\bar a_1$. Then
+\[
+ \Omega_s=F_s\Q(a_1,a_2,a_3),\qquad
+ \Omega_s^{\mathrm{ab}/\Q}=F_s(\sqrt{-11},\sqrt{-31}),
+ \qquad \mu(\Omega_s)=\{\pm1\},
+\]
+where the middle expression denotes the maximal subfield abelian
+over $\Q$. Indeed, the signed permutation group in
+\cite[Section 2]{Transfer} has abelianization $C_2^2$, detected by
+the product of the signs and the sign of the permutation.
+This also gives disjointness from $F_s$. The quadratic subfields
+exclude $i$ and $\zeta_3$. For odd primes other than three only
+$11,31$ could occur by ramification, and $10,30$ do not divide
+$4s$.
+
+Put $v_i=\sigma^i A_n$ and $U_i=v_i\bar v_i\in\Omega_s$. Thus
+$(l_s)_i=\log U_i$. Negation of $a_1$ alone, denoted by $\gamma$,
+inverts $v_i$ and fixes $\bar v_i$. Dividing a multiplicative
+relation among the $U_i$ by its $\gamma$-translate gives the
+corresponding relation among the $v_i^2$. The nonzero circulant
+determinant of $l_s$ implies independence of the $v_i$ modulo
+torsion. Thus the entries of $l_s$ are linearly independent over
+$\Q$. Also $\prod_j g_j=\prod_i U_i$ by the constant coefficient,
+which explains the assertion about $s-1$ entries. If $r_s=l_s$,
+every $g_j$ already belongs to $\Omega_s$.
+
+Suppose henceforth that the $g_j$ are algebraic. Extend the
+entries of $l_s$ to a rational basis of the span of the entries
+of $l_s,r_s$, selecting the remaining basis elements from $r_s$.
+By \eqref{log-dep} we can treat the basis as indeterminates in
+all polynomial identities over $\overline{\Q}$. For each
+$d=3^m>1$ dividing $s$, use $b\in(\Z/d\Z)^\times$ and put
+\[
+       X_b=\sum_i \xi_d^{bi}(l_s)_i,\qquad
+       Y_b=\sum_i \xi_d^{bi}(r_s)_i .
+\]
+These are also the primitive coefficients at level $d$, by
+the norm and Fourier projection formulas. Equation~\eqref{topnorm}
+gives $\prod_b Y_b=\prod_b X_b$. The linear forms $X_b$ are
+pairwise nonproportional since their coefficient vectors are
+distinct and all begin with one. Unique factorization identifies
+each $Y_b$ with a scalar multiple of a distinct $X_{b'}$.
+In particular no supplementary basis element occurs. The scalar
+for $Y_1$ lies in $\Q(\xi_d)$ by comparison of the coefficient of
+$(l_s)_0$. Galois conjugation of the \emph{coefficients} in this
+polynomial identity yields
+\begin{equation}\label{eq:metric-log-perm}
+       Y_b=\iota_b(z_d)X_{u_d b},\qquad
+       \iota_b(\xi_d)=\xi_d^b,\quad
+       u_d\in(\Z/d\Z)^\times,\quad
+       z_d\in\Q(\xi_d),\quad \Nm_{\Q(\xi_d)/\Q}z_d=1 .
+\end{equation}
+The constant coefficient is already known. Hence all entries
+of $r_s$ belong to the rational span of the entries of $l_s$.
+This conclusion alone allows a permutation of frequencies
+within each block.
+
+\subsection*{Descent from a single entry}
+
+Fix the index $j$ of the theorem, and write
+\[
+       (r_s)_j=\sum_i p_i(l_s)_i,\qquad p_i\in\Q .
+\]
+Fourier inversion in \eqref{eq:metric-log-perm}, followed by
+comparison of the independent indeterminates $(l_s)_i$, gives
+\[
+ p_i=\frac1s\left(1+\sum_{1<d\mid s}\sum_{b\in(\Z/d\Z)^\times}
+                 \xi_d^{b(u_d i-j)}\iota_b(z_d)\right).
+\]
+Orthogonality on $\Z/s\Z$ therefore gives, for each such $d$,
+\begin{equation}\label{eq:metric-row}
+              z_d=\xi_d^j\sum_i p_i\xi_d^{-u_d i}.
+\end{equation}
+
+Write $a=g_j$, $h=[\Omega_s(a):\Omega_s]$ and clear the $p_i$
+by a positive integer $e$. We have
+$a^e=\prod_i U_i^{ep_i}\in\Omega_s$. For
+$w=\Nm_{\Omega_s(a)/\Omega_s}a$ put $y=(w/\gamma w)^2$.
+Then
+\[
+                y^e=\prod_i v_i^{4hep_i}.
+\]
+In fact $y\in U^-(M_s/E_s)$. The $e$-th power of $w/\gamma w$
+belongs to $M_s$, so every automorphism of $\Omega_s/M_s$
+multiplies this quotient by a sign. Thus its square lies in
+$M_s$ and is a unit. Its norm to $E_s$ is torsion and positive
+at a real place, hence one.
+
+Take the norm of $y$ to $M_d$ and write
+$P_t=\sum_{i\equiv t\bmod d}p_i$. Since $\Nm_{M_s/M_d}A_n=A_m=V_m^2$,
+its logarithmic vector is
+\[
+           8h\sum_{t=0}^{d-1} P_t\,\ell_d(\sigma^t V_m).
+\]
+Let $I_d$ be the index of the shifts of $V_m$ modulo signs as
+in the proof of Theorem~\ref{toptest}. Multiplication by $I_d$
+takes this logarithmic vector into the lattice on the displayed
+basis. Thus $8h I_d P_t$ is integral and \eqref{eq:metric-row} gives
+\begin{equation}\label{eq:metric-den}
+       8h I_d z_d\in\Z[\xi_d],\qquad
+       I_3=I_9=2,\qquad I_{27}<1.76\cdot10^{27}.
+\end{equation}
+Taking the norm \emph{before} applying the index keeps the
+smaller indices at both lower levels.
+
+We next show that $h$ can be dropped from \eqref{eq:metric-den}
+when $\Omega_s(a)/\Omega_s$ is Galois. Put $G=\Gal(\Omega_s(a)/\Omega_s)$.
+Let $C$ be the group generated by $\tau(a)/a$ for $\tau\in G$.
+It is a $G$-stable group of $e$-th roots of unity. The subgroup
+fixing $C$ maps injectively into $C$ by $\tau\mapsto\tau(a)/a$,
+since $a$ generates the extension. Write $t$ for its order. Then
+$b=a^t$ lies in $\Omega_s(C)$, abelian over $\Omega_s$.
+
+For clarity, write $\chi_\tau$ for the exponent of the action of
+$\tau\in\Gal(\Omega_s(C)/\Omega_s)$ on $C$, and
+$\epsilon_\tau=\tau(b)/b\in C$. Commutativity gives
+\[
+   \epsilon_\tau^{\chi_\nu-1}=\epsilon_\nu^{\chi_\tau-1}.
+\]
+The gcd of $|C|$ and all $\chi_\nu-1$ divides two, since the
+fixed roots in $C$ lie in $\{\pm1\}$. By B\'ezout, taking a product
+of the identities to suitable integer powers gives
+$\epsilon_\tau^2=\delta^{\chi_\tau-1}$ for one $\delta\in C$
+and all $\tau$. Hence $b^2/\delta\in\Omega_s$. As $b$ is real,
+division by the complex conjugate shows $\delta^2\in\Omega_s$.
+Consequently $a^{4t}=b^4\in\Omega_s$, so $h\le4t$ and
+$[\Omega_s(C):\Omega_s]\le4$.
+
+If a prime $p\ge7$ divides $|C|$, then
+$[\Omega_s(\zeta_p):\Omega_s]$ is $p-1$ for $p\ne11,31$ and
+$(p-1)/2$ for $p=11,31$. Indeed the intersection lies in
+$F_s(\sqrt{-11},\sqrt{-31})$, where the subfield unramified
+at all other finite primes is at most the corresponding quadratic
+field. Every one of these degrees exceeds four. Thus $h$, the
+product of $t\mid |C|$ and a number at most four, is supported
+on $2,3,5$. Each of these has a unique prime in $\Q(\xi_d)$,
+by total ramification for three and the orders of two and five
+modulo $d$. Since $z_d$ has norm one it is a unit there.
+This removes $h$ as claimed.
+
+In either case we now have positive integers $D$ (one per block)
+with
+\begin{equation}\label{eq:metric-den-bounds}
+ D z_d\in\Z[\xi_d],\qquad
+ D\le
+ \begin{cases}
+ 16\cdot10^{150} &d=3,\\
+ 16\cdot10^{130} &d=9,\\
+ 1.408\cdot10^{145} &d=27 .
+ \end{cases}
+\end{equation}
+
+\subsection*{Excluding other assignments of the frequencies}
+
+We give details of the separation test since a permutation
+in \eqref{eq:metric-log-perm} need not preserve the individual
+absolute values $|X_b|$. By the Euclidean error in the proof
+of Theorem~\ref{toptest}, applied at the top layer and then
+restricted to each frequency,
+\[
+ |Y_b-X_b|<8\cdot10^{-155},\qquad
+ |X_b|>
+ \begin{cases}
+ 22&d=3,\\
+ 120&d=9,\\
+ 500&d=27 .
+ \end{cases}
+\]
+The three lower bounds use the exact coefficients of $V_m$.
+If $u_d=1$, all conjugates of the algebraic integer $D(z_d-1)$
+have modulus less than one, so $z_d=1$.
+
+First let $d=3$ and suppose $u_d=-1$. Write $X=X_1$,
+$\omega=\xi_3$, and set
+\[
+ x=(l_3)_0-(l_3)_2>3,\qquad
+ \alpha=\frac{(l_3)_1-(l_3)_0}{x}.
+\]
+Then $X=x(1+(\alpha+1)\omega)$ and $|X|<23$. We have
+$|z_3-X/\bar X|<4\cdot10^{-156}$. Write
+$z_3=P/\bar P$ with $P=A+B\omega$, $A,B$ coprime integers.
+One can scale $1+z_3$ by a rational factor, or use $1+2\omega$
+if $z_3=-1$. For $m=P\bar P=A^2-AB+B^2$ the integrality of
+$DP^2/m$ gives $m\mid DB(2A-B)$. Since $(m,B)=1$ and
+$4m=(2A-B)^2+3B^2$, it follows that $m\mid3D$.
+Thus $|P|<7\cdot10^{75}$, $|A|\le8\cdot10^{75}$ and
+\[
+ |A\alpha-(B-A)|
+   =\frac{|P|\,|X|}{\sqrt3\,x}\,|z_3-X/\bar X|
+   <2\cdot10^{-79}.
+\]
+The verifier gives coprime integers $p,q$ with
+$9\cdot10^{76}<q<10^{77}$ and $q|q\alpha-p|<1$.
+Hence $|Ap-(B-A)q|<|A|/q+2q\cdot10^{-79}<1$.
+This forces $q\mid A$, then $A=B=0$, a contradiction.
+
+For $d=9,27$ set $f=\varphi(d)$ and $Q=10^{155}$. For each
+$u\ne1$ in $(\Z/d\Z)^\times$, form the real numbers
+\[
+        t_k=\sum_b \xi_d^{bk}\frac{X_b}{X_{ub}},
+                      \qquad 0\le k<f .
+\]
+If $u=u_d$, the traces
+$T_k=\operatorname{Tr}_{\Q(\xi_d)/\Q}(\xi_d^kD z_d)$ are integers
+and $|Dt_k-T_k|<D/Q$, by the bounds on the Fourier coefficients.
+Choose integers $n_k$ with $|Qt_k-n_k|<1$. Then
+\[
+       (D,(Dn_k-QT_k)_{0\le k<f})
+\]
+is a nonzero vector of sup norm below $2D$ in the row lattice of
+\[
+           \begin{pmatrix}1& (n_k)_k\\0& Q\,\mathrm{Id}_f\end{pmatrix}.
+\]
+The following strict lower bounds on the minimum sup norm
+exclude it by \eqref{eq:metric-den-bounds}.
+\[
+ \begin{array}{c|c|c}
+ d &\text{multipliers tested}&\text{lower bound}\\ \hline
+ 9 &5&5\cdot10^{131}\\
+ 27&17&3\cdot10^{145}
+ \end{array}
+\]
+
+The file \texttt{verify\_metric\_log\_rigidity.py} checks the
+Fourier bounds, rational approximation and rounding inequalities
+in ball arithmetic. For each lattice it uses reduction to propose
+a basis $B$, checks the unimodular change of basis and verifies
+over $\Q$ that each column sum of absolute values of $B^{-1}$
+is less than the reciprocal of the indicated lower bound.
+Indeed a lattice vector $v$ of sup norm at most that bound
+would give $vB^{-1}\in\Z^{f+1}$ with every entry of modulus
+less than one. This proves the bounds independently of any
+guarantee on the reduction algorithm. The only remaining
+possibility is $u_d=z_d=1$ in every block. Fourier inversion
+proves Theorem~\ref{th:metric-log-rigidity}.
+
+\subsection*{One test for the full complex identities}
+
+We can now dispense with the metric hypothesis in
+\cite[Corollary 14]{Transfer} under \eqref{log-dep}. In
+particular, no bound on the degrees of the coefficients in the
+following test is required.
+
+Write $Z_j=\mathcal A_{3s,j}$ for the analytic products
+of Paper~14. Use
+\[
+  p_Z(X)=\prod_{j=0}^{s-1}(X-Z_j-Z_j^{-1}),
+ \qquad q_Z=p_Z\overline{p_Z}.
+\]
+Let $L_4$ be the splitting field over $\Q$ of
+$X^4+2X^3-5X^2+5X-2$. In the signed permutation model this
+is the field fixed by simultaneous negation of the three
+$a_i$, inside $\Q(a_1,a_2,a_3)$. Its group is $S_4$.
+Set $K_0=\Q(\theta_3)$, the real copy of $K$.
+
+\begin{theorem}\label{th:single-test}
+Assume \eqref{log-dep} and take $s=3,9,27$. The following
+statements are equivalent.
+\begin{enumerate}
+\item $Z_j=\sigma^j A_n$ for every $j$.
+\item $p_Z\in K[X]$.
+\item $q_Z\in K_0[X]$.
+\item The coefficients of $q_Z$ are algebraic, and their
+joint normal closure over $\Q$ does not contain $L_4$.
+\end{enumerate}
+The same equivalence holds with $p_Z$ in place of $q_Z$
+in (4).
+\end{theorem}
+\begin{proof}
+The first two implications follow by taking the relative trace
+and then pairing the two complex embeddings, as in
+\cite[Theorem 13]{Transfer}. Either (2) or (3) implies the
+corresponding exclusion since the normal closure of a cubic
+field has degree at most six. For the converse use (4) for
+either polynomial. Let $E$ be the indicated normal closure,
+$\Omega=\Omega_s$ and $D=E\Omega$. The polynomial $q_Z$ has
+coefficients in $E$ in either case. Since
+$X^{2s}q_Z(X+X^{-1})$ has degree $4s$ and vanishes on all
+$Z_j$ and $\overline{Z_j}$, all $g_j=Z_j\overline{Z_j}$
+are algebraic. Fix any $a=g_j$. We have
+\[
+                 h=[D(a):D]\le(4s)^2 .
+\]
+This need not initially bound the degree over $\Omega$.
+
+By the factorization argument above, used before any degree
+bound, $a^e$ is a product of integral powers of $U_i$ for some
+positive integer $e$. Taking the norm from $D(a)$ shows that
+$\Nm_{D(a)/D}(a)/a^h$ is a root of unity. Multiplication by
+the complex conjugate gives $b=a^{2h}\in D$, since $D$ is
+normal and $a$ is real.
+
+We claim that the sign change $\delta$ negating $a_1,a_2$
+and fixing $a_3,F_s$ lifts to an automorphism of $D$ fixing
+$E$ and all roots of unity in $D$. Indeed the image of
+$\Gal(D/E)$ on $L_4$ is a nontrivial normal subgroup of $S_4$
+and contains its Klein four group. Choose a lift there of a
+nonidentity element of the Klein four group. On the radicals
+this acts by a nonconstant sign pattern with trivial permutation.
+Its commutator with a lift of a three-cycle from the cubic
+splitting field acts by exactly two sign changes. It fixes
+$E$ by normality and acts trivially on every abelian subfield
+of $D$ over $\Q$. Conjugating gives the required pair of signs.
+
+For $\tau\in\Gal(D/\Omega)$ we have $\tau(b)/b\in\mu(D)$
+since $b^e\in\Omega$. Moreover $\delta$ and $\tau$ commute
+by restriction to $E$ and $\Omega$. Hence
+\[
+       \tau\left(\frac b{\delta b}\right)
+              =\frac b{\delta b},\qquad \frac b{\delta b}\in\Omega .
+\]
+As $\delta$ inverts every $U_i$, $(b\,\delta b)^e=1$.
+Taking the squared complex modulus of $b/\delta b$ now gives
+\[
+             a^{8h}=b^4\in\Omega,\qquad
+             [\Omega(a):\Omega]\le 8(4s)^2 .
+\]
+The bound falls within Theorem~\ref{th:metric-log-rigidity}
+at every layer. This proves the metric identities. The same
+field exclusion now gives the exact phases by
+\cite[Corollary 14]{Transfer}.
+\end{proof}
+
+The conditions in Theorem~\ref{th:single-test} remain open.
+The argument explains why the same quartic field appears in
+both steps. An even sign change bounds the degrees of the
+squared moduli. A sign change on just one of the two complex
+radicals recovers the phases once those moduli are known.
+
+\subsection*{A test using logarithmic periods}
+
+Let $\mathcal P$ be the $\overline{\Q}$-algebra generated by the
+real logarithms of positive algebraic numbers, and let
+$\mathcal F$ be its fraction field. Both are stable under complex
+conjugation. In any finite computation we can choose a rational
+basis for the logarithms that occur. Under \eqref{log-dep} this
+gives a polynomial ring and its rational function field. In
+particular $\mathcal P$ is integrally closed in $\mathcal F$,
+by working with the finitely many logarithms in an equation
+and its putative solution.
+
+\begin{corollary}\label{cor:first-log-field}
+Assume \eqref{log-dep}. At conductor nine suppose one $g_j$ is
+algebraic and meets either field condition of
+Theorem~\ref{th:metric-log-rigidity}. Put $Y=L'_K(0,\chi\psi_K)$.
+Then
+\[
+  r_3=l_3\quad\Longleftrightarrow\quad Y\in\mathcal F .
+\]
+If equality fails, $Y$ generates a quadratic extension of
+$\mathcal F$.
+\end{corollary}
+\begin{proof}
+With $S=\sum_i(l_3)_i$ and $X=\widehat{l_3}$, the number
+$W=\omega^{-j}Y$ satisfies
+\[
+    W^2-(3\log g_j-S)W+X\bar X=0
+\]
+by Fourier inversion and Lemma~\ref{angle}. If $Y\in\mathcal F$
+then $W\in\mathcal P$. In a polynomial ring on independent
+logarithms starting with the entries of $l_3$, the identity
+$W\bar W=X\bar X$ forces $W$ to be an algebraic scalar times
+$X$ or $\bar X$. Its scalar belongs to $\Q(\omega)$.
+Indeed $W+\bar W=3\log g_j-S$ has rational coefficients in
+the logarithm basis, while $X,\bar X$ have independent coefficient
+vectors over $\Q(\omega)$. Comparing coefficients gives the claim.
+Fourier inversion now expresses all $(r_3)_i$ as rational linear
+combinations of the entries of $l_3$, since the nonconstant
+contributions are conjugate over $\Q$. Thus all the $g_i$ are
+algebraic and Theorem~\ref{th:metric-log-rigidity} applies.
+Conversely $Y=X$ belongs to $\mathcal F$, and the displayed
+quadratic gives the remaining assertion.
+\end{proof}
+
+There is also a simultaneous variant where each rank-two value
+may be represented by a different polynomial, with no specified
+relation among its coefficients and those of the others.
+
+\begin{corollary}\label{cor:two-log-rows}
+Assume \eqref{log-dep}. Let $s=9$ or $27$. Suppose $g_j,g_k$
+are algebraic for some $j\not\equiv k\bmod 3$, and one of these
+entries meets either field condition of
+Theorem~\ref{th:metric-log-rigidity}. Then $r_s=l_s$ if and only if
+\[
+        L''_B(0,(\lambda_{s,b})_B)/2\in\mathcal P
+                          \qquad(0<b<s).
+\]
+\end{corollary}
+\begin{proof}
+Write $Y_b=\widehat{r_s}_b$ and
+$H_b=\widehat{\ell_s(x_s)}_b$, using
+Proposition~\ref{prop:simultaneous81}. The displayed values
+are $Y_bH_b$ by Artin formalism. The forward implication follows
+immediately.
+
+The nonzero $H_b$ are pairwise nonproportional linear forms
+in the logarithm ring. To see this, the only rational relation
+on the entries of $\ell_s(x_s)$ is the constant one. Indeed
+an integral relation gives a product $v$ of shifts of $x_s$
+with $|v|=1$. In $NJ_s$, with $N$ the normal closure of $K$,
+complex conjugation is $p_0c$ as in
+Proposition~\ref{prop:simultaneous81}. Since $cv=v^{-1}$,
+we have $v=p_0v$. The transposition fixing $K$ already fixes
+$v$, so the two transpositions give $v\in J_s$.
+All conjugates of this minus unit have absolute value one,
+so $v$ is torsion. Applying all shifts to the original relation
+and using $H_b\ne0$ for every $0<b<s$ now leaves only the
+constant relation. The claimed nonproportionality follows by
+the Fourier change of variables.
+
+Under the polynomial hypothesis, write $Y_b=(Y_bH_b)/H_b$
+in a common finite polynomial ring of logarithms, choosing
+a basis starting with the entries of $l_s$. The sum
+$\sum_{b=1}^{s-1}\xi_s^{-bj}Y_b=s\log g_j-\sum_i(l_s)_i$
+is polynomial. Each linear denominator is relatively prime
+to the others, so each divides its own numerator. Thus the
+$Y_b$ are polynomials. On each primitive block their product
+is the product of the corresponding $X_b=\widehat{l_s}_b$.
+These $X_b$ are part of a linear coordinate system over
+$\overline{\Q}$. Consequently the $Y_b$ are scalar multiples
+of monomials with disjoint supports. In the displayed sum,
+terms of degree greater than one cannot cancel and hence
+cannot occur. The total degree in each block equals the number
+of factors, so every $Y_b$ is linear.
+
+Write $Y_b=\alpha_b X_{\pi(b)}$, with $\pi$ permuting indices
+within each block. For $i=j,k$ the entry $(r_s)_i$ is a
+rational linear combination of the entries of $l_s$.
+Indeed it is a logarithm of a positive algebraic number and,
+by Fourier inversion, a linear form in these coordinates
+alone. Comparing coefficients in the logarithm basis gives
+rationality. Write the row of this combination as
+$(p_{i,t})_{0\le t<s}$. Comparing the coefficients of
+$X_{\pi(b)}$ by Fourier inversion gives
+\[
+       \xi_s^{-bi}\alpha_b=\sum_t p_{i,t}\xi_s^{-\pi(b)t}
+                                  \qquad(i=j,k).
+\]
+Take the ratio of these equalities. Replacing $\xi_s$ by
+$\xi_s^v$ for any $v\in(\Z/s\Z)^\times$ and comparing at
+$b'=\pi^{-1}(v\pi(b))$ gives
+$\xi_s^{-(j-k)vb}=\xi_s^{-(j-k)b'}$. Since $j-k$ is a unit
+modulo $s$, we have $b'=vb$. The same equations now show
+$\alpha_{vb}$ is the $v$-conjugate of $\alpha_b$.
+It follows by Fourier inversion that all rows have rational
+coefficients. Theorem~\ref{th:metric-log-rigidity} concludes
+the proof.
+\end{proof}
+
+\paragraph{Limits of the determinant argument.}
+Even at the first layer there are triples arbitrarily close
+to $l_3$ with the same constant component, the same determinant
+and algebraic exponentials of all three entries. Replace $X$
+by $zX$ and $\bar X$ by $\bar z\bar X$, with
+$z=(m+\omega)/(m+\bar\omega)$ for positive integers $m$.
+Fourier inversion gives rational linear combinations of the
+entries of $l_3$, and $z\ne1$ tends to one. These examples
+concern the stated algebraic and metric constraints only.
+Whether the actual analytic entries have algebraic
+exponentials remains open.
+
 \section{Verification and scope}\label{checks}
 
 Run \texttt{python3 -B verify\_rank\_two.py} in the companion
@@ -1382,6 +1894,12 @@ theta series, so half the difference gives the untwisted cubic
 character coefficients after removing the constant terms.
 The derivative determinant and metric inputs are checked
 independently in \cite{Reg,Oct}.
+
+For Section~\ref{sec:metric-log-rigidity} run
+\texttt{python3 -B verify\_metric\_log\_rigidity.py}. This checks
+the finite separation arguments using the algebraic units.
+For the phase inputs use the additional interval check in
+\cite[Section 9]{Transfer}.
 
 For the conductor-nine index use \texttt{verify\_relative\_index.gp}
 as in \cite[Section 5]{Reg}.

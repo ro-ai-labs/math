@@ -231,6 +231,8 @@ python3 -B companions/verify_real_saturation.py
 
 [Proposition 7](companions/rank_two.pdf#page=10) computes the integral index of the known factor in each primitive character space. [Section 7](companions/rank_two.pdf#page=13) proves that the converse still works after inverting 6 and allowing a common denominator up to $10^{153}$ in the simultaneous determinant test. [Lemma 8 and Proposition 9](companions/rank_two.pdf#page=14) give a smoothing argument in ordinary exterior powers and prove that the candidate is integral for every admissible auxiliary set at all three conductors. [Corollary 10](companions/rank_two.pdf#page=15) gives the simultaneous equivalence for all auxiliary sets. The regulator equality and the separate complex phase identities remain open.
 
+[Theorem 12](companions/rank_two.pdf#page=17) and [Theorem 13](companions/rank_two.pdf#page=20) use the logarithmic independence statement (L) specified in Section 9. Under this input the full complex identities are equivalent to algebraicity of the coefficients of one trace polynomial with joint normal closure avoiding the splitting field of $X^4+2X^3-5X^2+5X-2$. There is no degree or height bound on these coefficients. This combines the phase test with the metric test. Proving the coefficient condition is still open. The Python check verifies the approximation at conductor 9 and all 22 lattice bounds used at conductors 27 and 81.
+
 [Theorem 1](companions/rank_two.pdf#page=2) gives an independent conductor-nine test with auxiliary norms 289, 433 and 433. Its bound of $10^{305}$ uses the modulus and real part of a single normalized Fourier coefficient.
 
 The checks use python-flint 0.9.0. They verify the finite identities, conductor-nine interval, Hecke sums, lattice bounds and norm comparisons. The conductor-81 error and unit-index inputs have separate certificates in the period and regulator companions above.
@@ -238,6 +240,7 @@ The checks use python-flint 0.9.0. They verify the finite identities, conductor-
 ```bash
 python3 -B companions/verify_rank_two.py
 python3 -B companions/verify_rank81_index.py
+python3 -B companions/verify_metric_log_rigidity.py
 ```
 
 ## Contents
