@@ -1,0 +1,622 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=1in,vmargin=0.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\N}{\mathrm N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\reg}{\operatorname{Reg}}
+\newcommand{\ta}{\mathfrak a}
+\newcommand{\tf}{\mathfrak f}
+\newcommand{\tm}{\mathfrak m}
+\newcommand{\pp}{\mathfrak p}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Ray class towers of complex cubic fields\\from elliptic units and Kummer descent}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $K$ be a complex cubic field and $p$ an odd prime unramified
+in $K$. A class number test at the first cyclotomic layer suffices
+to construct the entire maximal abelian pro-$p$ extension unramified
+outside $p$. One direction is cyclotomic. For the other we use
+Robert's elliptic functions over the imaginary quadratic resolvent,
+a weighted product, one radical and a trace. We give compatible
+cyclic generators and normal bases. For the cubic of discriminant
+$-31$ the construction gives all the ordinary and signed ray class
+fields of moduli $3^r$ and $3^r\infty$. The same test applies to
+the cubics of discriminants $-23$ and $-44$ at $p=3,5,7$.
+The construction uses complex multiplication and radicals and
+does not depend on a conjectural Stark identity.
+\end{abstract}
+
+\section{The construction and its scope}
+
+Fix the real embedding of a cubic field $K$ of signature $(1,1)$.
+Its normal closure $N$ has group $S_3$ and quadratic subfield
+$D=\Q(\sqrt{\operatorname{disc}K})$. For an odd prime
+$p\nmid\operatorname{disc}K$, write
+\[
+  C_n=\Q(\zeta_{p^n}),\quad L_n=KC_n,\quad
+  E_n=KC_n^+,\quad d_n=(p-1)p^{n-1},\quad m_n=d_n/2
+  \qquad(n\ge1)
+\]
+where $C_n^+$ is the maximal real subfield. Let $B_n$ be the
+unique degree $p^n$ subfield of $C_{n+1}$, with $B_0=\Q$.
+For ordinary class numbers $h$ put
+\[
+   I_n=\frac{h(L_n)h(C_n^+)}{h(E_n)h(C_n)}.
+\]
+
+\begin{theorem}\label{th:main}
+Suppose $v_p(I_1)=0$. Then the explicit traces $t_n$ below
+generate a nested tower $K_n=K(t_n)$ of cyclic extensions
+of $K$ of degree $p^n$. The fields $K_n$ and $KB_n$
+are linearly disjoint over $K$ and
+\[
+  \Gal(K_n B_n/K)\simeq(\Z/p^n\Z)^2,\qquad
+  \bigcup_{n\ge1}K_nB_n=K^{\mathrm{ab},p}_{\{p\}},
+\]
+where the right side is the maximal abelian pro-$p$ extension
+unramified at all finite places away from $p$.
+If $p\nmid h(K)$, then $K_nB_n$ is the maximal $p$-subextension
+of the ray class field of modulus $p^{n+1}\OO_K$.
+\end{theorem}
+
+Here is the recipe. No class fields over $K$ are needed as input.
+Denote by $\tf$ the conductor of $N/D$ and set
+$\tm_n=\tf p^n\OO_D$. Choose an ideal $\ta$ prime to $6\tm_n$
+whose Artin symbol generates $\Gal(N/D)$. This can be done
+once for all $n$. Let $D(\tm_n)$ be the ray class field
+of the imaginary quadratic field. Using Robert's function
+in the convention of \cite[(9)]{Oukhaba}, put
+\begin{equation}\label{eq:unit}
+ r_n=\Psi(1;\tm_n,\ta^{-1}\tm_n),\qquad
+ u_n=(1-c)\N_{D(\tm_n)/L_n}r_n .
+\end{equation}
+Here $c$ fixes $K$ and inverts the roots of unity of $C_n$.
+Group rings act multiplicatively, so $(1-c)v=v/c(v)$.
+The norm is an ordinary field norm, even though its target
+does not contain $D$.
+
+Take a positive integer $g$ primitive modulo $p^2$, hence
+primitive modulo every $p^n$. Let $\sigma\in\Gal(L_n/K)$
+take $\zeta_{p^n}$ to $\zeta_{p^n}^g$. Define
+\begin{equation}\label{eq:weighted}
+ Y_n=\prod_{j=0}^{m_n-1}(\sigma^j u_n)^{g^{m_n-1-j}},\qquad
+ \beta_n^{p^n}=Y_n,\qquad
+ b_n=\frac{g^{m_n}+1}{p^n}.
+\end{equation}
+Start with $z_0=\beta_n$ and form
+\begin{equation}\label{eq:trace}
+ z_{j+1}=z_j^g/(\sigma^j u_n)^{b_n},\qquad
+ t_n=\sum_{j=0}^{d_n-1}z_j.
+\end{equation}
+Any choice of the indicated radical gives the same field.
+The noncyclotomic tower may depend on the input choices.
+
+The fields $L_n/K$ are cyclotomic. Special units inside them
+can be studied via the quadratic resolvent, as in Zhang's work
+\cite{Zhang}. Our target is the second direction outside the
+cyclotomic tower. We use the classical link between norms
+and Kummer radicals, discussed for example in \cite{Ngu}.
+The argument includes the splitting of the lifted action,
+compatibility of the splittings, the finite-layer index
+at $p$ and the ray conductor. It makes no claim to a general
+solution of Hilbert's twelfth problem. In particular it neither
+varies the ramification set freely nor evaluates the complex
+elliptic gamma phases of Paper 14.
+
+\section{The elliptic units and their index}
+
+Write $\Delta_n=\Gal(C_n/\Q)$ and $\tau=(\ta,N/D)$, with
+arithmetic Artin convention. We have
+\[
+  \Gal(NC_n/\Q)=S_3\times\Delta_n,\qquad
+  \Gal(NC_n/D)=\langle\tau\rangle\times\Delta_n .
+\]
+Indeed $N$ is unramified at $p$ while $C_n$ is totally ramified.
+We use $\tau$ also for the lift fixing $C_n$. Put
+$s\in \Gal(N/K)$ for the nonidentity element, lifted to fix
+$C_n$. Complex conjugation is $sc$, and $s\tau s=\tau^{-1}$.
+The extension $NC_n/D$ has conductor $\tm_n$. At $p$ the
+unramified local base changes preserve the cyclotomic conductor.
+Elsewhere the conductor comes from $N/D$.
+In particular $NC_n\subset D(\tm_n)$.
+
+Robert's distribution and ideal formulas
+\cite[(3.1)--(3.3)]{Viguie} give
+\[
+ r_n\in D(\tm_n)^\times,\qquad
+ \N_{D(\tm_{n+1})/D(\tm_n)} r_{n+1}=r_n .
+\]
+In this application every prime added to the modulus already
+divides it and the only unit of $D$ congruent to one modulo
+$\tm_n$ is one. This includes inert $p$, and at split $p$
+one applies the distribution twice. For a modulus with at
+least two prime divisors $r_n$ is a unit. In the prime-power
+case its principal ideal is invariant under the ray group,
+by the same formulas. Hence the ideal of its norm to $NC_n$
+is fixed by $c$, and \eqref{eq:unit} is a unit in either case.
+By transitivity
+\[
+  c u_n=u_n^{-1},\qquad \N_{L_{n+1}/L_n}u_{n+1}=u_n .
+\]
+
+Let $U_n$ denote the units of $L_n$ of norm one over $E_n$,
+modulo roots of unity. The roots of unity of $L_n$ are those
+of $C_n$: the degree-three extension $L_n/C_n$ contains
+no larger abelian field over $\Q$, since $K$ is nonnormal.
+The signatures of $L_n,E_n$ are $(0,3m_n)$ and $(m_n,m_n)$.
+In particular $U_n$ is free of rank $m_n$.
+
+\begin{theorem}\label{th:index}
+The first $m_n$ shifts of $u_n$ generate a full sublattice
+$V_n\subset U_n$, and $[U_n:V_n]/I_n$ is a power of two
+(with possibly negative exponent). If $v_p(I_1)=0$, then
+$v_p(I_n)=0$ for every $n$.
+\end{theorem}
+\begin{proof}
+Fix $n$. Use on $U_n$ the logarithms
+\[
+  \ell(v)_\delta=\log|\tau\delta v|^2,\qquad
+  \delta\in\Delta_n,\qquad \ell(v)_{c\delta}=-\ell(v)_\delta .
+\]
+Keep one entry per pair $\{\delta,c\delta\}$. These are exactly
+one of the two logs above every complex place of $E_n$. Above
+real places relative units have modulus one.
+
+We detail the determinant, as dividing by a factor $3$ in the
+cubic character projection would change the first example.
+Let $\phi$ denote the Robert--Ramachandra invariant
+$\phi_{\tm_n}(1)$, and $e$ the positive generator of
+$\tm_n\cap\Z$. On $\Gal(NC_n/D)$ form the function
+\[
+  f_j(\delta)=-\frac{1}{12e}
+    \log\left|\tau^j\delta\,\N_{D(\tm_n)/NC_n}\phi\right|^2,
+       \qquad j\bmod3 .
+\]
+We have $f_1=f_2$ because $\tm_n$ is invariant under conjugation
+and the absolute values of the invariants agree on conjugate
+ray classes. This also follows directly by conjugating the
+lattice formula in \cite[(3)]{Oukhaba}. For a nontrivial
+character $\chi$ of $\langle\tau\rangle$ and any odd
+character $\rho$ of $\Delta_n$, the Kronecker limit formula
+\cite[(6)]{Oukhaba} gives
+\begin{equation}\label{eq:kron}
+  L_D'(0,\chi\rho)=
+     \sum_{\delta\in\Delta_n}\rho(\delta)
+                  (f_0(\delta)-f_1(\delta)).
+\end{equation}
+Here and below $\rho$ is pulled back by norm when the base
+is larger than $\Q$. In fact the sum over $j$ has weights
+$1,\chi(\tau),\chi(\tau)^2$, the last two summing to $-1$.
+Every prime of $\tm_n$ divides the primitive conductor of
+$\chi\rho$: the two factors have disjoint conductors and
+$\rho$ is nontrivial on inertia above $p$. Thus no Euler
+factor is missing.
+
+Let $\alpha$ be the restriction of the Artin symbol of $\ta$
+to $C_n$ and $Q=\N\ta$. By \cite[(9)]{Oukhaba},
+$r_n^{12e}=\phi^{Q-(\ta,D(\tm_n)/D)}$.
+Writing $v=\N_{D(\tm_n)/NC_n}r_n$ gives
+\[
+  \log|\tau^j\delta v|^2=-Q f_j(\delta)+f_{j+1}(\alpha\delta).
+\]
+Since $sc$ is complex conjugation,
+$\log|\tau\delta s v|^2=\log|\tau^{-1}c\delta v|^2$.
+Apply $(1-c)(1+s)$ to $v$. The terms multiplied by $Q$
+cancel. With $f=f_0-f_1$ we obtain
+\[
+  \ell(u_n)_\delta=-f(\alpha\delta)+f(\alpha c\delta).
+\]
+Consequently the Fourier sum over one representative per pair
+is $-\rho(\alpha)^{-1}L_D'(0,\chi\rho)$. The product of its
+absolute values over all odd $\rho$ is the absolute determinant
+of the shifts of $\ell(u_n)$. Indeed, using the first $m_n$
+powers of $\sigma$ as representatives gives the cyclic shift
+with a sign on wraparound. Reversing the shift index up to
+sign gives convolution in $\R[x]/(x^{m_n}+1)$.
+
+For the determinant evaluate the product by Artin formalism.
+The permutation representation on the cubic letters is the
+sum of the trivial representation and the induction of $\chi$
+from the quadratic field. Hence
+\begin{equation}\label{eq:zeta}
+  \prod_{\rho\ {\rm odd}}L_D(z,\chi\rho)
+     =\frac{\zeta_{L_n}(z)\zeta_{C_n^+}(z)}
+              {\zeta_{E_n}(z)\zeta_{C_n}(z)} .
+\end{equation}
+Every factor has a zero at zero by the complex place of $D$.
+The right side has order $m_n$, so all are simple. By the
+class number formula the absolute determinant is
+\[
+   I_n\,\frac{\reg(L_n)}{\reg(E_n)}
+            \frac{\reg(C_n^+)}{\reg(C_n)} .
+\]
+The root-of-unity factors cancel. For either quadratic column
+$B/A=L_n/E_n$ or $C_n/C_n^+$ the regulator quotient equals
+the relative log covolume times $[\OO_A^\times:\{\pm1\}
+\N_{B/A}\OO_B^\times]$. Indeed delete a real place and its
+unique lift, then replace each remaining pair $(x,y)$ above
+a complex place by $(x+y,x)$. The kernel is precisely the
+relative lattice because a unit with torsion norm has positive
+norm at real places. The extra index is a power of two since
+squares are norms. In the cyclotomic column the relative
+lattice has rank zero. This proves the index assertion.
+
+Finally $U_1/pU_1\to U_n/pU_n$ is injective. If a relative unit
+$w$ of $L_1$ is a $p$th power modulo roots of unity upstairs,
+then $w$ has a $p$th root in $L_\infty=\bigcup_j L_j$.
+The only degree-$p$ subextension over $L_1$ is generated by a
+$p$th root of $\zeta_p$. Thus $w$ is already a $p$th power
+modulo roots of unity in $L_1$, by Kummer theory. The root
+after removing torsion has norm one because $E_1$ has no
+$p$th roots of unity other than one.
+
+Consider the equivariant map
+\[
+  \F_p[\Delta_n]/(1+c)\longrightarrow U_n/pU_n,
+        \qquad 1\longmapsto [u_n].
+\]
+If its kernel is nonzero it has nonzero invariants under the
+$p$-group $\Gal(L_n/L_1)$. In the source the invariants have
+basis the sums over the fibres of the first $m_1$ elements
+$1,\sigma,\ldots,\sigma^{m_1-1}$ of $\Delta_1$. They map
+to the corresponding shifts of $u_1$ by norm compatibility.
+Those are independent by the hypothesis at level one and
+the injection just proved. Hence the map is an isomorphism by
+dimension. This proves propagation.
+\end{proof}
+
+\begin{proposition}\label{pr:exact}
+Let $r$ count the primes of $K$ over $p$, let $j$ denote
+extension of ideal classes in either quadratic column, and
+let $S_n$ be the subgroup of $\Cl(L_n)$ generated by the primes
+over $p$. Then the index, including its $2$-part, is
+\[
+ [U_n:V_n]=2^{r-1}
+ \frac{|\Cl(L_n)/(j\Cl(E_n)+S_n)|}
+      {|\Cl(C_n)/j\Cl(C_n^+)|}.
+\]
+\end{proposition}
+\begin{proof}
+Write $B/A=L_n/E_n$ and $m=m_n$. Use the actual unit groups
+$T_A,T_B$, with $T^-=\ker(\N:T_B\to T_A)$. Set
+\[
+ d=[T_B:T_A T^-],\qquad k=|\ker j|,\qquad
+ b=|(S_n+j\Cl(A))/j\Cl(A)|.
+\]
+As $T_A\cap T^-=\{\pm1\}$, the norm maps $T_B/T_AT^-$
+isomorphically to $\N T_B/T_A^2$. The correction in the
+regulator calculation is $2^{2m-1}/d$, since $T_A$ has
+rank $2m-1$ and $-1$ is negative at a real place.
+Similarly $1-c$ identifies $T_B/T_AT^-$ with
+$(1-c)T_B/(T^-)^2$. The rank of $T^-$ is $m$, and its
+torsion is cyclic of even order. Therefore
+\[
+  [T^-:(1-c)T_B]=2^{m+1}/d=k\,2^r/b.
+\]
+For the last equality, Hilbert 90 identifies the quotient on
+the left with invariant principal fractional ideals of $B$
+modulo extended principal ideals of $A$, by sending
+$v/c(v)$ to $(v)$. Its map to invariant fractional ideals
+modulo extended ideals has kernel $\ker j$. The latter ideal
+quotient has order $2^r$, one factor for each ramified finite
+prime, since $p$ is unramified in $K$ and totally ramified
+in the cyclotomic factor. It maps onto
+$(S_n+j\Cl(A))/j\Cl(A)$ with kernel exactly the image of
+the invariant principal ideals. This proves the equality.
+
+For $C_n/C_n^+$ the same calculation has minus rank zero,
+one ramified prime and $b_C=1$ since the prime is principal.
+Thus $2/d_C=2k_C$, forcing $d_C=k_C=1$, and the regulator
+correction is $2^{m-1}$. The determinant in
+Theorem~\ref{th:index} now gives $[U_n:V_n]=I_n2^m/d$.
+Substitution yields the stated formula.
+\end{proof}
+
+\section{The weighted radical}
+
+In this section assume $v_p(I_1)=0$.
+Put $A_n=L_n(\beta_n)$. From the last map in the proof of
+Theorem~\ref{th:index}, the class of $Y_n$ in $U_n/pU_n$
+is nonzero, since its last coefficient is one. A $p$th root
+in $L_n$ would be a unit of norm one, so
+$[A_n:L_n]=p^n$ by Kummer theory.
+
+\begin{lemma}\label{lem:split}
+The group $\Gal(A_n/K)$ is the direct product of
+$\langle\lambda_n\rangle$ of order $p^n$ and
+$\langle\widetilde\sigma_n\rangle$ of order $d_n$, where
+\[
+ \lambda_n\beta_n=\zeta_{p^n}\beta_n,\qquad
+ \widetilde\sigma_n|_{L_n}=\sigma,\qquad
+ \widetilde\sigma_n\beta_n=\beta_n^g/u_n^{b_n}
+\]
+and $\lambda_n$ fixes $L_n$.
+\end{lemma}
+\begin{proof}
+Put $m=m_n$. The identity
+$\sigma Y_n=Y_n^g/u_n^{g^m+1}$ follows by cancellation
+since $\sigma^m u_n=u_n^{-1}$. Thus the displayed lift exists
+and commutes with $\lambda_n$.
+Iterating $m$ times gives
+\[
+ \widetilde\sigma_n^m\beta_n=
+          \beta_n^{g^m}/Y_n^{b_n}=\beta_n^{-1}.
+\]
+This proves the order assertion and hence the direct product.
+\end{proof}
+
+The $z_j$ in \eqref{eq:trace} are the conjugates under the
+lift, with $\lambda_n$-eigenvalues $\zeta_{p^n}^{g^j}$.
+Their indices exhaust the units modulo $p^n$. Since
+$1,\beta_n,\ldots,\beta_n^{p^n-1}$ are independent over
+$L_n$, no nontrivial power of $\lambda_n$ fixes $t_n$.
+Thus $K_n=A_n^{\langle\widetilde\sigma_n\rangle}$ and
+$K_n\cap L_n=K$. Changing the radical replaces $t_n$ by a
+$\lambda_n$-conjugate.
+
+\begin{lemma}\label{lem:nesting}
+With compatible roots of unity one has $K_n\subset K_{n+1}$,
+and the $\lambda_n$ restrict compatibly.
+\end{lemma}
+\begin{proof}
+Work in $\Z[x]/(x^{pm}+1)$ for $m=m_n$, with $x$ acting
+as $\sigma$ on $u_{n+1}$. Define
+\[
+ H_l=\sum_{j=0}^{l-1}g^{l-1-j}x^j,\quad
+ C=\sum_{i=0}^{p-1}x^{2mi}=\sum_{i=0}^{p-1}(-1)^i x^{mi}.
+\]
+Then $u_{n+1}^C=u_n$ and $H_{pm}-CH_m=p^n G$ with
+$G$ integral by comparing the $p$ blocks and using
+$g^m\equiv-1\bmod p^n$. Also
+\[
+ (g-x)G=p b_{n+1}-b_n C
+\]
+since $C(x^m+1)=0$. Consequently
+$\beta'_n=\beta_{n+1}^{p}/u_{n+1}^G$ has $p^n$th power $Y_n$,
+and
+\[
+ \widetilde\sigma_{n+1}\beta'_n
+   =(\beta'_n)^g u_{n+1}^{(g-x)G-pb_{n+1}}
+   =(\beta'_n)^g/u_n^{b_n}.
+\]
+The two lifts restrict as claimed, which proves the inclusion
+of their fixed fields.
+\end{proof}
+
+\begin{corollary}\label{cor:normal}
+For any choices of the radicals, $1+t_1+\cdots+t_n$ generates
+a normal basis of $K_n/K$.
+\end{corollary}
+\begin{proof}
+Over $L_n$ the $\lambda_n$-eigenvalues appearing in $t_i$
+are exactly the primitive $p^i$th roots, each once with
+nonzero component. Together with the constant term these
+give all $p^n$ eigenvalues. The Fourier matrix is invertible.
+The conjugates are therefore independent over $L_n$ in $A_n$,
+and hence over $K$ in $K_n$.
+\end{proof}
+
+\section{Exhaustion and conductors}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The extensions $A_n/K$ are unramified outside $p$ since the
+radicands are units. Moreover $K_n\cap L_\infty=K$.
+Otherwise the intersection contains the first cyclotomic
+degree-$p$ layer. This contradicts $K_j\cap L_j=K$
+for $j\ge\max(n,2)$, by nesting. Thus the union of the
+two towers gives a $\Z_p^2$ quotient.
+
+We give the rank and torsion argument explicitly. Put
+$\omega:\Delta_1\to\F_p^\times$ for the action on $\mu_p$.
+For any number field $T$ containing $\mu_p$ write
+\[
+  W(T)=
+  \{a\in T^\times:v_{\mathfrak l}(a)\equiv0\bmod p
+    \text{ for every }\mathfrak l\nmid p\}/T^{\times p}.
+\]
+By Kummer theory the elementary abelian $p$-extensions of $K$
+unramified outside $p$ correspond to subspaces of
+$W(L_1)^\omega$. Indeed the Kummer pairing takes values in
+$\mu_p$, so this is precisely the eigenspace giving trivial
+conjugation on the Galois group. The resulting extension of
+$\Delta_1$ splits with a unique prime-to-$p$ complement since
+$|\Delta_1|=p-1$ and the kernel is central. Ramification away
+from $p$ is detected by the valuations since $L_1/K$ is
+unramified there. The same applies to $C_1/\Q$.
+
+The primes above $p$ in $L_1$ are fixed by $\Delta_1$ by total
+ramification at each completion of $K$. As $\omega$ is nontrivial,
+their valuations also vanish modulo $p$ on the eigenspace.
+Factoring the principal ideal as a $p$th power therefore gives
+an exact sequence
+\[
+ 0\longrightarrow(\OO_{L_1}^\times/\OO_{L_1}^{\times p})^\omega
+ \longrightarrow W(L_1)^\omega
+ \longrightarrow \Cl(L_1)[p]^\omega\longrightarrow0 .
+\]
+Surjectivity follows by taking a generator of a principal
+$p$th power and using the exact eigenspace projector.
+There is an identical sequence for $C_1$. Its middle term
+has dimension one by Kronecker--Weber, and $\zeta_p$ gives a
+nonzero unit class. Hence $\Cl(C_1)[p]^\omega=0$.
+
+For a quadratic extension, on $p$-primary classes the invariant
+part is the extension of the base class group, by norm and
+extension since two is invertible. Thus $v_p(I_1)=0$ says
+that the minus $p$-class groups of $C_1$ and $L_1$ have equal
+order. For $p\ne3$ extension from $C_1$ is injective on these
+groups since $[L_1:C_1]=3$. For $p=3$ the source is trivial
+by $h(\Q(\zeta_3))=1$. In either case
+$\Cl(L_1)[p]^\omega=0$.
+
+The first term for $L_1$ has dimension two. One dimension
+comes from $\mu_p$. The other comes from the free units by
+Theorem~\ref{th:index}, since $\omega$ occurs once in the
+minus regular representation. Here taking the minus part
+of the units modulo torsion agrees at $p$ with using $U_1$,
+by applying $(1-c)/2$. Therefore the abelian pro-$p$ Galois
+group is generated by two elements. It already surjects
+onto $\Z_p^2$, so this quotient is an isomorphism.
+
+If $p\nmid h(K)$, local principal units at $p$ surject
+onto this group by class field theory, since residue units
+have order prime to $p$. At every completion $K_v$ over $p$
+one has
+\[
+ (1+p\OO_{K_v})^{p^n}=1+p^{n+1}\OO_{K_v}
+\]
+by the logarithm and the unramified hypothesis. The quotient
+by $p^n$ is therefore exactly the $p$-part of the ray group
+of modulus $p^{n+1}$. Its field is $K_n B_n$ by degree
+and exponent.
+\end{proof}
+
+\begin{corollary}
+At $p=3$ unramified in $K$, the hypothesis $v_3(I_1)=0$
+is equivalent to the maximal abelian pro-$3$ group unramified
+outside three being isomorphic to $\Z_3^2$.
+\end{corollary}
+\begin{proof}
+For the converse the Kummer middle term must have dimension two.
+There are always two dimensions from units: the torsion and
+the free minus rank one. Thus $\Cl(L_1)[3]^\omega=0$, which
+at $p=3$ accounts for the whole minus $3$-torsion. Use
+$h(C_1)=1$.
+\end{proof}
+
+\section{All powers of three at discriminant \texorpdfstring{$-31$}{-31}}
+
+Take $\theta^3+\theta=1$ with $\theta$ real, and $K=\Q(\theta)$.
+Here $D=\Q(\sqrt{-31})$, $p=3$, and we can use
+\[
+  \omega_D=(1+\sqrt{-31})/2,\qquad
+  \tf=(1),\qquad \ta=(5,\omega_D-2),\qquad g=2.
+\]
+Indeed $\operatorname{disc}K=-31$, so inertia at $31$ is a
+transposition and $N/D$ is everywhere unramified.
+The Minkowski bound of $D$ is less than four. Three is inert
+and two splits, so there are at most three classes. Since
+$N/D$ is unramified cyclic of degree three, it is the Hilbert
+class field. The ideal $\ta$ has norm five and is nonprincipal,
+since $x^2+xy+8y^2$ does not represent five.
+
+\begin{theorem}\label{th:31}
+For $n\ge0$, with $K_0=K$, the ordinary and signed ray class
+fields of $K$ are respectively
+\[
+  K(3^{n+1})=K_n B_n,\qquad
+  K(3^{n+1}\infty)=K_n C_{n+1}.
+\]
+\end{theorem}
+\begin{proof}
+The Minkowski bound of $K$ is less than two. The discriminant
+of $L_1$ has absolute value $31^2\,3^3$ by coprimality of
+discriminants. Its Minkowski bound is less than six. Neither
+$2$ nor $5$ has a degree-one prime in $K$, and two is inert
+in the cubic. The only possible nontrivial ideal of norm at
+most five in $L_1$ is the unique prime of norm three. It is
+principal, since $\zeta_3-\theta^2$ has absolute norm three
+by direct substitution. Thus $h(K)=h(L_1)=1$ and the
+hypothesis holds.
+
+The tame residue units modulo three are
+$\F_3^\times\times\F_9^\times$. The unit $\theta$ reduces to
+$(-1,w)$ with $w^2-w-1=0$, so $w^4=-1$.
+Together with $-1$ this generates all sixteen residue units.
+Thus the ordinary ray groups at all powers of three are
+$3$-groups, and Theorem~\ref{th:main} gives the first equality
+(the bottom case follows directly). Adding the real place
+increases the degree by at most two and admits $K(\zeta_3)$,
+which is ramified at that place. This gives the second equality.
+\end{proof}
+
+For example, the ordinary field of modulus nine can also be
+written without analytic notation. With $\zeta=\zeta_3$ let
+$w=\theta^2-\theta\zeta^2$. Then $w c(w)=1$ and
+$w+w^{-1}=\theta+2\theta^2$. Under the reduction
+$(\theta,\zeta)\mapsto(12,10)$ modulo $37$ the image of $w$
+is $17$, with $17^{12}=26$ in $\F_{37}$.
+Thus $w$ is not a cube even modulo roots of unity, since the
+sixth roots are cubes in this residue field. The same test
+excludes a cube in $L_2$ because $L_2/L_1$ is the Kummer
+extension of $\zeta$. Using $w$ in place of $u_1$ in the
+degree-three construction gives
+\[
+  K(9)=K\big(2\cos(2\pi/9),t\big),\qquad
+  t^3-3t=\theta+2\theta^2 .
+\]
+Indeed $t=\sqrt[3]{w}+1/\sqrt[3]{w}$ generates a cyclic cubic
+field over $K$ by Lemma~\ref{lem:split}. It is distinct from
+$KB_1$ by the noncube test, and unramified away from three.
+The two cubic directions therefore generate the exponent-three
+quotient just determined. This does not require the auxiliary
+choices to give exactly $w$ as the Robert unit.
+
+In fact $r=2$, so Proposition~\ref{pr:exact} gives
+$[U_1:V_1]=2$. In a certified basis of the units of $L_1$,
+the two free coordinates of $w$ have gcd one (see the
+companion check below). It therefore generates the free
+norm-one group, and $u_1=\xi w^{\pm 2}$ for some $\xi\in\mu_6$.
+The torsion factor can change the complementary line. It
+does not change its compositum with $KB_1$.
+
+\section{Checks and a boundary case}
+
+For the three cubics given by
+$x^3+x-1$, $x^3-x-1$ and $x^3-x^2-x-1$, of discriminants
+$-31,-23,-44$ respectively, the fields $K$, $L_1$, $E_1$,
+$C_1$, $C_1^+$ all have class number one at each of
+$p=3,5,7$. A second family of checks uses $x^3+4x+1$
+at $p=3,5,7$, with $h(K)=2$ and $I_1=1,1,2$ respectively.
+In these twelve examples the $p$-primary ray invariants at
+moduli $p^2,p^3,p^4$ are the predicted pairs of equal powers.
+In contrast $x^3+x+11$ has discriminant $-3271$ and
+$h(K)=2$, $h(L_1)=6$ at $p=3$. The ray group at nine has
+$3$-part $(\Z/3\Z)^3$. Two directions cannot exhaust it.
+
+The companion script \texttt{verify\_cubic\_ray.gp} uses PARI/GP
+with \texttt{bnfcertify} for the class number assertions and
+checks the ray groups independently. The field of modulus
+nine above is checked by explicit relative polynomials.
+The script \texttt{verify\_cubic\_twist.py} checks the group
+ring arithmetic, including compatibility of the lifts.
+Neither script supplies the proof of the distribution relation
+or of the analytic class number formula.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Ngu} A.~Movahhedi and T.~Nguyen Quang Do,
+\href{https://arxiv.org/abs/1303.0176}{On universal norms and
+the first layers of $\Z_p$-extensions of a number field}.
+\bibitem{Oukhaba} H.~Oukhaba,
+\href{https://www.jstage.jst.go.jp/article/tmj/61/2/61_253/_pdf}{The
+index of elliptic units in $\Z_p$-extensions, II},
+Tohoku Math. J. \textbf{61} (2009), 253--265, formulas (3)--(6), (9).
+\bibitem{Viguie} S.~Vigui\'e,
+\href{https://jtnb.centre-mersenne.org/item/10.5802/jtnb.808.pdf}{Invariants
+and coinvariants of semilocal units modulo elliptic units},
+J. Th\'eor. Nombres Bordeaux \textbf{24} (2012), 487--504,
+Section 3.
+\bibitem{Zhang} R.~Zhang,
+\href{https://arxiv.org/abs/2611.33349}{Stark units and cyclotomic
+Iwasawa theory over complex cubic fields}, preprint (2026).
+\end{thebibliography}
+\end{document}

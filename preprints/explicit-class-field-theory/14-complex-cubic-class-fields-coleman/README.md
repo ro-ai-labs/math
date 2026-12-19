@@ -50,6 +50,19 @@ python3 -B companions/verify_quartic_transfer.py
 
 The check uses the stored conductor-81 log intervals. To recompute them from scratch, run `python3 -B src/verify_bcg_elliptic_gamma.py --workers 15 --skip-hecke` in a scratch copy first. Worker counts now share a fixed order of summation.
 
+## Ray class towers from elliptic units
+
+[Ray class towers of complex cubic fields from elliptic units and Kummer descent](companions/cubic_ray_tower.pdf) · [LaTeX source](companions/cubic_ray_tower.tex)
+
+[Theorem 1](companions/cubic_ray_tower.pdf#page=1) gives a first-layer class-number test and explicit compatible traces for the maximal abelian pro-$p$ extension unramified outside an odd unramified prime $p$. [Proposition 3](companions/cubic_ray_tower.pdf#page=4) computes the exact relative unit index. [Theorem 8](companions/cubic_ray_tower.pdf#page=6) covers the entire ordinary and signed ray class fields at every power of three for the cubic field of discriminant $-31$. At modulus nine two explicit cyclic cubic polynomials suffice.
+
+This manuscript uses complex multiplication over the quadratic resolvent and Kummer radicals. The construction leaves the original elliptic gamma phase identities open. The Python check uses the standard library. The separate PARI/GP check certifies the class numbers, ray groups, explicit cubics, and a case where the hypothesis fails. Look for the final PASS line and check for GP errors.
+
+```bash
+python3 -IBO companions/verify_cubic_twist.py
+gp -fq -s 512M companions/verify_cubic_ray.gp
+```
+
 ## Contents
 
 - `complex_cubic_class_fields_coleman.tex` / `.pdf` — Complete preprint manuscript.
