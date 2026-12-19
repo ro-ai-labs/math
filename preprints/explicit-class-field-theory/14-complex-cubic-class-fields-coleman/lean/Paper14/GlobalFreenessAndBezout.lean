@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.PGroup
 
 /-!
@@ -48,6 +49,103 @@ theorem two_prime_bezout_mod27 :
     let two : List ℤ := 2 :: List.replicate 26 0
     listAdd27 (circMul27 a D13) (circMul27 b D17) = two := by
   decide
+
+/-! ### Part 1b: Universal All-Layers Odd-`m` Two-Prime Bézout Identity and Coprimality -/
+
+/-- Geometric alternating sum identity in any commutative ring:
+    `(p + X) * ∑_{k=0}^{m-1} p^{m-1-k} (-X)^k = p^m - (-X)^m`. -/
+private lemma alternating_geom_sum {R : Type*} [CommRing R] (p X : R) (m : ℕ) :
+    (p + X) * (∑ k ∈ Finset.range m, p ^ (m - 1 - k) * (-X) ^ k) = p ^ m - (-X) ^ m := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [Finset.sum_range_succ]
+    simp only [Nat.add_sub_cancel]
+    have hshift :
+        ∑ k ∈ Finset.range m, p ^ (m - k) * (-X) ^ k =
+          p * ∑ k ∈ Finset.range m, p ^ (m - 1 - k) * (-X) ^ k := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun k hk => ?_
+      have hk' : k < m := Finset.mem_range.mp hk
+      have he : m - k = (m - 1 - k) + 1 := by omega
+      rw [he, pow_succ]
+      ring
+    have hsplit :
+        (p + X) * (∑ k ∈ Finset.range m, p ^ (m - k) * (-X) ^ k + p ^ (m - m) * (-X) ^ m) =
+          p * ((p + X) * ∑ k ∈ Finset.range m, p ^ (m - 1 - k) * (-X) ^ k) +
+          (p + X) * (-X) ^ m := by
+      rw [Nat.sub_self, pow_zero, one_mul, hshift]
+      ring
+    rw [hsplit, ih, pow_succ, pow_succ]
+    ring
+
+/-- **Universal All-Layers Two-Prime Smoothing Removal Identity (Proposition 3.5(a)):**
+    In ANY commutative ring `R` with an element `X` satisfying `X ^ m = 1` for odd `m`,
+    whenever `u * (p ^ m + 1) + v * (q - 1) = 2`, the explicit closed-form group-ring
+    elements `a(X) = -u * ∑_{k=0}^{m-1} p^{m-1-k} (-X)^k` and `b = -v` satisfy
+    `a(X) * (-p - X) + b * (1 - q) = 2` identically! -/
+theorem all_layers_two_prime_bezout {R : Type*} [CommRing R]
+    (p q u v X : R) {m : ℕ} (hm : Odd m) (hXm : X ^ m = 1)
+    (hbez : u * (p ^ m + 1) + v * (q - 1) = 2) :
+    (-u * ∑ k ∈ Finset.range m, p ^ (m - 1 - k) * (-X) ^ k) * (-p - X) +
+      (-v) * (1 - q) = 2 := by
+  have hgeom := alternating_geom_sum p X m
+  have hneg : (-X) ^ m = -(X ^ m) := hm.neg_pow X
+  have hfactor :
+      (-u * ∑ k ∈ Finset.range m, p ^ (m - 1 - k) * (-X) ^ k) * (-p - X) =
+        u * ((p + X) * ∑ k ∈ Finset.range m, p ^ (m - 1 - k) * (-X) ^ k) := by
+    ring
+  rw [hfactor, hgeom, hneg, hXm]
+  calc
+    u * (p ^ m - -1) + (-v) * (1 - q)
+        = u * (p ^ m + 1) + v * (q - 1) := by ring
+    _ = 2 := hbez
+
+/-- **All-Layers Coprimality of `13^(3^n) + 1` with `d(H̃_n) = {3, 11, 31}` and `v_2 = 1`:**
+    For EVERY `n : ℕ`, `13^(3^n) ≡ 1 (mod 4)` (forcing `v_2(13^(3^n) + 1) = 1`),
+    `13^(3^n) ≡ 1 (mod 3)`, `13^(3^n) + 1 ≢ 0 (mod 11)`, and `13^(3^n) + 1 ≢ 0 (mod 31)`. -/
+theorem thirteen_pow_three_pow_coprime (n : ℕ) :
+    (13 : ZMod 4) ^ (3 ^ n) = 1 ∧
+    (13 : ZMod 3) ^ (3 ^ n) = 1 ∧
+    (13 : ZMod 11) ^ (3 ^ n) + 1 ≠ 0 ∧
+    (13 : ZMod 31) ^ (3 ^ n) + 1 ≠ 0 := by
+  have h4 : (13 : ZMod 4) ^ (3 ^ n) = 1 := by
+    have h1 : (13 : ZMod 4) = 1 := by decide
+    rw [h1, one_pow]
+  have h3 : (13 : ZMod 3) ^ (3 ^ n) = 1 := by
+    have h1 : (13 : ZMod 3) = 1 := by decide
+    rw [h1, one_pow]
+  have h3_mod30 : ∀ k : ℕ,
+      3 ^ k % 30 = 1 ∨ 3 ^ k % 30 = 3 ∨ 3 ^ k % 30 = 9 ∨
+      3 ^ k % 30 = 27 ∨ 3 ^ k % 30 = 21 := by
+    intro k
+    induction k with
+    | zero => left; decide
+    | succ k ih =>
+      rw [pow_succ, Nat.mul_mod]
+      rcases ih with h | h | h | h | h <;> rw [h] <;> decide
+  have h3_mod10 : ∀ k : ℕ,
+      3 ^ k % 10 = 1 ∨ 3 ^ k % 10 = 3 ∨ 3 ^ k % 10 = 9 ∨ 3 ^ k % 10 = 7 := by
+    intro k
+    have hm := h3_mod30 k
+    have hdiv : 3 ^ k % 10 = (3 ^ k % 30) % 10 := by
+      have : 10 ∣ 30 := by decide
+      exact (Nat.mod_mod_of_dvd (3 ^ k) this).symm
+    rw [hdiv]
+    rcases hm with h | h | h | h | h <;> rw [h] <;> decide
+  have h11 : (13 : ZMod 11) ^ (3 ^ n) + 1 ≠ 0 := by
+    have hord : (13 : ZMod 11) ^ 10 = 1 := by decide
+    have hred : (13 : ZMod 11) ^ (3 ^ n) = (13 : ZMod 11) ^ (3 ^ n % 10) := by
+      conv_lhs => rw [← Nat.div_add_mod (3 ^ n) 10, pow_add, pow_mul, hord, one_pow, one_mul]
+    rw [hred]
+    rcases h3_mod10 n with h | h | h | h <;> rw [h] <;> decide
+  have h31 : (13 : ZMod 31) ^ (3 ^ n) + 1 ≠ 0 := by
+    have hord : (13 : ZMod 31) ^ 30 = 1 := by decide
+    have hred : (13 : ZMod 31) ^ (3 ^ n) = (13 : ZMod 31) ^ (3 ^ n % 30) := by
+      conv_lhs => rw [← Nat.div_add_mod (3 ^ n) 30, pow_add, pow_mul, hord, one_pow, one_mul]
+    rw [hred]
+    rcases h3_mod30 n with h | h | h | h | h <;> rw [h] <;> decide
+  exact ⟨h4, h3, h11, h31⟩
 
 /-! ### Part 2: Jordan-Block Single-Cycle Freeness Criterion (Theorem 4 Core) -/
 

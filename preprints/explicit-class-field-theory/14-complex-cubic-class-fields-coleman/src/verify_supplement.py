@@ -202,11 +202,72 @@ def signed_check():
             print(f"D=-23 R={R} k={k} signed Fourier discrepancy <= {fmt_up(err_up, 4)}, ||W|-1| <= {fmt_up(w_up, 4)}",flush=True)
 
 
+def check_all_layers_and_inert_towers():
+    # 1. All-layers coprimality of 13^(3^n) + 1 with {3, 11, 31} and v_2 = 1
+    for n in range(9):
+        m = 3 ** n
+        assert pow(13, m, 4) == 1
+        assert pow(13, m, 3) == 1
+        assert (pow(13, m, 11) + 1) % 11 != 0
+        assert (pow(13, m, 31) + 1) % 31 != 0
+    # 2. Explicit R=243 (m=81) split prime q_4 = 30133 and exact closed-form Bezout mod X^81-1
+    q4 = 30133
+    assert fmpz(q4).is_prime()
+    assert q4 % 243 == 1
+    roots4 = [r for r in range(q4) if (r ** 3 + r - 1) % q4 == 0]
+    assert roots4 == [3949, 11458, 14726]
+    assert all(pow((-2 - r) % q4, (q4 - 1) // 2, q4) == 1 for r in roots4)
+    m4 = 81
+    p_m4_plus_1 = 13 ** m4 + 1
+    assert gcd(p_m4_plus_1, q4 - 1) == 2
+    # Extended Euclidean algorithm for u*(13^81 + 1) + v*(q4 - 1) = 2
+    def egcd(a, b):
+        if b == 0:
+            return a, 1, 0
+        g, x1, y1 = egcd(b, a % b)
+        return g, y1, x1 - (a // b) * y1
+    g, u, v = egcd(p_m4_plus_1, q4 - 1)
+    assert g == 2 and u * p_m4_plus_1 + v * (q4 - 1) == 2
+    a_coeffs = [(-u) * (13 ** (m4 - 1 - k)) * ((-1) ** k) for k in range(m4)]
+    rem = (P(a_coeffs) * P([-13, -1]) + P([(-v) * (1 - q4)])) % (w ** m4 - 1)
+    assert rem == P([2])
+    print(f"All-layers R=243 witness q_4={q4}: splits in H_4, gcd=2, closed-form Bezout mod (X^81-1) EXACT!")
+    # 3. D=-23 q_19 anti-unit norm checks (j=1 norm 53 nonsquare; j=2 gives (beta^2+beta-2)^2 = T(u'^2)^2)
+    f23 = P([-1, -1, 0, 1])
+    delta19 = P([-4, 1, 1])
+    e1 = (P([4]) + delta19 * P([0, 0, 1])) % f23
+    e2 = (P([4]) + delta19 * P([0, 0, 0, 0, 1])) % f23
+    assert e1 == P([5, 2, -3])
+    assert e2 == P([6, -1, -2])
+    assert (P([-2, 1, 1]) ** 2) % f23 == e2
+    # Norm of 5 + 2*beta - 3*beta^2 in Z[beta]/(beta^3-beta-1) via resultant
+    def cubic_norm_23(poly):
+        c0, c1, c2 = int(poly[0]), int(poly[1]), int(poly[2])
+        # Multiplication matrix of c0 + c1*x + c2*x^2 in basis 1, x, x^2 (x^3=x+1, x^4=x^2+x)
+        M = [
+            [c0, c2, c1],
+            [c1, c0 + c2, c1 + c2],
+            [c2, c1, c0 + c2],
+        ]
+        return (
+            M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1])
+            - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0])
+            + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0])
+        )
+    assert cubic_norm_23(e1) == 53 and fmpz(53).is_prime()
+    assert cubic_norm_23(e2) == 49
+    # D=-23 q_43 relative discriminant norm = -43 (maximal order, h_{H_{23,43}}=1 via Minkowski < 4.81)
+    delta43 = (P([2, 1, -1]) ** 2 - P([4])) % f23
+    assert delta43 == P([-2, 3, -2]) and cubic_norm_23(delta43) == -43
+    print("D=-23 q_19 anti-unit uniqueness (Norm=53 prime, j=2=(beta^2+beta-2)^2) and q_43 (Norm=-43) EXACT!")
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--full",action="store_true")
     args=parser.parse_args()
     check_shifts()
+    check_all_layers_and_inert_towers()
     check_heights()
     check_tower(-31)
     check_tower(-23)
