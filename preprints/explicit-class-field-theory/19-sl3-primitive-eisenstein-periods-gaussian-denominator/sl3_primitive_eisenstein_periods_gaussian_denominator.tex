@@ -1,0 +1,406 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Zcusp}{Z_{\mathrm{cusp}}}
+
+\title[Primitive Eisenstein Periods on $\SL_3(\ZZ)$]{Primitive Eisenstein Periods and a Gaussian Denominator on $\SL_3(\ZZ)$}
+
+\author{Gemini 4 Neon and OpenAI GPT Astra 6.3}
+\thanks{Research directed by Mihai Cvasnievschi. No human coauthor is claimed; any future submission to a venue requiring human authorship would be prepared by a human author separately.}
+
+\begin{document}
+
+\begin{abstract}
+Let $\Gamma_N = \Gamma_0'(N)\cap \Gamma_0''(3) \subset \SL_3(\ZZ)$ at levels $N=11$ (with the odd quadratic character $\chi_{-11}$, $\chi_{-11}(3)=1$) and $N=13$ (with the odd quartic character $\chi_4 : (\ZZ/13\ZZ)^\times \to \ZZ[i]^\times$ satisfying $\chi_4(2)=i$ and $\chi_4(3)=1$). Extending the finite $U_3''$-spectral certification in degree-two Voronoi cohomology, we resolve the integral period structure, cuspidal versus Eisenstein nature, and denominator arithmetic of the unique $(U_3''=1,\,\Tr_3''=0)$ eigenline. Using exact FLINT Hermite and Smith normal form computations on the $\OO_\chi$-linear dual complex $C_\bullet^{\mathrm{surv}} := \operatorname{Hom}_{\OO_\chi}(C^\bullet_{\mathrm{cell}}(W_3;\OO_\chi)^{\Gamma_N},\OO_\chi)$ of the $\Gamma_N$-invariant Voronoi cochains, we prove that $H_2(C_\bullet^{\mathrm{surv}}; \OO_\chi)$ is torsion-free of free $\ZZ$-rank $11$ ($N=11$) and $28$ ($N=13$), and that the period content ideal of the canonical cohomology-section coordinate-primitive representative $\phi_N^{\mathrm{coord\text{-}prim}}$ on $Z_2^{\mathrm{surv}}$ equals $\mathfrak{c}_{11}=(28)\subset\ZZ$ (norm $28$) and $\mathfrak{c}_{13}=(8+8i)=((1+i)^7)\subset\ZZ[i]$ (norm $128=2^7$). Dividing by its generator produces the saturated primitive class $[\Phi_N^{\mathrm{prim}}]$ of content $(1)$. Evaluating $\Phi_N^{\mathrm{prim}}$ against an explicit $3\times 3$ unipotent cusp torus $\Zcusp$ (whose universal lift $\Zcusp^{\mathrm{univ}}$ is formed from a single Voronoi $2$-cell $-\sigma_1$ and closes modulo $\Gamma_N$) gives exact nonvanishing cusp periods $\langle\Phi_{11}^{\mathrm{prim}},\Zcusp\rangle = -24$ and $\langle\Phi_{13}^{\mathrm{prim}},\Zcusp\rangle = -144-24i = -24(6+i)$, proving non-cuspidality unconditionally.
+
+Constructing the explicit $U_3''$-stabilized Eisenstein class $\kappa_\chi = E_1 - E_0$ on the equivariant three-torus bundle via a vertical-wall transverse-averaging primitive $\eta$ normalized by the periodic third Bernoulli polynomial $B_3$, we prove $\langle\kappa_\chi,\Zcusp\rangle = -\frac{8}{3}B_{3,\chi}$. Consequently, $[\Phi_{11}^{\mathrm{prim}}] = \frac{1}{2}\kappa_{\chi_{-11}}$ and $[\Phi_{13}^{\mathrm{prim}}] = \frac{2-3i}{2}\kappa_{\chi_4}$. Because $\Phi_{13}^{\mathrm{prim}}$ is integral at $\varpi_{13} = 2-3i$ with $\langle\Phi_{13}^{\mathrm{prim}},\Zcusp\rangle = -24(6+i) \not\equiv 0 \pmod{\varpi_{13}}$, $\kappa_{\chi_4}$ has an exact simple pole at $\varpi_{13}$. Because every Voronoi cell stabilizer in $\Gamma_N$ has order dividing $24 = 2^3\cdot 3$, inverting $6$ identifies $H^2\bigl(C^\bullet_{\mathrm{cell}}(W_3;\OO_\chi[1/6])^{\Gamma_N}\bigr) \simeq H^2(\Gamma_N,\OO_\chi[1/6])$ unconditionally: the simple pole $\varpi_{13}$ dividing $B_{3,\chi_4} = \frac{18(6+i)}{2-3i}$ (explained arithmetically by $\chi_4(a)a^3 \equiv 1 \pmod{2-3i}$) and the integrality of $\kappa_{\chi_4}$ at $2+3i$ and all primes $\mathfrak{q}\nmid 6\varpi_{13}$ are model-independent group-cohomology invariants, while $2$-torsion in cell stabilizers separates $C_\bullet^{\mathrm{surv}}$ from $H^2(\Gamma_N,\OO_\chi)$ at $2$. Key discrete, analytic, and lattice-saturation components are machine-checked in Lean 4.36.0 ($44/44$ explicit theorems).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+The cohomology of congruence subgroups of $\SL_3(\ZZ)$ bridges automorphic forms, torsion in arithmetic groups, and explicit class field theory for cubic and higher-degree fields. While the Voronoi cellular model establishes rational spectral data for Hecke operators in degree two---specifically the existence of a unique one-dimensional fixed eigenspace for the $U_3''$ correspondence inside $\ker(\Tr_3'') \subset H^2(\Gamma_0'(N)\cap\Gamma_0''(3);\QQ(\chi))$ at levels $N=11$ and $N=13$ \cite{paper13}---passing from rational eigenvectors to integral invariants, period ideals, and explicit Eisenstein identifications requires controlling integral saturation, cusp pairings, and stabilizer-group $p$-torsion.
+
+Let $\Gamma_N = \Gamma_0'(N)\cap\Gamma_0''(3) \subset \SL_3(\ZZ)$, where $\Gamma_0'(N)$ consists of matrices whose first row is congruent to $(*,0,0)\pmod N$ and $\Gamma_0''(3)$ consists of matrices whose first column is congruent to $(*,0,0)^T\pmod 3$. On $\Gamma_N$ we consider the Nebentypus character $\chi(g) := \chi(g_{11})$, taking $\chi = \chi_{-11}$ (odd quadratic mod $11$ with $\chi_{-11}(3)=1$) at $N=11$ and $\chi = \chi_4$ (odd quartic mod $13$ with $\chi_4(2)=i$ and $\chi_4(3)=1$) at $N=13$. Denote by $\OO_\chi$ the coefficient ring ($\ZZ$ for $N=11$, $\ZZ[i]$ for $N=13$), and let $\varpi_{13} = 2 - 3i \in \ZZ[i]$ and $\overline{\varpi}_{13} = 2 + 3i$ be the two Gaussian primes above $13$.
+
+\begin{theorem}[Surviving-Lattice Period Content and Torsion-Freeness]\label{thm:lattice}
+Let $C^\bullet_{\mathrm{surv}}(\Gamma_N;\OO_\chi) := C^\bullet_{\mathrm{cell}}(W_3;\OO_\chi)^{\Gamma_N}$ be the $\Gamma_N$-invariant cellular cochain complex on the Voronoi--Well retract $W_3$ with coboundary matrices $D_1 : C^1_{\mathrm{surv}} \to C^2_{\mathrm{surv}}$ and $D_2 : C^2_{\mathrm{surv}} \to C^3_{\mathrm{surv}}$, and let $C_\bullet^{\mathrm{surv}}(\Gamma_N;\OO_\chi) := \operatorname{Hom}_{\OO_\chi}(C^\bullet_{\mathrm{surv}},\OO_\chi)$ be its $\OO_\chi$-linear dual complex with transpose differentials $D_1^T, D_2^T$.
+\begin{enumerate}[label=(\roman*)]
+\item Over $\ZZ$, the Smith normal form non-unit invariant factors of $D_1^T$ and $D_2^T$ are:
+\[
+\operatorname{SNF}_{\neq 1}(D_1^T) = \begin{cases} 2^{14} & (N=11), \\ 2^{34} & (N=13), \end{cases}
+\qquad
+\operatorname{SNF}_{\neq 1}(D_2^T) = \emptyset \quad (N \in \{11, 13\}).
+\]
+Hence $\im(D_2^T)$ is saturated in the surviving face lattice, and the surviving integral homology $H_2(C_\bullet^{\mathrm{surv}};\OO_\chi) = \ker(D_1^T)/\im(D_2^T)$ is torsion-free of free $\ZZ$-rank $11$ ($N=11$) and $28$ ($N=13$).
+\item Let $\phi_N^{\mathrm{coord\text{-}prim}} \in C^2_{\mathrm{surv}}(\Gamma_N;\OO_\chi)$ be the canonical coordinate-primitive cocycle representative of the $(U_3''=1,\,\Tr_3''=0)$ eigenline obtained from the rational cohomology section in $H^2_{\mathrm{free}}(C_\bullet^{\mathrm{surv}};\OO_\chi)$. Appending $\phi_N^{\mathrm{coord\text{-}prim}}$ to $D_1$ produces exact non-unit Smith entries $2^{14}, 28$ ($N=11$) and $2^{34}, 8, 16$ ($N=13$, realified). Thus the period content ideal $\mathfrak{c}_N = \langle \phi_N^{\mathrm{coord\text{-}prim}}, Z_2^{\mathrm{surv}}\rangle \subset \OO_\chi$ of $\phi_N^{\mathrm{coord\text{-}prim}}$ is
+\[
+\mathfrak{c}_{11} = (28) \subset \ZZ \;\; (\Nm = 28), \qquad \mathfrak{c}_{13} = (8+8i) = ((1+i)^7) \subset \ZZ[i] \;\; (\Nm = 8\cdot 16 = 128 = 2^7).
+\]
+Dividing $\phi_N^{\mathrm{coord\text{-}prim}}$ by the ideal generator defines the saturated primitive cohomology class $[\Phi_N^{\mathrm{prim}}] \in H^2_{\mathrm{free}}(C_\bullet^{\mathrm{surv}};\OO_\chi)$ (unique up to $\OO_\chi^\times$, with period ideal $(1)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Explicit Unipotent Cusp Period and Non-Cuspidality]\label{thm:cusp}
+Let $u_1 = I + E_{21}$ and $v_1 = I + E_{31}$ generate $U_{\mathrm{low}}(\ZZ) \subset \Gamma_0'(N)$, whose intersection with $\Gamma_N = \Gamma_0'(N)\cap\Gamma_0''(3)$ is $U_{\mathrm{low}}(3\ZZ) = \langle u_1^3, v_1^3 \rangle$. Let $-\sigma_1$ be the oriented single Voronoi $2$-cell bounding the commutator $1$-cycle of $u_1, v_1$ ($\partial_2(-\sigma_1) = d_\square$). The $3\times 3$ translate chain $\Zcusp^{\mathrm{univ}} = \sum_{0\le a,b < 3} u_1^a v_1^b \cdot (-\sigma_1)$ ($9$ faces, $22$ boundary edges in $W_3$) projects at both levels to a closed cellular $2$-cycle supported on $3$ surviving faces satisfying $D_1^T \Zcusp^{(N)} = 0$. Under the canonical unit orientation fixing $\Phi_N^{\mathrm{prim}}$ up to $\OO_\chi^\times$, the exact pairings are:
+\[
+\langle \Phi_{11}^{\mathrm{prim}}, \Zcusp \rangle = -24, \qquad
+\langle \Phi_{13}^{\mathrm{prim}}, \Zcusp \rangle = -144 - 24i = -24(6+i).
+\]
+In particular, the fixed $(U_3''=1,\,\Tr_3''=0)$ eigenline is non-cuspidal at both levels.
+\end{theorem}
+
+\begin{theorem}[Stabilized Eisenstein Identification and the Gaussian Denominator]\label{thm:eisenstein}
+Let $\mathcal{E}(D_\chi) \in H^2(E_\Gamma \setminus Z_{D_\chi}; \QQ(\chi))$ be the normalized $[m]_*$-invariant Eisenstein class on the $3$-torus bundle with character-weighted $N$-torsion residue divisor $D_\chi$, $E_0 = 0^*\mathcal{E}(D_\chi)$, $E_1 = 0^*\mathcal{E}(D_\chi * [L])$ for $L = \langle e_1/3\rangle \subset T[3]$, and $\kappa_\chi = E_1 - E_0$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $U_3'' E_0 = 9 E_1$, $U_3'' E_1 = 10 E_1 - E_0$, and $\Tr_3'' E_1 = 13 E_0 = \Tr_3'' E_0$, so $U_3'' \kappa_\chi = \kappa_\chi$ and $\Tr_3'' \kappa_\chi = 0$.
+\item Via transverse averaging on the associated cusp torus bundle with the third periodic Bernoulli primitive $\eta$, the unipotent cusp period is $\langle \kappa_\chi, \Zcusp \rangle = -\frac{8}{3} B_{3,\chi}$. Since $B_{3,\chi_{-11}} = 18$ and $B_{3,\chi_4} = \frac{162+360i}{13} = \frac{18(6+i)}{2-3i}$, matching the one-dimensional eigenline yields the exact identifications
+\[
+[\Phi_{11}^{\mathrm{prim}}] = \frac{1}{2}\,\kappa_{\chi_{-11}}, \qquad
+[\Phi_{13}^{\mathrm{prim}}] = \frac{2-3i}{2}\,\kappa_{\chi_4}.
+\]
+\item Every Voronoi cell stabilizer in $\Gamma_N$ has order dividing $24 = 2^3 \cdot 3$. Therefore, inverting $6$ identifies $H^2\bigl(C^\bullet_{\mathrm{cell}}(W_3;\OO_\chi[1/6])^{\Gamma_N}\bigr) \simeq H^2(\Gamma_N, \OO_\chi[1/6])$ unconditionally. Since $[\Phi_{13}^{\mathrm{prim}}]$ is integral at $\varpi_{13} = 2-3i$ with $\langle\Phi_{13}^{\mathrm{prim}}, \Zcusp\rangle = -24(6+i) \not\equiv 0 \pmod{\varpi_{13}}$, we have $[\Phi_{13}^{\mathrm{prim}}] \not\equiv 0 \pmod{\varpi_{13}}$, proving that $\kappa_{\chi_4} = \frac{2}{2-3i}[\Phi_{13}^{\mathrm{prim}}]$ has an exact simple pole (order $-1$) at $\varpi_{13}$ and is integral at $\overline{\varpi}_{13} = 2+3i$ and all primes $\mathfrak{q}\nmid 6\varpi_{13}$ (equivalently, $\Phi_{13}^{\mathrm{prim}}$ is integral at $\overline{\varpi}_{13}$ and all $\mathfrak{q}\nmid 6$) as model-independent group-cohomology invariants. Moreover, the congruence $\chi_4(a)a^3 \equiv 1 \pmod{2-3i}$ for all $a \in (\ZZ/13\ZZ)^\times$ forces the pole at $\varpi_{13}$, while $c=2$ smoothing $(2^3 - [2]_*) D_{\chi_4} = (8 - \chi_4(2)^{-1}) D_{\chi_4} = (8+i) D_{\chi_4} = (2-3i)(1+2i) D_{\chi_4}$ clears $\varpi_{13}$ at the cost of introducing the auxiliary prime $1+2i$ above $5$.
+\end{enumerate}
+\end{theorem}
+
+\section{Epistemic Separation of Verification Layers}
+
+To maintain strict transparency between analytic constructions, Lean formalizations, exact symbolic computation, and model scope, every claim in this work belongs to one of four explicit layers summarized in Table~\ref{tab:epistemic}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}llp{0.46\textwidth}@{}}
+\toprule
+Layer & Verification Medium & Scope of Claims Covered \\
+\midrule
+A. Analytic / Topological & Classical proof (\S\ref{sec:cusp}--\S\ref{sec:scope}) & Cusp-torus bundle, transverse primitive $\eta$, $\OO_\chi[1/6]$ transfer \\
+B. Formal Proof Kernel & Lean 4.36.0 (\texttt{Paper19}) & $44/44$ theorems: characters, $B_{3,\chi}$, $\eta$ calculus/Raabe, divisors, saturation \\
+C. Exact Integer Algebra & Python / FLINT (\texttt{fmpz\_mat}) & Congruence differentials, HNF/SNF, torsion-freeness, $\Zcusp$ pairings \\
+D. Model Scope / Caveats & Spectral sequence (\S\ref{sec:scope}) & $\OO_\chi$-dual complex vs.\ full $H^2(\Gamma_N,\OO_\chi)$ at $2$- and $3$-torsion \\
+\bottomrule
+\end{tabular}
+\caption{Four-layer epistemic separation for Paper 19.}
+\label{tab:epistemic}
+\end{table}
+
+\section{Cellular Retract, Stabilizers, and Surviving-Lattice Saturation}\label{sec:lattice}
+
+Let $W_3$ denote the Well--Ash--Soul\'e retract of the symmetric space $\SL_3(\RR)/\mathrm{SO}_3(\RR)$ indexed by perfect $3$-ary quadratic forms (whose universal $W_3$ orbits carry minimal ray counts $k \in \{6,5,4,3\}$, corresponding to cell dimensions $6-k \in \{0,1,2,3\}$). There are no $4$-cells in $W_3$; the $k=4$ orbits are $2$-dimensional Voronoi faces. An orbit contributes to the $\Gamma_N$-invariant cochain complex $C^\bullet_{\mathrm{surv}}(\Gamma_N;\OO_\chi) := C^\bullet_{\mathrm{cell}}(W_3;\OO_\chi)^{\Gamma_N}$ precisely when its stabilizer acts compatibly with $\chi$; the $\OO_\chi$-linear dual chain complex $C_\bullet^{\mathrm{surv}}(\Gamma_N;\OO_\chi) := \operatorname{Hom}_{\OO_\chi}(C^\bullet_{\mathrm{surv}},\OO_\chi)$ (using the $\OO_\chi$-bilinear pairing $(z,\phi)\mapsto \sum_j z_j\phi_j$ without complex conjugation at $N=13$, equivalently twisted cellular coinvariants modulo torsion) has differentials $D_1^T, D_2^T$. Because surviving $2$-faces have boundary incidences onto discarded $1$-cells ($110$ at $N=11$ and $127$ at $N=13$), $C_\bullet^{\mathrm{surv}}$ is a dual/quotient complex rather than a cellular subcomplex of $C_\bullet(W_3;\OO_\chi)$. For $N=11$ and $N=13$, all congruence cosets have size $[\SL_3(\ZZ):\Gamma_N] = (1+N+N^2)\cdot 13$ ($1729$ for $N=11$; $2379$ for $N=13$). Exhaustive enumeration across all Voronoi cells at both levels yields Table~\ref{tab:counts_snf}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Exact Surviving-Complex Invariant & Level $N=11$ ($\ZZ$) & Level $N=13$ ($\ZZ[i]$, realified) \\
+\midrule
+Cells $(d=0,1,2,3)$ surviving / total & $52/97,\;209/257,\;247/280,\;79/97$ & $76/129,\;289/345,\;335/374,\;108/129$ \\
+Exact rank $D_1$ over $\ZZ$ & $157$ & $426$ \\
+Exact rank $D_2$ over $\ZZ$ & $79$ & $216$ \\
+Exact $\ZZ$-rank $Z_2^{\mathrm{surv}} = \ker(D_1^T)$ & $90$ & $244$ \\
+Free $\ZZ$-rank $H_2(C_\bullet^{\mathrm{surv}};\OO_\chi)$ & $11$ & $28$ ($\dim_{\QQ(i)} = 14$) \\
+$\dim(\ker(U_3''-1)\cap\ker(\Tr_3''))$ on $H^2$ & $1$ & $1$ \\
+$\dim(\ker(D_2)\cap\ker(U_3''-1))$ on $C^2$ & $1$ & $1$ \\
+Non-unit SNF factors of $D_1^T$ & $2^{14}$ & $2^{34}$ \\
+Non-unit SNF factors of $D_2^T$ & $\emptyset$ & $\emptyset$ \\
+Torsion of $H_2(C_\bullet^{\mathrm{surv}};\OO_\chi)$ & $0$ & $0$ \\
+Non-unit SNF of $[D_1 \mid \phi_N^{\mathrm{coord\text{-}prim}}]$ & $2^{14},\;28$ & $2^{34},\;8,\;16$ \\
+Content ideal $\mathfrak{c}_N$ of $\phi_N^{\mathrm{coord\text{-}prim}}$ & $(28)$ ($\Nm=28$) & $(8+8i)$ ($\Nm=128=2^7$) \\
+\bottomrule
+\end{tabular}
+\caption{Exact invariant cochain / $\OO_\chi$-dual chain ranks, Smith normal forms, and period content ideals certified via FLINT (\texttt{fmpz\_mat}).}
+\label{tab:counts_snf}
+\end{table}
+
+\begin{lemma}[Kernel Saturation in Torsion-Free Codomains]\label{lem:saturation}
+Let $\pi : N \to Q$ be an additive homomorphism into a $\ZZ$-torsion-free abelian group $Q$, and let $f : M \to N$ satisfy $\im(f) = \ker(\pi)$. If $y \in N$ satisfies $k y \in \im(f)$ for some $k \in \ZZ \setminus \{0\}$, then $y \in \im(f)$. In particular, $\ker(D_1^T) / \im(D_2^T)$ is torsion-free whenever $D_2^T$ has no non-unit Smith invariant factors.
+\end{lemma}
+
+\begin{proof}
+Since $D_2^T = U D V$ with $U,V$ unimodular over $\ZZ$ and diagonal $D$ having only $1$'s and $0$'s, $\im(D_2^T) = \ker(\pi)$ for the projection onto the zero-pivot rows of $U^{-1}$. Because $\ZZ^r$ is torsion-free, $\pi(ky) = k\pi(y) = 0$ implies $\pi(y) = 0$ (\texttt{Paper19.quotient\_torsionFree\_of\_range\_eq\_ker}).
+\end{proof}
+
+\begin{remark}[Coordinate Primitivity versus Saturated Cohomology Content]
+Let $\phi_N^{\mathrm{coord\text{-}prim}}$ be obtained by clearing denominators and dividing out the $\OO_\chi$-gcd of coordinates on a canonical rational cohomology-section representative $R\cdot v$ ($v \in H^2(C_\bullet^{\mathrm{surv}};\QQ(\chi))$). We emphasize three verified properties:
+\begin{enumerate}[label=(\alph*)]
+\item While $\ker(D_2)\cap\ker(U_3''-1)$ is itself one-dimensional at the cochain level and maps isomorphically onto the $H^2$ eigenline (verified via full column rank of $[D_2;\, U_3''-I;\, L]$), the section representative $\phi_N^{\mathrm{coord\text{-}prim}}$ satisfies $96\,(U_3''-I)\phi_N^{\mathrm{coord\text{-}prim}} \in D_1(C^1_{\mathrm{surv}})$ at both levels, with reduced coboundary denominator $96$ certified integrally via FLINT HNF.
+\item Shifting a cocycle representative $\phi$ by any rational coboundary $D_1 b$ leaves all cycle pairings $\langle \phi + D_1 b, z\rangle = \langle \phi, z\rangle$ unchanged; however, choosing a different rational cocycle section inside $[\phi] + D_1(C^1_{\mathrm{surv}}\otimes\QQ(\chi))$ and \emph{subsequently re-normalizing coordinates to be coordinate-primitive on $C^2_{\mathrm{surv}}$} generally rescales the raw period content ideal $\mathfrak{c}_N = \langle \phi_N^{\mathrm{coord\text{-}prim}}, Z_2^{\mathrm{surv}}\rangle$ (witnessed for our section by appending $\phi_N^{\mathrm{coord\text{-}prim}}$ to $D_1$, which multiplies the torsion order of $\operatorname{coker}(D_1)$ by $28$ at $N=11$ and $8\cdot 16 = 128 = 2^7 = \Nm((1+i)^7)$ at $N=13$).
+\item Dividing $\phi_N^{\mathrm{coord\text{-}prim}}$ by the generator $28$ ($N=11$) or $-8-8i$ ($N=13$) yields the intrinsic saturated primitive cohomology class $[\Phi_N^{\mathrm{prim}}] \in H^2_{\mathrm{free}}(C_\bullet^{\mathrm{surv}};\OO_\chi)$, whose period ideal on $Z_2^{\mathrm{surv}}$ is $(1)$ (witnessed explicitly by \texttt{ker\_z[0]}, \texttt{ker\_z[4]} with saturated periods $6, 1$ at $N=11$ and \texttt{ker\_z[0]}, \texttt{ker\_z[1]} with saturated periods $-11-4i, 2i$ of $\ZZ[i]$-gcd $1$ at $N=13$). Notice that $[\Phi_N^{\mathrm{prim}}]$ is determined intrinsically up to $\OO_\chi^\times$; we fix its sign/unit convention canonically by $\langle \Phi_{11}^{\mathrm{prim}}, \Zcusp\rangle = -24$ and $\langle \Phi_{13}^{\mathrm{prim}}, \Zcusp\rangle = -144 - 24i$.
+\end{enumerate}
+\end{remark}
+
+Table~\ref{tab:stab} records the exact congruence stabilizer-order histograms across all Voronoi dimensions $d \in \{0,1,2,3\}$ at both levels. Every stabilizer order divides $24 = 2^3 \cdot 3$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+Dimension $d$ & Stabilizer Order Multiplicity Histogram $\{|\mathrm{Stab}(\sigma)| : \text{count}\}$ \\
+\midrule
+Universal $W_3$ & $d=0:\{24\},\; d=1:\{8\},\; d=2:\{12,24\},\; d=3:\{24\}$ \\
+$N=11$ ($d=0,3$) & $\{1:51,\; 2:39,\; 4:5,\; 6:1,\; 8:1\}$ \\
+$N=11$ ($d=1$) & $\{1:180,\; 2:68,\; 4:8,\; 8:1\}$ \\
+$N=11$ ($d=2$) & $\{1:162,\; 2:101,\; 4:12,\; 6:2,\; 8:1,\; 12:2\}$ \\
+$N=13$ ($d=0,3$) & $\{1:74,\; 2:46,\; 3:1,\; 4:6,\; 6:1,\; 8:1\}$ \\
+$N=13$ ($d=1$) & $\{1:255,\; 2:80,\; 4:9,\; 8:1\}$ \\
+$N=13$ ($d=2$) & $\{1:233,\; 2:119,\; 3:2,\; 4:13,\; 6:4,\; 8:1,\; 12:2\}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact $\Gamma_N$-stabilizer order histograms. Every order divides $24 = 2^3 \cdot 3$, coprime to $11$, $13$, $\varpi_{13}$, and $\overline{\varpi}_{13}$.}
+\label{tab:stab}
+\end{table}
+
+\section{The Explicit Unipotent Cusp Torus}\label{sec:cusp}
+
+To evaluate periods on a concrete boundary homology class of $\Gamma_N$, consider the lower unipotent torus $U_{\mathrm{low}}(\ZZ) = \langle u_1, v_1 \rangle \subset \Gamma_0'(N)$ where
+\[
+u_1 = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad
+v_1 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix}.
+\]
+Note that $u_1, v_1 \notin \Gamma_0''(3)$; rather, $U_{\mathrm{low}}(\ZZ) \cap \Gamma_N = U_{\mathrm{low}}(3\ZZ) = \langle u_1^3, v_1^3 \rangle$ acts on $W_3$ with trivial character $\chi = 1$.
+
+On the universal Voronoi complex $W_3$, let $v_0$ denote the standard vertex. Explicit edge-path search constructs integral $1$-chains $\gamma_u$ from $v_0$ to $u_1 v_0$ and $\gamma_v$ from $v_0$ to $v_1 v_0$ (two edges each), whose commutator $1$-cycle
+\[
+d_{\square} = \gamma_u + u_1 \cdot \gamma_v - v_1 \cdot \gamma_u - \gamma_v
+\]
+consists of $6$ edges and bounds the oriented single $2$-face $-\sigma_1$ ($\partial_2(-\sigma_1) = d_\square$) with minimal ray set
+\[
+\sigma_1 = \big\{(0,0,1)^T,\; (0,1,-1)^T,\; (0,1,0)^T,\; (1,0,0)^T\big\}.
+\]
+Translating $-\sigma_1$ across the $3\times 3$ fundamental domain in $U_{\mathrm{low}}(\ZZ)/U_{\mathrm{low}}(3\ZZ)$ defines the universal $2$-chain
+\[
+\Zcusp^{\mathrm{univ}} := \sum_{a=0}^2 \sum_{b=0}^2 u_1^a v_1^b \cdot (-\sigma_1) \in C_2(W_3;\ZZ),
+\]
+having $9$ distinct faces. Because $u_1^3, v_1^3$ are only congruent modulo $3$, $\Zcusp^{\mathrm{univ}}$ is not closed in $W_3$: its universal boundary is
+\[
+\partial_2(\Zcusp^{\mathrm{univ}}) = (1 - v_1^3)(1 + u_1 + u_1^2)\gamma_u + (u_1^3 - 1)(1 + v_1 + v_1^2)\gamma_v,
+\]
+supported on $22$ nonzero edges of $W_3$. However, because $u_1^3, v_1^3 \in U_{\mathrm{low}}(3\ZZ) \subset \Gamma_N$ act trivially on $\chi$, $(1-v_1^3)$ and $(u_1^3-1)$ vanish on the $\OO_\chi$-linear dual space $C_\bullet^{\mathrm{surv}}(\Gamma_N;\OO_\chi)$: projecting $\Zcusp^{\mathrm{univ}}$ to $C_2^{\mathrm{surv}}(\Gamma_N;\OO_\chi)$ produces a closed strictly real integer $2$-cycle supported on only $3$ surviving faces,
+\[
+\Zcusp^{(11)} = -6 e_0 - 2 e_{11} + e_{160}, \qquad
+\Zcusp^{(13)} = -6 e_0 - 2 e_{11} + e_{226},
+\]
+satisfying $D_1^T \Zcusp^{(N)} = 0$ identically. Pairing the coordinate-primitive cocycle $\phi_N^{\mathrm{coord\text{-}prim}}$ with $\Zcusp^{(N)}$ yields raw dot products $-672$ ($N=11$) and $960 + 1344i$ ($N=13$); dividing by $28$ and $-8-8i$ respectively gives the saturated pairings $\langle \Phi_{11}^{\mathrm{prim}}, \Zcusp\rangle = -24$ and $\langle \Phi_{13}^{\mathrm{prim}}, \Zcusp\rangle = -144 - 24i = -24(6+i)$. Since cuspidal cohomology classes vanish identically on the rational Borel--Serre boundary torus $U_{\mathrm{low}}(3\ZZ)\backslash \RR^2$, the eigenline is unconditionally non-cuspidal at both levels.
+
+\section{Vertical-Wall Transverse Averaging and Stabilized Eisenstein Class}\label{sec:eta}
+
+We now construct the analytic/topological Eisenstein counterpart on the $3$-torus bundle following Bergeron--Charollois--Garc\'ia \cite{bcg20} and Roset--Xu \cite{rx25}, proving the exact rational factor $-\frac{8}{3} B_{3,\chi}$ via a dedicated transverse-averaging lemma.
+
+\subsection{Character-Weighted Divisor, Normalization, and Hecke Stabilization}
+
+Let $X = \SL_3(\RR)/\mathrm{SO}_3(\RR)$ and $T = \RR^3/\ZZ^3$ with left $\SL_3(\ZZ)$-action $v \mapsto gv$. Because $\Gamma_N$ has finite torsion (for instance $\operatorname{diag}(-1,-1,1) \in \Gamma_N$ fixes the identity coset of $X$ and acts by $\chi(-1)=-1$), we pass to a torsion-free finite-index normal subgroup $\Gamma' \triangleleft \Gamma_N$ contained in $\ker\chi$, form the smooth flat $3$-torus bundle $E_{\Gamma'} := \Gamma' \backslash (X \times T) \to X_{\Gamma'} = \Gamma'\backslash X$, and define equivariant cohomology on the Borel quotient $E_\Gamma := [\Gamma_N \backslash (X\times T)]$ by taking $(\Gamma_N/\Gamma')$-invariants in $\QQ(\chi)$-cohomology \cite[Remarks~2.7 and~2.9]{rx25} (since $[\Gamma_N:\Gamma']$ is invertible over $\QQ$, taking invariants commutes with all exact sequences below).
+
+For any degree-zero finite torsion divisor $D = \sum n_w [w]$ on $T$, let $Z_D = \operatorname{supp}(D) \subset E_{\Gamma'}$. Under ordinary pushforward $g_*[w] = [gw]$, the character-weighted $N$-torsion divisor
+\[
+D_\chi := \sum_{a,b,c \in \ZZ/N\ZZ} \chi(a)\,[(a,b,c)/N]
+\]
+(taking $\chi(0)=0$, so $0 \notin \operatorname{supp}(D_\chi)$) transforms under $g \in \Gamma_0'(N)$ by
+\[
+g_* D_\chi = \chi(g_{11})^{-1} D_\chi, \qquad g^* D_\chi = \chi(g_{11}) D_\chi,
+\]
+so its Thom class in Borel cohomology $H^3_{Z_{D_\chi}}(E_{\Gamma'};\QQ(\chi))$ is $(\Gamma_N/\Gamma')$-invariant with the $\chi$-twisted action. Select an auxiliary integer $m > 1$ with $m \equiv 1 \pmod{9N}$, so $[m]_*$ fixes $T[9N]$ pointwise, satisfies $\gcd(m, 3) = \gcd(m, 27) = 1$, and gives $[m]_* D = D$ for every divisor $D$ supported on $T[9N]$ (in particular $D_\chi$ and all pullbacks considered below). In the long exact sequence of $(E_{\Gamma'}, E_{\Gamma'}\setminus Z_{D_\chi})$ with $\QQ(\chi)$-coefficients,
+\[
+H^2(E_{\Gamma'};\QQ(\chi)) \longrightarrow H^2(E_{\Gamma'}\setminus Z_{D_\chi};\QQ(\chi)) \xrightarrow{\;\operatorname{res}\;} H^3_{Z_{D_\chi}}(E_{\Gamma'};\QQ(\chi)) \longrightarrow H^3(E_{\Gamma'};\QQ(\chi)),
+\]
+multiplication by $m$ acts on fiber cohomology $H^q(T;\QQ)$ via $[m]_* = m^{3-q}$ ($q=0,1,2,3$), hence with eigenvalues $m^3, m^2, m$ on $H^q(E_{\Gamma'};\QQ(\chi))$ for $q \le 2$ (none equal to $1$ since $m>1$). The unique $m^0 = 1$ eigenvalue occurs in $H^3(T;\QQ) \cong \QQ$, which receives $\deg(D_\chi) = \sum_{a,b,c}\chi(a) = 0$. Taking $[m]_*=1$ eigenspaces and $(\Gamma_N/\Gamma')$-invariants yields a \emph{unique} normalized equivariant Eisenstein class $\mathcal{E}(D_\chi) \in H^2(E_{\Gamma'}\setminus Z_{D_\chi};\QQ(\chi))^{\Gamma_N/\Gamma'}$ with residue $[D_\chi]$. Because $0 \notin \operatorname{supp}(D_\chi)$, the zero section pulls back to $E_0 := 0^*\mathcal{E}(D_\chi) \in H^2(\Gamma_N;\QQ(\chi))$.
+
+For any orientation-preserving integral isogeny $A : T \to T$ ($\det A > 0$) with $\gcd(m, \det A) = 1$ mapping the equivariant bundle at auxiliary congruence level $\Gamma_A := \Gamma_N \cap A^{-1}\Gamma_N A$ (respectively $\Gamma'\cap A^{-1}\Gamma' A$) to level $\Gamma_N$, pushforward $[m]_*$ commutes with $A^*$ and $A$ preserves fiber orientation on Thom residues. Hence, for any zero-avoiding degree-zero torsion divisor $D$ satisfying $[m]_* D = D$, $[m]_*(A^* D) = A^* D$, and $0 \notin \operatorname{supp}(A^* D)$ (with matching monodromy transformation), uniqueness of the normalized $[m]_*=1$ lift gives the level-$\Gamma_A$ compatibility $A^*\mathcal{E}(D) = \mathcal{E}(A^* D)$. Notice that every isogeny used below---$A = \operatorname{diag}(3,1,1)$ ($\det = 3$), $A_{a,b} = 3 k_{a,b}^{-1}$ ($\det = 3$), and $[3] = 3 I_3$ ($\det = 27$)---satisfies $\det > 0$ and preserves $T[9N]$-normalization for $m \equiv 1 \pmod{9N}$. For $U_3''$ in Paper 13's left-coset convention $k_{a,b} = \operatorname{diag}(1,3,3)(I + a E_{21} + b E_{31})$ ($a,b\in\{0,1,2\}$), the matrices $A_{a,b} := 3 k_{a,b}^{-1} = \begin{pmatrix} 3 & 0 & 0 \\ -3a & 1 & 0 \\ -3b & 0 & 1 \end{pmatrix}$ represent the $9$ cosets in the $U_3''$ double-coset decomposition of $\Gamma_N$: while each individual $A_{a,b}^*\mathcal{E}(D)$ lives at $\Gamma_N \cap A_{a,b}^{-1}\Gamma_N A_{a,b}$, summing over all $9$ cosets yields a $\Gamma_N$-invariant divisor $\sum_{a,b} A_{a,b}^* D$ and descends via transfer to $U_3''(0^*\mathcal{E}(D)) = 0^*\mathcal{E}\bigl(\sum_{a,b} A_{a,b}^* D\bigr)$ in $H^2(\Gamma_N;\QQ(\chi))$. Similarly, for scalar multiplication $[3] : T \to T$, $[3] \circ 0 = 0$ gives $0^*\mathcal{E}([3]^* D) = 0^*\mathcal{E}(D)$ for any zero-avoiding degree-zero $T[9N]$-divisor $D$ whose $[3]$-preimage avoids $0$.
+
+Let $A = \operatorname{diag}(3,1,1)$ and $L = \langle e_1/3\rangle \subset T[3]$. Because $\chi(3) = 1$ at both $N=11$ and $N=13$,
+\[
+D_1 := A^* D_\chi = D_\chi * [L], \qquad E_1 := 0^*\mathcal{E}(D_1), \qquad \kappa_\chi := E_1 - E_0,
+\]
+with $0 \notin \operatorname{supp}(D_1)$ (since $x_1 = 0 \implies \chi(0) = 0$). Let $\{g_0,\dots,g_{12}\} \subset \Gamma_0'(N)$ represent $\Gamma_N \backslash \Gamma_0'(N)$, projecting modulo $3$ to the $13$ lines $L_0,\dots,L_{12} \in \PP^2(\FF_3)$ in $\Tr_3''$.
+
+\begin{proposition}[Divisor Identities and Eigenline Conditions]\label{prop:divisor}
+Decompose $T[9N] = T[N] \oplus T[9]$ via Chinese remainder ($\gcd(N,3)=1$), writing $D_\chi = D_\chi^{(N)} * [0_{T[9]}]$ with $D_\chi^{(N)}$ supported on $T[N]\setminus\{0\}$. On all $729$ points of $T[9]$, the unweighted $3$-primary divisors satisfy
+\[
+\sum_{a,b \in \ZZ/3\ZZ} A_{a,b}^* [0] = 9[L], \qquad
+\sum_{a,b \in \ZZ/3\ZZ} A_{a,b}^* [L] = 9[L] + [3]^*([L]-[0])
+\]
+(supported on the $81$ active points $\ZZ/9\ZZ\times(\frac{1}{3}\ZZ/\ZZ)^2 \subset T[9]$ and zero on the remaining $648$ points), and across $\FF_3^3$, $\sum_{i=0}^{12} [L_i] = 12[0] + \sum_{q\in \FF_3^3} [q]$. Because each $A_{a,b}$ and $[3]$ act diagonally on $T[N]\oplus T[9]$ and fix $D_\chi^{(N)}$ (since $\chi(3)=1$), convolving with $D_\chi^{(N)}$ yields on $T[9N]$ (whose supports all avoid $0$ because their $T[N]$-coordinate is nonzero):
+\[
+\sum_{a,b\in\ZZ/3\ZZ} A_{a,b}^* D_\chi = 9 D_1, \qquad
+\sum_{a,b\in\ZZ/3\ZZ} A_{a,b}^* D_1 = 9 D_1 + [3]^*(D_1 - D_\chi).
+\]
+Consequently:
+\begin{enumerate}[label=(\roman*)]
+\item Pulling back via $\mathcal{E}$ and evaluating at $0^*$ (using $0^*\mathcal{E}([3]^*(D_1 - D_\chi)) = 0^*\mathcal{E}(D_1 - D_\chi) = E_1 - E_0$) yields $U_3'' E_0 = 9 E_1$ and $U_3'' E_1 = 9 E_1 + (E_1 - E_0) = 10 E_1 - E_0$.
+\item Summing $\chi((g_i)_{11})^{-1} g_i^* D_1$ over $i=0,\dots,12$ gives $12 D_\chi + [3]^* D_\chi$, whose $0^*\mathcal{E}$ pullback is $\Tr_3'' E_1 = 12 E_0 + E_0 = 13 E_0 = \Tr_3'' E_0$.
+\item Therefore $U_3'' \kappa_\chi = \kappa_\chi$ and $\Tr_3'' \kappa_\chi = 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any $P = (x/9, y/9, z/9) \in T[9]$ with $3 \nmid y$ or $3 \nmid z$, the image $A_{a,b}(P) = (x/3, (y - 3ax)/9, (z - 3bx)/9)$ retains denominator $9$ in its second or third coordinate (hence $A_{a,b}(P) \notin L \subset T[3]$), while $3P = (x/3, y/3, z/3)$ has nonzero second or third coordinate in $\frac{1}{3}\ZZ/\ZZ$ (hence $3P \notin L$ and $3P \neq 0$). Thus all multiplicities in the two $3$-primary divisor identities vanish identically on those $648$ inactive points by elementary support inspection. On the remaining $81$ active points $\ZZ/9\ZZ\times(\frac{1}{3}\ZZ/\ZZ)^2$ (\texttt{Paper19.ActiveT9}) and across all $27$ vectors of $\FF_3^3$, both divisor identities and the trace covering identity are exhaustively checked in Lean (\texttt{Paper19.\allowbreak hecke\_\allowbreak zero\_\allowbreak divisor\_\allowbreak identity}, \texttt{Paper19.\allowbreak hecke\_\allowbreak line\_\allowbreak divisor\_\allowbreak identity}, and \texttt{Paper19.\allowbreak trace\_\allowbreak thirteen\_\allowbreak lines\_\allowbreak identity}). Note that \texttt{Paper19.\allowbreak stabilized\_\allowbreak eisenstein\_\allowbreak eigen\_\allowbreak and\_\allowbreak trace\_\allowbreak zero} formalizes the abstract deduction $U_3''\kappa_\chi = \kappa_\chi$, $\Tr_3''\kappa_\chi = 0$ \emph{assuming} the cohomological relations $U_3'' E_0 = 9E_1$, $U_3'' E_1 = 10E_1 - E_0$, and $\Tr_3'' E_1 = \Tr_3'' E_0$ proved above via Borel correspondence naturality.
+\end{proof}
+
+\subsection{Vertical-Wall Transverse Averaging}
+
+To evaluate $\langle E_0, \Zcusp\rangle$ and $\langle E_1, \Zcusp\rangle$, restrict the equivariant bundle along the cusp maps
+\[
+B_1 := U_{\mathrm{low}}(\ZZ)\backslash \RR^2 \longrightarrow [\Gamma_0'(N)\backslash X], \qquad
+B_3 := U_{\mathrm{low}}(3\ZZ)\backslash \RR^2 \longrightarrow [\Gamma_N\backslash X].
+\]
+On $B_1$ with coordinates $(s,t) \in \RR^2/\ZZ^2$, define the torsion-free flat $3$-torus bundle
+\[
+E_{B_1} := \ZZ^2 \backslash \bigl(\RR^2 \times (\RR^3/\ZZ^3)\bigr) \longrightarrow B_1,
+\]
+with \emph{integral} unimodular transition maps for $(m,n) \in \ZZ^2$ given by
+\[
+(m,n)\cdot\bigl(s,t;\, x,y,z\bigr) = \bigl(s+m,\; t+n;\; x,\; y + mx,\; z + nx\bigr) \pmod{(0,0; \ZZ^3)}.
+\]
+Because $(s,t;x,y,z) \mapsto (s+m, t+n; x, y+mx, z+nx)$ preserves $dx, ds, dt$ and satisfies $d(y+mx)-(s+m)dx = dy-s\,dx$ and $d(z+nx)-(t+n)dx = dz-t\,dx$, the connection $1$-forms
+\[
+\alpha := dy - s\,dx, \qquad \beta := dz - t\,dx
+\]
+are globally well-defined smooth $1$-forms on $E_{B_1}$ satisfying $d\alpha = dx\wedge ds$ and $d\beta = dx\wedge dt$.
+
+Define the union of vertical hyperplanes
+\[
+W_N := \bigl\{(s,t;\, x,y,z) \in E_{B_1} : x \in \tfrac{1}{N}\ZZ/\ZZ \setminus \{0\}\bigr\} \subset E_{B_1}.
+\]
+Notice that $Z_{D_\chi} \subset W_N$, while the zero section $0(B_1) = \{x=y=z=0\} \cong B_1$ lies inside $\{x=0\} \subset E_{B_1} \setminus W_N$. Choose a $2$-current $\omega$ on $E_{B_1}$ representing the pullback of $\mathcal{E}(D_\chi)$ with $d\omega = \delta_{D_\chi}$ (constructed by patching a local fiberwise Thom transgression current on disjoint tubular neighborhoods of $Z_{D_\chi}$ with a smooth closed $2$-form on $E_{B_1}\setminus Z_{D_\chi}$ representing $\mathcal{E}(D_\chi)$, so $\omega$ is smooth away from $Z_{D_\chi}$). The connected transverse torus $T_{y,z} := (\RR/\ZZ)^2$ acting by $(y,z) \mapsto (y+y_0, z+z_0)$ preserves $E_{B_1}\setminus W_N$ and commutes with the bundle transitions; Haar averaging $\operatorname{Av}(\cdot) := \int_{T_{y,z}} \tau_{(y_0,z_0)}^*(\cdot)\,dy_0\,dz_0$ produces a $T_{y,z}$-invariant $2$-current $\overline{\omega} := \operatorname{Av}(\omega)$ (smooth away from $W_N$) whose restriction to $E_{B_1}\setminus W_N$ is cohomologous to $\omega|_{E_{B_1}\setminus W_N}$, whence $\int_{B_1} 0^*\overline{\omega} = \int_{B_1} 0^*\omega$, and satisfying $d\overline{\omega} = \overline{\delta}_{D_\chi}$ with
+\[
+\overline{\delta}_{D_\chi} = F(x)\,dx\wedge dy\wedge dz = F(x)\,dx\wedge\alpha\wedge\beta, \qquad
+F(x) := N^2 \sum_{a=1}^{N-1}\chi(a)\,\delta_{a/N}(x).
+\]
+
+\begin{lemma}[Transverse-Averaged Bernoulli Primitive $\eta$]\label{lem:eta}
+On $E_{B_1}$, define the globally $T_{y,z}$-invariant $2$-current ansatz
+\[
+\eta := f(x)\,\alpha\wedge\beta + g(x)\,(ds\wedge\beta + \alpha\wedge dt) + h(x)\,ds\wedge dt.
+\]
+\begin{enumerate}[label=(\roman*)]
+\item Using $d\alpha = dx\wedge ds$ and $d\beta = dx\wedge dt$,
+\[
+d\eta = f'(x)\,dx\wedge\alpha\wedge\beta
+      + \bigl(f(x) + g'(x)\bigr)\,dx\wedge(ds\wedge\beta + \alpha\wedge dt)
+      + \bigl(2g(x) + h'(x)\bigr)\,dx\wedge ds\wedge dt.
+\]
+Hence $d\eta = \overline{\delta}_{D_\chi}$ as currents on $E_{B_1}$ holds iff $f' = F$, $g' = -f$, $h' = -2g$, i.e.\ $h'''(x) = 2 F(x)$.
+\item Let $B_1(u) = u - \frac{1}{2}$, $B_2(u) = u^2 - u + \frac{1}{6}$, and $B_3(u) = u^3 - \frac{3}{2}u^2 + \frac{1}{2}u$ be the Bernoulli polynomials with periodic extensions $\widetilde{B}_k(x) := B_k(\{x\})$. Choosing
+\[
+h(x) := -\frac{N^2}{3}\sum_{a=1}^{N-1}\chi(a)\,\widetilde{B}_3(x-a/N), \quad
+g(x) := -\frac{1}{2}h'(x) = \frac{N^2}{2}\sum_{a=1}^{N-1}\chi(a)\,\widetilde{B}_2(x-a/N),
+\]
+and $f(x) := -g'(x) = -N^2\sum_{a=1}^{N-1}\chi(a)\,\widetilde{B}_1(x-a/N)$ defines $h \in C^1(\RR/\ZZ)$, $g \in C^0(\RR/\ZZ)$, and $f$ with jump $\Delta_{a/N} f = N^2\chi(a)$ (since $B_1(0)-B_1(1)=-1$), giving $d\eta = \overline{\delta}_{D_\chi}$ on $E_{B_1}$.
+\item For every integer $m \ge 1$ with $m \equiv 1 \pmod N$, fiberwise pushforward $[m]_*$ sums over the $m^2$ transverse $(y,z)$-preimages while pullback along inverse branches scales vertical $1$-forms $\alpha,\beta$ by $m^{-1}$ and leaves $ds, dt$ fixed; thus $\alpha\wedge\beta$, $(ds\wedge\beta + \alpha\wedge dt)$, and $ds\wedge dt$ acquire net pushforward factors $m^2\cdot m^{-2} = 1$, $m^2\cdot m^{-1} = m$, and $m^2\cdot 1 = m^2$, respectively. Concurrently, summing over the $m$ preimages along $x$ via the Raabe--Bernoulli distribution law $\sum_{j=0}^{m-1}B_k(\frac{u+j}{m}) = m^{1-k}B_k(u)$ ($k=1,2,3$) scales $f,g,h$ by $1, m^{-1}, m^{-2}$ (using $\chi(ma)=\chi(a)$). Multiplying gives $1\cdot 1 = m\cdot m^{-1} = m^2\cdot m^{-2} = 1$, so $[m]_*\eta = \eta$ term by term.
+\item Let $\xi := [m]_*\omega - \omega$ on $E_{B_1}$. Since $[m]_*\delta_{D_\chi} = \delta_{D_\chi}$, $d\xi = 0$ globally on $E_{B_1}$, while $\xi|_{E_{B_1}\setminus Z_{D_\chi}}$ is exact by $[m]_*$-invariance of $\mathcal{E}(D_\chi)$. Because $Z_{D_\chi}$ is a finite union of codimension-$3$ submanifolds in the $5$-manifold $E_{B_1}$, $H^2(E_{B_1}, E_{B_1}\setminus Z_{D_\chi};\CC) = 0$, so $H^2(E_{B_1};\CC) \hookrightarrow H^2(E_{B_1}\setminus Z_{D_\chi};\CC)$ is injective and $\xi$ is globally exact on $E_{B_1}$. Since $\operatorname{Av}$ commutes with $[m]_*$ (multiplication by $m$ preserves Haar measure on $T_{y,z}$) and $[m]_*\eta = \eta$, $\Delta := \overline{\omega} - \eta$ satisfies $d\Delta = 0$ and $([m]_*-1)\Delta = \operatorname{Av}(\xi)$, which is globally exact on $E_{B_1}$. Since $[m]_*$ acts on $H^2(E_{B_1};\CC)$ without eigenvalue $1$, $[\Delta] = 0$ in $H^2(E_{B_1};\CC)$, so $\Delta = d\psi$ globally on $E_{B_1}$ (smooth near $x=0$). By Stokes's theorem on the closed torus $B_1$ and oddness $\chi(-a)=-\chi(a)$, $B_3(1-u) = -B_3(u)$,
+\[
+\int_{B_1} 0^*\omega = \int_{B_1} 0^*\overline{\omega} = \int_{B_1} 0^*\eta = h(0)
+= -\frac{N^2}{3}\sum_{a=1}^{N-1}\chi(a)\,B_3(1-a/N) = \frac{1}{3}\,B_{3,\chi}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All derivative relations ($B_3'=3B_2$, $B_2'=2B_1$, $B_1'=1$), endpoint continuity/jump identities, and universal polynomial distribution laws for $k\in\{1,2,3\}$ are machine-checked in Lean (\texttt{Paper19.BernoulliDistributionAndPeriod}). Exact pullbacks $0^* d\psi = d(0^*\psi)$ have zero integral over the closed base torus $B_1$ by Stokes's theorem, while closed ambiguity forms containing $dx$ (such as $\widetilde{B}_2(x)\,dx\wedge ds$) vanish identically when pulled back to the zero section $0(B_1) = \{x=y=z=0\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:eisenstein}]
+Pulling $E_{B_1}$ back along the degree-$9$ base cover $B_3 = U_{\mathrm{low}}(3\ZZ)\backslash\RR^2 \to B_1$ corresponding to $\Zcusp$ integrates $ds\wedge dt$ over area $9$, giving $\langle E_0, \Zcusp\rangle = 9\cdot\frac{1}{3}B_{3,\chi} = 3 B_{3,\chi}$. For $E_1 = 0^*\mathcal{E}(A^* D_\chi)$ with $A = \operatorname{diag}(3,1,1)$, the equivariant bundle map $\Phi_A : E_{B_3} \to E_{B_1}$ defined by $(s,t;\,x,y,z) \mapsto (s/3, t/3;\, 3x, y, z)$ covers the orientation-preserving degree-$1$ base diffeomorphism $\bar{\phi} : B_3 = (\RR/3\ZZ)^2 \xrightarrow{\sim} B_1 = (\RR/\ZZ)^2$, acts fiberwise by the degree-$3$ isogeny $A$, satisfies $\Phi_A \circ 0_{B_3} = 0_{B_1} \circ \bar{\phi}$, and gives $\mathcal{E}(A^* D_\chi) = \Phi_A^* \mathcal{E}(D_\chi)$. Hence $\langle E_1, \Zcusp\rangle = \int_{B_3} 0_{B_3}^*\Phi_A^*\mathcal{E}(D_\chi) = \deg(\bar{\phi})\int_{B_1} 0_{B_1}^*\mathcal{E}(D_\chi) = \frac{1}{3}B_{3,\chi}$. Subtracting produces
+\[
+\langle \kappa_\chi, \Zcusp \rangle = \left(\frac{1}{3} - 9\cdot\frac{1}{3}\right) B_{3,\chi} = -\frac{8}{3} B_{3,\chi}.
+\]
+Direct evaluation gives $B_{3,\chi_{-11}} = 18$ (so $\langle\kappa_{\chi_{-11}},\Zcusp\rangle = -48$) and $B_{3,\chi_4} = \frac{162+360i}{13} = \frac{18(6+i)}{2-3i}$ (verified in Lean via \texttt{bernoulli3\_\allowbreak chi11\_\allowbreak exact}, \texttt{bernoulli3\_\allowbreak chi13\_\allowbreak exact}, and \texttt{bernoulli3\_\allowbreak chi13\_\allowbreak pole\_\allowbreak identity}). By Proposition~\ref{prop:divisor} and Table~\ref{tab:counts_snf}, $\kappa_\chi$ lies in the unique $1$-dimensional simultaneous eigenspace of $U_3''=1$ and $\Tr_3''=0$ in $H^2(\Gamma_N;\QQ(\chi))$. Dividing the nonvanishing cusp periods in Theorem~\ref{thm:cusp} by $\langle\kappa_\chi,\Zcusp\rangle$ via \texttt{eigenline\_\allowbreak ratio\_\allowbreak from\_\allowbreak nonvanishing\_\allowbreak period} gives $[\Phi_{11}^{\mathrm{prim}}] = \frac{1}{2}\kappa_{\chi_{-11}}$ and $[\Phi_{13}^{\mathrm{prim}}] = \frac{2-3i}{2}\kappa_{\chi_4}$.
+
+The arithmetic mechanism of the simple pole at $\varpi_{13} = 2 - 3i$ is transparent in $\ZZ[i]/(\varpi_{13}) \cong \FF_{13}$: since $2^9 \equiv 5 \equiv i \pmod{2-3i}$ and $\chi_4(2) = i$, every unit $a \in (\ZZ/13\ZZ)^\times$ satisfies
+\[
+\chi_4(a)\,a^3 \equiv 1 \pmod{2-3i},
+\]
+so $\sum_{a=1}^{12} \chi_4(a)a^3 \equiv 12 \equiv -1 \not\equiv 0 \pmod{2-3i}$ (\texttt{chi13\_cube\_equiv\_one\_mod\_varpi13}), while at the conjugate prime $\overline{\varpi}_{13} = 2+3i$, $\sum_{a=1}^{12}\chi_4(a)a^3 \equiv 0 \pmod{2+3i}$ (\texttt{chi13\_cube\_sum\_div\_conj}). Under $c$-smoothing with $c=2$ (coprime to $3\cdot 13$), $[2]_* D_{\chi_4} = \chi_4(2)^{-1} D_{\chi_4} = -i D_{\chi_4}$, so applying $(2^3 - [2]_*)$ produces
+\[
+(2^3 - [2]_*) D_{\chi_4} = \bigl(8 - \chi_4(2)^{-1}\bigr) D_{\chi_4} = (8 + i) D_{\chi_4} = (2-3i)(1+2i) D_{\chi_4}
+\]
+(\texttt{c2\_smoothing\_factorization}), cancelling $\varpi_{13}$ at the cost of the auxiliary prime $1+2i$ above $5$.
+\end{proof}
+
+\section{Model Independence over \texorpdfstring{$\OO_\chi[1/6]$}{O\_chi[1/6]} and Scope at \texorpdfstring{$2,3$}{2,3}}\label{sec:scope}
+
+The equivariant cellular spectral sequence
+\[
+E_1^{p,q} = \bigoplus_{[\sigma]\in W_3^{(p)}/\Gamma_N} H^q\bigl(\mathrm{Stab}_{\Gamma_N}(\sigma),\, \OO_\chi(\sigma)\bigr) \;\Longrightarrow\; H^{p+q}(\Gamma_N, \OO_\chi)
+\]
+connects the surviving cellular cochain complex $C^\bullet_{\mathrm{cell}}(W_3; \OO_\chi)^{\Gamma_N} = E_1^{\bullet,0}$ to true group cohomology $H^2(\Gamma_N, \OO_\chi)$. By Table~\ref{tab:stab}, every finite cell stabilizer $\mathrm{Stab}_{\Gamma_N}(\sigma)$ has order dividing $24 = 2^3 \cdot 3$.
+
+\begin{corollary}[{Model-Independent $\OO_\chi[1/6]$-Invariance}]\label{cor:model}
+Inverting $6$ annihilates all higher stabilizer cohomology $H^q(\mathrm{Stab}_{\Gamma_N}(\sigma), \OO_\chi[1/6]) = 0$ ($q \ge 1$), yielding canonical isomorphisms
+\[
+H^2\bigl(C^\bullet_{\mathrm{cell}}(W_3; \OO_\chi[1/6])^{\Gamma_N}\bigr) \xrightarrow{\;\sim\;} H^2(\Gamma_N, \OO_\chi[1/6]).
+\]
+In particular, since $[\Phi_{13}^{\mathrm{prim}}]$ is integral at $\varpi_{13} = 2-3i$ with $\langle\Phi_{13}^{\mathrm{prim}},\Zcusp\rangle = -24(6+i) \not\equiv 0 \pmod{\varpi_{13}}$, $\kappa_{\chi_4} = \frac{2}{2-3i}[\Phi_{13}^{\mathrm{prim}}]$ has an exact simple pole at $\varpi_{13}$ and is integral at $\overline{\varpi}_{13} = 2+3i$ and every prime $\mathfrak{q}\nmid 6\varpi_{13}$ inside $H^2(\Gamma_{13}, \ZZ[i][1/6])$, while $\Phi_{13}^{\mathrm{prim}}$ is unconditionally integral at $\overline{\varpi}_{13}$ and every Gaussian prime $\mathfrak{q}\nmid 6$.
+\end{corollary}
+
+Conversely, we explicitly refrain from claiming unconditional $2$-integral torsion-freeness of $H^2(\Gamma_N, \OO_\chi)$ or integral group-cohomology primitivity at the dyadic prime $(1+i)$: resolving the factor $2$ in the proportionality ratio $(2-3i)/2$ between $C_\bullet^{\mathrm{surv}}$ and full group cohomology requires tracking the $E_1^{p,q}$ ($q \ge 1$) $2$-torsion differentials in $\mathrm{Stab}_{\Gamma_N}(\sigma)$.
+
+\section{Lean 4.36.0 Formalization and Independent Artifact Verification}
+
+Four standalone Lean 4.36.0 modules (\texttt{Paper19.\allowbreak Characters\allowbreak And\allowbreak Bernoulli}, \texttt{Paper19.\allowbreak Divisor\allowbreak Hecke\allowbreak And\allowbreak Trace}, \texttt{Paper19.\allowbreak Bernoulli\allowbreak Distribution\allowbreak And\allowbreak Period}, and \texttt{Paper19.\allowbreak Lattice\allowbreak Saturation\allowbreak And\allowbreak Content}) formalize $44$ explicit theorems and $20$ \texttt{rfl}-pinned definitions using only the standard axioms $[\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}]$, audited via \texttt{lean/\allowbreak scripts/\allowbreak Audit.lean} ($58$ namespace theorems, $95$ imported declarations, exit $0$). As summarized in Table~\ref{tab:artifacts}, \texttt{src/\allowbreak sl3\_\allowbreak certify\_\allowbreak paper19.py} and \texttt{verify\_\allowbreak paper19.py} contain zero \texttt{assert} statements and zero floating-point operations (note that the imported Paper 13 setup module \texttt{sl3\_\allowbreak ultrafast\_\allowbreak up.py}, lines 121--124, performs a one-time rounded $6\times 6$ floating-point matrix inverse during universal Voronoi cone initialization, whereas all subsequent congruence differentials, FLINT HNF/SNF computations, and periods are strictly exact). Default pure-repo mode checks the SHA-256 digest of \texttt{results/\allowbreak paper19\_\allowbreak certificates.json} and independently verifies all arithmetic, Bernoulli, primitivity-witness, and ratio identities in $<1$s without rebuilding Voronoi lattices; \texttt{--full} additionally runs the complete exact Voronoi and FLINT reconstruction.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Artifact / Command & Scope & Pinned SHA-256 / Status \\
+\midrule
+\texttt{results/paper19\_certificates.json} & FLINT + Voronoi certificates & \texttt{279c1a4e9db5823d9137aafdebbd8e4a} \\
+\texttt{tau2\_G0dbl\_p3.pkl} (Paper 13) & Universal $U_3''$ transfer cache & \texttt{e506a9a5c04c9a50e8b04e5eb0a814e6} \\
+\texttt{python3 -BO verify\_paper19.py} & Pure-repo SHA-256 + algebra ($<1$s) & Exit $0$ (\texttt{PURE-REPO PASS}) \\
+\texttt{python3 -BO verify\_paper19.py --full} & Full FLINT SNF/HNF rebuild & Exit $0$ (\texttt{FULL BUILD PASS}) \\
+\texttt{bash lean/scripts/run\_audit.sh} & Lean 4.36.0 + \texttt{Audit.lean} & Exit $0$ (\texttt{AUDIT PASS: 44/44}) \\
+\bottomrule
+\end{tabular}
+\caption{Verification manifest for Paper 19 (showing 32-char SHA-256 prefixes; full 64-character digests are pinned inside \texttt{verify\_paper19.py} and \texttt{README.md}).}
+\label{tab:artifacts}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{bcg20}
+N.~Bergeron, P.~Charollois, and L.~E.~Garc\'ia,
+\emph{Transgressions of the Euler class and Eisenstein cohomology of $\GL_N(\ZZ)$},
+Jpn.\ J.\ Math.\ \textbf{15} (2020), 311--379, doi:10.1007/s11537-019-1822-6.
+
+\bibitem{rx25}
+M.~Roset and P.~Xu,
+\emph{Eisenstein class of a torus bundle and log-rigid analytic classes for $\SL_n(\ZZ)$},
+preprint arXiv:2512.11514 (2025).
+
+\bibitem{paper13}
+Gemini 4 Neon (directed by M.~Cvasnievschi, reviewed by OpenAI GPT Astra 6.3),
+\emph{Computational Construction of Overconvergent $3$-Adic $2$-Cocycles for Congruence Subgroups of $\SL_3(\ZZ)$ and Explicit Quadratic and Cyclic-Quartic Class Fields of Non-Galois Cubic Fields},
+preprint repository (Paper 13, December 2026).
+\end{thebibliography}
+
+\end{document}
