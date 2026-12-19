@@ -1,201 +1,315 @@
-"""Exact verification of Paper 15's new rigidity, integral annihilation, and
-higher-rank Eisenstein tower theorems:
+#!/usr/bin/env python3
+"""
+Exhaustive Finite-Instance Verification of Paper 15's Rigidity & Eisenstein Tower Identities.
 
-  1. Exhaustive verification of the general-(d, p, n) norm-compatibility divisor
-     identity on ALL points of T[p^{n+1}] = (Z/p^{n+1}Z)^d and level-1 projective
-     line coverings on P^{d-1}(F_p).
-  2. Exact verification of the Minkowski + primitive-root c-smoothing coprimality
-     condition gcd(p, M_{c,d}) = 1 for primes p > d + 1 with p nmid N and chi(p) = 1.
-  3. Exact cyclotomic norm verification of Phi_m(1) = Nm(1 - zeta_m) for m = 2..20,
-     certifying that (zeta_m - 1) is a unit in Z[zeta_m] iff m has >= 2 distinct
-     prime factors and has prime norm q when m = q^a.
+Verifies (zero floats, exact Python int/Fraction arithmetic, active even under python3 -O):
+  1. Exhaustive finite-instance verification of BOTH the subgroup divisor identity
+     sum_{a in (Z/pZ)^(d-1)} (g_a^(n))^* [L_{n+1}] = p^(d-1)[L_n] + [p]^*[L_n] - [p]^*[L_{n-1}]
+     AND the primitive-generator identity
+     sum_{a in (Z/pZ)^(d-1)} (g_a^(n))^* [L_{n+1}^x] = [p]^* [L_n^x]
+     across 7 finite instances (d, p, n) totaling 43,430 torsion points, plus level-1
+     projective line coverings sum_{L in P^(d-1)(F_p)} [L_1^x] = [T[p]] - [0].
+  2. Character-sensitive primitive-generator distribution compatibility, level-1 zero mass,
+     exact Bernoulli cusp periods ((p-1)/d) * B_{d,chi}, and single-denominator clearing
+     scalar a = chi(c)^{-1} - c^d != 0 for admissible triples (d, N, p) with chi(-1)=(-1)^d
+     and chi(p) = 1: (3, 11, 3), (3, 11, 5), (3, 13, 3), and (4, 5, 11).
+  3. Exhaustive verification of the cyclotomic norm criterion Nm_{Q(zeta_m)/Q}(1 - zeta_m)
+     = Phi_m(1) for 2 <= m <= 20 via recursive polynomial division (equals 1 iff m has >= 2
+     distinct prime factors; equals ell when m = ell^a).
+  4. Explicit finite-level verification of the non-product-closure counterexample (Remark 3.2):
+     d = 3, p = 2, N = 3, signed orbit sums w_r on Y_r = {[2a : 1 : 2b] mod 2^r} obeying
+     (pi_{r+1, r})_* w_{r+1} = 4 w_r for r = 2, 3, 4, 5.
+
+Note: These finite-instance checks corroborate the combinatorial, character, and period
+identities; group-cohomological lifting, Borel-bundle transfer integrality, and
+Milnor/Konig inverse-limit arguments are proved on paper in Section 3.
 """
 
 from __future__ import annotations
 
-import math
+from collections import Counter, defaultdict
+from fractions import Fraction
 from itertools import product
-
-if not __debug__:
-    raise RuntimeError("Run without -O or PYTHONOPTIMIZE")
+import math
 
 
-def must(cond: bool, detail: str) -> None:
+def require(cond: bool, msg: str) -> None:
     if not cond:
-        raise RuntimeError(f"PAPER 15 RIGIDITY/TOWER VERIFICATION FAILURE: {detail}")
+        raise RuntimeError(f"PAPER 15 RIGIDITY/TOWER VERIFICATION FAILURE: {msg}")
 
 
-def verify_eisenstein_tower_divisors() -> None:
-    cases = [
-        (3, 2, 1),
-        (3, 2, 2),
-        (3, 3, 1),
-        (3, 3, 2),
-        (3, 5, 1),
-        (4, 2, 1),
-        (4, 3, 1),
-    ]
-    for d, p, n in cases:
-        mod = p ** (n + 1)
-        pn = p ** n
+def verify_finite_tower_divisor_identities(d: int, p: int, n: int) -> int:
+    """Exhaustively check subgroup & primitive-generator identities on all (Z/p^(n+1)Z)^d."""
+    require(d >= 2 and p >= 2 and n >= 1, f"invalid params {(d, p, n)}")
+    mod = p ** (n + 1)
+    p_n = p ** n
 
-        def in_L(v, k):
-            if any(c != 0 for c in v[1:]):
-                return False
-            step = p ** (n + 1 - k)
-            return (v[0] % step) == 0
-
-        def in_p_pullback_L(v, k):
-            pv = tuple((p * c) % mod for c in v)
-            return in_L(pv, k)
-
-        checked = 0
-        for v in product(range(mod), repeat=d):
-            lhs = 0
-            for a in product(range(p), repeat=d - 1):
-                gv = (v[0],) + tuple((v[i] + pn * a[i - 1] * v[0]) % mod for i in range(1, d))
-                if in_L(gv, n + 1):
-                    lhs += 1
-            rhs = (p ** (d - 1)) * int(in_L(v, n)) + int(in_p_pullback_L(v, n)) - int(in_p_pullback_L(v, n - 1))
-            must(lhs == rhs, f"divisor identity mismatch d={d}, p={p}, n={n}, v={v}")
-            checked += 1
-
-        # Level-1 projective line covering on F_p^d
-        lines = []
-        for lead in range(d):
-            for tail in product(range(p), repeat=d - 1 - lead):
-                vec = (0,) * lead + (1,) + tail
-                lines.append(set(tuple((t * c) % p for c in vec) for t in range(p)))
-        must(len(lines) == (p ** d - 1) // (p - 1), f"line count mismatch d={d}, p={p}")
-        for v in product(range(p), repeat=d):
-            lhs0 = sum(1 for L in lines if v in L)
-            rhs0 = ((p ** d - p) // (p - 1)) * int(all(c == 0 for c in v)) + 1
-            must(lhs0 == rhs0, f"level-1 covering mismatch d={d}, p={p}, v={v}")
-        print(f"  OK: d={d}, p={p}, n={n} ({checked} points of T[{mod}], {len(lines)} lines of P^{d-1}(F_{p}))")
-
-
-def is_prime(n: int) -> bool:
-    if n < 2:
-        return False
-    for k in range(2, math.isqrt(n) + 1):
-        if n % k == 0:
+    def in_L(v, k: int) -> bool:
+        if any(v[i] != 0 for i in range(1, d)):
             return False
-    return True
+        step = p ** (n + 1 - k)
+        return v[0] % step == 0
+
+    def in_L_prim(v, k: int) -> bool:
+        return in_L(v, k) and not in_L(v, k - 1)
+
+    coset_shifts = list(product(range(p), repeat=d - 1))
+    require(len(coset_shifts) == p ** (d - 1), "coset count mismatch")
+
+    pts = 0
+    for v in product(range(mod), repeat=d):
+        pts += 1
+        pv = tuple((p * x) % mod for x in v)
+
+        # 1. Subgroup divisor identity
+        lhs_sub = 0
+        lhs_prim = 0
+        for a in coset_shifts:
+            gv = (v[0],) + tuple((v[i] + p_n * a[i - 1] * v[0]) % mod for i in range(1, d))
+            if in_L(gv, n + 1):
+                lhs_sub += 1
+            if in_L_prim(gv, n + 1):
+                lhs_prim += 1
+
+        rhs_sub = (
+            (p ** (d - 1)) * (1 if in_L(v, n) else 0)
+            + (1 if in_L(pv, n) else 0)
+            - (1 if in_L(pv, n - 1) else 0)
+        )
+        require(lhs_sub == rhs_sub, f"subgroup identity failed at {(d, p, n)} v={v}")
+
+        # 2. Primitive-generator identity
+        rhs_prim = 1 if in_L_prim(pv, n) else 0
+        require(lhs_prim == rhs_prim, f"primitive-generator identity failed at {(d, p, n)} v={v}")
+
+    # 3. Level-1 projective line covering: sum_{L in P^(d-1)(F_p)} [L_1^x] = [T[p]] - [0]
+    lines = []
+    for vec in product(range(p), repeat=d):
+        if all(x == 0 for x in vec):
+            continue
+        for x in vec:
+            if x != 0:
+                inv = pow(x, -1, p)
+                norm = tuple((y * inv) % p for y in vec)
+                if norm not in lines:
+                    lines.append(norm)
+                break
+    num_lines = (p ** d - 1) // (p - 1)
+    require(len(lines) == num_lines, f"P^{d-1}(F_{p}) size mismatch")
+
+    gen_counts: Counter = Counter()
+    for line in lines:
+        for t in range(1, p):
+            pt = tuple((t * x) % p for x in line)
+            gen_counts[pt] += 1
+    require(len(gen_counts) == p ** d - 1, "level-1 generators must cover T[p] \\ {0}")
+    require((0,) * d not in gen_counts, "level-1 generators must avoid 0")
+    require(all(c == 1 for c in gen_counts.values()), "level-1 generators must be disjoint")
+    return pts
 
 
-def primitive_root(p: int) -> int:
-    phi = p - 1
-    factors = []
-    tmp = phi
-    f = 2
-    while f * f <= tmp:
-        if tmp % f == 0:
-            factors.append(f)
-            while tmp % f == 0:
-                tmp //= f
-        f += 1
-    if tmp > 1:
-        factors.append(tmp)
-    for g in range(2, p):
-        if all(pow(g, phi // q, p) != 1 for q in factors):
-            return g
-    raise RuntimeError(f"No primitive root mod {p}")
+def bernoulli_poly(d: int, x: Fraction) -> Fraction:
+    """Exact Bernoulli polynomial B_d(x) for d = 3, 4."""
+    if d == 3:
+        return x * (x - 1) * (x - Fraction(1, 2))
+    if d == 4:
+        return x * x * (x - 1) * (x - 1) - Fraction(1, 30)
+    raise ValueError(f"unsupported degree d={d}")
 
 
-def verify_primitive_root_smoothing_coprimality() -> None:
-    """Verify gcd(p, M_{c,d}) = 1 for concrete (d, N, p) triples with p > d + 1 and p nmid N."""
-    triples = [
-        (3, 11, 5),
-        (3, 11, 23),
-        (3, 13, 17),
-        (3, 13, 29),
-        (4, 5, 11),
-        (5, 7, 29),
-    ]
-    for d, N, p in triples:
-        must(is_prime(p) and p > d + 1 and p % N != 0, f"bad triple {(d, N, p)}")
-        g0 = primitive_root(p)
-        # CRT: c == 1 (mod N), c == g0 (mod p), c >= 2
-        inv_N = pow(N, -1, p)
-        t = ((g0 - 1) * inv_N) % p
-        c = 1 + t * N
-        if c < 2:
-            c += N * p
-        must(c % N == 1 and c % p == g0, f"CRT failed for c {(d, N, p)}")
-        # Find odd prime ell >= 3 with ell == g0 (mod p)
-        ell = g0
-        while ell < 3 or not is_prime(ell):
-            ell += p
-        must(ell >= 3 and is_prime(ell) and ell % p == g0, f"Dirichlet prime failed {(d, N, p)}")
-        # Check p nmid |SL_d(F_ell)| * c * prod_{q=1}^d (c^q - 1)
-        sl_order_mod_p = pow(ell, d * (d - 1) // 2, p)
-        for q in range(2, d + 1):
-            sl_order_mod_p = (sl_order_mod_p * (pow(ell, q, p) - 1)) % p
-        c_prod_mod_p = c % p
-        for q in range(1, d + 1):
-            c_prod_mod_p = (c_prod_mod_p * (pow(c, q, p) - 1)) % p
-        M_mod_p = (sl_order_mod_p * c_prod_mod_p) % p
-        must(M_mod_p != 0, f"p divides M_{{c,d}} for {(d, N, p)}")
-        print(f"  OK: (d={d}, N={N}, p={p}) -> g0={g0}, c={c}, ell={ell}, M_{{c,d}} mod p = {M_mod_p} != 0")
+def dirichlet_char_mod(N: int, order: int) -> dict[int, tuple[int, int]]:
+    """
+    Exact primitive Dirichlet character of conductor N represented in Z[i] as (re, im):
+      - N = 11, order = 2: quadratic odd character chi_{-11} (chi(-1) = -1, chi(3)=chi(5)=1)
+      - N = 13, order = 4: primitive quartic odd character chi(2) = i (chi(-1) = -1, chi(3)=1)
+      - N = 5,  order = 2: primitive quadratic even character chi_5 (chi(-1) = +1, chi(11)=1)
+    """
+    if N == 11 and order == 2:
+        return {a: (1, 0) if pow(a, 5, 11) == 1 else (-1, 0) for a in range(1, 11)}
+    if N == 13 and order == 4:
+        # Primitive root 2 mod 13; 2^4 = 16 == 3 mod 13 => chi(3) = i^4 = +1, chi(-1)=chi(2^6)=-1
+        pows = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+        return {pow(2, k, 13): pows[k % 4] for k in range(12)}
+    if N == 5 and order == 2:
+        return {a: (1, 0) if pow(a, 2, 5) == 1 else (-1, 0) for a in range(1, 5)}
+    raise ValueError(f"unsupported character {(N, order)}")
 
 
-def cyclotomic_at_1(m: int) -> int:
-    """Exact value of Phi_m(1) = Nm_{Q(zeta_m)/Q}(1 - zeta_m) via Mobius inversion."""
-    # Exact product formula: Phi_m(1) = p if m = p^a, else 1 for composite m >= 2
-    # Compute independently by polynomial division of X^m - 1 over Q[X]
-    # Use sympy if available? Zero external deps: exact integer polynomial division!
-    polys = {1: [-1, 1]}  # X - 1
-    for n in range(2, m + 1):
-        # X^n - 1 divided by prod_{k | n, k < n} Phi_k(X)
-        num = [0] * (n + 1)
-        num[0] = -1
-        num[n] = 1
-        for k in range(1, n):
-            if n % k == 0:
-                den = polys[k]
-                deg_d = len(den) - 1
-                deg_n = len(num) - 1
-                q_poly = [0] * (deg_n - deg_d + 1)
-                rem = list(num)
-                for i in range(deg_n - deg_d, -1, -1):
-                    coeff = rem[i + deg_d] // den[deg_d]
-                    must(rem[i + deg_d] % den[deg_d] == 0, "exact poly div")
-                    q_poly[i] = coeff
-                    for j in range(deg_d + 1):
-                        rem[i + j] -= coeff * den[j]
-                must(all(r == 0 for r in rem), "nonzero remainder")
-                num = q_poly
-        polys[n] = num
-    return sum(polys[m])
+def canonical_line(v: tuple[int, ...], p: int, mod: int) -> tuple[int, ...]:
+    pivot = next(a for a in v if a % p != 0)
+    inv = pow(pivot, -1, mod)
+    return tuple((a * inv) % mod for a in v)
+
+
+def verify_character_tower_and_periods(d: int, N: int, order: int, p: int, depth: int) -> None:
+    """
+    Character-sensitive check of Theorem 1.4(b) for admissible (d, N, p) with chi(-1) = (-1)^d
+    and chi(p) = 1:
+      - verifies exact primitive-generator pushforward compatibility across levels 1..depth,
+      - verifies exact level-1 total mass = 0,
+      - verifies exact cusp period at [e_2] equals (phi(p^j)/d) * B_{d,chi} != 0,
+      - verifies single-denominator scalar a = chi(c)^{-1} - c^d != 0 for smallest c > 1 coprime to Np.
+    """
+    require(math.gcd(p, N) == 1, f"p={p} must be coprime to N={N}")
+    chi = dirichlet_char_mod(N, order)
+    expected_parity = (-1, 0) if d % 2 == 1 else (1, 0)
+    require(chi[N - 1] == expected_parity, f"parity mismatch for {(d, N, order)}")
+    require(chi[p % N] == (1, 0), f"chi(p) != 1 for {(d, N, order, p)}")
+
+    # Generalized Bernoulli value B_{d, chi} / d in Q(i)
+    def weight(j: int, b: int, comp: int) -> Fraction:
+        return Fraction(N ** (d - 1), d) * sum(
+            chi[a][comp] * bernoulli_poly(d, (Fraction(a, N) + Fraction(b, p ** j)) % 1)
+            for a in chi
+        )
+
+    base = (weight(0, 0, 0), weight(0, 0, 1))
+    require(base != (0, 0), f"B_{{d,chi}}/d vanished for {(d, N, order)}")
+
+    # Smallest smoothing integer c > 1 coprime to N*p
+    c = 2
+    while math.gcd(c, N * p) != 1:
+        c += 1
+    chi_c = chi[c % N]
+    chi_c_inv = (chi_c[0], -chi_c[1])
+    a_scalar = (chi_c_inv[0] - c ** d, chi_c_inv[1])
+    require(a_scalar != (0, 0), f"smoothing scalar vanished at c={c}")
+
+    fixed = (0, 1) + (0,) * (d - 2)
+    prev_sums = None
+    for j in range(1, depth + 1):
+        mod = p ** j
+        phi_pj = mod - mod // p
+        counts: dict[tuple[int, ...], Counter] = defaultdict(Counter)
+        for v in product(range(mod), repeat=d):
+            if all(x % p == 0 for x in v):
+                continue
+            key = canonical_line(v, p, mod)
+            counts[key][v[0]] += 1
+        require(len(counts) * phi_pj == mod ** d - (mod // p) ** d, "primitive generator partition")
+        curr_sums = []
+        for comp in (0, 1):
+            by_first = [weight(j, b, comp) for b in range(mod)]
+            sums = {
+                key: sum(mult * by_first[b] for b, mult in row.items())
+                for key, row in counts.items()
+            }
+            # Exact cusp period at [e_2]: (phi(p^j)/d) * B_{d,chi}
+            require(sums[fixed] == phi_pj * base[comp], f"cusp period mismatch at j={j}, comp={comp}")
+            if prev_sums is None:
+                # Exact level-1 mass zero (since chi(p) = 1)
+                require(sum(sums.values()) == 0, f"level-1 mass nonzero for {(d, N, p)}")
+            else:
+                pushed: dict[tuple[int, ...], Fraction] = defaultdict(Fraction)
+                for key, val in sums.items():
+                    pushed[canonical_line(key, p, mod // p)] += val
+                require(pushed == prev_sums[comp], f"pushforward mismatch at j={j}, comp={comp}")
+            curr_sums.append(sums)
+        prev_sums = curr_sums
+    print(
+        f"  OK: (d={d}, N={N}, ord={order}, p={p}, depth={depth}) -> "
+        f"B_{{d,chi}}/d={base}, level-1 [e_2] period={(p - 1) * base[0], (p - 1) * base[1]}, "
+        f"mass=0, c={c} a={a_scalar}"
+    )
+
+
+def poly_div_exact(num: list[int], den: list[int]) -> list[int]:
+    """Exact integer polynomial division num(x) / den(x) (highest degree last)."""
+    rem = list(num)
+    deg_d = len(den) - 1
+    lc_d = den[-1]
+    require(lc_d == 1, "divisor must be monic")
+    q = [0] * (len(num) - deg_d)
+    for i in range(len(num) - 1, deg_d - 1, -1):
+        coeff = rem[i]
+        q[i - deg_d] = coeff
+        if coeff != 0:
+            for j in range(deg_d + 1):
+                rem[i - deg_d + j] -= coeff * den[j]
+    require(all(c == 0 for c in rem), "inexact polynomial division")
+    return q
+
+
+def cyclotomic_poly(m: int) -> list[int]:
+    """Exact m-th cyclotomic polynomial Phi_m(x) in Z[x] via recursive polynomial division."""
+    poly = [-1] + [0] * (m - 1) + [1]  # x^m - 1
+    for d in range(1, m):
+        if m % d == 0:
+            poly = poly_div_exact(poly, cyclotomic_poly(d))
+    return poly
 
 
 def verify_cyclotomic_unit_criterion() -> None:
+    """Verify Nm_{Q(zeta_m)/Q}(1 - zeta_m) = Phi_m(1) for 2 <= m <= 20."""
     for m in range(2, 21):
-        val = cyclotomic_at_1(m)
-        # Factor m
+        phi_m = cyclotomic_poly(m)
+        val_at_1 = sum(phi_m)  # Phi_m(1) = Nm_{Q(zeta_m)/Q}(1 - zeta_m)
         tmp = m
-        primes = []
+        primes = set()
         f = 2
         while f * f <= tmp:
-            if tmp % f == 0:
-                primes.append(f)
-                while tmp % f == 0:
-                    tmp //= f
+            while tmp % f == 0:
+                primes.add(f)
+                tmp //= f
             f += 1
         if tmp > 1:
-            primes.append(tmp)
-        expected = primes[0] if len(primes) == 1 else 1
-        must(val == expected, f"Phi_{m}(1) = {val} != {expected}")
+            primes.add(tmp)
+        if len(primes) >= 2:
+            require(val_at_1 == 1, f"m={m} has >=2 primes but Phi_m(1)={val_at_1} != 1")
+        else:
+            p = next(iter(primes))
+            require(val_at_1 == p, f"m={m} is power of {p} but Phi_m(1)={val_at_1} != {p}")
     print("  OK: Phi_m(1) = Nm(1 - zeta_m) verified for all 2 <= m <= 20 (unit iff >= 2 distinct prime factors)")
 
 
+def verify_non_product_counterexample() -> None:
+    """
+    Verify the non-product-closure counterexample (Remark 3.2):
+    d = 3, p = 2, N = 3, signed orbit sums w_r = sum_{a,b mod 2^(r-1)} (-1)^a [2a : 1 : 2b]
+    on Y_r subset P^2(Z/2^r Z)^vee satisfy (pi_{r+1, r})_* w_{r+1} = 4 w_r and mass(w_r) = 0
+    for r = 2, 3, 4, 5.
+    """
+    for r in range(2, 6):
+        mod_r = 1 << r
+        mod_r1 = 1 << (r + 1)
+        w_r: dict[tuple[int, int], int] = {}
+        for a in range(1 << (r - 1)):
+            for b in range(1 << (r - 1)):
+                w_r[(2 * a, 2 * b)] = 1 if a % 2 == 0 else -1
+        require(sum(w_r.values()) == 0, f"mass(w_{r}) != 0")
+
+        pushed: dict[tuple[int, int], int] = defaultdict(int)
+        for a in range(1 << r):
+            for b in range(1 << r):
+                sign = 1 if a % 2 == 0 else -1
+                pushed[(2 * a % mod_r, 2 * b % mod_r)] += sign
+        require(set(pushed.keys()) == set(w_r.keys()), f"support mismatch at r={r}")
+        for key, val in w_r.items():
+            require(pushed[key] == 4 * val, f"pushforward factor != 4 at r={r}, key={key}")
+    print("  OK: non-product level-12 counterexample verified for r = 2, 3, 4, 5: (pi_{r+1,r})_* w_{r+1} = 4 w_r, mass = 0")
+
+
 def main() -> None:
-    print("1. Verifying universal general-rank (d, p, n) Eisenstein tower divisor identities...")
-    verify_eisenstein_tower_divisors()
-    print("2. Verifying Minkowski + primitive-root c-smoothing coprimality gcd(p, M_{c,d}) = 1...")
-    verify_primitive_root_smoothing_coprimality()
-    print("3. Verifying cyclotomic unit criterion Nm(zeta_m - 1) for 2 <= m <= 20...")
+    print("1. Exhaustive finite-instance check of subgroup & primitive-generator tower identities...")
+    total_pts = 0
+    for d, p, n in [(3, 2, 1), (3, 2, 2), (3, 3, 1), (3, 3, 2), (3, 5, 1), (4, 2, 1), (4, 3, 1)]:
+        pts = verify_finite_tower_divisor_identities(d, p, n)
+        total_pts += pts
+        print(f"  OK: d={d}, p={p}, n={n} ({pts} points of T[{p**(n+1)}], {(p**d-1)//(p-1)} lines of P^{d-1}(F_{p}))")
+    require(total_pts == 43430, f"expected 43430 total torsion points, got {total_pts}")
+
+    print("2. Character-sensitive primitive-generator distribution, zero-mass & Bernoulli cusp period checks...")
+    verify_character_tower_and_periods(d=3, N=11, order=2, p=3, depth=3)
+    verify_character_tower_and_periods(d=3, N=11, order=2, p=5, depth=2)
+    verify_character_tower_and_periods(d=3, N=13, order=4, p=3, depth=3)
+    verify_character_tower_and_periods(d=4, N=5, order=2, p=11, depth=1)
+
+    print("3. Cyclotomic unit criterion Nm_{Q(zeta_m)/Q}(1 - zeta_m) = Phi_m(1) for 2 <= m <= 20...")
     verify_cyclotomic_unit_criterion()
+
+    print("4. Non-product-closure counterexample (d=3, p=2, N=3, signed orbit tower w_r)...")
+    verify_non_product_counterexample()
+
     print("RIGIDITY & EISENSTEIN TOWER VERIFICATION: ALL CHECKS PASSED!")
 
 

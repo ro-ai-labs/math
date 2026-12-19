@@ -90,7 +90,7 @@ def expectedTheorems : List Name := [
   `Paper15.d23_q59_and_q107_p3_period_certificates,
   `Paper15.d23_q107_sl3_cup_product_mod81,
   `Paper15.d23_q107_p5_period_certificate,
-  -- IntegralRigidityAndTower (9)
+  -- IntegralRigidityAndTower (10)
   `Paper15.central_scalar_integral_annihilation,
   `Paper15.central_scalar_integral_coboundary_of_isUnit,
   `Paper15.central_scalar_integral_uniqueness,
@@ -99,6 +99,7 @@ def expectedTheorems : List Name := [
   `Paper15.eisenstein_primitive_generator_tower_identity,
   `Paper15.eisenstein_tower_cores_compatible,
   `Paper15.eisenstein_level_one_mass_zero,
+  `Paper15.eisenstein_primitive_cusp_period_nonzero,
   `Paper15.eisenstein_cusp_period_nonzero
 ]
 
@@ -349,6 +350,12 @@ example {G R M : Type*} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
     Paper15.IsCoboundary act f :=
   Paper15.central_scalar_integral_coboundary_of_isUnit hlin hf hcent hu hc
 
+example {G R M : Type*} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+    [NoZeroSMulDivisors R M] {act : G → M → M} {c : G} {ζ : R} (hζ : ζ ≠ 1)
+    (hc : ∀ x : M, act c x = ζ • x) {b₁ b₂ : M}
+    (h : ∀ g : G, act g b₁ - b₁ = act g b₂ - b₂) : b₁ = b₂ :=
+  Paper15.central_scalar_integral_uniqueness hζ hc h
+
 example {G W : Type*} [Group G] [AddCommGroup W] {act : G → W → W}
     (hact : Paper15.LeftActionProps G W act)
     (htf : ∀ (n : ℕ) (w : W), n ≠ 0 → n • w = 0 → w = 0)
@@ -376,6 +383,23 @@ example (d p n : ℕ) [Fact (Nat.Prime p)] (hn : 1 ≤ n)
     (if Paper15.inPullbackLine d p n n x0 xt ∧ ¬ Paper15.inPullbackLine d p n (n - 1) x0 xt then 1 else 0) :=
   Paper15.eisenstein_primitive_generator_tower_identity d p n hn x0 xt
 
+example {M : Type*} [AddCommGroup M] (cores : M →+ M) (q : ℤ)
+    (E_prev E_curr E_next : M)
+    (hnext : cores E_next = q • E_curr + (E_curr - E_prev))
+    (hcurr : cores E_curr = q • E_curr) :
+    cores (E_next - E_curr) = E_curr - E_prev :=
+  Paper15.eisenstein_tower_cores_compatible cores q E_prev E_curr E_next hnext hcurr
+
+example {M : Type*} [AddCommGroup M] (cores₁ : M →+ M) (m : ℤ) (E₀ E₁ : M)
+    (hE₁ : cores₁ E₁ = m • E₀ + E₀) (hE₀ : cores₁ E₀ = (m + 1) • E₀) :
+    cores₁ (E₁ - E₀) = 0 :=
+  Paper15.eisenstein_level_one_mass_zero cores₁ m E₀ E₁ hE₁ hE₀
+
+example {F : Type*} [Field F] [CharZero F] {d p : ℕ} (hd : 1 ≤ d) (hp : 2 ≤ p)
+    {B : F} (hB : B ≠ 0) :
+    (((p - 1 : ℕ) : F) / (d : F)) * B ≠ 0 :=
+  Paper15.eisenstein_primitive_cusp_period_nonzero hd hp hB
+
 example {F : Type*} [Field F] [CharZero F] {d p : ℕ} (hd : 2 ≤ d) (hp : 2 ≤ p)
     {perE0 perE1 perB1 : F} (hE1 : perE1 = perB1)
     (hE0 : perE0 = ((p ^ (d - 1) : ℕ) : F) * perB1) (hB1 : perB1 ≠ 0) :
@@ -388,8 +412,8 @@ end SignatureStability
   let env ← getEnv
   if expectedTheorems.eraseDups.length != expectedTheorems.length then
     throwError "AUDIT FAILURE: duplicate theorem names in expectedTheorems"
-  if expectedTheorems.length != 82 then
-    throwError "AUDIT FAILURE: expected 82 explicit theorem statements, got {expectedTheorems.length}"
+  if expectedTheorems.length != 83 then
+    throwError "AUDIT FAILURE: expected 83 explicit theorem statements, got {expectedTheorems.length}"
   let mut checked := 0
   for decl in expectedTheorems do
     unless (env.find? decl).any (fun c => c matches .thmInfo _) do
@@ -414,6 +438,6 @@ end SignatureStability
       for ax in axs do
         if !allowedAxioms.contains ax then
           throwError "AUDIT FAILURE: declaration {n} in {modName} uses disallowed axiom {ax}"
-  unless totalThms == 142 && totalDecls == 223 do
-    throwError "AUDIT FAILURE: unexpected Paper15 inventory: {totalThms} namespace theorems, {totalDecls} imported declarations (expected 142 and 223)"
+  unless totalThms == 145 && totalDecls == 226 do
+    throwError "AUDIT FAILURE: unexpected Paper15 inventory: {totalThms} namespace theorems, {totalDecls} imported declarations (expected 145 and 226)"
   IO.println s!"AUDIT PASS: {checked}/{checked} explicit named theorems verified. {totalThms} namespace theorem declarations and {totalDecls} imported Paper15 declarations checked. No axioms outside [propext, Classical.choice, Quot.sound]."

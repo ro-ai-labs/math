@@ -14,19 +14,19 @@ theorems in Paper 15:
 
 1. **Integral central-scalar annihilation** over an arbitrary commutative ring `R` (e.g. `ℤ[ζ_m]`):
    `(ζ - 1) • f g = act g (f c) - f c` for every 1-cocycle `f : G → M`, giving **complete integral
-   vanishing** whenever `IsUnit (ζ - 1)` (composite character order `m`), pure `2`-torsion for
-   quadratic twists (`ζ = -1`), and uniqueness of primitives in torsion-free `R`-modules.
-2. **Finite congruence kernel vanishing:** any finite subgroup `C` acting trivially on a
-   `ℤ`-torsion-free abelian group `W` lies in `ker f` for every 1-cocycle `f`, so cocycles
-   factor through `G / C` even when `C(G)` is nontrivial finite (such as `SL_3(𝒪_F)` over
-   totally imaginary number fields `F` like our sextic Stark fields `H_j`, where
-   `C(SL_3(𝒪_{H_j})) ≅ μ(H_j) = {±1}`).
-3. **Universal general-rank `(d, p, n)` Eisenstein tower divisor identity:** for all `d ≥ 2`,
-   all primes `p`, all `n ≥ 1`, and every `v ∈ (ℤ/p^(n+1)ℤ)^d`,
-   `∑_{a ∈ (ℤ/pℤ)^(d-1)} 1_{g_a^(n) v ∈ L_{n+1}} = p^(d-1) 1_{v ∈ L_n} + 1_{p v ∈ L_n} - 1_{p v ∈ L_{n-1}}`.
-4. **Abstract norm compatibility** `cores(κ^(n+1)) = κ^(n)`, **level-1 mass-zero**
-   `cores(κ^(1)) = 0`, and **nonvanishing cusp period**
-   `⟨κ^(1), B_p⟩ = (1 - p^(d-1)) ⟨E^(0), B_1⟩`.
+   vanishing** whenever `IsUnit (ζ - 1)` (order `m` divisible by at least two distinct primes),
+   annihilation by `2` for quadratic twists (`ζ = -1`), and uniqueness of primitives in torsion-free `R`-modules.
+2. **Finite trivially acting subgroup vanishing:** any finite subgroup `C` acting trivially on a
+   `ℤ`-torsion-free abelian group `W` lies in `ker f` for every 1-cocycle `f` (yielding descent
+   to `G / C` whenever `C ◁ G`, e.g. for finite congruence kernels such as `C(SL_3(𝒪_{H_j})) ≅ {±1}`).
+3. **Universal general-rank `(d, p, n)` Eisenstein tower divisor and primitive-generator identities:**
+   for all `d ≥ 2`, all primes `p`, all `n ≥ 1`, and every `v ∈ (ℤ/p^(n+1)ℤ)^d`,
+   `∑_{a ∈ (ℤ/pℤ)^(d-1)} 1_{g_a^(n) v ∈ L_{n+1}} = p^(d-1) 1_{v ∈ L_n} + 1_{p v ∈ L_n} - 1_{p v ∈ L_{n-1}}`
+   and `∑_{a ∈ (ℤ/pℤ)^(d-1)} 1_{g_a^(n) v ∈ L_{n+1}^×} = 1_{p v ∈ L_n^×}`.
+4. **Conditional additive consequences & cusp-period nonvanishing:** conditional additive deductions
+   for `cores(κ^(n+1)) = κ^(n)` and `cores(κ^(1)) = 0`, nonvanishing of the primitive-generator
+   level-1 cusp period `((p - 1) / d) * B_{d, χ} ≠ 0`, and nonvanishing of the separate stabilized
+   difference cusp period `(1 - p^(d-1)) * perB1 ≠ 0`.
 -/
 
 namespace Paper15
@@ -87,10 +87,10 @@ theorem central_scalar_integral_uniqueness {G R M : Type*} [Group G] [CommRing R
     exact sub_eq_zero.mpr hc'
   exact sub_eq_zero.mp ((eq_zero_or_eq_zero_of_smul_eq_zero hsub).resolve_left (sub_ne_zero.mpr hζ))
 
-/-- **Finite Congruence Kernel Vanishing:** If a finite subgroup `C` acts trivially on a
-    `ℤ`-torsion-free additive group `W`, then every 1-cocycle `f : G → W` vanishes on `C`
-    (hence descends to `G / C`, extending congruence rigidity to finite congruence kernels
-    such as `C(SL_3(𝒪_{H_j})) = {±1}`). -/
+/-- **Pointwise Vanishing on a Finite Trivially Acting Subgroup:** If a finite subgroup `C` acts
+    trivially on a `ℤ`-torsion-free additive group `W`, then every 1-cocycle `f : G → W` vanishes
+    pointwise on `C` (when `C` is normal in `G`, e.g. a finite congruence kernel `C(Δ) ◁ Δ̂`,
+    this yields descent of `f` to `G / C`). -/
 theorem finite_congruence_kernel_vanishes {G W : Type*} [Group G] [AddCommGroup W]
     {act : G → W → W} (hact : LeftActionProps G W act)
     (htf : ∀ (n : ℕ) (w : W), n ≠ 0 → n • w = 0 → w = 0)
@@ -444,10 +444,10 @@ theorem eisenstein_primitive_generator_tower_identity (d p n : ℕ) [hp : Fact (
 
 /-! ### Abstract Cohomological Norm Compatibility and Nonvanishing Cusp Period -/
 
-/-- **Abstract Tower Norm Compatibility & Mass-Zero:**
-    Given cohomology classes `E_n` with `cores(E_{n+1}) = q · E_n + (E_n - E_{n-1})` and
-    `cores(E_n) = q · E_n` (where `q = p^(d-1)`), the stabilized differences `κ_n = E_n - E_{n-1}`
-    satisfy exact eigenvalue-1 norm compatibility `cores(κ_{n+1}) = κ_n`. -/
+/-- **Conditional Additive Norm Compatibility:**
+    Elementary additive deduction: given any additive map `cores` and elements satisfying
+    `cores(E_{n+1}) = q • E_n + (E_n - E_{n-1})` and `cores(E_n) = q • E_n`, the differences
+    `κ_n = E_n - E_{n-1}` satisfy `cores(κ_{n+1}) = κ_n`. -/
 theorem eisenstein_tower_cores_compatible {M : Type*} [AddCommGroup M]
     (cores : M →+ M) (q : ℤ) (E_prev E_curr E_next : M)
     (hnext : cores E_next = q • E_curr + (E_curr - E_prev))
@@ -456,10 +456,9 @@ theorem eisenstein_tower_cores_compatible {M : Type*} [AddCommGroup M]
   rw [map_sub, hnext, hcurr]
   abel
 
-/-- **Abstract Level-1 Mass-Zero:**
-    From the projective line covering relation `cores_1(E_1) = ((p^d - p)/(p - 1)) · E_0 + E_0`
-    and `cores_1(E_0) = ((p^d - 1)/(p - 1)) · E_0`, the level-1 stabilized class `κ_1 = E_1 - E_0`
-    has total mass zero (`cores_1(κ_1) = 0`). -/
+/-- **Conditional Additive Level-1 Mass-Zero:**
+    Elementary additive deduction: given `cores₁(E_1) = m • E_0 + E_0` and
+    `cores₁(E_0) = (m + 1) • E_0`, the difference `E_1 - E_0` satisfies `cores₁(E_1 - E_0) = 0`. -/
 theorem eisenstein_level_one_mass_zero {M : Type*} [AddCommGroup M]
     (cores₁ : M →+ M) (m : ℤ) (E₀ E₁ : M)
     (hE₁ : cores₁ E₁ = m • E₀ + E₀)
@@ -467,11 +466,24 @@ theorem eisenstein_level_one_mass_zero {M : Type*} [AddCommGroup M]
     cores₁ (E₁ - E₀) = 0 := by
   rw [map_sub, hE₁, hE₀, add_smul, one_smul, sub_self]
 
-/-- **General-Rank Cusp Period Nonvanishing:**
-    Since `A_1 = diag(p, 1, …, 1)` maps `U_low(pℤ)` isomorphically onto `U_low(ℤ)` while
-    `[U_low(ℤ) : U_low(pℤ)] = p^(d-1)`, the stabilized cusp period satisfies
-    `⟨κ_1, B_p⟩ = (1 - p^(d-1)) · ⟨E_0, B_1⟩`, which is nonzero for all `p ≥ 2`, `d ≥ 2`,
-    and `⟨E_0, B_1⟩ ≠ 0`. -/
+/-- **Primitive-Generator Level-1 Cusp Period Nonvanishing (Theorem 1.4(b)):**
+    For every prime (or integer) `p ≥ 2`, every rank `d ≥ 1`, and every nonzero Bernoulli value
+    `B ≠ 0` in a characteristic-zero field `F`, the level-1 primitive-generator cusp period
+    `((p - 1 : ℕ) : F) * (B / (d : F)) = (((p - 1 : ℕ) : F) / (d : F)) * B` is nonzero. -/
+theorem eisenstein_primitive_cusp_period_nonzero {F : Type*} [Field F] [CharZero F]
+    {d p : ℕ} (hd : 1 ≤ d) (hp : 2 ≤ p) {B : F} (hB : B ≠ 0) :
+    (((p - 1 : ℕ) : F) / (d : F)) * B ≠ 0 := by
+  have hp1 : ((p - 1 : ℕ) : F) ≠ 0 := by
+    have : p - 1 ≠ 0 := by omega
+    exact_mod_cast this
+  have hd0 : (d : F) ≠ 0 := by
+    have : d ≠ 0 := by omega
+    exact_mod_cast this
+  exact mul_ne_zero (div_ne_zero hp1 hd0) hB
+
+/-- **Stabilized-Difference Cusp Period Nonvanishing (Separate Algebraic Formula):**
+    Conditional scalar identity for a stabilized difference with `perE1 = perB1` and
+    `perE0 = p^(d-1) * perB1`: `perE1 - perE0 = (1 - p^(d-1)) * perB1 ≠ 0` for `d ≥ 2, p ≥ 2, perB1 ≠ 0`. -/
 theorem eisenstein_cusp_period_nonzero {F : Type*} [Field F] [CharZero F]
     {d p : ℕ} (hd : 2 ≤ d) (hp : 2 ≤ p)
     {perE0 perE1 perB1 : F}
