@@ -1,7 +1,7 @@
-"""Finite checks for the group-ring identities in cubic_ray_tower.tex.
+"""Finite checks for cubic_ray_tower.tex and the octic in cubic_characters.tex.
 
 Vectors are in Z[X]/(X^m + 1), in ascending order. No floating point
-or number-field data are used. Run with python3 -IBO verify_cubic_twist.py.
+or external number-field data are used. Run with python3 -IBO verify_cubic_twist.py.
 """
 
 from math import gcd
@@ -72,7 +72,73 @@ def verify(p, g, n, seen):
     return seen
 
 
+def multiply_pi(poly, d):
+    """Multiply by 1+theta*zeta^d, using theta^3=1-theta and zeta^4=-1."""
+    result = poly.copy()
+    for (i, j), value in poly.items():
+        turns, k = divmod(j + d, 4)
+        value *= (-1) ** turns
+        terms = [(i + 1, 1)] if i < 2 else [(0, 1), (1, -1)]
+        for power, sign in terms:
+            index = power, k
+            result[index] = result.get(index, 0) + sign * value
+    return {key: value for key, value in result.items() if value}
+
+
+def cubic_product(a, b):
+    """Multiply triples in Z[theta] in ascending order."""
+    c = [0] * 5
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            c[i + j] += x * y
+    for i in [4, 3]:
+        c[i - 3] += c[i]
+        c[i - 2] -= c[i]
+    return c[:3]
+
+
+def verify_octic():
+    """Recover the octic by traces, independently of PARI's resultant."""
+    from itertools import combinations_with_replacement
+    from math import factorial, prod
+
+    group = (1, 3, 5, 7)
+    power_sums = [None]
+    for r in range(1, 9):
+        total = [0] * 12
+        for word in combinations_with_replacement(group, r):
+            # Summation over the eight conjugates kills all nonzero weights.
+            if sum(word) % 8:
+                continue
+            multiplicity = factorial(r) // prod(factorial(word.count(h)) for h in group)
+            poly = {(0, 0): 1}
+            for d in group:
+                power, rest = divmod(sum(h * d % 8 for h in word), 8)
+                require(rest == 0, "integral radical weight")
+                for _ in range(power):
+                    poly = multiply_pi(poly, d)
+            for key, value in poly.items():
+                total_index = key[0] + 3 * key[1]
+                total[total_index] += 8 * multiplicity * value
+        require(not any(total[3:]), "trace descends to K")
+        require(all(v % (2**r) == 0 for v in total), "trace denominator")
+        power_sums.append([v // (2**r) for v in total[:3]])
+
+    coeffs = [[1, 0, 0]]
+    for r in range(1, 9):
+        # Newton's identities for a monic polynomial, descending order.
+        sums = [cubic_product(coeffs[r - i], power_sums[i]) for i in range(1, r + 1)]
+        numer = [-sum(column) for column in zip(*sums)]
+        require(all(v % r == 0 for v in numer), "Newton division")
+        coeffs.append([v // r for v in numer])
+    require(all(row == [0, 0, 0] for row in coeffs[1::2]), "odd coefficients")
+    require(coeffs[::2] == [[1, 0, 0], [-4, -4, 4], [4, -8, 14],
+                            [-8, 4, 8], [-5, 4, 5]], "octic coefficients")
+    print("PASS: cyclic octic recovered by eight exact power sums")
+
+
 def main():
+    verify_octic()
     count = 0
     for p, g, depth in [(3, 2, 7), (3, 5, 6), (5, 2, 5), (7, 3, 4),
                         (11, 2, 3), (13, 2, 3), (17, 3, 2), (19, 2, 2)]:

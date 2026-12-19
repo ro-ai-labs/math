@@ -63,6 +63,21 @@ python3 -IBO companions/verify_cubic_twist.py
 gp -fq -s 512M companions/verify_cubic_ray.gp
 ```
 
+## Elliptic units and all $\mathbf Z_p$-extensions
+
+[Elliptic units and $\mathbf Z_p$-extensions of complex cubic fields](companions/cubic_characters.pdf) · [LaTeX source](companions/cubic_characters.tex)
+
+For any complex cubic field and any prime, [Theorem 1](companions/cubic_characters.pdf#page=1) constructs the compositum of all $\mathbf Z_p$-extensions using one elliptic-unit radical per cyclotomic level. The [order formula](companions/cubic_characters.pdf#page=2) relates the radical at the real embedding to the order of the finite torsion in the maximal abelian pro-$p$ group unramified outside $p$. The proof treats [primes at least five](companions/cubic_characters.pdf#page=7), [two](companions/cubic_characters.pdf#page=9) and [three](companions/cubic_characters.pdf#page=11) separately. [Theorems 9–10](companions/cubic_characters.pdf#page=15) give a finite correction and an optimal depth within the specified family of radicals.
+
+For the field of discriminant $-31$, [Theorem 12 and Proposition 13](companions/cubic_characters.pdf#page=18) treat all powers of two and mixed conductors $2^a3^b$. [Theorem 14](companions/cubic_characters.pdf#page=19) gives the polynomial for the cyclic octic. Together with $\sqrt{1+\theta}$ and $i$ it provides a minimal degree-32 correction to the two infinite ordinary towers for signed rays. Here $\theta^3+\theta=1$. The mixed correction stabilizes at modulus 48, and modulus 24 loses a factor of two.
+
+The Python check recovers the octic from exact power sums. PARI/GP independently uses a resultant, checks the relative conductors and 108 signed and ordinary ray groups, and certifies the class-group and unit calculations in [Section 12](companions/cubic_characters.pdf#page=20). These checks do not verify the general Iwasawa-theoretic proof. Both new manuscripts are research drafts awaiting external review. They leave the original elliptic gamma conjecture open.
+
+```bash
+python3 -IBO companions/verify_cubic_twist.py
+gp -fq -s 384M companions/verify_cubic_characters.gp
+```
+
 ## Contents
 
 - `complex_cubic_class_fields_coleman.tex` / `.pdf` — Complete preprint manuscript.
