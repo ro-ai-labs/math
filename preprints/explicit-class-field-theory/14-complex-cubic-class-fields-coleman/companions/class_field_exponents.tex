@@ -1,0 +1,851 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\N}{\mathrm N}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\GalQ}{\Gal(\overline{\Q}/\Q)}
+\newcommand{\norm}[1]{\left\lvert#1\right\rvert}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tf}{\mathrm{tf}}
+\newcommand{\PP}{\mathbb P}
+\title{Sharp exponents for intersections of class fields}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many cyclic extensions of prime degree are needed before
+their maximal abelian extensions can have a character of large
+order in a compositum relation? We give the exact threshold
+over every number field. For order $p^n$ the minimum is
+$3p^{n-1}-1$ fields for odd $p$, and $2^{n+1}-2$ fields
+for $p=2$. For the transfer fields of quadratic CM extensions
+the minimum for order $2^n$ is $2^n-1$ when $n\ge2$.
+The upper bounds reduce to a support calculation in finite
+projective geometry. Explicit finite groups give sharpness.
+For pairwise disjoint Galois fields of arbitrary degree we
+also compute the least positive integer whose multiplication has finite image.
+\end{abstract}
+
+\section*{The question}
+
+K\"uhne \cite[Theorem 1 and Corollary 1]{Kuehne} bounded the
+exponents of two groups measuring the interaction of class
+fields, one for maximal abelian extensions, the other for
+transfer fields. For $r$ distinct CM quadratic extensions his
+annihilator is $2^{r+1}$. We obtain the optimal annihilator
+$2^{\lfloor\log_2(r+1)\rfloor}$. We give sharp bounds in
+prime degree, including the case of unions of ring class
+fields over imaginary quadratic fields. For example, among
+distinct cyclic cubic fields one needs eight fields for
+order nine and twenty-six for order twenty-seven.
+The fields need only be pairwise disjoint. Joint linear
+disjointness would give a different problem, with a tensor
+product answer \cite[Theorem 3]{Intersections}.
+
+All characters are continuous with values in $\Q/\Z$ unless
+specified otherwise. Write $G_L$ for the absolute Galois group
+of $L$ in a fixed algebraic closure, and $L^\ab$ for its
+maximal abelian extension. We use composita in this closure.
+
+\section{The finite and infinite parts of the intersection}
+
+Let $K_i/k$ be finite Galois extensions of number fields,
+$1\le i\le r$, $r\ge2$, with $K_i\cap K_j=k$ for $i\ne j$.
+Put $K=\prod_i K_i$, $H=\operatorname{Gal}(K/k)$,
+$A_i=\operatorname{Gal}(K_i/k)$, and
+\[
+ R=\operatorname{Gal}\left(
+     K_r^{\mathrm{ab}}\cap (K_r\textstyle\prod_{i<r}K_i^{\mathrm{ab}})
+         \,/\,K_r k^{\mathrm{ab}}\right).
+\]
+
+Here is a guide to the thresholds proved below. Each entry
+is the least number of distinct fields for which the indicated
+order is possible. The last column requires a quotient that is
+a countable product of cyclic groups of that order. In the
+last row $T$ uses the transfer fields defined in Section~2.
+\[
+ \begin{array}{c|c|c|c}
+ \text{fields and group}&\text{order}&\text{one character}
+                                      &\text{countable product}\\ \hline
+ \text{cyclic degree }p>2,\ R &p^n&3p^{n-1}-1&3p^{n-1}\\
+ \text{quadratic},\ R &2^n&2^{n+1}-2&2^{n+1}-1\\
+ \text{quadratic CM},\ T &2^m&2^m-1&2^m
+ \end{array}
+ \qquad n\ge1,\ m\ge2.
+\]
+At the first threshold the multiple by the indicated order
+divided by its underlying prime is always trivial or cyclic
+of prime order. This distinction between one character and
+a countable product is invisible in an exponent bound alone.
+
+We write $G=G_k$, $U_i=G_{K_i}$ and $N=G_K$. Use closed
+commutator groups. For a finite group $A$, write $I_A$ for the augmentation ideal of
+$\mathbb Z[A]$. Define
+\[
+  M=\operatorname{im}\left(I_H\longrightarrow\bigoplus_i I_{A_i}\right),
+  \qquad C_r=I_{A_r}/(I_{A_r}\cap M),\qquad d_r=\exp C_r.
+\]
+Here each summand is regarded as a subgroup of the direct sum.
+These are finite matrix computations. In particular $C_r$ is
+finite since summing the lifts of $a\in A_r$ and subtracting
+the sum of the lifts of $1$ exhibits
+$[K:K_r](a-1)$ in $M$, by pairwise disjointness.
+
+\begin{theorem}
+The group $d_rR$ is finite of order at most
+$|H'|\cdot|H_2(H,\mathbb Z)|$, and $R$ surjects continuously
+onto a countable product of copies of $C_r$. Thus $d_r$ is the
+least positive integer whose multiplication has finite image.
+If all the $K_i/k$ are abelian, the group $R$ is finite exactly
+when $K_r\cap\prod_{i<r} K_i=k$.
+\end{theorem}
+\begin{proof}
+A continuous character $x:R\to\mathbb Q/\mathbb Z$ is a
+character of $U_r\cap G'$ trivial on $U_r'$ and on
+$U_r\cap\bigcap_{i<r} U_i'$. It extends to a character
+$y_r$ of $U_r$. On $N\cap G'$ we may choose characters
+$y_i$ of $U_i$ for $i<r$ such that $\sum y_i=0$. Indeed
+$-x$ on this subgroup factors through its image in
+$\prod_{i<r}U_i^{\mathrm{ab}}$. Characters of closed subgroups
+of profinite abelian groups extend continuously, by passing to a
+finite quotient and using divisibility.
+For $u\in N$, $a\in A_i$ put
+$f_{i,u}(a)=y_i(gug^{-1})$ for any lift $g$ of $a$.
+This is well-defined by invariance under $U_i$.
+Evaluation on $[g,u]$ shows the tuple of these functions
+annihilates $M$. Therefore $d_r x$ vanishes on $[G,N]$.
+Now
+\[
+  1\longrightarrow (N\cap G')/[G,N]\longrightarrow
+     G'/[G,N]\longrightarrow H'\longrightarrow1.
+\]
+The left group is a quotient of the Schur multiplier of $H$
+by the five-term exact sequence. Equivalently, its character
+group embeds by transgression in $H^2(H,\mathbb Q/\mathbb Z)$
+since characters of $N/(N\cap G')$ extend to $G^{\mathrm{ab}}$.
+This gives the bound.
+
+For the converse we use the following elementary supply of
+crossed homomorphisms. For any integer $m>1$ there is
+a sequence of continuous cocycles
+$Z:G\to (\mathbb Z/m)[H]$ for the left regular action,
+whose restrictions to $N$ each map a chosen inertia group
+onto the coordinate of the identity and vanish on the
+chosen inertia groups for the other cocycles. To see this,
+choose ideals representing a direct sum decomposition of
+$\operatorname{Cl}(K)$, and generators of their principal
+powers at their respective orders. Choose infinitely many
+distinct primes of $k$ splitting completely in the normal
+closure of $K$ with $\mu_m$ and $m$th roots of these
+generators and of a generating set of units adjoined, avoiding
+all primes of bad reduction. At one prime of $K$ above each,
+a surjective residue character of order $m$ kills the units
+and the principal-power generators. It extends to a ray class
+character of this same order by assigning zero to the selected
+ideal representatives. Apply Shapiro's lemma from $N$ to $G$.
+On $N$ the components of the resulting cocycle are the
+conjugates of the ray character, giving the assertion by
+complete splitting.
+
+Choose $m>1$ annihilating the finite group
+$(\bigoplus_i I_{A_i})/M$. For any character $\lambda$ of $C_r$
+extend it to this group. Represent the extension by functions
+$f_i:A_i\to(\mathbb Q/\mathbb Z)[m]$ with $f_i(1)=0$,
+so that $\sum_i f_i(a_i)=0$ for every $(a_i)\in H$.
+For any of the cocycles just constructed put
+\[
+ y_i(g)=\sum_{a\in H} f_i(a_i) Z(g)_a .
+\]
+On $U_i$ this is a character since the weighting function is
+$U_i$-invariant. Their sum vanishes pointwise, so $y_r$ on
+$U_r\cap G'$ gives a character of $R$. On $[g,u]$, with $u$
+in the selected inertia group mapping to the identity basis
+vector, this character takes value $f_r(g_r)$.
+The whole character $y_r$ depends linearly on $\lambda$,
+since the only function used in its definition is
+$f_r(a)=\lambda([a-1])$. Evaluation on the chosen commutators
+proves that the resulting copies of $C_r^\vee$ in $R^\vee$
+form a direct sum. Duality gives the stated surjection.
+
+If $K_r$ is disjoint from the other compositum, the tuples
+supported on $A_r$ alone give $C_r=0$. Conversely suppose
+all the fields are abelian and the intersection is nontrivial.
+A nonzero character of the common quotient lifts to a
+character of $A_r$ and to one of the image of $H$ in
+$\prod_{i<r} A_i$. The latter extends to that product by
+divisibility and so is a sum of characters of its factors.
+Their difference gives an annihilator of $M$ nonzero on
+$I_{A_r}$.
+\end{proof}
+
+\section{A bound linear in the number of quadratic fields}
+
+Let $K_i/k$ be distinct quadratic extensions, with additive
+characters $e_i:G\to\mathbb F_2$.
+For a CM quadratic extension $K_i/k$ the transfer field
+$K_i^{\tf}$ is the fixed field in $K_i^{\ab}$ of the image of
+transfer $G^{\ab}\to U_i^{\ab}$. Over $k=\Q$ this is the union
+of the ring class fields \cite[Section 3]{Kuehne}.
+\begin{theorem}
+The exponent of $R$ divides
+$2^{\lfloor\log_2(r+2)\rfloor-1}$.
+If $k$ is totally real and each $K_i$ is CM, then the exponent
+of
+\[
+ T=\operatorname{Gal}\left(
+   K_r^{\rm tf}\cap(K_r\textstyle\prod_{i<r}K_i^{\rm tf})/K_r\right)
+\]
+divides $2^{\lfloor\log_2(r+1)\rfloor}$. Both bounds are
+attained for every $r$ that is a power of two greater than two.
+At such $r$ the fields can be chosen so that $T$ surjects
+onto a countable product of cyclic groups of order $r$.
+\end{theorem}
+\begin{proof}
+Since $G'\subseteq U_i$ for all $i$, every character of $R$
+is $x_r$ in a relation $\sum_i x_i=0$ on $G'$, where $x_i$
+is the restriction of a character of $U_i$. Conjugation by
+$g\in G$ acts on $x_i$ by $(-1)^{e_i(g)}$. Indeed for $g$
+outside $U_i$ the sum of the two conjugates evaluates the
+transfer from $G$ on an element of $G'$, hence vanishes.
+Orthogonality on $H$ shows that the order of every $x_i$
+divides $|H|$. Let $2^t$ be the largest of their orders,
+assuming the relation nonzero. Put
+\[
+ W_i(g,h)=2^{t-1}x_i([g,h])\in
+ (\mathbb Q/\mathbb Z)[2]=\mathbb F_2 .
+\]
+These are alternating bilinear forms on the maximal elementary
+abelian two-quotient of $G$, by conjugation invariance.
+All data factor through a finite quotient. Each nonzero $W_i$
+is of the form $e_i\wedge b_i$ since it vanishes on
+$\ker e_i\times\ker e_i$. At least one is nonzero.
+
+For every squarefree polynomial $P$ of degree less than $t$
+on the binary character space we have
+\[
+                       \sum_i P(e_i)W_i=0 .
+\]
+Indeed apply the product of $s<t$ operators $1-g_j$ to the
+relation, multiply by $2^{t-1-s}$ and evaluate on commutators.
+The resulting monomials in the evaluations $e_i(g_j)$ span
+the indicated space of polynomial functions.
+Let $a$ be the dimension of the span of the $W_i$ and $b$
+the number of nonzero $W_i$. For every nonzero linear functional
+on this span the set of $e_i$ on which the induced label is
+one has at least $2^t$ points. In fact any nonempty binary
+point set summing every polynomial of degree less than $t$
+to zero has this size bound. For $t>0$ the constant test
+requires at least two points. Split the set by a linear form
+separating two points. Multiplication by this form or its
+complement gives the two tests with $t-1$, proving the
+bound by induction from $t=0$.
+Counting pairs of labels and linear functionals now gives
+\[
+             b 2^{a-1}\ge (2^a-1)2^t .
+\]
+Each nonzero alternating form $e\wedge b'$ determines its
+two-dimensional support in the dual space. At most three
+distinct nonzero $e_i$ can occur on that plane, so
+$b\le 3(2^a-1)$. Thus $a\ge t$ and
+$r\ge b\ge 2^{t+1}-2$, as claimed.
+
+In the CM case choose a common complex conjugation $c$.
+All the $e_i$ take value one on $c$, so each label occurs
+at most twice. If $a=t\ge2$, the counting inequalities force
+every nonzero label to occur exactly twice. Its support
+therefore contains two odd points and one even point, parity
+being evaluation on $c$. The planes of two distinct labels
+meet in a line since their sum is decomposable (disjoint
+supports would give rank four). The common point must be
+even since both odd points on each plane already occur and
+the labels are distinct. Writing the two labels as
+$e\wedge u,e\wedge v$ with $e$ even and $u,v$ odd shows
+that their sum has entirely even support, a contradiction.
+Hence $a\ge t+1$ for $t\ge2$, giving $r\ge2^{t+1}-1$.
+
+The transfer quotient for each CM extension is generalized
+dihedral. Indeed transfer kills the product of an element
+of $U_i$ and its conjugate, and $c$ gives a splitting.
+The extension defining $T$ over $k$ is also generalized
+dihedral with derived group $2T$. This group is a quotient
+of $R$ by restriction from $G'$. Thus the improved count
+gives the claimed bound for $r\ge3$, including $t=1$.
+For $r=2$, every quadratic character of $G$ restricted to
+$U_i$ kills transfer, since its pullback by transfer is its
+square. Thus each transfer field contains both quadratic
+fields. In their intersection, the abelian subgroup fixing
+$K_2$ contains a reflection relative to $K_1$ by distinctness.
+It follows that each of its rotations equals its inverse,
+and every reflection has order two.
+
+For sharpness let $r=2^m$. Take an imaginary quadratic
+character over $\mathbb Q$ and multiply by the $2^m$ characters
+of a totally real multiquadratic field of degree $2^m$.
+Write $\chi_i=(-1)^{e_i}$. On the composite group $H$ the
+pointwise sum $\sum_i\chi_i$ is zero modulo $2^m$. With the
+independent regular cocycles above, now of modulus $2^m$, put
+\[
+       y_i(g)=\sum_{a\in H}\chi_i(a) Z(g)_a .
+\]
+These obey $y_i(gh)=y_i(g)+\chi_i(g)y_i(h)$.
+Their restrictions to $U_i$ annihilate transfer, since the
+conjugate sums vanish and squares outside $U_i$ map to zero.
+Also $\sum_i y_i=0$ identically. Thus each $y_r$ on $U_r$
+defines a character of $T$, and the selected inertia
+groups prove independence and exact order $2^m$.
+Since $2T$ is a quotient of $R$, the first bound is also
+attained for $m\ge2$.
+\end{proof}
+
+\begin{corollary}
+For each $r\ge2$ the first exponent bound is attained over
+every number field and the second over every totally real field.
+In particular both are attained over $\mathbb Q$.
+\end{corollary}
+\begin{proof}
+For $R$ put $m=\lfloor\log_2(r+2)\rfloor\ge2$.
+It suffices to realize $r_0=2^m-2$ characters with exponent
+$2^{m-1}$, since adjoining extra quadratic fields to the
+other compositum preserves the lower bound. Let
+$A=\mathbb F_2^m$, choose $0\ne\theta\in A^*$, and let
+$S=A^*\setminus\{0,\theta\}$. In
+$(\mathbb Z/2^m)^S\rtimes A$ let $A$ act by the signs
+$\chi_e=(-1)^e$ coordinatewise. Put $B=\ker\theta$ and
+choose $a\notin B$. Let $P$ be the subgroup generated by
+$(0,b)$ for $b\in B$ and $s=(\mathbf1,a)$.
+Every $e\in S$ is nontrivial on $B$.
+For $(v,h)\in P$ write $y_e(v,h)=v_e$. Each $y_e$ is
+a crossed homomorphism and a character on the kernel of $e$.
+
+The derived subgroup of $P$ is generated by conjugates of
+$[s,(0,b)]=((2e(b))_{e\in S},0)$. The coordinate sum on
+each conjugate is
+\[
+             2\sum_{e(b)=1}(-1)^{e(h)}=0\pmod{2^m}.
+\]
+Indeed for $b\ne0$ this is a sum on an affine hyperplane
+of $A^*$ with neither deleted point on it. Hence the $y_e$
+sum to zero on $P'$ and each has order $2^{m-1}$ there.
+By the solvable inverse Galois theorem \cite{FL} realize the finite
+two-group $P$ over $k$. The sign characters cut out
+the required distinct quadratic fields. Restriction to $G'$
+now gives the lower bound as in the preceding proof.
+
+For $T$ put $m=\lfloor\log_2(r+1)\rfloor$. For $m=1$
+the sharpness follows from a common multiquadratic extension.
+For $m\ge2$ it suffices to realize $r_0=2^m-1$ CM fields.
+Take $B=\mathbb F_2^m$ with basis $b_j$ and
+$S=B^*\setminus\{0\}$. Put $A=\mathbb F_2\oplus B$
+and let $(a,b)$ act on coordinate $u$ by $(-1)^{a+u(b)}$.
+In $(\mathbb Z/2^m)^S\rtimes A$ take the subgroup $P$
+generated by
+\[
+      c=(0,1,0),\qquad
+      g_j=\big((u(b_j))_{u\in S},0,b_j\big),
+\]
+taking binary values as zero or one in the first component.
+Both types of generators are involutions. The coordinate
+sum satisfies the identity
+\[
+         \sum_{u\in S} v_u
+    =2^{m-1}\big(\mathbf1_{b=0}-1\big)\pmod{2^m}
+              \qquad ((v,a,b)\in P).
+\]
+Indeed right multiplication by $c$ leaves both sides fixed.
+Right multiplication by $g_j$ adds
+$\sum_{u(b_j)=1}(-1)^{a+u(b)}$, zero except for $b=0,b_j$,
+where it is $2^{m-1}$ modulo $2^m$. This proves the identity
+by induction.
+
+Fix any totally real $k$ and any quadratic CM extension $L/k$.
+The projection $(v,a,b)\mapsto a$ onto $\operatorname{Gal}(L/k)$
+splits via $c$ and has nilpotent kernel. By the split embedding
+theorem \cite[Theorem 1.2]{FL}, realize $P$ over $k$
+with this quotient prescribed. Every complex conjugation
+has $a=1$ and necessarily $b=0$. Indeed $v_u\equiv u(b)\pmod2$
+for all elements of $P$, as is seen on the generators. If
+$u(b)=1$ then the $u$-sign of such a conjugation would be
+positive and its square would have nonzero $u$-coordinate
+$2v_u$ modulo $2^m$. Thus the $2^m-1$ signs give distinct
+CM extensions of $k$. Again $y_u(v,a,b)=v_u$ is a crossed
+homomorphism whose restriction to the kernel of its sign
+annihilates transfer. An element fixing the target quadratic
+field and all other transfer fields has all signs positive,
+hence $(a,b)=0$ because the signs span $A^*$. Its coordinates
+at the other indices vanish, so the sum identity also kills
+the target coordinate. Thus $y_u$ gives a character of $T$.
+Taking $g_j c$ with $u(b_j)=1$ shows its order is $2^m$.
+Further distinct CM extensions can be adjoined to the other
+compositum as needed.
+\end{proof}
+
+\begin{theorem}\label{th:infinite2}
+For distinct quadratic fields over $k$ and $n\ge1$,
+\[
+    2^n\mid d_r\quad\Longrightarrow\quad r\ge2^{n+1}-1 .
+\]
+For CM quadratic fields over a totally real $k$ the lower
+bound is $2^{n+1}$. In the CM setting the least positive
+integer with finite image on $T$ equals $2d_r$, and $T$
+surjects onto a countable product of cyclic groups of this
+order. All these thresholds are sharp.
+\end{theorem}
+\begin{proof}
+Suppose $2^n\mid d_r$. Extend an order-$2^n$ character to the
+full cokernel as in Section~1, and write its values with a
+least common denominator $2^l$, $l\ge n$. This is a power
+of two by the bound on each summand in Section~1. We get
+\[
+           \sum_i c_i e_i(h)=0\bmod 2^l\qquad (h\in H),
+\]
+where the $e_i(h)$ are read as integers zero and one and
+some $c_i$ is odd. For $1\le s\le l$, inclusion-exclusion
+on the sums of subsets of $h_1,\dots,h_s$ gives
+$(-2)^{s-1}\sum_i c_i\prod_j e_i(h_j)=0\bmod 2^l$ by the
+integer expansion of binary parity. Thus the points $e_i$
+with odd coefficient sum every nonconstant squarefree
+monomial of degree at most $l$ to zero over $\F_2$.
+Adjoin the origin if necessary to enforce the constant test.
+The binary counting argument above gives at least $2^{l+1}$
+points after this addition. In the CM case no addition is
+necessary by evaluation at complex conjugation.
+
+For sharpness take all nonzero characters on $\F_2^{n+1}$.
+With coefficients one the sum of their values on each element
+is divisible by $2^n$. In the CM case use all odd characters
+of $\F_2^{n+2}$, realized by one imaginary quadratic extension
+and an independent totally real multiquadratic extension.
+The same divisibility holds. Here and above one can choose
+independent square classes of totally positive rational
+numbers using distinct unramified rational primes.
+
+Finally $2d_r T$ is finite since $2T$ is a quotient of $R$.
+For the opposite assertion extend a character of $C_r$ of
+exact order $d_r$ as above with denominator $m=2^l$.
+If $d_r=1$, take $m=1$. Choose lifts of the coefficients
+to $\Z/2m$ so $c_r$ has order $2d_r$ there, using $c_r=1$
+when $m=1$. By evaluating at complex conjugation,
+$\sum c_i=0\bmod m$. Adjust one other lift by $m$ if
+necessary to have $\sum c_i=0\bmod 2m$. Then
+\[
+           \sum_i c_i(-1)^{e_i(h)}=0\bmod 2m
+                \qquad(h\in H).
+\]
+Using the regular cocycles of Section~1 with these weights
+modulo $2m$ gives independent characters on $T$ of order
+$2d_r$ by the same transfer and inertia argument as above.
+\end{proof}
+
+\section{Projective moments}\label{sec:geometry}
+
+Let $p$ be an odd prime, $n\ge1$ and $V$ a finite dimensional
+$\F_p$-vector space. A weight at a point $[e]\in\PP(V)$ will
+be either a bivector $W_e=e\wedge b_e$ or a vector $W_e=c_e e$.
+In both cases fix one representative $e$ per point. Weights at
+missing points are zero.
+
+\begin{lemma}\label{lem:support}
+Suppose the weights are not all zero and
+\[
+  \sum_{[e]} P(e)W_e=0
+\]
+for every homogeneous polynomial $P$ of each of the degrees
+$0,p-1,\ldots,(n-1)(p-1)$. The number of points of support
+is at least $3p^{n-1}-1$ for bivectors and $3p^{n-1}$ for
+vectors.
+\end{lemma}
+
+\begin{proof}
+Suppose that the support is smaller. Project to
+$V_0=\F_p^{n+1}$, fixing the images of one $e$ with
+$W_e\ne0$ and, for bivectors, of $b_e$, to be independent.
+Extend this assignment to a uniformly random linear map
+$\pi:V\to V_0$. An unrelated point outside the prescribed
+span maps into the line of $\pi e$ with probability $p^{-n}$,
+and another point in the prescribed span cannot do so.
+There are fewer than $3p^{n-1}$ other points. Hence some
+projection preserves the selected weight without collision.
+Sum the projected weights in each projective fibre, applying
+$\bigwedge^2\pi$ to bivectors. A point mapped to zero has
+zero projected weight. The resulting nonzero system satisfies
+the same hypotheses by pullback, since the tests are invariant
+under nonzero scaling and the two types of weight are closed
+under fibre sums.
+
+Extend the system on $V_0$ by scaling invariance and by zero
+at the origin. Write its unique reduced polynomial $W(X)$,
+with all individual degrees less than $p$. Each homogeneous
+part has positive degree divisible by $p-1$. If a monomial
+$X^\alpha$ of highest degree has degree at least $2(p-1)$,
+use the test $P=\prod_i X_i^{p-1-\alpha_i}$ and sum over
+all vectors. This is $p-1$ times the projective sum. Since
+$\sum_{x\in\F_p}x^j$ vanishes unless $j$ is a positive multiple
+of $p-1$, only the chosen monomial contributes, a contradiction.
+Thus $W$ is homogeneous of degree $p-1$.
+
+The identity $X\wedge W(X)=0$ holds formally since homogeneous
+forms of degree $p$ are determined by their values on all
+vectors. Indeed reducing $X_i^p$ to $X_i$ creates no collision
+with the remaining degree-$p$ monomials. Choose coordinates
+in which the first standard vector $u_0$ carries nonzero
+weight. In the bivector case take $W(u_0)=u_0\wedge u_1$.
+Then the $n$ forms
+\[
+                    W_{01},\ W_{12},\dots,W_{1n}
+\]
+are linearly independent. The first is one at $u_0$ and the
+others vanish there. Differentiating
+$X_0 W_{1j}-X_1W_{0j}+X_jW_{01}=0$ at $u_0$ gives
+$dW_{1j}=-dX_j$ for $j\ge2$.
+In the vector case normalize $W(u_0)=u_0$. The $n+1$
+components are independent by the same calculation using
+$X_0W_j=X_jW_0$.
+
+By Beelen, Datta and Ghorpade \cite[Theorem 5.3 and (11)]{BDG},
+the common zeros of $a=n$ or $n+1$ independent forms of
+degree $p-1$ on $\PP^n(\F_p)$ number at most
+\[
+   (1+p+\cdots+p^{n-1})+(p-3)p^{n-1}+\lfloor p^{n-a}\rfloor .
+\]
+Subtraction gives the two asserted bounds.
+\end{proof}
+
+\section{The exact thresholds in odd prime degree}
+
+\begin{theorem}\label{th:odd}
+Let $K_i/k$ be distinct cyclic extensions of the same odd
+prime degree $p$. For $n\ge1$ one has
+\[
+  p^n\mid\exp R\ \Longrightarrow\ r\ge3p^{n-1}-1,\qquad
+  p^n\mid d_r\ \Longrightarrow\ r\ge3p^{n-1}.
+\]
+Both thresholds are best possible over every number field.
+The second concerns the least multiplier with finite image.
+At the first threshold $p^{n-1}R$ is finite.
+\end{theorem}
+
+\begin{proof}[Proof of the bounds]
+Choose additive characters $e_i:G\to\F_p$ cutting out $K_i$,
+so the $e_i$ give distinct projective points. As $G'\subset U_i$,
+a character of $R$ is the last component in a relation
+$\sum_i x_i=0$ on $G'$, where $x_i$ extends to a character
+of $U_i$. Indeed it vanishes on $\bigcap_{i<r}U_i'$ and the
+extension argument of Section~1 applies. Conjugation induces
+an $H$-action which on $x_i$ factors through $e_i$. The sum
+of its $p$ cyclic translates is zero by transfer from $G$
+to $U_i$ on $G'$. Summing the relation over $\ker e_i$
+in $H$ therefore kills all other terms by pairwise
+disjointness, so every $x_i$ is killed by $|H|/p$.
+
+For the second bound take a character of $C_r$ of order $p^n$
+and extend it to the full cokernel as in Section~1. In this
+case $x_i$ is the class modulo constants of a function
+$f_i(e_i(h))$ on $H$, with $\sum_i x_i=0$. Use translations
+on $H$ as the action. Again it factors on each summand through
+$e_i$, and the sum of the $p$ cyclic translates is zero modulo
+constants. In either setting the largest order in our tuple
+is $p^l$ with $l\ge n$.
+
+Apply a longest product of differences $g-1$ that leaves
+$p^{l-1}(x_i)_i$ nonzero, replacing the whole relation by its
+image under this product. Such a longest product exists since
+the augmentation ideal of $\F_p[H]$ is nilpotent, being generated
+by commuting differences whose $p$-th powers vanish. Now
+$w_i=p^{l-1}x_i$ is invariant for each $i$, and some $w_i$
+is nonzero.
+
+Write $\sigma_i$ for the action of $1\in\F_p$ on the $i$th
+cyclic module and $D_i=\sigma_i-1$. The norm relation reads
+\[
+  D_i^{p-1}=-p\left(1+\sum_{j=1}^{p-2}
+                     \frac1p\binom p{j+1}D_i^j\right).
+\]
+For $0\le a\le l-1$, apply $a(p-1)$ differences $g_j-1$
+to the relation and multiply by $p^{l-1-a}$.
+Each difference on the $i$th term is $D_i$ times a polynomial
+with constant term the least residue of $e_i(g_j)$.
+The identity just displayed and $D_i w_i=0$ give
+\[
+        \sum_i\left(\prod_{j=1}^{a(p-1)} e_i(g_j)\right)w_i=0,
+\]
+after removing the common sign $(-1)^a$.
+
+In the character setting evaluate $w_i$ on commutators.
+Conjugation invariance makes
+$W_i(g,h)=w_i([g,h])$ alternating and biadditive, with
+values in $(\Q/\Z)[p]\simeq\F_p$. Since this form vanishes
+on $\ker e_i\times\ker e_i$, it equals $e_i\wedge b_i$
+for some linear character $b_i$. At least one form is
+nonzero because commutators topologically generate $G'$.
+In the function setting invariance modulo constants implies
+that the function, normalized to vanish at zero, is additive.
+Thus $w_i$ is represented by $W_i=c_i e_i$, and again some
+weight is nonzero. All data factor through a finite quotient,
+so use as $V$ the span of the characters $e_i,b_i$ or of
+the $e_i$ alone. The evaluations by elements of $G$ give
+every linear form on this space. Thus the product identities
+give precisely the tests of Lemma~\ref{lem:support} with $l$
+in place of $n$. This proves both inequalities.
+\end{proof}
+
+\begin{proof}[Proof of sharpness]
+Put $A=\F_p\oplus\F_p\oplus\F_p^{n-1}$, writing its elements
+as $(a,b,w)$. Use the $3p^{n-1}$ linear forms
+\[
+  e_{t,u}(a,b,w)=a+t b+u\cdot w,\quad
+  t\in\{0,1,2\},\quad u\in\F_p^{n-1}.
+\]
+They span $A^*$ and are pairwise nonproportional.
+Use weights $(c_0,c_1,c_2)=(1,-2,1)$. For the threshold
+for $d_r$ take a Galois realization of $A$ over $k$ and the
+cyclic fields cut out by these forms. The functions
+$f_{t,u}(x)=c_t\langle x\rangle$, with least residues modulo
+$p$ read in $\Z/p^n\Z$, give a relation
+\[
+                 \sum_{t,u} f_{t,u}(e_{t,u}(a,b,w))=0 .
+\]
+For $w\ne0$ this is uniform distribution and $\sum c_t=0$.
+For $w=0$ each $t$ occurs $p^{n-1}$ times and the weighted
+sum vanishes modulo $p$ by $\sum t c_t=0$. Hence each
+target gives an order-$p^n$ character of $C_r$.
+
+For the other threshold delete $f=e_{0,0}$, calling the
+remaining set $S$. Write $\zeta=\zeta_p$, $\lambda=\zeta-1$,
+$D=(p-1)(n-1)$ and
+\[
+              O=\Z[\zeta]/(\lambda^{D+2}).
+\]
+In $O^S\rtimes A$ let $h\in A$ act on coordinate $e$ by
+$\zeta^{e(h)}$. With $a_0=(1,0,0)$ and $v_e=c_t$ for
+$e=e_{t,u}$, take the subgroup $P$ generated by
+$s=(v,a_0)$ and $(0,b)$ for $b\in\ker f$.
+
+The derived subgroup is generated by conjugates of
+$[s,(0,b)]$, with coordinates
+\[
+              c_t\zeta^{e(h)}(1-\zeta^{e(b)}),\qquad h\in A.
+\]
+Their coordinate sum is zero in $O$. Indeed we may reinstate
+$f$, whose contribution is zero. For $h=(a,b_1,w)$,
+\[
+   \sum_{t,u} c_t\zeta^{e_{t,u}(h)}
+       =\zeta^a(1-\zeta^{b_1})^2 p^{n-1}\mathbf1_{w=0}
+       =0\quad\text{in }O
+\]
+since $(p)=(\lambda^{p-1})$. Subtract the equation at $h+b$.
+
+On the subgroup $P_e$ over $\ker e$ the $e$-coordinate is
+an additive homomorphism, and on $P'$ its image is $\lambda O$.
+Indeed choose $b\in\ker f$ with $e(b)=1$ and vary $h$.
+The additive exponent of $\lambda O$ is $p^n$, because
+$p^{n-1}\lambda$ is nonzero and $p^n\lambda$ is zero.
+Compose each coordinate with the same additive character
+of $O$ having order $p^n$ on $\lambda O$. We have a relation
+on $P'$ of the required order, so a realization of $P$
+over $k$ gives the desired fields. Both realizations here
+use the solvable inverse Galois theorem \cite[Theorem 1.1]{FL}.
+Extra distinct cyclic fields can be added to the other
+compositum, keeping the target fixed.
+\end{proof}
+
+\section{The exceptional finite factor}
+
+\begin{corollary}\label{cor:one}
+For distinct cyclic fields of the same prime degree $p$, let
+$n\ge1$. At $r=3p^{n-1}-1$ for odd $p$, the group $p^{n-1}R$ is
+trivial or cyclic of order $p$. The same conclusion holds
+for $p=2$ at $r=2^{n+1}-2$.
+\end{corollary}
+
+\begin{proof}
+We first show that at equality in the bivector bound of
+Lemma~\ref{lem:support} some line contains exactly two
+points of support. This is immediate for $n=1$. For $n\ge2$,
+project as in that proof. The weight system has
+$3p^{n-1}-1<p^n$ points, so the projection can be chosen
+to have nonzero image. Equality forces all support points
+to survive with distinct images. It suffices to find the
+line in $\PP^n$, then take the line through the original
+two points.
+
+In the coordinates of the lemma the components of $W$
+span exactly $n$ forms, since $n+1$ would give the larger
+bound. Every component $W_{ij}$ with $i,j\ge2$ vanishes
+to first order at $u_0$ by the triple equation with index
+zero. Hence each is zero, by independence of the first
+jets of the indicated basis. Also each $W_{0j}$ for $j\ge2$
+is a linear combination of $W_{1i}$ for $i\ge2$ by its value
+at $u_0$. These combinations form a scalar matrix. For $n=2$
+there is only one entry. Otherwise both lists
+$(W_{0j})_{j\ge2}$ and $(W_{1j})_{j\ge2}$ are proportional
+to $(X_j)_{j\ge2}$ over the rational function field by the
+triple equations. The second list is nonzero, and a constant
+matrix preserving the generic line is scalar.
+
+Thus $W_{0j}=cW_{1j}$ for one scalar $c$ and all $j\ge2$.
+The triple equations now give
+\[
+           W(X)=(X\wedge a)F(X),\qquad a=c u_0+u_1
+\]
+for a form $F$ of degree $p-2$. Indeed
+$X_j W_{01}=-(X_0-cX_1) W_{1j}$, so $X_0-cX_1$ divides
+$W_{01}$ and the quotient is $F$.
+The one-form bound of \cite[Theorem 5.3 and (11)]{BDG}
+applied to $F$ (the elementary linear case if $p=3$)
+gives at least $3p^{n-1}$ points of nonvanishing. Hence
+$F(a)\ne0$ and exactly $3p^{n-1}$ points occur. Every line
+through $[a]$ contains at least three such points by degree.
+If each had at least four, there would be at least
+$1+3(1+p+\cdots+p^{n-1})$ in total. A line with exactly
+three therefore exists, and deleting $[a]$ leaves two.
+
+The same line assertion holds at the binary threshold for any
+set of $2^{n+1}-2$ distinct nonzero points. Otherwise adjoining
+zero would give a subspace, impossible by cardinality.
+
+Return to a character tuple at either threshold. For every choice of target $i$, we have
+$d_i\mid p^{n-1}$. Hence $p^{n-1}x_i$ vanishes on $[G,N]$
+by Section~1, and is invariant since $G'\subset N$.
+No initial differences are needed to obtain the moment
+relations. These relations now hold on the whole vector
+space of top tuples $(p^{n-1}x_i)_i$.
+
+Every nonzero tuple has full support. Choose one and a line
+with just two support points $[e],[f]$ as above. This is a
+condition on the fields alone. For any tuple project the
+weights along $f$, in the quotient by $\langle f\rangle$.
+Their moments persist and the support shrinks, so the
+projected weights all vanish. The fibre of the image of
+$[e]$ has only one contributing weight, forcing
+$W_e\in\langle e\wedge f\rangle$. Evaluation at $e$ is
+injective on the space of top tuples, by full support and
+generation of $G'$ by commutators. Its dimension is therefore
+at most one. Taking the target component and dualizing gives
+the assertion.
+\end{proof}
+
+
+\begin{corollary}\label{cor:transfer}
+For CM quadratic fields with $r=2^m-1$, $m\ge2$,
+the group $2^{m-1}T$ is trivial or cyclic of order two.
+\end{corollary}
+\begin{proof}
+A character of $T$ pulls back to a character $y_r$ of $U_r$
+killing transfer. On $N$ we can complete it to a relation
+$\sum_i y_i=0$ with characters of $U_i$ killing transfer,
+by extending $-y_r$ from the image of $N$ in
+$\prod_{i<r}\Gal(K_i^\tf/K_i)$ as in Section~1. Indeed the
+kernel of this map fixes the other transfer fields and $K_r$.
+The restrictions $x_i=y_i|_{G'}$ are in a relation as in
+Section~2. Their orders divide $2^{m-1}$ by the CM count there.
+Since $y_i([c,h])=-2y_i(h)$ for $h\in U_i$ and a common
+complex conjugation $c$, the characters $2^{m-1}y_i$ have
+order at most two and extend to binary characters $b_i$ on
+$G$ by assigning value zero at $c$.
+
+Set $t=m-1$ and let $W_i(g,h)=2^{t-1}x_i([g,h])$.
+Then $W_i=e_i\wedge b_i$ by evaluation on $U_i\times U_i$
+and on $(c,h)$ for $h\in U_i$. We have an additional identity
+\[
+             \sum_i (1+e_i(g))b_i(g)=0\qquad(g\in G).
+\]
+Indeed $g^2\in N$ and transfer kills $y_i(g^2)$ when
+$g\notin U_i$. Evaluate the relation on $g^2$ and multiply by
+$2^{m-2}$. The formula is unchanged if any $b_i$ is modified
+by $e_i$. It suffices to show there is at most one nonzero
+tuple of the $W_i$, since it determines $(2^{m-1}y_i)_i$.
+
+For $m=2$, the three distinct odd characters are independent.
+The equation $\sum W_i=0$ forces $b_i=\sum_{j\ne i}a_{ij} e_j$
+modulo $e_i$, with $a_{ij}=a_{ji}$, by extending the three
+characters to a basis. Apply the extra identity to elements
+with just one $e_i(g)=1$. This forces each column sum to
+vanish, making all three off-diagonal coefficients equal.
+
+Let $m\ge3$ and suppose the tuple is nonzero.
+The CM count in Section~2 gives $a\ge t+1$ for the dimension
+of the span of the $W_i$, and
+\[
+           2^{t+1}-1=r\ge2^{t+1}-2^{t+1-a}.
+\]
+Thus $a=t+1$ and equality holds throughout the counting
+argument. Every nonzero linear functional on this span takes
+value one at exactly $2^t$ labels. Fourier inversion on the
+span, or orthogonality of its binary characters, shows that
+the labels run through the nonzero elements exactly once.
+
+The support planes of these decomposable forms meet pairwise
+in a line because every nonzero sum of two labels is again
+decomposable. They either all contain one common line or all
+lie in one three-dimensional subspace. Indeed if a third plane
+misses the intersection of two others, it lies in their sum,
+and a plane outside that sum cannot meet all three in lines.
+In the latter case the span of the forms is the entire exterior
+square of that three-space since $a\ge3$. It includes the form
+of an entirely even plane, impossible. Write the common line
+in the first case as $\langle v\rangle$. Then
+$W_i=e_i\wedge v$ for every $i$. Use $v$ for each $b_i$ in
+the extra identity to obtain
+\[
+               (1+\textstyle\sum_i e_i(g))v(g)=0 .
+\]
+The coset on which $v$ is one spans the binary quotient.
+Consequently $v=\sum_i e_i$, uniquely determining the tuple.
+\end{proof}
+
+\section{Reproduction}
+
+Run the following scripts in this directory. They use only
+the Python standard library.
+\begin{verbatim}
+python3 -IBO verify_kuhne_dependence.py
+python3 -IBO verify_prime_exponents.py
+\end{verbatim}
+The first script tests small augmentation quotients, binary
+moment relations, the square equation of Corollary~\ref{cor:transfer}
+and the finite quadratic constructions. The second tests the
+cyclotomic module and finite group relations at odd primes.
+It also enumerates all $6561$ sections $X\wedge B(X)$ for
+$p=3$ in the projective plane, verifying the minimum support
+and the two-point line at equality. These are finite checks.
+The constructions over number fields use the realization
+theorems in the proofs.
+
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BDG} P.~Beelen, M.~Datta and S.~R.~Ghorpade,
+\href{https://arxiv.org/abs/1705.10185}{Maximum number of common
+zeros of homogeneous polynomials over finite fields}, 2017.
+\bibitem{FL} A.~Fehm and F.~Legrand,
+\href{https://arxiv.org/abs/2011.07536}{A note on finite
+embedding problems with nilpotent kernel}, 2020.
+\bibitem{Kuehne} L.~K\"uhne,
+\href{https://doi.org/10.4064/aa180717-9-6}{Intersection of class fields},
+Acta Arith. \textbf{198} (2021), 109--127.
+Numbering follows the \href{https://arxiv.org/abs/1709.00998}{preprint}.
+\bibitem{Intersections} Paper~14, \emph{What a single complex
+absolute value determines in an abelian extension},
+companion, \texttt{abelian\_intersections.tex}.
+\end{thebibliography}
+\end{document}

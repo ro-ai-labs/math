@@ -54,6 +54,25 @@ Given the metric identity, [Corollary 6](companions/abelian_intersections.pdf#pa
 python3 -IBO companions/verify_abelian_intersections.py
 ```
 
+## Sharp exponents for intersections of class fields
+
+[Manuscript](companions/class_field_exponents.pdf) · [LaTeX source](companions/class_field_exponents.tex)
+
+For distinct cyclic fields of prime degree over a fixed number field, consider [Kühne’s intersection group](https://arxiv.org/abs/1709.00998) for the last field and the compositum of the others. The draft determines the minimum number of fields that can give a character of a specified order. The last column requires a quotient that is a countable product of cyclic groups of that order.
+
+| Fields and extensions used | Order | One character | Countable product |
+| --- | --- | --- | --- |
+| Cyclic of odd prime degree $p$, maximal abelian | $p^n$ | $3p^{n-1}-1$ | $3p^{n-1}$ |
+| Quadratic, maximal abelian | $2^n$ | $2^{n+1}-2$ | $2^{n+1}-1$ |
+| Quadratic CM, transfer fields | $2^m$ | $2^m-1$ | $2^m$ |
+
+Here $n\ge1$ and $m\ge2$. [Sections 1 and 2](companions/class_field_exponents.pdf#page=1) give the general finite-image criterion and quadratic bounds. [Sections 3 and 4](companions/class_field_exponents.pdf#page=6) use common zeros of homogeneous forms for the odd-prime bound and finite groups to attain it. [Section 5](companions/class_field_exponents.pdf#page=8) proves that at the first threshold there is at most one independent character of the largest order, modulo those of lower order. The proofs await external review. The scripts use the Python standard library and check finite examples.
+
+```bash
+python3 -IBO companions/verify_kuhne_dependence.py
+python3 -IBO companions/verify_prime_exponents.py
+```
+
 ## Transfer to a quartic field
 
 [An integral transfer of relative units and ideal classes](companions/quartic_transfer.pdf) · [LaTeX source](companions/quartic_transfer.tex)
