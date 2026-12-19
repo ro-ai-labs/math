@@ -192,12 +192,29 @@ gp -fq -s 256M companions/artin_examples.gp
 
 [Theorem 1 and Proposition 2](companions/octahedral_periods.pdf#page=2) express every positive layer of the discriminant $-31$ metric tower using one octahedral form of weight one and level $10{,}571$. The local factors at 11 and 31 explain exactly why the integral loses the constant term. The base unit supplies it. [Proposition 4](companions/octahedral_periods.pdf#page=5) gives two period formulas for odd noncyclotomic quadratic characters of arbitrary complex cubic fields with an even nonquadratic twist.
 
-[Theorem 5](companions/octahedral_periods.pdf#page=6) computes the covolume relative to an integral lattice of products of unit logarithms. [Theorem 7](companions/octahedral_periods.pdf#page=8) shows that the 27 metric identities at conductor 81 are equivalent to membership of a multiple of the period vector in that lattice for some positive multiplier up to $10^{154}$. The membership and the separate complex phase identities remain open.
+[Theorem 5](companions/octahedral_periods.pdf#page=6) computes the covolume relative to an integral lattice of products of unit logarithms. [Theorem 7](companions/octahedral_periods.pdf#page=8) shows that the 27 metric identities at conductor 81 are equivalent to membership of a multiple of the period vector in that lattice for some positive multiplier up to $10^{155}$. The membership and the separate complex phase identities remain open.
 
-The check uses python-flint 0.9.0, assertions enabled, and the saved gamma enclosures. It checks local arithmetic, the convolution and the numerical inequalities. The period identities rely on the manuscript proof.
+[Theorem 8](companions/octahedral_periods.pdf#page=9) proves that the real fields obtained by adjoining $\sqrt{341}$ to the real cyclotomic subfields of conductors 9 and 27 have class number one. At conductor 81 the corresponding relative class group quotient is either trivial or of prime order strictly between four million and $1.57\cdot10^{13}$. This is a separate quotient from the one for the cubic tower in the regulator companion.
+
+The checks use python-flint 0.9.0, assertions enabled, and the saved gamma enclosures. They cover local arithmetic, the convolution, the numerical inequalities and 425,030 odd-prime relations at conductor 81. The period identities rely on the manuscript proof.
 
 ```bash
 python3 -B companions/verify_octahedral_periods.py
+python3 -B companions/verify_real_saturation.py
+```
+
+## A rank-two Rubin–Stark problem at conductor nine
+
+[A cubic metric and an integral rank-two Rubin–Stark problem](companions/rank_two.pdf) · [LaTeX source](companions/rank_two.tex)
+
+[Theorem 1](companions/rank_two.pdf#page=2) proves that the three metric identities at conductor nine are equivalent to Rubin’s integral Conjecture B′ for a specific cyclic extension of a sextic field. The three auxiliary places have norms 289, 433 and 433. [Section 4](companions/rank_two.pdf#page=5) constructs the proposed element in the ordinary exterior square. Its regulator identity is open.
+
+The converse still holds after inverting 6 and allowing a further denominator up to $10^{305}$. The proof uses the exact modulus of a Fourier coefficient and a certified bound on its distance from one. It leaves equality of the complex elliptic gamma products with the proposed units unresolved.
+
+The finite checks use python-flint 0.9.0 and the saved intervals for the 13-smoothed logarithms. The conductor-nine unit index has a separate PARI/GP certificate in the regulator companion.
+
+```bash
+python3 -B companions/verify_rank_two.py
 ```
 
 ## Contents

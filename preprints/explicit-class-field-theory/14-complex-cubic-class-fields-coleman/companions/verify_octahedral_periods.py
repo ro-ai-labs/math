@@ -6,7 +6,7 @@ not integrate a modular period or test exact membership in a log lattice.
 """
 
 import json
-from math import gcd
+from math import factorial, gcd
 from pathlib import Path
 import sys
 
@@ -112,9 +112,12 @@ def inputs():
         candidate.append(2*abs(v).log())
         half.append(sum(e*col[(j+8*i) % 27] for col, row in
                         zip(columns, (BEZOUT_A, BEZOUT_B)) for i, e in enumerate(row)))
+    squared = arb(0)
     for j, a in enumerate(columns[0]):
         diff = 2*a + 13*candidate[j]+candidate[(j+8) % 27]
         require(abs(diff)*10**155 < 3, "single smoothing error")
+        squared += diff**2
+    require(squared*10**310 < 81, "Euclidean error bound")
     require(0 < sum(candidate) < arb("1.12"), "base norm")
     return half, candidate
 
@@ -124,25 +127,56 @@ def determinant(x):
     return abs(arb_mat([[x[(j-i) % d] for i in range(d)] for j in range(d)]).det())
 
 
-def bounds(d, u, candidate):
+def real_base():
+    require(factorial(9)*3**11 < 166*9**9, "Minkowski bound")
+    norms = []
+    for p in range(2, 166):
+        if p == 3 or not fmpz(p).is_prime():
+            continue
+        f = next(i for i in range(1, 10) if pow(p, i, 27) in (1, 26))
+        if p**f < 166:
+            norms.append(p**f)
+    require(norms == [53, 107, 109, 163], "small norms in F(9)")
+    x = fmpz_poly([0, 1])
+    y = x**3-3*x
+    poly = y**3-3*y+1
+    require(poly(2) == 3, "prime above three")
+    rows = [
+        [0, -7, 3, 11, -4, -6, 1, 1, 0],
+        [-1, 6, 16, -14, -20, 7, 8, -1, -1],
+        [-3, -4, 1, 13, 0, -7, 0, 1, 0],
+        [5, -2, -29, 9, 27, -6, -9, 1, 1],
+    ]
+    require([abs(poly.resultant(fmpz_poly(r))) for r in rows] == norms, "principal primes")
+
+
+def bounds(d, u, candidate, base):
     # Printed bounds on D_d and on c_(d/3) from the regulator companion.
-    lo, hi, index, prev, cap, volume, exponent = {
-        3: (arb("138.36"), arb("138.37"), 2, arb(".56"), 824, ".259", 308),
-        9: (12556*10**9, 12557*10**9, 2, arb("138.37")/2, 54*10**8, "87", 930),
+    lo, hi, index, prev, a, cap, volume, exponent = {
+        3: (arb("138.36"), arb("138.37"), 2, arb(".56"), "5.46", 9, 53, 310),
+        9: (12556*10**9, 12557*10**9, 2, arb("138.37")/2,
+            "5.28", 2750, 736*10**7, 938),
         27: (73319*10**54, 73321*10**54, 176*10**25, arb(12557)*10**9/2,
-             647*10**31, "1.43e-13", 2777),
+             "5.22", 157*10**11, 226, 2794),
     }[d]
     require(lo < determinant(candidate) < hi, "candidate determinant")
-    shortest = arb(d).sqrt()*(arb(341).sqrt()/2).asinh()
-    bound = determinant(u)*(2+arb(d)/2).gamma()/(arb.pi()*shortest**2/2)**(arb(d)/2)
-    require(bound < cap, "cyclotomic index")
-    kernel = arb(3).sqrt()**(d//3)*lo/index/prev/cap
-    require(kernel > arb(volume), "primitive covolume")
     h = 2*d//3
-    radius = 27/arb(d).sqrt()/10**155/4
-    require(arb(volume)*2**(1+d//3) > 3*10**exponent * radius**h, "subgroup size")
-    require(exponent >= 154*h, "scalar cutoff")
-    print(f"d = {d}, I < {cap}, finite nonzero projected order > 10^{exponent}.")
+    a = arb(a)
+    upper = 8*(a/2).cosh()**2*a.cosh()
+    require(upper**(2*d) < 341**(3*d)*3**(3*(d+1)), "real unit norm")
+    ball = (arb.pi()*d*a*a)**(h//2)/factorial(1+h//2)
+    jacobian = arb(3).sqrt()**(d//3)
+    bound = jacobian*determinant(u)/(base*2**h*ball)
+    require(bound < cap, "real class quotient")
+    # At d = 3,9 the separate saturation script proves triviality.
+    relative = cap if d == 27 else 1
+    kernel = jacobian*lo/index/prev/(2**h*relative)
+    require(kernel > volume, "primitive covolume")
+    radius = arb("7.5e-156")*(arb(27)/d).sqrt()
+    require(volume > 3*10**exponent * radius**h, "subgroup size")
+    require(exponent >= 155*h, "scalar cutoff")
+    print(f"d = {d}, real class quotient bound {bound.str(8)}, "
+          f"finite nonzero projected order > 10^{exponent}.")
 
 
 def periods():
@@ -151,7 +185,8 @@ def periods():
     for d in (3, 9, 27):
         u, coeff = cyclotomic(d)
         alg = project(candidate, d)
-        bounds(d, u, alg)
+        base = determinant(last[0]) if last else abs(sum(u))
+        bounds(d, u, alg, base)
         kernel = convolve(u, coeff)
         period = convolve(kernel, project(half, d))
         proposal = convolve(kernel, alg)
@@ -171,5 +206,6 @@ def periods():
 if __name__ == "__main__":
     ctx.prec = 640
     local_checks()
+    real_base()
     periods()
     print("PASS. Finite checks do not prove any metric identity.")
