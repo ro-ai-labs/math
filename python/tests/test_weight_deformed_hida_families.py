@@ -447,3 +447,93 @@ def test_certified_json_sha256_and_python_O_refusal() -> None:
     )
     assert proc.returncode != 0
     assert "python -O" in proc.stderr or "python -O" in proc.stdout
+
+
+def test_order3_elliptic_recursion_iterated_torsion_and_congruence_boundary() -> None:
+    """Verify the three general-level extensions of Paper 11:
+      (1) All-orders order-3 elliptic seed recursion (Theorem 2.2(3) generalized to order d coprime to p)
+          for E = [[2, -1], [7, -3]] in Gamma_0(7) subset Sigma_0(7) (E^3 = I_2) to order R = 5;
+      (2) Iterated coboundary torsion annihilation p^m | V^{2m}(nu)_j for p in {5, 7, 11}, m in {1, 2, 3};
+      (3) Sharp Eisenstein-congruence prime boundary at p = 5 on Gamma_0(55), where
+          a_ell(E_11a1) == 1 + ell (mod 5) for all primes ell <= 29 (ell != 5, 11)."""
+    # (1) Explicit order-3 elliptic matrix E in Gamma_0(7) subset Sigma_0(7)
+    E = ((2, -1), (7, -3))
+    E2 = ((-3, 1), (-7, 2))
+    # Verify E^2 = E2 and E^3 = I_2
+    assert (
+        E[0][0] * E[0][0] + E[0][1] * E[1][0],
+        E[0][0] * E[0][1] + E[0][1] * E[1][1],
+        E[1][0] * E[0][0] + E[1][1] * E[1][0],
+        E[1][0] * E[0][1] + E[1][1] * E[1][1],
+    ) == (E2[0][0], E2[0][1], E2[1][0], E2[1][1])
+    assert (
+        E2[0][0] * E[0][0] + E2[0][1] * E[1][0],
+        E2[0][0] * E[0][1] + E2[0][1] * E[1][1],
+        E2[1][0] * E[0][0] + E2[1][1] * E[1][0],
+        E2[1][0] * E[0][1] + E2[1][1] * E[1][1],
+    ) == (1, 0, 0, 1)
+
+    eng7 = AllOrdersWeightDeformedCocycle(14, 7, R=5, target_KR=8)
+    mod7 = eng7.mod
+    inv3 = pow(3, -1, mod7)
+    # Build an arbitrary order-0 vector in ker(I + E + E^2) via (2I - E - E^2)/3
+    seed0 = [0, 3, 17, 5, 11] + [0] * (eng7.K0 - 5)
+    sE = eng7.act0(seed0, E)
+    sE2 = eng7.act0(seed0, E2)
+    mu0 = [((2 * seed0[m] - sE[m] - sE2[m]) * inv3) % mod7 for m in range(eng7.K0)]
+    assert any(x != 0 for x in mu0)
+    # Verify order-0 relation mu0 + mu0|E + mu0|E^2 == 0 mod Fil^{K_0}
+    m0E = eng7.act0(mu0, E)
+    m0E2 = eng7.act0(mu0, E2)
+    z0 = [0] * eng7.K0
+    assert eng7.equal_mod_fil([(mu0[m] + m0E[m] + m0E2[m]) % mod7 for m in range(eng7.K0)], z0, eng7.Ks[0])
+
+    # Recursively lift to order R = 5 using mu_r = -(1/3) * eta_r
+    jet = [mu0]
+    for r in range(1, 6):
+        trial = jet + [z0]
+        tE = eng7.act_jet(trial, E, r)[r]
+        tE2 = eng7.act_jet(trial, E2, r)[r]
+        eta_r = [(tE[m] + tE2[m]) % mod7 for m in range(eng7.K0)]
+        # Verify E-invariance eta_r |_0 E == eta_r mod Fil^{K_r}!
+        assert eng7.equal_mod_fil(eng7.act0(eta_r, E), eta_r, eng7.Ks[r])
+        mu_r = [(-inv3 * eta_r[m]) % mod7 for m in range(eng7.K0)]
+        jet.append(mu_r)
+        # Verify full order-3 deformed relation (mu + mu|_eps E + mu|_eps E^2)_r == 0 mod Fil^{K_r}
+        fE = eng7.act_jet(jet, E, r)[r]
+        fE2 = eng7.act_jet(jet, E2, r)[r]
+        assert eng7.equal_mod_fil([(mu_r[m] + fE[m] + fE2[m]) % mod7 for m in range(eng7.K0)], z0, eng7.Ks[r])
+
+    # (2) Iterated coboundary torsion annihilation p^m | V^{2m}(nu)_j
+    from math import comb
+
+    for p_t in (5, 7, 11):
+        def apply_V(nu: list[int]) -> list[int]:
+            out = []
+            for j in range(len(nu)):
+                tot = 0
+                for b in range(p_t):
+                    for i in range(j + 1):
+                        tot += comb(j, i) * (b ** (j - i)) * (p_t ** i) * nu[i]
+                out.append(tot)
+            return out
+
+        nu0 = [1, 2, -3, 5, 7, -11, 13, 17, 19, -23, 29, 31]
+        cur = list(nu0)
+        for m_step in range(1, 4):
+            cur = apply_V(apply_V(cur))
+            assert all(val % (p_t ** m_step) == 0 for val in cur)
+
+    # (3) Sharp Eisenstein congruence prime boundary at p = 5 on Gamma_0(55):
+    # f_{E_11a1}(tau) = q * prod_{n>=1} (1 - q^n)^2 (1 - q^{11n})^2 satisfies a_ell == 1 + ell (mod 5)
+    max_n = 30
+    coeffs = [0] * (max_n + 1)
+    coeffs[1] = 1
+    for step in (1, 11):
+        for mult in range(step, max_n + 1, step):
+            for _ in range(2):
+                for idx in range(max_n, mult, -1):
+                    coeffs[idx] -= coeffs[idx - mult]
+    for ell in (2, 3, 7, 13, 17, 19, 23, 29):
+        assert (coeffs[ell] - (1 + ell)) % 5 == 0
+    assert coeffs[2] == -2 and coeffs[3] == -1 and coeffs[5] == 1 and coeffs[11] == 1
