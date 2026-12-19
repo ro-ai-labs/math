@@ -5,6 +5,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Group.Subgroup.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
@@ -630,6 +631,90 @@ theorem su3_eight_conjugates_span (h2 : (2 : k) ≠ 0) (h3 : (3 : k) ≠ 0)
       simp [su3OfCoords, mul_left_comm, ← Finset.mul_sum, hc]
 
 end LieAlgebraSpan
+
+section SL3LieSpanAndPerfectness
+
+variable {R : Type*} [CommRing R]
+
+/-- The nilpotent generator `E_{13} ∈ sl_3(R)` (`E_{13}^2 = 0`). -/
+def sl3E13 (R : Type*) [CommRing R] : Matrix (Fin 3) (Fin 3) R :=
+  !![0, 0, 1; 0, 0, 0; 0, 0, 0]
+
+/-- Eight explicit matrices `g_0, ..., g_7 ∈ SL_3(R)` (six signed permutations plus two
+elementary transvections `I + E_{31}` and `(I + E_{32}) P_{12}`) whose conjugates of `E_{13}`
+form a zero-denominator `Z`-basis of `sl_3(R)`. -/
+def sl3Gen (R : Type*) [CommRing R] : Fin 8 → Matrix (Fin 3) (Fin 3) R
+  | 0 => !![1, 0, 0; 0, 1, 0; 0, 0, 1]
+  | 1 => !![0, 0, 1; 0, -1, 0; 1, 0, 0]
+  | 2 => !![1, 0, 0; 0, 0, 1; 0, -1, 0]
+  | 3 => !![0, 0, 1; 1, 0, 0; 0, 1, 0]
+  | 4 => !![0, -1, 0; 1, 0, 0; 0, 0, 1]
+  | 5 => !![0, 1, 0; 0, 0, 1; 1, 0, 0]
+  | 6 => !![1, 0, 0; 0, 1, 0; 1, 0, 1]
+  | 7 => !![0, -1, 0; 1, 0, 0; 1, 0, 1]
+
+/-- Explicit inverses `g_0^{-1}, ..., g_7^{-1} ∈ SL_3(R)`. -/
+def sl3GenInv (R : Type*) [CommRing R] : Fin 8 → Matrix (Fin 3) (Fin 3) R
+  | 0 => !![1, 0, 0; 0, 1, 0; 0, 0, 1]
+  | 1 => !![0, 0, 1; 0, -1, 0; 1, 0, 0]
+  | 2 => !![1, 0, 0; 0, 0, -1; 0, 1, 0]
+  | 3 => !![0, 1, 0; 0, 0, 1; 1, 0, 0]
+  | 4 => !![0, 1, 0; -1, 0, 0; 0, 0, 1]
+  | 5 => !![0, 0, 1; 1, 0, 0; 0, 1, 0]
+  | 6 => !![1, 0, 0; 0, 1, 0; -1, 0, 1]
+  | 7 => !![0, 1, 0; -1, 0, 0; 0, -1, 1]
+
+/-- **Universal Zero-Denominator `sl_3(R)` Spanning Theorem (any commutative ring `R`):**
+1. Each of the eight matrices `g_i` lies in `SL_3(R)` (`g_i * g_i⁻¹ = 1` and `det g_i = 1`).
+2. Every trace-zero matrix `X ∈ sl_3(R)` (`X_{00} + X_{11} + X_{22} = 0`) is an explicit
+   integer-coefficient linear combination of the eight conjugates `g_i E_{13} g_i⁻¹`
+   (valid in EVERY characteristic with determinant `±1` over `ℤ`). -/
+theorem sl3_eight_conjugates_span (X : Matrix (Fin 3) (Fin 3) R)
+    (htr : X 0 0 + X 1 1 + X 2 2 = 0) :
+    (∀ i : Fin 8, sl3Gen R i * sl3GenInv R i = 1 ∧ (sl3Gen R i).det = 1) ∧
+    (X 0 2 + X 0 0) • (sl3Gen R 0 * sl3E13 R * sl3GenInv R 0) +
+    (X 2 0 - X 0 0) • (sl3Gen R 1 * sl3E13 R * sl3GenInv R 1) +
+    X 0 1 • (sl3Gen R 2 * sl3E13 R * sl3GenInv R 2) +
+    X 1 0 • (sl3Gen R 3 * sl3E13 R * sl3GenInv R 3) +
+    (X 1 2 + X 1 1) • (sl3Gen R 4 * sl3E13 R * sl3GenInv R 4) +
+    (X 2 1 - X 1 1) • (sl3Gen R 5 * sl3E13 R * sl3GenInv R 5) +
+    (-X 0 0) • (sl3Gen R 6 * sl3E13 R * sl3GenInv R 6) +
+    (-X 1 1) • (sl3Gen R 7 * sl3E13 R * sl3GenInv R 7) = X := by
+  constructor
+  · intro i
+    fin_cases i <;>
+    · constructor
+      · ext r c
+        fin_cases r <;> fin_cases c <;>
+          simp [sl3Gen, sl3GenInv, Matrix.mul_apply, Fin.sum_univ_three]
+      · simp [sl3Gen, Matrix.det_fin_three]
+  · ext r c
+    fin_cases r <;> fin_cases c <;>
+      simp [sl3Gen, sl3GenInv, sl3E13]
+    linear_combination -htr
+
+/-- **Explicit Elementary Commutator Identities for Perfectness of `SL_3(R)`:**
+All six elementary transvections `I + a E_{ij}` (`i ≠ j`) are commutators of elementary
+transvections in `SL_3(R)` over ANY commutative ring `R`. -/
+theorem sl3_elementary_commutator_identity (a b : R) :
+    let E01 (x : R) : Matrix (Fin 3) (Fin 3) R := !![1, x, 0; 0, 1, 0; 0, 0, 1]
+    let E10 (x : R) : Matrix (Fin 3) (Fin 3) R := !![1, 0, 0; x, 1, 0; 0, 0, 1]
+    let E02 (x : R) : Matrix (Fin 3) (Fin 3) R := !![1, 0, x; 0, 1, 0; 0, 0, 1]
+    let E20 (x : R) : Matrix (Fin 3) (Fin 3) R := !![1, 0, 0; 0, 1, 0; x, 0, 1]
+    let E12 (x : R) : Matrix (Fin 3) (Fin 3) R := !![1, 0, 0; 0, 1, x; 0, 0, 1]
+    let E21 (x : R) : Matrix (Fin 3) (Fin 3) R := !![1, 0, 0; 0, 1, 0; 0, x, 1]
+    E01 a * E12 b * E01 (-a) * E12 (-b) = E02 (a * b) ∧
+    E02 a * E21 b * E02 (-a) * E21 (-b) = E01 (a * b) ∧
+    E10 a * E02 b * E10 (-a) * E02 (-b) = E12 (a * b) ∧
+    E12 a * E20 b * E12 (-a) * E20 (-b) = E10 (a * b) ∧
+    E20 a * E01 b * E20 (-a) * E01 (-b) = E21 (a * b) ∧
+    E21 a * E10 b * E21 (-a) * E10 (-b) = E20 (a * b) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+  · ext r c
+    fin_cases r <;> fin_cases c <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_three]
+
+end SL3LieSpanAndPerfectness
 
 section ProfiniteFiltration
 

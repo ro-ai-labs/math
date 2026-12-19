@@ -45,23 +45,29 @@ def run_suite(full: bool, verbose: bool = True) -> dict[str, Any]:
     from modular_symbols_sl3 import certify_level, verify_direct_mixed_hecke
     from verify_eigenpair127 import EXPECTED_SHA256, verify_eigenpair
     from verify_galois_and_lift import verify_galois_and_lift
+    from verify_sl3_towers_19_43 import verify_sl3_towers_19_43
 
     t0 = time.monotonic()
 
     # 1. Independent eigenpair certificate verification (pure NumPy for signed-perm, Manin,
     #    T_{2,1}, T_{2,2}, T_{3,1}, T_{5,1} on all 2,080,896 flags; FLINT LLL for det > 7 in T_{3,2}, T_{5,2}, omega)
     if verbose:
-        print("=== [1/4] Independent Level-127 Eigenpair Verification ===", flush=True)
+        print("=== [1/5] Independent Level-127 Eigenpair Verification ===", flush=True)
     eigenpair_res = verify_eigenpair(CERT_GZ, full_t5=full, verbose=verbose)
 
     # 2. Galois representation, residual irreducibility, Frobenius orders, p-adic lift, analytic splitting
     if verbose:
-        print("\n=== [2/4] Galois Image, Lift Proof & Analytic Splitting Verification ===", flush=True)
+        print("\n=== [2/5] Galois Image, Lift Proof & Analytic Splitting Verification ===", flush=True)
     galois_res = verify_galois_and_lift(verbose=verbose)
 
-    # 3. Untwisted Iwahori H^3 computations with exact rational joint-kernel assertions
+    # 3. Full SL_3(Z_19) and SL_3(Z_43) one-prime Galois tower certifications over exact Z
     if verbose:
-        print("\n=== [3/4] Untwisted Iwahori H^3 Modular-Symbol Verification ===", flush=True)
+        print("\n=== [3/5] Full SL_3(Z_19) & SL_3(Z_43) One-Prime Tower Verification ===", flush=True)
+    sl3_19_43_res = verify_sl3_towers_19_43(verbose=verbose)
+
+    # 4. Untwisted Iwahori H^3 computations with exact rational joint-kernel assertions
+    if verbose:
+        print("\n=== [4/5] Untwisted Iwahori H^3 Modular-Symbol Verification ===", flush=True)
     untwisted: dict[str, Any] = {}
     r19 = certify_level(
         1,
@@ -135,9 +141,9 @@ def run_suite(full: bool, verbose: bool = True) -> dict[str, Any]:
         untwisted["ell_127_p1000033"] = r2
         untwisted["certificate_regeneration_sha256"] = cert_regen_sha256
 
-    # 4. Mixed-level benchmarks + direct Gamma-preserving twisted Hecke regression check
+    # 5. Mixed-level benchmarks + direct Gamma-preserving twisted Hecke regression check
     if verbose:
-        print("\n=== [4/4] Mixed-Level Steinberg Dual Benchmark Verification ===", flush=True)
+        print("\n=== [5/5] Mixed-Level Steinberg Dual Benchmark Verification ===", flush=True)
     direct_mixed = verify_direct_mixed_hecke(11, 13, verbose=verbose)
 
     mixed_cases = (
@@ -194,17 +200,19 @@ def run_suite(full: bool, verbose: bool = True) -> dict[str, Any]:
         print(f"\nVerification calculations completed ({'full' if full else 'fast'} mode) in {elapsed:.2f}s.", flush=True)
 
     return {
-        "schema_version": "paper16.v2",
+        "schema_version": "paper16.v3",
         "epistemic_note": (
             "All integer H^3 ranks, integral modular-symbol relations, exact Z-verified Hecke "
-            "factorizations, rational joint-kernel restrictions, full-flag eigenpair checks, "
-            "certificate regeneration bytes, finite-field Frobenius orders, exact rational "
-            "unit-circle Ramanujan discriminants, and exact Q[d] 8x8 determinant interpolation "
+            "factorizations, rational joint-kernel restrictions, full-flag eigenpair checks "
+            "at levels 19, 43, and 127, certificate regeneration bytes, finite-field Frobenius "
+            "orders, exact rational unit-circle Ramanujan discriminants, exact Q[d] 8x8 "
+            "determinant interpolation, and zero-denominator SL_3(Z) 8-conjugate determinant "
             "are exact certified computations with zero floating-point serialization; the 21-digit "
             "SL_3(Q_ell) analytic-splitting evaluations are finite-precision consistency diagnostics."
         ),
         "eigenpair127": eigenpair_res,
         "galois_and_lift": galois_res,
+        "sl3_towers_19_43": sl3_19_43_res,
         "untwisted_iwahori": untwisted,
         "direct_mixed_hecke_check": direct_mixed,
         "mixed_levels": mixed_results,

@@ -408,4 +408,144 @@ theorem full_image_127 {G : Type*} [Group G] [Finite G] (H : Subgroup G)
     apply exclude_orders_127 _ (classification M hM)
     exact ⟨ox ▸ M.orderOf_dvd_natCard (hle hx), oy ▸ M.orderOf_dvd_natCard (hle hy)⟩
 
+/-! ### Levels `p = 19` and `p = 43` (`SL_3(F_19)` and `SL_3(F_43)` Split-Prime Towers) -/
+
+/-- Arithmetic in `F_p[Z] / (Z^3 - c2 Z^2 + c1 Z - c0)` represented as `(r0, r1, r2)`. -/
+abbrev FpCub := Nat × Nat × Nat
+
+def fpCubAdd (p : Nat) (x y : FpCub) : FpCub :=
+  ((x.1 + y.1) % p, (x.2.1 + y.2.1) % p, (x.2.2 + y.2.2) % p)
+
+def fpCubSub (p : Nat) (x y : FpCub) : FpCub :=
+  ((x.1 + p - y.1 % p) % p, (x.2.1 + p - y.2.1 % p) % p, (x.2.2 + p - y.2.2 % p) % p)
+
+def fpCubScale (p s : Nat) (x : FpCub) : FpCub :=
+  ((s * x.1) % p, (s * x.2.1) % p, (s * x.2.2) % p)
+
+def fpCubMulZ (p c2 c1 c0 : Nat) (x : FpCub) : FpCub :=
+  let r2 := x.2.2 % p
+  ((r2 * c0) % p, (x.1 + p - (r2 * c1) % p) % p, (x.2.1 + r2 * c2) % p)
+
+def fpCubMul (p c2 c1 c0 : Nat) (x y : FpCub) : FpCub :=
+  let y1 := fpCubMulZ p c2 c1 c0 y
+  let y2 := fpCubMulZ p c2 c1 c0 y1
+  fpCubAdd p (fpCubScale p x.1 y) (fpCubAdd p (fpCubScale p x.2.1 y1) (fpCubScale p x.2.2 y2))
+
+def fpCubPowGo (p c2 c1 c0 : Nat) : Nat → FpCub → Nat → FpCub → FpCub
+  | 0, _, _, acc => acc
+  | fuel + 1, b, e, acc =>
+    if e == 0 then acc
+    else
+      let acc' := if e % 2 == 1 then fpCubMul p c2 c1 c0 acc b else acc
+      fpCubPowGo p c2 c1 c0 fuel (fpCubMul p c2 c1 c0 b b) (e / 2) acc'
+
+def fpCubPow (p c2 c1 c0 : Nat) (base : FpCub) (exp : Nat) : FpCub :=
+  fpCubPowGo p c2 c1 c0 (Nat.log 2 exp + 1) base exp (1 % p, 0, 0)
+
+def fpCubDet (p c2 c1 c0 : Nat) (z : FpCub) : Nat :=
+  let col0 := z
+  let col1 := fpCubMulZ p c2 c1 c0 z
+  let col2 := fpCubMulZ p c2 c1 c0 col1
+  let m0 := (col1.2.1 * col2.2.2 + p * p - (col1.2.2 * col2.2.1) % p) % p
+  let m1 := (col1.1 * col2.2.2 + p * p - (col1.2.2 * col2.1) % p) % p
+  let m2 := (col1.1 * col2.2.1 + p * p - (col1.2.1 * col2.1) % p) % p
+  ((col0.1 * m0 + col0.2.2 * m2) % p + p - (col0.2.1 * m1) % p) % p
+
+def fpCubEvalMonic (p c2 c1 c0 d2 d1 d0 : Nat) (x : FpCub) : FpCub :=
+  let x2 := fpCubMul p c2 c1 c0 x x
+  let x3 := fpCubMul p c2 c1 c0 x2 x
+  fpCubSub p (fpCubAdd p (fpCubSub p x3 (fpCubScale p d2 x2)) (fpCubScale p d1 x)) (d0 % p, 0, 0)
+
+def fpIsScalar (x : FpCub) : Bool := x.2.1 == 0 && x.2.2 == 0
+
+/-- Maximal subgroup order superset of `PSL_3(p)` for an odd prime `p` with `3 ∣ (p - 1)`
+(Mitchell 1911; Bray-Holt-Roney-Dougal Tables 8.3-8.4: parabolic `C_1`, monomial `C_2`,
+Singer-cycle normalizer `C_3`, orthogonal `SO_3(p)` (`C_8`), Hessian `C_6`, and class `S`). -/
+def candidateOrdersPSL3 (p : ℕ) : List ℕ :=
+  [p ^ 3 * (p - 1) ^ 2 * (p + 1) / 3, 6 * (p - 1) ^ 2 / 3, 3 * (p ^ 2 + p + 1) / 3,
+   p * (p ^ 2 - 1), 216, 72, 168, 360, 2520]
+
+/-- Primality of `19`, `43`, `127 = (19^2 + 19 + 1)/3`, `631 = (43^2 + 43 + 1)/3`,
+splitting of `19` in `Q(sqrt(-15))` and `43` in `Q(sqrt(-7))`, and complete exclusion of
+every maximal subgroup order of `PSL_3(19)` by `(12, 127)` and `PSL_3(43)` by `(14, 631)`. -/
+theorem level19_43_primes_and_exclusions :
+    Nat.Prime 19 ∧ Nat.Prime 43 ∧ Nat.Prime 127 ∧ Nat.Prime 631 ∧
+    3 * 127 = 19 ^ 2 + 19 + 1 ∧ 3 * 631 = 43 ^ 2 + 43 + 1 ∧
+    (2 * 2 + 15) % 19 = 0 ∧ (6 * 6 + 7) % 43 = 0 ∧
+    (∀ n ∈ candidateOrdersPSL3 19, ¬ (12 ∣ n ∧ 127 ∣ n)) ∧
+    (∀ n ∈ candidateOrdersPSL3 43, ¬ (14 ∣ n ∧ 631 ∣ n)) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num,
+          by norm_num, by norm_num, by decide, by decide, by decide, by decide⟩
+
+/-- Kernel-checked finite-field verification for BOTH conjugates at levels `p = 19` and `p = 43`:
+1. At `p = 19`: normalized `Frob_2` has projective order `12` and a simple root in `F_19`;
+   `P_5(Y)` is irreducible over `F_19` (`gcd(P_5, Y^19 - Y) = 1`), decomposed generic
+   (`gcd(P_5(Y), P_5(5Y)) = 1`), and normalized `Frob_5` has exact projective order `127`.
+2. At `p = 43`: normalized `Frob_2` has projective order `14`; `P_11(Y)` is irreducible
+   over `F_43` (`gcd(P_11, Y^43 - Y) = 1`), decomposed generic (`gcd(P_11(Y), P_11(11Y)) = 1`),
+   and normalized `Frob_11` has exact projective order `631`. -/
+theorem level19_43_frobenius_orders_and_genericity :
+    let Z : FpCub := (0, 1, 0)
+    let checkLevel (p t_e ae be pord_e t_s as bs pord_s : Nat) : Bool :=
+      let inve := (List.range p).find? (fun x => (t_e * x) % p == 1) |>.getD 0
+      let invs := (List.range p).find? (fun x => (t_s * x) % p == 1) |>.getD 0
+      let c2e := (ae * inve) % p
+      let c1e := (be * inve) % p
+      let c2s := (as * invs) % p
+      let c1s := (bs * invs) % p
+      -- Projective order pord_e of normalized Frob_{t_e} (check pord_e is scalar, pord_e/2 and pord_e/q not scalar)
+      let e_ok := fpIsScalar (fpCubPow p c2e c1e 1 Z pord_e) &&
+                  !(fpIsScalar (fpCubPow p c2e c1e 1 Z (pord_e / 2))) &&
+                  !(fpIsScalar (fpCubPow p c2e c1e 1 Z (pord_e / (if pord_e == 12 then 3 else 7))))
+      -- Satake cubic P_{t_s}(Y) = Y^3 - as Y^2 + t_s bs Y - t_s^3: irreducible & decomposed generic
+      let s1 := (t_s * bs) % p
+      let s0 := (t_s * t_s * t_s) % p
+      let zp_sub_z := fpCubSub p (fpCubPow p as s1 s0 Z p) Z
+      let ps_scaled := fpCubEvalMonic p as s1 s0 as s1 s0 (fpCubScale p t_s Z)
+      let s_irred := fpCubDet p as s1 s0 zp_sub_z != 0
+      let s_gen := fpCubDet p as s1 s0 ps_scaled != 0
+      -- Projective order pord_s (prime!) of normalized Frob_{t_s}
+      let s_ord := fpIsScalar (fpCubPow p c2s c1s 1 Z pord_s) &&
+                   !(fpIsScalar (fpCubPow p c2s c1s 1 Z 1))
+      e_ok && s_irred && s_gen && s_ord
+    -- Level 19: a2 in {10, 8}, a5 = -2*a2 mod 19 in {18, 3}, simple roots 5 and 4 of tilde{P}_2
+    checkLevel 19 2 10 8 12 5 18 3 127 = true ∧
+    checkLevel 19 2 8 10 12 5 3 18 127 = true ∧
+    ((5 ^ 3 + 19 - (5 * 25) % 19 + 4 * 5 + 19 - 1) % 19 = 0 ∧ (3 * 25 + 19 - (10 * 5) % 19 + 4) % 19 ≠ 0) ∧
+    ((4 ^ 3 + 19 - (4 * 16) % 19 + 5 * 4 + 19 - 1) % 19 = 0 ∧ (3 * 16 + 19 - (8 * 4) % 19 + 5) % 19 ≠ 0) ∧
+    -- Level 43: a2 in {23, 17}, a11 = -4 - 6*a2 mod 43 in {30, 23}
+    checkLevel 43 2 23 17 14 11 30 23 631 = true ∧
+    checkLevel 43 2 17 23 14 11 23 30 631 = true := by
+  decide
+
+/-- **Universal Perfect Central-Extension Lift:** If `G` is perfect (generated by its
+commutators) and `H ≤ G` surjects onto `G / Z` for a central subgroup `Z ≤ G`
+(i.e. `∀ g, ∃ h ∈ H, ∃ z ∈ Z, g = h * z`), then `H = G`. Applied to `SL_3(F_p) → PSL_3(F_p)`. -/
+theorem full_sl3_image_of_perfect_central {G : Type*} [Group G]
+    (H Z : Subgroup G)
+    (hZ : ∀ z ∈ Z, ∀ g : G, z * g = g * z)
+    (hsurj : ∀ g : G, ∃ h ∈ H, ∃ z ∈ Z, g = h * z)
+    (hperf : Subgroup.closure {x : G | ∃ a b : G, x = a * b * a⁻¹ * b⁻¹} = ⊤) :
+    H = ⊤ := by
+  rw [eq_top_iff, ← hperf, Subgroup.closure_le]
+  rintro x ⟨a, b, rfl⟩
+  obtain ⟨ha, hha, za, hza, rfl⟩ := hsurj a
+  obtain ⟨hb, hhb, zb, hzb, rfl⟩ := hsurj b
+  have hza_inv : za⁻¹ ∈ Z := Z.inv_mem hza
+  have hzb_inv : zb⁻¹ ∈ Z := Z.inv_mem hzb
+  have hcomm_eq :
+      (ha * za) * (hb * zb) * (ha * za)⁻¹ * (hb * zb)⁻¹ = ha * hb * ha⁻¹ * hb⁻¹ := by
+    calc
+      (ha * za) * (hb * zb) * (ha * za)⁻¹ * (hb * zb)⁻¹
+          = ha * (za * hb) * zb * (za⁻¹ * ha⁻¹) * (zb⁻¹ * hb⁻¹) := by
+              simp only [mul_inv_rev, mul_assoc]
+      _ = ha * (hb * za) * zb * (za⁻¹ * ha⁻¹) * (zb⁻¹ * hb⁻¹) := by rw [hZ za hza hb]
+      _ = ha * hb * (za * (zb * za⁻¹)) * ha⁻¹ * (zb⁻¹ * hb⁻¹) := by simp only [mul_assoc]
+      _ = ha * hb * (za * (za⁻¹ * zb)) * ha⁻¹ * (zb⁻¹ * hb⁻¹) := by rw [hZ zb hzb za⁻¹]
+      _ = ha * hb * (zb * ha⁻¹) * (zb⁻¹ * hb⁻¹) := by simp only [mul_inv_cancel_left, mul_assoc]
+      _ = ha * hb * (ha⁻¹ * zb) * (zb⁻¹ * hb⁻¹) := by rw [hZ zb hzb ha⁻¹]
+      _ = ha * hb * ha⁻¹ * hb⁻¹ := by simp only [mul_assoc, mul_inv_cancel_left]
+  rw [hcomm_eq]
+  exact H.mul_mem (H.mul_mem (H.mul_mem hha hhb) (H.inv_mem hha)) (H.inv_mem hhb)
+
 end Paper16
