@@ -128,6 +128,23 @@ python3 -BO companions/verify_cm_index_two.py
 gp -fq -s 256M companions/verify_cm_triples.gp
 ```
 
+## Compatible completely normal elements in all ray class fields
+
+[Research draft](companions/ray_normal.pdf) · [LaTeX source](companions/ray_normal.tex)
+
+[Theorem 1](companions/ray_normal.pdf#page=1) constructs generators for all signed ray class fields of a number field. Their traces agree in every finite abelian subextension. At each level the generators give normal bases over every intermediate field and are integral away from primes dividing the degree. [Section 6](companions/ray_normal.pdf#page=6) realizes all the labelled conjugates as matrix coefficients of one bounded holomorphic family.
+
+[Lundström](https://arxiv.org/abs/2610.22247) already proved existence of compatible completely normal bases. The draft gives a quantitative construction. [Theorem 6](companions/ray_normal.pdf#page=7) gives a second system with self-duality in odd degree over the base. [Theorem 7](companions/ray_normal.pdf#page=8) gives uniform singular value bounds for arbitrary given finite Galois extensions. The nonabelian argument requires the fields as input.
+
+The ray field rule uses a finite search for algebraic cocycles over the base field. The draft explains its relation to the [proposal of Howe, Huffman, Kohlmeyer and Kruer](https://hexagonmath.org/2612.02201v1). The search remains a limitation for Hilbert’s twelfth problem. The argument does not prove that the elliptic gamma products are algebraic.
+
+[Examples](companions/ray_normal.pdf#page=9) include the signed conductor above 11 for the cubic of discriminant $-31$, a wrong-sign Frobenius test, a self-dual cubic basis and 63 principal minors in the nonabelian closure. These checks cover explicit examples. The full search bound is too large for practical enumeration. Use python-flint 0.9.0 and PARI/GP, checking the final PASS line.
+
+```bash
+python3 -BO companions/verify_ray_normal.py
+gp -fq companions/verify_cubic_c2_twist.gp
+```
+
 ## Transfer to a quartic field
 
 [An integral transfer of relative units and ideal classes](companions/quartic_transfer.pdf) · [LaTeX source](companions/quartic_transfer.tex)

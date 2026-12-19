@@ -1,0 +1,807 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\N}{\mathrm N}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\GalQ}{\Gal(\overline{\Q}/\Q)}
+\newcommand{\norm}[1]{\left\lvert#1\right\rvert}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tm}{\mathfrak m}
+\newcommand{\tn}{\mathfrak n}
+\newcommand{\tf}{\mathfrak f}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\hG}{\widehat G}
+\newcommand{\Art}{\operatorname{Art}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\dd}{\partial}
+\title{Compatible completely normal elements\\in all ray class fields}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an embedded number field we construct trace-one elements in all
+its signed ray class fields, compatible under trace. Their images in
+every finite abelian subextension give normal bases over every
+intermediate field. At the designated embedding, all the associated
+convolution matrices and all their principal submatrices have
+singular values between $1/\sqrt2-1/31$ and $1+1/31$.
+We give a finite construction using group algebras over the base,
+a logarithm near the identity and tests of arithmetic Frobenius.
+Each element is integral away from primes dividing the degree.
+The search is over rational cocycles encoding abelian torsors.
+We distinguish this use of algebraic search from the open special-value
+identities for elliptic gamma products over cubic fields.
+\end{abstract}
+
+\section{One system for all the fields}
+
+Fix $K\subset\C$ and take $K^{\ab}$ inside $\C$.
+The moduli $\tm$ include a finite ideal $\tm_0$ and a subset
+of the real places. Write $L_\tm$ for the ray class field,
+$G_\tm$ for the ray class group, and use arithmetic reciprocity.
+For any finite abelian extension $L/K$ inside $\C$, put
+$G=\Gal(L/K)$. A completely normal element of $L/K$ is an element
+whose conjugates under each subgroup $H\le G$ form a basis of
+$L/L^H$. Use the given embedding in all analytic estimates.
+
+\begin{theorem}\label{main}
+There is a finite rule, using arithmetic in $K$, the ray groups,
+real algebraic comparisons and convergent series, which at each
+signed modulus gives an element $\theta_{L_\tm}$.
+It supplies a system $(\theta_L)$ on all finite abelian
+extensions of $K$ with the following properties.
+\begin{enumerate}
+\item $\theta_K=1$ and $\Tr_{L/E}(\theta_L)=\theta_E$ for
+$K\subseteq E\subseteq L$. Moreover $\theta_L\in\OO_L[1/|G|]$.
+\item Every $\theta_L$ is completely normal. For every nonempty
+$S\subseteq G$ all singular values of
+\[
+                    \big((g^{-1}h)\theta_L\big)_{g,h\in S}
+\]
+lie in $[1/\sqrt2-1/31,1+1/31]$.
+\item At a ray level the rule returns the whole labelled orbit.
+The coefficient labelled $g$, at $[g^{-1}]$, is $g\theta_{L_\tm}$.
+Thus arithmetic
+Frobenius at $\pp\nmid\tm_0$ changes the label to $[\pp]g$.
+\end{enumerate}
+\end{theorem}
+
+Lundstr\"om \cite{Lund} proves existence of compatible completely
+normal generators for general Galois extensions. See also
+Hachenberger \cite{Hach} for compatible cyclotomic bases with
+normality over cyclotomic intermediate fields and
+Lundstr\"om \cite{SD} for infinite self-duality. We seek explicit
+denominator and matrix bounds along with the generators. We give
+a self-dual variant for odd abelian levels in Section~\ref{odd}
+and a quantitative extension to arbitrary finite Galois levels in
+Section~\ref{beyond}. In the latter construction the fields must
+already be given.
+
+For Hilbert's twelfth problem a central question is what data
+the analytic function uses. Our construction selects
+bounded tensors over the base satisfying algebraic equations and
+local conditions. The tensors already encode torsors via classical cocycle descent
+(cf.\ \cite[Theorems 2.3--2.4]{Yok}). No defining
+polynomial of a ray field is given as input, but finding such data
+by enumeration can be extremely expensive. This theorem gives
+a quantitative compatible normal basis construction. It does
+not settle the demand for a natural analytic construction independent
+of a search for algebraic models, or identify any of the resulting
+elements with conjectural Stark units.
+
+The inspiration is the recent preprint of Howe, Huffman, Kohlmeyer
+and Kruer \cite{HHKK}. Its circular addition identity, reduced
+Frobenius calculation and common half-plane suggest three separate
+steps. We work directly in the group algebra of the finite
+cyclic quotients of ray groups. We invert a small cocycle by averaging its logarithm,
+test its Galois action at finitely many primes, and combine the
+results according to character kernel. We do not use the
+preprint's transfer theorem, prime projection or analytic
+continuation as inputs. We use global class field theory including
+the conductor--discriminant formula \cite{Milne}.
+
+\section{The half-plane and the conductor}
+
+For a finite abelian group $G$ write $[g]$ for its group algebra
+basis and $1=[1_G]$. Use the coefficient $\ell^1$ norm, denoted
+by $\|\cdot\|_1$. Evaluate $A$ at characters by
+$A(\chi)=\sum_g A_g\chi(g)$. We use the convention
+\[
+                  A=\sum_{g\in G} (g x)[g^{-1}].
+\]
+In this convention coefficientwise Galois action satisfies
+$\sigma A=[\sigma|_L]A$. Conversely this identity for every
+$\sigma\in\GalQ$ fixing $K$ implies that $A$ has the displayed
+form with $x\in L$, provided the coefficients are algebraic.
+
+Let $c\in G$ be complex conjugation when the given embedding of
+$K$ is real, and the identity otherwise. At ray level $c$ is
+computed from the sign at the designated real place by reciprocity,
+and is trivial if the place is absent. Put
+\[
+        E_\pm=(1\pm[c])/2,\qquad C=E_++i E_- .
+\]
+This reference element has character values $1$ and $i$ (possibly
+only $1$), and $\|C^{\pm1}\|_1\le\sqrt2$.
+It is compatible under all quotient maps.
+
+\begin{lemma}\label{numerical}
+Suppose $A$ has the displayed orbit form and all $A(\chi)$
+lie within $\eta<1/\sqrt2$ of $C(\chi)$. Then $x$ is completely
+normal, and the singular value bounds of Theorem~\ref{main}
+hold with $\eta$ in place of $1/31$.
+\end{lemma}
+\begin{proof}
+The full matrix is convolution by $A$, diagonalized by the
+unitary Fourier transform. Its norm is at most $1+\eta$.
+After multiplication by $e^{-i\pi/4}$, its Hermitian part is
+at least $(1/\sqrt2-\eta)I$. Both bounds pass to principal
+compressions. Cauchy--Schwarz gives the lower singular value
+bound. For $S=H$ a subgroup, the matrix is the embedding matrix
+of the $H$-orbit over $L^H$, with rows indexed by inverses.
+\end{proof}
+
+
+It suffices to construct separately for every finite cyclic
+extension $F/K$ of degree $h$ an array $A_F$ of augmentation
+one with the orbit action above, coefficients in $\OO_F[1/h]$
+and
+\begin{equation}\label{close}
+              |A_F(\chi)-C_F(\chi)|<1/31
+              \quad(\chi\in\widehat{\Gal(F/K)}).
+\end{equation}
+Use $A_K=1$. The arrays need not yet agree under quotient maps.
+At finite abelian level $L$ define $T_L$ by
+\begin{equation}\label{splice}
+         T_L(\chi)=A_{L^{\ker\chi}}(\chi)\qquad(\chi\in\hG).
+\end{equation}
+The right-hand character is taken on its faithful quotient.
+This rule is intrinsic to $K$ once each cyclic input is fixed.
+
+Here is a rational formula avoiding roots of unity. For a subgroup
+$H\le G$ write $e_H=|H|^{-1}\sum_{h\in H}[h]$.
+Its character value is one on characters trivial on $H$
+and zero otherwise. For $G/H$ cyclic form
+\[
+           p_H=e_H\prod_{H\subsetneq D\le G}(1-e_D).
+\]
+This retains exactly the characters with kernel $H$. Lift $A_{L^H}$
+to $G$ by sending each basis element to the mean of its preimages,
+multiply by $p_H$ and sum over such $H$. This gives
+\eqref{splice}. It uses only denominators supported on primes
+dividing $|G|$. The lift intertwines translation by $gH$ and $g$,
+so $\sigma T_L=[\sigma|_L]T_L$ for every $\sigma$ over $K$.
+
+Projection takes $T_L$ to $T_E$ whenever $K\subseteq E\subseteq L$,
+since the faithful quotient of an inflated character is unchanged.
+In the orbit convention this is exactly field trace. The trivial
+character has value one. The bounds \eqref{close} survive since
+each character receives one value and $C$ projects compatibly.
+Lemma~\ref{numerical} proves the assertions once we construct
+the cyclic inputs.
+
+For computation at ray level, the cyclic subextensions are
+specified by subgroups of the finite ray group. Lower the modulus
+to the conductor of each quotient by testing factorization
+through ray groups of divisors, including deletion of real places.
+The conductor theorem gives the same least datum at any ambient
+level. Thus each cyclic input can be chosen by a fixed rule
+using only its least ray quotient, independently of $L$.
+
+\paragraph{Relation to the preprint.}
+The same trace argument applies formally to the coefficients
+$b_\chi(1)$ in \cite[(27)]{HHKK}, before the Euler factors
+in its (37). Assuming the algebraicity, covariance and strict
+half-plane condition there, use $T_L(\chi)=b_\chi(1)$.
+A positive lower bound for
+$\Re(e^{-i\pi/4}b_\chi(1))$ on each finite set suffices for
+complete normality at that level. Dividing by the common nonzero
+trivial coefficient normalizes the trace. This implication gives
+neither our quantitative bounds nor the assertion on denominators.
+The Euler factors in the distribution on division points serve
+a different identity, which counts lifts of smaller annihilator.
+
+\section{Solving the addition equation near one}
+
+Fix a nontrivial cyclic ray quotient $G$ of order $h$, specifying
+a field $F$. The following argument also works for abelian $G$.
+Define the algebra homomorphism
+$\Delta[g]=[g,g]$ and, for units, put
+\[
+                  \dd B=(B\otimes B)(\Delta B)^{-1}.
+\]
+Thus $\dd B(\chi,\psi)=B(\chi)B(\psi)/B(\chi\psi)$.
+A normalized cocycle $J$ is a unit of $K[G\times G]$ with
+$J(1,\chi)=J(\chi,1)=1$ in character notation and
+\[
+ J(\chi,\psi)J(\chi\psi,\rho)
+                 =J(\psi,\rho)J(\chi,\psi\rho).
+\]
+These are identities over $K$, by applying augmentation,
+$\Delta$ and tensoring with $1$. For example the last identity
+is $(J\otimes1)(\Delta\otimes\id)J
+=(1\otimes J)(\id\otimes\Delta)J$.
+
+\begin{lemma}\label{inverse}
+Suppose $\|J-1\|_1<1/32$. For a normalized cocycle put
+\[
+    P([a,b])=\begin{cases}[a]&b=1_G,\\0&b\ne1_G,\end{cases}
+    \quad B=\exp(P\log J),\qquad A=CB .
+\]
+Then $\aug A=1$, \eqref{close} holds and
+\[
+            \dd B=J,\qquad
+            Z:=\dd A=(1-2E_-\otimes E_-)J\in K[G\times G]^\times.
+\]
+\end{lemma}
+\begin{proof}
+The logarithm series converges absolutely with norm less than
+$\log(32/31)$. The logarithmic cocycle identity holds without a
+multiple of $2\pi i$, since the four logs sum with signs to
+less than $2\pi$ in modulus. Average the identity over $\rho$.
+Averaging the second character is exactly $P$, so for
+$u=P\log J$ we get
+$\log J(\chi,\psi)=u(\chi)+u(\psi)-u(\chi\psi)$, with $u(1)=0$.
+Exponentiation proves the first assertion and
+$\|B-1\|_1<32/31-1$. The factor $C$ has modulus one at every
+character, and $\dd C$ is $-1$ precisely when both characters
+send $c$ to $-1$. This gives the formula for $Z$.
+\end{proof}
+
+\section{Recognizing the arithmetic action}
+
+For $a,b\ge1$ let $\psi_a[g]=[g^a]$ and
+$\mu_{a,b}[g,k]=[g^ak^b]$. Compute in $K[G]$
+\begin{equation}\label{power}
+     V_1=1,\qquad V_{a+b}=V_aV_b\mu_{a,b}(Z).
+\end{equation}
+The identity $A\otimes A=Z\Delta A$ gives
+$V_a=A^a/(\psi_a A)$, so the recurrence is consistent
+and binary doubling may be used. In particular $A^h=V_h$.
+Evaluating at all characters and using Fourier inversion proves
+algebraicity of every coefficient of $A$.
+
+For $\sigma$ fixing $K$ the element $W=\sigma A/A$ satisfies
+$\Delta W=W\otimes W$. Comparing coefficients shows that $W$
+is a single group element, since its coefficients are pairwise
+orthogonal idempotents and it is a unit. Thus
+\[
+      \sigma A=[\phi(\sigma)]A
+\]
+for a continuous homomorphism $\phi:\Gal(\overline\Q/K)\to G$.
+We need to identify this homomorphism with the prescribed ray
+quotient, including the labelling by $G$.
+
+
+Let $\tm$ specify the quotient, and let $\Sigma$ consist of the
+primes over $h$, those dividing $\tm_0$, and all denominator
+primes of $Z$ or $Z^{-1}$. Form the modulus $\tn$ with
+all real places and finite part
+\[
+             \tn_0=\tm_0\prod_{\pp\in\Sigma}\pp^{2v_\pp(h)+1}.
+\]
+Choose primes outside $\Sigma$ whose ray classes generate
+$G_\tn$. One may simply factor representatives of all ray classes
+prime to $\tn_0$. Let $s_\pp$ be the image of such a prime in the
+prescribed quotient $G$.
+
+\begin{lemma}\label{test}
+The homomorphism $\phi$ is the prescribed one if and only if
+at all the chosen primes we have
+\[
+           V_q\equiv [s_\pp^q]\pmod{\pp},\qquad q=\N\pp .
+\]
+\end{lemma}
+\begin{proof}
+At any prime outside $\Sigma$, $V_h$ and its inverse are integral
+in the group algebra by \eqref{power}. Thus $A$ and $A^{-1}$
+are integral above the prime, by evaluating at characters, taking
+$h$th roots and inverting the Fourier transform with denominator
+$h$. An inertia element fixes the reduction of $A$, so cancellation
+shows its image under $\phi$ is trivial. For a lift $\sigma$
+of arithmetic Frobenius, reduction gives
+\[
+          A^q\equiv\psi_q(\sigma A)
+                =[\phi(\sigma)^q]\psi_q A .
+\]
+Cancel the last unit. Distinct basis elements remain distinct and
+the $q$-power map on $G$ is bijective. This proves that the
+congruence tests the precise Frobenius value.
+
+At $\pp\in\Sigma$ the local homomorphism has image of
+exponent dividing $h$. Every unit in $1+\pp^{2v_\pp(h)+1}$
+in the completion is an $h$th power by Hensel's lemma at one.
+Local and global reciprocity therefore make $\phi$ factor
+through $G_\tn$. The two maps agree if and only if they agree
+on the selected generators.
+\end{proof}
+
+We will also test that $M$ times every coefficient of $A$ is
+integral, for a specified positive integer $M$. This needs
+only $Z$. Let $\Delta_j[g]=[g,\ldots,g]$ with $j$ entries and
+set $D_1=1$,
+\[
+    D_{j+1}=(D_j\otimes1)(\Delta_j\otimes\id)Z.
+\]
+Then $A^{\otimes j}=D_j\Delta_j A$ by induction. Sum the
+coefficients along the diagonal subgroup. Multiplying by
+$\Delta_j A$ preserves this sum because $\aug A=1$.
+Thus the $j$th power sum of the coefficients of $MA$ equals
+$M^j$ times the diagonal sum of $D_j$. Newton identities
+through $j=h$ compute the monic polynomial of these $h$ values.
+Test its coefficients for membership in $\OO_K$. This is
+necessary and sufficient by integral closedness and transitivity
+of integrality. The same polynomial gives exact output after the
+tests pass. Isolate its distinct roots at the designated embedding
+and refine the convergent series for each scaled coefficient until
+its enclosure meets only one isolating disk. Termination follows
+from separation of the roots and convergence, with tails bounded
+by the scalar logarithm and exponential series in coefficient norm.
+
+\section{A finite box containing a solution}
+
+We give all bounds using only the base field, modulus and quotient.
+Write $n=h[K:\Q]$ and set
+\[
+ R=\frac n2\left(|\operatorname{disc} K|^h
+                  (\N\tm_0)^{h-1}\right)^{1/n}.
+\]
+Let $p$ be the smallest prime divisor of $h$. Take $Q=p^k$
+with $k$ minimal such that $p^k>4096hR$, and put
+\[
+               M=hQ,\qquad H=4(2M)^{2h+1}.
+\]
+Enumerate all tensors $J$ with a common nonzero denominator in
+$\OO_K$, with this denominator and all numerators in $\OO_K$
+of house at most $H$. Here house is the maximum absolute value
+over embeddings. Fix an integral basis and any deterministic
+ordering of the finite lists in these coordinates. For the group
+coordinates one can order the classes by their first ideal
+representatives in increasing norm with ties broken by Hermite
+normal form. Retain the first normalized cocycle with
+$\|J-1\|_1<1/128$ passing Lemma~\ref{test} and the integrality
+test for $M$. The norm comparison is a real algebraic test.
+Compute $A_F$ by Lemma~\ref{inverse}. We used a smaller radius
+here for the refinement in Section~\ref{odd}.
+
+\begin{proposition}\label{box}
+This finite list contains a passing tensor. The resulting array
+has all the required properties and satisfies
+$|A_F(\chi)-C_F(\chi)|<1/127$.
+\end{proposition}
+\begin{proof}
+We use $F$ itself only to prove existence inside the box.
+Every archimedean vector of $F$ is within distance $R$ in the
+house norm of an algebraic integer. In fact if $\lambda_i$ are
+the successive minima of $\OO_F$, Minkowski's second theorem
+for the product of intervals and complex disks gives
+\[
+ \prod_i\lambda_i\le(2/\pi)^{r_2(F)}|\operatorname{disc} F|^{1/2}.
+\]
+Moreover $\lambda_n\le\lambda_i\lambda_{n+1-i}$. Products of
+two rational subspaces of dimensions $i,n+1-i$ span $F$.
+Otherwise a nonzero functional $\ell$ annihilates all such
+products, contradicting nondegeneracy of $(a,b)\mapsto\ell(ab)$.
+Apply this to the spans of corresponding independent integers
+and multiply over $i$. Thus $\lambda_n\le|\operatorname{disc} F|^{1/n}$.
+The relative discriminant divides $\tm_0^{h-1}$ by the
+conductor--discriminant formula. Rounding in the resulting
+sublattice proves the claim.
+
+Prescribe $g(y)$ within $R$ of $Q$ times the coefficient of
+$[g^{-1}]$ in $C$ for every $g\in G$. These targets at the
+chosen embedding are compatible with complex conjugation since
+$\overline C=[c]C$ in the real case. For a complex embedding
+assign the conjugate targets at its conjugate embedding.
+Use zero at all remaining places. The rounding just proved
+gives $y\in\OO_F$. Put
+\[
+ U=\sum_g g(y)[g^{-1}],\quad t=\Tr_{F/K}y,\quad
+ W=hU+(Q-t)\sum_g[g],\qquad A_0=W/M .
+\]
+Then $A_0$ has augmentation one and the required Galois action.
+At our embedding $\|U/Q-C\|_1\le hR/Q<1/4096$, whence
+$\|A_0-C\|_1<2/4096$. At every embedding $\|W\|_1\le2M$.
+Indeed over our place or its conjugate the same bound on the
+error holds up to permutation, and at the others
+$\|U\|_1,|t|\le hR$.
+
+Write $B_0=A_0/C$. We have $\beta=\|B_0-1\|_1<1/1024$,
+so $B_0$ is invertible. Set $J=\dd B_0$. This normalized
+cocycle is over $K$ since $\dd A_0$ is invariant under Galois
+and $\dd C$ is rational. We have
+\[
+             \|J-1\|_1\le(3\beta+\beta^2)/(1-\beta)<1/128.
+\]
+Indeed subtract $\Delta B_0$ from $B_0\otimes B_0$ and use
+the geometric series for the inverse. The recovered $B$ of
+Lemma~\ref{inverse} satisfies $\|B-1\|_1<1/127$.
+Since $\dd(B/B_0)=1$, the quotient is a group element.
+Only the identity is possible, as
+$\|[g]B_0-1\|_1\ge2-\beta$ for $g\ne1_G$. Thus $A=A_0$
+and both arithmetic tests pass.
+
+To bound the rational data, let $d$ be the determinant of
+multiplication by $W$ in the group basis and $V$ the adjugate
+applied to $1$, so $WV=d$. Under Galois, $d$ changes at most
+by the sign of a permutation. Consequently $b=2Md^2$ is a
+nonzero integer of $K$, and
+\[
+          bJ= 2(\dd C)^{-1}d\,(W\otimes W)\Delta V .
+\]
+The right side is integral over $\Z$, hence has coefficients
+in $\OO_K$. At every embedding Hadamard gives
+$|d|\le(2M)^h$ and $\|V\|_\infty\le (2M)^{h-1}$ in maximum coefficient norm.
+Use $\|2(\dd C)^{-1}\|_1\le4$ and the convolution inequality
+$\|ab\|_\infty\le\|a\|_1\|b\|_\infty$ with $\Delta V$ in the
+second slot to get the house bound for the coefficients of $bJ$.
+The bound for $b$ follows directly. This proves existence.
+Any passing tensor gives the stated array by the preceding lemmas.
+\end{proof}
+
+Together with \eqref{splice} this proves Theorem~\ref{main}.
+In particular the auxiliary fields in the proof of the bound
+never enter the finite search.
+
+\section{A bounded holomorphic family}\label{op}
+
+The finite constructions can be evaluated as matrix coefficients
+of one operator-valued function. This describes exactly where the
+algebraic information enters. On
+\[
+    \Omega=\{w\in\C:|w|<2\}\setminus\{1/2+it:t\ge0\}
+\]
+take the square root $\sqrt{1-2w}$ equal to one at zero. Its
+continuation below $1/2$ equals $i$ at one. Use the already
+selected tensors at each nontrivial cyclic quotient and replace
+$A_F$ by
+\[
+  A_F(w)=(E_++\sqrt{1-2w}\,E_-)
+     \exp\big(P\log(1+w(J-1))\big).
+\]
+At the trivial level use one. Apply \eqref{splice} at all
+levels. The arrays agree under projection for every $w$, even
+though the cocycle identity is only needed at $w=1$. At zero
+they are the identity, and in group coordinates their Taylor
+coefficients there belong to $K$ by the rational projection
+formula. Each cyclic input has character values bounded by
+$\sqrt5\cdot64/63$, using $\|w(J-1)\|_1<1/64$.
+
+Put $\mathcal G=\Gal(K^{\ab}/K)$ with probability Haar measure.
+Define $\mathcal T(w)$ on $L^2(\mathcal G)$ by multiplying
+the basis vector $\bar\chi$ by the value in \eqref{splice} for
+$\chi$. Such characters form an orthonormal basis by finite
+Fourier inversion on the dense space of locally constant
+functions. The uniform bound and Cauchy's estimates on disks
+give holomorphy in operator norm. For a finite quotient $G$
+let $u_g$ be $\sqrt{|G|}$ times the indicator of the fibre
+over $g^{-1}$. With the inner product linear in its first entry,
+finite Fourier inversion gives
+\[
+       \langle \mathcal T(1)u_1,u_g\rangle
+          =\frac1{|G|}\sum_{\chi\in\hG}T_L(\chi)\chi(g)
+          =g\theta_L .
+\]
+In fact every fixed closed-subspace compression of $\mathcal T(w)$
+is invertible on that subspace throughout $\Omega$, with holomorphic
+inverse. Indeed for $r=\sqrt{1-2w}$ choose
+$-\pi/4<\alpha=\arg r<3\pi/4$ on this branch. Each multiplier is
+$1$ or $r$ times a quantity within $1/63$ of one. After rotation
+by $e^{-i\alpha/2}$ the Hermitian part is at least
+\[
+        \big(\cos(3\pi/8)-1/63\big)\min(1,|r|)\,I .
+\]
+This passes to every orthogonal compression. Both the compressed
+operator and its adjoint are bounded below, giving closed and dense
+range. Holomorphic inversion follows locally by the Neumann series.
+
+The finite multipliers themselves are algebraic functions of $w$.
+For the cyclic input of degree $h$ the averaging formula gives
+\[
+ \left(\frac{A_F(w)(\chi)}{(E_++rE_-)(\chi)}\right)^h
+          =\prod_{\psi\in\hG}\bigl(1+w(J(\chi,\psi)-1)\bigr).
+\]
+Here $G=\Gal(F/K)$ and the branch starts at one.
+
+This construction starts with the selected rational cocycles.
+The bounded holomorphic family packages all levels but does
+not remove the arithmetic search.
+
+\section{Self-duality in odd degree}\label{odd}
+
+\begin{theorem}\label{dual}
+There is a second system with the trace, complete normality and
+singular value conclusions of Theorem~\ref{main}. At every level
+of odd degree it is also self-dual over the base, meaning that
+\[
+           \Tr_{L/K}\big((g y_L)(k y_L)\big)=\delta_{g,k}
+                    \quad(g,k\in G).
+\]
+No restriction on denominator primes is asserted for this system.
+\end{theorem}
+\begin{proof}
+For odd-order $\chi$ let $\eta$ be its unique square root of
+odd order. In \eqref{splice} replace the final value by
+\[
+                    U_L(\chi)=T_L(\eta)/T_L(\eta^{-1}).
+\]
+For even-order characters retain $U_L(\chi)=T_L(\chi)$.
+If $s=\sigma|_L$ and $v$ is the cyclotomic multiplier, then
+$\sigma(T_L(\eta))=\eta^v(s)T_L(\eta^v)$, and likewise for
+$\eta^{-1}$. The ratio thus acquires the required factor
+$\eta^{2v}(s)=\chi^v(s)$. Fourier inversion gives an orbit
+array with entry $y_L$ at the identity. The rule commutes
+with inflation of characters, so trace compatibility persists.
+For odd-order characters $C(\eta)=C(\eta^{-1})=C(\chi)=1$.
+Proposition~\ref{box} gives
+\[
+                   |U_L(\chi)-1|<\frac{2/127}{1-1/127}
+                                  =1/63 .
+\]
+Thus Lemma~\ref{numerical} applies. At an odd level
+$U_L(\chi)U_L(\chi^{-1})=1$ for every $\chi$. In the group
+algebra this says $U_L U_L^*=1$, where $*$ here inverts
+the group elements without conjugating coefficients. Its
+coefficient at $[g^{-1}k]$ is exactly the trace in the statement.
+\end{proof}
+
+There is a genuine obstruction to retaining the denominator
+assertion. Take a cyclic cubic field over $\Q$ ramified at seven,
+for example $\Q(\zeta_7)^+$. A self-dual normal element integral
+at seven would give an integral full-rank lattice there with
+unit discriminant. Its discriminant is a multiple of the field
+discriminant locally, a contradiction. Nor can self-duality of
+the same orbit element be required over the base and a strictly
+larger intermediate field. Transitivity of trace applied to its
+square would give two different values.
+
+\section{Beyond abelian extensions}\label{beyond}
+
+\begin{theorem}\label{general}
+Fix a number field $K$ and $0<\eps<1/\sqrt2$.
+There is a trace-compatible system
+on \emph{all} finite Galois extensions $L/K$ in a fixed algebraic
+closure, with $\theta_K=1$ and $\theta_L\in\OO_L[1/[L:K]]$.
+Trace compatibility here is between levels Galois over $K$.
+Choose one prolongation to the algebraic closure of a representative
+of each archimedean place of $K$. Simultaneously at these places
+the elements can be chosen
+so that all principal submatrices of the orbit matrices in
+Theorem~\ref{main} have singular values in
+$[1/\sqrt2-\eps,1+\eps]$. In particular all elements are
+completely normal.
+\end{theorem}
+
+\begin{proof}
+Write $G=\Gal(L/K)$, now possibly noncommutative. At a chosen
+embedding $v$ let $c_v$ be conjugation on $L$ when the base
+embedding is real, and the identity otherwise. Set
+$C_v=(1+[c_v])/2+i(1-[c_v])/2$. These elements are compatible
+under all Galois quotients, by the choice of prolongations.
+
+At every nontrivial level independently choose a trace-one
+$x_L\in\OO_L[1/|G|]$ whose orbit array $A_L$ differs from
+$C_v$ by less than $\eps$ in coefficient $\ell^1$ norm at
+all the indicated embeddings. Indeed perform the rounding
+of Proposition~\ref{box} inside the given $L$, prescribing
+the corresponding targets at every place. The radius can be
+taken to be $[L:\Q]|\operatorname{disc}L|^{1/[L:\Q]}/2$.
+Take $Q$ a sufficiently large power of a prime dividing $|G|$
+and the same trace correction. This uses the field $L$ as
+input. No recognition of nonabelian extensions by ray classes
+is asserted.
+
+Use the same convention $A_L=\sum_g(g x_L)[g^{-1}]$, so that
+$\sigma A_L=A_L[\sigma|_L]$ by right multiplication. For
+each \emph{normal} subgroup $H$ set
+\[
+             p_H=e_H\prod_{\substack{H\subsetneq D\le G\\D\ {\rm normal}}}
+                              (1-e_D).
+\]
+Each $e_D$ is a central orthogonal projection. In an irreducible
+representation it projects onto the $D$-invariants, either
+everything or zero by normality. Thus $p_H$ selects irreducibles
+with kernel exactly $H$. These are pairwise orthogonal central
+projections summing to one, allowing some zero projections.
+
+Lift $A_{L^H}$ by averaging over cosets, multiply by $p_H$ and
+sum over normal $H$, using $A_K=1$. The result $T_L$ retains
+right covariance and the denominator bound. In every irreducible
+representation it uses exactly the array for the corresponding
+faithful quotient. Inflation therefore proves compatibility with
+quotients, hence with traces. The coefficients have orbit form
+by covariance. At each $v$ we have
+\[
+       \|T_L-C_v\|_{\mathrm{op}}<\eps
+\]
+in the regular representation, because on each orthogonal block
+the operator norm of the error is bounded by the coefficient
+$\ell^1$ error on that quotient. Left multiplication by $[c_v]$
+is a self-adjoint involution. Hence $C_v$ is unitary with
+Hermitian part $I/\sqrt2$ after rotation by $e^{-i\pi/4}$.
+Compression works just as in Lemma~\ref{numerical}. The left
+convolution matrix has entries $M_{g,h}=(hg^{-1})\theta_L$.
+The stated matrix has entries $M_{h^{-1},g^{-1}}$, so on $S$
+it is a reindexing of the transpose of the compression to $S^{-1}$.
+These operations preserve singular values. On a subgroup the stated
+matrix is an embedding matrix with rows indexed by inverses.
+\end{proof}
+
+
+\paragraph{Optimal limiting constant.}
+If the base embedding is real and $c_v\ne1$, the column of the
+orbit matrix at the identity contains both $\theta_L$ and
+$\overline{\theta_L}$. Its Euclidean norm is at least
+$\sqrt2|\theta_L|$. The singleton principal compression has norm
+$|\theta_L|$. Thus the ratio between the least singular value
+over all principal compressions and the full operator norm is at
+most $1/\sqrt2$. Theorem~\ref{general} approaches this bound
+arbitrarily closely. If $c_v=1$, the same argument as in the
+proof, omitting the phase rotation, gives lower bound $1-\eps$.
+
+\section{Examples and exact checks}
+
+\paragraph{A wrong sign detected by Frobenius.}
+Take $K=\Q$ with modulus $3\infty$ and group $\{1,c\}$.
+Put $v=3(37/64)^2$ and $J=1+(v-1)E_-\otimes E_-$.
+Here $|1-v|=11/4096<1/128$. At the sign character the
+recovered array has value $i\sqrt v$, giving the identity
+coefficient $(1+37\sqrt{-3}/64)/2$ with the positive imaginary
+part. For an odd prime $q$ outside $\{2,3,37\}$ the sign value
+of $V_q$ is $(-v)^{(q-1)/2}$. The auxiliary modulus of
+Lemma~\ref{test} is $2664\infty$, whose group of order $864$
+is generated by $5,7,11,13$. Testing them agrees with arithmetic
+reciprocity modulo three. Dropping the twist $C$ replaces $-v$
+by $v$ and fails the comparison at seven.
+
+
+This is the first passing tensor if we order the rational inputs
+by increasing least positive common denominator. For this group
+every normalized $J$ is determined by the single value $v$ at
+the pair of sign characters. The field condition forces
+$v=3(a/b)^2$ with $a,b$ positive coprime integers. Integrality
+away from two forces $b$ a power of two by the norm of
+$2x-1$, where $x$ is the identity coefficient. For $b>1$
+the denominator of $(v-1)/4$ is exactly $4b^2$.
+Among $b=1,2,4,8,16,32,64$ only $(a,b)=(37,64)$ gives
+$|1-v|<1/128$. It passes the integral test since $128x$
+is integral and $128\mid M$. Its numerator and denominator
+bounds are immediate from $H$.
+
+\paragraph{The signed ray above $11$.}
+Let $\theta^3+\theta=1$, $K=\mathbb Q(\theta)$ and
+$\mathfrak p=(2+\theta)$, of norm $11$. The residue of
+$\theta$ is $-2$, of order five, suggesting the $K$-data
+\[
+ t=\theta^{-5},\qquad u=1-t=-(2+\theta)\theta^{-2}
+     =(1-\theta)^2-4(1+\theta^2).
+\]
+The last expression is the discriminant of a monic integral quadratic.
+Its ideal is squarefree, so the relative discriminant of
+$K(\sqrt u)/K$ is exactly $\mathfrak p$. Since $u$ is negative at the
+real place, the conductor is $\mathfrak p\infty$.
+Minkowski's bound $8\sqrt{31}/(9\pi)<2$ gives $h_K=1$.
+The units $\theta,-1$ have image of order at least ten in
+$\mathbb F_{11}^{\times}\times\{\pm1\}$. The ray group therefore has
+order at most two, and this quadratic extension realizes it.
+
+For the real root $\rho$ we have $0<\rho<69/100$.
+At either complex embedding $|t|^2=\rho^5<(2/5)^2$. Put
+\[
+ f(z)=\sum_{j=0}^6 c_j z^j,\qquad
+ c_j=4^{-j}\binom{2j}{j},\qquad u'=u f(t)^2 .
+\]
+For $E(z)=1-(1-z)f(z)^2$, the coefficient recurrence gives
+$E'(z)=13c_6 z^6f(z)$. Thus $E$ has nonnegative coefficients
+starting at degree seven, and $E(1)=1$. Consequently
+$|1-u'|\le |t|^7<(2/5)^7<1/512$.
+
+Choose a complex embedding, so $C=1$. Write $G=\{1,s\}$
+and $e_\pm=(1\pm [s])/2$. The input
+\[
+ J=1+(u'-1)e_-\otimes e_-\in K[G]\otimes_K K[G]
+\]
+has $\|J-1\|_1<1/512$. In character coordinates its only
+nontrivial entry is $u'$ at the pair of sign characters, giving
+the normalized cocycle identity. Extracting the identity coefficient
+in the second factor of $\log J$ gives $(\log u')e_-/2$.
+Hence the normalized solution is
+\[
+ B=e_++b e_-,\qquad b=\exp(\tfrac12\log u'),\qquad
+ x=(1+b)/2.
+\]
+Indeed $\partial B=J$ since $b^2=u'$. The nonidentity automorphism
+sends $b$ to $-b$, so $B=x+(sx)[s]$ and $\operatorname{Tr}(x)=1$.
+The coefficients generate the signed ray field because $u'/u=f(t)^2$
+is a nonzero square in $K$. The input $J$ uses no element of that
+field outside $K$. The exact checks in
+\texttt{verify\_cubic\_c2\_twist.gp} use the integral polynomial
+$X^2-2^{11}X+2^{20}(1-u')$ of $2^{11}x$.
+
+\paragraph{An odd orbit.}
+Let $t=2\cos(2\pi/7)$ and $s(t)=t^2-2$ in $\Q(\zeta_7)^+$.
+Take $x=(3060+8572t+3815t^2)/3^9$, with trace one.
+The coefficient distance of its orbit array from one is
+below $1/127$ at the indicated embedding. Write the three
+coefficients as $(a,b,c)$ in powers of $[s^{-1}]$.
+The transformation of Theorem~\ref{dual} is the group algebra
+quotient $(a,c,b)/(a,b,c)$. The checker performs this division
+modulo $t^3+t^2-2t-1$, verifies the Galois action, and multiplies
+by the inverted array to check self-duality exactly.
+
+\paragraph{The nonabelian closure of the cubic.}
+In the splitting field of $X^3+X-1$ let $\rho$ be the real
+root and $w=i\sqrt{31}$. The group is $S_3$ by irreducibility
+and discriminant $-31$. Set
+\[
+ x=\frac{20038+9329\rho+13673\rho^2+
+                (3599+1676\rho+2456\rho^2)w}{2^{16}}.
+\]
+The trace to the quadratic subfield is $1/2+5885w/2^{16}$
+since $\Tr(\rho)=0$ and $\Tr(\rho^2)=-2$ over that subfield.
+This gives absolute trace one. At the indicated embedding the
+orbit array has coefficient distance less than $1/127$ from
+$(1+[c])/2+i(1-[c])/2$. Thus the example and its two proper
+Galois levels already agree under the construction of
+Theorem~\ref{general} if selected as initial arrays.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 -BO verify\_ray\_normal.py} with python-flint
+0.9.0. It verifies the generating primes and the negative control,
+the two trace calculations, odd self-duality and the two
+coefficient distances. It also checks all seven and all $63$
+nonempty principal minors in the last two examples with $256$-bit
+ball arithmetic. Run \texttt{gp -fq verify\_cubic\_c2\_twist.gp}
+and check the final PASS line for the signed cubic example.
+These are tests of the formulas on explicit inputs. The large
+box of Proposition~\ref{box} is an existence bound and was not
+exhausted in the examples.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Hach} D.~Hachenberger,
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa93/aa9342.pdf}{Universal
+normal bases for the abelian closure of the field of rational numbers},
+Acta Arith. \textbf{93} (2000).
+\bibitem{HHKK} W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/2612.02201v1}{Division points and arithmetic
+Frobenius for signed ray class fields}, Hexagon 2612.02201v1,
+15 December 2026.
+\bibitem{Lund} P.~Lundstr\"om,
+\href{https://arxiv.org/abs/2610.22247}{An infinite completely normal
+basis theorem}, 2026.
+\bibitem{SD} P.~Lundstr\"om,
+\href{https://doi.org/10.1080/00927879808826413}{Self-dual normal
+bases for infinite Galois field extensions}, Comm. Algebra
+\textbf{26} (1998).
+\bibitem{Milne} J.~S.~Milne,
+\href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{Class Field Theory},
+course notes.
+\bibitem{Yok} K.~Yokogawa,
+\href{https://ir.library.osaka-u.ac.jp/repo/ouka/all/9682/ojm18_01_07.pdf}{The
+cohomological aspects of Hopf Galois extensions over a commutative
+ring}, Osaka J. Math. \textbf{18} (1981), 75--93.
+\end{thebibliography}
+\end{document}
