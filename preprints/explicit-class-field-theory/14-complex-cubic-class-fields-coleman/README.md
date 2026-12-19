@@ -145,6 +145,14 @@ python3 -BO companions/verify_ray_normal.py
 gp -fq companions/verify_cubic_c2_twist.gp
 ```
 
+## The dyadic obstruction to transfer of ray characters
+
+[Research draft](companions/ray_transfers.pdf) · [LaTeX source](companions/ray_transfers.tex)
+
+[Theorem 1](companions/ray_transfers.pdf#page=1) computes exactly which characters of exponent dividing $2^a$ come by transfer from $K(\mu_{2^a})$ after allowing quadratic corrections. There is one binary test per noncyclic dyadic decomposition group, with one relation if any such group is full. [Section 2](companions/ray_transfers.pdf#page=3) bounds the number of auxiliary primes independently of the exponent. The argument builds on the transfer construction of [Howe, Huffman, Kohlmeyer and Kruer](https://hexagonmath.org/2612.02201v1).
+
+[Section 4](companions/ray_transfers.pdf#page=5) gives tame examples over $\mathbf Q(\sqrt{-7})$ that require the extra dyadic level at every power of two from eight onwards. Run `gp -fq companions/verify_ray_transfers.gp` for the first five exponents and check the final PASS.
+
 ## Transfer to a quartic field
 
 [An integral transfer of relative units and ideal classes](companions/quartic_transfer.pdf) · [LaTeX source](companions/quartic_transfer.tex)
