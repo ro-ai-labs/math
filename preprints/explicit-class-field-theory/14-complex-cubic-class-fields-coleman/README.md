@@ -203,18 +203,21 @@ python3 -B companions/verify_octahedral_periods.py
 python3 -B companions/verify_real_saturation.py
 ```
 
-## A rank-two Rubin–Stark problem at conductor nine
+## A rank-two Rubin–Stark problem through conductor 81
 
-[A cubic metric and an integral rank-two Rubin–Stark problem](companions/rank_two.pdf) · [LaTeX source](companions/rank_two.tex)
+[Cubic metrics and an integral rank-two Rubin–Stark problem](companions/rank_two.pdf) · [LaTeX source](companions/rank_two.tex)
 
-[Theorem 1](companions/rank_two.pdf#page=2) proves that the three metric identities at conductor nine are equivalent to Rubin’s integral Conjecture B′ for a specific cyclic extension of a sextic field. The three auxiliary places have norms 289, 433 and 433. [Section 4](companions/rank_two.pdf#page=5) constructs the proposed element in the ordinary exterior square. Its regulator identity is open.
+[Theorem 4](companions/rank_two.pdf#page=8) proves that all 27 proposed absolute-value identities at conductor 81 are equivalent to Rubin’s integral Conjecture B′ for a specific cyclic extension of a sextic field. [Propositions 5 and 6](companions/rank_two.pdf#page=8) use one imaginary quadratic Stark unit to construct a single exterior product for all 26 nonconstant characters. The three auxiliary places lie over 57,395,629.
 
-The converse still holds after inverting 6 and allowing a further denominator up to $10^{305}$. The proof uses the exact modulus of a Fourier coefficient and a certified bound on its distance from one. It leaves equality of the complex elliptic gamma products with the proposed units unresolved.
+[Proposition 7](companions/rank_two.pdf#page=10) computes the integral index of the known factor in each primitive character space. [Section 7](companions/rank_two.pdf#page=13) proves that the converse still works after inverting 6 and allowing a common denominator up to $10^{153}$ in the simultaneous determinant test. [Corollary 8](companions/rank_two.pdf#page=14) explains how the test changes with the auxiliary places. The regulator equality and the separate complex phase identities remain open.
 
-The finite checks use python-flint 0.9.0 and the saved intervals for the 13-smoothed logarithms. The conductor-nine unit index has a separate PARI/GP certificate in the regulator companion.
+[Theorem 1](companions/rank_two.pdf#page=2) gives an independent conductor-nine test with auxiliary norms 289, 433 and 433. Its bound of $10^{305}$ uses the modulus and real part of a single normalized Fourier coefficient.
+
+The checks use python-flint 0.9.0. They verify the finite identities, conductor-nine interval, Hecke sums, lattice bounds and norm comparisons. The conductor-81 error and unit-index inputs have separate certificates in the period and regulator companions above.
 
 ```bash
 python3 -B companions/verify_rank_two.py
+python3 -B companions/verify_rank81_index.py
 ```
 
 ## Contents
