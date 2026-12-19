@@ -163,15 +163,18 @@ gp -fq companions/verify_cubic_c2_twist.gp
 
 [Theorem 12 and Corollary 13](companions/ray_kernel.pdf#page=14) apply over every number field. For a density-one set of ideal moduli, every relative generator of the signed ray field generates it over the rationals. For integer arguments a fixed primitive multiplier from the base field suffices outside $O_{K,\varepsilon}(X/(\log X)^{1-\varepsilon})$ exceptions up to $X$. The multiplier can be omitted if the base has no nonidentity automorphism.
 
+[Theorem 14](companions/ray_kernel.pdf#page=16) gives a choice of Fourier weights with a polynomial lower bound for the spacing of conjugates at every ray level. The proof uses a finite search at each step. [The finite test](companions/ray_kernel.pdf#page=18) takes the same five inputs as the signed level-27 calculation in the cubic tower paper and changes the generators. The minimum spacing over all 25,939 pairs in 46 quotients exceeds $2.309\cdot10^{-10}$. This example has its own weights.
+
 The construction uses finite ray groups, cyclotomic inputs and interpolation of divisibility and residue tests. It draws on [Howe, Huffman, Kohlmeyer and Kruer](https://hexagonmath.org/2612.02201v1). The explicit formula does not establish a reciprocity law for the elliptic gamma values in Paper 14. The algebraic and analytic proofs in the draft are separate from the example checks below.
 
-Use python-flint 0.9.0 for the two ball computations. Check the final PASS lines, including both PARI/GP runs.
+Use python-flint 0.9.0 for the ball computations. Check the final PASS lines, including both PARI/GP runs.
 
 ```bash
 python3 -IBO companions/verify_ray_kernel.py
 python3 -IBO companions/verify_ray_means.py
 python3 -BO companions/verify_cubic_c3_balls.py
 python3 -BO companions/verify_cubic_ray_kernel.py
+python3 -BO companions/verify_ray_spacing.py
 gp -fq companions/verify_cubic_c3_twist.gp
 gp -fq companions/verify_cubic_full.gp
 ```

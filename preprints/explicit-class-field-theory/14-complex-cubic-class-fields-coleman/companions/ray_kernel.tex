@@ -110,6 +110,8 @@ Corollary~\ref{allnine} includes a degree-$54$ example computed
 from just three inputs. Finally Theorem~\ref{rigid} recovers
 the base using inertia. Corollary~\ref{counts} applies it to
 almost all moduli, without restrictions on the base field.
+Theorem~\ref{sepThm} gives another choice of weights with
+polynomial lower bounds on the spacing of conjugates.
 
 \paragraph{Relation to explicit class field theory.}
 Kummer constructions of class fields are classical, including
@@ -1288,6 +1290,202 @@ at most double at each step and are unbounded. Thus a single
 choice $\ell=2$ works with varying $a_p$ and only finitely many
 rational primes are excluded.
 
+\section{Polynomial separation at every ray level}\label{sep}
+The ratio between two damping factors in \eqref{damp} can be
+very small. More seriously, cancellations can make two conjugates
+almost indistinguishable. For the input order in
+\cite[\S7.4]{Lift}, the least spacing of the relative conjugates
+at signed level $27$ lies between $10^{-497}$ and $10^{-496}$.
+We give a second choice that controls the spacing at \emph{all}
+ray levels simultaneously.
+
+\begin{theorem}\label{sepThm}
+Put $l(v)=1+\lfloor\log_2 v\rfloor$. One can replace $a_\chi$ in the constructions of $H,T,U$ so as
+to retain Theorems~\ref{main} and~\ref{means}, including sharp
+type, trace compatibility, complete normality and the denominator
+bound. In addition, writing $\tilde y$ for the new system and
+$h=[L:K]$ for $L=L_{\tm,S}$, we have
+\[
+  \min_{g\ne g'} |h\,g\tilde y_L-h\,g'\tilde y_L|
+      \gg_K (\N\tm)^{-4} l(\N\tm)^{-4}.
+\]
+All singular values of all nonempty principal submatrices of
+$((g^{-1}g')\tilde y_L)_{g,g'\in G_{\tm,S}}$ are between
+$c_K(\N\tm)^{-2}l(\N\tm)^{-4}$ and $1$, for a constant $c_K>0$.
+\end{theorem}
+
+We give the construction. List the nontrivial cyclic subgroups
+$C\subset X$ by increasing $u=\N\tf_C$, breaking ties by any
+fixed effective order. Here $\tf_C$ and the signs of $C$ are
+those of any generator. Each bounded part of the list is finite
+and can be formed by ray arithmetic. Write $C^*$ for the set
+of generators of $C$, and $\widehat C$ for its dual.
+We write $\chi(b)=b(\chi)$ if $b\in\widehat C$.
+Put $A=2^{r_1}h_K$ with $h_K$ the ordinary class number.
+The ray exact sequence gives $|G_{\tn,S}|\le A\N\tn$.
+Fix an integer $J\ge1$ bounding the number of integral ideals of
+norm $\le v$ by $Jv$ for $v\ge1$. Such a bound is effective.
+Multiply by fixed integral representatives of inverse ideal classes
+and reduce a generator by units in a logarithmic fundamental
+domain. Its house is then $O_K(v^{1/d})$, giving the bound by
+lattice counting. Write $n=|C|$, $C_0=2+\lceil\log_2 A\rceil$.
+Since $n\le Au$, we have
+$n/\varphi(n)\le1+\log_2 n\le C_0 l(u)$. Indeed the $i$th
+distinct prime factor is at least $i+1$.
+Set
+\[
+ c_0=(2^{10} A J C_0)^{-1},\qquad
+ R=\frac{c_0 n}{\varphi(n) u^2 l(u)^4},\qquad
+ P=1+\sum_{S\subseteq\Sigma}\sum_{\N\tn\le u^2}|G_{\tn,S}|^2.
+\]
+Let $D$ be the least power of the smallest prime $\ell\mid n$
+with $D R\ge64nP$ and take $B=\lceil D R\rceil$,
+$M=\lceil D R/(16n)\rceil$. Thus $M\ge4P$. Choose integers
+$k_b\in\{0,\dots,M-1\}$ by the rule below. For $\chi\in C^*$ set
+\begin{equation}\label{sepweight}
+ q_\chi=\frac{B+\sum_{b\in\widehat C} k_b\chi(b)}D,
+ \qquad
+ \tilde a_\chi(w)=w^{l(l(u))}q_\chi m_\chi(w).
+\end{equation}
+Set $\tilde a_1=1$. The cyclic subgroups are used because their
+generators are precisely the orbits under powering by
+$\widehat\Z^\times$. Thus $q_\chi$ has the required equivariance
+$\sigma q_\chi=q_{\chi^v}$ and is integral after inverting $\ell$.
+Also $|D q_\chi/B-1|<1/16$ and $R\le B/D\le 2R$.
+
+\begin{lemma}\label{last}
+For a pair of distinct labels $g,g'$ in a ray group, say that
+$C$ distinguishes the pair if it lies in the dual and
+$\chi(g)\ne\chi(g')$ for a generator. If $C$ is the last
+distinguishing subgroup, the ray group with its labels can be
+represented at a signed modulus of finite norm at most $u^2$.
+\end{lemma}
+\begin{proof}
+Write $Y$ for the dual of the original ray group and
+$R=\{\chi\in Y:\chi(g/g')=1\}$. Every character in $Y\setminus R$
+has finite conductor norm at most $u$. Put $\tf_0$ equal to the
+least common multiple of the finite conductors in $Y$. For each
+$\pp^a\Vert\tf_0$, the characters with conductor exponent below
+$a$ at $\pp$ form a proper subgroup $J$. Among the characters
+outside $R$, the fraction belonging to $J$ is at most $1/2$.
+Indeed $|J\cap R|\ge |J||R|/|Y|$, so this fraction is at most
+$|J|/|Y|$. Averaging $\log\N\tf_\chi$ over $Y\setminus R$
+therefore gives at least $\tfrac12\log\N\tf_0$.
+It follows that $\N\tf_0\le u^2$. The map to the ray group
+at $\tf_0$ with the original signs is an isomorphism because
+every character descends.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{sepThm}]
+When processing $C$, form the list of all pairs for which it is
+last, using the bounded moduli in Lemma~\ref{last}. This gives
+fewer than $M$ constraints. They involve the final differences
+\[
+  \sum_{\chi\in Y}\tilde a_\chi(1)
+                          \big(\chi(g)-\chi(g')\big),
+\]
+since all later summands vanish. In the variable $k_b$ where
+$b$ is evaluation at $g^{-1}$ on $C$, the slope is
+\[
+            \frac1D\sum_{\chi\in C^*}
+                m_\chi(1)\big(1-\chi(g'/g)\big).
+\]
+Its modulus exceeds $\varphi(n)/(4D)$. To see this replace $m_\chi(1)$
+by $C_\chi(1)$ at a cost at most $2\cdot2^{-10}\varphi(n)/D$.
+The latter reference is constant on $C^*$ because all generators
+agree on $c$. The sum of $\chi(g'/g)$ over $C^*$ is
+$\varphi(n)\mu(t)/\varphi(t)$, where $t>1$ is the order of the
+evaluation at $g'/g$ on $C$ and $\mu$ is the M\"obius function.
+Indeed reduction of units modulo $n$ onto units modulo $t$ is
+surjective and the primitive $t$th roots sum to $\mu(t)$.
+The ratio is at most $1/2$, proving the slope estimate.
+
+For a constraint occurring at a modulus of finite norm $v$ take
+\[
+          T(v)=\frac{\eta}{v^4 l(v)^4},\qquad
+          \eta=\frac{c_0}{2^{10+r_1+d}A^2}.
+\]
+With all other coordinates fixed, the fraction of $k_b$ for which
+the modulus of the difference is at most $T(v)$ is bounded by
+\[
+ \frac1M+\frac{8D T(v)}{M\varphi(n)}
+       \le\frac1M+128 c_0^{-1} u^2 l(u)^4 T(v).
+\]
+Indeed the preimage of a disc on the line has length bounded by
+the diameter divided by the slope. The same estimate holds
+on the entire grid by averaging. Crucially, every tested modulus
+is a multiple of $\tf_C$, say $\tf_C\mathfrak d$, and contributes
+at most $A^2 v^2$ pairs for each choice of signs. Thus the sum of
+these fractions is at most
+\[
+       P/M+128 c_0^{-1}\eta\,2^{r_1} A^2
+                         \sum_{\mathfrak d}(\N\mathfrak d)^{-2}
+       \le 1/4+1/8,
+\]
+since $l(u)\le l(v)$ and $\zeta_K(2)\le\zeta(2)^d<2^d$.
+Choose the first tuple giving all distances greater than $T(v)$
+by real algebraic comparisons. Alternatively compute the distances
+with errors $\le T(v)/10$ and accept estimates above $3T(v)/4$,
+which retains at least half the bound. Both rules terminate.
+The grids can be enormous, and this variant uses finite tests
+of analytic values in addition to the arithmetic in the first
+construction.
+
+For arbitrary $\tm$ the effective modulus in Lemma~\ref{last}
+divides $\tm$, proving the claimed spacing.
+Moreover, for every generator,
+\[
+ \Re\big(e^{-i\pi/4}q_\chi m_\chi(1)\big)>\frac{B}{2D}
+                      \ge R/2
+\]
+by Proposition~\ref{bounds} and \eqref{sepweight}.
+The compression proof of Theorem~\ref{system} applies, with
+$u\le \N\tm$. The trivial coefficient is one and all others have
+modulus below one.
+
+Finally $|w|^{l(l(u))}\le2l(u)$ and $|m_\chi(w)|\le3$.
+For each conductor ideal of norm $u$ there are at most $Au$
+characters, counting all signs by using $\Sigma$. Their nontrivial
+contributions in absolute value sum to at most
+$18A C_0 c_0/(u l(u)^2)$. In each range $l(u)=k$ the total is
+therefore at most $36A C_0 c_0 J/k^2$. The full sum is below
+$1/4$ and the tail for $k>k_0$ is at most $36A C_0 c_0 J/k_0$
+before the exponential factors in the entire variables.
+Each Taylor degree in $w$ involves only finitely many terms.
+Equivariance, the denominator condition and strict positivity
+of rotated real parts give all remaining claims by the same
+arguments as before, including \eqref{alternate}.
+\end{proof}
+
+
+\paragraph{A finite test across all subfields at signed level 27.}
+The same slope argument works for any specified finite collection
+of quotients. In the cubic example of \cite[\S7.4]{Lift}, take
+all $46$ character subgroups of $Y=C_9\times C_9\times C_2$.
+For this finite test take $M=52836$, one plus the sum of the
+squares of their orders. Use $B=16nM$ and take $D$ the least
+power of the smallest prime dividing $n$ that is at least
+$128|Y|B$. At threshold $1/(20D)$ each constraint excludes
+at most a fraction $1/M$ of its grid. The largest denominator
+is $2^{39}$. This example uses its own weights. It does not evaluate
+the infinite list of choices in Theorem~\ref{sepThm}.
+
+For complete reproducibility, order the nontrivial cyclic groups
+by their least generating triple, lexicographically in nonnegative
+residues. For each such generator use the dual evaluations in
+order $\e(j/n)$ for $0\le j<n$. Number all the resulting slots
+consecutively from $t=1$ and put
+$k_b=\lfloor\sqrt2\,M t^3\rfloor\bmod M$ in slot $t$.
+The script \texttt{verify\_ray\_spacing.py} uses 256-bit complex
+balls to check these choices on the same five inputs. It checks
+all $25939$ unordered pairs of distinct labels across the
+quotients. The minimum spacing of the unnormalized conjugates
+over all those tests is strictly between $2.309\cdot10^{-10}$
+and $2.310\cdot10^{-10}$. The comparison keeps the fields,
+labels, input radicals and trace normalization fixed and changes
+the generators by changing the Fourier weights.
+
 \begin{thebibliography}{9}
 \raggedright
 \bibitem{Davenport} H.~Davenport, \emph{Multiplicative Number
@@ -1299,6 +1497,9 @@ construction of class fields}, Open Book Ser. \textbf{2} (2019).
 \href{https://hexagonmath.org/2612.02201v1}{Division points and arithmetic
 Frobenius for signed ray class fields}, Hexagon 2612.02201v1,
 15 December 2026.
+\bibitem{Lift} \emph{Ray class towers of complex cubic fields
+from elliptic units and Kummer descent}, Paper 14 companion,
+\href{https://github.com/ro-ai-labs/math/blob/b4f4a28/preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions/cubic_ray_tower.pdf}{revision b4f4a28}.
 \bibitem{Lund} P.~Lundstr\"om,
 \href{https://arxiv.org/abs/2610.22247}{An infinite completely normal
 basis theorem}, 2026.

@@ -51,8 +51,8 @@ def coefficients(data, n, N):
     return row
 
 
-def main():
-    ctx.prec = 3072
+def sample_weights(precision):
+    ctx.prec = precision
     theta, = [z for z, m in fmpz_poly([-1, 1, 0, 1]).complex_roots() if z.imag > 0]
     z = (acb(0, 2*arb.pi()/9)).exp()
     data = inputs(theta, z)
@@ -83,6 +83,12 @@ def main():
             weights[a] = value / ((2 if a[2] else 3)**N)
         check(err < arb(2)**(-10-j), "stage error", j)
         print("stage", j, "precision", N, "order", len(weights))
+
+    return z, weights
+
+
+def main():
+    z, weights = sample_weights(3072)
 
     def orbit(g, level):
         return sum(w*z**((a*g[0]+b*g[1]) % 9)*(-1)**(c*g[2])
