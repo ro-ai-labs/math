@@ -69,6 +69,21 @@ python3 -B companions/verify_lambert_twists.py
 python3 -B companions/verify_wall_units.py --full
 ```
 
+## Continuation and the limits of the pointwise relations
+
+[Continuation of a cubic angular Dirichlet series and a pole in the odd twists](companions/lambert_continuation.pdf) · [LaTeX source](companions/lambert_continuation.tex)
+
+[Theorem 1](companions/lambert_continuation.pdf#page=2) continues the angular series and all even periodic twists of period prime to eleven that are invariant under the fundamental unit to $\Re s>-1$. The odd quadratic norm twist modulo three has a simple pole at one with residue $-8\pi^2/(9\sqrt{1023})$. [Corollary 4](companions/lambert_continuation.pdf#page=6) gives error $O_\epsilon(X^{-2+\epsilon})$ at one with a smooth cutoff. The constant obtained using Roth's theorem is ineffective. The ball calculation checks the residue and two finite Gaussian comparisons.
+
+[What do the torsion point relations determine in the cubic tower?](companions/phase_deformations.pdf) · [LaTeX source](companions/phase_deformations.tex)
+
+[Theorem 1](companions/phase_deformations.pdf#page=2) realizes every real change of logarithmic angles compatible with the norm equations, while preserving all absolute values, triangle sums, reflections, equivariance and lattice distributions. The auxiliary smoothing products vary consistently. [Section 4](companions/phase_deformations.pdf#page=5) shows that even fixing all the residues in the preceding theorem permits a scalar variation. The pointwise equations do not prescribe the defining analytic series or a meromorphic interpolation.
+
+```bash
+python3 -B companions/verify_lambert_continuation.py
+python3 -IBO companions/verify_phase_deformations.py
+```
+
 ## Bernoulli corrections to the cubic gamma products
 
 [Bernoulli corrections to cubic elliptic gamma products](companions/bernoulli_defect.pdf) · [LaTeX source](companions/bernoulli_defect.tex)
