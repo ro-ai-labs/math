@@ -254,6 +254,20 @@ python3 -B companions/verify_slit_derivative.py
 python3 -B companions/verify_mixed_barnes.py
 ```
 
+## Inert primes in the finite cubic products
+
+[Inert primes in the cubic field products for the elliptic gamma phase](companions/prime_barnes.pdf) · [LaTeX source](companions/prime_barnes.tex)
+
+[Theorem 1](companions/prime_barnes.pdf#page=1) proves exponential growth of both sides of the reduced norm fraction for every nontrivial multiplicative combination, even with accelerating powers. For the rational base test, the inert-prime contribution to the logarithm of its denominator is asymptotic to $CN$ with an explicit $C>1/2$. This rules out a bounded-denominator argument for the missing phase.
+
+[Theorem 2](companions/prime_barnes.pdf#page=2) gives a Gaussian limit for the valuation vector at every fixed inert prime. [Theorem 5](companions/prime_barnes.pdf#page=5) proves full rank at every layer by computing the exact pole orders in characteristic three. The argument reduces to three polynomials at conductor nine.
+
+At fixed layer and depth, with cutoff uniform through $X$, [Theorem 9](companions/prime_barnes.pdf#page=9) proves that the valuations become uniform modulo $n=3^a$ exactly when $n=o(\sqrt{\log X})$. [Corollary 10 and Theorem 11](companions/prime_barnes.pdf#page=10) identify the obstruction for other moduli, prove a lattice local limit law and give the distribution at the transition. None of these local results decides the real limit.
+
+```bash
+python3 -IBO companions/verify_prime_barnes.py
+```
+
 ## The conductor cut and the order of differentiation
 
 [The conductor cut in an angular cubic zeta function](companions/conductor_cut.pdf) · [LaTeX source](companions/conductor_cut.tex)
