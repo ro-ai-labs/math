@@ -183,6 +183,23 @@ gp -fq companions/verify_cubic_c3_twist.gp
 gp -fq companions/verify_cubic_full.gp
 ```
 
+## Finite local averages and a holomorphic division law for signed ray fields
+
+[Research draft](companions/ray_averages.pdf) · [LaTeX source](companions/ray_averages.tex)
+
+[Theorem 1](companions/ray_averages.pdf#page=1) gives a holomorphic function on a torus at every scale with positive real part. At one parameter value the samples give the compatible generators above. At another, averaging over all lifts of a division point implements arithmetic Frobenius or reduction at common primes. The proof builds on [Howe, Huffman, Kohlmeyer and Kruer](https://hexagonmath.org/2612.02201v1). To get every label one uses the auxiliary ideal classes and signs. The averaging scale must work for all lifts.
+
+[Sections 2–4](companions/ray_averages.pdf#page=2) compute the coefficients by finite translations and local unit averages. All factors use the same replacement at each nonunit coordinate. This also recovers the earlier entire function without supplying a conductor table. [Proposition 7](companions/ray_averages.pdf#page=7) bounds the required prefix in terms of the base discriminant, degree and modulus norm. The bound is large. The calculation still uses cyclotomic inputs, ideal arithmetic and lattice interpolation. Its simultaneous image can be as large as a full ray group. The identification with cubic elliptic gamma values remains open.
+
+[Section 7](companions/ray_averages.pdf#page=8) checks the finite averages, 80,640 division identities and all 162 signed labels at level 27 over the discriminant $-31$ cubic. The theta check uses python-flint 0.9.0 for rigorous bounds on one quadratic mode. The other scripts need only the standard library.
+
+```bash
+python3 -IBO companions/verify_ray_averages.py
+python3 -IBO companions/verify_division_law.py
+python3 -BO companions/verify_ray_theta.py
+python3 -IBO companions/verify_cubic_means.py
+```
+
 ## Transfer to a quartic field
 
 [An integral transfer of relative units and ideal classes](companions/quartic_transfer.pdf) · [LaTeX source](companions/quartic_transfer.tex)
