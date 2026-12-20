@@ -1,0 +1,2225 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,mathrsfs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\B}{\mathcal B}
+\renewcommand{\Im}{\operatorname{Im}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{proposition}[theorem]{Proposition}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Nm}{\operatorname{N}}
+\title{Recovering Galois conjugates of elliptic gamma ratios\\from trace differences}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We recover the Galois action on a finite set of elliptic
+gamma ratios over the cubic field of discriminant $-23$, up to
+a permutation commuting with a cyclic group of order eighteen.
+An algebraicity argument by local interpolation leaves open
+whether the conjugates are among the analytic rows at all.
+We show that they are, after taking nineteenth powers.
+Two translation sums compensate for the missing trivial
+character in the trace formula. Commuting operators recover
+$41$ missing dimensions, and a tensor with three prescribed
+second moments separates individual rows. Each nonzero power
+of one of the resulting $34\,443$ numbers generates the field
+of all balanced monomials in its orbit. We also
+raise the trace-difference result over a fixed sextic field to mass
+thirteen at every period prime to nineteen. Distribution down
+to two earlier periods identifies the Artin action at one
+product of prime ideals. The resulting fields have degrees
+twelve and $216$ over the cubic base. A separate application
+of an external logarithm theorem yields integrality there.
+\end{abstract}
+
+\section{Which conjugates occur?}
+
+Write $\beta^3=\beta+1$, $\Im\beta<0$, $K=\Q(\beta)$ and
+$\mathfrak q=(19,\beta-6)$. Let $E=K(\mathfrak q)$ be the
+narrow ray field, quadratic over $K$. Put $\lambda=\beta^{-9}$,
+$T=(\lambda-1)/19$, $L=T\cO_K$, $a=1/19$ and
+$\zeta=\exp(2\pi i/19)$. Define
+\[
+  C_n=\sum_{i=0}^{n-1}\lambda^i,\qquad
+  \mathcal Z_n=C_n^{-1}L/L,\qquad
+  R_n(y,t)=\frac{V_n(y+ta)}{V_n(y)}
+    \quad(y\in\mathcal Z_n,\ t\in\F_{19}),
+\]
+where $V_n$ is the half-open strip product of elliptic gamma
+functions in \cite[Section 2]{Higher}. We study $n=6$.
+Let $Y$ be the set of length-six orbits $[y]$ in
+$\mathcal Z_6$ under multiplication by $\lambda$ and put
+$w_y=R_6(y,1)^{19}$.
+
+\begin{theorem}\label{th:mainp6}
+The $34\,443$ numbers $w_y$ are distinct. Every automorphism
+$\sigma$ of $\overline{\Q}$ over $K$ admits a unique permutation
+$\pi$ of $Y$ such that
+\[
+  \sigma(w_y)=w_{\pi[y]}^{\epsilon},\qquad
+  \epsilon=
+  \begin{cases}
+     1&\sigma|_E=1,\\
+    -1&\sigma|_E\ne1 .
+  \end{cases}
+\]
+Here and below we allow the subscript of $w$ to denote an
+orbit. The permutation commutes with multiplication by $\beta$
+and by $-1$. The same rule holds simultaneously in all columns
+$t$ for $R_6(y,t)^{19}$.
+\end{theorem}
+
+This puts the conjugates in a specified list. Determining the
+precise subgroup of permutations, in particular matching
+prescribed Artin labels, requires more. In Section~\ref{sec:763} we determine it for
+the $108$ labels of denominator $(7,\beta-5)(109,\beta-26)$.
+We give the precise powers that we can place in the predicted
+fields. Their multiplicative ranks and the Smith factors of a
+norm relation follow without an integrality hypothesis.
+Only Section~\ref{sec:unit763} uses a result about algebraic
+independence of logarithms. The distinction matters
+for the elliptic unit conjecture of Bergeron, Charollois and
+Garc\'ia \cite{BCG}. The preceding companion \cite{Six}
+establishes algebraicity at eight further moduli by proving
+that the analytic tuple is isolated in a system of equations.
+Isolation alone does not determine the conjugates. Our approach
+instead recovers a finite list directly from the trace data.
+
+Here is the obstruction. The natural moment matrix sees
+$3786$ coordinates, but we need to disentangle $3827$ columns.
+We can first determine the action of two operators on a
+subspace of codimension $41$. Commutation on this subspace
+gives linear equations for all remaining entries. Joint
+eigenvectors then separate groups of rows. A tensor
+decomposition distinguishes the members of each group.
+The computation uses the rank test for the invariant matrix
+of \cite{Six}. It requires no identification of high-degree
+algebraic numbers by numerical approximation.
+Theorem~\ref{th:genericp6} gives the criterion over other odd
+prime fields of characteristic at least five.
+Appendix~\ref{app:counts} counts the available tests and
+proves that two specific choices of mass bounds must fail at
+large periods.
+
+\subsection{The trace data}
+
+We recall exactly which information is needed from
+\cite[Sections 1--3]{Six}. For $u=s6^i\in H=\F_{19}^\times$
+with $s=\pm1$ and $0\le i<9$, write $\chi(u)=s$ and
+$\rho(u)[y]=[s\beta^i y]$. This is an action since
+$\beta^9=\lambda^{-1}$. Write $\Omega_i$ for the orbits
+of $H$, called blocks below. There are $d=1931$ blocks of
+sizes $d_i$, with $1896$ of size eighteen and $35$ of size nine.
+By \cite[Lemma 5]{Six} we have rows
+\[
+  x_6(y)_t=\zeta^{-78t^3} R_6(y,t),\qquad
+  U(y,t)=x_6(y)_t\zeta^{l_y t+m_y t^2},
+\]
+with $l_y,m_y\in\F_{19}$. They are constant on each
+$\lambda$-orbit, $U(y,0)=1$, and
+$U(\rho(u)[y],ut)=U(y,t)^{\chi(u)}$.
+We write $v_y=U(y,\cdot)$.
+
+For an integer table $C=(C_t)_{t\in\F_{19}}$ put
+$r(C)=\sum_{C_t>0} C_t$ and
+$M_C(v,j)=\prod_t v_{j+t}^{C_t}$. Admissibility means
+$\sum C_t=0$ in $\Z$ and $\sum tC_t=\sum t^2 C_t=0$ in
+$\F_{19}$. Such monomials will also be called balanced.
+They are unchanged by the linear and quadratic phases above.
+By \cite[Lemma 4 and Section 2.2]{Six} we know
+\begin{equation}\label{eq:tracep6}
+ \Delta(C;j,j')=\sum_{[y]\in Y}
+       \big(M_C(v_y,j)-M_C(v_y,j')\big)\in E
+       \qquad(r(C)\le11)
+\end{equation}
+for admissible $C$, after subtracting the short orbits and
+dividing by six. For affine invariants we use linear combinations
+over $E$ of
+\[
+ P_C(v)=\sum_{u\in H}\sum_{b\in\F_{19}}
+           \prod_t v_{b+ut}^{\chi(u) C_t}
+\]
+with admissible $C$, including the constant test by rescaling.
+The mass bound on a combination applies to all its terms.
+For $[y_i]\in\Omega_i$ define $v_i=U(y_i,\cdot)$ and
+\[
+ Q_{C;j,j'}(i)=\sum_{[y]\in\Omega_i}
+        \big(M_C(v_y,j)-M_C(v_y,j')\big).
+\]
+By \cite[Lemma 2]{Six}, in the same proof allowing total
+mass at most eleven,
+\begin{equation}\label{eq:pairp6}
+       \sum_i P(v_i) Q_{C;j,j'}(i)\in E .
+\end{equation}
+The invariant tests of mass at most five span $\C^d$ on
+evaluation at the blocks, by \cite[Theorem 6]{Six}.
+
+\section{Galois permutations of the period-six rows}\label{sec:perm6}
+
+The local criterion of \cite{Six} bounds the degree of one solution.
+A different use of the same trace data tests whether the actual
+rows must be permuted under conjugation. We give the criterion
+with its rank hypotheses explicit. It uses no numerical tests of
+equalities between conjugates.
+
+\subsection{Two translation filters}
+
+Write $\theta(t)=19\mathbf1_{t=0}-1$ and extend $\chi$ by
+$\chi(0)=0$. Write $\tau_b v$ for the row $(v_{b+t})_t$ and
+$T_u v$ for $(v_{ut}^{\chi(u)})_t$. Use as indices all nonzero
+admissible integer tables $C$ of mass $r(C)\le4$ centered so that
+the sum of the positive labels with multiplicities is zero modulo
+nineteen. There are $204$ of mass three and $3582$ of mass four,
+so the column vectors below have length $m=3786$. One can get
+these counts by forming all ordered pairs of disjoint multisets of
+the prescribed size in $\F_{19}$, each of sum zero, with equal
+sums of squares. Here disjoint means having no common label.
+Do not identify tables differing by dilation. Define
+\begin{align*}
+ q_C(v)&=\sum_{u\in H}\sum_{j\in\F_{19}}
+           \theta(j)M_C(T_u v,1+j),\\
+ s_C(v)&=\sum_{u\in H}\sum_{j\in\F_{19}}
+           \chi(u)\chi(j)M_C(T_u v,1+j).
+\end{align*}
+The $1$ in $1+j$ distinguishes the dilates.
+Write $q(v),s(v)$ for the vectors of all these entries.
+We have $q(T_u v)=q(v)$ and $s(T_u v)=\chi(u)s(v)$.
+
+For $[y]\in\Omega_i$ set $v_i=U(y,\cdot)$, choosing one
+representative for each $i$, and put
+\[
+ q_i=(d_i/18)q(v_i),\quad s_i=(d_i/18)s(v_i),\quad
+ Q=(q_1\ \cdots\ q_d),\qquad S=(s_i)_{d_i=18}.
+\]
+Thus $Q$ is written with the blocks as \emph{columns} here.
+Its transpose consists of difference columns of the kind used
+in \eqref{eq:pairp6}, since $\sum\theta=0$.
+When $d_i=9$, the stabilizer contains $-1$ and $s_i=0$.
+Changing a representative can only change a sign in $S$.
+The number of columns of $S$ is $e=1896$.
+
+\begin{lemma}\label{lem:filters6}
+For an affine invariant $P$ of the earlier family of mass at
+most three, with $p_i=P(v_i)$, the matrix
+\[
+   M(P)=\sum_{i=1}^{d}\frac{18^2}{d_i}p_i
+             (q_i q_i^t-19s_i s_i^t)
+\]
+has entries in $E$. This includes the constant $P=1$.
+\end{lemma}
+
+\begin{proof}
+Put $W_C(v,t)=\sum_{u\in H}M_C(T_u v,1+t/u)$.
+Since $T_u\tau_b v=\tau_{b/u}T_u v$, we get
+\[
+ q_C(\tau_bv)=\sum_t\theta(t-b)W_C(v,t),\qquad
+ s_C(\tau_bv)=\sum_t\chi(t-b)W_C(v,t).
+\]
+For the second identity use $\chi(u)\chi((t-b)/u)=\chi(t-b)$.
+The elementary correlations satisfy
+\[
+ \sum_b\theta(t-b)\theta(t'-b)=19\theta(t-t')
+       =19\sum_b\chi(t-b)\chi(t'-b).
+\]
+When $t\ne t'$ the quotient $(t-b)/(t'-b)$ ranges over the
+field except one for $b\ne t'$, proving the last equality.
+Thus $F(v)=P(v)(q(v)q(v)^t-19s(v)s(v)^t)$ has translation
+sum zero. Each monomial in $F$ is admissible, of mass at most
+$3+4+4=11$. Apply \eqref{eq:tracep6} to the entries of
+$F(v)=19^{-1}\sum_b(F(v)-F(\tau_b v))$. The sum over $Y$
+is exactly $M(P)$, using invariance under the signed dilations.
+\end{proof}
+
+\subsection{Recovering the missing directions}
+
+All orthogonal complements below use the ordinary bilinear
+pairing, without complex conjugation. A subspace is defined over
+$E$ if it has a basis over $E$ after extension to $\C$.
+For $l=1,2$ choose affine invariants $P_l$ of mass at most
+three. Put $D_l=\mathrm{diag}(P_l(v_i))_{1\le i\le d}$,
+and let $D'_l$ be the restriction to indices with $d_i=18$.
+Use the following rank conditions.
+\begin{enumerate}
+\item The matrix of affine invariants of mass at most five
+evaluated on the $d$ blocks has rank $d$. The pairs
+$(P_1(v_i),P_2(v_i))$ are distinct.
+\item The matrix $(Q\ S)$ has row rank $m$.
+Write $\binom{L}{L'}$ for any basis matrix of its kernel, with
+$d$ and $e$ rows respectively, and $r=d+e-m=41$ columns.
+Assume
+\[
+ \operatorname{rank}(L\ D_1L\ D_2L)=3r,\qquad
+ \operatorname{rank}(L'\ D'_1L')=2r .
+\]
+\end{enumerate}
+
+\begin{proposition}\label{pr:completion6}
+Under these conditions the $q_i$ are algebraic and
+$\mathrm{Gal}(\overline{\Q}/E)$ permutes them.
+The same permutation acts on each column
+$Q_{C;j,j'}(i)$ in \eqref{eq:pairp6} for $r(C)\le6$.
+\end{proposition}
+
+\begin{proof}
+Both $L$ and $L'$ have column rank $r$, so $Q$ and $S$ have
+full column rank. Write $W=\mathrm{im}(Q)$, $W'=\mathrm{im}(S)$.
+To see that $W$ is defined over $E$, observe that the combinations
+$\sum_i P(v_i)q_i$ for invariant tests through mass five belong
+to $E^m$ by \eqref{eq:pairp6} and span $W$. Write
+$M_0=M(1)$ and $M_l=M(P_l)$, which are defined over $E$
+by Lemma~\ref{lem:filters6}.
+
+Since $S^t W^\perp=\ker (L')^t$, the space
+$M_0(W^\perp)+M_1(W^\perp)$ equals $W'$. Indeed the first
+equality follows from the kernel relation and dimension, and
+\[
+       \ker (L')^t + D'_1\ker (L')^t=\C^e
+\]
+by the last rank condition, taking orthogonal complements.
+In applying the two matrices the common invertible diagonal
+weight $-19\cdot 18^2/d_i$ on the $S$ terms has no effect on
+this spanning assertion. Thus $W'$ is also defined over $E$.
+
+Let $B_l$ be the endomorphism of $W$ given by $B_l Q=QD_l$.
+We know its restriction to $Y_0=M_0((W')^\perp)$ over $E$,
+because $B_l M_0 x=M_l x$ on $(W')^\perp$.
+Write $D=\mathrm{diag}(18^2/d_i)$, so
+$Y_0=QD\ker L^t$ by the analogous description of $Q^t(W')^\perp$.
+The map
+\[
+ Y_0\longrightarrow (W/Y_0)^2,\qquad
+ y\longmapsto (B_1 y\bmod Y_0,B_2 y\bmod Y_0)
+\]
+is onto. In the coordinates $QD$ this says that
+$x\mapsto(L^t D_1x,L^t D_2x)$ maps $\ker L^t$ onto
+$\C^{2r}$, precisely the rank condition on $(L\ D_1L\ D_2L)$.
+
+There is only one pair of extensions of the known restrictions
+satisfying $B_1B_2 y=B_2B_1 y$ for $y\in Y_0$.
+These are \emph{linear} constraints over $E$ on the extensions,
+as the inner operators on $Y_0$ are known. The differences
+$H_l$ of two solutions vanish on $Y_0$ and satisfy
+$H_1 B_2 y=H_2 B_1 y$. Surjectivity with the first quotient
+coordinate zero gives $H_1=0$ and with the second zero gives
+$H_2=0$. Since a solution exists, both $B_l$ are defined over $E$.
+
+Their distinct joint eigenvalue pairs give the individual lines
+$\C q_i$ over $\overline{\Q}$, permuted over $E$.
+The vector $\sum_i q_i$ is defined over $E$ by the constant
+invariant, so projecting this vector onto the distinct lines
+fixes their scales. This proves the first assertion. Pairing
+with any invariant through mass five now gives its vector of
+values with the same permutation, by independence of the $q_i$.
+Finally pair these invariant tests with differences of mass at
+most six. The proof of \eqref{eq:pairp6} still applies since
+$5+6=11$. The rank of the invariant tests proves the assertion
+for every such difference.
+\end{proof}
+
+\subsection{Separating rows by nonzero second moments}
+
+To pass from a block to its individual rows, use auxiliary
+monomials of mass two with \emph{nonzero} second moment. For
+$\alpha\in\F_{19}^\times$ let $\mathcal A_\alpha$ consist of
+the integer tables $A$ of sum zero, mass at most two and first
+moment zero with second moment $\alpha$ modulo nineteen.
+They are obtained from
+\[
+  \mathbf1_{b+c}+\mathbf1_{b-c}
+       -\mathbf1_{b+d'}-\mathbf1_{b-d'},
+  \qquad 2(c^2-(d')^2)=\alpha
+\]
+where $\mathbf1_l$ denotes the point mass at $l$.
+The $19$ choices of $b$ and five choices of $(c,d')$ up to
+independent signs give $95$ such tables.
+Indeed $(c-d')(c+d')=\alpha/2$ gives $18$ ordered solutions
+before independent sign changes. Exactly two solutions have a
+zero coordinate, since $-1$ is a nonsquare. Define
+\[
+       f_\alpha(v)=\left(\prod_t v_t^{A_t}\right)_{A\in\mathcal A_\alpha}.
+\]
+
+\begin{lemma}\label{lem:charged6}
+For nonzero rows $v,v'$ with every coordinate nonzero, the
+lines of $f_\alpha(v)$ and $f_\alpha(v')$ agree if and only if
+\[
+            v'_t=c_0\,\zeta^{l t+m t^2}v_t
+          \quad(c_0\in\C^\times,\ l,m\in\F_{19}).
+\]
+In particular the equivalence is independent of $\alpha$.
+\end{lemma}
+
+\begin{proof}
+The reverse implication follows immediately from the moments.
+Conversely take one of the displayed pairs $(c,d')$ and vary $b$.
+In $\Z[X]/(X^{19}-1)$ the table at $b=0$ is
+$X^{-c}(X^{c+d'}-1)(X^{c-d'}-1)$.
+Projective agreement means the quotient row annihilates all
+differences of translates under monomial evaluation. The
+differences of successive translates generate the ideal
+$(X-1)^3$, since each $X^{c\pm d'}$ generates the cyclic group.
+Consequently $w_t=v'_t/v_t$ satisfies
+$w_{t+3}w_{t+1}^3=w_{t+2}^3w_t$.
+Thus $w_t=w_0 h^t k^{\binom t2}$ and periodicity first gives
+$k^{19}=1$, then $h^{19}=1$. This proves the claim.
+\end{proof}
+
+For the last rank condition, for each $i$ form the $95$ by
+$2d_i$ matrix with columns
+\[
+  f_1(\tau_b U(y,\cdot)),\qquad [y]\in\Omega_i,\quad b=0,1 .
+\]
+Assume that each such matrix has full column rank.
+
+\begin{theorem}\label{th:permutation6}
+Under the preceding rank and distinctness conditions the rows
+$(R_6(y,t)^{19})_{t\in\F_{19}}$ for $[y]\in Y$ are algebraic.
+They are permuted over $E$, and the permutation
+commutes with $\rho(H)$. The same permutation acts on
+$M_C(x_6(y),j)$ for every admissible $C$, without a bound
+on mass. The field of one row of nineteenth powers has degree
+over $E$ at most $34128$ when $d_i=18$, and at most $315$
+when $d_i=9$.
+\end{theorem}
+
+\begin{proof}
+Use the tensor
+\[
+  F(v)= f_1(v)\otimes f_1(v)\otimes f_{-2}(v),\qquad
+  \mathcal T_i=\sum_{[y]\in\Omega_i}
+        \big(F(U(y,\cdot))-F(\tau_1 U(y,\cdot))\big).
+\]
+Each exponent table in $F$ is admissible and has mass at
+most six, since the second moments add to $1+1-2=0$.
+Thus the $\mathcal T_i$ are algebraic and permuted over $E$
+by Proposition~\ref{pr:completion6}.
+
+We give the matrix pencil argument for this special case of
+the uniqueness theorem of Leurgans, Ross and Abel \cite{LRA}.
+For
+$\sum_j u_j\otimes u_j\otimes v_j$ with independent $u_j$
+and nonzero pairwise nonproportional $v_j$, contract the last
+factor against a generic linear form $a$. The resulting matrix
+$A$ maps onto the span of the $u_j$, with kernel their
+annihilator. Contracting against another form $b$ gives $B$
+and the induced endomorphism $Ax\mapsto Bx$ of that span has
+eigenlines $\C u_j$ with eigenvalues $b(v_j)/a(v_j)$, distinct
+for generic $b$. Thus the tensor determines the lines. It also
+determines each rank-one term, by projection onto its line in
+the first factor along the others. In our application the rank
+assumption gives independence, and Lemma~\ref{lem:charged6}
+ensures nonproportionality in the last factor.
+
+An automorphism of $\C$ over $E$ therefore sends each signed
+term to a signed term of the target tensor. It must preserve
+the sign. Indeed once its first line has been identified, the
+entire unsigned term agrees by Lemma~\ref{lem:charged6}, since
+each entry has all the required vanishing moments. In particular
+the terms with $b=0$ go to terms with $b=0$. The constant
+$c_0$ in the lemma is one for these rows by their value at zero.
+It follows that the nineteenth powers and all admissible
+monomials are permuted as asserted. Finiteness of the orbit
+under $\mathrm{Aut}(\C/E)$ implies algebraicity, since any
+transcendental element could be included in a transcendence
+basis and sent to infinitely many translates.
+
+The projective classes of the unshifted rows are distinct within
+a block by the rank condition. Across blocks, equivalence in
+Lemma~\ref{lem:charged6} would give proportional $q_i$, which
+is impossible. Thus the action on these classes commutes with
+$\rho(H)$ by \cite[Lemma 5]{Six}. A class can only go to
+one of the $1896\cdot18=34128$ or the $35\cdot9=315$ classes
+of its own type, proving the degree bounds for the rows.
+\end{proof}
+
+\subsection{Verification of the ranks}
+
+\begin{proposition}\label{pr:verifyperm6}
+All the hypotheses of Theorem~\ref{th:permutation6} hold.
+For $P_1,P_2$ one may take the two $P_C$ with negative list
+$(2,3,14)$ and positive lists $(0,0,0)$ and $(4,6,9)$ respectively.
+\end{proposition}
+
+\begin{proof}
+For the tests of mass five use \cite[Theorem 6]{Six}. The additional computation is in
+\texttt{verify\_perm6.py} and \texttt{perm6.cpp}, using the same
+input enclosures and the integer arithmetic of \texttt{matrix6.cpp}.
+We describe the tests so that all ranks can be checked without
+relying on numerical rank decisions.
+
+Use the complex norm $|x+iy|_1=|x|+|y|$ and maximum absolute row
+sum for matrices. Form $X=(Q\ S)^t$ of size $3827$ by $3786$.
+In computing $q_i,s_i$ sum over the actual $d_i$ rows of the block
+with weights $\theta(b-1)$ and $\chi(u)\chi(b-1)$ at translate $b$,
+where $[y]=\rho(u)^{-1}[y_i]$ in the second sum.
+This latter sum is used only when $d_i=18$.
+For $P_l$ use unit weights and multiply by $18/d_i$.
+The same input rows $x_6$ may replace $U$ in the local
+$f_1$ matrices since this just multiplies each column by a
+nonzero factor. We pack the rows of $X$ and of the
+transposes of the local matrices, allowing individual nonzero
+dyadic row scalings. These do not affect the tests, since on
+the kernel of $X^t$ they act by inverse diagonal scalings
+commuting with $D_l,D'_l$. Below $X$ includes the scalings.
+We also divide each diagonal matrix by $2^{14}$.
+
+The integer tests give the following bounds.
+\begin{enumerate}
+\item The diagonals have centers with 50 fractional bits,
+of norm less than one, with errors below $2^{-44}$. Indeed
+the error before division by $2^{14}$ is less than
+$2^{33-64}$, and truncation costs at most $2\cdot2^{-50}$.
+Every pair of first diagonal centers has distance greater than
+$2^{-42}$, proving separation.
+
+\item Write $X_0$ for the packed center with 60 fractional bits,
+and $\epsilon_j$ for the error bound on row $j$ in absolute
+row sum. Use trial matrices $B$ of size $3786$ by $3827$ and
+$J$ of size $41$ by $3827$, with 46 and 60 fractional bits
+respectively. The checks are
+\[
+ \|B\|<2^{17},\qquad \|J\|<2^6,\qquad
+ \|BX-I\|<1/2,\qquad \|JX\|<2^{-39}.
+\]
+For the last two bounds compute the residual row by row at
+$X_0$, adding $\sum_j |v_j|_1\epsilon_j$ for the corresponding
+trial row $v$. Thus $X$ has full column rank and
+\[
+ J_*=J-JX(BX)^{-1}B,\qquad J_* X=0,\qquad
+ \|J_*-J\|<2^{-21}.
+\]
+
+\item Split $J=(J_1\ J_2)$ at column $d$. Form
+\[
+  \begin{pmatrix}J_1\\J_1D_1\\J_1D_2\end{pmatrix},
+  \qquad
+  \begin{pmatrix}J_2\\J_2D'_1\end{pmatrix}
+\]
+at the diagonal centers and truncate to 50 fractional bits.
+These matrices differ from the corresponding matrices for
+$J_*$ and the true diagonals by less than
+\[
+      2^{-21}+(2^6+2^{-21})2^{-44}+2d\cdot2^{-50}
+           <2^{-20}.
+\]
+For each of the two matrices and each of the $1931$ transposed
+local matrices the test checks a trial right inverse $V$ with
+43 fractional bits, $\|V\|<2^{11}$ and $\|A_0V-I\|<1/2$ at the
+packed center $A_0$. The packed error bound for each local
+matrix is also below $2^{-20}$. The true residual is therefore
+less than $1/2+2^{-9}$. This proves the ranks $123$, $82$ and
+$2d_i$ respectively. In particular $J_*$ has rank $41$, so
+$J_*^t$ is a basis matrix of the required kernel.
+\end{enumerate}
+
+For the additional integer computations, monomial centers plus
+errors at scale $2^{64}$ are checked below $2^{100}$, and
+the sum of absolute weights in a filter is at most $18\cdot36$.
+In the long residual dot products each packed entry of $X_0$
+has integer norm at most $2^{60}$ and each trial row has
+integer norm below $2^{66}$. Thus even partial sums have
+integer norm below $2^{126}$. For the right inverse tests the
+corresponding bounds are $2^{51}$ and $2^{54}$ per entry for
+length at most $1931$, or $2^{61}$ and $2^{54}$ for length
+$95$. All these operations fit signed 128-bit accumulators.
+\end{proof}
+
+In particular each individual ratio $R_6(y,t)$ with $[y]\in Y$
+has degree over $E$ at most $19\cdot34128=648432$ or
+$19\cdot315=5985$ according to its type.
+The permutation result does not identify a specific automorphism
+of a ray field with a prescribed permutation.
+
+\begin{corollary}\label{cor:onecolumn6}
+Put $w_y=R_6(y,1)^{19}$. The $34443$ values $w_y$ indexed by
+$[y]\in Y$ are pairwise distinct. For each block $\Omega_i$
+and any $[y]\in\Omega_i$ the field $E(w_y)$ contains
+$R_6(y',t)^{19}$ and $M_C(x_6(y'),j)$ for every
+$[y']\in\Omega_i$, every $t,j$ and every admissible $C$.
+The two polynomials
+\[
+      \prod_{i\,:\,d_i=h}\;\prod_{[y]\in\Omega_i}(X-w_y),
+      \qquad h=9,18,
+\]
+are squarefree and belong to $E[X]$. The Galois group over
+$E$ of their joint splitting field embeds in
+\[
+  (C_{18}\wr \mathfrak S_{1896})\times(C_9\wr \mathfrak S_{35}),
+\]
+where $C_j$ is cyclic of order $j$ in this display.
+\end{corollary}
+
+\begin{proof}
+The routine \texttt{separate} in \texttt{verify\_perm6.py}
+encloses $x_6(y)_1^{19}=w_y$ by complex ball arithmetic at
+128 bits, starting with the same input rectangles, each
+coordinate of radius $2^{-64}$. Sort the real parts by midpoint
+and check that the upper endpoint of each is below the lower
+endpoint of the next. This proves distinctness.
+An automorphism over $E$ fixing $w_y$ therefore fixes the
+label $[y]$. As it commutes on labels with $\rho(H)$, it fixes
+every label in the block. The field assertion follows from
+Theorem~\ref{th:permutation6}, and the polynomials are invariant
+since the permutation preserves the size of the block.
+The action on their roots is faithful. Within either block size
+$h$, a permutation commuting with the cyclic action permutes
+the blocks and rotates each of them by an element of $C_h$.
+This gives the stated embedding.
+\end{proof}
+
+\begin{corollary}\label{cor:thirteen6}
+For every admissible $C$, without a mass bound, and every
+$j\in\F_{19}$, one has
+\[
+             \sum_{0\ne y\in\mathcal Z_6} M_C(x_6(y),j)\in E .
+\]
+For every $19\nmid n$ and every admissible $C$ of mass at
+most thirteen,
+\[
+ \sum_{0\ne y\in\mathcal Z_n}
+ \big(M_C(x_n(y),j)-M_C(x_n(y),j')\big)\in E,
+ \qquad x_n(y)_t=\zeta^{-13nt^3}R_n(y,t).
+\]
+\end{corollary}
+
+\begin{proof}
+The sum on the length-six orbits is six times the sum over $Y$
+and is fixed by Theorem~\ref{th:permutation6}. On the shorter
+orbits use the period-two and period-three row permutations
+as in \cite[Lemma 4]{Six}, multiplying the exponent table by
+three and two respectively. This supplies the sixth trace in
+the proof of that lemma, also for the reflected lists.
+Newton reconstruction and Fourier inversion as in
+\cite[Section 2.3]{Higher} now apply up to rank $2\cdot6+1$.
+This strengthens \cite[Corollary 7]{Six} by specifying $E$.
+\end{proof}
+
+\subsection{A criterion at other primes}
+
+We record the hypotheses under which the argument transfers.
+This also gives a way to reject insufficient test families before
+attempting a rank calculation.
+
+\begin{theorem}\label{th:genericp6}
+Let $p\ge5$ be prime. Use the rows of \cite[Section 1.1]{Six}
+with this prime, quadratic character, and two vanishing moments.
+Suppose the differences \eqref{eq:tracep6} are in a number
+field $E$ through mass $B$. Use mass bounds $a$ for the spanning
+invariants, $t$ for the two sums $q,s$, and $c$ for the two
+multipliers. Require
+\[
+ B\ge\max(a+t,a+6,c+2t).
+\]
+Use any common list of $m$ admissible tests through mass $t$
+for $q,s$. In their definitions replace $19$ by $p$ and $18$
+by $p-1$, with $e$ the number of blocks whose stabilizer lies
+in $\ker\chi$. Use exactly these blocks for the columns of $S$.
+Suppose the rank and separation hypotheses of
+Proposition~\ref{pr:completion6} hold with $r=d+e-m$ and these
+mass bounds. Suppose also that the columns of $f_1$ on the
+two translates in each block are independent, using all
+mass-two tests with second moment one. Then every admissible
+monomial is algebraic, and the Galois action over $E$ on them
+is induced by permutations of the rows commuting with $H$.
+In particular the $p$-th powers of all coordinates are permuted
+in this way. Necessary conditions are
+\[
+ d+e-\min(\lfloor d/3\rfloor,\lfloor e/2\rfloor)
+          \le m\le d+e,\qquad
+ 2\max_i d_i\le p\left\lfloor\frac{p+3}{4}\right\rfloor .
+\]
+\end{theorem}
+
+\begin{proof}
+The $\theta$ correlation is $p$ times the quadratic-character
+correlation for any odd prime, by the same quotient substitution.
+The coefficient of $s_i s_i^t$ inside the parentheses in
+Lemma~\ref{lem:filters6} becomes $-p$ and the weight becomes
+$(p-1)^2/d_i$. A stabilizer with nontrivial sign forces
+$s_i=0$. All translation sums use mass at most $c+2t$.
+The two pairings in Proposition~\ref{pr:completion6} use at
+most $a+t$ and $a+6$. Its linear completion proof depends
+only on the two ranks $3r,2r$, giving the first necessary
+inequality.
+
+For fixed nonzero $\alpha$ the equation
+$2(c_1^2-c_2^2)=\alpha$ has $p-1$ ordered solutions.
+Under independent sign changes the count of orbits is
+$(p-1+u)/4$ where $u$ counts the solutions with a zero
+coordinate. Here $0\le u\le4$. Including the $p$ choices of
+center gives at most $p\lfloor(p+3)/4\rfloor$ coordinates.
+There is at least one pair with $c_1\ne\pm c_2$ for each
+$\alpha=1,-2$. Lemma~\ref{lem:charged6} applies verbatim with
+period $p$ since both $c_1\pm c_2$ generate the additive
+group. The same three-factor tensor has mass at most six.
+Consequently the proof of Theorem~\ref{th:permutation6}
+recovers the rows up to a phase of degree at most two and
+gives the claimed permutation. Counting the available
+coordinates of $f_1$ gives the second necessary inequality.
+\end{proof}
+
+\section{Reciprocal conjugates and the field of a single value}
+\label{sec:permK6}
+
+We use the ranks and distinctness established in
+Proposition~\ref{pr:verifyperm6}. Put $v_y=U(y,\cdot)$, and
+write $v^{-1}$ for coordinatewise inversion. The two embeddings
+of $E$ over $K$ distinguish the signs of the exponents in the
+following result.
+
+\begin{theorem}\label{th:permK6}
+For $\sigma\in\Gal(\overline{\Q}/K)$ let $\epsilon=1$ if
+$\sigma$ fixes $E$ and $\epsilon=-1$ otherwise. There is a
+permutation $\pi$ of $Y$, commuting with $\rho(H)$, such that
+for $[y']=\pi[y]$ and every admissible $C$,
+\[
+ \sigma M_C(v_y,j)=M_C(v_{y'},j)^\epsilon,\qquad
+ \sigma R_6(y,t)^{19}=R_6(y',t)^{19\epsilon}.
+\]
+\end{theorem}
+
+\begin{proof}
+The case $\epsilon=1$ is Theorem~\ref{th:permutation6}.
+For $\epsilon=-1$ write $\iota$ for the involution of $E/K$.
+
+\paragraph{The trace differences.}
+For every admissible $C$ of mass at most eleven put
+\[
+  \Delta(C;j,j')=\sum_{[y]\in Y}
+       \big(M_C(v_y,j)-M_C(v_y,j')\big).
+\]
+We first show
+\begin{equation}\label{eq:invdelta6}
+  \iota\Delta(C;j,j')=\Delta(-C;j,j').
+\end{equation}
+We use the argument of \cite[Section 5]{Five} with the five
+initial periods of \cite[Lemma 4]{Six}. For $2\le k\le5$
+take the Artin class of a positive element congruent to
+$-1\bmod\mathfrak q$ and $1\bmod(C_k)$. These congruences
+are compatible since $C_k\equiv k\bmod\mathfrak q$.
+It restricts to $\iota$ and takes the normalized row at $y$
+to the same row with labels $t\mapsto-t$, by
+\cite[Section 2.3]{Higher}, \cite[Theorem 5]{Four} and
+\cite[Theorems 7 and 8]{Five}. For $k=1$ the nonconstant sum is
+empty. In the notation of \cite[Section 2]{Higher}, $\iota$
+takes $e_t$ to $e_{-t}$. The exceptional choice in $h_j$ is
+unchanged when the two lists and $j$ are simultaneously negated,
+since $j=-m_i$ is then replaced by $-j=m_i$.
+
+Extend $\iota$ to $E(\zeta)$ with $\zeta\mapsto\zeta^u$ for
+some $u\in H$. Thus the first five Fourier traces go to those
+for the negated lists with character index $-uh$ in place of
+$h$. The determinant in \cite[Lemma 3]{Higher} transforms by
+negating the lists as well. Newton reconstruction with the
+reflected inverse therefore gives the same rule for the sixth
+trace. Fourier inversion negates the shift along with the lists.
+Undoing the centering, this replaces $C_t$ by $C_{-t}$ and
+$j,j'$ by $-j,-j'$. The short orbits obey this rule directly
+by their description as powers of periods two and three.
+On the remaining orbits reindex by $y\mapsto-y$ and use
+$U(-y,-t)=U(y,t)^{-1}$. This proves \eqref{eq:invdelta6}.
+Here $-C$ denotes negation of the weights at the original labels.
+
+\paragraph{The block operators.}
+Let $\mathscr J$ permute the $m$ coordinates by $C\mapsto-C$.
+For rational invariant tests $P$ put $P^\vee(v)=P(v^{-1})$.
+They are closed under this operation because
+$P_C^\vee=P_{-C}$. For a difference test $D(v)$ use the same
+convention. Both $q(v^{-1})=\mathscr J q(v)$ and $s(v^{-1})=\mathscr J s(v)$.
+By \eqref{eq:invdelta6} the pairings in
+\eqref{eq:pairp6} and Lemma~\ref{lem:filters6} transform by
+replacing their tests by the tests on the inverse rows.
+Indeed their proofs express each entry as a rational combination
+of trace differences, and inversion commutes with the signed
+permutations and translations of a row. In particular
+\[
+  \iota\Big(\sum_i P(v_i)q_i\Big)
+       =\mathscr J\sum_i P^\vee(v_i)q_i,\qquad
+  \iota M(P)=\mathscr J M(P^\vee)\mathscr J
+\]
+for the respective mass ranges five and three.
+
+Recall $W,W',Y_0$ from Proposition~\ref{pr:completion6}.
+The first formula gives $\iota W=\mathscr J W$. Also
+\[
+ W'=\sum_{P}M(P)W^\perp,
+\]
+where $P$ runs over rational invariant tests through mass three.
+Inclusion in $W'$ is immediate, and the reverse inclusion
+follows from the proof of that proposition since the rational
+tests span the allowed tests over $E$. Hence
+$\iota W'=\mathscr J W'$ and $\iota Y_0=\mathscr J Y_0$.
+
+For all these rational tests define $B(P)$ on $W$ by
+$B(P)q_i=P(v_i)q_i$. The family is uniquely determined by
+\[
+  B(P)M_0x=M(P)x\quad(x\in(W')^\perp)
+\]
+and pairwise commutation on $Y_0$, imposing linearity in the
+tests. In fact the two selected linear combinations $B_1,B_2$
+are already unique by Proposition~\ref{pr:completion6}. For
+any other operator the difference of two extensions vanishes
+on $Y_0$ and, by commutation there, on $B_1Y_0$. These span
+$W$ by the surjectivity in that proof. These are linear
+conditions over $E$, so every $B(P)$ is defined over $E$.
+Conjugating the family and using uniqueness gives
+\[
+                  \mathscr J\iota(B(P))\mathscr J=B(P^\vee)
+                  \quad\text{on }W.
+\]
+Indeed conjugation followed by $\mathscr J$ carries the defining
+restrictions to those for $P^\vee$ and preserves commutation
+on $Y_0$.
+
+Thus $\mathscr J\sigma$ permutes the distinct joint
+eigenlines, since $P\mapsto P^\vee$ permutes the tests.
+For $P=1$ the first pairing gives
+$\mathscr J\sigma(\sum_i q_i)=\sum_i q_i$, so projection
+onto those lines gives a permutation $\nu$ of the blocks
+with $\sigma q_i=\mathscr J q_{\nu(i)}$.
+Comparing coefficients of the independent $\mathscr J q_i$
+in the same pairing, then using the full rank of the invariant
+tests as in Proposition~\ref{pr:completion6}, gives
+\[
+ \sigma P(v_i)=P^\vee(v_{\nu(i)}),\qquad
+ \sigma\sum_{[y]\in\Omega_i}D(v_y)
+    =\sum_{[y]\in\Omega_{\nu(i)}}D(v_y^{-1})
+\]
+for rational invariant tests of mass at most five and
+rational difference tests of mass at most six.
+
+\paragraph{The individual rows.}
+In particular $\sigma\mathcal T_i$ is the tensor of
+Theorem~\ref{th:permutation6} formed on the inverse rows of
+$\Omega_{\nu(i)}$. We need no extra independence test on those
+rows. Viewed as a matrix with the first index against the last
+two, $\mathcal T_i$ has rank $2d_i$. Indeed the first vectors
+$u_j$ are independent, and so are the vectors $u_j\otimes v_j$
+in the last two factors since each $v_j$ is nonzero.
+Consequently $2d_i\le2d_{\nu(i)}$ by the number of terms in
+the inverse tensor. Equality holds throughout each cycle of
+$\nu$, forcing independence of the first vectors there too.
+Lemma~\ref{lem:charged6} and the signed term argument of
+Theorem~\ref{th:permutation6} now apply, giving the asserted
+permutation on rows up to linear and quadratic phases.
+Inversion commutes with the signed dilations, hence so does
+the induced permutation of the distinct row classes.
+Finally $M_C(v_y,j)=M_C(x_6(y),j)$, and
+$C=19(\mathbf1_t-\mathbf1_0)$ at shift zero gives the
+nineteenth powers. In particular the row permutation is
+unique by separation of the classes.
+\end{proof}
+
+\subsection{The fields attached to a block}
+
+For any $[y]\in\Omega_i$ put
+\[
+  F_i=E\big(M_C(v_y,0): C\text{ admissible}\big),\qquad
+  E_i=E(q_i),
+\]
+where the latter notation adjoins all coordinates of $q_i$.
+Translations and signed dilations preserve admissibility.
+Thus $F_i$ contains the admissible monomials at every shift
+of every row of $\Omega_i$, in particular $E_i$, independently
+of the choice of $y$. It is a number field since the admissible
+tables form a finitely generated subgroup of $\Z^{19}$.
+
+\begin{corollary}\label{cor:blockfields6}
+The extension $F_i/E_i$ is cyclic of degree dividing $d_i$.
+Moreover
+\[
+ \begin{array}{c|cc}
+ d_i&[E_i:E]\ \text{at most}&[F_i:E]\ \text{at most}\\\hline
+ 18&1896&34128\\
+ 9&35&315
+ \end{array}
+\]
+For the first test of Proposition~\ref{pr:verifyperm6},
+$E_i=E(P_1(v_i))$.
+\end{corollary}
+
+\begin{proof}
+The block permutation over $E$ preserves sizes. Since the $q_i$
+are independent, fixing $E_i$ is equivalent to stabilizing
+$\Omega_i$. This is equivalent to fixing $P_1(v_i)$ since
+its values are pairwise distinct by the first diagonal check.
+This proves the assertion about $E_i$ and the first bounds. Every automorphism fixing $E_i$ preserves $F_i$,
+so $F_i/E_i$ is Galois. Its action on the row classes is
+faithful since their admissible monomials generate $F_i$ and
+separate the classes by Lemma~\ref{lem:charged6} applied to
+ratios of coordinates of $f_1$. This action commutes with the
+transitive cyclic action of $H$ on $\Omega_i$. A permutation
+commuting with a $d_i$-cycle is a power of that cycle, proving
+the remaining assertions.
+\end{proof}
+
+\begin{lemma}\label{lem:separate6}
+The $68886$ numbers $|R_6(y,1)|^{2s}$ for $[y]\in Y$ and
+$s=\pm1$ have pairwise distances greater than $2^{-31}$.
+\end{lemma}
+
+\begin{proof}
+This uses only the input enclosures of the rank calculation.
+For each sign let $x,z$ be the two integers approximating
+the real and imaginary parts of $2^{64}(x_6(y)_1)^s$, each
+with error less than one. The squared modulus in the statement
+multiplied by $2^{128}$ belongs to the interval with center
+$x^2+z^2$ and radius $2(|x|+|z|+1)$. The integer test in
+\texttt{separate6} in \path{verify_perm6.py} sorts these intervals by left endpoint
+and checks that each left endpoint after the first exceeds
+the preceding right endpoint by more than $2^{97}$.
+\end{proof}
+
+\begin{corollary}\label{cor:single6}
+For $[y]\in\Omega_i$, $t\ne0$ and every nonzero integer $n$,
+\[
+                  K(R_6(y,t)^{19n})=F_i .
+\]
+In particular each such field contains $E$. The full row field
+satisfies
+\[
+ K(R_6(y,t):t\in\F_{19})
+       =F_i(\zeta,R_6(y,1),R_6(y,-1)).
+\]
+Over $F_i(\zeta)$ it is elementary abelian of degree dividing
+$19^2$, or dividing $19$ when $d_i=9$.
+\end{corollary}
+
+\begin{proof}
+By \cite[Lemma 5]{Six}, for fixed $t\ne0$ the numbers
+$|R_6(y,t)|^{2s}$ for $[y]\in Y$, $s=\pm1$ permute the
+list in Lemma~\ref{lem:separate6}. Raising to the power $19n$
+preserves distinctness. Thus by Theorem~\ref{th:permK6}
+an automorphism over $K$ fixing $R_6(y,t)^{19n}$ must fix
+$E$ and $[y]$, hence all of $F_i$. The opposite inclusion
+follows from the admissible table $19(\mathbf1_t-\mathbf1_0)$.
+
+Write $r_t=R_6(y,t)$. With
+$C=\mathbf1_3-3\mathbf1_2+3\mathbf1_1-\mathbf1_0$ the cubic
+moment is six. Therefore
+\[
+        M_C((r_t)_t,0)/M_C(v_y,0)=\zeta^{13\cdot6\cdot6}.
+\]
+The right side is primitive, so the full row field contains
+$\zeta$. Conversely the first and second moments of
+$\mathbf1_{\pm1}-\mathbf1_0$ span $\F_{19}^2$.
+Subtracting integer multiples of these two tables from
+$\mathbf1_t-\mathbf1_0$ leaves an admissible table.
+Since $x_6(y)_t=\zeta^{-78t^3}r_t$, this expresses each $r_t$
+over $F_i(\zeta)$ in terms of $r_1,r_{-1}$. Both nineteenth
+powers belong to $F_i$. When $d_i=9$, $[-y]=[y]$ and reflection
+gives $r_{-1}=1/r_1$. The degree and Galois assertions follow
+by adjoining the indicated nineteenth roots in a field
+containing $\zeta$.
+\end{proof}
+
+\begin{corollary}\label{cor:reciprocal6}
+Let $p_h$ be the polynomial in Corollary~\ref{cor:onecolumn6}
+for $h=9$ or $18$ and let $\iota$ be the involution of $E/K$.
+Then $p_h$ and $\iota p_h$ are coprime in $E[X]$, and
+\[
+           p_h(X)\,(\iota p_h)(X)\in K[X]
+\]
+is monic, squarefree and reciprocal, of degree $630$ or
+$68256$ respectively.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{th:permK6} sends the root set of $p_h$ to its
+set of reciprocals under the other embedding over $K$.
+The two sets are disjoint by Lemma~\ref{lem:separate6}.
+The product pairs each root $w$ with its inverse in the factor
+$X^2-(w+w^{-1})X+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:mainp6}]
+Combine Theorem~\ref{th:permK6} and Lemma~\ref{lem:separate6}.
+The actions of $\beta$ and $-1$ on $Y$ are $\rho(6)$ and
+$\rho(-1)$ respectively.
+\end{proof}
+
+\section{Artin reciprocity from two distribution relations}\label{sec:763}
+
+The label permutation can be identified on the part of period six
+obtained by combining periods two and three. We use both projections.
+One recovers triples of labels and the other distinguishes the
+possible ways to permute the triples.
+
+Write $\mathfrak f_m$ for the product of the degree-one factors
+of $(C_6)$ over primes dividing $m$, and put
+\[
+  \mathfrak f=\mathfrak f_{763}=(7,\beta-5)(109,\beta-26),
+  \qquad M_0=K(\mathfrak f),\qquad M=K(\mathfrak q\mathfrak f).
+\]
+Here and below the real place is included. The respective field
+degrees over $K$ are $12$ and $216$ by \cite{Six}.
+Put $w=T/C_6$, $N=206773$. On $w$ the actions of $\lambda$
+and $\beta$ are multiplication by $A=134987$ and $B=159493$
+modulo $N$, as obtained from \cite[Section 5]{Six}.
+For a shift $y=kw$ with $[y]\in Y$, write
+\[
+  J(y)=\prod_{t\in\F_{19}}R_6(y,t)^{-1},
+  \qquad w_y=R_6(y,1)^{19}.
+\]
+Thus $J$ is the actual smoothing at $c=1-\lambda$ of the pure
+shift at its fundamental period when the denominator is $\mathfrak f$.
+It is an admissible monomial on $v_y=U(y,\cdot)$, with exponent
+table $19\mathbf1_0-\sum_t\mathbf1_t$. All the phases cancel.
+
+\begin{theorem}\label{th:ray763}
+For every $y$ of exact denominator $\mathfrak f$, $t\ne0$ and
+nonzero integer $n$,
+\[
+           K(J(y)^n)=M_0,\qquad K(R_6(y,t)^{19n})=M .
+\]
+For an ideal prime to $\mathfrak q\mathfrak f$ with positive
+generator $b$ the arithmetic Artin action is
+\[
+  J(y)\longmapsto J(by),\qquad
+  R_6(y,t)^{19}\longmapsto R_6(by,\bar b t)^{19},
+        \qquad \bar b=b\bmod\mathfrak q.
+\]
+Every admissible monomial on $x_6(y)$ belongs to $M$, with
+the same action on the shift and the labels.
+\end{theorem}
+
+\subsection{The labels and three distribution formulas}
+
+Use $\mathcal Y$ for the $108$ elements of $Y$ of denominator
+$\mathfrak f$. Since $\lambda$ has orders $2,3$ at $7,109$,
+respectively, there is a bijection
+\[
+ \mathcal Y=A_7\times A_{109},\quad
+ A_7=\F_7^\times/\langle-1\rangle,\qquad
+ A_{109}=\F_{109}^\times/\langle45\rangle
+\]
+sending $[kw]$ to the classes of $k$ at both primes.
+The $108$ shifts $y+a$ obtained in this way represent exactly
+the mixed classes with square residue of the $a$-coefficient.
+In fact the units preserving that coefficient at one are
+generated by $\beta^9=\lambda^{-1}$. On passing to pure classes
+we further quotient $\mathcal Y$ by multiplication by $\beta$,
+an action of order nine. Its action on $A_{109}$ is free, with
+four orbits. Each column $A_7\times\{z\}$ therefore maps
+bijectively to the three pure classes over the image of $z$ in
+$\F_{109}^\times/\langle26\rangle$.
+
+We denote a smoothed value at the fundamental period by
+$G_b(z)$ for auxiliary ideal $(b)$, with the denominator indicated
+by the shift. Use $\varepsilon(z)$ for the common combination
+of the two ray-trivial smoothings of \cite{Six}.
+Forgetting one prime factor $\mathfrak l=(d)$ from a level sends
+the class of a shift $z$ to that of $dz$. Indeed the fractional
+ideal labelling it is unchanged. If $z_0$ is the component of
+$z$ of the lower denominator, the image of this class under
+inverse Artin at $\mathfrak l$ is represented by $z_0$.
+Consequently the distribution formula of \cite{Six} for $V=G_b$
+or $\varepsilon$ reads
+\[
+          \prod_{z'\mapsto dz} V(z')=V(dz)/V(z_0).
+\]
+All applications use auxiliary ideals allowed at both levels.
+This product counts classes at their respective fundamental
+periods. In particular when omitting the factor at $7$ the
+six primitive lifts at the level of points give three classes,
+since the positive unit periods are $54$ and $27$. When omitting
+the factor at $109$ from the mixed level the $108$ primitive
+lifts give $36$ classes, since the periods are $54$ and $18$.
+The right sides use levels with Artin reciprocity already
+proved in \cite{Sextic,Three}. Reflection inverts all these
+values at primitive shifts, by \cite{Six} and the same wall-free
+path argument at the mixed shifts.
+
+Let $d_7,d_{109}$ be positive generators of the indicated factors
+and let $y_7,y_{109}$ denote the respective primary components
+of $y$. The formulas we need are as follows.
+\begin{enumerate}
+\item On a pure triple over $y_{109}$, distribution of $G_c$ gives
+\[
+                  \prod J(y')=G_c(d_7y)/G_c(y_{109}).
+\]
+\item Set $L(y)=\varepsilon(y+a)/\varepsilon(y)$. Then
+\begin{equation}\label{eq:L763}
+                         L(y)^{19}=w_y^2 .
+\end{equation}
+Indeed, for each of the defining smoothings of norm $p_i$,
+the mixed ratio to the nineteenth power is $w_y^{p_i-1}$
+by the comparison of \cite{Six}, since the generator acts
+trivially at both levels. The defining coefficients satisfy
+$\sum_i v_i(p_i-1)=2$. Thus no choice of root enters
+\eqref{eq:L763}. For the column through $y$ we have
+\[
+     \prod_{\rm column} L(y')
+       =\frac{\varepsilon(d_7(y+a))}{\varepsilon(y_{109}+a)}
+          \frac{\varepsilon(y_{109})}{\varepsilon(d_7 y)} .
+\]
+Here the pure factors count exactly the pure triple by the
+bijection above.
+\item In the row through $y$,
+\[
+      \prod_{\rm row} L(y')
+        =\frac{\varepsilon(d_{109}(y+a))}{\varepsilon(y_7+a)}.
+\]
+Indeed each pure class occurs three times in a row since
+$\beta$ acts transitively on $A_7$. The product of the pure
+factors is one by pairing opposite classes. Thus this formula
+does not require a pure value at $7$.
+\end{enumerate}
+
+\subsection{Distinguishing the fibers}
+
+\begin{lemma}\label{lem:triples763}
+The following separation properties hold.
+\begin{enumerate}
+\item Among the $3792$ pure $\beta$-classes belonging to
+blocks of size $18$, all $|J|$ are distinct. Each of the four
+pure triples above is the only unordered triple of distinct
+classes with its product of $|J|$.
+\item Among all $108$ labels of $\mathcal Y$, each column
+is the only unordered triple of distinct labels with its
+product of $|w_y|$.
+\item A permutation of $\mathcal Y$ commuting with $\rho(H)$,
+preserving each column and preserving the product of $|w_y|$
+on each row, is the identity.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+These tests are in \texttt{verify\_763.py}, on the same input
+as Proposition~\ref{pr:verifyperm6}. For the first test use
+$k\bmod N$ with $109\nmid k$ and $1897\nmid k$. These are precisely the three denominator types with
+block size $18$. Take one representative modulo $\langle B\rangle$
+for each pure class. The pure triples are the classes with
+$271\mid k$ grouped by $k\bmod109$ up to multiplication by $26$.
+The second and third tests use exactly $271\mid k$ and
+$\gcd(k,763)=1$ modulo $\langle A\rangle$.
+
+Enclose $\log|J|=-\sum_{t=1}^{18}\log|x_6(y)_t|$ and
+$\log|w_y|/19=\log|x_6(y)_1|$ at $128$ bits in Arb. Multiply
+by $2^{48}$ and take the floor of the midpoint, checking
+absolute error less than two and integer magnitude below $2^{54}$.
+The sorted pure integers have gaps greater than four.
+For each target triple in either test count triples with sum
+within twelve of its integer sum. In a sorted array $v$, for
+each $i<j$ use two binary searches to count all $k>j$ for which
+$v_k$ belongs to the closed interval of radius twelve about the
+target minus $v_i+v_j$. All these sums fit signed $64$ bits.
+Each of the forty counts is one.
+
+Finally $H$ acts freely on $A_{109}$ with two orbits, since
+$\langle26\rangle$ has odd order $27$ and contains $\langle45\rangle$
+of order three. An equivariant permutation preserving each
+column is specified by one permutation of $A_7$ on each of
+two representative columns. Extend each of the $6^2$ choices
+by $\rho(H)$. Only the identity changes each of the three row
+sums by at most $4\cdot36=144$ in the scaled integers.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:ray763}]
+Fix $\sigma\in\Gal(\overline{\Q}/K)$ and a positive generator
+$b$ representing its restriction to $M$. Multiply $b$ by a power
+of $\beta$ so that $\bar b=s\in\{1,-1\}$. This $s$ is precisely
+the sign of Theorem~\ref{th:permK6} by restriction to $E$.
+That theorem gives a permutation $\pi$ of $Y$ with
+\[
+           \sigma J(y)=J(\pi[y])^s,\qquad
+           \sigma w_y=w_{\pi[y]}^s .
+\]
+It induces a permutation of the pure classes of the blocks of
+size $18$, by commutation with the unit action.
+
+On the first distribution formula, $\sigma$ takes the right
+side to the expression for $by$, by reciprocity at the old
+pure level. Equivalently this is the $s$-th power of the
+expression for $sby$, by reflection. Thus $\pi$ carries each
+pure triple to the triple for $sby$ by
+Lemma~\ref{lem:triples763}. This proves that $\mathcal Y$ is
+stable, since these four triples together account for exactly
+its pure classes.
+
+Take nineteenth powers in the next two distribution formulas.
+Each left side becomes a product of $w_{y'}^2$. The right sides
+are carried to the corresponding right sides for $sby$ raised
+to the $s$-th power, because $b(y+a)=by+sa$ modulo $L$.
+The uniqueness of the column triples now implies that $\pi$
+carries each column to the column prescribed by multiplication
+by $sb$. Write $\mu$ for this multiplication on $\mathcal Y$.
+The row identity says that for each row $D$ the products of
+$|w|$ on $\pi(D)$ and $\mu(D)$ agree. Hence $\pi\mu^{-1}$
+preserves the products on all rows, preserves the columns
+individually and commutes with $\rho(H)$. By the lemma it is
+the identity.
+
+We have proved $\pi[y]=[sby]$ throughout $\mathcal Y$.
+Reflection on the rows now gives the claimed Artin formulas,
+including on all admissible monomials. For the latter use
+$U(-y,-t)=U(y,t)^{-1}$ and $M_C(U(y,\cdot),j)=M_C(x_6(y),j)$.
+Changing the chosen generator by $\beta$ transports the row
+and the labels simultaneously and leaves these formulas unchanged.
+
+The formulas give containment in the asserted fields, since
+they apply to every $\sigma$. For $J$ the action factors through
+the pure classes, and the twelve conjugates are distinct even
+after taking powers by Lemma~\ref{lem:triples763}.
+For $w_y$, as the Artin class varies, $s$ and $[sby]$ run through
+both signs and all $108$ labels independently by the Chinese
+remainder theorem. The signed powers are distinct by
+Lemma~\ref{lem:separate6}. This proves the field equalities,
+also for $t\ne1$ by Corollary~\ref{cor:single6}.
+\end{proof}
+
+\subsection{Consequences for the other smoothings}
+
+\begin{corollary}\label{cor:powers763}
+For every allowed auxiliary prime and every primitive shift
+at each of the two levels, the following powers belong to
+the indicated fields and obey arithmetic Artin reciprocity
+on their labels.
+\[
+ \begin{array}{c|c|c}
+ \text{denominator}&\text{field}&\text{exponent for }G_b,\varepsilon\\\hline
+ \mathfrak f&M_0&129961\\
+ \mathfrak q\mathfrak f&M&2469259
+ \end{array}
+\]
+\end{corollary}
+
+\begin{proof}
+For the pure values the case $(b)=(c)$ is already proved.
+Otherwise put $p=N(b)$, and use the exact commutation identity
+of \cite{Six}
+\[
+             G_b(y)^{19}/G_b(cy)=J(y)^p/J(by).
+\]
+Its right side is in $M_0$ with the required action. The class
+of $c$ generates the pure group of order twelve, with sixth
+power the sign class. Iteration and reflection therefore give
+the assertion for exponent $19^6+1$. The image of $c$ at the
+old pure level $109$ has order four. Distribution to this level
+shows that $\prod_{i=0}^2 G_b(c^{4i}y)$ belongs to $M_0$ with
+the required action. Substitution from the same recurrence
+gives the assertion for exponent $1+19^4+19^8$. The gcd of
+these exponents is $129961$. B\'ezout gives the first row.
+
+For the mixed shifts, $t\ne0$, one has
+\[
+ \left(\frac{G_b(y+ta)}{G_b(y)}\right)^{19}
+       =\frac{R_6(y,t)^{19p}}{R_6(by,\bar b t)^{19}}
+\]
+by \cite{Six}. Apply Theorem~\ref{th:ray763} and the pure
+assertion to get the second row, with exponent $19\cdot129961$.
+Both conclusions pass to the defining products for $\varepsilon$.
+\end{proof}
+
+\begin{proposition}\label{pr:radicals763}
+Over $M$ all the pure and mixed smoothings at these two
+denominators are contained in an extension of degree at most
+$129961\cdot19^8$. The related phase normalization can be
+chosen to satisfy every smoothing formula simultaneously.
+\end{proposition}
+
+\begin{proof}
+Put $L(y,t)=\varepsilon(y+ta)/\varepsilon(y)$, $W(y,t)=R_6(y,t)^{19}$.
+For $t=0$ both are one. As in \eqref{eq:L763},
+$L(y,t)^{19}=W(y,t)^2$. Define
+\[
+          Z(y,t)=L(y,t)^{10}/W(y,t).
+\]
+Then $Z^2=L$ and $Z^{19}=W$ entrywise. For an auxiliary prime
+allowed at the mixed level one has exactly
+\begin{equation}\label{eq:phase763}
+       G_b(y+ta)/G_b(y)=Z(y,t)^p/Z(by,\bar b t).
+\end{equation}
+The nineteenth powers agree by the mixed comparison. The
+squares agree by the square formula for $\varepsilon$ in
+\cite{Six}. This removes both possible ambiguities. The same
+unit transport and reflection as for the two factors give
+$Z(\beta y,6t)=Z(y,t)$ and $Z(-y,-t)=Z(y,t)^{-1}$.
+
+Moreover $M_C(Z(y,\cdot),0)=M_C(x_6(y),0)$ for every admissible
+$C$. Indeed their nineteenth powers agree. To compare squares
+use the exact balanced smoothing identity of
+\cite[Section 6]{Cyclic} with the two defining primes of
+$\varepsilon$. Each generator fixes $y$ and $a$, so it gives
+\[
+     \prod_t G_{b_i}(y+ta)^{C_t}
+                 =M_C(x_6(y),0)^{p_i-1}.
+\]
+Taking the defining combination gives the equality of squares.
+Thus $Z$ is a normalization of the earlier form, since the
+quotient by $x_6$ has value one at zero and annihilates the
+kernel of the two moments on tables of sum zero.
+
+Now work additively in $\overline{\Q}^{\,\times}/M^\times$,
+using its subgroup killed by nineteen as a vector space over
+$\F_{19}$. In each $H$-orbit all the classes of $Z(y,1)$ span
+at most two dimensions. Indeed unit transport and reflection
+express them via $Z(y,t)$ for a single $y$, and all their
+admissible monomials belong to $M$ by Theorem~\ref{th:ray763}.
+Only two moments remain.
+For each column the product of its three $Z(y,1)$ belongs to
+$M$ since its square does by the column distribution formula
+and its nineteenth power does by the theorem. Choose a column
+representative in each of the two $H$-orbits on $A_{109}$.
+The three labels in either column lie in three different
+$H$-orbits by freeness on $A_{109}$. The column relation
+and all its translates express the classes in the third
+orbit through those in the first two. Thus four orbits
+suffice, giving dimension at most eight. Adjoining representatives
+of a basis costs degree at most $19^8$ and gives every $Z(y,t)$.
+
+Finally adjoining just one $\varepsilon(y)$ at the pure level
+costs degree at most $129961$ by Corollary~\ref{cor:powers763}.
+It gives all the pure candidates by
+$\varepsilon(cy)=\varepsilon(y)^{19}/J(y)^2$.
+Each pure smoothing has square in this extension by the square
+formula and an odd power in $M_0$, hence belongs to the extension.
+Now use \eqref{eq:phase763} for the mixed ones.
+\end{proof}
+
+The field equalities alone leave integrality open. For the other smoothings the preceding degree bound
+leaves open whether all the radicals already lie in $M$.
+
+\subsection{Multiplicative ranks and indices}\label{sec:indices763}
+
+At both new levels every odd character contributes to the
+logarithms. This gives a field generator from every auxiliary
+prime and an index comparison that does not require integrality.
+
+Use the following constants, taking one level at a time.
+\[
+ \begin{array}{c|c|r|r|r}
+    D&\text{modulus}&n=[D:K]/2&e&C_D\\\hline
+    M_0&\mathfrak f&6&129961&4\\
+    M&\mathfrak q\mathfrak f&108&2469259&64
+ \end{array}
+\]
+Put $G=\Gal(D/K)$, with $j$ the involution at the real
+place, $D^+=D^{\langle j\rangle}$. Write $T$ for the subgroup
+of $D^\times$ generated by all $\varepsilon(z)^e$ at this
+level, and $S$ for the one generated by all $G_b(z)^e$ here,
+allowing all auxiliary primes. Let bars denote images modulo
+$\{\pm1\}$.
+
+\begin{theorem}\label{th:indices763}
+Each of $T,S$ has rank $n$, as does the subgroup for any
+one auxiliary prime. Moreover
+\[
+             \overline S/\overline T\simeq(\Z/2\Z)^{n-1}.
+\]
+For $u=\varepsilon(z)^e$ or $G_b(z)^e$, every integer $m\ne0$
+gives $K(u^m)=D$ and $K(u^m+u^{-m})=D^+$.
+
+If one such $u$ is integral, $S$ consists of units. Under that
+hypothesis, writing $E_D=\cO_D^\times$ and $h_D$ for the
+ordinary class number,
+\[
+ \begin{aligned}
+ [E_D:E_{D^+}T]&=2^{2n-1}e^n C_D\,h_D/h_{D^+},\\
+ [E_D:E_{D^+}S]&=2^n e^n C_D\,h_D/h_{D^+}.
+ \end{aligned}
+\]
+For a single auxiliary prime $(b)$ of norm $p$, let $r$ be the
+order of its Artin image modulo $\langle j\rangle$, and
+$\sigma_{(b)}^r=j^v$. The corresponding conditional index is
+\[
+ [E_D:E_{D^+}\langle G_b(z)^e:z\text{ at this level}\rangle]
+    =2^{n-1}e^n C_D (p^r-(-1)^v)^{n/r}\,h_D/h_{D^+}.
+\]
+For the pure $J(z)=G_c(z)$ one can take $e=1$ in the last
+formula, with $(p,r,v)=(19,6,1)$, if $J(z)$ is integral.
+\end{theorem}
+
+\begin{proof}
+Use $R=\Z[G]/(1+[j])$, free on a set of representatives modulo
+$\langle j\rangle$, and
+\[
+    \ell(u)=\tfrac12\sum_{g\in G}\log |g(u)|^2[g^{-1}]
+              \ \in R\otimes\R .
+\]
+Reflection is the action of $j$, so all generators are inverted
+by $j$. For any odd character $\chi$ the character component
+of $\ell(\varepsilon(1)^e)$, with $1$ the identity class, is
+\[
+ -e L'(0,\chi^{-1})
+       \prod_{\mathfrak p\mid\text{modulus},\
+             \mathfrak p\nmid\operatorname{cond}\chi}
+                   (1-\chi^{-1}(\mathfrak p)).
+\]
+Indeed use the partial zeta formula of \cite{Six} and the
+Artin action of Corollary~\ref{cor:powers763}. Here $L$ is
+primitive. All $n$ primitive derivatives are nonzero and the
+product of their absolute values is
+$h_D R_D/(h_{D^+}R_{D^+})$, with $R_D$ the regulator.
+This follows as in \cite{Four,Five} by applying the class number
+formula to $\zeta_D/\zeta_{D^+}$, since each odd character has
+a zero from the complex gamma factor and the order of the
+quotient is $n$. Both fields have just the roots of unity
+$\pm1$ by \cite{Six}.
+
+For each omitted prime use the ray group after deletion.
+The following table gives its half-order $n'$, and the first
+positive power $r'$ taking the omitted Frobenius to the
+identity or sign class. It is the sign class in every row.
+\[
+ \begin{array}{c|r|r|r|r}
+ D&\text{prime norm}&n'&r'&k\\\hline
+ M_0&7&2&1&10\\
+ M&7&36&9&9\\
+ M&109&3&3&15\\
+ M&19&6&6&3
+ \end{array}
+\]
+For a direct check use generators $1-\beta+\beta^2$,
+$1+\lambda+\lambda^2$ and $1-\lambda$ for $7,109,19$
+respectively. For $1\le i\le r'$ compare their $i$-th
+powers with $\pm\beta^l$, $0\le l<54$, in the remaining
+coordinates $(7,5),(109,26),(19,6)$, where the second entry
+is the residue of $\beta$. The first match is $-\beta^k$
+as displayed. Deleting $109$ from the pure level gives no odd
+characters. In each row the product over odd characters of
+the corresponding Euler factor is $2^{n'/r'}$, since the
+eigenvalues are the roots of $X^{r'}+1$ each with multiplicity
+$n'/r'$. The products are exactly $C_D$.
+
+Thus $R\ell(\varepsilon(1)^e)$ has rank $n$. For one smoothing
+the square formula of \cite{Six} gives the additional operator
+$(p-[\sigma_{(b)}])/2$, invertible over $\Q$ with determinant
+$2^{-n}(p^r-(-1)^v)^{n/r}$. This proves all rank assertions
+since $S^2\subseteq T$. Nonvanishing of every odd component
+also gives trivial stabilizer of the logarithm vector, as the
+regular action on $R$ is faithful. This proves field generation
+for $u^m$. Its sum with its reciprocal has stabilizer exactly
+$\{1,j\}$ by the quadratic equation with these two roots.
+
+The subgroup $T$ is free on one representative of each pair
+of opposite classes, so the kernel of $\ell$ on $S$ consists
+only of signs by the inclusion of squares. Also $T\subseteq S$
+by construction. Under the identification of $\ell(T)$ with
+$R$, $\ell(S)$ corresponds to $\tfrac12(2,[g]-1:g\in G)$.
+Indeed every class contains allowed degree-one primes by
+Chebotarev, and $p$ is odd. The displayed ideal before division
+by two is the kernel of augmentation modulo two. This proves
+the quotient formula.
+
+If one of the indicated generators is integral, its conjugates
+include its inverse. They are all units and generate a finite
+index subgroup of $S$, so every element of $S$ is a unit.
+For the index computation the regulator comparison of
+\cite[Theorem 9]{Four} gives, with $R$ of covolume one,
+\[
+ [E_D:E_{D^+}T]=2^{2n-1}
+      \operatorname{covol}(\ell(T))\,R_{D^+}/R_D .
+\]
+Here the signatures of $D,D^+$ are $(0,3n),(n,n)$ and the
+intersection of the inverted and fixed units consists only of
+signs. Taking the character determinant above proves the first
+index. The quotient modulo signs and the single smoothing
+determinant prove the others. For $J$ one may divide the
+logarithms by $e$ since reciprocity for $J$ itself was proved
+in Theorem~\ref{th:ray763}.
+\end{proof}
+
+\begin{corollary}\label{cor:ratioindex763}
+Let $W$ be generated by all $K$-conjugates of $w_y$ at
+denominator $\mathfrak f$, and take $D=M$, $n=108$ and
+$e=2469259$ in the preceding notation. Then $W$ has rank $108$
+and, unconditionally,
+\[
+            W^{4e}\subseteq T,\qquad
+            [T:W^{4e}]=38^{108}(19^6+1)/2.
+\]
+Integrality of one $w_y$ is equivalent to integrality of one
+mixed smoothed value. Either implies that all the pure and mixed
+smoothings at these levels are units. In that case
+\[
+           [E_M:E_{M^+}W]
+                  =2^{112}19^{108}(19^6+1)\,h_M/h_{M^+}.
+\]
+\end{corollary}
+
+\begin{proof}
+Distribution from the mixed to the pure level gives
+$(\varepsilon(y)/\varepsilon(c^{-1}y))^e\in T$, where
+$c^{-1}y$ denotes the inverse action modulo $\mathfrak f$.
+Iterate six times and use reflection to get
+$\varepsilon(y)^{2e}\in T$. Equation~\eqref{eq:L763} now gives
+the stated inclusion.
+
+For the determinant compare $w_y^{4e}$ with $\varepsilon(y+a)^e$.
+On logarithms \eqref{eq:L763} gives $38$ times the difference
+between the mixed vector and the pure vector pulled back by
+restriction. At the $102$ odd characters not factoring through
+the pure group the pure vector contributes zero. At each of
+the remaining six it contributes the pure component multiplied
+by $[M:M_0]=18$. The projection to the pure level sends
+$y+a$ to $cy$. Thus for $u=\varepsilon(y+a)^e$,
+$v=\varepsilon(y)^e$ and $s=\sigma_{(c)}$ acting on $M_0$,
+distribution gives $N_{M/M_0}u=s(v)/v$. The ratio of the
+component for $u/v$ to that for $u$ at the inflated character
+is therefore $(\chi(s)-19)/(\chi(s)-1)$. Hence the index is
+\[
+  38^{108}\prod_{\chi\ {\rm odd\ on}\ \Gal(M_0/K)}
+    \left|\frac{\chi(s)-19}{\chi(s)-1}\right|
+         =38^{108}\frac{19^6+1}{2}.
+\]
+Indeed the six character values run through the roots of $X^6+1$.
+This also gives the rank.
+
+The conjugates of $w_y$ include its inverse. Hence integrality
+of one gives units throughout $W$. By the finite index just
+proved this gives units in $T$, and conversely. The square
+formula and the finite index for one smoothing give the equivalent
+condition on any mixed smoothing, before or after taking powers.
+The pure candidates have powers in $T$ as proved above and
+the pure smoothings follow by their square formula. Finally
+the logarithm lattice of $W^{4e}$ has index $(4e)^{108}$ in
+that of $W$, so the claimed unit index follows from
+Theorem~\ref{th:indices763}.
+\end{proof}
+
+\subsection{The Smith factors of the norm relation}\label{sec:smith763}
+
+The norm comparison has an integral form for an arbitrary
+cyclic quotient. It determines both the smallest power needed
+for containment and the intersection of the two groups in
+Corollary~\ref{cor:ratioindex763}.
+
+\begin{lemma}\label{lem:smith763}
+Let $G$ be a finite abelian group, $j$ an involution,
+$\Delta\subseteq G$ a subgroup of order $h$ with $j\notin\Delta$,
+and $G/\Delta$ cyclic of order $2r$ generated by the image of
+$s$. Put $n=hr\ge2$ and
+\[
+ R=\Z[G]/(1+[j]),\qquad
+ \mathcal N=\sum_{g\in\Delta}[g],\qquad
+ A=\mathcal N\sum_{i=0}^{r-1}[s]^i,\qquad D=2+A .
+\]
+Multiplication by $D$ on $R$ has Smith entries
+\[
+             1,\quad \underbrace{2,\ldots,2}_{n-2},
+                      \quad 2\big((h+1)^r+1\big).
+\]
+In particular suppose $u,v,w$ are inverted by $j$ in a
+multiplicative $G$-module, the map $a\mapsto u^a$ on $R$ is
+injective, $v$ is fixed by $\Delta$, and
+\[
+             u^{\mathcal N}=v^{[s]-1},\qquad w^m=u/v
+                       \quad(m>0).
+\]
+Then $w^{2m}=u^D$. The least $k>0$ with $w^k\in u^R$
+is $2m$, and the displayed Smith entries describe the
+inclusion $(w^R)^{2m}\subseteq u^R$.
+\end{lemma}
+
+\begin{proof}
+Project $R$ onto $R_0=\Z[X]/(X^r+1)$ by passage to the
+quotient, sending $[s]$ to $X$. The image of $j$ is the
+unique involution there. The kernel is annihilated by
+$\mathcal N$, so $D$ acts on it by two. Its image $D_0$
+satisfies
+\[
+                 (1-X)D_0=2(h+1-X).
+\]
+Multiplication by $a-X$ on $R_0$ has determinant $a^r+1$.
+Consequently $|\det D|=2^{n-1}((h+1)^r+1)$.
+
+The terms of $A$ give one representative of every coset
+modulo $\langle j\rangle$. Modulo two, multiplication by
+$D$ therefore has rank one. Write $C=R/DR$.
+In $C$ one has $2=-A$, so $\Delta$ acts trivially on $2C$.
+The relation
+\[
+               (1-[s])D=2(1-[s]+\mathcal N)
+\]
+shows that $[s]$ acts on $2C$ by $h+1$. Since $[s]$ and
+$\Delta$ generate the group, the additive group $2C$ is
+cyclic, generated by the image of two. Hence all but the last
+Smith entries divide two. The rank modulo two and determinant
+now give the formula.
+
+For the multiplicative assertion,
+$u^A=v^{[s]^r-1}=v^{-2}$, so $w^{2m}=u^D$. If $w^k=u^a$
+then $kD=2ma$ by injectivity. Some coefficient of $D$ away
+from the identity is a unit in the signed coset basis, forcing
+$2m\mid k$. The formula for the inclusion follows at once.
+\end{proof}
+
+\begin{theorem}\label{th:intersection763}
+Take $W,T,S$ at the mixed level as in
+Corollary~\ref{cor:ratioindex763}, and put $e_0=129961$,
+$e=19e_0$. The least positive exponents $k$ with
+$W^k\subseteq T$ and $W^k\subseteq S$ are respectively
+$4e_0$ and $2e_0$. The Smith entries for $W^{4e_0}\subseteq T$
+are
+\[
+              1,\quad \underbrace{2,\ldots,2}_{106},
+                        \quad 2(19^6+1).
+\]
+Moreover, before quotienting by signs,
+\[
+ \begin{aligned}
+      T/(T\cap W)&\simeq\Z/181\Z,\\
+      W/(T\cap W)&\simeq
+       (\Z/(2e_0)\Z)^{106}\oplus\Z/(4e_0)\Z .
+ \end{aligned}
+\]
+These conclusions require no integrality hypothesis.
+\end{theorem}
+
+\begin{proof}
+Use $G=\Gal(M/K)$, $\Delta=\Gal(M/M_0)$ and choose $s\in G$
+lifting arithmetic Artin at $(c)$ on $M_0$. Here $h=18$,
+$r=6$. Write
+\[
+ u=\varepsilon(y+a)^e,\qquad v=\varepsilon(y)^e,\qquad
+ w=w_y,\qquad m=2e_0.
+\]
+Distribution sends $y+a$ to $cy$ and gives
+$u^{\mathcal N}=v^{[s]-1}$. Equation~\eqref{eq:L763} gives
+$w^m=u/v$ exactly. Theorem~\ref{th:indices763} gives freeness
+of $T=u^R$, so Lemma~\ref{lem:smith763} proves the assertion
+for $T$ and the Smith entries. In particular $W=w^R$ is also
+free of rank $108$, since $D$ has nonzero determinant.
+
+\paragraph{The sign in the intersection.}
+The quotient $TW/W$ is generated by the images of the
+conjugates of $v$. Since $v^{[s]-1}=u^{\mathcal N}$, the
+action of $[s]$ on the image of $v$ is raising to the
+nineteenth power. Thus this quotient is cyclic on the image
+of $v$. We show its order is odd.
+
+Put $z=y_{109}$, $P=\varepsilon(z)$ and $J_0=G_c(z)$ at the
+old pure level. Use $B=1+[s]^4+[s]^8$ for the norm from
+$M_0$ to that level. In fact $s$ has order four there and
+$s^2$ acts by reflection. Since the Frobenius at $7$ acts
+by reflection there as well, the first distribution formula
+and its counterpart for $\varepsilon$ give
+\[
+                J(y)^B=J_0^{-2},\qquad v^B=P^{-2e}.
+\]
+The product of the $\Delta$-conjugates of $w$ is $J(y)^{-19}$.
+Indeed the $18$ classes of $\Delta$ have representatives
+congruent to one at $\mathfrak f$ with arbitrary nonzero
+residue at $\mathfrak q$. Thus $J_0^{38}=w^{\mathcal N B}\in W$.
+The square formula $J_0^2=P^{19-[s]}$ yields
+$J_0^{2(19+[s])}=P^{362}$. Hence
+\[
+              v^{181B}=J_0^{-2e(19+[s])}\in W
+\]
+since $19\mid e$. On $TW/W$ the exponent $181B$ acts as the
+odd integer $181(1+19^4+19^8)$. This proves the claim.
+
+The only roots of unity in $M$ are signs. Since $W$ is free
+and $TW/W$ has odd order, $TW$ is torsion-free. Raising to
+$2m$ embeds it into $T$, carrying $T,W$ to $2mR,DR$
+respectively in the coordinates of $u$. In a Smith basis
+these two sublattices have respective entries $2m$ and
+$d_i$, with $d_i$ the Smith entries of the lemma. The two
+quotients by their intersection therefore have entries
+$d_i/\gcd(d_i,2m)$ and $2m/\gcd(d_i,2m)$. Since
+$19^6+1=2\cdot181e_0$, this gives the asserted groups.
+
+\paragraph{Containment in the smoothing group.}
+We show directly that $v\in S$, keeping track of the sign.
+Choose an allowed auxiliary prime $(b)$ for the mixed
+level whose Artin image at the old pure level $109$ is that
+of $s$, possible by Chebotarev. Put $p=\Nm(b)$.
+Distribution first to the pure level and then to $109$ gives
+\[
+   u^{\mathcal N B}=P^{-2e([s]-1)},\qquad
+   (G_b(y+a)^e)^{\mathcal N B}
+            =G_b(z)^{-2e([s]-1)}
+            =P^{-e([s]-1)(p-[s])}.
+\]
+Both belong to $S$. Divide the second by the first raised to
+$(p-1)/2$. The result is $P^{e([s]-1)^2}=P^{-2e[s]}\in S$.
+Stability under $G$ now gives $v^B=P^{-2e}\in S$.
+As $v^{[s]-1}$ and $v^2$ belong to $T$, the former congruence
+gives $v^3\in S$, hence $v\in S$. Thus $W^m\subseteq S$.
+Conversely $S^2\subseteq T$ forces $2m\mid 2k$ whenever
+$W^k\subseteq S$, proving minimality.
+\end{proof}
+
+\subsection{From the regulator to integrality}\label{sec:unit763}
+
+We now use one external transcendence result. For clarity we
+state the precise input separately.
+\begin{equation*}\tag{L}\label{eq:log763}
+ \begin{gathered}
+  x_1,\ldots,x_s\in\R,\qquad
+  \exp(x_i)\in\overline{\Q},\qquad
+  x_1,\ldots,x_s\text{ linearly independent over }\Q\\
+  \Longrightarrow\quad
+  x_1,\ldots,x_s\text{ algebraically independent over }\overline{\Q}.
+ \end{gathered}
+\end{equation*}
+This is the real case of OpenAI's
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/NumericalPeriods.lean#L16-L19}{logarithm theorem}.
+See also the
+\href{https://math.mit.edu/~drew/schanuel/\#complexlogarithms}{statement and checks recorded by A.~Sutherland}
+under \texttt{ComplexLogarithms}. We use it as an external input,
+without replaying that proof here. The preceding sections do
+not use it.
+
+\begin{lemma}\label{lem:genunit}
+Assume \eqref{eq:log763}. Let a finite abelian group $G$
+act by automorphisms of a number field $D\subset\C$ with
+an involution $j\in G$. Suppose every element of $D^\times$
+of absolute value one in the given embedding is a unit.
+For $x\in D^\times$ inverted by $j$ form $\ell(x)$ in the
+signed group ring as in Section~\ref{sec:indices763}, and
+let $\Delta_x$ be the determinant of multiplication by
+$\ell(x)$. If $\Delta_x$ is a nonzero algebraic multiple
+of a polynomial over $\overline{\Q}$ in real logarithms of
+absolute values of units of $D$, then $x$ is a unit.
+\end{lemma}
+
+\begin{proof}
+Choose a rational basis of the span of the unit logarithms
+in the polynomial and extend it to one including the span
+of all the $\log|g(x)|$, using entries of the lists as basis
+elements. The exponential of each basis element is algebraic,
+since the square of an absolute value of an algebraic number
+is algebraic. By \eqref{eq:log763} the determinant equality
+is a polynomial identity in these basis variables. Over
+$\overline{\Q}$ its left side factors as
+$\prod_{\chi(j)=-1}\chi(\ell(x))$.
+The degree in each added variable is additive in this product
+of nonzero linear forms. Since the right side does not use any
+added variable, neither does any factor. Fourier inversion
+gives the same conclusion for each coefficient of $\ell(x)$.
+In particular $\log|x|$ is a rational linear combination of
+the original unit logarithms. Clearing denominators gives
+$|x^m/a|=1$ for an integer $m>0$ and a unit $a$ of $D$.
+The absolute value hypothesis implies that $x^m$, and hence
+$x$, is a unit.
+\end{proof}
+
+\begin{theorem}\label{th:unit763}
+With input \eqref{eq:log763}, all the values $\varepsilon(z)$
+and $G_b(z)$ at the two denominators $\mathfrak f$ and
+$\mathfrak q\mathfrak f$ are algebraic units. So are the
+ratios $R_6(y,t)$ for $y$ of exact denominator $\mathfrak f$.
+In particular the unit indices in Theorem~\ref{th:indices763}
+and Corollary~\ref{cor:ratioindex763} hold with this input.
+\end{theorem}
+
+\begin{proof}
+We first record that if $x\in M$ and $|x|=1$ in the chosen
+embedding, then $x=\pm1$. Here is a direct argument. Let $P$
+be the normal closure of $K$ over $\Q$. It is the totally
+complex field $K(\sqrt{-23})$, unramified outside $23$ and
+of absolute discriminant $23^3$ since inertia at $23$ has
+order two. The Minkowski bound
+$(4/\pi)^3(6!/6^6)23^{3/2}$ is less than four, and $P$ has
+no ideals of norm two or three since $\beta$ has no residue
+of degree one at either prime. Thus $P$ has class number one.
+
+The abelian extensions $PM$ and $P\overline M$ of $P$ have
+disjoint finite ramification. In fact at $7,19,109$ the place
+of $K$ in the modulus specifies a single residue of $\beta$,
+and the conjugate modulus specifies that same residue for
+$\overline\beta$. The two roots are distinct modulo each prime
+of $P$ over these primes by the discriminant. Consequently
+$PM\cap P\overline M=P$ by the class number assertion. Also
+$M\cap P=K$ by $M\cap K\Q^{\rm ab}=K$. Since $\bar x=1/x$,
+we obtain $x\in K\cap\overline K=\Q$, as claimed.
+
+Use $D=M$ and $u=\varepsilon(1)^e$ as in
+Theorem~\ref{th:indices763}. Choose $n$ independent units
+$a_1,\ldots,a_n$ in $D$ inverted by $j$ and spanning the
+relative units up to finite index. They exist by Dirichlet's
+theorem, since the rank difference between $D$ and $D^+$ is
+$n$. With $g$ running through representatives modulo
+$\langle j\rangle$, put
+\[
+   \Delta_u=\det(\ell(g(u)))_g,\qquad
+   \Delta_a=\det(\ell(a_i))_i
+\]
+using columns in the basis of $R$. By the character determinant
+in Theorem~\ref{th:indices763}, $\Delta_u$ is a nonzero rational
+multiple of $R_D/R_{D^+}$. That computation used only algebraicity,
+the Artin action and the absolute value formula. The same is
+true of $\Delta_a$ by the ordinary regulator comparison applied
+to the genuine units $a_i$. Thus
+$\Delta_u=q\Delta_a$ with $q\in\Q^\times$.
+
+The signed group-ring basis shows that $\Delta_u$ is exactly
+the multiplication determinant in Lemma~\ref{lem:genunit}.
+The entries of $\Delta_a$ are linear forms in logarithms of
+absolute values of units. Thus the lemma gives that $u$ is a
+unit. The conclusions for all smoothings and $w_y$ now follow by
+Theorem~\ref{th:indices763} and Corollary~\ref{cor:ratioindex763}.
+The other columns follow by signed dilation and extraction
+of nineteenth roots.
+\end{proof}
+
+\section{Reproducing the finite checks}
+
+Use the environment of \cite[Section 6]{Six} with GNU C++20,
+OpenMP, Python 3.11, python-flint 0.9.0, NumPy 1.26.4 and SciPy
+1.13.1. From the directory of this manuscript run
+\begin{verbatim}
+python3 -IBO verify_transfer6.py
+python3 -BO  verify_affine6.py
+python3 -IBO count_patterns.py --fixed --period 6 7 10 --obstruction
+python3 -BO  verify_perm6.py
+\end{verbatim}
+The last command obtains a fresh set of analytic enclosures,
+checks both separation tests, calls \path{verify_763.py} on the
+same enclosures, checks the Euler factors and the Smith
+form of the signed norm operator, and verifies the ranks in
+Proposition~\ref{pr:verifyperm6}. Its C++ source
+\path{perm6.cpp} includes \path{matrix6.cpp}. The specialized
+matrix dimensions and bit widths are part of the proof of
+the integer bounds. The scripts compute every matrix entry
+from the shift and test formulas. They do not compute a
+polynomial defining the full splitting field.
+
+The unit calculation additionally uses \eqref{eq:log763}.
+None of the scripts verifies that external result or the
+mathematical implications proved on paper.
+
+\appendix
+\section{How many tests are available?}\label{app:counts}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+
+Theorem~\ref{th:genericp6} separates the rank requirements
+from the trace computation. Here we count the available tests
+without constructing a matrix. For the cubic example we prove
+two obstructions to repeating the calculation at larger periods.
+
+Let $p$ be an odd prime, $\chi$ the quadratic character with $\chi(0)=0$,
+and $r\ge0$. Count ordered pairs of disjoint multisets $A,B$ of
+size $r$ in $\Fp$ such that
+\[
+  \sum_{a\in A}a=\sum_{b\in B}b=0,\qquad
+  \sum_{a\in A}a^2=\sum_{b\in B}b^2.
+\]
+Write $B_r$ for the count and $A_r$ for the number of orbits under
+$u\in\Fp^\times$ acting by multiplication by $u$ on both lists,
+interchanging them if $\chi(u)=-1$. Equivalently, on the signed
+multiplicity table $C$ the action is $(u*C)_t=\chi(u)C_{t/u}$.
+Disjointness makes the two descriptions equivalent.
+If $p\nmid r$, every pair with equal first and equal second moments
+has a unique translate with both first moments zero. Thus $A_r$ also
+counts signed affine orbits in that case.
+
+\subsection{Three short recurrences}
+
+Set $H_m(j)=\binom{m+j-1}{j}$, $\delta_j=\mathbf 1_{p\mid j}$,
+$\zeta=\exp(2\pi i/p)$, and $G=\sum_t\zeta^{t^2}$, so that
+$\overline G=\chi(-1)G$ and $G^2=\chi(-1)p$.
+Indeed $G=\sum_t\chi(t)\zeta^t$ and
+$|G|^2=\sum_{x,y}\zeta^{(x-y)(x+y)}=p$ by orthogonality.
+Use three multisets of residues
+\[
+   D=(t^2:t\in\Fp),\qquad Q=\{t^2:t\ne0\},\qquad Q_0=Q\cup\{0\}.
+\]
+Only $D$ includes the repeated nonzero squares. For $S=D,Q,Q_0$ put
+\[
+ h_j(S)=[z^j]\prod_{s\in S}(1-z\zeta^s)^{-1}
+       =a_j(S)+b_j(S)G,\qquad
+ W_j(S)=a_j(S)^2+p b_j(S)^2 .
+\]
+The following recursion uses only rational arithmetic.
+\[
+ h_0=1,\quad jh_j=\sum_{i=1}^j P_i h_{j-i},\qquad
+ \begin{array}{c|c}
+ S&P_i=\sum_{s\in S}\zeta^{is}\\ \hline
+ D&p\delta_i+\chi(i)G\\
+ Q&(p\delta_i-1+\chi(i)G)/2\\
+ Q_0&(p\delta_i+1+\chi(i)G)/2 .
+ \end{array}
+\]
+This follows by logarithmic differentiation. Both $2a_j$ and
+$2b_j$ are integers, since the multiplicities of sums of multisets
+are constant on each of the two nonzero square classes. Replacing
+$\zeta$ by $\zeta^c$ for $c\ne0$ multiplies $G$ by $\chi(c)$.
+Averaging $h_j$ and $|h_j|^2$ over these $c$ therefore gives
+$a_j$ and $W_j$ respectively.
+
+\subsection{The identity term}
+
+Define $T_j$ and $Z_j$ as the counts before disjointness is imposed,
+with equal second moments and with first moments respectively equal
+and both zero. Write $Z_j=0$ for $j<0$. For $j\ge0$ put $H=H_p(j)$.
+Then
+\begin{align*}
+ T_j&=\frac{H^2+(p-1)\delta_j+p(p-1)W_j(D)}{p^2},\\
+ Z_j&=\frac{(H+(p-1)\delta_j)^2+
+         p(p-1)(1+(p-1)\delta_j)W_j(D)}{p^3}.
+\end{align*}
+
+\begin{proposition}
+For every $r$,
+\[
+ B_r=Z_r-Z_{r-p}+
+ \frac1p\sum_{i=1}^{\min(p-1,r)}(-1)^i\binom pi T_{r-i}.
+\]
+For $p\nmid r$ this simplifies to
+$B_r=p^{-1}\sum_{i=0}^{\min(p,r)}(-1)^i\binom pi T_{r-i}$.
+\end{proposition}
+
+\begin{proof}
+Put $f_j(a,b)=[z^j]\prod_{t\in\Fp}(1-z\zeta^{at+bt^2})^{-1}$.
+Orthogonality gives
+\[
+ p^2 T_j=\sum_{a,b}|f_j(a,b)|^2,\qquad
+ p^3 Z_j=\sum_b\left|\sum_a f_j(a,b)\right|^2.
+\]
+For $b=0$ the terms are $H$ at $a=0$ and $\delta_j$ elsewhere.
+For $b\ne0$, completing the square gives
+$f_j(a,b)=\zeta^{-ja^2/(4b)} f_j(0,b)$.
+The squared absolute value of the sum of these phases over $a$
+is $p$ if $p\nmid j$ and $p^2$ otherwise. This proves both formulas.
+
+To enforce disjointness in the product for the two lists with
+phases $at+bt^2$ and $ct-bt^2$, multiply by
+\[
+ \prod_{t\in\Fp}(1-xy\zeta^{(a+c)t})
+   =\begin{cases}(1-xy)^p & a+c=0,\\1-(xy)^p & a+c\ne0.\end{cases}
+\]
+Here $x,y$ mark the sizes of the lists. In degree $(r,r)$ the two
+endpoints give $Z_r-Z_{r-p}$, while each interior term forces $c=-a$
+and gives the indicated multiple of $T_{r-i}$. For $p\nmid r$ one
+can instead remove overlaps from the equal-moment count first and
+divide by $p$ by unique centering.
+\end{proof}
+
+\subsection{The nonidentity terms}
+
+For a sequence $U=(U_j)_{j\ge0}$ abbreviate
+\[
+  E_{m,s}(k;U)=\sum_{i=0}^{\min(m,\lfloor k/s\rfloor)}
+                  (-1)^i\binom mi U_{k-si}.
+\]
+For $h\mid p-1$ let $F_h(r)$ be the fixed count for a multiplier of
+order $h$. Its sign is positive precisely when $m=(p-1)/h$ is even.
+
+\begin{proposition}
+One has $F_1(r)=B_r$ and
+\[
+   A_r=\frac1{p-1}\sum_{h\mid p-1}\varphi(h)F_h(r).
+\]
+For $h>1$ use the following rules, taking the result to be zero
+if $k$ is nonintegral.
+\begin{enumerate}
+\item For positive sign set $k=r/h$. Then $F_h(r)=E_{m+1,1}(k;U)$ with
+\[
+ U_j=\begin{cases}
+ \big(H_{m+1}(j)^2+(p-1)W_j(Q_0)\big)/p& h=2,\\
+ H_{m+1}(j)^2&h>2 .
+ \end{cases}
+\]
+\item For negative sign set $k=2r/h$. Then $F_h(r)=E_{m,2}(k;U)$ with
+\[
+ U_j=\begin{cases}
+ \big(H_{p-1}(j)+(p-1)(\delta_j-\delta_{j-1})\big)/p & h=2,\\
+ \big(H_{2m}(j)+(p-1)a_j(Q)\big)/p & h=4,\\
+ H_{2m}(j)& h>4 .
+ \end{cases}
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For positive sign each list has constant multiplicity on the $m$
+nonzero orbits of length $h$. One list omits zero, so $h\mid r$ and
+the zero multiplicity in the other list is also divisible by $h$.
+There are $m+1$ bins, counting zero in units of $h$. First moments
+vanish automatically. Second moments do too if $h>2$, by summing
+the geometric progression of squares. For $h=2$ the bin weights in
+the second moment are $2Q_0$, so equality of the two weighted sums
+is counted by orthogonality using $W_j(Q_0)$. Forbidding a shared
+unit in each bin contributes the factor $(1-xy)^{m+1}$.
+
+For negative sign, let $u$ be the multiplier and $g=h/2$. Now
+$B=uA$, $A=u^2 A$, and neither list can contain zero.
+Each nonzero orbit splits into two halves of size $g$ interchanged
+by $u$. In $A$ one can use either half with any positive multiplicity
+or use neither. Thus $g\mid r$. For $g>2$ both moments vanish
+automatically. For $g=1$ the multiplier is $-1$, so only the first
+moment of $A$ has to vanish. The weights are $\Fp^\times$, paired
+by opposite signs. At a nontrivial additive character the unrestricted
+series is $(1-z)/(1-z^p)$. For $g=2$, $u^2=-1$ and the two halves
+are $\{\pm t\}$ and $\{\pm ut\}$. Their second moment weights are
+opposites, and equality of the two lists' second moments is equivalent
+to zero weighted sum for $A$. After dividing by two the weights are
+$Q$. This gives the stated $U_j$ by orthogonality. In all three
+cases using both halves once costs two units and contributes zero
+to any required sum, so the exclusion factor is $(1-z^2)^m$.
+Burnside's lemma finishes the count.
+\end{proof}
+
+For $p=19$ the calculation gives
+\[
+\begin{array}{c|rrrr|r}
+r&B_r&F_2(r)&F_3(r)&F_6(r)&A_r\\ \hline
+3&204&60&42&6&20\\
+4&3582&270&0&0&214\\
+5&56574&846&0&0&3190\\
+6&607476&2718&462&18&33953
+\end{array}
+\]
+The remaining orders $9,18$ have no fixed pairs in these masses.
+All counts through mass $R$ use $O(R^2\tau(p-1))$ arithmetic
+operations after tabulating orders, multiplicities and characters, using
+successive binomial coefficients. Here $\tau$ counts divisors.
+
+\subsection{How many blocks must the tests distinguish?}
+
+We now specialize to the cubic $\beta^3=\beta+1$ and $p=19$.
+Let $\OO$ be its ring of integers, $\lambda=\beta^{-9}$,
+$C_n=1+\lambda+\cdots+\lambda^{n-1}$, and $19\nmid n$.
+The shift module is $\OO/(C_n)$, equivalently $C_n^{-1}L/L$ for
+a principal fractional ideal $L$. Retain nonzero labels of exact
+$\lambda$-period $n$ and identify labels in the same $\lambda$-orbit.
+The group $\Fp^\times$ acts by $s6^j\mapsto s\beta^j$ with
+$s=\pm1$ and $0\le j<9$. We need the number of blocks of each size
+for this action.
+
+For $t\mid 9n$ let $a_t$ count nonzero labels of exact $\beta$-order
+$t$, and $b_t$ the number of these whose negative belongs to their
+$\beta$-orbit. Use the absolute norm $\Nm$ and compute in increasing
+order of $t$.
+\begin{align*}
+ a_t&=\frac{\Nm(\beta^t-1)}{\Nm(\beta^{\gcd(t,9)}-1)}
+                 -1-\sum_{\substack{d\mid t\\d<t}}a_d,\\
+ b_t&=\begin{cases}
+  7\mathbf 1_{t=7} & t\text{ odd},\\
+  \displaystyle\Nm(\beta^{t/2}+1)-1-
+    \sum_{\substack{d\mid t,\ d<t\\d\ \mathrm{odd}\ \mathrm{or}\ t/d\ \mathrm{odd}}}
+       b_d & t\text{ even}.
+ \end{cases}
+\end{align*}
+Keep $t$ with $t/\gcd(t,9)=n$. Add $b_t/t$ blocks of size $t/n$
+and $(a_t-b_t)/(2t)$ blocks of size $2t/n$.
+
+\begin{proof}
+The ideal $(\beta^9-1)$ has norm $19$ and is coprime to $(C_n)$
+since $C_n\equiv n$ modulo that ideal. Their product is
+$(\beta^{9n}-1)$. The kernel size for multiplication by $\alpha$
+on $\OO/(C_n)$ is the norm of the ideal $(\alpha,C_n)$, by taking
+the cokernel. For $t\mid9n$, $\beta^t-1$ divides $\beta^{9n}-1$
+and its common ideal factor with $\beta^9-1$ is generated by
+$\beta^{\gcd(t,9)}-1$ by the Euclidean algorithm on exponents.
+Subtracting the origin and proper orders gives $a_t$.
+
+At odd order, reflection within the orbit requires $2y=0$.
+The cubic is irreducible modulo two, and $\beta$ has order seven
+on the nonzero elements of $\OO/2$. Thus nonzero two-torsion
+occurs exactly when $7\mid n$ and has seven elements. At even order
+$t$ reflection must be by $\beta^{t/2}$. The factor $\beta^{t/2}+1$
+divides $\beta^{9n}-1$ and is coprime to $\beta^9-1$ since $\beta$
+has odd order modulo the latter. The kernel consists of the origin,
+the odd-order two-torsion of order dividing $t$, and reflected labels
+of even order $d\mid t$ with $t/d$ odd. This proves the recursion.
+The joint orbit under $\beta,-1$ has size $t$ or $2t$ according as
+reflection is internal or external. Dividing by $n$ gives its size
+on the $\lambda$-orbits.
+\end{proof}
+
+No ideal factorization is needed. Write $T_j=\mathrm{Tr}(\beta^j)$
+and $V_j=\mathrm{Tr}(\beta^{-j})$ in this section. The initial triples
+are $(3,0,2)$ and $(3,-1,1)$, followed by
+$T_j=T_{j-2}+T_{j-3}$ and $V_j=V_{j-3}-V_{j-1}$.
+The two norms above are $|T_j-V_j|$ and $|2+T_j+V_j|$ respectively.
+
+\subsection{Limits of a uniform mass cutoff}
+
+Here are necessary size tests for the two translation filters.
+For a row $v$ of nonzero entries indexed by $\Fp$, set
+\[
+ M_C(v,b)=\prod_t v_{b+t}^{C_t},\qquad
+ (T_u v)_t=v_{ut}^{\chi(u)},\qquad
+ \theta(j)=p\mathbf1_{j=0}-1.
+\]
+For offset $z$ take the two sums of $M_C(T_u v,z+j)$ over $u\ne0,j$
+with weights $\theta(j)$ and $\chi(u)\chi(j)$ respectively.
+The period-six argument uses $z=1$. At $z\ne0$, substituting
+$u'=uz$, $j'=j/z$ expresses both sums at offset one with table
+$z^{-1}*C$. The sum over all offsets is zero for each filter.
+Thus offset zero adds no new direction. Translation of $C$ changes
+the offset, so for $0<r<p$ even uncentered tables supply at most
+$B_r$ independent paired rows. The empty table gives zero.
+
+Let $d$ count all blocks and $e$ count the even-sized blocks.
+Only even-sized blocks support the second filter, since an odd-sized
+block has $-1$ in its stabilizer. The completion argument requires
+a matrix of $m$ independent rows and $d+e$ columns and, for its
+kernel of dimension $k=d+e-m$, two further ranks $3k$ and $2k$
+in ambient dimensions $d$ and $e$. Necessarily
+\[
+   d+e-\min(\lfloor d/3\rfloor,\lfloor e/2\rfloor)
+          \le m\le d+e .
+\]
+The affine invariant tests of mass at most $R<p$ likewise have
+rank at most $1+\sum_{j=1}^R A_j$ since tests in a signed affine
+orbit agree. These bounds do not assert any matrix rank.
+
+At period seven the recurrence gives one block of size one,
+eight of size six and $20640$ of size eighteen. Thus $d=20649$,
+$e=20648$, and $34414\le m\le41297$ is necessary. There are
+$3786$ centered nonempty tables through mass four and $60360$
+through mass five. One would need to select rows. For the invariant
+tests the corresponding counts through masses five and six,
+including the constant, are $3425$ and $37378$.
+
+\begin{corollary}
+Suppose period $n$ supplies traces through mass $2n-1$ and the
+two-filter argument budgets every product of two filter rows with
+a nonconstant affine multiplier by adding their masses. With a
+common filter cutoff this argument cannot meet its rank conditions
+at any $n\ge10$ prime to $19$.
+\end{corollary}
+
+\begin{proof}
+There are no nonzero admissible tables of mass one or two, since
+equal sums and equal sums of squares determine an unordered pair
+in odd characteristic. Thus the cutoff is at most $R=n-2$ since
+$2R+3\le2n-1$. At $n=10$ the recurrences give
+$(d,e)=(28648723,28645255)$ and only
+$\sum_{j=1}^8 B_j=40598802$ rows, below the required $47744404$.
+For $11\le n\le20$, $19\nmid n$, the same finite calculation gives
+$\sum_{j=1}^{n-2}B_j<d$. The routine
+\texttt{check\_uniform\_budget} in \texttt{count\_patterns.py}
+checks these inequalities.
+
+For $n\ge21$ let $b$ be the ninth power of the real root of the
+cubic. Then $b>12$ (the root exceeds $33/25$) and the other ninth
+powers have modulus $b^{-1/2}$. Hence
+\[
+ \frac{(b^n-1)(1-b^{-n/2})^2}{19}\le\Nm C_n,\qquad
+ \Nm C_j<\frac{2b^j}{19}\quad(j\ge1).
+\]
+The number of labels fixed by $\lambda^j$ for $j\mid n$ is
+$\Nm C_j$, by the same coprimality argument. Short periods
+therefore account for at most $\sum_{j\le n/2}\Nm C_j<3b^{n/2}/19$
+labels. Each block contains at most $18n$ labels, giving
+$d>12^n/(684n)$.
+
+Even ignoring all moment constraints and allowing unequal positive
+masses at most $R$, the total number of disjoint pairs is
+\[
+ U(R)=\sum_{\substack{i,j\ge1\\i+j\le19}}
+      \binom{19}i\binom{19-i}j\binom Ri\binom Rj .
+\]
+Choose the two supports and then the positive multiplicities.
+At the initial point we obtain
+\[
+  U(19)=1\,313\,106\,044\,177\,211\,298<12^{21}/(684\cdot21).
+\]
+For $R\ge19$ each summand grows on incrementing $R$ by a factor
+at most $(R+1)^2/(R(R-17))<11$, since the denominator
+$(R+1-i)(R+1-j)$ is smallest at $\{i,j\}=\{1,18\}$.
+The lower bound for $d$ grows by $12n/(n+1)>11$.
+This proves the claim without any centering assumption at high mass.
+\end{proof}
+
+The obstruction concerns this uniform budget. It leaves open
+different filters, additional traces and arguments using cancellation
+in the products. The arithmetic can be reproduced with
+\texttt{python3 count\_patterns.py --fixed --period 6 7 --obstruction}.
+
+\begin{corollary}
+For every $n\ge11$ prime to nineteen, the interpolation
+criterion of \cite[Theorem 3]{Six} cannot have full ranks on
+all the length-$n$ blocks if the two mass bounds satisfy
+$a+b\le2n-1$, with the same prime $19$ and two moment conditions.
+\end{corollary}
+
+\begin{proof}
+For $b<19$ the difference tests have rank at most
+$\sum_{j=1}^b B_j$. Indeed one may center the table by
+translation, changing both offsets accordingly, and subtract
+the two differences from offset zero. For offset $z\ne0$
+one may replace the offset by one and the table by
+$z^{-1}*C$, since reindexing all the rows in a block by the
+signed dilation does not change their sum. Thus each centered
+table need be counted only once.
+
+At $n=11,12$ the invariant count through mass $n$ and the
+difference count through mass $n-2$ are both below $d$.
+\[
+ \begin{array}{c|r|r|r}
+ n&d&\sum_{j=0}^n A_j&\sum_{j=1}^{n-2}B_j\\\hline
+ 11&327190687&304355486&239537220\\
+ 12&3768115349&1225957083&1219889400
+ \end{array}
+\]
+Thus $a\ge n+1$ and $b\ge n-1$ would be necessary.
+For $13\le n\le18$ even $1+\sum_{j=1}^{n-1}B_j<d$, so
+both mass bounds would have to be at least $n$.
+
+For $n\ge20$ we may use the cruder bound $1+U(n-1)$
+for either family. For the difference tests count all
+uncentered tables, replacing the labels by their translates
+in each term. Their unshifted orbit sums span the differences.
+At $n=20,21$ direct evaluation gives $1+U(n-1)<d$.
+At $n=22$ we have $1+U(21)<12^{22}/(684\cdot22)$.
+The same growth comparison as before proves the inequality
+at every larger $n$. In each case a mass bound at most
+$n-1$ cannot furnish rank $d$.
+\end{proof}
+
+Both obstructions concern a fixed family of tests at a fixed
+prime. They leave room for a different choice of label prime
+or a way of obtaining additional moments.
+
+\begin{thebibliography}{99}
+\bibitem{BCG} N.~Bergeron, P.~Charollois and L.~E.~Garc\'ia,
+\href{https://arxiv.org/abs/2311.04110}{Elliptic units for complex cubic fields}.
+\bibitem{Gray} T.~Gray,
+\href{https://arxiv.org/abs/2610.10365}{Cocycle relations and elliptic gamma values}.
+\bibitem{Sextic} Paper~14 companion, \emph{Elliptic gamma units
+for a cyclic sextic ray class field over the cubic field of
+discriminant $-23$}, \path{sextic_gamma_units.tex}.
+\bibitem{Three} Paper~14 companion, \emph{Elliptic gamma units
+in a ray class field of degree seventy-two}, \path{period_three_units.tex}.
+\bibitem{Cyclic} Paper~14 companion, \emph{Cyclic traces of elliptic
+gamma products over the cubic field of discriminant $-23$},
+\path{cyclic_gamma_traces.tex}.
+\bibitem{Higher} Paper~14 companion, \emph{Algebraicity of elliptic
+gamma values at seventeen cubic ray moduli},
+\path{higher_gamma_traces.tex}.
+\bibitem{Four} Paper~14 companion, \emph{Elliptic gamma units
+in a cubic ray field of relative degree $432$},
+\path{period_four_units.tex}.
+\bibitem{Five} Paper~14 companion, \emph{Elliptic gamma units from
+short Fourier products in a cubic ray field of relative degree
+6480}, \path{period_five_units.tex}.
+\bibitem{Six} Paper~14 companion, \emph{Algebraicity of elliptic
+gamma values by interpolation on affine orbits},
+\path{period_six_algebraicity.tex}.
+\bibitem{LRA} S.~E.~Leurgans, R.~T.~Ross and R.~B.~Abel,
+\href{https://doi.org/10.1137/0614071}{A decomposition for three-way arrays},
+SIAM J.\ Matrix Anal.\ Appl.\ \textbf{14} (1993).
+\end{thebibliography}
+\end{document}

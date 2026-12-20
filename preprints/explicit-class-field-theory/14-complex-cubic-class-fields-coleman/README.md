@@ -4,6 +4,24 @@
 
 This directory is a self-contained source package (zero source-level dependencies on any other paper in this repository) for explicit class field theory over noncyclotomic complex cubic fields ($r_1 = 1, r_2 = 1$).
 
+## Galois conjugates from trace differences
+
+[Recovering Galois conjugates of elliptic gamma ratios from trace differences](companions/period_six_permutations.pdf) · [LaTeX source](companions/period_six_permutations.tex)
+
+This follow-up to the interpolation proof below asks whether the conjugates of an isolated solution are among the analytic rows.
+
+* [Theorems 1 and 10](companions/period_six_permutations.pdf#page=1) give a permutation of all 34,443 long rows for the nineteenth powers of the ratios and for all balanced monomials. The other embedding of the sextic coefficient field over the cubic base adds inversion. The proof uses commuting operators to recover 41 missing dimensions and a tensor with second moments $1,1,-2$ to separate rows.
+* [Theorem 9](companions/period_six_permutations.pdf#page=8) gives the criterion for primes $p\ge 5$. [Appendix A](companions/period_six_permutations.pdf#page=20) counts balanced tables for every odd prime. With 19 labels and a trace mass bound of $2n-1$, the specified two-filter calculation cannot meet its rank conditions at periods $n\ge10$ prime to 19. The corresponding interpolation test with two mass bounds fails for $n\ge11$.
+* [Theorem 15](companions/period_six_permutations.pdf#page=11) identifies the Artin action at the product of the primes of norms 7 and 109. The pure smoothing at 19 and the mixed nineteenth powers generate the predicted fields of degrees 12 and 216. For arbitrary allowed smoothings, the field and reciprocity results apply to the powers in Corollary 17. [Sections 4.4–4.5](companions/period_six_permutations.pdf#page=15) give the ranks and Smith factors without requiring integrality.
+* [Section 4.6](companions/period_six_permutations.pdf#page=19) deduces integrality at these two levels using the external logarithm theorem specified there. The paper does not deduce field membership for all unpowered smoothings. This draft awaits external review. Its own proofs are outside Lean.
+
+After the period-six commands below, run the following in `companions` with the same dependencies.
+
+```bash
+python3 -IBO count_patterns.py --fixed --period 6 7 10 --obstruction
+python3 -BO verify_perm6.py
+```
+
 ## Period six and interpolation on affine orbits
 
 [Algebraicity of elliptic gamma values by interpolation on affine orbits](companions/period_six_algebraicity.pdf) · [LaTeX source](companions/period_six_algebraicity.tex)
