@@ -4,6 +4,26 @@
 
 This directory is a self-contained source package (zero source-level dependencies on any other paper in this repository) for explicit class field theory over noncyclotomic complex cubic fields ($r_1 = 1, r_2 = 1$).
 
+## Eight ray fields and a formula for the unit index
+
+[Elliptic gamma units from character determinants and Frobenius on proper divisors](companions/period_six_reciprocity.pdf) · [LaTeX source](companions/period_six_reciprocity.tex)
+
+[Theorem 1](companions/period_six_reciprocity.pdf#page=1) gives generators for eight ray fields of degrees 12 through 58,320. The proof uses the earlier algebraicity and permutation results and the [external logarithm theorem (L)](https://math.mit.edu/~drew/schanuel/#complexlogarithms). We have not replayed the external proof. This draft awaits external review.
+
+* [Lemma 5](companions/period_six_reciprocity.pdf#page=5) gives a descent criterion for algebraic numbers from their absolute values over complex cubic fields. [Theorem 6](companions/period_six_reciprocity.pdf#page=7) determines the action on the largest field by Frobenius tests on proper divisors.
+* [Corollary 8](companions/period_six_reciprocity.pdf#page=9) gives sufficient powers for field generation and reciprocity for every allowed smoothing. The draft proves integrality for the values themselves. Descent of all the unpowered values remains open here.
+* [Section 5](companions/period_six_reciprocity.pdf#page=10) counts supported characters for squarefree moduli by inclusion and exclusion. The top field alone gives rank 29,142. Two proper levels supply the missing nine directions each, and both are necessary.
+* [Theorem 12](companions/period_six_reciprocity.pdf#page=12) identifies the exponent tables satisfying moment conditions over any prime field with a lattice of finite differences. Two explicit products suffice under dilation at 19. [Corollary 14](companions/period_six_reciprocity.pdf#page=15) gives the resulting unit index in terms of the relative class number.
+
+After the two earlier period-six checks below, run the following in `companions`.
+
+```bash
+python3 -BO character_counts6.py
+python3 -BO orient6.py
+```
+
+These scripts check the arithmetic and the enclosures. The deductions in the manuscript are outside Lean.
+
 ## Galois conjugates from trace differences
 
 [Recovering Galois conjugates of elliptic gamma ratios from trace differences](companions/period_six_permutations.pdf) · [LaTeX source](companions/period_six_permutations.tex)
