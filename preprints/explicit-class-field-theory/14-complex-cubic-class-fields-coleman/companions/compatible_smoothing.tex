@@ -29,9 +29,12 @@ We extend smoothing to noncyclic lattice quotients by a product
 over cyclic subgroups. The two primes above $17$ alone then
 suffice, and adjoining only the degree-two prime above $17$
 to the prescribed row allows an indefinite lift. For the original
-two ideals we certify existence through degree $3^{32}$ in the
-cyclic tower. We also compute the density of successful
-additional primes when the number of layers grows with the norm bound.
+two ideals we certify existence through degree $3^{35}$ in the
+cyclic tower. Across all layers any obstruction prime exceeds
+$3\cdot10^{24}$, and the number up to $x$ is $o(x^{1/3}/\log x)$.
+We compute the density of successful additional primes over
+growing finite ranges. For the original pair the density
+exceeds $1-2\cdot10^{-18}$.
 
 We prove exact complex product norms between positive layers,
 a fourth-power identity at the base and independence of the
@@ -1166,28 +1169,27 @@ the following finite result.
 
 \begin{corollary}\label{cor:deep}
 The original two ideals admit compatible columns extending the
-prescribed one through $m=3^{32}=1\,853\,020\,188\,851\,841$.
+prescribed one through $m=3^{35}=50\,031\,545\,098\,999\,707$.
 \end{corollary}
 \begin{proof}
-At this $m$ use $k_m=740\,331\,328\,678\,887$ and the rows
+At this $m$ take $k_m=6\,299\,391\,895\,234\,410$ and the rows
 \[
  \begin{pmatrix}
-  24\,244\,407 &-34\,460\,064\\
-  -33\,822\,633 &-28\,356\,647
+ -5\,087\,955&160\,093\,486\\
+ -314\,579\,607&64\,977\,149
  \end{pmatrix}.
 \]
-The certificate consists of $13^{k_m}\equiv-17\bmod 3m$,
+The checks are $13^{k_m}\equiv-17\bmod 3m$, membership of
 both rows in $\mathcal L_m$, absolute determinant $m$, and
 \[
- \gcd\big((-13)^{24244407}-17^{34460064},\,
-              1-(-13)^{33822633}17^{28356647}\big)=2 .
+ \gcd\big(17^{160093486}+13^{5087955},\,
+          17^{64977149}+13^{314579607}\big)=2 .
 \]
-These are integer checks in \texttt{verify\_smoothing\_ideals.py}
-with \texttt{--full}. The two gcd inputs have $140\,854\,232$
-and $241\,065\,356$ bits. Lemma~\ref{lem:short} proves existence,
+The gcd inputs have $654\,376\,176$ and $1\,164\,082\,873$ bits.
+One can reproduce the computation by running \texttt{verify\_smoothing\_tail.py}
+with \texttt{--full}. Lemma~\ref{lem:short} proves existence,
 and Theorem~\ref{th:lift} gives the compatible lifts.
 \end{proof}
-
 \subsection*{Obstructions and the density of a further ideal}
 
 Let $\mathcal E_m$ be the odd prime divisors $l$ of $G_m$ with
@@ -1214,8 +1216,8 @@ every $m\mid M$ tends to the positive number
 \]
 For each $M$ some such ideal has norm $O(M^{2/r})$, with the
 implied constant depending on the fixed ideals.
-For the original pair $13,17$ we have
-$1-\mathcal D<3\cdot10^{-15}$.
+For the original pair $13,17$ every obstruction prime at every
+level exceeds $3\cdot10^{24}$ and $1-\mathcal D<2\cdot10^{-18}$.
 \end{theorem}
 \begin{proof}
 For fixed $M$, impose the conditions for the finite set of
@@ -1280,23 +1282,195 @@ $O(c^{2/r})$ in the limiting lower bound. Taking $c$ small
 enough gives the asserted existence bound.
 
 Finally, for the pair $13,17$ the first possible layer is
-$n=33$ by Corollary~\ref{cor:deep}. For $m=3^n$ in that range,
-$h_m\le\sqrt m$ since
-$(2m)^{h_m}\le2\cdot221^{\lfloor\sqrt m\rfloor}$. Thus
+$n=36$ by Corollary~\ref{cor:deep}. We show that
 \[
-  1-\mathcal D\le
-     \sum_{n\ge33}\frac{1+(n/2)\log3}{2\cdot3^n}
-      <3\cdot10^{-15}.
+ l>2\cdot10^7\cdot3^{36}>3\cdot10^{24}
+ \quad(l\in\mathcal E_{3^n},\ n\ge0),\qquad
+ 1-\mathcal D<2\cdot10^{-18}.
 \]
+Write $l=2mj+1$. Since $13^{k_m}\equiv-17\equiv1\bmod 9$
+and $13$ has order three there, we have $3\mid k_m$.
+Thus $(-13)^m\equiv17^{m/3}\equiv1\bmod l$.
+Both bases have odd order, so quadratic reciprocity gives
+\[
+  \left(\frac{l}{13}\right)=(-1)^j,\qquad
+  \left(\frac{l}{17}\right)=1 .
+\]
+For $36\le n\le48$ the script
+\texttt{verify\_smoothing\_tail.py} excludes $1\le j\le J=10^7$.
+It removes cofactors violating these two tests or making $l$
+divisible by an integer between $5$ and $999$ prime to six,
+then checks that at least one of the two power congruences fails.
+The same tests exclude $j\le6$ at $n=49$ and $j\le2$ at $n=50$.
+For $n\ge51$ use $3^{15}>J$. This proves the claimed lower bound
+for every obstruction prime, with no upper cutoff on the layers.
+
+For $n\ge36$, sharpen the lattice bound by taking $t=7\sqrt m/6$.
+The centrally symmetric convex hexagon
+\[
+              \max(|x|,|y|,|x+y|)\le t
+\]
+has area $3t^2>4m$, so Minkowski's theorem gives a nonzero
+$v\in\mathcal L_m$ inside it. The sums of the positive and
+negative parts of its coordinates are each at most $t$.
+Hence $G_m\mid D(v)\ne0$ gives $G_m\le2\cdot17^t$.
+Every obstruction prime exceeds $2J\cdot3^{36}>3^{51}$.
+It follows that
+\[
+ h_m\le\frac{\log2+(7/6)\sqrt m\log17}{51\log3}
+       <\frac{\sqrt m}{16},
+\]
+using $\log2<1$, $\log17<29/10$ and $\log3>13/12$.
+
+The quadratic tests allow $2\cdot6\cdot8=96$ classes of $j$
+modulo $442=2\cdot13\cdot17$. For
+$S=\{5,7,11,19,23,29,31\}$ put
+\[
+     A=96\cdot2^{|S|}=12\,288,\qquad
+     \delta=\frac{96}{442}\prod_{p\in S}(1-1/p)
+           =\frac{9\,953\,280}{86\,822\,723}.
+\]
+Each $p\in S$ excludes the single class for which
+$p\mid 2mj+1$. For each of the 96 classes and each subset of
+$S$, the corresponding divisibility conditions specify one
+progression by the Chinese remainder theorem. The count in
+$(J,J+u]$ differs from its length divided by the modulus by
+at most one. Thus inclusion--exclusion bounds the number of
+obstruction cofactors $j\le J+u$ for $36\le n\le48$ by
+$\min(h_m,A+\delta u)$, since the sieve excluded $j\le J$.
+Integrating the majorant $A+\min(h_m,\delta u)$ against
+$(J+u)^{-2}\,du$ on $[0,\infty)$ gives
+\[
+  \sum_{l\in\mathcal E_m}\frac{2m}{l-1}
+  \le A/J+\delta\log(1+h_m/(\delta J))
+  \le A/J+\delta\big(\tfrac{63}{20}+\tfrac{11}{20}(n-36)\big).
+\]
+Here $1+3^{18}/(16\delta J)<23<e^{63/20}$ and
+$\log3<11/10$. For $n\ge49$ use $1+(11/20)n$ instead by the
+harmonic bound. Divide by $2\cdot3^n$ and sum, extending the
+first positive majorant to infinity for convenience. This gives
+\[
+   1-\mathcal D\le\sum_{n\ge36}\sum_{l\in\mathcal E_{3^n}}
+              \frac1{l-1}<2\cdot10^{-18}.
+\]
+The same script checks the inequalities and both geometric
+sums by rational arithmetic.
+\end{proof}
+\subsection*{Larger ranges of layers}
+
+The fixed norms themselves give a saving in the preceding counting
+argument. The estimate below separates the elementary gain from
+a further, ineffective, application of the Subspace Theorem.
+
+\begin{theorem}\label{th:larger-ranges}
+The limit in Theorem~\ref{th:density} holds for
+$M=o((x\log x)^{r/2})$, and a single additional ideal of norm
+$O(M^{2/r}/\log M)$ suffices through $M$.
+For $r\ge2$ the limit holds throughout $M=O((x\log x)^{r/2})$
+and the least such norm is $o(M^{2/r}/\log M)$. In particular
+the pair $13,17$ admits one further ideal of norm $o(M/\log M)$
+for every prescribed finite range through $M$.
+\end{theorem}
+\begin{proof}
+For $l\in\mathcal E_m$ let $H_{m,l}$ denote the subgroup
+modulo $3ml$ used in the proof of Theorem~\ref{th:density}.
+Each fixed rational prime $q_i$ belongs to this subgroup.
+Indeed its residues are $\pm13^{s_i}$ modulo $3m$ and
+$\chi(\mathfrak a_i)(-13)^{s_i}$ modulo $l$.
+
+At $m>x^{1/6}$ count the $b$ fresh primes of size at most $x$
+in $H_{m,l}$. Multiply each unordered product of $r$ of them,
+allowing repetition, by all products
+$\prod_i q_i^{v_i}\le x^\delta$ with $v_i\ge0$, where
+$\delta=1/(12r)$. There are $\gg(\log x)^r$ possible multipliers
+by taking $v_i\le\delta\log x/(r\log q_i)$. All resulting
+integers are distinct by unique factorization. Counting them in
+the at most $4m$ residue classes gives
+\[
+ b^r(\log x)^r\ll m+x^{r+\delta}/l,\qquad
+ b\ll\frac{m^{1/r}+x^{1+\delta/r}l^{-1/r}}{\log x}.
+\]
+The second term summed over all $m>x^{1/6}$ and $l\in\mathcal E_m$
+is $o(x/\log x)$, since $\sum_l l^{-1/r}\ll m^{-1/r^2}$
+at a fixed layer for $r>1$ and $\ll(1+\log m)/m$ for $r=1$.
+The sum of the first terms through $M$ is $O(M^{2/r}/\log^2 x)$
+by $h_m\ll m^{1/r}/\log m$ and geometric summation.
+The estimates at $m\le x^{1/6}$ are unchanged.
+This proves the first limit, and taking
+$x=C M^{2/r}/\log M$ for a sufficiently large fixed $C$
+gives the first existence statement by positivity of $\mathcal D$.
+
+For $r\ge2$ the additional input is
+\begin{equation}\label{eq:sunit-gain}
+                   \log G_m=o(m^{1/r}).
+\end{equation}
+This is the $S$-unit argument for the size of a multiplicative
+subgroup modulo an integer, as in \cite[Theorem~56]{Varju}
+for two generators. Suppose along a sequence tending to infinity
+that $\log G_m\ge\epsilon m^{1/r}$, with $\epsilon>0$.
+Put $T=m^{1/r}$. Every nonzero $v\in\mathcal L_m$ then satisfies
+$\|v\|_\infty\ge cT$ for a fixed $c>0$, by
+$G_m\mid D(v)$ and $|D(v)|\le2(\prod_i q_i)^{\|v\|_\infty}$.
+For fixed $K$ with $K^r>1+K/c$, some fibre of the box
+$\{0,\ldots,\lfloor KT\rfloor\}^r$ modulo the lattice has
+more than $K^r$ points. They cannot be collinear, since their
+separation in the maximum norm is at least $cT$.
+Their differences therefore give two linearly independent
+lattice vectors $v,w$ of maximum norm at most $KT$.
+
+Take $U=\prod_i a_i^{v_i}$ and $V=\prod_i a_i^{w_i}$.
+They are multiplicatively independent rational $S$-units for the
+fixed set of places $S=\{\infty,q_1,\ldots,q_r\}$. Their logarithmic
+heights are $O(T)$. All primes dividing $G_m$ lie outside $S$,
+and $U,V$ both reduce to one modulo $G_m$.
+Consequently
+\[
+ \sum_p\min\{\max(0,v_p(U-1)),\max(0,v_p(V-1))\}\log p
+               \ge \log G_m\ge \epsilon T.
+\]
+By \cite[Proposition~2]{CZ} this happens for only finitely many
+multiplicatively independent pairs at this ratio to the larger
+height. But the displayed sum tends to infinity, a contradiction.
+This proves \eqref{eq:sunit-gain} without an effective threshold.
+
+Now $h_m=o(m^{1/r}/\log m)$, so the first-term sum is
+$o(M^{2/r}/\log^2 x)$ in the range $M\ge x^{1/6}$.
+This proves the larger limit. The preceding choice of $x$ works
+for every fixed $C>0$, yielding the stated little-oh bound.
 \end{proof}
 
-The theorem concerns a growing finite range of levels as the
+\subsection*{Obstruction primes across the infinite tower}
+
+Let $\mathcal E=\bigcup_{n\ge0}\mathcal E_{3^n}$.
+For $x\ge3$ we have the effective bounds
+\[
+  |\mathcal E\cap[1,x]|\ll\frac{x^{1/(r+1)}}{\log x},
+  \qquad
+  \sum_{\substack{l\in\mathcal E\\l>x}}\frac1{l-1}
+         \ll\frac{x^{-r/(r+1)}}{\log x}.
+\]
+Both bounds improve to little-oh for $r\ge2$.
+Indeed take $T=Cx^{r/(r+1)}$ for a fixed $C\ge1$.
+For $m\le T$, summing the bounds for $h_m$ over the powers of
+three gives $O(T^{1/r}/\log T)$, or $o(T^{1/r}/\log T)$
+by \eqref{eq:sunit-gain} for $r\ge2$. For
+$T<m\le x^{1-1/(2r+2)}$, Brun--Titchmarsh applied to
+$l\equiv1\bmod 2m$ gives $O_r(x/(m\log x))$ per layer,
+hence $O_r(x/(T\log x))$ in total. The remaining layers
+contribute $O(x^{1/(2r+2)})$ by counting the positive integers
+$(l-1)/(2m)$. Taking $C=1$ gives the effective count.
+For $r\ge2$ first let $x$ tend to infinity and then $C$ tend
+to infinity. The second estimate follows by dyadic summation.
+In particular $\sum_{l\in\mathcal E} l^{-s}$ converges
+absolutely for $\operatorname{Re} s>1/(r+1)$.
+
+The density limit concerns a growing finite range of levels as the
 auxiliary norm bound grows. It leaves the density for simultaneous
 success at infinitely many prescribed levels undetermined.
 The original two ideals suffice at every level exactly when
 their $\mathcal D$ equals one. This remains open. For these
-ideals the theorem provides a single further prime of norm
-$O(M)$ for the entire interval through $M$, preserving the old
+ideals Theorem~\ref{th:larger-ranges} provides a single further
+prime of norm $o(M/\log M)$ through $M$, preserving the old
 column by Theorem~\ref{th:lift} when $M\ge27$.
 
 Failures really occur for degree-one ideals. With only $13$
@@ -1356,11 +1530,13 @@ Run \texttt{python3 -IBO verify\_smoothing\_ideals.py} for
 cyclic subgroup incidence on sample quotients, the action of
 $\theta$ on the $18$ lines above $17$, all $48$ signed
 permutations, the failure at $2657$, small gcd comparisons
-and the lattice and shift in Corollary~\ref{cor:deep}.
-For the large gcd itself run
-\texttt{python3 -BO verify\_smoothing\_ideals.py --full} with
+and the earlier lattice and shift at degree $3^{32}$.
+Run \texttt{python3 -IBO verify\_smoothing\_tail.py} for
+the shift, lattice and cofactor sieve at the extended bound.
+For the large gcd in Corollary~\ref{cor:deep} as well, run
+\texttt{python3 -BO verify\_smoothing\_tail.py --full} with
 \texttt{python-flint} 0.9.0. The calculation does not construct
-a vector of length $3^{32}$.
+a vector of length $3^{35}$.
 
 Run \texttt{python3 -IBO verify\_complex\_norm.py} to check
 the label and cone-index partitions at both primes, including
@@ -1384,5 +1560,11 @@ arXiv:2602.06561.
 \bibitem{MV} H.~L.~Montgomery and R.~C.~Vaughan,
 \href{https://doi.org/10.1112/S0025579300004708}{The large sieve},
 Mathematika \textbf{20} (1973), 119--134.
+\bibitem{CZ} P.~Corvaja and U.~Zannier,
+\href{https://arxiv.org/abs/math/0311030}{A lower bound for the
+height of a rational function at $S$-unit points},
+Monatsh. Math. \textbf{144} (2005), 203--224.
+\bibitem{Varju} P.~P.~Varj\'u, \href{https://www.dpmms.cam.ac.uk/~pv270/diophantine.pdf}{Diophantine analysis},
+Lent 2026 lecture notes, Section~6.
 \end{thebibliography}
 \end{document}

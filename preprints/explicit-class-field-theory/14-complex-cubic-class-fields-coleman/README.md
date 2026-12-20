@@ -12,9 +12,11 @@ The companion extends Gemini Neon’s calculation in revision `1196ea9`. [Theore
 
 [Theorem 8](companions/compatible_smoothing.pdf#page=9) identifies the logarithmic absolute values at all positive layers. [Theorem 9](companions/compatible_smoothing.pdf#page=10) lifts the original column through the entire tower with coefficients of absolute value at most eight, using the original ideals and two more over 47. Without the prescribed starting column, the two over 47 already suffice with height one.
 
-[Theorem 10](companions/compatible_smoothing.pdf#page=12) extends smoothing to arbitrary ideals prime to $6\cdot11\cdot31$. Both primes above 17 together suffice at every layer. Adding the degree-two prime above 17 to the original pair also preserves the prescribed starting column. [Corollary 12 and Theorem 13](companions/compatible_smoothing.pdf#page=14) certify the original pair through $m=3^{32}$ and give a density theorem over growing finite ranges. Whether the original pair suffices indefinitely remains open.
+[Theorem 10](companions/compatible_smoothing.pdf#page=12) extends smoothing to arbitrary ideals prime to $6\cdot11\cdot31$. Both primes above 17 together suffice at every layer. Adding the degree-two prime above 17 to the original pair also preserves the prescribed starting column.
 
-The first three commands use only the standard library. The last two use python-flint 0.9.0. The full check computes the large gcd for $3^{32}$ without constructing a column of that length.
+[Corollary 12 and Theorem 13](companions/compatible_smoothing.pdf#page=14) certify the original pair through $m=3^{35}$ and show that every obstruction prime across the tower exceeds $3\cdot10^{24}$. [Theorem 14](companions/compatible_smoothing.pdf#page=16) gives a limiting density greater than $1-2\cdot10^{-18}$ for successful additional degree-one ideals of norm at most $x$ when the largest required layer $M$ tends to infinity with $M=O(x\log x)$. Whether the original pair suffices indefinitely remains open.
+
+The first three commands use only the standard library. The last three use python-flint 0.9.0. The final check computes the large gcd for $3^{35}$ without constructing a column of that length. For the sieve and rational estimates alone run `python3 -IBO companions/verify_smoothing_tail.py`.
 
 ```bash
 python3 -IBO companions/verify_compatible_smoothing.py
@@ -22,6 +24,7 @@ python3 -IBO companions/verify_complex_norm.py
 python3 -IBO companions/verify_smoothing_ideals.py
 python3 -BO companions/verify_base_phase.py
 python3 -BO companions/verify_smoothing_ideals.py --full
+python3 -BO companions/verify_smoothing_tail.py --full
 ```
 
 ## Direct periods throughout the cubic tower
