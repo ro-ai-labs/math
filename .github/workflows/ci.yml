@@ -84,6 +84,29 @@ jobs:
           python3 -BO test_orders6.py
           python3 -BOu verify_orders6.py --jobs 2
 
+  cubic-stark-spans:
+    name: Paper 14 Stark unit spans, periods ${{ matrix.periods }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        periods: ["1 2 3 4 5", "6"]
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install ball arithmetic and numerical linear algebra
+        run: python3 -m pip install python-flint==0.9.0 numpy==1.26.4 scipy==1.13.1
+      - name: Check integral character indices and reconstruct the Stark spans
+        working-directory: preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions
+        run: |
+          python3 -BO test_stark_spans.py
+          python3 -BOu verify_stark_spans.py --periods ${{ matrix.periods }} --jobs 2
+
   cubic-gamma-traces:
     name: Paper 14 higher elliptic gamma traces
     runs-on: ubuntu-latest
