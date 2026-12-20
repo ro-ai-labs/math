@@ -26,7 +26,11 @@ amplitudes after a cubic root-of-unity factor is removed.
 The proof uses cancellation of divisors, two elliptic shift formulas
 and a small finite ambiguity resolved by interval arithmetic.
 We obtain one contour moment whose proposed algebraic evaluation
-is equivalent to the predicted base phase. The evaluation remains open.
+is equivalent to the predicted base phase. We give an order-ten shift
+equation and show why finite differential identities of the specified
+kind do not fix that phase. A series built from one theta quotient
+has a full geometric sequence of simple poles. Its first pole
+determines the base phase, whose algebraic evaluation remains open.
 \end{abstract}
 
 \section{Changing the periods}
@@ -289,6 +293,423 @@ $E(z+\delta)/E(z)$ is a constant times
 $\theta_1(z+\delta;S)/\theta_1(z+\delta;T)$, by the gamma shifts.
 An independent evaluation of this moment is needed. The fixed-label
 formula alone does not determine the base phase.
+
+\section{Moving the argument and the exact shift equation}
+
+The moment has a natural extension
+\[
+  Z_j(z)=\frac{E(z+j/11)}{E(z)},\qquad
+  M(z)=\sum_{j=1}^{10}\rho_j Z_j(z),\qquad M(0)=\mathcal M .
+\]
+Equivalently one can replace $E(w)$ by $E(w+z)/E(z)$ in the
+contour near $z=0$. We determine all polynomial relations of
+the translates and their derivatives arising over the following
+coefficient field. Let $\mathcal C$ be the field of meromorphic
+functions of $z$ with period $11\delta$ and put
+\[
+ \mathcal K=\mathcal C(\wp_T(z),\wp_T'(z))
+\]
+for the lattice $\Lambda=\Z+\Z T$. This differential field contains
+the kernel $K$, the elliptic functions with periods $1,T$ or
+$1,S$ and the shift multipliers below.
+
+\begin{theorem}\label{moving}
+The ten functions $M(z+n\delta)$, $0\le n<10$, and all their
+derivatives are jointly algebraically independent over $\mathcal K$.
+Every other integral translate is a linear combination of these
+ten over $\mathcal K$, with coefficients regular at zero.
+
+For $n\in\Z$ put $m_n=\lambda^{-\mathbf 1_{n<0}}M(n\delta)$.
+Then
+\begin{equation}\label{moving-values}
+ m_n=\sum_{j=1}^{10}\rho_j\zeta^{5nj^2+4n(n+1)j}E_j,\qquad
+ m_{n+11}=m_n,\qquad
+ \sum_{n=0}^{10}\zeta^{4(n+6)^3}m_n=0 .
+\end{equation}
+The displayed $11$ by $10$ matrix has rank ten. In particular
+the equation of order ten at the fixed point has no further
+linear compatibility condition on the ten initial amplitudes.
+\end{theorem}
+
+\subsection*{The common theta quotient}
+
+Write $a_j=j/11$, $u=(\lambda-1)z$ and $\phi=\theta_1(\cdot;T)$.
+The identity $\lambda T=-1-6T-S$ gives
+\[
+             (\lambda-1)\delta=-1-8T .
+\]
+By the two gamma shifts and the theta transformation,
+\[
+ \frac{E(z)}{E(z-\delta)}
+ =\frac{\Gamma(T;T,S)^2}{\lambda}
+    \exp(11\pi i\lambda z^2)\frac{\phi(\lambda z)}{\phi(z)}.
+\]
+Evaluate at $z+a_j$ and divide by the equation at $z$.
+Since $\lambda a_j=a_j+jT$, all terms linear in $z$ from the
+Gaussian cancel against the theta multiplier. This gives
+\begin{align}
+ \frac{Z_j(z)}{Z_j(z-\delta)}
+  &=\zeta^{5j^2}R_j(z,u), \notag\\
+ R_j(x,u)&=\frac{\phi(x+u+a_j)\phi(x)}
+                  {\phi(x+u)\phi(x+a_j)}.                 \label{multiplier}
+\end{align}
+The function $R_j$ is elliptic in $x$ and has periods $1,11T$
+in $u$, since a shift by $T$ in $u$ multiplies it by $\zeta^{-j}$.
+It is rational in $\wp_T(x),\wp_T'(x)$ with coefficients
+meromorphic and periodic in $u$. Indeed, take the even part in
+$x$ and the odd part divided by $\wp_T'(x)$. For generic $u$,
+multiplying each by
+$(\wp_T(x)-\wp_T(a_j))(\wp_T(x)-\wp_T(u))$
+leaves an even elliptic function with only a pole of order at
+most four at zero. Its coefficients as a polynomial of degree
+at most two in $\wp_T(x)$ are meromorphic in $u$ by interpolation.
+This proves the assertion about the multipliers in $\mathcal K$.
+Similarly $\wp_S(z)=\lambda^2\wp_T(z+u)$ belongs to $\mathcal K$
+by the addition law.
+
+At $z=n\delta$ for $n\ne0$, one has $u=-n-8nT$ and
+$R_j(n\delta,u)=\zeta^{8nj}$. There is no pole since $1,T,S$
+are rationally independent. At $z=0$ the limiting quotient is
+$1/\lambda$, from $\phi(z)/\phi(\lambda z)$. The gamma values
+at these points are regular and nonzero. For $j=0$ the period
+coordinates of $T+n\delta$ are $(n+1,-n)$, outside both
+the zero and the pole regions, and the other labels have
+nonintegral constant coordinate. Iterating \eqref{multiplier}
+proves the first two identities of \eqref{moving-values}.
+
+To determine the rank, use
+\[
+  5nj^2+4n(n+1)j
+       \equiv4(n+6+4j)^3-4(n+6)^3-4(6+4j)^3+4\cdot6^3\pmod{11}.
+\]
+The shift by six supplies the mixed term $4nj$.
+After row and column scalings and a cyclic row shift these are
+ten columns of the
+circulant of $t\mapsto\zeta^{4t^3}$. Its Fourier coefficient
+at zero vanishes since cubing permutes the field. For $h\ne0$
+the sum $\sum_{t\bmod11}\zeta^{4t^3+ht}$ cannot vanish.
+Otherwise the minimal polynomial of $\zeta$ forces
+$t\mapsto4t^3+ht$ to be a permutation. But its fourth power
+summed over the field gives $-4\cdot4^3 h\ne0$, by isolating
+degree ten in the expansion, whereas the sum of fourth powers
+is zero. Hence the circulant has rank ten, with both nullspaces
+spanned by the constant vector. Every ten rows and ten columns
+therefore give a nonsingular minor. This proves the last
+identity in \eqref{moving-values} and the rank assertion.
+
+\subsection*{Independence for a moving argument}
+
+We supply the difference argument to address possible additional
+relations from differentiating before specializing. Put
+$\sigma z=z+11\delta$, let $\partial=d/dz$, and set
+\[
+ B_j=\frac{\sigma Z_j}{Z_j}
+   =\prod_{k=1}^{11}\zeta^{5j^2+8kj}R_j(z+k\delta,u)
+       \in\mathcal K .
+\]
+In identities among finitely many elements of $\mathcal K$
+and their $\sigma$-translates, fix a generic $z_0$ in the
+coefficients from $\mathcal C$ and let the elliptic argument
+$x$ vary independently. The identities hold at all points
+$x=z_0+11l\delta$, $l\in\Z$, and hence identically on the
+elliptic curve. We avoid the countably many exceptional zeros
+and poles of denominators and of terms required to be nonzero.
+The fixed field for $\sigma$ is $\mathcal C$ by definition.
+
+On the orbit of $x=-a_j-\delta$ under $11\delta$ the frozen
+function $B_j$ has just one simple pole and no zero.
+No $B_i$ with $i\ne j$ has a zero or pole there.
+Indeed the $u$-dependent divisors miss all these orbits for
+generic $z_0$ and the other divisors are separated by rational
+independence of $1,T,S$. Thus no nontrivial monomial in $B_j$
+is $\sigma b/b$ with $b\in\mathcal K^\times$, by summing
+orders along each orbit. Also the functions
+\[
+               \partial^r(\partial B_j/B_j),\qquad r\ge0,
+\]
+are linearly independent over $\mathcal C$ modulo
+$(\sigma-1)\mathcal K$. In fact, at the isolated pole the
+Laurent coefficient of degree $-r-1$ is $(-1)^{r+1}r!$,
+with no other negative powers. Differentiation of $u$ has no
+effect on this pole because it comes from $\phi(x+\delta+a_j)$.
+Sums of each such coefficient along the orbit vanish on additive
+differences by telescoping.
+
+For completeness, write $X_{jr}=\partial^r(\partial Z_j/Z_j)$.
+Their differences $\sigma X_{jr}-X_{jr}$ are exactly the
+functions just tested. In any finite list $X$, a polynomial
+relation with least leading monomial for a graded lexicographic
+order, normalized to leading coefficient one, would have to
+satisfy $A(X)=(\sigma A)(X+\sigma X-X)$ as a polynomial,
+by subtraction and minimality. Here the shift $\sigma X-X$
+is taken in $\mathcal K$. Its top part $A_d$ would have
+coefficients in $\mathcal C$ and in degree $d-1$ one would obtain
+\[
+ (1-\sigma) A_{d-1}=\sum_i(\sigma X_i-X_i)\partial_{X_i}A_d .
+\]
+At least one coefficient contradicts the additive test.
+Thus the $X_{jr}$ are algebraically independent. Moreover, if
+$\sigma b/b\in\mathcal K^\times$ for a rational function $b$
+in the $X_{jr}$, comparing leading coefficients of numerator
+and denominator gives the same quotient with $b$ replaced by
+their ratio in $\mathcal K^\times$.
+
+Finally a polynomial relation in the $Z_j$ over this rational
+function field with the fewest terms can be divided by one
+term to have constant term one. Applying $\sigma$ and subtracting
+forces every remaining monomial multiplier to be a quotient
+$\sigma b/b$, contrary to the multiplicative test. This proves
+algebraic independence of the $Z_j$ and all their derivatives
+by triangular change of variables, as in \cite[Section~6]{Return}.
+
+For each $n$, iteration of \eqref{multiplier} gives a row over
+$\mathcal K$ expressing $M(z+n\delta)$ in the $Z_j(z)$.
+All entries are regular at $z=0$ and the first ten rows are
+invertible there by the rank calculation. Inverting and
+differentiating this change of variables proves
+Theorem~\ref{moving}.
+
+\subsection*{Allowing both periods and all eleven label shifts}
+
+The freedom in finite identities persists for a larger set of
+shifts. Put $Z_0=1$, read the indices modulo eleven and allow
+the coefficient field to be enlarged by meromorphic germs
+algebraic over $\mathcal K$. For every
+$w=t/11+kT+lS$, $t,k,l\in\Z$, one has
+\[
+  Z_j(z+w)=L_{j,w}(z)\,\frac{Z_{j+t}(z)}{Z_t(z)}
+\]
+with $L_{j,w}$ algebraic over $\mathcal K$.
+Indeed a label shift alone gives the quotient exactly.
+A shift by $S$ gives a ratio of theta products with period $T$
+and arguments differing by $j/11$, and a shift by $T$ uses
+period $S$. The eleventh power of each ratio is elliptic.
+This holds also after translation by any fixed argument.
+Both elliptic fields belong to $\mathcal K$, as shown above.
+
+Consequently any polynomial identity over this enlarged field
+among finitely many of the $M(z+w)$ and their derivatives is a
+rational identity in independent initial functions $Z_j(z)$
+and their derivatives. Algebraic independence persists under
+algebraic field extension. At the level of germs at zero one
+may therefore replace each initial $Z_j(z)$ by $b_j Z_j(z)$
+for any nonzero constants $b_j$ and propagate the new germs
+to the other arguments by the displayed formula. All such
+identities persist as equalities of Laurent series. Their values
+at zero agree whenever the substituted expressions are regular
+there. Removability of a pole on either side taken separately
+can be lost after substitution.
+In particular $b_j=b^{\chi(j)}$, $|b|=1$, preserves the
+reciprocal pattern of the two amplitudes in Theorem~\ref{main}
+and all ten absolute values, while changing the proposed
+moment in general.
+
+This is a statement about finite identities. For general
+$b_j$ the resulting germs at the shifted points need not agree
+by analytic continuation. The argument does not apply to a
+limit along infinitely many different shifts or to an
+independent evaluation of the contour integral.
+
+\section{Consecutive products of a single theta quotient}
+
+The distinction between finite identities and analytic continuation
+can be seen explicitly. We give an infinite-shift formula in which
+the two theta products cancel on their common range.
+Put
+\[
+ \Theta(z)=\prod_{r\ge0}
+       (1-\e(z+rT))(1-\e((r+1)T-z)),\qquad
+ C(N)=\prod_{l=1}^{N}\frac{\Theta(-lS)}{\Theta(4/11-lS)} .
+\]
+No factor vanishes, by rational independence. The indices
+\[
+ n_0=0,\quad n_1=1,\quad n_2=6,\qquad
+ n_{k+3}=6 n_{k+2}+5 n_{k+1}+n_k
+\]
+begin $0,1,6,41,277,1873$. For $k\ge1$ put
+\[
+ b_k=3n_{k-1}+(n_{k-1}+1)(4n_k+n_{k-1}),\qquad
+ Q_k=\zeta^{b_1+\cdots+b_k} C(n_k),\qquad Q_0=1 .
+\]
+
+\begin{theorem}\label{poles}
+The series $\sum_{k\ge0}Q_k X^k$ extends meromorphically to the
+plane. Its poles are exactly $\{X_0\lambda^m:m\ge0\}$, all
+simple, where the unique pole of smallest absolute value is
+\[
+ X_0=-\lambda^{-1/2}\zeta^7\exp(D/2).
+\]
+In particular $\lambda\zeta^8 X_0^2=\exp D$.
+\end{theorem}
+
+\begin{proof}
+For integers $0\le m\le n$ one has the exact identity
+\begin{equation}\label{block}
+ \frac{Z_4(mT-nS)}{Z_4(0)}
+   =\zeta^{3m+(m+1)(4n+m)}\frac{C(n)}{C(m)}.
+\end{equation}
+First shift $m$ times by $T$. By the theta transformation,
+writing $\Theta_S$ for the corresponding product with period $S$,
+the $k$th factor for $a=4/11$ is
+\[
+ \frac{\Theta_S(kT+a)}{\Theta_S(kT)}
+ =\zeta^{5\cdot4^2}\frac{\Theta(\lambda kT+a)}{\Theta(\lambda kT)}
+ =\zeta^{3+24k}\frac{\Theta(-kS+a)}{\Theta(-kS)}.
+\]
+Here $\lambda T=-1-6T-S$. Next shift $n$ times by $-S$.
+The $l$th factor is
+\[
+  \frac{\Theta((m+1)T-lS)}{\Theta((m+1)T-lS+a)}
+      =\zeta^{4(m+1)}\frac{\Theta(-lS)}{\Theta(-lS+a)}.
+\]
+The ranges through $m$ cancel and
+$24\sum_{k=1}^m k\equiv m(m+1)\pmod{11}$, proving \eqref{block}.
+
+Now $\lambda^{-1}=1-11S$ satisfies $x^3=6x^2+5x+1$.
+For $k\ge1$ we have
+\[
+        (\lambda^{-k}-1)/11\equiv n_{k-1}T-n_k S\pmod\Z.
+\]
+This follows from the recurrence, since the constant correction
+in dividing by eleven is integral, with the first three values
+$-S$, $1+T-6S$ and $7+6T-41S$. By Theorem~\ref{main},
+$E_3=E_4$ and $X_0=E_{-1}$. Thus \eqref{block} gives
+\[
+ \frac{Q_k}{Q_{k-1}}=X_0^{-1}A(\lambda^{-k}),\qquad
+ A(t)=\frac{Z_4((t-1)/11)}{Z_4(-1/11)},\qquad A(0)=1 .
+\]
+In particular these consecutive blocks tend to $1/X_0$ with
+error $O(|\lambda|^{-k})$. Put
+\[
+ C_*=\prod_{l\ge1} A(\lambda^{-l}),\qquad
+ H(t)=\prod_{l\ge1} A(\lambda^{-l}t)^{-1}.
+\]
+The first product converges to a nonzero constant since all
+block ratios are finite and nonzero. The second gives a
+holomorphic germ at zero by normal convergence and $H(0)=1$.
+Write $H(t)=\sum_{m\ge0} h_m t^m$. For all sufficiently large
+$k_0$, the tail of the proposed generating series equals
+\[
+ C_*\sum_{m\ge0} h_m
+       \frac{(X/(X_0\lambda^m))^{k_0}}{1-X/(X_0\lambda^m)}.
+\]
+Indeed $Q_k=C_* X_0^{-k} H(\lambda^{-k})$ for $k\ge k_0$.
+Choose $|\lambda|^{-k_0}$ strictly inside the Taylor radius.
+Then the displayed sum converges normally away from its possible
+poles and gives one simple pole for each $h_m\ne0$.
+It remains to show that every $h_m$ is nonzero, which we do below.
+
+\paragraph{Proof that no pole is missing.}
+
+Put $t_0=-\lambda-2=-\theta^{-2}$, and remove the first
+singularity of $H$ by setting
+\[
+           G(z)=(1-z)H(t_0z),\qquad
+           \log G(z)=\sum_{j\ge1} b'_j z^j
+\]
+as germs at zero. We prove the bound
+\begin{equation}\label{Wiener}
+                \exp\left(\sum_{j\ge1}|b'_j|\right)<1.94.
+\end{equation}
+It gives a uniform nonvanishing estimate. Indeed if
+$G(z)=1+\sum_{j>0}g_j z^j$, then $\sum_{j>0}|g_j|<0.94$
+by expanding the exponential and summing absolute values.
+Since $t_0^m h_m=1+\sum_{1\le j\le m}g_j$,
+\begin{equation}\label{survival}
+                       |t_0^m h_m-1|<0.94\qquad(m\ge0).
+\end{equation}
+Thus every candidate is a genuine simple pole, once
+we establish \eqref{Wiener}.
+
+\paragraph{The tail from the divisor.}
+The zeros and poles $u$ of $A$ are simple. In the coordinate $t$
+they are
+\[
+ 1-j+11(aT+(b+1)S+h),\qquad
+ 1-j+11(-(a+1)T-bS+h),
+ \qquad j=0,4 ,
+\]
+where $a,b\ge0$ are integers and $h\in\Z$. The first list for
+$j=4$ and the second for $j=0$ give zeros, the rest poles.
+This follows from the gamma product and independence of $1,T,S$.
+The only point of modulus at most $1/2$ is the zero
+$u_0=22S-3=t_0/\lambda$, of modulus below $0.263$.
+Indeed $11\Im T>0.36$ and $11\Im S>0.054$, so it suffices to
+check $a\le1$, $b\le9$ and $|h|\le10$, using also $|T|<1$,
+$|S|<0.2$. The verifier checks this finite box by interval
+arithmetic.
+
+For $r\ge1/2$ the number of points through radius $r$ is at most
+\[
+ 4(1+r/0.36)(1+r/0.054)(1+2r/11)<900r^3 .
+\]
+Thus $\sum_{u\ne u_0}|u|^{-4}\le7200$ by integrating
+$4\cdot900r^{-2}$ from $1/2$ to infinity. In the multiset
+\[
+        \mathcal D=\{t_0/(\lambda^l u):l\ge1,\ u\text{ as above}\}
+                         \setminus\{1\}
+\]
+we have $|x|<0.526$ and
+\[
+  \sum_{x\in\mathcal D}|x|^4\le
+   \frac{7200\cdot0.263^4+2.6^{-4}}{1-2.6^{-4}}<40 ,
+\]
+using $|\lambda|>2.6$. Hadamard factorization of the entire
+numerators and denominators of $A$ of order at most three,
+as in Lemma~\ref{cycle}, gives for $j\ge4$
+\[
+       b'_j=\frac1j\sum_{x\in\mathcal D}\epsilon_x x^j ,
+\]
+where $\epsilon_x=1$ for a zero of $A$, $-1$ for a pole.
+Indeed the polynomial terms disappear from degree four on,
+the geometric sum over $l$ converges absolutely and the removed
+term is exactly $1/j$. Consequently
+\[
+       \sum_{j\ge15}|b'_j|
+           \le\frac{40\cdot0.526^{11}}{15(1-0.526)}<0.005.
+\]
+
+\paragraph{Fourteen low coefficients.}
+Use $q=\e(T)$, $r=\e(S)$, $v=2\pi i t_0/11$. Directly expanding
+the logarithm of the gamma product around $t=0$ gives
+\[
+ b'_j=-\frac1j-\frac{1}{\lambda^j-1}
+ \sum_{n\ge1}\frac{(nv)^j}{j!}
+ \frac{q^n(\zeta^{3n}-\zeta^{-n})-
+             (-1)^jr^n(\zeta^{-3n}-\zeta^n)}
+      {n(1-q^n)(1-r^n)} .
+\]
+The factor $1/(\lambda^j-1)$ sums the dilations defining $H$.
+With $N=4096$, $\rho=0.97$, $d_j=\rho(1+1/(N+1))^{j-1}$
+the truncation error for each $1\le j\le14$ is at most
+\[
+ \frac{4\rho^{N+1}((N+1)|v|)^j}
+ {j!(N+1)(1-\rho)^2|\lambda^j-1|(1-d_j)}
+\]
+by bounding the ratio of successive majorants.
+The same $192$-bit verifier gives
+$\sum_{j=1}^{14}|b'_j|<0.656$. Since
+$\exp(0.656+0.005)<1.94$, this proves \eqref{Wiener}.
+\end{proof}
+
+As independent checks, the verifier reduces the ten-column
+matrix in \eqref{moving-values} modulo $23$ at $\zeta=2$, and
+checks the first three ratios $Q_k/Q_{k-1}$ by two methods.
+It compares the theta products through index $41$ with the
+gamma series at $(\lambda^{-k}-1)/11$, enclosing the relative
+discrepancies below $10^{-18}$. The theta calculation pairs
+factors in a balanced product tree to control interval widths.
+
+The coefficients $Q_k$ use consecutive segments of one elliptic
+translation. Their definition needs neither $D$ nor the conjectural
+unit. Thus we can formulate the open question directly for this
+series. Does its first pole satisfy
+\[
+  (\lambda\zeta^8 X_0^2)^2-(1+\lambda)(\lambda\zeta^8 X_0^2)+1=0\,?
+\]
+By Theorem~\ref{poles} and $\Re D>0$, this single polynomial
+test is equivalent to $B=-u$. The calculation of the pole set
+gives no independent proof of this polynomial identity.
 
 \begin{thebibliography}{9}
 \bibitem{Lambert} Paper 14, \texttt{lambert\_reduction.tex}.

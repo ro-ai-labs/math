@@ -142,6 +142,8 @@ $$B=-\zeta^2\frac{\Gamma(T-1/11;T,S)}{\Gamma(T+1/11;T,S)}.$$
 
 The proof matches the divisors over five successive powers of the cubic unit, cancels the shift factors and reduces the ambiguity to roots of unity of order dividing 22. The 192-bit verifier resolves all ten nonzero labels. [Corollary 4](companions/parabolic_orbit.pdf#page=4) turns the missing algebraic identification $B=-u$ into a single contour integral evaluation. That evaluation remains open.
 
+[Theorem 5](companions/parabolic_orbit.pdf#page=4) gives an order-ten shift equation for the moving moment and proves differential independence of ten successive translates. The finite identities allow a phase change at the level of germs. [Theorem 6](companions/parabolic_orbit.pdf#page=7) constructs a series from consecutive products of one theta quotient. Its simple poles are exactly $X_0\lambda^m$ for $m\ge0$. Every pole occurs. The base product is $B=-\lambda\zeta^8X_0^2$, making the phase conjecture a polynomial test on the first pole. The verifier checks the shift matrix, the first three theta segments and the coefficient bound ruling out missing poles.
+
 ```bash
 python3 -B companions/verify_parabolic_orbit.py
 ```
