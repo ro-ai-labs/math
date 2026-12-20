@@ -462,6 +462,20 @@ python3 -BO companions/verify_ray_theta.py
 python3 -IBO companions/verify_cubic_means.py
 ```
 
+## Ray class generators from two Eisenstein periods
+
+[Ray class generators as periods of Eisenstein series](companions/ray_eisenstein.pdf) · [LaTeX source](companions/ray_eisenstein.tex)
+
+[Theorems 1 and 2](companions/ray_eisenstein.pdf#page=1) recover each signed ray field from a boundary value or two compact horizontal averages at heights 1 and 2. A rational cusp selects one primitive pair. The period lattice imposes the conductor condition. These formulas dispense with the interpolation scale above. They retain the cyclotomic inputs and simultaneous Frobenius calculations. Field generation uses the earlier normal basis theorem.
+
+[Proposition 5](companions/ray_eisenstein.pdf#page=4) gives the sharp uniform error scale as the heights tend to zero. [Corollary 6](companions/ray_eisenstein.pdf#page=5) explains why rational cusp coefficients of this kind require growing congruence levels. [Theorem 7](companions/ray_eisenstein.pdf#page=6) gives an analytic translation formula for arithmetic Frobenius outside a chosen prime and zero at denominators containing it.
+
+The independent checks over the rationals include a nonreal character to distinguish the two Frobenius conventions. The finite translation tests are exact. The twenty two-height comparisons use analytic tail bounds and an empirical allowance for rounding.
+
+```bash
+python3 -IBO companions/verify_ray_eisenstein.py
+```
+
 ## Transfer to a quartic field
 
 [An integral transfer of relative units and ideal classes](companions/quartic_transfer.pdf) · [LaTeX source](companions/quartic_transfer.tex)
