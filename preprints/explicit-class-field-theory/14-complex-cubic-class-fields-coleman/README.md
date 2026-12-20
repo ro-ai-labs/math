@@ -4,6 +4,29 @@
 
 This directory is a self-contained source package (zero source-level dependencies on any other paper in this repository) for explicit class field theory over noncyclotomic complex cubic fields ($r_1 = 1, r_2 = 1$).
 
+## Algebraicity at periods four and five
+
+[Algebraicity of elliptic gamma values at seventeen cubic ray moduli](companions/higher_gamma_traces.pdf) · [LaTeX source](companions/higher_gamma_traces.tex)
+
+For the complex cubic field of discriminant $-23$, [Theorem 1](companions/higher_gamma_traces.pdf#page=1) gives a proposed proof of algebraicity of the Bergeron–Charollois–García values for all allowed auxiliary primes at [17 finite moduli](companions/higher_gamma_traces.pdf#page=12). The 7,666 narrow ray classes count each class with its modulus. The moduli of norms 19 and 133 already occur in the sextic unit calculation below.
+
+* [Theorems 2 and 5](companions/higher_gamma_traces.pdf#page=2) allow two different lists of shifts. Equal first and second moments modulo 19 lead to integral trace differences through rank seven.
+* [Lemma 7 and Theorem 8](companions/higher_gamma_traces.pdf#page=10) use 6,678 pairs of six-element sets. They certify nonsingular systems of 322 and 3,306 equations at periods four and five. A simple isolated solution gives algebraicity without identifying its minimal polynomial.
+* [Proposition 10 and Theorem 11](companions/higher_gamma_traces.pdf#page=13) give explicit powers in a common number field and remove the auxiliary prime. [Proposition 12](companions/higher_gamma_traces.pdf#page=14) gives distribution relations for the complex values themselves.
+
+The general unit property, membership in the predicted ray fields and Artin action remain open for these new examples. The draft uses the earlier contour and gamma unit proofs below. Those arguments and the deductions here await external review and are outside Lean.
+
+From this directory with Python 3.11, python-flint 0.9.0, NumPy, SciPy and g++ with OpenMP run
+
+~~~bash
+python3 -IBO companions/verify_many_residues.py
+python3 -IBO companions/verify_transfer45.py
+python3 -BO companions/orbit45.py
+python3 -BO companions/verify_rank_six.py
+~~~
+
+[Section 7](companions/higher_gamma_traces.pdf#page=15) describes additional checks by [direct series](companions/verify_many_traces.py), [differentiation in complex balls](companions/audit_rank_six.py) and [full integer products in FLINT](companions/audit_rank_six_inverse.py). The [C++ verifier](companions/rank_six.cpp) checks the floating-point inverse proposal by exact integer arithmetic.
+
 ## Individual elliptic gamma units at period three
 
 [Elliptic gamma units in a ray class field of degree seventy-two](companions/period_three_units.pdf) · [LaTeX source](companions/period_three_units.tex) · [Polynomial data](companions/period_three_field.json)
