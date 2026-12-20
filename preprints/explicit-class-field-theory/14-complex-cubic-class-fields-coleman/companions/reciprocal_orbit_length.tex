@@ -31,16 +31,20 @@ of a tame cyclic extension over the base integers. Suppose
 the involution sends the unit to its inverse. How many
 factors in a product of conjugates suffice for additive
 generation? Write the degree as $2^h m$ with $m$ odd.
-For $m\ge4h+3$ the worst case is exactly
+For $m\ge\max(7,4h+1)$ the worst case is exactly
 $(m-1)/2$. A second argument lowers the sufficient
-threshold to $2h+O((\log h)^{3/2})$ for large $h$.
+threshold to $2h+O(\log h)$ for large $h$.
 For $m=1$ the answer grows linearly in $h$.
 The upper bound follows from a dichotomy for products of
 linear forms in an associated graded algebra. Either the
 Hilbert function dominates a row of Pascal's triangle, or
 one can isolate points by intersecting translates of a
 support. A lacunary series in characteristic three gives
-the logarithmic lower bound in the degree. We also classify
+the logarithmic lower bound in the degree. We realize prescribed truncated
+series in one or two components for even or odd inertia
+respectively. With two components and odd inertia order
+$e$, the worst local length is
+$\log_2 e-\log_2\log_2 e+O(1)$. We also classify
 a local obstruction in degree twelve and compute an exact
 integral defect in a wild family.
 \end{abstract}
@@ -69,8 +73,8 @@ For every tame extension and unit as above,
        h+\lfloor\log_2 m\rfloor,\
        h+\left\lceil\frac{m-1}{4}\right\rceil\right\}.}
 \]
-In particular $\ell(W)\le\max\{(m-1)/2,2h\}$ for $h\ge3$.
-For $m\ge4h+3$, or $h\ge3$ and $m\ge4h+1$, one has
+In particular $\ell(W)\le\max\{(m-1)/2,2h\}$ for $h\ge2$.
+For $m\ge\max(7,4h+1)$ one has
 \[
                         D(2^h m)=(m-1)/2.
 \]
@@ -80,11 +84,14 @@ of the base.
 \end{theorem}
 
 Section~\ref{sec:transition} gives a complementary estimate.
-When $L_0=\lfloor\log_2 m\rfloor$, one can replace the last
-two entries of the maximum by $h+4L_0^2+L_0$. A discrepancy
-estimate further reduces the added cost to $O(L_0^{3/2})$.
-Thus the half term is sharp even for $m$ just above twice $h$,
-up to an additive error of order $(\log h)^{3/2}$.
+One can replace the last two entries of the maximum by
+$h+2\lfloor\log_2 m\rfloor$. In particular the sharp
+formula also holds for
+$m\ge 2h+4\lfloor\log_2 h\rfloor+9$. The proof uses a
+change of generating coordinates to remove an exceptional
+line in a dual space. The endpoint $n=36$ in the first
+range is settled in Section~\ref{sec:36} using a sharp
+gap in the Hilbert function of Gorenstein algebras.
 
 \begin{theorem}\label{th:pure}
 For powers of two we have
@@ -128,6 +135,14 @@ The number of factors there is governed by a ternary digit
 sum. At $n=16$ the first three factors are necessary and
 sufficient in that family.
 
+Sections~\ref{sec:greedy} and~\ref{sec:lift} study how
+many factors the ramified directions alone can cost.
+The answer depends on the characteristic. An example in
+characteristic two achieves the general upper bound up to
+a bounded additive term, while in odd characteristic even
+the leading coefficient can be reduced. We prescribe the
+local expansion and prove integral generation at all primes.
+
 The length of a generating system is a classical invariant of
 finite-dimensional algebras. Markova \cite{Markova} studies
 bounds using dimension and degrees of minimal polynomials.
@@ -136,7 +151,13 @@ $n-1$, by strict growth until saturation. We exploit the
 inverse pairs in the generating system. The central step
 is Lemma~\ref{lem:split}, which applies to arbitrary
 finite-dimensional standard graded algebras with suitable
-products of linear forms vanishing. We also use the linear
+products of linear forms vanishing.
+Theorem~\ref{th:shadow} gives the full Kruskal--Katona
+inequalities under the same hypothesis. In the Gorenstein
+case Theorem~\ref{th:gap} shows that one additional generator
+beyond the socle degree $d$ raises the minimum dimension
+from $2^d$ to $5\cdot2^{d-2}$ for $d\ge2$.
+We also use the linear
 Kneser inequality of Mirandola and Z\'emor
 \cite[Theorem 3.3]{MZ} on the odd subgroup.
 
@@ -188,12 +209,176 @@ $R/(x)$ since $xy=0$. Hence
 with out-of-range coefficients zero. This proves both bounds.
 \end{proof}
 
-For context, the Eisenbud--Green--Harris problem asks for
-much more information about Hilbert functions in the presence
-of a regular sequence. Abedelfatah \cite{Abed} treats a
-regular sequence of products of linear forms. Here the
-specified pairs need only have no common projective zero.
-The elementary induction gives exactly the estimate we need.
+\subsection{Shadows and a sharp gap}\label{sec:gap}
+
+The binomial bound is the case $\dim R_d=1$ of a result
+that takes the whole dimension into account.
+For $0\le i\le d$ let $K_{d,i}(r)$ be the minimum number of
+$i$-sets contained in members of a family of $r$ distinct
+$d$-sets. Use zero when $r=0$ or $i$ is outside this range.
+By the Kruskal--Katona theorem \cite{KK} the minimum is attained by
+the first $r$ sets in colexicographic order, and all their
+shadows are initial segments of that order.
+In this order $B$ comes after $A$ when the largest
+element of their symmetric difference lies in $B$.
+
+\begin{theorem}\label{th:shadow}
+In the setting of Lemma~\ref{lem:split}, we have
+\[
+                  \dim R_i\ge K_{d,i}(\dim R_d).
+\]
+In particular the Hilbert function is the sequence of
+face numbers by cardinality of a simplicial complex.
+\end{theorem}
+\begin{proof}
+Induct on $d$ and then on $r=\dim R_d$, the cases
+$d\le1$ and $r=0$ being immediate. As in the proof of
+Lemma~\ref{lem:split}, choose a pair $x,y$ with $xy=0$ and
+$0<a=\dim xR_{d-1}\le\dim yR_{d-1}$. The ideal $(x)$ is
+$R/\operatorname{ann}(x)$ shifted up one degree. The quotient
+$R/(x)$ has dimension $r-a$ in degree $d$ and, since it maps
+onto $R/\operatorname{ann}(y)$, dimension at least $a$ in
+degree $d-1$. Consequently
+\[
+ \dim R_i\ge K_{d-1,i-1}(a)+
+        \max\{ K_{d,i}(r-a),K_{d-1,i}(a)\}.
+\]
+The right-hand side counts an actual shadow of $r$ sets,
+so is at least $K_{d,i}(r)$. Namely take the first $r-a$
+$d$-sets in colex order and adjoin the first $a$ $(d-1)$-sets
+with the same fresh vertex attached to each. The shadows avoiding
+the new vertex are nested initial segments, giving the maximum.
+Taking the first $\dim R_i$ sets at every size $i$ now
+gives the complex, since the consecutive levels are closed
+under taking shadows.
+\end{proof}
+
+For $r\ge1$ the bound is sharp for all $i$ simultaneously by killing
+variable squares and the monomials outside the downward
+closure of the first $r$ $d$-sets. For $r=\dim R_d\ge2$ the first two
+$d$-sets meet in $d-1$ elements, so $\dim R_i\ge\binom di+\binom{d-1}{i-1}$.
+
+This gives the quadratic Eisenbud--Green--Harris conclusion
+under a condition on the family of split quadrics as a whole.
+Abedelfatah \cite{Abed} treats a regular sequence of products
+of linear forms in arbitrary degrees. For quadratic monomial
+ideals see Caviglia, Constantinescu and Varbaro \cite{CCV}.
+We need no choice of a regular sequence from the pairs.
+For instance on a three-dimensional space over an infinite
+field take five linear forms in general position and pair
+consecutive ones around a pentagon. A functional vanishing
+on one endpoint of every edge vanishes on at least three
+forms. Yet among any three edges two share an endpoint,
+so the three displayed products have a common projective zero.
+
+\paragraph{A sharp gap for Gorenstein algebras.}
+For a graded algebra $A$ write $H_A(T)$ for its Hilbert
+series and compare series coefficientwise. Call $A$
+Gorenstein of socle degree $d$ if $A_d\simeq k$ is its top
+degree and products give perfect pairings in complementary
+degrees. Given a nonzero functional on the top degree of
+$R$, quotienting out the graded ideal of elements pairing
+to zero against every complementary element gives such
+an algebra. Inside a Gorenstein algebra $A$, for homogeneous
+$z\ne0$ the quotient $B_z=A/\operatorname{ann}(z)$
+is Gorenstein of socle degree $d-\deg z$, by pairing
+$a,b$ through $zab$.
+
+\begin{theorem}\label{th:gap}
+Let $A$ satisfy the hypotheses of Lemma~\ref{lem:split}.
+Suppose $A$ is
+Gorenstein of socle degree $d\ge2$. If $\dim A_1>d$, then
+\[
+ H_A(T)\ \ge\ (1+T)^d+T(1+T)^{d-2}.
+\]
+In particular $\dim A\ge 5\cdot2^{d-2}$. Equality in the
+series bound is attained over every field.
+\end{theorem}
+\begin{proof}
+Induct on $d$, the case $d=2$ being immediate.
+For $0\ne x\in A_1$ put $k_x=\dim\operatorname{ann}_1(x)$.
+Perfect pairing gives $\dim(A/(x))_{d-1}=k_x$.
+If $k_x\ge2$ for some $x$, the two-set case of
+Theorem~\ref{th:shadow} and Lemma~\ref{lem:split} yield
+\[
+ H_A=H_{A/(x)}+T H_{B_x}
+     \ge (1+2T)(1+T)^{d-2}+T(1+T)^{d-1}.
+\]
+Otherwise choose a prescribed pair $x,y$ with both entries
+nonzero. Then $k_x=k_y=1$, so $B_x$ and $B_y$ both have
+degree-one dimension $\dim A_1-1>d-1$. Induction and
+$H_A\ge T H_{B_x}+H_{B_y}$ give the claim.
+
+For equality take the Gorenstein algebra with Hilbert series
+$1+3T+T^2$ whose multiplication on $k^3$ is the standard
+dot product into degree two. For $i\ne j$ take the pairs
+$(e_i,e_j)$ and $(e_i+e_j,e_i-e_j)$. These satisfy the
+functional hypothesis even in characteristic two. Tensor
+with $d-2$ copies of $k[u]/(u^2)$, adding each new variable
+as its own partner. The pairings remain perfect and the
+series is $(1+3T+T^2)(1+T)^{d-2}$.
+\end{proof}
+
+
+\begin{corollary}
+Suppose $A$ is Gorenstein of socle degree $d\ge1$ and
+satisfies the hypotheses of Lemma~\ref{lem:split}.
+For $c=\dim A_1-d\ge0$ one has
+$\dim A\ge(3/2-2^{-c-1})2^d$.
+\end{corollary}
+\begin{proof}
+Put $\alpha(c)=3/2-2^{-c-1}$. The case $c=0$ follows
+from Lemma~\ref{lem:split}. Induct on $d$, starting in
+degree one where necessarily $c=0$. If all $k_x\le1$,
+use the same induction on $B_x,B_y$ as before, since
+both have the same excess $c$. Otherwise take $k_x\ge2$.
+Write $s=\dim(B_x)_1-(d-1)=c+1-k_x\ge0$.
+
+For any $R$ as in Lemma~\ref{lem:split} with $\dim R_u\ge r\ge1$ we have
+$\dim R\ge(2-2^{1-r})2^u$. Indeed for $r\le u+1$ the first
+$r$ colex $u$-sets are facets of a simplex on $u+1$
+vertices. Their downward closure misses just the subsets
+containing all $r$ omitted vertices, giving the bound by
+the shadow inequality. For $r>u+1$ one more set gives
+at least $2^{u+1}$ faces. Taking $u=d-1$, $r=k_x$ in
+$A/(x)$ and using induction on $B_x$ now gives
+\[
+ 2^{-d}\dim A\ge
+ \tfrac12\bigl(2-2^{s-c}+\alpha(s)\bigr)\ge\alpha(c).
+\]
+The last inequality follows by convexity of
+$2^{s-c}+2^{-s-1}$ on $0\le s\le c-1$, with equal endpoint values.
+\end{proof}
+
+\paragraph{Comparison with flag complexes.}
+For a flag doubly Cohen--Macaulay complex of dimension
+$d-1$ on more than $2d$ vertices, $d\ge2$, this recovers
+\[
+           h(T)\ge (1+T)^d+T(1+T)^{d-2}.
+\]
+Indeed, after extending to an infinite field, an Artinian
+reduction by linear parameters has Hilbert series $h(T)$
+and is level of socle degree $d$ \cite[p.~94]{Stanley}.
+The nonedges supply the pairs, since the face ideal is
+generated by their products and the reduction is Artinian.
+The degree-one dimension is the number of vertices minus
+$d$. Apply Theorem~\ref{th:gap} if the top is a line and
+Theorem~\ref{th:shadow} if it has dimension at least two.
+
+The flag case also follows from the link inequality of
+Park \cite[Proposition 1.1]{Park}. Indeed some link of
+a face of size $d-2$ is not a square. Otherwise, across
+each ridge of one facet there is a unique replacement
+vertex. The squares show that the $d$ replacements are
+pairwise adjacent, and flagness gives the whole boundary
+of a cross-polytope. Every ridge already lies in two
+facets, so connectedness of the facet graph excludes
+any other facet. A nonsquare link is a triangle-free
+doubly Cohen--Macaulay graph on at least five vertices,
+with $h(T)\ge1+3T+T^2$. Multiplying by $(1+T)^{d-2}$
+gives the bound. For the binomial bound and its equality
+case see \cite[Theorem 1.3]{Ath} and
+\cite[Theorem 4.4]{BK}.
 
 \subsection{The geometric unramified fibre}
 
@@ -594,45 +779,132 @@ quarter term equals $h$, already handled. Otherwise
 $(e-1)m'/4\ge\lfloor\log_2 e\rfloor$ suffices for that
 term as well.
 
-For $h\ge3$ and $m<4h+1$ both
+For $h\ge2$ and odd $m<4h+1$ both
 $\lfloor\log_2 m\rfloor$ and $\lceil(m-1)/4\rceil$ are
 at most $h$. For odd $m\ge13$,
 $\lfloor\log_2 m\rfloor\le\lfloor(m-1)/4\rfloor$,
 as follows by checking $13,15$ and the odd integer just
 above each higher power of two. Thus $m\ge4h+1$ suffices
 for the half term to dominate in this range. The smaller
-values in the sharp range follow by substitution.
+values in the sharp range follow by substitution,
+except for degree 36 treated in Section~\ref{sec:36}.
+
+\subsection{A gap for sign coordinates}
+
+Small weights annihilating low degrees also occur in the
+theory of trades in combinatorial designs. See Krotov
+\cite{Krotov} for volume gaps with two collections of
+blocks. Here the weights are arbitrary field elements.
+
+Assume the characteristic is odd. On a set of distinct sign
+vectors, say a weight annihilates degrees below $d$ if it
+sums to zero against every polynomial of total degree less
+than $d$. A nonzero such weight has support of size at least
+$2^d$. Splitting on a varying sign gives two nonempty parts
+annihilating degrees below $d-1$, by multiplication by the
+affine indicators. Induction from $d=0$ suffices.
+
+\begin{lemma}
+For $d\ge1$, if this support has size strictly less than
+$5\cdot2^{d-2}$, then it is a full $d$-cube. In particular $d$ of the signs
+take every pattern, each other sign is constant or a signed
+copy of one of them, and the weight is a nonzero scalar
+times the product of the $d$ signs.
+\end{lemma}
+\begin{proof}
+Put $t=2^d$ and write $t+r$ for the support size, $r<t/4$.
+Some $d$ signs $y_1,\ldots,y_d$ have nonzero product moment,
+since otherwise the support would have size at least $2t$.
+The total weights above the patterns $y$ are
+$a(y)=c\prod_i y_i$, $c\ne0$, by orthogonality of sign
+monomials. Thus every pattern occurs, and more than three
+quarters are singletons.
+
+For each coordinate $z$, let $\mu_z(y)$ be its weighted
+mean above $y$, dividing by $a(y)$. Testing $z$ times every
+monomial in $y$ of degree at most $d-2$ shows that
+$a(y)\mu_z(y)$ involves only sign monomials of degrees
+$d-1,d$. Thus $\mu_z$ is affine. The polynomial $\mu_z^2-1$
+has degree at most two and vanishes on more than three
+quarters of the cube. It therefore vanishes everywhere. Indeed a nonzero multilinear polynomial of degree $e$ is nonzero
+on at least $2^{d-e}$ points by fixing the variables outside
+one highest monomial. Comparing coefficients now shows
+that $\mu_z$ is constant or a signed coordinate, since the
+characteristic is odd.
+
+Subtract the weights $a(y)$ at the vectors of predicted
+signs $\mu_z(y)$, allowing new vectors. This preserves
+annihilation below $d$ since all predicted signs are affine.
+Singletons cancel. A fibre with $R_y>1$ support points
+leaves at most $R_y+1\le3(R_y-1)$ points, so the residual
+weight has support at most $3r<t$. It must vanish.
+\end{proof}
+
+\begin{corollary}\label{cor:sign}
+For a separating family of signs closed under cyclic shifts
+on $f$ points, if $2^d\le f<5\cdot 2^{d-2}$ and $d\ge3$,
+products through degree $d-1$ span all functions.
+\end{corollary}
+\begin{proof}
+Otherwise a nonzero dual weight annihilates degrees below $d$.
+Its support and all translates are cubes by the lemma.
+In binary coordinates they are affine subspaces over $\F_2$,
+and any two intersect in more than half their points. Hence
+they coincide. By transitivity $f=2^d$, and the cyclic shift
+acts on the free signs by a signed permutation. Its order,
+a power of two, is at most $2d<2^d$, a contradiction.
+\end{proof}
+
+The strict inequality in the lemma is necessary for
+$d\ge2$. Consider the five binary vectors
+\[
+          000,\quad 100,\quad 010,\quad 001,\quad 111
+\]
+with respective weights $2,-1,-1,-1,1$. They annihilate degrees below two
+even after changing bits to signs. Taking their product
+with the parity weight on $d-2$ new signs gives the
+claimed endpoint by factoring each monomial moment.
+
+\subsection{Low powers in a reciprocal pair}
+
+\begin{proposition}\label{pr:smallpowers}
+At one component put
+$S=\operatorname{supp}(u)\cup\operatorname{supp}(u^{-1})$
+for the exponents of a conjugate $u$ with nonzero linear
+coefficient and its inverse. In every characteristic $2S$ contains all $i<e$ with
+$0\le i\le8$. The cutoff eight is best possible.
+\end{proposition}
+\begin{proof}
+Write $v=u^{-1}$. Scale by reciprocal constants and
+rescale $t$ so $u_0=v_0=u_1=1$ and $v_1=-1$, writing
+subscripts for coefficients. For $1\le i<e$ let $a$ be the greatest element of $S$
+at most $i$. The truncations of $u,v$ through degree $i$
+are nonconstant and their product is one modulo $t^{i+1}$.
+Thus the sum of their degrees is at least $i+1$. In particular
+$a\ge(i+1)/2$. Repeated subtraction costs at most
+$\lfloor\log_2(i+1)\rfloor$ terms, which settles $i\le6$.
+
+Suppose $i=7$ or $8$ is missing from $2S$. We have
+$u_2+v_2=1$, so $0,1,2\in S$ and $i,i-1,i-2\notin S$.
+The bound on $a$ now gives $a=i-3$ and hence $3\notin S$.
+The coefficient of $t^3$ gives $u_2=v_2$, already impossible
+in characteristic two. Otherwise both equal $1/2$ and
+$u_4+v_4=-1/4$, excluding $i=8$. For $i=7$, the coefficient
+at five gives $u_4=v_4=-1/8$, so $[t^6]uv=-1/8$, a
+contradiction. Over $\F_5$ modulo $t^{10}$ one can take
+\[
+      u=1+t+3t^2+3t^4+t^6,\qquad v=u(-t).
+\]
+Here $uv=1$ and $9\notin 2S$.
+\end{proof}
 
 \subsection{The ramified power of two}
 
-Let $n=2^h$, $h\ge4$, $e=2^k>1$ and $f=2^a$. To
-save one factor, first suppose $a\ge3$. If the residue
-words require $a$ factors, equality in the binomial bounds
-forces their span with $1$ to have dimension $a+1$. Choose
-$a$ sign coordinates completing $1$ to a basis. Since
-they separate points, all $2^a$ sign patterns occur.
-An affine linear form in these coordinates taking values
-in $\{1,-1\}$ is constant or a signed coordinate. Indeed
-its square is one, so all pairwise products of its
-coefficients vanish by independence of the squarefree
-monomials in odd characteristic. Thus the shift permutes
-the chosen coordinates up to signs, since their images
-remain independent modulo constants. A signed permutation
-of two-power order on $a$ letters has order at most $2a$,
-as each cycle length is a power of two. This contradicts
-the required order $2^a>2a$.
-
-For $k\ge3$ we instead save in the nilpotent directions.
-At the chosen component both $u$ and $u^{-1}=ju$ have
-the same support, since $j$ sends $t$ to $-t$. The linear
-term forces a nonzero quadratic term. Degree seven costs
-at most two factors. Otherwise none of the terms in
-degrees five, six, seven is present. The truncation
-argument at seven forces degree four to occur, so degree
-three must be absent as well. But then the coefficient of
-degree six in $u\,ju$ is twice the product of the nonzero
-coefficients of degrees two and four, a contradiction.
-All lower degrees already cost at most two.
+Let $n=2^h$, $h\ge4$, $e=2^k>1$ and $f=2^a$. When
+$a\ge3$ we save one factor on the residue points by
+Corollary~\ref{cor:sign}. For $k\ge3$ we can instead save
+in the nilpotent directions. At $k=3$ this follows from
+Proposition~\ref{pr:smallpowers}.
 Inductively, if $i<2^k$ and $k>3$, the first projection
 in Lemma~\ref{lem:ram} leaves an exponent strictly below
 $2^{k-1}$. Thus at most $k-1$ factors suffice before
@@ -660,69 +932,410 @@ an entire coset. Multiplication thus fills degree three in
 at most three factors.
 
 This proves the upper bounds of Theorems~\ref{th:main}
-and~\ref{th:pure}. Substitution gives the tame upper
+and~\ref{th:pure} except for degree 36. Substitution gives the tame upper
 bounds in Theorem~\ref{th:small}.
 
-\section{A sharper transition for large degrees}\label{sec:transition}
+\section{The endpoint in degree thirty-six}\label{sec:36}
 
-The linear threshold of Theorem~\ref{th:main} is convenient
-in small degrees. For large $h$ the next result lowers the
-sufficient threshold from $4h+1$ to $2h+O((\log h)^{3/2})$.
-The idea is to encode the character indices by signed
-subset sums before imposing the pair relations. This
-keeps the number of variables logarithmic even when
-the restriction to the odd subgroup has large dimension.
+At $h=2,m=9$ the logarithmic term in Theorem~\ref{th:main}
+gives five, while the examples of Section~\ref{sec:labels}
+require four. We prove that four suffice. The point of the proof is
+to decide the endpoint without enumerating supports.
+A disjoint translate forces intersection counts that
+violate parity. In its absence the Gorenstein gap of
+Theorem~\ref{th:gap} leaves too few characters.
 
-Let $n=2^h m$ with $h\ge1$ and $m$ odd. Write $G=C_n$,
-let $j$ be the involution, and denote the subgroup of order $a$
-by $C_a$. Over an algebraically closed field $k$ of positive
-characteristic $p$, let $V$ be spanned by one and a separating,
-translation-invariant family of nowhere zero functions $w$ with
-$jw=w^{-1}$. Let $D(V)$ be the least $d$ with $V^d=k^G$.
+\paragraph{Ramified primes.}
+For odd inertia $e=3$ we need at most three factors on
+the twelve points and one more by Lemma~\ref{lem:ram}.
+For $e=9$ the four points cost at most two and the powers
+through eight cost two by Proposition~\ref{pr:smallpowers}.
+For $e=2,4$ the sign words on $18,9$ points cost at most
+$3,2$ respectively by Corollary~\ref{cor:sign}, which
+suffices. For $e=6,12,18$ the floor logarithms for the
+points and inertia add to four. For $e=36$, the
+truncation argument reduces an exponent at most $35$
+to one at most $17$ and then to one at most eight.
+Proposition~\ref{pr:smallpowers} finishes.
+
+\paragraph{Degree thirty-six at an unramified prime.}
+Write $G=\Z/36$, $j=18$ and $U=V|_{C_9}$.
+We allow $V$ to be spanned by one and any separating,
+translation-invariant family of nowhere zero functions
+$w$ with $jw=w^{-1}$. The case $\dim U=3$ was proved with
+$d=\max(3,4)=4$ in the two-frequency argument, independently
+of the stabilizer. For a family choose a generator
+nonconstant on some $C_9$-coset in that argument.
+Otherwise Lemma~\ref{lem:odd} gives
+$\dim U\ge5$.
+
+If $p=2$ or $3$, decompose $G$ into its $p$-primary
+factor and its complementary cyclic factor. The top-digit
+argument of Lemma~\ref{lem:odd} gives a character component
+of length at least three on $C_4$ for $p=2$, and at least
+seven on $C_9$ for $p=3$. In either case the component
+contains every function of the low base-$p$ digit and
+every function of the high digit, times its character.
+Its square therefore contains all functions on the
+$p$-primary factor times the squared character.
+On the complementary factor $C_9$ respectively $C_4$,
+the character support has size at least five respectively
+three, by the assumption on $U$ respectively separation
+and the three-point observation. Thus its double sum is
+full. Each supported character occurs in pure form by
+the Jordan flag. Multiplying by two such pure characters
+finishes in degree four.
+
+
+\paragraph{A support disjoint from its opposite.}
+Suppose some nonzero $H\in V$ satisfies $H\,jH=0$.
+Assume for contradiction that $V^4$ is proper.
+A nonzero functional annihilating $V^4$
+can be chosen to be an eigenvector for cyclic translation,
+so its coefficients $\lambda_x$ are all nonzero.
+Let $A=\operatorname{supp} H$, $s=|A|$,
+$A_g=A+g$, $c_g=|A\cap A_g|$, $D=A-A$ and
+$\Pi=\operatorname{Stab}(D)$. If $\Pi=C_9$, the full odd
+stabilizer argument already works in four factors.
+Indeed the three-dimensional case gives four directly, and
+in dimension at least five the odd restriction squares to
+the full space by the same block argument, since a proper
+block of size $3$ is already full and $1+2(5-1)=9$.
+Thus $|\Pi|\le3$. Every nonempty intersection of three
+translates of $A$ has size at least four, since $V$ interpolates
+on three points and the product of those three translates
+of $H$ times $V$ is killed by $\lambda$. A positive
+$c_g\le7$ could either be halved by Lemma~\ref{lem:half}
+or would already lie in a coset of size at most three,
+both impossible. Applying the same argument to $A$ gives
+$16\le s\le18$.
+
+For $g\notin D$, both $A$ and $A_{g+j}$ lie outside $A_j$,
+so $c_{g+j}\ge 3s-36$. For $s=16,17$ Kneser's addition theorem gives
+$|D|\ge 2|A+\Pi|-|\Pi|\ge 2s-1$, the last inequality
+using $|\Pi|=1$ or $3$ and rounding $|A+\Pi|$ up to a multiple of $|\Pi|$.
+On the other hand
+$s^2=\sum_g c_g\ge s+8(|D|-1)$.
+For $s=16$ we get $|D|=31$ and every positive $c_g$ with
+$g\ne0$ equals eight, contradicting $c_{g+j}\ge12$ at
+any missing $g\ne j$.
+
+For $s=17$, $|D|$ is $33$ or $35$ by symmetry.
+If $|D|=33$, the missing shifts have the form $j,j\pm t$
+with $c_{\pm t}\ge15$. Then $c_{2t}\ge13$ by intersection
+inside $A_t$. The total excess
+$\sum_{g\in D\setminus\{0\}}(c_g-8)$ is only $16$, so
+$2t=\pm t$ and $t$ has order three. Hence $\Pi=C_3$.
+The image of $A$ in $G/\Pi$ contains exactly one point of
+each involutive pair, and $A$ misses only one point above it.
+For $g\notin\langle t,j\rangle$ we have $8\le c_g\le9$.
+Indeed $\pm t$ consume at least fourteen of the sixteen
+units of excess, and $g,-g$ are distinct with equal counts.
+Thus the image and its translate by $g$ meet in exactly three
+points, since the original count differs from three times
+the quotient count by at most two. This is impossible at
+$g=2$. In fact, for a transversal $B$ of the involutive pairs
+in $\Z/2N$, one has
+\[
+             |B\cap(B+g)|\equiv N-g\pmod2.
+\]
+Writing $\epsilon_i=1$ on $B$, $-1$ elsewhere, this follows
+from $\prod_{i=0}^{N-1}\epsilon_i\epsilon_{i+g}=(-1)^g$.
+
+If $s=17$ and $|D|=35$, all $c_g$ for $g\ne0,j$
+equal eight. Fix one such $g$ and $P=A\cap A_g$.
+Choose $h$ so that the unique involutive pair missed by $A_h$
+meets $P$. Then $0,g,h$ are distinct modulo $j$, and
+$|P\cap A_h|+|P\cap A_{h+j}|=7$, so one of the counts
+is seven, since each positive count is at least four.
+This is impossible. Indeed three such translates
+are defined on fifteen common involutive pairs. The sum of
+the three pairwise agreement counts there is at most $24$.
+Each common pair contributes one agreement unless all three
+choices coincide, when it contributes three. Thus the triple
+intersection has size at most four.
+
+Finally let $s=18$. Here $G\setminus D=j+\operatorname{Stab}(A)$,
+so $\Pi=\operatorname{Stab}(A)$. If $|\Pi|=3$ then
+$c_2$ is a multiple of three in $[8,10]$, contradicting
+the parity rule. Hence $\Pi=1$, and $8\le c_g\le10$ for
+$g\ne0,j$ by complementarity.
+
+Whenever $c_g=8$, set $P=A\cap A_g$. On $P$ the space
+$V|_P$ has dimension at most four. Indeed it is totally
+isotropic for the nondegenerate diagonal form with entries
+$\lambda_x H(x)H(x-g)$, since $\lambda$ kills $V^4$.
+Every translate of $A$ meets $P$ in zero, four or eight
+points, by complementarity and the triple intersection bound.
+Any two distinct partitions into two fours so obtained
+split each other into twos. Otherwise two of their four-sets
+would share exactly three points. The two corresponding
+restrictions of translates of $H$ vanishing on those
+four-sets (using the complementary translates) would then
+be independent and vanish on the same three points, impossible
+by three-point interpolation.
+
+Form the ordinary real $8\times18$ sign matrix
+$T_{x,i}=2{\bf1}_{A_i}(x)-1$ for $x\in P$, $0\le i<18$.
+Its columns are constant or balanced, and any two are
+orthogonal or equal up to sign. Thus $64$ divides
+$\operatorname{tr}((T^tT)^2)$. In $TT^t$ the diagonal is
+$18$ and the off-diagonal entry at $x,y$ is $2c_{x-y}-18$,
+equal to zero at opposite parities and $\pm2$ at like
+parities by the parity rule. Writing $r$ for the number of
+even points of $P$ gives
+\[
+  0\equiv 8\cdot18^2+4(r(r-1)+(8-r)(7-r))\equiv8r^2\pmod{64}.
+\]
+Consequently $4\mid r$.
+
+For $g=4t$ with $1\le t\le8$, the even part of $A\cap A_g$
+has odd size by the parity rule on the even subgroup of order
+$18$. Thus $c_{4t}=10$, since $c_{4t}=8$ would contradict
+$4\mid r$. Its even part has size $1\bmod4$ because
+$c_{4t+j}=8$ and the two even counts sum to nine.
+Writing $b_i$ for the size of $A$ in residue $i\bmod4$,
+we have $b_{i+2}=9-b_i$ and
+\[
+   \sum_i b_i^2=18+8\cdot10=98,
+   \qquad (2b_0-9)^2+(2b_1-9)^2=34.
+\]
+Thus one of $b_0,b_1$ is $2$ or $7$. But the counts at
+$4t$ and $-4t$ on the even part agree, whence
+$b_0^2+(9-b_0)^2\equiv9+2\cdot4\equiv1\pmod8$.
+The same is true on the odd part, contradicting
+$2^2+7^2\equiv5\pmod8$.
+
+\paragraph{The five active frequencies.}
+Assume $G=\Z/36$, $p\nmid36$, $\dim(V|_{C_9})\ge5$,
+and that no nonzero $H$ in $V$ satisfies $H\,jH=0$.
+Let $S$ be the Fourier support of $V$.
+We have $|S\bmod9|\ge5$, and $|S|\ge7$. Indeed otherwise
+$36>2^5$ supplies a nonconstant grading by
+Lemma~\ref{lem:relation}. Some generator uses a nonzero
+grade, whose coefficient function is disjoint from its
+involutive translate by the monomial condition, giving
+such an $H$.
+
+Suppose $V^4$ proper. The functional hypothesis of
+Lemma~\ref{lem:split} holds, since a witness to failure
+would be nonzero on some generator orbit, supplying an $H$ as in Section~\ref{sec:split}.
+Thus the top degree of $R$ is five, since $36<2^6$.
+Choose a nonzero translation eigenfunctional on $R_5$
+and form the Gorenstein quotient of Section~\ref{sec:gap}.
+The ideal divided out is translation invariant. By
+Lemma~\ref{lem:split} at least five characters survive in
+degree one and at least ten in degree two. More than five
+in degree one would give dimension at least $5\cdot2^3=40$
+by Theorem~\ref{th:gap}, impossible.
+
+Pulling the functional back to $V^5=k^G$ gives nonzero
+coefficients at every point. It kills $V^4$, so $V^2$
+is totally isotropic for the resulting nondegenerate
+diagonal form. Hence $|2S|\le18$. Since the characters
+form a basis, $\dim R_2=|2S|-|S|$.
+In particular $|S|\le8$. Choose $0\ne z\in S$ whose class
+in degree one dies in the quotient. Every frequency in
+$(S+z)\setminus S$ dies in degree two, whence
+\[
+       |(S+z)\setminus S|\le 18-|S|-10\le1.
+\]
+The stabilizer of $S$ is trivial, as an even stabilizer
+leaves at most four indices modulo nine and no odd prime divides both
+$36$ and $|S|$. Thus the left side equals one and $|S|=7$.
+Reading each $\langle z\rangle$-coset in steps of $z$ shows
+that $S$ consists of whole cosets and one proper progression
+within a further coset. If there are no whole cosets then
+$|2S|\le13$. Otherwise the order of $z$ is at most seven.
+Orders two, four or six give at most four indices modulo
+nine, since a whole coset projects to at most half its size and
+the remaining progression to at most one, two or one
+indices respectively. Thus the order is three. Then $S$
+consists of two whole cosets and a singleton, whence $|2S|\le5\cdot3+1=16$.
+Both conclusions contradict $|2S|\ge |S|+10$.
+
+\section{A logarithmic error in the mixed bound}\label{sec:transition}
+
+The elementary threshold in Theorem~\ref{th:main} is convenient
+in small degrees. Here we lower the sufficient threshold to
+$2h+O(\log h)$ for large $h$. We will use the involution both
+to cut the group into cosets and to control the number of
+factors needed on the final coset. The key is that even
+\emph{one} exceptional direction in the Hilbert function
+argument still permits the full binomial estimate.
+
+\begin{lemma}\label{lem:pivot}
+Let $U$ on $c$ points be spanned by one and a separating
+family of nowhere zero coordinates $u$ closed under inversion.
+Call a functional on $U$ exceptional if it kills $1$ and
+satisfies $\varphi(u)\varphi(u^{-1})=0$ for every coordinate.
+If all exceptional functionals lie on a single line, then
+$U^{\lfloor\log_2 c\rfloor}$ is full.
+\end{lemma}
+\begin{proof}
+If zero is the only exceptional functional the result follows
+from Lemma~\ref{lem:split}. Otherwise choose a coordinate
+$q$ on which a nonzero exceptional functional does not vanish.
+Use $U'=U/q$ instead. It contains $1$ and $(U')^i=U^i/q^i$,
+so every dimension is unchanged. In its associated graded
+algebra $R$ put $y=[1/q]$ in degree one. Since
+$(1/q)^2=q^{-1}/q$ belongs to $U'$, we have $y^2=0$.
+In $R/(y)$ the classes of $u/q$ and $u^{-1}/q$ multiply
+to zero. Any functional on degree one vanishing on one
+entry of every pair pulls back under $u\mapsto[u/q]$ to
+an exceptional functional killing $q$. Hence it vanishes.
+Lemma~\ref{lem:split} thus applies to $R/(y)$ and to
+$R/\operatorname{ann}(y)$ when $y\ne0$. Indeed,
+$y^2=0$ makes the latter a quotient of the former. Let $d$ be the top
+degree of $R$. If $(R/(y))_d\ne0$, then $c\ge2^d$ immediately.
+Otherwise $(y)_d\ne0$, so $R/\operatorname{ann}(y)$ and
+$R/(y)$ are both nonzero in degree $d-1$. Each has
+dimension at least $2^{d-1}$. These dimensions add to $c$
+since multiplication by $y$ identifies the former with
+$(y)$ up to a degree shift.
+\end{proof}
+
+Write $G=C_{2^h m}$ and denote its subgroup of order $b$
+by $C_b$. Let $V$ be spanned by one and a separating,
+translation-invariant family of nowhere zero functions
+$w$ with $jw=w^{-1}$ over an algebraically closed field
+of positive characteristic $p$. Write $D(V)$ for the least
+$d$ with $V^d=k^G$.
 
 \begin{theorem}\label{th:transition}
-Set $s=(m-1)/2$ and $L=\lfloor\log_2 m\rfloor$. Then
+With $s=(m-1)/2$ and $L=\lfloor\log_2 m\rfloor$ one has
 \[
-                 D(V)\le\max\{s,\ h+4L^2+L\}.
+            D(V)\le\max\{s,\ h+2L\}.
 \]
 The same bound holds for the integral length in the tame case.
-In both assertions $4L^2+L$ can also be replaced by
-$O(L^{3/2})$ with an absolute implied constant.
 \end{theorem}
+\begin{proof}
+If Lemma~\ref{lem:split} applies to the inverse pairs we
+are done. Otherwise there is a nonzero $H\in V$ with
+$H\,jH=0$, as in Section~\ref{sec:split}. For a family,
+use the orbit of any generator on which the witnessing
+functional is nonzero.
 
-\begin{proof}[Proof of the explicit bound]
-We first work on the odd subgroup and then isolate cosets
-using the involution.
+\paragraph{The subgroup left after cutting.}
+For \emph{all} such $H$, let $A_H$ denote its support.
+Set
+\[
+ K=\bigcap_H\operatorname{Stab}(A_H-A_H),\quad
+ |K|=PM,\qquad P\text{ the }p\text{-part},\quad
+ F=[C_m:K].
+\]
+Indeed $K$ has odd order by Lemma~\ref{lem:half}.
+Every $A_H+K$ is still disjoint from its $j$-translate.
+In $G/K$ the projections of the $A_H$ have difference sets
+whose stabilizers intersect trivially, since each $A_H-A_H$
+is $K$-invariant. Thus for \emph{any} set of at least two
+points in $G/K$ some projected support admits a translate
+halving it with nonempty intersection.
 
-\paragraph{A grading with short representatives of its torsion.}
-Let $B\subset\Z/M_0$ contain zero and generate the group.
-For a nonnegative integer $a$ let $aB$ denote sums of $a$
-members, with repetitions allowed and $0B=\{0\}$.
-Choose a maximal subset $\Lambda\subset B$ with distinct subset
-sums. Then $l=|\Lambda|\le\lfloor\log_2 M_0\rfloor$.
-Every $b\in B$ is a signed sum of members of $\Lambda$. Otherwise
-adjoining $b$ would preserve distinctness. Choose such a vector
-$x_b\in\{-1,0,1\}^{\Lambda}$, using $x_0=0$ and the standard
-basis on $\Lambda$. Form the quotient $Q$ of $\Z^\Lambda$ by
-all rows
+Let $B\subset\Z/M$ be the character support of $V$ for $C_M$,
+and let $E\subset B$ consist of all indices occurring in some
+$H$ as above. In particular $E$ is nonempty. Each index of
+$B$ has a nonzero representative in $V$ transforming by
+the pure character of $K$, trivial on $C_P$. Project to
+the index and take successive differences along $C_P$
+until invariant. For indices in $E$ start with a suitable
+$H$, so the resulting support lies in $A_H+K$. In particular
+it is a union of $K$-cosets disjoint from its $j$-translate.
+
+\paragraph{One fixed product for the odd cosets.}
+Put $a=\lfloor\log_2 F\rfloor$. On $C_m/K$ use the joint
+halving property to reduce to a singleton with at most $a$
+factors. The translating elements are allowed to be in
+$G/K$. Lift the translations so that every support contains
+one chosen lift of the singleton. In each factor project
+onto a $C_M$-character that is nonzero at this point.
+Projection does not enlarge the support modulo $K$.
+We have constructed a product $Z$, nonzero at one point
+and supported on a single $K$-coset \emph{within} $C_m$.
+It has a fixed $C_M$-character, unchanged under translation.
+We use $Z=1$ for $F=1$.
+
+\paragraph{Reaching the character indices.}
+Let $N=\langle E-E\rangle\subseteq\Z/M$ and set $r=|N|$,
+$c=M/r$. We claim that every class modulo $N$ is reached by
+a sum of at most
 \[
-       x_a+x_b-x_c-x_d,\qquad a+b=c+d,\qquad a,b,c,d\in B .
+             v=\lfloor\log_2 c\rfloor
 \]
-The evaluation map sending each basis vector to its index
-induces a surjection $Q\to\Z/M_0$. Let $r$ be the rational
-rank of the rows, $T$ the torsion subgroup of $Q$, and $A$ the
-image of $T$ in $\Z/M_0$. We claim
+elements of $B$. Indeed, consider $U=V|_{C_c}$.
+Restriction sends $B$ onto its character support by translation
+invariance. For an exceptional functional $\varphi$ of
+Lemma~\ref{lem:pivot} and any generator $w$, consider
 \[
-                  4lr B\ \text{contains a translate of }A .
+          H(g)=\varphi\big((gw)|_{C_c}\big).
 \]
-Indeed choose $r$ independent rows $R_i$. A torsion class lifts
-to an integral vector in their rational span. Subtracting integer
-multiples of the $R_i$, we can take this vector to be
-$\sum_i t_i R_i$ with $|t_i|\le1/2$. Every entry is bounded
-in absolute value by $2r$, since the row entries have absolute
-value at most four. Adding the fixed vector with all entries
-$2r$ gives nonnegative entries of sum at most $4lr$. Evaluation
-and padding by zero give the claim.
+If nonzero it belongs to $V$ and satisfies $H\,jH=0$.
+If $\varphi$ is nonzero on a character of $U$, some such
+$H$ contains that frequency on $C_c$. Indeed choose $w$
+with that coefficient nonzero on $C_c$ and restrict $g$
+to $C_c$ in the display. Thus $\varphi$ is supported only
+at the image of $E$ modulo $N$, a singleton. Here we identify
+restriction to $C_c$ with reduction modulo $c$.
+The claim follows from Lemma~\ref{lem:pivot}.
+
+Put $b=h+a$. We will express every element of $\Z/M$
+as a sum using at least $b$ entries of $E$.
+When $r=1$, take $b$ copies of the unique element before
+correcting the class modulo $N$. When $|E|\ge3$, take
+$k=\max(b,(r-1)/2)$. Then $kE$ is a full coset of $N$.
+Indeed translate $E$ to a set $S$ containing zero. Adding
+$S$ gains at least two elements until the last step. To see
+this, suppose $X+S=X\cup\{x\}$ for a single new point.
+For each nonzero $s'\in S$ we have $x-s'\in X$. Otherwise
+$X+s'=X$ would make the singleton difference invariant by
+$s'$. Given $0\ne t\in S$, choose $0\ne s'\ne t$ in $S$.
+Then $x-s'+t\in X$, so $x+t\in X+S$. This makes $X+S$
+invariant under $S$ and hence full. This proves the claim,
+and another $v$ terms suffice for the desired class.
+
+If $|E|=2$ and $c>1$, take $k=\max(b,r-1)$ instead, since
+the difference of the two indices generates $N$. This leaves
+only $|E|=2$ and $c=1$. If the two indices are opposite,
+sums of signs of a generator reach every index in at most
+$(M-1)/2$ steps and can be padded by opposite pairs to a
+length between $b$ and $\max(b+1,(M-1)/2)$.
+
+Otherwise scale indices so $E=\{e,e+1\}$. Every circular gap
+between consecutive elements of $B$ has size at most $(M-1)/2$.
+Indeed a larger gap would put $B$ inside an interval of
+length at most $(M-1)/2$. Lift its indices to integers in
+such an interval with zero lifting to zero. A generator
+and its inverse on any $C_M$-coset are then inverse Laurent
+polynomials, since all exponents of their product lie in
+one interval of length $<M$ containing zero. Thus both
+are monomials. By separation a nonconstant character occurs,
+and projection onto it and its opposite in the inverse
+gives nonzero functions disjoint from their respective
+$j$-translates. This forces an opposite pair in $E$,
+a contradiction. Therefore $kE+B$ fills for
+$k=\max(b,(M-3)/2)$, since $kE$ consists of $k+1$
+consecutive indices or is full.
+In all cases each index is reached with at least $b$
+entries from $E$ and total length at most
+\[
+        \max\{(M-1)/2,\ b+\lfloor\log_2 M\rfloor\}.
+\]
+Indeed when $r,c\ge3$ we have
+$(r-1)+(c-1)\le(rc-1)/2$, and the first term in the
+maximum is needed only for $M\ge3$.
+
+\paragraph{Isolating a coset.}
+Choose such an expression and use the pure representatives
+on $K$ described above. Translate the first $b$ representatives
+from $E$ independently in $G/K$, using Lemma~\ref{lem:half}
+until the product is supported in one coset of $C_m$.
+This is possible since every individual difference-set
+stabilizer is odd, and $2^h F/2^b<2$. Translate remaining
+factors to preserve a surviving point. The product still
+transforms by the prescribed character on $K$. Translate
+$Z$ so its chosen nonzero point coincides with this point.
+Multiplication now leaves support in one $K$-coset, with
+a fixed shift in $C_M$-character.
 
 \paragraph{Two factors for the residue characteristic.}
 On any odd subgroup of order $PM$ with $P$ its $p$-part, decompose
@@ -757,159 +1370,31 @@ shift of the $C_M$-character index. Denote this cost by
 $\epsilon(P)=2$ for $P>1$ and $\epsilon(1)=0$, with zero shift
 in the latter case.
 
-\paragraph{The odd subgroup.}
-Write $m=P_0M_0$ with $P_0$ its $p$-part. Apply the grading
-construction to the character support $B$ of $V|_{C_m}$ on
-$C_{M_0}$, which contains zero and generates by separation.
-Let $D$ be the annihilator of $A$ in $C_{M_0}$.
-
-If $D$ is trivial, then $4lr B$ is the whole dual. Using pure
-characters followed by the two-factor construction, compensating
-in advance for its fixed shift, we can interpolate on $C_m$ in
-$4lr+\epsilon(P_0)\le4L^2$ steps. Here $l\le L-1$ if $P_0>1$.
-The dichotomy in Section~\ref{sec:split} gives $D(V)\le h+L$ or a nonzero
-$H\in V$ with $H\,jH=0$. For a family, take any generator on
-whose orbit the witnessing functional is nonzero. Apply the
-halving lemma to translates of the support of $H$ until at most
-one point remains, or until trapped on a coset of $C_m$. This
-takes at most $h+L$ steps, since $n/2^{h+L}<2$. Interpolate
-on the remaining coset and translate, as required.
-
-Suppose henceforth $D$ is nontrivial. Then $1\le l\le L$
-and $r\le l-1$, since full rank would make $Q$ torsion.
-Grade the indices $b$ by the images of $x_b$ in $Q/T$, a free
-abelian group. At a fixed point of $C_m$, weight the Fourier
-terms of a generator and its inverse by Laurent monomials of
-these grades. The two Laurent polynomials multiply to one because
-terms with the same sum of indices have the same grade,
-and the zero index has grade zero. Both are therefore monomials.
-Within each grade all indices restrict to the same character
-on $D$, since their differences belong to $A$. Translation by
-$D$ multiplies each graded coefficient by that character.
-Consequently each generator is a scalar times a character on
-each $D$-coset in $C_m$, and by translation on every $D$-coset
-in $G$.
-
-For a nontrivial character $\lambda$ of $D$ write $w_\lambda$
-for the corresponding projection. Then
+Apply this on the surviving $K$-coset to retain just
+one $C_M$-coset on which the previous product is nonzero.
+Both character shifts were fixed independently of the
+expression, so we obtain every character on a single
+$C_M$-coset. Translating proves fullness. In total, the
+two possible costs are
 \[
-             I_{w,\lambda}=w_\lambda(w^{-1})_{-\lambda}\in V^2
+  (M-1)/2+a+\epsilon(P),\qquad
+  h+2a+\lfloor\log_2 M\rfloor+\epsilon(P).
 \]
-is the indicator of the cosets where $w$ has character $\lambda$.
-Its support is disjoint from its $j$-translate, since $|D|$ is
-odd. Some indicator is nonzero by separation. The intersection $K$ of
-their individual translation stabilizers contains $D$ and has odd order since
-it omits $j$. They distinguish the cosets of $K$, since the
-family is translation-invariant. In fact equality of all
-indicator values at two points gives equality at all
-simultaneous translates, so their difference belongs to $K$. Put
-\[
-    [C_m:K]=F,\qquad |K|=PM,\qquad P\text{ the }p\text{-part}.
-\]
+The first, needed only for $M\ge3$, is at most $s$, since
+$a+\epsilon(P)\le F-1+P-1\le FP-1$. The second is at most
+$h+2L$, since $\epsilon(P)\le2\lfloor\log_2 P\rfloor$.
 
-\paragraph{Reaching the character indices.}
-Let $B_K\subset\Z/M$ be the character support on $C_M$ of $V$
-and let $E$ be the indices in $B_K$ nontrivial on $D$.
-Each $b'\in B_K$ has a nonzero representative in $V$ transforming
-under $K$ by the pure character $b'$. For zero take one.
-Otherwise project a generator onto the character and take
-differences under $C_P$ until invariant. For $b'\in E$ this
-construction uses only $K$-translates of $w_{b'|_D}$, so
-the representative is supported where $I_{w,b'|_D}=1$ by
-$K$-invariance of the indicator. Its support is thus disjoint from
-its $j$-translate. Also $E$ contains a pair $\pm a$. On a
-$C_M$-coset where $w$ has nontrivial $D$-character, the constant
-term of $ww^{-1}=1$ comes from opposite indices nontrivial on $D$.
-
-Set $N=\langle E\rangle$ and $c=M/|N|$. As $B_K$ generates
-$\Z/M$, $N$ surjects onto the dual of $D$. Restricting characters
-from $C_{M_0}$ to $C_M$ sends $B$ onto $B_K$ by translation
-invariance and character projection. Indeed a nonzero
-projected component on one coset can be translated to
-be nonzero on the subgroup itself. Restriction sends $A$ onto the
-annihilator of $D$ in $\Z/M$. Since $4lr B$ contains a
-translate of $A$, it follows that $N+4lr B_K=\Z/M$.
-Alternatively strict growth in the quotient by $N$ suffices
-in $c-1$ steps. Thus every index modulo $N$ is reached with
-at most $v=\min\{c-1,4lr\}$ members of $B_K$.
-
-To complete the index in $N$, put $R=\operatorname{ord}(a)\ge3$.
-Strict growth in $N/\langle a\rangle$ followed by signs $\pm a$
-uses at most
-$|N|/R-1+(R-1)/2\le(|N|-1)/2$ members of $E$. If necessary, add
-opposite pairs until the number first reaches or exceeds
-$h$. The final count lies between $h$ and
-$\max\{h+1,(|N|-1)/2\}$.
-
-\paragraph{Isolating a coset.}
-Translate $h$ of the representatives from $E$ independently in
-$G/K$ to cut down to at most $F$ cosets, using Lemma~\ref{lem:half}
-on their respective supports. If trapped earlier on a
-coset of the odd subgroup, its size is already at most $F$.
-Translate all remaining representatives to preserve one surviving
-point. Their product has the prescribed $K$-character. If more
-than one coset survives, choose an indicator distinguishing two
-of them and retain the smaller nonempty side, using the indicator
-or its complement. At most $\lfloor\log_2 F\rfloor$ such steps
-isolate one coset. Translate to any desired coset, and apply the
-two-factor construction there, compensating in advance for its fixed
-character shift. Thus every function is obtained in degree at most
-\[
-  2\lfloor\log_2 F\rfloor+v+\epsilon(P)+\max\{h+1,(|N|-1)/2\}.
-\]
-If the maximum is $h+1$, this is at most
-$h+2L+4L(L-1)+3\le h+4L^2+L$ since $L\ge1$.
-Otherwise $M\ge5$ and
-$v+(|N|-1)/2\le(M-1)/2$ since $v\le c-1$ and $|N|\ge3$.
-The remaining cost is at most $2(FP-1)$, giving a total at
-most $(FPM-1)/2=s$.
-
-Finally, by Section~\ref{sec:ram}, even tame inertia costs at most $\lfloor\log_2 n\rfloor$.
-For odd inertia $e>1$ apply the result on the residue points with
-$m'=m/e$ and add $\lfloor\log_2 e\rfloor$. This is absorbed by
-the logarithmic term since
-$\lfloor\log_2 m'\rfloor+\lfloor\log_2 e\rfloor
-\le\lfloor\log_2 m\rfloor$, or by the first term since
-$\lfloor\log_2 e\rfloor\le(e-1)/2\le(m-m')/2$ for odd $e$.
+Finally even tame inertia costs at most $h+L$. At odd
+inertia $e>1$ the cost $\lfloor\log_2 e\rfloor$ of
+Lemma~\ref{lem:ram} is absorbed by the change from $m/e$
+to $m$ in either term of the maximum.
 \end{proof}
 
-
-\begin{proof}[Improvement by discrepancy]
-The only quadratic cost above comes from rounding the
-$r$ coefficients of the independent rows simultaneously.
-For $l>0$, write an integral lift of a torsion element as
-$\sum_i t_iR_i$ with $0\le t_i<1$ by subtracting integer
-multiples of the rows. Form an $l$ by $l$ real matrix
-with columns $R_i^{\mathsf T}/4$, padding with zero
-columns. Its entries lie in $[-1,1]$. Apply the linear
-discrepancy bound of Alon and Spencer
-\cite[Theorem 13.2.2]{AS} to these matrix rows with
-target coordinates $2t_i-1$ and zero padding. Writing
-the resulting signs as $2b_i-1$ gives $b_i\in\{0,1\}$ with
-\[
-           \Big\|\sum_i(t_i-b_i)R_i\Big\|_\infty
-                    \le 2C\sqrt l
-\]
-for an absolute $C$. This is still an integral lift of
-the same class. Translating all these lifts by the same
-vector with entries $\lfloor 2C\sqrt l\rfloor$ now
-costs at most $4Cl^{3/2}$ summands. When $l=0$ the cost
-is zero. This replaces $4lr$ in the interpolation cost
-and in the minimum defining $v$. The alternative bound
-$v\le c-1$ still gives $s$ in the large-index case.
-All other costs beyond $h$ in the second branch are
-$O(L)$, including any extra factors at odd inertia.
-This proves the asymptotic assertion.
-\end{proof}
-
-To see the elementary threshold, fix $\delta>0$. For large $h$ and
-$2h+(8+\delta)(\log_2 h)^2\le m\le4h$ we have
-$\log_2 m\le\log_2 h+2$ and hence
-$h+4L^2+L\le(m-1)/2$. For larger odd $m$ use
-Theorem~\ref{th:main}. With discrepancy the same argument
-works for $m\ge 2h+C'(\log_2 h)^{3/2}$ and a sufficiently
-large absolute $C'$. The examples in Section~\ref{sec:lower}
-attain the half term throughout.
+Consequently $m\ge 2h+4\lfloor\log_2 h\rfloor+9$ suffices for
+equality in Theorem~\ref{th:main}. Indeed if $m\le4h$,
+then $L\le\lfloor\log_2 h\rfloor+2$, and for larger $m$
+the first bound suffices when $h\ge3$. The cases $h=1,2$
+in this new range already follow from the first bound.
 
 \section{Unramified examples at the bound}\label{sec:lower}
 
@@ -1340,6 +1825,502 @@ This proves both generation by Nakayama's lemma and
 absence of ramification above two. All odd primes are
 tame because the degree is a power of two. This completes
 the construction.
+
+\section{How many factors does a reciprocal pair need?}
+\label{sec:greedy}
+
+Let $u,v\in k[t]/(t^e)$ satisfy $uv=1$, with $[t]u\ne0$.
+Put $S=\operatorname{supp}(u)\cup\operatorname{supp}(v)$,
+using exponents in $[0,e-1]$. After projecting onto the
+individual monomials, the powers of $t$ supplied by at most
+$d$ factors have exponents in $dS\cap[0,e-1]$, since $0\in S$.
+We may scale by reciprocal constants and change the scale of
+$t$ so that $u_0=v_0=u_1=1$ and $v_1=-1$, writing subscripts
+for coefficients.
+
+\subsection{Gaps between successive choices}
+
+For $i<e$ let $r_0=i$. While $r_{j-1}>0$, choose the largest
+$a_j\in S$ with $a_j\le r_{j-1}$, and put
+\[
+       r_j=r_{j-1}-a_j,\qquad R_j=r_j+1,\qquad
+       z_j=R_{j-1}-2R_j=a_j-r_j-1\ge0.
+\]
+Here $R_0=i+1$. The inequality for $z_j$ follows from
+the truncation argument of Lemma~\ref{lem:ram}.
+Write $U_j,V_j$ for the parts of $u,v$ in degrees
+$(r_j,r_{j-1}]$. Each is nonzero, since the two degrees
+after truncation through $r_{j-1}$ are at most $a_j$ and
+sum to at least $r_{j-1}+1$. Their larger degree is $a_j$.
+
+\begin{lemma}\label{lem:threebands}
+Suppose three successive choices are defined and
+$z_j,z_{j+1}<R_{j+2}$. Then the characteristic is two
+and $U_jV_{j+1}=V_jU_{j+1}$ as polynomials.
+\end{lemma}
+\begin{proof}
+Write $A,B,C$ for $r_j,r_{j+1},r_{j+2}$ and $a,b,c$
+for $a_j,a_{j+1},a_{j+2}$. We have
+\[
+ a=A+x,\quad b=B+y,\quad 1\le x,y\le C+1,\quad
+ A=b+B,\quad B=c+C.
+\]
+In each of the three bands let $p_s,q_s$ be the leading
+coefficients of $U_s,V_s$. For any two of the bands we
+claim that $p_s q_l+q_s p_l=0$. Consider the larger of the
+degrees of the two cross products. It is at most the sum
+of the two chosen exponents and hence at most the original
+$i$. For the first two bands it exceeds both $2b$ and
+$a+B$, and is at most $a+b<2A+2$. Thus only those cross
+products can contribute. The corresponding bounds for the
+last two bands follow from $b+c<2B+2$. For the first and
+third bands the degree is at least $a+C+1>2b$ and at most
+$a+c<A+B+2$. This excludes all other products, including
+the first band times terms of degree at most $C$.
+The inverse identity therefore forces equal degrees and
+cancellation of the two leading coefficients in each case.
+The three nonzero ratios $p_s/q_s$ are pairwise negatives,
+so the characteristic is two.
+
+In fact the whole product of the first band with the
+second lies in $[A+B+2,a+b]$. All competing degrees lie
+outside it, since $2b<A+B+2$, $a+c<A+B+2$ and
+$2A+2>a+b$. This gives the polynomial identity.
+\end{proof}
+
+\begin{corollary}\label{cor:oddgreedy}
+In odd characteristic the number of terms used by the
+algorithm is at most $2+\log_\lambda(e/4)$, where
+$\lambda>2$ solves $\lambda^3=2\lambda^2+1$.
+\end{corollary}
+\begin{proof}
+If $l$ choices remain, the current value of $R$ is at
+least $4\lambda^{l-2}$. This follows for $l\le2$ by
+doubling. Otherwise the lemma gives
+\[
+ R_{j-1}\ge\min(2R_j+R_{j+2},\,4R_{j+1}+2R_{j+2}).
+\]
+Induction applies since $4\lambda+2\ge\lambda^3$.
+\end{proof}
+
+\subsection{The worst growth over all characteristics}
+
+\begin{proposition}\label{pr:uniformgreedy}
+In every characteristic, if $i<e$ is missing from $dS$
+for $d\ge1$, then
+\[
+                         i+1\ge d\,2^d/36.
+\]
+For each $d$ there is a reciprocal pair in characteristic
+two for which the first missing exponent before truncation is
+\[
+                1+(2^d-1)2^{1+\lfloor\log_2(d+1)\rfloor}.
+\]
+Thus the worst length over all pairs and fields is
+$\log_2 e-\log_2\log_2 e+O(1)$ as $e$ tends to infinity.
+\end{proposition}
+\begin{proof}
+Suppose $i\notin dS$. Then $r_d\ge1$. Write
+$H_j=R_j/2^{d-j}$ for $0\le j\le d$. These numbers are
+nonincreasing and at least two. Mark an index $j$ if
+$z_j\ge R_j/5$. At each marked step
+$H_{j-1}\ge(11/10)H_j$.
+
+\paragraph{A common displacement.}
+Let $a,\ldots,b$ be a run of unmarked steps of length
+$L\ge3$. At any three consecutive such steps we have
+$R_j<(11/5)^2 R_{j+2}$, so $z_j,z_{j+1}<R_{j+2}$.
+Lemma~\ref{lem:threebands} gives characteristic two and
+a common rational function $U_j/V_j$ for $a\le j<b$.
+We claim that there is a single $\delta>0$ with
+\[
+            a_j-\delta\in S\cap(r_j,r_{j-1}]
+                       \qquad(a\le j<b).
+\]
+If the two degrees differ, take their absolute difference,
+which is independent of $j$. For equal degrees and nonconstant
+ratio, subtract the common leading ratio $\gamma$ from
+$U_j/V_j$. The drop in degree from $a_j$ to
+$\deg(U_j-\gamma V_j)$ is the same positive integer for
+all $j$ and gives $\delta$.
+
+It remains to consider $U_j=\gamma V_j$. Truncate $u,v$
+through $r_{a-1}$, obtaining $U,V$, and put $D=U-\gamma V$.
+Then $\deg D\le r_{b-1}$ and $D$ contains terms of both
+parities. Indeed, if $\gamma\ne1$, degrees zero and one
+occur. If $\gamma=1$, the coefficients at two and three
+in $u+v$ are both one, by $uv=1$ in characteristic two.
+The identity
+\[
+             DV+\gamma V^2\equiv1\pmod{t^{r_{a-1}+1}}
+\]
+shows that $D V_j$ has only even degrees for $a\le j\le b-2$.
+Indeed all $D V_j$ lie in their respective bands
+$(r_j,r_{j-1}]$ since $\deg D\le r_{b-1}\le r_j$,
+and the product of $D$ with the remaining part of $V$ below
+these bands has degree at most $r_{b-1}+a_{b-1}=r_{b-2}$.
+Let $\delta$ be the drop from the degree of $D$ to its
+highest term of opposite parity. The analogous drop for
+$V_j$ exists and equals $\delta$, since otherwise the
+highest odd term in $DV_j$ would have just one contribution.
+In particular $\delta\le z_{b-2}<R_b$. For the last band
+we have $a_{b-1}-\delta>a_b$, since $a_{b-1}\ge a_b+r_b+1$.
+Thus the top $\delta+1$ degrees of $DV_{b-1}$ are above
+$\deg D+a_b$, the bound for $D$ times the remaining lower
+terms of $V$. Their odd coefficients again vanish, giving
+the same drop for $V_{b-1}$. This proves the claim.
+In particular $\delta\le z_{b-1}<R_{b-1}/5$.
+
+\paragraph{Length of a run.}
+Put $H=H_{a-1}$ and $t_0=b-1-\lceil\log_2 H\rceil$.
+If $t_0\ge a$, put $l=t_0-a+1$ and $q=d-t_0$.
+The common displacement gives $\delta<2^q/5$, and none
+of the $l+1$ integers
+\[
+             r_{t_0}+s\delta\qquad(0\le s\le l)
+\]
+lies in $qS$. Otherwise replacing $s$ of the $l$ choices
+by their smaller alternatives would give $i\in dS$.
+Start the greedy algorithm anew at $r_{t_0}+l\delta$.
+After $q-\lfloor\log_2\delta\rfloor$ choices, allowing
+zero padding, the remainder must exceed $l\delta$.
+Otherwise we can subtract its residue modulo $\delta$
+in at most $\lfloor\log_2\delta\rfloor$ more terms and
+reach one of the forbidden sums. By halving this gives
+\[
+       R_{t_0}+l\delta>
+         2^{q-\lfloor\log_2\delta\rfloor} l\delta
+         \ \ge\ 2^q l.
+\]
+Thus $H\ge H_{t_0}>4l/5$. Including the unused end of
+the run gives
+\[
+        L\le 5H/4+1+\lceil\log_2 H\rceil\le 11H/4.
+\]
+These inequalities also hold when $t_0<a$ or $L<3$,
+since $H\ge2$.
+
+Group the steps into runs of unmarked steps, possibly
+empty, each followed by one marked step if present.
+The successive initial values of $H$ have sum at most
+$11H_0$ by the geometric decrease. Including the marked
+steps costs at most $H/2$ per group. Consequently
+$d\le(11/4+1/2)11H_0<36H_0$, as desired.
+
+\paragraph{A binary example.}
+Use the classical pair of Cooper, Eichhorn and O'Bryant
+\cite[Theorem 5.1, $m=1$]{CEO}. We need the first gap
+in the iterated sumset of the union. Over $\F_2$ put $A=\sum_{j\ge0} t^{2^j}$,
+$u=1+A$ and $v=A/t$. Then $A+A^2=t$ gives $uv=1$.
+The available exponents are $2^j$ and $2^j-1$.
+For $i\ge d$ we have $i\in dS$ exactly when some integer
+in $[i,i+d]$ has binary digit sum at most $d$. Indeed,
+split powers of two to give exactly $d$ summands and
+subtract one from the requisite number of them.
+All $i<d$ are available using ones and zeros.
+
+Write $k=1+\lfloor\log_2(d+1)\rfloor$ and
+$M=(2^d-1)2^k$. All of $M+1,\ldots,M+1+d$ have digit
+sum greater than $d$. Every earlier interval of $d+1$
+consecutive nonnegative integers either contains $M$ or
+lies below it. In the latter case it contains a multiple
+of $2^{k-1}$, whose digit sum is at most $d$ since its
+quotient is less than $2^{d+1}-1$. This proves the claimed
+first gap. Both estimates have scale $d\,2^d$, giving the
+length assertion by inversion.
+\end{proof}
+
+\section{Prescribing ramified fibres globally}\label{sec:lift}
+
+Both constructions below allow the base field to vary.
+In each case we build the cyclic group using a radical
+extension of a cyclotomic field. A congruence at the
+prime divisors of the degree keeps the rotations distinct
+even when the roots of unity coalesce in reduction.
+
+\subsection{Realizing a single component}\label{sec:evenlift}
+
+\begin{theorem}\label{th:evenlift}
+Let $e=2b$ and let $k=\overline{\F}_p$ with $p\nmid e$.
+Every $w\in k[t]/(t^e)$ with nonzero linear coefficient and
+$w(t)w(-t)=1$ occurs in a totally ramified geometric fibre
+of a tame cyclic extension of degree $e$ with a unit satisfying
+\eqref{eq:gen}. A generator acts on $t$ by a prescribed
+primitive $e$th root.
+\end{theorem}
+\begin{proof}
+Choose a finite field $\F_r$ containing the coefficients
+and the prescribed root. Put $F=\Q(\zeta_{e(r-1)})$.
+Choose a place over $p$, unramified since $p\nmid e(r-1)$,
+and an $e$th root $\zeta$ reducing to the given one.
+Choose a rational prime $q$ unramified in $F$, prime to
+$2ep$, with $pq\equiv1\bmod e^4$. Put $T^e=pq$.
+Over $F$ this gives a cyclic extension of degree $e$ by
+Eisenstein at $p$.
+
+The difference $w-w^{-1}$ is odd, with linear coefficient
+$\delta=2[t]w\ne0$. Seek the parameter $t=T/(b\delta)$
+in the reduction, and put
+\[
+ X_i=\frac1b\sum_{\substack{1\le a<e\\a\ {\rm odd}}}
+               c_a(\zeta^iT)^a,\qquad c_1=1.
+\]
+At the chosen prime prescribe the remaining $c_a\in\cO_F$
+by requiring $X_0$ to reduce to $w(t)-w(t)^{-1}$.
+Also impose $c_a\equiv1\bmod e^2$. Both requirements
+are compatible since $p\nmid e$.
+At every prime dividing $e$, the value $pq$ has a local
+$e$th root congruent to one modulo $e^2$ by Hensel's lemma
+at one. Thus $T$ is congruent to an $e$th root of unity
+there modulo $e^2$. The sum of the odd powers of an
+$e$th root is zero except at $1,-1$, where it is
+$b,-b$ respectively. Hence all $X_i$ are integral and
+their reductions at these primes have support a single
+opposite pair of indices.
+
+In the completion of $F(T)$ at the chosen prime take
+$S_i^2=4+X_i^2$ with $S_i\equiv2w(0)\pmod T$.
+Here $w(0)=\pm1$. The local rotation $\sigma T=\zeta T$
+cycles the $S_i$, and $S_{i+b}=S_i$ by uniqueness. Set
+\[
+  L=F(T,S_i:i\in\Z/e),\qquad K=L^{\langle\sigma\rangle},
+             \qquad W=(S_0+X_0)/2 .
+\]
+Then $[L:K]=e$ and $W^2-X_0W-1=0$ makes $W$ an integral
+unit, with $jW=W^{-1}$. The chosen completion of $L$
+is that of $F(T)$ and the completion of $K$ is that of $F$,
+by the rotation. The reduction of $W$ modulo $p$ equals
+$w(t)$ by uniqueness of the root with constant term $w(0)$,
+since the derivative there is $2w(0)$.
+
+Above $p,q$, the orbit order contains
+$T=\frac12\sum_i\zeta^{-i}X_i$ locally, since
+$X_i=\sigma^i(W-jW)$. The power basis at either prime is
+maximal by Eisenstein. Adjoining the $S_i$ preserves
+maximality by their unit discriminants there, and the
+ramification is tame.
+At primes dividing $e$, any rotation preserving the
+reductions of the $X_i$ must preserve their two-element
+support, so only $j$ could be a nonidentity stabilizer.
+But if $j$ preserved the reductions of all conjugates of
+$W$, then every $X_i$ would reduce to zero. At all
+other primes outside $p,q$ the unit $T$ in the localized
+order and the distinct roots of unity rule out every
+nontrivial rotation. Interpolation as in Section~\ref{sec:lower}
+proves both integral generation and unramifiedness there.
+\end{proof}
+
+\subsection{Realizing prescribed series over number fields}
+\label{sec:binlift}
+
+For two components we can prescribe the entire geometric
+fibre, including the image of the generating unit. Thus the
+local possibilities all occur in number fields.
+
+\begin{theorem}\label{th:binary}
+Fix an odd $e\ge1$ and a prime $p\nmid e$. Let
+$k=\overline{\F}_p$ and take $w\in k[t]/(t^e)$ with
+constant term $c\ne0$, $c^2\ne1$, and, if $e>1$,
+linear coefficient $w_1\ne0$.
+There is a tame cyclic extension of number fields of degree
+$2e$ with a unit satisfying \eqref{eq:gen} whose geometric
+fibre at a prime over $p$ has two components with respective
+images
+\[
+                            w(t),\qquad w(t)^{-1}.
+\]
+A generator of inertia acts by the same primitive $e$th
+root on both parameters, and $j$ interchanges the components
+fixing $t$. Conversely these are all possible geometric
+fibres with inertia order $e$ in tame cyclic degree $2e$,
+up to choices of parameters.
+\end{theorem}
+\begin{proof}
+For the converse, choose an eigenparameter on one component
+when $e>1$ and transport it by $j$ to the other. The
+involution lies outside inertia since $e$ is odd. Together
+they generate the group. Thus $c^2=1$ would prevent
+separation of the two points, and $w_1=0$ for $e>1$
+would make all conjugates constant modulo $t^2$. Both
+are excluded by generation.
+
+\paragraph{Prescribing the inverse sums for $e>1$.}
+Choose a finite field $\F_r\subset k$ containing the
+coefficients of $w$ and take $F=\Q(\zeta_{e(r-1)})$.
+The prime $p$ is unramified in $F$, and the residue fields
+above it contain $\F_r$ by reduction of the roots of unity.
+Fix one such place $v$, and let $\zeta\in F$ have order $e$.
+Choose $\beta\in\cO_F$ by the Chinese remainder theorem with
+\[
+       \beta\equiv1\pmod{e^2},\qquad
+       \beta\equiv e(c+c^{-1})\pmod v .
+\]
+At the other primes above $p$ prescribe residue zero for
+odd $p$ and one for $p=2$. If $p$ is odd prescribe residue
+one at every prime above two. Thus $\beta$ is a unit at
+every dyadic prime, and $\beta^2-4e^2$ is a unit at every
+prime above $p$. At $v$ the latter assertion follows from
+$(c+c^{-1})^2-4=(c-c^{-1})^2$.
+
+The finitely many $\beta-2b$, $b\in\Z$, $|b|\le e$, are
+all nonzero. Choose a large rational prime $q$ unramified
+in $F$, distinct from $p$ and avoiding all their norms,
+with $pq\equiv1\bmod e^4$ by Dirichlet's theorem.
+Take $T^e=pq$. By Eisenstein's criterion at $v$ and
+$\zeta\in F$, the extension $F(T)/F$ is cyclic of degree
+$e$. Put
+\[
+   eY_i=\beta+\zeta^iT+\sum_{a=2}^{e-1} c_a(\zeta^iT)^a
+                    \qquad(i\in\Z/e),\qquad c_a\in\cO_F .
+\]
+In the fibre at $v$ write $t=T/(e w_1(1-c^{-2}))$.
+Prescribe the $c_a$ modulo $v$ to make $Y_0$ reduce to
+$w(t)+w(t)^{-1}$ in the truncated parameter. The choice
+of $\beta$ and the scale of $t$ give the required constant
+and linear coefficients.
+
+\paragraph{Separation at the remaining primes.}
+Impose $c_a\equiv1\bmod e^2$. At every prime dividing $e$,
+Hensel's lemma at one gives a local $e$th root of $pq$
+congruent to one modulo $e^2$, since the error has valuation
+at least four times that of the derivative. Thus $T$ is
+congruent to some $\zeta^b$ modulo $e^2$. Summing the
+geometric series before division by $e$ shows that the
+$Y_i$ are integral and reduce to a vector with one
+entry one and all others zero. Integrality elsewhere is
+immediate.
+
+We claim that at every prime the $Y_i$ do not all reduce
+to values in $\{2,-2\}$. This holds above $e$, and above
+$p,q$ it follows by reduction to $\beta/e$. Elsewhere
+$\sum_iY_i=\beta$ leaves only the primes dividing one
+of the $\beta-2b$. At these remaining primes impose
+$c_a\equiv0$ in the residue field. The reductions are
+then distinct since $T$ is a unit and $\zeta$ keeps its
+order. There are $e\ge3$ of them, proving the claim.
+
+\paragraph{Independence of the discriminants.}
+At one additional prime of $F$ split completely in $F(T)$,
+fix a prime above it and impose $c_a\equiv0$ for
+$2\le a<e-1$. Choose $c_{e-1}$ so that $Y_0$ is two plus
+a uniformizer modulo the square of the prime. This is
+possible over $F$ locally by splitting. For $i\ne0$ the
+reductions of $eY_i$ are those of
+\[
+              \beta+\zeta^iT+(2e-\beta-T)\zeta^{-i}.
+\]
+These numbers differ from $\pm2e$ since $T\notin F$ and
+$\zeta^i-\zeta^{-i}\ne0$ by oddness of $e$. Thus we
+need only exclude the prime divisors of the norms of the
+differences, the primes below all earlier congruences and
+the divisors of $2epq$. To obtain the split prime, take a
+large positive integer $M$ divisible by all excluded primes.
+The integer $M^e-pq$ has valuation one at $p$ and $q$, so
+it has a prime divisor outside the excluded list. The
+simple root $M$ lifts at any prime of $F$ over that
+divisor and all its rotations are available.
+
+All conditions on the $c_a$ hold simultaneously by the
+Chinese remainder theorem. At the specified prime of
+$F(T)$ precisely $Y_0^2-4$ has valuation one and all other
+$Y_i^2-4$ have valuation zero. Rotating this prime proves
+independence of the discriminants modulo squares.
+
+\paragraph{The local and global groups.}
+In $F_v(T)$ take $W_i$ to be the root of $Z^2-Y_iZ+1$
+reducing to $c$ modulo $T$. It exists uniquely by Hensel's
+lemma since the residue roots $c,c^{-1}$ are distinct.
+Put $L=F(T,W_i\mid i\in\Z/e)$. The local rotation
+$\sigma T=\zeta T$ cycles the $W_i$ by uniqueness.
+Independence gives an automorphism $j$ fixing $F(T)$ and
+inverting every $W_i$. These automorphisms commute and have
+coprime orders $e,2$, so $K=L^{\langle\sigma,j\rangle}$
+gives a cyclic extension of degree $2e$. Take $W=W_0$.
+The $W_i$ are integral units. At the selected prime, the
+completion of $L$ is $F_v(T)$ since $F(T)$ is dense there.
+The completion of $K$ equals $F_v$ since $F\subseteq K$
+and $\sigma$ fixes $K$. Thus the local degree is $e$,
+totally ramified. The two components are exchanged by $j$,
+which fixes $T$. Uniqueness of the simple root lifting
+$c$ in the reduction modulo $p$ gives exactly $w(t)$
+on the first component.
+
+\paragraph{The order at every prime.}
+The orbit algebra contains the $Y_i$ and hence
+$T=\sum_i\zeta^{-i}Y_i$. Above $p,q$, $\cO_F[T]$ is
+locally maximal by Eisenstein. All the quadratic steps
+adjoining $W_i$ have unit discriminant there, since all
+$Y_i$ reduce to $\beta/e\ne\pm2$. This gives the full
+local rings and the ramification indices over $F$ divide
+$e$ there.
+
+At any other prime, a nonidentity stabilizer of the reduction
+of the orbit algebra would contain $j$ or a nonidentity
+rotation. The first would force all $Y_i$ to reduce to
+$\pm2$. A rotation is impossible at primes dividing $e$
+by the single entry one, and elsewhere because $T$ is a
+unit and $\zeta$ keeps its order. The $2e$ distinct
+geometric evaluations on the orbit algebra therefore
+give the entire $2e$-dimensional fibre by interpolation.
+This proves integral generation and unramifiedness at
+all remaining primes.
+
+\paragraph{The unramified case $e=1$.}
+Set $y=c+c^{-1}$ and choose an odd prime $\ell\ne p$.
+For a sufficiently large multiple $m$ of $\ell-1$ choose
+a monic integer polynomial $Q$ of degree $m-2$ such that
+\[
+           P(X)=1+(X^2-4)Q(X)
+\]
+is Eisenstein at $\ell$, has $P(0)<0$ and vanishes at $y$
+modulo $p$. Indeed modulo $\ell$ prescribe
+$Q=(X^m-1)/(X^2-4)$, a polynomial by Fermat's theorem.
+Lift the constant term so $\ell^2\nmid P(0)$. Modulo $p$
+prescribe $Q(y)=-(y^2-4)^{-1}$, possible by taking
+$m-2>[\F_p(y):\F_p]$. Combine the conditions and increase
+the constant term of $Q$ by multiples of $p\ell^2$.
+
+Since $P(2)=1$, there is a real root $\theta\in(0,2)$.
+Put $K=\Q(\theta)$ and let $W$ solve $Z^2-\theta Z+1=0$.
+This gives a quadratic extension because the discriminant
+is negative at this real place. Also $P(\pm2)=1$, so
+$\theta^2-4$ is a unit. Thus $\cO_K[W]$ is maximal and
+the extension is unramified at every finite prime. The
+reduction $\theta\mapsto y$ of $\Z[\theta]$ extends to
+a reduction of $\cO_K$ into $k$ by lying over, giving
+the two specified values $c,c^{-1}$.
+\end{proof}
+
+\begin{corollary}\label{cor:binarylength}
+As $e$ tends to infinity through odd integers, the maximum
+local length in degree $2e$ at tame primes of inertia order
+$e$, even among global examples satisfying \eqref{eq:gen}, is
+\[
+                   \log_2 e-\log_2\log_2 e+O(1).
+\]
+\end{corollary}
+\begin{proof}
+Proposition~\ref{pr:uniformgreedy} gives the upper bound
+with at most one extra factor for a component indicator.
+Indeed the inertia projection of $W$ onto weight zero
+separates the two components. For the lower bound take the
+binary pair $u,v$ of that proposition and apply
+Theorem~\ref{th:binary} to $w=\alpha u$ for a primitive
+cube root $\alpha$ in $\F_4$. At each exponent $i\in S$
+the projections of $W,jW$ give
+$(\alpha u_i,\alpha^{-1} v_i)$ and its swap. They are
+independent since $u_i,v_i$ are binary and not both zero.
+Thus each component monomial of weight in $S$ already
+costs one factor. For $d\ge1$ this gives
+\[
+       \dim_k\bar N_d=2\,\#(dS\cap[0,e-1]).
+\]
+In particular the exact length at the selected prime is
+\[
+    \min\{d\ge1\mid 1+(2^d-1)2^{1+\lfloor\log_2(d+1)\rfloor}
+                         \ge e\}.
+\]
+\end{proof}
 
 \section{One local cubic in degree twelve}\label{sec:jets}
 
@@ -1887,7 +2868,7 @@ claimed. This completes the proof of Theorem~\ref{th:small}.
 
 Run \texttt{python3 -BO check\_orbit\_length.py} from this
 directory with Python 3.11. Only the standard library is needed.
-The proofs use no enumeration. The options \texttt{--m} and
+The options \texttt{--m} and
 \texttt{--four} accept odd parameters $m\ge5$ and $m\ge3$, respectively, for the
 constructions in degrees $2m$ and $4m$. Use
 \texttt{--family H M} for $2^h m$ with $h\ge2$ and odd
@@ -1915,17 +2896,62 @@ for the inclusive range of exponents $h$ in
 Section~\ref{sec:ternary}. This check divides power series
 over $\F_3$ and compares every exponent in each product space
 with the digit formula through saturation. It also checks
-reciprocity and the integral lift. These calculations are
-tests of the local formulas. They do not construct the
+reciprocity and the integral lift. Use \texttt{--binary D} to check the
+first gaps through product degree $D$ and every binary
+support up to the last of those gaps. The verifier also
+checks the cutoff of eight on normalized inverse pairs over
+small fields. These series calculations test the local formulas. They do not construct the
 global splitting fields.
+
+\paragraph{Independent check in degree 36.}
+The default run also tests Section~\ref{sec:36} in the
+single-orbit case $p\nmid36$, $\dim U\ge5$.
+Write $S$ for the Fourier support
+of $w$ in $\Z/36$ and $A=S\cup\{0\}$. This set generates
+the group, $dA$ is the support of $V^d$, and
+$|A\bmod b|=\dim(V|_{C_b})$ for each divisor $b$,
+by restriction of the character lines. In particular
+$|A\bmod9|\ge5$. Also $|A\bmod12|\ge5$. Indeed the
+restricted generators separate $C_{12}$, and $j$ still
+acts as the involution there. Four or fewer indices
+including zero would give a nonconstant grading by
+Lemma~\ref{lem:relation}, since $12>2^3$. Choose a
+restricted generator using a nonzero grade. At every
+point its weighted Laurent polynomial is a monomial whose
+grade changes sign under $j$. Thus two opposite nonzero grades
+occur and the coefficient function of each vanishes
+somewhere. Each requires at least two characters, impossible
+with at most three nonzero indices.
+
+A missing
+element of $4A$ can be taken to be a proper positive divisor
+$t$ of $36$, by multiplying the indices by a unit. Starting
+from $A=\{0\}$, append elements in increasing order and
+discard a branch as soon as $2A\cap(t-2A)\ne\varnothing$.
+At every retained node passing generation and both projection
+bounds, try $S=A$ and $S=A\setminus\{0\}$. Count unordered
+pairs with repetition from $S$ of equal parity at each sum.
+There must be a pair at zero and no nonzero sum with exactly
+one pair, since in $w\,jw$ opposite parities cancel and equal
+parities have nonzero multipliers $\pm1$ or $\pm2$.
+The counts before the pair test are
+\[
+\begin{array}{c|rrrrrrrr}
+t&1&2&3&4&6&9&12&18\\\hline
+\#A&5515&2415&3894&762&2019&4518&642&2364 .
+\end{array}
+\]
+Neither choice of $S$ ever survives. The routine
+\texttt{exclude\_fourth\_gap} in \path{check_orbit_length.py} implements this
+recursion without a cardinality cutoff.
 
 \paragraph{Questions.}
 Does $D(2^h)/h$ have a limit? The present bounds put any
 limit between $\log_3 2$ and $1$. What is the smallest
 odd threshold for equality $D(2^h m)=(m-1)/2$?
-In degree 36 the examples need four factors at the selected
-prime, while our general bound gives five. Do four always
-suffice? The sharp examples leave the base field free. Can one
+For odd characteristic can the base
+$\lambda$ in Corollary~\ref{cor:oddgreedy} be increased
+to three for optimal representations? The sharp examples leave the base field free. Can one
 obtain length asymptotic to $n/4$ keeping the base degree
 bounded? At wild primes of larger degree the inertia
 projections in Lemma~\ref{lem:ram} need not exist.
@@ -1933,21 +2959,52 @@ Is there still a linear bound with leading coefficient
 $1/4$ and a bounded additive error?
 
 \paragraph{Earlier proof.}
-The \href{https://github.com/ro-ai-labs/math/blob/970fef02b06e72e9014d39569ea9ae63a572c665/preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions/reciprocal_orbit_length.pdf}{previous version}
+The \href{https://github.com/ro-ai-labs/math/blob/970fef02b06e72e9014d39569ea9ae63a572c665/preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions/reciprocal_orbit_length.pdf}{earlier version}
 gives an independent $O(h^3)$ bound in degree $2^h$ and
 further estimates for small character spaces.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+
+\bibitem{Ath}
+C.~A.~Athanasiadis, \emph{Some combinatorial properties of
+flag simplicial pseudomanifolds and spheres},
+\href{https://arxiv.org/abs/0807.4369}{arXiv:0807.4369}.
+
+\bibitem{BK}
+J.~Browder and S.~Klee, \emph{Lower bounds for Buchsbaum*
+complexes}, \href{https://arxiv.org/abs/1002.1256}{arXiv:1002.1256}.
+
+\bibitem{CCV}
+G.~Caviglia, A.~Constantinescu and M.~Varbaro,
+\href{https://www.math.purdue.edu/~gcavigli/Articles-PDF/\%5BM12\%5D.pdf}{\emph{On a conjecture by Kalai}}, Theorem~2.1.
+
+\bibitem{KK}
+\emph{Kruskal--Katona theorem}, Encyclopedia of Mathematics,
+\url{https://encyclopediaofmath.org/wiki/Kruskal-Katona_theorem}.
+
+\bibitem{Park}
+S.~Park, \emph{Repeated Lefschetz-like decompositions for
+flag doubly Cohen--Macaulay simplicial complexes and gamma
+vectors of flag spheres},
+\href{https://arxiv.org/abs/2411.02390}{arXiv:2411.02390}.
+
+\bibitem{Stanley}
+R.~P.~Stanley, \emph{Combinatorics and Commutative Algebra},
+2nd ed., Birkh\"auser, 1996.
 
 \bibitem{Abed}
 A.~Abedelfatah, \emph{On the Eisenbud--Green--Harris conjecture},
 \href{https://arxiv.org/abs/1212.2653}{arXiv:1212.2653} (2012).
 
 
-\bibitem{AS}
-N.~Alon and J.~Spencer, \emph{The Probabilistic Method},
-\href{https://cs.nyu.edu/~spencer/sixsigma.pdf#page=1}{\S13.2,
-Theorem 13.2.2}, p.~239.
+\bibitem{CEO}
+J.~N.~Cooper, D.~Eichhorn and K.~O'Bryant,
+\href{https://arxiv.org/abs/math/0506496}{\emph{Reciprocals of binary power series}}, 2005, Theorem 5.1.
+
+\bibitem{Krotov}
+D.~S.~Krotov,
+\emph{On the gaps of the spectrum of volumes of trades},
+\href{https://arxiv.org/abs/1811.00015}{arXiv:1811.00015}.
 
 \bibitem{HIT}
 A.~Castillo and R.~Dietmann,

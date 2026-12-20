@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Check reciprocal orbit formulas by exact arithmetic with the standard library.
 
-Two families use odd parameters. A third uses ternary digit sums. The auxiliary support
-check assumes residue characteristic prime to n. Local tests include the
-cubic correction modulo p^2 and all sign words of the wild family at three.
+Two families use odd parameters. Other checks use binary and ternary digit
+sums. The auxiliary support checks assume residue characteristic prime to n.
+Local tests include the cubic correction modulo p^2 and all sign words of
+the wild family at three.
 """
 import argparse
 from collections import Counter
@@ -162,7 +163,7 @@ def sharp_start(h):
     """First odd part in the uniform sharp range of Theorem 1."""
     if h < 1:
         raise ValueError("the two-part must be nontrivial")
-    return 4 * h + (1 if h >= 3 else 3)
+    return max(7, 4 * h + 1)
 
 
 def length_bound(n):
@@ -174,29 +175,124 @@ def length_bound(n):
     if m == 1 and h >= 4:
         return h - 1
     log_m = m.bit_length() - 1
-    extra = min(max(log_m, (m + 2) // 4), 4 * log_m**2 + log_m)
-    return max(m // 2, h + extra)
+    extra = min(max(log_m, (m + 2) // 4), 2 * log_m)
+    # Theorem 1 also caps the contribution from the two-part at 2h
+    # for h >= 2. Section 6 proves the missing endpoint of this inequality.
+    return max(m // 2, h + (min(h, extra) if h >= 2 else extra))
 
 
 def check_bounds():
     """Check rounding, including all small odd parts and every threshold tested."""
     for h in (1 << k for k in range(12, 21)):
         log_cap = h.bit_length() + 1
-        m = 2 * (h + 4 * log_cap**2 + log_cap) + 1
+        m = 2 * (h + 2 * log_cap) + 1
         if m > 4 * h or length_bound(m << h) != m // 2:
             raise AssertionError(("large two-part", h, m))
     for h in range(1, 129):
         for m in range(1, 8 * h + 17, 2):
             n = m << h
             upper = length_bound(n)
-            if h >= 3 and upper > max(m // 2, 2 * h):
+            if h >= 2 and upper > max(m // 2, 2 * h):
                 raise AssertionError(("uniform bound", h, m, upper))
-            if m >= sharp_start(h) and upper != m // 2:
+            transition = 2 * h + 4 * (h.bit_length() - 1) + 9
+            if m >= min(sharp_start(h), transition) and upper != m // 2:
                 raise AssertionError(("sharp threshold", h, m, upper))
             if m == 1 and n + upper >= 2 * 3**upper:
                 raise AssertionError(("ternary obstruction", h, upper))
             if n <= 16 and upper > 3:
                 raise AssertionError(("small degree", n, upper))
+
+
+def exclude_fourth_gap(n):
+    """Enumerate possible supports missing a specified fourth sum in degree n=4m."""
+    if n % 8 != 4 or n % 3 or n // 4 < 9 or n // 3 <= 8:
+        raise ValueError("the two restriction estimates require n=4m, m odd >=9 and 3 | n")
+
+    def pairs(S):
+        counts = Counter((a + b) % n for a, b in combinations_with_replacement(S, 2)
+                         if a % 2 == b % 2)
+        return counts[0] > 0 and all(i == 0 or r >= 2 for i, r in counts.items())
+
+    def visit(A, B, t):
+        # A is increasing from 0, B = A+A, and t is outside B+B.
+        # The two-mode case on C_(n/4) is treated separately in the proof.
+        count = 0
+        if gcd(n, *A) == 1 and all(len({a % m for a in A}) >= 5 for m in (n // 4, n // 3)):
+            count = 1
+            if pairs(A) or pairs(A[1:]):
+                raise AssertionError((A, t))
+        for x in range(A[-1] + 1, n):
+            new = {(a + x) % n for a in A} | {2 * x % n}
+            C = B | new
+            if all((t - a) % n not in C for a in new):
+                count += visit(A + (x,), C, t)
+        return count
+
+    return {t: visit((0,), {0}, t) for t in range(1, n) if n % t == 0}
+
+
+def binary_pair(limit):
+    """Check all product supports of the binary series through the first gap at limit."""
+    if limit < 1:
+        raise ValueError("the last product degree must be positive")
+
+    def first_gap(d):
+        return 1 + ((1 << d) - 1) * (1 << (d + 1).bit_length())
+
+    size = first_gap(limit) + 1
+    # Compute v=1/u modulo t^size from the sparse coefficients of u.
+    powers = [1 << j for j in range((size - 1).bit_length())]
+    inverse = bytearray(size)
+    inverse[0] = 1
+    for i in range(1, size):
+        inverse[i] = sum(inverse[i - a] for a in powers if a <= i) % 2
+    exponents = {i for i, a in enumerate(inverse) if a}
+    if exponents != {i for i in range(size) if not (i & (i + 1))}:
+        raise AssertionError(("binary reciprocal support", limit))
+    support = exponents.union(powers)
+    # The projections on the two components are independent whenever
+    # a*u_i and a^(-1)*v_i differ in F4. Represent a and a^2 by 2 and 3.
+    for i in support:
+        if 2 * int(i == 0 or i in powers) == 3 * inverse[i]:
+            raise AssertionError(("projection at weight", i))
+
+    mask = (1 << size) - 1
+    reached = 1
+    for d in range(1, limit + 1):
+        previous = reached
+        for a in support:
+            reached |= previous << a
+        reached &= mask
+        missing = mask ^ reached
+        gap = (missing & -missing).bit_length() - 1
+        if gap != first_gap(d):
+            raise AssertionError(("binary first gap", d, gap, first_gap(d)))
+        # Recompute membership by sliding the digit test over [i, i+d].
+        actual = reached.to_bytes((size + 7) // 8, "little")
+        last = next((b for b in range(size, size + d) if b.bit_count() <= d), size + d)
+        for i in range(size - 1, -1, -1):
+            if i.bit_count() <= d:
+                last = i
+            if (actual[i // 8] >> (i % 8) & 1) != (last <= i + d):
+                raise AssertionError(("binary interval criterion", i, d))
+    print(f"Binary reciprocal pair: verified d=1..{limit} through exponent {size - 1}")
+
+
+def small_pairs():
+    """Enumerate normalized coefficients over small fields, solving uv=1 successively."""
+    for p, e in ((2, 16), (3, 12), (5, 10)):
+        gap = e
+        for free in product(range(p), repeat=e - 2):
+            u = (1, 1, *free)
+            v = [1]
+            for i in range(1, e):
+                v.append(-sum(u[i - j] * v[j] for j in range(i)) % p)
+            support = [i for i in range(e) if u[i] or v[i]]
+            square = {a + b for a in support for b in support}
+            gap = min(gap, next((i for i in range(e) if i not in square), e))
+        if gap <= 8 or (p == 5 and gap != 9):
+            raise AssertionError(("two-factor bound", p, gap))
+        print(f"All {p**(e - 2)} normalized pairs mod t^{e} over F_{p}, first gap={gap}")
 
 
 def ternary_fibre(h):
@@ -506,7 +602,14 @@ if __name__ == "__main__":
                         help="also check degree 2^H * M, H >= 2, M odd >= 3 (repeatable)")
     parser.add_argument("--ternary", nargs=2, type=int, default=(1, 16),
                         metavar=("FIRST", "LAST"), help="inclusive exponents h >= 1")
+    parser.add_argument("--binary", type=int, default=13, metavar="D",
+                        help="verify the first binary gaps through product degree D >= 1")
     args = parser.parse_args()
+    if args.binary < 1:
+        parser.error("require --binary D with D >= 1")
+    binary_pair(args.binary)
+    small_pairs()
+    print("Degree 36 candidates before the inverse-pair test:", exclude_fourth_gap(36))
     first, last = args.ternary
     if not 1 <= first <= last:
         parser.error("require 1 <= FIRST <= LAST")
