@@ -72,6 +72,22 @@ python3 -IBO companions/verify_pisot_reflection.py
 python3 -BO companions/verify_planar_single.py
 ```
 
+## One recurrence across the three embeddings
+
+[One recurrence for a cubic gamma value and its local measures](companions/cubic_moments.pdf) · [LaTeX source](companions/cubic_moments.tex)
+
+[Theorem 1](companions/cubic_moments.pdf#page=2) builds one power series over the cubic field. At one it gives the inverse of the negative base product in the complex embedding and exactly one in the real embedding. Taking a trace reduces the proposed complex identification to the single absolutely convergent rational sum $\sum_{n\ge0}d_n=1$. The sum remains unevaluated.
+
+[Theorem 2](companions/cubic_moments.pdf#page=5) determines boundedness of the local measures at degree-one primes of type $(1,2)$ and the exact convergence radius at a failed test. [Theorem 7 and Corollary 8](companions/cubic_moments.pdf#page=8) recover global unit orbits and the winding number. For the input $[v]$, varying the weights detects the obstruction already in the first derivative.
+
+[Theorems 9–11](companions/cubic_moments.pdf#page=10) compute differential transcendence degree modulo subdivision and prove exponential growth of the common denominators of the scaled power moments outside that subspace. [Corollary 12](companions/cubic_moments.pdf#page=17) shows that the generating function of the $d_n$ is differentially transcendental.
+
+The check uses python-flint 0.9.0. It verifies the finite covers and exact identities and compares the recurrence with an independent Lambert series. The quadratic residual at the complex place is below $5\cdot10^{-57}$.
+
+```bash
+python3 -BO companions/verify_cubic_moments.py
+```
+
 ## The least field of exponents for a special value
 
 [Which exponents are needed for a complex number?](companions/exponent_fields.pdf) · [LaTeX source](companions/exponent_fields.tex)
