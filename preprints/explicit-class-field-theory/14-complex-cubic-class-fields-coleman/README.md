@@ -10,27 +10,34 @@ This directory is a self-contained source package (zero source-level dependencie
 
 Let $L/K$ be cyclic of even degree $n$ and tame at every finite prime. Let $j$ be the involution and let $W$ be a unit satisfying $jW=W^{-1}$ and $\mathcal O_K[gW:g\in G]=\mathcal O_L$. Write $N_d$ for the $\mathcal O_K$-span of products of at most $d$ conjugates, including $1$.
 
+**Sharp range.** Write $n=2^h m$ with $m$ odd. For each fixed $h\ge1$ and all sufficiently large $m$, the maximum possible length is exactly $(m-1)/2$. For $h\ge3$, [Theorem 11](companions/reciprocal_orbit_length.pdf#page=13) gives this equality whenever $m\ge2C(h)+1$, where
+
+$C(r)=\min\{5\cdot2^r,20(r+1)(r+3)^2+5+r\}.$
+
+The theorem applies to each power of two dividing $n$. Take the smallest applicable upper bound below. In particular, degree $2^h$ requires at most $O(h^3)$ factors.
+
 | Degree | Sufficient $d$ for $N_d=\mathcal O_L$ |
 | --- | --- |
 | All even $n$ | $\max(3,\lfloor n/4\rfloor)$ |
 | $4\mid n$, $16\le n<32$ | $\lceil(n-1)/5\rceil$ |
 | $4\mid n$, $32\le n\le128$ | $\lceil(n-1)/6\rceil$ |
 | $4\mid n$, $n>128$ | $\lfloor n/8\rfloor$ |
+| $2^r\mid n$, $r\ge3$ | $\max(\lfloor n/2^{r+1}\rfloor,C(r))$ |
 
-[Theorem 1](companions/reciprocal_orbit_length.pdf) and [Theorem 9](companions/reciprocal_orbit_length.pdf#page=10) attain the first bound at every $n\equiv2\bmod 4$ from 14 and the last bound at every $n\equiv4\bmod 8$ above 128. The examples are unramified at every finite prime. The base fields can vary. The proofs use products of linear codes, integer relations among character indices and a logarithmic bound for the extra factors needed at tame primes.
+[Theorem 1](companions/reciprocal_orbit_length.pdf) and [Theorem 9](companions/reciprocal_orbit_length.pdf#page=10) attain the first bound at every $n\equiv2\bmod 4$ from 14 and the $\lfloor n/8\rfloor$ bound at every $n\equiv4\bmod 8$ above 128. The examples are unramified at every finite prime. The base fields can vary, and the involution can be taken to be complex conjugation at a real place of the base. The proofs use products of linear codes, integer relations among character indices and a logarithmic bound for the extra factors needed at tame primes.
 
 In degree twelve with wild ramification, four factors always suffice. An infinite family has $[\mathcal O_L:N_3]=9^4$ and $\mathcal O_L=N_3+\mathcal O_K W^4$.
 
-[Theorem 11](companions/reciprocal_orbit_length.pdf#page=13) extends the local calculation below to **every** residue field for tame inertia of order three in degree twelve. There are two types of quadratic defect. In either case $(\sigma W)^2/W$ fills the missing residue line for the generator $\sigma$ in the theorem.
+[Theorem 17](companions/reciprocal_orbit_length.pdf#page=17) extends the local calculation below to **every** residue field for tame inertia of order three in degree twelve. There are two types of quadratic defect. In either case $(\sigma W)^2/W$ fills the missing residue line for the generator $\sigma$ in the theorem.
 
 These are draft proofs over the base integers, independent of the Stark unit identifications and hypothesis (L). The following section treats the separate question of generation over $\mathbb Z$. The exact checks use only the Python standard library. Run them from `companions`.
 
 ```bash
 python3 -BO check_orbit_length.py
-python3 -BO check_orbit_length.py --m 9 15 21 --four 65 67
+python3 -BO check_orbit_length.py --m 9 15 21 --four 65 67 --family 3 81 --family 5 321
 ```
 
-The two arguments choose odd parameters for degrees $2m$ and $4m$. The program constructs the finite-field examples, computes span dimensions, checks both local corrections modulo $p^2$, and tests all 64 sign words above three in the wild family. The existence of number fields in the second tame family uses Hilbert irreducibility. The script checks the prescribed reductions.
+Use `--m` and `--four` for odd parameters in degrees $2m$ and $4m$. The repeatable `--family H M` option constructs the fibre at degree $2^h m$ for $h\ge2$ and odd $m\ge7$. The program computes span dimensions by separating the two frequencies, compares them with direct elimination in smaller cases, checks both local corrections modulo $p^2$, and tests all 64 sign words above three in the wild family. The existence of number fields in the second tame family uses Hilbert irreducibility. The script checks the prescribed reductions.
 
 ## How many factors of a Stark unit do we need?
 

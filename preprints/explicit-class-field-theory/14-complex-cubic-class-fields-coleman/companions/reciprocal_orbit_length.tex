@@ -8,6 +8,7 @@
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\C}{\mathbb C}
@@ -28,18 +29,19 @@
 Let a unit and its conjugates generate the ring of integers
 of a tame cyclic extension of even degree $n$ over the base
 integers. Suppose the involution sends the unit to its inverse.
-We bound the number of factors needed for additive generation
-by $\max(3,\lfloor n/4\rfloor)$. For $4\mid n$ and $n>128$
-the bound improves to $\lfloor n/8\rfloor$. We construct
-number fields unramified at every finite prime over their
-base fields attaining the first bound for all $n\equiv2\bmod4$
-from fourteen and the second for all $n\equiv4\bmod8$
-above 128.
-The upper bound uses a product theorem for linear codes at
-unramified primes and a logarithmic estimate for the cost of
-ramification. We determine a local cubic correction in degree
-twelve and give an infinite family with wild ramification
-in which one fourth power removes an index of $9^4$.
+Write $n=2^h m$ with $m$ odd. For each fixed $h$ and
+all sufficiently large $m$, the largest number of factors
+needed for additive generation is exactly $(m-1)/2$.
+We give an explicit range and construct examples unramified
+at every finite prime, with the base field allowed to vary.
+For $n=2^h$ we prove an $O(h^3)$ bound. The proof combines
+growth of products of linear codes with integer relations
+among frequencies and a Fourier argument on the index group.
+Tame inertia of order $e$ costs at most $\lfloor\log_2 e\rfloor$
+additional factors. In degree twelve we classify a local
+quadratic defect and give an infinite family with wild
+ramification in which one fourth power removes an index of
+$9^4$.
 \end{abstract}
 
 \section{How many conjugate factors are needed?}
@@ -74,9 +76,11 @@ For degrees divisible by four we have the refinements
 \]
 \end{theorem}
 
-Theorem~\ref{th:eighth} sharpens the second estimate to
-$\lfloor n/8\rfloor$ for $n>128$ and $4\mid n$, with
-equality attainable whenever $n\equiv4\bmod8$ in that range.
+Theorem~\ref{th:eighth} lowers the bound to $\lfloor n/8\rfloor$
+for $4\mid n$ above 128. More generally, if $n=2^h m$
+with $m$ odd, Theorem~\ref{th:tower} gives sharp length
+$(m-1)/2$ for $h\ge3$ once
+$m\ge 1+2\min\{5\cdot2^h,20(h+1)(h+3)^2+5+h\}$.
 \begin{theorem}\label{th:small}
 Under \eqref{eq:gen} three factors suffice for every tame
 cyclic extension of even degree through sixteen. In degree
@@ -122,7 +126,9 @@ order $e$. The linear part of the bound therefore comes from
 the unramified calculation. When four divides the degree,
 relations between sums of character indices force extra
 growth. We use this first in the space of conjugates and
-then in the space of pairwise products. The second sharp
+then in the space of pairwise products. Section~\ref{sec:tower}
+uses longer sums to isolate the odd part of the degree.
+The second sharp
 family uses Hilbert irreducibility to realize a prescribed
 ordering of inverse pairs. The last sections examine the
 limits of the cubic assertion.
@@ -965,12 +971,14 @@ $3+\lfloor\log_2 e\rfloor\le e$. For $f=4$ we have $e\ge33$ and
 $2+\lfloor\log_2 e\rfloor\le e/2$. This proves the upper
 bound in Theorem~\ref{th:eighth}.
 
-\subsection{Realizing a prescribed cyclic ordering}
+\subsection{Realizing a prescribed cyclic ordering}\label{sec:labels}
 
 The arithmetic Frobenius in Section~\ref{sec:lower} supplied
 the ordering of the inverse pairs. Here we arrange that
-\emph{every} such ordering is available. Write $n=4m$ for
-odd $m\ge7$ and put $M=2m$. Take a prime $p\equiv1\bmod M$
+\emph{every} such ordering is available. We give the construction also
+for the higher powers of two used in Section~\ref{sec:tower}.
+Write $n=Qm$ with $Q=2^r$, $r\ge2$, and $m\ge7$ odd.
+Put $J=Q/2$ and $M=Jm$. Take a prime $p\equiv1\bmod M$
 with $p>4M+1$ by Dirichlet's theorem and let
 \[
            g(X)=D_M(X)+pX,\qquad
@@ -1025,17 +1033,17 @@ $t$ retaining the full group. Fix one such $b$. Put $L$ equal to the splitting f
 The reduction of $F_b$ at $p$ is
 $(Z^M-\beta)(Z^M-\beta^{-1})$, with distinct roots.
 All these roots lie in $\F_p$ and $p$ splits completely in
-$L$. Put $\theta=\alpha^{(p-1)/M}$, $\zeta=\theta^2$.
+$L$. Put $\theta=\alpha^{(p-1)/M}$, $\zeta=\theta^J$.
 
 Label the roots of $F_b$ at a chosen prime over $p$ by
-$(a,v)\in\Z/m\times\Z/4$ according to their reductions
+$(a,v)\in\Z/m\times\Z/Q$ according to their reductions
 \[
-  w(a,0)=\alpha\zeta^a,\qquad w(a,1)=\alpha\theta\zeta^a,
-  \qquad w(a,v+2)=w(a,v)^{-1}\quad(v=0,1).
+  w(a,v)=\alpha\theta^v\zeta^a,\qquad
+  w(a,v+J)=w(a,v)^{-1}\qquad(0\le v<J).
 \]
 Translation by $(1,1)$ preserves the inverse pairing, so the
-full group contains an automorphism $\sigma$ acting this way. Its order is $4m$ and its
-involution translates by $(0,2)$, hence inverts each root.
+full group contains an automorphism $\sigma$ acting this way. Its order is $Qm$ since $m$ is odd, and its
+involution translates by $(0,J)$, hence inverts each root.
 Take $K=L^{\langle\sigma\rangle}$ and $W$ the root at $(0,0)$.
 
 The proof of Lemma~\ref{lem:collision} applies to $g+b$
@@ -1052,20 +1060,379 @@ at finite primes.
 The positions at $p$ are obtained by composing a fixed
 reduction with powers of $\sigma$. Here Frobenius is trivial.
 On the $m$ positions $(a,0)$ each translate has frequency
-$1$ or $-1$ in $\zeta^a$. Hence at least $(m-1)/2=\lfloor
-n/8\rfloor$ factors are necessary. In fact at this prime
+$1$ or $-1$ in $\zeta^a$. Hence at least $(m-1)/2$ factors are necessary. In fact at this prime
 the dimensions are
 \[
-                    \dim\bar N_1=9,\qquad
-                    \dim\bar N_d=\min(4m,4(2d+1))\quad (d\ge2).
+                    \dim\bar N_1=2Q+1,\qquad
+                    \dim\bar N_d=\min(Qm,Q(2d+1))\quad (d\ge2).
 \]
 Indeed projection in $a$ onto frequency one gives the
-four shifts of $(1,\theta,0,0)$ up to a common scalar.
-They span all four coordinates since $\theta^4\ne1$.
-The same holds for frequency minus one. Their products
-isolate the constant on each of the four sets and give
+cyclic shifts in $v$ of
+$(1,\theta,\ldots,\theta^{J-1},0,\ldots,0)$ up to a
+common scalar. They span all $Q$ coordinates. Indeed the
+polynomial $\sum_{i=0}^{J-1}(\theta X)^i$ has no common
+root with $X^Q-1$ since $(\theta X)^J=\pm\zeta\ne1$
+at any such root. The same holds for frequency minus one.
+Their products isolate the constant on each set and give
 all intervening modes, just as in Section~\ref{sec:lower}.
-This proves Theorem~\ref{th:eighth}.
+Taking $Q=4$ proves Theorem~\ref{th:eighth}.
+
+\paragraph{Prescribing a real place as well.}
+One may arrange that $j$ is complex conjugation at a real
+place of $K$. Here is an optional modification that works
+for every $Q$ above. Choose a real quadratic field $E$
+outside the finitely many subfields of $L$, so $LE/E$ still
+has the full pair-preserving group. Fix a real embedding
+and a unit $0<\epsilon<1$ there. For each conjugacy class
+choose a prime of $E$ away from $p$ and the discriminant of
+$F_b$ with that Frobenius class, by Chebotarev's theorem.
+Replace $g(X)+b$ by
+\[
+                        D_M(X)+\epsilon^s(pX+b)
+\]
+for a sufficiently large positive $s$ divisible by the orders
+of the residue multiplicative groups at those primes and
+above $p$. All chosen reductions are unchanged. Identifying
+roots by reduction at each chosen prime respects inverse
+pairs, so the new Galois group over $E$ meets every conjugacy
+class in the full pair-preserving group. It is the entire
+group. Indeed a proper subgroup misses a conjugacy class,
+since in the action on its cosets the average number of fixed
+points is one and the identity fixes more than one.
+
+Repeat the construction of $L,K,W$ over $E$ with this
+polynomial. The collision argument is unchanged by the
+unit factor. At the specified embedding all roots of the
+degree-$M$ polynomial lie in $(-2,2)$ by the alternating
+sign argument of Section~\ref{sec:lower}. Thus complex
+conjugation acts by inversion on all $2M$ roots. It equals
+$j$, and the fixed base $K$ has a real embedding.
+
+\section{Removing powers of two from the leading term}
+\label{sec:tower}
+
+In the two sharp families the length is a function of the odd
+part of the degree. This persists through every fixed power
+of two, with a uniform effective range. We write
+\[
+  C(r)=\min\{5\cdot2^r,\ 20(r+1)(r+3)^2+5+r\}
+              \qquad(r\ge3).
+\]
+
+\begin{theorem}\label{th:tower}
+Under the hypotheses of Theorem~\ref{th:quarter}, for
+\emph{each} divisor $Q=2^r$ of $n$ with $r\ge3$ we have
+\[
+            \boxed{\ell(W)\le
+             \max\{\lfloor n/(2Q)\rfloor,\,C(r)\}.}
+\]
+If $n=Qm$ with $m$ odd and $m\ge2C(r)+1$, the largest
+possible length is exactly $(m-1)/2$. It is attained with
+no ramification at any finite prime.
+\end{theorem}
+
+Thus for $n=2^r$ the length is $O(r^3)$.
+For fixed $r$ the leading coefficient in the degree is
+$2^{-r-1}$. These statements follow from the same argument.
+An integer grading on the character support that respects
+sums of $r+1$ terms forces rapid growth of products.
+In the absence of such a grading we give two ways to finish.
+The first rounds a real expression in the lattice of relations
+and is effective already for small $r$. The second detects
+a grading by ordinary complex Fourier analysis if the growth
+of the support stays slow for too long.
+
+\subsection{Translation and multiplication}
+
+\begin{lemma}\label{lem:halve}
+Let $C$ be cyclic of order $2^a$, $a\ge1$, with involution $j$,
+written additively. Suppose each of $A_1,\ldots,A_a\subset C$
+is nonempty and disjoint from its translate by $j$.
+One can translate the $A_i$ individually so that their
+intersection is a singleton.
+\end{lemma}
+\begin{proof}
+For any nonempty $P\subset C$ of size greater than one,
+and any one of the $A_i$, say $A$, some translate meets
+$P$ in between one and $|P|/2$ points. Otherwise all
+intersections $(A-c)\cap P$ for $c\in A-P$ would be
+nonempty and intersect pairwise. It follows that
+\[
+         (A-A)+(P-P)=(A-P)-(A-P)\subseteq A-A .
+\]
+Thus $A-A$ has a nonzero period. Every nontrivial subgroup
+contains $j$, contradicting $0\in A-A$ and $j\notin A-A$.
+Starting with $P=C$, apply the observation successively.
+After a singleton is reached the remaining translates can
+be chosen to retain it.
+\end{proof}
+
+We establish the unramified bound with the smaller constant
+$C(r)-r$. Fix $Q=2^r\mid n$ with $r\ge3$, and set
+\[
+           k_0=r+1,\qquad
+           d=\max\{\lfloor n/(2Q)\rfloor,C(r)-r\}.
+\]
+Suppose $V^d$ is proper, with $V$ as in
+Section~\ref{sec:code}. As in Proposition~\ref{pr:code}
+take a block of size $b$ with $U=V|_{\rm block}$ and
+$\St(U^d)$ scalar. For $1\le i\le d$ we have
+\begin{equation}\label{eq:block}
+   b-1\ge\dim U^d\ge 1+\lfloor d/i\rfloor(\dim U^i-1).
+\end{equation}
+Blocks of size one or two are already full by separation,
+so the inverse-pair argument in Proposition~\ref{pr:code}
+gives $\dim U\ge3$. Thus $b\ge2d+2>n/Q$, so $b$ is even. Put
+$L=\gcd(b,Q)=2^a$. Then
+\[
+            1\le a\le r,\qquad b\le L(n/Q)\le L(2d+1),
+                 \qquad 3\le\dim U .
+\]
+Indeed $b/L$ divides $n/Q$.
+
+The block is a regular cyclic set of order $b$ whose
+involution is $j$. We may have several orbits of restricted
+generators. They still separate the block and each generator
+is inverted by $j$. Write $b=P M$ with $P$ the full power
+of the residue characteristic $p$ in $b$, allowing $P=1$.
+Let $B\subset\Z/M$ be the character support of $U$, and
+$H$ the largest length on the $P$-part. Thus $B$ contains
+zero and generates $\Z/M$, and
+\begin{equation}\label{eq:digit}
+ |B|-1+H\le\dim U,\qquad
+ P\le2(H-1)\ \text{if }P>1 .
+\end{equation}
+The top-digit proof of Lemma~\ref{lem:graded} applies to
+each inverse pair. If every generator were independent of
+the top digit, separation would fail.
+
+A grading of order $k_0$ assigns integers $d_x$ to $x\in B$,
+with $d_0=0$, preserving all equalities of sums of $k_0$
+indices. Zero padding includes shorter sums.
+
+\begin{lemma}\label{lem:fast}
+No nonzero grading of order $k_0$ is possible on this block.
+\end{lemma}
+\begin{proof}
+Suppose such a grading exists. Apply the Laurent polynomial
+argument of Lemma~\ref{lem:relation} to a restricted generator
+with a nonzero grade. For some $u\ne0$ the two coefficient
+functions $H_+,H_-$ of grades $u,-u$ are nonzero and satisfy
+$H_\pm jH_\pm=0$. On a coset of the subgroup of order $L$
+where $H_+$ is nonzero, both are nonzero somewhere, since
+$j$ interchanges the opposite grades pointwise. Each support
+on this coset is disjoint from its translate by $j$.
+
+For every $-k_0\le i\le k_0$, take $k_0$ or $k_0-1$
+signs with sum $i$. There are at least $r\ge a$ factors.
+By Lemma~\ref{lem:halve} a product of translates of the
+corresponding $H_\pm$ restricts to a vector supported at
+just one point of the coset. Each factor is in $U$ because
+character projections preserve $U$. Shifting the product
+gives at least $L$ dimensions of grade $iu$. These spaces
+are independent for different $i$ because sums of $k_0$
+indices of different total grades are disjoint. Thus
+\[
+                     \dim U^{k_0}\ge (2k_0+1)L .
+\]
+Write $d=s k_0+t$ with $0\le t\le r$. We have
+$s\ge2r+1$ since $C(r)-r\ge(2r+1)(r+1)$ for $r\ge3$
+(the exponential inequality follows by induction).
+Kneser's inequality for the $s$ blocks of $k_0$ factors
+and the $t$ remaining factors gives
+\[
+   \dim U^d\ge 1+s((2k_0+1)L-1)+2t
+             =L(2d+1)+(s-1-2t)(L-1)\ge b ,
+\]
+a contradiction.
+\end{proof}
+
+\subsection{Rounding short relations}
+
+\begin{lemma}\label{lem:round}
+Let $B$ generate a finite abelian group, with $0\in B$ and
+$|B|=s+1$. Work in the free lattice on the $s$ nonzero
+elements. Suppose there are $s$ linearly independent
+relations $u_i-v_i$, where $u_i,v_i$ have nonnegative
+integer entries of sum at most $k_i$ each. Then every group
+element is a sum of at most $\sum_i k_i$ elements of $B$.
+\end{lemma}
+\begin{proof}
+Choose an integral lift $z$ of the element. Over the reals
+write
+\[
+                z-\sum_i v_i=\sum_i t_i(u_i-v_i).
+\]
+Subtract $\sum_i\lfloor t_i\rfloor(u_i-v_i)$ from $z$.
+This leaves another integral lift, now a sum of the
+convex combinations
+$\{t_i\}u_i+(1-\{t_i\})v_i$, where braces denote fractional
+part. Its entries are nonnegative and their sum has the
+required bound.
+\end{proof}
+
+Suppose first $C(r)=5Q$. Now $d\ge5Q-r$, so
+\eqref{eq:block} and $b\le L(2d+1)$ give $\dim U\le2L+1$.
+Write $s=|B|-1$. By Lemma~\ref{lem:fast}, the relations
+of length $k_0$ have rank $s$. We need to know how many
+of them can be taken to have length two.
+
+\begin{lemma}\label{lem:joint}
+The space of rational gradings of order two has dimension
+$u\le L/(a+1)$.
+\end{lemma}
+\begin{proof}
+First, on a cyclic group of order $L=2^a$, a nonzero
+function $F$ with $F\,jF=0$ has shift span of dimension
+at least $a+1$. In characteristic two this follows from
+the single Jordan block. A space of dimension at most $L/2$
+is fixed by $j$, and $L/2+1\ge a+1$.
+In odd characteristic choose such a function with smallest
+possible Fourier support. Multiply by a character to
+include zero in its support $S$. Both parities occur, so
+$S$ generates $\Z/L$. Its order-two relation matrix has
+full column rank. Otherwise weight the coefficients by
+a nonconstant grading as in Lemma~\ref{lem:relation}.
+The product with the involutive translate remains zero.
+The coefficient of highest degree in the weighted function
+therefore has product zero with its own translate, with
+strictly smaller support. This contradicts minimality.
+The determinant bound now gives $L\le2^{|S|-1}$, proving
+the claim.
+
+Choose a basis of rational gradings, clear denominators
+and combine them into a single grading with values in
+$\Z^u$. Its values span $\Q^u$. For each generator the
+multivariate Laurent polynomial at any point is again a
+unit, hence a monomial. Each nonzero vector grade that
+occurs therefore has its opposite, and its coefficient
+function has product zero with its involutive translate.
+Restrict to a coset of the subgroup of order $L$ on which
+the coefficient function is nonzero. Its shifts span at
+least $a+1$ dimensions by the claim. Distinct grades have
+disjoint character supports. There are at least $u$
+independent grades together with their opposites, and one
+constant direction. Hence $1+2u(a+1)\le\dim U\le2L+1$.
+\end{proof}
+
+Take $s-u$ independent pair relations and complete them
+by $u$ relations of length $k_0$. Lemma~\ref{lem:round}
+shows that all pure characters occur in degree at most
+$2s+(r-1)u$, since $U$ contains each pure character line
+in $B$. This gives the indicators of all fibres of the
+projection to the $M$-part. On each fibre the generators
+separate the $P$ points, so at most $P-1$ additional
+factors suffice by strict growth. By \eqref{eq:digit},
+$2s+P-1\le4L$. Consequently the total number needed is at most
+\[
+  4L+(r-1)\frac{L}{a+1}
+       \le 4Q+(r-1)\frac{Q}{r+1}
+       \le 5Q-r ,
+\]
+using monotonicity of $2^a/(a+1)$ and $r(r+1)\le2^{r+1}$
+for $r\ge3$. This contradicts properness.
+
+\subsection{Slow growth produces a grading}
+
+Suppose now that $d\ge20(r+1)(r+3)^2+5$. Here we do
+not impose a bound on $\dim U$. We use Fourier analysis
+to map $B$ to a short arc. This is related to rectification
+arguments in additive combinatorics \cite{GR}. We only need
+a nonconstant map preserving the short relations, and allow
+the map to identify indices.
+
+Set
+\[
+  R=r+3,\qquad S=2k_0 R,\qquad T=2RS,\qquad
+  f(i)=|iB|.
+\]
+Then $d\ge5(T+1)$. For $1\le i\le T$, multiplying the
+longest character space by the pure characters from $iB$
+gives $H f(i)\le\dim U^{i+1}$. In particular
+\begin{equation}\label{eq:slow}
+          f(T)\le M/2,\qquad i+1\le f(i)\le3Q(i+1).
+\end{equation}
+Indeed $H f(T)\le1+(b-2)/5$ by \eqref{eq:block},
+$H\ge P/2$ and $b\ge2d+2>12$. Thus generation gives
+strict growth from $f(0)=1$ through $T$. For the upper
+bound use $\lfloor d/(i+1)\rfloor\ge5d/(6(i+1))$ in
+\eqref{eq:block} and $b\le Q(2d+1)$.
+
+For $S\le i<2S$ consider the uniform probability measure
+$\mu$ on $iB$ in $\Z/M$. We now use \emph{complex}
+characters of this abstract index group, independently of
+the residue characteristic. With
+$\widehat\mu(\chi)=\sum_x\mu(x)\chi(x)$, Parseval for
+$\mu$ and its $R$-fold convolution gives
+\[
+ \sum_\chi|\widehat\mu(\chi)|^2=M/f(i),\qquad
+ \sum_\chi|\widehat\mu(\chi)|^{2R}\ge M/f(Ri).
+\]
+The second inequality uses Cauchy--Schwarz on the support.
+Since $Ri\le T$, subtracting the trivial character leaves
+at least $M/(2f(Ri))$ in the second sum.
+Hence for some nontrivial $\chi$,
+\[
+       |\widehat\mu(\chi)|^{2R-2}
+        \ge\frac{f(i)}{2f(Ri)}
+        \ge\frac1{6QR}\ge 2^{-2R+2}.
+\]
+The last inequality is $6(r+3)\le2^{r+4}$. Thus the
+Fourier coefficient has modulus at least $1/2$.
+
+Write $\chi(x)=\exp(2\pi i_{\C}\theta_x)$ with
+$-1/2\le\theta_x<1/2$, using $i_{\C}=\sqrt{-1}$.
+If $|\theta_x|<1/(2k_0)$ for all $x\in B$, the integers
+$M\theta_x$ give a nonzero grading of order $k_0$. Indeed
+two sums of $k_0$ angles that agree modulo one lie in the
+same open interval of length one. The grading is nonzero
+since $B$ generates. This contradicts Lemma~\ref{lem:fast}.
+Thus some $x\in B$ satisfies $|1-\chi(x)|\ge 2/k_0$.
+Comparing $iB$ and $iB+x$, both in $(i+1)B$, gives
+\[
+    \frac1{k_0}\le |1-\chi(x)|\,|\widehat\mu(\chi)|
+       \le\frac{2(f(i+1)-f(i))}{f(i)} .
+\]
+Iteration yields
+$f(2S)/f(S)\ge(1+1/(2k_0))^S\ge2^R=8Q$.
+This contradicts \eqref{eq:slow}, which gives a ratio
+less than $6Q$. The unramified bound follows.
+
+\subsection{Returning to the ring of integers}
+
+Put $D=\max\{\lfloor n/(2Q)\rfloor,C(r)\}$. Since
+$D\ge40$, $r\le D/10$ and $n\le Q(2D+1)$, we have
+$\log_2 n\le D/2$. This covers even inertia by
+Section~\ref{sec:ram}. For odd inertia $e>1$ the number
+$f=n/e$ of geometric points is still divisible by $Q$.
+If $e\le Q$, the unramified result just proved gives
+\[
+  d_0\le\max\{\lfloor f/(2Q)\rfloor,C(r)-r\}\le D-r
+\]
+since $e\ge3$. The extra cost in Lemma~\ref{lem:ram}
+is at most $r$. If $e>Q$, the first bound of
+Theorem~\ref{th:quarter} on the points gives
+$d_0\le\max(3,\lfloor f/4\rfloor)\le\lfloor D/2\rfloor$,
+since $f<2D+1$. The extra cost is at most $D/2$.
+This proves the upper bound. The examples of
+Section~\ref{sec:labels} supply the claimed equality.
+
+\begin{corollary}\label{cor:uniform}
+Under the hypotheses of Theorem~\ref{th:quarter},
+write $n=2^h m$ with $m$ odd. Then
+\[
+     \ell(W)\le
+       \max\{(m-1)/2,\lfloor\sqrt{5n}\rfloor\}.
+\]
+\end{corollary}
+\begin{proof}
+For $h\le2$ or $n\le320$ use
+Theorems~\ref{th:quarter} and~\ref{th:eighth}.
+Otherwise take the largest power of two $Q\le\sqrt{n/5}$
+that divides $n$. Then $Q\ge8$ and $5Q\le\sqrt{5n}$.
+Either $Q=2^h$, or $2Q>\sqrt{n/5}$, giving
+$n/(2Q)<\sqrt{5n}$. Apply Theorem~\ref{th:tower}.
+\end{proof}
 
 \section{One local cubic in degree twelve}\label{sec:jets}
 
@@ -1615,9 +1982,14 @@ Run \texttt{python3 -BO check\_orbit\_length.py} from this
 directory with Python 3.11. Only the standard library is needed.
 The proofs use no enumeration. The options \texttt{--m} and
 \texttt{--four} accept odd parameters $m\ge7$ for the
-constructions in degrees $2m$ and $4m$. The program builds
+constructions in degrees $2m$ and $4m$. Use
+\texttt{--family H M} for $2^h m$ with $h\ge2$ and odd
+$m\ge7$, passing $h,m$ as the two integers. The program builds
 the special fibres and computes successive dimensions by
-elimination. For the second construction it chooses $p$
+elimination. For the larger examples it separates the two
+frequencies, checks the ranks on the $2^h$ positions and
+adds mode indices. It compares with direct elimination for
+smaller degrees. For the second construction it chooses $p$
 so that $\beta$ is an $M$th power, testing the labelled
 roots, without asserting a particular Hilbert specialization.
 It tests the two local defects of Theorem~\ref{th:local}
@@ -1628,6 +2000,10 @@ characteristic prime to the degree. It enumerates the possible
 supports in the character group for each inertia order,
 rejecting a unique nonconstant contribution to $w\,jw$
 and checking the cubic span on the surviving supports.
+At $Q=8$, $C(3)=40$ so the first odd parameter in
+Theorem~\ref{th:tower} is $m=81$. At degree $648$ the
+default run checks both methods. They give dimensions
+$632$ and $648$ at product degrees $39$ and $40$.
 The proofs require no Stark unit tables.
 
 \paragraph{A comparison at the same odd parameter.}
@@ -1644,8 +2020,8 @@ consequence of the two sharp bounds.
 \paragraph{Questions.}
 The sharp examples leave the base field free. Can one obtain
 length asymptotic to $n/4$ keeping the base degree bounded?
-For degrees divisible by eight, can the coefficient $1/8$
-be improved again? Finally, at wild primes of larger
+For $n=2^h$, can one improve the $O(h^3)$ bound to $O(h)$?
+How small can the threshold in Theorem~\ref{th:tower} be? Finally, at wild primes of larger
 degree the inertia projections in Lemma~\ref{lem:ram} need
 not exist. Is there still a linear bound with leading
 coefficient $1/4$ and a bounded additive error?
@@ -1660,6 +2036,10 @@ A.~Castillo and R.~Dietmann,
 \bibitem{Dickson}
 \emph{Dickson polynomial}, Encyclopedia of Mathematics,
 \url{https://encyclopediaofmath.org/wiki/Dickson_polynomial}.
+
+\bibitem{GR}
+B.~Green and I.~Z.~Ruzsa, \emph{Sets with small sumset
+and rectification}, \href{https://arxiv.org/abs/math/0403338}{arXiv:math/0403338} (2004).
 
 \bibitem{Markova}
 O.~V.~Markova, \emph{Upper bound for the length of commutative

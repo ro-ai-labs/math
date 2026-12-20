@@ -8,7 +8,7 @@ cubic correction modulo p^2 and all sign words of the wild family at three.
 import argparse
 from collections import Counter
 from itertools import combinations, combinations_with_replacement, product
-from math import gcd
+from math import gcd, isqrt
 
 
 def supports(n, e):
@@ -158,15 +158,96 @@ def sharp_fibre(m):
     print(f"m={m}, p={p}, c={c}, ranks={ranks}")
 
 
-def four_fibre(layers):
-    """Build the four families of positions in §6 over a split prime field.
+def cutoff(r):
+    """The two independent sufficient cutoffs of Theorem 11."""
+    if r < 3:
+        raise ValueError("the cutoff requires r >= 3")
+    return min(5 * (1 << r), 20 * (r + 1) * (r + 3)**2 + 5 + r)
+
+
+def length_bound(n):
+    """Combine the tame estimates of Theorems 1, 2, 9 and 11."""
+    if n < 2 or n % 2:
+        raise ValueError("the degree must be positive and even")
+    result = min(n - 1, n // 2, max(3, n // 4))
+    if n % 4 == 0:
+        if n >= 16:
+            result = min(result, (n - 2) // 5 + 1)
+        if n >= 32:
+            result = min(result, (n - 2) // 6 + 1)
+        if n > 128:
+            result = min(result, n // 8)
+    r = 3
+    while n % (1 << r) == 0:
+        q = 1 << r
+        result = min(result, max(n // (2 * q), cutoff(r)))
+        r += 1
+    return result
+
+
+def check_bounds():
+    """Check rounding in the estimates, including the crossover of the cutoffs."""
+    for n in range(2, 1 << 16, 2):
+        odd = n // (n & -n)
+        if length_bound(n) > max(odd // 2, isqrt(5 * n)):
+            raise AssertionError(("uniform bound", n))
+    for h in range(3, 129):
+        q = 1 << h
+        c = cutoff(h)
+        if c - h < (2 * h + 1) * (h + 1) or c < 10 * h:
+            raise AssertionError(("grading threshold", h))
+        for odd in (2 * c + 1, 2 * c + 3, 4 * c + 1):
+            if length_bound(q * odd) != odd // 2:
+                raise AssertionError(("sharp threshold", h, odd))
+
+
+def projected_ranks(w, q, m, p, zeta):
+    """Decompose into modes on Z/m and eliminate on the q positions."""
+    # The shift by q fixes the q-coordinate. Use its two eigenvalues
+    # to recover the profiles of frequencies +1 and -1 independently.
+    n = len(w)
+    step = m * pow(m, -1, q)
+    ratio = pow(zeta, q, p)
+    inverse = pow(ratio, -1, p)
+    profiles = []
+    for sign, other in ((1, inverse), (-1, ratio)):
+        divisor = pow(pow(ratio, sign, p) - other, -1, p)
+        profile = tuple((w[(v * step + q) % n] - other * w[v * step % n]) * divisor % p
+                        for v in range(q))
+        basis = {}
+        for v in range(q):
+            insert(basis, profile[v:] + profile[:v], p)
+        if len(basis) != q:
+            raise AssertionError(("singular profile", q, m, sign))
+        profiles.append(profile)
+    if any((profiles[0][j % q] * pow(zeta, j, p)
+            + profiles[1][j % q] * pow(zeta, -j, p)) % p != w[j] for j in range(n)):
+        raise AssertionError(("projection", q, m))
+
+    # Each nonempty product can choose its position independently.
+    # Only the empty product contributes a shared scalar.
+    modes = {1, m - 1}
+    ranks = [1]
+    while True:
+        ranks.append(q * len(modes) + int(0 not in modes))
+        if len(modes) == m:
+            return ranks
+        modes |= {(a + b) % m for a in modes for b in (-1, 1)}
+
+
+def labelled_fibre(h, layers, *, direct=False):
+    """Build the labelled roots in §6 over a split prime field.
 
     Choose p so that beta is itself an M-th power. Any beta of order > 4
     works in the construction. This checks the fibre, not specialization.
     """
     if layers < 7 or layers % 2 == 0:
         raise ValueError("the odd part of n must be at least seven")
-    m, n = 2 * layers, 4 * layers
+    if h < 2:
+        raise ValueError("the exponent h must be at least two")
+    q = 1 << h
+    half = q // 2
+    m, n = half * layers, q * layers
     p = 5 * m + 1
     while next(prime_factors(p)) != p:
         p += m
@@ -177,35 +258,41 @@ def four_fibre(layers):
     theta = pow(alpha, (p - 1) // m, p)
 
     def label(j):
-        value = alpha * pow(theta, 2 * (j % layers) + j % 2, p) % p
-        return value if j % 4 < 2 else pow(value, -1, p)
+        value = alpha * pow(theta, half * (j % layers) + j % half, p) % p
+        return value if j % q < half else pow(value, -1, p)
 
     w = tuple(label(i) for i in range(n))
     if (len(set(w)) != n or any(w[j] * w[(j + m) % n] % p != 1 for j in range(n))
             or any(pow(x, m, p) not in (beta, pow(beta, -1, p)) for x in w)):
         raise AssertionError(("labelled roots", layers, p))
 
-    linear = {}
-    for j in range(n):
-        insert(linear, w[j:] + w[:j], p)
-    one = (1,) * n
-    basis = {0: one}
-    ranks = [1]
-    # Only the previous dimension increment can contribute new products.
-    frontier = [one]
-    while len(basis) < n:
-        before = set(basis)
-        for v in frontier:
-            for g in linear.values():
-                insert(basis, tuple(a * b % p for a, b in zip(v, g)), p)
-        frontier = [basis[j] for j in basis.keys() - before]
-        if not frontier:
-            raise AssertionError(("proper orbit algebra", layers, p, ranks))
-        ranks.append(len(basis))
-    expected = [1, 9] + [min(n, 4 * (2 * d + 1)) for d in range(2, n // 8 + 1)]
-    if ranks != expected:
-        raise AssertionError((layers, p, ranks, expected))
-    print(f"n={n}, p={p}, four sets of positions, ranks={ranks}")
+    projected = projected_ranks(w, q, layers, p, pow(theta, half, p))
+    expected = [1, 2 * q + 1] + [min(n, q * (2 * d + 1)) for d in range(2, layers // 2 + 1)]
+    if projected != expected or len(projected) - 1 > length_bound(n):
+        raise AssertionError((h, layers, p, projected, expected, length_bound(n)))
+    if direct:
+        linear = {}
+        for j in range(n):
+            insert(linear, w[j:] + w[:j], p)
+        one = (1,) * n
+        basis = {0: one}
+        ranks = [1]
+        # Only the previous dimension increment can contribute new products.
+        frontier = [one]
+        while len(basis) < n:
+            before = set(basis)
+            for v in frontier:
+                for g in linear.values():
+                    insert(basis, tuple(a * b % p for a, b in zip(v, g)), p)
+            frontier = [basis[j] for j in basis.keys() - before]
+            if not frontier:
+                raise AssertionError(("proper orbit algebra", layers, p, ranks))
+            ranks.append(len(basis))
+        if ranks != projected:
+            raise AssertionError(("direct vs projected", h, layers, p, ranks, projected))
+    print(f"n={n}={q}*{layers}, p={p}, direct={direct}, "
+          f"fibre length={len(projected) - 1}, bound={length_bound(n)}, "
+          f"last ranks={projected[-2:]}")
 
 
 def wild_span(signs, d, h):
@@ -346,11 +433,20 @@ if __name__ == "__main__":
                         help="odd parameters >= 7 for the sharp family")
     parser.add_argument("--four", nargs="+", type=int, default=(7, 9, 15, 33, 65),
                         help="odd parts >= 7 for degrees divisible by four")
+    parser.add_argument("--family", type=int, nargs=2, action="append", metavar=("H", "M"),
+                        help="also check degree 2^H * M, H >= 2, M odd >= 7 (repeatable)")
     args = parser.parse_args()
+    check_bounds()
     for m in args.m:
         sharp_fibre(m)
     for layers in args.four:
-        four_fibre(layers)
+        labelled_fibre(2, layers, direct=True)
+    for h in range(3, 6):
+        labelled_fibre(h, 7, direct=True)
+    for h in range(3, 7):
+        labelled_fibre(h, 2 * cutoff(h) + 1, direct=(h == 3))
+    for h, layers in args.family or []:
+        labelled_fibre(h, layers)
     print("n e nonempty generating pair_test deficient_N2 deficient_N3")
     for n in (12, 16):
         for e in range(1, n + 1):
