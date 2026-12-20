@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Check reciprocal orbit formulas by exact arithmetic with the standard library.
 
-The two families are generated from odd parameters. The auxiliary support
+Two families use odd parameters. A third uses ternary digit sums. The auxiliary support
 check assumes residue characteristic prime to n. Local tests include the
 cubic correction modulo p^2 and all sign words of the wild family at three.
 """
 import argparse
 from collections import Counter
 from itertools import combinations, combinations_with_replacement, product
-from math import gcd, isqrt
+from math import gcd
 
 
 def supports(n, e):
@@ -94,8 +94,8 @@ def insert(basis, row, p):
 
 def sharp_fibre(m):
     """Construct the fibre from m alone and span products by elimination."""
-    if m < 7 or m % 2 == 0:
-        raise ValueError("m must be odd and at least seven")
+    if m < 5 or m % 2 == 0:
+        raise ValueError("m must be odd and at least five")
     n = 2 * m
     p = 8 * m - 1
     while next(prime_factors(p)) != p:
@@ -158,47 +158,116 @@ def sharp_fibre(m):
     print(f"m={m}, p={p}, c={c}, ranks={ranks}")
 
 
-def cutoff(r):
-    """The two independent sufficient cutoffs of Theorem 11."""
-    if r < 3:
-        raise ValueError("the cutoff requires r >= 3")
-    return min(5 * (1 << r), 20 * (r + 1) * (r + 3)**2 + 5 + r)
+def sharp_start(h):
+    """First odd part in the uniform sharp range of Theorem 1."""
+    if h < 1:
+        raise ValueError("the two-part must be nontrivial")
+    return 4 * h + (1 if h >= 3 else 3)
 
 
 def length_bound(n):
-    """Combine the tame estimates of Theorems 1, 2, 9 and 11."""
+    """Sufficient product degree in the tame case, by the two explicit bounds."""
     if n < 2 or n % 2:
         raise ValueError("the degree must be positive and even")
-    result = min(n - 1, n // 2, max(3, n // 4))
-    if n % 4 == 0:
-        if n >= 16:
-            result = min(result, (n - 2) // 5 + 1)
-        if n >= 32:
-            result = min(result, (n - 2) // 6 + 1)
-        if n > 128:
-            result = min(result, n // 8)
-    r = 3
-    while n % (1 << r) == 0:
-        q = 1 << r
-        result = min(result, max(n // (2 * q), cutoff(r)))
-        r += 1
-    return result
+    h = (n & -n).bit_length() - 1
+    m = n >> h
+    if m == 1 and h >= 4:
+        return h - 1
+    log_m = m.bit_length() - 1
+    extra = min(max(log_m, (m + 2) // 4), 4 * log_m**2 + log_m)
+    return max(m // 2, h + extra)
 
 
 def check_bounds():
-    """Check rounding in the estimates, including the crossover of the cutoffs."""
-    for n in range(2, 1 << 16, 2):
-        odd = n // (n & -n)
-        if length_bound(n) > max(odd // 2, isqrt(5 * n)):
-            raise AssertionError(("uniform bound", n))
-    for h in range(3, 129):
-        q = 1 << h
-        c = cutoff(h)
-        if c - h < (2 * h + 1) * (h + 1) or c < 10 * h:
-            raise AssertionError(("grading threshold", h))
-        for odd in (2 * c + 1, 2 * c + 3, 4 * c + 1):
-            if length_bound(q * odd) != odd // 2:
-                raise AssertionError(("sharp threshold", h, odd))
+    """Check rounding, including all small odd parts and every threshold tested."""
+    for h in (1 << k for k in range(12, 21)):
+        log_cap = h.bit_length() + 1
+        m = 2 * (h + 4 * log_cap**2 + log_cap) + 1
+        if m > 4 * h or length_bound(m << h) != m // 2:
+            raise AssertionError(("large two-part", h, m))
+    for h in range(1, 129):
+        for m in range(1, 8 * h + 17, 2):
+            n = m << h
+            upper = length_bound(n)
+            if h >= 3 and upper > max(m // 2, 2 * h):
+                raise AssertionError(("uniform bound", h, m, upper))
+            if m >= sharp_start(h) and upper != m // 2:
+                raise AssertionError(("sharp threshold", h, m, upper))
+            if m == 1 and n + upper >= 2 * 3**upper:
+                raise AssertionError(("ternary obstruction", h, upper))
+            if n <= 16 and upper > 3:
+                raise AssertionError(("small degree", n, upper))
+
+
+def ternary_fibre(h):
+    """Expand W by division, then compare every product space with the digit test."""
+    if h < 1:
+        raise ValueError("the exponent h must be positive")
+    n = 1 << h
+    # In F_3[[t]], u(0)=0 and u-u^3=t. Solve (1+u)W=1-u directly.
+    u = bytearray(n)
+    w = bytearray(n)
+    w[0] = u[1] = 1
+    powers = []
+    for i in range(1, n):
+        if i % 3 == 0:
+            u[i] = u[i // 3]
+        if u[i]:
+            powers.append(i)
+        w[i] = (-u[i] - sum(w[i - a] for a in powers)) % 3
+
+    support = [i for i, c in enumerate(w) if c]
+    norm = bytearray(n)
+    for i in support:
+        for j in support:
+            if i + j >= n:
+                break
+            norm[i + j] = (norm[i + j] + (-1)**(j % 2) * w[i] * w[j]) % 3
+    if not w[1] or norm[0] != 1 or any(norm[1:]):
+        raise AssertionError(("tangent or reciprocity", h))
+
+    # Integer lift of W(t)-W(-t) with linear term -t and even higher coefficients.
+    lift = [0] * n
+    lift[1] = 3
+    for a in powers:
+        for b in powers:
+            if a + b <= n:
+                lift[a + b - 1] -= 4
+    if lift[1] != -1 or any(lift[::2]) or any(c % 2 for c in lift[2:]):
+        raise AssertionError(("integer lift", h))
+    if any((lift[i] - 2 * w[i]) % 3 for i in range(1, n, 2)):
+        raise AssertionError(("reduction of lift", h))
+
+    # The tame projections isolate precisely the nonzero coefficients.
+    # Shift the previous support by each exponent, truncating at t^n.
+    # One byte per exponent allows a direct comparison with ternary digit sums.
+    digits = bytearray(n + h)
+    for i in range(1, len(digits)):
+        digits[i] = digits[i // 3] + i % 3
+    mask = (1 << (8 * n)) - 1
+    reached = 1
+    ranks = [1]
+    for d in range(1, h + 1):
+        previous = reached
+        for a in support:
+            reached |= previous << (8 * a)
+        reached &= mask
+        ranks.append(reached.bit_count())
+        predicted = digits[d:d + n].translate(bytes(int(s <= 2 * d) for s in range(256)))
+        actual = reached.to_bytes(n, "little")
+        if actual != predicted:
+            i = next(i for i in range(n) if actual[i] != predicted[i])
+            raise AssertionError(("product support", h, d, i, actual[i], digits[d + i]))
+        first_gap = actual.find(b"\x00")
+        expected_gap = 2 * 3**d - 1 - d
+        if first_gap != (expected_gap if expected_gap < n else -1):
+            raise AssertionError(("first gap", h, d, first_gap, expected_gap))
+        if (ranks[-1] == n) != (n + d < 2 * 3**d):
+            raise AssertionError(("length threshold", h, d, ranks))
+        if ranks[-1] == n:
+            print(f"n=2^{h}, p=3, tame fibre length={d}, ranks={ranks}")
+            return ranks
+    raise AssertionError(("incomplete ternary orbit algebra", h, ranks))
 
 
 def projected_ranks(w, q, m, p, zeta):
@@ -236,13 +305,13 @@ def projected_ranks(w, q, m, p, zeta):
 
 
 def labelled_fibre(h, layers, *, direct=False):
-    """Build the labelled roots in §6 over a split prime field.
+    """Build the labelled roots of the second unramified family over a split prime field.
 
     Choose p so that beta is itself an M-th power. Any beta of order > 4
     works in the construction. This checks the fibre, not specialization.
     """
-    if layers < 7 or layers % 2 == 0:
-        raise ValueError("the odd part of n must be at least seven")
+    if layers < 3 or layers % 2 == 0:
+        raise ValueError("the odd part of n must be at least three")
     if h < 2:
         raise ValueError("the exponent h must be at least two")
     q = 1 << h
@@ -267,7 +336,7 @@ def labelled_fibre(h, layers, *, direct=False):
         raise AssertionError(("labelled roots", layers, p))
 
     projected = projected_ranks(w, q, layers, p, pow(theta, half, p))
-    expected = [1, 2 * q + 1] + [min(n, q * (2 * d + 1)) for d in range(2, layers // 2 + 1)]
+    expected = [1, 2 * q + 1] + [min(n, q * (2 * d + 1)) for d in range(2, max(2, layers // 2) + 1)]
     if projected != expected or len(projected) - 1 > length_bound(n):
         raise AssertionError((h, layers, p, projected, expected, length_bound(n)))
     if direct:
@@ -429,13 +498,22 @@ def split_cubic(p):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--m", nargs="+", type=int, default=(*range(7, 22, 2), 33),
-                        help="odd parameters >= 7 for the sharp family")
-    parser.add_argument("--four", nargs="+", type=int, default=(7, 9, 15, 33, 65),
-                        help="odd parts >= 7 for degrees divisible by four")
+    parser.add_argument("--m", nargs="+", type=int, default=(*range(5, 22, 2), 33),
+                        help="odd parameters >= 5 for the first family")
+    parser.add_argument("--four", nargs="+", type=int, default=(3, 5, 7, 9, 15, 33, 65),
+                        help="odd parts >= 3 for degrees divisible by four")
     parser.add_argument("--family", type=int, nargs=2, action="append", metavar=("H", "M"),
-                        help="also check degree 2^H * M, H >= 2, M odd >= 7 (repeatable)")
+                        help="also check degree 2^H * M, H >= 2, M odd >= 3 (repeatable)")
+    parser.add_argument("--ternary", nargs=2, type=int, default=(1, 16),
+                        metavar=("FIRST", "LAST"), help="inclusive exponents h >= 1")
     args = parser.parse_args()
+    first, last = args.ternary
+    if not 1 <= first <= last:
+        parser.error("require 1 <= FIRST <= LAST")
+    for h in range(first, last + 1):
+        ranks = ternary_fibre(h)
+        if len(ranks) - 1 > length_bound(1 << h):
+            raise AssertionError(("ternary fibre exceeds bound", h, ranks))
     check_bounds()
     for m in args.m:
         sharp_fibre(m)
@@ -444,7 +522,8 @@ if __name__ == "__main__":
     for h in range(3, 6):
         labelled_fibre(h, 7, direct=True)
     for h in range(3, 7):
-        labelled_fibre(h, 2 * cutoff(h) + 1, direct=(h == 3))
+        labelled_fibre(h, sharp_start(h), direct=(h == 3))
+    labelled_fibre(3, 81, direct=True)
     for h, layers in args.family or []:
         labelled_fibre(h, layers)
     print("n e nonempty generating pair_test deficient_N2 deficient_N3")
