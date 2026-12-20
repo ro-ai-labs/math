@@ -83,6 +83,22 @@ The verifier uses NumPy and python-flint for the finite estimates, including all
 python3 -B companions/verify_angular_nonvanishing.py
 ```
 
+## Winding numbers and the joint distribution of size and angle
+
+[A winding number criterion for planar densities of random Dirichlet series](companions/prime_windings.pdf) · [LaTeX source](companions/prime_windings.tex)
+
+[Theorem 1 and Corollary 2](companions/prime_windings.pdf#page=1) give a density criterion for $\sum c_n X(n)$ with independent uniform prime phases extended completely multiplicatively. If $\sum n^\epsilon |c_n|^2<\infty$ for some $\epsilon>0$, infinitely many primes dividing the support suffice. No Euler product is required.
+
+[Theorem 3](companions/prime_windings.pdf#page=3) gives an exact Fourier test under a separate exponential moment condition at each prime. The law has a planar density or is carried by a set of area zero. [Section 2](companions/prime_windings.pdf#page=4) classifies bounded exponents and constructs smooth examples outside that hypothesis with any prescribed singular mass.
+
+[Theorem 5](companions/prime_windings.pdf#page=6) proves a joint four-dimensional limiting density for the normalized transforms of the log-moduli and angles of the cubic products. A pole in the odd twist forces infinitely many primes into the quotient of the two random series. This is a distribution result over characters. It leaves individual special values open.
+
+The verifier checks the first active primes at 13 and 17, inert-factor cancellation through norm 216 and the finite calculation of the odd residue. The infinite-dimensional argument is on paper.
+
+```bash
+python3 -B companions/verify_prime_windings.py
+```
+
 ## Elliptic products for the missing angle
 
 [Elliptic products on a single curve for the complex cubic gamma phases](companions/elliptic_return.pdf) · [LaTeX source](companions/elliptic_return.tex)
