@@ -36,6 +36,43 @@ def translates(W):
     return [np.roll(W, a, axis=axes).ravel() for a in np.ndindex(*W.shape)]
 
 
+def quartic_trace_test(grid, W):
+    """Recognize the two possible local defects in the cyclic degree-12 case."""
+    h = W.size
+    if h != 12:
+        return
+    for p, (_, e, _) in grid.inertia.items():
+        if e != 3 or p % 12 != 7:
+            continue
+        coords = grid.coords(grid.position(2))
+        if not all(any((i*a) % d for a, d in zip(coords, grid.dims)) for i in range(1, h)):
+            continue
+        q = p**2
+        b, = [u for u in range(grid.beta[p], q, p) if (u**3-u-1) % q == 0]
+
+        def trace(z, bound):
+            a, r, t = recover(sum(z.flat), h*bound)
+            return (a+b*r+b*b*t) % q
+
+        # The four power sums in the residue algebra are ordinary traces
+        # divided by the inertia order. Reconstruct the characteristic polynomial.
+        sums = [0]+[trace(W**k, 1)*pow(e, -1, p) % p for k in range(1, 5)]
+        coeffs = [1]
+        for k in range(1, 5):
+            coeffs.append(-sum(coeffs[k-i]*sums[i] for i in range(1, k+1))*pow(k, -1, p) % p)
+        f = Poly(list(reversed(coeffs)))
+        if f != Poly([1, 0, 1])**2:
+            return p, ()
+        z = [grid.translate(W, pow(2, 9*i, grid.n)) for i in range(4)]
+        plus = sum(z)
+        minus = sum((-1)**i*x for i, x in enumerate(z))
+        a = trace(plus**3, 4**3)
+        bsign = trace(minus**3*W*grid.translate(W, 2), 4**3)
+        require(a % p == bsign % p == 0 and (a or bsign), "nonzero first layer")
+        print("  residue polynomial", f, "tangent traces mod", q, a, bsign)
+        return p, (p,) if not (a and bsign) else ()
+
+
 def trace_witness(grid, W, B, paired, modulus):
     """Derive the G-action, then locate the missing congruence by traces."""
     h = W.size
@@ -121,6 +158,11 @@ def direct(grid, W):
     c, separate, joint = fourier_index(grid, list(correlations(grid, W, constant=True)))
     require(joint == prod(defect), "Fourier and absolute indices agree")
     print("  group ring index", c, "separate", separate, "joint", joint)
+    local = quartic_trace_test(grid, W)
+    if local is not None:
+        p, predicted = local
+        # The local quotient is a factor of the global one.
+        require(not predicted or any(a % p == 0 for a in defect), "tangent obstruction")
     if defect and h > 2:
         modulus, = defect
         trace_witness(grid, W, B, paired, modulus)
