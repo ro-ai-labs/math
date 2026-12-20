@@ -1,0 +1,301 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\renewcommand{\Im}{\operatorname{Im}}
+\title{A single elliptic gamma ratio and a cubic phase\\at the eleven fixed labels}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A fivefold change of periods replaces the quadratic character
+product at discriminant $-31$ by one ratio of elliptic gamma
+values. At the new periods all ten nonzero labels have just two
+amplitudes after a cubic root-of-unity factor is removed.
+The proof uses cancellation of divisors, two elliptic shift formulas
+and a small finite ambiguity resolved by interval arithmetic.
+We obtain one contour moment whose proposed algebraic evaluation
+is equivalent to the predicted base phase. The evaluation remains open.
+\end{abstract}
+
+\section{Changing the periods}
+
+Let $\theta^3+\theta=1$ with $\Im\theta>0$ and write
+\[
+ \tau=(2+\theta)/11,\quad P=(4-\theta^2)/11,\quad
+ d=1-\theta,\quad \lambda=\theta^5,\quad
+ T=(\lambda-1)/11,\quad S=T/\lambda.
+\]
+Thus $1+\lambda=\theta+\theta^2$ and $S=T/(11T+1)$.
+The common denominator in the new periods has
+$dT=4\tau-1$, $dS=P-2\tau$ and $d=3-11\tau$.
+In particular $\Im T>\Im S>0$, as also follows from
+$\Im(\theta+\theta^2)>0$ and $|\theta|>1$.
+Put $\e(z)=\exp(2\pi i z)$, $\zeta=\e(1/11)$,
+$\chi(j)=(j/11)$ and use the normalization
+\[
+ \Gamma(z;t,p)=\prod_{m,n\ge0}
+ \frac{1-\e((m+1)t+(n+1)p-z)}{1-\e(mt+np+z)}.
+\]
+In the normalization $B=-\exp D$ of \cite{Lambert} the base
+logarithm is
+\[
+ D=-i\sqrt{11}\sum_{n\ge1}\frac{\chi(n)}n
+     \frac{\e(n\tau)+\e(nP)}{(1-\e(n\tau))(1-\e(nP))}.
+\]
+
+\begin{theorem}\label{main}
+For every integer $j$ prime to eleven, with the principal square root,
+\[
+ \boxed{\quad
+ \frac{\Gamma(T+j/11;T,S)}{\Gamma(T;T,S)}
+   =-\lambda^{-1/2}\zeta^{3j^3+8j^2+9j}\exp(-\chi(j)D/2).\quad}
+\]
+Taking opposite labels gives
+\[
+ \frac{\Gamma(T+j/11;T,S)}{\Gamma(T-j/11;T,S)}
+        =\zeta^{6j^3+7j}\exp(-\chi(j)D).
+\]
+\end{theorem}
+
+Thus $B=-\zeta^2\Gamma(T-1/11;T,S)/\Gamma(T+1/11;T,S)$.
+The finite orbit here comes from the unit $\theta$ acting by $-2$
+modulo $2+\theta$. Its fifth power has
+$1-\theta^5=d(2+\theta)$. The passage to a power is motivated
+by the real quadratic construction of Radchenko and Wheeler
+\cite[Proposition~8]{RW}. Their finite Fourier and pentagon
+equations \cite[Theorem~2]{RW} concern a different function.
+The proof below uses no such equations.
+
+\section{The fivefold divisor calculation}
+
+Write
+\[
+ J(z;t,p)=\frac{\Gamma(t+z;t,p)}{\Gamma(t-z;t,p)}
+         =\Gamma(t+z;t,p)\Gamma(p+z;t,p).
+\]
+For a finitely supported family of integers $(b_h)_{h>0}$ set
+\[
+ V(z;t,p)=\prod_{h>0} J(hz;t,p)^{b_h}.
+\]
+We call the family balanced if $\sum b_hh=\sum b_h h^3=0$.
+
+\begin{lemma}\label{cycle}
+For every balanced family,
+\[
+ V(z/d;T,S)=\prod_{r=0}^4 V(\theta^r z;\tau,P).
+\]
+\end{lemma}
+\begin{proof}
+The lattice of labels $L=\Z+\Z\tau+\Z P$ is free of rank three.
+Multiplication by $\theta$ on its columns has matrix
+\[
+ M=\begin{pmatrix}-2&0&-1\\11&2&5\\0&-1&0\end{pmatrix}.
+\]
+For $z\in L$ write $\theta^r z=m_r+k_r\tau+l_rP$.
+At this point $J(\theta^r z;\tau,P)$ has order
+$\operatorname{sgn} k_r+\operatorname{sgn} l_r$, including
+$\operatorname{sgn}0=0$, by the product. Since
+$l_{r+1}=-k_r$, the sum of these five orders is
+$\operatorname{sgn} l_0-\operatorname{sgn} l_5$.
+The columns $(d,dT,dS)$ also form an integral basis of $L$.
+In this basis the last two coordinates are $-l_5,l_0$, as follows
+from the last row $(-11,-3,-6)$ of $M^5$. Thus the orders
+agree with those of $J(z/d;T,S)$. There are no other zeros or poles.
+
+Each numerator and denominator in the product for $\Gamma$ is
+entire of order at most three. Indeed on a disc of radius $R\ge1$
+there are $O(R^2)$ factors with $m\Im t+n\Im p\le2R$, each
+bounded by $\exp(O(R))$, and the remaining product is bounded.
+Hadamard factorization applied after clearing denominators shows
+that the quotient of the two expressions for $J$ is $\exp Q(z)$
+for a polynomial $Q$ of degree at most three. At zero its value
+is one, and replacing $z$ by $-z$ inverts the quotient. We may
+therefore take $Q$ odd. Multiplying at $hz$ with weights $b_h$
+kills both terms.
+\end{proof}
+
+\begin{lemma}\label{sample}
+For a balanced family supported on indices prime to eleven and every integer $j$,
+\[
+ V(j/11;T,S)=\prod_{r=0}^4 V(u_r j/11;\tau,P),
+ \qquad (u_0,\ldots,u_4)=(3,-6,1,9,-7).
+\]
+\end{lemma}
+\begin{proof}
+Initially take $11\nmid j$ and restrict the support to $11\nmid h$.
+Suppress $(\tau,P)$ and write $F(z)=V(z+P)/V(z)$.
+The balanced shift identities of \cite[Lemma~2 and the discussion
+of general exponents]{Return} give
+\[
+    F(z+1)=F(z+\tau)=F(z),\qquad V(z+\tau)/V(z)=F(-\theta z).
+\]
+For clarity, these follow by writing the $P$-shift as the
+product of $\phi(hz+iP)\phi(hz+(i+1)P)$ with multiplicity
+$b_h$ for $0\le i<h$, where $\phi=\theta_1(\cdot;\tau)$.
+The signs and constant factors cancel by $\sum b_hh=0$.
+The sums of the outer products of the coefficient vectors
+$(h,i),(h,i+1)$ vanish by the two balance equations.
+This gives ellipticity in both variables. Interchanging $\tau,P$
+and using $P=(5\tau-1)/(11\tau-2)$ converts the $\tau$-shift
+by the theta transformation to the same product at
+$(\theta z,\theta\tau)=(\theta z,2\tau-P)$, hence at
+$(-\theta z,P)$.
+
+Now write
+\[
+ \frac{\theta^r d}{11}=\frac{u_r}{11}+a_r\tau+c_r P,
+ \qquad (a_r)=(-1,1,1,-2,0),\quad (c_r)=(0,1,-1,-1,2).
+\]
+Put $x_r=u_r j/11$ and $[F]_n(x)=V(x+nP)/V(x)$.
+Starting at $x_r$, first shift by $ja_r\tau$, then by $jc_r P$.
+The total factor is
+\[
+              [F]_{ja_r}(-\theta x_r)\,[F]_{jc_r}(x_r).
+\]
+The first factor at $r<4$ cancels the second at $r+1$.
+Indeed $\theta x_r\equiv x_{r+1}\pmod{\Z+\Z\tau}$,
+$c_{r+1}=-a_r$ and
+$[F]_n(-x)=1/[F]_{-n}(x)$ by $V(-x)=1/V(x)$.
+The end factors are one. All intermediate arguments are off
+the divisor by the restrictions on $h,j$. Lemma~\ref{cycle}
+now gives the assertion.
+
+If $11\mid j$ the two sides are one.
+\end{proof}
+
+\section{Resolving the finite ambiguity}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The residues of $u_r$ are the five nonzero squares. Since
+$\sum_r(\zeta^{nu_r}-\zeta^{-nu_r})=i\sqrt{11}\chi(n)$, the gamma
+expansion gives
+\[
+  \prod_{r=0}^4 J(u_r j/11;\tau,P)=\exp(-\chi(j)D).
+\]
+Consequently the periodic odd-in-the-exponent sequence
+\[
+ R(j)=J(j/11;T,S)\exp(\chi(j)D),\qquad R(-j)=1/R(j)
+\]
+satisfies $\prod_h R(h)^{b_h}=1$ for every family of
+Lemma~\ref{sample}. Put $g(j)=(j^3-j)/6$,
+$\alpha=R(1)$ and $\beta=R(2)/R(1)^2$.
+Subtracting $(j-2g(j))$ copies of the index one and $g(j)$
+copies of the index two from $j$ balances both moments.
+Thus $R(j)=\alpha^j\beta^{g(j)}$ for $1\le j\le10$.
+The products $R(j)R(11-j)=1$ at $j=1,2,3$ give
+\[
+ \alpha^{11}\beta^{165}
+   =\alpha^{11}\beta^{121}
+   =\alpha^{11}\beta^{88}=1.
+\]
+It follows that $\beta^{11}=\alpha^{11}=1$.
+
+Write $E_j=\Gamma(T+j/11;T,S)/\Gamma(T;T,S)$.
+The product $E_j E_{-j}$ is the quotient of
+$\theta_1(j/11;S)/\theta_1(j/11;T)$ by its removable value at zero.
+This follows from reflection and the two gamma shifts.
+Since $S=T/(11T+1)$, the theta transformation yields, for
+$x=j/11$ and $11\nmid j$,
+\[
+ E_j E_{-j}
+ =\frac{\exp(11\pi i\lambda x^2)}{\lambda}
+    \frac{\theta_1(\lambda x;T)}{\theta_1(x;T)}
+ =\lambda^{-1}(-1)^j\exp(-\pi i j^2/11)
+ =\lambda^{-1}\zeta^{5j^2}.
+\]
+In the second equality use $\lambda x=x+jT$.
+Since $E_j/E_{-j}=J(j/11;T,S)$, the number
+\[
+ Z_j=-\sqrt\lambda\, E_j\exp(\chi(j)D/2)
+\]
+has square $\zeta^{5j^2} R(j)$ and is a $22$nd root of unity.
+
+To fix these ten roots, the accompanying
+\texttt{verify\_parabolic\_orbit.py} certifies
+\[
+ \left|Z_j-\zeta^{3j^3+8j^2+9j}\right|<10^{-19}
+ \quad(1\le j\le10)
+\]
+with $192$-bit ball arithmetic. Distinct $22$nd roots have
+distance at least $2\sin(\pi/22)>1/4$. For reproducibility,
+the real root $r$ of the cubic is bracketed by the sign of
+$r^3+r-1$, giving $\theta=-r/2+i\sqrt{1/r-r^2/4}$.
+At both period pairs $(t,p)$ use
+\[
+ L_j(t,p)=\sum_{n\ge1}
+ \frac{\e(nt)\zeta^{nj}-\e(np)\zeta^{-nj}}
+ {n(1-\e(nt))(1-\e(np))}.
+\]
+Then $D=-\sum_j\chi(j)L_j(\tau,P)$ over the nonzero labels,
+and $E_j=\exp(L_j(T,S)-L_0(T,S))$. For both nomes bounded in
+modulus by $\rho=97/100$, the error of each series after $N=2048$
+terms is at most
+$2\rho^{N+1}/((N+1)(1-\rho)^3)<10^{-24}$.
+The finite ambiguity is now resolved, giving both formulas.
+\end{proof}
+
+\section{A single additive moment}
+
+Put $\delta=T-S$, $\rho_j=\zeta^{-3j^3-8j^2-9j}$ and
+$\ell(z)=\theta_1'(z;\delta)/\theta_1(z;\delta)$.
+Set
+\[
+ K(z)=\sum_{j=1}^{10}\rho_j\big(\ell(z-j/11)-\ell(z)\big),
+ \qquad E(z)=\Gamma(T+z;T,S)/\Gamma(T;T,S).
+\]
+For $0<\eta<\Im\delta$ define
+\[
+ \mathcal M=\sum_{j=1}^{10}\rho_j+
+ \frac{1}{2\pi i}\int_{-i\eta}^{1-i\eta}
+                K(z)\big(E(z)-E(z+\delta)\big)\,dz .
+\]
+
+\begin{corollary}
+The predicted identity $\exp D=u$, where $u+u^{-1}=\theta+\theta^2$
+and $|u|>1$, is equivalent to
+\[
+                      \lambda\mathcal M^2=25(3+\lambda).
+\]
+\end{corollary}
+\begin{proof}
+The kernel has periods $1,\delta$.
+The function $E$ has no poles in $\Im z>-\Im T$.
+Integrating $KE$ around a parallelogram of sides $1,\delta$,
+moving the starting point horizontally to avoid boundary poles
+if necessary, gives $\mathcal M=\sum_{j=1}^{10}\rho_j E_j$.
+Thus Theorem~\ref{main} gives
+\[
+ \lambda\mathcal M^2=25(2+\exp D+\exp(-D)).
+\]
+The real part of $D$ is positive by the same series enclosure.
+The result follows since $1+\lambda=\theta+\theta^2$.
+\end{proof}
+
+The contour uses the difference of two shifts as in
+\cite[proof of Theorem~2]{RW}. In the present case the multiplier
+$E(z+\delta)/E(z)$ is a constant times
+$\theta_1(z+\delta;S)/\theta_1(z+\delta;T)$, by the gamma shifts.
+An independent evaluation of this moment is needed. The fixed-label
+formula alone does not determine the base phase.
+
+\begin{thebibliography}{9}
+\bibitem{Lambert} Paper 14, \texttt{lambert\_reduction.tex}.
+\bibitem{Return} Paper 14, \emph{Elliptic products on a single curve
+for the complex cubic gamma phases}, \texttt{elliptic\_return.tex}.
+\bibitem{RW} D.~Radchenko and C.~Wheeler, \emph{Real quadratic fields
+and finite quantum dilogarithms I},
+\href{https://arxiv.org/abs/2609.21892}{arXiv:2609.21892} (2026).
+\end{thebibliography}
+\end{document}

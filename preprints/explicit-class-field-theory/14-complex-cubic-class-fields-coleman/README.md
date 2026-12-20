@@ -132,6 +132,20 @@ python3 -B companions/verify_cubic_resonance.py
 python3 -B companions/verify_elliptic_return.py
 ```
 
+## The base product as one elliptic gamma ratio
+
+[A single elliptic gamma ratio and a cubic phase at the eleven fixed labels](companions/parabolic_orbit.pdf) · [LaTeX source](companions/parabolic_orbit.tex)
+
+For $\lambda=\theta^5$, $T=(\lambda-1)/11$, $S=T/\lambda$ and $\zeta=\exp(2\pi i/11)$, [Theorem 1](companions/parabolic_orbit.pdf#page=1) gives
+
+$$B=-\zeta^2\frac{\Gamma(T-1/11;T,S)}{\Gamma(T+1/11;T,S)}.$$
+
+The proof matches the divisors over five successive powers of the cubic unit, cancels the shift factors and reduces the ambiguity to roots of unity of order dividing 22. The 192-bit verifier resolves all ten nonzero labels. [Corollary 4](companions/parabolic_orbit.pdf#page=4) turns the missing algebraic identification $B=-u$ into a single contour integral evaluation. That evaluation remains open.
+
+```bash
+python3 -B companions/verify_parabolic_orbit.py
+```
+
 ## A uniform gap in the elliptic test
 
 [A uniform gap for the cubic return test](companions/return_gap.pdf) · [LaTeX source](companions/return_gap.tex)
