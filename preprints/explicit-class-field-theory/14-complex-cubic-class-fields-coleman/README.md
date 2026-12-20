@@ -128,6 +128,18 @@ python3 -B companions/verify_cubic_resonance.py
 python3 -B companions/verify_elliptic_return.py
 ```
 
+## A uniform gap in the elliptic test
+
+[A uniform gap for the cubic return test](companions/return_gap.pdf) · [LaTeX source](companions/return_gap.tex)
+
+[Theorem 1](companions/return_gap.pdf#page=1) turns the proposed base identity into a sequence of tests on one elliptic curve. If it holds, the real part of every score exceeds $0.98$. Otherwise some score has real part below $0.88$. Passing through $V$ bounds the angular error by $\pi/(6\cdot11^V)$.
+
+[Theorem 2](companions/return_gap.pdf#page=3) reduces the field operation count to $\widetilde O((v+1)^{3/2})$ by evaluating intervals together and grouping the large exponents. The precision analysis applies to the direct thirteen-row recurrence. [The finite checks](companions/return_gap.pdf#page=6) compare its first three scores with a separate Lambert sum to within $10^{-50}$. No finite prefix establishes the identity.
+
+```bash
+python3 -B companions/verify_return_gap.py
+```
+
 ## Differential independence as the periods vary
 
 [Differential independence of elliptic gamma functions and one-period products at torsion points](companions/gamma_torsion.pdf) · [LaTeX source](companions/gamma_torsion.tex)

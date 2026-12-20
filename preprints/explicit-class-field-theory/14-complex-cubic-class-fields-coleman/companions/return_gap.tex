@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\renewcommand{\Re}{\operatorname{Re}}
+\title{A uniform gap for the cubic return test}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The quadrant test for the base phase compares quantities tending
+to zero if the prediction holds. We replace this by a single
+sequence of real tests with a fixed separation. A direct recurrence uses thirteen rows
+and handles every removable singularity. Evaluating several
+endpoints at once and grouping large exponents reduces the
+field operation count for test $v$ from cubic to
+$\widetilde O((v+1)^{3/2})$.
+\end{abstract}
+
+We use the elliptic data of \cite{Return}. A parallel test in
+\cite[Theorem 5]{Cone} uses only rational numbers. The present
+test works directly on one elliptic curve and avoids the larger
+three-dimensional lattice products. Here
+$\theta^3+\theta=1$, $\Im\theta>0$, $r$ is its real conjugate,
+$\tau=(2+\theta)/11$, $P=(4-\theta^2)/11$, $x=1/11$ and
+$E=\C/(\Z+\Z\tau)$. Write
+\[
+ A=\exp D_1,\qquad
+ u+u^{-1}=\theta+\theta^2,\quad |u|>1,\qquad
+ \rho=|\theta|^{-5},\quad \delta=|2P-1|.
+\]
+Here $D_1$ is the Lambert logarithm of \cite[Theorem 1]{Return},
+with $\exp D_1=-B$ in the notation of \cite{Cone}. We use
+the known equality $|A|=|u|$. Set $w=2v+1$ for
+$v=0,1,\ldots$, and define $b_h=b_h(v)$ by
+\[
+ \sum_{h>0}b_h(X^h-X^{-h})
+ =(-1)^v\left(\sum_{a\in H}(X^a-X^{-a})\right)^w,
+ \qquad H=\{1,-8,-7,5,9\}.
+\]
+Let $n(v)$ be the least positive $n$ such that
+\[
+           R=\frac{9w\rho^n}{11\delta}\le\frac35 .
+\]
+Use the finite elliptic product $U_{n,v}$ for these weights
+at the base, as in \cite[Section 7]{Return}. We give its
+formula in elliptic coordinates below.
+Write $T(v)=U_{n(v),v}/u^{11^v}$.
+
+\begin{theorem}
+If $A=u$, then $\Re T(v)>0.98$ for every $v$.
+If $A\ne u$, then $\Re T(v)<0.88$ for at least one $v$.
+More precisely, if $\Re T(v)\ge0.88$ for $0\le v\le V$,
+then
+\[
+                 |\arg(A/u)|<\frac{\pi}{6\cdot11^V}.
+\]
+If $A/u$ is not a root of unity of order dividing a power of
+eleven, infinitely many tests fall below $0.88$.
+\end{theorem}
+\begin{proof}
+Write $\epsilon_n=\theta^{-5n}$. The return identity of
+\cite{Return} and its odd Taylor coefficient calculation give
+\[
+ U_{n,v}=A^{11^v}\exp E_{n,v},\qquad
+ E_{n,v}=\sum b_h L(h\epsilon_n/11),\qquad
+ |[z^d]L(z)|\le \frac4{d\delta^d}\quad(d\ge5\text{ odd}).
+\]
+Here $L$ is the logarithm at zero of
+$\Gamma(\tau+z;\tau,P)/\Gamma(\tau-z;\tau,P)$.
+Indeed the distinguished summand $(a,b,j)=(0,2,-1)$ in the
+coefficient formula of \cite{Return} has modulus $\delta^{-d}$
+before multiplication by $2/d$, and the remaining absolute
+sum is smaller. This also continues the Taylor branch to
+$|z|<\delta$, so the return formula is valid at the larger
+radii used here by the identity theorem after exponentiation.
+All odd moments below $5w$ vanish.
+
+For positive exponents $h$ in the power expansion,
+$(h/(9w))^{5w}\le\exp(5(h/9-w))$. Summing over the words
+in the ten signed letters gives
+\[
+ \sum_{h>0}|b_h|\left(\frac h{9w}\right)^{5w}
+ \le\left(\sum_{a\in H\cup(-H)} \exp(5(a/9-1))\right)^w
+ <(2.1)^w .
+\]
+Consequently
+\[
+       |E_{n,v}|\le\frac{4(2.1R^5)^w}{5w(1-R^2)}
+                       <\frac1{100}.
+\]
+For $w\ge3$ use $R\le3/5$, while for $w=1$ the first
+permissible $n$ is three and $R<1/3$. Thus
+$|T(v)-(A/u)^{11^v}|<1/99$.
+
+Put $\alpha_v=\arg((A/u)^{11^v})$ in $(-\pi,\pi]$.
+If $\Re T(v)\ge0.88$, then
+$\cos\alpha_v\ge0.88-1/99>\sqrt3/2$, so $|\alpha_v|<\pi/6$.
+Two consecutive such bounds imply $\alpha_{v+1}=11\alpha_v$,
+since the difference is a multiple of $2\pi$ of modulus
+strictly less than $2\pi$. This proves the prefix estimate.
+Applying the same argument to every index beyond any starting
+index proves the last assertion. Finally when $A=u$ the
+estimate gives $\Re T(v)>1-1/99>0.98$.
+\end{proof}
+
+\section*{Evaluating the tests without removable divisions}
+
+Write $K=k_n>0$ and $J=-l_n>0$ for the coefficients of
+$\tau,-P$ in $(\epsilon_n-1)/11$ in the basis $1,\tau,-P$.
+Use the sigma quotients of \cite{Return}, here written
+\[
+ R_{a,j}=\frac{s(ax+jP)}
+              {s(x)^{a^2-aj}s(P)^{j^2-aj}s(x+P)^{aj}},
+ \quad
+ B_{a,M}=R_{a,M}\prod_{j=1}^{M-1}R_{a,j}^2\quad(M>0).
+\]
+Every such quotient with $j\ne0$ is finite and nonzero.
+Let $X_{a,j}=\wp(ax+jP)$ and define
+\[
+ H_h=
+ \begin{cases}
+   \displaystyle\frac{\wp(P)-X_{2h,1}}{\wp(P)-X_{h,1}},
+                  &11\nmid h,\\[4pt]
+   -\theta,&11\mid h .
+ \end{cases}
+\]
+Then the following expression needs no limiting operations:
+\[
+ \boxed{\quad U_{n,v}=
+   \prod_{h>0}
+   \left(
+      -H_h\frac{R_{2h,1}^2 R_{h,2}}{R_{h,1}^2 R_{2h,2}}
+       \frac{B_{2h,hK}}{B_{-h,hJ}}
+   \right)^{b_h}.\quad}
+\]
+To prove this, start the two products with the arguments
+$2x-\theta t$ and $x+t$, using ellipticity to drop $-\tau$
+from $-\theta x$. Use $x-\theta t/2$ in place of $x$ for
+the first system of sigma quotients, and $x+t$ for the second.
+The sigma normalizations cancel separately on each side.
+Indeed each translate uses vectors $(ah,j+ih)$ and
+$(ah,j+ih+1)$ for $0\le j<h$ and $a=2$ or $1$.
+Their quadratic sums vanish after weighting in $h$, by the
+first and third moment identities. Joining the strips leaves
+the quotient of their starting factors $R_{2h,0}/R_{h,0}$,
+and the remaining factors $B_{2h,hK}/(-B_{-h,hJ})$ as $t\to0$.
+The sign comes from $R_{h,-j}=-R_{-h,j}$.
+
+For the starting factors use
+\[
+ R_{a,0}=\frac{R_{a,1}^2}{R_{a,2}}(\wp(P)-X_{a,1}).
+\]
+If $11\mid h$, the two bracketed factors vanish simply.
+Their derivatives in $t$ at zero are $h\theta\wp'(P)$
+and $-h\wp'(P)$ respectively, giving the factor $-\theta$.
+Here $\wp'(P)\ne0$ because $P$ has infinite order.
+If $11\nmid h$, neither bracket can vanish by the same
+infinite order and the order eleven of $x$. This proves the formula.
+
+\section*{Thirteen rows suffice}
+
+For $j>0$ the recurrence
+\[
+ \frac{R_{a+1,j}R_{a-1,j}}{R_{a,j}^2}=\wp(x)-X_{a,j}
+\]
+has nonzero right side of period eleven in $a$. Thus
+$R_{a+11,j}/R_{a,j}$ is a geometric progression in $a$.
+The same is true with $R_{a,j}$ replaced by $B_{a,M}$ at
+each $M$. For either row $D_a$, put $C=D_{11}/D_0$ and
+$D=D_{12}/(D_1 C)$. For all integers $a=11b+r'$, $0\le r'<11$,
+\[
+                 D_a=D_{r'} C^b D^{br'+11b(b-1)/2}.
+\]
+The rule holds also for negative $b$ by reverse iteration.
+
+Compute the first two columns from
+$R_{0,1}=R_{1,1}=1$, $R_{0,2}=-\wp'(P)$,
+$R_{1,2}=\wp(P)-X_{1,1}$ and the displayed recurrence in $a$.
+For $j\ge2$ the ratios $d_{a,j}=R_{a,j}/R_{a,j-1}$ satisfy
+\[
+ d_{a,j+1}=d_{a,j}(\wp(P)-X_{a,j}),\qquad
+ B_{a,j+1}=B_{a,j}R_{a,j}R_{a,j+1}.
+\]
+Every division here has nonzero denominator.
+The column index is bounded by $9w\max(K,J)=O(w^3)$
+since $K+J\asymp\rho^{-2n}$ and $\rho^n\asymp1/w$ by
+minimality. Elliptic point additions give each column in a
+bounded number of field operations starting with $x,P$ in
+elliptic coordinates and the curve coefficients. For instance
+build $jP$ by doubling $\lfloor j/2\rfloor P$ and adding $P$
+when needed, then add the appropriate multiple of $x$.
+Extract the needed rows by repeated squaring.
+The weights take $O(w^2)$ integer additions by convolution
+with the ten letters, and each $|b_h|\le10^w$.
+Thus the total is $O(w^3)$ arithmetic operations. This is
+an arithmetic count on specified elliptic coordinates, with
+no assertion that those coordinates are algebraic.
+
+\section*{Evaluating many endpoints together}
+
+\begin{theorem}
+Given the initial elliptic coordinates, invariants, $\theta$
+and $u$, the exact test uses $\widetilde O(w^{3/2})$ field
+operations, where the tilde suppresses logarithmic factors.
+The integer instructions for the powers can also be generated
+in $\widetilde O(w^{3/2})$ bit operations.
+\end{theorem}
+\begin{proof}
+Put $M=9w\max(K,J)$. We need only $O(w)$ endpoints of the
+products in each of thirteen rows. First consider the prefixes
+$\prod_{j=1}^s R_{a,j}$, $s\le M$. Recover $B_{a,s}$ by
+squaring a prefix and dividing by its last factor.
+
+An individual $R_{a,t}$ with $0\le a\le12$ and $t>0$ costs
+$O(\log^2(2t))$ operations. Indeed for $t>2$ choose $c=1$ or
+$2$ of the same parity and set $k=(t+c)/2$. Sigma addition gives
+\[
+ R_{a,t}R_{a,c}=R_{a,k}^2 R_{0,k-c}^2(X_{0,k-c}-X_{a,k}).
+\]
+The two arguments have nonzero sum and difference on $E$ by
+the infinite order of $P$. For the pure terms use
+\[
+ R_{0,2j}=-\wp'(jP)R_{0,j}^4,\qquad
+ R_{0,2j+1}=R_{0,j+1}^2R_{0,j}^2(X_{0,j}-X_{0,j+1})\quad(j\ge1).
+\]
+A consecutive pair of such terms is obtained from the pair
+at the halved index, by even and odd doubling. Point coordinates
+are carried along by the group law. Thus each stage of the
+first recursion costs $O(\log(2t))$ operations.
+
+Take a power of two $H_0\asymp\sqrt M$. Precompute products
+on successive full intervals of length $H_0$ and their cumulative
+products. At each requested endpoint decompose the remainder
+by binary expansion. This uses $O(M/H_0+w\log(2H_0))$ intervals
+in all. Handle singletons directly. On an interval of length
+$2L$ keep its last element separate. If the rest has center
+$t$, another application of sigma addition gives
+\[
+  \prod_{j=1-L}^{L-1}R_{a,t+j}
+    = R_{a,t}^{2L-1}\prod_{j=1}^{L-1}R_{0,j}^2
+       \prod_{j=1}^{L-1}(X_{0,j}-X_{a,t}).
+\]
+Here $t\ge L$, so none of the differences vanishes.
+The last product evaluates the same polynomial at all centers
+for this length. Construct it by a product tree and evaluate
+by a remainder tree, of total cost quasi-linear in the sum of
+the degree and the number of centers. Indeed at each depth
+the total degree is linear and division by a monic polynomial
+uses reversed power series inversion by Newton doubling.
+For quasi-linear multiplication over the field see
+\cite{CK}. This works even for repeated evaluation points.
+The sum of degrees over all lengths is $O(H_0)$. Thus all
+prefixes cost $\widetilde O(\sqrt M+w)$ field operations.
+Restoring the original row indices costs $O(w\log(2w))$ more.
+
+\medskip
+\noindent\emph{Large exponents.}
+Powering the remaining factors individually could cost
+$O(w^2)$ further operations. To avoid this put
+\[
+ F=X^9\sum_{a\in H}(X^a-X^{-a}),\qquad
+ G=(-1)^v F^w,\qquad g_i=[X^i]G,\quad f_j=[X^j]F.
+\]
+We need $\prod_{i=0}^{18w} y_i^{g_i}$, with $y_i=1$ for
+$i\le9w$ and the factor for $h=i-9w$ otherwise.
+From $FG'=wF'G$ we have
+\[
+ i f_0g_i=\sum_{j=1}^{18}((w+1)j-i)f_j g_{i-j}
+                 \qquad (i>0),
+\]
+with $g_i=0$ at negative indices and $|f_0|=1$.
+Split the positive indices into intervals of length
+$B=\lceil\sqrt w\rceil$ or less. In a block starting at $s$,
+write $c_j=g_{s-j}$ for $1\le j\le18$ and put $D$ equal to
+the product of the indices in the block. The recurrence gives
+\[
+      Dg_i=\sum_{j=1}^{18} A_{ij}c_j
+\]
+with integral entries of $O(B\log(2w))$ bits, by multiplying
+the first-order transition matrices with denominators cleared.
+Complete each prefix denominator to $D$ using the remaining
+indices. Write $c_j=Dk_j+r_j$ with $0\le r_j<D$. Then
+$e_i=\sum_j A_{ij}r_j/D$ is integral, of the same small bit
+size as the entries, since $e_i=g_i-\sum_j A_{ij}k_j$.
+Over this block use
+\[
+          \prod_i y_i^{g_i}
+       =  \prod_i y_i^{e_i}
+            \prod_{j=1}^{18}\left(\prod_i y_i^{A_{ij}}\right)^{k_j}.
+\]
+Only eighteen powers per block now have $O(w)$-bit exponents.
+All bases are nonzero. The total cost by repeated squaring
+is $O(wB\log(2w)+w^2/B)$. The final power of $u$ costs $O(w)$.
+Using quasi-linear integer arithmetic, constructing the small
+matrices and residual exponents costs $\widetilde O(B^2)$
+bits of work per block. Division of the eighteen starting
+values and propagation of just the final eighteen values to
+the next block cost $\widetilde O(w)$ bit operations per block.
+These bounds give the result.
+\end{proof}
+
+\section*{Precision and finite checks}
+
+With the direct recurrence the tests can be approximated to absolute error $1/100$
+with polynomial bit cost in $v+1$. Here is a conditioning bound.
+For $a$ bounded and $1\le j\le M=9w\max(K,J)$, every nonzero
+class $ax+jP$ has distance $\gg M^{-1/2}$ from the period lattice.
+Subtract the nearest $m+n\tau$ with $m,n=O(M)$ and multiply
+by eleven. The resulting nonzero algebraic integer has real
+conjugate $O(M)$ and absolute norm at least one. The same
+estimate applies after any fixed integer scaling or fixed
+torsion translation, with a fixed larger denominator. Hence
+the coordinates, and the inverses of all nonzero addition
+denominators and recurrence differences above, are polynomially
+bounded in $M$. For the differences use the finite orders
+of the zeros of $\wp(z)-\wp(P)$ and $\wp(z)-\wp(x)$ on $E$,
+and for doubling use the zeros of $\wp'(z)$ at two-torsion.
+All variable addition denominators compare an integer multiple
+of $P$ with a fixed point or use doubling.
+
+Control absolute errors in the point additions and differences,
+then pass to relative errors for their nonzero outputs by the
+same polynomial bounds. A doubling tree has depth $O(\log M)$ and costs at most
+$O(\log^2 M)$ guard bits by the preceding bounds on every
+rational operation. The remaining recurrence after the first
+two columns uses only products, quotients and integer powers
+of nonzero input factors. For each fixed row the total
+absolute multiplicity before compression is $O(M^3)$ by
+the three successive products for $d,R,B$. Compression
+costs a further $O(w^2)$ factor per row extraction, and the
+sum of the final absolute exponents is at most $10^w$.
+Thus relative errors in inputs and rounded operations are
+amplified by at most $10^w$ times a polynomial in $w$.
+One can use normalized complex binary floating point with
+relative rounding, using $O(w+\log^2 M)$ bits of mantissa
+and the same bound on the number of bits for the exponents.
+Indeed the logarithms of intermediate absolute values are
+bounded by $10^w$ times a polynomial in $w$. The final score
+has modulus below $1+1/99$. The fixed initial elliptic data
+can be computed to this precision in polynomial time, for
+example by the geometrically convergent Fourier series of
+$\wp$ and $\wp'$ in $|\Im z|<\Im\tau$ at $z=x,P$ and the
+Eisenstein series for the invariants. The algebraic comparisons
+selecting $n$ have polynomial cost by arithmetic in a fixed
+number field, using squared absolute values.
+
+\newpage
+\section*{Independent comparison}
+
+The script \texttt{verify\_return\_gap.py} uses $512$-bit
+ball arithmetic, with balanced prefix products to limit
+interval growth. It checks the following first values using
+only elliptic data and arithmetic, without evaluating $D_1$.
+\[
+\begin{array}{c|c|c|r|c}
+ v&n& K&J& T(v)-1\ \text{(approximately)}\\\hline
+ 0&3&88&129&1.345\cdot10^{-4}-2.477\cdot10^{-4}i\\
+ 1&4&595&872&1.267\cdot10^{-11}-3.114\cdot10^{-11}i\\
+ 2&4&595&872&2.902\cdot10^{-13}+3.007\cdot10^{-13}i
+\end{array}
+\]
+For the finite checks we use the direct recurrence. The
+fast algorithm is an exact arithmetic bound. The conditioning
+argument above does not cover cancellation in its polynomial
+remainder trees.
+
+As an independent check let $q=e^{2\pi i\tau}$,
+$p=e^{2\pi iP}$, $z=e^{2\pi i\epsilon_n/11}$ and
+$F_0(X)=\sum_{a\in H}(X^a-X^{-a})$. The return formula
+before conversion to elliptic coordinates gives $U_{n,v}$ as
+the exponential of
+\[
+  \sum_{d\ge1}\frac{(q^d+p^d)
+      \big((-1)^v F_0(z^d)^w-i\sqrt{11}\,(d/11)\,11^v\big)}
+                        {d(1-q^d)(1-p^d)} ,
+\]
+where $(d/11)$ is the Legendre symbol. In the three rows we
+have $|q|,|p|<2/3$ and
+$\max(|q|,|p|)\max(|z|,|z|^{-1})^{9w}<\beta=0.87$.
+Thus the tail after 1000 terms has modulus at most
+\[
+      18(10^5+121\sqrt{11})\,\frac{\beta^{1001}}{1001(1-\beta)}.
+\]
+The two computations of $T(v)$ differ by less than $10^{-50}$
+in all three cases. The script checks the symmetric interval
+and halving identities through column 64 in all thirteen rows.
+It checks the instructions for the large exponents against
+Laurent convolution at $v=0,1,2,5,11,25$.
+
+No finite prefix proves that all tests pass, and the algebraic
+evaluation of the original gamma product remains open.
+
+\begin{thebibliography}{9}
+\bibitem{CK} D.~G.~Cantor and E.~Kaltofen,
+\href{https://kaltofen.math.ncsu.edu/bibliography/91/CaKa91.pdf}{On fast
+multiplication of polynomials over arbitrary algebras},
+Acta Inform. \textbf{28} (1991), 693--701.
+\bibitem{Return} \emph{Elliptic products on a single curve
+for the complex cubic gamma phases}, Paper 14 companion,
+\texttt{elliptic\_return.tex}.
+\bibitem{Cone} \emph{One cone for the cubic gamma phases and products
+in the cubic field}, Paper 14 companion, \texttt{mixed\_barnes.tex}.
+\end{thebibliography}
+\end{document}
