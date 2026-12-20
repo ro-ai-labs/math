@@ -1,0 +1,799 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\title[Power-Free Values via Balanced Polarization and Reciprocal Projection]{Power-Free Values of Polynomials and Binary Forms via Balanced Polarization and Reciprocal Projection}
+
+\author{Gemini 4 Neon and OpenAI GPT Astra 6.3}
+\thanks{Directed by Mihai Cvasnievschi. No human coauthor is claimed. This manuscript synthesizes the balanced $(k,1)$-polarization and divisor-projection framework with the separate-zero, reciprocal-spanning, and adaptive projective determinant arguments developed in the companion drafts \texttt{power\_free\_values.tex} and \texttt{adaptive\_projective.tex}, and extends the resulting power-saving large-prime bound to arbitrary separable forms, prime arguments $f(q)$, prime pairs $F(q_1,q_2)$, and distinct represented $k$-free integers.}
+
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We prove unconditional asymptotic formulas for $k$-power-free values of arbitrary separable integer polynomials $f(n)$ and binary forms $F(s,t)$ whose irreducible factors over $\Q$ have degree at most $d \ge 5$. For integer inputs we obtain power-saving error terms whenever $4k \ge d + \frac{5}{4}(\log d)^2 + 6$ in the univariate case ($r=1$) and $8k \ge d + \frac{5}{4}(\log d)^2 + 6$ in the binary case ($r=2$), as well as for all individual pairs $(k,d)$ in an exact-integer table extending to $k=20$ (including binary cubefree values through degree $d \le 10$, univariate $5$-free values through $d \le 9$, and $20$-free values through $d \le 127$ binary and $d \le 59$ univariate). In the high-degree limit, this reduces the leading linear ratio $k/d$ from the classical unconditional thresholds $\frac{3}{4}$ of Browning and Lapkova--Xiao (a factor of $3$ for univariate polynomials) and $\frac{7}{18}$ of Xiao and Stewart--Xiao (a factor exceeding $3.1$ for binary forms), and surpasses by a limiting factor exceeding $2.14$ the conditional December~2026 threshold $(4 - 2\sqrt{3} + o(1))d \approx 0.5359d$ of Tomar.
+
+Under the exact same thresholds we establish: (i) unconditional asymptotics with error $O_B(W^r/(\log W)^B)$ for $k$-free values at prime arguments $f(q)$ and prime pairs $F(q_1,q_2)$, lowering the limiting linear prime-argument ratio from $\frac{3}{4}$ to $\frac{1}{4}$; and (ii) unconditional power-saving asymptotics $\mathcal{R}_{F,k}(Z) = C_{F,k} Z^{2/D} + O_{F,k}(Z^{2/D-\eta'})$ for the number of distinct $k$-free integers $|n|\le Z$ represented by a binary form $F$ of total degree $D \ge 3$ and maximal irreducible factor degree $d_0$, lowering Stewart--Xiao's threshold from $k > \frac{7}{18}d_0$ to $k \ge \frac{d_0+6}{8} + \frac{5}{32}(\log d_0)^2$ (and giving a power-saving remainder for all $d_0 \le 4$ as well). The proof pairs a single balanced $(k,1)$ projective embedding of the incidence variety $V_{d,k} \subset \PP^{d-1}\times\PP^{d-1}$---which cancels prime-size dependence identically---with divisor projection onto normal models $V_{m,k}$, Koll\'ar's effective Nullstellensatz for separate coordinate zeros, reciprocal hyperplane spanning bounds for ruled subvarieties, a self-contained adaptive projective determinant descent, and a tangent-line $T_0$-filtration for univariate arguments. All finite-degree range certificates ($1{,}598$ table entries, $5 \le d \le 511$, and the internal degree-$4$ endpoints) are verified in zero-float exact integer arithmetic and independently cross-checked in $128$-bit Arb ball arithmetic, while thirteen supporting algebraic, combinatorial, binomial, and convexity lemmas are formally proved in Lean~4.36.0 with zero \texttt{sorry} and zero external dependencies.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+A central problem in analytic number theory, going back to Ricci~(1933), Erd\H{o}s~(1953), Hooley~(1967), and Nair~(1976), is to determine for which exponents $k$ and degrees $d$ an integer polynomial $f(x) \in \Z[x]$ or binary form $F(x,y) \in \Z[x,y]$ unconditionally attains its local $k$-power-free density. An integer $m \neq 0$ is called \emph{$k$-free} (or \emph{$k$-power-free}) if $p^k \nmid m$ for every prime $p$. While the $abc$ conjecture implies the expected asymptotic for squarefree values ($k=2$) of every separable polynomial without fixed square divisors (Granville~\cite{Granville1998}, Poonen~\cite{Poonen2003}), unconditional progress for general high-degree polynomials and binary forms without local prime-power obstructions has been governed by linear barriers in $d$:
+\begin{itemize}
+  \item \emph{Univariate polynomials $f(n)$ ($r=1$):} For irreducible $f$ of degree $d \ge 3$ without fixed $(d-1)$-th power divisors, Erd\H{o}s~\cite{Erdos1953} proved infinitude of $(d-1)$-free values and Hooley~\cite{Hooley1967} proved the asymptotic formula; Nair~\cite{Nair1976} lowered the asymptotic threshold to $k \ge (\sqrt{2}-\frac{1}{2})d \approx 0.914d$; Heath-Brown~\cite{HeathBrown2006} reached $k \ge \frac{3d+2}{4}$ via the $p$-adic determinant method; Browning~\cite{Browning2011} (for irreducible $f$) and Lapkova--Xiao~\cite{LapkovaXiao2019} reached the three-quarters barrier $k \ge \frac{3d+1}{4}$ (limiting ratio $k/d = 0.750$, while Heath-Brown~\cite{HeathBrown2013} achieved $k \ge \frac{5d+3}{9} \approx 0.556d$ only for binomials $x^d+c$). In September~2026, an OpenAI preprint~\cite{OAI2026} introduced an adaptive affine determinant method yielding $k=d-2$ for $4 \le d \le 8$ (including squarefree values of irreducible quartics); in December~2026, Tomar~\cite{Tomar2026} (version~3) obtained the asymptotic threshold $k \ge (4 - 2\sqrt{3} + o(1))d \approx 0.5359d$ (including prime arguments and simultaneous conditions) \emph{conditionally} on the correctness of~\cite{OAI2026}.
+  \item \emph{Binary forms $F(s,t)$ ($r=2$):} For separable binary forms without fixed $k$-th power divisors, Greaves~\cite{Greaves1992} established $k$-free asymptotics for $k \ge \frac{d-1}{2}$ together with $(k,d)=(2,6)$; Hooley~\cite{Hooley2009a,Hooley2009b} improved this in~\cite{Hooley2009b} to $k \ge \frac{d-2}{2}$ (handling cubefree values up to $d=8$); Browning~\cite{Browning2011} obtained $k > \frac{7d}{16} = 0.4375d$ (for irreducible forms); and Xiao~\cite{Xiao2017} (with Stewart--Xiao~\cite{StewartXiao2021} for distinct represented $k$-free integers) established the unconditional threshold $k > \frac{7d}{18} \approx 0.3889d$ together with $(k,d)\in\{(2,6),(3,8)\}$. For $k=2$, the Paper~08 companion~\cite{P8} handles irreducible binary forms of degrees $7, 8, 9$ via bespoke small-degree geometry.
+  \item \emph{Prime arguments $f(q)$:} Solving a conjecture of Erd\H{o}s, Reuss~\cite{Reuss2015} proved asymptotics for $(d-1)$-free values of $f(q)$ for general irreducible polynomials of degree $d \ge 3$ without fixed $(d-1)$-th power divisors at primes, while the large-prime tail of Browning~\cite{Browning2011} and Lapkova--Xiao~\cite{LapkovaXiao2019} combined with Siegel--Walfisz yields the three-quarters barrier $k \ge \frac{3d+1}{4}$ in high degree.
+\end{itemize}
+
+In this paper we lower all three linear barriers simultaneously and unconditionally, replacing the threshold $\frac{3}{4}d$ by $\frac{1}{4}d + O((\log d)^2)$ for univariate polynomials (at both integers and primes) and replacing $\frac{7}{18}d$ by $\frac{1}{8}d + O((\log d)^2)$ for binary forms (at integer pairs, prime pairs, and distinct represented integers).
+
+\subsection{Statements of the main theorems}
+
+Throughout, write $B_1(W) = [1, W]$ and $B_2(W) = [-W, W]^2$. For a polynomial $f \in \Z[x_1,\dots,x_r]$ and any integer $m \ge 1$, define the unrestricted and reduced local root counts
+\begin{align*}
+  \rho_f(m) &:= \#\{v \in (\Z/m\Z)^r : f(v) \equiv 0 \pmod{m}\}, \\
+  \rho_f^*(m) &:= \#\{a \in (\Z/m\Z)^\times : f(a) \equiv 0 \pmod{m}\} \qquad (r = 1), \\
+  \rho_F^{**}(m) &:= \#\{(a_1,a_2) \in (\Z/m\Z)^{\times 2} : F(a_1,a_2) \equiv 0 \pmod{m}\} \qquad (r = 2).
+\end{align*}
+By the Chinese Remainder Theorem, $\rho_f$, $\rho_f^*$, and $\rho_F^{**}$ are multiplicative functions of $m$. Let $d_r(k)$ denote the exact small-$k$ record degrees given in Table~\ref{tab:smallk}.
+
+\begin{table}[ht]
+\centering
+\caption{Certified small-$k$ record degrees $d_2(k)$ (binary forms, $r=2$) and $d_1(k)$ (univariate polynomials, $r=1$). Every integer $5 \le d \le d_r(k)$ is individually certified to satisfy $L_r(d,k) < r$ with zero monotonicity assumption in $d$, and every $d_r(k) < d \le 4rk$ is confirmed to satisfy $L_r(d,k) \ge r$ (while $d > 4rk$ fails automatically since $D_h^{1/h} < 4k$).}
+\label{tab:smallk}
+\begin{tabular}{@{}c*{10}{r}@{}}
+\toprule
+$k$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 \\
+$d_2(k)$ & 5 & 10 & 16 & 22 & 28 & 34 & 41 & 48 & 55 & 62 \\
+$d_1(k)$ & -- & -- & 6 & 9 & 12 & 16 & 19 & 22 & 25 & 28 \\
+\midrule
+$k$ & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 & \\
+$d_2(k)$ & 69 & 76 & 83 & 90 & 97 & 105 & 112 & 119 & 127 & \\
+$d_1(k)$ & 32 & 35 & 38 & 42 & 45 & 48 & 52 & 55 & 59 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Separable polynomials and binary forms on integer inputs]
+\label{thm:main-int}
+Let $r \in \{1, 2\}$, let $d \ge 5$ and $k \ge 2$ be integers (with $k \ge 4$ if $r = 1$), and suppose that either
+\begin{equation}\label{eq:sharp-threshold}
+  4 r k \;\ge\; d + \frac{5}{4}(\log d)^2 + 6
+\end{equation}
+or $5 \le d \le d_r(k)$ in Table~\ref{tab:smallk}. Let $f \in \Z[x_1,\dots,x_r]$ be a separable polynomial (homogeneous when $r = 2$) whose irreducible factors over $\Q$ all have degree at most $d$. Then there exists $\eta = \eta(d,k,r) > 0$ such that
+\begin{equation}\label{eq:int-asymp}
+  \#\{v \in B_r(W) \cap \Z^r : f(v) \text{ is } k\text{-free}\}
+  \;=\; \vol(B_r(W)) \prod_p \left(1 - \frac{\rho_f(p^k)}{p^{kr}}\right)
+        + O_{f,k}\!\left(W^{r-\eta}\right).
+\end{equation}
+The Euler product converges absolutely and is positive if and only if no prime $p$ satisfies $p^k \mid f(v)$ for all $v \in \Z^r$.
+\end{theorem}
+
+For prime inputs, let $\mathcal{P}(W) := \{q \le W : q \text{ prime}\}$.
+
+\begin{theorem}[Prime arguments $f(q)$ and prime pairs $F(q_1,q_2)$]
+\label{thm:primes}
+Let $d \ge 5$ and $k \ge 2$ be integers.
+\begin{enumerate}
+  \item \emph{(Univariate prime arguments.)} Suppose $k \ge 4$ and either $4k \ge d + \frac{5}{4}(\log d)^2 + 6$ or $5 \le d \le d_1(k)$. Let $f \in \Z[x]$ be separable with all irreducible factors of degree at most $d$. Then for every $B > 0$,
+  \begin{equation}\label{eq:prime-uni}
+    \#\{q \in \mathcal{P}(W) : f(q) \text{ is } k\text{-free}\}
+    \;=\; \li(W) \prod_p \left(1 - \frac{\rho_f^*(p^k)}{\varphi(p^k)}\right)
+          + O_{f,k,B}\!\left(\frac{W}{(\log W)^B}\right).
+  \end{equation}
+  The Euler product converges absolutely and is positive if and only if no prime $p$ satisfies $p^k \mid f(a)$ for all $a \in (\Z/p^k\Z)^\times$ (equivalently, by Dirichlet's theorem on primes in arithmetic progressions, no prime $p$ divides $f(q)$ to the $k$-th power for all primes $q > p$).
+  \item \emph{(Binary prime pairs.)} Suppose either $8k \ge d + \frac{5}{4}(\log d)^2 + 6$ or $5 \le d \le d_2(k)$. Let $F \in \Z[x,y]$ be a separable binary form with all irreducible factors of degree at most $d$. Then for every $B > 0$,
+  \begin{equation}\label{eq:prime-bin}
+    \#\{(q_1,q_2) \in \mathcal{P}(W)^2 : F(q_1,q_2) \text{ is } k\text{-free}\}
+    \;=\; \li(W)^2 \prod_p \left(1 - \frac{\rho_F^{**}(p^k)}{\varphi(p^k)^2}\right)
+          + O_{F,k,B}\!\left(\frac{W^2}{(\log W)^B}\right).
+  \end{equation}
+  The Euler product converges absolutely and is positive if and only if no prime $p$ satisfies $p^k \mid F(a_1,a_2)$ for all $(a_1,a_2) \in (\Z/p^k\Z)^{\times 2}$ (equivalently, no prime $p$ divides $F(q_1,q_2)$ to the $k$-th power for all prime pairs $q_1, q_2 > p$).
+\end{enumerate}
+\end{theorem}
+
+Next we improve Stewart--Xiao~\cite[Theorem~1.1]{StewartXiao2021} on the number of \emph{distinct} $k$-free integers represented by a binary form. Let
+\[
+  \mathcal{R}_{F,k}(Z) := \#\{n \in \Z : 0 < |n| \le Z,\; n \text{ is } k\text{-free, and } \exists (s,t)\in\Z^2 \text{ with } F(s,t)=n\}.
+\]
+
+\begin{theorem}[Distinct $k$-free integers represented by binary forms]
+\label{thm:distinct}
+Let $F \in \Z[s,t]$ be a binary form of total degree $D \ge 3$ with nonzero discriminant, and let $d_0$ be the largest degree of an irreducible factor of $F$ over $\Q$. Let $k \ge 2$ be an integer, and suppose either
+\[
+  d_0 \le 4,
+  \qquad\text{or}\qquad
+  \left(d_0 \ge 5 \text{ and either } 8k \ge d_0 + \frac{5}{4}(\log d_0)^2 + 6 \text{ or } 5 \le d_0 \le d_2(k)\right).
+\]
+Assume there is no prime $p$ such that $p^k \mid F(a,b)$ for all $(a,b) \in \Z^2$. Then there exist an explicit positive constant $C_{F,k} > 0$ (coinciding with the constant of Stewart--Xiao~\cite[Theorem~1.3 and \S7]{StewartXiao2021}) and $\eta' = \eta'(F,k) > 0$ such that
+\begin{equation}\label{eq:distinct-asymp}
+  \mathcal{R}_{F,k}(Z) \;=\; C_{F,k} Z^{2/D} + O_{F,k}\!\left(Z^{2/D - \eta'}\right).
+\end{equation}
+\end{theorem}
+
+Finally, we record the exact sharpness of the single balanced-polarization criterion $L_r(d,k)$ defined in Section~\ref{sec:criterion}, showing that neither the leading factor $1/(4r)$ nor the second-order constant $5/(16r)$ can be lowered within this specific embedding and multidegree bound.
+
+\begin{theorem}[Exact asymptotic sharpness of the balanced reciprocal criterion]
+\label{thm:sharp}
+Let $L_r(d,k)$ be the balanced-polarization reciprocal criterion of~\eqref{eq:L-def}. Uniformly for $k \sim d/(4r)$ as $d \to \infty$ with $L = \log d$,
+\begin{equation}\label{eq:sharp-asymp}
+  4 k L_r(d,k) \;=\; d + \frac{5}{4} L^2 - L \log L + O(L).
+\end{equation}
+\end{theorem}
+
+Table~\ref{tab:comparison} summarizes how Theorems~\ref{thm:main-int}--\ref{thm:distinct} compare with prior unconditional and conditional benchmarks (ratios refer to the limiting leading coefficient $k/d$).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Comparison of thresholds for $k$-free values of polynomials and binary forms of degree $d$.}
+\label{tab:comparison}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Problem & Prior Best Result & Prior Threshold & Present Work (Unconditional) \\
+\midrule
+Univariate $f(n)$ & Browning~\cite{Browning2011}, Lapkova--Xiao~\cite{LapkovaXiao2019} & $k \ge \frac{3d+1}{4}$ ($\sim 0.750d$) & $k \ge \frac{d+6}{4} + \frac{5}{16}(\log d)^2$ ($\sim 0.250d$) \\
+Univariate (cond.) & Tomar~(Dec~2026, v3)~\cite{Tomar2026} & $(4-2\sqrt{3}+o(1))d$ (cond.) & $k \ge \frac{d+6}{4} + \frac{5}{16}(\log d)^2$ (uncond.) \\
+Univariate $k=5$ & OpenAI~(Sept~2026)~\cite{OAI2026} & $d \le 7$ & $d \le 9$ (Table~\ref{tab:smallk}) \\
+Prime args $f(q)$ & Browning~\cite{Browning2011}, Reuss~\cite{Reuss2015}, \cite{LapkovaXiao2019} & $k \ge \frac{3d+1}{4}$ / $d-1$ & $k \ge \frac{d+6}{4} + \frac{5}{16}(\log d)^2$, $d \le d_1(k)$ \\
+Binary $F(s,t)$ & Xiao~\cite{Xiao2017} & $k > \frac{7d}{18}$ ($\sim 0.389d$) & $k \ge \frac{d+6}{8} + \frac{5}{32}(\log d)^2$ ($\sim 0.125d$) \\
+Binary $k=3$ & Hooley~\cite{Hooley2009b}, Stewart--Xiao & $d \le 8$ & $d \le 10$ (Table~\ref{tab:smallk}) \\
+Distinct $\mathcal{R}_{F,k}(Z)$ & Stewart--Xiao~\cite{StewartXiao2021} & $k > \frac{7d_0}{18}$ & $k \ge \frac{d_0+6}{8} + \frac{5}{32}(\log d_0)^2$, $d_0 \le d_2(k)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Architecture of the proof and verification provenance}
+The key mechanism is the \emph{balanced polarization} $(k,1)$ on the incidence variety $V_{d,k} \subset \PP^{d-1}\times\PP^{d-1}$ cut out by $[x_i^k y_i]_{i=1}^d = [s - \theta_i t]_{i=1}^d$. When $p^k \mid F(s,t)$ with $p \approx W^a$, Minkowski's theorem gives representatives $\alpha \in \mathfrak{p}$ and $\beta = B a_0 (s-\theta t)/\alpha^k$ of projective heights $H([\alpha]) \ll W^{a/d}$ and $H([\beta]) \ll W^{(d-ka)/d}$. In bidegree $(k,1)$, the height product obeys
+\[
+  H([\alpha])^k H([\beta]) \;\ll_{F,k}\; W^{\frac{k a + (d - k a)}{d}} \;=\; W,
+\]
+canceling the unknown prime exponent $a$ identically across the entire large-prime regime $p \ge W^{3r/4}$. Simultaneously, by Chu--Vandermonde, the balanced degree of the ambient variety is $D(V_{d,k}) = k^{d-1}\binom{2d-2}{d-1} \sim \frac{(4k)^{d-1}}{\sqrt{\pi d}}$, whose $d$-th root approaches $4k$---yielding the leading factor $4k$ in~\eqref{eq:sharp-threshold}.
+
+To control lower-dimensional subvarieties $A \subset V_{d,k}$ of dimension $h$, we distinguish two regimes according to the first projection $\pi_1 : A \to X \subset \PP^{d-1}$. If $\pi_1|_A$ is generically finite, projecting onto $m = h+1$ algebraically independent coordinates maps $A$ onto a prime Weil divisor on the normal complete intersection $V_{m,k}$ with class group $\mathrm{Cl}(V_{m,k}) = \Z H_1 \oplus \Z H_2$ and positive $H_2$-coefficient $b' \ge 1$, giving $D(A) \ge k^h \binom{2h-1}{h}$. If instead $\pi_1|_A$ has $1$-dimensional fibres (so $A$ is ruled by lines over $X$), Koll\'ar's effective Nullstellensatz shows that either $\#(\mathcal{S}\cap A) \ll_{F,k,e} 1$ (absorbed as a bounded-point terminal set) or each coordinate $x_i$ has a separate zero on $X$, forcing the reciprocal image of any general linear cut of $X$ to span $\PP^{d-2}$ and raising the degree from $k^{h-1}\binom{2h-1}{h}$ to $k^{h-1} R_{d,h}$ (which at $h=2$ jumps from $3k$ to $dk$, eliminating the $O(\sqrt{d})$ bottleneck). For univariate inputs ($r=1$), the $(k,1)$-form $T_0$ extracting the $\theta$-coefficient of $\alpha^k\beta$ takes a fixed nonzero integer value; filtering $R_m$ by powers $T_0^j R_{m-j}$ and applying the elementary tangent-line inequality $(h+1)z - 1 \le h z^{1+1/h}$ cancels the projective determinant factor $1 + 1/h$ completely.
+
+Every finite numerical certificate in Section~\ref{sec:analytic} is stored in \texttt{results/paper21\_\allowbreak certificates.json} (SHA-256 \texttt{f7a8aa3842509fef}\allowbreak\texttt{c00790be56afee99}\allowbreak\texttt{f38120f5e18bec15}\allowbreak\texttt{4174842af78a300e}), generated in zero-float exact integer/rational arithmetic by \texttt{src/certify\_\allowbreak paper21.py}, replayed with AST hygiene checks by \texttt{verify\_\allowbreak paper21.py}, and cross-checked with zero shared code by the $128$-bit Arb verifier \texttt{check\_\allowbreak power\_free\_arb.py} (covering the $d=512$ analytic endpoints, both degree-$4$ quartic endpoints, all $1{,}598$ table entries, all $746+12$ exclusions, and $5 \le d \le 511$) and complete-factorization checker \texttt{check\_\allowbreak power\_free\_samples.py}. Separately, thirteen supporting algebraic, Vandermonde, reciprocal-sum, curve-rounding, tangent-line, and central-binomial lemmas are formally verified in Lean~4.36.0 in \texttt{lean/Paper21/\allowbreak BalancedPolarization.lean} with zero \texttt{sorry} and zero external dependencies; the arithmetic, geometric, determinant-descent, and sieve arguments are proved in Sections~\ref{sec:geometry}--\ref{sec:extensions} of this manuscript.
+
+\section{The Balanced-Polarization Degree Criterion}
+\label{sec:criterion}
+
+Fix integers $d \ge 4$ and $k \ge 2$. For $2 \le h < d$ define
+\begin{align}
+  C_h &:= \binom{2h-1}{h}, \nonumber \\
+  R_{d,h} &:= h + \sum_{j=1}^{h-1} \binom{h}{j+1} \max\!\left\{\binom{h-1}{j},\, d - 1 - j\right\}, \label{eq:Rdh-def} \\
+  D_h &:= k^{h-1} \min\!\left\{k C_h,\, R_{d,h}\right\}. \nonumber
+\end{align}
+Extend~\eqref{eq:Rdh-def} to the endpoints $h = 1$ and $h = d$ by the same formula ($R_{d,1} = 1$, $R_{d,d} \ge C_d$), and define the balanced degree lower bounds at the endpoints by
+\[
+  D_1 := \begin{cases} 2k & (d \ge 5), \\ 2k - 1 & (d = 4), \end{cases}
+  \qquad\qquad
+  D_d := k^{d-1}\binom{2d-2}{d-1}.
+\]
+(Note that for $d = 4$ and every $k \ge 2$, $(D_1, D_2, D_3, D_4) = (2k - 1, 4k, 10k^2, 20k^3)$.) For $r \in \{1,2\}$ define the dimension-$h$ cost, its suffix maximum, and their sum:
+\begin{equation}\label{eq:L-def}
+  \delta_h := \frac{1 + (r-1)/h}{D_h^{1/h}}, \qquad
+  E_h := \max_{h \le j \le d} \delta_j, \qquad
+  L_r(d,k) := \sum_{h=1}^d E_h.
+\end{equation}
+
+\begin{theorem}[Large-prime tail bound for irreducible forms]
+\label{thm:tail}
+Let $r \in \{1,2\}$, $d \ge 4$, $k \ge 2$, and let $f \in \Z[x_1,\dots,x_r]$ be an irreducible polynomial of degree $d$ (homogeneous when $r=2$). Then for every $\epsilon > 0$, the number of primitive inputs $v \in B_r(W) \cap \Z^r$ (with every $n \in B_1(W)$ deemed primitive) such that $f(v) \neq 0$ and $p^k \mid f(v)$ for some prime $p \ge W^{3r/4}$ is
+\begin{equation}\label{eq:tail-bound}
+  O_{f,k,\epsilon}\!\left(W^{L_r(d,k) + \epsilon}\right).
+\end{equation}
+\end{theorem}
+
+The next four sections establish Theorem~\ref{thm:tail} and its consequences: Section~\ref{sec:geometry} constructs the height-balanced point set on $V_{d,k}$ and proves $D(A) \ge D_h$ for all relevant subvarieties; Section~\ref{sec:det} proves the self-contained adaptive projective determinant descent and tangent-line $T_0$-filtration; Section~\ref{sec:analytic} proves $L_r(d,k) < r$ under~\eqref{eq:sharp-threshold}, Table~\ref{tab:smallk}, and the degree-$4$ endpoints $(r,d,k) \in \{(2,4,2),(1,4,4)\}$, and proves Theorem~\ref{thm:sharp}; and Section~\ref{sec:extensions} deduces Theorems~\ref{thm:main-int}, \ref{thm:primes}, and~\ref{thm:distinct}.
+
+\section{Arithmetic Embedding and Balanced-Degree Geometry on \texorpdfstring{$V_{d,k}$}{V\_\{d,k\}}}
+\label{sec:geometry}
+
+\subsection{The balanced point set and heights}
+Let $F(S,T) \in \Z[S,T]$ denote $f(S,T)$ when $r=2$ and the homogenization $T^d f(S/T)$ when $r=1$. Denote primitive inputs by $(s,t)$ (with $t=1$ when $r=1$), identifying opposite pairs $\pm(s,t)$ when $r=2$. Write $a_0 \neq 0$ for the coefficient of $S^d$ in $F(S,T)$, let $\theta$ be a root of $F(S,1) = 0$, and set $K = \Q(\theta)$, with splitting field $M/\Q$ and distinct conjugates $\theta_1,\dots,\theta_d \in M$.
+
+For $W$ sufficiently large, any prime $p \ge W^{3r/4}$ avoids the finitely many bad primes dividing $a_0 \cdot \mathrm{disc}(F)$ or ramifying in $M$. Since $p^k \mid F(s,t)$ and $\gcd(s,t)=1$, we have $p \nmid t$, and Hensel's lemma selects a unique degree-one prime ideal $\mathfrak{p}$ of $\OO_K$ above $p$ with $v_{\mathfrak{p}}(a_0(s-\theta t)) \ge k$ (matching the $\Q_p$-root of $F(S,1)$ congruent to $s/t \pmod{p^k}$). By Minkowski's convex body theorem, there exists a nonzero $\alpha \in \mathfrak{p}$ satisfying $|\alpha_i| \ll_F p^{1/d}$ at every embedding $\sigma_i : K \hookrightarrow \C$. Because $p \mid \Nm_{K/\Q}(\alpha)$ and $|\Nm_{K/\Q}(\alpha)| \ll_F p$, we have $|\alpha_i| \asymp_F p^{1/d}$ for all $i$ and $(\alpha) = \mathfrak{p}\mathfrak{m}$ for an integral ideal $\mathfrak{m}$ with $\Nm(\mathfrak{m}) \ll_F 1$.
+
+Fix a positive integer $B = B(F,k)$ clearing the finitely many fractional ideals $\mathfrak{m}^{-k}$, and put
+\[
+  \beta := \frac{B a_0 (s - \theta t)}{\alpha^k} \in \OO_K.
+\]
+Then at every archimedean embedding,
+\begin{equation}\label{eq:heights}
+  |\alpha_i| \ll_F p^{1/d}, \qquad
+  |\beta_i| \ll_{F,k} W p^{-k/d}, \qquad
+  |\alpha_i|^k |\beta_i| \ll_{F,k} W.
+\end{equation}
+Fixing a $\Z$-basis $\omega_1,\dots,\omega_d$ of $\OO_K$ identifies $K \otimes_\Q M \cong M^d$ via the invertible embedding matrix $(\sigma_i(\omega_j))_{1 \le i,j \le d}$, sending $\alpha = \sum u_j \omega_j$ and $\beta = \sum v_j \omega_j$ to integral projective points $(x,y) = ([u],[v]) \in \PP^{d-1}(\Q)\times\PP^{d-1}(\Q)$ whose coordinates obey~\eqref{eq:heights} up to constants depending only on $F,k$. Under this $\Q$-structure, the incidence variety $V_{d,k} \subset \PP^{d-1}\times\PP^{d-1}$ is defined over $\Q$ as the Zariski closure of the locus
+\begin{equation}\label{eq:Vdk}
+  [x_i^k y_i]_{i=1}^d = [S - \theta_i T]_{i=1}^d, \qquad \prod_{i=1}^d x_i y_i \neq 0,
+\end{equation}
+where $x_i = \sum_j \sigma_i(\omega_j) u_j$ and $y_i = \sum_j \sigma_i(\omega_j) v_j$ are the conjugate linear forms over $M$: indeed,~\eqref{eq:Vdk} is cut out by the $d-2$ rational equations asserting that the coefficients of $\theta^2,\dots,\theta^{d-1}$ in the expansion of $\alpha^k \beta \in K$ in the power basis $1,\theta,\dots,\theta^{d-1}$ vanish identically (so $\mathrm{Gal}(M/\Q)$ stabilizes $V_{d,k}$ and it descends to $\Q$). Every monomial of bidegree $(k,1)$ in the rational integral-basis coordinates of $(x,y)$ has magnitude $O_{F,k}(W)$. Moreover, extracting the $\theta$-coefficient of $\alpha^k\beta = B a_0(s - \theta t)$ and clearing a fixed denominator yields an integral bidegree-$(k,1)$ form $T_0(u,v) \in \Z[u_1,\dots,u_d; v_1,\dots,v_d]$ taking a fixed nonzero multiple of $t$ on our integral representatives; when $r=1$ ($t=1$), passage to primitive representatives preserves $1 \le |T_0(u_{\mathrm{prim}}, v_{\mathrm{prim}})| \ll_{F,k} 1$.
+
+Write $\mathcal{S} \subset V_{d,k}(\Q)$ for the resulting set of pairs $(x,y)$ (choosing one eligible prime $p \ge W^{3r/4}$ per primitive input with $f(v)\neq 0$). Note two injectivity properties:
+\begin{enumerate}
+  \item \emph{Direction determines at most one input; each prime $p$ yields at most $d$ inputs.} Indeed, in each of the at most $d$ root classes modulo $p^k$, two primitive directions $(s_1,t_1),(s_2,t_2)$ satisfy $p^k \mid (s_1 t_2 - s_2 t_1)$, whereas $|s_1 t_2 - s_2 t_1| \le 2W^r < W^{3rk/4} \le p^k$ (for all $k \ge 2$ and $r \in \{1,2\}$, since $3k/4 > 1$); hence $[s_1:t_1] = [s_2:t_2]$.
+  \item \emph{First coordinate $[\alpha]$ determines $p$ and hence $(s,t)$ up to $O_F(1)$.} If $\alpha' = \lambda \alpha$ with $\lambda \in \Q^\times$, then $\mathfrak{p}'\mathfrak{m}' = (\lambda)\mathfrak{p}\mathfrak{m}$. Since $\Nm(\mathfrak{m}),\Nm(\mathfrak{m}') \ll_F 1$ and $p$ is large and unramified, the ratio $\mathfrak{p}'/\mathfrak{p}$ cannot be a nontrivial ideal extended from $\Q$ (as $d \ge 2$), forcing $\mathfrak{p}' = \mathfrak{p}$ and $p' = p$.
+\end{enumerate}
+Thus any subvariety $A \subseteq V_{d,k}$ on which either $[S:T]$ or $x = \pi_1(x,y)$ is constant satisfies $\#(\mathcal{S}\cap A) \le d$.
+
+\subsection{Separate coordinate zeros via Koll\'ar's Nullstellensatz}
+Let $A \subseteq V_{d,k}$ be a geometrically integral $\Q$-subvariety of Segre degree at most $e$ and dimension $h \ge 1$ meeting $\mathcal{S}$, with $X := \overline{\pi_1(A)} \subseteq \PP^{d-1}$. We may assume $[S:T]$ and $x$ both vary on $A$, as otherwise $\#(\mathcal{S}\cap A) \le d$. Note that $X$ meets the first-factor open coordinate torus $T_1 := \{x \in \PP^{d-1} : \prod_{i=1}^d x_i \neq 0\}$ since $A$ meets $\mathcal{S}$.
+
+\begin{lemma}[Separate coordinate zeros]
+\label{lem:separate-zero}
+Either $\#(\mathcal{S}\cap A) \ll_{F,k,e} 1$, or for every $i \in \{1,\dots,d\}$ there exists a point of $X$ at which $x_i = 0$ and $x_j \neq 0$ for all $j \neq i$.
+\end{lemma}
+\begin{proof}
+Suppose $U := \prod_{j\neq i} x_j$ vanishes on the entire locus $X \cap \{x_i = 0\}$ inside the affine cone $\widehat{X} \subset \mathbb{A}^d$. Since $X$ is integral and meets $T_1$, the ideals $I(\widehat{X})$ and $(x_i)$ are unmixed of degrees $\deg X \le e$ (bounded by slicing first in $\pi_1(A)$ and then in fibres) and $1$, and $U$ vanishes on $V(I(\widehat{X}) + (x_i))$. By Koll\'ar's effective Nullstellensatz~\cite[Theorem~1.1]{Kollar1999} applied to the two ideals $I(\widehat{X})$ and $(x_i)$ (taking homogeneous components), there exist $1 \le m \le d \deg X$ and a homogeneous polynomial $G \in M[x_1,\dots,x_d]$ of degree $(d-1)m - 1$ such that $U^m = x_i G$ identically on $\widehat{X}$.
+
+Restricting $U^m = x_i G$ to the integral representatives $\alpha$ of points in $\mathcal{S}\cap A$ gives a consistent inhomogeneous linear system over $M$ in the $\binom{d-1+(d-1)m-1}{d-1} = O_{d,e}(1)$ unknown coefficients of $G$, whose coefficient matrix and right-hand side consist of algebraic integers of archimedean size $W^{O_{d,e}(1)}$. Solving on a maximal nonsingular minor via Cramer's rule yields a nonzero algebraic integer denominator $\Delta \in \OO_M$ with $|\Nm_{M/\Q}(\Delta)| = W^{O_{F,k,e}(1)}$ and a polynomial $G_0 \in \OO_M[x_1,\dots,x_d]$ satisfying
+\[
+  \Delta \prod_{j\neq i} \alpha_j^m \;=\; \alpha_i G_0(\alpha)
+  \qquad \text{for every } ([\alpha],[\beta]) \in \mathcal{S}\cap A.
+\]
+For each selected prime $p$, transitivity of $\mathrm{Gal}(M/\Q)$ supplies a prime $\mathfrak{Q} \mid p$ of $\OO_M$ inducing $\mathfrak{p}$ via the $i$-th embedding, so $v_{\mathfrak{Q}}(\alpha_i) \ge 1$ while $v_{\mathfrak{Q}}(\alpha_j) = 0$ for all $j \neq i$ (as $p \nmid \Nm(\mathfrak{m})$ and $p$ is unramified). Since $G_0(\alpha) \in \OO_M$, we obtain $v_{\mathfrak{Q}}(\Delta) \ge 1$, hence $p \mid \Nm_{M/\Q}(\Delta)$. Because $|\Nm_{M/\Q}(\Delta)| = W^{O_{F,k,e}(1)}$ and $p \ge W^{3r/4}$, at most $O_{F,k,e}(1)$ primes $p$ can occur, and each gives at most $d$ inputs.
+\end{proof}
+
+\subsection{Normality, divisor projection, and balanced multidegrees}
+Let $H_1, H_2$ denote the two hyperplane classes on $\PP^{d-1}\times\PP^{d-1}$. For $A \subseteq V_{d,k}$ of dimension $h$, define its multidegrees $b_i := H_1^i H_2^{h-i}\cdot A$ ($0 \le i \le h$) and its balanced $(k,1)$-degree
+\[
+  D(A) := (k H_1 + H_2)^h \cdot A \;=\; \sum_{i=0}^h \binom{h}{i} k^i b_i.
+\]
+
+\begin{proposition}[Universal balanced-degree lower bound]
+\label{prop:degree-lb}
+Let $d \ge 4$, $k \ge 2$, and let $A \subseteq V_{d,k}$ be geometrically integral over $\Q$ of dimension $h \in \{1,\dots,d\}$ and Segre degree at most $e$, meeting $\mathcal{S}$. Either $\#(\mathcal{S}\cap A) \ll_{F,k,e} 1$, or $D(A) \ge D_h$, where $D_h$ is defined in Section~\ref{sec:criterion}.
+\end{proposition}
+
+\begin{proof}
+We treat the four cases $h=d$, $2 \le h < d$ with $\pi_1|_A$ generically finite, $2 \le h < d$ with $\pi_1|_A$ having positive-dimensional fibres, and $h=1$.
+
+\emph{Step 1: Normality of $V_{m,k}$ and $h = d$.}
+For any $m \ge 3$ and any $m$-subset $I \subset \{1,\dots,d\}$, let $V_{m,k} \subset \PP^{m-1}\times\PP^{m-1}$ be the variety defined by the $m-2$ bidegree-$(k,1)$ linear relations among $\{x_i^k y_i : i \in I\}$ expressing membership in the line $[S - \theta_i T]_{i \in I}$. Let $T_m^{\mathrm{amb}} := \{\prod_{i \in I} x_i y_i \neq 0\} \subset \PP^{m-1}\times\PP^{m-1}$ be the ambient coordinate torus and set $U_m := V_{m,k} \cap T_m^{\mathrm{amb}}$. Then $U_m \cong (\PP^1\setminus\{\theta_i : i\in I\}) \times \mathbb{G}_m^{m-1}$, which has dimension $m$ and trivial divisor class group $\mathrm{Cl}(U_m)=0$.
+
+Inspecting the boundary $V_{m,k}\setminus U_m$: if not all products $x_i^k y_i$ vanish, then at most one product vanishes (since the $\theta_i$ are distinct). Fixing $j \neq i$ and normalizing $x_j = y_j = 1$, the remaining $m-2$ equations express $y_\ell$ ($\ell \neq i,j$) as affine linear functions of $x_i^k y_i$ divided by $x_\ell^k \neq 0$, giving smooth local coordinates in which $E_i := \{x_i = 0\}$ and $F_i := \{y_i = 0\}$ are irreducible reduced divisors of multiplicity~$1$. If instead all $x_i^k y_i = 0$, the supports of $x$ and $y$ are disjoint subsets of $I$, yielding a union of products $\PP^{m-1-|J|}\times\PP^{|J|-1}$ of dimension $m-2$ (codimension $2$). Thus the $m-2$ equations cut out $V_{m,k}$ as a complete intersection ($S_2$) that is smooth in codimension~$1$ ($R_1$), hence integral and normal by Serre's criterion. Its ambient class is $(k H_1 + H_2)^{m-2}$, giving multidegrees
+\[
+  W_i := H_1^i H_2^{m-i} \cdot V_{m,k} \;=\; \binom{m-2}{i-1} k^{m-1-i} \quad (1 \le i < m),
+  \qquad W_0 = W_m = 0.
+\]
+For $m=d$, Vandermonde's identity (verified in Lean~4 as \texttt{Paper21.vandermonde\_ambient}) yields
+\[
+  D(V_{d,k}) = \sum_{i=1}^{d-1} \binom{d}{i} k^i \binom{d-2}{i-1} k^{d-1-i}
+  = k^{d-1} \binom{2d-2}{d-1} = D_d.
+\]
+Moreover, since $E_i = \operatorname{div}(x_i) \sim H_1$ and $F_i = \operatorname{div}(y_i) \sim H_2$ generate $\mathrm{Cl}(V_{m,k})$ by localization from $U_m$, every prime Weil divisor $B \subset V_{m,k}$ meeting $U_m$ has class $[B] = a' H_1 + b' H_2$ with $a', b' \in \Z$. Writing $h = m-1$, its multidegrees are $H_1^i H_2^{h-i}\cdot B = a' W_{i+1} + b' W_i$, whose endpoints $i=0$ and $i=h$ equal $a' k^{h-1} \ge 0$ and $b' \ge 0$; hence $a', b' \ge 0$ with $(a',b')\neq(0,0)$.
+
+\emph{Step 2: $2 \le h < d$ with $\pi_1|_A$ generically finite.}
+Here $\dim X = h$, so we may pick $m = h+1 \ge 3$ coordinates $I \subset \{1,\dots,d\}$ whose ratios have transcendence degree $h$ on $X$. Projecting both factors to $I$ maps $A$ dominantly onto a prime divisor $B \subset V_{m,k}$ meeting $U_m$ with $\dim \pi_1(B) = h$, so $b' = H_1^h \cdot B \ge 1$. On a common resolution of the coordinate projection $\pi_I : A \dashrightarrow B$, each pullback of $H_1$ or $H_2$ on $B$ differs from the corresponding hyperplane class on $A$ by an effective divisor arising from the base locus; since hyperplane classes are nef, replacing factors one by one and applying the projection formula yields $b_i(A) \ge \deg(\pi_I|_A)\, b_i(B) \ge b' W_i \ge W_i$ for $1 \le i \le h$. By Vandermonde's identity (\texttt{Paper21.vandermonde\_finite}),
+\[
+  D(A) \;\ge\; \sum_{i=1}^h \binom{h}{i} k^i \binom{h-1}{i-1} k^{h-i}
+       \;=\; k^h \binom{2h-1}{h} \;=\; k^h C_h \;\ge\; D_h.
+\]
+
+\emph{Step 3: $2 \le h < d$ with $\pi_1|_A$ having positive-dimensional fibres (ruled case).}
+Over any $x$ in the first-factor coordinate torus $T_1 = \{\prod_{i=1}^d x_i \neq 0\} \subset \PP^{d-1}$, the fibre of $V_{d,k} \to \PP^{d-1}$ is the single line $[(S-\theta_i T)/x_i^k]_{i=1}^d \subset \PP^{d-1}$, so $A$ must contain this entire line over generic $x \in X$. Hence $s' := \dim X = h - 1 \ge 1$, $b_h = 0$, and $b_{s'} = \deg X \ge 1$. We claim that for every $1 \le j \le s'$,
+\begin{equation}\label{eq:recip-lb}
+  b_{s'-j} \;\ge\; k^j \max\!\left\{\binom{s'}{j},\; d - 1 - j\right\}.
+\end{equation}
+Fix an index $\ell \in \{1,\dots,d\}$. On the open subset $T_1 \times \PP^{d-1} \subset \PP^{d-1}\times\PP^{d-1}$ (where every $x_i \neq 0$ while the second factor retains the full projective space, including $y_\ell = 0$), the hyperplane $y_\ell = 0$ selects $[S:T] = [\theta_\ell : 1]$, whose closure in $A$ is the graph $\Gamma^{(k)} \subset \PP^{d-1}\times\PP^{d-2}$ over $X$ of the powered reciprocal map $x \mapsto [(\theta_\ell - \theta_i)/x_i^k]_{i \neq \ell}$ (with $0$ in slot $\ell$). Since $\Gamma^{(k)}$ is a component of $H_2 \cap A$ and all other components contribute nonnegatively to intersections with nef classes, $b_{s'-j} \ge H_1^{s'-j} H_2^j \cdot \Gamma^{(k)}$. Let $\Gamma \subset \PP^{d-1}\times\PP^{d-2}$ be the graph over $X$ of the ordinary reciprocal map $x \mapsto [1/x_i]_{i\neq \ell}$, with hyperplane classes $H, M$. The map $\psi : \Gamma \to \Gamma^{(k)}$ sending $(x,[z_i]) \mapsto (x,[(\theta_\ell-\theta_i)z_i^k])$ is a \emph{finite, regular, birational morphism} (its base locus in $\PP^{d-2}$ is empty since $z_i^k = 0 \;\forall i \implies z_i = 0 \;\forall i$) with exact Cartier pullback $\psi^* H_2 = k M$. Hence
+\begin{equation}\label{eq:graph-pullback}
+  b_{s'-j} \;\ge\; k^j (H^{s'-j} M^j \cdot \Gamma).
+\end{equation}
+We bound $H^{s'-j} M^j \cdot \Gamma$ in two ways. First, forgetting $x_\ell$ is generically finite on $X$: otherwise $X$ would be a cone with vertex $e_\ell$, hence by Galois transitivity over $\Q$ a cone with every coordinate vertex $e_i$, forcing $X = \PP^{d-1}$ and contradicting $s' < d-1$. Choosing $s'+1$ of the remaining coordinates projecting $X$ dominantly to $\PP^{s'}$, the image of $\Gamma$ is the graph of coordinate inversion on $\PP^{s'}$ (cut out by $s'$ bidegree-$(1,1)$ equations), whose mixed degrees equal $\binom{s'}{j}$; nefness on a resolution gives $H^{s'-j} M^j \cdot \Gamma \ge \binom{s'}{j}$.
+
+Second, assume Lemma~\ref{lem:separate-zero} does not stop the count, so for every $i \neq \ell$, $X \cap \{x_i = 0\}$ has a divisorial component $Z_i$ of dimension $s'-1$ whose open subset $Z_i^\circ := Z_i \setminus \bigcup_{m\neq i}\{x_m = 0\}$ is nonempty. Cut $X$ by $s'-j$ general hyperplanes in $\PP^{d-1}$ to obtain an integral $j$-fold $C \subset X$ (by Bertini's theorem, as $j \ge 1$) meeting the open locus of finite projection and meeting every $Z_i^\circ$ ($i \neq \ell$) in dimension $(s'-1)-(s'-j) = j-1 \ge 0$, hence at a point $p_i \in C \cap Z_i^\circ$. If the reciprocals $\{1/x_i : i \neq \ell\}$ satisfied a nontrivial linear relation $\sum_{i\neq\ell} c_i/x_i = 0$ on $C$, clearing denominators gives $\sum_{i\neq\ell} c_i \prod_{m\neq i,\ell} x_m = 0$ on $C$; evaluating at $p_i$ kills every term except $c_i \prod_{m\neq i,\ell} x_m(p_i)$, forcing $c_i = 0$ for all $i \neq \ell$. Thus the reciprocal image $\Phi_1(C) \subset \PP^{d-2}$ is an integral nondegenerate $j$-fold, so $\deg \Phi_1(C) \ge (d-2) - j + 1 = d - 1 - j$. Because $\Gamma_C \to \Phi_1(C)$ is generically finite, $H^{s'-j} M^j \cdot \Gamma \ge \deg \Phi_1(C) \ge d - 1 - j$, proving~\eqref{eq:recip-lb}.
+
+Substituting~\eqref{eq:recip-lb} and $b_{s'} \ge 1$ into $D(A) = h k^{s'} b_{s'} + \sum_{j=1}^{s'} \binom{h}{s'-j} k^{s'-j} b_{s'-j}$ and noting $\binom{h}{s'-j} = \binom{h}{j+1}$ gives $D(A) \ge k^{h-1} R_{d,h} \ge D_h$.
+
+\emph{Step 4: Curves ($h = 1$).}
+If $b_1 \ge 2$, then $D(A) = k b_1 + b_0 \ge 2k \ge D_1$. Otherwise $b_1 = 1$, so $X = \pi_1(A)$ is a line in $\PP^{d-1}$ and the normalization $\tilde{A} \cong \PP^1$ maps isomorphically to $X$. By Lemma~\ref{lem:separate-zero} (unless we may stop), the $d$ linear forms $x_i$ on $\PP^1$ have pairwise distinct zeros $P_1,\dots,P_d \in \PP^1$. Express $[S:T]$ on $\PP^1$ as coprime binary forms of degree $m \ge 1$. Then $y_i$ is proportional to $(S - \theta_i T) \prod_{\ell \neq i} x_\ell^k$, whose common zero divisor over $i=1,\dots,d$ is supported solely at $P_1,\dots,P_d$ with multiplicity $r_i := \min(k, \operatorname{ord}_{P_i}(S - \theta_i T))$ at $P_i$. Hence $b_0 = m + (d-1)k - \sum_{i=1}^d r_i$. By Riemann--Hurwitz applied to $[S:T] : \PP^1 \to \PP^1$, we have $2m - 2 \ge \sum_{i=1}^d (r_i - 1)$, so $m \ge 1 + \frac{1}{2}\sum_{i=1}^d (r_i - 1)$ and
+\[
+  D(A) \;=\; k + b_0 \;=\; m + d k - \sum_{i=1}^d r_i
+       \;\ge\; 1 + d k - \frac{1}{2}\sum_{i=1}^d (r_i + 1)
+       \;\ge\; 1 + \frac{d(k-1)}{2},
+\]
+using $r_i \le k$. Since $D(A) \in \Z$, for $d \ge 5$ the inequality $2 + d(k-1) \ge 4k - 1$ (\texttt{Paper21.curve\_\allowbreak balanced\_degree}) forces $D(A) \ge 2k = D_1$, while for $d = 4$ the identity $1 + 2(k-1) = 2k - 1$ (\texttt{Paper21.curve\_\allowbreak balanced\_degree\_quartic}) gives $D(A) \ge 2k - 1 = D_1$.
+\end{proof}
+
+\section{Self-Contained Adaptive Projective Determinant Descent and \texorpdfstring{$T_0$}{T\_0}-Filtration}
+\label{sec:det}
+
+We now give a self-contained proof of Theorem~\ref{thm:tail} from Proposition~\ref{prop:degree-lb}, adapting the evaluation-rank and random-prime-deletion descent of~\cite[\S3]{OAI2026} and the Paper~08 companion \texttt{adaptive\_projective.tex}~\cite{P8} (originating in Heath-Brown~\cite{HeathBrown2002} and Salberger~\cite{Salberger2007}) directly to the single balanced bidegree-$(k,1)$ Segre--Veronese embedding $\iota_{k,1} : \PP^{d-1}\times\PP^{d-1} \hookrightarrow \PP^{N'}$, with both the standard projective bound ($r=2$) and the tangent-line $T_0$-filtration ($r=1$).
+
+\begin{proposition}[Balanced projective determinant descent]
+\label{prop:adaptive-projective}
+Throughout this section, define the \emph{total Segre degree} (respectively \emph{total affine degree}) of any closed algebraic set $V$ to be the sum of the Segre (respectively affine) degrees of all its geometric irreducible components (of every dimension, including isolated points). Fix integers $d \ge 4$, $k \ge 2$, $r \in \{1,2\}$, constants $C, C_0 > 0$, positive real numbers $\delta_1,\dots,\delta_d$, and a degree bound $e_0$. Let $M \ge 2$ and let $V \subset \PP^{d-1}\times\PP^{d-1}$ be a closed algebraic set over $\Q$ of dimension at most $d$ and total Segre degree at most $e_0$. Let $\mathcal{S} \subset V(\Q)$ be a set of rational points $(x,y)$ (with primitive integral representatives) such that $H(x), H(y) \le M^C$ and every bidegree-$(k,1)$ monomial evaluated at $(x,y)$ has absolute value at most $M$. When $r=1$, assume additionally that there is a fixed integral bidegree-$(k,1)$ form $T_0$ satisfying $1 \le |T_0(x,y)| \le C_0$ for all $(x,y) \in \mathcal{S}$.
+
+Suppose that for every fixed $e \ge 1$, there is a constant $C_e$ (independent of $M$) such that every geometrically integral $\Q$-subvariety $A \subseteq V$ of Segre degree at most $e$ and dimension $h \in \{1,\dots,d\}$ meeting $\mathcal{S}$ satisfies either $\#(\mathcal{S}\cap A) \le C_e$ or
+\begin{equation}\label{eq:balanced-cond}
+  D(A) = (k H_1 + H_2)^h \cdot A \;\ge\; \left(\frac{1 + (r-1)/h}{\delta_h}\right)^h.
+\end{equation}
+Set $E_h := \max_{h \le j \le d} \delta_j$. Then for every $\epsilon > 0$,
+\[
+  \#\mathcal{S} \;\ll_{d,k,r,C,C_0,e_0,\{\delta_j\},\{C_e\},\epsilon}\; M^{\sum_{h=1}^d E_h + \epsilon}.
+\]
+\end{proposition}
+
+\begin{proof}
+It suffices to work on one product of standard affine charts of $\PP^{d-1}\times\PP^{d-1}$ and restrict $\mathcal{S}$ accordingly. Write $z$ for the $N := 2d-2$ affine coordinates obtained by dividing by chosen nonzero homogeneous coordinates $x_0, y_0$ of the primitive representatives, and put $m(z) := x_0 y_0 \neq 0$. At a prime $q$, assign to $z$ its mod-$q$ residue vector in $\mathbb{F}_q^N$ if $q \nmid m(z)$, and a single extra symbol $\infty$ otherwise; congruences below mean equality of these labels at each specified prime. Total affine degrees on this chart and total Segre degrees in $\PP^{d-1}\times\PP^{d-1}$ control each other up to factors depending only on $d$ (componentwise).
+
+\emph{Step 1: Polynomial-height equations and Jacobian patches.}
+For any closed subset of the affine chart of bounded total affine degree, we cover its points in $\mathcal{S}$ by a bounded deterministic list of triples $(A, G, \Delta)$, where $A$ is a geometrically integral $\Q$-subvariety of dimension $h$, $G$ is a tuple of $N-h$ integral polynomials vanishing on $A$, and $\Delta$ is an $(N-h)\times(N-h)$ Jacobian minor of $G$ (empty minor $1$ for $h=N$), covering all points $z \in \mathcal{S}\cap A$ with $\Delta(z) \neq 0$, with all degrees bounded and all coefficients of $G,\Delta$ of size $O(M^{O(1)})$.
+
+Indeed, split into geometric irreducible components (whose count and individual degrees are bounded by the total affine degree). Any component not defined over $\Q$ is intersected with a distinct Galois conjugate, preserving all $\Q$-rational points in strictly smaller dimension (if all conjugates agreed, the unique reduced row-echelon basis of its equations in each bounded degree would be $\Q$-rational). For a $\Q$-component $Y$ of affine degree $e'$ and dimension $h$, choosing $h$ coordinates forming a transcendence basis and projecting onto them plus each remaining coordinate produces $N-h$ hypersurfaces of degree $\le e'$ whose equations have nonzero derivative in the added coordinate by separability, giving a generically invertible diagonal Jacobian minor of degree at most $(N - h)(e' - 1)$. The vector space of degree-$\le e'$ polynomials vanishing on $\mathcal{S}\cap Y$ has an integral spanning set of polynomial height $M^{O(1)}$ obtained by clearing evaluation rows with $m(z)^{e'}$ and solving via minors of bounded size. If any spanning polynomial cuts $Y$ properly, recurse on that intersection; otherwise the spanning set supplies $G$ and a generically nonzero minor $\Delta$ of degree $\le (N-h)(e'-1)$, and we recurse on $Y \cap \{\Delta = 0\}$. Since dimension drops at every recursion, B\'ezout bounds all list lengths and total affine degrees of every recursive auxiliary algebraic set. Fix the list and its order deterministically from the input algebraic set and $\mathcal{S}$, independently of any primes used to cut out that set. For each covered point $z$, put
+\[
+  J(z) := m(z)^{1 + \deg\Delta}\,\Delta(z) \in \Z\setminus\{0\},
+\]
+a nonzero integer of size $M^{O(1)}$; whenever $q \nmid J(z)$, the coordinates $z$ are $q$-integral and $\Delta(z) \in \Z_q^\times$.
+
+\emph{Step 2: Simultaneous congruence cut (for $r=2$ and via $T_0$-filtration for $r=1$).}
+Fix $\nu > 0$ and suppose a datum $(A,G,\Delta)$ of dimension $h \ge 1$ satisfies~\eqref{eq:balanced-cond} with $D := D(A)$. Let $z \in \mathcal{S}\cap A$ be covered ($\Delta(z) \neq 0$) and let $\mathcal{Q}$ be a set of distinct primes avoiding $J(z)$ whose product exceeds $M^{\delta_h + \nu}$. We prove that all points of $\mathcal{S}\cap A$ congruent to $z$ modulo every $q \in \mathcal{Q}$ lie on a polynomial of uniformly bounded degree cutting $A$ properly.
+
+Embed $A$ via $\iota_{k,1} : \PP^{d-1}\times\PP^{d-1} \hookrightarrow \PP^{N'}$ (which is regular and closed since $k \ge 2$ and $1 \ge 1$ are strictly positive), so $\deg \iota_{k,1}(A) = D$. Let $R = \bigoplus_{m \ge 0} R_m$ be the homogeneous coordinate ring of $\iota_{k,1}(A)$ over $\Q$, put $H_m := \dim_\Q R_m$ (with $H_{-1} := 0$), and $C_A := D/h!$. Projecting $\iota_{k,1}(A)$ generically onto a degree-$D$ hypersurface in $\PP^{h+1}$ (birational in characteristic~$0$, since the secant-line condition has codimension $h+1$) and pulling back degree-$m$ forms gives, for $m \ge D$,
+\begin{equation}\label{eq:hilb-lb}
+  H_m \;\ge\; L_m := \binom{m+h+1}{h+1} - \binom{m-D+h+1}{h+1}
+        \;=\; C_A m^h + O_{h,D}(m^{h-1}).
+\end{equation}
+On the other hand, at any prime $q \in \mathcal{Q}$, dividing each row of any $L \times L$ evaluation determinant of degree-$m$ integral forms on $L$ points of $\mathcal{S}\cap A$ congruent to $z \bmod q$ by the unit $x_0^{mk} y_0^m \in \Z_q^\times$ reduces to affine evaluations. Because $q \nmid J(z)$, the implicit function theorem over $\Z_q$ expresses the $N-h$ dependent affine coordinates as convergent integral $q$-adic power series in the $h$ free coordinates centered at $z$, so multilinearity forces the $q$-adic valuation of any $L \times L$ determinant to be at least the sum $s_h(L)$ of the $L$ smallest total degrees of distinct monomials in $h$ variables:
+\[
+  s_h(L) \;=\; \frac{h}{h+1}(h!)^{1/h} L^{1+1/h} + O_h(L).
+\]
+
+\emph{Subcase $r=2$:} Select $L = L_m$ linearly independent integral monomials of bidegree $(mk, m)$ on $A$. Each entry has magnitude $\le M^m$, so the $L_m \times L_m$ evaluation determinant has absolute value at most $L_m!\, M^{m L_m}$. Using~\eqref{eq:hilb-lb} and~\eqref{eq:balanced-cond},
+\[
+  \frac{m L_m}{s_h(L_m)}
+  \;=\; \frac{1 + 1/h}{D^{1/h}} + O_{h,D}(m^{-1})
+  \;\le\; \delta_h + \frac{\nu}{2}
+\]
+for a fixed $m = m(h,e,\nu)$ sufficiently large (uniformly over the finitely many $D$ permitted by bounded Segre degree $e$).
+
+\emph{Subcase $r=1$ (tangent-line $T_0$-filtration):} Since $T_0 \in R_1$ is nonzero on $\mathcal{S}\cap A$ and $R$ is an integral domain, multiplication by $T_0^j$ yields a descending filtration $R_m = T_0^0 R_m \supseteq T_0 R_{m-1} \supseteq \cdots \supseteq T_0^m R_0$ with $\dim_\Q (T_0^j R_{m-j}) = H_{m-j}$. Choose a basis of $R_m$ adapted to this filtration consisting of bidegree-$((m-j)k, m-j)$ monomials multiplied by $T_0^j$ spanning each quotient $T_0^j R_{m-j}/T_0^{j+1} R_{m-j-1}$ ($0 \le j \le m$). Since $1 \le |T_0(x,y)| \le C_0$ on $\mathcal{S}$, every column at depth $j$ has magnitude $O_{C_0,m}(M^{m-j})$. Summing by parts with $H_{-1}=0$, the total archimedean exponent of $M$ in the $H_m \times H_m$ evaluation determinant is at most
+\[
+  \sum_{j=0}^m (m-j)(H_{m-j} - H_{m-j-1})
+  \;=\; m H_m - \sum_{i=0}^{m-1} H_i
+  \;\le\; m H_m - \frac{C_A m^{h+1}}{h+1} + O_{h,D}(m^h).
+\]
+Set $z_m := H_m / (C_A m^h)$. By~\eqref{eq:hilb-lb}, $z_m \ge \frac{1}{2}$ uniformly for $m \ge m_0(h,e)$, and $(h! C_A)^{1/h} = D^{1/h}$. Dividing the archimedean exponent by $s_h(H_m)$ gives
+\begin{equation}\label{eq:tangent-ratio}
+  \frac{m H_m - \frac{C_A m^{h+1}}{h+1} + O_{h,D}(m^h)}{\frac{h}{h+1}(h!)^{1/h} H_m^{1+1/h} + O_h(H_m)}
+  \;=\; D^{-1/h}\!\left(\frac{(h+1)z_m - 1}{h z_m^{1+1/h}} + O_{h,e}(m^{-1})\right).
+\end{equation}
+For all integers $p, q \ge 0$, the exact algebraic identity (verified in Lean~4 as \texttt{Paper21.tangent\_\allowbreak line\_identity} and \texttt{Paper21.tangent\_\allowbreak line\_T0\_nonneg})
+\[
+  h p^{h+1} + q^{h+1} - (h+1) p^h q
+  \;=\; (p-q)^2 \sum_{j=0}^{h-1} (j+1) p^j q^{h-1-j} \;\ge\; 0
+\]
+implies by continuity (taking $p/q \to z_m^{1/h}$) that $\frac{(h+1)z_m - 1}{h z_m^{1+1/h}} \le 1$ for every $z_m > 0$. Thus the ratio~\eqref{eq:tangent-ratio} is at most $D^{-1/h} + O_{h,e}(m^{-1}) \le \delta_h + \nu/2$ for a fixed $m = m(h,e,\nu)$ uniformly in $A$.
+
+In both subcases, because $\prod_{q \in \mathcal{Q}} q \ge M^{\delta_h + \nu}$, for $M$ sufficiently large every evaluation determinant has $q$-adic divisibility strictly exceeding its archimedean magnitude, forcing it to vanish identically. A nontrivial rational linear dependence among the columns produces a degree-$\le m(k+1)$ affine polynomial cutting $A$ properly on all points congruent to $z$ modulo $\mathcal{Q}$.
+
+\emph{Step 3: Deterministic paths and rank-vector monotonicity.}
+Put $h_i := d + 1 - i$ ($1 \le i \le d$) and fix a small $\gamma > 0$. Inductively fix affine degree limits $D_1,\dots,D_d$ large enough to apply Step~2 in dimension $h_i$ with $\nu = \gamma/2$ to every variety generated by previous cuts (intersecting with the common zero set of any subspace of polynomials of degree $\le D_i$ uses at most $\binom{N+D_i}{N}$ equations, bounding all subsequent degrees via B\'ezout).
+
+Given any $d$ disjoint blocks $\mathcal{B}_1,\dots,\mathcal{B}_d$ of primes, associate to each $z \in \mathcal{S}$ a deterministic path through $d$ steps: start with the first datum covering $z$ on the initial list for $V$. At step $i$ with current parent $A$, let $K_i$ be the kernel of evaluation in affine degree $\le D_i$ on the set of points in $\mathcal{S}\cap A$ congruent to $z$ at all primes in $\mathcal{B}_1 \cup \cdots \cup \mathcal{B}_i$, record its codimension $\rho_i$, and pass to the first datum covering $z$ on the deterministic list for $A \cap V(K_i)$ (continuing formally in dimension~$0$). This yields $d+1$ nonzero integers $J_0(z),\dots,J_d(z)$ of size $M^{O(1)}$.
+
+Adding a prime to one block can only shrink the evaluation set at the first step where a kernel changes, hence can only enlarge $K_i$ and decrease the rank vector $(\rho_1,\dots,\rho_d)$ in lexicographic order, or leave it unchanged; whenever the rank vector is unchanged, every kernel, variety list, datum, and integer $J_j(z)$ along the path of $z$ is preserved identically. Index the finitely many possible rank vectors in lexicographic order by $\{0, 1, \dots, R\}$, where $R$ depends only on $d, e_0, \gamma$.
+
+\emph{Step 4: Random prime deletion.}
+Fix a small $\zeta > 0$ and $d$ disjoint pools of primes in $[M^\zeta, 2M^\zeta]$ (each of cardinality tending to $\infty$ with $M$). Independently in each pool $i$, pick a block size $t_i$ uniformly from $T$ consecutive positive integers and then choose $\mathcal{B}_i$ uniformly among all $t_i$-subsets of pool $i$ (with $T$ fixed independently of $M$). For any fixed $z \in \mathcal{S}$, fix the other $d-1$ blocks and delete one uniformly chosen prime $q$ from $\mathcal{B}_i$. If $f(t)$ denotes the expected rank-vector index of $z$ at size $t$, deletion produces a uniform $(t-1)$-subset and increases the index by at least~$1$ whenever the rank vector changes; averaging over $T$ consecutive sizes telescopes to a change probability of at most $R/T$. Conditioned on the smaller subset, $q$ is uniform in its complement while the $d+1$ integers for the smaller subset are fixed and have product divisible by at most $O(1/\zeta)$ primes in the pool; thus $q$ divides their product with probability $o(1)$. Outside the rank-change event, these are identical to the $d+1$ integers for $\mathcal{B}_i$. Hence the expected fraction of primes in $\mathcal{B}_i$ dividing $\prod_{j=0}^d J_j(z)$ is at most $R/T + o(1)$, uniformly in $z$.
+
+\emph{Step 5: Residue-class branching count.}
+Set $E_{d+1} := 0$ and $a_i := E_{h_i} - E_{h_i+1} \ge 0$. Choose $\xi > 0$ with $\xi(E_1 + d\gamma) < \gamma/2$, choose $T$ with $dR/(\xi T) < 1/4$, and choose $\zeta$ with $\zeta(T+1) \le \gamma$, starting the block-$i$ sizes at $\lceil(a_i+\gamma)/\zeta\rceil$ so every allowed size satisfies $a_i + \gamma \le \zeta t_i \le a_i + 2\gamma$. By Markov's inequality, there exists a deterministic choice of blocks $(\mathcal{B}_1,\dots,\mathcal{B}_d)$ for which at least half the points of $\mathcal{S}$ have at most a fraction $\xi$ of primes dividing $\prod_{j=0}^d J_j(z)$ in each block. Retain this half $\mathcal{S}'$. At step $i$, the cumulative product of primes in $\mathcal{B}_1 \cup \cdots \cup \mathcal{B}_i$ avoiding $J_{i-1}(z)$ is at least
+\[
+  M^{(1-\xi)\sum_{m=1}^i (a_m + \gamma)}
+  \;=\; M^{(1-\xi)(E_{h_i} + i\gamma)}
+  \;\ge\; M^{\delta_{h_i} + \gamma/2}.
+\]
+Group retained paths first by initial datum and then at each step $i$ by the new residue labels at $\mathcal{B}_i$ and next datum, stopping whenever the parent has dimension~$0$ or satisfies $\#(\mathcal{S}\cap A) \le C_e$. Inductively every continuing parent $A$ at step $i$ has $\dim A = h \le h_i$. At each prime $q \in \mathcal{B}_i$ not dividing $J_{i-1}(z)$, fixing the $h$ free coordinates mod~$q$ yields isolated smooth zeros of the remaining $N-h$ equations, hence $O(q^h)$ labels by B\'ezout; at the at most $\xi t_i$ bad primes allow $q^N + 1$ labels (summing over subsets of bad primes costs a bounded factor). Thus each parent branches into at most $O(M^{(a_i+2\gamma)(h_i + N\xi)})$ groups. Within each group the kernel $K_i$ is constant; if $h = h_i$, picking any retained point in the group applies Step~2 to produce a degree-$\le D_i$ polynomial cutting $A$ properly and vanishing on the entire evaluation set defining $K_i$, so every next datum has dimension $\le h_i - 1$ (and similarly if $h < h_i$). All terminal groups have bounded size, and the total branching exponent is
+\[
+  \sum_{i=1}^d h_i a_i + 2\gamma \sum_{i=1}^d h_i + N\xi(E_1 + 2d\gamma)
+  \;=\; \sum_{h=1}^d E_h + d(d+1)\gamma + N\xi(E_1 + 2d\gamma),
+\]
+which is strictly less than $\sum_{h=1}^d E_h + \epsilon$ for $\gamma$ and $\xi$ sufficiently small. Since $\#\mathcal{S} \le 2\#\mathcal{S}'$, this proves Proposition~\ref{prop:adaptive-projective}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+Let $M \asymp_{F,k} W$ be an integer upper bound on every bidegree-$(k,1)$ monomial evaluated on the integral representatives of $(x,y) \in \mathcal{S} \subset V_{d,k}(\Q)$. By~\eqref{eq:heights} and Section~\ref{sec:geometry}, $H(x), H(y) \le M^C$ for a fixed $C = C(d,k)$, and when $r=1$ the integral $(k,1)$-form $T_0$ satisfies $1 \le |T_0(x,y)| \le C_0$ on $\mathcal{S}$. Proposition~\ref{prop:degree-lb} verifies~\eqref{eq:balanced-cond} with $\delta_h = (1+(r-1)/h)D_h^{-1/h}$ for every $h \in \{1,\dots,d\}$. Applying Proposition~\ref{prop:adaptive-projective} immediately yields $\#\mathcal{S} \ll_{f,k,\epsilon} M^{\sum_{h=1}^d E_h + \epsilon} = O_{f,k,\epsilon}(W^{L_r(d,k)+\epsilon})$.
+\end{proof}
+
+\section{Analytic Estimates, Exact Integer Certification, and Sharpness}
+\label{sec:analytic}
+
+We now prove that~\eqref{eq:sharp-threshold}, Table~\ref{tab:smallk}, and the degree-$4$ endpoints force $L_r(d,k) < r$, and prove Theorem~\ref{thm:sharp}.
+
+\begin{proposition}[Strict saving under~\eqref{eq:sharp-threshold}, Table~\ref{tab:smallk}, and degree $4$]
+\label{prop:analytic-L}
+Let $r \in \{1,2\}$, $d \ge 4$, and $k \ge 2$ (with $k \ge 4$ if $r = 1$). Then $L_r(d,k) < r$ in each of the following cases:
+\begin{enumerate}
+  \item $d = 4$ (with $k \ge 2$ for $r=2$ and $k \ge 4$ for $r=1$);
+  \item $d \ge 5$ and $4rk \ge d + \frac{5}{4}(\log d)^2 + 6$;
+  \item $5 \le d \le d_r(k)$ in Table~\ref{tab:smallk}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part 1: Quartic endpoint ($d = 4$).}
+Since $D_h(4,k)$ is strictly increasing in $k$ for each $1 \le h \le 4$, $L_r(4,k)$ decreases in $k$. At $(r,d,k) = (2,4,2)$ we have $(D_1,D_2,D_3,D_4) = (3,8,40,160)$ and $L_2(4,2) \le 1.9383291127 < 2$; at $(r,d,k) = (1,4,4)$ we have $(D_1,D_2,D_3,D_4) = (7,16,160,1280)$ and $L_1(4,4) \le 0.8513866513 < 1$ (both certified in exact integer arithmetic in \texttt{src/certify\_paper21.py}).
+
+\emph{Part 2: Analytic proof for all $d \ge 512$.}
+Put $L := \log d$ and $K := \frac{d + \frac{5}{4} L^2 + 6}{4r}$. Since $L_r(d,k)$ decreases with $k$, it suffices to bound $L_r(d,K) < r$ at the real parameter $K$. For $d \ge 512$, we have $L > 6.238 > 6.2$, $u := \log(2L) > 2.51$, and $K \le 0.28 d / r$ (since $(\frac{5}{4}L^2+6)e^{-L}$ has derivative $(-\frac{5}{4}L^2 + \frac{5}{2}L - 6)e^{-L} < 0$ for all $L > 0$, certified at $d=512$). Set $a_h := 4 K \delta_h$ evaluated at $k = K$.
+
+From~\eqref{eq:Rdh-def} (extended to $h=1,d$) we have two universal lower bounds (formally verified in Lean~4 as \texttt{ruled\_sum\_ge\_central} and \texttt{ruled\_sum\_ge\_linear}):
+\[
+  R_{d,h} \;\ge\; C_h, \qquad
+  R_{d,h} \;\ge\; (d - h)(2^h - 1 - h) \qquad (1 \le h \le d).
+\]
+For $h = 2, 3, 4$, direct evaluation gives $R_{d,2} = d$, $R_{d,3} = 4d-6$, $R_{d,4} = 11d-24$, each exceeding $K C_h \le 0.28 C_h d$ for $d \ge 512$; thus $D_h = K^h C_h$ for $h = 2,3,4$. For $5 \le h \le d/3$, we have $R_{d,h} \ge \frac{2}{3}d \cdot \frac{13}{16} 2^h = \frac{13}{24} d \cdot 2^h$ and $C_h \ge e \cdot 2^h$ (checked at $h=5$ where $C_5 = 126 > 32e$ and by increasing ratio $C_{h+1}/C_h > 2$). Since $K \le 0.28 d / r$, both $C_h$ and $R_{d,h}/K \ge \frac{13 r}{6.72} 2^h$ exceed $2^h (1 + (r-1)/h)^h$ (which is $2^h$ for $r=1$ and $< e \cdot 2^h$ for $r=2$), yielding $a_h \le 2$ for all $5 \le h \le d/3$.
+
+For $h \ge 9$, the universal central-binomial bound \texttt{Paper21.central\_binom\_lower} gives $C_h \ge 4^h / (3.6 \sqrt{h})$. Since $D_h \ge K^{h-1} C_h$ for $h < d$ and $D_d = K^{d-1}\binom{2d-2}{d-1} \ge \frac{1}{2} K^{d-1} C_d$, setting
+\[
+  x(t) := \frac{L + 0.32 + \frac{1}{2}\log t}{t} \qquad (t \ge 1),
+\]
+which is strictly decreasing on $[1,\infty)$, and using $\log(3.6 \cdot 0.28 / r) + (r-1) < 0.32$ (certified for both $r=1,2$ via exact rational exponential bounds) gives
+\[
+  a_h \;\le\; e^{x(h)} \quad (9 \le h < d), \qquad
+  a_d \;\le\; e^{x(d) + (\log 2)/d}.
+\]
+In particular, for $h > d/3$ we still have $a_h \le e^{x(d/3)} < 2$, and both $x(d) = (\frac{3}{2}L + 0.32)/d$ and $d(2^{1/d} - 1)$ are strictly decreasing for $d \ge 512$, so the endpoint excess $e^{x(d)}(2^{1/d} - 1)$ is bounded by $0.75/d$ for all $d \ge 512$ (certified at $d=512$). For $h = 1, 2, 3, 4$, the first four suffix maxima $4 K E_h$ are therefore bounded by $4$, $6/\sqrt{3}$, $(16/3)/10^{1/3}$, and $5/35^{1/4}$, whose sum is $< 11.997 < 12.1$.
+
+Set $H := 2L$ and $T := L + 0.32 + u/2$. Both $T/H = \frac{1}{2} + \frac{0.16}{L} + \frac{\log(2L)}{4L}$ and $T/L = 1 + \frac{0.32}{L} + \frac{\log(2L)}{2L}$ decrease strictly for $L \ge 6.2$, so at all $d \ge 512$ we have $x(H) = T/H \le 0.63 < 2/3$ (whence $e^{x(H)} < 2$) and $T/L \le 1.26$ (both certified at $d=512$). Using the decreasing piecewise majorant $M(t) := 2$ on $[4, H]$ and $M(t) := e^{x(t)}$ on $(H, d]$ (switching intentionally at $t = H$), adding at most $d \cdot (0.75/d) = 0.75$ for the endpoint $h=d$, and applying $e^x - 1 \le x + 0.64 x^2$ on $[0, 2/3]$ (certified via $e^{2/3} \le 439/225$), we obtain
+\begin{align*}
+  4 K L_r(d,K) - d
+  &\;\le\; (12.1 - 4) + 0.75 + (H - 4) + \int_H^d x(t)\,dt + 0.64 \int_H^\infty x(t)^2\,dt \\
+  &\;=\; 4.85 + H + (L + 0.32)(L - u) + \frac{1}{4}(L^2 - u^2) + \frac{0.64}{H}\!\left(T^2 + T + \frac{1}{2}\right).
+\end{align*}
+Since $T/L \le 1.26$, the final term is at most $0.59 L$. Subtracting $\frac{5}{4} L^2$ leaves at most
+\[
+  4.85 + (2.91 - u) L - 0.32 u - \frac{u^2}{4},
+\]
+whose derivative in $L$ is $2.91 - u - 1 - 0.32/L - u/(2L) < 0$ for all $L \ge 6.2$ ($u > 2.51$), and whose value at $d = 512$ is certified in exact rationals to be $\le 4.967375 < 5 < 6$. Hence $4 K L_r(d,K) < d + \frac{5}{4}L^2 + 6 = 4 K r$, so $L_r(d,K) < r$.
+
+\emph{Part 3: Exact integer certification for $5 \le d \le 511$ and Table~\ref{tab:smallk}.}
+In \texttt{src/certify\_paper21.py} (replayed with AST hygiene checks by \texttt{verify\_paper21.py}), we certify $L_r(d,k) < r$ as follows. For all $1{,}598$ table entries ($5 \le d \le d_r(k)$), all $746$ excluded degrees $d_r(k) < d \le 4rk$ in populated rows plus all $12$ excluded degrees in the two dashed univariate rows ($k=2,3$), the quartic endpoints $(2,4,2)$ and $(1,4,4)$, and every dimension $h \le 32$ in the uniform test ($5 \le d \le 511$), we use scale $Q = 10^{10}$ and exact integer binary search to compute the least integer $a$ with $D_h (h a)^h \ge (Q(h+r-1))^h$, enclosing $\delta_h$ from above with error $< Q^{-1}$. For $h > 32$ in the uniform test ($5 \le d \le 511$), we use a faster certified bit-length exponential majorant (matching~\cite{P8}): put $b := \mathbf{1}_{h=d}$ and
+\[
+  v := \left\lceil \log_2\!\left((4k)^2 h \cdot 4^b\right) \right\rceil,
+  \qquad
+  y := \frac{0.35 v + r - 1}{h}.
+\]
+Because $C_h \ge 4^h/(3.6\sqrt{h})$ implies $D_h \ge k^{h-1} 4^h / (3.6\sqrt{h}\, 2^b)$ and $(3.6)^2 = 12.96 < 16 = 4^2$, we have
+\[
+  4k\delta_h
+  \;\le\; \left(1 + \frac{r-1}{h}\right)\bigl(3.6 k\sqrt{h}\, 2^b\bigr)^{1/h}
+  \;\le\; \exp\!\left(\frac{\frac{1}{2}\log\!\bigl((4k)^2 h\cdot 4^b\bigr) + (r-1)}{h}\right)
+  \;\le\; e^y
+\]
+(using $\frac{1}{2}\log 2 < 0.35$, certified via $e^{0.7} > 2$); checking $y \le 1/2$ then justifies the exact rational bound $e^y \le 1 + y + \frac{2}{3} y^2$. In computing the uniform threshold ceiling $k$ from $\log d \ge 0.693 m + 2t + \frac{2}{3}t^3$ ($m = \lfloor\log_2 d\rfloor$, $t = (d - 2^m)/(d + 2^m)$), each summand is individually rounded down to thousandths, producing a ceiling $k$ that is less than or equal to the exact ceiling of~\eqref{eq:sharp-threshold} and therefore conservative by monotonicity of $L_r(d,k)$ in $k$. This conservative enclosure certifies $L_1(d,k) \le 0.9844794792 < 1$ and $L_2(d,k) \le 1.9886745478 < 2$ across all $5 \le d \le 511$ (both worst at $d=490$). Independently, \texttt{check\_power\_free\_arb.py} evaluates both degree-$4$ quartic endpoints, all $1{,}598$ table entries, all $746 + 12$ excluded degrees through $4rk$, and the exact ceilings of~\eqref{eq:sharp-threshold} for $5 \le d \le 511$ in $128$-bit Arb ball arithmetic directly from Table~\ref{tab:smallk}, obtaining the true exact-ceiling maxima $L_1(490, 136) \approx 0.981750 < 1$ and $L_2(22, 5) \approx 1.987030 < 2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+For $k \sim d/(4r)$ and large $d$, the caps of Proposition~\ref{prop:analytic-L} give $4k E_h = O(1)$ for $h \le 2L$, contributing $O(L)$. For $2L < h < d$,
+\[
+  C_h \;\le\; R_{d,h} \;\le\; C_h + d 2^h, \qquad \frac{d 2^h}{C_h} \;\ll\; \frac{d\sqrt{h}}{2^h} \;=\; o(1)
+\]
+uniformly, so $D_h = k^{h-1} C_h (1 + o(1))$ (and $D_d = \frac{1}{2} k^{d-1} C_d (1 + o(1))$). By Stirling's formula,
+\[
+  \log(4 k \delta_h) \;=\; \frac{L + \frac{1}{2}\log h + O(1)}{h} \qquad (2L < h \le d).
+\]
+Replacing $O(1)$ by a constant upper or lower bound gives a decreasing majorant and minorant, so $\log(4k E_h)$ satisfies the same estimate. Exponentiating yields $4 k E_h = 1 + \frac{L + \frac{1}{2}\log h + O(1)}{h} + O(L^2/h^2)$; summing over $2L < h \le d$ gives
+\begin{align*}
+  4 k L_r(d,k)
+  &\;=\; d + \int_{2L}^d \frac{L + \frac{1}{2}\log t}{t}\,dt + O(L) \\
+  &\;=\; d + L(L - \log(2L)) + \frac{1}{4}\bigl(L^2 - (\log(2L))^2\bigr) + O(L) \\
+  &\;=\; d + \frac{5}{4} L^2 - L\log L + O(L). \qedhere
+\end{align*}
+\end{proof}
+
+\begin{remark}[Sharpness of the additive constant $6$ in~\eqref{eq:sharp-threshold}]
+Within the balanced criterion $L_r(d,k) < r$, the integer additive constant $6$ in~\eqref{eq:sharp-threshold} is the smallest integer constant valid simultaneously for both $r=1$ and $r=2$ across all $d \ge 5$: at $(r,d,k) = (2,6,2)$, replacing $6$ by $5$ satisfies $4rk = 16 \ge 6 + \frac{5}{4}(\log 6)^2 + 5 \approx 15.01$, yet $L_2(6,2) \approx 2.06799 > 2$. (By contrast, the bespoke degree-$6$--$9$ squarefree geometry of~\cite{P8} handles $r=2, k=2$ through $d \le 9$.)
+\end{remark}
+
+\section{Sieve Transfers: Separable Forms, Prime Inputs, and Distinct Values}
+\label{sec:extensions}
+
+We begin with an elementary prime-pairing lemma that bounds truncated M\"obius discrepancies without any divisor-function loss, which is essential for the logarithmic sieve cutoffs in Theorem~\ref{thm:primes}.
+
+\begin{lemma}[Prime-pairing M\"obius truncation bound]
+\label{lem:pairing}
+Let $Y \ge 1$, let $N \in \Z\setminus\{0\}$, and let $P := \prod_{p \le Y,\, p^k \mid N} p$ be the product of all primes $p \le Y$ with $p^k \mid N$. Then
+\begin{equation}\label{eq:pairing-bound}
+  \left|\mathbf{1}_{P=1} - \sum_{\substack{m \le Y \\ m^k \mid N}} \mu(m)\right|
+  \;\le\; \#\bigl\{m \in \Z : m \text{ squarefree},\; Y < m \le Y^2,\; m^k \mid N\bigr\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Because every prime divisor of a squarefree $m \le Y$ with $m^k \mid N$ divides $P$, the sum equals $\sum_{m \mid P,\, m \le Y} \mu(m)$. If $P = 1$, the left-hand side of~\eqref{eq:pairing-bound} vanishes while the right-hand side is nonnegative, so~\eqref{eq:pairing-bound} holds trivially. If $P > 1$, fix a prime $\ell \mid P$ (so $\ell \le Y$). Pairing each divisor $m \mid (P/\ell)$ with $\ell m$ cancels all pairs having $\ell m \le Y$, leaving
+\[
+  \sum_{\substack{m \mid P \\ m \le Y}} \mu(m)
+  \;=\; \sum_{\substack{m \mid (P/\ell) \\ m \le Y < \ell m}} \mu(m).
+\]
+Since $m \mapsto \ell m$ maps the surviving divisors injectively into squarefree divisors of $P$ in $(Y, Y^2]$ (as $m \le Y$ and $\ell \le Y$), the triangle inequality gives~\eqref{eq:pairing-bound}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main-int} (separable polynomials and binary forms)}
+Factor $f = c \prod_{i=1}^s F_i$ over $\Z$ into primitive irreducible factors $F_1,\dots,F_s$ with $\deg F_i = d_i \le d$ and $c \in \Z\setminus\{0\}$. Because $f$ is separable, every pairwise resultant $\Res(F_i, F_j)$ ($i \neq j$) and discriminant $\mathrm{disc}(F_i)$ is nonzero. Let $P_0 := |c|\prod_i |\mathrm{disc}(F_i)|\prod_{i<j}|\Res(F_i,F_j)| \ge 1$. Put $Y := W^{1/(4k)}$.
+
+First remove all zero inputs $v \in B_r(W) \cap \Z^r$ with $f(v) = 0$: there are at most $\deg(f)$ such integers when $r=1$, and $O_f(W)$ such pairs (lying on at most $\deg(f)$ rational lines) when $r=2$. Since each zero input contributes at most $O(Y)$ to the truncated M\"obius sum $\sum_{m \le Y} \mu(m)$, excluding zeros alters the truncated sum by at most $O_f(W^{r-1} Y) = O_f(W^{r - 1 + 1/(4k)})$.
+
+\emph{Small primes ($p \le Y$).}
+For every prime $p \nmid P_0$, Hensel lifting gives $\rho_f(p^k) \le \deg(f)$ for $r=1$ and $\rho_f(p^k) \le \deg(f) p^k + p^{2k-2}$ for $r=2$, so for squarefree $m$ we have $\rho_f(m^k)/m^{kr} \ll_{f,k,\epsilon} m^{-2+\epsilon}$ (in fact $m^{-k+\epsilon}$ for $r=1$). Counting nonzero inputs $v \in B_r(W)\cap\Z^r$ weighted by $\sum_{m \le Y,\, m^k \mid f(v)} \mu(m)$ gives main term $\vol(B_r(W))\sum_{m \le Y} \mu(m)\rho_f(m^k)/m^{kr} + O_f(W^{r-1} Y^{k+1})$. Extending the sum to infinity produces the convergent Euler product in~\eqref{eq:int-asymp} with tail error $O_{f,k,\epsilon}(W^r Y^{-1+\epsilon})$ (and positivity holds iff $\rho_f(p^k) < p^{kr}$ for all $p$). By Lemma~\ref{lem:pairing}, the discrepancy relative to the small-prime sieve indicator $\mathbf{1}_{\forall p \le Y,\, p^k \nmid f(v)}$ is bounded by summing over squarefree $Y < m \le Y^2$ (note $m^k \le Y^{2k} = W^{1/2}$):
+\[
+  \sum_{\substack{Y < m \le Y^2 \\ m \text{ sqfree}}} \rho_f(m^k)\!\left(\frac{W^r}{m^{kr}} + \frac{W^{r-1}}{m^{k(r-1)}} + 1\right)
+  \;\ll_{f,k,\epsilon}\; W^r Y^{-1+\epsilon} + W^{r-1} Y^{2k+\epsilon}
+  \;\ll_{f,k}\; W^{r - 1/(5k)}.
+\]
+
+\emph{Medium and large primes ($p > Y$), including imprimitive binary pairs.}
+Set $W_0 := W$ when $r = 1$. When $r = 2$, decompose every nonzero $v = g v_0$ with $g = \gcd(s,t) \in [1, W]$ and $v_0$ primitive in $[-W_0, W_0]^2$, $W_0 := W/g$. Pairs with a prime $p > Y$ dividing $g$ number at most $\sum_{p > Y} O(W^2/p^2) = O(W^2/Y)$. Otherwise $\gcd(g, p) = 1$, so for $W$ large ($Y > P_0$) any prime $p > Y$ with $p^k \mid f(v)$ satisfies $p^k \mid F_i(v_0)$ for a unique irreducible factor $F_i$ (with $F_i(v_0) \neq 0$).
+
+Define the \emph{local} medium/large cutoff $U_g := W_0^{7/4}$ for $r = 2$ and $U_g := U := W^{7/8}$ for $r = 1$ (so $U_g = W_0^{7r/8}$ uniformly; if $U_g \le Y$, the medium interval $(Y, U_g)$ is empty).
+\begin{itemize}
+  \item \emph{Medium primes ($Y < p < U_g$):} On primitive inputs of height $W_0$, angular spacing ($r=2$) or interval spacing ($r=1$) bounds the count of inputs in each root class modulo $p^k$ by $O(1 + W_0^r/p^k)$, summing over $Y < p < U_g$ to
+  \[
+    O_f\!\left(U_g + \frac{W_0^r}{Y^{k-1}}\right).
+  \]
+  For $r=1$ this is $O_f(W^{7/8} + W/Y^{k-1})$; for $r=2$, summing over $1 \le g \le W$ gives $\sum_{g \le W} ((W/g)^{7/4} + (W/g)^2 Y^{1-k}) \ll_f W^{7/4} + W^2 Y^{1-k}$.
+  \item \emph{Large primes ($p \ge \max(Y, U_g)$):} Fix a constant $C_1 = C_1(f) \ge 1$ such that $|F_i(v_0)| \ll_f W_0^3 < W_0^{7rk/8} \le p^k$ whenever $W_0 \ge C_1$, $d_i \le 3$, and $p \ge U_g = W_0^{7r/8}$ (possible since $rk \ge 4$ throughout both cases gives $7rk/8 \ge 7/2 > 3$). For $W_0 < C_1$, there are only finitely many nonzero values $F_i(v_0)$ of size $O_f(1)$, none divisible by any prime $p > Y$ once $W$ is large. Hence for $W$ large, nonzero factors of degree $d_i \le 3$ contribute \emph{zero} pairs to the large-prime range.
+  For every factor with $4 \le d_i \le d$, Proposition~\ref{prop:analytic-L} gives $L_r(d_i, k) < r$ (using Part~1 for $d_i = 4$, and Parts~2--3 for $5 \le d_i \le d$, since~\eqref{eq:sharp-threshold} increases with $d$ and Table~\ref{tab:smallk} certifies every $5 \le d_i \le d_r(k)$; alternatively, for $r=2, k=2, d_i=4$, Helfgott~\cite[Proposition~4.12]{Helfgott2004} also gives $O(W_0^{4/3}(\log W_0)^A)$). Since $U_g = W_0^{7r/8} \ge W_0^{3r/4}$ for $W_0 \ge 1$, Theorem~\ref{thm:tail} applied at height $W_0$ yields $O_{F_i,k}(W_0^{r - \eta_0})$ with a fixed $0 < \eta_0 < 1$.
+\end{itemize}
+For $r=2$, summing $W_0^{2-\eta_0} = (W/g)^{2-\eta_0}$ over $g \le W$ gives $O_{f,k}(W^{2-\eta_0})$. Combining all ranges completes the proof of Theorem~\ref{thm:main-int}. \qed
+
+\subsection{Proof of Theorem~\ref{thm:primes} (prime arguments and prime pairs)}
+Fix $B > 0$, put $Y := (\log W)^{B + 2}$, and choose $\epsilon_0 := \min\!\left\{\frac{1}{2}, \frac{1}{B+2}\right\}$. Set $U := W^{7/8}$ when $r=1$ and $U := W^{7/4}$ when $r=2$.
+
+\emph{Part (1): Univariate prime arguments $f(q)$.}
+Discard primes $q \le Y$ and the at most $\deg(f)$ roots $f(q) = 0$ (costing $O_f(Y)$). For any squarefree $m \le Y$, every remaining prime $q \in (Y, W]$ satisfies $\gcd(q, m^k) = 1$, and the modulus $m^k \le (\log W)^{k(B+2)}$ lies in the uniform range of the Siegel--Walfisz theorem. Applying Siegel--Walfisz to each of the $\rho_f^*(m^k) \le C_f^{\omega(m)}$ reduced classes $a \in (\Z/m^k\Z)^\times$ with $f(a) \equiv 0 \pmod{m^k}$ (noting $\pi(Y; m^k, a) \le Y$) yields
+\begin{align*}
+  \sum_{\substack{m \le Y \\ m \text{ sqfree}}} \mu(m)
+  &\#\{q \in (Y,W] \cap \mathcal{P}(W) : f(q) \neq 0,\; m^k \mid f(q)\} \\
+  &\;=\; \li(W) \sum_{\substack{m \le Y \\ m \text{ sqfree}}} \mu(m) \frac{\rho_f^*(m^k)}{\varphi(m^k)}
+         + O_{f,k,B}\!\left(W \exp(-c_{k,B}\sqrt{\log W})\right).
+\end{align*}
+Since $\rho_f^*(m^k)/\varphi(m^k) \ll_f C_f^{\omega(m)}/m^k \ll_{f,\epsilon_0} m^{-k+\epsilon_0}$ for squarefree $m$, extending the sum to infinity yields the convergent Euler product in~\eqref{eq:prime-uni} with tail error $O_{f,k,\epsilon_0}(W Y^{-(k-1-\epsilon_0)}) = O_{f,k,B}(W/(\log W)^B)$ (since $k \ge 4 \implies k - 1 - \epsilon_0 \ge 5/2$). If $\rho_f^*(p^k) < \varphi(p^k)$ for all $p$, every Euler factor is positive and absolute convergence gives a positive product; conversely, if $\rho_f^*(p^k) = \varphi(p^k)$ for some $p$, the $p$-th factor vanishes and every prime $q > p$ satisfies $p^k \mid f(q)$, while if some $a \in (\Z/p^k\Z)^\times$ has $p^k \nmid f(a)$, Dirichlet's theorem gives infinitely many primes $q \equiv a \pmod{p^k}$ with $p^k \nmid f(q)$.
+
+By Lemma~\ref{lem:pairing}, the M\"obius truncation discrepancy is bounded by the total number of incidence pairs $(n, m)$ with $n \le W$, $f(n) \neq 0$, $m \in (Y, Y^2]$ squarefree, and $m^k \mid f(n)$:
+\[
+  \sum_{\substack{Y < m \le Y^2 \\ m \text{ sqfree}}} \rho_f(m^k)\!\left(\frac{W}{m^k} + 1\right)
+  \;\ll_{f,k,\epsilon_0}\; \frac{W}{Y^{k-1-\epsilon_0}} + Y^{2+\epsilon_0}
+  \;\ll_{f,k,B}\; \frac{W}{(\log W)^B}.
+\]
+For medium primes $Y < p < U = W^{7/8}$, bounding primes $q$ by all integers $n \le W$ gives $\sum_{Y < p < U} \rho_f(p^k)(W/p^k + 1) \ll_f W/Y^{k-1} + W^{7/8} \ll_{f,k,B} W/(\log W)^B$. For large primes $p \ge U$, the bound from the proof of Theorem~\ref{thm:main-int} gives $O_{f,k}(W^{1-\eta}) \ll_{f,k,B} W/(\log W)^B$.
+
+\emph{Part (2): Binary prime pairs $F(q_1, q_2)$.}
+Discard pairs with $q_1 \le Y$ or $q_2 \le Y$ ($O(W Y)$ pairs), pairs with $F(q_1, q_2) = 0$ ($O_F(W)$ pairs), and the diagonal $q_1 = q_2$ ($O(W)$ pairs). Every surviving pair $(q_1, q_2)$ is primitive ($\gcd(q_1, q_2) = 1$) and satisfies $\gcd(q_1 q_2, m^k) = 1$ for all $m \le Y$. Writing $F(S,T) = \sum_{j=0}^{\deg F} c_j S^j T^{\deg F - j}$, if a prime $p > Y$ divides $q_1$ (so $q_1 = p \neq q_2$), then $p^k \mid F(p, q_2)$ forces $p \mid c_0$ when $c_0 \neq 0$, and forces $p \mid c_1$ when $c_0 = 0$ (since separability implies $c_1 \neq 0$ and $F(p, q_2) \equiv p c_1 q_2^{\deg F - 1} \pmod{p^2}$ while $k \ge 2$). By symmetry for $q_2 = p$, for $W$ sufficiently large every prime $p > Y$ with $p^k \mid F(q_1, q_2)$ on a surviving pair satisfies $\gcd(q_1 q_2, p) = 1$.
+
+In the truncated M\"obius sum over squarefree $m \le Y$, restoring the diagonal $q_1 = q_2 > Y$ and zeros $F(q_1, q_2) = 0$ alters the sum by at most $O_F(W Y)$. Applying Siegel--Walfisz independently to $\pi(W; m^k, a_i) - \pi(Y; m^k, a_i)$ across all reduced solution pairs $(a_1, a_2) \in (\Z/m^k\Z)^{\times 2}$ with $F(a_1, a_2) \equiv 0 \pmod{m^k}$ (moduli $m^k \le (\log W)^{k(B+2)}$) yields
+\begin{align*}
+  \sum_{\substack{m \le Y \\ m \text{ sqfree}}} \mu(m)
+  &\sum_{\substack{(a_1,a_2) \in (\Z/m^k\Z)^{\times 2} \\ F(a_1,a_2)\equiv 0 \pmod{m^k}}}
+  \bigl(\pi(W; m^k, a_1) - \pi(Y; m^k, a_1)\bigr)\bigl(\pi(W; m^k, a_2) - \pi(Y; m^k, a_2)\bigr) \\
+  &\;=\; \li(W)^2 \prod_p \left(1 - \frac{\rho_F^{**}(p^k)}{\varphi(p^k)^2}\right)
+         + O_{F,k,B}\!\left(\frac{W^2}{(\log W)^B}\right),
+\end{align*}
+using $\rho_F^{**}(m^k)/\varphi(m^k)^2 \ll_F C_F^{\omega(m)} / m^k \ll_{F,\epsilon_0} m^{-k+\epsilon_0}$, whose tail over $m > Y$ is bounded by $O_{F,k,\epsilon_0}(W^2 Y^{-(k-1-\epsilon_0)})$. Since $k \ge 2$ and $\epsilon_0 \le \frac{1}{B+2}$, we have $Y^{k-1-\epsilon_0} \ge Y^{1 - 1/(B+2)} = (\log W)^{B+1} \gg (\log W)^B$. Absolute convergence and Dirichlet's theorem yield both directions of the positivity criterion.
+
+By Lemma~\ref{lem:pairing}, the truncation discrepancy is bounded by the number of incidence pairs $((q_1,q_2), m)$ with squarefree $Y < m \le Y^2$ and primitive $(q_1,q_2) \in (Y, W]^2$ lying in one of the at most $C_F^{\omega(m)}$ primitive root lattices of covolume $m^k$:
+\[
+  \sum_{\substack{Y < m \le Y^2 \\ m \text{ sqfree}}} C_F^{\omega(m)}\!\left(\frac{W^2}{m^k} + W\right)
+  \;\ll_{F,k,\epsilon_0}\; \frac{W^2}{Y^{k-1-\epsilon_0}} + W Y^{2+\epsilon_0}
+  \;\ll_{F,k,B}\; \frac{W^2}{(\log W)^B}.
+\]
+For medium primes $Y < p < U = W^{7/4}$, angular spacing on primitive pairs yields
+\[
+  \sum_{Y < p < W^{7/4}} O_F\!\left(\frac{W^2}{p^k} + 1\right)
+  \;\ll_F\; \frac{W^2}{Y^{k-1}} + W^{7/4}
+  \;\ll_{F,k,B}\; \frac{W^2}{(\log W)^B}.
+\]
+For large primes $p \ge W^{7/4}$, every surviving prime pair is primitive with $F(q_1, q_2) \neq 0$, so the large-prime estimate from the proof of Theorem~\ref{thm:main-int} gives $O_{F,k}(W^{2-\eta}) \ll_{F,k,B} W^2/(\log W)^B$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:distinct} (distinct \texorpdfstring{$k$}{k}-free represented integers)}
+Set $d := \max(5, d_0)$. Under the hypotheses of Theorem~\ref{thm:distinct}, every irreducible factor of $F$ has degree at most $d$, and $(d, k)$ satisfies the binary hypothesis of Theorem~\ref{thm:main-int} (when $d_0 \le 4$, the analytic threshold~\eqref{eq:sharp-threshold} holds at $d = 5$ for every $k \ge 2$, since $8k \ge 16 > 5 + \frac{5}{4}(\log 5)^2 + 6 \approx 14.24$). Let $0 < \eta_0 < 1$ be the power-saving exponent given by the large-prime and medium-prime bounds in the proof of Theorem~\ref{thm:main-int} for separable binary forms with factor degrees $\le d$ (note that every such form has the same exponent $\eta_0$). Define the explicit sieve parameters
+\begin{equation}\label{eq:sx-params}
+  \sigma := \frac{1}{3 k D},
+  \qquad
+  \delta_0 := \min\!\left\{\frac{\sigma}{4},\; \frac{\eta_0}{4 D}\right\},
+  \qquad
+  Y := Z^\sigma,
+  \qquad
+  W_1 := Z^{1/D + \delta_0}.
+\end{equation}
+Notice immediately that all four quantitative exponent inequalities hold:
+\begin{align}
+  (k+1)\sigma + \delta_0 \;\le\; 2k\sigma + \delta_0 \;=\; \frac{2}{3D} + \delta_0 \;<\; \frac{1}{D}, \label{eq:sx-ineq1} \\
+  2\delta_0 \;\le\; \frac{\sigma}{2} \;<\; \sigma,
+  \qquad
+  (2 - \eta_0)\!\left(\frac{1}{D} + \delta_0\right) \;\le\; \frac{2}{D} - \frac{\eta_0}{2D}. \label{eq:sx-ineq2}
+\end{align}
+
+Define the real region $\mathcal{R}_F(Z) := \{v \in \R^2 : |F(v)| \le Z\}$ (whose area is $A_F Z^{2/D}$ with $A_F := \operatorname{Area}(\mathcal{R}_F(1)) \in (0, \infty)$ since $D \ge 3$ and $\mathrm{disc}(F) \neq 0$) and the set of nonzero represented integer pairs
+\[
+  \mathcal{R}_F^\times(Z) := \{v \in \Z^2 : 0 < |F(v)| \le Z\}.
+\]
+Let $G := \Aut_\Q(F) := \{A \in \mathrm{GL}_2(\Q) : F \circ A = F\}$, which is finite because $D \ge 3$ and $\mathrm{disc}(F) \neq 0$. Each nonidentity $A \in G\setminus\{I\}$ fixes at most a $1$-dimensional rational subspace of $\Q^2$; on any rational line $\Z v_0$, nonzero pairs $v = m v_0 \in \mathcal{R}_F^\times(Z)$ satisfy $|m| \le Z^{1/D}$, so the union $\mathcal{L}_{\mathrm{fix}} \subset \Z^2$ of all points with nontrivial stabilizer in $G$ contributes at most $O_F(Z^{1/D})$ points to $\mathcal{R}_F^\times(Z)$.
+
+By Stewart--Xiao~\cite[Lemma~2.4]{StewartXiao2019}, the set of pairs $v \in \mathcal{R}_F^\times(Z)$ representing \emph{nonessential} values (values $n = F(v) = F(v')$ with $v' \in \Z^2$ not in the rational orbit $G \cdot v$) has cardinality $O_F(Z^{2/D - \eta_2})$ for some $\eta_2 > 0$. On the remaining essential pairs $v \in \mathcal{R}_F^\times(Z) \setminus \mathcal{L}_{\mathrm{fix}}$, every point has trivial $G$-stabilizer, so the integral representatives of the orbit $G \cdot v$ are precisely the distinct points $\{Av : A \in G,\; Av \in \Z^2\}$, all sharing the identical orbit weight
+\[
+  w(v) \;:=\; \frac{1}{\#\{A \in G : A v \in \Z^2\}} \;\in\; \left[\frac{1}{|G|},\, 1\right].
+\]
+Summing $w(v)$ over all integral representatives of an essential orbit equals exactly~$1$. Consequently,
+\[
+  \mathcal{R}_{F,k}(Z)
+  \;=\; \sum_{\substack{v \in \mathcal{R}_F^\times(Z) \\ F(v)\text{ }k\text{-free}}} w(v)
+        + O_F\!\left(Z^{1/D} + Z^{2/D - \eta_2}\right).
+\]
+Next, by Stewart--Xiao~\cite[Lemma~2.2]{StewartXiao2019}, the number of nonzero cusp points $v \in \mathcal{R}_F^\times(Z) \setminus [-W_1, W_1]^2$ is $O_F(Z^{1/D}\log Z + Z^{2/D - (D-2)\delta_0})$ (power-saving for every $D \ge 3$). Separately, because $F$ has simple real roots, in polar coordinates $(R\cos\theta, R\sin\theta)$ the condition $|F(v)| \le Z$ restricts $\theta$ to intervals of total measure $O_F(Z R^{-D})$ around the real root directions, so the real cusp area satisfies $\operatorname{Area}(\mathcal{R}_F(Z) \setminus [-W_1, W_1]^2) \le \int_{W_1}^\infty O_F(Z R^{1-D})\,dR \ll_F Z W_1^{2-D} = Z^{2/D - (D-2)\delta_0}$. Since $0 < w(v) \le 1$, restricting the weighted sum to the single box $[-W_1, W_1]^2$ incurs at most $O_F(Z^{1/D}\log Z + Z^{2/D - (D-2)\delta_0})$.
+
+For each $A \in G$, define the finite-index sublattice $\Lambda_A := \Z^2 \cap A^{-1}\Z^2 \subseteq \Z^2$, and for each subset $S \subseteq G\setminus\{I\}$ set $\Lambda_S := \bigcap_{A \in S} \Lambda_A$ (with $\Lambda_\emptyset := \Z^2$). For any $v \in \Z^2$, let $j(v) := \#\{A \in G\setminus\{I\} : v \in \Lambda_A\}$, so $\#\{A \in G : Av \in \Z^2\} = j(v) + 1$. Integrating $(1 - t)^{j(v)} = \sum_{r=0}^{j(v)} (-1)^r \binom{j(v)}{r} t^r$ over $t \in [0, 1]$ gives the exact pointwise identity
+\begin{equation}\label{eq:orbit-weight}
+  w(v) \;=\; \frac{1}{j(v) + 1}
+       \;=\; \int_0^1 (1 - t)^{j(v)}\,dt
+       \;=\; \sum_{S \subseteq G\setminus\{I\}} \frac{(-1)^{|S|}}{|S| + 1}\,\mathbf{1}_{\Lambda_S}(v).
+\end{equation}
+Fix an integral basis matrix $M_S \in \Z^{2 \times 2}$ ($\det M_S \neq 0$) for each finite-index lattice $\Lambda_S = M_S \Z^2$, put $F_{M_S}(u) := F(M_S u)$ and $C_S := \|M_S^{-1}\|_\infty$, and define the transformed core region
+\[
+  \Omega_S(Z) := \bigl\{u \in M_S^{-1}([-W_1, W_1]^2) : |F_{M_S}(u)| \le Z\bigr\} \subseteq [-C_S W_1, C_S W_1]^2.
+\]
+Substituting~\eqref{eq:orbit-weight} expresses $\mathcal{R}_{F,k}(Z)$ as $\sum_{S \subseteq G\setminus\{I\}} \frac{(-1)^{|S|}}{|S|+1} N_{S,k}(Z) + O_F(Z^{2/D - \eta_1})$ (with $\eta_1 > 0$), where
+\[
+  N_{S,k}(Z) := \#\bigl\{u \in \Omega_S(Z) \cap \Z^2 : F_{M_S}(u) \neq 0,\; F_{M_S}(u) \text{ is } k\text{-free}\bigr\}.
+\]
+Because $M_S \in \mathrm{GL}_2(\Q)$, each $F_{M_S}$ is a separable binary form of total degree $D$ with the exact same irreducible factor degrees ($\le d_0 \le d$) as $F$. The region $\Omega_S(Z)$ is bounded by the four line segments of the parallelogram $M_S^{-1}([-W_1, W_1]^2)$ together with the degree-$D$ curves $F_{M_S}(u) = \pm Z$, so its boundary consists of $O_F(1)$ monotonic algebraic arcs inside $[-C_S W_1, C_S W_1]^2$ of total perimeter $O_F(W_1)$, and its area equals
+\[
+  \operatorname{Area}(\Omega_S(Z))
+  \;=\; \frac{\operatorname{Area}(\mathcal{R}_F(Z) \cap [-W_1, W_1]^2)}{|\det M_S|}
+  \;=\; \frac{A_F}{|\det M_S|}\,Z^{2/D} + O_F\!\left(Z^{2/D - (D-2)\delta_0}\right).
+\]
+We sieve each $N_{S,k}(Z)$ at cutoff $Y = Z^\sigma$. Note that both primitive and imprimitive pairs $u = g u_0$ are automatically included: if $D \ge k$ then $g > 1$ forces $p^k \mid p^D \mid F_{M_S}(u)$ for any $p \mid g$, while if $D < k$ imprimitive pairs can contribute and are counted by the unrestricted local density $\rho_{F_{M_S}}(m^k)$. For any modulus $m^k$ and residue class modulo $m^k$, lattice-point counting on $\Omega_S(Z)$ yields $\operatorname{Area}(\Omega_S(Z))/m^{2k} + O_F(W_1/m^k + 1)$. Removing zeros $F_{M_S}(u) = 0$ ($O_F(W_1 Y)$ in the truncated sum) and summing over squarefree $m \le Y$ yields the main term
+\[
+  \frac{A_F}{|\det M_S|} \prod_p \left(1 - \frac{\rho_{F_{M_S}}(p^k)}{p^{2k}}\right) Z^{2/D}
+  + O_{F,k,\epsilon}\!\left(Z^{2/D + \epsilon} Y^{-1} + W_1 Y^{k+1} + Z^{2/D - (D-2)\delta_0}\right).
+\]
+By Lemma~\ref{lem:pairing}, the M\"obius truncation discrepancy over squarefree $Y < m \le Y^2$ contributes at most
+\[
+  \sum_{\substack{Y < m \le Y^2 \\ m \text{ sqfree}}} \rho_{F_{M_S}}(m^k)\!\left(\frac{Z^{2/D}}{m^{2k}} + \frac{W_1}{m^k} + 1\right)
+  \;\ll_{F,k,\epsilon}\; Z^{2/D+\epsilon} Y^{-1} + W_1 Y^{2k+\epsilon}
+  \;\ll_{F,k}\; Z^{2/D - \eta_3},
+\]
+using~\eqref{eq:sx-ineq1} ($W_1 Y^{2k} = Z^{1/D + \delta_0 + 2k\sigma} \ll Z^{2/D - \eta_3}$). For primes $p > Y$, dropping the constraint $|F_{M_S}(u)| \le Z$ and applying the imprimitive decomposition $u = g u_0$ ($g \le C_S W_1$) with local cutoff $U_g = (C_S W_1/g)^{7/4}$ and Theorem~\ref{thm:tail} from the proof of Theorem~\ref{thm:main-int} yields
+\[
+  O_{F,k}\!\left(\frac{W_1^2}{Y} + \sum_{g \le C_S W_1} \left(\frac{W_1}{g}\right)^{2-\eta_0}\right)
+  \;=\; O_{F,k}\!\left(\frac{W_1^2}{Y} + W_1^{2-\eta_0}\right)
+  \;=\; O_{F,k}\!\left(Z^{2/D - \eta_4}\right)
+\]
+for $\eta_4 > 0$ by~\eqref{eq:sx-ineq2}. Combining the finite sum over $S \subseteq G\setminus\{I\}$ establishes~\eqref{eq:distinct-asymp} with power-saving error $O_{F,k}(Z^{2/D - \eta'})$ and explicit constant
+\[
+  C_{F,k} \;=\; A_F \sum_{S \subseteq G\setminus\{I\}} \frac{(-1)^{|S|}}{(|S|+1)\,|\det M_S|} \prod_p \left(1 - \frac{\rho_{F_{M_S}}(p^k)}{p^{2k}}\right).
+\]
+Finally, since $w(v) \ge 1/|G|$ on all points of $\mathcal{R}_F^\times(Z) \cap [-W_1, W_1]^2$ while the unweighted $k$-free count equals $N_{\emptyset, k}(Z) = A_F \prod_p (1 - \rho_F(p^k)/p^{2k}) Z^{2/D} + O_{F,k}(Z^{2/D - \eta'})$, the absence of a local prime-power obstruction forces $C_{F,k} \ge \frac{A_F}{|G|}\prod_p(1 - \rho_F(p^k)/p^{2k}) > 0$. Moreover, $C_{F,k}$ coincides algebraically with the constant of Stewart--Xiao~\cite[Theorem~1.3, Lemma~2.7, and \S7]{StewartXiao2021} for \emph{every} pair $(F,k)$ (independently of any sieve threshold): writing $c(\Lambda) := \frac{A_F}{|\det M_\Lambda|}\prod_p (1 - \rho_{F_{M_\Lambda}}(p^k)/p^{2k})$ for any finite-index sublattice $\Lambda = M_\Lambda \Z^2 \subseteq \Z^2$, let $\sum_i \beta_i \mathbf{1}_{\Lambda_i}(v) = 0$ be any finite pointwise linear relation among sublattice indicator functions on $\Z^2$ (in particular, the difference between~\eqref{eq:orbit-weight} and Stewart--Xiao's reduced sublattice decomposition of $w(v)$ in~\cite[Lemma~2.7 and \S7]{StewartXiao2021}). Choose an integer $L \ge 1$ with $L\Z^2 \subseteq \bigcap_i \Lambda_i$ (so $L M_{\Lambda_i}^{-1} \in \Z^{2\times 2}$). For any $X \ge 2$, set $Q := \prod_{p \le X} p$ and $N := L Q^k$; under $v = M_{\Lambda_i} u$, $\Lambda_i / N\Z^2$ bijects onto $\Z^2 / (M_{\Lambda_i}^{-1} N \Z^2)$, which surjects onto $\Z^2 / Q^k \Z^2$ with every fiber of equal size $N^2/(|\det M_{\Lambda_i}| Q^{2k})$, while $F(v) = F_{M_{\Lambda_i}}(u) \bmod Q^k$ depends only on $u \bmod Q^k$. Consequently,
+\[
+  \frac{1}{N^2}\sum_{\substack{v \in (\Z/N\Z)^2 \\ \forall p \le X,\, p^k \nmid F(v)}} \mathbf{1}_{\Lambda_i}(v)
+  \;=\; \frac{1}{|\det M_{\Lambda_i}|}\prod_{p \le X}\left(1 - \frac{\rho_{F_{M_{\Lambda_i}}}(p^k)}{p^{2k}}\right).
+\]
+Multiplying by $A_F \beta_i$, summing over $i$ (which vanishes identically for every $X$ by $\sum_i \beta_i \mathbf{1}_{\Lambda_i} = 0$), and letting $X \to \infty$ yields $\sum_i \beta_i c(\Lambda_i) = 0$, proving that~\eqref{eq:orbit-weight} and Stewart--Xiao's lattice formula yield the identical constant $C_{F,k}$ across the entire range of Theorem~\ref{thm:distinct}. \qed
+
+\section{Limitations, Open Problems, and Reproducibility}
+\label{sec:repro}
+
+\subsection{Limitations and separation of proved results from open problems}
+We separate clearly what is proved in this manuscript from what remains open and from the exact scope of machine-checked verification:
+\begin{itemize}
+  \item \emph{Proved results:} Theorems~\ref{thm:main-int}--\ref{thm:sharp} are proved unconditionally in Sections~\ref{sec:geometry}--\ref{sec:extensions}, using the finite-range numerical bounds of Proposition~\ref{prop:analytic-L} verified by exact integer arithmetic and independent $128$-bit Arb arithmetic.
+  \item \emph{Barriers of the balanced criterion:} Theorem~\ref{thm:sharp} shows that within the specific criterion $L_r(d,k) < r$ arising from the single balanced $(k,1)$-embedding of $V_{d,k}$ and the multidegree bounds $D_h$, the leading ratios $k/d \to 1/4$ (univariate) and $k/d \to 1/8$ (binary) and the $\frac{5}{16r}(\log d)^2$ correction are sharp. Thus our balanced criterion alone cannot reach squarefree values ($k=2$) of univariate quartics (treated by the adaptive affine preprint~\cite{OAI2026}, pending independent journal verification) or general binary forms of degree $d \ge 10$ (which remains open).
+  \item \emph{Scope of Lean formalization:} The Lean~4.36.0 development (\texttt{lean/Paper21/\allowbreak Balanced\allowbreak Polarization.lean}) formally verifies thirteen supporting algebraic, combinatorial, curve-rounding, tangent-line, and central-binomial lemmas. It does \emph{not} formalize number fields, Minkowski's theorem, Koll\'ar's Nullstellensatz, intersection theory, the projective determinant descent, Siegel--Walfisz, rational automorphisms, or the real-valued function $L_r(d,k)$, all of which are proved on paper (with the finite numerical inequalities of Proposition~\ref{prop:analytic-L} checked in exact integer and Arb arithmetic).
+\end{itemize}
+
+\subsection{Reproducibility and formal verification}
+All computational and formal artifacts reside in this paper's directory:
+\begin{sloppypar}
+\begin{enumerate}
+  \item \emph{Exact zero-float certificate builder:} \texttt{src/certify\_\allowbreak paper21.py} generates \texttt{results/paper21\_\allowbreak certificates.json} (SHA-256 \texttt{f7a8aa3842509fef} \texttt{c00790be56afee99} \texttt{f38120f5e18bec15} \texttt{4174842af78a300e}), certifying the $d=512$ analytic endpoint constants (paired with the monotonicity arguments of Section~\ref{sec:analytic}), the quartic endpoints $(2,4,2)$ and $(1,4,4)$, all $5 \le d \le 511$ uniform cases, all $1{,}598$ small-$k$ table cases ($k=2..20$) with all $746+12$ excluded degrees through $4rk$, and four empirical finite-sieve samples (cutoff $p \le 400$): binary cubefree $s^{10}+2t^{10}$, univariate $5$-free $n^9+2$, prime-argument $q^9+2$, and prime-pair $q_1^{10}+2q_2^{10}$.
+  \item \emph{AST hygiene + SHA-256 reproducibility verifier:} \texttt{python3 -BO verify\_paper21.py} enforces zero \texttt{float} literals/references, zero \texttt{/} true divisions, and zero bare \texttt{assert} statements across both scripts, authenticates the JSON SHA-256 digest, and replays all four certificate stages for exact reproducibility.
+  \item \emph{Independent $128$-bit Arb and complete-factorization cross-checks:} \texttt{check\_power\_free\_arb.py} shares no code with \texttt{src/certify\_paper21.py}, parses Table~\ref{tab:smallk} directly from this \texttt{.tex} source, and independently verifies both degree-$4$ quartic endpoints, all $1{,}598$ table entries, all $746 + 12$ excluded degrees through $4rk$, the exact ceilings of~\eqref{eq:sharp-threshold} for $5 \le d \le 511$, and the $d=512$ analytic endpoint constants in $128$-bit Arb ball arithmetic. \texttt{check\_power\_free\_samples.py} independently verifies all four empirical sample counts ($1458/2500$, $2000/2000$, $2761/2762$, $5345/6084$) by complete integer factorization with primality tests (confirming no prime $p > 400$ alters any count).
+  \item \emph{Zero-dependency Lean~4.36.0 formalization:} running \texttt{bash scripts/run\_audit.sh} inside \texttt{lean/} builds \texttt{Paper21.BalancedPolarization} and runs both \texttt{Paper21/BalancedPolarization.lean} and \texttt{scripts/Audit.lean} with \texttt{-DwarningAsError=true}, confirming all $13$ typed signatures and standard-axiom-only proofs (zero \texttt{sorry}, zero \texttt{native\_decide}) for \texttt{vandermonde\_general}, \texttt{vandermonde\_finite}, \texttt{vandermonde\_ruled}, \texttt{vandermonde\_ambient}, \texttt{ruled\_sum\_ge\_central}, \texttt{ruled\_sum\_ge\_linear}, \texttt{curve\_balanced\_degree}, \texttt{curve\_balanced\_degree\_quartic}, \texttt{tangent\_line\_identity}, \texttt{tangent\_line\_T0\_nonneg}, \texttt{central\_binom\_step}, \texttt{central\_binom\_lower}, and \texttt{balanced\_height\_cancellation}.
+\end{enumerate}
+\end{sloppypar}
+
+\begin{thebibliography}{25}
+\raggedright
+
+\bibitem{Browning2011}
+T.~D.~Browning, \emph{Power-free values of polynomials}, Arch. Math. (Basel) \textbf{96} (2011), 139--150.
+
+\bibitem{Erdos1953}
+P.~Erd\H{o}s, \emph{Arithmetical properties of polynomials}, J. London Math. Soc. \textbf{28} (1953), 416--425.
+
+\bibitem{Granville1998}
+A.~Granville, \emph{$ABC$ allows us to count squarefrees}, Int. Math. Res. Not. IMRN (1998), no.~19, 991--1009.
+
+\bibitem{Greaves1992}
+G.~Greaves, \emph{Power-free values of binary forms}, Quart. J. Math. Oxford Ser.~(2) \textbf{43} (1992), 45--65.
+
+\bibitem{HeathBrown2002}
+D.~R.~Heath-Brown, \emph{The density of rational points on curves and surfaces}, Ann. of Math.~(2) \textbf{155} (2002), 553--598.
+
+\bibitem{HeathBrown2006}
+D.~R.~Heath-Brown, \emph{Counting rational points on algebraic varieties}, in \emph{Analytic Number Theory} (Cetraro, 2002), Lecture Notes in Math. \textbf{1891}, Springer, 2006, pp.~51--95.
+
+\bibitem{HeathBrown2013}
+D.~R.~Heath-Brown, \emph{Powerfree values of polynomials}, Quart. J. Math. \textbf{64} (2013), 177--188.
+
+\bibitem{Helfgott2004}
+H.~A.~Helfgott, \emph{On the square-free sieve}, Acta Arith. \textbf{115} (2004), no.~4, 349--402.
+
+\bibitem{Hooley1967}
+C.~Hooley, \emph{On the power free values of polynomials}, Mathematika \textbf{14} (1967), 21--26.
+
+\bibitem{Hooley2009a}
+C.~Hooley, \emph{On the power-free values of polynomials in two variables}, in \emph{Analytic Number Theory: Essays in Honour of Klaus Roth}, Cambridge Univ. Press, 2009, pp.~235--266.
+
+\bibitem{Hooley2009b}
+C.~Hooley, \emph{On the power-free values of polynomials in two variables: II}, J. Number Theory \textbf{129} (2009), no.~6, 1443--1455.
+
+\bibitem{Kollar1999}
+J.~Koll\'ar, \emph{Effective Nullstellensatz for arbitrary ideals}, J. Eur. Math. Soc. (JEMS) \textbf{1} (1999), 313--337.
+
+\bibitem{LapkovaXiao2019}
+K.~Lapkova and S.~Y.~Xiao, \emph{Density of power-free values of polynomials}, Mathematika \textbf{65} (2019), 1038--1050.
+
+\bibitem{Nair1976}
+M.~Nair, \emph{Power free values of polynomials}, Mathematika \textbf{23} (1976), 159--183.
+
+\bibitem{OAI2026}
+OpenAI, \emph{Squarefree values of quartics and power-free values of polynomials}, preprint, 24~September~2026, especially \S3.
+
+\bibitem{P8}
+M.~Cvasnievschi (project director), with assistance by OpenAI models, \emph{Squarefree values of binary forms with factors of degree at most nine} and \emph{Power-free values by reciprocal projection} (including the subsection \emph{Adaptive counting in a product of projective spaces}), unpublished companion research drafts to Paper~08, December~2026 (cited solely for provenance and small-degree context; the proofs of Theorems~\ref{thm:main-int}--\ref{thm:sharp} in the present manuscript are self-contained).
+
+\bibitem{Poonen2003}
+B.~Poonen, \emph{Squarefree values of multivariable polynomials}, Duke Math. J. \textbf{118} (2003), 353--373.
+
+\bibitem{Reuss2015}
+T.~Reuss, \emph{Power-free values of polynomials}, Bull. London Math. Soc. \textbf{47} (2015), 270--284.
+
+\bibitem{Salberger2007}
+P.~Salberger, \emph{On the density of rational and integral points on algebraic varieties}, J. Reine Angew. Math. \textbf{606} (2007), 123--147.
+
+\bibitem{StewartXiao2019}
+C.~L.~Stewart and S.~Y.~Xiao, \emph{On the representation of integers by binary forms}, Math. Ann. \textbf{375} (2019), 133--163.
+
+\bibitem{StewartXiao2021}
+C.~L.~Stewart and S.~Y.~Xiao, \emph{On the representation of $k$-free integers by binary forms}, Rev. Mat. Iberoam. \textbf{37} (2021), 723--748.
+
+\bibitem{Tomar2026}
+T.~S.~Tomar, \emph{Power-free values of polynomials below the three-quarters barrier, at integers and at primes}, preprint \texttt{hexagon:2612.01221v3}, December~2026.
+
+\bibitem{Xiao2017}
+S.~Y.~Xiao, \emph{Power-free values of binary forms and the global determinant method}, Int. Math. Res. Not. IMRN (2017), no.~16, 5078--5135.
+
+\end{thebibliography}
+\end{document}

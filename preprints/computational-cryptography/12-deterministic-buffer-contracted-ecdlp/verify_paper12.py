@@ -1115,6 +1115,278 @@ def audit_ntt_and_crossover() -> Dict:
 
 
 # =============================================================================
+# Audit 8: Fine-Grained Complexity Barrier (k-OV / 3-SUM Bipartite Gadgets & Mod-3 Isolation)
+# =============================================================================
+
+class BipartiteFactorGraph:
+    """Explicit strictly bipartite Boolean factor graph per Lemma 5.2 (mu = 1, Delta <= 3)."""
+
+    def __init__(self) -> None:
+        self.v_left: set[str] = set()
+        self.v_right: set[str] = set()
+        self.edges: list[tuple[str, str]] = []
+        self._uid = 0
+
+    def new_left(self, prefix: str) -> str:
+        self._uid += 1
+        name = f"L_{prefix}_{self._uid}"
+        self.v_left.add(name)
+        return name
+
+    def new_right(self, prefix: str) -> str:
+        self._uid += 1
+        name = f"R_{prefix}_{self._uid}"
+        self.v_right.add(name)
+        return name
+
+    def add_edge(self, u_left: str, v_right: str) -> None:
+        require(u_left in self.v_left and v_right in self.v_right, "non-bipartite edge")
+        self.edges.append((u_left, v_right))
+
+    def attach_fanout_tree(self, src_right: str, consumers_right: list[str]) -> None:
+        """Route a wire produced on V_R to k >= 0 consumers on V_R via Lemma 5.2 copy tree (Delta <= 3, mu = 1)."""
+        k = len(consumers_right)
+        if k == 0:
+            term = self.new_left("term")
+            self.add_edge(term, src_right)
+            return
+        if k == 1:
+            mid = self.new_left("id")
+            self.add_edge(mid, src_right)
+            self.add_edge(mid, consumers_right[0])
+            return
+        # Balanced binary tree of degree-3 EQ_3 on V_L alternating with degree-2 ID on V_R
+        frontier_r = [src_right]
+        while len(frontier_r) < k:
+            nxt_r: list[str] = []
+            need = k - len(frontier_r)
+            for node_r in frontier_r:
+                if need > 0:
+                    eq = self.new_left("eq3")
+                    r1 = self.new_right("id")
+                    r2 = self.new_right("id")
+                    self.add_edge(eq, node_r)
+                    self.add_edge(eq, r1)
+                    self.add_edge(eq, r2)
+                    nxt_r.extend([r1, r2])
+                    need -= 1
+                else:
+                    nxt_r.append(node_r)
+            frontier_r = nxt_r
+        for leaf_r, cons_r in zip(frontier_r, consumers_right):
+            mid = self.new_left("id")
+            self.add_edge(mid, leaf_r)
+            self.add_edge(mid, cons_r)
+
+    def check_invariants(self) -> Dict[str, int]:
+        require(self.v_left.isdisjoint(self.v_right), "V_L and V_R not disjoint")
+        edge_set = set(self.edges)
+        require(len(edge_set) == len(self.edges), "parallel edges detected (mu > 1)")
+        deg: Dict[str, int] = {}
+        for u, v in self.edges:
+            deg[u] = deg.get(u, 0) + 1
+            deg[v] = deg.get(v, 0) + 1
+        max_deg = max(deg.values()) if deg else 0
+        require(max_deg <= 3, f"max degree {max_deg} > 3")
+        return {
+            "num_vertices": len(self.v_left) + len(self.v_right),
+            "num_edges": len(self.edges),
+            "max_degree": max_deg,
+            "edge_multiplicity": 1,
+        }
+
+
+def compile_boolean_dag_to_bipartite(
+    m: int, ell: int, gates: list[tuple[str, list[str]]], accept_wire: str
+) -> Dict[str, int]:
+    """Compile an acyclic fan-in-<=2 Boolean DAG (W_aux = 0) into a strict bipartite graph per Lemma 5.2."""
+    g = BipartiteFactorGraph()
+    producers: Dict[str, str] = {}
+    consumers: Dict[str, list[str]] = {}
+    for j in range(m):
+        for r in range(ell):
+            wname = f"in_{j}_{r}"
+            term_l = g.new_left(f"term_{j}_{r}")
+            buf_r = g.new_right(f"buf_{j}_{r}")
+            g.add_edge(term_l, buf_r)
+            producers[wname] = buf_r
+            consumers[wname] = []
+    for out_name, in_wires in gates:
+        require(len(in_wires) <= 2, f"gate {out_name} has fan-in {len(in_wires)} > 2")
+        gate_r = g.new_right(f"gate_{out_name}")
+        producers[out_name] = gate_r
+        consumers[out_name] = []
+        for iw in in_wires:
+            consumers[iw].append(gate_r)
+    acc_pin = g.new_left("acc_pin_1")
+    for wname, prod_r in producers.items():
+        if wname == accept_wire and len(consumers[wname]) == 0:
+            g.add_edge(acc_pin, prod_r)
+        else:
+            cons = list(consumers[wname])
+            if wname == accept_wire:
+                # Attach acceptance pin via an extra identity copy
+                pin_r = g.new_right("acc_buf")
+                g.add_edge(acc_pin, pin_r)
+                cons.append(pin_r)
+            # If a single gate consumes the same wire twice, insert 2-vertex path per Lemma 5.2(5)
+            seen_g: set[str] = set()
+            dedup_cons: list[str] = []
+            for c_r in cons:
+                if c_r in seen_g:
+                    l_a = g.new_left("sep_l")
+                    r_a = g.new_right("sep_r")
+                    g.add_edge(l_a, r_a)
+                    g.add_edge(l_a, c_r)
+                    dedup_cons.append(r_a)
+                else:
+                    seen_g.add(c_r)
+                    dedup_cons.append(c_r)
+            g.attach_fanout_tree(prod_r, dedup_cons)
+    return g.check_invariants()
+
+
+def build_kov_dag(k: int, ell: int) -> tuple[list[tuple[str, list[str]]], str]:
+    """Fan-in-<=2 DAG for k-OV: checks forall r, not (and_j x_{j,r})."""
+    gates: list[tuple[str, list[str]]] = []
+    coord_ok: list[str] = []
+    for r in range(ell):
+        cur = f"in_0_{r}"
+        for j in range(1, k):
+            nxt = f"and_{r}_{j}"
+            gates.append((nxt, [cur, f"in_{j}_{r}"]))
+            cur = nxt
+        ok = f"not_{r}"
+        gates.append((ok, [cur]))
+        coord_ok.append(ok)
+    cur = coord_ok[0]
+    for r in range(1, ell):
+        nxt = f"all_ok_{r}"
+        gates.append((nxt, [cur, coord_ok[r]]))
+        cur = nxt
+    return gates, cur
+
+
+def build_ksum_dag(k: int, ell: int, W: int) -> tuple[list[tuple[str, list[str]]], str]:
+    """Fan-in-<=2 DAG for k-SUM: sign-extend ell -> W bits, ripple-carry sum mod 2^W == 0."""
+    gates: list[tuple[str, list[str]]] = []
+    acc_bits = [f"in_0_{b}" if b < ell else f"in_0_{ell - 1}" for b in range(W)]
+    for j in range(1, k):
+        b_bits = [f"in_{j}_{b}" if b < ell else f"in_{j}_{ell - 1}" for b in range(W)]
+        new_acc: list[str] = []
+        carry = None
+        for bit in range(W):
+            a_w, b_w = acc_bits[bit], b_bits[bit]
+            if carry is None:
+                s_w = f"s_{j}_{bit}"
+                c_w = f"c_{j}_{bit}"
+                gates.append((s_w, [a_w, b_w]))
+                gates.append((c_w, [a_w, b_w]))
+                new_acc.append(s_w)
+                carry = c_w
+            else:
+                x1 = f"x1_{j}_{bit}"
+                s_w = f"s_{j}_{bit}"
+                a1 = f"a1_{j}_{bit}"
+                a2 = f"a2_{j}_{bit}"
+                c_w = f"c_{j}_{bit}"
+                gates.append((x1, [a_w, b_w]))
+                gates.append((s_w, [x1, carry]))
+                gates.append((a1, [a_w, b_w]))
+                gates.append((a2, [x1, carry]))
+                gates.append((c_w, [a1, a2]))
+                new_acc.append(s_w)
+                carry = c_w
+        acc_bits = new_acc
+    nots = []
+    for bit in range(W):
+        nw = f"znot_{bit}"
+        gates.append((nw, [acc_bits[bit]]))
+        nots.append(nw)
+    cur = nots[0]
+    for bit in range(1, W):
+        nxt = f"zand_{bit}"
+        gates.append((nxt, [cur, nots[bit]]))
+        cur = nxt
+    return gates, cur
+
+
+def audit_fine_grained_barrier() -> Dict:
+    print("[8/8] Auditing fine-grained complexity barrier gadgets (k-OV, 3-SUM) & exact Mod-3 isolation...")
+    # 1. Explicit strictly bipartite factor-graph compilation invariants (Delta <= 3, mu = 1, W_aux = 0)
+    ov_gates, ov_acc = build_kov_dag(k=2, ell=4)
+    ov_stats = compile_boolean_dag_to_bipartite(2, 4, ov_gates, ov_acc)
+    sum_gates, sum_acc = build_ksum_dag(k=3, ell=4, W=6)
+    sum_stats = compile_boolean_dag_to_bipartite(3, 4, sum_gates, sum_acc)
+    require(ov_stats["max_degree"] <= 3 and ov_stats["edge_multiplicity"] == 1, "2-OV graph invariant failed")
+    require(sum_stats["max_degree"] <= 3 and sum_stats["edge_multiplicity"] == 1, "3-SUM graph invariant failed")
+
+    # 2. Exhaustive zero-overflow two's-complement check for k=3, ell=4, W=6 on all 16^3 = 4,096 triples
+    ell_s, W_s = 4, 6
+    mod_W = 1 << W_s
+    mod_ell = 1 << ell_s
+    signed_vals = list(range(-(1 << (ell_s - 1)), 1 << (ell_s - 1)))
+    zero_triples = 0
+    for x0 in signed_vals:
+        u0 = (x0 % mod_ell) + ((mod_W - mod_ell) if x0 < 0 else 0)
+        for x1 in signed_vals:
+            u1 = (x1 % mod_ell) + ((mod_W - mod_ell) if x1 < 0 else 0)
+            for x2 in signed_vals:
+                u2 = (x2 % mod_ell) + ((mod_W - mod_ell) if x2 < 0 else 0)
+                is_zero_int = (x0 + x1 + x2 == 0)
+                is_zero_mod = ((u0 + u1 + u2) % mod_W == 0)
+                require(is_zero_int == is_zero_mod, f"two's complement mismatch at {(x0, x1, x2)}")
+                if is_zero_int:
+                    zero_triples += 1
+    require(zero_triples == 190, f"expected 190 zero triples in [-8,7]^3, got {zero_triples}")
+
+    # 3. Exhaustive Hypercube Mod-3 Isolation on adversarial count == 3 == 0 (mod 3) instances:
+    # (a) 2-OV with |A| = |B| = 4 and EXACTLY 3 orthogonal pairs (so full count = 0 mod 3!)
+    A_ov = [0b1100, 0b1010, 0b0110, 0b1111]
+    B_ov = [0b0011, 0b0101, 0b1001, 0b1111]
+    R_ov = {(i, j) for i, a in enumerate(A_ov) for j, b in enumerate(B_ov) if (a & b) == 0}
+    require(len(R_ov) == 3, f"expected 3 orthogonal pairs, got {len(R_ov)}")
+    good_ov = 0
+    tot_ov = 1 << (len(A_ov) + len(B_ov))
+    for mA in range(1 << len(A_ov)):
+        for mB in range(1 << len(B_ov)):
+            cnt = sum(1 for (i, j) in R_ov if ((mA >> i) & 1) and ((mB >> j) & 1))
+            if cnt % 3 != 0:
+                good_ov += 1
+    require(4 * good_ov >= tot_ov, f"2-OV isolation bound failed: {good_ov}/{tot_ov}")
+
+    # (b) 3-SUM with |A| = |B| = |C| = 3 and EXACTLY 3 zero-sum triples (full count = 0 mod 3!)
+    A_s = [-3, 1, 5]
+    B_s = [2, -4, 6]
+    C_s = [1, 3, -11]
+    R_s = {(i, j, k) for i, a in enumerate(A_s) for j, b in enumerate(B_s) for k, c in enumerate(C_s) if a + b + c == 0}
+    require(len(R_s) == 3, f"expected 3 zero-sum triples, got {len(R_s)}")
+    good_s = 0
+    tot_s = 1 << (len(A_s) + len(B_s) + len(C_s))
+    for mA in range(1 << len(A_s)):
+        for mB in range(1 << len(B_s)):
+            for mC in range(1 << len(C_s)):
+                cnt = sum(1 for (i, j, k) in R_s if ((mA >> i) & 1) and ((mB >> j) & 1) and ((mC >> k) & 1))
+                if cnt % 3 != 0:
+                    good_s += 1
+    require(8 * good_s >= tot_s, f"3-SUM isolation bound failed: {good_s}/{tot_s}")
+
+    print(
+        f"      Bipartite gadgets: 2-OV(ell=4) s={ov_stats['num_edges']} Delta={ov_stats['max_degree']}, "
+        f"3-SUM(ell=4,W=6) s={sum_stats['num_edges']} Delta={sum_stats['max_degree']}; "
+        f"mod-3 isolation: 2-OV {good_ov}/{tot_ov} >= 1/4, 3-SUM {good_s}/{tot_s} >= 1/8!"
+    )
+    return {
+        "bipartite_2ov_ell4": ov_stats,
+        "bipartite_3sum_ell4_W6": sum_stats,
+        "twos_complement_4096_exact": True,
+        "twos_complement_zero_triples": zero_triples,
+        "isolation_2ov_count3_trap": {"total_subsets": tot_ov, "mod3_nonzero": good_ov, "lb_quarter_holds": 4 * good_ov >= tot_ov},
+        "isolation_3sum_count3_trap": {"total_subsets": tot_s, "mod3_nonzero": good_s, "lb_eighth_holds": 8 * good_s >= tot_s},
+    }
+
+
+# =============================================================================
 # Publication Figure Generation
 # =============================================================================
 
@@ -1212,6 +1484,7 @@ def main() -> None:
         "zero_kernel_17_curves": audit_zero_kernel_17_curves(),
         "qadic_snf": audit_qadic_snf_valuations(),
         "ntt_and_crossover": audit_ntt_and_crossover(),
+        "fine_grained_barrier": audit_fine_grained_barrier(),
     }
 
     payload_bytes = (json.dumps(audit_data, indent=2, sort_keys=True) + "\n").encode("utf-8")

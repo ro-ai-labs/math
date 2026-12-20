@@ -108,6 +108,56 @@ theorem level43_5_quartic_pos (x : ℝ) :
     · have hpos : 0 < (x + 1) ^ 2 := sq_pos_of_ne_zero (fun h0 => hm (by linarith))
       nlinarith [sq_nonneg (x ^ 2 - x - 1)]
 
+/-- At level `19` (`X^2 + X + 4`, `D = Q(sqrt(-15))`) and level `43` (`X^2 + 3X + 4`,
+`D = Q(sqrt(-7))`), the conjugate roots have distinct cubes (`a^3 ≠ b^3`), ruling out
+essential self-duality over any field of characteristic `≠ 3, 5, 7`. -/
+theorem level19_43_cubes_differ {a b : E}
+    (hcase : (a + b = -1 ∧ a * b = 4 ∧ (3 : E) ≠ 0 ∧ (5 : E) ≠ 0) ∨
+             (a + b = -3 ∧ a * b = 4 ∧ (5 : E) ≠ 0 ∧ (7 : E) ≠ 0)) :
+    a ^ 3 ≠ b ^ 3 := by
+  rcases hcase with ⟨hsum, hprod, h3, h5⟩ | ⟨hsum, hprod, h5, h7⟩
+  · have hne : a ≠ b := by
+      intro hab
+      have hsq : (a - b) ^ 2 = -15 := by
+        calc (a - b) ^ 2 = (a + b) ^ 2 - 4 * (a * b) := by ring
+        _ = (-1) ^ 2 - 4 * 4 := by rw [hsum, hprod]
+        _ = -15 := by ring
+      rw [hab, sub_self, zero_pow (by norm_num : 2 ≠ 0)] at hsq
+      have h15 : (3 : E) * 5 = 0 := by
+        have := congrArg Neg.neg hsq
+        rw [show (3 : E) * 5 = 15 by norm_num]
+        simpa using this.symm
+      exact (mul_ne_zero h3 h5) h15
+    have hquad : (a + b) ^ 2 ≠ a * b := by
+      rw [hsum, hprod]
+      intro heq
+      have h3z : (3 : E) = 0 := by
+        calc
+          (3 : E) = 4 - (-1) ^ 2 := by norm_num
+          _ = 0 := sub_eq_zero.mpr heq.symm
+      exact h3 h3z
+    exact cubes_differ hne hquad
+  · have hne : a ≠ b := by
+      intro hab
+      have hsq : (a - b) ^ 2 = -7 := by
+        calc (a - b) ^ 2 = (a + b) ^ 2 - 4 * (a * b) := by ring
+        _ = (-3) ^ 2 - 4 * 4 := by rw [hsum, hprod]
+        _ = -7 := by ring
+      rw [hab, sub_self, zero_pow (by norm_num : 2 ≠ 0)] at hsq
+      have h7z : (7 : E) = 0 := by
+        have := congrArg Neg.neg hsq
+        simpa using this.symm
+      exact h7 h7z
+    have hquad : (a + b) ^ 2 ≠ a * b := by
+      rw [hsum, hprod]
+      intro heq
+      have h5z : (5 : E) = 0 := by
+        calc
+          (5 : E) = (-3) ^ 2 - 4 := by norm_num
+          _ = 0 := sub_eq_zero.mpr heq
+      exact h5 h5z
+    exact cubes_differ hne hquad
+
 end NonSelfDuality
 
 section ProjectorDescent
@@ -193,6 +243,75 @@ theorem projector_trace_one (h2 : (2 : L) ≠ 0) (h3 : (3 : L) ≠ 0)
   field_simp [h2, h3, h4]
   ring
 
+/-- At level `43`, `Frob_3` has normalized characteristic polynomial
+`B^3 - (1/3) B^2 + (1/3) B - 1 = (B - 1)(B^2 + (2/3) B + 1) = 0` with rational simple
+root `1`. Thus `e = (3/8) (B^2 + (2/3) B + 1)` is a `B`-invariant rank-one projector
+(`B e = e B = e`, `e^2 = e`, `Tr(e) = 1`) giving Brauer-free descent to `Q_43`. -/
+theorem level43_projector_idempotent_and_trace
+    (h2 : (2 : L) ≠ 0) (h3 : (3 : L) ≠ 0)
+    (B : Matrix (Fin 3) (Fin 3) L)
+    (hchar : B ^ 3 - ((1 : L) / 3) • B ^ 2 + ((1 : L) / 3) • B - 1 = 0)
+    (htr1 : Matrix.trace B = (1 : L) / 3)
+    (htr2 : Matrix.trace (B ^ 2) = -((5 : L) / 9)) :
+    let e : Matrix (Fin 3) (Fin 3) L := ((3 : L) / 8) • (B ^ 2 + ((2 : L) / 3) • B + 1)
+    B * e = e ∧ e * B = e ∧ e * e = e ∧ Matrix.trace e = 1 := by
+  intro e
+  have h8 : (8 : L) ≠ 0 := by
+    rw [show (8 : L) = 2 * 2 * 2 by norm_num]
+    exact mul_ne_zero (mul_ne_zero h2 h2) h2
+  have h9 : (9 : L) ≠ 0 := by
+    rw [show (9 : L) = 3 * 3 by norm_num]
+    exact mul_ne_zero h3 h3
+  have hB3 : B ^ 3 = ((1 : L) / 3) • B ^ 2 - ((1 : L) / 3) • B + 1 := by
+    have := eq_of_sub_eq_zero hchar
+    calc
+      B ^ 3 = (B ^ 3 - ((1 : L) / 3) • B ^ 2 + ((1 : L) / 3) • B) +
+          (((1 : L) / 3) • B ^ 2 - ((1 : L) / 3) • B) := by abel
+      _ = 1 + (((1 : L) / 3) • B ^ 2 - ((1 : L) / 3) • B) := by rw [this]
+      _ = ((1 : L) / 3) • B ^ 2 - ((1 : L) / 3) • B + 1 := by abel
+  have hBq : B * (B ^ 2 + ((2 : L) / 3) • B + 1) = B ^ 2 + ((2 : L) / 3) • B + 1 := by
+    have hBB2 : B * B ^ 2 = B ^ 3 := (pow_succ' B 2).symm
+    have hBB : B * B = B ^ 2 := (pow_two B).symm
+    calc
+      B * (B ^ 2 + ((2 : L) / 3) • B + 1)
+          = B ^ 3 + ((2 : L) / 3) • B ^ 2 + B := by
+              rw [mul_add, mul_add, mul_one, Algebra.mul_smul_comm, hBB2, hBB]
+      _ = (((1 : L) / 3) • B ^ 2 - ((1 : L) / 3) • B + 1) + ((2 : L) / 3) • B ^ 2 + B := by
+              rw [hB3]
+      _ = (((1 : L) / 3 + (2 : L) / 3) • B ^ 2) + ((1 - (1 : L) / 3) • B) + 1 := by
+              simp only [add_smul, sub_smul, one_smul]; abel
+      _ = (1 : L) • B ^ 2 + ((2 : L) / 3) • B + 1 := by
+              have h1 : (1 : L) / 3 + (2 : L) / 3 = 1 := by field_simp [h3]; ring
+              have h2' : (1 : L) - (1 : L) / 3 = (2 : L) / 3 := by field_simp [h3]; ring
+              rw [h1, h2']
+      _ = B ^ 2 + ((2 : L) / 3) • B + 1 := by simp only [one_smul]
+  have hqB : (B ^ 2 + ((2 : L) / 3) • B + 1) * B = B ^ 2 + ((2 : L) / 3) • B + 1 := by
+    have hcomm : B * (B ^ 2 + ((2 : L) / 3) • B + 1) = (B ^ 2 + ((2 : L) / 3) • B + 1) * B := by
+      simp only [mul_add, add_mul, mul_one, one_mul,
+        Algebra.mul_smul_comm, Algebra.smul_mul_assoc, pow_two, mul_assoc]
+    rw [← hcomm, hBq]
+  have hBe : B * e = e := by dsimp only [e]; rw [Algebra.mul_smul_comm, hBq]
+  have heB : e * B = e := by dsimp only [e]; rw [Algebra.smul_mul_assoc, hqB]
+  have hB2e : B ^ 2 * e = e := by rw [pow_two, mul_assoc, hBe, hBe]
+  have hee : e * e = e := by
+    calc
+      e * e = ((3 : L) / 8) • (B ^ 2 * e + ((2 : L) / 3) • (B * e) + e) := by
+              dsimp only [e]; simp only [Algebra.smul_mul_assoc, add_mul, one_mul]
+      _ = ((3 : L) / 8) • (e + ((2 : L) / 3) • e + e) := by rw [hB2e, hBe]
+      _ = ((3 : L) / 8 * (1 + (2 : L) / 3 + 1)) • e := by
+              rw [mul_smul]; congr 1; simp only [add_smul, one_smul]
+      _ = (1 : L) • e := by
+              have h83 : (3 : L) / 8 * (1 + (2 : L) / 3 + 1) = 1 := by field_simp [h3, h8]; ring
+              rw [h83]
+      _ = e := one_smul L e
+  have htr : Matrix.trace e = 1 := by
+    dsimp only [e]
+    simp only [Matrix.trace_smul, Matrix.trace_add, Matrix.trace_one, Fintype.card_fin, smul_eq_mul]
+    rw [htr1, htr2]
+    field_simp [h3, h8, h9]
+    ring
+  exact ⟨hBe, heB, hee, htr⟩
+
 end ProjectorDescent
 
 section Hilbert90Rescale
@@ -242,6 +361,26 @@ theorem steinberg_multiplicity_benchmarks :
     mSt 0 0 5 = 5 ∧
     mSt 0 0 9 = 9 ∧
     mSt 1 3 17 = 11 := by
+  norm_num
+
+/-- Exact rational Ramanujan discriminants at levels `19` (`t = 2, 3, 5`) and `43`
+(`t = 2, 3, 5, 11`), all strictly negative. -/
+theorem ramanujan_disc_values_19_43 :
+    let disc (N T : ℚ) : ℚ := N ^ 2 + 18 * N - 4 * T - 27
+    disc (4 / 4) (11 / 8) = -27 / 2 ∧
+    disc (19 / 9) (164 / 27) = -716 / 81 ∧
+    disc (16 / 25) (-88 / 125) = -7659 / 625 ∧
+    disc (4 / 4) (9 / 8) = -25 / 2 ∧
+    disc (1 / 9) (2 / 27) = -2048 / 81 ∧
+    disc (37 / 25) (450 / 125) = -7856 / 625 ∧
+    disc (88 / 121) (-1640 / 1331) = -11249 / 1331 ∧
+    disc (4 / 4) (11 / 8) < 0 ∧
+    disc (19 / 9) (164 / 27) < 0 ∧
+    disc (16 / 25) (-88 / 125) < 0 ∧
+    disc (4 / 4) (9 / 8) < 0 ∧
+    disc (1 / 9) (2 / 27) < 0 ∧
+    disc (37 / 25) (450 / 125) < 0 ∧
+    disc (88 / 121) (-1640 / 1331) < 0 := by
   norm_num
 
 end RamanujanAndSteinberg

@@ -159,15 +159,18 @@ decompressor, recovering the degree-$162$ unit $A_3$ (and computing its digest b
 with the decompressed certificate) in $0.36$\,s. The element $A_3$ is certified unconditionally modulo $9397$
 to generate $H_3$ over $\Q$, and the conductor-$81$ real metrics are numerically cross-checked
 against nine primitive Hecke derivatives (modulo conjugation) to $\le 1.531 \times 10^{-47}$.
-\item \emph{Global minus-unit freeness and local Coleman isomorphism.} For the $D = -31$,
-$\frq = (11,\theta-9)$ cyclotomic $\Z_3$-tower $H_n = H\Q(\zeta_{3^{n+1}})^+$, we prove
-unconditionally for every $n \ge 0$ that $U_n^- = (\OO_{H_n}^\times \otimes \Z_3)^- \simeq \Z_3[G_n]$,
-$\Cl(H_n)[3^\infty]^- = 0$, every relative norm on global anti-units is surjective (extending our
-finite segment $(u^4, A_1, A_2, A_3)$ to an infinite compatible system), localization
-$U_n^- \xrightarrow{\sim} (U^1_{L_n})^-$ is an isomorphism, and the integral Coleman logarithm of
-any compatible extension has unit augmentation, yielding $\mu = \lambda_{\mathrm{Iw}} = 0$.
-Distinguished-polynomial interpolation guarantees $41$ forced coefficients mod~$3$ ($14$ mod~$9$,
-$5$ mod~$27$, $2$ mod~$81$).
+\item \emph{General minus-unit freeness, all-layers smoothing removal, and local Coleman isomorphism.}
+For any complex cubic $K$, odd prime $p$, and quadratic $H/K$ complexifying the real place with
+$p \nmid d_H$, all $\frp \mid p$ inert in $H/K$, and $\Cl(H)[p^\infty]^- = 0$, we prove
+unconditionally in $H_n = HF_n$ ($F_n \subset \Q(\zeta_{p^{n+1}})^+$) that $U_n^- \simeq \Z_p[G_n]$,
+$\Cl(H_n)[p^\infty]^- = 0$, and $\Nm_{H_{n+1}/H_n} : B_{n+1} \to B_n$ is surjective for all
+$n \ge 0$ (applying to $D = -31, \frq_{11}$ and inert-at-$3$ $D = -23, \frq_{19}, \frq_{43}$).
+With a degree-$1$ prime $\frp_1 \mid p$ and $v_p(\log_p A_0) = 1$, localization
+$U_n^- \xrightarrow{\sim} (U^1_{L_n})^-$ is an isomorphism and the tame-normalized Coleman
+logarithm has unit augmentation $\frac{p+1}{p}\log_p A_0 \in \OO_L^\times$, yielding
+$\mu = \lambda_{\mathrm{Iw}} = 0$ ($41$ forced mod-$3$ coefficients on $D = -31$). Via Chebotarev
+and an explicit closed-form odd-$m$ B\'ezout identity, exact two-prime smoothing removal exists at
+every layer $n \ge 0$ on $D = -31$ (explicit $R = 243$ witness $q_4 = 30133$).
 \item \emph{Vanishing and examples with $3$ inert.} We prove
 $H^1(\Delta, M) = 0$ for $\Delta = \Gamma'_0(N)$ ($p \nmid N$), any odd character $\eta$, and any
 congruence-factoring profinite $\SL_3(\Z_p)$-measure or distribution module $M$, and
@@ -180,11 +183,11 @@ discrepancies $\le 7.60 \times 10^{-203}$, $\F_{3^6}$ Coleman jet, and $\mu = \l
 with corrected Frobenius augmentation $(2+\beta+\beta^2)d' \bmod 3$), a split-in-$H/K$ companion
 $\frq_{59}$ with $\log_3 v \in \Q_{27}$, a base example on $D = -44$, and four real quadratic
 twists $D' \in \{5,8,12,13\}$ over $D = -31$.
-\item \emph{Kernel-checked Lean~4 formalization.} Selected algebraic lemmas, cohomological descent
-steps, Jordan-block criteria, B\'ezout convolutions, exact degree-$54$ norms, $\F_9/\F_{3^6}$
-Coleman jets, and the finite mod-$9397$ residue certificate ($63$ explicit named theorems, $138$
-namespace theorem declarations, $306$ total imported declarations) are verified in a standalone
-Lean~4.36.0 package with no axioms outside \texttt{[propext, Classical.choice, Quot.sound]}.
+\item \emph{Kernel-checked Lean~4 formalization.} Algebraic lemmas, cohomological descent,
+all-layers B\'ezout/coprimality, Jordan-block criteria, degree-$54$ norms, $\F_9/\F_{3^6}$
+Coleman jets, and the mod-$9397$ certificate ($65$ named theorems, $20$ typed signature guards,
+$140$ namespace theorems, $310$ declarations) are verified in Lean~4.36.0 with axioms strictly
+within \texttt{[propext, Classical.choice, Quot.sound]}.
 \end{enumerate}
 
 \begin{remark}[Demarcation of proved theorems, computations, and conjectures]
@@ -192,7 +195,7 @@ Lean~4.36.0 package with no axioms outside \texttt{[propext, Classical.choice, Q
 We maintain a strict boundary between unconditional proofs, finite computations, and open
 conjectures. Theorems~\ref{thm:phase-free}, \ref{thm:balanced-7dim}, \ref{thm:two-prime-bezout},
 \ref{thm:deg162-cert}, \ref{thm:global-freeness}, \ref{thm:local-iso}, and~\ref{thm:property-t},
-together with Proposition~\ref{prop:base-arith}, are proved unconditionally.
+together with Propositions~\ref{prop:base-arith} and~\ref{prop:all-layers-smoothing} and Corollary~\ref{cor:three-towers}, are proved unconditionally.
 Corollary~\ref{cor:base-phase} uses the analytic proof in~\cite{CubicGammaValue}.
 Higher-layer Stark algebraicity at $R \in \{9,27,81\}$ ($r^{\mathrm{alg}}_{n,j} = r^{\mathrm{an}}_{n,j}$)
 and the complex-phase equality $\mathscr{A}_{R,j} = \iota(\sigma^j A_n)$
@@ -870,131 +873,252 @@ $\log|\iota(\sigma^j A_n)|^2 = r^{\mathrm{an}}_{n,j}$ for every $n \ge 1$ and ev
 \end{enumerate}
 \end{conjecture}
 
-\begin{remark}[Layer-dependent smoothing at $R \ge 243$]
-The $27$-term polynomials $(a(X), b(X))$ of Theorem~\ref{thm:two-prime-bezout} remove
-smoothing only for $m \mid 27$ ($R \le 81$). At $R = 243$ ($m = 81$), the Artin shifts are
-$(\ell_{13}, \ell_{17}) = (8, 33)$, and $21 \cdot 8 \equiv 6 \not\equiv 33 \pmod{81}$; in the
-variable $S = \sigma$, $a(S^8)(-13 - S^8) + b(S^8)(S^{33} - 17)$ begins $-6 + 4S^6 + \cdots \pmod{S^{81}-1}$.
-In general, putting $X = \sigma^{\ell_{13}}$ and $t_n \equiv \ell_{17}\ell_{13}^{-1} \pmod m$
-(valid since $\ell_{13} \equiv 2 \pmod 3$), integral removal with right-hand side $2$ in
-$\Z[X]/(X^m - 1)$ exists if and only if $\gcd\bigl(13^m + 1, (-13)^{t_n} - 17\bigr) \mid 2$
-(verified to equal $2$ at $R = 243$ with $t_4 = 75$ in \texttt{src/verify\_supplement.py}); we do
-not assert this $\gcd$ condition, canonical phases, or cross-layer compatibility of choices for
-arbitrary $n$ without further investigation.
-\end{remark}
+\begin{proposition}[Unconditional All-Layers Two-Prime Smoothing Removal]
+\label{prop:all-layers-smoothing}
+The fixed $27$-term polynomials $(a(X), b(X))$ of Theorem~\ref{thm:two-prime-bezout} remove
+smoothing only for $m \mid 27$ ($R \le 81$; at $R = 243$ with shifts $(\ell_{13}, \ell_{17}) = (8, 33)$,
+$a(S^8)(-13 - S^8) + b(S^8)(S^{33} - 17)$ begins $-6 + 4S^6 + \cdots \pmod{S^{81}-1}$, although
+$\gcd(13^{81}+1, (-13)^{75}-17) = 2$). Nonetheless, exact integral two-prime smoothing removal
+exists unconditionally at \emph{every} layer $n \ge 0$ of the infinite $D = -31$, $\frq_{11}$
+cyclotomic $\Z_3$-tower:
+\begin{enumerate}
+\item \emph{Universal closed-form odd-$m$ B\'ezout identity:} For any odd integer $m \ge 1$ and any
+integers $p, q, u, v \in \Z$ satisfying $u(p^m + 1) + v(q - 1) = 2$, the explicit polynomials
+\[
+  a(X) \coloneqq -u \sum_{k=0}^{m-1} p^{m-1-k}(-X)^k \in \Z[X], \qquad b(X) \coloneqq -v \in \Z
+\]
+satisfy $a(X)(-p - X) + b(X)(1 - q) \equiv 2 \pmod{X^m - 1}$ identically (kernel-verified for
+arbitrary commutative rings in \texttt{all\_layers\_two\_prime\_bezout}).
+\item \emph{All-layers Chebotarev existence:} Keep $\fra_{13}$ fixed. Set $R_0 \coloneqq 1$ at the
+base layer $n = 0$ (where Theorem~\ref{thm:two-prime-bezout} already removes smoothing via
+$9(-14) - 8(-16) = 2$ to give $\log|\mathscr{A}_{1,0}|^2 = r^{\mathrm{an}}_{0,0} = L'(0, \chi)$;
+imposing modulus $R = 3$ instead excludes both primes above $3$ and scales the derivative to
+$4 L'(0, \chi)$), and for every positive layer $n \ge 1$ set $m = 3^n$ and $R_n = 3^{n+1}$. Then
+$v_2(13^m + 1) = 1$, $M_n \coloneqq (13^m + 1)/2$ is odd, and
+$\gcd(M_n,\, 3 \cdot 11 \cdot 31) = 1$ (kernel-verified for all $n \in \mathbb{N}$ in
+\texttt{thirteen\_pow\_three\_pow\_coprime}). Consequently, for every $n \ge 1$ there exist
+infinitely many rational primes $q_n \nmid 6\Nm(R_n\frq_{11})\cdot 13$ splitting completely in the
+Galois closure $\widetilde{H}_n$ (yielding degree-$1$ primes $\fra_{q_n}$ of $K$ with
+$\chi(\fra_{q_n}) = +1$ and trivial Artin shift $\ell_{q_n} \equiv 0 \pmod{3^n}$, hence constant
+smoothing operator $1 - q_n$) such that $\gcd(13^m + 1, q_n - 1) = 2$. Forming the smoothed BCG
+products $P_{\fra, R_n, j}$ for $\fra \in \{\fra_{13}, \fra_{q_n}\}$ via~\cite[\S2.2, Thm.~3.2]{BCG2023}
+and substituting any such $q_n$ into~(1) yields an unsmoothed complex elliptic gamma product
+$\mathscr{A}_{R_n,j}$ satisfying $\log|\mathscr{A}_{R_n,j}|^2 = r^{\mathrm{an}}_{n,j}$ for all
+$j \bmod 3^n$.
+\end{enumerate}
+For instance, at layer $n = 4$ ($R = 243, m = 81$), the prime $q_4 = 30133 \equiv 1 \pmod{243}$
+splits completely in $\widetilde{H}_4$ (cubic roots $3949, 11458, 14726 \bmod 30133$, with
+$-2 - r$ a quadratic residue at all three roots) and satisfies $\gcd(13^{81} + 1, 30132) = 2$,
+verified together with the explicit modulo-$(X^{81}-1)$ identity in \texttt{src/verify\_supplement.py}.
+\emph{(Building on Proposition~\ref{prop:all-layers-smoothing}, the companion research
+draft~\cite{Paper14Compat} proves exact coherent lifting of smoothing columns in the completed group
+ring $\varprojlim_n \Z[X]/(X^{3^n}-1)$, exact complex product norms
+$\prod_{u=0}^2 P_{p,3R,j+um} = P_{p,R,j}$ ($R \ge 9$) and base fourth-power identity
+$\prod_{j=0}^2 P_{p,9,j} = P_{p,1,0}^4$, smoothing independence across arbitrary auxiliary primes,
+and existence of a unique compatible complex square root $\mathcal{V}$, reducing
+Conjecture~\ref{conj:bcg-phase}(1)--(2) to the $27$ complex equalities at conductor~$81$;
+algebraicity of the complex products remains open.)}
+\end{proposition}
 
-\section{Global Minus-Unit Freeness and Local Coleman Isomorphism}
+\begin{proof}
+(1) Telescoping $(p + X)\sum_{k=0}^{m-1} p^{m-1-k}(-X)^k = p^m - (-X)^m = p^m + X^m$ (using oddness
+of $m$) and reducing modulo $X^m - 1$ yields $a(X)(-p - X) + b(X)(1 - q) \equiv u(p^m + 1) + v(q - 1) = 2$.
+
+(2) For $n = 0$, $G_0 = \{1\}$ is generated trivially by $X = 1$; for $n \ge 1$, $13 \equiv 4 \pmod 9$
+gives $\ell_{13} \equiv 2 \pmod 3$, so $X = \sigma^{\ell_{13}}$ generates $G_n \simeq \Z/3^n\Z$ for
+every $n \ge 0$. Because
+$13 \equiv 1 \pmod{12}$ and $m = 3^n$ is odd, we have $13^m \equiv 1 \pmod 4$ (so $v_2(13^m + 1) = 1$)
+and $3 \nmid (13^m + 1)$. Moreover, $\ord_{11}(13) = 10$ and $\ord_{31}(13) = 30$, while $5 \nmid 3^n$
+implies $3^n \not\equiv 5 \pmod{10}$ and $3^n \not\equiv 15 \pmod{30}$ for all $n \ge 0$, whence
+$11, 31 \nmid (13^m + 1)$. Thus $\operatorname{rad}(M_n)$ is odd and coprime to $\{3, 11, 31\}$,
+which contains all primes ramifying in $\widetilde{H}_n/\Q$ (with $3$ unramified at $n = 0$). Hence $\widetilde{H}_n$ and
+$\Q(\zeta_{\operatorname{rad}(M_n)})$ are linearly disjoint over $\Q$. By Chebotarev's density
+theorem, infinitely many rational primes $q_n$ split completely in $\widetilde{H}_n$ and satisfy
+$q_n \equiv -1 \pmod{\operatorname{rad}(M_n)}$; then $q_n - 1 \equiv -2 \pmod{\operatorname{rad}(M_n)}$
+is coprime to the odd integer $M_n$ while even, giving $\gcd(13^m + 1, q_n - 1) = \gcd(2M_n, q_n - 1) = 2$.
+Applying~(1) to the BCG metric identity for $\fra \in \{\fra_{13}, \fra_{q_n}\}$ at any positive
+layer $n \ge 1$ ($\frf = R_n \frq_{11}$) proceeds as follows: choose admissible BCG elliptic gamma
+factors~\cite[\S2.2, Thm.~3.2]{BCG2023} on each narrow ray class modulo $\frf\infty$ (whose ray
+class field contains $H$ and hence complexifies the real place of $K$) for $\fra$ coprime to
+$6\Nm(\frf)$, and define $P_{\fra, R_n, j}$ as the product over narrow ray classes in bin $j$ with
+$\chi(\frb) = +1$. Because every nontrivial even character of $\Gal(E_n/K)$ vanishes to order at
+least~$2$ at $s = 0$ (by~\cite[Ch.~I, Prop.~3.4]{Tate1984}, since $r_1^+ + r_2 = 1 + 1 = 2$) while
+$\zeta_{K,\frf}(s)$ also vanishes to order $\ge 2$ at $s = 0$ (the extra Euler factor at $\frq_{11}$
+supplies a second zero), the unsigned sum of partial zeta derivatives (and hence of smoothed partial
+zeta derivatives) over each bin vanishes identically. Thus the positive-class sum equals half the
+signed sum; reindexing $\frb \mapsto \fra\frb$ yields
+$2\log|P_{\fra, R_n, j}|^2 = \chi(\fra)\, r^{\mathrm{an}}_{n, j + \ell_\fra} - \Nm(\fra)\, r^{\mathrm{an}}_{n, j}$
+for both $\fra_{13}$ and $\fra_{q_n}$, and applying~(1) gives
+$\log|\mathscr{A}_{R_n,j}|^2 = r^{\mathrm{an}}_{n,j}$ (making no assertion about complex phases).
+\end{proof}
+
+\section{General Global Minus-Unit Freeness and Local Coleman Isomorphism}
 \label{sec:global-freeness}
 
-Retain the $D = -31$, $\frq = (11, \theta - 9)$ cyclotomic $\Z_3$-tower $H_n = HF_n$, and write
-$G_n = \Gal(H_n/H) \simeq \Z/3^n\Z$, $\mathcal{E}_n = \OO_{H_n}^\times$,
-$B_n = \ker(1 + c : \mathcal{E}_n \to \mathcal{E}_n)$ (multiplicatively), and
-$U_n^- = (\mathcal{E}_n \otimes \Z_3)^- = B_n \otimes \Z_3$ (by flatness of $\Z_3$ over $\Z$ and
-invertibility of $2$ in $\Z_3$).
+The freeness, class-group vanishing, and local Coleman isomorphism arguments apply uniformly to
+arbitrary complex cubic cyclotomic $\Z_p$-towers. Let $K$ be any complex cubic field
+($r_1 = r_2 = 1$), let $p$ be an odd prime, and let $H/K$ be any quadratic extension complexifying
+the real place of $K$ (with involution $c \in \Gal(H/K)$). For each $n \ge 0$, let
+$F_n \subset \Q(\zeta_{p^{n+1}})^+$ be the unique real cyclotomic subfield of degree $p^n$ over $\Q$,
+set $E_n = KF_n$, $H_n = HF_n$, $G_n = \Gal(H_n/H)$, $\mathcal{E}_n = \OO_{H_n}^\times$,
+$B_n = \ker(1 + c : \mathcal{E}_n \to \mathcal{E}_n)$, and
+$U_n^- = (\mathcal{E}_n \otimes_\Z \Z_p)^- = B_n \otimes_\Z \Z_p$ (by flatness of $\Z_p$ over $\Z$
+and invertibility of $2$ in $\Z_p$).
 
-\begin{theorem}[Global Minus-Unit Freeness and Vanishing of the Minus $3$-Class Group]
+\begin{theorem}[General Complex Cubic Minus-Unit Freeness and Minus $p$-Class Vanishing]
 \label{thm:global-freeness}
-For every $n \ge 0$:
+Assume that:
 \begin{enumerate}
-\item $U_n^- \simeq \Z_3[G_n]$ is a free rank-one $\Z_3[G_n]$-module;
-\item $\Cl(H_n)[3^\infty]^- = 0$;
+\item[\textup{(i)}] $p \nmid d_H$ (i.e., $p$ is unramified in $H/\Q$),
+\item[\textup{(ii)}] every prime ideal $\frp \mid p$ of $K$ is inert in $H/K$ (hence fixed by $c$), and
+\item[\textup{(iii)}] $\Cl(H)[p^\infty]^- = 0$.
+\end{enumerate}
+Then $G_n \simeq \Z/p^n\Z$ and for every $n \ge 0$:
+\begin{enumerate}
+\item $U_n^- \simeq \Z_p[G_n]$ is a free rank-one $\Z_p[G_n]$-module;
+\item $\Cl(H_n)[p^\infty]^- = 0$;
 \item Every relative norm map $U_{n+1}^- \to U_n^-$ and $\Nm_{H_{n+1}/H_n} : B_{n+1} \to B_n$ on
-actual global anti-units is surjective; in particular, the finite compatible segment
-$(A_0 = u^4, A_1, A_2, A_3)$ of Theorem~\ref{thm:deg162-cert} extends recursively to an infinite
-norm-compatible sequence $(A_n)_{n \ge 0}$ in $\varprojlim B_n$;
-\item Any $A_n \in B_n$ with $\Nm_{H_n/H}(A_n) = u^4$ generates $U_n^- = \Z_3[G_n] \cdot A_n$, and
-for any compatible extension $(A_n)_{n \ge 0}$ starting at $u^4$, the natural transition maps on
-$\varprojlim U_n^-$ coincide with the canonical group-ring projections $\Z_3[G_{n+1}] \to \Z_3[G_n]$.
+actual global anti-units is surjective; in particular, any finite norm-compatible segment in
+$(B_0, \dots, B_r)$ extends recursively to an infinite norm-compatible sequence $(A_n)_{n \ge 0}$
+in $\varprojlim B_n$;
+\item Any $A_n \in B_n$ whose norm $\Nm_{H_n/H}(A_n)$ generates $U_0^- \simeq \Z_p$ satisfies
+$U_n^- = \Z_p[G_n] \cdot A_n$, and for any compatible extension $(A_n)_{n \ge 0}$ starting at a
+generator $A_0$ of $U_0^-$, the transition maps on $\varprojlim U_n^-$ coincide with the canonical
+group-ring projections $\Z_p[G_{n+1}] \to \Z_p[G_n]$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-By Proposition~\ref{prop:base-arith}(2), $(3) = \frp_1\frp_2$ in $K$ with both primes inert in
-$H/K$, hence unramified over $\Q$ and fixed by $c$. Therefore the real cyclotomic tower $H_n/H$ is
-totally ramified at the two primes above~$3$ and unramified at all other finite places. Moreover,
-$\zeta_3 \notin H_n$: both $H_n/E_n$ and $E_n(\zeta_3)/E_n$ are quadratic (as $E_n$ has real
-embeddings), yet $H_n/E_n$ ramifies above $\frq$ while $E_n(\zeta_3)/E_n$ is unramified there.
-Thus $H_n$ contains no nontrivial $3$-power roots of unity.
+Because $p \nmid d_H$ while $F_n/\Q$ is totally ramified at $p$ and unramified outside $p$, the fields
+$H$ and $F_n$ are linearly disjoint over $\Q$, so $G_n \simeq \Gal(F_n/\Q) \simeq \Z/p^n\Z$ and
+$H_n/H$ is totally ramified at the primes of $H$ above $p$ and unramified at all other places.
+Moreover, $\zeta_p \notin H_n$: every prime of $H_n$ above $p$ has ramification index $p^n$ over $\Q$
+(since $p \nmid d_H$), whereas in $\Q(\zeta_p)/\Q$ the prime $p$ has ramification index $p - 1 \ge 2$
+coprime to $p$, precluding $\Q(\zeta_p) \subseteq H_n$. Thus $H_n$ contains no nontrivial $p$-power
+roots of unity.
 
 From $1 \to \mathcal{E}_n \to H_n^\times \to P_{H_n} \to 1$ and Hilbert's Theorem~90~\cite{KedlayaCFT},
-$H^1(G_n, \mathcal{E}_n) \simeq P_{H_n}^{G_n}/P_H$. Because $h_H = 1$
-(Proposition~\ref{prop:base-arith}(2)), $I_H = P_H$, so $P_{H_n}^{G_n}/P_H$ embeds into
-$I_{H_n}^{G_n}/I_H$, which is generated by the ramified primes above~$3$---both fixed by~$c$.
-Flat base change of the finite-group cochain complex to $\Z_3$ and application of the minus
-projector $(1-c)/2$ give $H^1(G_n, U_n^-) = 0$, and descent of units plus flatness give
+$H^1(G_n, \mathcal{E}_n) \simeq P_{H_n}^{G_n}/P_H$. Filter $P_{H_n}^{G_n}/P_H$ by the exact sequence
+of $\Z[\langle c\rangle]$-modules
+\[
+  1 \longrightarrow (I_H \cap P_{H_n})/P_H \longrightarrow P_{H_n}^{G_n}/P_H
+  \longrightarrow P_{H_n}^{G_n}/(I_H \cap P_{H_n}) \longrightarrow 1.
+\]
+Here $(I_H \cap P_{H_n})/P_H = \ker(\Cl(H) \to \Cl(H_n)) \subseteq \Cl(H)$, whose $p$-primary minus
+part vanishes by~(iii), while $P_{H_n}^{G_n}/(I_H \cap P_{H_n}) \hookrightarrow I_{H_n}^{G_n}/I_H$,
+which is generated by the ramified primes of $H_n/H$ above $p$---all fixed by $c$ by~(ii). Flat
+base change of the finite-group cochain complex to $\Z_p$ and application of the exact minus
+projector $(1-c)/2$ therefore give $H^1(G_n, U_n^-) = 0$, and unit descent plus flatness give
 $(U_n^-)^J = U_k^-$ for every subgroup $J = \Gal(H_n/H_k)$.
 
-By Dirichlet's unit theorem ($H_n$ is totally complex of degree $6\cdot 3^n$, $E_n$ has signature
-$(3^n, 3^n)$), $U_n^-$ is free over $\Z_3$ of rank $(3\cdot 3^n - 1) - (2\cdot 3^n - 1) = 3^n$.
-For $n = 0$, $U_0^- \simeq \Z_3$ trivially. For general $n \ge 0$, taking $G_n$-invariants of
-$0 \to U_n^- \xrightarrow{3} U_n^- \to U_n^-/3 \to 0$ and using $H^1(G_n, U_n^-) = 0$ yields
-$(U_n^-/3)^{G_n} \simeq U_0^-/3 \simeq \F_3$. Writing $\F_3[G_n] \simeq \F_3[T]/(T^{3^n})$, the
-nilpotent operator $N = \sigma - 1$ on the $3^n$-dimensional $\F_3$-space $U_n^-/3$ satisfies
-$N^{3^n} = 0$ and $\dim_{\F_3}\ker(N) = 1$, forcing $N^{3^n - 1} \ne 0$
+By Dirichlet's unit theorem ($H_n$ is totally complex of degree $6 p^n$ and $E_n$ has signature
+$(p^n, p^n)$), $U_n^-$ is free over $\Z_p$ of rank $(3 p^n - 1) - (2 p^n - 1) = p^n$. For $n = 0$,
+$U_0^- \simeq \Z_p$ trivially. For general $n \ge 0$, taking $G_n$-invariants of
+$0 \to U_n^- \xrightarrow{p} U_n^- \to U_n^-/p \to 0$ and using $H^1(G_n, U_n^-) = 0$ yields
+$(U_n^-/p)^{G_n} \simeq U_0^-/p \simeq \F_p$. Writing $\F_p[G_n] \simeq \F_p[T]/(T^{p^n})$, the
+nilpotent operator $N = \sigma - 1$ on the $p^n$-dimensional $\F_p$-space $U_n^-/p$ satisfies
+$N^{p^n} = 0$ and $\dim_{\F_p}\ker(N) = 1$, forcing $N^{p^n - 1} \ne 0$
 (\texttt{single\_jordan\_block\_nonvanishing} and \texttt{finrank\_ker\_pow\_eq} in
-Section~\ref{sec:lean}). Hence $U_n^-/3 \simeq \F_3[G_n]$ is cyclic; lifting a generator mod~$3$
-gives a surjection $\Z_3[G_n] \twoheadrightarrow U_n^-$ between free $\Z_3$-modules of equal rank
-$3^n$, hence an isomorphism, proving~(1).
+Section~\ref{sec:lean}). Hence $U_n^-/p \simeq \F_p[G_n]$ is cyclic; lifting a generator mod~$p$
+gives a surjection $\Z_p[G_n] \twoheadrightarrow U_n^-$ between free $\Z_p$-modules of equal rank
+$p^n$, hence an isomorphism, proving~(1).
 
-For~(3), restricting the regular module $\Z_3[G_n]$ to $J = \Gal(H_n/H_k)$ yields a free
-$\Z_3[J]$-module, whose norm onto $J$-invariants $(U_n^-)^J = U_k^-$ is surjective. On actual
-global anti-units, every $x \in B_k$ lies in $B_n$ and satisfies $\Nm_{H_n/H_k}(x) = x^{3^{n-k}}$,
-so the cokernel $B_k / \Nm_{H_n/H_k}(B_n)$ is killed by $3^{n-k}$, hence is a $3$-primary abelian
-group. Tensoring with $\Z_3$ therefore preserves $B_k / \Nm_{H_n/H_k}(B_n)$; by right exactness of
-$-\otimes_\Z \Z_3$ and surjectivity of $U_n^- \to U_k^-$, we obtain
-$B_k / \Nm_{H_n/H_k}(B_n) = 0$. Recursive lifting extends $(u^4, A_1, A_2, A_3)$ to an infinite
-compatible sequence in $\varprojlim B_n$.
+For~(3), restricting the regular module $\Z_p[G_n]$ to $J = \Gal(H_n/H_k)$ yields a free
+$\Z_p[J]$-module, whose norm onto $J$-invariants $(U_n^-)^J = U_k^-$ is surjective. On actual
+global anti-units, every $x \in B_k$ lies in $B_n$ and satisfies $\Nm_{H_n/H_k}(x) = x^{p^{n-k}}$,
+so the cokernel $B_k / \Nm_{H_n/H_k}(B_n)$ is killed by $p^{n-k}$, hence is a $p$-primary abelian
+group. Tensoring with $\Z_p$ therefore preserves $B_k / \Nm_{H_n/H_k}(B_n)$; by right exactness of
+$-\otimes_\Z \Z_p$ and surjectivity of $U_n^- \to U_k^-$, we obtain
+$B_k / \Nm_{H_n/H_k}(B_n) = 0$.
 
 For~(2), Hilbert's Theorem~90 gives an injection $H^1(G_n, P_{H_n}) \hookrightarrow H^2(G_n, \mathcal{E}_n)$,
-so the $3$-primary minus part of $H^1(G_n, P_{H_n})$ injects into the vanishing group
-$H^2(G_n, U_n^-) = (U_n^-)^{G_n}/\Nm(U_n^-) = 0$ (by cyclicity of $G_n$ and norm surjectivity). In the exact sequence
-$I_{H_n}^{G_n} \to \Cl(H_n)^{G_n} \to H^1(G_n, P_{H_n})$, the image of $I_{H_n}^{G_n}$ is
-$+$-invariant (extended ideals from $H$ are principal since $h_H = 1$, and the ramified primes
-above~$3$ are fixed by~$c$). Passing to the $3$-primary minus part forces
-$(\Cl(H_n)[3^\infty]^-)^{G_n} = 0$; since $G_n$ is a finite $3$-group acting on a finite $3$-group,
-trivial fixed points force $\Cl(H_n)[3^\infty]^- = 0$ (\texttt{pgroup\_trivial\_of\_unique\_fixed\_point}).
+so the $p$-primary minus part of $H^1(G_n, P_{H_n})$ injects into the vanishing group
+$H^2(G_n, U_n^-) = (U_n^-)^{G_n}/\Nm(U_n^-) = 0$ (by cyclicity of $G_n$ and norm surjectivity). In
+the exact sequence $I_{H_n}^{G_n}/P_{H_n}^{G_n} \to \Cl(H_n)^{G_n} \to H^1(G_n, P_{H_n})$, the left
+term is a quotient of $I_{H_n}^{G_n}/P_H$, which sits in
+$1 \to \Cl(H) \to I_{H_n}^{G_n}/P_H \to I_{H_n}^{G_n}/I_H \to 1$; its $p$-primary minus part vanishes
+by~(ii) and~(iii). Passing to the $p$-primary minus part forces $(\Cl(H_n)[p^\infty]^-)^{G_n} = 0$;
+since $G_n$ is a finite $p$-group acting on a finite $p$-group, trivial fixed points force
+$\Cl(H_n)[p^\infty]^- = 0$ (\texttt{pgroup\_trivial\_of\_unique\_fixed\_point}).
 
-For~(4), Proposition~\ref{prop:base-arith}(3) gives $[\OO_H^\times : \langle -1, \theta, u\rangle] = 2$,
-which is prime to~$3$, so $u^4$ generates $U_0^- \simeq \Z_3$. Under $U_n^- \simeq \Z_3[G_n]$, the
-norm $\Nm_{H_n/H}$ sends $\alpha \in \Z_3[G_n]$ to $\varepsilon(\alpha)\sum_{g \in G_n} g$, where
-$\varepsilon : \Z_3[G_n] \to \Z_3$ is the augmentation. Hence $\Nm_{H_n/H}(A_n) = u^4$ forces
-$\varepsilon(\alpha) \in \Z_3^\times$, so $\alpha \in \Z_3[G_n]^\times$ (a local ring with maximal
-ideal $(3, \sigma - 1)$), proving $U_n^- = \Z_3[G_n] \cdot A_n$. Choosing a compatible sequence
-$(A_n)$ starting at $u^4$ expresses the transition maps as the canonical projections
-$\Z_3[G_{n+1}] \to \Z_3[G_n]$.
+For~(4), under $U_n^- \simeq \Z_p[G_n]$ the norm $\Nm_{H_n/H}$ sends $\alpha \in \Z_p[G_n]$ to
+$\varepsilon(\alpha)\sum_{g \in G_n} g$, where $\varepsilon : \Z_p[G_n] \to \Z_p$ is the augmentation.
+Hence $\Nm_{H_n/H}(A_n)$ generating $U_0^-$ forces $\varepsilon(\alpha) \in \Z_p^\times$, so
+$\alpha \in \Z_p[G_n]^\times$ (a local ring with maximal ideal $(p, \sigma - 1)$), proving
+$U_n^- = \Z_p[G_n] \cdot A_n$ and the projection compatibility of any compatible extension.
 \end{proof}
 
-\begin{theorem}[Local Coleman Isomorphism, $\mu = \lambda_{\mathrm{Iw}} = 0$, and $41$-Term Jet]
+\begin{corollary}[Application to Three Verified Noncyclotomic $\Z_3$-Towers]
+\label{cor:three-towers}
+Theorem~\ref{thm:global-freeness} applies unconditionally at $p = 3$ to all three noncyclotomic
+base fields $(D = -31, \frq_{11})$, $(D = -23, \frq_{19})$, and $(D = -23, \frq_{43})$:
+\begin{enumerate}
+\item On $D = -31, \frq_{11}$, $h_H = 1$ (Proposition~\ref{prop:base-arith}(2)), $(3) = \frp_1\frp_2$
+with both primes inert in $H/K$, and $A_0 = u^4$ generates $U_0^-$; hence $(u^4, A_1, A_2, A_3)$
+of Theorem~\ref{thm:deg162-cert} extends to an infinite compatible generator system in $\varprojlim B_n$.
+\item On the inert-at-$3$ field $D = -23, \frq_{19}$, $|d_{H'}| = 23^2 \cdot 19$ ($3 \nmid d_{H'}$),
+$(3)$ is inert in $K'$ and in $H'/K'$ ($\chi((3)) = (3/19) = -1$), and the Minkowski bound is
+$\frac{6!}{6^6}(4/\pi)^3 \cdot 23\sqrt{19} < 3.20$ with no primes of norm $\le 3$ in $K'$, forcing
+$h_{H'} = 1$. Writing any anti-unit $y \in B'_0$ with $1 \le |y_1| \le |u'_1|$ as $y = (T + b\sqrt{\delta})/2$
+gives $b\sqrt{\delta} = y - y^{-1}$ and hence separate archimedean bounds
+$|b_0| \le 2/\sqrt{4 - \beta_0^4} < 2.085$ and
+$|b_1| \le (|u'_1| + |u'_1|^{-1})/\sqrt{|\delta_1|} < 1.002$, whence $|\Nm_{K'/\Q}(b)| < 2.091 < 3$
+so $b = 0$ or $b = \pm \beta^j$ with $|\beta_1| = \beta_0^{-1/2}$ restricting $j \in \{0, 1, 2\}$;
+since $\Nm(4 + \delta\beta^2) = 53$ is prime (nonsquare) and $4 + \delta\beta^4 = (\beta^2 + \beta - 2)^2$
+yields $\pm u'^{\pm 2}$ (exceeding $|u'_1|$), we obtain $B'_0 = \langle -1, u'\rangle$ and
+$U_0'^- = \Z_3 \cdot u'^2$. Hence the verified degree $6 \to 18 \to 54$ segment $(u'^2, A_1, A_2)$
+of Section~\ref{sec:inert} likewise extends to an infinite compatible generator system in
+$\varprojlim B'_n$ with $U_n'^- \simeq \Z_3[G_n]$ and $\Cl(H_n')[3^\infty]^- = 0$ for all $n \ge 0$.
+\item On $D = -23, \frq_{43}$, $\delta_{43} = (2+\beta-\beta^2)^2 - 4 = -2 + 3\beta - 2\beta^2$ has
+prime norm $-43$ (certifying maximality $\OO_{H_{23,43}} = \OO_{K'}[u_{43}]$ and $|d| = 23^2 \cdot 43$),
+$\chi((3)) = (3/43) = -1$, and the Minkowski bound is $< 4.81$ with no primes of norm $\le 4$ in $K'$
+(since $X^3 - X - 1$ is irreducible mod $2$ and $3$), forcing $h_{H_{23,43}} = 1$ and hence
+$U_n^- \simeq \Z_3[G_n]$ and $\Cl(H_n)[3^\infty]^- = 0$ for all $n \ge 0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{theorem}[General Degree-$1$ Local Coleman Isomorphism, $\mu = \lambda_{\mathrm{Iw}} = 0$, and $41$-Term Jet]
 \label{thm:local-iso}
-Complete $H$ at $\frp_1 = (1 + \theta)$ to $L = \Q_3(i)$ ($i^2 = -1$, $u \equiv i \pmod 3$) and
-set $L_n = L F_{n,3}$. Fix a compatible system of $3$-power roots of unity $(\zeta_{3^{n+1}})$,
-put $\lambda_n = \zeta_{3^{n+1}} + \zeta_{3^{n+1}}^{-1} - 2$, choose the compatible embeddings
-$H_n \hookrightarrow \overline{\Q}_3$ so that the global coordinate $w_{3^n}$ maps to
-$\zeta_{3^{n+1}} + \zeta_{3^{n+1}}^{-1} = 2 + \lambda_n$ and the chosen radical satisfies $d = ki$
-with $k \equiv 2 \pmod 3$, let $\varphi$ act as arithmetic Frobenius on $\OO_L$ fixing
-$\zeta_{3^{n+1}}$, and fix an infinite norm-compatible extension
-$(A_n)_{n \ge 0} \in \varprojlim B_n$ of the specified $(A_0 = u^4, A_1, A_2, A_3)$ from
-Theorem~\ref{thm:global-freeness}(3). Then:
+Assume the hypotheses \textup{(i)--(iii)} of Theorem~\ref{thm:global-freeness} for an odd prime $p$,
+and suppose in addition that $K$ admits a degree-$1$ prime $\frp_1 \mid p$ (so that the completion
+$L = H_{\frp_1}$ is the unramified quadratic extension of $\Q_p$, with arithmetic Frobenius
+$\varphi = c$ on $L$) and that $(A_n)_{n \ge 0} \in \varprojlim B_n$ is a norm-compatible sequence
+whose base element $A_0$ maps into $M_0 = (U^1_L)^-$ with $v_p(\log_p A_0) = 1$. Set
+$L_n = L F_{n,p}$, fix a compatible system of $p$-power roots of unity $(\zeta_{p^{n+1}})$, and put
+$\lambda = X^2/(1+X)$ and $q_p(\lambda) = ((1+X)^p + (1+X)^{-p} - 2) \in \Z[\lambda]$. Then:
 \begin{enumerate}
 \item For every $n \ge 0$, localization away from residue torsion induces an isomorphism
-$U_n^- \xrightarrow{\;\sim\;} (U^1_{L_n})^-$ of free rank-one $\Z_3[G_n]$-modules, and hence an
+$U_n^- \xrightarrow{\;\sim\;} (U^1_{L_n})^-$ of free rank-one $\Z_p[G_n]$-modules, and hence an
 isomorphism $\varprojlim U_n^- \xrightarrow{\;\sim\;} \varprojlim (U^1_{L_n})^-$.
-\item The Coleman power series $F(\lambda) \in \OO_L[[\lambda]]^\times$ ($\lambda = X^2/(1+X)$,
-$F^\varphi = F^{-1}$, $F(\lambda_n) = \varphi^{n+1}(A_n)$ for $n \ge 0$, $F(0) = u^4$) has
-integral Coleman logarithm
+\item Defining the tame-normalized principal units $A'_n \coloneqq \langle A_n\rangle^{2/(p-1)} \in (U^1_{L_n})^-$
+(where $\langle \cdot \rangle$ denotes projection onto $U^1_{L_n}$, equal to $A_n$ itself once $A_0 \in U^1_L$ by the norm relation, using $(p-1)/2 \in \Z_p^\times$), the unique Coleman unit power series
+$f(X) = F(\lambda) \in \OO_L[[\lambda]]^\times$ interpolating $\varphi^{n+1}(A'_n)$ at
+$\zeta_{p^{n+1}} - 1$ satisfies $F^\varphi = F^{-1}$, $F(0) = A_0$, and is invariant under
+$\Delta_p = \Gal(\Q(\zeta_p)/\Q)$; its integral Coleman logarithm
 \begin{equation}\label{eq:coleman-log}
-  \mathcal{L}(F)(\lambda) \coloneqq \frac{1}{3}\log_3\!\left(\frac{F(\lambda)^3}{F^\varphi(q(\lambda))}\right)
-  = \log_3 F(\lambda) + \frac{1}{3}\log_3 F\bigl(\lambda(\lambda+3)^2\bigr)
-  \in i\,\Z_3[[\lambda]],
+  \mathcal{L}(F)(\lambda) \coloneqq \frac{1}{p}\log_p\!\left(\frac{F(\lambda)^p}{F^\varphi(q_p(\lambda))}\right)
+  = \log_p F(\lambda) + \frac{1}{p}\log_p F\bigl(q_p(\lambda)\bigr)
+  \in \OO_L[[\lambda]]^-
 \end{equation}
-where $q(\lambda) = \lambda(\lambda+3)^2$, with unit constant term
-$\mathcal{L}(F)(0) = \frac{16}{3}\log_3 u \equiv -i \pmod 3$. Consequently, the associated even
-local Coleman measure on $\Z_3^\times / \{\pm 1\}$ is a unit in the Iwasawa algebra, so its
-Iwasawa invariants satisfy $\mu = \lambda_{\mathrm{Iw}} = 0$.
-\item Distinguished-polynomial interpolation modulo $D_n(\lambda) = \lambda \prod_{k=0}^n P_k(\lambda)$
-(where $P_0(\lambda) = \lambda + 3$, $P_{k+1}(\lambda) = P_k(q(\lambda))$,
-$D_n(\lambda) \equiv \lambda^{(3^{n+1}+1)/2} \pmod 3$) determines the following guaranteed prefix
-of $F(\lambda)$ from $(A_0, A_1, A_2, A_3)$: $41$ coefficients mod~$3$,
+has unit constant term
+\[
+  \mathcal{L}(F)(0) = \frac{p + 1}{p}\log_p(A_0) \in \OO_L^\times.
+\]
+Consequently, the associated $\Delta_p$-invariant local Coleman measure on $\Z_p^\times$ (pushed
+forward to $\Z_p^\times / \Delta_p \simeq 1 + p\Z_p$ with total mass $\mathcal{L}(F)(0) \in \OO_L^\times$,
+or equivalently restricted to $1 + p\Z_p$ with mass $\frac{1}{p-1}\mathcal{L}(F)(0) \in \OO_L^\times$)
+is a unit in the Iwasawa algebra $\OO_L[[1 + p\Z_p]]$ (and in $\Z_p[[1 + p\Z_p]]$ after dividing by
+a trace-zero unit of $\OO_L^\times$), forcing
+$\mu = \lambda_{\mathrm{Iw}} = 0$.
+\item \emph{Specialization to $D = -31, \frq = (11, \theta - 9), p = 3$:} Completing $H$ at
+$\frp_1 = (1 + \theta)$ to $L = \Q_3(i)$ ($i^2 = -1$, $u \equiv i \pmod 3$, $d = ki$ with
+$k \equiv 2 \pmod 3$, $w_{3^n} \mapsto \zeta_{3^{n+1}} + \zeta_{3^{n+1}}^{-1} = 2 + \lambda_n$,
+$q_3(\lambda) = \lambda(\lambda + 3)^2$) with any compatible extension $(A_n)_{n \ge 0}$ of
+$(A_0 = u^4, A_1, A_2, A_3)$ yields $A'_n = A_n$, $\mathcal{L}(F)(0) = \frac{16}{3}\log_3 u \equiv -i \pmod 3$,
+and distinguished-polynomial interpolation modulo $D_n(\lambda) = \lambda \prod_{k=0}^n P_k(\lambda)$
+($P_0(\lambda) = \lambda + 3$, $P_{k+1}(\lambda) = P_k(q_3(\lambda))$,
+$D_n(\lambda) \equiv \lambda^{(3^{n+1}+1)/2} \pmod 3$) guarantees the following prefix of $F(\lambda)$:
+$41$ coefficients mod~$3$,
 \begin{align*}
   F(\lambda) &\equiv 1 + i\lambda + \lambda^2 + i\lambda^3 + i\lambda^4 + (2+2i)\lambda^5
     + (2+i)\lambda^6 + 2\lambda^7 + 2i\lambda^8 + (2+i)\lambda^9 \\
@@ -1013,55 +1137,53 @@ together with $14$ guaranteed coefficients mod~$9$, $5$ mod~$27$, and $2$ mod~$8
 \end{theorem}
 
 \begin{proof}
-(1) Write $M_n = (U^1_{L_n})^-$. On $M_0 = (U^1_L)^-$, the $3$-adic logarithm yields an isomorphism
-$\log_3 : M_0 \xrightarrow{\sim} 3i\Z_3$ (with inverse $\exp_3$). Reducing $\theta^3 + \theta - 1 = 0$
-modulo~$9$ gives $\theta \equiv 2 \pmod 9$, hence $\delta = -2 - \theta \equiv -4 \pmod 9$, so
-$d = ki$ with $k \equiv 2 \pmod 9$, $u = (\theta + \theta^2 + d)/2 \equiv 3 + i \pmod 9$, and
-$u^4 \equiv 1 - 3i \pmod 9$. Thus $\log_3 u \equiv -3i \pmod 9$ and
-$\log_3(u^4) \equiv -3i \pmod 9$, proving that $u^4$ generates $M_0$.
+(1) Write $M_n = (U^1_{L_n})^-$. Since $L/\Q_p$ is unramified quadratic with $\varphi = c$ and $p$
+is odd, $\log_p$ induces an isomorphism $M_0 \xrightarrow{\sim} p\OO_L^- \simeq \Z_p$; hence
+$v_p(\log_p A_0) = 1$ implies that $A_0$ generates $M_0$ (on $D = -31, p = 3$, $\theta \equiv 2 \pmod 9$
+gives $\delta \equiv -4 \pmod 9$, $u \equiv 3 + i \pmod 9$, and $\log_3(u^4) \equiv -3i \pmod 9$).
+By local reciprocity~\cite{KedlayaCFT}, $L_n^\times / \Nm(L_{n+1}^\times) \simeq C_p$ has odd order
+with trivial action of $c$ (as $L_{n+1}/L_n$ is abelian over $\Q_p$). Every $x \in M_n$ therefore
+lifts to some $y \in L_{n+1}^\times$ with $\Nm(y) = x$; by valuation $y$ is a unit, and since
+$p$-th powering on the unchanged residue field $\F_{p^2}^\times$ is bijective, $y \in U^1_{L_{n+1}}$.
+Taking the unique principal square root $(y/c(y))^{1/2} \in M_{n+1}$ lifts $x$
+(\texttt{LocalColemanExistence.lean}). Since $e(L_n/\Q_p) = p^n$ is coprime to $p - 1$,
+$\zeta_p \notin L_n$, so $M_n$ is torsion-free of $\Z_p$-rank $p^n$ with $M_n^{G_n} = M_0$ and
+$M_0 \cap p M_n = p M_0$. Modulo~$p$, the norm on $M_n/pM_n$ is $(\sigma - 1)^{p^n - 1}$, so any
+lift of a generator of $M_0$ generates $M_n/pM_n$ over $\F_p[G_n]$ and hence generates
+$M_n \simeq \Z_p[G_n]$ by Nakayama's lemma and equality of $\Z_p$-ranks. Applying this to the
+localized global generators $(A_n)$ yields $U_n^- \xrightarrow{\sim} M_n$ and the inverse-limit
+isomorphism.
 
-By local reciprocity~\cite{KedlayaCFT}, $L_n^\times / \Nm(L_{n+1}^\times) \simeq C_3$ has odd order
-with trivial action of $c$ (since $L_{n+1}/L_n$ is abelian over $\Q_3$). Every $x \in M_n$
-therefore lifts to some $y \in L_{n+1}^\times$ with $\Nm(y) = x$; by valuation $y$ is a unit,
-and since cubing on the unchanged residue field $\F_9^\times$ is bijective, $y \in U^1_{L_{n+1}}$.
-For each fixed preimage $y$, the unique principal square root $(y/c(y))^{1/2} \in M_{n+1}$ lifts
-$x$ (the full kernel of $M_{n+1} \to M_n$ has $\Z_3$-rank $2\cdot 3^n$; this existence step
-generalizes to any odd prime $p$ under the same commutation, odd norm-cokernel, and residue
-hypotheses, as formalized in \texttt{LocalColemanExistence.lean}). Since $L_n/L$ has odd
-ramification index $3^n$, $L_n$ contains no nontrivial $3$-power roots of unity, so $M_n$ is
-torsion-free of $\Z_3$-rank $3^n$ (via $\log_3$ on sufficiently deep principal units) with
-$M_n^{G_n} = M_0$. Because $M_n$ is torsion-free, $M_0 \cap 3 M_n = 3 M_0$; thus the trace (norm)
-of a lift of a generator of $M_0$ is nonzero modulo $3M_n$. Modulo~$3$, the trace operator is
-$(\sigma - 1)^{3^n - 1}$, so the lift generates $M_n/3M_n$ over $\F_3[G_n]$ and hence generates
-$M_n \simeq \Z_3[G_n]$ by Nakayama's lemma and equality of $\Z_3$-ranks. Applying this to the
-localized compatible global generators $(A_n)$ yields $U_n^- \xrightarrow{\sim} M_n$ and the
-inverse-limit isomorphism.
+(2) Because $A'_n = A_n^{2/(p-1)} \in (U^1_{L_n})^-$ is fixed by $\Delta_p = \Gal(\Q(\zeta_p)/\Q)$
+and $[L(\zeta_{p^{n+1}}) : L(\zeta_{p^n})] = [L_n : L_{n-1}] = p$ for $n \ge 1$, the sequence
+$(A'_n)_{n \ge 0}$ is norm-compatible along the full local cyclotomic tower $L(\zeta_{p^{n+1}})$.
+Coleman's theorem (\cite[Thm.~5.5.9, Def.~5.5.12, Cor.~5.5.13]{SharifiIwasawa}) produces a unique
+unit power series $f(X) \in \OO_L[[X]]^\times$ interpolating $\varphi^{n+1}(A'_n)$ at
+$\zeta_{p^{n+1}} - 1$. By uniqueness, $f$ is $\Delta_p$-invariant (in particular even under
+$X \mapsto (1+X)^{-1} - 1$, so $f(X) = F(\lambda) \in \OO_L[[\lambda]]^\times$) and satisfies
+$F^\varphi = F^{-1}$. Evaluating the Coleman norm identity at $X = 0$ gives
+\[
+  F(0)\prod_{a=1}^{p-1} f(\zeta_p^a - 1) = F^\varphi(0) = F(0)^{-1};
+\]
+since $f(\zeta_p^a - 1) = \varphi(A'_0) = (A'_0)^{-1}$ for all $1 \le a \le p - 1$, the product
+equals $(A'_0)^{-(p-1)} = A_0^{-2}$, whence $F(0)^2 = A_0^2$. Both $F(0)$ and $A_0$ lie in $U^1_L$
+and $p$ is odd, so $F(0) = A_0$. Because $F(\lambda)^p \equiv F^\varphi(q_p(\lambda)) \pmod p$,
+the quotient lies in $1 + p\OO_L[[\lambda]]$, giving $\mathcal{L}(F)(\lambda) \in \OO_L[[\lambda]]^-$
+with constant term $\mathcal{L}(F)(0) = \frac{p+1}{p}\log_p(A_0)$, which has $p$-adic valuation
+$v_p(\log_p A_0) - 1 = 0$ since $p \nmid (p+1)$. By
+\cite[Lemma~5.5.19--Def.~5.5.30]{SharifiIwasawa}, the induced $\Delta_p$-invariant measure on
+$\Z_p^\times$ descends to $\Z_p^\times/\Delta_p \simeq 1 + p\Z_p$ with augmentation
+$\frac{1}{p-1}\mathcal{L}(F)(0) \in \OO_L^\times$, forcing $\mu = \lambda_{\mathrm{Iw}} = 0$.
 
-(2) Extending $(A_n)$ along the full local cyclotomic tower (where real-subfield norms coincide
-with full step norms after the initial tame extension) and applying Coleman's theorem
-(\cite[Thm.~5.5.9, Def.~5.5.12, Cor.~5.5.13]{SharifiIwasawa}) produces a unique unit power series
-$f(X) \in \OO_L[[X]]^\times$ interpolating $\varphi^{n+1}(A_n)$ at $\zeta_{3^{n+1}} - 1$. By
-uniqueness, $f$ is invariant under $X \mapsto (1+X)^{-1} - 1$ and satisfies $f^\varphi = f^{-1}$.
-Using the quadratic relation $X^2 - \lambda X - \lambda = 0$, inversion invariance writes
-$f(X) = F(\lambda) \in \OO_L[[\lambda]]^\times$ with $F^\varphi = F^{-1}$. Evaluating the Coleman
-norm identity at $X = 0$ gives $F(0) F(-3)^2 = F^\varphi(0)$; since $F(-3) = \varphi(A_0) = u^{-4}$
-and $F(0) \equiv 1 \pmod 3$, we obtain $F(0) = u^4$. Because $F(\lambda)^3 \equiv F^\varphi(q(\lambda)) \pmod 3$,
-the quotient $F(\lambda)^3 / F^\varphi(q(\lambda))$ lies in $1 + 3\OO_L[[\lambda]]$, so
-$\mathcal{L}(F)(\lambda)$ in~\eqref{eq:coleman-log} lies in $i\,\Z_3[[\lambda]]$ and has
-$\mathcal{L}(F)(0) = \frac{4}{3}\log_3(u^4) = \frac{16}{3}\log_3 u \equiv -i \pmod 3$. By
-\cite[Lemma~5.5.19--Def.~5.5.30]{SharifiIwasawa}, the norm relation supports the corresponding
-measure on $\Z_3^\times$, invariance under $\zeta \mapsto \zeta^{-1}$ makes it even (descending to
-$\Z_3^\times/\{\pm 1\}$), and dividing by $i$ gives an Iwasawa-algebra element whose augmentation
-is a unit in $\Z_3^\times$, forcing $\mu = \lambda_{\mathrm{Iw}} = 0$.
-
-(3) Each $P_k(\lambda)$ is Eisenstein of degree $3^k$ with $P_k(0) = 3$ and
-$P_k(\lambda) \equiv \lambda^{3^k} \pmod 3$. By Weierstrass division, any two integral power series
-interpolating the same values at $0$ and the roots of $P_0, \dots, P_n$ differ by a multiple of
-$D_n(\lambda)$. Computing the exact Chinese remainder interpolant over $\Q_3(i)[\lambda]$ in
-\texttt{src/verify\_deg162\_and\_coleman41.py} (tracking exact $3$-adic valuation loss of $4$ from
-working modulus $3^{40}$, verifying all residual congruences modulo $3^{36}$, and checking that the
-first coefficients of $D_3$ nonzero modulo $3, 9, 27, 81$ occur at degrees $41, 14, 5, 2$
-respectively) certifies all stated guaranteed prefixes.
+(3) Specializing~(1)--(2) to $D = -31, p = 3$ gives $A'_n = A_n$ and
+$\mathcal{L}(F)(0) = \frac{4}{3}\log_3(u^4) = \frac{16}{3}\log_3 u \equiv -i \pmod 3$. Each
+$P_k(\lambda)$ is Eisenstein of degree $3^k$ with $P_k(0) = 3$ and $P_k(\lambda) \equiv \lambda^{3^k} \pmod 3$.
+By Weierstrass division, any two integral power series interpolating the same values at $0$ and the
+roots of $P_0, \dots, P_n$ differ by a multiple of $D_n(\lambda)$. Computing the exact Chinese
+remainder interpolant over $\Q_3(i)[\lambda]$ in \texttt{src/verify\_deg162\_and\_coleman41.py}
+(tracking exact $3$-adic valuation loss of $4$ from working modulus $3^{40}$, verifying all residual
+congruences modulo $3^{36}$, and checking that the first coefficients of $D_3$ nonzero modulo
+$3, 9, 27, 81$ occur at degrees $41, 14, 5, 2$ respectively) certifies all stated guaranteed prefixes.
 \end{proof}
 
 \section{Kazhdan Property (T) Vanishing and Inert-at-\texorpdfstring{$3$}{3} Complex Cubic Benchmarks}
@@ -1141,9 +1263,22 @@ the long exact sequence gives
 \begin{equation}\label{eq:mero-seq}
   H^1(\Gamma, \mathcal{M}) \simeq \ker\!\left(H^1(\Gamma, \mathcal{P}) \longrightarrow H^2(\Gamma, \mathcal{U})\right).
 \end{equation}
-Divisor classes in this kernel and distributions on locally analytic test functions are two
-possible directions for escaping Theorem~\ref{thm:property-t} (unbounded masses on locally constant
-functions being already killed by Theorem~\ref{thm:property-t}).
+Subsequent companion work~\cite{Paper15} resolves both natural degree-$1$ escape candidates
+negatively under product congruence closure $\overline{\Delta} = K_p \times K^{(p)}$: it proves
+unconditionally that
+\[
+  H^1\bigl(\Gamma,\, \mathcal{D}^{\mathrm{la}}(\mathbb{P}^2(\Q_p)^\vee, E)(\eta)\bigr) = 0
+  \qquad\text{and}\qquad
+  H^1\bigl(\Gamma,\, (\mathcal{M}(\Omega^2_{\C_p})^\times/\C_p^\times) \otimes_\Z E(\eta)\bigr) = 0
+\]
+for every nontrivial away-from-$p$ character $\eta$ (showing that~\eqref{eq:mero-seq} also vanishes
+in degree~$1$). By contrast, nonvanishing algebraic-tensor distribution and rigid meromorphic classes
+exist unconditionally in \emph{degree two},
+\[
+  H^2\bigl(\Gamma'_0(N),\, (\mathcal{M}(\Omega^2_{\C_p})^\times/\C_p^\times)\otimes_\Z E(\eta)\bigr) \ne 0
+\]
+(via~\cite{Paper15,Paper19Dist,Paper19Adelic}), while in degree~$1$ nonvanishing occurs when product
+closure fails (e.g., the level-$12$ counterexample yielding $\Q_2/\Q \hookrightarrow H^1$ in~\cite[Prop.~3.2]{Paper15}).
 
 \subsection{Inert-at-\texorpdfstring{$3$}{3} benchmarks (\texorpdfstring{$D = -23, -44$}{D = -23, -44}) and real quadratic twists}
 \label{sec:inert}
@@ -1289,21 +1424,22 @@ Table~\ref{tab:lean} describes the exact
 formalized scope of each of the eight modules. Running the local axiom and signature-stability
 audit \texttt{lean/scripts/Audit.lean} confirms:
 \begin{quote}\footnotesize\ttfamily
-AUDIT PASS: 63/63 explicit named theorems verified. 138 namespace theorem\\
-declarations and 306 imported Paper14 declarations checked. No axioms\\
-outside [propext, Classical.choice, Quot.sound].
+AUDIT PASS: 65/65 explicit named theorems verified (20 typed signature\\
+guards). 140 namespace theorem declarations and 310 imported Paper14\\
+declarations checked. No axioms outside [propext, Classical.choice,\\
+Quot.sound].
 \end{quote}
-The script checks declaration kind (\texttt{.thmInfo}), uniqueness of all $63$ named theorems,
-absence of local axioms, module provenance across all $306$ imported \texttt{Paper14} declarations,
-and typed \texttt{example} signatures guarding key theorem statements. Analytic, class-field-theoretic,
-and Hensel-lifting steps (Kazhdan's property~(T), Hilbert~90, Dirichlet's unit theorem, local
+The script checks declaration kind (\texttt{.thmInfo}), uniqueness of all $65$ named theorems,
+absence of local axioms, module provenance across all $310$ imported \texttt{Paper14} declarations,
+and $20$ typed \texttt{example} signatures guarding key theorem statements across all $8$ modules. Analytic, class-field-theoretic,
+and Hensel-lifting steps (Kazhdan's property~(T), Chebotarev's density theorem, Hilbert~90, Dirichlet's unit theorem, local
 reciprocity, Coleman's power-series theorem, and BCG's analytic metric theorem) lie outside the
 Lean formalization boundary and are proved or cited in Sections~\ref{sec:phase-free}--\ref{sec:property-t}.
 
 \begin{table}[htbp]
-\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Standalone Lean~4.36.0 modules in \texttt{Paper14} ($63$ explicit named theorems, $138$
-namespace theorem declarations, $306$ imported declarations; no axioms outside
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Standalone Lean~4.36.0 modules in \texttt{Paper14} ($65$ explicit named theorems, $20$ typed signature guards, $140$
+namespace theorem declarations, $310$ imported declarations; no axioms outside
 \texttt{[propext, Classical.choice, Quot.sound]}).}
 \label{tab:lean}
 \begin{tabular}{@{}p{3.95cm}>{\raggedright\arraybackslash}p{10.4cm}@{}}
@@ -1329,6 +1465,9 @@ hypotheses, anti-invariant lifting given a preimage and square root, and recursi
 assuming every step (no local CFT, uniqueness of preimages, or Coleman series). \\
 \texttt{GlobalFreenessAndBezout} &
 Kernel-checked integer circular convolution verifying~\eqref{eq:bezout27} mod $X^{27}-1$;
+universal odd-$m$ closed-form B\'ezout identity (\texttt{all\_layers\_two\_prime\_bezout}) and
+all-$n$ coprimality of $13^{3^n}+1$ with $\{3,11,31\}$ and $v_2 = 1$
+(\texttt{thirteen\_pow\_three\_pow\_coprime});
 finite-dimensional linear-algebra kernel bounds, exact dimension implication
 ($\dim V = m$, $N^m = 0$, $\dim\ker N = 1 \implies \dim\ker(N^j) = j$ for $0 \le j \le m$),
 nonvanishing $N^{m-1} \ne 0$, and the finite $p$-group unique-fixed-point triviality lemma. \\
@@ -1360,16 +1499,19 @@ of $100$, all cubic and complementary square roots mod~$9397$, inverse of~$2$, t
 \section{Conclusion and Decisive Open Problem}
 
 By combining fixed-dimensional phase-free recognition, cyclotomic unit preconditioning, exact
-two-prime smoothing removal for BCG elliptic gamma products, and global minus-unit freeness, we
-have verified explicit noncyclotomic complex cubic class-field generators through degree~$162$ and
-established a second initial tower at an inert prime ($D = -23$).
+all-layers two-prime smoothing removal for BCG elliptic gamma products, and general complex cubic
+minus-unit freeness, we have verified explicit noncyclotomic complex cubic class-field generators
+through degree~$162$ and established unconditional infinite tower extensions on three base fields
+(including the inert-at-$3$ tower $D = -23, \frq_{19}$).
 At $D=-31$, Corollary~\ref{cor:base-phase} determines the base elliptic gamma
-product. Theorem~10 of~\cite{CubicGammaValue} treats both ray classes for
-$\frf=\frq$ and all auxiliary ideals of prime norm coprime to $66$. The decisive remaining
-theoretical milestone is an unconditional algebraicity proof---including the explicit complex
-phase---at the first noncyclotomic order-six layer $R = 9$ ($\mathscr{A}_{9,0} = \iota(A_1)$),
-together with a geometric construction of $F(\lambda)$ via divisor cocycles in~\eqref{eq:mero-seq}
-or locally analytic distributions.
+product, and Theorem~10 of~\cite{CubicGammaValue} treats both ray classes for
+$\frf=\frq$ and all auxiliary ideals of prime norm coprime to $66$.
+The decisive remaining theoretical milestones are: (1)~an unconditional algebraicity proof---including
+the explicit complex phase---at the first noncyclotomic order-six layer $R = 9$
+($\mathscr{A}_{9,0} = \iota(A_1)$); and (2)~given that degree-$1$ twisted rigid
+meromorphic and locally analytic distribution cohomology vanish under product closure~\cite{Paper15},
+a geometric construction of $F(\lambda)$ via degree-$2$ rigid analytic / meromorphic cohomology
+or noncompact $S$-arithmetic Steinberg cohomology on $\SL_3(\Z[1/\ell])$.
 
 \FloatBarrier
 
@@ -1439,6 +1581,26 @@ arXiv:2602.06561 (2026).
 P.~L.~L.~Morain,
 \emph{Geometric families of multiple elliptic Gamma functions and arithmetic applications, III},
 arXiv:2610.12169 (2026).
+
+\bibitem{Paper14Compat}
+OpenAI GPT Astra~6.3, directed by M.~Cvasnievschi,
+\emph{Compatible integral smoothing in a cyclic tower},
+unpublished companion research draft (\texttt{compatible\_smoothing.tex}, December 2026).
+
+\bibitem{Paper15}
+Gemini~4 Neon and OpenAI GPT Astra~6.3, directed by M.~Cvasnievschi,
+\emph{Higher-Rank Rigidity, Algebraic-Tensor Eisenstein Towers, and Toric Periods},
+unpublished companion preprint (Paper~15, December 2026; Paper~14's proofs are self-contained).
+
+\bibitem{Paper19Dist}
+OpenAI GPT Astra~6.3, directed by M.~Cvasnievschi,
+\emph{Two distribution lifts of torus Eisenstein classes},
+unpublished companion research draft (\texttt{distribution\_lifts.tex}, December 2026).
+
+\bibitem{Paper19Adelic}
+OpenAI GPT Astra~6.3, directed by M.~Cvasnievschi,
+\emph{Projective Eisenstein distributions at several primes},
+unpublished companion research draft (\texttt{adelic\_transfer.tex}, December 2026).
 
 \bibitem{RenSczech2009}
 T.~Ren and R.~Sczech,

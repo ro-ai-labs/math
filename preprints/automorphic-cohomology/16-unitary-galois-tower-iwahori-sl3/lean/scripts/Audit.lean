@@ -8,17 +8,20 @@ open Lean
     or if ANY declaration in the imported `Paper16` modules introduces a local axiom or depends
     on `sorryAx`, `Lean.ofReduceBool`, or any axiom outside `{propext, Classical.choice, Quot.sound}`. -/
 def expectedTheorems : List Name := [
-  -- EigenvalueAndDescent (9)
+  -- EigenvalueAndDescent (12)
   `Paper16.cubes_differ,
   `Paper16.level127_cubes_differ,
   `Paper16.level_q23_31_cubes_differ,
   `Paper16.level43_5_quartic_pos,
+  `Paper16.level19_43_cubes_differ,
   `Paper16.projector_idempotent,
   `Paper16.projector_trace_one,
+  `Paper16.level43_projector_idempotent_and_trace,
   `Paper16.hilbert90_hermitian_rescale,
   `Paper16.ramanujan_disc_values,
   `Paper16.steinberg_multiplicity_benchmarks,
-  -- FiniteUnitaryImage (13)
+  `Paper16.ramanujan_disc_values_19_43,
+  -- FiniteUnitaryImage (16)
   `Paper16.modPow127Go_correct,
   `Paper16.modPow127_eq_pow,
   `Paper16.f127Sq_canonical_ring_laws,
@@ -32,7 +35,10 @@ def expectedTheorems : List Name := [
   `Paper16.level127_primes_and_center,
   `Paper16.exclude_orders_127,
   `Paper16.full_image_127,
-  -- PadicUnitaryLift (20)
+  `Paper16.level19_43_primes_and_exclusions,
+  `Paper16.level19_43_frobenius_orders_and_genericity,
+  `Paper16.full_sl3_image_of_perfect_central,
+  -- PadicUnitaryLift (22)
   `Paper16.noncomm_perturbation_pow,
   `Paper16.one_add_nilpotent_pow,
   `Paper16.sum_range_id_eq_choose_two,
@@ -51,6 +57,8 @@ def expectedTheorems : List Name := [
   `Paper16.su3Conj_eq,
   `Paper16.su3SpanCoeffs_coords,
   `Paper16.su3_eight_conjugates_span,
+  `Paper16.sl3_eight_conjugates_span,
+  `Paper16.sl3_elementary_commutator_identity,
   `Paper16.profinite_filtration_density,
   `Paper16.profinite_lift_surjective,
   -- TorusContraction (6)
@@ -346,14 +354,119 @@ example {X H A : Type*} [AddCommGroup A]
     ∀ x : X, C_c x + B_c (s (π x)) - C_c (s (π x)) = 0 :=
   Paper16.analytic_splitting_const_zero π s B_c C_c hB hC
 
+example {E : Type*} [Field E] {a b : E}
+    (hcase : (a + b = -1 ∧ a * b = 4 ∧ (3 : E) ≠ 0 ∧ (5 : E) ≠ 0) ∨
+             (a + b = -3 ∧ a * b = 4 ∧ (5 : E) ≠ 0 ∧ (7 : E) ≠ 0)) :
+    a ^ 3 ≠ b ^ 3 :=
+  Paper16.level19_43_cubes_differ hcase
+
+example {L : Type*} [Field L] (h2 : (2 : L) ≠ 0) (h3 : (3 : L) ≠ 0)
+    (B : Matrix (Fin 3) (Fin 3) L)
+    (hchar : B ^ 3 - ((1 : L) / 3) • B ^ 2 + ((1 : L) / 3) • B - 1 = 0)
+    (htr1 : Matrix.trace B = (1 : L) / 3)
+    (htr2 : Matrix.trace (B ^ 2) = -((5 : L) / 9)) :
+    let e : Matrix (Fin 3) (Fin 3) L := ((3 : L) / 8) • (B ^ 2 + ((2 : L) / 3) • B + 1)
+    B * e = e ∧ e * B = e ∧ e * e = e ∧ Matrix.trace e = 1 :=
+  Paper16.level43_projector_idempotent_and_trace h2 h3 B hchar htr1 htr2
+
+example :
+    let disc (N T : ℚ) : ℚ := N ^ 2 + 18 * N - 4 * T - 27
+    disc (4 / 4) (11 / 8) = -27 / 2 ∧
+    disc (19 / 9) (164 / 27) = -716 / 81 ∧
+    disc (16 / 25) (-88 / 125) = -7659 / 625 ∧
+    disc (4 / 4) (9 / 8) = -25 / 2 ∧
+    disc (1 / 9) (2 / 27) = -2048 / 81 ∧
+    disc (37 / 25) (450 / 125) = -7856 / 625 ∧
+    disc (88 / 121) (-1640 / 1331) = -11249 / 1331 ∧
+    disc (4 / 4) (11 / 8) < 0 ∧
+    disc (19 / 9) (164 / 27) < 0 ∧
+    disc (16 / 25) (-88 / 125) < 0 ∧
+    disc (4 / 4) (9 / 8) < 0 ∧
+    disc (1 / 9) (2 / 27) < 0 ∧
+    disc (37 / 25) (450 / 125) < 0 ∧
+    disc (88 / 121) (-1640 / 1331) < 0 :=
+  Paper16.ramanujan_disc_values_19_43
+
+example :
+    Nat.Prime 19 ∧ Nat.Prime 43 ∧ Nat.Prime 127 ∧ Nat.Prime 631 ∧
+    3 * 127 = 19 ^ 2 + 19 + 1 ∧ 3 * 631 = 43 ^ 2 + 43 + 1 ∧
+    (2 * 2 + 15) % 19 = 0 ∧ (6 * 6 + 7) % 43 = 0 ∧
+    (∀ n ∈ Paper16.candidateOrdersPSL3 19, ¬ (12 ∣ n ∧ 127 ∣ n)) ∧
+    (∀ n ∈ Paper16.candidateOrdersPSL3 43, ¬ (14 ∣ n ∧ 631 ∣ n)) :=
+  Paper16.level19_43_primes_and_exclusions
+
+example :
+    let Z : Paper16.FpCub := (0, 1, 0)
+    let checkLevel (p t_e ae be pord_e t_s as bs pord_s : Nat) : Bool :=
+      let inve := (List.range p).find? (fun x => (t_e * x) % p == 1) |>.getD 0
+      let invs := (List.range p).find? (fun x => (t_s * x) % p == 1) |>.getD 0
+      let c2e := (ae * inve) % p
+      let c1e := (be * inve) % p
+      let c2s := (as * invs) % p
+      let c1s := (bs * invs) % p
+      let e_ok := Paper16.fpIsScalar (Paper16.fpCubPow p c2e c1e 1 Z pord_e) &&
+                  !(Paper16.fpIsScalar (Paper16.fpCubPow p c2e c1e 1 Z (pord_e / 2))) &&
+                  !(Paper16.fpIsScalar (Paper16.fpCubPow p c2e c1e 1 Z (pord_e / (if pord_e == 12 then 3 else 7))))
+      let s1 := (t_s * bs) % p
+      let s0 := (t_s * t_s * t_s) % p
+      let zp_sub_z := Paper16.fpCubSub p (Paper16.fpCubPow p as s1 s0 Z p) Z
+      let ps_scaled := Paper16.fpCubEvalMonic p as s1 s0 as s1 s0 (Paper16.fpCubScale p t_s Z)
+      let s_irred := Paper16.fpCubDet p as s1 s0 zp_sub_z != 0
+      let s_gen := Paper16.fpCubDet p as s1 s0 ps_scaled != 0
+      let s_ord := Paper16.fpIsScalar (Paper16.fpCubPow p c2s c1s 1 Z pord_s) &&
+                   !(Paper16.fpIsScalar (Paper16.fpCubPow p c2s c1s 1 Z 1))
+      e_ok && s_irred && s_gen && s_ord
+    checkLevel 19 2 10 8 12 5 18 3 127 = true ∧
+    checkLevel 19 2 8 10 12 5 3 18 127 = true ∧
+    ((5 ^ 3 + 19 - (5 * 25) % 19 + 4 * 5 + 19 - 1) % 19 = 0 ∧ (3 * 25 + 19 - (10 * 5) % 19 + 4) % 19 ≠ 0) ∧
+    ((4 ^ 3 + 19 - (4 * 16) % 19 + 5 * 4 + 19 - 1) % 19 = 0 ∧ (3 * 16 + 19 - (8 * 4) % 19 + 5) % 19 ≠ 0) ∧
+    checkLevel 43 2 23 17 14 11 30 23 631 = true ∧
+    checkLevel 43 2 17 23 14 11 23 30 631 = true :=
+  Paper16.level19_43_frobenius_orders_and_genericity
+
+example {G : Type*} [Group G] (H Z : Subgroup G)
+    (hZ : ∀ z ∈ Z, ∀ g : G, z * g = g * z)
+    (hsurj : ∀ g : G, ∃ h ∈ H, ∃ z ∈ Z, g = h * z)
+    (hperf : Subgroup.closure {x : G | ∃ a b : G, x = a * b * a⁻¹ * b⁻¹} = ⊤) :
+    H = ⊤ :=
+  Paper16.full_sl3_image_of_perfect_central H Z hZ hsurj hperf
+
+example {R : Type*} [CommRing R] (X : Matrix (Fin 3) (Fin 3) R)
+    (htr : X 0 0 + X 1 1 + X 2 2 = 0) :
+    (∀ i : Fin 8, Paper16.sl3Gen R i * Paper16.sl3GenInv R i = 1 ∧ (Paper16.sl3Gen R i).det = 1) ∧
+    (X 0 2 + X 0 0) • (Paper16.sl3Gen R 0 * Paper16.sl3E13 R * Paper16.sl3GenInv R 0) +
+    (X 2 0 - X 0 0) • (Paper16.sl3Gen R 1 * Paper16.sl3E13 R * Paper16.sl3GenInv R 1) +
+    X 0 1 • (Paper16.sl3Gen R 2 * Paper16.sl3E13 R * Paper16.sl3GenInv R 2) +
+    X 1 0 • (Paper16.sl3Gen R 3 * Paper16.sl3E13 R * Paper16.sl3GenInv R 3) +
+    (X 1 2 + X 1 1) • (Paper16.sl3Gen R 4 * Paper16.sl3E13 R * Paper16.sl3GenInv R 4) +
+    (X 2 1 - X 1 1) • (Paper16.sl3Gen R 5 * Paper16.sl3E13 R * Paper16.sl3GenInv R 5) +
+    (-X 0 0) • (Paper16.sl3Gen R 6 * Paper16.sl3E13 R * Paper16.sl3GenInv R 6) +
+    (-X 1 1) • (Paper16.sl3Gen R 7 * Paper16.sl3E13 R * Paper16.sl3GenInv R 7) = X :=
+  Paper16.sl3_eight_conjugates_span X htr
+
+example {R : Type*} [CommRing R] (a b : R) :
+    let E01 (x : R) : Matrix (Fin 3) (Fin 3) R := !![1, x, 0; 0, 1, 0; 0, 0, 1]
+    let E10 (x : R) : Matrix (Fin 3) (Fin 3) R := !![1, 0, 0; x, 1, 0; 0, 0, 1]
+    let E02 (x : R) : Matrix (Fin 3) (Fin 3) R := !![1, 0, x; 0, 1, 0; 0, 0, 1]
+    let E20 (x : R) : Matrix (Fin 3) (Fin 3) R := !![1, 0, 0; 0, 1, 0; x, 0, 1]
+    let E12 (x : R) : Matrix (Fin 3) (Fin 3) R := !![1, 0, 0; 0, 1, x; 0, 0, 1]
+    let E21 (x : R) : Matrix (Fin 3) (Fin 3) R := !![1, 0, 0; 0, 1, 0; 0, x, 1]
+    E01 a * E12 b * E01 (-a) * E12 (-b) = E02 (a * b) ∧
+    E02 a * E21 b * E02 (-a) * E21 (-b) = E01 (a * b) ∧
+    E10 a * E02 b * E10 (-a) * E02 (-b) = E12 (a * b) ∧
+    E12 a * E20 b * E12 (-a) * E20 (-b) = E10 (a * b) ∧
+    E20 a * E01 b * E20 (-a) * E01 (-b) = E21 (a * b) ∧
+    E21 a * E10 b * E21 (-a) * E10 (-b) = E20 (a * b) :=
+  Paper16.sl3_elementary_commutator_identity a b
+
 end SignatureStability
 
 #eval show MetaM Unit from do
   let env ← getEnv
   if expectedTheorems.eraseDups.length != expectedTheorems.length then
     throwError "AUDIT FAILURE: duplicate theorem names in expectedTheorems"
-  if expectedTheorems.length != 48 then
-    throwError "AUDIT FAILURE: expected 48 explicit theorem statements, got {expectedTheorems.length}"
+  if expectedTheorems.length != 56 then
+    throwError "AUDIT FAILURE: expected 56 explicit theorem statements, got {expectedTheorems.length}"
   let mut checked := 0
   for decl in expectedTheorems do
     unless (env.find? decl).any (fun c => c matches .thmInfo _) do
@@ -378,6 +491,6 @@ end SignatureStability
       for ax in axs do
         if !allowedAxioms.contains ax then
           throwError "AUDIT FAILURE: declaration {n} in {modName} uses disallowed axiom {ax}"
-  unless totalThms == 169 && totalDecls == 293 do
+  unless totalThms == 197 && totalDecls == 340 do
     throwError "AUDIT FAILURE: unexpected Paper16 declaration counts ({totalThms} thms, {totalDecls} decls)"
   IO.println s!"AUDIT PASS: {checked}/{checked} explicit named theorems verified. {totalThms} namespace theorem declarations and {totalDecls} imported Paper16 declarations checked. No axioms outside [propext, Classical.choice, Quot.sound]."

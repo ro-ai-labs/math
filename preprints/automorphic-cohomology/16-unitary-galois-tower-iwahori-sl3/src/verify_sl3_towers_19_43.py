@@ -398,6 +398,22 @@ def verify_sl3_towers_19_43(verbose: bool = False) -> dict[str, Any]:
     # --- LEVEL p = 19 (D = Q(sqrt(-15)), 19 splits) ---
     reps19, pair19, h3_19, orb19 = _extract_integral_eigenpair(19, (4, 1, 1))
     assert h3_19 == 10 and orb19 == 312
+    # Verify individual column primitivity and distinguish vs joint Z-saturation (SNF = (1, 115) -> (1, 1))
+    assert gcd(*(int(x) for x in pair19[:, 0])) == 1
+    assert gcd(*(int(x) for x in pair19[:, 1])) == 1
+    snf19 = fmpz_mat(pair19.tolist()).snf()
+    assert int(snf19[0, 0]) == 1 and int(snf19[1, 1]) == 115
+    assert np.all((11 * pair19[:, 0] + 2 * pair19[:, 1]) % 115 == 0)
+    assert np.all((-8 * pair19[:, 0] + 9 * pair19[:, 1]) % 115 == 0)
+    pair19_sat = np.column_stack(
+        [
+            (11 * pair19[:, 0] + 2 * pair19[:, 1]) // 115,
+            (-8 * pair19[:, 0] + 9 * pair19[:, 1]) // 115,
+        ]
+    )
+    snf19_sat = fmpz_mat(pair19_sat.tolist()).snf()
+    assert int(snf19_sat[0, 0]) == 1 and int(snf19_sat[1, 1]) == 1
+    assert int(np.abs(pair19_sat).max()) == 30
     move19, fom19 = _build_flag_actions_p(19)
     vals19 = _expand_to_all_flags(19, reps19, pair19, move19)
     assert len(vals19) == 7620
@@ -443,6 +459,10 @@ def verify_sl3_towers_19_43(verbose: bool = False) -> dict[str, Any]:
     # --- LEVEL p = 43 (D = Q(sqrt(-7)), 43 splits) ---
     reps43, pair43, h3_43, orb43 = _extract_integral_eigenpair(43, (4, 3, 1))
     assert h3_43 == 24 and orb43 == 3456
+    assert gcd(*(int(x) for x in pair43[:, 0])) == 1
+    assert gcd(*(int(x) for x in pair43[:, 1])) == 1
+    snf43 = fmpz_mat(pair43.tolist()).snf()
+    assert int(snf43[0, 0]) == 1 and int(snf43[1, 1]) == 1 and int(np.abs(pair43).max()) == 40
     move43, fom43 = _build_flag_actions_p(43)
     vals43 = _expand_to_all_flags(43, reps43, pair43, move43)
     assert len(vals43) == 83292
@@ -512,7 +532,8 @@ def verify_sl3_towers_19_43(verbose: bool = False) -> dict[str, Any]:
     rows_sl3 = []
     for g in sl3_gens:
         assert det3(g) == 1
-        g_inv = np.round(np.linalg.inv(g)).astype(np.int64)
+        a_r, b_r, c_r = g
+        g_inv = np.column_stack([np.cross(b_r, c_r), np.cross(c_r, a_r), np.cross(a_r, b_r)]).astype(np.int64)
         assert np.array_equal(g @ g_inv, I3)
         C = g @ E13 @ g_inv
         assert int(np.trace(C)) == 0

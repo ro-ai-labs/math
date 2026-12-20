@@ -1,8 +1,9 @@
 """Reproduce the lattice calculation in split_generation.tex.
 
 Run python3 -IB verify_split_pairs.py /path/to/export/src with the Paper 16
-dependencies installed. The directory must contain the three source files
-from Neon revision 5917fea7a06aee860991bca1260deb6b591ace59. The first
+dependencies installed. The directory must contain the three source files from
+Neon revision 5917fea7a06aee860991bca1260deb6b591ace59 or the integrated
+saturation-checked revision ec727becbaefd3f8a08314cf00209b7f60dba03c. The first
 nullspace column depends on FLINT's choice of basis. Use python-flint 0.9.0.
 """
 
@@ -15,12 +16,16 @@ import sys
 
 
 SOURCES = {
-    "verify_sl3_towers_19_43.py":
+    "verify_sl3_towers_19_43.py": (
         "b04ff8b53d37e6cf1e7e30aca20dd24d8bd54935625fdcd992779975936d5a37",
-    "verify_eigenpair127.py":
+        "098526403d3aa40fa3faca42342424245ae7a85f446106406c8bfad8d47d671c",
+    ),
+    "verify_eigenpair127.py": (
         "5304751a0b7f0791a24d75626e4ca29cd0e6e7df5c51f414e29cc68a48610131",
-    "modular_symbols_sl3.py":
+    ),
+    "modular_symbols_sl3.py": (
         "df658e8fd4d583d39ac9673c93dc87958404b73b2abf0fc7bf1f367a6e71b3cd",
+    ),
 }
 
 
@@ -84,12 +89,12 @@ def main():
     if not __debug__:
         raise RuntimeError("The imported verifier uses assertions. Run without -O.")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("src", type=Path, help="Paper 16 src directory at 5917fea")
+    parser.add_argument("src", type=Path, help="Paper 16 src directory (5917fea or integrated ec727be)")
     parser.add_argument("--pylibs", type=Path, help="optional local dependency directory")
     args = parser.parse_args()
-    for name, digest in SOURCES.items():
-        require(sha256((args.src / name).read_bytes()).hexdigest() == digest,
-                f"{name} differs from revision 5917fea")
+    for name, digests in SOURCES.items():
+        require(sha256((args.src / name).read_bytes()).hexdigest() in digests,
+                f"{name} differs from revisions 5917fea and ec727be")
     if args.pylibs:
         sys.path.insert(0, str(args.pylibs.resolve()))
     sys.path.insert(0, str(args.src.resolve()))

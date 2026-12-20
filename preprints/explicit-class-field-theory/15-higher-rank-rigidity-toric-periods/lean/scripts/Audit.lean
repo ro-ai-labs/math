@@ -89,7 +89,18 @@ def expectedTheorems : List Name := [
   `Paper15.d23_beta13_and_beta24_isometry_bases,
   `Paper15.d23_q59_and_q107_p3_period_certificates,
   `Paper15.d23_q107_sl3_cup_product_mod81,
-  `Paper15.d23_q107_p5_period_certificate
+  `Paper15.d23_q107_p5_period_certificate,
+  -- IntegralRigidityAndTower (10)
+  `Paper15.central_scalar_integral_annihilation,
+  `Paper15.central_scalar_integral_coboundary_of_isUnit,
+  `Paper15.central_scalar_integral_uniqueness,
+  `Paper15.finite_congruence_kernel_vanishes,
+  `Paper15.eisenstein_tower_divisor_identity,
+  `Paper15.eisenstein_primitive_generator_tower_identity,
+  `Paper15.eisenstein_tower_cores_compatible,
+  `Paper15.eisenstein_level_one_mass_zero,
+  `Paper15.eisenstein_primitive_cusp_period_nonzero,
+  `Paper15.eisenstein_cusp_period_nonzero
 ]
 
 def allowedAxioms : List Name := [
@@ -98,7 +109,7 @@ def allowedAxioms : List Name := [
   ``Quot.sound
 ]
 
-/-! Typed statement-stability guards across all eight modules. -/
+/-! Typed statement-stability guards across all nine modules. -/
 section SignatureStability
 
 example {G E M : Type*} [Group G] [Field E] [AddCommGroup M] [Module E M]
@@ -325,14 +336,84 @@ example :
       some ((1, 0, 0), Paper15.mScale ((624 * 125) % m6) G5 m6) :=
   Paper15.d23_q107_p5_period_certificate
 
+example {G R M : Type*} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+    {act : G → M → M} {f : G → M} (hf : Paper15.IsOneCocycle act f)
+    {c : G} (hcent : ∀ g : G, g * c = c * g) {ζ : R} (hc : ∀ x : M, act c x = ζ • x) (g : G) :
+    (ζ - 1) • f g = act g (f c) - f c :=
+  Paper15.central_scalar_integral_annihilation hf hcent hc g
+
+example {G R M : Type*} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+    {act : G → M → M} (hlin : ∀ (g : G) (a : R) (x : M), act g (a • x) = a • act g x)
+    {f : G → M} (hf : Paper15.IsOneCocycle act f)
+    {c : G} (hcent : ∀ g : G, g * c = c * g) {ζ : R} (hu : IsUnit (ζ - 1))
+    (hc : ∀ x : M, act c x = ζ • x) :
+    Paper15.IsCoboundary act f :=
+  Paper15.central_scalar_integral_coboundary_of_isUnit hlin hf hcent hu hc
+
+example {G R M : Type*} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+    [NoZeroSMulDivisors R M] {act : G → M → M} {c : G} {ζ : R} (hζ : ζ ≠ 1)
+    (hc : ∀ x : M, act c x = ζ • x) {b₁ b₂ : M}
+    (h : ∀ g : G, act g b₁ - b₁ = act g b₂ - b₂) : b₁ = b₂ :=
+  Paper15.central_scalar_integral_uniqueness hζ hc h
+
+example {G W : Type*} [Group G] [AddCommGroup W] {act : G → W → W}
+    (hact : Paper15.LeftActionProps G W act)
+    (htf : ∀ (n : ℕ) (w : W), n ≠ 0 → n • w = 0 → w = 0)
+    {f : G → W} (hf : Paper15.IsOneCocycle act f)
+    {C : Subgroup G} [Fintype C] (htriv : ∀ c ∈ C, ∀ w : W, act c w = w) (c : C) :
+    f c = 0 :=
+  Paper15.finite_congruence_kernel_vanishes hact htf hf htriv c
+
+open Classical in
+example (d p n : ℕ) [Fact (Nat.Prime p)] (hn : 1 ≤ n)
+    (x0 : ZMod (p ^ (n + 1))) (xt : Fin (d - 1) → ZMod (p ^ (n + 1))) :
+    ((Finset.univ.filter (fun a : Fin (d - 1) → ZMod p =>
+      Paper15.inLineSubgroup d p n (n + 1) x0 (Paper15.cosetTailAct d p n a x0 xt))).card : ℤ) =
+    (p ^ (d - 1) : ℤ) * (if Paper15.inLineSubgroup d p n n x0 xt then 1 else 0) +
+      (if Paper15.inPullbackLine d p n n x0 xt then 1 else 0) -
+      (if Paper15.inPullbackLine d p n (n - 1) x0 xt then 1 else 0) :=
+  Paper15.eisenstein_tower_divisor_identity d p n hn x0 xt
+
+open Classical in
+example (d p n : ℕ) [Fact (Nat.Prime p)] (hn : 1 ≤ n)
+    (x0 : ZMod (p ^ (n + 1))) (xt : Fin (d - 1) → ZMod (p ^ (n + 1))) :
+    ((Finset.univ.filter (fun a : Fin (d - 1) → ZMod p =>
+      Paper15.inLineSubgroup d p n (n + 1) x0 (Paper15.cosetTailAct d p n a x0 xt) ∧
+        ¬ Paper15.inLineSubgroup d p n n x0 (Paper15.cosetTailAct d p n a x0 xt))).card : ℤ) =
+    (if Paper15.inPullbackLine d p n n x0 xt ∧ ¬ Paper15.inPullbackLine d p n (n - 1) x0 xt then 1 else 0) :=
+  Paper15.eisenstein_primitive_generator_tower_identity d p n hn x0 xt
+
+example {M : Type*} [AddCommGroup M] (cores : M →+ M) (q : ℤ)
+    (E_prev E_curr E_next : M)
+    (hnext : cores E_next = q • E_curr + (E_curr - E_prev))
+    (hcurr : cores E_curr = q • E_curr) :
+    cores (E_next - E_curr) = E_curr - E_prev :=
+  Paper15.eisenstein_tower_cores_compatible cores q E_prev E_curr E_next hnext hcurr
+
+example {M : Type*} [AddCommGroup M] (cores₁ : M →+ M) (m : ℤ) (E₀ E₁ : M)
+    (hE₁ : cores₁ E₁ = m • E₀ + E₀) (hE₀ : cores₁ E₀ = (m + 1) • E₀) :
+    cores₁ (E₁ - E₀) = 0 :=
+  Paper15.eisenstein_level_one_mass_zero cores₁ m E₀ E₁ hE₁ hE₀
+
+example {F : Type*} [Field F] [CharZero F] {d p : ℕ} (hd : 1 ≤ d) (hp : 2 ≤ p)
+    {B : F} (hB : B ≠ 0) :
+    (((p - 1 : ℕ) : F) / (d : F)) * B ≠ 0 :=
+  Paper15.eisenstein_primitive_cusp_period_nonzero hd hp hB
+
+example {F : Type*} [Field F] [CharZero F] {d p : ℕ} (hd : 2 ≤ d) (hp : 2 ≤ p)
+    {perE0 perE1 perB1 : F} (hE1 : perE1 = perB1)
+    (hE0 : perE0 = ((p ^ (d - 1) : ℕ) : F) * perB1) (hB1 : perB1 ≠ 0) :
+    perE1 - perE0 = (1 - ((p ^ (d - 1) : ℕ) : F)) * perB1 ∧ perE1 - perE0 ≠ 0 :=
+  Paper15.eisenstein_cusp_period_nonzero hd hp hE1 hE0 hB1
+
 end SignatureStability
 
 #eval show MetaM Unit from do
   let env ← getEnv
   if expectedTheorems.eraseDups.length != expectedTheorems.length then
     throwError "AUDIT FAILURE: duplicate theorem names in expectedTheorems"
-  if expectedTheorems.length != 73 then
-    throwError "AUDIT FAILURE: expected 73 explicit theorem statements, got {expectedTheorems.length}"
+  if expectedTheorems.length != 83 then
+    throwError "AUDIT FAILURE: expected 83 explicit theorem statements, got {expectedTheorems.length}"
   let mut checked := 0
   for decl in expectedTheorems do
     unless (env.find? decl).any (fun c => c matches .thmInfo _) do
@@ -357,6 +438,6 @@ end SignatureStability
       for ax in axs do
         if !allowedAxioms.contains ax then
           throwError "AUDIT FAILURE: declaration {n} in {modName} uses disallowed axiom {ax}"
-  unless totalThms == 110 && totalDecls == 184 do
-    throwError "AUDIT FAILURE: unexpected Paper15 inventory: {totalThms} namespace theorems, {totalDecls} imported declarations (expected 110 and 184)"
+  unless totalThms == 145 && totalDecls == 226 do
+    throwError "AUDIT FAILURE: unexpected Paper15 inventory: {totalThms} namespace theorems, {totalDecls} imported declarations (expected 145 and 226)"
   IO.println s!"AUDIT PASS: {checked}/{checked} explicit named theorems verified. {totalThms} namespace theorem declarations and {totalDecls} imported Paper15 declarations checked. No axioms outside [propext, Classical.choice, Quot.sound]."

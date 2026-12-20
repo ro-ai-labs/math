@@ -3,19 +3,22 @@
    Frobenius-Normalized Toric Periods for Complex Cubic Stark Units'
 
 Modes:
-  --fast (default): verifies base cubic maximality & fundamental units (D=-23,-31,-44,-59),
-                    complete q > 11 primitivity classification (analytic q >= 78 + 10-case screening),
-                    unique nonprimitive control (D=-31, q=11, j=7), infinitude family, all 27 family
-                    members, all 17 algebraic class-number-1 certificates (16 exact x+Z_j witnesses),
-                    corrected first-layer tower obstruction (both V_1 and A_1 = V_1^2), split-prime
-                    S-unit factorizations, mod 3^100 & multi-prime (p=5,7,13) Frobenius periods + FE,
-                    p=3 & p=5 cross-conductor local isometry, corrected left-action SL_3(O_K) cocycle
-                    regression & cup-product pairing, and certified analytic class-number + 260-bit
+  --fast (default): runs verify_rigidity_tower.py (exhaustive finite-instance subgroup & primitive-generator
+                    tower identities across 43,430 torsion points, character-sensitive distribution &
+                    Bernoulli cusp-period checks, cyclotomic unit norms, and the non-product level-12
+                    counterexample), followed by verify_exceptional_family.py (base cubic maximality &
+                    fundamental units for D=-23,-31,-44,-59, complete q > 11 primitivity classification,
+                    unique nonprimitive control D=-31/q=11/j=7, infinitude family, all 27 family members,
+                    all 17 algebraic class-number-1 certificates, first-layer tower obstruction, split-prime
+                    S-unit factorizations), verify_toric_periods.py (mod 3^100 & multi-prime p=5,7,13
+                    Frobenius periods + FE, p=3 & p=5 cross-conductor local isometry, left-action SL_3(O_K)
+                    cocycle & cup-product pairing), and certified analytic class-number + 260-bit
                     Miller-ODE Hecke checks across the 17 h_H = 1 fields.
   --full:           additionally runs the certified analytic class-number prover & 260-bit Miller-ODE
                     Hecke checks across all 10 higher conductors up to q = 6679 (certifying 26 ones
                     and h_H = 3 at D=-31, j=19, q=6679).
-  --check:          (with --full) validates recomputed results against results/paper15_summary.json.
+  --check:          (with --full) validates the recomputed 27-field Hecke-family JSON payload against
+                    results/paper15_summary.json.
   --write-results:  (with --full) writes results/paper15_summary.json.
 
 Dependency resolution:
@@ -92,6 +95,7 @@ def main():
             )
 
     t_all = time.monotonic()
+    run_step("verify_rigidity_tower.py", use_repo_pylibs=use_pylibs)
     run_step("verify_exceptional_family.py", use_repo_pylibs=use_pylibs)
     run_step("verify_toric_periods.py", use_repo_pylibs=use_pylibs)
     hecke_args = []
