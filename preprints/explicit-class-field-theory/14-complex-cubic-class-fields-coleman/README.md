@@ -275,6 +275,20 @@ python3 -B companions/verify_hecke_inverse.py
 python3 -B companions/verify_hecke_moment.py
 ```
 
+## The first pole and a common zero of integer series
+
+[A regular integral for the first pole and the eleven theta characters](companions/beta_orbit.pdf) · [LaTeX source](companions/beta_orbit.tex)
+
+[Theorems 1 and 2](companions/beta_orbit.pdf#page=2) express the missing quadratic identity as the vanishing of a regular integral, or equivalently as the existence of a common zero of three integer power series in a rational box. The first two series have exactly one common zero in the box. It is simple. The absolute value of the third there is below $10^{-50}$, and its exact vanishing remains open.
+
+[Theorem 3](companions/beta_orbit.pdf#page=4) shows that the integrand belongs to the span of balanced elliptic beta densities at the same periods with elliptic coefficients of level $N$ exactly when $11\mid N$. [Theorem 4](companions/beta_orbit.pdf#page=7) gives one density and a multiplier with exactly thirty separated terms. The lower bound concerns this multiplier. Identities obtained after integration are still possible.
+
+The check uses python-flint 0.9.0. It encloses the Jacobian on the entire box, verifies the fixed labels and tests the separated formula at two complex arguments.
+
+```bash
+python3 -BO companions/verify_beta_orbit.py
+```
+
 ## Fields and denominators of the spectral values
 
 [Fields and denominators of the negative even spectral values for the cubic of discriminant $-31$](companions/hecke_even_field.pdf) · [LaTeX source](companions/hecke_even_field.tex)
