@@ -6,9 +6,9 @@
 [![CI](https://github.com/ro-ai-labs/math/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ro-ai-labs/math/actions/workflows/ci.yml)
 
 <!-- begin manuscript inventory -->
-**21 numbered papers** · **73 companion manuscripts**
+**21 numbered papers** · **75 companion manuscripts**
 
-Companions by paper — [02 (3)](preprints/automorphic-cohomology/02-holomorphic-elliptic-reciprocity/companions/) · [11 (1)](preprints/explicit-class-field-theory/11-all-orders-weight-deformed-sczech-hida/companions/) · [14 (61)](preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions/) · [16 (1)](preprints/automorphic-cohomology/16-unitary-galois-tower-iwahori-sl3/companions/) · [19 (7)](preprints/explicit-class-field-theory/19-sl3-primitive-eisenstein-periods-gaussian-denominator/companions/)
+Companions by paper — [02 (3)](preprints/automorphic-cohomology/02-holomorphic-elliptic-reciprocity/companions/) · [07 (1)](preprints/explicit-class-field-theory/07-modular-curve-reciprocity-tower/companions/) · [11 (1)](preprints/explicit-class-field-theory/11-all-orders-weight-deformed-sczech-hida/companions/) · [14 (62)](preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions/) · [16 (1)](preprints/automorphic-cohomology/16-unitary-galois-tower-iwahori-sl3/companions/) · [19 (7)](preprints/explicit-class-field-theory/19-sl3-primitive-eisenstein-periods-gaussian-denominator/companions/)
 <!-- end manuscript inventory -->
 
 Browse the [manuscripts by field](#manuscripts-by-field) or [run a verification](#quickstart). Each paper has a guide, LaTeX source and a Lean package. The guides distinguish the results proved in the manuscripts, the parts formalized in Lean, and the calculations readers can reproduce.
@@ -22,7 +22,9 @@ Browse the [manuscripts by field](#manuscripts-by-field) or [run a verification]
 | [−31](preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions/cubic_gamma_value.pdf) | 11 | A gamma quotient generates the quadratic ray field over the cubic base. |
 | [−23](preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions/sextic_gamma_units.pdf) | 19 and 133 | Three gamma quotients generate a cyclic sextic ray field and form a basis of its relative norm-one units modulo sign. The draft identifies Stark units for both moduli. |
 
-The analytic proofs await external review and are outside the Lean formalizations. The higher conductor identities and Hilbert’s twelfth problem in general remain open.
+A [third companion](preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions/cyclic_gamma_traces.pdf) gives sums of products at growing moduli that generate a fixed field of degree six over the rationals. The analytic proofs await external review and are outside the Lean formalizations. Algebraicity of individual values at the new moduli and Hilbert’s twelfth problem in general remain open in these drafts.
+
+- [Paper 07’s note on two rank-two twists](preprints/explicit-class-field-theory/07-modular-curve-reciprocity-tower/companions/two_rank_twists.pdf) gives independent proofs of the analytic and rational ranks, bases modulo torsion and vanishing of the 2-primary Tate–Shafarevich groups. The [refined BSD calculation](preprints/explicit-class-field-theory/07-modular-curve-reciprocity-tower/companions/two_rank_twists.pdf#page=7) encloses both quotients within $10^{-22}$ of one. Exact equality remains open in the note.
 
 - [Paper 00](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/README.md) connects mixed conics to genus-two zeta functions. The [trace distributions](preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/figures/trace_distributions.pdf) compare variation within a field and across split primes.
 - [Papers 17](preprints/explicit-class-field-theory/17-sl4-overconvergent-quartic-class-fields/README.md) and [18](preprints/explicit-class-field-theory/18-sl4-finite-certification-overconvergent-lifts/README.md) study quartic class fields and the finite certification of overconvergent Hecke lifts.

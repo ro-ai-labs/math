@@ -50,6 +50,14 @@ jobs:
           python3 -O preprints/computational-cryptography/12-deterministic-buffer-contracted-ecdlp/verify_paper12.py --dry-run
           pytest -v preprints/computational-cryptography/12-deterministic-buffer-contracted-ecdlp/test_paper12.py
 
+      - name: Verify Paper 07 rank-two twists, saturation and refined BSD bounds
+        working-directory: preprints/explicit-class-field-theory/07-modular-curve-reciprocity-tower/companions
+        run: |
+          python3 -IBO verify_rank_two_twists.py
+          python3 -BO two_rank_analytic.py
+          python3 -IBO verify_twist_saturation.py
+          python3 -BO verify_twist_quotients.py
+
       - name: Check Paper 11 classical torsion and Hecke actions
         working-directory: preprints/explicit-class-field-theory/11-all-orders-weight-deformed-sczech-hida/companions
         run: python3 -BO verify_classical_torsion.py
@@ -97,6 +105,10 @@ jobs:
           python3 -BO verify_sextic_bcg.py
           python3 -BO verify_sextic_traces.py
           python3 -BO verify_sextic_signs.py --also-11
+          python3 -BO verify_cyclic_differences.py
+          python3 -BO verify_cyclic_growth.py
+          python3 -IBO verify_cyclic_labels.py
+          python3 -BO verify_cyclic_trace.py
           python3 -IBO verify_split_reductions.py
           python3 -IBO verify_split_minor.py
           g++ -O3 -std=c++17 verify_hit_bound.cpp -o "$RUNNER_TEMP/verify_hit_bound"

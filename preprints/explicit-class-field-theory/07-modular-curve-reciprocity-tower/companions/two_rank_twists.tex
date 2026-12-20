@@ -1,0 +1,658 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,mathrsfs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\F}{\mathbb F}
+\renewcommand{\Im}{\operatorname{Im}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{proposition}[theorem]{Proposition}
+\renewcommand{\Re}{\operatorname{Re}}
+\title{Two double zeros and two Mordell--Weil bases}
+\author{A companion to Paper 07}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two quadratic twists singled out by the odd modular symbols of
+Paper~07 have analytic and algebraic rank two. We certify the
+central zeros by three Manin relations and bound the second
+derivatives by explicit Mellin integrals. A pair of isogeny descents
+for one curve and a cubic descent for the other give the rational
+ranks and trivial $2$-primary Tate--Shafarevich groups.
+A height calculation with only $14$ and $10$ candidate abscissas
+then verifies full bases modulo torsion. We enclose the refined BSD
+quotient within $10^{-22}$ of one for each curve.
+\end{abstract}
+
+\section{What does a zero of a symbol measure?}
+A weighted modular symbol can vanish because a local factor vanishes.
+For instance the oldform $f_{11}(z)+2f_{11}(2z)$ used at level
+$22$ has twisted Dirichlet series
+\[
+  (1+2^{1-s}\chi_D(2)) L(f_{11}\otimes\chi_D,s)
+\]
+for a quadratic character $\chi_D$. At $D=-3$ this factor alone
+forces a zero at $1$. At $D=-47$ it equals two. Here the zero
+belongs to the newform itself. The other example from the
+Birch--Stevens table of \cite{Paper} is the twist of the
+level-$14$ newform by $D=-23$.
+
+Write $E_{14}$ and $E_{11}$ for the rational curves with Cremona
+labels $14\mathrm{a}1$ and $11\mathrm{a}1$. We give independent
+certificates for the equalities
+\[
+ \operatorname{ord}_{s=1} L(E,s)=2=\operatorname{rank}E(\Q),
+ \qquad E=E_{14}^{(-23)}, E_{11}^{(-47)} .
+\]
+These ranks are known examples. Our aim is to make both sides
+checkable from the equations and to identify what the calculation
+says about the leading coefficient. The December 2026 preprint
+\cite{OAI} asserts rank equality in general over $\Q$. We use
+neither this assertion nor a database rank. In particular the
+Selmer arguments determine the $2$-primary groups independently of
+any inference from the analytic ranks. Section~\ref{sec:quotients}
+gives a rigorous interval for the quantity predicted to equal the
+order of the entire Tate--Shafarevich group. Inferring the order
+from the interval would require further input.
+
+\section{Two short certificates for analytic rank two}\label{sec:two-analytic}
+
+\begin{proposition}\label{prop:two-analytic}
+For $(N,D)=(14,-23),(11,-47)$ write $L_D(s)=L(E_N^{(D)},s)$.
+Both $L_D$ have a double zero at $1$. More precisely,
+\[
+ \begin{array}{c|c}
+ (N,D)&10^{12}L_D''(1)\\\hline
+ (14,-23)&(6169271768586,6169271768587)\\
+ (11,-47)&(5797629005086,5797629005087)
+ \end{array}
+\]
+gives open intervals containing the indicated values.
+\end{proposition}
+
+\begin{proof}
+Put $d=-D$ and $\chi(a)=(a/d)$, the primitive odd quadratic
+character of conductor $d$. Take
+\[
+ f_{14}(z)=\eta(z)\eta(2z)\eta(7z)\eta(14z),\qquad
+ f_{11}(z)=\eta(z)^2\eta(11z)^2 .
+\]
+By the eta quotient criterion \cite[Theorems 1.64--1.65]{Ono} these are cusp forms of weight two
+and trivial character. In each product the sums of the arguments'
+multipliers $t$ and of $N/t$, with multiplicity, both equal $24$.
+The product of the multipliers is a square and all exponents are
+positive. As $X_0(N)$ has genus one and the first coefficient is one,
+modularity \cite{BCDT} identifies $f_N$ with the form of $E_N$ of conductor $N$.
+Indeed the untwisted models of Section~\ref{sec:rank-two-descent}
+have $(c_4,\Delta)=(-215,-2^6 7^3)$ and $(496,-11^5)$, respectively.
+All bad primes are multiplicative, giving the asserted conductors.
+Writing $a_n$ for its coefficients, put $b_n=a_n\chi(n)$.
+Then $L_D(s)=\sum_{n\ge1} b_n n^{-s}$ in the half-plane of absolute
+convergence. At $d$ the twist of good reduction has additive
+reduction, so the omitted Euler factor is indeed one.
+
+\paragraph{Exact central vanishing.}
+For a cusp $r$ put $A(r)=2\pi i\int_{i\infty}^{r}f_N(z)\,dz$.
+For $g\in\mathrm{SL}_2(\Z)$ with bottom row $(c,h)$ put
+\[
+ e(c:h)=A(g0)-A(g\infty),\qquad
+ [c:h]=e(c:h)-e(c:-h).
+\]
+The differential is $\Gamma_0(N)$-invariant, so the symbol depends
+only on the projective row modulo $N$. The second term is the
+integral along the reflected path with both endpoints negated,
+by conjugation by $\operatorname{diag}(-1,1)$. Reversing paths
+gives $e(c:h)=-e(h:-c)$ and hence $[c:h]=[h:c]=-[c:-h]$.
+The triangle with vertices $g\infty,g0,g1$ and its reflection give
+\begin{equation}\label{two-triangle}
+ [c:h]+[h:-c-h]+[-c-h:c]=0 .
+\end{equation}
+Indeed right multiplication by
+$\left(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\right)$
+cycles the three vertices.
+
+Since $A$ is one-periodic and $\chi$ is odd, expansion along
+continued fractions gives
+\[
+ \sum_{a=1}^{(d-1)/2}\chi(a)\big(A(a/d)-A(-a/d)\big)=
+ \begin{cases}
+ -3[1:1]-[1:2]+3[1:6],&N=14,\\
+ -6[1:1]-5[1:2],&N=11 .
+ \end{cases}
+\]
+Here is a short procedure for the integer additions. For $a/d$
+take consecutive convergents $p_j/q_j$ starting with
+$p_{-1}/q_{-1}=1/0$, $p_0/q_0=0/1$. For each $j\ge0$ up to and
+including the final convergent, add
+$\chi(a)[q_{j-1}:(-1)^j q_j]$. The sign gives the two columns
+determinant one. Scale by units modulo $N$ and interchange entries
+to minimize the pair lexicographically, also allowing a sign change
+of the second entry at cost $-1$. A tie between opposite signs gives
+zero. This gives the two rows displayed above.
+
+Taking $(c,h)=(0,1),(1,1)$ in \eqref{two-triangle} gives
+$[1:1]=0$ and $[1:1]-2[1:2]=0$. At level $14$ take also
+$(1,6)$. The other two terms vanish since $7\equiv-7\bmod14$.
+Thus the sum is zero in both cases. Now
+\[
+ F(z)=\frac{1}{\tau(\chi)}
+      \sum_{a\bmod d}\chi(a)f_N(z+a/d)
+     =\sum_{n\ge1} b_n e^{2\pi inz},
+ \qquad
+ \tau(\chi)=\sum_{a\bmod d}\chi(a)e^{2\pi ia/d}\ne0
+\]
+by finite Fourier inversion. Its Mellin transform at $1$ gives
+\[
+ \tau(\chi)L_D(1)=
+ 2\pi i\tau(\chi)\int_{i\infty}^0 F(z)\,dz
+ =\sum_{a\bmod d}\chi(a) A(a/d)=0.
+\]
+The translated forms decay exponentially in $1/y$ up to a power
+of $y$ as $z=iy$ tends to zero, by cuspidality. This justifies
+Mellin continuation to the center.
+
+\paragraph{Order of vanishing.}
+Put $W_m=\left(\begin{smallmatrix}0&-1\\m&0\end{smallmatrix}\right)$
+and $R_a=\left(\begin{smallmatrix}1&a/d\\0&1\end{smallmatrix}\right)$.
+The eta transformation gives $f_N|_2 W_N=-f_N$.
+For $d\nmid a$ choose $b$ with $Nab\equiv-1\bmod d$. Then
+\[
+ R_a W_{Nd^2}
+ = d\begin{pmatrix}(1+Nab)/d&a\\Nb&d\end{pmatrix} W_N R_b .
+\]
+The middle matrix is in $\Gamma_0(N)$ and
+$\chi(a)=\chi(-N)\chi(b)=\chi(b)$ in both cases. Thus
+$F|_2 W_{Nd^2}=-F$. With $\alpha=2\pi/(d\sqrt N)$, splitting the
+Mellin integral at the Fricke fixed height gives
+\[
+ \alpha^{-s}\Gamma(s)L_D(s)
+ =\int_1^\infty \sum_{n\ge1} b_n e^{-\alpha nt}
+                  (t^{s-1}+t^{1-s})\,dt .
+\]
+Symmetry and $L_D(1)=0$ imply $L'_D(1)=0$. Differentiating twice
+and integrating by parts gives
+\[
+ L_D''(1)=4\sum_{n\ge1}\frac{b_n}{n}J(\alpha n),\qquad
+ J(x)=\int_1^\infty e^{-xt}\frac{\log t}{t}\,dt .
+\]
+
+By the Hasse bound and the local factors,
+$|b_n|\le \sqrt n\sum_{k\mid n}1\le 2n$, and
+$0<J(x)\le e^{-x}/x^2$ by $\log t\le t-1$.
+Truncating at $m=1200$ therefore costs at most
+\[
+ \frac{8e^{-\alpha(m+1)}}{(1-e^{-\alpha})(\alpha(m+1))^2}
+ <10^{-22}.
+\]
+The coefficient of $u$ at zero in
+$x^{-u}\Gamma(u)-\int_0^1 e^{-xt}t^{u-1}\,dt$ gives
+\[
+ J(x)=\frac{(\gamma+\log x)^2+\pi^2/6}{2}
+    +\sum_{k\ge1}\frac{(-x)^k}{k!\,k^2}
+\]
+with $\gamma$ Euler's constant. Since $0<\alpha n<88$ for
+$1\le n\le m$, the tail after $420$ terms is bounded by
+$x^{421}/(421!\,421^2)$ at $x=\alpha n$, by alternation.
+The accompanying \texttt{two\_rank\_analytic.py} verifies the
+symbol sums, computes the eta coefficients by Euler's pentagonal
+number theorem and encloses the finite sums and both errors with
+$320$-bit Arb arithmetic. This gives the stated intervals.
+\end{proof}
+
+\section{Two descents over the rationals}\label{sec:rank-two-descent}
+
+The coefficient lists of $E_{14}$ and $E_{11}$ are
+\((1,0,1,4,-6)\) and \((0,-1,1,-10,-20)\).
+Writing \(b_2=a_1^2+4a_2\), \(b_4=a_1a_3+2a_4\),
+\(b_6=a_3^2+4a_6\), we use the twist model
+\[
+ y^2=x^3+b_2Dx^2+8b_4D^2x+16b_6D^3.
+\]
+Indeed the substitution \(x=4X\), \(y=4(2Y+a_1X+a_3)\) gives the
+untwisted equation for \(D=1\), after which one twists by rescaling
+the two coordinates by \(D\) and \(D\sqrt D\).
+
+\begin{theorem}\label{thm:twist-arithmetic}
+Consider the two twists
+\[
+\begin{aligned}
+ A=14\mathrm{a}1^{(-23)}&:\quad y^2=x^3-23x^2+38088x+4477456,\\
+ B=11\mathrm{a}1^{(-47)}&:\quad y^2=x^3+188x^2-353440x+131232272.
+\end{aligned}
+\]
+For \(E=A,B\) we have
+\[
+ \operatorname{rank}E(\Q)=2,\qquad
+ \operatorname{Sha}(E/\Q)[2^\infty]=0.
+\]
+A subgroup of odd index in the free quotient of \(E(\Q)\) is
+generated by the images of the following points.
+\[
+\begin{array}{c|rr}
+ E & P & Q\\ \hline
+ A & (-60,1376) & (0,2116)\\
+ B & (376,8836) & (188,8836)
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Substitution verifies the four points. We use the Kummer exact sequence
+for an isogeny \(\psi:E\to E'\) over \(\Q\),
+\[
+ 0\longrightarrow E'(\Q)/\psi E(\Q)
+ \longrightarrow \operatorname{Sel}^{\psi}(E/\Q)
+ \longrightarrow \operatorname{Sha}(E/\Q)[\psi]\longrightarrow 0
+\]
+as in \cite[Chapter~X, \S4]{Silverman}. The Selmer condition requires
+membership in the local Kummer image at every place.
+
+\medskip\noindent\textit{The twist by \(-23\).}
+Set \(u=x+92\). The curve \(A\) and its quotient \(A'\) by
+\(T=(0,0)\) in the new coordinates have equations
+\[
+\begin{aligned}
+ A&:\quad y^2=u(u^2-299u+2^7\cdot23^2),\\
+ A'&:\quad Y^2=U(U^2+598U-7^3\cdot23^2).
+\end{aligned}
+\]
+Write \(\phi:A\to A'\) for the quotient and \(\widehat\phi\)
+for its dual. In descent by a two-isogeny
+\cite[X.4.9]{Silverman}, the Kummer map on a target
+\(v^2=w(w^2+aw+b)\) takes the squareclass of \(w\), with values
+\(1\) at infinity and \(b\) at \((0,0)\). For \(p\nmid b\) every
+such class has even valuation. Indeed, for \(v_p(w)<0\) the valuation
+of the product is \(3v_p(w)\), and for \(v_p(w)>0\) it is \(v_p(w)\).
+
+For target \(A\) the quadratic factor is positive on \(\mathbb R\)
+since its discriminant is \(-7^3\cdot23^2\). Hence
+\(\operatorname{Sel}^{\widehat\phi}(A'/\Q)\) is contained in the
+squareclasses generated by \(2,23\). At \(P,Q\) we have
+\(u=32,92\), giving exactly these two generators. The class of
+\(T\) is \(2\).
+
+For target \(A'\) the possible squareclasses lie in
+\(\langle-1,7,23\rangle\). We exclude \(-1\) at \(23\).
+The exceptional points have classes \(1,-7\), both locally trivial.
+If \(U\) has class \(-1\), put \(U=-r^2/s^2\) with \(r,s\)
+integral at \(23\) and at least one a unit. The equation gives
+\[
+ z^2=-r^4+598r^2s^2+7^3\cdot23^2s^4,
+ \qquad z=Ys^3/r.
+\]
+The right side is integral. Reduction modulo \(23\) forces
+\(23\mid r,z\) since \(-1\) is a nonsquare. Dividing by \(23^2\)
+and reducing again gives \((z/23)^2\equiv7^3s^4\), impossible since
+\(-7\equiv16\pmod{23}\) and \(s\) is a unit.
+Thus \(\operatorname{Sel}^\phi(A/\Q)\) has dimension at most two
+over \(\F_2\). The points
+\[
+ T'=(0,0),\qquad R=(-23,2116)
+\]
+on \(A'\) have independent classes \(-7,-23\), so this bound is attained.
+Both isogeny Selmer groups therefore consist entirely of point classes.
+In particular \(\operatorname{Sha}(A/\Q)[\phi]\) and
+\(\operatorname{Sha}(A'/\Q)[\widehat\phi]\) vanish. The image under
+\(\phi\) of any class killed by \(2\) lies in the latter group, so
+\(\operatorname{Sha}(A/\Q)[2]=0\).
+
+To identify the generators modulo doubling, use the exact sequence
+\[
+ 0\longrightarrow \langle T'\rangle
+ \longrightarrow A'(\Q)/\phi A(\Q)
+ \xrightarrow{\widehat\phi} A(\Q)/2A(\Q)
+ \longrightarrow A(\Q)/\widehat\phi A'(\Q)\longrightarrow 0.
+\]
+Indeed \(\widehat\phi\phi=[2]\), and the class of \(T'\) is
+nonzero. Thus the middle point quotient \(A(\Q)/2A(\Q)\) has
+dimension \(2-1+2=3\). The image of \(R\) under \(\widehat\phi\)
+has \(u=Y^2/(4U^2)=2116\), the same abscissa as \(P+T\);
+either choice of sign gives the same class modulo doubling. Hence
+\(P,Q,T\) generate the quotient. Since \(A(\Q)[2]=\langle T\rangle\)
+by the negative discriminant above, this gives rank two and the asserted
+odd index.
+
+\medskip\noindent\textit{The twist by \(-47\).}
+Let \(K=\Q(\eta)\) with \(g(\eta)=0\), where
+\[
+ g(s)=s^3-s^2+s+1,\qquad
+ t=8-14\eta+6\eta^2,\qquad \theta=-47t.
+\]
+The polynomial \(g(s+1)=s^3+2s^2+2s+2\) is Eisenstein at \(2\).
+Consequently \(g\) is irreducible and \(\Z_2[\eta]\) is the
+full ring of integers at \(2\). The discriminant of \(g\) is \(-44\),
+so \(\mathcal O_K=\Z[\eta]\). The field has signature \((1,1)\)
+and class number one by the Minkowski bound
+\((4/\pi)(6/27)\sqrt{44}<2\).
+Reduction modulo \(g\) gives
+\[
+ h(t)=0,\qquad h(s)=s^3-4s^2-160s-1264,\qquad
+ \operatorname{disc}(h)=-2^8 11^5 .
+\]
+Since \(t\) is nonrational it generates \(K\). The cubic on the
+right of the equation of \(B\) is \(\operatorname{N}_{K/\Q}(x-\theta)\).
+In particular \(B(\Q)[2]=0\).
+
+We use odd-degree \(2\)-descent \cite{Schaefer}. Under the
+identification of \(B[2]\) with the kernel of the product map on
+the three copies of \(\mu_2\) indexed by the roots, the diagonal
+splits this product. Kummer theory therefore identifies
+\(H^1(\Q,B[2])\) with the kernel of the norm on squareclasses from
+\(K\) to \(\Q\). Locally the same description uses
+\(K\otimes\Q_p\). The point map takes a point with \(y\ne0\) to
+the class of \(x-\theta\). At every finite prime any local point class
+has such a representative, since translating by doubles gives
+infinitely many choices and only finitely many points are excluded.
+
+We claim that the valuation parities above \(47\) alone detect the
+entire \(2\)-Selmer group. First let \(p\ne47\) and represent a
+local class by \(x-\theta\). If \(v_p(x)<0\), the norm has valuation
+\(3v_p(x)\), so \(v_p(x)\) is even and all valuations above \(p\)
+are even. If \(x\) is integral and \(p\nmid 2\cdot11\cdot47\),
+the discriminant of \(h\) shows that \(\Z_p[\theta]\) is maximal
+and unramified. At most one prime can divide \(x-\theta\), and it
+has residue degree one, corresponding to the specified linear factor
+modulo \(p\). At \(2\) there is just one prime of degree one. At \(11\),
+the possible residues of \(\eta\) are \(3,-5\), with respective
+residues of \(t\) equal to \(-2,-3\), since
+\(g(s)\equiv(s-3)^2(s+5)\pmod{11}\).
+Again at most one prime divides \(x-\theta\), and its residue degree
+is one. In all cases the square norm forces even valuations.
+
+At \(47\) the field splits completely. The residues and quadratic
+characters are given by
+\[
+\begin{array}{c|rrr}
+ \eta & 11&9&-19\\
+ t &16&-8&-4\\
+ \left(\frac{-\eta}{47}\right)&1&-1&-1
+\end{array}
+\]
+Suppose the three valuation parities vanish. A local representative
+\(x+47t\) cannot have \(x\in47\Z_{47}\), since then at least two
+components have valuation exactly one. For \(v_{47}(x)\le0\)
+all components have the same squareclass as \(x\), by Hensel's
+lemma applied to \(1+47t/x\). Their product is square, so each
+component is square.
+
+A global Selmer class with these zero parities has even valuations
+everywhere. Since the class number is one, it is represented by a
+unit of norm \(+1\). The unit rank is one and \(-1\) has norm
+\(-1\), so there are exactly two such unit classes modulo squares.
+The nontrivial one is represented by \(-\eta\), of norm \(+1\),
+as the two nonsquare residues in the table show. They exclude that
+class from the local squares just found. This proves injectivity.
+
+By the norm condition the parities land in the plane of coordinate
+sum zero in \(\F_2^3\). At \(P,Q\) we have \(x=47\cdot8,47\cdot4\),
+respectively. The table gives parities \((1,0,1)\) and \((1,1,0)\),
+as the two valuations equal to one force the remaining valuation
+to be even. Thus the image fills the plane. The Kummer sequence for
+doubling gives rank two, generators modulo doubling and
+\(\operatorname{Sha}(B/\Q)[2]=0\).
+
+In both cases a subgroup spanning the free quotient modulo \(2\)
+has odd index there. Vanishing of the \(2\)-torsion in each
+Tate--Shafarevich group excludes every nonzero element of \(2\)-power
+order.
+\end{proof}
+
+\section{Saturation by a short-vector bound}\label{sec:rank-two-saturation}
+
+\begin{theorem}\label{thm:twist-bases}
+In both rows of Theorem~\ref{thm:twist-arithmetic} the images of
+\(P,Q\) form a basis modulo torsion. The torsion subgroup is
+\(\langle(-92,0)\rangle\) of order two for \(A\), and trivial for \(B\).
+\end{theorem}
+
+\begin{proof}
+Use the abscissa \(w=x/4\). The coefficients of the integral
+Weierstrass models in this coordinate are
+\[
+ (1,-6,1,2380,69960),\qquad (0,47,1,-22090,2050504).
+\]
+Indeed \(y/4=2v+a_1w+a_3\) for the corresponding ordinate \(v\).
+For \(w=n/d\) in lowest terms let \(H=\max(|n|,|d|)\), and put
+\(H(O)=1\). Write
+\[
+ h(S)=\lim_{k\to\infty}4^{-k}\log H(2^k S),
+ \qquad L=\log(5/2).
+\]
+This is twice the canonical height in the normalization of
+\cite[Chapter~VIII]{Silverman}. It is a positive definite quadratic
+form on the Mordell--Weil lattice modulo torsion.
+
+We will check the inequalities
+\[
+ \begin{array}{c|cc}
+     & h(P)& h(Q)\\ \hline
+   A & <4L & <3L/2\\
+   B & <2L & <2L
+ \end{array}
+ \qquad
+ h(S)>L\quad\text{for all nontorsion points }S.
+\]
+To see why these suffice, suppose the index is greater than one,
+hence at least three. The area of the full lattice in the metric
+with squared norm \(h\) is then at most
+\(\sqrt{h(P)h(Q)}/3<\sqrt{6}L/3\).
+For a shortest vector \(u\), extend \(u\) to a basis and reduce
+the second vector along \(u\) until its projection has length at
+most \(\|u\|/2\). The second vector has length at least \(\|u\|\),
+so the area is at least \(\sqrt3\|u\|^2/2>\sqrt3 L/2\), a contradiction.
+
+\medskip\noindent\textit{Bounding the height error.}
+With \(b_i\) now computed in the integral models and
+\(4b_8=b_2b_6-b_4^2\), use the duplication polynomials
+\[
+\begin{aligned}
+ F(n,d)&=n^4-b_4n^2d^2-2b_6nd^3-b_8d^4,\\
+ G(n,d)&=4n^3d+b_2n^2d^2+2b_4nd^3+b_6d^4.
+\end{aligned}
+\]
+They give \([n:d]\mapsto [F:G]\) on abscissas.
+Let \(U\) be the larger sum of absolute coefficients of the two
+polynomials and set \(M=100D\), with \(D\) given below. Then
+\[
+ H(S)^4/M\le H(2S)\le U H(S)^4.
+\]
+The upper bound follows before reduction. For the lower bound the
+following table records the absolute resultant at \(d=1\), a bound
+on the common divisor, and the number of intervals in the real check.
+\[
+ \begin{array}{c|ccc}
+ & |\operatorname{Res}| & D & \text{intervals}\\ \hline
+ A & 2^{12}7^6 23^{12} & 2^6 7^3 23^4 & 18\\
+ B & 11^{10}47^{12} & 11^5 47^4 & 13
+ \end{array}
+\]
+As \(F(1,0)=1\), a prime in the common divisor cannot divide \(d\).
+It divides the resultant. For each such prime \(p\), start with zero
+modulo \(1\), lift each common root to all \(p\) candidates modulo
+the next power and retain only simultaneous roots of \(F(z,1),G(z,1)\).
+None survive at exponent \(v_p(D)+1\). Thus the common divisor divides
+\(D\). For the archimedean bound use the charts \((z,1),(1,z)\)
+for \(|z|\le1\). On each half of this interval evaluate both forms
+by interval Horner arithmetic, bisecting until one range lies entirely
+above \(1/100\) or below \(-1/100\), allowing equality. The counts
+in the table give the total number of final intervals in both charts.
+Homogeneity proves the bound.
+
+Summing the errors in the limit defining \(h\) gives
+\[
+ -\tfrac13\log M\ \le\
+ 4^k h(S)-\log H(2^kS)\ \le\ \tfrac13\log U .
+\]
+For \(P,Q\) we use \(k=5\). For each stated upper bound \(h(S)<cL\)
+the exact test is \(U H(32S)^3<(5/2)^{3c\cdot4^5}\).
+
+\medskip\noindent\textit{Exhausting small points.}
+For \(h(S)\le L\), taking \(k=0\) gives \(H(S)\le(5/2)M^{1/3}\),
+less than \(22000\) for \(A\) and \(110000\) for \(B\).
+On an integral Weierstrass equation the denominator of a finite
+abscissa is a square. Indeed if \(w\) has negative valuation, then
+\(v\) must have strictly smaller valuation by the equation, and
+the leading terms give \(2\operatorname{ord}(v)=3\operatorname{ord}(w)\).
+Writing \(d=m^2>0\), enumerate the coprime pairs \(n,m\) within the
+respective bounds on \(\max(|n|,m^2)\) for which
+\[
+ 4n^3+b_2n^2m^2+2b_4nm^4+b_6m^6
+\]
+is an integer square. This expression is \(m^6(2v+a_1w+a_3)^2\).
+Testing first modulo \(3,5,7,11,13\), allowing zero residues, and
+then by integer square root leaves \(14\) abscissas for \(A\)
+and \(10\) for \(B\). For each use the lower bound with \(k=5\).
+The inequality
+\[
+ H(32S)^3 > M(5/2)^{3\cdot4^5}
+\]
+holds except at \(w=-23\) for \(A\), the point \((-92,0)\)
+in the original coordinates. This proves the claimed lower bound
+and determines the torsion, completing the proof.
+\end{proof}
+
+\section{How close is the refined quotient to one?}\label{sec:quotients}
+
+Use the real period $\Omega$ of the minimal differential on the
+whole real locus, the Tamagawa numbers $c_p$, and the regulator
+$\mathcal R$ of the pairing with squared norm $h$ from
+Section~\ref{sec:rank-two-saturation}. In this normalization put
+\[
+  \mathcal B(E)=
+  \frac{L''(E,1)\,\#E(\Q)_{\rm tors}^{\,2}}
+       {2\Omega\,\mathcal R\prod_p c_p}.
+\]
+
+\begin{proposition}\label{pr:quotients}
+For each of $A$ and $B$ we have $|\mathcal B(E)-1|<10^{-22}$.
+\end{proposition}
+
+\begin{proof}
+Use the integral models of Theorem~\ref{thm:twist-bases}.
+Their minimal discriminants and local data are
+\[
+\begin{array}{c|c|c|c}
+ E&\Delta& (p,\text{type},c_p)&\prod c_p\\\hline
+ A&-2^6 7^3 23^6&(2,I_6,2),\ (7,I_3,1),\ (23,I_0^*,4)&8\\
+ B&-11^5 47^6&(11,I_5,1),\ (47,I_0^*,4)&4 .
+\end{array}
+\]
+All discriminant valuations are less than twelve, giving minimality.
+At the primes dividing $N$ we have $c_4$ a unit and $p+2$ points
+including the node and infinity, so reduction is nonsplit
+multiplicative. At $p=-D$ use $y^2=x^3+ax^2+bx+c$ of
+Theorem~\ref{thm:twist-arithmetic}, an equivalent integral
+model locally since $p$ is odd. The auxiliary cubic of Tate's
+algorithm \cite{Tate} is
+$x^3+(a/p)x^2+(b/p^2)x+c/p^3$ modulo $p$.
+It has three distinct roots in both cases. This gives the table.
+
+Write $4w^3+b_2w^2+2b_4w+b_6=4(w-e)(w-z)(w-\bar z)$ with
+$e$ real and $\Im z>0$. Put $R=|e-z|$, $a_0=(e-\Re z)/R$.
+Integrating on both branches with $w=e+R\tan^2\theta$ gives
+\[
+ \Omega=\frac{2}{\sqrt R}\int_0^{\pi/2}
+ \frac{d\theta}{\sqrt{1-(1-a_0)\sin^2(2\theta)/2}}
+ =\frac{\pi}{\sqrt R\,\operatorname{AGM}(1,\sqrt{(1+a_0)/2})},
+\]
+using symmetry and Gauss's arithmetic-geometric mean formula.
+
+By Theorem~\ref{thm:twist-bases},
+$\mathcal R=h(P)h(Q)-(h(P+Q)-h(P)-h(Q))^2/4$.
+The $w$-coordinates of $P+Q$ are $529/9$ and $-188$ respectively.
+We compute all three heights by summing $50$ duplication steps,
+avoiding integers of size exponential in the step count.
+At step $j$ starting with the primitive pair $(n,d)$ for $2^{j-1}S$,
+put $H=\max(|n|,|d|)$ and
+\[
+ a_j=\max(|F(n/H,d/H)|,|G(n/H,d/H)|),\qquad
+ g_j=\gcd(F(n,d),G(n,d)).
+\]
+Then
+\[
+ h(S)=\log H(S)+\sum_{j=1}^{50}4^{-j}\log(a_j/g_j)+\epsilon,
+ \qquad |\epsilon|\le\frac{\log\max(M,U)}{3\cdot4^{50}}.
+\]
+At the real place use the normalized pair and divide by $a_j$
+after each step. At a prime $p\mid D_0$, where $D_0$ denotes
+the common divisor bound called $D$ in the preceding section, put
+$m=v_p(D_0)$. Start modulo $p^{50m+1}$ and divide by the common
+$p$-power at each step, reducing the precision accordingly.
+At most $m$ digits are lost per step. The local pair differs from
+the global primitive pair by a unit, which does not affect the
+next common valuation by homogeneity.
+
+The last script below uses $1536$-bit ball arithmetic for the
+real iterations and period and retains the unrounded $320$-bit
+derivative enclosures from Proposition~\ref{prop:two-analytic}.
+For orientation, here are the period and regulator rounded to
+twelve decimal places.
+\[
+ \begin{array}{c|cc}
+     &\Omega & \mathcal R\\\hline
+   A &0.552768058360&2.790171969635\\
+   B &0.425580546853&1.702858908834
+ \end{array}
+\]
+Direct interval comparison before rounding gives the strict
+inequalities of Proposition~\ref{pr:quotients}.
+\end{proof}
+
+The refined BSD formula would give
+$\mathcal B(E)=\#\operatorname{Sha}(E/\Q)$ and hence a trivial
+group in both cases. We have proved only its $2$-primary vanishing.
+Even finiteness of the entire group would not justify rounding
+$\mathcal B(E)$ to its order.
+
+\section{Reproducing the finite checks}
+Run in this directory with Python 3 and \texttt{python-flint} 0.9.0.
+The two scripts with the \texttt{-I} option use only the standard
+library.
+\begin{verbatim}
+python3 -IBO verify_rank_two_twists.py
+python3 -BO two_rank_analytic.py
+python3 -IBO verify_twist_saturation.py
+python3 -BO verify_twist_quotients.py
+\end{verbatim}
+The first script verifies the local data for descent and also
+separates the two points by reduction at two good primes on
+each curve. The second verifies the continued-fraction sums and
+bounds the derivatives. The third checks all height bounds
+and exhausts the small points. The fourth checks the local
+factors and the real period, computes the regulator, and tests
+the quotient including the analytic and height tails.
+
+\begin{thebibliography}{9}
+\bibitem{Paper} Paper~07, \emph{Modular curve reciprocity tower},
+Birch--Stevens sums for the odd symbols at levels $14$ and $22$,
+\path{modular_curve_reciprocity_tower.tex}.
+\bibitem{OAI} OpenAI, \href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026}{On the Birch and Swinnerton-Dyer conjecture for elliptic curves over
+$\Q$}, preprint, December 19, 2026.
+\bibitem{Ono} K.~Ono, \emph{The Web of Modularity}, CBMS 102, AMS, 2004.
+\bibitem{Schaefer} E.~F.~Schaefer,
+\href{https://doi.org/10.1006/jnth.1995.1044}{2-descent on the Jacobians
+of hyperelliptic curves}, J.~Number Theory \textbf{51} (1995), 219--232.
+\bibitem{Silverman} J.~H.~Silverman, \emph{The Arithmetic of Elliptic
+Curves}, 2nd ed., Springer, 2009.
+\bibitem{Tate} J.~Tate, Algorithm for determining the type of a singular
+fiber in an elliptic pencil, in \emph{Modular Functions of One Variable
+IV}, Lecture Notes in Mathematics 476 (1975), 33--52.
+\bibitem{BCDT} C.~Breuil, B.~Conrad, F.~Diamond and R.~Taylor,
+On the modularity of elliptic curves over $\Q$. Wild $3$-adic exercises,
+J.~Amer.~Math.~Soc. \textbf{14} (2001), 843--939.
+\end{thebibliography}
+\end{document}

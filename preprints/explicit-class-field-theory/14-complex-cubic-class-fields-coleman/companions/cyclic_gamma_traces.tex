@@ -1,0 +1,1020 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,mathrsfs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\B}{\mathcal B}
+\renewcommand{\Im}{\operatorname{Im}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{proposition}[theorem]{Proposition}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cO}{\mathcal O}
+\title{Cyclic traces of elliptic gamma products\\over the cubic field of discriminant $-23$}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A difference of two sums of elliptic gamma products gives an algebraic
+integer generating a fixed sextic field over the rationals. The sums
+range over periodic points of a cubic unit, with arbitrary period
+parameter $n\ge2$ prime to nineteen. For prime $n$ we can take one
+term per orbit and express the products using just two auxiliary
+primes of equal norm in the construction of Bergeron, Charollois
+and Garc\'ia. Every input modulus then has norm at least $n+1$.
+The proof computes a trace by successive residues and by a cubic
+recurrence. Its generating series in exponential form has degree
+nineteen. The integral Witt coordinates at composite indices also
+generate the field.
+\end{abstract}
+
+\section{A fixed field from growing moduli}
+Let
+\[
+ \beta^3=\beta+1,\quad \Im\beta<0,\quad K=\Q(\beta),\quad
+ \lambda=\beta^{-9}=\beta^2+\beta-3,\quad
+ T=(\lambda-1)/19,\quad S=T/\lambda.
+\]
+Write $\cO=\cO_K=\Z[\beta]$, $\mathfrak q=(\lambda-1)=(19,\beta-6)$,
+$a=1/19$, $\e(z)=\exp(2\pi i z)$, $\zeta=\e(a)$. We have
+$\Im T>\Im S>0$. Use the elliptic gamma function
+\[
+ \Gamma(z)=\prod_{b,c\ge0}
+ \frac{1-\e((b+1)T+(c+1)S-z)}{1-\e(bT+cS+z)}.
+\]
+Our input from \cite[Theorems 1 and 5]{Sextic} is
+\begin{align*}
+ X&=\zeta\,\Gamma(T)/\Gamma(T+a),\quad
+ X^2-(2\beta^2-2\beta-1)X+\lambda=0,\qquad |X^2/\lambda|>1,\\
+ E&=K(X)=K(\sqrt{\lambda-1}),\qquad E\cap K\Q^{\rm ab}=K .
+\end{align*}
+Thus $E$ is the quadratic narrow ray field of $\mathfrak q$.
+We ask which combinations of gamma values at other moduli can
+be evaluated in this field.
+
+Put
+\[
+ L=T\cO=\Z+\Z T+\Z S,\quad
+ D_n=\lambda^n-1,\quad C_n=D_n/(\lambda-1),\quad
+ \cD_n=D_n^{-1}L/L,\quad \cZ_n=C_n^{-1}L/L.
+\]
+The basis $(1,T,S)$ gives rational coordinates in $K$. For $19\nmid n$,
+$C_n\equiv n\bmod\mathfrak q$ gives
+$\cD_n=\cZ_n\oplus\langle a\rangle$. For $y\in\cD_n$ choose
+$v_i\equiv\lambda^{-i}y\bmod L$ with $T$-coordinate in $(-1,0]$
+and $S$-coordinate in $[0,1)$. This determines $v_i$ modulo $\Z$.
+For any triple $A=(u,v,-u-v)$ of integers nonzero modulo nineteen put
+\[
+ V_n(y)=\prod_{i=0}^{n-1}\Gamma(T+v_i),\quad
+ P_{n,A}(w)=\prod_{m\in A}\frac{V_n(w+ma)}{V_n(w-ma)},\quad
+ \alpha_A=\zeta^{7\sum_{m\in A}m^3}.
+\]
+All gamma arguments are strictly inside the strip between heights
+$0$ and $\Im(T+S)$. Multiplicities count in all products and sums.
+For $A=(1,1,-2)$ or its negative define
+\begin{equation}\label{eq:sum}
+ S_n(A)=\alpha_A^{-n}\sum_{0\ne z\in\cZ_n}
+          \big(P_{n,A}(z)-P_{n,A}(z+3a)\big)
+             \qquad(19\nmid n).
+\end{equation}
+Define $W_n(A)$ recursively by $S_n(A)=\sum_{d\mid n}dW_d(A)^{n/d}$.
+In particular $S_1=W_1=0$.
+
+\begin{theorem}\label{th:main}
+For $A=(1,1,-2)$ and $n\ge2$ prime to nineteen,
+\[
+ S_n(A),W_n(A)\in\cO_E,\qquad
+ \Q(S_n(A))=\Q(W_n(A))=E.
+\]
+Changing $A$ to $-A$ gives their conjugates over $K$.
+For prime $n$, $W_n=S_n/n$ is given by \eqref{eq:sum} with
+one representative per $\lambda$-orbit.
+
+If also $20\nmid n$, each normalized product
+$\alpha_A^{-n}P_{n,A}(z+ja)$ in \eqref{eq:sum} is a monomial
+with integer exponents in the smoothed elliptic gamma values of
+\cite[Definition 2.3]{BCG}. The same pair of auxiliary prime ideals,
+of equal rational prime norm, suffices for the whole sum.
+For prime $n$ every finite modulus used in these monomials has
+a prime factor of norm at least $n+1$.
+\end{theorem}
+
+For example, at $n=3$ there are $36$ orbits in the sum for $W_3$.
+We obtain
+\[
+ W_3=(-5-15\beta+21\beta^2)+(-34-11\beta+24\beta^2)X.
+\]
+The two input moduli have norms $109$ and $2071$.
+The conclusion is additive. Algebraicity of these sums does
+not imply algebraicity of the individual values at the new moduli,
+nor do we obtain new ray fields of growing degree.
+
+\paragraph{Relation to the unit conjecture.}
+Bergeron, Charollois and Garc\'ia \cite{BCG} relate logarithms
+of absolute values to partial zeta derivatives and conjecture a
+unit with a specified Galois action for each admissible class.
+Gray \cite{Gray} proves independence of the admissible shift.
+Here the traces are traces of finite-rank operators. In particular
+we do not assume that the higher-modulus summands are Galois
+conjugates. The auxiliary primes in Theorem~\ref{th:main} can
+depend on $n$.
+
+\paragraph{Method.}
+The second trace in \cite{Sextic} came from a contour calculation
+in two variables. Iterating residues on a cube gives the general
+trace in Sections~\ref{sec:cyclic-stokes} and \ref{sec:cyclic-labels}.
+The nineteen constant orbits require their own boundary convention.
+A Fourier difference discards the missing trivial character.
+The resulting cubic recurrence controls integrality and separates
+the two embeddings over $K$. Finally a comparison of lattice paths
+turns the normalized products into ratios of smoothed values.
+The analytic inputs from \cite{Base,Sextic} and the proofs here
+are manuscript arguments. Section~\ref{sec:checks} describes the
+finite certificates and independent numerical tests.
+
+\section{Localization of the cyclic trace}\label{sec:cyclic-stokes}
+
+Let $n\ge2$ and read subscripts on coordinates cyclically modulo $n$.
+Use the notation of \cite[Sections~3--5]{Sextic} for the admissible
+list $A=(u,v,-u-v)$ and the operator $M=M_{A,0}$ at
+$r\in(\Z/19)^\times$. Thus $\Lambda=\Z+\Z T$ and the kernel $k$
+has simple poles precisely on $\Lambda$, residue one at zero and
+multipliers
+\[
+  \psi(b+dT)=\e\big(r(-10b+d)/19\big).
+\]
+Write
+\[
+ G(z)=\prod_{m\in A}\frac{\Gamma(z+ma)}{\Gamma(z-ma)},\qquad
+ H(z)=G(z+S),\qquad f(z)=G(z+S)/G(z).
+\]
+We add a subscript $A$ when needed. The operator acts by
+\[
+ (Mh)(u)=\frac{\lambda-1}{2\pi i}
+   \int_C k(\lambda z-u)(f(u)-f(\lambda z))G(z)h(z)\,dz
+\]
+on germs near the displaced circle $C$ below with real period
+multiplier $\psi(1)^{-1}$. We use the shift laws
+$G(z+S)=f(z)G(z)$ and $G(z+T)=f(\lambda z)G(z)$, where $f$ is
+$\Lambda$-periodic. Also $\lambda T=-1-8T-S$ and reflection gives
+$H(z+T-S)=H(-z)$. In particular
+\[
+ H(z+T)=f(\lambda z)H(z),\qquad H(z-S)=G(z),\qquad
+ H(z+T-S)=f(\lambda z)G(z),
+\]
+the first identity using $\lambda S=T$.
+
+Write $e_i$ for the coordinate vectors and set
+\[
+ u_i=\lambda x_i-x_{i+1},\qquad b_i=T e_i-S e_{i+1},
+\]
+\[
+ K(x)=\prod_i k(u_i),\qquad
+ \Omega=K(x)\prod_i H(x_i)\,dx_1\wedge\cdots\wedge dx_n .
+\]
+Let $\tau_i$ denote pullback by translation by $b_i$ and put
+$\Delta_i=1-\tau_i$. The function $K$ is invariant under translation
+by $e_i$ since $\psi(\lambda-1)=\psi(19T)=1$. Translation by $b_i$
+adds $\lambda T+S=-1-8T$ to $u_i$ and adds $-T$ to each of
+$u_{i-1}$ and $u_{i+1}$. For $n=2$ the latter two contributions
+add to $-2T$ on the same coordinate. In either case the product
+multiplier is $\psi(-1-10T)=1$. All these translations preserve each
+divisor $D_i=\{u_i\in\Lambda\}$. We work on $(\C/\Z)^n$, where
+$\Omega$ and the divisors are well defined.
+
+For $J\subseteq\{1,\ldots,n\}$ the shift laws give
+\[
+ \left(\prod_{i\in J}\tau_i\right)\prod_i H(x_i)
+   =\prod_i G(x_i)
+        \prod_{i\in J}f(\lambda x_i)\prod_{i\notin J}f(x_{i+1}).
+\]
+Indeed the shift by $-S$ removes $f(x_i)$ from $H(x_i)$,
+and the shift by $T$ supplies $f(\lambda x_i)$ whether or
+not the first shift occurs.
+Consequently
+\begin{equation}\label{eq:cyclic-differences}
+ \Delta_1\cdots\Delta_n\Omega
+  =K(x)\prod_i\big[G(x_i)(f(x_{i+1})-f(\lambda x_i))\big]\,
+                  dx_1\wedge\cdots\wedge dx_n .
+\end{equation}
+We also need the local cancellation for a single difference.
+Where the two products of $H$ in $\Delta_i\Omega$ are regular,
+their difference vanishes on $D_i$. In fact the two affected
+factors give the identity
+\[
+ H(x_i)H(x_{i+1})-H(x_i+T)H(x_{i+1}-S)
+ =H(x_i)G(x_{i+1})\big(f(x_{i+1})-f(\lambda x_i)\big).
+\]
+The right hand side vanishes at generic points of every component
+of $D_i$ by ellipticity. Holomorphic divisibility on the left
+extends the cancellation across any exceptional points.
+This applies after the other translations as well. The $u_i$
+are independent complex coordinates on the cover, with determinant
+$\lambda^n-1\ne0$. Thus the divisors have normal crossings, and
+any product of differences removes the poles on all corresponding
+divisors simultaneously wherever the translated $H$ factors are
+regular.
+
+\paragraph{The contours and the faces.}
+Choose a smooth one-periodic real function $\eta$, sufficiently small
+in $C^1$, constant and nonzero near every $ja$, positive near
+$-ma$ and negative near $ma$ for $m\in A$. Write
+\[
+ c(X)=X+i\eta(X),\qquad
+ x_i=c(X_i)+\epsilon_i+Tt_i-St_{i-1},\qquad
+ (X,t)\in(\R/\Z)^n\times[0,1]^n ,
+\]
+where the $\epsilon_i$ are sufficiently small complex constants.
+All the $H(x_i)$ are regular on this family. Indeed the nearest
+possible poles below and above the real axis are $-ma-S$ and $ma+T$
+modulo one, respectively, by the gamma product. For small
+$\|\eta\|_\infty$ and smaller $|\epsilon_i|$ no others can occur.
+At the lower pole the imaginary part forces $t_i$ close to zero
+and $t_{i-1}$ close to one, so the real part puts $X_i$ near $-ma$.
+Then $\eta(X_i)+\Im\epsilon_i>0$, impossible at that pole.
+The upper pole is excluded by the opposite sign near $ma$.
+The neighborhoods here may be fixed before scaling $\eta$ down.
+
+Let $F_l$ be the face $t_{l+1}=\cdots=t_n=0$, oriented by
+$dX_1\wedge\cdots\wedge dX_n\wedge dt_1\wedge\cdots\wedge dt_l$.
+By the finite rank expansion of \cite[Section~4]{Sextic} and
+\eqref{eq:cyclic-differences},
+\[
+  \int_{F_0}\Delta_1\cdots\Delta_n\Omega
+       =\left(\frac{2\pi i}{\lambda-1}\right)^n\tr(M^n).
+\]
+Indeed, at $\epsilon=0$ the product on the right of
+\eqref{eq:cyclic-differences} is the cyclic product of the
+unnormalized integral kernels with input $x_i$ and output $x_{i+1}$.
+Expanding the finite sum and integrating in each coordinate gives
+the trace. Small independent displacements preserve the integral
+by holomorphy near the original product contour and real periodicity
+of the product. The divisor cancellations above ensure this
+holomorphy even at coincident kernel poles.
+
+Choose $\epsilon$ arbitrarily small so that every intersection of
+any subset of the $D_i$ is transverse on every open face of the
+parameter cube, including its interior and all corner strata, with
+all $X$ variables retained. To see existence, on each such stratum
+consider the map to $(\C/\Lambda)^J$ given by $(u_i\bmod\Lambda)_{i\in J}$,
+with $\epsilon$ varying in an open ball in $\C^n$. It is a submersion
+in $\epsilon$ alone. Sard's theorem for the projection of its zero
+set to that ball gives the assertion for almost every $\epsilon$,
+simultaneously for the finitely many strata and subsets $J$.
+In particular the full intersection misses the entire boundary.
+
+\paragraph{Successive residues.}
+Write $D^{(l)}=D_1\cap\cdots\cap D_l$, with the empty intersection
+the ambient space. Give its inverse image on any oriented face the
+orientation with the complex normals first, in the order
+$u_1,\ldots,u_l$. Write $\operatorname{Res}_{[l]}$ for the
+coefficient obtained by putting the factors
+$du_i/(u_i-p_i)$, $1\le i\le l$, first in this same order
+near a lift $u_i=p_i\in\Lambda$, then restricting to $D^{(l)}$.
+Set
+\[
+ I_l=\int_{F_l\cap D^{(l)}}
+   \operatorname{Res}_{[l]}\big(\Delta_{l+1}\cdots\Delta_n\Omega\big).
+\]
+Here and below the intersections with faces denote inverse images.
+The displayed residual form is regular on this chain. All the
+translations in it take points to the closed cube, and all
+remaining kernel divisors have been cancelled.
+
+For $0\le l<n$ put $j=l+1$. On $F_j\cap D^{(l)}$ use the form
+\[
+  \alpha=\operatorname{Res}_{[l]}
+                  \big(\Delta_{j+1}\cdots\Delta_n\Omega\big).
+\]
+It is a meromorphic top form on the complex manifold $D^{(l)}$
+near the chain, closed off its only possible pole there, a simple
+pole on $D_j$. Opposite faces $t_i=0,1$ for $i\le l$ cancel in
+the boundary integral of $\alpha$. Indeed translation by $b_i$
+identifies them preserving the normal coordinates up to constants,
+and $\Delta_i\alpha=0$ on the lower face as a meromorphic form,
+since $\Delta_i$ removes the $D_i$ pole before taking residues.
+The two faces $t_j=0,1$ together contribute $(-1)^{n+l+1}I_l$.
+The upper face has sign $(-1)^{n+l}$ from the last parameter
+$t_j$, whereas the difference in $I_l$ takes lower minus upper.
+Removing the $2l$ real normal directions does not change this sign.
+
+Apply Stokes' theorem after deleting
+$\operatorname{dist}(u_j,\Lambda)<\rho$ for small $\rho>0$.
+This deletion respects all paired faces. By transversality on
+every stratum one can use $w=u_j-p_j$ as two real coordinates
+on the chain near the pole, together with the local boundary
+coordinates and coordinates along the intersection. In particular
+the simple pole is locally integrable on each outer face that
+meets it. The inner boundary has the negative angular orientation
+first, followed by the orientation on $F_j\cap D^{(j)}$.
+Writing $\alpha=(dw/w)\wedge\gamma$ locally with $\gamma$ regular
+shows that its integral there tends to $-2\pi i I_j$. These
+coordinate computations apply up to all corners by the same
+transversality, and a partition of unity gives the limit on the
+compact chain. We obtain
+\[
+  (-1)^{n+l+1}I_l=2\pi i I_{l+1},\qquad
+  I_0=(-1)^{n(n-1)/2}(2\pi i)^n I_n .
+\]
+
+At a full intersection the real orientation sign is
+$(-1)^{n(n-1)/2}$. Indeed at $\eta=0$ the Jacobian of
+$(X,t)\mapsto x$ with all real parts first and then all imaginary
+parts has determinant $(\Im T)^n-(\Im S)^n>0$. This persists for
+small $\|\eta\|_{C^1}$. Interleaving real and imaginary parts gives
+the stated sign, and the complex linear change $x\mapsto u$
+preserves real orientation. The full residue of $\Omega$ is
+$\prod_i\psi(u_i)H(x_i)/(\lambda^n-1)$ by the complex determinant.
+Thus the two orientation signs cancel, giving
+\begin{equation}\label{eq:cyclic-intersections}
+ \boxed{\displaystyle
+ \tr(M^n)=\frac{(\lambda-1)^n}{\lambda^n-1}
+       \sum_{\substack{(X,t)\in(\R/\Z)^n\times(0,1)^n\\
+                        u_i\in\Lambda\ \text{for all }i}}
+           \prod_{i=1}^n\psi(u_i)H(x_i) .}
+\end{equation}
+
+\section{The cyclic labels and their weights}\label{sec:cyclic-labels}
+
+Write $\mathcal O=\mathcal O_K$ and use the fractional ideal
+\[
+ L=\Z+\Z T+\Z S=T\mathcal O,\qquad
+ D_n=\lambda^n-1,\qquad \mathcal D_n=D_n^{-1}L/L .
+\]
+The lattice identity and $\mathfrak q=(\lambda-1)$ are proved in
+\cite[Section 9]{Sextic}. The three coordinates in the basis
+$(1,T,S)$ below are rational coordinates in $K$. Fix $n\ge2$,
+reindex the coordinates cyclically from $0$ to $n-1$, and put
+\[
+ x_i=c(X_i)+t_iT-t_{i-1}S,\qquad u_i=\lambda x_i-x_{i+1},
+ \qquad X_i\in\R/\Z,\quad 0\le t_i\le1 .
+\]
+As usual $c(X)=X+i\eta(X)$ is taken on real lifts. Changing the
+lifts preserves the simultaneous conditions $u_i\in\Lambda$.
+
+\subsection{One point per residue class}
+
+For sufficiently small generic displacements of the contour the
+simultaneous intersections are interior and are indexed, with
+multiplicity one, by
+\begin{equation}\label{eq:cyclic-label}
+ d\in\mathcal O/D_n\mathcal O,\qquad
+ w=Td/D_n\bmod L,\qquad x_i\equiv w_i=\lambda^i w\bmod L.
+\end{equation}
+In particular their number is $|N_{K/\Q}(D_n)|$. At each point,
+writing $d_{19}$ for reduction at $\mathfrak q$, the product of
+the kernel residues is
+\begin{equation}\label{eq:cyclic-residue}
+ \prod_i\psi(u_i)=\zeta^{r d_{19}} .
+\end{equation}
+
+Indeed, telescoping gives
+\[
+ D_n x_0=\sum_i\lambda^{n-1-i}u_i .
+\]
+Thus $x_i\in K$ at an intersection and \eqref{eq:cyclic-label}
+is necessary. If $u_i=b_i+e_iT$, its contribution to $d_{19}$
+is $-10b_i+e_i$ since
+$1/T=-(\lambda^2+8\lambda+20)\equiv-10\bmod\mathfrak q$.
+This proves \eqref{eq:cyclic-residue}.
+
+Conversely, start with $d$ and first set $\eta=0$ and $\epsilon=0$.
+The $S$-coordinate of $\lambda w_i$ is the negative of the
+$T$-coordinate of $w_i$ modulo one. Consequently there are
+unique $X_i^0,\theta_i\in\Q/\Z$ with
+\[
+ w_i=X_i^0+\theta_i T-\theta_{i-1}S\bmod L .
+\]
+Choose any lifts $t_i^0\in[0,1]$ of $\theta_i$ and put
+$x_i^0=X_i^0+t_i^0T-t_{i-1}^0S$. Then
+$\lambda x_i^0-x_{i+1}^0\in L$ has zero $S$-coordinate,
+so belongs to $\Lambda$. Explicitly its two coordinates are
+\[
+ X_i^0-X_{i+1}^0-t_i^0,\qquad
+ 19X_i^0-8t_i^0-t_{i-1}^0-t_{i+1}^0 .
+\]
+For $n=2$ the last two terms use the same parameter twice.
+
+These are all the undisplaced intersections. Indeed for arbitrary
+real $X,t$ the same formulas give the coefficients in the real basis
+$(1,T)$ of $\C$. They must be integers at a solution. The real map
+is invertible by the two Jacobians computed above, and its matrix
+is integral, so all $X,t$ are rational before we use the three
+coordinates in $K$. To see the effect
+of a displacement, take $\eta$ smooth and constant near each of
+the finitely many $X_i^0$, negative near $ma$ and positive near
+$-ma$ for $m\in A$. Write $\rho=\Im S/\Im T\in(0,1)$. Near any
+of the points above the complex tuple $x^0$ remains fixed, since
+$u$ is locally fixed in $\Lambda^n$ and the complex linear map
+$x\mapsto u$ has determinant $D_n$. The exact changes in the
+parameters are given by
+\begin{align*}
+ \Delta t_i&=-\frac{\sum_{j=0}^{n-1}\rho^j\eta(X_{i-j}^0)}
+                    {(1-\rho^n)\Im T},\\
+ \Delta X_i&=-\Re T\,\Delta t_i+\Re S\,\Delta t_{i-1}.
+\end{align*}
+Indeed these solve $x_i=x_i^0$ by imaginary and real parts.
+The real linear system is nonsingular, so the intersections are
+transverse. Compactness excludes other intersections as the
+displacement tends to zero, since on bounded lifts only finitely
+many tuples $u$ are possible.
+
+Take heights of equal small absolute value at all these centers.
+In fact $\rho=|\lambda|^{-2}$ is the real root of
+$x^3+7x^2+12x-1$ and is less than $1/2$. Thus the first summand
+dominates and $\Delta t_i$ has sign opposite to $\eta(X_i^0)$.
+At each $\theta_i=0$ the
+unique surviving lift is $t_i^0=0$ for $\Delta t_i>0$ and
+$t_i^0=1$ for $\Delta t_i<0$. Smallness keeps every other parameter
+in the interior. This proves the claimed bijection, including
+points with several coordinates on walls. With these heights fixed,
+take the generic $\epsilon_i$ of Section~\ref{sec:cyclic-stokes}
+much smaller still. The finite set of solutions is separated from
+the boundary, so their lifts persist and their complex coordinates
+remain fixed.
+
+\subsection{The edge products}
+
+Use the oriented edge logarithms $E^L_y$ of
+\cite[Section 2]{Sextic}. Write $R_0=(0,-1,0)$ and
+$gR=R\circ\lambda^{-1}$, so $gR_0=(0,0,1)$. Define
+\begin{align*}
+ V_{n,R}(y)&=\exp\left(-\sum_{i=0}^{n-1}
+         E^L_y(g^i R,g^{i+1}R)\right),\\
+ P_{n,A,R}(w)&=\prod_{m\in A}
+       \frac{V_{n,R}(w+ma)}{V_{n,R}(w-ma)},\qquad
+ P_{n,A}=P_{n,A,R_0}.
+\end{align*}
+Thus $V_{n,R_0}=V_n$ by the strip convention in \cite[Section 2]{Sextic}.
+Define
+\[
+ j'=\begin{cases}-j&j\in -A\bmod19,\\j&\text{otherwise},\end{cases}
+ \qquad h_j(A)=H_A(j'a).
+\]
+For the intersection labelled by $w$ the weight apart from the
+kernel residues is
+\begin{equation}\label{eq:cyclic-gamma}
+ \prod_i H_A(x_i)=
+ \begin{cases}
+ h_j(A)^n,&w=ja\bmod L,\\
+ P_{n,A}(w),&w\notin(\Z a+L)/L .
+ \end{cases}
+\end{equation}
+
+To prove this, choose first all $0<t_i^0\le1$. The strip for
+$(R_0,gR_0)$ takes the $T$-coordinate in $(-1,0]$ and the
+$S$-coordinate in $[0,1)$. Its unique representative modulo
+$\Z$ for $w_i\pm ma$ is $v=x_i^0+S-T\pm ma$, giving
+$\exp(-E^L_{w_i\pm ma}(R_0,gR_0))=\Gamma(T+v)$.
+Transport of the $i$th edge by $\lambda^{-i}$ gives the shift
+$\lambda^{-i}w\pm ma$, since $\lambda ma\equiv ma\bmod L$.
+The exponents $-i$ permute the indices modulo $n$, hence the
+product for these lifts is $P_{n,A}(w)$.
+
+At a wall, changing $t_i^0$ from zero to one replaces the two
+affected arguments $x_i^0,x_{i+1}^0$ by
+$x_i^0+T,x_{i+1}^0-S$. The ratio of the two products is
+$f_A(\lambda x_i^0)/f_A(x_{i+1}^0)$ by the gamma shifts, using
+$\lambda S=T$ and ellipticity. It equals one if both values
+are finite and nonzero. Any exception requires
+$x_{i+1}^0\equiv\pm ma\bmod\Lambda$ and hence
+$w\equiv\pm ma\bmod L$. The gamma factors themselves can have a
+zero or pole on the closed strip of arguments $x_i^0+S$ only at
+$\pm ma$ or $T+S\pm ma$ modulo $\Z$, again forcing such a label.
+This proves independence of the lifts for all nonconstant orbits.
+
+The constant orbits are exactly $w=ja$, since
+$(\lambda-1)^{-1}L/L$ has order nineteen and contains all these
+shifts. Now $X_i^0=ja$ and all $\theta_i=0$. All surviving lifts
+are zero for $\eta(ja)<0$ and one for $\eta(ja)>0$.
+The respective products are $H_A(ja)^n$ and
+$H_A(ja+T-S)^n=H_A(-ja)^n$. Away from $\pm A$ the two values
+agree by the shifts and $f_A(ja)=f_A(\lambda ja)$.
+The prescribed signs at $\pm A$ therefore give exactly the first
+line of \eqref{eq:cyclic-gamma}. In contrast, the half-open strip
+always gives $P_{n,A}(ja)=H_A(-ja)^n$.
+
+For $n=2$ write $w=kU+ja$ with $U=(4+T+S)/7$.
+Here $d=(9+10\lambda)k+(1+\lambda)j$ modulo $D_2$, so
+$d_{19}=2j$ and $d_7=-k$ at $\mathfrak l=(1+\lambda)$.
+These residues exhaust the $133$ labels. For $1\le k\le6$
+the parameters before displacement are $k/7,1-k/7$, and the
+two gamma arguments modulo $\Z$ are $kU+ja,T+S-kU+ja$.
+Reflection gives the paired term $B_{k,j}(A)$ of \cite[Section 3]{Sextic}.
+For $k=0$ the mixed corners disappear and the answer is
+$h_j(A)^2$, recovering the two kinds of terms of
+\cite[Section 5]{Sextic}.
+
+\section{A recurrence with integral differences}\label{sec:recurrence}
+
+Write $\chi$ for the quadratic character modulo nineteen, extended
+by zero. Put $e_0=1$, $e_j=X^{-1}$ for $\chi(j)=1$ and
+$e_j=X/\lambda$ for $\chi(j)=-1$. By \cite[Sections 3 and 7]{Sextic}
+we have
+\[
+ r_{A,j}=\frac{h_j(A)}{\alpha_A}
+  =\prod_{m\in A}\frac{e_{m-j'}}{e_{-m-j'}},\quad
+ t_{A,r}=\frac{\sum_j\zeta^{rj}r_{A,j}}{\lambda-1},
+ \qquad
+ \Delta_A=\lambda^{-6}\Big/\prod_{m,l\in A}e_{-m-l}.
+\]
+The product is over ordered pairs. The rows $r_{A,j}$ are even in
+$j$ by the constant-orbit calculation. Write $B_{A,r}$ for the
+three-dimensional matrix of $M/((\lambda-1)\alpha_A)$ on its image.
+Its characteristic polynomial for $r\ne0$ is
+\begin{equation}\label{eq:cubic}
+  x^3-t_{A,r}x^2+\lambda\Delta_A t_{-A,r}x-\Delta_A.
+\end{equation}
+Indeed the first trace and determinant of \cite[Theorem 3]{Sextic}
+give $t_{A,r}$ and $\Delta_A$. The inverse is similar to
+$\lambda B_{-A,r}^{\,t}$ since $\alpha_A\alpha_{-A}=1$.
+This gives the middle coefficient.
+
+\begin{proposition}\label{pr:spec}
+For $A=\pm(1,1,-2)$ and $19\nmid n$ we have
+\begin{equation}\label{eq:spectrum}
+ S_n(A)=\frac{\lambda^n-1}{19}\sum_{r=1}^{18}
+ (1-\zeta^{-3rn})\tr(B_{A,r}^n)-r_{A,0}^n+r_{A,3}^n .
+\end{equation}
+Extending $S_n$ by this formula to all positive $n$, we have
+$S_n\in\cO_E$ and $\iota S_n(A)=S_n(-A)$ for the nonidentity
+$\iota\in\operatorname{Gal}(E/K)$.
+\end{proposition}
+\begin{proof}
+For $w=z+ja$ as in Section 1 its label in
+\eqref{eq:cyclic-label} satisfies $d_{19}=nj$, since
+$D_n z/T\in\mathfrak q$ and $D_na/T=C_n$. By
+\eqref{eq:cyclic-intersections} and \eqref{eq:cyclic-gamma},
+$(\lambda^n-1)\tr(B_{A,r}^n)$ is the Fourier sum with
+weights $\zeta^{rnj}$ of the normalized products, with $r_{A,j}^n$
+at $z=0$. Project onto the difference of $j=0$ and $j=3$.
+The coefficient of the unavailable trivial character vanishes.
+Subtract the two constant terms to obtain \eqref{eq:spectrum}.
+The first trace gives the same formula at $n=1$.
+
+The roots of \eqref{eq:cubic} are units in the ring of algebraic
+integers. This is immediate away from $\mathfrak q$. Above
+$\mathfrak q$ normalize the valuation by $v(19)=1$.
+We have $v(\lambda-1)=1$ and $v(X-1)\ge1/2$ by the quadratic
+equation, since its trace is $2\bmod\mathfrak q$. Modulo
+$\lambda-1$ we get
+\[
+ r_{A,j}\equiv1-(X-1)\sum_{m\in A}
+       \big(\chi(m-j)+\chi(m+j)\big).
+\]
+The sum is even, absorbing the choice of $j'$. In $\F_{19}$ it is
+a polynomial in $j$ of degree at most six. Indeed $\chi(c)=c^9$
+there, odd powers of $j$ cancel, and the degree-eight coefficient
+is $18\sum m=0$. Its Fourier sum at $r\ne0$ has valuation at least
+$12/18$. Expand $\zeta^{rj}$ in $\zeta-1$ using nonnegative lifts.
+The coefficients up to degree eleven vanish modulo nineteen after
+summation, by the power sums in $\F_{19}$ for degrees below eighteen.
+As $v(\zeta-1)=1/18$ and the constant row has zero Fourier
+sum, $1/2+12/18>1$ proves integrality of $t_{A,r}$.
+The determinant is a unit. Also $(\lambda^n-1)/19$ is integral
+at these places, giving the assertion there for $S_n$.
+
+For descent and the other places use the group algebra
+$\cO_E[1/(\lambda-1)][U]/(U^{19}-1)$. In \eqref{eq:cubic}
+replace $\zeta^r$ by $U$ and form the $n$th Newton power sum.
+Its coefficient at zero minus that at $3n\bmod19$ equals the
+Fourier sum in \eqref{eq:spectrum} divided by nineteen. This
+proves descent and cancels the denominator even at the other
+primes over nineteen. Finally $\iota(X)=\lambda/X$ interchanges
+$e_j,e_{-j}$, carrying $r_{A,j}$ to $r_{-A,-j}$ and $\Delta_A$
+to $\Delta_{-A}$. Evenness gives the assertion.
+\end{proof}
+
+\subsection{The generating series and its Witt coordinates}
+Suppress $A$ in the indices and let
+$\mathscr F(t)=\exp(\sum_{n\ge1} S_nt^n/n)$. Write
+$D_r(t)=\det(1-t B_{A,r})$, $\xi_r=\zeta^{-3r}$. Taking formal
+logarithms gives
+\begin{equation}\label{eq:series}
+ \mathscr F(t)^{19}=
+ \left(\frac{1-r_{A,0}t}{1-r_{A,3}t}\right)^{19}
+ \prod_{r=1}^{18}
+ \frac{D_r(t) D_r(\lambda\xi_rt)}
+      {D_r(\lambda t)D_r(\xi_rt)}.
+\end{equation}
+The product descends to $E(t)$ since the automorphisms over $E$
+permute its factors. Its expansion is integral by the root calculation.
+Taking the formal nineteenth root with constant term one gives
+$\mathscr F\in1+t\cO_E[1/19][[t]]$.
+In the unique factorization
+$\mathscr F=\prod_{n\ge1}(1-W_nt^n)^{-1}$ the next $W_n$ is
+obtained by removing earlier factors and reading the coefficient
+at $t^n$. Thus $W_n$ is integral away from nineteen. Logarithmic
+differentiation gives exactly the recursion in Section 1. At all
+primes over nineteen this recursion proves integrality by induction
+when $19\nmid n$.
+
+There are two distinct obstructions to naive division. First,
+the recurrence \eqref{eq:cubic} gives, for $A=(1,1,-2)$,
+\[
+ S_4\equiv 2(1+\beta^2)\pmod{4\cO_E},\qquad
+ W_4=(S_4-2W_2^2)/4.
+\]
+The right side of the congruence is nonzero modulo four since
+$\cO_E\cap K=\Z[\beta]$. Second, even the corrected coefficients
+can have denominators at nineteen. For $Y=X^2/\lambda$ we have
+$r_{A,0}=Y^{-3}$, $r_{A,3}=Y^{-2}$, so
+$S_{19^k}=Y^{-3\cdot19^k}(Y^{19^k}-1)$ for $k\ge1$.
+At any place over nineteen away from $\mathfrak q$ this is a unit.
+Indeed $N_{E/K}(Y-1)=2+\beta^2$ generates $\mathfrak q$.
+With $v(19)=1$ we get
+\[
+ v(W_{19^k})=-(19^k-1)/18.
+\]
+For $k=1$ divide by nineteen. For $k>1$ the term with
+$d=19^i$ in the correction has valuation
+$i-(19^k-19^{k-i})/18$ for $1\le i<k$, strictly decreasing
+to a negative minimum at $i=k-1$. Division by $19^k$ proves
+the formula.
+
+\section{Separating the conjugates}\label{sec:conj}
+Put $A=(1,1,-2)$. Pair $r$ with $-r$ in \eqref{eq:spectrum}
+using evenness of the rows. For either sign of $A$ this leaves
+$27$ roots $\gamma$ of the cubics \eqref{eq:cubic},
+$r=1,\ldots,9$, with real weights
+\[
+  w_{r,n}=2-2\Re(\zeta^{3rn}),\qquad 1/10<w_{r,n}<4
+    \quad(19\nmid n).
+\]
+The following finite inequalities are certified by
+\path{verify_cyclic_growth.py}. Isolate the roots of $x^3-x-1$,
+select the one with negative imaginary part, and solve the quadratic
+of Section~1 with $|X^2/\lambda|>1$. Use these enclosures in
+\eqref{eq:cubic} and isolate all the roots, retaining the sign of
+the list and the character index. There is a unique pair of indices
+and a unique root there with
+\[
+  R=|\lambda\gamma_*|>11.63,\qquad (A,r)=( (1,1,-2),8).
+\]
+All other $53$ scaled moduli are less than $11.21$. All $54$
+unscaled moduli and the four constant row moduli for $j=0,3$
+are less than four. For the $216$ indices $2\le n<230$ prime
+to nineteen, direct interval evaluation of \eqref{eq:spectrum}
+and the divisor recursion gives
+\[
+ |S_n(A)-S_n(-A)|>8,\qquad
+ W_n(A)\ne W_n(-A),\qquad 4n|W_n(\pm A)|<R^n .
+\]
+The root enclosures use Acb at $320$ bits with isolation tolerance
+$10^{-50}$. Every inequality is strict on the computed balls.
+
+For $n\ge230$ divide \eqref{eq:spectrum} by $R^n/19$. In the
+difference between the two signs, the total absolute contribution
+apart from $\gamma_*$ in the scaled terms is less than
+\[
+ 212(11.21/11.63)^n+292(4/11.63)^n <1/20 .
+\]
+Indeed $212=4\cdot53$, $292=4\cdot54+19\cdot4$, and clearing
+denominators verifies the last inequality at $230$ with decreasing
+ratios thereafter. Hence for $19\nmid n$,
+\[
+ R^{-n}|S_n(A)-S_n(-A)|>1/380,\qquad
+ R^{-n}|S_n(\pm A)|<(4+1/20)/19.
+\]
+Inductively $n|W_n(\pm A)|/R^n<1/4$. In fact for the proper
+divisors $d=n/k\ge2$ the total cost in the normalized recursion
+for either sign is at most
+\[
+ \sum_{\substack{d\mid n\\2\le d<n}}\frac{d}{(4d)^{n/d}}
+ \ \le\ \frac{1}{16n}\sum_{k\ge2} k\,8^{2-k}
+ =\frac{15}{98n}<\frac{1}{6n}.
+\]
+This closes the induction and gives
+$n|W_n(A)-W_n(-A)|/R^n>1/380-1/(3n)>0$.
+
+Every element of $E$ outside $K$ generates $E$ over $\Q$.
+Indeed $E$ has no quadratic subfield by $E\cap K\Q^{\rm ab}=K$.
+For a second cubic subfield, the minimal polynomial of its generator
+would factor over $K$ as a linear and an irreducible quadratic factor.
+Thus $E$ would contain all three roots. A cyclic cubic already
+contradicts the intersection property and an $S_3$ splitting field
+contains a quadratic subfield. This proves both generation claims.
+For prime $n$ each nonzero $z\in\cZ_n$ has exact period $n$
+since the only fixed points in $\cD_n$ are the nineteen multiples
+of $a$. The products are invariant under $\lambda$ by reindexing,
+so division by $n$ gives the asserted orbit sum. At composite
+indices the Witt correction is arithmetic and we do not identify
+it with a sum over points of exact period.
+
+\begin{corollary}
+The series $\mathscr F(t)$ for $A=(1,1,-2)$ has degree exactly
+nineteen over $E(t)$.
+\end{corollary}
+\begin{proof}
+At $t=1/(\lambda\gamma_*)$ the right side of \eqref{eq:series}
+has a pole of order two, from the indices $8,-8$. The two
+corresponding numerator factors have nontrivial phases
+$\xi_{\pm8}$ and all other candidates have different moduli.
+Thus a nineteenth root has valuation $-2/19$ there. The ramification
+index is divisible by nineteen even over $\C(t)$, proving the claim.
+\end{proof}
+
+\section{Comparison with smoothed paths}\label{sec:cyclic-smoothing}
+
+Let $\mathfrak a=(b)$ have prime norm $p\nmid6N(D_n)$,
+with $b$ positive at the real place. Put $L'=b^{-1}L$ and
+$R_b=R_0\circ b$, where $b$ acts by multiplication. A good edge has primitive rows on $L$, integral on $L'$, negative
+on the positive real kernel ray of the complex embedding, with
+primitive common period on $L$ generating $L'/L$ after division by $p$.
+For $y\in\mathcal D_n$ let $\mathcal B_{n,b}(y)$ be the product of
+\[
+ J_y(R,R')=\exp\big(E^{L'}_y(R,R')-pE^L_y(R,R')\big)
+\]
+along a good path from $R$ to $g^nR$ in the sense of
+\cite[Section 9]{Sextic}. The path argument there applies
+because $\lambda^ny\equiv y\bmod L$. In particular the product
+is independent of the path and the starting row. The sequence
+$R_b,gR_b,\ldots,g^n R_b$ is such a path. Indeed the first
+pair on $L'$ is transported by $b$ to $(R_0,gR_0)$ on $L$,
+and $1/b$ generates $L'/L$ since $1/T$ has norm supported at
+nineteen. Its common primitive period on $L$ is $p/b$.
+The rows remain primitive on $L$, since a vector of $L'$ with
+row value one can be altered by a multiple of $1/b$ to lie in $L$.
+All translates inherit these properties. Thus
+\begin{equation}\label{eq:cyclic-smoothed-path}
+ \mathcal B_{n,b}(y)=
+       V_{n,R_b}(y)^p/V_{n,R_0}(by).
+\end{equation}
+
+Put $s=b\bmod\mathfrak q$ and $(s_*F)(t)=F(t/s)$ for tables
+on $\F_{19}$. Consider any integer table $F$ with $\sum F=0$
+and $\sum t^k F(t)=0\bmod19$ for $k=1,2$. Define
+\[
+ \mathcal U_{n,F}(z)=
+  \zeta^{-13n\sum t^3 F(t)}\prod_{t\in\F_{19}} V_n(z+ta)^{F(t)} .
+\]
+Then for every $z\in\cD_n$,
+\begin{equation}\label{eq:cyclic-smoothed-ratio}
+ \boxed{\displaystyle
+ \prod_t\mathcal B_{n,b}(z+ta)^{F(t)}
+ =\frac{\mathcal U_{n,F}(z)^p}{\mathcal U_{n,s_*F}(bz)}.}
+\end{equation}
+This concerns the half-open strip, independently of the corrections
+for constant orbits in the localization formula.
+
+\subsection{The triangle comparison}
+
+We show that the weighted product of
+$V_{n,R_b}(z+ta)/V_n(z+ta)$ with exponents $F(t)$ is independent
+of $z$. Work on the graph of primitive rows negative on the
+positive real kernel ray of the complex embedding, annihilating
+the column $1$ modulo nineteen. Edges join projectively
+distinct reductions. Both $g$ and multiplication by $b$ on
+rows preserve the reduction condition and distinctness, since
+$\lambda$ and $b$ are invertible modulo $19\mathcal O$ and
+preserve the line of $1$ in $L/19L$.
+Indeed $c\cdot1\equiv c_{19}\cdot1\bmod19L$ for
+$c\in\mathcal O$ because $19L=\mathfrak q$.
+
+Connect $R_0$ to $R_b$ by a path of at most two edges, inserting
+another projective class if necessary. For each of its $n$
+successive translates take the loop consisting of the translated
+path, the next edge on the $R_b$ side, the reverse of the next
+translated path, and the reverse edge on the $R_0$ side.
+In the sum of these loops the intermediate paths cancel.
+The first and last paths also cancel in the edge logarithms
+since $g^n$ preserves each shift $z+ta$ modulo $L$ under
+transport. Cone each loop separately to an unused projective
+class, possible since a loop uses at most six of the twenty
+classes. Choose its lift outside the finitely many rational spans
+of consecutive rows, by adding multiples of nineteen in the
+negative half-space and dividing by the content. This expresses
+the logarithm difference as a signed sum of nondegenerate
+triangle defects.
+
+For any such triangle the three primitive rays reduce modulo
+$19L$ to $h_i\cdot1$ with $h_i\ne0$. Put $(PH)(t)=H(t+1)$.
+By the box formula of \cite[Sections 2 and 9]{Sextic}, the
+weighted defect in units of $2\pi i$ is, up to orientation,
+the sum of $H(t)$ for points of $z+ta+L$ in the box
+$\sum_i[0,1)v_i/19$, where $v_i$ are the rays and
+$\prod_{i=1}^3(1-P^{h_i})H=F$ with $H$ of mean zero.
+For every $u$, $P^uF-F$ has zero sum and vanishing first three
+moments modulo nineteen by binomial expansion. By
+\cite[Section 2]{Wall}, $P^u H-H$ is integral. Thus $H(t)$ is
+constant modulo $\Z$. The total number of points is independent
+of $z$, being the index of the span of the $v_i/19$ in $L+\Z a$
+by the half-open convention. This proves independence after
+exponentiation.
+
+\subsection{Fixing the constant}
+
+By \eqref{eq:cyclic-smoothed-path} and $ba\equiv sa\bmod L$,
+the quotient of the two sides of \eqref{eq:cyclic-smoothed-ratio}
+is independent of $z$. Evaluate it at zero.
+By \cite[Theorem 2 and Section 9.3]{Sextic}, including $t=0$,
+\[
+ \Gamma(T+ta)/\Gamma(T)=\zeta^{13t^3+14t^2+12t}e_t,\qquad
+ \mathcal B_{n,b}(ta)/\mathcal B_{n,b}(0)=(e_t^p/e_{st})^n.
+\]
+Indeed each shift is fixed by $\lambda$ and the path at zero is
+defined even without an associated proper modulus.
+The moment conditions give $\mathcal U_{n,F}(0)=\prod_t e_t^{nF(t)}$,
+which proves \eqref{eq:cyclic-smoothed-ratio} exactly.
+
+\subsection{Passage to a defining edge}
+
+For clarity, let $y\in\mathcal D_n$ have proper denominator ideal
+$\mathfrak f=\{c\in\mathcal O:cy\in L\}$. Choose a representative
+$y$ positive at the real place and put
+$\mathfrak b=(y)\mathfrak f L^{-1}$. By the definition of the
+denominator, $\mathfrak b$ is integral and coprime to
+$\mathfrak f$, and $\mathfrak f\mathfrak b^{-1}=y^{-1}L$.
+Let $\epsilon_{\mathfrak f}$ generate the positive units
+congruent to one modulo $\mathfrak f$, with real value below
+one. Write $\lambda^n=\epsilon_{\mathfrak f}^{e_y}$, possible
+since $D_n y\in L$.
+
+If no negative unit is congruent to one modulo $\mathfrak f$,
+take $q_{\mathfrak f}=\min(\mathfrak f\cap\Z_{>0})$ and
+$h=\nu/q_{\mathfrak f}$ admissible as in \cite[(2.9)--(2.10)]{BCG}.
+In particular $h\equiv1\bmod\mathfrak f\mathfrak b^{-1}$ and
+$\nu/p$ generates the quotient of the enlarged lattice by the original.
+Here $p\nmid N(\mathfrak f)$ as $\mathfrak f$ divides $(D_n)$. Then
+\[
+ \mathcal B_{n,b}(y)=
+ \Gamma_{\mathfrak a,h}(\mathfrak f\mathfrak b^{-1})^{e_y}.
+\]
+Indeed multiplication by $y$ takes the two defining lattices to
+$L,L'$ and the admissible shift to $y$ modulo $L$. The two
+defining rows kill the admissible element, whose image divided
+by $p$ generates $L'/L$. Thus they give a good edge, and their
+strip representatives are translated unchanged by the admissible
+shift, as in \cite[Section 9]{Sextic}. Repeating this edge by
+transport under $\epsilon_{\mathfrak f}$ gives a path to $g^nR$.
+Each factor is unchanged since $\epsilon_{\mathfrak f}y\equiv y
+\bmod L$.
+
+In the remaining case $\mathcal B_{n,b}(y)=1$. To prove this,
+use good paths whose rows have nonintegral value on $y$.
+Such rows exist in every allowed projective class at $p$.
+Indeed the additive order $m>1$ of $y$ modulo $L$ is coprime
+to $p$. Prescribe the class at $p$ and a row modulo $m$ whose
+pairing with $my$ is nonzero modulo $m$. Lift by the Chinese
+remainder theorem into the required open half-space and divide
+by the content. The class at $p$ is unchanged projectively, and a
+nonintegral value remains nonintegral. Two distinct projective
+classes give a good edge, so any two such rows can be connected.
+On every such edge both lattices are free of walls at $y$, and
+$E^{L}_{-y}=-E^{L}_{y}$ and likewise for $L'$ by reflection
+\cite[Section 2]{Sextic}. If $2y=0\bmod L$, the logarithms vanish.
+Otherwise $\beta$ generates the positive units by
+\cite[Section 9]{Sextic}. The negative congruent unit implies that
+$-1$ belongs to the subgroup generated by $\beta$ modulo $\mathfrak f$.
+The order of $-1$ there is two, so $\beta$ has order $2d$ dividing $9n$,
+and $\beta^dy\equiv-y\bmod L$. Take a path as above from $R$
+to $R\circ\beta^d$. Concatenate its successive translates by
+precomposition with $\beta^d$, for $9n/d$ copies in all.
+The endpoint is $R\circ\beta^{9n}=g^nR$. Consecutive copies give
+reciprocal factors by transport and reflection. Their number is
+even, proving the assertion.
+
+\section{Two auxiliary primes of the same norm}\label{sec:pair}
+
+Suppose $19\nmid n$ and $20\nmid n$. Then $C_n$ is coprime to
+nineteen. Indeed $\cO=\Z[\lambda]$ and modulo nineteen the minimal
+polynomial factors as $(x-1)(x^2+8x+1)$. The quadratic is irreducible
+and $x^{10}=-1$, $x^4\ne1$ in the quadratic quotient, so the order
+is twenty. At $\mathfrak q$ use $C_n\equiv n$.
+
+Choose two elements $b_0,b_1$ positive at the real place with
+\[
+ N(b_0)=N(b_1)=p,\qquad
+ b_0\equiv b_1\equiv1\bmod C_n,\qquad
+ (b_0,b_1)\equiv(1,2)\bmod\mathfrak q
+\]
+for a rational prime $p\nmid6N(D_n)$. Here is an existence
+argument. Let $M$ be the normal closure of $K$, with group $S_3$.
+The prime $\mathfrak q$ is inert in $M/K$ by the factorization
+above. Write $\mathfrak Q$ for the prime above it and choose
+$\tau$ moving $\mathfrak Q$.
+Require $\pi\equiv1$ at $\mathfrak Q$ and modulo every conjugate
+of $(C_n)\cO_M$, and prescribe a residue of norm two from
+$\F_{19^2}$ to $\F_{19}$ at $\tau^{-1}\mathfrak Q$. These are
+compatible by the coprimality just proved. The prime ideal theorem
+in ray classes gives a generator $\pi$ of a degree-one prime in
+these congruence classes. Indeed choose a principal representative
+by the Chinese remainder theorem and take primes in its ray class.
+The field $M$ is totally imaginary, and primes of higher degree
+have density zero. Avoid the finitely many excluded rational primes.
+Now take $b_0=N_{M/K}\pi$ and $b_1=N_{M/K}(\tau\pi)$.
+These norms are positive at the real place and have the desired
+residues. Their ideals are distinct since positive units reduce to
+squares at $\mathfrak q$ and two is a nonsquare.
+
+For $j=0,3$ set $F_j=\sum_{m\in A}(\mathbf1_{j+m}-\mathbf1_{j-m})$
+with point masses indexed by $\F_{19}$. Then $F_j(0)=0$ and its
+moments in degrees zero through two vanish modulo nineteen by
+$\sum m=0$. Its third moment is $2\sum m^3$. Thus
+$\mathcal U_{n,F_j}(z)=\alpha_A^{-n} P_{n,A}(z+ja)$.
+Solve
+\[
+  (1-2_*)G_j=F_j,\qquad \sum_t G_j(t)=0 .
+\]
+An integral solution is obtained by taking successive partial sums
+on $\F_{19}^{\times}$, one cycle under doubling, then setting
+$G_j(0)$ to make the total zero. Its first and second moments
+vanish modulo nineteen since neither $2$ nor $4$ is one.
+Apply \eqref{eq:cyclic-smoothed-ratio} twice at $0\ne z\in\cZ_n$.
+Since both $b_i z\equiv z\bmod L$, the identical $p$th powers cancel,
+giving
+\begin{equation}\label{eq:two-primes}
+ \boxed{\displaystyle
+ \alpha_A^{-n} P_{n,A}(z+ja)=
+ \prod_{t\in\F_{19}}\left(
+ \frac{\mathcal B_{n,b_1}(z+ta)}{\mathcal B_{n,b_0}(z+ta)}
+ \right)^{G_j(t)}.}
+\end{equation}
+For $t=0$ the denominator ideal is $\mathfrak f_z\mid(C_n)$,
+proper since $z\ne0$. For $t\ne0$ it is $\mathfrak f_z\mathfrak q$
+by the direct sum in Section 1. Thus every path factor is a power
+of an actual smoothed value or is one by Section~\ref{sec:cyclic-smoothing}.
+At each prime dividing $\mathfrak f_z$ the order of $\lambda$
+divides $n$ and exceeds one. When $n$ is prime it equals $n$,
+so the residue field has at least $n+1$ elements. This completes
+the proof of Theorem~\ref{th:main}.
+
+\paragraph{Example at $n=3$.}
+Here $(C_3)=(109,\beta-26)$, with $\lambda\equiv45$ and $\beta$
+of order $27$. Hence both types of denominator have $e_y=1$.
+One can take
+\[
+ b_0=24+37\beta-20\beta^2,\quad
+ b_1=2-33\beta+34\beta^2,\qquad p=48661.
+\]
+There are $108$ nonzero choices of $z$ and the $36$ orbit
+representatives suffice for $W_3$. Formula~\eqref{eq:two-primes}
+evaluates the sum in Section 1 using only the two auxiliary ideals.
+
+\section{Reproducing the calculations}\label{sec:checks}
+Run in this directory with Python 3 and \texttt{python-flint} 0.9.0.
+\begin{verbatim}
+python3 -BO verify_cyclic_differences.py
+python3 -BO verify_cyclic_growth.py
+python3 -IBO verify_cyclic_labels.py
+python3 -BO verify_cyclic_trace.py
+\end{verbatim}
+The first two use the phase exponents of \path{verify_sextic_elimination.py}.
+The first keeps the denominator $(\lambda-1)^n$ until after
+coefficient extraction in the group algebra and works with six
+integer coefficients in $\Z[\beta]+\Z[\beta]X$. It checks the
+congruence at four, $W_3$, the auxiliary primes, the smoothing
+tables, and integrality and conjugation through index $35$ away
+from multiples of nineteen. The second certifies the inequalities
+of Section~\ref{sec:conj}.
+
+The last two are independent tests. The third enumerates all
+labels through $n=5$ and computes the wall orbits through $n=15$.
+At $n=7$ the point $S/2$ lies on three walls, requiring both
+kinds of lift. The fourth tests all $60$ unordered lists and $18$
+characters at $n=3$. It sums the gamma products at all $2071$
+labels directly and compares with the third Newton sum using the
+first trace, determinant and inverse before algebraic elimination.
+It uses $280$-bit Acb balls. For each of the two logarithmic
+series with argument $z$ or $T+S-z$, putting $\rho=|\e(z)|$
+for that argument, the bound past term $m$ is
+\[
+ \frac{\rho^{m+1}}{(m+1)(1-\rho)(1-|\e(T)|)(1-|\e(S)|)}
+   <10^{-52}.
+\]
+It requires overlap and an absolute discrepancy below $10^{-38}$
+in all $1080$ comparisons. These finite tests do not certify
+the general residue argument.
+
+\begin{thebibliography}{9}
+\bibitem{BCG} N.~Bergeron, P.~Charollois and L.~E.~Garc\'ia,
+\href{https://arxiv.org/abs/2311.04110}{Elliptic units for complex cubic fields}.
+\bibitem{Gray} T.~Gray,
+\href{https://arxiv.org/abs/2610.10365}{Cocycle relations and elliptic gamma values}.
+\bibitem{Base} Paper~14 companion, \emph{Elliptic gamma units
+for a ray class field of the cubic field of discriminant $-31$},
+\path{cubic_gamma_value.tex}.
+\bibitem{Sextic} Paper~14 companion, \emph{Elliptic gamma units
+for a cyclic sextic ray class field over the cubic field of
+discriminant $-23$}, \path{sextic_gamma_units.tex}.
+\bibitem{Wall} Paper~14 companion, \emph{Removing the auxiliary
+prime from cubic elliptic gamma products}, \path{wall_units.tex}.
+\end{thebibliography}
+\end{document}

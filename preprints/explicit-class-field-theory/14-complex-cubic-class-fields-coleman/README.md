@@ -4,6 +4,26 @@
 
 This directory is a self-contained source package (zero source-level dependencies on any other paper in this repository) for explicit class field theory over noncyclotomic complex cubic fields ($r_1 = 1, r_2 = 1$).
 
+## A fixed field from growing moduli
+
+[Cyclic traces of elliptic gamma products over the cubic field of discriminant $-23$](companions/cyclic_gamma_traces.pdf) · [LaTeX source](companions/cyclic_gamma_traces.tex)
+
+For $n\ge2$ prime to 19, [Theorem 1](companions/cyclic_gamma_traces.pdf#page=2) gives an algebraic integer generating the same degree-six field $E=K(\sqrt{\lambda-1})$ over $\mathbb Q$. It is a difference of two sums over periodic points of $\lambda=\beta^{-9}$. The proof compares successive residues with a cubic recurrence. The corresponding Witt coordinates also generate $E$. Direct division by $n$ fails at $n=4$.
+
+* For prime $n\ne19$ one term per orbit suffices. [Section 7](companions/cyclic_gamma_traces.pdf#page=11) uses two auxiliary prime ideals of the same norm to express the summands in smoothed elliptic gamma values. Every input modulus has a prime factor of norm at least $n+1$.
+* At $n=3$ there are 36 orbits, with moduli of norms 109 and 2,071. The [direct calculation](companions/verify_cyclic_trace.py) checks 1,080 instances of the third trace independently of the algebraic elimination.
+
+This research draft builds on the discriminant $-23$ companion below. The result concerns sums. Algebraicity of individual values at the new moduli remains open here. The proofs await external review and have no Lean formalization.
+
+Run with Python 3 and python-flint 0.9.0. The first and third scripts use only the standard library and local code.
+
+~~~bash
+python3 -BO companions/verify_cyclic_differences.py
+python3 -BO companions/verify_cyclic_growth.py
+python3 -IBO companions/verify_cyclic_labels.py
+python3 -BO companions/verify_cyclic_trace.py
+~~~
+
 ## Three elliptic gamma units at discriminant $-23$
 
 [Elliptic gamma units for a cyclic sextic ray class field over the cubic field of discriminant $-23$](companions/sextic_gamma_units.pdf) · [LaTeX source](companions/sextic_gamma_units.tex)
