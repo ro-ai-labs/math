@@ -112,69 +112,153 @@ def weights(p, t):
     print("PASS p=%d, degree %d, zero mass %s, branch power %d" % (p, n, mu[0], branch))
 
 
-def rank(a, p):
-    """Row reduction over the auxiliary residue field."""
-    row = 0
-    for i in range(len(a[0])):
-        for j in range(row, len(a)):
-            if a[j][i] % p:
-                break
-        else:
-            continue
-        a[j], a[row] = a[row], a[j]
-        b = a[row] = [(x*pow(a[row][i], -1, p)) % p for x in a[row]]
-        for k, v in enumerate(a):
-            if k != row and v[i]:
-                a[k] = [(x - v[i]*y) % p for x, y in zip(v, b)]
-        row += 1
-        if row == len(a):
-            break
-    return row
+class Cubic:
+    """Triples in F_p[x]/(x^3 - a*x^2 - b*x - c)."""
+
+    def __init__(self, p, a, b, c):
+        self.p = p
+        self.a, self.b, self.c = a, b, c
+        check(all((x**3-a*x*x-b*x-c) % p for x in range(p)), "irreducible cubic")
+
+    def add(self, x, y):
+        return tuple((u+v) % self.p for u, v in zip(x, y))
+
+    def scale(self, k, x):
+        return tuple(k*u % self.p for u in x)
+
+    def mul(self, x, y):
+        a, b, c = self.a, self.b, self.c
+        i, j, k = x
+        l, m, n = y
+        d4 = k*n
+        d3 = j*n + k*m + a*d4
+        return ((i*l+c*d3) % self.p, (i*m+j*l+c*d4+b*d3) % self.p,
+                (i*n+j*m+k*l+b*d4+a*d3) % self.p)
+
+    def power(self, x, k):
+        if k < 0:
+            check(x != ZERO, "nonzero denominator")
+            k %= self.p**3 - 1
+        y = ONE
+        while k:
+            if k % 2:
+                y = self.mul(y, x)
+            x = self.mul(x, x)
+            k //= 2
+        return y
 
 
-def branch_certificate():
-    from itertools import combinations, permutations
+ZERO, ONE, GEN = (0, 0, 0), (1, 0, 0), (0, 1, 0)
+
+
+def independence():
+    """Evaluate the group-ring matrix at an additive character of F_(19^3)."""
+    F = Cubic(19, 0, -1, 1)
+    K = Cubic(11, 8, -9, 1)
+    check(K.power(GEN, 19) == ONE, "order nineteen")
+    add, scale, mul, power = F.add, F.scale, F.mul, F.power
+    roots = [power(GEN, 19**i) for i in range(3)]
+
+    def character(z):
+        # Trace of GEN*z, using Tr(1)=3, Tr(GEN)=0, Tr(GEN^2)=-2.
+        a, _, c = mul(GEN, z)
+        return K.power(GEN, (3*a-2*c) % 19)
+
+    def parameters(t):
+        q = power(t, -1)
+        c = scale(pow(5, -1, 19), add(scale(4, ONE), scale(3, mul(t, t))))
+        u = power(add(t, scale(-1, c)), -1)
+
+        def Y(x):
+            return mul(u, add(x, scale(-1, c)))
+
+        b = Y(mul(q, c))
+        d = Y(mul(power(q, 3), add(c, scale(-1, t))))
+        source = []  # The 22[v] term vanishes in characteristic eleven.
+        for j, k in WEIGHTS.items():
+            y = power(add(ONE, power(t, j)), -1)
+            source.extend([(k, Y(add(ONE, scale(-1, y)))), (-k, Y(y))])
+        return q, b, d, source
+
+    params = [parameters(t) for t in roots]
+    points = sorted(((x, y) for x in range(-6, 7) for y in range(-6, 7)
+                     if abs(x-y) <= 6), key=lambda t: (sum(t), t[1]))
+    idx = {s: 2*j for j, s in enumerate(points)}
+    last = 2*len(points)
+    pivots = {}
+
+    def eliminate(row):
+        while row:
+            j = min(row)
+            a = row.pop(j)
+            if a == ZERO:
+                continue
+            if j not in pivots:
+                inv = K.power(a, -1)
+                pivots[j] = {k: K.mul(v, inv) for k, v in row.items() if v != ZERO}
+                return
+            for k, v in pivots[j].items():
+                row[k] = K.add(row.get(k, ZERO), K.scale(-1, K.mul(v, a)))
+
+    count = 0
+    for x, y in points:
+        l = mul(power(params[0][0], x), power(params[1][0], y))
+        for i, (dx, dy) in enumerate(((1, 0), (0, 1), (-1, -1))):
+            if (x+3*dx, y+3*dy) not in idx:
+                continue
+            count += 1
+            _, b, d, source = params[i]
+            row = {last+i: ZERO}
+            for k, t in source:
+                row[last+i] = K.add(row[last+i], K.scale(-k, character(mul(l, t))))
+            for r, v in ((0, ONE), (1, K.scale(-1, character(mul(l, b)))),
+                         (3, K.scale(-1, character(mul(l, d))))):
+                j = idx[x+r*dx, y+r*dy]
+                if i == 2:
+                    row[j] = row[j+1] = K.scale(-1, v)
+                else:
+                    row[j+i] = v
+            eliminate(row)
+    check(count == 264 and last+3 == len(pivots) == 257, "independent characters")
+    print("PASS 264 by 257 character matrix has rank 257 over F_(11^3)")
+
+
+def parallel():
+    from itertools import combinations
     p, zeta = 90641, 6373
     roots = [25765, 67169, 88348]
     check(all(p % j for j in range(2, isqrt(p)+1)), "auxiliary prime")
     check(all((t**3+t-1) % p == 0 for t in roots), "split")
     check(pow(zeta, 11, p) == 1 and zeta != 1, "eleventh root")
-    weights = [pow(2-t-t*t, -2, p) for t in roots]
-    def mons(n):
-        return [(i,j,n-i-j) for i in range(n+1) for j in range(n+1-i)]
-    q, d = mons(2), mons(4)
-    def mul(f, g):
-        return tuple(a+b for a,b in zip(f,g))
-    v = mons(1)
-    def quadratic(X, Y, w2):
-        f = {m:0 for m in q}
-        for i,x in enumerate(X):
-            for j,y in enumerate(Y):
-                f[mul(v[i], v[j])] += x*y
-        f[(0,0,2)] -= w2
-        return [[next((f[m] % p for m in q if mul(m,k)==n),0) for n in d]
-                for k in q]
+    weights = [pow(2-x-x*x, -2, p) for x in roots]
+    z = [pow(zeta, j, p) for j in range(11)]
+    t = 16*pow(11, -1, p) % p
+
+    def forms(j, d, sign):
+        u, v, w = [z[i*sign] for i in j]
+        a = t*pow(1+z[sign], -1, p) % p
+        b = t*pow(1+z[d*sign], -1, p) % p
+        inv = pow(u-v, -1, p)
+        return [((b-v*a)*inv % p, (v-w)*inv % p),
+                ((u*a-b)*inv % p, (w-u)*inv % p)]
+
     count = 0
-    for a,b in permutations(range(2,6),2):
-        for js in combinations(range(1,11),3):
-            pts = (0,)+js
-            if pts != min(tuple(sorted((x-j)%11 for x in pts)) for j in pts):
-                continue
-            rows = [[pow(zeta, j*u, p) for u in (1,-1,a,-a,b,-b)] +
-                    [16*pow(11,-1,p) % p] for j in pts]
-            check(rank(rows, p) == 4 and [r[:4] for r in rows] ==
-                  [[int(i==j) for j in range(4)] for i in range(4)], "pivots")
-            # Basis order for mons(1) is (Z,Y,X).
-            X = [[r[6],-r[5],-r[4]] for r in rows]+[[0,0,1],[0,1,0]]
-            forms = [v for i in range(3) for v in quadratic(X[2*i],X[2*i+1],weights[i])]
-            check(rank(forms, p) == 15, ("quartics", a,b,pts))
+    for j in combinations(range(11), 3):
+        for d in range(1, 11):
+            X, Y = forms(j, d, 1), forms(j, d, -1)
+            # X_i = r+s*x, Y_i = u+v*y. Eliminate xy = weights[2].
+            (a, b, c), (f, g, h) = [(r*v, s*u, weights[i]-r*u-s*v*weights[2])
+                                    for i, ((r, s), (u, v)) in enumerate(zip(X, Y))]
+            det = a*g-f*b
+            check(((c*g-h*b)*(a*h-f*c)-weights[2]*det**2) % p, ("pairs", j, d))
             count += 1
-    check(count == 360, "cases")
-    print("PASS", count, "four-zero exclusions modulo", p)
+    check(count == 1650, "parallel configurations")
+    print("PASS 1650 parallel-pair exclusions modulo 90641")
 
 
 if __name__ == "__main__":
     check_split()
-    branch_certificate()
+    independence()
+    parallel()
     for p, t in [(29, 3), (43, 5), (53, 17)]:
         weights(p, t)

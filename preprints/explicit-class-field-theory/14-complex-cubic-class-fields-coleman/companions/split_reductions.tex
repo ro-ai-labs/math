@@ -13,7 +13,6 @@
 \newcommand{\R}{\mathbb R}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
 \title{Reduction of the rational test series at split primes}
 \author{A companion to Paper 14}
 \date{Research draft, December 2026}
@@ -27,9 +26,16 @@ the cubic gamma value modulo $p$. Over $\overline{\F}_p(Z)$ the reduction genera
 Kummer extension of degree divisible by eleven. It has no pole
 or ramification above the evaluation point, yet averaging its
 values there gives $-5/11$ instead of the conjectural $1$.
-Outside finitely many exceptions at least $8/11$ of the
-geometric branches miss the value one. At these primes the original series has radius exactly one and
-its terms do not tend to zero at one. This rules out two direct
+Outside finitely many exceptions the geometric Galois group
+contains a copy of $(\Z/11\Z)^3$. Of the
+$1331$ branches in each orbit, at most four can give one.
+We prove independence by a finite group ring calculation and
+the sharp four-point bound for the associated equation by
+eliminating six coefficients. The genus divided by the degree
+grows at least logarithmically in $p$, as seen by following
+three paths in the real embedding. At every admissible prime the
+original series has radius exactly one and its terms do not
+tend to zero at one. This rules out two direct
 local interpretations of the rational test. Its real value
 remains open.
 \end{abstract}
@@ -299,97 +305,472 @@ each averages to zero. The answer is
 using $-a/(2-a)=(-7-6\theta-8\theta^2)/11$. This finishes the
 proof of Theorem~\ref{result}.
 
-\section{How many branches can give one?}
+\section{Independent changes of the three branches}
 
-\begin{proposition}\label{fraction}
+\begin{theorem}\label{fraction}
 At every admissible prime at least one seventh of the geometric
-places over one have $\overline D(1)\ne1$. For all but finitely many admissible
-primes at least $8/11$ of them do.
-\end{proposition}
-\begin{proof}
-Identify the places with the geometric Galois group $G$ by
-choosing one place. The function $\overline D(1)-1$ on $G$
-is a linear combination of at most seven characters and has
-nonzero mean $-16/11$. Hence its translates span a space of
-dimension at most seven. A basis of translates has supports
-covering $G$, since every translate is a linear combination
-of the basis and the function is nonzero. All the supports
-have the same size, proving the first assertion.
+places over one have $\overline D(1)\ne1$. For all but finitely
+many admissible primes the following stronger conclusions hold.
+\begin{enumerate}
+\item The geometric Galois group $G$ contains $\mu_{11}^3$
+acting by independent multiplication on the three $\overline W_i$.
+In particular $1331$ divides the geometric degree.
+\item In every orbit of these $1331$ places, at most four have
+$\overline D(1)=1$. Thus at least $1327/1331$ of the places miss
+the value one.
+\end{enumerate}
+\end{theorem}
 
-Choose a subgroup of order eleven. Its action on each coset
-gives the following expression for $\overline D(1)-1$, where
-$\zeta$ is a primitive eleventh root in $k$, $w_i=1/(2-a_i)$
-and $j$ runs modulo eleven:
-\begin{equation}\label{eleven}
-  -16/11+\sum_{i=1}^3
-        (X_i\zeta^{e_i j}+Y_i\zeta^{-e_i j}),
-                      \qquad X_i Y_i=w_i^2 .
-\end{equation}
-At least one $e_i$ is nonzero by faithfulness on the three
-generators. We show that four distinct zeros are impossible,
-apart from finitely many characteristics. In this calculation
-use lifts of the roots of the cubic and of $\zeta$ to
-$N(\mu_{11})$ in characteristic zero. All nonvanishings used
-below persist away from finitely many primes by clearing
-denominators and taking norms.
+For the first bound identify the places with $G$ by choosing
+one place. The function $\overline D(1)-1$ on $G$ is a linear
+combination of at most seven characters and has nonzero mean
+$-16/11$. Hence its translates span a space of dimension at
+most seven. A basis of translates has supports covering $G$,
+since every translate is a linear combination of the basis
+and the function is nonzero. All the supports have the same size.
 
-Call the nonzero frequencies up to sign the directions. One
-direction gives at most two zeros, since the expression is a
-quadratic after a change of variable and multiplication by
-a monomial. It is not identically zero. If all three pairs
-are active the constant survives, if just one is active that
-pair survives, and two active pairs could cancel only for
-equal $w_i^2$. The three squares are distinct since $w_i$
-are conjugates of $(9+3\theta+4\theta^2)/11$ of degree three,
-whose square still has degree three.
+We prove independence here and the four-point bound in the
+next section. Individual degrees divisible by eleven do not
+suffice for independence. The key is to consider the three
+affine recurrences on a common finite set of dilations.
 
-For two directions normalize them to $1,a$ with $2\le a\le5$
-by changing the generator and exchanging the two members of
-a pair. The four by four matrix on four distinct indices $j$
-with columns $\zeta^{ej}$, $e=1,-1,a,-a$, is invertible by
-the finite check below. Four zeros would force the four
-nonconstant coefficients to be multiples of the constant
-by elements of $\Q(\mu_{11})$ in the characteristic-zero
-calculation. If two pairs are active, both are singletons and
-the constant is nonzero since the coefficients are nonzero.
-Taking the ratio of their two products would place
-$w_i^2/w_l^2$ in $\Q(\mu_{11})$. If three pairs are active,
-one direction is a singleton and the constant is $-16/11$.
-This would place its $w_i^2$ in that cyclotomic field. Both
-are impossible since $N$ and $\Q(\mu_{11})$ are linearly
-disjoint and the $S_3$ action moves each of these quantities.
-Here the comparisons after reduction use only the fixed
-cyclotomic entries of the inverse matrix applied to the
-constant vector. They impose no lifting assumption on $X_i,Y_i$.
+\subsection*{A criterion in a group ring}
 
-Finally suppose all three directions are distinct. In the
-order of the chosen cubic roots they may be written $1,a,b$
-where $a,b$ are distinct in $\{2,3,4,5\}$. Translate the
-set of four indices to its lexicographically least translate,
-which only rescales the $X_i,Y_i$ inversely. There are
-$\binom{11}4/11=30$ such sets. On each, set \eqref{eleven}
-equal to zero and solve for the first four variables in
-terms of $X_3,Y_3$. Homogenize these six affine forms using
-a variable $Z_0$. Substitute them into
+For an additive group $A$ write $[x][y]=[x+y]$ in its group
+ring, with unit $[0]$. For a scalar $l$ preserving $A$ let
+$\sigma_l[x]=[lx]$. For the $i$th embedding set
 \[
-             X_iY_i-w_i^2 Z_0^2=0,\qquad i=1,2,3.
+ b_i=Y_i(q_i c_i),\quad d'_i=Y_i(q_i^3(c_i-\theta_i)),\quad
+ R_i=11(Y_i)_* P_i .
 \]
-The three quadrics multiplied by the six monomials of degree
-two span all fifteen quartics. Hence there is no nonzero
-common solution, in particular none with $Z_0=1$.
+Thus $R_i$ is integral, including the term $22[Y_i(v_i)]$.
+In $\Q[\F_p]$ the rational row $\nu_i=\sum_t\nu_{i,t}[t]$
+of Lemma~\ref{product} satisfies
+\begin{equation}\label{affine}
+  \nu_i-[b_i]\sigma_{q_i}\nu_i
+       -[d'_i]\sigma_{q_i^3}\nu_i=R_i/11.
+\end{equation}
+This is the pushforward of the original recurrence by $Y_i$.
+The support points are reduced modulo the chosen place over $p$,
+and the coefficients remain rational.
 
-For completeness the certificate is a rank test in one
-residue field. Use the auxiliary prime $90641$, the roots
-$(25765,67169,88348)$ and $\zeta=6373$. They define a reduction
-of the joint field by disjointness and the full $S_3$ action.
-In all $12\cdot30=360$ cases the four pivots just specified
-are nonzero and the eighteen by fifteen quartic matrix has
-rank fifteen. The script below performs ordinary modular row
-reduction. A nonzero minor here proves a nonzero minor in
-characteristic zero. Each of the finitely many such certificates
-therefore works at all but finitely many primes. The auxiliary
-prime is used solely to certify ranks. This proves that each
-coset contributes at most three hits and completes the proof.
+Take $h=(h_1,h_2,h_3)\in\Z^3$ such that
+$\prod_i\overline W_i^{h_i}$ is rational over $k(Z)$.
+Then
+\begin{equation}\label{integrality}
+                    \sum_i h_i\nu_i\in\Z[\F_p].
+\end{equation}
+Indeed, raising to a common denominator and taking orders at
+$Z=t^{-1}$ gives the assertion at each $t\ne0$. At zero use
+the total masses $-2$. We will prove that every $h$ satisfying
+\eqref{integrality} lies in $11\Z^3$.
+
+Use the hexagon and three steps
+\[
+ \mathcal H=\{(a,b)\in\Z^2:\max(|a|,|b|,|a-b|)\le6\},
+ \qquad e_1=(1,0),\quad e_2=(0,1),\quad e_3=(-1,-1).
+\]
+Write $l_s=q_1^a q_2^b$ for $s=(a,b)$, so
+$l_{s+e_i}=l_sq_i$. Form a matrix over $\Z[N^+]$ where $N^+$
+is the additive group of the splitting field. Its columns
+correspond to $U_{1,s},U_{2,s}$ for $s\in\mathcal H$ and three
+more variables $H_i$. Write $U_{3,s}=-U_{1,s}-U_{2,s}$.
+For $s,s+3e_i\in\mathcal H$ take the row
+\begin{equation}\label{row}
+ U_{i,s}-[l_s b_i]U_{i,s+e_i}
+ -[l_s d'_i]U_{i,s+3e_i}-(\sigma_{l_s}R_i) H_i .
+\end{equation}
+There are $127$ points, $257$ columns and $264$ rows.
+
+Suppose some maximal minor has a coefficient prime to eleven.
+It still has such a coefficient after reducing supports at
+all but finitely many split primes. In fact only finitely many
+elements of $N$ occur in this determinant. Exclude denominator
+primes and primes where two distinct elements coincide, using
+the norms of their differences.
+
+In this reduced matrix take
+\[
+ U_{i,s}=11h_i\,\sigma_{l_s}\nu_i\quad(i=1,2),\qquad H_i=h_i[0].
+\]
+The rows for $i=1,2$ give zero by \eqref{affine}. Those for
+$i=3$ take values in $11\Z[\F_p]$ by \eqref{integrality},
+since replacing $11h_3\sigma_{l_s}\nu_3$ by $-U_{1,s}-U_{2,s}$
+introduces only an error in this ideal. Multiply by the adjugate
+of the selected square submatrix. For each $i$, the product of
+$h_i$ with its determinant lies in $11\Z[\F_p]$, forcing
+$11\mid h_i$. We never reduce the unknown rational rows modulo
+eleven or divide by a group ring element.
+
+The characters trivial on $G\subset\prod_i\mu_{n_i}$ correspond
+exactly to the exponents giving rational products. Every such
+character is now trivial on $\mu_{11}^3$. Since characters of
+a finite abelian group separate points of its quotients, this
+proves $\mu_{11}^3\subseteq G$ once the minor is certified.
+
+\subsection*{A small specialization of the matrix}
+
+We exhibit the required rank without expanding a determinant
+in the group ring. In $\F_{19^3}$ let $u^3+u=1$ and reduce
+$(\theta_1,\theta_2,\theta_3)$ to $(u,u^{19},u^{361})$.
+This is a residue map on the ring generated by the support
+points and the dilations. Indeed the cubic is irreducible
+modulo $19$, the roots are distinct, all denominators here
+are units, and the $S_3$ action allows this ordering.
+Let $r$ be a root of $X^3-8X^2+9X-1$ over $\F_{11}$.
+It has order nineteen in $\F_{11^3}$. Now apply the character
+\[
+        [z]\longmapsto
+           r^{\operatorname{Tr}_{\F_{19^3}/\F_{19}}(u\bar z)}
+\]
+to the subgroup generated by the supports of the entries, with
+$\bar z$ denoting reduction above $19$. This induces a ring
+homomorphism with coefficients reduced modulo eleven.
+Row reduction of \eqref{row} gives rank $257$ over $\F_{11^3}$.
+The script below checks irreducibility, orders and every pivot
+by arithmetic on triples in the indicated cubic bases. This
+certifies a maximal minor with a coefficient prime to eleven,
+completing part 1.
+
+\section{A sharp bound on an orbit of size 1331}
+
+Take $\zeta$ of order eleven, $w_i=1/(2-a_i)$ and $c_*=16/11$.
+Consider the equation
+\begin{equation}\label{eq:full-hit}
+       \sum_{i=1}^3(X_i\zeta^{j_i}+Y_i\zeta^{-j_i})=c_*,
+       \qquad X_iY_i=w_i^2,\qquad j\in\F_{11}^3 .
+\end{equation}
+We call a solution $j$ for fixed coefficients a hit.
+
+\begin{theorem}\label{th:full-hit}
+Over an algebraically closed field of characteristic zero, or
+of any sufficiently large positive characteristic, the maximum
+number of hits is four. Thus on any coset where the three
+multipliers range independently over $\mu_{11}$, at most
+$4/1331$ of the branches can give $\overline D(1)=1$.
+The sharpness statement concerns arbitrary coefficients with the
+indicated products. It asserts no realization by a particular
+coset of branches.
+\end{theorem}
+
+\begin{proof}
+For the lower bound take $X_i=Y_i=w_i$ for $i=1,2$.
+Choose $X_3,Y_3$ with product $w_3^2$ and sum
+$c_*-(w_1+w_2)(\zeta+\zeta^{-1})$. Then $(\pm1,\pm1,0)$
+are four hits.
+
+Associate to $j$ the row
+\[
+  R(j)=(\zeta^{j_1},\zeta^{-j_1},\zeta^{j_2},\zeta^{-j_2},
+                           \zeta^{j_3},\zeta^{-j_3}).
+\]
+We will show that no four hits give linearly independent rows.
+Since $c_*\ne0$, the affine dimension of any nonempty set of hit
+rows is one less than their linear rank. Thus all the hit rows
+will lie in an affine plane.
+
+\subsection*{Why a plane suffices}
+
+Suppose there were five distinct hits in such a plane.
+If each of the three coordinate pairs takes at most two values,
+each inverse coordinate is an affine function of its partner
+on this set. Projection to at most two of the three first
+coordinates of the pairs then separates the rows. Indeed their
+restrictions span the linear dual of the translation space of
+the affine hull after subtracting their values at one point.
+There can therefore be at most four rows.
+
+Otherwise one pair takes at least three values. These are
+noncollinear on the hyperbola $xy=1$, so projection to this
+pair identifies the affine hull with the whole plane. Write
+the pair as $(z,z^{-1})$. The five $z$ are distinct. Each of
+the other pairs is given by two Laurent polynomials in $z$
+with exponents in $\{-1,0,1\}$. Their product equals one
+identically, since it does so at five points and multiplication
+of the difference by $z^2$ gives degree at most four. The two
+polynomials are therefore reciprocal Laurent monomials.
+Consequently each pair is constant or of the form
+$(b z^{\pm1},b^{-1}z^{\mp1})$. The equation on the plane
+forces the coefficients of $z,z^{-1}$ to vanish. One varying
+pair cannot cancel. With two varying pairs cancellation requires
+equal $w_i^2$. With three varying pairs the constant term cannot
+equal $c_*$. This proves the claimed bound once the rank
+assertion is established.
+
+\subsection*{Symmetries and repeated columns}
+
+All calculations concerning the fixed data can first be done
+in $N(\mu_{11})$. The fields $N$ and $\Q(\mu_{11})$ are linearly
+disjoint by their quadratic subfields. In particular we may
+permute the three coordinate pairs by the $S_3$ action fixing
+$\zeta$. Also we may translate or negate each exponent column
+independently, rescaling the two unknowns inversely or exchanging
+them. The finite list of nonzero determinants and inequalities
+between algebraic numbers used below, together with all conjugates,
+persists under reduction away from finitely many primes, by
+clearing denominators and taking norms. Thus we need no lifting
+of the unknown coefficients from positive characteristic.
+
+Consider four hit rows of rank four. Write their exponents
+as a four by three matrix. If two columns coincide up to
+translation and sign, normalize them to coincide. Combining
+their two coefficient pairs leaves a four by four system with
+invertible matrix over $\Q(\mu_{11})$. The singleton pair is
+thus determined over that field. Its product would place
+$w_i^2$ there, impossible since the three $w_i^2$ are distinct
+conjugates in $N$. Indeed $w_i=(9+3\theta_i+4\theta_i^2)/11$
+has degree three and so does its square.
+
+\subsection*{Parallel lines}
+
+Suppose that after changing signs the four exponent triples lie
+on at most two lines parallel to $(1,1,1)$. A single line
+contributes at most two hits, since restriction of
+\eqref{eq:full-hit} gives a quadratic after multiplication
+by a monomial, with middle coefficient $-c_*$. Thus there
+are two pairs. By translation and a change of primitive
+eleventh root we may take the four exponent triples to be
+$0,\mathbf 1,u,u+d\mathbf 1$ with $\mathbf1=(1,1,1)$
+and $1\le d\le10$. The entries of $u$ are distinct by the
+preceding case, so take them in increasing order.
+
+Put $r_i=\zeta^{u_i}$. The first two hits determine
+\[
+ \sum X_i=\frac{c_*}{1+\zeta},\qquad
+ \sum Y_i=\frac{c_*\zeta}{1+\zeta}.
+\]
+The remaining two determine $\sum r_iX_i,\sum r_i^{-1}Y_i$
+by the same formulas with $\zeta^d$ in place of $\zeta$.
+Eliminate $X_1,X_2,Y_1,Y_2$ in terms of $x=X_3,y=Y_3$.
+Each $X_i$ is affine in $x$ and each $Y_i$ affine in $y$.
+Using $xy=w_3^2$ in the first two product constraints gives
+two linear equations in $x,y$. If $\Delta$ is their determinant
+and $\Delta_x,\Delta_y$ the corresponding Cramer numerators,
+a necessary condition is
+\[
+                 \Delta_x\Delta_y=w_3^2\Delta^2 .
+\]
+This follows by multiplication even for a singular matrix.
+The Python certificate in \texttt{verify\_split\_reductions.py}
+at the prime $90641$ rules out this
+condition for all $\binom{11}3\cdot10=1650$ choices, including
+the singular ones. It uses $\zeta=6373$ and the three roots
+$(25765,67169,88348)$. As in the next calculation, a nonzero
+residue certifies a nonzero algebraic number.
+
+\subsection*{Remaining rank certificates}
+
+For all other rank-four matrices, solve the four equations
+\eqref{eq:full-hit} using any invertible choice of four
+columns. The six unknowns become affine forms in two variables.
+Homogenize using a third variable $Z_0$. Multiplying the three
+quadrics $X_iY_i-w_i^2 Z_0^2$ by all six quadratic monomials
+gives eighteen quartics. The certificate below shows that
+they span all fifteen quartic monomials. In particular their
+ideal contains $Z_0^4$, excluding any solution with $Z_0=1$.
+
+Here are full details of the enumeration in
+\texttt{verify\_hit\_bound.cpp}. Subtract the first entry
+of each exponent column and choose the lexicographically
+smaller sign using residues $0,\ldots,10$. There are
+$1+(11^3-1)/2=666$ possible normalized columns. Take strictly
+increasing triples, since repetitions have already been treated.
+Keep a triple only when it is lexicographically least under
+the twenty-four permutations of the rows, normalizing and
+sorting the columns anew after each permutation. This gives
+$2\,066\,930$ triples, partitioned as follows.
+\[
+\begin{array}{lr}
+ \text{Repeated point}&18\,215\\
+ \text{Augmented rank below four}&215\\
+ \text{Coefficient rank below four, augmented rank four}&1\,275\\
+ \text{Rank four, parallel lines as above}&1\,275\\
+ \text{Rank four, full quartic span}&2\,045\,950
+\end{array}
+\]
+The first three rows need no quartic test. To recognize the
+fourth, try all signs on the last two exponent columns and
+check whether the two differences from the first column
+jointly take at most two distinct values.
+
+The auxiliary prime is $550000001$. Use the reductions
+\[
+  \zeta=511464450,\qquad
+  (\theta_1,\theta_2,\theta_3)=(513779862,310695381,275524759).
+\]
+Every nonzero minor certifies nonvanishing in characteristic zero.
+For an upper bound on rank a further step is needed. Whenever
+the coefficient matrix has rank below four modulo this prime,
+repeat the rank test at all ten primitive eleventh roots in
+that residue field. The rank remains below four. This proves
+that all four by four minors vanish in characteristic zero.
+Indeed the determinant after reducing exponents modulo eleven
+has degree at most ten and at most twenty-four signed terms.
+Its vanishing at all ten primitive roots forces all eleven
+coefficients to be equal modulo the auxiliary prime, hence
+equal as integers. The same test applies to the augmented
+matrix after scaling its last column to ones. This verifies
+the entire table and completes the proof.
+\end{proof}
+
+To finish Theorem~\ref{fraction}, identify each orbit by
+choosing a place over one. For just this calculation take
+$X_i=w_i\overline W_i(1)$ and $Y_i=w_i/\overline W_i(1)$
+at that place. Independence gives every multiplier triple
+once. Since the constant term of $\overline D(1)$ in this
+expansion is $-5/11$, the condition $\overline D(1)=1$ is
+exactly \eqref{eq:full-hit}. This proves part 2.
+
+\section{How the curves grow}
+
+Let $C_p$ be the smooth projective curve over $\overline{\F}_p$
+with function field $H$, let $d=|G|$ and write $g$ for its genus.
+The point $Z=1$ is unramified. To find ramification elsewhere
+we use the real embedding of the cubic field. Write $q$ for
+the real inverse root, so $q>1$.
+
+\begin{theorem}\label{geometry}
+For admissible $p>2^{22}$ put $L=\log(p/2^{22})/\log q$.
+At least $2L/3$ distinct points of the base have ramification
+index divisible by eleven. In particular
+\[
+  \frac{2g-2}{d}\ \ge\ \frac{20L}{33}-2 .
+\]
+For all but finitely many admissible primes we also have
+$g\ge 1+9d/11$ and every nonconstant map from $C_p$ to the
+projective line has degree at least $61$.
+\end{theorem}
+
+\begin{proof}
+Fix one embedding for the reduction into $\F_p$. For $x\in K$
+integral there, call $x$ marked if the rational mass $\mu_{\bar x}$
+has denominator divisible by eleven. Work with these masses in
+$\Q/\Z_{(11)}$, where $\Z_{(11)}$ consists of rationals of
+denominator prime to eleven. Use the real embedding to order
+elements of $K$ before reduction.
+
+For $j=1,3,6$ start with $t_j=1-y_j$.
+In the recurrence
+\begin{equation}\label{propagate}
+  \mu_{\bar y}-\mu_{\overline{\theta y}}
+      -\mu_{\overline{\theta+\theta^3 y}}=P(y+p\Z_p)
+\end{equation}
+at $y=t_j$ the right side is nonzero modulo $\Z_{(11)}$.
+At least one of $t_j,\theta t_j,\theta+\theta^3 t_j$ is
+therefore marked. Choose one as $x_0$. All three are strictly
+between zero and one and none equals $\theta$.
+
+We produce a chain of marked elements. In the following rules
+the right side of \eqref{propagate} is zero modulo $\Z_{(11)}$
+because $y$ lies outside $[0,1]$ and the short paths have no
+accidental collisions under reduction, as verified below.
+Only the six points $y_j,1-y_j$ for $j=1,3,6$ can contribute
+modulo $\Z_{(11)}$.
+\begin{itemize}
+\item From $x=x_0<\theta$ take $y=q^3(x-\theta)$.
+Either $y$ or $\theta y$ is marked and both are negative.
+From $x=x_0>\theta$ take $y=qx$. Either $y$ or
+$\theta+\theta^2x$ is marked and both exceed one.
+Call the chosen marked successor $x_1$.
+\item For $x<0$ or $x>x_*=\theta/(1-\theta^2)$
+take $y=q^3(x-\theta)$. The alternatives $y,\theta y$
+are both strictly smaller than $x$ in the negative range
+and strictly greater than $x$ above $x_*$.
+\item For $1<x<x_*$ use $y=qx$. The alternatives
+$y,\theta+\theta^2x$ both exceed $x$. The first exits this
+interval since $q>x_*$. Choose the second if marked.
+At $x=x_*$ the second equals $x$, so
+$\mu_{\bar y}=2\mu_{\bar x}$ modulo $\Z_{(11)}$ and $y$ is marked.
+\end{itemize}
+The elements are distinct on each chain. All moves multiply
+by a unit and add an algebraic integer. The ideal
+$\{\alpha\in\mathcal O_K:\alpha x\in\mathcal O_K\}$ stays
+equal to $(1+\theta^j)$, of norm $3,9,13$ for the three
+respective starting indices, by the cubic equation. The three
+chains are therefore disjoint before reduction.
+
+\subsection*{Counting the points before reduction can identify them}
+
+After $x_1$ there is an initial run, possibly empty, of
+$x\mapsto\theta+\theta^2x$ in $(1,x_*)$. Call these steps
+contractions. The remaining steps, including exit by $qx$,
+are expansions. To justify the construction, suppose we allow
+up to $b$ contractions and $e$ expansions with $2b+3e\le L$.
+For all elements $z$ on these paths we have
+\[
+                 |z|\le 4q^{3e},\qquad |z'|\le24q^b
+\]
+where the prime denotes a complex conjugate embedding.
+These bounds also hold for the six source points and every
+test argument $y$ needed in \eqref{propagate}.
+
+Indeed $0.68<\theta<0.69$, $|q'|=\sqrt\theta$ and
+$|\theta'|=\sqrt q$. The source points have conjugate
+modulus at most $1/(1-\sqrt\theta)$, so $|x_0'|<12$ and
+$|x_1'|<19$. Contractions keep the real modulus below $x_*$
+and increase the conjugate modulus to at most
+$q|x'|+\sqrt q$. Summing this bound gives
+$(19+\sqrt q/(q-1))q^b<24q^b$. Expansions preserve this
+conjugate bound since the slopes there have modulus at most
+$\sqrt\theta$ and the translations have modulus at most one.
+On the real side $|x_1|\le q^2$ and an expansion gives at most
+$q^3|x|+q^2$. Use $q^2=q^3-1$ to obtain the stated estimate.
+Even the test $y=qx$ during a contraction has $|y|\le q x_*<2$
+and $|y'|\le|x'|$.
+
+For two distinct elements multiply their difference by their
+two denominators $1+\theta^j$. The nonzero algebraic integer
+so obtained has absolute norm at most
+\[
+             13^2\cdot8\cdot48^2 q^{3e+2b}
+                    < 2^{22} q^{3e+2b}\le p.
+\]
+It cannot vanish at the chosen prime. This reasoning applies
+to all candidate paths, independently of the choices of marks.
+
+First find the three initial run lengths, capped at
+$M=\lfloor L/2\rfloor$, by testing only contractions. This is
+allowed by the bound with $b=M,e=0$. Let $b$ now be the median
+of these lengths. Retain up to $b$ contractions on each chain.
+On each chain with initial length at most $b$ take
+$e=\lfloor(L-2b)/3\rfloor$ subsequent expansions. If $b=M$
+then $e=0$, so no continuation past an unknown run length
+is needed. The retained paths use the common bounds just proved.
+At least two have $b$ contractions and at least two have $e$
+expansions. Including $x_0,x_1$ in each gives
+$6+2b+2e\ge2L/3$ distinct marked residues.
+
+Each contributes a distinct ramification point on the base.
+For $t=Y(\bar x)\ne0$ this follows from the exponent at
+$t^{-1}$ in Lemma~\ref{product}. For $t=0$ use the exponent
+$2+\nu_0$ at infinity, by the total mass.
+In either case the valuation forces a multiple of eleven in
+the ramification index. The extension is tame, so
+Riemann--Hurwitz gives the first genus bound.
+
+\subsection*{The contribution of independent characters}
+
+Take primes where Theorem~\ref{fraction} gives
+$\mu_{11}^3\subseteq G$. The quotient $G/G^{11}$ has rank
+three over $\F_{11}$, since $G$ is abelian with exactly $11^3$
+elements killed by eleven. Inertia groups generate $G$, as
+the projective line has no nontrivial connected unramified
+cover. In fact at least four branch points have inertia with
+nontrivial image in the quotient. Otherwise some nonzero linear
+functional on the quotient would be nonzero at just one of these
+cyclic images, yielding a tame degree-eleven cover branched at
+only one point, impossible by Riemann--Hurwitz. This proves
+$g\ge1+9d/11$.
+
+Every inertia group $I$ fixes each of the $d/|I|$ points
+in its fiber by commutativity. This number is at least $121$,
+since the image of the cyclic group $I$ in $G/G^{11}$ has
+order at most eleven. Two distinct maps of degree $h$ to the
+projective line agree at at most $2h$ points, by pulling
+back the diagonal. Thus a map of degree at most $60$ agrees
+with all its inertia translates. It factors through the quotient
+by $G$, which would force its degree to be at least $d$ if
+nonconstant.
 \end{proof}
 
 \section{An explicit constraint on the branches at one}
@@ -422,11 +803,19 @@ None of these finite characteristic assertions identifies a
 distinguished branch with the real evaluation of $D$.
 
 \section*{Reproduction}
-Run \texttt{python3 -IBO verify\_split\_reductions.py}. The script uses
-only the standard library. It checks the coefficient determinant
-and admissibility at $2017$, and the rational weight and branch
-identities separately at three smaller degree-one places. It also checks
-all 360 quartic certificates in Proposition~\ref{fraction}.
+Run both checks from the directory of this manuscript.
+\begin{verbatim}
+python3 -IBO verify_split_reductions.py
+g++ -O3 -std=c++17 verify_hit_bound.cpp -o /tmp/verify_hit_bound
+/tmp/verify_hit_bound
+\end{verbatim}
+The Python script uses only the standard library. It checks the
+coefficient determinant and admissibility at $2017$, and the
+rational weight and branch identities separately at three smaller
+degree-one places. It verifies the rank over $\F_{11^3}$ and the
+$1650$ parallel configurations. The C++17 program checks the
+entire table of Theorem~\ref{th:full-hit}. Neither computation
+lists the finite exceptional set of Theorem~\ref{fraction}.
 
 \begin{thebibliography}{1}
 \bibitem{Moments} \emph{One recurrence for a cubic gamma value

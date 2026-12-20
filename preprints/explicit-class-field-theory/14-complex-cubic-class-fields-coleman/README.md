@@ -4,6 +4,20 @@
 
 This directory is a self-contained source package (zero source-level dependencies on any other paper in this repository) for explicit class field theory over noncyclotomic complex cubic fields ($r_1 = 1, r_2 = 1$).
 
+## The question behind the calculations
+
+The [main manuscript](complex_cubic_class_fields_coleman.pdf) asks how much of a unit can be recovered from its absolute values. For the cubic field of discriminant $-31$, a remaining problem is to determine the complex argument of one elliptic gamma product. Take $\theta^3+\theta=1$ with positive imaginary part. If $B$ denotes the signed base product and $V=-B$, the prediction is
+
+$$V+V^{-1}=\theta+\theta^2.$$
+
+Since $|V|>1$, this would determine $V$ uniquely. **The equality remains open.** Three ways to approach it are worth distinguishing.
+
+* [The regular integral](companions/beta_orbit.pdf#page=2) vanishes exactly when the prediction holds. [Ten traces](companions/elliptic_period_matrix.pdf#page=7) give the integral, but their characteristic polynomials still contain the unknown phase.
+* [Three integer power series](companions/beta_orbit.pdf#page=2) test the same claim at an isolated common zero of the first two. [Other simple common zeros](companions/cubic_zero_locus.pdf#page=2) make the third expression exponentially large. A proof must distinguish the specified zero.
+* [One series with rational coefficients](companions/cubic_moments.pdf#page=2) has real sum one exactly when the prediction holds. [Reduction at split primes](companions/split_reductions.pdf#page=4) explains the difficulty with evaluating that series locally at one.
+
+A different question is how to generate abelian extensions of this cubic field when radicals are allowed. The [construction using elliptic units and cyclotomic differences](companions/abelian_cubic.pdf) is independent of the phase conjecture. Even an exact evaluation at the base would leave the identities at higher conductors and the general form of Hilbert’s twelfth problem open. These manuscripts await external review.
+
 ## Companion on complex norms
 
 [Compatible integral smoothing in a cyclic tower](companions/compatible_smoothing.pdf) · [LaTeX source](companions/compatible_smoothing.tex)
@@ -94,12 +108,17 @@ python3 -BO companions/verify_cubic_moments.py
 
 [Theorem 1](companions/split_reductions.pdf#page=2) gives a set of primes of density $1/4900$ where the rational series has integral coefficients, radius one and divergent evaluation at one. Its reduction generates a geometric Kummer extension of degree divisible by eleven. All branches are regular over one and their average is $-5/11$ in the residue field.
 
-[Proposition 4](companions/split_reductions.pdf#page=4) shows that at least one seventh of those geometric branches miss the value one at every admissible prime. For all but finitely many admissible primes, at least $8/11$ miss. This places limits on a direct local evaluation. The original real series still converges and its value is open.
+[Theorem 4](companions/split_reductions.pdf#page=4) shows that at least one seventh of those geometric branches miss the value one at every admissible prime. For all but finitely many admissible primes, the three multipliers vary independently through eleventh roots of unity. In each orbit of 1,331 branches, **at most four** can give one. [Theorem 5](companions/split_reductions.pdf#page=6) proves that four is sharp for the coefficient equation. It is unknown whether a branch orbit attains four.
 
-The standard-library verifier checks the split example at 2017, three local examples and 360 quartic certificates. The auxiliary prime 90641 certifies nonzero minors in characteristic zero.
+[Theorem 6](companions/split_reductions.pdf#page=8) follows three paths in the real cubic field to produce ramification after reduction. The genus divided by the degree grows at least logarithmically in the prime. For all but finitely many admissible primes the geometric gonality is at least 61.
+
+The standard-library Python check includes a matrix of rank 257 and 1,650 parallel configurations. The C++17 check classifies 2,066,930 configurations after symmetry reduction. Neither check determines the finite exceptional set.
 
 ```bash
 python3 -IBO companions/verify_split_reductions.py
+build_dir=$(mktemp -d)
+g++ -O3 -std=c++17 companions/verify_hit_bound.cpp -o "$build_dir/verify_hit_bound"
+"$build_dir/verify_hit_bound"
 ```
 
 ## The least field of exponents for a special value
