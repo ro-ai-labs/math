@@ -218,6 +218,14 @@ python3 -B companions/verify_lambert_continuation.py
 python3 -IBO companions/verify_phase_deformations.py
 ```
 
+## Differential identities as the argument varies
+
+[Differential identities for elliptic gamma functions on commensurable lattices](companions/cone_identities.pdf) · [LaTeX source](companions/cone_identities.tex)
+
+[Theorem 1](companions/cone_identities.pdf#page=1) computes the differential transcendence degree for fixed cubic periods by the rank of an integer matrix. It allows different cones, full lattices and affine changes of argument over the cubic field. [Theorem 3 and Corollaries 4–5](companions/cone_identities.pdf#page=4) classify rescalings and show that the base sign can change while all positive levels remain fixed. Requiring commutation with all field dilations and one nonzero translation in the field removes every such rescaling.
+
+[Corollary 6](companions/cone_identities.pdf#page=5) proves joint differential algebraic independence of the moving base product and both halves of every positive level over a field containing all affine substitutions into the planar function. Thus the one-value formula at the marked origin cannot extend to a functional identity of this kind. This argument concerns functions and leaves the arithmetic of the value at the origin open.
+
 ## A spectral formula for the angle
 
 [The cubic elliptic gamma phase and the special values of a spectral Dirichlet series](companions/hecke_slit.pdf) · [LaTeX source](companions/hecke_slit.tex)
