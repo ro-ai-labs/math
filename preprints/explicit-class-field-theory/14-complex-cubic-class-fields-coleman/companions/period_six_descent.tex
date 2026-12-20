@@ -1,0 +1,1200 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,mathrsfs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\B}{\mathcal B}
+\renewcommand{\Im}{\operatorname{Im}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{proposition}[theorem]{Proposition}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Nm}{\operatorname{N}}
+\title{Elliptic gamma reciprocity and completely normal units\\in eight cubic ray class fields}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a proof of the elliptic unit and reciprocity assertions
+of Bergeron, Charollois and Garc\'ia at eight moduli over the
+cubic field of discriminant $-23$, subject to the external
+logarithm theorem specified below. The largest relative degree
+is $58\,320$. Every nonzero integral power of every allowed
+smoothed value generates the indicated field over $\Q$ and
+is completely normal over the cubic base. We remove the
+exponents in an earlier reciprocity result by reconstructing
+the proposed units from correlations. Exact identities in
+cyclotomic fields bound the denominators and the conjugates
+at the real place. Low-degree equations and simultaneous
+uniqueness of the analytic branches then certify descent.
+A uniform inequality reduces the normality problem for all
+auxiliary primes and powers to finitely many Fourier sums.
+\end{abstract}
+
+\section{Reciprocity without taking powers}
+
+Let $\beta^3=\beta+1$, $\Im\beta<0$ and $K=\Q(\beta)$.
+Write $K(\mathfrak f)$ for the ray class field of finite
+modulus $\mathfrak f$ with the real place included. Use
+\[
+  \lambda=\beta^{-9},\quad T=(\lambda-1)/19,\quad S=T/\lambda,
+  \quad L=T\cO_K,\quad a=1/19,\quad
+  \mathfrak q=(19,\beta-6)=(1-\lambda).
+\]
+Put $C_6=\sum_{i=0}^5\lambda^i$, $N=\Nm(C_6)=7\cdot109\cdot271$
+and $w=T/C_6$. The elements $kw$ for $k\bmod N$ give all
+shifts of $C_6^{-1}L/L$. Write $B,A$ for the actions of
+$\beta,\lambda$ in these coordinates. For $m\mid N$ let
+$\mathfrak f_m$ be the divisor of $(C_6)$ of norm $m$.
+Thus $\beta$ reduces to $5,26,145$ at the primes of norms
+$7,109,271$, respectively. We study the following fields,
+with entries giving their degrees over $K$.
+\[
+ \begin{array}{r|r|r}
+ m & K(\mathfrak f_m)& K(\mathfrak q\mathfrak f_m)\\\hline
+ 271&-&90\\
+ 763&12&216\\
+ 1897&-&540\\
+ 29539&540&9720\\
+ 206773&3240&58320
+ \end{array}
+\]
+
+\begin{theorem}\label{th:mainu6}
+Assume \eqref{eq:lu6}. For each displayed field
+$F=K(\mathfrak f)$, choose any auxiliary prime
+$\mathfrak a=(b)$ of prime norm $p\nmid6\Nm\mathfrak f$.
+For every class $\rho$ the smoothed elliptic gamma value
+$G_{\mathfrak a,\mathfrak f}(\rho)$ of \cite[Section 2]{BCG}
+is a well-defined unit of $F$, and
+\[
+  \sigma_{\mathfrak l}G_{\mathfrak a,\mathfrak f}(\rho)
+     =G_{\mathfrak a,\mathfrak f}(\sigma_{\mathfrak l}\rho)
+\]
+for arithmetic Artin at any ideal prime to $\mathfrak f$.
+Every nonzero integral power $v$ of this unit satisfies
+$\Q(v)=F$. For every $K\subseteq E\subseteq F$ the
+$\Gal(F/E)$-conjugates of $v$ form an $E$-basis of $F$.
+\end{theorem}
+
+\paragraph{Scope.}
+The first assertions are the unit and Artin claims of \cite[Conjecture 2.3]{BCG}
+in the class convention of \cite[Section 4]{Six}.
+For the congruence dependence of the choice of shift see also
+\cite{Gray}. All eight fields have a common fundamental period
+$\lambda^6$. We make no assertion about arbitrary moduli
+or arbitrary complex cubic fields. Complete normality concerns
+vector space bases, without any assertion of integral bases.
+
+\paragraph{External input.}
+The proof uses \cite{Orient}, which invokes the following
+real case of the
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/NumericalPeriods.lean#L16-L19}{OpenAI logarithm theorem}.
+\begin{equation*}\tag{L}\label{eq:lu6}
+ \begin{gathered}
+  x_i\in\R,\quad \exp(x_i)\in\overline\Q,\quad
+        x_1,\ldots,x_s\text{ linearly independent over }\Q\\
+  \Longrightarrow\quad
+  x_1,\ldots,x_s\text{ algebraically independent over }\overline\Q .
+ \end{gathered}
+\end{equation*}
+See the
+\href{https://math.mit.edu/~drew/schanuel/\#complexlogarithms}{statement and checks recorded by A.~Sutherland}
+under \texttt{ComplexLogarithms}. We do not replay this
+external proof here. All our field conclusions use it.
+
+\paragraph{What remains after the earlier results.}
+Write $B_b(z;\lambda^6)$ for the length-six smoothed path
+product. Choose positive generators throughout. The class of
+$\mathfrak b$ refers to the lattice
+$\mathfrak f\mathfrak b^{-1}$ in \cite{BCG}. The comparison in \cite[Section 4]{Six}
+gives exactly the smoothed value for every representative and
+admissible shift. Primitive shifts are $y=kw$ with
+$\gcd(k,N)=N/m$ at a pure level and $y+ta$, $t\ne0$ in
+$\F_{19}$, at a mixed level. They are taken modulo $L$ and
+multiplication by positive units. Positive generators act on
+labels by multiplication. Write $Y$ for the length-six
+$\lambda$-orbits of $y$ and put
+\[
+ R_6(y,t)=V_6(y+ta)/V_6(y),\qquad
+ x_6(y)_t=\zeta^{-78t^3}R_6(y,t),\qquad
+ \zeta=e^{2\pi i/19},
+\]
+using the half-open product of \cite{Six,Higher}. A table $C$ on
+$\F_{19}$ is admissible if it has sum zero in $\Z$ and first
+two moments zero modulo nineteen. Set $M_C(x,0)=\prod_t x_t^{C_t}$.
+
+At periods four and five, \cite{Four,Five} develop the path
+normalization and the normal basis tests underlying this work.
+The prime at $271$ in the period-five calculation has $\beta=80$
+in its residue field. In particular the mixed field of modulus
+norm $5149$ there differs from our degree-$90$ field.
+
+The signed permutation proof of \cite{Perm} and the regulator
+and Frobenius arguments of \cite{Orient} give the mixed field
+and Artin action for $R_6^{19}$ and every admissible monomial
+on $x_6$. They also give the pure field and action for
+$J(y)=\prod_t R_6(y,t)^{-1}$. These results leave two problems.
+First one must recover a specific nineteenth root, compatible
+with every smoothing. Second one must solve the pure equations
+$X(cy)=X(y)^{19}/J(y)$ with $c=1-\lambda$ acting on the
+labels. Iterating around a cycle of length $f$ leaves a
+$(19^f-1)$-st root ambiguity. We resolve both problems by
+a common correlation argument.
+
+\subsection{A general test for descent}\label{sec:abstractu6}
+
+The argument has a part that only uses the signature of the
+base and a finite group action. We record it separately to
+explain the role of the degree and the precision.
+
+\begin{lemma}\label{lem:defectu6}
+Let $K$ be a cubic field with one real place, $F/K$ a finite
+Galois extension of degree $h$. Suppose $Y$ is a tuple in
+$F$, $D\ge1$ an integer such that $DY$ is integral, and $P$
+a polynomial over $\cO_F$ of total degree at most $d$. Suppose
+every embedding over the real place gives $|P(Y)|\le R$ and
+every embedding over one fixed complex place gives
+$|P(Y)|\le\delta$, where the coefficients are transported
+as well. If
+\[
+                        D^{3d}R\delta^2<1 ,
+\]
+then $P(Y)=0$.
+
+For a finite set of indices $I$, let $x_i,y_i\in\C^\times$
+satisfy the same monomial equations with exponent matrix
+$M\in\Z^{s\times I}$ of full column rank. If
+\[
+       \max_i|\log(y_i/x_i)|\cdot
+                 \max_j\sum_i |M_{ji}|<2\pi
+\]
+using principal logarithms, then $y=x$.
+\end{lemma}
+
+\begin{proof}
+The norm of the algebraic integer $D^dP(Y)$ has absolute
+value at most $(D^{3d}R\delta^2)^h$ by conjugate pairing.
+For the second assertion, $M$ takes the vector of logarithms
+to $(2\pi i\Z)^s$. The strict inequality forces the zero
+vector, and the rank gives the result.
+\end{proof}
+
+A common use of the first test is to certify low powers
+simultaneously. Auxiliary variables for powers can reduce
+$d$ and therefore the required number of bits.
+In our two applications the exponent matrix in the second
+test is respectively a cyclic polynomial and $19$ times
+the identity minus a permutation. We construct $Y$ by
+Fourier inversion on the ray group.
+
+\section{Canonical phases at all the period-six shifts}
+\label{sec:phase6}
+
+There is an exact simultaneous choice of the linear and
+quadratic corrections in the row normalization. It is determined
+by one auxiliary prime. We give the construction also at the
+shorter shifts.
+
+Use the conventions of \cite{Six,Four} and put
+\[
+  P=223,\qquad b_*=-9+3\beta+4\beta^2,\qquad
+  H_*\equiv -9+3B+4B^2\bmod N,\qquad d=135 .
+\]
+The order $d$ is obtained by successive multiplication
+in $(\Z/N)^\times/\langle A\rangle$. The norm of $b_*$ is $P$, its residue at $\mathfrak q$ is $1$,
+$H_*^d\in\langle A\rangle\bmod N$ and $P^d\equiv-1\bmod19$.
+For any positive generator $b$ of prime norm $p$ prime to
+$6\cdot19N$ let
+\[
+ L_b(k,t)= B_b(kw+ta;\lambda^6)/B_b(kw;\lambda^6)
+\]
+use the length-six path also at the shorter orbits.
+
+\begin{proposition}\label{pr:phase6}
+There is a unique table $U(k,t)\in R_6(kw,t)\mu_{19}$,
+constant under $k\mapsto Ak$, satisfying
+\[
+             L_{b_*}(k,t)=U(k,t)^P/U(H_*k,t).
+\]
+It satisfies, for every $b$ as above with residues $b_N,\bar b$
+at $(C_6),\mathfrak q$,
+\[
+ L_b(k,t)= U(k,t)^p/U(b_Nk,\bar b t),\qquad
+ U(k,t)=x_6(kw)_t\,\zeta^{l_k t+m_k t^2}.
+\]
+At a full-length shift of denominator $\mathfrak f_m$ the same
+smoothing identity holds under the weaker condition
+$p\nmid 6\cdot19m$, with $b_N k$ interpreted by multiplication
+on that shift. In particular $U(Bk,6t)=U(k,t)$, and
+$U(-k,-t)=1/U(k,t)$ for $k\ne0$.
+\end{proposition}
+
+\begin{proof}
+For $[kw]\in Y$ and $t\ne0$, take
+$W_t=R_6(kw,t)^{19}$ and
+$L_t=\varepsilon(kw+ta)/\varepsilon(kw)$,
+using $1$ at pure shifts of denominator $271,1897$.
+Then $L_t^{19}=W_t^2$ by \cite{Six}. The element $U=L_t^{10}/W_t$
+satisfies $U^2=L_t$ and $U^{19}=W_t$. The square formula
+and the mixed comparison give the smoothing identity by
+coprimality of two and nineteen. Both identities of
+\cite[Propositions 8 and 9]{Six} are pointwise at the
+given level and require only $p\nmid6\cdot19m$. They use no
+inverse of $b$ at a prime of $N/m$.
+For an admissible table $C$, the balanced comparison of
+\cite[Section 6]{Cyclic} gives
+$\prod_t B_{b_i}(kw+ta;\lambda^6)^{C_t}=M_C(x_6(kw),0)^{p_i-1}$
+for each of the two defining ray-trivial primes.
+The defining combination gives equality of the monomials
+on $U$ and $x_6$ after squaring. They also agree after taking
+nineteenth powers, so they agree exactly. Since $U(k,0)=1$,
+the quotient row factors through the two moments on tables
+of sum zero, giving the stated quadratic correction. Here $t=0$ simply gives $U(k,0)=1$. Unit transport and reflection follow
+from the corresponding identities for $L_t,W_t$.
+For shifts of shorter periods two or three use the third or
+second powers of the respective tables in \cite{Sextic,Three},
+by concatenating the paths. At $k=0$ take $U(0,t)=e_t^6$ with $e_t$ the normalized one-edge value of
+\cite[Section 6]{Cyclic}. Two possible choices differ by a
+nineteenth root in every entry. The anchor identity iterated
+$d$ times forces each quotient to have order dividing
+$P^d-1$, proving uniqueness.
+\end{proof}
+
+\subsection{Computing the anchor defect}
+
+Write $R_0=(0,-1,0)$ and $R_1=(0,0,1)$ for the two initial
+strip rows. The matrix of multiplication by $b_*$ on
+$(1,T,S)$ and the two transported rows are
+\[
+ M_*=\begin{pmatrix}20&-7&1\\133&-42&8\\19&-8&3\end{pmatrix},
+      \qquad C_i=R_i M_* .
+\]
+Use the oriented triangles $(R_0,R_1,C_0)$ and $(R_1,C_1,C_0)$,
+and their translates through the six edges, as in
+\cite[Section 2]{Four}. Their row determinants are $133,-266$.
+Take the cyclic cross products of the rows, divide out their
+contents and multiply by the sign of the determinant. After
+division by nineteen write the three columns in the basis
+$(1/19,T,S)$. The resulting matrices are
+\[
+ B_1=\begin{pmatrix}-6&-8&-1\\-1&0&0\\0&7&0\end{pmatrix},
+ \qquad
+ B_2=\begin{pmatrix}62&-6&-8\\13&-1&-1\\14&0&0\end{pmatrix}.
+\]
+The first determinant is $7$, the second $-28$. In particular
+one must sum over more than one point per box.
+
+For either matrix $B_i$ write $h$ for its first row and
+$D_i=|\det B_i|$. Use representatives
+\[
+  r\in\{0,\ldots,D_i-1\}^3,\qquad B_i r\equiv0\bmod D_i.
+\]
+Then $z_r=B_i r/D_i$ runs through a complete set for
+$\Z^3/B_i\Z^3$, by the half-open parallelotope. Put
+$v_i=D_i B_i^{-1}(-19\cdot481,1544,14235)^t$, using the
+coordinates of $Nw$ in $(1/19,T,S)$ from the adjugate formula
+in \cite[Section 5]{Six}.
+At the shift $kw$ the first-coordinate label of the point
+corresponding to $r$ is
+\[
+ u_{i,r}(k)=(z_r)_1-
+          h\left\lfloor\frac{kv_i+Nr}{ND_i}\right\rfloor\bmod19.
+\]
+Indeed subtracting $B_i$ times this vector of floors from
+$kw+z_r$ brings the point into the specified parallelotope.
+
+Let $F_{h,t}$ be the integral mean-zero solution of
+$\prod_{i=1}^3(1-\mathcal P^{h_i})F_{h,t}
+ =19(\mathbf1_t-\mathbf1_0)$, with $\mathcal P$ forward
+translation by one, as in \cite[Section 2]{Four}.
+With $h_i'$ the first row of $B_i$, the signed defect is
+\[
+  D_k(t)=\sum_{j=0}^5\sum_{i=1}^2
+       (-1)^i\sum_r F_{h_i',t}(u_{i,r}(A^jk))\bmod19 .
+\]
+The sign is the negative of the row determinant sign. Indeed
+the comparison of the two paths by the indicated triangles
+in \cite[Section 2]{Four} gives
+\[
+     L_{b_*}(k,t)\frac{R_6(H_*kw,t)}{R_6(kw,t)^P}
+                             =\zeta^{P D_k(t)} .
+\]
+Its signed box formula counts all points of the half-open
+box, including the $7$ and $28$ terms here. The diagonal
+edges cancel in the usual triangle sum, and the two end
+edges cancel since $\lambda^6$ fixes the shifts. Each
+primitive ray reduces to a nonzero multiple of the first
+basis vector modulo nineteen, as checked by the first
+rows of $B_1,B_2$.
+
+Thus $U(k,t)=\zeta^{g_k(t)}R_6(kw,t)$ with
+\[
+       g_k(t)=\frac{\sum_{j=0}^{d-1} P^{d-j}D_{H_*^j k}(t)}
+                         {P^d-1}\pmod{19}.
+\]
+In the box calculation the script checks $D_i<32$,
+$N<2^{18}$, $|v_{i,j}|<2^{28}$ and $|h_j|<2^{12}$.
+The numerator in each floor has magnitude below $2^{47}$,
+and multiplication by the three row entries and summation
+stay below $2^{61}$. Each solution entry has magnitude
+below $2^{20}$, and there are fewer than $32$ terms per
+box. The phase sum over $135$ shifts uses residues modulo
+nineteen before multiplication. These bounds suffice for the
+signed $64$-bit integer arrays.
+
+The file \texttt{phase6.py} verifies this at all $206773$
+shifts and checks the formula
+$g_k(t)=l_kt+m_kt^2-78t^3$, the constant shifts, reflection
+and invariance on $\lambda$-orbits. It independently checks
+both two-triangle comparisons for $2-\lambda$ and
+$\beta^4=3+\lambda$ from \cite[Section 2]{Four}, now on
+the period-six shifts.
+
+\section{Removing nineteenth powers by correlations}
+\label{sec:descend6}
+
+The canonical phases matter here. A polynomial equation for
+the nineteenth powers alone allows nineteen choices at every
+label. Instead we reconstruct each entry as a linear combination
+of translates of a known unit, with a controlled denominator.
+A second identity bounds its conjugates at the real place of
+$K$. We can then certify equality with the analytic entry
+using a relation of degree three.
+
+\begin{theorem}\label{th:descend6}
+With input \textup{(L)} of \cite{Orient}, take $y=kw$ of exact denominator
+$\mathfrak f_m$ for $m=271,763,1897,29539,206773$. For
+$t\ne0$ and every nonzero integer $l$ one has
+\[
+                K(U(k,t)^l)=K(\mathfrak q\mathfrak f_m).
+\]
+The canonical entries of Proposition~\ref{pr:phase6} are units
+and the arithmetic Artin action at a positive generator $b$
+prime to this modulus is
+\[
+                   U(k,t)\longmapsto U(b_Nk,\bar b t)
+\]
+where $b_N k$ denotes the label of $by$.
+In particular the exact ratio of mixed to pure smoothings
+in that proposition belongs to the mixed ray field and
+satisfies arithmetic reciprocity.
+\end{theorem}
+
+\subsection{Reconstruction in the group algebra}
+
+Fix $m$, write $F=K(\mathfrak q\mathfrak f_m)$,
+$G_m=\Gal(F/K)$ and $h=|G_m|$. Use the coordinates
+$(s,[k])$ of \cite{Orient} and put
+\[
+     U_g=U(kN/m,1)^s,\qquad g=(s,[k]).
+\]
+In this section a hat denotes the full Fourier sum
+$\widehat X_\chi=\sum_{g\in G_m}\chi^{-1}(g)X_g$.
+We use four admissible monomials $A_i$ on the canonical row,
+indexed by their positive and negative lists.
+\[
+ \begin{array}{c|c|c}
+ i&\text{positive}&\text{negative}\\\hline
+ 1&(0,1,8)&(4,10,14)\\
+ 2&(0,1,18)&(2,5,12)\\
+ 3&(1,2,9)&(5,11,15)\\
+ 4&(2,3,10)&(6,12,16)
+ \end{array}
+\]
+Thus $A_{i,g}$ is the monomial at $kN/m$ raised to $s$.
+These are known units in $F$, transforming by translation on
+$g$, by \cite{Orient} and Proposition~\ref{pr:phase6}.
+Write $A_0=U$ only to index the proposed correlations.
+
+For $i,l>0$ the correlations
+\[
+    C_{il}(b)=\sum_{g\in G_m} A_{i,g} A_{l,gb}
+\]
+belong to $\cO_K$. They have absolute value at most $h$ at
+the real place, since each factor there has modulus one by
+the action of the involution $j$ at that place. For $i=0$
+or $l=0$ we propose elements $C_{il}(b)\in\cO_K$ by the same
+trace calculation, without assuming that the sum equals this
+proposal. Set $C_{li}(b)=C_{il}(b^{-1})$ for $i\ne l$.
+At a fixed character write $c_{il}=\widehat C_{il,\chi}$, so for positive indices
+$c_{il}=\widehat A_{i,\chi^{-1}}\widehat A_{l,\chi}$.
+
+Here are the exact tests. At each character require
+\begin{align*}
+ c_{11}&\ne0,\qquad c_{10}c_{01}=c_{11}c_{00},\\
+ c_{10}c_{ii}&=c_{1i}c_{i0} \qquad(2\le i\le4).
+\end{align*}
+Also require $C_{00}(j)=h$.
+For each $i>0$ with $c_{ii}\ne0$ choose a positive integer
+$d_{i,\chi}$ clearing the denominator of $c_{i0}/c_{ii}$
+in $\Z[\beta,\chi(G_m)]$. Set
+\[
+       d=\operatorname{lcm}_\chi
+               \gcd_{i:\, c_{ii}\ne0,\,i>0} d_{i,\chi}.
+\]
+Define an algebraic array $Y$ by
+\[
+      \widehat Y_\chi=\widehat A_{1,\chi}\,c_{10}/c_{11}.
+\]
+The multiplier is the Fourier transform of an element of
+$K[G_m]$ since $C_{11}$ has no zero Fourier component and
+is therefore invertible in this algebra. Thus $Y$ is a
+$K$-linear combination of translates of $A_1$, with entries
+in $F$ and the same Artin action.
+
+When $c_{ii}\ne0$, $i>0$, the second test gives
+$\widehat Y_\chi=\widehat A_{i,\chi}\,c_{i0}/c_{ii}$.
+Each $\widehat A_{i,\chi}$ is integral. B\'ezout in each
+component followed by Fourier inversion gives
+\[
+                          hd\,Y_g\in\cO_F .
+\]
+The first test gives $\widehat Y_\chi\widehat Y_{\chi^{-1}}
+=c_{00}$ since $c_{01}$ is the value of $\widehat C_{10}$
+at $\chi^{-1}$. Inverting and taking $b=j$ gives
+$\sum_g Y_gY_{gj}=h$. At each embedding extending the
+real place this becomes a sum of squares of absolute values,
+so all the $Y_g$ at every such embedding have modulus at most
+$\sqrt h$.
+
+\subsection{Certificates for the five groups}
+
+The following table gives generators for the second factor
+$(\Z/m)^\times/\langle A\rangle$ as pairs (residue, order),
+followed by the number of character orbits and the denominator
+$d$. A further cyclic factor of order two accounts for the sign.
+\[
+\begin{array}{r|r|l|r|r}
+    m&h&\text{generators}&\#\text{orbits}&d\\\hline
+    271&90&(2,45)&12&19\\
+    763&216&(6,36),(16,3)&48&19\\
+    1897&540&(15,90),(242,3)&64&19\\
+    29539&9720&(2,540),(5,9)&312&190513\\
+    206773&58320&(2,540),(5,18),(2545,3)&1848&34172507323
+\end{array}
+\]
+
+The script \path{descend6.py} derives the coordinates from the
+modulus. Starting with the unit subgroup, search in decreasing
+order of $d$ dividing both the remaining index and the exponent
+of the residue group. Choose the least positive residue whose
+order modulo the initial subgroup and modulo the current
+subgroup are both $d$. Adjoin it and repeat. Each step adds a
+direct factor by the equal orders. The script checks the orders
+and verifies coverage by enumerating the distinct labels.
+We use this prescription also for the pure groups below. For the analytic input it uses the rectangle
+and complementary series of \cite[Section 1]{Five} with
+$384$ working bits and $48$ guard bits. For
+$u=|\e(T)|$, $v=|\e(S)|$ it chooses the first multiple $r$ of
+$64$ with
+\[
+   \sum_{\rho\in\{u^2,v^{24},u^2v^{24}\}}
+        \frac{2\rho^{r+1}}{(r+1)(1-\rho)(1-u)(1-v)}
+        < 2^{-352}.
+\]
+This bounds the logarithmic tail outside the $2$ by $24$
+rectangle after the first $r$ terms. Enlarge each coordinate
+of the logarithm by $12\cdot2^{-352}$ for the six points and
+the two reflected factors, then use the phases of
+Proposition~\ref{pr:phase6}.
+
+Compute the required correlations by Fourier transforms in
+complex balls. For positive indices, the integral trace
+pairing of \cite{Orient}, with real bound $h$, verifies their
+exact coefficients in the integral basis $1,\beta,\beta^2$.
+Use its outputs for pairs involving $0$ only as proposals.
+For each character of order $r$ compute $c_{il}$ exactly
+by summing the coefficients with the character weights,
+working modulo $\beta^3-\beta-1$ and the cyclotomic polynomial
+$\Phi_r$. The integer coefficients before summation have
+absolute value below $2^{36}$ and $h<2^{16}$. Thus the
+initial integer sums have magnitude below $2^{52}$ even
+for intermediate sums, so the binary64 additions in
+\texttt{bincount} are exact. Check the two identities
+by polynomial multiplication. To compute each denominator,
+invert multiplication by $c_{ii}$ over $\Q(\mu_r)$ by its
+three-by-three adjugate and the extended Euclidean algorithm
+modulo $\Phi_r$, clearing the denominators of the reduced
+coordinates of the quotient. It suffices to do this for one
+character per orbit under powering by units modulo its order,
+since $K\cap\Q(\mu_r)=\Q$.
+
+The last analytic checks at the chosen complex embedding are
+\[
+ |U_g|<128,\qquad |A_{1,g}|<512,\qquad
+ \left|\frac{c_{10}}{\widehat A_{1,\chi^{-1}}}
+                         -\widehat U_\chi\right|<2^{-300}.
+\]
+The last check uses $c_{10}$ evaluated anew from the proposed
+integer coordinates. It also checks that no denominator
+vanishes. By Fourier inversion $|Y_g-U_g|<2^{-300}$ everywhere.
+
+\begin{proof}[Proof of Theorem~\ref{th:descend6}]
+For $t=s6^i\ne0$, put $h_t=(s,[sB^{-i}])\in G_m$.
+This defines a homomorphism in $t$, and
+$U(kN/m,t)=U_{(1,[k])h_t}$.
+Consider the defect
+\[
+  \Delta_g=Y_gY_{gh_8}-A_{1,g}Y_{gh_4}Y_{gh_{10}}Y_{gh_{14}} .
+\]
+Replacing $Y$ by $U$ gives zero by definition. Thus
+$|\Delta_g|<2^{-274}$ at the chosen embedding, by telescoping
+the two products with $|Y_g|,|U_g|<129$ and using
+$2\cdot129+3\cdot512\cdot129^2<2^{26}$. All embeddings
+over that complex place satisfy the same bound since the
+defects are translates. At every place over the real place of
+$K$ we have $|\Delta_g|\le h+h^{3/2}<2^{25}$.
+Now $(hd)^3\Delta_g$ is integral and $hd<2^{56}$.
+By Lemma~\ref{lem:defectu6}, the absolute norm to $\Q$
+is bounded above by
+\[
+              \left(2^{3\cdot168-2\cdot274+25}\right)^h<1.
+\]
+It follows that every defect vanishes exactly.
+
+Since $U_{gj}=1/U_g$, every $|U_g|>1/128$.
+The principal logarithms $v_g=\log(Y_g/U_g)$ have modulus
+below $2^{-290}$. The exact identities therefore give
+\[
+       v_g+v_{gh_8}-v_{gh_4}-v_{gh_{10}}-v_{gh_{14}}=0
+\]
+without ambiguity modulo $2\pi i$. If $C$ denotes the first
+table of exponents, the polynomial
+$\sum_{i=0}^{17}C_{(-6)^i}X^i$ is coprime to $X^{18}-1$,
+by Euclidean division in the verifier. Substituting translation
+by $h_{-6}$ proves $v_g=0$ everywhere. Thus $U=Y$.
+The exact Artin action follows from the one on $Y$.
+The unit assertion and the field generated by every nonzero
+power follow from the corresponding results of \cite{Orient}
+for the nineteenth powers. For the ratio of smoothings use
+Proposition~\ref{pr:phase6}.
+\end{proof}
+
+\section{Choosing the pure units by a local correction}
+\label{sec:purebranch6}
+
+It remains to identify the branches at the pure levels
+$m=763,29539,206773$. The corresponding unit periods are all
+$54$. Write $z_m=(N/m)w$, $c=1-\lambda$, and
+$P_m=(\Z/m)^\times/\langle B\rangle$. Put
+\[
+  H_k=\prod_{t\in\F_{19}^\times} U((N/m)k,t)
+      =\prod_{t\in\F_{19}^\times} R_6(kz_m,t).
+\]
+Here the phases cancel by the first three power sums modulo nineteen.
+The product is invariant under the unit action on $k$ and satisfies
+$H_{-k}=H_k^{-1}$.
+
+\begin{proposition}\label{pr:purebranch6}
+There are canonical analytic values $X_k$, indexed by $k\in P_m$,
+such that for every auxiliary prime $(b)$ of prime norm $p\nmid6m$,
+\[
+  B_b(kz_m;\lambda^6)=X_k^p/X_{b_m k},\qquad
+  X_{c_m k}=H_k X_k^{19},\qquad X_{-k}=X_k^{-1},
+\]
+where $b_m,c_m$ denote residues modulo $\mathfrak f_m$.
+\end{proposition}
+
+\begin{proof}
+Use the cyclic enlargement $L\subset L+\Z z_m$ and the good paths
+of \cite[Section 6.1]{Four}, now of period $\lambda^6$.
+For such a path $\mathcal P$ write
+\[
+ \Phi_{\mathcal P}(k)=\exp\left(-\sum_{(P,Q)\in\mathcal P}
+       \big(E^L_{kz_m}(P,Q)-E^L_0(P,Q)\big)\right).
+\]
+Let $h=\operatorname{ord}_m(B)=54$. The orders at $7,109,271$
+are $6,27,54$, all greater than three. Thus the first three
+moments of $\sum_{i=0}^{h-1}(\mathbf1_0-\mathbf1_{B^i k})$
+vanish modulo $m$, as do those of $m(\mathbf1_0-\mathbf1_k)$.
+The argument of \cite[Section 6.1]{Four} applies to both
+weights. In particular the coning argument needs a projective
+line with more than five points at each divisor prime, as holds
+here. Thus $\Phi_{\mathcal P}(k)^m$ and the product over the
+$h$ unit translates are independent of the path, and the former
+is constant on unit orbits. As $(h,m)=1$ there is a unique
+$A_k\in\Phi_{\mathcal P}(k)\mu_m$ satisfying
+\[
+           A_k^h=\prod_{i=0}^{h-1}\Phi_{\mathcal P}(B^i k).
+\]
+This descends to $P_m$. Simultaneous goodness at $p$ and the
+divisors of $m$ and transport by $b$ give
+\[
+ B_b(kz_m;\lambda^6)/B_b(0;\lambda^6)=A_k^p/A_{b_mk}.
+\]
+Indeed, as in the cited proof, the discrepancy is in $\mu_m$
+and its $h$th power is one.
+
+At zero, where the half-open convention is essential,
+the sixth power of the one-edge eta evaluation of
+\cite[Section 9.3]{Sextic} gives $\lambda^{3(p-1)}$ for
+$p\ne19$. At $p=19$ there is only $(c)$, and addition over
+the nineteen cosets gives $\lambda^{54}$ at zero and $H_k^{-1}$
+at $kz_m$. Hence $X_k=\lambda^3 A_k$ satisfies the first two
+identities. The inversion assertion follows from the branch
+test below and the second identity.
+\end{proof}
+
+\paragraph{The initial enclosures.}
+Let $d_7=1-\beta+\beta^2$, $d_{271}=6-3\beta+\beta^2$,
+and use the following generators $d$ of $\mathfrak f_m$.
+The table gives the coordinates of $d z_m$ in $1,T,S$ and
+its residue $r$ modulo $dL$ in the basis given by $1$.
+\[
+ \begin{array}{c|c|c|c|c|c}
+ m&d&d z_m&r& |P_m|&\operatorname{ord}_{P_m}(c_m)\\\hline
+ 763&C_6/d_{271}&(49,254,66)&244&12&12\\
+ 29539&C_6/d_7&(10,48,13)&9229&540&108\\
+ 206773&C_6&(0,1,0)&137698&3240&108
+ \end{array}
+\]
+These data are computed by matrix multiplication in
+\path{pure6_analytic.py}. In particular $m z_m=Nw$ and
+$T,S$ have residues $i=(A-1)/19$, $j=i/A$ modulo $m$.
+Take their least nonnegative representatives. Use the row
+$(0,-1,0)\circ d$ and its six successive translates.
+The diagonal columns and primitive ray of its first edge,
+$(i-T)/d,(S-j)/d,m/d$, form a basis by reduction and the
+determinant, as in \cite[Section 6.2]{Four}. The path is good
+and, setting $t=(T-i)/m$, $s=(S-j)/m$, it gives
+\[
+ \Phi_{\mathcal P}(k)=\prod_{\ell=0}^5
+   \frac{\Gamma(t+r A^\ell k/m;t,s)}{\Gamma(t;t,s)} .
+\]
+
+Remove a $3$ by $39$ rectangle from the product for
+$\Gamma(t+l/m;t,s)$. For logarithmic series index $n\ge1$
+write $x=\e(nt)$, $y=\e(ns)$, $u=|\e(t)|$, $v=|\e(s)|$.
+The complementary contribution is
+\[
+       \frac{(x^3+y^{39}-x^3y^{39})
+             (x\e(nl/m)-y\e(-nl/m))}{n(1-x)(1-y)} .
+\]
+The bound $|x^3+y^{39}-x^3y^{39}|\le2(|x|^3+|y|^{39})$
+gives the following checked tail after $J$ terms:
+\[
+  4\sum_{\rho\in\{u^3,v^{39}\}}
+      \frac{\rho^{J+1}}{(J+1)(1-\rho)(1-u^{J+1})(1-v^{J+1})}
+          <2^{-47}.
+\]
+Choose the first $J$ in multiples of $8m$ passing this bound.
+The three runs give $J=176m$. Use $192$ bits and group the two frequencies separately by $n\bmod m$.
+The worker processes return each real and imaginary component as a
+dyadic center with verified error less than $2^{-112}$.
+A finite Fourier transform, the tail enclosure, exponentiation and
+the finite rectangle give all the gamma ratios. Since
+$\Phi_{\mathcal P}(Ak)=\Phi_{\mathcal P}(k)$, only nine factors
+are needed for the orbit product before taking its sixth power.
+The ratio of this product to $\Phi_{\mathcal P}(k)^h$ is in $\mu_m$.
+The script isolates the index by rounding $m/(2\pi)$ times its argument
+in ball arithmetic. Multiplying the index by $h^{-1}\bmod m$
+selects $A_k/\Phi_{\mathcal P}(k)$.
+
+\paragraph{Precision without raising to a large power.}
+Let $x_k$ be the midpoint of the resulting enclosure of $X_k$.
+The script checks $|X_k/x_k-1|<2^{-23}$ simultaneously.
+With principal logarithms set
+\[
+  \delta_k=\log(X_k/x_k),\qquad
+  a_k=\log\big(x_{c_mk}/(H_k x_k^{19})\big).
+\]
+The initial bound implies $|\delta_k|<2^{-22}$. In particular
+$19\delta_k-\delta_{c_mk}=a_k$ exactly, since the left side has
+imaginary part of absolute value less than $\pi$.
+For $f=\operatorname{ord}_{P_m}(c_m)$ we therefore have
+\[
+            X_k=x_k\exp\left(
+            \frac{\sum_{i=0}^{f-1}19^{f-1-i} a_{c_m^ik}}
+                 {19^f-1}\right).
+\]
+This formula refines all enclosures at the precision of the mixed table.
+
+The same argument gives a useful uniqueness test. If
+$u_{c_m k}=u_k^{19}$ and $|u_k-1|<2^{-20}$ at every label,
+then $\log u_{c_m k}=19\log u_k$ exactly, and iteration forces
+$u_k=1$. Apply this to $u_k=X_k X_{-k}$, using the checked
+closeness and $H_{-k}=H_k^{-1}$, to prove inversion.
+It also suffices to check this closeness on the ratios of
+two tables satisfying the same power equation to identify them
+exactly, even when $f=108$.
+
+\section{Pure descent and generation by the smoothings}
+\label{sec:puredesc6}
+
+A difficulty with the equation $X_{c_mk}=H_k X_k^{19}$ is that
+it gives a nineteenth power at a single step. The auxiliary
+arrays $X^3,X^5$ reduce the required polynomial degrees to four.
+In this section $m=763,29539,206773$, and $X_k$ has the
+normalization of Proposition~\ref{pr:purebranch6}.
+
+\begin{theorem}\label{th:puredesc6}
+With input \textup{(L)} of \cite{Orient}, the $X_k$ are units of
+$K(\mathfrak f_m)$, permuted by arithmetic Artin according to
+multiplication on $P_m$. For $t\ne0$ the same assertion holds for
+\[
+             \theta(k,t)=X_k U((N/m)k,t)
+\]
+in $K(\mathfrak q\mathfrak f_m)$, with the Artin action on both
+indices of Theorem~\ref{th:descend6}. Every nonzero integral power of
+$X_k$ or $\theta(k,t)$ generates its indicated field over $K$.
+\end{theorem}
+
+\begin{proof}
+Put $h=|P_m|$ and abbreviate $U_t=U((N/m)k,t)$ within each row.
+Use the four arrays
+\[
+ A_{1,k}=\sum_{t\ne0}U_t,\qquad
+ A_{b+1,k}=\sum_{t\ne0}U_t U_{bt}\qquad (b=1,2,3).
+\]
+They are relative traces from the mixed field to the pure field.
+Indeed the kernel of restriction has order eighteen and acts
+transitively on the nonzero shifts at fixed $k$. By
+Theorem~\ref{th:descend6} the entries of each array are integral,
+are permuted by translation on $P_m$, and have modulus at most
+eighteen above the real place. Likewise $H_k$ is the relative norm
+of $U_1$, a unit of modulus one at those places.
+
+Apply Section~\ref{sec:descend6} separately with $A_0=X^r$ for
+$r=1,3,5$. For the trace pairing use the real bound $18^2 h$
+for every correlation, again treating those involving $A_0$
+only as proposals. The involution $j$ is the class of $-1$ in
+$P_m$. The script \path{verify_pure6.py} verifies the product
+coordinates, the position of $j$, the exact correlation identities,
+$C_{00}(j)=h$ and the same $2^{-300}$ Fourier error bound as before.
+Here are the denominators at the three powers.
+\[
+ \begin{array}{r|r|l|r|rrr}
+ m & h & \text{generators} & \#\text{orbits} & d_1 & d_3 & d_5\\\hline
+ 763    & 12   & (2,12)          &6   &19&95&19\\
+ 29539  & 540  & (2,540)         &24  &5149&5149&19\\
+ 206773 & 3240 & (2,540),(206,6) &132 &19&19&19
+ \end{array}
+\]
+Thus we have arrays $Y_{r,k}$ in the pure field with the required
+Artin action. With $D=h\operatorname{lcm}(d_1,d_3,d_5)<2^{22}$,
+each $D Y_{r,k}$ is integral. At every place above the real
+place of $K$ we have $|Y_{r,k}|\le\sqrt h<2^6$. At the chosen
+complex embedding,
+\[
+ |Y_{r,k}-X_k^r|<2^{-300},\qquad |X_k|<11,\qquad |H_k|<2^{63},
+\]
+the last two bounds checked directly on the analytic tables.
+In particular $|Y_{r,k}|,|X_k^r|<2^{18}$.
+
+Suppressing $k$ at unshifted entries, form the three defects
+\[
+     Y_1^3-Y_3,\qquad Y_1^2 Y_3-Y_5,\qquad
+     H Y_5^4-Y_1Y_{1,c_m k}.
+\]
+Each vanishes with $X^r$ in place of $Y_r$. Hence at the
+chosen embedding and all translates each has modulus below
+\[
+     (4\cdot 2^{63+54}+2\cdot 2^{18})2^{-300}<2^{-180}
+\]
+by telescoping. At every embedding over the real place the
+bound is $2^{25}$. Multiplication by $D^4$ makes each defect
+integral. As in Lemma~\ref{lem:defectu6}, its absolute norm is bounded by
+\[
+                       2^{(3\cdot 88+25-360)h}<1 .
+\]
+Thus $Y_3=Y_1^3$, $Y_5=Y_1^5$, and, dividing by the nonzero
+$Y_1$, we obtain $Y_{1,c_m k}=H_k Y_{1,k}^{19}$.
+Here $|X_k|>1/11$ by inversion. The simultaneous uniqueness
+test of Section~\ref{sec:purebranch6} applied to $Y_{1,k}/X_k$
+gives $Y_{1,k}=X_k$. Iterating the equation around a cycle
+makes $X_k^{19^f-1}$ a product of units, so $X_k$ itself is
+a unit. This proves descent and the Artin law for both tables.
+
+Finally the verifier separates $|X_1|$ from $|X_k|$ at every
+other class of $P_m$. For $\theta(1,1)$ the corresponding
+mixed table on $(s,[k])$ is $(X_k U((N/m)k,1))^s$, since
+restriction to $P_m$ takes $(s,[k])$ to $[sk]$.
+Here too the modulus at the identity is distinct from every
+other modulus. No nonidentity element can fix any nonzero
+power, and translation gives the assertion at all labels.
+\end{proof}
+
+\begin{corollary}\label{cor:smoothgen6}
+Keep the same input. At the five mixed levels of
+Theorem~\ref{th:descend6} and the three pure levels of
+Theorem~\ref{th:puredesc6}, every smoothing $B_b$ with $p\nmid6\Nm\mathfrak f$ at its
+own level is a unit with arithmetic reciprocity.
+Every nonzero integral power of such a smoothing, or of $U$, $X$
+or $\theta$ at its respective levels, generates the indicated
+field even over $\Q$. At $m=271,1897$ use $X=1$ and $\theta=U$
+for the mixed assertion.
+\end{corollary}
+
+\begin{proof}
+The smoothing is $v^p/\sigma_b(v)$, with $v=X$ or $\theta$, by
+Propositions~\ref{pr:phase6} and~\ref{pr:purebranch6} and pure
+cancellation at $271,1897$. For a smoothing power fixed by
+$\tau\in\Gal(F/K)$ in the corresponding field $F$, put
+$u=\tau(v^n)/v^n$ where $n\ne0$ is the exponent. Then
+$u^p=\sigma_b(u)$, so iteration gives $u^{p^a-1}=1$ for
+$a$ the order of $\sigma_b$. The preceding generation results
+force $\tau=1$.
+
+It remains to pass from $K$ to $\Q$. For any of the stated
+powers $w$, set $E=\Q(w)$. We have $F=EK$, so $[F:E]\le3$.
+If the degree is two, the involution of $F/E$ moves $\beta$,
+putting all three roots of its cubic into $F$. Thus
+$\sqrt{-23}\in F$, impossible since $K(\sqrt{-23})/K$ is
+ramified at the prime above $23$ of ramification index one,
+whereas our moduli are prime to $23$. Such a prime exists
+since the cubic discriminant is $-23$, so $23$ has one double
+and one simple factor. If the degree is three, every embedding
+of $E$ extends to $F$ with the real restriction on $K$, since the
+cubic remains irreducible over $E$. The unit $w$ has modulus one at
+all those places by inversion, so Kronecker's theorem makes it
+a root of unity, contradicting generation over $K$ by every
+nonzero power. Hence $E=F$.
+\end{proof}
+
+\section{Complete normality for every power}
+\label{sec:normal6}
+
+Write $U=U(N/m,1)$, $X=X_1$ at pure level $m$,
+$J=H_1^{-1}$ and $\theta=XU$. At $m=271,1897$ put $X=1$.
+
+\begin{theorem}\label{th:normal6}
+Under the hypotheses of the reciprocity results above, each
+nonzero integral power of $U$ and $\theta$ is completely normal
+in the mixed ray field over $K$ for
+$m=271,763,1897,29539,206773$. The same holds for $X$ and $J$
+in the pure ray field over $K$ for $m=763,29539,206773$.
+Here complete normality means that the conjugates over each
+intermediate field form a basis over that field.
+\end{theorem}
+
+\begin{proof}
+Let $v_g$ be the conjugates of one of these numbers, indexed by
+the appropriate ray group $G$. Inversion permutes the entries,
+so it is enough to treat powers $n\ge1$. The group determinant
+criterion of \cite[Lemma 2.1]{KS} for normality over $K$ asks that all the Fourier sums
+of $(v_g^n)_g$ be nonzero. Fix a label $g_0$, set
+$R=|v_{g_0}|$, and suppose that
+\[
+                 \sum_{g\in G}|v_g/R|^d<2 .
+\]
+Then the other terms sum in modulus to less than one, and their
+individual moduli are less than one. The inequality persists
+for all $n\ge d$, so the $g_0$ term alone prevents cancellation
+in every Fourier sum.
+
+The following table gives verified exponents $d$.
+\[
+ \begin{array}{c|rrrr}
+   m & U & \theta & X & J \\\hline
+   271    &4&4&-&-\\
+   763    &59&6&4&1\\
+   1897   &5&5&-&-\\
+   29539  &9&6&59&7\\
+   206773 &13&6&11&1
+ \end{array}
+\]
+For $1\le n<d$, \path{normal6.py} verifies that every Fourier
+sum of $((v_g/R)^n)_g$ has modulus greater than $2^{-20}$.
+The script uses $128$-bit ball arithmetic. An approximate
+maximum proposes $g_0$ and the strict inequalities certify
+the result. For the pure lists the computations use the same
+mixed grid as in Section~\ref{sec:descend6}. The projection
+$(s,[k])\mapsto[sk]$ to $P_m$ has kernel of order $18$.
+The pulled-back list thus has zero Fourier sums outside the
+characters of $P_m$ and the remaining sums are multiplied
+by $18$. It suffices to find $|P_m|$ sums exceeding
+$18\cdot2^{-20}$ in modulus. The dominance test likewise uses
+the sum over the mixed grid divided by $18$.
+
+Finally each of these ray fields $F$ is linearly disjoint over
+$K$ from $K(\mu_{540})$. Indeed $K$ is a non-Galois cubic and
+is disjoint from $\Q(\mu_{540})$. Any intersection over $K$ is
+therefore $KE$ for a subfield $E$ of $\Q(\mu_{540})$. Both $K/\Q$
+and $F/K$ are unramified at $2,3,5$. Thus $E$ is unramified at
+these primes, and cyclotomic ramification excludes all other
+finite primes. Minkowski's bound gives $E=\Q$.
+
+The $K$-basis already proved remains independent over
+$K(\mu_{540})$. The group exponents divide $540$, so for every
+subgroup the Fourier sums on that subgroup are nontrivial
+linear combinations of a subset of this basis over
+$K(\mu_{540})$. None can vanish. Applying the same determinant
+criterion to the subgroup proves complete normality.
+\end{proof}
+
+\subsection{One cutoff for an infinite family}
+
+The smoothing operator contains both an exponent and a moving
+Galois translate. The following criterion handles them together.
+It isolates the argument used at period five in \cite{Five}
+and applies the dominance method of
+\cite[Lemma 2.1 and Theorem 2.2]{KS}.
+
+\begin{proposition}\label{pr:cutu6}
+Let $F/K$ be a finite abelian extension of number fields,
+$G=\Gal(F/K)$ and $v\in F^\times$. Fix an embedding and put
+$v_g=g(v)$. Suppose that $M=|v_{g_0}|$ is strictly largest,
+$L_0=\min_g|v_g|$, and a positive integer $P_0$ satisfies
+\[
+           \frac{M}{L_0}\sum_{g\ne g_0}
+                       \left|\frac{v_g}{M}\right|^{P_0}<1 .
+\]
+Then for every $\sigma\in G$, integer $p\ge P_0$ and positive
+integer $n$, $(v^p/\sigma(v))^n$ is completely normal over $K$.
+If an element of $G$ takes $v$ to $1/v$, the conclusion
+holds for all nonzero integers $n$, with $L_0=M^{-1}$.
+\end{proposition}
+
+\begin{proof}
+Put $w_g=v_g^p/v_{\sigma g}$. The sum of $|w_g/w_{g_0}|$ for
+$g\ne g_0$ is bounded by the displayed expression. The strict
+inequality persists on taking any positive power. For a
+subgroup $H\subset G$, a vanishing character sum for $w_1^n$
+would remain zero after applying an extension of $g_0$ to
+the algebraic closure. The resulting sum runs over the coset
+$g_0H$, with coefficients still of modulus one. Its largest
+term exceeds the sum of the others, a contradiction.
+The group determinant criterion over $F^H$ proves complete
+normality. In the last case the negative powers are conjugates
+of positive ones, and all intermediate fields are stable
+under $G$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:mainu6}]
+Corollary~\ref{cor:smoothgen6} gives the unit, reciprocity
+and field generation claims. For normality take $v=X$ or
+$\theta$ in Proposition~\ref{pr:cutu6}. In each row the
+table gives a verified cutoff $P_0$, the number of allowed
+auxiliary prime ideals below it, the total number of Fourier
+transforms for small powers, and the largest first exponent
+of dominance among those ideals.
+\[
+ \begin{array}{r|r|r|r|r}
+ \Nm\mathfrak f &P_0& \text{ideals}&\text{transforms}&
+       \text{largest threshold}\\\hline
+ 763&9&1&1&2\\
+ 29539&212&40&36&7\\
+ 206773&36&6&6&6\\\hline
+ 5149&8&2&0&1\\
+ 14497&16&2&3&4\\
+ 36043&13&2&1&2\\
+ 561241&24&6&2&2\\
+ 3928687&17&2&1&2
+ \end{array}
+\]
+
+Here are the finite tests of \path{normal6.py}. For each
+$p<P_0$ prime to $6\Nm\mathfrak f$, enumerate all roots of
+$X^3-X-1$ modulo $p$. They give the degree-one primes since
+$\cO_K=\Z[\beta]$. For each root find a generator $b$ by
+enumerating triples of coefficients in order of increasing
+maximum absolute value until its norm is $p$ and its residue
+is zero. Such a generator exists by class number one and is
+positive by the norm. Form the array
+$w_g=v_g^p/v_{\sigma_{(b)}g}$ by residue multiplication.
+All these steps use only the modulus of that row.
+
+At a proposed maximum $g_1$ check
+$|w_{g_1}|>|w_g|$ for every $g\ne g_1$. For successive integers
+$n\ge1$ test whether
+$\sum_{g\ne g_1}|w_g/w_{g_1}|^n<1$.
+If so dominance proves normality from this exponent onward.
+Otherwise verify that every Fourier sum of $(w_g^n)_g$
+excludes zero by complex ball arithmetic, using the same
+inflation at pure levels as in Theorem~\ref{th:normal6}.
+This accounts for $50$ transforms for $61$ prime ideals.
+Disjointness from $K(\mu_{540})$ upgrades each normal
+basis to a completely normal basis as before. Inversion
+handles the negative powers.
+\end{proof}
+
+\section{Stark squares and the index of the smoothed units}
+\label{sec:indexu6}
+
+First, at all eight levels the candidate $\varepsilon(z)$
+of \cite[Proposition 9]{Six} is the square of a unit in the
+predicted field. In the notation above,
+\[
+           \varepsilon(z)=
+            \begin{cases}
+              X_k^2& z=kz_m,\\
+              \theta(k,t)^2& z=kz_m+ta,\quad t\ne0 .
+            \end{cases}
+\]
+Indeed both defining generators fix every label, so that
+the smoothing at either prime is $v^{p_i-1}$ for
+$v=X_k$ or $\theta(k,t)$. Now use
+$\sum_i v_i(p_i-1)=2$ from \cite{Six}. In particular the
+normality assertions apply also to these Stark candidates.
+
+Let $D=K(\mathfrak q\mathfrak f_N)$,
+$G=\Gal(D/K)$, $n=|G|/2=29160$, and $D^+=D^{\langle j\rangle}$
+for the involution at the real place. Write $E_L$ for the
+unit group and $h_L$ for the class number of $L$. Take the
+three mixed levels $m=N,763,1897$ of \cite[Theorem 13]{Orient}.
+Let $\mathcal U,\mathcal T,\mathcal B$ be the subgroups
+generated at those levels by all translates of $U$, all
+translates of $\theta$, and all smoothed values for all
+allowed auxiliary primes, respectively.
+
+\begin{theorem}\label{th:indexu6}
+With \eqref{eq:lu6} one has
+\[
+\begin{aligned}
+ [E_D:E_{D^+}\mathcal U]&=2^{n+108}(19^{54}+1)^{30} h_D/h_{D^+},\\
+ [E_D:E_{D^+}\mathcal T]&=2^{n+138} h_D/h_{D^+},\\
+ [E_D:E_{D^+}\mathcal B]&=2^{n+141} h_D/h_{D^+}.
+\end{aligned}
+\]
+In fact $\mathcal T/\mathcal B\simeq\F_2^3$. For the group
+$\mathcal M$ of all admissible monomials at these levels,
+$\mathcal U/\mathcal M\simeq\F_{19}^{3240}$.
+\end{theorem}
+
+\begin{proof}
+Use the signed logarithm lattice computation in
+\cite[Section 7]{Orient}. Replacing $W$ by $U$ divides
+all columns by nineteen, giving the first formula.
+Since the square of $\theta$ is the mixed Stark candidate,
+its logarithm again has the scalar $1/2$ in front of the
+primitive derivative operator, now with the ordinary Euler
+factor at $19$. Thus one replaces $1-19P_{19}[F_{19}]^{-1}$
+by $1-P_{19}[F_{19}]^{-1}$ in that computation. On the odd
+characters unramified at $19$ the Frobenius values run through
+the roots of $X^{54}+1$ with multiplicity $30$. Consequently
+the factor $(19^{54}+1)^{30}$ becomes $2^{30}$, proving
+the second equality.
+
+We give the integral comparison for the third. Put
+$R=\Z[G]/(1+[j])$ and let $\mathfrak m$ be the kernel
+of augmentation modulo two on $R$. On each of the three
+orbits the smoothing operators $p-[\sigma_{(b)}]$ generate
+the image of $\mathfrak m$. Indeed they all have even
+augmentation, the two defining primes give $2$, and the
+primes over $5,11,23$ in \cite[Theorem 6]{Orient} give
+$1-[g]$ modulo two for generators of $G$. For primes
+allowed only at a lower level one can use any lift of
+the corresponding translation to $G$.
+
+The common invertible factors in the logarithms can be
+cancelled, leaving the index $[\Lambda:\mathfrak m\Lambda]$
+with $\Lambda$ as in \cite[Section 7]{Orient}. Explicitly
+write $X=I_{271},Y=I_{109}$ for the two inertia groups here,
+$P,Q$ for their averaging idempotents, $N_X,N_Y$ for the
+corresponding sums, and $a,b$ for lifts of the two inverse
+Frobenius elements. Then $\Lambda$ is generated over $R$ by
+\[
+       (1-aP)(1-bQ),\qquad (1-bQ)N_X,\qquad (1-aP)N_Y .
+\]
+Each relation with coefficients $(r,x,y)\in R^3$ has all
+three coefficients in $\mathfrak m$. Indeed projecting modulo the sum
+of the two invariant spaces gives
+$r=N_Xr'+N_Yr''$ by the integral intersection calculation
+of \cite{Orient}. In particular $r$ has even augmentation.
+Substitution gives
+\[
+ (1-bQ)N_X\big(x+(1-a)r'\big)
+     =-(1-aP)N_Y\big(y+(1-b)r''\big).
+\]
+The common value belongs to $R^{XY}$. Since $Q$ maps
+the $X$-invariants into the $XY$-invariants, it follows
+that $N_X(x+(1-a)r')$ is already $XY$-invariant.
+In the signed group ring of $G/X$ this says that
+$x+(1-a)r'$ maps to an element fixed by $XY/X$.
+The order of $XY$ is $58320/6$, and $|X|=270$, $|Y|=108$.
+Thus $|XY/X|=36$ and $|XY/Y|=90$. Since $j\notin XY$,
+the orbit sums have even augmentation. This gives
+$x\in\mathfrak m$ and the same reasoning gives
+$y\in\mathfrak m$. Therefore
+$\Lambda/\mathfrak m\Lambda\simeq\F_2^3$.
+The signed logarithms lose only torsion, already in $E_{D^+}$,
+so this proves the third formula. The same three generators
+over $R$ give a surjection $\F_2^3\to\mathcal T/\mathcal B$
+since $\mathcal B=\mathfrak m\mathcal T$ in module notation.
+The index after adjoining $E_{D^+}$ shows it is an isomorphism.
+Finally $\mathcal U^{19}\subseteq\mathcal M\subseteq\mathcal U$
+by Proposition~\ref{pr:phase6} and the tables giving $W$.
+This quotient of exponent dividing $19$ is unchanged upon
+adjoining $E_{D^+}$, since $\mathcal U\cap E_{D^+}$ has
+exponent at most two. Comparing the first formula with
+\cite[Corollary 14]{Orient} gives the last assertion.
+\end{proof}
+
+\section{Reproducing the computation}
+
+Use the prerequisites and checks in \cite{Six,Perm,Orient},
+including Python 3.11, python-flint 0.9.0 and NumPy 1.26.4.
+From the directory of this manuscript run
+\begin{verbatim}
+python3 -BOu verify_descent6.py --jobs 8
+\end{verbatim}
+The worker count can be reduced to one. On an eight-worker
+run the $12+540+3240$ refined pure enclosures each retained
+at least $338$ bits of relative accuracy. The run uses no saved
+analytic enclosures. It derives the coordinates from
+\path{formula_orbit.py}, computes the phases in \path{phase6.py},
+then runs the correlation checks in \path{descend6.py} and the
+pure branch and descent checks in \path{pure6_analytic.py} and
+\path{verify_pure6.py}. Finally \path{normal6.py} checks the
+dominance bounds and the remaining Fourier sums. Floating-point
+comparisons only propose labels for maxima. The bounds themselves
+use ball arithmetic. The integer and analytic checks do not
+verify \eqref{eq:lu6} or the deductions on paper.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{BCG} N.~Bergeron, P.~Charollois and L.~E.~Garc\'ia,
+\href{https://arxiv.org/abs/2311.04110}{Elliptic units for complex cubic fields}.
+\bibitem{Gray} T.~Gray,
+\href{https://arxiv.org/abs/2610.10365}{Cocycle relations and elliptic gamma values}.
+\bibitem{Sextic} Paper~14 companion, \emph{Elliptic gamma units
+for a cyclic sextic ray class field over the cubic field of
+discriminant $-23$}, \path{sextic_gamma_units.tex}.
+\bibitem{Three} Paper~14 companion, \emph{Elliptic gamma units
+in a ray class field of degree seventy-two}, \path{period_three_units.tex}.
+\bibitem{Cyclic} Paper~14 companion, \emph{Cyclic traces of elliptic
+gamma products over the cubic field of discriminant $-23$},
+\path{cyclic_gamma_traces.tex}.
+\bibitem{Higher} Paper~14 companion, \emph{Algebraicity of elliptic
+gamma values at seventeen cubic ray moduli},
+\path{higher_gamma_traces.tex}.
+\bibitem{Four} Paper~14 companion, \emph{Elliptic gamma units
+in a cubic ray field of relative degree $432$},
+\path{period_four_units.tex}.
+\bibitem{Five} Paper~14 companion, \emph{Elliptic gamma units from
+short Fourier products in a cubic ray field of relative degree
+6480}, \path{period_five_units.tex}.
+\bibitem{Six} Paper~14 companion, \emph{Algebraicity of elliptic
+gamma values by interpolation on affine orbits},
+\path{period_six_algebraicity.tex}.
+\bibitem{Perm} Paper~14 companion, \emph{Recovering Galois conjugates
+of elliptic gamma ratios from trace differences},
+\path{period_six_permutations.tex}.
+\bibitem{Orient} Paper~14 companion, \emph{Elliptic gamma units from
+character determinants and Frobenius on proper divisors},
+\path{period_six_reciprocity.tex}.
+\bibitem{KS} J.~K.~Koo and D.~H.~Shin,
+\href{https://arxiv.org/abs/1110.1852}{Completely normal elements
+in finite abelian extensions}.
+\end{thebibliography}
+\end{document}
