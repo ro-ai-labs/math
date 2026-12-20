@@ -685,6 +685,18 @@ python3 -B companions/verify_octahedral_periods.py
 python3 -B companions/verify_real_saturation.py
 ```
 
+## Testing the conductor-nine metric with logarithms
+
+[A test for the first cubic Stark derivative using products and quotients of logarithms](companions/logarithm_test.pdf) · [LaTeX source](companions/logarithm_test.tex)
+
+[Theorem 1](companions/logarithm_test.pdf#page=2) extends the unconditional determinant test with multiplier up to $10^{305}$ to independent real parameters and specified denominators. [Theorems 2 and 3](companions/logarithm_test.pdf#page=2) and [Theorem 5](companions/logarithm_test.pdf#page=6) use the external logarithm statement (L). Under that input the exact metric identity follows from a formula for just one of the derivative, the rank-two leading term or the octahedral modular period in the stated algebra of logarithms, with multiplier up to $10^{150}$.
+
+The logarithms may come from a nilpotent Galois extension of the normal closure followed by an extension of degree supported on primes other than $1\bmod 3$. For algebraicity alone, two period formulas together allow arbitrary positive algebraic arguments. Establishing these formulas remains open. The 768-bit verifier uses python-flint 0.9.0 to exclude five competing orientations by rational separation. It does not replay the proof of (L).
+
+```bash
+python3 -B companions/verify_logarithm_test.py
+```
+
 ## A rank-two Rubin–Stark problem through conductor 81
 
 [Cubic metrics and an integral rank-two Rubin–Stark problem](companions/rank_two.pdf) · [LaTeX source](companions/rank_two.tex)
