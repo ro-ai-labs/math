@@ -37,7 +37,10 @@ to the whole plane. Its value at zero recovers the angle.
 All negative even values admit explicit algebraic formulas,
 with the first generating a sextic field at the base and the
 compositum with a cyclotomic field at conductors $3^k\ge27$.
-The base series has a simple pole at $-1$.
+The base series has a simple pole at $-1$. Any tail of the
+residues at negative odd integers determines the coefficients
+of a finite linear combination of the series. In particular
+every nonzero such combination has infinitely many poles.
 The algebraic evaluation of the phase remains open.
 \end{abstract}
 
@@ -1176,7 +1179,525 @@ at $128$-bit precision, evaluating the finite exponential sum
 by Horner's rule. Adding the displayed tail proves \eqref{firstodd}
 since the residue is $-h_{1,1}/\sqrt\pi$.
 
+\section{Recovering the cone from odd residues}\label{sec:inverse}
+
+We now ask how much arithmetic information the poles determine.
+The inverse problem has two steps. The residues first give
+moments in a cosine coordinate that folds the cone over itself.
+The angular distribution has a special form at rational rays,
+which permits us to undo this fold.
+
+Write $U=11/f'(\theta)$ as in \eqref{transverse}. Put
+\begin{align*}
+ W_\lambda(a,b)&=\chi(a-2b)\lambda(a^3+ab^2+b^3),\\
+ t(x)&=\arg(U(x+\theta)),\qquad Y(x)=\cos t(x),\\
+ \mathcal L_\lambda(g)&=\lim_{R\to\infty}
+ \sum_{a,b\ge0}' W_\lambda(a,b)g(a/b)\Phi(a/R,b/R).
+\end{align*}
+In the first line the character at the base is identically one.
+The prime omits the origin and halves the two axes. The variable
+$x$ belongs to the closed projective interval $[0,\infty]$ with
+local coordinates $x,1/x$. Use any smooth compactly supported
+$\Phi$ on the plane equal to one near zero.
+
+\begin{theorem}\label{recover}
+Any tail of the residues at the negative odd integers determines
+$\mathcal L_\lambda$ on all smooth tests. This recovery is linear
+and works for arbitrary finite complex linear combinations of
+the base and primitive twists. In fact the sequences
+\[
+ \left(\mathop{\rm Res}_{z=1-2j}\mathcal D_\lambda(z)\right)_{j\ge1}
+\]
+are linearly independent over $\C$ as $\lambda$ ranges over the
+base and the primitive even characters at all positive layers.
+Given a bound for the conductors, there is an inversion recovering
+the coefficients of any such combination, hence also the same
+combination of $\mathcal D_\lambda(0)$. Every nonzero finite linear combination
+of the spectral series has infinitely many genuine poles.
+\end{theorem}
+
+The last assertion reconstructs the arithmetic weights and uses
+the known series to evaluate the resulting linear combination.
+It does not evaluate the base phase as the argument of an algebraic
+unit. We give a convergent generating function for the normalized
+residues as part of the proof.
+
+\subsection*{A circular mean and two axes}
+Use the periodic function
+\[
+ p_s(t)=\frac1{4\pi}\int_0^{2\pi}
+  \operatorname{sgn}\Re\big(e^{it}(\exp(se^{i\phi})-1)\big)\,d\phi
+                  \qquad(s>0).
+\]
+We take the germ from the right at zero. Also write $q_s(t)$
+for the same mean with an extra factor $s\sin\phi$.
+Both have odd real-analytic germs, smooth in the angle.
+Indeed the function inside the sign divided by $s$ extends
+real-analytically with value $\cos(t+\phi)$, with two simple
+zeros. Continue using this divided function for both signs of $s$.
+The change $(s,\phi)\mapsto(-s,\phi+\pi)$ reverses the sign and
+preserves the extra factor. Both functions change sign under
+$t\mapsto t+\pi$.
+
+For an odd integer $d>0$ put
+$[p]_d(t)=[s^d]p_s(t)$ and likewise for $q$.
+We claim that
+\begin{equation}\label{oddcone}
+ \boxed{\displaystyle
+ \sum_{d\ge1,\ d\ {\rm odd}}
+  \frac{h_{\lambda,d}}{2^d\Gamma(1+d/2)}s^d
+              =-2\pi\,\mathcal L_\lambda(p_s\circ t).}
+\end{equation}
+The limit defining $\mathcal L_\lambda$ exists independently of
+$\Phi$ and is continuous for the $C^3$ norm. On a dyadic shell
+of radius $T$ use a smooth partition according as $a$ or $b$
+is comparable to $T$. In the large coordinate the periodic
+weight has mean zero with the other coordinate fixed, by the
+Chinese remainder theorem at $11$ and $Q$. Three partial
+summations using bounded periodic primitives give a shell
+bound $O_Q(T^{-1}\|g\|_{C^3})$. To obtain the primitives take
+successive periodic antidifferences of mean zero. The same
+argument applies to the half-weighted axes. Thus the analytic
+germ on the right of \eqref{oddcone} is convergent, by the
+implicit function theorem uniformly in the angle.
+
+To prove the formula use the symbol \eqref{symbol} and take
+the average over $|\epsilon v|=s$. Replacing $-\epsilon v$
+by $se^{i\phi}$ does not change it. Denote the odd coefficient
+of order $d$ in this circular average by $P_d^{\circ}$.
+For the heat kernel multiply it by
+$2^d\Gamma(1+d/2)$, the radial moment of the Gaussian.
+All odd coefficients vanish off the axes by \eqref{anglesymbol}.
+Write
+\[
+ J(z)=(\arg z\bmod\pi)-\pi/2\quad(z\notin\R),
+ \qquad J(z)=0\quad (z\in\R^\times).
+\]
+Define two functions of $Z$ by setting
+\begin{align*}
+ R_d(Z)&=(J(Z)-\psi)[p]_d(\arg(UZ))+[q]_d(\arg(UZ)),\\
+ S_d(Z)&=J(Z)[p]_d(\arg(-\theta UZ))+[q]_d(\arg(-\theta UZ)).
+\end{align*}
+For $\kappa=0$, $\xi\ne0$, one has $P_d^{\circ}=R_d(Z)$,
+and for $\xi=0$, $\kappa\ne0$, one has $P_d^{\circ}=S_d(Z)$.
+Indeed on the first axis the sign selecting a side of the
+jump is $\operatorname{sgn}\Re(UZ(\exp(se^{i\phi})-1))$
+by \eqref{transverse}. The angle on the selected side is
+$\pi/2+\operatorname{sgn}(\xi)(\arg Z+s\sin\phi)$.
+Multiplying by the half-plane indicator and including the last
+term of \eqref{symbol} gives $R_d$. The other computation uses
+$-\theta UZ$ and the point mass contributes no variation.
+At $\xi=\kappa=0$, $Z\ne0$, one must add $R_d(Z)+S_d(Z)$.
+Here the constant angle $\operatorname{sgn}(Z)\pi/2$ on the two equal-sign sectors
+has only even coefficients by the change of variables above.
+The sign multiplying $s\sin\phi$ on these sectors, taken as zero
+on the other two, is half the sum of the displaced signs.
+This proves the rule at their intersection.
+
+\subsection*{Poisson summation in the last variable}
+Let $M=11Q$. The finite transform used in Theorem~\ref{twisted}
+gives, for $r,j,k\in\Z$ and
+$\gamma=r-(2+\theta)j-(4-\theta^2)k$,
+\begin{equation}\label{thirdtransform}
+ \frac1M\sum_{n\bmod M}\chi(n) A_n(j,k)e(rn/M)
+   =\frac{i\sqrt{11}\,G_{\bar\lambda}}{11Q^3}
+             \chi(r)\lambda(\N\gamma).
+\end{equation}
+Indeed $\Tr(\gamma y)/M=(rn+11jl+11kh)/M$
+for $y=11\alpha/(\pi_0 f'(\theta))$.
+At the base this is the usual quadratic Gauss sum.
+
+In the notation of \eqref{Yidentity}--\eqref{Ysum}, homogeneity
+and inversion at $n$ instead of one give
+\begin{align}
+ \frac{h_{\lambda,d}}{2^d\Gamma(1+d/2)}
+ &=\sum_{r,j\in\Z}^{*}
+   \chi(r)\lambda(\N\gamma_1)R_d(\gamma_1)
+  +\sum_{r',k\in\Z}^{*}
+   \chi(r')\lambda(\N\gamma_2)S_d(\gamma_2),\label{pairedaxes}\\
+ \gamma_1&=r-(2+\theta)j,\qquad
+ \gamma_2=r'-(4-\theta^2)k .\notag
+\end{align}
+The stars prescribe smooth dilation cutoffs as for
+$\mathcal L_\lambda$ on the full plane with the origin omitted.
+We detail the convergence and signs of this step.
+
+On the first axis take $F(\nu)=R_d(\nu-\tau j/Q)$ for fixed
+$j$. Its inverse Fourier transform at nonzero $n$ is the
+oscillatory integral with $e(n\nu)$, as in \eqref{slice}.
+The coefficient of this integral in the normalized heat
+coefficient is $-2i\sqrt{11}G_\lambda\chi(n)A_n(j,0)$
+for $n>0$. Indeed the change of variable from frequency
+$nj/Q$ to $j/Q$ cancels the factor $1/n$.
+Simultaneous negation of $n,j,\nu$ extends to $n\ne0$ with
+half this factor, since $R_d(-Z)=-R_d(Z)$.
+Poisson summation in $\nu$ now samples $F(r/M)$ with weights
+\eqref{thirdtransform}. The constants multiply to one since
+$G_\lambda G_{\bar\lambda}=Q^3$. Positive real scaling removes
+$M$ in the argument of $R_d$. The second axis gives the other
+sum, using the split just proved at the common origin of the axes.
+
+For $j\ne0$ these operations can first be done with a smooth
+cutoff in $M\nu,j$ equal to one near zero and dilated by $R$.
+The Fourier integral at $n\ne0$ after $l\ge3$ integrations
+by parts is $O_{Q,l,d}(|n|^{-l}|j|^{1-l})$, uniformly in $R$
+for a fixed cutoff. Indeed the $l$-th derivative of the angular
+factor in $\nu$ is $O_{Q,l,d}((|\nu|+|j|)^{-l})$
+on each side $j>0$, $j<0$, and derivatives of the cutoff obey
+the same scaled bounds. This gives summable domination.
+At $j=0$ the function is a constant times $\operatorname{sgn}\nu$.
+Use a smooth cutoff equal to one near zero and symmetric Fourier
+summation at the jump, whose weight for $r=0$ is zero.
+The integral at $n\ne0$ equals the constant times $i/(\pi n)$
+up to $O(1/(Rn^2))$ by differentiating the truncated sign.
+The $1/n$ series converges on each half-line by periodic
+cancellation. At all $j$ the zero frequency in $n$ has weight
+zero since $\chi(0)=0$. These arguments apply also to the
+second sum and permit any fixed nonsingular linear change of
+the shapes of the dilation cutoffs.
+
+Now set $k=r-2j$ and $r'=5r-11j$. The substitution is unimodular,
+$\gamma_1=\theta\gamma_2$, $\chi(r')=\chi(r)$, and
+$\N\theta=1$. The two $q$ terms cancel, leaving the coefficient
+\[
+     (J(\gamma_1)-\psi-J(\gamma_1/\theta))
+                     [p]_d(\arg(U\gamma_1)).
+\]
+Writing $\gamma_1=a+b\theta$ with $a=k$, $b=-j$,
+the parenthesis is $-\pi$ when $ab>0$, $-\pi/2$ on the axes,
+and zero when $ab<0$. Negation preserves the summand.
+Finally $r=a-2b$ and $\N(a+b\theta)=a^3+ab^2+b^3$.
+Using matched cutoffs in \eqref{pairedaxes} proves \eqref{oddcone}.
+
+\subsection*{Triangularity of the circular moments}
+For every positive odd integer $d$, $[p]_d(t)$ is an odd polynomial of degree
+exactly $d$ in $\cos t$. To prove it put $B(z)=(e^z-1)/z$.
+For positive odd $m$ the coefficient of $\cos(mt)$ in $p_s(t)$
+is
+\[
+ \frac{2(-1)^{(m-1)/2}}{\pi m}
+ \sum_{j\ge0} [z^j]B(z)^{m/2}\,
+              [z^{j+m}]B(z)^{-m/2}\,s^{2j+m},
+\]
+with coefficient extraction separately in each factor.
+Indeed start with the cosine coefficients of
+$\tfrac12\operatorname{sgn}\cos t$. Circular averaging
+multiplies them by the mean of
+$e^{im\phi}B(se^{i\phi})^{m/2}B(se^{-i\phi})^{-m/2}$
+by symmetry and the power series at zero. No other harmonics
+occur. The leading coefficient for $m=d$ is nonzero.
+In the binomial expansion of $[z^d]B(z)^{-d/2}$ the term
+with $(B-1)^j$ has $2$-adic valuation at least
+$-j-v_2(j!)-d$, because $v_2((n+1)!)\le n$ and $d$ is odd.
+At $j=d$ this bound is attained by $(z/2)^d$, giving the
+unique lowest valuation.
+
+Consequently the residues give $\mathcal L_\lambda$ on every
+odd polynomial in $Y$. The range of $Y$ lies in $[-1,-c_0]$
+for some $c_0>0$, since
+$\arg U=\pi-a$ and $0<a,\psi-a<\pi/2$ with $a$ as
+in \eqref{segment}. On this interval polynomials $yP(y^2)$
+approximate arbitrary smooth functions in $C^3$. Divide by $y$,
+change variable to $y^2$, and approximate the third derivative
+uniformly before integrating back. Thus the residues determine
+the pushforward under $Y$ of the full angular distribution.
+
+\subsection*{Undoing the cosine projection}
+The next argument applies to any finite combination, denoted
+by $W,\mathcal L$, with common period $M$.
+Write its finite expansion as
+$W(a,b)=\sum_{j,k\bmod M}\widehat W(j,k)e((ja+kb)/M)$.
+For $g$ smooth with compact support in $(0,\infty)$ one has
+\begin{equation}\label{raymass}
+ \mathcal L(g)=\frac{M^2}{2\pi i}
+     \sum_{m\ge1}\frac1{m^2}\sum_{l\in\Z}
+                       \widehat W(-m,l)g'(l/m).
+\end{equation}
+Indeed after fixing $b\ge1$, extend the sum in $a$ to all integers.
+Poisson summation in $a$ gives
+\[
+ \sum_{j,k\bmod M}\widehat W(j,k)
+ \sum_{m\equiv-j\bmod M}\sum_{b\ge1}
+          b\,e(kb/M)\widehat g(bm/M).
+\]
+Here $\widehat g$ uses the negative Fourier sign. There is no
+$m=0$ term since the weight has mean zero in $a$.
+The sum converges absolutely by rapid decay. The initial
+grouping in $b$ is allowed by the same partial summations in
+the large coordinate $a\asymp_g b$. Since $W$ is odd under
+simultaneous negation, one can take $m>0$ and all $b\in\Z$.
+Poisson summation of the derivative in $b$, equivalently the
+Fourier series on the arithmetic progression $l\equiv k\bmod M$,
+gives \eqref{raymass}.
+
+For each reduced positive fraction $p/d$ define
+\begin{equation}\label{primitiveweight}
+ T(-d,p)=\sum_{h\ge1}\frac{\widehat W(-hd,hp)}{h^2}.
+\end{equation}
+Then \eqref{raymass} becomes
+\begin{equation}\label{orderedmass}
+ \mathcal L(g)=\frac{M^2}{2\pi i}
+   \sum_{d\ge1}\frac1{d^2}
+       \sum_{p\ge1,\,(p,d)=1} T(-d,p) g'(p/d).
+\end{equation}
+The inner sum is over positive $p$. The denominator blocks
+converge absolutely as blocks. In fact for each fixed $h$ the
+corresponding inner sum with $\widehat W(-hd,hp)$ is
+$O_W(\tau_0(d)\operatorname{Var}(g'))$, where $\tau_0$ counts
+divisors and $\operatorname{Var}$ denotes total variation.
+Use M\"obius inversion on $(p,d)=1$, split each resulting
+progression by its coefficient modulo $M$, and compare the
+sum of $g'$ on each equally spaced grid to its integral divided
+by the spacing. The integral is zero and the error is bounded
+by the total variation. This bound is summable after multiplying
+by $h^{-2}d^{-2}$. It also justifies regrouping by first cutting
+off $m=hd$ in \eqref{raymass} and then passing to the limit.
+
+No two distinct nonnegative rational slopes have the same $Y$.
+Indeed $\arg(x+\theta)$ varies strictly from $\psi$ to zero.
+A collision at finite $x,x'$ would force
+$(x+\theta)(x'+\theta)/f'(\theta)^2$ to be real and hence
+rational, because the embedded cubic field has no intermediate
+fields and is not contained in $\R$. Comparing coefficients
+using $f'(\theta)^2=1+9\theta-3\theta^2$ would give
+$xx'=-1/3$. The same argument for $x=x'$ excludes a critical
+point at a rational slope. A collision with infinity is impossible
+by comparing degrees of $x+\theta$ and $f'(\theta)^2$.
+The derivative at infinity in the local coordinate $1/x$
+is nonzero since $\sin(\arg U)\ne0$.
+
+Fix a reduced $p/d>0$, set $y_0=Y(p/d)$, and choose a smooth
+compactly supported $g_0$ on $\R$ with $g_0'(0)=1$. For small
+$\delta>0$ the function
+$g_\delta(x)=\delta g_0((Y(x)-y_0)/\delta)$ has compact
+support in the open interval. Its derivative has uniformly
+bounded variation by the chain rule, since the support lies
+in $O(\delta)$ neighborhoods of regular preimages. The only
+possible second preimage is irrational. Applying dominated
+convergence in \eqref{orderedmass} gives
+\begin{equation}\label{extract}
+ \lim_{\delta\downarrow0}\mathcal L(g_\delta)
+       =\frac{M^2}{2\pi i d^2}T(-d,p)Y'(p/d).
+\end{equation}
+All quantities on the left are determined by the cosine
+pushforward. Thus the residues recover every primitive weight,
+and \eqref{orderedmass} recovers every interior test.
+
+For any smooth test on the closed interval, subtract an odd
+polynomial in $Y$ matching its derivatives through order three
+at both endpoints in their respective local coordinates.
+This is possible by Hermite interpolation in $Y^2$, since the
+endpoint values of $Y$ are distinct, negative and regular.
+The remainder can be approximated in $C^3$ by tests compactly
+supported in the interior, by cutting off in shrinking endpoint
+neighborhoods. Hence the full distribution has been recovered.
+
+\subsection*{Recovery of the periodic coefficients}
+Take $M=11Q$ with $Q\ge9$ the largest conductor allowed.
+The function $T(v)=\sum_{h\ge1}h^{-2}\widehat W(hv)$ is now
+known at every primitive $v\bmod M$, meaning that no prime
+dividing $M$ divides both components. Indeed every such pair
+has a lift $(-d,p)$ with positive coprime $d,p$. First choose
+$d$, then take $p$ in its prescribed class avoiding divisibility
+by any prime factor of $d$ prime to $M$, by the Chinese
+remainder theorem.
+On these vectors form
+\[
+ T^*(v)=\sum_{(m,M)=1}\frac{\mu_{\rm M}(m)}{m^2}T(mv)
+       =\sum_{j\ge0}3^{-2j}\widehat W(3^jv),
+\]
+where $m\ge1$ and $\mu_{\rm M}$ is the M\"obius function.
+In the inversion all terms with a factor $11$ vanish because
+of the factor $\chi(a-2b)$ and coprimality with $Q$.
+
+Write $W_{\rm top}(a,b)=\chi(a-2b)F(a^3+ab^2+b^3)$ for the
+part of exact conductor $Q$, so $F$ is a linear combination
+of the primitive characters there. The lower parts have period
+dividing $M/3$ and their Fourier coefficients vanish at primitive
+vectors. With $e_2=(0,1)$ the difference
+\[
+ T^*(v+(M/3)e_2)-T^*(v)
+ =\widehat W_{\rm top}(v+(M/3)e_2)-\widehat W_{\rm top}(v)
+\]
+is therefore known on primitive vectors, since the shift preserves
+primitivity and kills all $j\ge1$ terms.
+
+On imprimitive vectors the right side is zero. This was shown
+for the factor $11$. If both coordinates are divisible by three,
+the difference is the Fourier coefficient of
+$(e(-b/3)-1)W_{\rm top}(a,b)$. Only $3\nmid b$ contributes.
+Translate $a$ by the three multiples of $M/3$. The additive
+phase and the quadratic character are fixed. The norm polynomial
+takes all three lifts of its residue modulo $Q/3$ since its
+$a$-derivative is $3a^2+b^2$, a unit at three. The primitive
+characters sum to zero on these lifts, including the case of
+nonunits. This proves the claimed vanishing.
+
+Finite Fourier inversion therefore recovers $W_{\rm top}(a,b)$
+for every $3\nmid b$. Taking $b=1$ suffices to obtain $F$.
+The map $a\mapsto a^3+a+1$ permutes the residues modulo $Q$
+by its reduction and unit derivative at three, and $a$ may
+simultaneously be chosen with $\chi(a-2)=1$. Character
+orthogonality now recovers all coefficients of exact conductor
+$Q$. Subtract them and descend through the lower conductors.
+At the base with $M=11$,
+$T(-1,2)=iL(2,\chi)/\sqrt{11}\ne0$ by the quadratic Gauss
+sum. This proves the full-sequence inversion independently of the
+numerical check in \eqref{firstodd}.
+
+In particular on each finite set of layers, a finite subset of
+odd residues already has full column rank. This last assertion
+is finite-dimensional linear algebra and supplies no bound on
+the necessary indices.
+
+\subsection*{Every tail of the odd residues suffices}
+The generating function \eqref{oddcone}, denoted by $B_\lambda(s)$,
+continues real-analytically along the positive real axis and is
+$O_\lambda(s^{-3})$ at infinity. Moreover,
+\begin{equation}\label{borelmoment}
+ \int_0^\infty s B_\lambda(s)\,ds
+   =-\pi\,\mathcal L_\lambda(\log(-Y))
+   =\pi\,\mathcal L_\lambda\left(
+                  \log\frac{|x+\theta|}{x+r}\right).
+\end{equation}
+We now complete the proof of Theorem~\ref{recover} by discarding
+any finite initial set of odd residues. In particular every
+nonzero finite linear combination of the spectral series has
+infinitely many genuine poles. Indeed if all sufficiently late
+residues vanish, the corresponding generating function is an
+odd polynomial tending to zero at infinity. It is identically
+zero, so the full-sequence inversion applies.
+More explicitly, continuing the known tail along the same axis
+determines the missing initial polynomial as the negative of
+the polynomial part of that tail at infinity.
+
+To prove these assertions first note that $\mathcal L_\lambda(1)=0$.
+Choose a product cutoff and sum in each coordinate on residue
+classes modulo $M$. For a smooth compactly supported cutoff
+$\varphi$ equal to one near zero the sum of $\varphi(n/R)$ on
+$n\ge0$, $n\equiv j\bmod M$, with half weight at zero, equals
+\[
+ \frac R M\int_0^\infty\varphi(y)\,dy+c_j+O(R^{-1}),\qquad
+ c_0=0,\quad c_j=1/2-j/M\quad(1\le j<M),
+\]
+by the trapezoidal rule on the shifted mesh. The zero row and column means allow us to subtract the
+leading term from each coordinate sum before multiplying. The products of constants are even under simultaneous
+negation, so also sum to zero against the odd weight.
+
+Write $t(x)=\pi+\alpha$ with $-a\le\alpha\le\psi-a$,
+where $a=\arg c$ in \eqref{segment}. Both $a,\psi-a$ are less than $6/5$.
+Indeed $\cos a=1/(2|c|)$, $\cos(\psi-a)=1/(2|c\rho|)$,
+and $|c\rho|^2=(1+2r^3)/(r^3(4-r^3))<25/16$ by $2/3<r<7/10$.
+For $|u-\pi/2|\le6/5$ define
+\[
+ K_s(u)=\arg\log(1+v e^{iu}),\qquad
+             |\log(1+v e^{iu})|=s,\quad v>0
+\]
+using principal logarithms. There is a unique such $v$ for each
+$s>0$. In fact, writing $\log(1+v e^{iu})=X+iY_0$,
+the derivative of half the squared modulus has the sign of
+\[
+                  X(v+\cos u)+Y_0\sin u .
+\]
+The first term can be negative only for $u=\pi/2+b$,
+$0<b\le6/5$, $\sin b<v<2\sin b$. Here $Y_0\ge b$.
+For $b\le1/2$ the absolute value of the first term is at most
+$\sin b\log(\sec b)<b\cos b$.
+For $b\ge1/2$ it is at most $-w\log w\le 1/e$ with
+$w=v-\sin b$, since $X=\log|1+v e^{iu}|\ge\log w$.
+But $b\cos b>1/e$ on $[1/2,6/5]$ by concavity and the endpoint
+values. This proves strict positivity, and the modulus ranges
+from zero to infinity.
+
+Set $u_\pm=\pi/2\pm\alpha$. For small positive $s$ the two
+rays bounding the arc on which the sign in $p_s$ is negative
+have angles $-K_s(u_+)$ and $K_s(u_-)$.
+It follows that the analytic continuation of the germ is
+\[
+ p_s(\pi+\alpha)=\frac12-
+       \frac{K_s(u_+)+K_s(u_-)}{2\pi}.
+\]
+This formula continues the two original cuts. The sign integral
+at a large radius might also encounter further arcs.
+The implicit function theorem and compactness of the angular
+interval give real analyticity with values in $C^3$ near every
+positive $s$. For large $s$,
+\[
+ K_s(u)=\arcsin(u/s)+O(e^{-s})
+\]
+uniformly with three angular derivatives. Indeed $X\to\infty$,
+$0<Y_0<u$ and $e^X\sin(u-Y_0)=\sin u$. Thus
+$Y_0=u-\arcsin(\sin u\,e^{-\sqrt{s^2-Y_0^2}})$ for large
+$s$. The partial derivatives through order three of the
+correction as a function of $Y_0,u$ are $O(e^{-s})$, proving
+the estimate. Since $u_++u_-=\pi$, both the constant and the
+$s^{-1}$ term cancel against $\mathcal L_\lambda(1)=0$.
+
+For the first moment integrate along the curve $X+iY_0$ above.
+Using $s^2\,dK_s=X\,dY_0-Y_0\,dX$ gives
+\[
+ \int_0^R s K_s(u)\,ds=
+ \frac{R^2 K_R(u)+X_R Y_{0,R}}2
+    -\int_0^{Y_{0,R}}\log\frac{\sin u}{\sin(u-y)}\,dy ,
+\]
+where the subscript $R$ denotes evaluation at $s=R$.
+After subtraction of $Ru$ the limit is
+$-u\log\sin u+\int_0^u\log\sin y\,dy$.
+The convergence after subtraction is in $C^3$ by the large
+$s$ estimate. Summing at the complementary arguments gives
+$-\pi\log\cos\alpha$ plus a constant. This proves the first
+equality of \eqref{borelmoment}. The second follows from
+$2\Re(U(x+\theta))=-11(x+r)/f'(r)$ by the trace identity.
+
+There is a second inversion at infinity. The expansion of the
+arcsine shows that the coefficient of $s^{-2j-1}$ in
+$B_\lambda(s)$ is
+\[
+ \frac{\binom{2j}{j}}{4^j(2j+1)}
+   \mathcal L_\lambda(u_+^{2j+1}+u_-^{2j+1}).
+\]
+The polynomial inside has leading term $(2j+1)\pi\alpha^{2j}$.
+The expansion thus determines all moments in $\alpha^2$, hence
+all polynomial moments in $Y=-\cos\alpha$ by the convergent
+cosine series with its derivatives. The inversion above applies.
+Every nonzero finite linear combination therefore has a first
+nonzero inverse power at infinity.
+
+Finally the convergent integral
+\[
+   \int_0^\infty B_\lambda(s)
+          \frac{s}{2\epsilon^2}e^{-s^2/(4\epsilon^2)}\,ds
+\]
+has precisely the odd powers of the heat expansion as its
+asymptotic series, by Taylor expansion near zero and Gaussian
+decay elsewhere. This integral alone does not assert equality
+with the heat sum after subtraction of its even terms.
+
+\section*{Further comparisons}
+The companion \cite{Fields} strengthens Theorem~\ref{th:fields}
+by proving generation by \emph{each} strictly negative even value
+when the conductor is not nine. This contrasts with the inversion
+in Theorem~\ref{recover}. Even the whole sequence of negative even
+values at a fixed conductor depends on the twist through the one
+scalar $c_\lambda$. The odd residues distinguish every finite
+combination of twists. The choice of cut matters for both
+conclusions. Translating by the ratio of embeddings of $1+\theta$
+and omitting the primes above three gives an entire spectral
+series with all strictly negative even values zero
+\cite[Corollary 4]{Derivative}.
+
 \section*{Finite checks}
+The check \texttt{verify\_hecke\_inverse.py} starts with the
+finite Fourier coefficients in Section~\ref{sec:inverse}. Over
+$\mathbb F_{1783}$ it forms the sums $T^*$ on primitive vectors
+for $Q=9,27$. The tail starting with $3^j\ge Q$ is geometric
+in blocks of five because $3^5\equiv1\bmod11$ and
+$3^{10}\not\equiv1\bmod1783$. For all eight primitive characters
+the script mixes in lower-period terms, takes the indicated
+difference, inverts the transform and checks recovery of the
+original character. This tests the finite inversion after the
+analytic extraction of the masses.
+
 Run \texttt{python3 -B verify\_hecke\_slit.py} with
 \texttt{python-flint} 0.9.0. It uses $160$-bit ball arithmetic
 and requires the absolute discrepancy in each comparison to be
@@ -1243,5 +1764,10 @@ Iwasawa theory over complex cubic fields}.
 \bibitem{Ideals}
 \emph{An ideal sum for the phase of the elliptic gamma product
 of discriminant $-31$}, Paper~14 companion, \texttt{lambert\_ideals.tex}.
+\bibitem{Fields} \emph{Fields and denominators of the negative even spectral values
+for the cubic of discriminant $-31$}, Paper~14 companion, \texttt{hecke\_even\_field.tex}.
+\bibitem{Derivative} \emph{A single zeta derivative for cubic gamma products
+and their compatible square roots}, Paper~14 companion,
+\texttt{slit\_derivative.tex}.
 \end{thebibliography}
 \end{document}

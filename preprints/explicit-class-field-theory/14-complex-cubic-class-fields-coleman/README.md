@@ -92,9 +92,24 @@ python3 -IBO companions/verify_phase_deformations.py
 
 [Theorem 6](companions/hecke_slit.pdf#page=11) evaluates every negative even value algebraically. For any primitive even character of conductor $Q=3^k\ge27$, [Theorem 7](companions/hecke_slit.pdf#page=12) shows that the single value at $-2$ generates $\mathbb Q(r,\sqrt{31},\zeta_{Q/9})$, where $r$ is the real root of $r^3+r=1$. Even the normal closure of the fields from all negative even values misses the proposed quadratic extension ramified at eleven. The phase requires the value at zero. Its identification with the angle of the proposed unit is open.
 
+[Theorem 8](companions/hecke_slit.pdf#page=15) recovers the coefficients of any finite combination of the base series and primitive twists from any tail of its residues at negative odd integers. Every nonzero combination has infinitely many poles. This inversion recovers the arithmetic weights and leaves the algebraic evaluation of the angle open.
+
 ```bash
 python3 -B companions/verify_hecke_slit.py
 python3 -B companions/verify_hecke_odd.py
+python3 -B companions/verify_hecke_inverse.py
+```
+
+## Fields and denominators of the spectral values
+
+[Fields and denominators of the negative even spectral values for the cubic of discriminant $-31$](companions/hecke_even_field.pdf) · [LaTeX source](companions/hecke_even_field.tex)
+
+[Theorem 1](companions/hecke_even_field.pdf#page=1) proves that **every** strictly negative even value of the original spectral series generates the full field generated at $-2$. Both primitive twists at conductor nine vanish at these indices. The proof compares conjugates using exact reduction for $1\le k<1400$ and a certified saddle point for $k\ge1400$.
+
+[Theorem 5](companions/hecke_even_field.pdf#page=6) detects complete splitting. For any odd prime $p$, the rational integer denominator of $\mathcal D_1(1-p)$ is prime to $p$ exactly when $p$ splits completely in the cubic field. The theorem gives the exact denominator exponent at $(1-p)p^n$ as well. [Corollary 6](companions/hecke_even_field.pdf#page=8) extends the algebraic test to every cubic field outside an explicit finite set of primes. This determines the field up to isomorphism by Chebotarev. The analytic spectral construction here is specific to discriminant $-31$.
+
+```bash
+python3 -B companions/verify_hecke_even_field.py
 ```
 
 ## A zeta derivative that fixes the square-root signs
