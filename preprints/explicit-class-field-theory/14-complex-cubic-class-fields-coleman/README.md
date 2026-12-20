@@ -88,6 +88,20 @@ The check uses python-flint 0.9.0. It verifies the finite covers and exact ident
 python3 -BO companions/verify_cubic_moments.py
 ```
 
+## Reductions of the rational series at split primes
+
+[Reduction of the rational test series at split primes](companions/split_reductions.pdf) · [LaTeX source](companions/split_reductions.tex)
+
+[Theorem 1](companions/split_reductions.pdf#page=2) gives a set of primes of density $1/4900$ where the rational series has integral coefficients, radius one and divergent evaluation at one. Its reduction generates a geometric Kummer extension of degree divisible by eleven. All branches are regular over one and their average is $-5/11$ in the residue field.
+
+[Proposition 4](companions/split_reductions.pdf#page=4) shows that at least one seventh of those geometric branches miss the value one at every admissible prime. For all but finitely many admissible primes, at least $8/11$ miss. This places limits on a direct local evaluation. The original real series still converges and its value is open.
+
+The standard-library verifier checks the split example at 2017, three local examples and 360 quartic certificates. The auxiliary prime 90641 certifies nonzero minors in characteristic zero.
+
+```bash
+python3 -IBO companions/verify_split_reductions.py
+```
+
 ## The least field of exponents for a special value
 
 [Which exponents are needed for a complex number?](companions/exponent_fields.pdf) · [LaTeX source](companions/exponent_fields.tex)
@@ -299,6 +313,20 @@ The check uses python-flint 0.9.0. It encloses the Jacobian on the entire box, v
 python3 -BO companions/verify_beta_orbit.py
 ```
 
+## Simple common zeros near the boundary
+
+[Polynomial relations at simple zeros of the cubic elliptic gamma series](companions/cubic_zero_locus.pdf) · [LaTeX source](companions/cubic_zero_locus.tex)
+
+[Theorem 1](companions/cubic_zero_locus.pdf#page=1) determines all polynomial relations in the product coefficients, the two parameters and the two theta values that hold at every common zero of the first two integer series. Even restricting to simple zeros with $|u|<|v|$ near any prescribed point of the boundary torus gives just the defining linear and reciprocal relations.
+
+[Theorem 2](companions/cubic_zero_locus.pdf#page=2) counts simple zeros in explicit regions with main term proportional to $n^2$ and error $O(n)$. The third series is larger than $\exp(0.8n)$ in absolute value at those zeros. This leaves the isolated cubic zero and its additional symmetries as a separate question.
+
+The interval verifier uses python-flint 0.9.0 to check the contraction, separation of the three dominant terms, Jacobian and Wronskian.
+
+```bash
+python3 -BO companions/verify_cubic_zero_locus.py
+```
+
 ## The full characteristic polynomials of ten elliptic integral operators
 
 [A determinant and inversion formula for elliptic periods and the cubic gamma phase](companions/elliptic_period_matrix.pdf) · [LaTeX source](companions/elliptic_period_matrix.tex)
@@ -311,6 +339,20 @@ The verifier uses python-flint 0.9.0. It checks the label arithmetic and indepen
 
 ```bash
 python3 -BO companions/verify_elliptic_period_matrix.py
+```
+
+## Changing the periods and moving the contour
+
+[Changing the periods in the first-pole integral and the rarefied elliptic beta density](companions/rarefied_periods.pdf) · [LaTeX source](companions/rarefied_periods.tex)
+
+[Theorem 1](companions/rarefied_periods.pdf#page=2) proves that divisibility of the coefficient level by eleven is still necessary and sufficient for finite interpolation of the regular integrand in the stated class, even with arbitrary periods, affine changes and derivatives of balanced rarefied densities.
+
+[Theorem 6](companions/rarefied_periods.pdf#page=8) identifies precisely ten independent combinations among ninety integrands that telescope under the original shift with elliptic multipliers. One combination integrates to one on the displaced cycle after normalization. [Theorem 8](companions/rarefied_periods.pdf#page=10) accounts for the crossed residues and identifies the ninety corrected periods with ten matrices of common nonzero determinant. The missing regular integral remains unevaluated.
+
+The python-flint 0.9.0 verifier checks the label signs and independently integrates two identities on a displaced contour.
+
+```bash
+python3 -BO companions/verify_rarefied_periods.py
 ```
 
 ## Fields and denominators of the spectral values
