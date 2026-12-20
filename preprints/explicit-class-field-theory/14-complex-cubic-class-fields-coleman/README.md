@@ -85,6 +85,18 @@ python3 -BO companions/verify_bernoulli_values.py
 python3 -B companions/verify_bernoulli_minors.py
 ```
 
+## From algebraic metrics to relative units
+
+[From algebraic metrics to relative units in a cubic tower](companions/metric_descent.pdf) · [LaTeX source](companions/metric_descent.tex)
+
+At any positive layer $m=3^n$, assume the logarithm statement (L) and algebraicity of the squared absolute values $g_j$. [Theorem 1](companions/metric_descent.pdf#page=2) recovers a rational basis of relative units. Each denominator is exactly the degree of $g_j$ over the normal closure of the layer. Normality at two indices distinct modulo three forces a single orbit of integral units, up to a change of generator. [Corollary 6](companions/metric_descent.pdf#page=4) tests the generator. [An example at conductor 27](companions/metric_descent.pdf#page=5) shows why the determinant and projection identities alone cannot replace two normality tests by one.
+
+[Theorem 8](companions/metric_descent.pdf#page=5) allows $n$ suitably placed entries to be omitted from the algebraicity hypothesis. [Theorem 9](companions/metric_descent.pdf#page=6) gives joint algebraic independence of the $m$ Hecke values and $m$ angular values if positive powers of all the analytic products lie in the maximal abelian extension of the cubic field. The arithmetic hypotheses on the products remain open.
+
+```bash
+python3 -IBO companions/verify_metric_descent.py
+```
+
 ## Regulator and unit lattices
 
 [Relative regulator test](companions/relative_regulator.pdf) · [LaTeX source](companions/relative_regulator.tex)

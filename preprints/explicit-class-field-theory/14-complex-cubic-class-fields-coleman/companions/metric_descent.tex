@@ -1,0 +1,600 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\N}{\mathrm N}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\GalQ}{\Gal(\overline{\Q}/\Q)}
+\newcommand{\norm}[1]{\left\lvert#1\right\rvert}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tm}{\mathfrak m}
+\newcommand{\tn}{\mathfrak n}
+\newcommand{\tf}{\mathfrak f}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\hG}{\widehat G}
+\newcommand{\Art}{\operatorname{Art}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\dd}{\partial}
+\newcommand{\aq}{\overline{\Q}}
+\newcommand{\Om}{\Omega}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\lam}{\lambda}
+\newcommand{\den}{\operatorname{den}}
+\title{From algebraic metrics to relative units\\in a cubic tower}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider the squared absolute values of the elliptic gamma products
+above the cubic field of discriminant $-31$. At level $m=3^n$,
+suppose these $m$ positive numbers are algebraic. Using an external
+logarithmic independence input, we recover a basis of the rational
+relative unit space. Each denominator equals a relative field degree.
+Two normal extensions at indices distinct modulo three suffice for
+the entire vector to come from conjugates of one unit, up to a change
+of generator. We give an example explaining the need for two tests
+in a regulator argument. One can omit $n$ suitably placed algebraicity
+hypotheses. We also obtain a conditional joint independence result
+for the Hecke values and the angular series. Proving algebraicity of
+the analytic products remains open.
+\end{abstract}
+
+\section{The question}
+
+Let $\theta=\theta_1$ be the upper half-plane root of $x^3+x-1$,
+$\theta_2=\bar\theta$, and $\theta_3$ the real root. Put
+\[
+ a_i^2=-2-\theta_i,\qquad a_2=\bar a_1,\qquad
+ u=(\theta+\theta^2+a_1)/2,\qquad |u|>1.
+\]
+Write $K=\Q(\theta)$, $H=K(a_1)$, $L=\Q(a_1,a_2,a_3)$.
+For $m=3^n$, $n\ge0$, use
+\[
+ F_m=\Q(\zeta_{3m})^+,\quad E_m=KF_m,\quad M_m=HF_m,\quad
+ \Om_m=LF_m,\quad G_m=\Gal(M_m/H)=\langle\sigma\rangle .
+\]
+Here $\sigma$ acts on $F_m$ by squaring roots of unity and fixes
+$L$ on extension to $\Om_m$. Use additive notation for
+\[
+ U_m=\ker(\N_{M_m/E_m}:\OO_{M_m}^\times\to\OO_{E_m}^\times)/\{\pm1\},
+ \qquad \cc_m=\Cl(M_m)/\operatorname{im}\Cl(E_m).
+\]
+Thus $[v]$ denotes a unit class modulo signs. We write
+$\lam([v])=\log|v|^2$ and $\ell(x)_i=\lam(\sigma^ix)$,
+also extending both maps rationally.
+
+For $n\ge1$ put $R=3m$. Use the series logarithms $D_{R,j}$
+of \cite[Theorem 1]{Wall} and set
+\[
+ A_j=\exp D_{R,j},\qquad g_j=|A_j|^2,\qquad
+ r_{m,j}=\log g_j,\qquad j\in\Z/m\Z.
+\]
+The predicted real identity asks for $r_{m,j}=\lam(\sigma^j x)$
+with $x\in U_m$. The determinant of the shifts is already known,
+but this gives no lattice containment by itself. We study which
+field conditions suffice, without knowing a candidate $x$.
+Throughout we distinguish the following input.
+\begin{equation}\tag{L}\label{L}
+\begin{gathered}
+ z_1,\ldots,z_t\in\C,\quad e^{z_i}\in\aq,\quad
+ z_i\text{ linearly independent over }\Q\\
+ \Longrightarrow\quad z_i\text{ algebraically independent over }\aq .
+\end{gathered}
+\end{equation}
+Only real logarithms are needed until the last section.
+See the
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/NumericalPeriods.lean#L16-L19}{OpenAI Lean statement}
+\texttt{algebraicIndependent\_logarithms} and
+\href{https://math.mit.edu/~drew/schanuel/\#complexlogarithms}{A.~Sutherland's verification record}
+under \texttt{ComplexLogarithms}. We make this dependence explicit
+and do not verify that result here.
+
+\begin{theorem}\label{th:main}
+Assume \eqref{L} and that the $g_j$ are algebraic at a fixed
+$m=3^n>1$. Put $h_j=[\Om_m(g_j):\Om_m]$.
+\begin{enumerate}
+\item There is a unique basis $(V_j)_j$ of $U_m\otimes\Q$ such that
+$r_{m,j}=\lam(V_j)$. The least positive integer $h$ with $hV_j\in U_m$
+is $h_j$. It is odd, $h_jV_j\in 2U_m$ and
+$[\Q(g_j):\Q]=12m h_j$.
+\item Fix $i,j$ distinct modulo three. The following are equivalent.
+\begin{enumerate}
+\item Both $\Om_m(g_i)$ and $\Om_m(g_j)$ are normal over $\Om_m$.
+\item $h_i=h_j=1$.
+\item For a unique $a\in(\Z/m\Z)^\times$ and $x\in 2U_m$,
+$r_{m,k}=\lam(\sigma^{ak}x)$ for all $k$.
+\end{enumerate}
+In this case the shifts of $x/2$ have index $2|\cc_m|$ in $U_m$.
+\end{enumerate}
+\end{theorem}
+
+In particular it suffices to have $A_i,A_j\in K^\ab$ in part 2,
+since each squared modulus then lies in $\Om_m^\ab$.
+Section~\ref{sec:missing} weakens the algebraicity assumption in
+both parts. At $m=3,9,27$, \cite[Theorem 12]{Rank} gives a stronger
+identification with explicit candidates by using numerical separation.
+Here neither a separation bound nor a candidate at the chosen level
+is needed.
+
+\section{Primitive determinants}
+
+We record the exact inputs from Paper~14. The Galois group of
+$\Om_m/\Q$ is $(C_2^3\rtimes S_3)\times G_m$, acting by signed
+permutations of the $a_i$ and independently on $F_m$. Also
+$\mu(\Om_m)=\{\pm1\}$ \cite[Section 9]{Rank}. The sign change
+$\gamma$ on $a_1$ alone sends a relative unit $v$ to $1/v$
+and fixes $\bar v$. Thus $|v|^2=1$ implies $v^2=1$, and $\lam$
+is injective on $U_m\otimes\Q$.
+
+Use $r_{1,0}=4\lam([u])$ for the projection to the bottom.
+This is the fourth-power normalization of the positive layers.
+By \cite[Theorem 1]{Wall} and the base metric in \cite{Main},
+summing $r_m$ on classes modulo $d\mid m$ gives $r_d$.
+Choose $b_m\in U_m$ compatible under norm with $b_1=[u^4]$.
+By global minus-unit freeness in \cite{Main}, such a family exists,
+$b_m$ generates $U_m\otimes\Z_3$ freely over $\Z_3[G_m]$ and
+$3\nmid|\cc_m|$. For the last assertion the minus class group
+vanishes at three, while the plus part there comes by extension
+since extension after norm acts on it as multiplication by two.
+Hence the $\sigma^i b_m$ form a rational basis and
+\[
+ I_m=[U_m:\Z[G_m]b_m],\qquad B_m=2^{m+1}|\cc_m|/I_m
+\]
+are $3$-adic units. We have $B_1=1$ since $H$ has class number
+one and $[u]$ generates $U_1$.
+
+Put $l_i=\lam(\sigma^i b_m)$ and abbreviate $r_{m,i}$ to $r_i$.
+For $d\mid m$, $\xi_d=e^{2\pi i/d}$ and $b\in(\Z/d\Z)^\times$ let
+\[
+ X_{d,b}=\sum_i\xi_d^{bi}l_i,\qquad
+ Y_{d,b}=\sum_i\xi_d^{bi}r_i .
+\]
+The two sums at the trivial character agree. For $d>1$,
+\begin{equation}\label{eq:det}
+ \prod_b Y_{d,b}=\kappa_d\prod_b X_{d,b}\ne0,\qquad
+ \kappa_d=B_d/B_{d/3}.
+\end{equation}
+Indeed, by the regulator formula \cite[Theorem 1]{Reg} the ratio
+of absolute circulant determinants at level $d$ is $B_d$.
+Projection holds also for $l$ by the choice of $b_m$. Dividing
+by the formula at $d/3$ leaves just the primitive frequencies,
+which occur in conjugate pairs.
+
+\begin{lemma}\label{lem:permute}
+Under the hypotheses of Theorem~\ref{th:main}, for $d=3^s>1$
+there are unique $u_s\in(\Z/d\Z)^\times$ and
+$z_s\in\Q(\xi_d)^\times$ with
+\[
+ Y_{d,b}=\iota_b(z_s) X_{d,u_s b},\qquad
+ \iota_b(\xi_d)=\xi_d^b,\qquad \N_{\Q(\xi_d)/\Q}(z_s)=\kappa_d .
+\]
+\end{lemma}
+\begin{proof}
+The $l_i$ are rationally independent by injectivity of $\lam$.
+Extend them by entries of $r$ to a rational basis of the joint
+span. By \eqref{L} the determinant identities hold in the
+polynomial ring over $\aq$ on these basis elements. The forms
+$X_{d,b}$ are independent rows of the Fourier matrix. Unique
+factorization matches the $Y$-factors to the $X$-factors up to
+nonzero scalars. At $b=1$ the scalar lies in $\Q(\xi_d)$ by
+comparing coefficients. Acting on the coefficients alone gives
+the stated pairing for every $b$. Multiplication gives the norm.
+\end{proof}
+
+\section{A separate generator in each component}
+
+Set $t_s=u_s^{-1}\bmod 3^s$. In $\Q[G_m]$ write
+\[
+ e_s=3^{s-n}\sum_{\substack{0\le h<m\\3^s\mid h}}\sigma^h
+ \qquad(0\le s\le n).
+\]
+Thus $e_s$ selects orders dividing $3^s$. Define
+\begin{align}
+ T_k&=e_0+\sum_{s=1}^n(e_s-e_{s-1})\sigma^{t_s k}\notag\\
+    &=\sigma^{t_n k}+
+       \sum_{s=1}^{n-1}e_s(\sigma^{t_s k}-\sigma^{t_{s+1} k}).
+       \label{eq:T}
+\end{align}
+These operators satisfy $T_kT_j=T_{k+j}$ and belong to
+$\Z[1/3][G_m]^\times$.
+
+\begin{proposition}\label{pr:basis}
+With the hypotheses of Theorem~\ref{th:main}, the required
+$V_j$ exist and $V_{j+k}=T_kV_j$. They are compatible under norm,
+with $V_0=b_1$ at the bottom. For each fixed $j$, the shifts
+$\sigma^k V_j$ form a rational basis of absolute determinant
+$2^{m+1}|\cc_m|$ relative to $U_m$.
+\end{proposition}
+\begin{proof}
+Fourier inversion in Lemma~\ref{lem:permute} gives $V_j=P_j b_m$
+where $P_j=\sum_i p_{j,i}\sigma^i$ and
+\[
+ p_{j,i}=\frac1m\left(1+\sum_{s=1}^n
+ \sum_{b\in(\Z/3^s\Z)^\times}
+    \xi_{3^s}^{b(u_s i-j)}\iota_b(z_s)\right)\in\Q .
+\]
+Each inner sum is a trace. This gives $\lam(V_j)=r_j$,
+hence uniqueness. The change from $(l_i)$ to $(r_j)$ is
+invertible, since on Fourier coordinates it is a permutation
+followed by nonzero scalings. Thus the $V_j$ form a basis.
+The augmentation of $P_j$ is one, and at $\sigma=\xi_d$,
+$d=3^s>1$, its value is
+\begin{equation}\label{eq:P}
+             \xi_d^{t_s j}\iota_{-t_s}(z_s).
+\end{equation}
+This proves the translation formula. Its component norms give
+$|\det(P_j)|=\prod_{s=1}^n\kappa_{3^s}=B_m$ for multiplication
+on $\Q[G_m]$. Multiplying by $I_m$ proves the determinant claim.
+Finally $T_{m/3}=\sigma^{t_n m/3}$. Thus summing the three lifts
+of $V_j$ takes its relative norm. Applying $\lam$ gives the lower
+entry, and $\lam$ is injective.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+The denominators of the $V_j$ have a common prime-to-three part.
+No prime $p\equiv 2,5\bmod9$ divides any denominator. In fact
+$V_j\in 2(U_m\otimes\Z_2)$.
+\end{lemma}
+\begin{proof}
+The first claim follows from $T_k^{\pm1}\in\Z[1/3][G_m]$.
+For the indicated primes, $p$ has order $\varphi(3^s)$ modulo
+$3^s$ since $p\equiv-1\bmod3$ and $v_3(p^2-1)=1$.
+Consequently the primitive order-$d$ component of $\Z_p[G_m]$
+for $d=3^s>1$ is a single unramified discrete valuation ring of
+degree $\varphi(d)$. Its unit lattice component is free of rank
+one by torsion freeness and the rational regular representation.
+
+Compute the determinant valuation on this component at level $d$.
+The old projection of $U_d\otimes\Z_p$ is the lower lattice:
+the projector is the norm divided by three followed by inclusion,
+and it fixes the lower lattice. The old projection of the orbit
+lattice of $V_j$ is likewise the lower orbit lattice since three
+is invertible. By Proposition~\ref{pr:basis} the primitive
+determinant valuation is
+\[
+  \varphi(d)v_p(2)+v_p(|\cc_d|)-v_p(|\cc_{d/3}|).
+\]
+The difference is nonnegative since norm after extension on
+the class cokernels is multiplication by three. Dividing by the
+residue degree gives the valuation of the corresponding generator
+relative to the unit lattice. It is at least $v_p(2)$. The same
+holds upstairs by the old projection argument, and on the
+constant part by $b_1=[u^4]$.
+\end{proof}
+
+\section{Degrees detect denominators}
+
+\begin{lemma}\label{lem:degree}
+Let $V\in U_m\otimes\Q$ have odd denominator $d$ and let
+$g=\exp\lam(V)$. Then
+\[
+ [\Om_m(g):\Om_m]=d,\qquad
+ \Om_m(g)/\Om_m\text{ is normal}\ \Longleftrightarrow\ d=1 .
+\]
+If the shifts of $V$ are independent then $[\Q(g):\Q]=12md$.
+\end{lemma}
+\begin{proof}
+Write $\Om=\Om_m$, $[v]=dV$. Then $g^d=v\bar v\in\Om$.
+If $h=[\Om(g):\Om]$, then $h\le d$ and the norm of $g$
+is $g^h$ times a root of unity. Multiplication by its complex
+conjugate gives $w=g^{2h}\in\Om$. For $q=w/\gamma(w)$ we have
+$q^d=v^{4h}$. Each automorphism of $\Om/M_m$ therefore changes
+$q$ by a $d$-th root of unity in $\Om$, necessarily one.
+Thus $q\in M_m$ is a unit of relative norm one, again by oddness.
+Consequently $4hV=[q]\in U_m$, so $d\mid h$.
+The minimal polynomial is $X^d-g^d$. If $d>1$ and the extension
+were normal, it would contain $\zeta_p$ for the least prime
+$p\mid d$. But $[\Om(\zeta_p):\Om]$ would divide both $p-1$
+and $d$, forcing $\zeta_p\in\Om$.
+
+Write $v_\nu$ for the image of $v$ when $a_1\mapsto a_\nu$
+with $F_m$ fixed. The $3m$ elements $\sigma^k v_\nu$ are
+multiplicatively independent modulo torsion. Indeed changing
+the sign of $a_\nu$ alone isolates that block after squaring,
+and independence within each block follows by conjugation.
+The conjugates of $g^d$ are precisely products of two distinct
+blocks at the same shift, with arbitrary signs on the exponents.
+All $3\cdot4m$ products are distinct. Irreducibility of
+$X^d-g^d$ over $\Om$ implies irreducibility over $\Q(g^d)$
+as well, giving the absolute degree.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Proposition~\ref{pr:basis} and Lemmas~\ref{lem:local}
+and~\ref{lem:degree} give part 1 and the equivalence of (a)
+and (b). Suppose $h_i=h_j=1$. Then $P_i,P_j\in\Z_3[G_m]$ by
+freeness at three. Their augmentations are one, so they are
+units since modulo three the group ring is $\F_3[X]/(X^m)$ with
+$X=\sigma-1$. Thus $T_{j-i}=P_j P_i^{-1}$ is integral at three.
+
+If $s$ is the first index with $t_s\not\equiv t_{s+1}\bmod 3^s$,
+then for $3\nmid k$ the exact denominator of $T_k$ in
+\eqref{eq:T} is $3^{n-s}$. Indeed after multiplication by
+$3^{n-s}$ only the $s$-term survives modulo three. It is the
+difference of two distinct coset sums. Hence no such $s$
+exists and $T_k=\sigma^{t_n k}$ for all $k$. Take $x=V_0$,
+which is integral and even by translation and part 1.
+The orbit basis gives uniqueness of $a=t_n$, and the index
+follows by dividing the determinant by $2^m$. Conversely (c)
+implies (b).
+\end{proof}
+
+\begin{corollary}\label{cor:labels}
+Under the same hypotheses, if $i\not\equiv j\bmod3$ and
+$g_i,g_j$ are conjugate over $\Q$, then $T_k=\sigma^{ak}$
+for some $a\in(\Z/m\Z)^\times$. If $h_i=1$ the vector is
+integral. In particular with $h_i=1$ the single equation
+$g_j=\sigma^{j-i}g_i$ is equivalent to the predicted orientation
+$a=1$ with an integral unit.
+\end{corollary}
+\begin{proof}
+Take a common multiple $D$ of the denominators and represent
+$DV_i,DV_j$ by $v,w$. A conjugacy between $v\bar v$ and
+$w\bar w$ must preserve the unordered support $\{1,2\}$,
+as detected by the two individual sign changes that move the
+product. Apply $1-\gamma$ multiplicatively to isolate the
+first factor squared. Thus $V_j=\pm\sigma^b V_i$ for some $b$.
+Norm to the bottom excludes the minus sign. Since $V_i$ has
+independent shifts, $T_{j-i}=\sigma^b$, forcing the asserted
+form by \eqref{eq:P}. In the specified equation $b=j-i$.
+\end{proof}
+
+If part 2 of Theorem~\ref{th:main} holds at arbitrarily high
+levels, all lower vectors are integral by projection and the
+unique orientations agree under reduction. They give a single
+element of $\Z_3^\times$. By \cite[Theorem 12]{Rank} it is one
+modulo $27$ for the analytic system. This alone does not identify
+the element of $\Z_3^\times$.
+
+\subsection*{What one test misses}
+
+Suppose $h_i=1$. The argument with $P_i$ in fact gives
+\[
+ h_{i+k}=3^{n-s(k)},\quad
+ s(k)=\min\bigl(\{1\le s<n:3^s\nmid (t_s-t_{s+1})k\}\cup\{n\}\bigr).
+\]
+Indeed the first surviving coset difference gives this exact
+denominator at three, and multiplication by the unit $P_i$
+preserves it. There are no other denominators by Lemma~\ref{lem:local}.
+
+For an example take $m=9$, $t_1=1$, $t_2=2$. Choose $b_9$
+to be the square of the explicit half-unit at conductor $27$
+in \cite[Theorem 5]{Reg}, with the norm-compatible lower terms
+of \cite{Main}. Put $V_j^*=T_j b_9$ and
+$g_j^*=\exp\lam(V_j^*)$. These are algebraic metrics, since
+cubing clears all denominators. They project to the ordinary
+lower orbit. At each order their Fourier coefficients permute
+those of $\ell(b_9)$ by a unit multiplier, so the exact determinant
+constraints hold by the index formulas for the squared units.
+Only $j=0,3,6$ give degree one over $\Om_9$. The other six
+give degree three. This example concerns just the determinant
+and projection identities. It does not reproduce the analytic
+estimates in \cite{Rank}.
+
+\begin{proposition}\label{pr:growth}
+Assume \eqref{L} and algebraicity at all levels. If $3^e$ exactly
+divides $h_i$ at level $m$ with $e>0$, then at level $3m$,
+$3^{e+1}$ exactly divides every $h_j$ with $j\equiv i\bmod m$.
+Consequently if $\max_j h_j=o(m)$ along an unbounded subsequence,
+all $T_k$ at every level have the form $\sigma^{ak}$ with one
+compatible $a\in\Z_3^\times$.
+\end{proposition}
+\begin{proof}
+At level $3m$ the old projection of $P_j$ is obtained by repeating
+the lower coefficient vector three times and dividing by three,
+by compatibility of both $V_j$ and $b_m$ under norm. The primitive
+component \eqref{eq:P} is a unit of $\Z_3[\xi_{3m}]$ by total
+ramification and the $3$-unit norm in \eqref{eq:det}.
+Lift it to an integral polynomial in $\sigma$ and multiply by
+$1-e_n$ at the new level. This contributes at most one factor
+of three to the denominator. The old part has denominator
+$3^{e+1}$ at three, so cancellation is impossible. Freeness
+identifies this with the denominator in the unit lattice.
+Iteration excludes any $3$-denominator under the growth bound.
+The proof of Theorem~\ref{th:main} then aligns the orientations
+using only integrality at three.
+\end{proof}
+
+\section{Incomplete metric data}\label{sec:missing}
+
+\begin{theorem}\label{th:missing}
+Assume \eqref{L}. Let $J\subseteq\Z/m\Z$, $m=3^n>1$, and write
+$N_i=\#(J\bmod 3^i)$. If
+\[
+ N_{n-1}=|J|,\qquad N_i-N_{i-1}\le1\quad(1\le i\le n-1),
+\]
+then algebraicity of all $g_j$ outside $J$ implies algebraicity
+of all $g_j$. One may omit $n$ entries, for example $0$ and
+the powers $3^i$ with $0\le i\le n-2$.
+\end{theorem}
+\begin{proof}
+Suppose $J$ is nonempty. Put $s=m/3$ and let $E$ be the rational
+span of the following $2s$ numbers, indexed by $a\bmod s$:
+\[
+         \sum_{j\equiv a\bmod s} l_j,\qquad
+         \sum_{\substack{j\equiv a\bmod s\\j\notin J}} r_j.
+\]
+They are logarithms of positive algebraic numbers. Write $B$
+for the algebraic closure of $\aq(E)$ in $\C$.
+
+We first prove $r_j\in B$ for $j\in J$. The sum of the missing
+entries belongs to $E$ by the constant coefficient. Suppose the
+sums of missing entries in each class modulo $3^{i-1}$ are
+known to belong to $B$, for $1\le i\le n-1$.
+At most one occupied class splits and it then has exactly two
+occupied children, say $a,b\bmod d$ for $d=3^i$. Write their
+unknown sums as $x,c-x$. Each $Y_{d,k}$ has the form
+\[
+            (\xi_d^{ka}-\xi_d^{kb})x+\beta_k,\qquad \beta_k\in B,
+\]
+because the observed partial sums at this level belong to $E$.
+Every primitive slope is nonzero. The right side of \eqref{eq:det}
+belongs to $B$ as well, so this is a nonconstant polynomial
+equation for $x$ over $B$. Without a split the sums are unchanged.
+Induction and $N_{n-1}=|J|$ give the claim.
+
+Belonging to $B$ alone would not give algebraicity after
+exponentiation. To finish, extend a rational basis of $E$ to
+one of the span of all $l_j$ and the observed $r_j$, using those
+logarithms. By \eqref{L} the additional basis elements are
+algebraically independent over $B$. Treat them as variables in
+\eqref{eq:det} for $d=m$. Every $X_{m,k}$ is nonconstant. If one had zero variable part, conjugating the cyclotomic
+coefficients of that part would give the same for all. The
+$\aq$-span of $E$ would then contain all $2s$ primitive rows
+as well as the $s$ independent lower sums of the $l_j$. These
+$m$ forms are independent over $\aq$ by \eqref{L} and Fourier
+inversion, whereas $\dim_\Q E\le2s$.
+
+The $Y_{m,k}$ are affine over $B$ by the first step. Comparing
+total degrees shows that each is nonconstant. By factorization
+there is a permutation $\rho$ of the primitive indices and
+\[
+ Y_{m,k}=z_k X_{m,\rho(k)},\qquad z_k\in\Q(\xi_m)^\times .
+\]
+Indeed the variable coefficients of both forms lie in this field,
+even though the constants lie in $B$. Compare any nonzero
+variable coefficient.
+It remains to descend these scalars. For $s=1$ the constant
+sum already suffices. For $s>1$ choose, for $a=0,1$, two
+observed entries $j_a,j_a+s$ in the fibre of $a\bmod s$.
+This is possible since at most one entry per triple is missing.
+Then
+\[
+ m(r_{j_a}-r_{j_a+s})=
+ \sum_{k\in(\Z/m\Z)^\times}
+     \xi_m^{-kj_a}(1-\xi_m^{-ks}) z_k X_{m,\rho(k)} .
+\]
+These equalities are between forms in the full rational basis
+of logarithms with algebraic coefficients, by \eqref{L}.
+The left sides have rational coefficients. Apply
+$\xi_m\mapsto\xi_m^b$ to coefficients, fixing the basis, and
+compare the two coefficients of $X_{m,b\rho(k)}$ before and
+after conjugation. Their ratio gives
+\[
+ \xi_m^{-\rho^{-1}(b\rho(k))(j_1-j_0)}
+      =\xi_m^{-bk(j_1-j_0)}.
+\]
+As $3\nmid j_1-j_0$, $\rho(bk)=b\rho(k)$, and then
+$z_{bk}=\iota_b(z_k)$. Inverting the primitive transform now
+expresses \emph{every} difference $r_j-r_{j+s}$ as a rational
+combination of the $l_i$, by taking traces. Each triple contains
+an observed entry. Exponentiating proves the assertion.
+\end{proof}
+
+\section{Simultaneous independence of values}
+
+Let $N=\Q(\theta_1,\theta_2,\theta_3)$, $P=N\Q^\ab$, and put
+\[
+ \mathcal B=\aq\bigl(z\in\C:e^z\in P^\times\bigr).
+\]
+In particular $\pi$ and $\arg\theta$ belong to this field.
+Use the ideal series in \cite[Theorems 1 and 4]{Ideals}.
+Index their values by the trivial character and by all primitive
+even characters of conductors $9,27,\ldots,3m$. This gives
+$m$ Hecke values $L_\chi(1)$ and $m$ angular values $Z_\chi(1)$,
+where the trivial index means $L(1,\eta)$ and $Z(1)$ there.
+
+\begin{theorem}\label{th:ind}
+Assume \eqref{L} and algebraicity of all $g_j$.
+\begin{enumerate}
+\item The $m$ Hecke values are algebraically independent over
+$\mathcal B$.
+\item If some positive power of each ratio $A_j/A_0$ lies in
+$K^\ab$, the same holds jointly with the $m-1$ nontrivial
+angular values.
+\item If some positive power of each $A_j$ lies in $K^\ab$,
+the full set of $2m$ values is algebraically independent over
+$\mathcal B$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Choose a common exponent $D$ clearing all denominators and
+divisible by the exponents in use. Let $[w_j]=DV_j$. The
+$2m$ numbers $w_j,\bar w_j$ are multiplicatively independent
+modulo $P^\times$. Indeed the changes of signs of $a_1,a_3$
+together and of $a_2,a_3$ together lift fixing $P$. They
+belong to the derived subgroup of $\Gal(\Om_m/\Q)$, which
+contains all even sign changes, and fix $N$.
+Lift a product of commutators as a product of commutators,
+so it fixes $\Q^\ab$ as well. Applying these lifts to a
+relation and dividing isolates the two blocks after squaring.
+Independence in each block follows from Proposition~\ref{pr:basis}.
+
+Let $\mathcal L=\{z:e^z\in P^\times\}$. By \eqref{L}, any
+finite family of logarithms of algebraic numbers independent
+over $\Q$ modulo $\operatorname{span}_\Q\mathcal L$ is
+algebraically independent over $\mathcal B$: a putative
+polynomial relation uses just finitely many elements of
+$\mathcal L$, whose rational basis we can adjoin. Now
+$e^{D r_j}=w_j\bar w_j$, so the $r_j$ meet this criterion.
+
+Put $q_j=D_{R,j}-\overline{D_{R,j}}$. In case 2,
+$(A_j/A_0)^D/(w_j/w_0)$ has absolute value one and belongs to
+$K^\ab$, hence belongs to $K\Q^\ab$ by the cubic intersection
+theorem \cite[Theorem 5]{Inter}. Thus modulo $P^\times$,
+\[
+ \exp(D(q_j-q_0))\equiv (w_j/\bar w_j)/(w_0/\bar w_0).
+\]
+In case 3 the same reasoning gives
+$\exp(Dq_j)\equiv w_j/\bar w_j$. The sums and differences of
+the two independent blocks give precisely the rational
+independence required for $r_j$ together with the $q_j-q_0$
+for $j\ne0$ in case 2, or with all $q_j$ in case 3.
+Here one clears rational denominators before exponentiating.
+
+Finally the formulas in \cite{Ideals} are invertible affine
+changes over $\mathcal B$. Indeed the Fourier coefficients of
+$r_j/2$ are nonzero algebraic multiples of the corresponding
+Hecke values divided by $\pi^2$, and those of $q_j/(2i)$
+are nonzero algebraic multiples of the corresponding angular
+values divided by $\pi^2$ plus terms in $\mathcal B$.
+At the trivial index use the sum $4D_{1,0}-2\pi i$. Omitting
+the trivial angular character is equivalent to taking differences
+from $q_0$. Fourier inversion completes the proof.
+\end{proof}
+
+The independence conclusions are implications of arithmetic
+hypotheses. They do not prove that the analytic values lie in
+a class field, and knowing the real vector alone leaves the
+complex phases undetermined.
+
+\section*{Finite checks}
+The accompanying \texttt{verify\_metric\_descent.py} checks the
+component action, denominators, projections and the residue
+patterns used in the proof for small powers of three. It uses
+exact rational arithmetic. These checks do not test \eqref{L}
+or the algebraicity assumptions.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{Main} Paper~14, main article, Base Arithmetic and Global Minus-Unit Freeness.
+\bibitem{Wall} Paper~14, \texttt{wall\_units.tex}.
+\bibitem{Reg} Paper~14, \texttt{relative\_regulator.tex}.
+\bibitem{Rank} Paper~14, \texttt{rank\_two.tex}.
+\bibitem{Inter} Paper~14, \texttt{abelian\_intersections.tex}.
+\bibitem{Ideals} Paper~14, \texttt{lambert\_ideals.tex}.
+\end{thebibliography}
+\end{document}
