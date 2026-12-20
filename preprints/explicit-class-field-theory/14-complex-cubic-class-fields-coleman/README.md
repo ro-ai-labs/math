@@ -80,6 +80,10 @@ python3 -B companions/verify_wall_units.py --full
 
 [Theorem 4](companions/angular_nonvanishing.pdf#page=5) proves unconditionally that the proportion of nonzero twists tends to one. The limiting distribution has a density on the complex plane. The proof uses a random multiplicative model and two inert primes. Isolated zeros and the algebraicity of the proposed units remain open.
 
+[Theorem 7](companions/angular_nonvanishing.pdf#page=8) proves that algebraicity of all relative products at a level forces every ratio $Z_\lambda(1)/L_\mu(1)$ there to be transcendental. The two characters can differ. [Theorem 8 and Proposition 9](companions/angular_nonvanishing.pdf#page=9) bound how many algebraic ratios partial membership permits.
+
+[Corollary 10](companions/angular_nonvanishing.pdf#page=11) gives 52 linearly independent classes through conductor 81 for the comparison values built from the algebraic candidates. For the analytic values this follows if a relative unit realizes a nonzero multiple of the metric and each gamma product ratio $\mathcal A_{81,j}/\mathcal A_{81,0}$ has a positive power in $K^{\mathrm{ab}}$. These hypotheses remain open.
+
 The verifier uses NumPy and python-flint for the finite estimates, including all five small conductors and two lists of residue classes that control every higher level. The limiting argument is a proof on paper.
 
 ```bash
