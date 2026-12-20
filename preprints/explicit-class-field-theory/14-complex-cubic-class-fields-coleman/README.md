@@ -545,6 +545,20 @@ The independent checks over the rationals include a nonreal character to disting
 python3 -IBO companions/verify_ray_eisenstein.py
 ```
 
+## Testing cyclic resolvents by Frobenius
+
+[A finite Frobenius test for cyclic resolvents and signed ray fields](companions/ray_power_zeta.pdf) · [LaTeX source](companions/ray_power_zeta.tex)
+
+[Theorem 2](companions/ray_power_zeta.pdf#page=2) detects whether the conjugates of a specified root of an array in a cyclic group ring act by translation. One bounded lift of a power congruence recovers the translation at a good prime. For rejected arrays the passing primes split completely in a nontrivial metabelian extension. [Proposition 3 and Section 3](companions/ray_power_zeta.pdf#page=4) give finite certificates and a Dirichlet series interpretation. An order-eight counterexample explains why testing only norms congruent to one misses information.
+
+[Lemma 5 and Theorem 6](companions/ray_power_zeta.pdf#page=6) give a stage bound for any signed conductor and supply a new choice of coefficients for the Eisenstein periods. The rule uses arithmetic in the base field and cyclic convolution. It searches large finite boxes, and the growing group rings still contain cyclotomic factors. There is no identification here with the conjectural gamma units.
+
+The standard-library verifier checks the chosen branches and every invertible residue type at orders 2, 3, 4 and 8, including the real twists and the negative example.
+
+```bash
+python3 -IBO companions/verify_ray_power_zeta.py
+```
+
 ## Transfer to a quartic field
 
 [An integral transfer of relative units and ideal classes](companions/quartic_transfer.pdf) · [LaTeX source](companions/quartic_transfer.tex)

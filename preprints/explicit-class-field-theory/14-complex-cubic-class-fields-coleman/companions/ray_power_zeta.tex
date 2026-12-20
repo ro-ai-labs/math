@@ -1,0 +1,830 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathrm N}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\tm}{\mathfrak m}
+\newcommand{\tf}{\mathfrak f}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Om}{\Omega}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\all}{\mathrm{all}}
+\title{A finite Frobenius test for cyclic resolvents\\and signed ray fields}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be cyclic of order $h$. For a small perturbation of a
+group element in a scaled integral group ring we distinguish one
+$h$th root analytically. A congruence on the original array
+detects whether every Galois conjugate of this root is a translate,
+and recovers the translation at arithmetic Frobenius.
+The passing primes are exactly the completely split primes of an
+auxiliary metabelian extension outside an explicit cutoff. This
+gives both a finite test and an interpretation by a Dirichlet series.
+We obtain coefficient rows for the Eisenstein periods of signed
+ray fields using cyclic convolution over the base field at every
+order, including powers of two. The construction searches finite
+boxes of resolvents. Its growing cyclic algebras contain cyclotomic
+factors even though no separate cyclotomic inputs are required.
+\end{abstract}
+
+\section{The question and the result}
+
+Fix $K\subset\C$ of degree $d$, ring of integers $\OO$ and
+absolute discriminant $D_K$. Write $\Gamma_K=\Gal(\overline\Q/K)$.
+All Frobenius elements and reciprocity maps use the arithmetic
+convention. Use multiplicative notation for the cyclic group $G$
+of order $h\ge2$ and $[g]$ for its array basis, with $1=[1_G]$.
+For $Y\in\overline\Q[G]^\times$ ask whether
+\begin{equation}\label{action}
+                 \sigma Y=[\phi(\sigma)]Y\quad(\sigma\in\Gamma_K)
+\end{equation}
+for a map $\phi:\Gamma_K\to G$. If it exists it is a continuous
+homomorphism, since translations act freely on units and the
+coefficients of $Y$ are algebraic. The coefficients on each coset
+of the image form a single orbit, possibly with repetitions. In particular $Y^h$ lies in $K[G]$.
+This is the usual setting of Galois resolvents. Equivalently
+the class of $Y$ modulo translations is Galois invariant,
+as in \cite[Sections 3.1--3.2]{Tsang}.
+
+We address the converse for a specified analytic root of a given
+power $U$. The input has no group-valued Frobenius labels.
+At a prime of norm $q\equiv1\bmod h$ the familiar test looks
+for $U^{(q-1)/h}$ among the group elements modulo the prime.
+This misses information even at $h=8$ over $\Q$. At other
+primes one needs a correction for the action on the characters.
+We recover this correction and the label together by a single
+bounded lift in the base field.
+
+The construction in \cite{Normal} searches tensors in $K[G\times G]$
+satisfying a cocycle identity and tests against a given quotient.
+In \cite{Kernel,Av} the list of inputs runs over elements of
+cyclotomic fields and the proof uses transfer. The present input
+runs over unrestricted lattice points in boxes of $K[G]$ subject
+to archimedean inequalities. A second array is recovered one
+prime at a time. The sign convention, the rounding argument,
+and the half-plane criterion for normality come from those
+companions. The starting question about division points and
+Frobenius comes from \cite{HHKK}. We use class field theory,
+including the conductor--discriminant formula \cite{Milne}.
+
+\begin{theorem}\label{overview}
+At each $h$ there is a finite prime test on each of the arrays
+of Section~\ref{local} deciding \eqref{action}. On success
+it returns the image and gives the Frobenius label at every
+prime above the norm cutoff. Together the arrays of
+Section~\ref{rows} realize every continuous surjection
+$\Gamma_K\to G$. The stages needed for a prescribed signed
+conductor have an explicit upper bound.
+
+The resulting rows can replace the arithmetic input to the
+Eisenstein periods of \cite{Eis}. They give a trace-compatible
+system of completely normal elements $y_L$ over the finite
+abelian extensions of $K$, integral away from $[L:K]$. At a signed ray
+level the corresponding evaluation at label $g$ gives
+$[L:K]\,g y_L$ after the boundary normalization of \cite{Eis}.
+\end{theorem}
+
+Only arithmetic in $K$, cyclic convolution, finite prime tests,
+real algebraic comparisons and convergent power series enter the
+rule. The explicit test interval can be very large. A shorter
+certificate uses generators of an auxiliary ray group. Neither
+version supplies an efficient algorithm. In particular
+$K[G]\simeq K[X]/(X^h-1)$ has growing dimension and contains
+the cyclotomic factors arising from the divisors of $h$.
+The use of group rings does not eliminate that algebraic content.
+The output is a new system of generators. We give no identification
+with Stark units or with the elliptic gamma conjectures of Paper~14.
+
+\section{An unlabelled local test}\label{local}
+
+For an array $V$ put $\|V\|_1=\sum_g|V_g|$ at the designated
+embedding and let $\|V\|_{\all}$ be the maximum of this norm
+over embeddings. Write $\psi_v[g]=[g^v]$ and use the same
+notation for the linear extension. Choose $c\in G$ with
+$c^2=1$, allowing only $c=1$ if $K\not\subseteq\R$. Put
+\[
+  E_\pm=(1\pm[c])/2,\qquad C=E_++i E_-,\qquad C^2=[c].
+\]
+In particular $C^h$ is a group element, including when $h$ is odd.
+For any integer $M\ge1$ take
+\begin{equation}\label{box}
+ U\in\OO[G],\qquad \|U\|_{\all}\le(2M)^h,\qquad
+ D=C^{-h}U/M^h-1,\qquad \|D\|_1\le 1/(64h).
+\end{equation}
+Use the root
+\[
+              Y=MC\exp\big(h^{-1}\log(1+D)\big).
+\]
+The usual series in the group ring converge absolutely.
+We have $Y^h=U$. Since $1+D$ is invertible at our embedding,
+the determinant of multiplication by $U$ is nonzero and
+$U\in K[G]^\times$.
+
+Put
+\[
+ H=h(2M)^h,\qquad P=P(h,M)=\big(2(hH)^h\big)^d .
+\]
+For a prime $\pp$ of $K$ with $q=\N\pp>P$ let $1\le v<h$
+represent $q\bmod h$, and put $m=h+1-v$. The prime is prime
+to $h$ since $q>h^d$. Thus $v$ is invertible modulo $h$,
+$\psi_v C=C$, and $C^m$ is a group element. For each $g\in G$
+form the number $b_{\pp,g}$ of arrays $T$ satisfying
+\begin{equation}\label{test}
+\begin{aligned}
+ &T\in\OO[G],\qquad
+   \max_{\tau,a}|\tau(T_a)|\le H,\qquad
+   \|T/(hM^m)-C^m\|_1\le1/h,\\
+ &T\equiv h[g]^{-v}U^{\,1+(q-v)/h}\pmod\pp.
+\end{aligned}
+\end{equation}
+Here $\tau$ runs over embeddings of $K$ and $a$ over $G$.
+For one residue there is at most one lift in the house bound,
+since a nonzero coefficient difference would have absolute norm
+at most $(2H)^d<q$. The set of candidate lifts is finite by
+lattice discreteness. Over $\Q$ it suffices to take the centered
+representative of each coefficient and check the bounds.
+Write $b_\pp=\sum_g b_{\pp,g}$.
+
+\begin{theorem}\label{prime}
+Each $b_\pp$ is zero or one. There is a finite Galois extension
+$F_U/K$ with abelian commutator subgroup such that for $q>P$
+one has $b_\pp=1$ exactly when $\pp$ splits completely in $F_U$.
+Moreover $F_U=K$ if and only if $Y$ satisfies \eqref{action}.
+In that case $b_{\pp,g}=1$ precisely at $g=\phi(\Frob_\pp)$.
+At a designated real embedding complex conjugation has label $c$.
+\end{theorem}
+
+\begin{proof}
+Character evaluations are used in the proof. Write
+$V(\chi)=\sum_g V_g\chi(g)$ for $\chi\in\widehat G$. Let $B$
+be the extension of $K$ generated by $\mu_h$ and all $h$th roots
+of the $U(\chi)$. Fourier inversion gives $Y\in B[G]$ and
+$hY\in\OO_B[G]$. The extension $B/K$ is Galois since the
+character arguments permute under conjugation. Its Galois
+group $\Gamma$ has an abelian normal subgroup of exponent
+dividing $h$ over $K(\mu_h)$ and abelian quotient of order
+dividing $\varphi(h)$. It is unramified away from $h\det U$.
+Indeed $\det U=\prod_\chi U(\chi)$, so at other primes these
+algebraic integers are units and adjoining their $h$th roots
+is unramified. Hadamard gives
+$|\tau(\det U)|\le(2M)^{h^2}$ at every embedding.
+Thus every prime in the test avoids these exclusions.
+
+\paragraph{The root-independent array.}
+For $\sigma\in\Gamma$ let $v$ represent its action on $\mu_h$
+as above, and form
+\[
+            B_\sigma=hY^{h-v}\psi_v(\sigma Y),\qquad
+            B_v^0=hY^{h-v}\psi_v Y .
+\]
+The first expression is independent of the chosen $h$th root
+of $U$. Indeed if $R^h=1$ in $B[G]$ then
+$\psi_v(\sigma R)(\chi)=\sigma(R(\chi))=R(\chi)^v$.
+Consequently
+\begin{equation}\label{conj}
+                   \tau B_\sigma=B_{\tau\sigma\tau^{-1}}
+                       \qquad(\tau\in\Gamma).
+\end{equation}
+This follows by using $\tau Y$ as the root on the right,
+since the cyclotomic multiplier of the conjugate is again $v$.
+All $B_\sigma$ have integral coefficients, by Fourier inversion
+and the factor $h$. Each coefficient has house at most $H$,
+since under every embedding the character evaluations of any
+root of $U$ have modulus at most $2M$ and $m\le h$.
+
+\paragraph{Selecting the branch.}
+The distinguished root gives
+\[
+ \frac{B_v^0}{hM^m}
+ = C^m\exp\left(
+       \frac{(h-v)\log(1+D)+\psi_v\log(1+D)}{h}\right).
+\]
+Its distance from $C^m$ in sum norm is $<1/(16h)$, since
+$\|\log(1+D)\|_1\le2\|D\|_1$ and $e^x-1<2x$ for $0<x\le1/2$.
+Also
+\[
+                (B_v^0)^h=B_\sigma^h=h^h U^{h-v}\psi_v U.
+\]
+Among all $h$th roots of this last array, $B_v^0$ is the only one
+within the prescribed normalized distance $1/h$ of $C^m$.
+Indeed distinct choices differ at some character by an $h$th
+root of unity factor, giving normalized separation at least
+$(1-1/(16h))\,2\sin(\pi/h)>2/h$. Here
+$\sin(\pi/h)\ge 2/h$, also at $h=2$.
+
+\paragraph{Lifting the congruence.}
+Choose $\sigma$ an arithmetic Frobenius above $\pp$ and reduce
+there. Its $v$ is that of \eqref{test}. We have
+$\psi_v(\sigma Y)\equiv Y^q$, so
+\[
+             B_\sigma\equiv hU^{1+(q-v)/h}.
+\]
+Suppose a summand for $T,g$ survives. Its $h$th power equals
+$h^h U^{h-v}\psi_vU$ over $K$. Indeed congruence holds and each
+coefficient of the difference has house at most $2(hH)^h$, using
+$\|T\|_{\all}\le hH$ and $h^h(2M)^{hm}\le H^h$.
+A nonzero coefficient divisible by $\pp$ would have absolute
+norm at least $q>P$. Thus $T=B_v^0$. Moreover
+$T=[g]^{-v}B_\sigma$ in characteristic zero, since two such
+roots congruent at the chosen prime agree at each character.
+The character coordinates are units there and reduction is
+injective on $\mu_h$. This also proves uniqueness of $g$,
+since $v$ is invertible modulo $h$.
+
+\paragraph{The normal subgroup.}
+Since $T$ is defined over $K$, conjugating and using
+\eqref{conj} gives
+\begin{equation}\label{normal}
+             (\tau\sigma\tau^{-1})Y=[g]Y
+                         \quad\text{for all }\tau\in\Gamma .
+\end{equation}
+Here the same $g$ occurs throughout. Conversely this condition
+implies $[g]^{-v} B_\sigma=B_v^0$ is defined over $K$ by
+\eqref{conj}, so it supplies the required integral summand.
+The elements $\sigma$ satisfying \eqref{normal} for some $g$
+form a normal subgroup $N$. The label is unique and multiplies
+under composition. Take $F_U=B^N$. If \eqref{action} holds
+then $\phi$ factors through $\Gamma$ and is constant on
+conjugacy classes, so $N=\Gamma$. The converse follows by
+construction. At a real embedding $\overline Y=[c]Y$ since
+$D$ is real. This proves all assertions.
+\end{proof}
+
+\subsection*{The two real choices and the first small orders}
+
+When $v=1$, the only possible $T$ is $hU$, by the branch
+calculation. Thus the test reduces exactly to
+$U^{(q-1)/h}\equiv[g]\pmod\pp$. In particular this covers all
+tested primes for $h=2$.
+
+For even $h$ let $c_0$ be the nontrivial involution and let
+$C_0$ be its reference array. At a real embedding the boxes
+for $c=1$ and $c=c_0$ correspond under
+\[
+         U\mapsto C_0^h U,\qquad Y\mapsto C_0 Y .
+\]
+The first map preserves $D$. It is the identity if $4\mid h$
+and multiplication by $[c_0]$ otherwise. The two boxes of $U$
+are disjoint in the latter case by the distance between their
+centers. Write $\eta(\sigma)=0$ or $1$ according as $\sigma$
+fixes $i$ or sends it to $-i$. Then
+$\sigma C_0=[c_0]^{\eta(\sigma)} C_0$. Condition~\eqref{normal},
+in a common Galois extension containing $i$, is unchanged
+apart from multiplying $g$ by $c_0^{\eta(\sigma)}$.
+Thus the passing primes are the same, with labels changed by
+$c_0^{(q-1)/2}$. The comparison applies whether or not all the primes pass.
+
+If $4\mid h$, this twist preserves surjectivity because $c_0$
+is in every maximal proper subgroup of $G$. On surjections the
+kernels differ since complex conjugation belongs to just one of
+them. When $h=2$, $M=1$, the two inputs $U=1$ and $U=[c_0]$
+give the trivial map and the character of $\Q(i)/\Q$ over
+$\Q$. At $h=4$ the same $U=1$ gives two different maps with
+images of orders one and two. Thus one must retain the choice
+of $c$ even when the input array itself is fixed.
+
+\section{A finite interval of primes}\label{interval}
+
+We first give an individual certificate. Use all real places
+and the finite modulus
+\begin{equation}\label{individual}
+             \mathfrak d_U=\prod_{\pp\mid h\det U}
+                 \pp^{\,2v_\pp(h\varphi(h))+1}.
+\end{equation}
+Each abelian quotient of $\Gal(F_U/K)$ has conductor dividing
+this signed modulus. In fact it is unramified off the indicated
+support and has exponent dividing $h\varphi(h)$ by the structure
+of $\Gamma$ in the proof of Theorem~\ref{prime}. For an integer
+$e\ge1$, the group $1+\pp^{2v_\pp(e)+1}$ in the local field
+consists of $e$th powers by Hensel lifting at one. This proves
+the conductor claim by local reciprocity. The same modulus
+works for $\phi$ whenever \eqref{action} holds, since $\phi$
+is then a quotient map onto its image from $\Gamma$.
+
+\begin{proposition}\label{finite}
+Take primes of norm $>P$ whose classes generate the signed ray
+group for \eqref{individual}. If all pass, \eqref{action} holds.
+Conversely a failed test implies that \eqref{action} fails.
+On success the labels at the chosen primes generate the image.
+\end{proposition}
+\begin{proof}
+A nontrivial $F_U/K$ has a nontrivial abelian quotient by
+solvability. Its conductor divides the stated modulus, which
+contradicts splitting on the chosen generators. The converse
+and the image assertion follow from Theorem~\ref{prime} and
+reciprocity.
+\end{proof}
+
+One may obtain the generating primes by factoring integral ray
+representatives chosen prime to all primes up to the cutoff.
+Here is an explicit interval which avoids choosing generators.
+
+\begin{lemma}\label{small}
+For a nonzero integral ideal $\mathfrak d$ with all real places
+included, each ray class has an integral representative of norm
+at most $(3d/2)^d D_K^{d/2}\N\mathfrak d$.
+\end{lemma}
+\begin{proof}
+Let $\mathfrak a$ be an integral representative prime to
+$\mathfrak d$. For $I=\mathfrak d\mathfrak a^{-1}$ the
+successive minima in the house norm satisfy
+\[
+  \lambda_1\ge(\N I)^{1/d},\qquad
+  \prod_i\lambda_i\le (2/\pi)^{r_2}D_K^{1/2}\N I
+\]
+where $r_2$ counts complex places. The first inequality follows
+from the field norm and the second from Minkowski's second
+theorem applied to the product of intervals and discs. Thus
+$\lambda_d\le D_K^{1/2}(\N I)^{1/d}$. Rounding coordinates
+in a basis of a sublattice given by $d$ independent vectors
+gives covering radius at most $R=(d/2)D_K^{1/2}(\N I)^{1/d}$.
+Choose $\alpha\in1+I$ within $R$ of the scalar $2R$.
+It is nonzero and totally positive. Then $(\alpha)\mathfrak a$
+is integral, in the same ray class, and has norm at most
+$(3R)^d\N\mathfrak a$ as desired.
+\end{proof}
+
+For a stage $j\ge2$, take $2\le h\le j$ and write $\ell_h$
+for the smallest prime divisor of $h$. Use
+\begin{align}
+ M_{j,h}&=\ell_h^{2j},&
+ P_j&=\max_{2\le h\le j}P(h,M_{j,h}),\notag\\
+ t_j&=1+2\max_{2\le h\le j}\lfloor\log_2(h\varphi(h))\rfloor,&
+ Q_j&=\prod_{\substack{p\le P_j\\p\ {\rm rational\ prime}}}p^{t_j},
+ \qquad
+ X_j=(3d/2)^d D_K^{d/2} Q_j^d.                         \label{cut}
+\end{align}
+These integers $Q_j$ form a divisibility chain since $P_j$ and
+$t_j$ are nondecreasing. Put $Q_0=Q_1=1$. Every modulus
+\eqref{individual} from stages through $j$ divides $Q_j\OO$.
+The supporting primes have norm at most $P_j$ by the determinant
+bound. For a supporting prime over $p$ of ramification index
+$e_\pp$ one has
+\[
+  2v_\pp(h\varphi(h))+1
+  \le 2e_\pp\lfloor\log_2(h\varphi(h))\rfloor+1
+  \le e_\pp t_j .
+\]
+Consequently Proposition~\ref{finite} works simultaneously for
+all these arrays using
+\begin{equation}\label{list}
+       \calP_j=\{\pp:\pp\nmid Q_j,\quad P_j<\N\pp\le X_j\}.
+\end{equation}
+Indeed, by Lemma~\ref{small} the classes of these primes generate
+the ray group for $Q_j\OO$ with all signs. Every prime divisor of
+the chosen representatives avoids $Q_j$ and so lies above a
+rational prime $>P_j$. Ray projection to a divisor modulus is
+surjective, by choosing representatives avoiding the extra
+primes. Note that $\pp\nmid Q_j$ is required in \eqref{list}.
+A prime above $p\le P_j$ may itself have norm exceeding $P_j$.
+
+\subsection*{The corresponding Dirichlet series}
+
+The finite version above is enough for the construction.
+For a second description of the same selection, put
+\[
+ \mathcal D_b(s)=
+ \sum_{\substack{\mathfrak a\subseteq\OO,\ \mathfrak a\ne0\\
+       \pp\mid\mathfrak a\ \Rightarrow\ \N\pp>P,\ b_\pp=1}}
+          (\N\mathfrak a)^{-s}\qquad(\Re s>1).
+\]
+For $f=[F_U:K]$, Theorem~\ref{prime} gives
+\[
+               \mathcal D_b(s)\sim c_U(s-1)^{-1/f}
+                       \quad(s\downarrow1),\qquad c_U>0 .
+\]
+The Euler factors in $\mathcal D_b(s)^f$ are exactly those of
+$\zeta_{F_U}(s)$ at the split primes above the cutoff. The other
+infinite collection of factors of the latter zeta function has
+residue degrees at least two over $K$, hence converges absolutely
+near one. This proves the assertion by the simple Dedekind zeta
+pole. In particular $\mathcal D_b(s)/\mathcal D_1(s)$ tends to
+one for the required arrays and to zero otherwise, where
+$\mathcal D_1$ allows all primes above the same cutoff.
+Every rejected array loses at least half the exponent of the pole.
+Increasing the cutoff by any finite amount is harmless.
+
+\section{All cyclic quotients with a stage bound}\label{rows}
+
+At stage $j\ge2$ use $2\le h\le j$, all allowed $c$, and
+$M=M_{j,h}$ from \eqref{cut}. Enumerate the finite set of
+arrays in \eqref{box} with the strengthened condition
+\begin{equation}\label{stronger}
+                         \|D\|_1\le 2^{-j}/(64h).
+\end{equation}
+An input includes the parameters $h,c$. Test at $\calP_j$ as
+in \eqref{list}. Among the arrays passing at all these primes,
+keep the surjections and only the kernels not attained at an
+earlier stage. Keep all copies at this first stage.
+
+Here are explicit comparisons to make the last prescription
+unambiguous. For each passing array the labels at the testing
+primes generate the image, so they decide surjectivity.
+For two surjections to cyclic groups, equal kernels imply equal
+orders and equality of the maps after an automorphism of the
+target, and conversely. Compare the labels after each of the
+finitely many automorphisms. At a new stage recompute the
+earlier labels on $\calP_j$ by \eqref{test}, using each earlier
+array's original parameters. The common conductor and generation
+proved after \eqref{cut} make the comparison exact on $\Gamma_K$.
+All labels use arithmetic Frobenius.
+Alternatively the Dirichlet series version works for these
+comparisons by testing membership of the labels in each maximal
+proper subgroup, or equality of the two labels after a fixed
+automorphism. In each case passing primes split in the field
+of the quotient or difference homomorphism, and one uses a
+common norm cutoff.
+
+\paragraph{All identifications at first appearance.}
+For each $u\in(\Z/h)^\times$ the operator $\psi_u$ permutes
+coordinates, fixes $C$ and preserves both the input box and
+\eqref{stronger}. The array $\psi_u U$ has distinguished root
+$\psi_u Y$ by the series definition. Thus it realizes
+$\phi^u$ whenever $U$ realizes $\phi$. Equivalently
+\eqref{test} carries $(g,T)$ to $(g^u,\psi_u T)$. All
+identifications of a cyclic quotient are consequently present
+at the first retained stage of its kernel.
+
+\begin{lemma}\label{round}
+Let $F/K$ be a cyclic quotient of order $h$ with conductor
+dividing the signed modulus of finite part $\tf$. Put
+\[
+ R(h,\tf)=\frac{dh}{2}
+   \big(D_K^h(\N\tf)^{h-1}\big)^{1/(dh)} .
+\]
+Each prescribed identification $\Gal(F/K)\simeq G$ is realized
+by an array in the box at every $j$ satisfying
+\[
+              j\ge h,\qquad
+              2^j\ge1024h^3\max(1,R(h,\tf)).
+\]
+In particular each kernel is retained by this stage.
+\end{lemma}
+\begin{proof}
+We recall the rounding argument of \cite[Section 5]{Normal}.
+Write $n=dh$ and $\lambda_i$ for the successive minima of
+$\OO_F$ in the house norm. Then
+\[
+  \lambda_n\le \lambda_i\lambda_{n+1-i},\qquad
+  \prod_i\lambda_i\le |\disc F|^{1/2}.
+\]
+For the first inequality take rational spans of $i$ and
+$n+1-i$ independent lattice vectors within the respective
+minima. Their products span $F$. Otherwise a nonzero rational
+linear functional $f$ annihilates all products, contradicting
+nondegeneracy of $(x,y)\mapsto f(xy)$ by the dimension sum.
+The second inequality follows from Minkowski's second theorem.
+Multiplying over $i$ gives $\lambda_n\le|\disc F|^{1/n}$.
+The relative discriminant divides $\tf^{h-1}$ by the
+conductor--discriminant formula. Rounding independent lattice
+vectors as in Lemma~\ref{small} gives covering radius at most
+$R=R(h,\tf)$.
+
+Write $\phi:\Gamma_K\to G$ for the prescribed quotient and use
+the appropriate $c$, its label on complex conjugation at a real
+embedding and $1$ otherwise. Over the given embedding prescribe
+the coordinates of $MC$ as targets for
+\[
+                        W=\sum_{g\in G} g(y)[g^{-1}].
+\]
+These targets respect conjugation by $\overline C=[c]C$ in
+the real case. For a complex embedding prescribe conjugate values
+over the conjugate embedding. Use zero elsewhere. Rounding gives
+an integer $y$ of $F$ within $R$ of every target. Thus
+\[
+       \|W-MC\|_1\le hR,\qquad
+       \|W\|_{\all}\le\sqrt2 M+hR .
+\]
+The second norm includes the embeddings of $F$. Above the given
+place or its conjugate, the arrays are permutations of the
+initial array or its conjugate.
+
+Since $\sigma W=[\phi(\sigma)]W$, the array $U=W^h$ lies in
+$\OO[G]$. We have $M\ge2^{2j}$, so for the indicated $j$,
+\[
+ \left\|C^{-h}U/M^h-1\right\|_1
+ \le (1+\sqrt2 hR/M)^h-1
+ \le 2\sqrt2 h^2R/M
+ \le 2^{-j}/(64h).
+\]
+Here $\|C^{-1}\|_1\le\sqrt2$ and $\sqrt2 h^2R/M<1/2$.
+Also $\|W\|_{\all}<2M$. Finally $Y=W$ by separation at each
+character. Both $W/M$ and $Y/M$ have character values within
+$1/(16h)$ of those of $C$, by the rounding estimate for $W$
+and the logarithm bound for $Y$. This proves the lemma.
+\end{proof}
+
+All inputs at a prescribed signed modulus can now be cut off
+using the base field. If its finite part is $\tm$, put
+$H_\tm=h_K^+\N\tm$, where $h_K^+$ denotes the narrow class
+number. The order of the signed ray group is at most $H_\tm$
+by the residue unit sequence for the modulus with all signs.
+Take the least $J\ge2$ with
+\begin{equation}\label{last}
+ J\ge H_\tm,\qquad
+ 2^J\ge 1024 H_\tm^3
+  \max\left(1,\frac{dH_\tm}{2}(D_K\N\tm)^{1/d}\right).
+\end{equation}
+For $h\le H_\tm$ and $\tf\mid\tm$ this dominates the bound in
+Lemma~\ref{round}. In particular every character of the signed
+ray group has appeared by $J$. The trivial group requires no
+nonconstant rows. To replace $h_K^+$ by an elementary upper
+bound, count the nonzero integral ideals of norm at most
+$(3d/2)^dD_K^{d/2}$ in $\OO$. By Lemma~\ref{small} for
+$\mathfrak d=\OO$ the count bounds $h_K^+$.
+
+\section{Holomorphic coefficients and labelled values}
+
+On the slit disc $\Om=\{|w|<2\}\setminus(1/2+i[0,\infty))$ put
+$r(w)=\sqrt{1-2w}$ continued from $r(0)=1$. Continuation below
+the cut gives $r(1)=i$. For each retained array at stage $j$ set
+\[
+    A_U(w)=(E_++r(w)E_-)
+           \exp\big(h^{-1}\log(1+w^jD)\big).
+\]
+The logarithm series converges throughout the disc by
+\eqref{stronger}. Its Taylor coefficients, and those of $A_U$,
+are in $K[G]$. We have $A_U(1)=Y/M$. At every character $\omega$
+of $G$,
+\begin{equation}\label{close}
+       |A_U(w)(\omega)|<3,\qquad
+       |A_U(1)(\omega)-C(\omega)|\le 2^{-j}/(16h^2).
+\end{equation}
+Indeed $|r(w)|<\sqrt5$ and the exponent has norm at most
+$1/(32h^2)$, with the additional factor $2^{-j}$ at $w=1$.
+
+Write $p_h$ for the product of $1-|D'|^{-1}\sum_{a\in D'}[a]$
+over the subgroups $D'$ of prime order in $G$. Its character
+values are one for faithful characters and zero otherwise.
+For $L_j$ the number of input arrays at stage $j$ before the
+prime tests, let $N_j$ be the least nonnegative integer with
+\[
+             3j\max(1,L_j)2^{j-N_j}\le 2^{-10-j}.
+\]
+For an integral ideal $\mathfrak a$ prime to $Q_j$ form
+$g_U(\mathfrak a)$ by multiplying the detected labels of its
+prime factors with multiplicities. Every such prime has norm
+$>P_j$ and can be tested directly, even above $X_j$.
+Define the rows
+\begin{equation}\label{row}
+ R_j(w,\mathfrak a)=w^j\sum_{U\ {\rm retained\ at}\ j}
+        h\,\ell_h^{-N_j}
+            (p_h A_U(w))_{[g_U(\mathfrak a)^{-1}]},
+       \qquad R_0=1,\quad R_1=0 ,
+\end{equation}
+where the formula with a sum is for $j\ge2$. The group ring
+coefficient is taken at the indicated inverse label.
+
+\begin{theorem}\label{coeff}
+There is a partition of the nontrivial continuous finite order
+characters of $\Gamma_K$ into finite sets $Z_j$, $j\ge1$,
+with $Z_1$ empty. Their finite conductors divide $Q_j\OO$
+and for $j\ge1$
+\[
+ R_j(w,\mathfrak a)=\sum_{\chi\in Z_j}a_\chi(w)\chi(\mathfrak a),
+ \qquad \sum_{\chi\in Z_j}|a_\chi(w)|\le 2^{-10-j}.
+\]
+Here $\chi(\mathfrak a)$ uses arithmetic reciprocity.
+Each $a_\chi$ vanishes to order at least $j$ at zero, and
+$a_\chi(1)$ is integral away from the least prime divisor of
+the order of $\chi$. For $\sigma\in\Gamma_K$ acting on roots
+of unity by $v\in\widehat\Z^\times$,
+\[
+       \sigma a_\chi(1)=\chi(\sigma)^v a_{\chi^v}(1),\qquad
+       \sigma[w^n]a_\chi(w)=[w^n]a_{\chi^v}(w).
+\]
+\end{theorem}
+\begin{proof}
+Expand each projected array by character orthogonality using
+$h V_{[g^{-1}]}=\sum_\omega V(\omega)\omega(g)$.
+The characters at this stage are $\chi=\omega\circ\phi_U$ for
+faithful $\omega$ on $G$, and $a_\chi$ is the sum of the
+corresponding $w^j\ell_h^{-N_j}A_U(w)(\omega)$. Such $\chi$
+has order $h$ and kernel $\ker\phi_U$. Every nontrivial
+character factors faithfully through its cyclic quotient.
+The rule for kernels and Lemma~\ref{round} therefore give
+the partition. The common conductor bound follows from
+Section~\ref{interval}. There are at most $jL_j$ summands
+before collecting equal characters, so \eqref{close} proves
+the estimate. The vanishing follows from $w^j$.
+
+The character value $Y(\omega)$ is an algebraic integer as
+its $h$th power is $U(\omega)$. The only denominators added
+at $w=1$ divide powers of $\ell_h$. For the action, applying
+$\sigma$ to $A_U(1)(\omega)$ gives
+$\omega^v(\phi_U(\sigma))A_U(1)(\omega^v)$ by \eqref{action}.
+Powering permutes the faithful characters of each input.
+The same reasoning on Taylor coefficients uses their definition
+over $K$ and has no translation factor.
+\end{proof}
+
+Set $a_1=1$ for the trivial character. If $L/K$ is finite
+abelian with group $G_L$, inflate characters to $\Gamma_K$
+and put
+\[
+ y_{L,g}=\frac1{|G_L|}
+          \sum_{\chi\in\widehat{G_L}} a_\chi(1)\chi(g),
+ \qquad y_L=y_{L,1}.
+\]
+By Theorem~\ref{coeff}, $y_{L,g}=g y_L$ in $L$, and
+$y_L$ is integral away from $|G_L|$. Summing over any subgroup
+retains precisely the characters trivial on it, giving trace
+compatibility with the fixed field, including $\Tr_{L/K}y_L=1$.
+Furthermore each $a_\chi(1)$ has strictly positive real part
+after rotation by $e^{-i\pi/4}$. Each contributing value before
+positive weighting is within $1/256$ of either $1$ or $i$,
+by \eqref{close} and $j,h\ge2$. The full convolution matrix
+$(y_{L,g^{-1}k})_{g,k}$ has the character eigenvalues $a_\chi(1)$
+in a unitary basis, in some order. Its rotated Hermitian part
+is positive definite and stays so on every principal submatrix.
+For a subgroup this submatrix is the embedding matrix of the
+conjugates under that subgroup over its fixed field, with inverse
+row indexing. Thus each subgroup orbit is a basis over its
+fixed field, proving complete normality.
+
+\paragraph{Exact recovery.}
+Each finite expression is an algebraic number with a specified
+embedding. For example, a terminating exact procedure on a
+single $U$ takes the ideal of the $h$ coefficient equations
+$Z^h=U$ in $h$ variables over $K$. Over $\overline\Q$ the
+Fourier transform separates these into $h$ equations of degree
+$h$ with nonzero right sides. Thus the quotient is reduced
+of dimension $h^h$. Compute it by polynomial reduction over
+$K$ and find the characteristic polynomial of multiplication
+by each coordinate. Isolate its distinct roots at the given
+embedding and refine the convergent expansion of $Y$ until
+each coordinate is isolated. The binomial series
+$(1+D)^{1/h}$ has tail in sum norm at most
+$\|D\|_1^{n+1}/(1-\|D\|_1)$ after degree $n$ since its
+scalar coefficients have modulus at most one. This procedure
+also permits exact operations on the output labels. Explicit
+Fourier coordinates are unnecessary for extraction.
+
+\paragraph{Use in the Eisenstein periods.}
+Theorem~\ref{coeff} and the preceding orbit identity give
+precisely the two input identities of \cite[Section 2]{Eis},
+with $R_j(w,\mathfrak a)$ replacing its evaluated row and
+the present $Q_j$ in the residue averages. These rows depend
+on the ideal through its signed ray class with modulus $Q_j\OO$
+and all real places. Thus the local averaging lemma there
+applies, selecting the conductors dividing the cusp denominator
+and the allowed real supports. In particular at the signed
+modulus $(\tm,S)$ and label $g$ the selected coefficient is
+\[
+      (\N\tm)^{-4}\sum_{\chi\in\widehat G_{\tm,S}}a_\chi(w)\chi(g)
+\]
+for the parameter $s=2$ of that paper. The cutoff \eqref{last}
+works at every $w$ for this expression. Its value at $1$
+divided by its value at $0$ is $[L:K]g y_L$ for the signed
+ray field $L$. The two compact periods and the Frobenius
+formula there follow with no changes to the kernels. The
+full Eisenstein function still uses the infinite sequence of
+rows. This completes the proof of Theorem~\ref{overview}.
+
+\section{Examples and reproducibility}
+
+\paragraph{A dyadic negative control.}
+Take $K=\Q$, $h=8$, $M=99$, $c=1$ and $U=9800^4[1_G]$.
+Here $D=((1-1/9801)^4-1)[1_G]$ and
+$\|D\|_1<4/9801<1/512$. The distinguished root is
+$70\sqrt2[1_G]$. Its negative is not a group translate, so
+$F_U=\Q(\sqrt2)$ by \eqref{normal}. The passing primes are
+exactly $q\equiv\pm1\bmod8$ above the cutoff. The test only
+at primes $q\equiv1\bmod8$ would therefore give the wrong
+answer. The obstruction already occurs for a scalar array.
+The full test never increases the order of the array to $2h$.
+The auxiliary conductor bound \eqref{individual} can nevertheless
+involve larger powers of two.
+
+\paragraph{A complete small certificate.}
+For $K=\Q$, $h=2$, $M=1$, the two choices $U=1,[c_0]$
+have $P=512$ and modulus eight with the real sign in
+\eqref{individual}. The primes $523,557$ generate the residue
+group modulo eight. The labels for $U=1$ are both trivial.
+For $U=[c_0]$ they are respectively $c_0,1$.
+Proposition~\ref{finite} thus certifies both inputs.
+
+\subsection*{A shorter certificate for a known orbit}
+The general test uses no prior orbit. For independent verification
+of examples, knowledge of another root cuts down the number of
+primes needed.
+
+\begin{proposition}\label{known}
+Suppose $U=W^h$ where $\sigma W=[\phi(\sigma)]W$ is known.
+The distinguished root $Y$ has the same action if and only if
+the tests return $\phi(\Frob_\pp)$ at primes of norm $q>P$
+whose residues $q\bmod h$ generate $\Gal(K(\mu_h)/K)$ in
+$(\Z/h)^\times$.
+\end{proposition}
+\begin{proof}
+Both $W$ and $Y$ belong to $B[G]$ by Fourier inversion,
+so $\phi$ is unramified at the primes in question.
+Put $R=Y/W$. Its character values are $h$th roots of unity, so
+$R\in K(\mu_h)[G]$ by Fourier inversion. At the specified
+primes, \eqref{normal} with the prescribed label gives
+$\sigma R=R$ for a lift of Frobenius. The indicated generators
+therefore fix $R$ and $R$ is defined over $K$. This gives the
+same action on $Y$. The converse follows from Theorem~\ref{prime}.
+\end{proof}
+
+\paragraph{Exact examples.}
+Run \texttt{python3 -IBO verify\_ray\_power\_zeta.py} with
+the standard library. The checker uses exact integer arithmetic.
+For additional positive controls the checker constructs $U$
+from known cyclotomic periods, solely to supply examples with
+independently specified Frobenius labels. For a prime $p$ and a
+primitive residue $t$, let
+\[
+ B_i=\sum_{0\le l<(p-1)/h}\exp(2\pi i t^{i+hl}/p),\qquad
+        y=\sum_{i=0}^{h-1}u_i B_i.
+\]
+Use the integer vectors $(u_i)$ in the program, and the orbit
+array $W$ whose coefficient at $[s^{-k}]$ is $\sum_i u_i B_{i+k}$
+for a generator $s$ of $G$. The rational array $U=W^h$ is
+computed exactly in $\Z[X]/(1+\cdots+X^{p-1})$. At a test prime
+$q$ the expected label is $s^a$ when $q\equiv t^a\bmod p$.
+The program verifies the input boxes and compares the output
+of \eqref{test} to these labels for the following parameters.
+\[
+ \begin{array}{c|c|c|c|c|c}
+ h&p&t&j&\text{residues }v&\text{prime bit lengths}\\\hline
+ 2&5 &2&11&1&103\\
+ 3&7 &3&5 &1,2&171\text{--}172\\
+ 4&5 &2&12&1,3&428\text{--}429\\
+ 8&17&3&16&1,3,5,7&2178\text{--}2180
+ \end{array}
+\]
+Independently the checker verifies
+$\|W-MC\|_1<M/(16h)$ and therefore $Y=W$ by root separation.
+It brackets $\pi$ between $3141592653589793/10^{15}$ and the
+next multiple of $10^{-15}$ by Machin's formula and alternating
+series. For each root of unity it uses the Taylor polynomial
+of degree $64$ in the real angle computed at the lower endpoint.
+The angle error is below $2\cdot10^{-15}$ and the Taylor error
+is bounded by $7^{65}/65!<10^{-20}$. After scaling by $10^{14}$
+and flooring, the error is less than two units in each component.
+The checker propagates these bounds through the integer period
+coefficients and uses the sum of absolute real and imaginary
+parts as an upper bound for modulus.
+
+The test inputs to the congruence itself are $U,M,c,q$.
+The large primes are certified as $q=1+ka^b$ for $a=2,3$ with
+$a^{2b}>q$. A witness $w$ satisfies $w^{q-1}=1\bmod q$ and
+$\gcd(w^{(q-1)/a}-1,q)=1$. Hence every prime divisor of $q$
+is one modulo $a^b$, proving primality.
+
+The program also checks the automorphisms, the real twists,
+the negative control,
+and the nesting and local inequalities for the stage bounds
+through $j=24$. The larger examples use the individual lower bound $P(h,M)$.
+They cover all invertible residue classes $v$ and hence
+certify the action on the distinguished roots by
+Proposition~\ref{known}. The program does not enumerate
+the stage boxes or certify the entire tower by calculation.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Milne} J.~S.~Milne,
+\href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{Class Field Theory},
+course notes.
+\bibitem{Tsang} C.~Tsang,
+\href{https://arxiv.org/abs/1607.07214}{Galois module structure of
+the square root of the inverse different over maximal orders},
+arXiv:1607.07214.
+\bibitem{HHKK} W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/2612.02201v1}{Division points and arithmetic
+Frobenius for signed ray class fields}, Hexagon 2612.02201v1 (2026).
+\bibitem{Normal} \emph{Compatible completely normal elements in all ray
+class fields}, Paper~14 companion, \texttt{ray\_normal.tex}.
+\bibitem{Kernel} \emph{Entire functions and compatible normal bases for
+signed ray class fields}, Paper~14 companion, \texttt{ray\_kernel.tex}.
+\bibitem{Av} \emph{Finite local averages and a holomorphic division
+law for signed ray fields}, Paper~14 companion,
+\texttt{ray\_averages.tex}.
+\bibitem{Eis} \emph{Ray class generators as periods of Eisenstein series},
+Paper~14 companion, \texttt{ray\_eisenstein.tex}.
+\end{thebibliography}
+\end{document}
