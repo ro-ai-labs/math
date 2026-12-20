@@ -3,6 +3,7 @@
 Run python3 -BO verify_rank_six.py with python-flint 0.9.0, NumPy, SciPy
 and g++ (C++17 with __int128). LAPACK only proposes a dyadic matrix.
 """
+import argparse
 import ctypes as ct
 from itertools import combinations
 import os
@@ -70,11 +71,22 @@ def convert(n):
     return size, coeff, indices
 
 
-def compile_check(path):
+def compile_check(path, backend="cpu"):
     src = Path(__file__).with_name("rank_six.cpp")
     lib = Path(path)/"rank_six.so"
-    subprocess.run(["g++", "-std=c++17", "-O3", "-fPIC", "-shared", "-fopenmp",
-                    str(src), "-o", str(lib)], check=True)
+    compile_cpp = ["g++", "-std=c++17", "-O3", "-fPIC", "-fopenmp", str(src)]
+    if backend == "cpu":
+        subprocess.run(compile_cpp+["-shared", "-o", str(lib)], check=True)
+    else:
+        require(backend in ("cuda", "compare"), "unknown backend")
+        obj = Path(path)/"rank_six.o"
+        compile_cpp.append("-DCUDA_RESIDUAL")
+        if backend == "compare":
+            compile_cpp.append("-DCOMPARE_CUDA")
+        subprocess.run(compile_cpp+["-c", "-o", str(obj)], check=True)
+        subprocess.run(["nvcc", "-std=c++17", "-O3", "-arch=sm_80", "-shared",
+                        "-Xcompiler", "-fPIC,-fopenmp", str(src.with_name("rank_six_cuda.cu")),
+                        str(obj), "-lcublas", "-o", str(lib)], check=True)
     f = ct.CDLL(str(lib))
     array = np.ctypeslib.ndpointer(dtype=np.int64, flags="C_CONTIGUOUS")
     f.build.argtypes = [ct.c_int, array, array, array, array]
@@ -110,12 +122,18 @@ def run(n, pairs, f):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--backend", choices=("cpu", "cuda", "compare"), default="cpu",
+                        help="compute exact residuals on CPU, CUDA, or both with row comparison")
+    args = parser.parse_args()
     with TemporaryDirectory() as path, ctx.workprec(128):
-        f = compile_check(path)
+        f = compile_check(path, args.backend)
         pairs = patterns()
         ctx.threads = 4
         for n in (4, 5):
             run(n, pairs, f)
+            if args.backend == "compare":
+                print("PASS CPU and CUDA agree on every exact residual row sum")
 
 
 if __name__ == "__main__":

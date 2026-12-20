@@ -94,7 +94,7 @@ python3 -IBO preprints/explicit-class-field-theory/14-complex-cubic-class-fields
 python3 -BO preprints/explicit-class-field-theory/20-sharp-gaussian-extremality-maximizer-classification/verify_paper20.py
 ```
 
-The [Paper 14 guide](preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/README.md) lists the separate checks of the cone identities, the field arithmetic, the unit basis and the gamma values. Those checks use Python and python-flint. An optional PARI/GP comparison tests the partial zeta derivatives numerically.
+The [Paper 14 guide](preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/README.md) lists the separate checks of the cone identities, the field arithmetic, the unit basis and the gamma values. Those checks use Python and python-flint. An optional PARI/GP comparison tests the partial zeta derivatives numerically. The period-four and period-five Jacobians also have an [optional CUDA check](preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/README.md#optional-cuda-comparison-for-both-jacobians) that compares every exact residual row sum with the CPU result.
 
 ### Lean 4
 

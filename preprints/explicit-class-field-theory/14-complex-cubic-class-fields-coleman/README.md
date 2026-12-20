@@ -73,6 +73,17 @@ python3 -BO companions/verify_rank_six.py
 
 [Section 7](companions/higher_gamma_traces.pdf#page=15) describes additional checks by [direct series](companions/verify_many_traces.py), [differentiation in complex balls](companions/audit_rank_six.py) and [full integer products in FLINT](companions/audit_rank_six_inverse.py). The [C++ verifier](companions/rank_six.cpp) checks the floating-point inverse proposal by exact integer arithmetic.
 
+### Optional CUDA comparison for both Jacobians
+
+The default command and CI use the CPU. With an NVIDIA GPU, `nvcc` and cuBLAS, the same verifier can run the exact residual calculation on the GPU. Use `compare` to check every integer row sum against the CPU using the same proposed inverse. Use `cuda` to compute those sums only on the GPU. Both modes keep the ball enclosures, proposal and final norm inequality on the CPU. The GPU path was tested on an RTX 4090 with CUDA 12.6 and compiles for `sm_80`.
+
+~~~bash
+python3 -BO companions/verify_rank_six.py --backend compare
+python3 -BO companions/verify_rank_six.py --backend cuda
+~~~
+
+[The CUDA code](companions/rank_six_cuda.cu) splits the signed integer real and imaginary parts into six-bit digits on the left and five-bit digits on the right. Each integer matrix product has at most $2n$ nonzero terms per entry. Even the sum of absolute values is at most $2\cdot3306\cdot63\cdot31=12{,}913{,}236<2^{24}$. The kernel recombines the products in signed 128-bit arithmetic before subtracting the scaled identity and summing absolute values. The proof bounds and input checks are the same in all three modes. A failed GPU check stops the requested run.
+
 ## Individual elliptic gamma units at period three
 
 [Elliptic gamma units in a ray class field of degree seventy-two](companions/period_three_units.pdf) · [LaTeX source](companions/period_three_units.tex) · [Polynomial data](companions/period_three_field.json)

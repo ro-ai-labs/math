@@ -90,6 +90,10 @@ extern "C" I build(int n, const I *pattern, const I *coeff, const I *id, I *mat)
     return error;
 }
 
+#ifdef CUDA_RESIDUAL
+extern "C" int cuda_sums(int n, const I *mat, const I *bt, Z *result);
+#endif
+
 // Bound ||I-JB||_infinity by the maximum l1 row sum of the exact
 // center residual plus the error bound multiplied by ||B||_infinity.
 // Both input matrices have denominator D and B is supplied transposed.
@@ -110,6 +114,7 @@ extern "C" int verify(int n, const I *mat, const I *bt, I error, I *report) {
     // With these bounds all products, dot products and row sums
     // are below 2^116 in absolute value.
     std::vector<Z> sums(n);
+#if !defined(CUDA_RESIDUAL) || defined(COMPARE_CUDA)
     #pragma omp parallel for schedule(static)
     for (int i=0; i<n; ++i) {
         const I *a = mat+2*n*i;
@@ -125,6 +130,15 @@ extern "C" int verify(int n, const I *mat, const I *bt, I error, I *report) {
         }
         sums[i] = total;
     }
+#endif
+#ifdef CUDA_RESIDUAL
+    std::vector<Z> gpu(n);
+    if (!cuda_sums(n, mat, bt, gpu.data())) return 0;
+#ifdef COMPARE_CUDA
+    check(sums == gpu);
+#endif
+    sums.swap(gpu);
+#endif
     Z residual = 0;
     for (Z z : sums) if (residual < z) residual = z;
     Z bound = residual+norm*error;
