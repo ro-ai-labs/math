@@ -207,6 +207,20 @@ Moving the argument cut to the segment for $1+\theta$ keeps every contributing i
 python3 -B companions/verify_slit_derivative.py
 ```
 
+## A single cone and a rational test for the predicted cubic unit
+
+[One cone for the cubic gamma phases and products in the cubic field](companions/mixed_barnes.pdf) · [LaTeX source](companions/mixed_barnes.tex)
+
+[Theorem 1](companions/mixed_barnes.pdf#page=2) evaluates the entire real contribution to the slit derivative. Two translates of one cone give a single complex Barnes derivative and an even integral correction by the cubic unit. [Theorem 3](companions/mixed_barnes.pdf#page=4) turns the derivative into explicit products in the cubic field. [Theorem 6](companions/mixed_barnes.pdf#page=6) gives simultaneous congruences at three.
+
+[Theorem 5](companions/mixed_barnes.pdf#page=5) gives a rational sequence $S_v$ using only these products and traces. If the proposed identity $B=-u$ holds, then every $|S_v|<1/1000$. Otherwise some $S_v>1/4$. The verifier computes $\lfloor10^{12} S_0\rfloor=126781$ exactly. Proving the bound at every index remains open.
+
+[Theorem 7](companions/mixed_barnes.pdf#page=7) finds the smallest interpolation cutoff for integer weights on reciprocal nodes. [Lemma 8 and Theorem 9](companions/mixed_barnes.pdf#page=8) use a multiplication table to obtain error $O_R(2^{-D})$ with lattice indices $O_R(D^2)$ and no root extraction. The exponents may be large. [Theorem 10](companions/mixed_barnes.pdf#page=11) handles arbitrary finite supports.
+
+```bash
+python3 -B companions/verify_mixed_barnes.py
+```
+
 ## The conductor cut and the order of differentiation
 
 [The conductor cut in an angular cubic zeta function](companions/conductor_cut.pdf) · [LaTeX source](companions/conductor_cut.tex)
