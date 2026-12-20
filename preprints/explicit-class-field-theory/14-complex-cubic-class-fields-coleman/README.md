@@ -99,6 +99,18 @@ The verifier checks the first active primes at 13 and 17, inert-factor cancellat
 python3 -B companions/verify_prime_windings.py
 ```
 
+## Large projections of even twists
+
+[Large values of even cubic twists from a pole in the odd family](companions/cubic_resonance.pdf) · [LaTeX source](companions/cubic_resonance.tex)
+
+[Theorem 1](companions/cubic_resonance.pdf#page=1) transfers a pole of one odd twist to large values in the primitive even family. Fix $0<\delta<1$ and a direction in the plane. For every sufficiently large $Q=3^k$, at least $Q\exp(-(\log Q)^\delta)$ characters give a projection of $Z_\lambda$ larger than $c\log\log Q$. This also holds for $Z_\lambda/L_\lambda$, with a separate count. The proof gives a convex hull bound for mixed powers.
+
+[Corollary 4](companions/cubic_resonance.pdf#page=6) gives explicit thresholds. Two exact sums at 13 distinguish the angular and Hecke coefficients. The verifier checks these sums, the rotations at two and eighteen finite character averages.
+
+```bash
+python3 -B companions/verify_cubic_resonance.py
+```
+
 ## Elliptic products for the missing angle
 
 [Elliptic products on a single curve for the complex cubic gamma phases](companions/elliptic_return.pdf) · [LaTeX source](companions/elliptic_return.tex)
