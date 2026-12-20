@@ -1,0 +1,1684 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Sp}{\operatorname{span}}
+\newcommand{\St}{\operatorname{St}}
+\title{\vspace{-2em}The length of a reciprocal unit orbit\\in a cyclic extension}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let a unit and its conjugates generate the ring of integers
+of a tame cyclic extension of even degree $n$ over the base
+integers. Suppose the involution sends the unit to its inverse.
+We bound the number of factors needed for additive generation
+by $\max(3,\lfloor n/4\rfloor)$. For $4\mid n$ and $n>128$
+the bound improves to $\lfloor n/8\rfloor$. We construct
+number fields unramified at every finite prime over their
+base fields attaining the first bound for all $n\equiv2\bmod4$
+from fourteen and the second for all $n\equiv4\bmod8$
+above 128.
+The upper bound uses a product theorem for linear codes at
+unramified primes and a logarithmic estimate for the cost of
+ramification. We determine a local cubic correction in degree
+twelve and give an infinite family with wild ramification
+in which one fourth power removes an index of $9^4$.
+\end{abstract}
+
+\section{How many conjugate factors are needed?}
+
+Let $L/K$ be a cyclic extension of number fields of even
+degree $n$, with group $G$ and involution $j$. For a unit
+$W\in\cO_L^\times$ let $N_d$ be the $\cO_K$-span of all
+products of at most $d$ members of the orbit $G W$.
+Repetitions and the empty product are allowed. Assume
+\begin{equation}\label{eq:gen}
+          jW=W^{-1},\qquad \cO_K[gW:g\in G]=\cO_L .
+\end{equation}
+Define the length $\ell(W)$ to be the least $d$ such that
+$N_d=\cO_L$. A unit generating the field can fail the second
+condition in \eqref{eq:gen}. The condition is integral.
+
+\begin{theorem}\label{th:quarter}
+If $L/K$ is tamely ramified at all finite primes, then
+\[
+           \boxed{\ell(W)\le \max\{3,\lfloor n/4\rfloor\}.}
+\]
+For every odd $m\ge7$ there are examples with $n=2m$ and
+$\ell(W)=(m-1)/2$, unramified at every finite prime.
+In particular the coefficient $1/4$ is best possible.
+For degrees divisible by four we have the refinements
+\[
+  \ell(W)\le
+   \begin{cases}
+     \lceil(n-1)/5\rceil & 4\mid n,\quad 16\le n<32,\\
+     \lceil(n-1)/6\rceil & 4\mid n,\quad n\ge32 .
+   \end{cases}
+\]
+\end{theorem}
+
+Theorem~\ref{th:eighth} sharpens the second estimate to
+$\lfloor n/8\rfloor$ for $n>128$ and $4\mid n$, with
+equality attainable whenever $n\equiv4\bmod8$ in that range.
+\begin{theorem}\label{th:small}
+Under \eqref{eq:gen} three factors suffice for every tame
+cyclic extension of even degree through sixteen. In degree
+eighteen four can be necessary even without finite ramification.
+In degree twelve four always suffice if wild ramification is
+allowed. In infinitely many such extensions $N_3$ has index
+$9^4$ and $N_3+\cO_KW^4=\cO_L$.
+\end{theorem}
+
+\paragraph{Origin and scope.}
+The starting point was a calculation with Stark units in cubic
+ray fields \cite{Stark}. There the coefficients were rational
+integers, and the objective was to determine the order as well
+as the number of factors. Here we work over the base integers.
+The results concern arbitrary units satisfying \eqref{eq:gen}
+and use no conjecture on special values. The proof of the bound
+also applies to cyclic Galois algebras over complete discretely
+valued fields with finite residue field, with the corresponding
+integral generation assumption. A Galois algebra may be a product
+of fields. Its geometric embeddings form a regular $G$-set.
+
+The length of a generating system is a classical invariant of
+finite-dimensional algebras. Markova \cite{Markova} studies
+bounds using dimension and degrees of minimal polynomials.
+The unrestricted dimension bound on a fibre of dimension $n$
+is $n-1$, by strict growth until saturation. We exploit the
+distinguished generating system. The decisive input for a
+product of fields is the linear form of Kneser's theorem
+due to Mirandola and Z\'emor \cite[Theorem 3.3]{MZ}.
+It controls the span of coordinatewise products of vectors
+in a linear code. In our application the columns are evaluations
+of the conjugates at the geometric points of a special fibre.
+
+\paragraph{Proof strategy.}
+We begin with the examples in degree twice an odd integer. For the upper bound we work one
+prime at a time. Equality of integral modules can be checked
+after completion, reduction modulo the maximal ideal and
+extension of the residue field to its algebraic closure, by
+Nakayama's lemma and faithful flatness. A local inverse pair
+gives enough distinct degrees to cross a ramified fibre with
+at most $\lfloor\log_2 e\rfloor$ additional factors for inertia
+order $e$. The linear part of the bound therefore comes from
+the unramified calculation. When four divides the degree,
+relations between sums of character indices force extra
+growth. We use this first in the space of conjugates and
+then in the space of pairwise products. The second sharp
+family uses Hilbert irreducibility to realize a prescribed
+ordering of inverse pairs. The last sections examine the
+limits of the cubic assertion.
+
+\section{Unramified examples at the bound}\label{sec:lower}
+
+We prove the lower bound independently of the upper bound.
+We arrange that the conjugates require many factors at one
+selected prime. We then exclude collisions at \emph{every}
+prime. The construction permits $j$ to be complex conjugation
+at a real place of the base.
+
+Let $m\ge7$ be odd. Choose a rational prime $p>m+1$ with
+$p\equiv-1\bmod 8m$ by Dirichlet's theorem. In
+$\overline{\F}_p$ take $\alpha$ of order $m(p+1)$ and put
+\[
+  \zeta=\alpha^{p+1},\qquad c=\alpha^m+\alpha^{-m}.
+\]
+Then $\zeta$ has order $m$ and $c\in\F_p^\times$, since
+$\alpha^m$ has order $p+1>4$ and Frobenius inverts it.
+For $a\ge0$,
+\begin{equation}\label{eq:frob}
+    \alpha^{p^a}=\alpha^{(-1)^a}\zeta^{-a(-1)^a}.
+\end{equation}
+This follows by induction from $\alpha^p=\alpha^{-1}\zeta$
+and $\zeta^p=\zeta^{-1}$. These values have period exactly
+$2m$. Indeed equality to $\alpha$ at an odd step would give
+$\alpha^2\in\langle\zeta\rangle$, and at an even step we
+need $m\mid a$.
+
+Let $D_r$ be the Dickson polynomials with parameter one
+\cite{Dickson}. Thus $D_0=2$, $D_1=X$ and
+$D_{r+1}=XD_r-D_{r-1}$, so $D_r(z+z^{-1})=z^r+z^{-r}$.
+Choose an integer $b$ with $b\equiv-c\bmod p$ and
+$\gcd(b,m^2-1)=1$. This is possible since $p>m+1$.
+Work over $E=\Q(\sqrt2)$ with $\epsilon=\sqrt2-1$.
+For a positive multiple $r$ of $p-1$ put
+\begin{equation}\label{eq:family}
+     f(X)=D_m(X)+\epsilon^r(pX+b),\qquad
+     F(Z)=Z^m f(Z+Z^{-1}).
+\end{equation}
+Since $p$ splits in $E$, at each prime above $p$ we have
+$\epsilon^r\equiv1$. The reduction of $F$ has root $\alpha$,
+hence is irreducible and separable of degree $2m$.
+In the splitting field $L$ of $F$ over $E$, choose a prime
+above $p$ and a root $W$ reducing to $\alpha$. The arithmetic
+Frobenius $\sigma$ acts on the roots as a single $2m$-cycle.
+Put $K=L^{\langle\sigma\rangle}$. Then $L/K$ is cyclic of
+degree $2m$. The polynomial is monic reciprocal with constant
+term one. Thus $W$ is a unit, and $\sigma^m W=W^{-1}$ by
+\eqref{eq:frob} and distinctness of the reductions.
+
+At the embedding with $\sqrt2>0$ take $r$ so large that
+$\epsilon^r(2p+|b|)<2$. At the $m+1$ points
+$2\cos(k\pi/m)$, $0\le k\le m$, the values of $D_m$ alternate
+between $2$ and $-2$. Thus $f$ has all $m$ roots in $(-2,2)$.
+Complex conjugation acts on every root of $F$ by inversion,
+so on $L$ it is exactly $j=\sigma^m$. In particular $K$
+has a real place. The degree of $K$ over $\Q$ is allowed to vary.
+
+\begin{lemma}\label{lem:collision}
+At every finite prime the reductions of the roots of $f$
+are not all in $\{2,-2\}$. Nor can all multiplicities
+be divisible by the same divisor $d>1$ of $m$.
+\end{lemma}
+\begin{proof}
+Write $\ell$ for the residue characteristic. The first three
+coefficients of $f$ in descending order are $1,0,-m$ by
+the recurrence. The second power sum is therefore $2m$.
+If all roots are $\pm2$ it is also $4m$, so $\ell\mid2m$.
+At two, $b$ is odd and $D_m(0)=0$. At a prime dividing $m$,
+$D_m'=0$ in the residue field, by the identities
+$D_{uv}=D_u\circ D_v$ and $D_\ell=X^\ell\bmod\ell$.
+Thus $f'=\epsilon^r p$ is a unit there and $f$ has $m$ distinct roots.
+
+For the multiplicity assertion suppose $\ell\nmid m$.
+Every root would have multiplicity at least three, since $m$
+is odd. Differentiating the Laurent identity for $D_m$ twice
+in characteristic zero gives the integral polynomial identity
+\[
+       (X^2-4)D_m''+XD_m'-m^2D_m=0 .
+\]
+Hence every triple or higher root $u$ of the reduction of $f$
+satisfies, after cancelling $\epsilon^r$,
+\[
+                (m^2-1)p u +m^2 b=0 .
+\]
+If its leading term vanishes, either $\ell=p$ or
+$\ell\mid m^2-1$ and the constant is nonzero in both cases.
+Thus there is at most one possible root. The coefficient of
+$X^{m-1}$ in a pure $m$th power forces that root to be zero,
+contradicting the coefficient $-m$ of $X^{m-2}$.
+\end{proof}
+
+Fix a finite prime of $K$ and a geometric reduction of
+$\cO_L$. If a nonidentity shift preserves the reductions of
+all $\sigma^a W$, its cyclic subgroup either contains the
+involution or contains a subgroup of odd order $d>1$.
+In the first case every root reduces to its own inverse, so
+the roots of $f$ reduce to $\pm2$. In the second, the shift
+subgroup of order $d$ acts freely on the $m$ inverse pairs,
+with equal reductions of the sums on each orbit. Every
+multiplicity is divisible by $d$. Both conclusions contradict
+Lemma~\ref{lem:collision}. We have used here that the $m$
+sums over inverse pairs are precisely the roots of $f$,
+counted before reduction.
+
+The $2m$ reductions obtained by composing with $G$ are therefore
+distinct even on the generated order. The entire geometric
+special fibre has dimension $2m$, so it is a product of $2m$
+copies of the residue field after scalar extension. Its
+points are separated by the orbit, which thus generates the
+whole product by the Chinese remainder theorem. This proves
+\eqref{eq:gen} and excludes all finite ramification.
+
+Finally restrict the fibre at $p$ to the $m$ positions
+$\sigma^{2a}$, $0\le a<m$. By \eqref{eq:frob} each generator
+is a scalar multiple of the function
+$a\mapsto\zeta^{2a}$ or its inverse. Products through degree $d$
+span at most $2d+1$ dimensions on these positions. Hence
+$d\ge(m-1)/2$ is necessary.
+
+In fact the dimensions of the geometric spans at this prime
+are exactly
+\[
+  \dim \bar N_0=1,\quad \dim\bar N_1=5,\quad
+  \dim\bar N_d=\min(2m,4d+2)\quad(d\ge2).
+\]
+On the two sets of positions $\sigma^{2a}$ and $\sigma^{2a+1}$
+the restrictions of $w$ have opposite frequencies $-1,1$
+in the character $\zeta^{2a}$. Projecting under the even
+shifts thus isolates each of the two functions on its own
+set. The inverse gives the opposite frequency on each set.
+Together with $1$ these four functions span the linear space
+by \eqref{eq:frob}. Products supply the two separate indicators
+in degree two and every mode of index between $-d$ and $d$
+on either set through degree $d\ge2$. This proves the formula.
+
+\section{The unramified fibre as a linear code}\label{sec:code}
+
+Let $k$ be an algebraically closed field of positive characteristic
+and let $G$ be cyclic of even order $n$. Regard $k^G$ as a ring
+of functions with coordinatewise multiplication and the regular
+shift action. Take a nowhere zero function $w$ with
+$jw=1/w$ and no nonidentity period. This last condition is
+equivalent to separation of points by its shifts and hence
+to generation of $k^G$ as an algebra. Put
+\[
+             V=\Sp_k(1,gw:g\in G).
+\]
+Products of subspaces mean linear spans of products.
+For a subspace $C$ containing $1$, the stabilizer
+$\St(C)=\{v:vC\subseteq C\}$ is a subalgebra. We use the
+following facts about low-dimensional orbits, proved below.
+
+\begin{lemma}\label{lem:low}
+If $n\ge10$, then $\dim V\ge5$.
+If $n\equiv2\bmod4$, $n\ge14$ and $\dim V=5$, then
+$\dim V^2\ne9$.
+If $4\mid n$ and $n\ge16$, then $\dim V\ge6$ and for $n\ge32$
+even $\dim V\ge7$.
+\end{lemma}
+
+\begin{proposition}\label{pr:code}
+Set $d(n)=\max(3,\lfloor n/4\rfloor)$. Then $V^{d(n)}=k^G$.
+For $n=2,4$ the exponents $1,2$ respectively suffice.
+For $4\mid n$ and $n\ge16$ the improved exponents of
+Theorem~\ref{th:quarter} suffice.
+\end{proposition}
+\begin{proof}
+A separating space containing $1$ and spanned by $1$ and
+inverse pairs has dimension at least three on any three or
+more points. Indeed if it has dimension two, a nonconstant
+generator $u$ separates the points and its inverse is affine
+in $u$, a quadratic equation with at most two solutions.
+On any even cyclic block of at least five points preserved by
+$j$, with its regular subgroup permuting the generators, the
+dimension is at least four. To see this suppose the dimension
+is three. Two of the generators together with $1$ give a basis,
+so one of the two, say $u$, takes at least three values.
+Then $1,u,u^{-1}$ are independent and $u$ takes distinct
+values on all points. Each generator and its inverse can be written as Laurent polynomials in $u$ with
+exponents in $[-1,1]$. Their product identity on at least five
+values is a Laurent polynomial identity, after clearing $u^2$.
+Thus every generator is a scalar times $1,u$ or $u^{-1}$.
+A generating shift of the block acts on $u$ by scaling or
+scaled inversion. The latter has order at most two, and
+in the former case $j$ would act by scaling, impossible
+since $ju=u^{-1}$.
+
+Let $d$ be the claimed exponent, taking the smaller bound
+where available.
+If $V^d$ is proper, partition the points according to its
+stabilizer. A unital subalgebra of $k^G$ consists of all
+functions constant on the classes it defines, by interpolation.
+The partition is shift invariant, so consists of cosets of a
+subgroup. Its idempotents split $V^d$ into a direct sum over
+blocks. Each block restriction has scalar stabilizer, for any
+further stabilizer there would extend by zero. All blocks have
+the same size $b$, and each restriction is proper. Write $U$
+for the restriction of $V$ to a block. Since
+$\St(U^r)\subseteq\St(U^d)$ for $1\le r\le d$, the linear
+Kneser inequality \cite[Theorem 3.3]{MZ} gives
+\[
+    \dim U^r\ \ge\ \dim U^{r-1}+\dim U-1,\qquad
+    b-1\ \ge\ \dim U^d\ \ge\ 1+d(\dim U-1).
+\]
+A block of size at most two is already separated in degree one.
+If $3\le b\le n/2$, the last bound gives $b\ge2d+2$,
+which exceeds $n/2$ unless we use the improved exponent at
+a multiple of four. In that case $2d+2>n/3$ so $b=n/2$,
+even and at least eight. The stronger block estimate above
+gives $b\ge3d+2>n/2$, again impossible. Thus $b=n$. For $n\le8$ the elementary
+bounds above now suffice. For $n\ge10$ apply Lemma~\ref{lem:low}.
+For the improved exponents we obtain $n\ge 2+5d>n$ or
+$n\ge 2+6d>n$, respectively.
+In the remaining cases the only possible equality short
+of full dimension is
+$n=4d+2$, $\dim V=5$ and $\dim V^r=1+4r$ at every step.
+Then $n\ge14$ and $\dim V^2=9$, also excluded by that lemma.
+\end{proof}
+
+\section{Small spaces of shifts}\label{sec:rank}
+
+We prove Lemma~\ref{lem:low}. First suppose the characteristic
+does not divide $n$. Decompose into characters indexed by
+$\Z/n$, written additively. Then $V$ is the sum of the lines
+in the Fourier support of $w$ together with the constant line.
+Denote the resulting set by $A$. It generates $\Z/n$ since $w$
+has no period. In particular there is an odd index in $A$.
+Writing $w=P+Q$ in its even and odd parts gives
+\begin{equation}\label{eq:pq}
+                  P^2-Q^2=1 .
+\end{equation}
+All coefficients called present below are nonzero. A cross
+term from two distinct indices of the same parity has nonzero
+coefficient before like terms are collected, since the
+characteristic is odd.
+
+\subsection{An integer relation matrix}
+
+Let $r=|A|-1$. Introduce one variable for each nonzero
+index, and set the variable at zero to zero. For every equality
+of pair sums
+\[
+            a+b=c+d,\qquad a,b,c,d\in A,
+\]
+put the corresponding row $e_a+e_b-e_c-e_d$ in a matrix
+$M$ over $\Z$, where $e_0=0$.
+
+\begin{lemma}\label{lem:relation}
+If $r\le3$, or if $r\le5$ and $4\mid n$, then $M$ has
+full column rank. Whenever it has full column rank,
+$n\le2^r$. If $n=2^r$ and the rank is full, two distinct
+elements of $A$ agree modulo $n/2$.
+\end{lemma}
+\begin{proof}
+A rank drop gives nonzero integer weights $d_a$ on the
+indices, with $d_0=0$, preserving all pair-sum equalities.
+Multiply the Fourier coefficient of $w$ at $a$ by $X^{d_a}$.
+The resulting Laurent polynomial $w_X$ still satisfies
+$w_X\,jw_X=1$, since each coefficient of the product is
+multiplied by a single power of $X$, and the constant
+frequency has weight zero. At each point $w_X$ is therefore
+a Laurent monomial. Some exponent is nonzero, and exponents
+at points exchanged by $j$ are opposite.
+
+For each of two opposite nonzero exponents the coefficient
+function $H$ is nonzero and satisfies $H\,jH=0$.
+It cannot consist of one character, a unit. With just two
+characters, the two diagonal frequencies must agree, since
+the cross frequency is different from both. The indices
+then differ by $n/2$. When $4\mid n$ they have the same
+parity, so the cross coefficient does not vanish. Thus
+each exponent uses at least two indices, or three if $4\mid n$.
+The two disjoint supports contradict the stated bounds on $r$.
+
+Choose $r$ independent rows and let $D$ be the resulting
+square matrix. Its cokernel in the row convention maps
+onto $\Z/n$ by $e_a\mapsto a$. Thus $n\mid\det D$. Each row
+is a sum of two directed differences $e_a-e_c,e_b-e_d$.
+A determinant of directed differences is zero or $\pm1$,
+by expansion at a column with at most one entry, or by
+vanishing row sums if all columns have at least two entries.
+Multilinearity gives $|\det D|\le2^r$.
+
+In the equality case the row quotient is cyclic of order
+$n=2^r$. For $r\ge1$ the rank modulo two is $r-1$.
+Choose a row whose deletion leaves rank $r-1$ modulo two,
+and let $v$ be the cofactor vector of that row. Some entry
+is odd. Since $Dv=0\bmod n$, the entries of $v$ are an odd
+multiple of the corresponding indices modulo $n$, by the
+cyclic quotient. Set $v_0=0$. Replacing the chosen row by
+either of its two directed differences gives a determinant
+bounded by $2^{r-1}$. Their sum has absolute value $2^r$,
+so in particular $|v_a-v_c|=2^{r-1}$. This gives the desired
+collision.
+\end{proof}
+
+For $n\ge10$, dimension at most four now gives $n\le8$,
+a contradiction. When $4\mid n$ and $n>16$, dimension at
+most five similarly gives $n\le16$. To include sixteen we
+use the following small observation.
+
+\begin{lemma}\label{lem:eight}
+In odd characteristic a reciprocal function of exact period
+eight has $\dim V\ge5$.
+\end{lemma}
+\begin{proof}
+Work modulo eight and suppose there are at most three
+nonconstant frequencies. If there is one odd index $r$,
+split $P$ into its two parts at indices $0,2$ modulo four.
+Their product is a nonzero monomial by \eqref{eq:pq} at
+$2\bmod4$. There are at most three even indices including
+zero, so one part is a monomial and then both are.
+Their squares have frequencies zero and four, contradicting
+\eqref{eq:pq} at four.
+
+If there are two odd indices $r,t$ with distinct doubles,
+both doubles are needed at $2\bmod4$, whereas $P^2$ supplies
+at most one such term. If their doubles agree, $t=r+4$
+and $Q^2$ has a nonzero cross term at $2\bmod4$ but no
+term at four. To match it, $P$ must contain a constant
+and an index $2\bmod4$, forcing a term at four.
+Finally any three odd indices contain exactly one pair
+summing to four, impossible for scalar $P$. At least one
+odd index is required by the period.
+\end{proof}
+
+At $n=16$, if $\dim V=5$ the collision in
+Lemma~\ref{lem:relation} leaves at most four frequencies
+including zero on either coset of the subgroup of order
+eight. On at least one coset the restricted function has
+period eight, since otherwise $j$ fixes $w$ everywhere.
+This contradicts Lemma~\ref{lem:eight}. We have proved
+the strengthened dimension bound in the semisimple case.
+
+\subsection{The possible equality in degree two}
+
+Now let $n=2m$ with $m\ge7$ odd. Assume $|A|=5$ and
+$|A+A|=9$. Use the coordinates $\Z/m\times\Z/2$, the
+last coordinate giving parity. Write $B$ for the image of
+$A$ in $\Z/m$. A double fibre means a value of the first
+coordinate occurring with both parities.
+
+We use two elementary consequences of sumset growth.
+A subset of size four in $\Z/m$ whose double sum has at most
+five elements lies in a coset of a subgroup of order five.
+Indeed for such a set $D$ let $H$ be the stabilizer of
+$D+D$ and $h=|H|$. Apply Kneser's theorem
+\cite[Theorem 3.1]{MZ} to $D+H,D+H$ to get the lower bound $(2\lceil4/h\rceil-1)h$,
+and $h$ is odd. Also if a three-element set and a two-element
+set have sum of size four, the triple is a progression with
+step the difference of the pair. Translating the triple by
+that difference leaves two elements in common, so two edges
+of the translation form a path. A cycle of length two is
+impossible.
+
+If there is just one double fibre then $|B|=4$ and at least
+four fibres of $A+A$ are double. Thus $|B+B|\le5$, contrary
+to generation and $0\in B$. With two double fibres there is
+one singleton. Its double is the only possible singleton in
+$A+A$, so it occurs with no other representation. By
+\eqref{eq:pq} the singleton of $A$ must therefore be the
+index $(0,0)$ and the constant coefficient of $w$ must
+be $\pm1$, since no other pair supplies the constant. Write $B=\{0,a,b\}$. The set
+$\{a,b,2a,a+b,2b\}$ has just four elements, all nonzero.
+Thus $b=2a$ up to interchange. Then $a$ generates $\Z/m$.
+But the coefficient of $(a,0)$ in
+$P^2-Q^2$ is now twice the product of the coefficients at
+$(0,0)$ and $(a,0)$, which cannot vanish.
+
+We are left with five distinct projections. The five doubles
+are distinct and have even parity. If four indices have one
+parity and one the other, the cross sums supply four distinct
+odd terms. The four indices of like parity therefore have
+projected double sum of size at most five. By the preceding
+observation they lie in a coset of a subgroup of order five.
+Their double sum fills the doubled coset. The double of the
+singleton also lies there, so all five projections lie in the
+original coset. This contradicts generation.
+
+For a split into three and two, each of the four nonconstant
+doubles needs a second representation by a like-parity pair,
+by \eqref{eq:pq}. There are just four such unordered pairs of
+distinct indices. They must all be used and have distinct sums.
+Thus the even part of $A+A$ has size five and the odd part
+size four. The projected triple is consequently $a-d,a,a+d$,
+where $d$ is the difference of the projected pair. The order
+of $d$ is not three, since that would give just three cross
+sums. Now $2a-d,2a+d$ are distinct from the doubles of
+the triple. They must be the doubles of the pair. The sum
+of the pair is therefore $2a$, duplicating the sum of the
+two endpoints of the triple. This is the final contradiction.
+
+\subsection{Residue characteristic dividing the degree}
+
+Write $n=p^a m$ with $p=\operatorname{char} k$, $a\ge1$ and
+$p\nmid m$. Split off the characters of $\Z/m$. Let $B$
+be their support in $V$, so $0\in B$ and $B$ generates
+$\Z/m$. On each character $b\in B$, the remaining cyclic
+shift acts on the functions of $z\in\Z/p^a$ by a single
+Jordan block. Its invariant subspace of dimension $h_b$
+is spanned by
+\[
+             \binom zi,\qquad 0\le i<h_b.
+\]
+Indeed these functions are periodic modulo $p^a$ by the
+binomial theorem in characteristic $p$, and a forward
+difference lowers $i$ by one. Thus $\dim V=\sum h_b$ and
+$\max h_b>p^{a-1}$, since otherwise translation by $p^{a-1}$
+would fix every function.
+
+Whenever $m>2$, at least three characters occur. Otherwise
+$w=F+H$ has frequencies zero and a generator respectively.
+In $w\,jw=1$ the three frequencies are distinct. Hence
+$F\,jF=1$, $F\,jH+H\,jF=0$, $H\,jH=0$, forcing $H^2=0$,
+which is impossible.
+
+\paragraph{Odd characteristic.}
+Here $m$ is even. If all $h_b\le2$, then on fixing the
+$\Z/m$ coordinate, $w,jw$ are affine in $z\bmod p$. Their
+product is one on at least three values and hence identically.
+Both must be constant, contradicting separation. Therefore
+$\max h_b\ge3$. When $m>2$ this gives dimension at least
+five. Equality forces three characters of lengths $3,1,1$.
+Multiplying the longest space by each character line gives
+length at least three on three characters in $V^2$. There
+is at least one further character, since $B+B=B$ would make
+$B$ a subgroup of order three generating a larger group.
+
+For $m=2$, suppose the dimension is at most five, or at most
+four when $n=10$ (where only the first assertion is needed).
+The longest length is at most four. If $p\ge7$, or if $p=5$
+and $n=10$, the same polynomial argument works with degrees
+at most three or two respectively, since the product has
+degree below $p$. The only remaining possibility for $n\ge10$
+is $p^a=9$, with longest length four. On a fixed residue
+modulo three, these functions are affine in the next ternary
+digit, by $\binom{z_0+3z_1}3=z_1$ in $k$ for $0\le z_0<3$.
+The product again forces constancy in that digit.
+
+\paragraph{Characteristic two.}
+For $a\ge2$ we defer the stronger estimates to the next subsection. Either $m>2$
+and the longest length is at least three among at least
+three characters, or $m=1$ and the longest length exceeds
+$n/2$. Suppose then $a=1$, so $m\ge5$ is odd. Put
+$H=\{b:h_b=2\}$. This set is nonempty and
+$\dim V=|B|+|H|$.
+
+Dimension at most four would give $|B|=3$, $|H|=1$.
+The two slices of $w$ have the form $U,U+T$, where $T$
+is a nonzero scalar times the character in $H$. They are
+interchanged by $j$. For $Y=U/T$ we get
+\[
+                     Y^2+Y=T^{-2}.
+\]
+There are at most two nonzero frequencies in $Y$ besides
+the constant. On the nonzero indices, squaring permutes
+frequencies by doubling. Any nonempty proper subset of a
+doubling orbit has at least two transitions between presence
+and absence around that orbit. Both would give nonzero
+coefficients on the left, impossible. The nonconstant
+support therefore consists of whole orbits of length at most
+two. All their indices have order dividing three, and so
+does the index of $T$, by the equation. This violates generation.
+
+Finally take dimension five and $m\ge7$. There are at least
+$|B+B|+|B+H|$ dimensions in $V^2$, by multiplication by
+the character lines. If $|B|=4$, then $|B+B|\ge6$ by the
+four-element observation above and $|B+H|\ge4$.
+If $|B|=3$, then $|H|=2$, $|B+B|\ge5$ by Kneser's theorem
+(the subgroup case is excluded), and $|B+H|\ge4$ since the
+triple cannot be invariant under a nonzero translation.
+Equality at nine requires $B$ to be a progression whose step
+is the difference of the pair $H$. That step generates
+$\Z/m$ since $0\in B$. Thus $H$ occupies adjacent positions
+and the remaining endpoint is a singleton. The double of
+this endpoint has a unique representation. Its coefficient
+in $w\,jw$ would be a nonzero square if the endpoint were
+nonzero, since its two slice coefficients agree. Consequently
+the endpoint is zero. Reading from this endpoint, the slices
+are polynomials of degree at most two in the same primitive
+character. Their product again forces constancy.
+This completes the proof of the first two assertions of
+Lemma~\ref{lem:low}.
+
+\subsection{The stronger bounds for multiples of four}
+
+Suppose $4\mid n$ and $n\ge16$. We claim $\dim V\ge6$,
+and even $\dim V\ge7$ for $n\ge32$. In the semisimple
+case the first assertion was proved above. For the second,
+$r\le5$ forces $n\le32$ by Lemma~\ref{lem:relation}.
+At equality the same collision and restriction argument
+gives a function of period sixteen with at most five
+frequencies including zero, which we already excluded.
+
+Now let $p\mid n$. Suppose $\dim V\le5$ or, for $n\ge32$,
+$\dim V\le6$. Use the notation of the preceding subsection.
+For $p=2$ we have $a\ge2$. If $m=1$ the longest block
+exceeds $n/2$. Otherwise there are at least three characters,
+so the longest length is at most four, forcing $a=2$.
+There is just one character $b$ with length greater than two.
+The involution translates $z$ by two and fixes all terms
+of length at most two. Thus on each fixed $z$ the function
+$T=w+jw$ is a scalar times the character of index $b$.
+If zero, the slice of $w$ is one. Otherwise apply the
+doubling argument to $Y=w/T$. With three characters in $B$
+there are at most two nonconstant frequencies in $Y$, so
+every frequency of $w$ on every slice has order dividing
+three, contrary to $m\ge5$. With four characters we have
+$n\ge32$, $m\ge9$ and lengths $3,1,1,1$. Now at most three
+nonconstant frequencies in $Y$ form whole doubling orbits.
+There is at most one such orbit since none has length one.
+Its indices have order dividing three or seven, and the
+index of $T$ belongs to the same subgroup by $Y^2+Y=T^{-2}$.
+Choose a slice with $T\ne0$. All indices of $B$ except
+possibly $0,b$ occur there, because all other lengths are
+one. Hence $B$ cannot generate $\Z/m$.
+
+For odd $p$, we have $4\mid m$. The involution fixes $z$,
+so each slice satisfies the semisimple reciprocal relation
+on $\Z/m$. Since the longest length is at least three,
+$|B|\le4$. Apply Lemma~\ref{lem:relation} to $B$ modulo $m$.
+The rank argument works unchanged. A nonzero grading is
+nonzero on some slice, where opposite exponents would
+require six nonzero indices. The determinant part uses only
+generation. Thus $m\le8$. If $m=8$, some slice has an odd
+index and thus has period eight with at most four frequencies
+including zero. This contradicts Lemma~\ref{lem:eight}.
+Hence $m=4$. When the dimension is at most five, the longest
+length is at most three and $p^a=n/4\ge4$. Hence $a=1$,
+$p\ge5$, and the product of two quadratics in $z$ forces
+constancy. For dimension six and $n\ge32$ the longest length
+is at most four and $p^a\ge8$. Either $p\ge11$ and the same
+argument works with cubics, or $p^a=9$ and the next ternary
+digit argument applies. This proves Lemma~\ref{lem:low}
+in full.
+
+\section{The cost of tame ramification}\label{sec:ram}
+
+Work in a geometric special fibre, with $k$ algebraically
+closed. If $e$ is the inertia order and $f=n/e$, the fibre is
+\[
+             \prod_{\nu=1}^f k[t]/(t^e).
+\]
+Indeed splitting the residue fields gives $f$ factors
+and the base uniformizer generates the $e$th power of the
+maximal ideal on each. Inertia fixes all factors and the
+quotient acts regularly on them. If $e=1$ we are done by
+Proposition~\ref{pr:code}. Otherwise tame inertia acts
+faithfully on each tangent line. This follows also from
+the higher ramification filtration, whose successive kernels
+after the tangent action are $p$-groups. Projecting a parameter
+onto the tangent character gives an eigenparameter. The
+character is the same on every component by commutativity,
+using parameters transported from one component. Hence the
+inertia projections isolate each degree $0,\ldots,e-1$
+simultaneously on all factors. They preserve every $N_d$,
+where we also use $N_d$ for its image in the fibre.
+
+\begin{lemma}\label{lem:ram}
+Suppose all functions on the $f$ points are spanned in
+degree $d_0$ after reduction modulo the radical. Then the
+whole fibre is spanned in degree
+$d_0+\lfloor\log_2 e\rfloor$.
+\end{lemma}
+\begin{proof}
+The degree-zero inertia projection puts all the component
+indicators in $N_{d_0}$. On one fixed component choose a
+conjugate $u$ with nonzero linear term, which exists by
+generation. Its inverse is another conjugate. For $1\le i<e$
+truncate both expansions through degree $i$. Their product
+is one modulo $t^{i+1}$ but cannot be the constant polynomial
+one. Thus the sum of their degrees is at least $i+1$.
+One projection in $N_1$ supplies a power $t^a$ up to a
+nonzero scalar on this component, with
+$(i+1)/2\le a\le i$. Repeating for $i-a$ costs at most
+$\lfloor\log_2(i+1)\rfloor$ factors in total, since
+$i-a+1\le\lfloor(i+1)/2\rfloor$. Multiplication by the
+indicator isolates the component. This gives each basis vector.
+\end{proof}
+
+If $e$ is even then $j$ belongs to inertia. The residue
+vectors are sign words because $jw=w^{-1}$ and $p\ne2$.
+The $f$ words are distinct by generation. On $f$ distinct
+binary words interpolation costs at most $\lfloor\log_2 f\rfloor$
+factors. For $f>1$ split on a varying coordinate, interpolate
+on the larger side by induction on $f$, then correct the
+smaller side by multiplying its interpolant by the affine
+indicator of that side. The smaller side has at most $f/2$
+points. This gives the bound $\lfloor\log_2 n\rfloor$ for
+the entire fibre, at most $\max(3,\lfloor n/4\rfloor)$.
+
+If $e\ge3$ is odd, $f$ is even and $j$ acts on the points by
+the involution of the quotient. Proposition~\ref{pr:code}
+gives $d_0\le f/2$. For $f=2$ we again obtain the logarithmic
+bound. For $f\ge4$ we have
+\[
+   \frac f2+\lfloor\log_2 e\rfloor
+          \le\frac{f+e-1}{2}\le\frac{ef}{4},
+\]
+since $e$ is odd and $(e-2)(f-2)\ge2$. This proves the first
+bound in Theorem~\ref{th:quarter}.
+
+\subsection{Multiples of four and the cubic range}\label{sec:small}
+
+Suppose now $4\mid n$ and $16\le n<32$. At unramified primes
+we already have the improved exponent $\lceil(n-1)/5\rceil$.
+For odd $e\ge3$, $4\mid f$. When $e=3$ we have $f\ge8$
+and $f/2+1\le\lceil(3f-1)/5\rceil$. For $e\ge5$,
+$f\ge4$ implies $5(f+e-1)\le2ef$, so the preceding estimate
+suffices again. For even $e$ and $n\ge20$ we have
+$\lfloor\log_2 n\rfloor\le\lceil(n-1)/5\rceil$.
+
+For $4\mid n$ and $n\ge32$ the stronger bound
+$\lceil(n-1)/6\rceil$ holds at unramified primes, and
+dominates $\lfloor\log_2 n\rfloor$ for even inertia.
+For $e=3$ we have $f\ge12$ and $d_0+1\le f/4+1\le n/6$.
+For odd $e\ge5$ we have $(e-3)(f-3)\ge6$, since $4\mid f$
+and $ef\ge32$. Thus $(e+f-1)/2\le n/6$.
+
+It remains to save one factor for even $e$ at $n=16$.
+Here the characteristic is odd. If $e=2$, the eight sign words
+can be interpolated in degree two. Indeed the constant and
+coordinate functions span at least five dimensions. Otherwise
+three binary coordinates would have to distinguish all eight
+words, attaining all eight possible triples. Every other
+coordinate would be affine in the triple and have square
+one. Comparing the multilinear coefficients on the cube
+shows that such a function is a constant or a signed
+coordinate. The cyclic shift would therefore act by a signed
+permutation of three coordinates. A signed permutation of
+two-power order on three letters has order at most four,
+contradicting period eight. Thus at least five characters
+of $\Z/8$ occur in the linear space, so their double sum
+is full. Lemma~\ref{lem:ram} finishes this case.
+
+If $e=4$, the four points cost at most two factors, so the
+degrees zero and one in $t$ are covered within three factors.
+In the geometric fibre write $w=c+xt+yt^2+\cdots$.
+Inversion, with $jt=-t$, gives $c^2=1$ and $2cy=x^2$.
+Thus $x,y$ are both nonzero, and degree two is covered by
+translates of $yt^2$ times the point indicators. For degree
+three, use the character lines of $G$. Within each degree
+the available weights lie in a coset of the four characters
+of the quotient, and multiplication adds weights when the
+degrees add to less than four. Indeed a nonzero eigenvector
+has nonzero coefficient at every point by transitivity.
+The weights of $xt$ and $yt^2$ have at least two sums,
+since if each occupied just one line then $2cy=x^2$
+would force $c$ onto one line, impossible for a sign word
+of period four. The orbit of $c$ together with one spans at
+least three lines, since one binary coordinate cannot separate
+four points. As $2+3>4$, the two sets of weights sum to
+an entire coset. Multiplication thus fills degree three in
+at most three factors.
+
+For $e=8,16$ refine the proof of Lemma~\ref{lem:ram}.
+At the chosen component both $u$ and $u^{-1}=ju$ have
+the same support, since $j$ sends $t$ to $-t$. The linear
+term forces a nonzero quadratic term. Degree seven costs
+at most two factors. Otherwise none of the terms in
+degrees five, six, seven is present. The truncation
+argument at seven forces degree four to occur, so degree
+three must be absent as well. But then the coefficient of
+degree six in $u\,ju$ is twice the product of the nonzero
+coefficients of degrees two and four, a contradiction.
+All lower degrees already cost at most two. This handles
+$e=8$ with one extra factor for the indicator. At $e=16$
+only degree fifteen could need four factors. Its first
+projection has degree at least eight, leaving at most
+seven, as required.
+
+This proves Theorem~\ref{th:quarter}. It also proves the
+tame assertion of Theorem~\ref{th:small}, including the
+sharp change at eighteen.
+
+\section{A second sharp coefficient}\label{sec:eighth}
+
+We now show that divisibility by four halves the asymptotic
+coefficient. The point is to use the relation matrix a
+second time. A nontrivial integer grading forces enough
+growth in the \emph{square} even when the original space
+is small.
+
+\begin{theorem}\label{th:eighth}
+Under the hypotheses of Theorem~\ref{th:quarter}, if
+$4\mid n$ and $n>128$ then
+\[
+                        \ell(W)\le\lfloor n/8\rfloor .
+\]
+For every such $n\equiv4\bmod8$ there are examples with
+equality, unramified at every finite prime.
+\end{theorem}
+
+\subsection{Graded growth}
+
+Return to the unramified notation of Section~\ref{sec:code}.
+Write $n=p^a m$ with $p\nmid m$, allowing $a=0$. Keep the
+notation $B$ for the character support of $V$ on $\Z/m$,
+so in the semisimple case $B=A$ and all lengths are one.
+
+\begin{lemma}\label{lem:graded}
+If $4\mid n$, $n>128$ and $\dim V\le9$, then $\dim V^2\ge18$.
+\end{lemma}
+\begin{proof}
+Put $h=\max h_b$. If the relation matrix of $B$ has full
+column rank, its determinant bound gives
+\[
+       m\le 2^{|B|-1}\le 2^{9-h}.
+\]
+If $a>0$, then also $p^a\le2(h-1)\le2^{h-1}$.
+For $p=2$ this follows from $h>2^{a-1}$ and $a\ge2$.
+For odd $p$, set $P=p^{a-1}$. On fixing the lower digits,
+the binomial functions have degree at most
+$\lfloor(h-1)/P\rfloor$ in the top base-$p$ digit. This
+follows by extracting coefficients of
+$(1+T)^{z_0}(1+T^P)^{z_1}$ for $z=z_0+Pz_1$.
+If twice that degree were below $p$, the inverse identity
+would imply independence of this digit. Consequently
+$h-1\ge P(p+1)/2$.
+
+\paragraph{Full rank.}
+Assume the relation matrix has full rank. Since $n>128$,
+the two estimates force $|B|=10-h$. If $a>0$ then
+$3\le h\le7$, since $h\ge8$ would give
+$n\le2(h-1)2^{9-h}\le28$. Multiplication of the longest
+space by all pure character lines gives
+$\dim V^2\ge h(10-h)\ge21$.
+
+In the semisimple case $|B|=9$. Assume $|B+B|\le17$.
+Let $r(x)$ count ordered representations of $x$ as a
+difference in $B$. Counting equal sums and applying
+Cauchy--Schwarz gives
+\[
+  \sum_x r(x)^2\ge9^4/17>9^2+4(9^2-9).
+\]
+Since $r(0)=9$, some nonzero difference $x$ occurs at
+least five times. It cannot have order two. Otherwise
+there are at least three antipodal pairs. Projecting
+modulo $n/2$ gives at most six indices and the projected
+relation matrix still has full rank, since any grading
+pulls back. This would give $n/2\le2^5$.
+
+Draw five edges $b\to b+x$ among the indices. These form
+paths and at most one cycle, since cycles have length at
+least three. Choose four edges forming a forest. Their
+directed differences $v_0,\ldots,v_3$ of basis vectors
+are independent, by deleting leaves (the coordinate at
+zero is suppressed). Thus the three relation rows
+$v_i-v_0$, $1\le i\le3$, are independent. Complete them to
+eight independent rows of the relation matrix. Expanding
+the determinant in the first three rows gives at most four
+nonzero terms, since two copies of $v_0$ give zero. Each
+term is at most $2^5$ in absolute value by the directed
+difference argument on the other five rows. Hence
+$n\le4\cdot2^5=128$, a contradiction.
+
+\paragraph{Rank drop.}
+There is now a nonzero integer grading as in
+Lemma~\ref{lem:relation}. Weight the characters of $\Z/m$
+by the corresponding powers of $X$, leaving their coefficient
+functions on $\Z/p^a$ unchanged. Again the result satisfies
+$w_X\,jw_X=1$ pointwise. Choose opposite nonzero exponents
+$u,-u$ with nonzero coefficient functions $H_+,H_-$.
+Each satisfies $H_\pm jH_\pm=0$. Products from different
+total weights have disjoint character supports because the
+grading respects every pair-sum equality.
+
+If $p\ne2$, then $4\mid m$. On a slice where $H_+$ is nonzero
+its support $S_+$ contains at least three indices by the
+argument of Lemma~\ref{lem:relation}, and both parities occur
+since otherwise $jH_+=\pm H_+$ there. Likewise obtain $S_-$.
+Each of $S_++S_+$, $S_-+S_-$ and $S_++S_-$ has size at
+least four. Indeed a sum of size three would force both sets
+to be cosets of the same subgroup of order three by translation
+invariance. Such a coset has constant parity. All pure character
+lines of $B$ occur in $V$, so $V^2$ has at least
+$4+3+4+3+4=18$ dimensions in weights $2u,u,0,-u,-2u$.
+
+If $p=2$, then $a\ge2$ and $j$ translates only the
+$2$-primary variable. Each $H_\pm$ needs a character of
+length greater than $2^{a-1}$, since otherwise $j$ fixes
+that function. On both selected characters $V$ contains the
+constant and the two low binary digits. Multiplying any
+two of these three-dimensional spaces, including taking
+the square, gives the full four functions of the two digits.
+Thus the same five weights again give at least eighteen
+dimensions.
+\end{proof}
+
+\subsection{The upper bound}
+
+Let $d=\lfloor n/8\rfloor\ge16$. Suppose $V^d$ is proper
+and take a block of size $b$ as in Proposition~\ref{pr:code}.
+Again $b\ge 2d+2>n/4$, so $b=n,n/2$ or $n/3$.
+For $b=n/3$ the block is even and $b\ge3d+2>n/3$ by the
+four-dimensional estimate there.
+
+Suppose $b=n/2$. If any restricted generator has period $b$,
+it and its block shifts alone suffice by
+Proposition~\ref{pr:code}, since the block contains the
+involution and $d=\lfloor b/4\rfloor$. Otherwise the
+restricted space $U$ has dimension at most five, since
+$1+5d>b-1$. Each generator has period at most eight.
+Indeed, for a larger period $q<b$, either $b/q$ is even
+and the generator is fixed by $j$, hence binary, or $b/q$
+is odd and the generator is reciprocal of even period
+$q\ge10$. In the first case its shifts and one span at
+least five dimensions by binary counting. In the second,
+apply Lemma~\ref{lem:low}. Either way they span $U$, which
+would then fail to separate the block.
+
+If all periods are at most four, their least common multiple
+is at most twelve. Otherwise choose a period $q$ from five
+through eight. Its shifts and one span at least four dimensions,
+by binary counting if $b/q$ is even and by the even block
+argument of Proposition~\ref{pr:code} otherwise. At most
+one other generator is needed for $U$, so at most $8^2$
+points can be distinguished. Both conclusions contradict
+$b\ge66$.
+
+Thus $b=n$. Dimension at least ten gives $1+9d>n-1$.
+Otherwise apply Lemma~\ref{lem:graded} and the linear Kneser
+inequality to products in steps of two, retaining scalar
+stabilizer. For $d=2s$ the lower bound is $1+17s$, and
+for $d=2s+1$ it is $7+17s$ by Lemma~\ref{lem:low}.
+Both exceed $n-1$, since $n\le8d+4$ and $s\ge8$.
+
+Finally even inertia costs at most $\lfloor\log_2 n\rfloor$.
+For odd $e\ge3$ we have $4\mid f$. If $f\ge12$, the preceding
+tame argument gives
+\[
+           d_0+\lfloor\log_2 e\rfloor
+             \le f/4+(e-1)/2\le ef/8
+\]
+since $(f-4)(e-2)\ge4$. For $f=8$ we have $e\ge17$ and
+$3+\lfloor\log_2 e\rfloor\le e$. For $f=4$ we have $e\ge33$ and
+$2+\lfloor\log_2 e\rfloor\le e/2$. This proves the upper
+bound in Theorem~\ref{th:eighth}.
+
+\subsection{Realizing a prescribed cyclic ordering}
+
+The arithmetic Frobenius in Section~\ref{sec:lower} supplied
+the ordering of the inverse pairs. Here we arrange that
+\emph{every} such ordering is available. Write $n=4m$ for
+odd $m\ge7$ and put $M=2m$. Take a prime $p\equiv1\bmod M$
+with $p>4M+1$ by Dirichlet's theorem and let
+\[
+           g(X)=D_M(X)+pX,\qquad
+           F_b(Z)=Z^M(g(Z+Z^{-1})+b).
+\]
+We first claim that the generic Galois group over $\Q(b)$
+is the full group of permutations of the $M$ pairs with
+independent flips inside the pairs.
+
+Indeed $g$ has simple critical points with distinct critical
+values, none equal to $g(2)$ or $g(-2)$, which are also
+distinct. To see this, take a primitive $2M$th root $\rho$
+in an unramified extension of $\Q_p$ and set
+$r_j=\rho^j+\rho^{-j}$ for $0\le j\le M$. Their reductions
+are distinct since $p\nmid2M$. Differentiating the Laurent
+identity for $D_M$ shows that the interior $r_j$ are the
+$M-1$ roots of $D_M'$, simple even after reduction.
+They lift by Hensel's lemma to the critical points $u_j$
+of $g$. Set $u_0=r_0=2$, $u_M=r_M=-2$ as well. Then
+\[
+           g(u_j)\equiv 2(-1)^j+p r_j\pmod{p^2}
+\]
+by Taylor expansion at $r_j$ for interior points, and
+directly at the endpoints. Opposite signs are distinguished
+modulo $p$, and equal signs modulo $p^2$.
+Over $\C$ the cover of the $b$-line by $g(X)=-b$ is
+connected, with finite branch loops acting by transpositions.
+They generate its monodromy since the loop at infinity is
+their inverse product. A transitive group generated by
+transpositions is symmetric, by connectivity of the graph
+of those transpositions. This is the usual Morse polynomial
+argument \cite[Theorem 4.4.1]{Serre}. The monodromy after adjoining inverse pairs surjects onto
+this action. The extra map
+$Z\mapsto Z+Z^{-1}$ gives a loop at $-g(2)$ flipping just
+one pair, since $2$ is a regular preimage and $-2$ is not
+in this fibre. Conjugation supplies all individual flips.
+This proves the claim already over $\C(b)$, and the same
+upper bound by pair preservation holds over $\Q(b)$.
+
+Take $\alpha$ generating $\F_p^\times$, so
+$\beta=\alpha^M$ has order greater than four. Prescribe
+\[
+           b\equiv-(\beta+\beta^{-1})\pmod p,\qquad
+           b\equiv1\pmod{M^2-1}.
+\]
+Write the resulting progression $b=b_0+p(M^2-1)t$.
+This affine change preserves the generic group, and the
+polynomial is irreducible by transitivity and monicity.
+Hilbert irreducibility for integral specializations
+\cite[Corollary 1]{HIT} gives infinitely many integral
+$t$ retaining the full group. Fix one such $b$. Put $L$ equal to the splitting field.
+The reduction of $F_b$ at $p$ is
+$(Z^M-\beta)(Z^M-\beta^{-1})$, with distinct roots.
+All these roots lie in $\F_p$ and $p$ splits completely in
+$L$. Put $\theta=\alpha^{(p-1)/M}$, $\zeta=\theta^2$.
+
+Label the roots of $F_b$ at a chosen prime over $p$ by
+$(a,v)\in\Z/m\times\Z/4$ according to their reductions
+\[
+  w(a,0)=\alpha\zeta^a,\qquad w(a,1)=\alpha\theta\zeta^a,
+  \qquad w(a,v+2)=w(a,v)^{-1}\quad(v=0,1).
+\]
+Translation by $(1,1)$ preserves the inverse pairing, so the
+full group contains an automorphism $\sigma$ acting this way. Its order is $4m$ and its
+involution translates by $(0,2)$, hence inverts each root.
+Take $K=L^{\langle\sigma\rangle}$ and $W$ the root at $(0,0)$.
+
+The proof of Lemma~\ref{lem:collision} applies to $g+b$
+with $m$ replaced by $M$ and the scalar $\epsilon^r$ by one,
+for the two assertions actually needed. At primes dividing
+$M$, including two, the derivative is $p$ in reduction.
+Elsewhere the second power sum excludes all roots being
+$\pm2$. To exclude a common \emph{odd} divisor of the
+multiplicities the same triple-root identity applies, since
+$b$ is prime to $p(M^2-1)$. Thus the shift argument again
+proves integral generation and unramifiedness everywhere
+at finite primes.
+
+The positions at $p$ are obtained by composing a fixed
+reduction with powers of $\sigma$. Here Frobenius is trivial.
+On the $m$ positions $(a,0)$ each translate has frequency
+$1$ or $-1$ in $\zeta^a$. Hence at least $(m-1)/2=\lfloor
+n/8\rfloor$ factors are necessary. In fact at this prime
+the dimensions are
+\[
+                    \dim\bar N_1=9,\qquad
+                    \dim\bar N_d=\min(4m,4(2d+1))\quad (d\ge2).
+\]
+Indeed projection in $a$ onto frequency one gives the
+four shifts of $(1,\theta,0,0)$ up to a common scalar.
+They span all four coordinates since $\theta^4\ne1$.
+The same holds for frequency minus one. Their products
+isolate the constant on each of the four sets and give
+all intervening modes, just as in Section~\ref{sec:lower}.
+This proves Theorem~\ref{th:eighth}.
+
+\section{One local cubic in degree twelve}\label{sec:jets}
+
+The degree bound does not say which cubic products one needs.
+We answer this for tame inertia of order three in degree twelve,
+extending the case $q\equiv7\bmod12$ of \cite{Stark}.
+
+Let $O$ be a complete discrete valuation ring with residue field
+$k=\F_q$. Let $B$ be the integral closure in a Galois algebra
+over its fraction field, with group
+$G=\langle s\rangle\times\langle\tau\rangle$ of orders $4,3$
+respectively and tame inertia $\langle\tau\rangle$. This includes the
+product of the completions at all primes over a given prime.
+Put $\sigma=s\tau$, $j=s^2$. The unramified algebra
+$A=B^{\langle\tau\rangle}$ has rank four, with residue algebra
+$R$. Write
+\[
+  B=A\oplus At\oplus At^2,\qquad
+  t^3=\pi,\quad st=t,\quad \tau t=\omega t ,
+\]
+where $\pi$ is a uniformizer of $O$ and $\omega$ a primitive
+cube root of unity. Indeed the fixed ring of $s$ in $B$ is the valuation ring
+of a totally ramified cubic field. Project a uniformizer there onto its tame
+inertia character using the integral idempotent. The linear term
+is unchanged and its cube is a base uniformizer. Unramified base
+change gives the displayed presentation.
+
+For $W\in B^\times$ with $jW=W^{-1}$ write
+\[
+   W=C+Xt+Yt^2,\qquad (c,x,y)=(\bar C,\bar X,\bar Y)\in R^3 .
+\]
+Let $N_i$ denote the $O$-span of the monomials in the $gW$
+through degree $i$. Here $q\equiv1\bmod3$ by the tame character, since
+the group is abelian. Put $\Omega=\bar\omega$ in $k$.
+
+\begin{theorem}\label{th:local}
+The conjugates generate $B$ as an $O$-algebra if and only
+if $c\ne jc$ and $x\ne0$. Under these conditions
+\[
+          B=N_2+OT,\qquad T=(\sigma W)^2/W.
+\]
+In residue characteristic two, $N_2=B$.
+In odd residue characteristic the only cases of $N_2\ne B$ are
+\[
+\begin{array}{c|c|c}
+\text{conditions}&s\text{ on }B/N_2&\tau\text{ on }B/N_2\\\hline
+ c^2=-1,\ sx=\varepsilon x,\ \varepsilon=\pm1
+        &-\varepsilon&\Omega\\
+ c^2=-1,\ sy=\kappa y,\ \kappa^2=-1
+        &-\kappa&\Omega^2 .
+\end{array}
+\]
+In each case the quotient is one copy of $k$ and $T$ spans it.
+
+The second case can occur only for $q\equiv1\bmod24$.
+\end{theorem}
+\begin{proof}
+Reduction modulo $t$ gives the necessity of $c\ne jc$, since
+otherwise the entire residue algebra generated is fixed by $j$.
+If $x=0$, all polynomials have zero linear term modulo $t^2$.
+Assume now that both conditions hold. Work over an algebraic
+closure of $k$ when computing dimensions, so $R$ becomes four
+copies of the field with $s$ a cyclic shift.
+Let $U,V,Z$ be the $k[s]$-spans of $c,x,y$. The three coefficients of $N_2\bmod\pi$
+have spans
+\[
+\begin{array}{c|l}
+ 1 & k+U+UU\\
+ t & V+UV\\
+ t^2 & Z+UZ+VV .
+\end{array}
+\]
+Products of subspaces denote their linear spans. Indeed,
+the three inertia projectors isolate $C,Xt,Yt^2$ in $N_1$,
+and the two factors in a product can be projected independently.
+Thus these are independent subspaces in their respective
+degrees.
+
+Inversion gives
+\[
+    jc=c^{-1},\qquad jx=-x/c^2,\qquad
+    jy=-y/c^2+x^2/c^3 .
+\]
+In particular $y\ne0$ since $R$ is reduced.
+
+\paragraph{Characteristic two.}
+The invariant subspaces of the regular shift form the flag
+$R_i=\ker(s-1)^i$ of dimensions $i=0,\ldots,4$.
+Here $R_2$ consists of vectors of period dividing two and
+$R_3$ of those with coordinate sum zero. We have
+$R_3R_2=R_4$, since $(1,1,0,0)(1,0,1,0)$ and its shifts
+span $R_4$. We have $\dim U\ge3$ since $jc\ne c$.
+Also $\dim V\ge2$ since a nonzero constant $x$ would force
+$c^2=1$ and hence $c=1$. Thus the constant and linear spaces
+are full. If $\dim V\ge3$ or $\dim Z\ge2$ the quadratic
+space is full as well. In the remaining case $jx=x$, so
+$c=1$ on the support of $x$ and $jy-y=x^2$ there. Thus
+$\dim Z\ge3$ after all.
+
+\paragraph{Odd characteristic.}
+A nonzero eigenvector is a unit.
+The four eigenlines multiply as their characters, so we can
+work with supports in $\Z/4$, with even and odd referring to
+the $j$-eigenvalues $1,-1$.
+
+First suppose $c^2\ne-1$. Then $\dim U\ge3$. Indeed $c$
+has an odd component. If its entire support is odd, $jc=c^{-1}$
+gives $c^2=-1$. If it has just one even and one odd component,
+the squares of these components lie on distinct lines, whereas
+their difference is $c\,jc=1$. A single eigenline for $x$ is
+also impossible since $jx=-x/c^2$. The constant and linear
+spaces are therefore full by addition of supports.
+
+Suppose a quadratic direction is missing. Then $Z$ is a
+single line, since $y\ne0$ and $U$ already contains three
+lines. Also $V$ consists of just two lines since otherwise
+$VV=R$. Write $jy=\eta y$, $\eta=\pm1$, so
+\[
+                    x^2=yc(1+\eta c^2).
+\]
+If both lines of $V$ have the same parity, $c^2=\pm1$
+on every geometric factor supporting $x$ by the formula for
+$jx$, and also on the others by the display. The signs must
+differ on the two opposite pairs. In cyclic coordinates
+$c=(a,b,-a,b)$ up to rotation, with $a^2=-1$, $b^2=1$.
+This has all four lines, a contradiction.
+Otherwise write $x=u(1+r)$, where $u$ is on the even line
+and $r$ on an odd line. Then $u^2$ is scalar, $r$ is a unit
+and $(r-1)c^2=1+r$, so $r-1$ is a unit. Substitution gives
+\[
+      c=\frac{u^2}{2y}(r^3+r^2-r-1)
+                  \begin{cases}r^{-1}&\eta=1,\\-1&\eta=-1.\end{cases}
+\]
+Again all four lines occur. This proves fullness when
+$c^2\ne-1$.
+
+Now suppose $c^2=-1$. Then $c$ spans both odd lines under
+$s$, $x$ is even and the odd part of $y$ is $-cx^2/2$.
+Put $w=c\,s(c)$, so $sw=-w$ and $w^2=1$.
+If $x$ lies on one even line, $sx=\varepsilon x$, the
+constant space is full and the linear space lacks precisely
+the $-\varepsilon$ line. Since $x^2$ is a nonzero scalar
+the odd part of $y$ spans both odd lines under $s$, so
+$Z+UZ$ is full. The linear coefficient of $T$ is
+\[
+                    -x-2\Omega\varepsilon w x ,
+\]
+which supplies the missing line. For the length before
+reduction, products of two elements of $t^2 O[s]Y$ give
+$\pi t$ times products of their coefficients. The reductions
+of those products span both even lines. Projecting onto the
+missing line gives $\pi$ times its whole integral summand.
+
+Otherwise $V$ contains both even lines and $VV$ spans the
+even plane. A missing quadratic direction then requires
+$y$ to lie on a single odd line, and this condition suffices.
+The missing line has eigenvalue $-\kappa$.
+
+For this second exception choose cyclic coordinates in which
+$s$ is left shift and $c=(i,i,-i,-i)$ with $i^2=-1$.
+The relation $y=-cx^2/2$ makes $x$ a unit. After scaling
+$x,y$ by a scalar and its square we have
+\[
+           x=(1,d,1,d),\qquad d^2=\kappa.
+\]
+The coefficient of $t^2$ in $T$ modulo $\pi$ is
+\[
+      y+2\Omega\,s(c)s(x)x-2\Omega^2 c\,s(x)^2.
+\]
+Its projection on the $-\kappa$ line has first coordinate
+$i\Omega(d(1-\kappa)-2\Omega\kappa)$. If this vanished,
+squaring would give $2=-4\Omega^2$, impossible for a primitive
+cube root in characteristic prime to six. Thus $T$ supplies
+the missing line and Nakayama gives $B=N_2+OT$.
+
+For the length, lift the eigenprojections integrally.
+If the odd part of $X$ is nonzero modulo $\pi^2$,
+its product with the even projections of $X$ supplies
+$\pi$ times each odd line in the quadratic coefficient space.
+Otherwise the coefficient of $t$ in $W\,jW=1$ gives
+$C\,jX+X\,jC+\pi Y\,jY=0$. Since $X_{\rm odd}\in\pi^2 A$
+and $jy=-y$, dividing by $\pi$ gives
+\[
+       2\,\overline{(C_{\rm even}/\pi)}\,x=y^2 .
+\]
+Here $y^2$ lies on the $-1$ line and $x^{-1}$ has both
+even components. Thus the $-1$ component of $C$ has
+valuation exactly one. Its product with the $\kappa$
+component of $Y$ supplies $\pi$ times the missing line.
+All other lines are already full by the integral projectors
+and Nakayama's lemma. One can perform these projections over
+an unramified splitting extension and descend by faithful
+flatness. The cubic is itself a product of conjugates.
+
+The second case requires $q\equiv1\bmod24$. Indeed $sy=\kappa y$ forces $\kappa\in k$ since $y$ is
+defined over $k$ and nonzero. Thus when $c^2=-1$ all four coordinates of $c$ are in $k$ and no
+nontrivial cyclic rotation preserves $c$. Frobenius commutes
+with $s$, so $R$ is split. Hence $d$ above lies in $k$ and
+has order eight. Together with $q\equiv1\bmod3$ this gives the claimed
+congruence.
+\end{proof}
+
+\paragraph{Realizing both types.}
+For odd $q$, take lifts $C,X$ with $C^2=-1$, $jC=-C$,
+$jX=X$ and set
+\[
+                 W=C\,\frac{1+tX/(2C)}{1-tX/(2C)} .
+\]
+Then $jW=W^{-1}$ and $y=-cx^2/2$. For the first type take
+$q\equiv7\bmod12$, $A=O'\times O'$ with $O'/O$ unramified
+quadratic and $s(a,b)=(b,F(a))$ for its involution $F$.
+Take $C=(i,i)$ with $i^2=-1$ in $O'$ and $X=1$ or $C\,s(C)$.
+For the second type take any $q\equiv1\bmod24$, $A=O^4$
+with left shift, $d$ a primitive eighth root in $O$ and
+$i=d^2$. Then $C=(i,i,-i,-i)$ and $X=(1,d,1,d)$ give
+$sy=\bar i y$. These are local constructions.
+
+\section{Wild inertia and a sharp family of number fields}
+\label{sec:wild12}
+
+Retain $G$ cyclic of order twelve, with involution $j$, and let
+$N_d$ denote the base integral span of monomials of degree at most
+$d$ in the conjugates of an integral unit $W$ with $jW=W^{-1}$.
+
+\begin{proposition}
+At a finite prime of the base number field let $O$ be the
+completed valuation ring. Suppose the conjugates generate the
+full integral algebra over $O$.
+In residue characteristic two wild ramification is impossible.
+In residue characteristic three with wild inertia, $N_4$ is the
+full integral algebra. There are infinitely many cyclic extensions of number fields
+of degree twelve with these unit and generation properties for which
+\[
+             \cO_L=N_3+\cO_K W^4,\qquad
+             [\cO_L:N_3]=9^4 .
+\]
+\end{proposition}
+
+\begin{proof}
+First suppose the residue characteristic is two and inertia has
+even order. It contains $j$, so all conjugates reduce to one on
+every residue factor. Generation forces the inertia group to be
+all of $G$. Then $u=W-1$ must be a uniformizer, since otherwise
+the conjugates are scalar modulo the square of the maximal ideal.
+The order-four element $s$ belongs to wild inertia, so
+$s(u)=u+a u^2\bmod u^3$ for some integral $a$. Thus
+$j(u)=s^2(u)=u\bmod u^3$. But inversion gives
+\[
+           j(u)-u=-u(2+u)/(1+u),
+\]
+of valuation two, a contradiction.
+
+For total inertia in residue characteristic three, change the
+sign of $W$ if needed so that $W$ reduces to one. As before
+$W-1$ is a uniformizer. Write
+\[
+       D=(W-W^{-1})/2,\qquad C=(W+W^{-1})/2.
+\]
+Then $D$ is a uniformizer and $C^2=1+D^2$.
+The order-four element $s$ acts by a primitive fourth root
+on the cotangent space, since the kernel of the tame character
+has order three. Lift that character by Hensel's lemma to a
+fourth root of unity in the base ring. Project $D$ onto this character of $s$ and
+call the projection $t$. It is a uniformizer, and lies in $N_1$.
+Modulo the base uniformizer the algebra is $k[t]/(t^{12})$.
+Here $D=t+b t^3+\cdots$ has only odd powers. The projection of
+$C$ in degree two modulo four has leading term $t^2/2$.
+If $b\ne0$, the other odd projection of $D$ begins in degree
+three. If $b=0$, the invariant projection of $C$ minus one
+begins with $-t^4/8$. Thus $N_1$ gives leading degrees
+$1,2,3$ or $1,2,4$. In either case every integer from zero
+through eleven is a sum of at most four available degrees.
+Triangularity and Nakayama prove the bound.
+
+\paragraph{Partial wild inertia.}
+For the two remaining wild cases the residue characteristic is
+three. Work in the geometric special fibre over an algebraically
+closed field $k$, and let $s$ have order four. Retain
+$C=(W+W^{-1})/2$, $D=(W-W^{-1})/2$. This fibre is a product
+of $12/e$ copies of $k[t]/(t^e)$ for inertia order $e$.
+We use the filtration by powers of the radical. A nonzero
+$s$-eigenvector in one graded piece is nonzero on every factor,
+since $s$ is transitive on the factors in both cases below.
+Write $N_d$ also for the image in this fibre.
+
+If $e=6$, the two residues of $W$ are $1,-1$ in some order,
+by inversion and generation. Denote the sign vector by $E$,
+so $sE=-E$. The tangent component of $D$ must be nonzero,
+since $C$ is $j$-even and $j$ acts by minus one on each
+tangent line. Take an $s$-eigenprojection $t$ of $D$ with
+nonzero tangent component. This is a parameter on both
+factors. Write $st=i t$, where $i^2=-1$. Thus
+\[
+ D=(1+bE)t+O(t^3),\qquad C=E+E D^2/2+O(t^4).
+\]
+If $1+b^2\ne0$, the invariant projection of $C$ has leading
+term $(1+b^2)E t^2/2$. The leading terms $E,t,Et^2$ available
+in $N_1$ suffice, since all $t^a,Et^a$ for $0\le a\le5$ are products
+of at most four, including
+$t^5=t(Et^2)^2$ and $Et^5=t^3(Et^2)$.
+Otherwise $b\ne0$, and $N_1$ contains the scaled opposite
+eigenprojection $Z=Et+O(t^3)$ as well as $t$. These two
+give both directions in orders one through four using
+at most four factors. Write $B=(C-sC)/2$. Then
+$B=E+bt^2+O(t^4)$. Each of $Bt-Z,BZ-t$ is an eigenvector
+or zero, of order at least three. At least one has order
+exactly three since
+\[
+          (BZ-t)+B(Bt-Z)=(B^2-1)t
+\]
+has that order. Multiplication by $t^2,tZ$ gives both
+directions in order five within $N_4$.
+
+If $e=3$, choose a parameter $u$ on one factor and transport
+it to the others by $s$ so that $su=u$. Choose a function $x$
+on the four factors with $sx=i x$, $i^2=-1$, $x^4=1$. Then
+\[
+   C=P+Qx^2,\qquad D=Ax+Bx^3,\qquad
+   P^2+Q^2-2AB=1,\qquad 2PQ=A^2+B^2,
+\]
+where $P,Q,A,B\in k[u]/(u^3)$. Each of the four displayed
+character components lies in $N_1$. By separation at least
+one of $A,B$ is a unit. Interchange $x$ and $x^{-1}$ if
+necessary to make $A$ a unit. At least one of $Q,B$ is then
+a unit, so $N_2$ surjects on the residue algebra, since
+$\{0,1,2\}$ and $\{0,1,3\}$ each have full double sum
+modulo four. If $N_1$ contains a character eigenvector of
+$u$-adic valuation one, multiplication by it and by its square gives
+both remaining graded pieces from $N_2$ within $N_4$.
+
+Otherwise every nonunit coefficient has zero derivative at zero,
+as does $P$ by subtraction of its constant. Some derivative must
+be nonzero by generation. If $B$ were a nonunit, differentiation
+of the two equations would successively give $Q'=A'=0$.
+If $Q$ were a nonunit, the equations yield $A^2=-B^2$
+at zero, and differentiation gives $A'/A=B'/B=-A'/A$,
+also impossible. Thus $A,Q,B$ are all units. Write
+$\alpha,\gamma,\beta$ for their logarithmic derivatives at zero.
+Whenever the entries in one row below differ, subtracting
+suitably scaled products in $N_2$ gives a vector of order
+one in the indicated character. The entries are
+\[
+\begin{array}{c|l}
+  \text{character}&\text{logarithmic derivatives}\\ \hline
+ 0&0,\ \alpha+\beta,\ 2\gamma\\
+ 1&\alpha,\ \gamma+\beta\\
+ 2&\gamma,\ 2\alpha,\ 2\beta\\
+ 3&\beta,\ \gamma+\alpha
+\end{array}
+\]
+At most one row can be constant. Indeed any two constant rows
+force all derivatives to vanish, except for rows one and three
+which force $\gamma=0$, $\alpha=\beta$. Differentiating the
+first equation then again forces $\alpha=\beta=0$.
+Thus $N_2$ supplies at least three characters in order one.
+Their double sum gives every character in order two within
+$N_4$, while multiplication by the residues from $N_2$
+gives all of order one. This proves the bound for all wild
+cases.
+
+\paragraph{The global construction.}
+Take any positive squarefree integer $r$ prime to six,
+a primitive twelfth root $\xi$ and put
+\[
+ F=\Q(\xi),\qquad \eta=\xi^4,\qquad \pi=r(1-\eta),\qquad
+                  T^{12}=\pi.
+\]
+At the unique prime over three in $F$, $\pi$ is a uniformizer
+and the residue field is $\F_9$. Indeed adjoining a fourth
+root of unity to $\Q_3(\eta)$ gives the unramified quadratic
+extension. In the totally ramified local extension obtained by
+adjoining $T$, choose the Hensel roots
+\[
+             S_a^2=4+\xi^{2a}T^2,\qquad S_a\equiv2\bmod T,
+                      \qquad a\bmod6.
+\]
+Inside this completion form the number field
+$L=F(T,S_0,\ldots,S_5)$. The local automorphism $T\mapsto\xi T$
+over the completion of $F$ preserves $L$, since it sends each
+$S_a$ to $S_{a+1}$ by uniqueness. Its restriction $\sigma$ has
+order twelve. Set $K=L^{\langle\sigma\rangle}$ and
+\[
+                       W=(T+S_0)/2 .
+\]
+Then $W^2-TW-1=0$ makes $W$ an integral unit and
+$jW=\sigma^6W=W^{-1}$. The chosen completion of $L/K$
+is exactly the totally ramified twelfth-root extension above,
+since the fixed field there is the completion of $F$.
+
+Let $\mathcal R=\cO_K[gW:g\in G]$. This ring contains
+$T=W-W^{-1}$ and $S_a=2\sigma^aW-\xi^a T$.
+The twelve translates of $T$ are distinct, so $L=K(T)$.
+Away from $6r$, $T$ already generates the integral algebra
+by the discriminant of $X^{12}-\pi$. Over $3r$,
+$\cO_F[T]$ is maximal locally by Eisenstein. Indeed all rational primes dividing $r$ are unramified
+in $F$. Adjoining the $S_a$ preserves local maximality
+there since each radicand is a unit and two is invertible.
+Each nontrivial step is \'etale. This proves
+$\mathcal R=\cO_L$ over $3r$. In particular the fields $L$
+are ramified at every rational prime dividing $r$, so infinitely
+many distinct number fields occur.
+
+At any prime over two, fix a reduction map to an algebraic
+closure of the residue field. The subgroup of $G$ preserving
+the reduction on $\mathcal R$ is trivial. Fixing the reduction
+of $T$ forces the exponent of $\sigma$ to be divisible by three
+since $T$ is a unit and $\xi$ reduces to an element of order
+three. Every nontrivial subgroup of $\langle\sigma^3\rangle$
+contains $j$, which cannot fix $W$ since $W-jW=T$.
+The twelve reductions on the orbit algebra are therefore
+distinct. In the geometric special fibre, of dimension twelve,
+they give twelve distinct points separated by the orbit.
+The fibre is reduced and the image of the orbit algebra
+is the full product of fields. This proves generation also at two.
+
+\paragraph{Why the cubic span fails.}
+At the chosen prime over three put $y=T/2$, $z=y^2$.
+Modulo $\pi$ the algebra is $k[y]/(y^{12})$ and the linear
+span of the conjugates and one is generated by
+\[
+         1,\quad y,\quad A=\sqrt{1+z},\quad D=\sqrt{1-z},
+\]
+using constant terms one for both square roots. Indeed
+$\xi$ reduces to a primitive fourth root. In characteristic
+three
+\[
+ A=1-z+z^2+z^3-z^4+z^5,\qquad
+ D=A(-z),\qquad AD=1+z^2+z^4 .
+\]
+The odd part of $N_3$ in this reduction is precisely
+\[
+        y\langle 1,A,D,z,AD\rangle_k
+      = y\langle 1,z,z^2,z^4,z^3+z^5\rangle_k .
+\]
+The even part is full because $A^3=1-z^3$. Thus the cubic
+span has dimension eleven, with missing functional
+$[y^{11}]-[y^7]$.
+
+In fact the local quotient by $N_3$ has length one.
+Let $\widetilde A=S_0/2$, $\widetilde A'=S_4/2$.
+The element $y(\widetilde A'-\widetilde A)$ lies in $N_2$
+and is divisible by $\pi$. Its quotient by $\pi$ reduces
+to a nonzero scalar times
+\[
+                  y z/A=y(z+z^2+z^4+z^5),
+\]
+by subtracting the squares. This supplies the missing direction
+after division. Together with eleven elements of $N_3$ giving
+a basis of its reduction, the quotient forms an integral basis
+locally. Hence the cokernel is $k$ with $\sigma$ acting by
+$\bar\xi^{\,11}$.
+
+The tame result already gives $N_3$ at every prime away
+from three, since we proved unramifiedness at two. It remains
+to calculate the whole defect above three.
+
+\paragraph{Counting the primes.}
+The six radicands are independent modulo squares in $F(T)$.
+In fact their product is $4^6-\pi$, whose norm from
+$\Q(\eta)$ to $\Q$ is
+\[
+                  4^{12}-3\cdot4^6r+3r^2
+                      \equiv 3\pmod8 .
+\]
+This positive odd nonsquare is prime to $3r$.
+Some prime of $\Q(\eta)$ away from $6r$ has odd valuation
+on the product. That valuation stays odd above it in $F(T)$,
+by the discriminants. The differences of the radicands are
+units there, since $T$ is a unit and the sixth roots are
+distinct in reduction. Thus exactly one radicand has odd
+valuation. Translating the prime by $\sigma$ isolates each
+radicand in turn and proves independence.
+
+Consequently $L/F(T)$ has degree $2^6$ by the elementary
+multiquadratic correspondence. At three it splits completely
+by Hensel's lemma. Its primes over three correspond to
+all six-letter sign words recording the residues of $S_a/2$.
+The action of $\sigma$ rotates the words. A word of period
+$d$ gives a prime of $K$ with $d$ factors above it, each
+with inertia order $12/d$ since there is no residue extension.
+For $d=3,6$ the tame bound applies. There are two singleton
+orbits for $d=1$ and one orbit for $d=2$. All residue fields
+are $\F_9$. The computation at the chosen prime applies to
+either constant word, since changing all signs merely negates
+the square roots.
+
+\paragraph{The alternating word.}
+Identify both completions with the same local field over
+$F$ by using the same $T$. Choose the first sign positive,
+so for $E=(1,-1)$ the two components of $S_0/2$ reduce
+modulo $\pi$ to $EA$. The base completion is the fixed
+field of $\sigma^2$ in either factor and has uniformizer
+$\lambda=ET^6$ in these coordinates. Indeed $\sigma$ changes
+the sign of $T^6$ and interchanges the two primes. Thus
+$\lambda^2=\pi$.
+
+First reduce modulo $\lambda$. Now $z^3=0$, and the linear
+span is generated by $1,y,EA,ED$, with the polynomials
+truncated accordingly. Write
+\[
+                   P=\langle1,z,AD\rangle_k,\qquad
+                   Q=\langle A,D\rangle_k .
+\]
+The odd part of $N_3$ is $y(P\oplus E Q)$ of dimension five,
+since $P$ fills $k[z]/(z^3)$ and $Q=\langle1+z^2,z\rangle_k$.
+The even part contains $P,EQ,EzA$ and so is full. Hence
+the local cokernel is cyclic. To see it has length at least
+two, reduce instead modulo $\pi$. We work over $k$ with
+$z^6=0$ on both components. The base acts through
+$k[Ez^3]$. With $P,Q$ now taken at this precision, the odd
+part of $N_3$ is
+\[
+             y\big((P+z^3Q)\oplus E(Q+z^3P)\big),
+\]
+of dimension at most ten out of twelve. This follows by
+listing products with one or three copies of $y$ and allowing
+both base coefficients. Conversely the divided difference
+$y(\widetilde A'-\widetilde A)/\pi$ reduces modulo $\lambda$
+to a nonzero scalar times $Ey(z+z^2)$. It fills the missing
+line and thus generates the cokernel by Nakayama. Its
+$\pi$-multiple belongs to $N_2$, so the length is exactly
+two.
+
+Finally on all three exceptional fibres the odd part of
+$W^4$ is $y(A^3+zA)$ times the sign vector. For a constant
+word the missing functional gives $\mp1$. For the alternating
+word the odd part is $Ey(1+z-z^2)$ modulo $\lambda$ and
+lies outside $y(P\oplus EQ)$. Hence $W^4$ generates every
+local defect by Nakayama. Write $\fp_+,\fp_-$
+for the constant primes and $\fp_a$ for the alternating prime.
+The full module description is
+\[
+  \cO_L/N_3\ \simeq\ \cO_K/(\fp_+\fp_-\fp_a^2),
+  \qquad \sigma\ \text{acts by}\ \xi^{11}.
+\]
+Indeed at the alternating prime the class of $Eyz^2$
+generates modulo $\lambda$ and hence integrally. It is an
+eigenvector since $\sigma E=-E$ and $\sigma y=\xi y$.
+The two constant primes give the same character by the
+missing functional above. The index is $9^{1+1+2}$, as
+claimed. This completes the proof of Theorem~\ref{th:small}.
+\end{proof}
+
+\section{Reproduction and remaining questions}
+
+Run \texttt{python3 -BO check\_orbit\_length.py} from this
+directory with Python 3.11. Only the standard library is needed.
+The proofs use no enumeration. The options \texttt{--m} and
+\texttt{--four} accept odd parameters $m\ge7$ for the
+constructions in degrees $2m$ and $4m$. The program builds
+the special fibres and computes successive dimensions by
+elimination. For the second construction it chooses $p$
+so that $\beta$ is an $M$th power, testing the labelled
+roots, without asserting a particular Hilbert specialization.
+It tests the two local defects of Theorem~\ref{th:local}
+modulo $p^2$ and the wild family on all sign words at three.
+The routine
+\texttt{supports} also checks degrees twelve and sixteen in
+characteristic prime to the degree. It enumerates the possible
+supports in the character group for each inertia order,
+rejecting a unique nonconstant contribution to $w\,jw$
+and checking the cubic span on the surviving supports.
+The proofs require no Stark unit tables.
+
+\paragraph{A comparison at the same odd parameter.}
+For odd $m\ge33$ the constructions in Sections~\ref{sec:lower}
+and~\ref{sec:eighth} have exactly the same length $(m-1)/2$
+although their relative degrees are $2m$ and $4m$.
+In the first family each new degree from three up to
+saturation supplies four dimensions in the selected fibre.
+In the second it supplies eight. For instance, setting $m=33$
+gives ranks $62,66$ and $124,132$ respectively at degrees
+fifteen and sixteen. This agreement of lengths is a
+consequence of the two sharp bounds.
+
+\paragraph{Questions.}
+The sharp examples leave the base field free. Can one obtain
+length asymptotic to $n/4$ keeping the base degree bounded?
+For degrees divisible by eight, can the coefficient $1/8$
+be improved again? Finally, at wild primes of larger
+degree the inertia projections in Lemma~\ref{lem:ram} need
+not exist. Is there still a linear bound with leading
+coefficient $1/4$ and a bounded additive error?
+
+\begin{thebibliography}{9}
+
+\bibitem{HIT}
+A.~Castillo and R.~Dietmann,
+\emph{On Hilbert's irreducibility theorem}, 2016.
+\href{https://arxiv.org/abs/1602.00314}{arXiv:1602.00314}.
+
+\bibitem{Dickson}
+\emph{Dickson polynomial}, Encyclopedia of Mathematics,
+\url{https://encyclopediaofmath.org/wiki/Dickson_polynomial}.
+
+\bibitem{Markova}
+O.~V.~Markova, \emph{Upper bound for the length of commutative
+algebras}, Sb.\ Math.\ \textbf{200} (2009), 1767--1787.
+\href{https://doi.org/10.1070/SM2009v200n12ABEH004058}{doi:10.1070/SM2009v200n12ABEH004058}.
+
+\bibitem{MZ}
+D.~Mirandola and G.~Z\'emor, \emph{Critical pairs for the
+Product Singleton Bound}, 2015.
+\href{https://arxiv.org/abs/1501.06419}{arXiv:1501.06419}.
+
+\bibitem{Serre}
+J.-P.~Serre, \emph{Topics in Galois Theory}, notes by
+H.~Darmon, Jones and Bartlett, 1992, \S4.4.
+
+\bibitem{Stark}
+\emph{Quadratic products and one cubic term in the orbits of
+Stark units}, Paper 14 companion, 2026,
+\href{https://github.com/ro-ai-labs/math/blob/main/preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions/stark_orbit_span.tex}{source and accompanying calculations}.
+
+\end{thebibliography}
+\end{document}

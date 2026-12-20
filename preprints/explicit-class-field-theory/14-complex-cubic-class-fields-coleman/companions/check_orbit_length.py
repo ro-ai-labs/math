@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""Check reciprocal orbit formulas by exact arithmetic with the standard library.
+
+The two families are generated from odd parameters. The auxiliary support
+check assumes residue characteristic prime to n. Local tests include the
+cubic correction modulo p^2 and all sign words of the wild family at three.
+"""
+import argparse
+from collections import Counter
+from itertools import combinations, combinations_with_replacement, product
+from math import gcd
+
+
+def supports(n, e):
+    """Test every nonempty support in Z/n for inertia order e."""
+    def add(X, Y):
+        # Weight a has t-degree a mod e in k^({n/e})[t]/(t^e).
+        return {(a + b) % n for a in X for b in Y if a % e + b % e < e}
+
+    total = generated = possible = short2 = short3 = 0
+    for size in range(1, n + 1):
+        for S in combinations(range(n), size):
+            total += 1
+            residue = [a // e for a in S if a % e == 0]
+            if not residue or gcd(n // e, *residue) != 1:
+                continue
+            if e > 1 and not any(a % e == 1 for a in S):
+                continue
+            generated += 1
+
+            # In W*jW, an unordered pair has scalar 0 for opposite
+            # parities, +/-1 on the diagonal, and +/-2 otherwise.
+            counts = Counter((a + b) % n for a, b in combinations_with_replacement(S, 2)
+                             if a % 2 == b % 2 and a % e + b % e < e)
+            if not counts[0] or any(t and c == 1 for t, c in counts.items()):
+                continue
+            possible += 1
+            # Add 1 to the span only here, after testing W itself.
+            linear = set(S) | {0}
+            quadratic = add(linear, linear)
+            if len(quadratic) == n:
+                continue
+            short2 += 1
+            cubic = add(quadratic, linear)
+            if len(cubic) == n:
+                continue
+            short3 += 1
+
+            # W = C + D (even + odd). Then D^2 = C^2 - 1. In a reduced
+            # fibre a nonzero D cannot have square with empty support.
+            C = {a for a in S if a % 2 == 0}
+            D = set(S) - C
+            if e != 1 or not D or add(D, D) & (add(C, C) | {0}):
+                raise AssertionError(("unresolved support", n, e, S))
+            print(f"  n={n}, e={e}, S={S}, missing={sorted(set(range(n)) - cubic)},"
+                  f" possible odd square={sorted(add(D, D))},"
+                  f" possible even square minus one={sorted(add(C, C) | {0})}")
+    if total != 2**n - 1:
+        raise AssertionError("incomplete enumeration")
+    print(n, e, total, generated, possible, short2, short3)
+
+
+def prime_factors(number):
+    """Distinct prime divisors by trial division for small test parameters."""
+    divisor = 2
+    while divisor * divisor <= number:
+        if number % divisor == 0:
+            yield divisor
+            while number % divisor == 0:
+                number //= divisor
+        divisor += 1
+    if number > 1:
+        yield number
+
+
+def dickson(n, x, p):
+    a, b = 2, x
+    for _ in range(n):
+        a, b = b, (x * b - a) % p
+    return a
+
+
+def insert(basis, row, p):
+    """Insert a row in a modular echelon basis indexed by leading position."""
+    for i in range(len(row)):
+        if not row[i]:
+            continue
+        if i not in basis:
+            scale = pow(row[i], -1, p)
+            basis[i] = tuple(x * scale % p for x in row)
+            return
+        row = tuple((x - row[i] * b) % p for x, b in zip(row, basis[i]))
+
+
+def sharp_fibre(m):
+    """Construct the fibre from m alone and span products by elimination."""
+    if m < 7 or m % 2 == 0:
+        raise ValueError("m must be odd and at least seven")
+    n = 2 * m
+    p = 8 * m - 1
+    while next(prime_factors(p)) != p:
+        p += 8 * m
+
+    # A root of X^2 - cX + 1 must have exact order p+1. D_j(c)=2
+    # precisely when its j-th power is one.
+    divisors = list(prime_factors(p + 1))
+    c = next(x for x in range(1, p)
+             if dickson(p + 1, x, p) == 2
+             and all(dickson((p + 1) // q, x, p) != 2 for q in divisors))
+
+    # Power basis in F_p[Z]/(Z^(2m) - c Z^m + 1).
+    def multiply(left, right):
+        poly = [0] * (2 * n - 1)
+        for i, a in enumerate(left):
+            if a:
+                for j, b in enumerate(right):
+                    poly[i + j] += a * b
+        for j in range(len(poly) - 1, n - 1, -1):
+            poly[j - m] += c * poly[j]
+            poly[j - n] -= poly[j]
+        return tuple(v % p for v in poly[:n])
+
+    one = (1,) + (0,) * (n - 1)
+    z = (0, 1) + (0,) * (n - 2)
+
+    def frobenius(v):
+        result, exponent = one, p
+        while exponent:
+            if exponent % 2:
+                result = multiply(result, v)
+            v = multiply(v, v)
+            exponent //= 2
+        return result
+
+    orbit = []
+    v = z
+    for _ in range(n):
+        orbit.append(v)
+        v = frobenius(v)
+    if v != z or len(set(orbit)) != n or multiply(orbit[m], z) != one:
+        raise AssertionError(("Frobenius or reciprocity", m, p, c))
+
+    linear = {}
+    for g in orbit:
+        insert(linear, g, p)
+    basis = {0: one}
+    ranks = [1]
+    while len(basis) < n:
+        for v in tuple(basis.values()):
+            for g in linear.values():
+                insert(basis, multiply(v, g), p)
+        if len(basis) == ranks[-1]:
+            raise AssertionError(("proper orbit algebra", m, p, c, ranks))
+        ranks.append(len(basis))
+    expected = [1, 5] + [min(n, 4 * d + 2) for d in range(2, n // 4 + 1)]
+    if ranks != expected:
+        raise AssertionError((m, p, c, ranks, expected))
+    print(f"m={m}, p={p}, c={c}, ranks={ranks}")
+
+
+def four_fibre(layers):
+    """Build the four families of positions in §6 over a split prime field.
+
+    Choose p so that beta is itself an M-th power. Any beta of order > 4
+    works in the construction. This checks the fibre, not specialization.
+    """
+    if layers < 7 or layers % 2 == 0:
+        raise ValueError("the odd part of n must be at least seven")
+    m, n = 2 * layers, 4 * layers
+    p = 5 * m + 1
+    while next(prime_factors(p)) != p:
+        p += m
+    divisors = list(prime_factors(p - 1))
+    alpha = next(x for x in range(2, p)
+                 if all(pow(x, (p - 1) // q, p) != 1 for q in divisors))
+    beta = pow(alpha, m, p)
+    theta = pow(alpha, (p - 1) // m, p)
+
+    def label(j):
+        value = alpha * pow(theta, 2 * (j % layers) + j % 2, p) % p
+        return value if j % 4 < 2 else pow(value, -1, p)
+
+    w = tuple(label(i) for i in range(n))
+    if (len(set(w)) != n or any(w[j] * w[(j + m) % n] % p != 1 for j in range(n))
+            or any(pow(x, m, p) not in (beta, pow(beta, -1, p)) for x in w)):
+        raise AssertionError(("labelled roots", layers, p))
+
+    linear = {}
+    for j in range(n):
+        insert(linear, w[j:] + w[:j], p)
+    one = (1,) * n
+    basis = {0: one}
+    ranks = [1]
+    # Only the previous dimension increment can contribute new products.
+    frontier = [one]
+    while len(basis) < n:
+        before = set(basis)
+        for v in frontier:
+            for g in linear.values():
+                insert(basis, tuple(a * b % p for a, b in zip(v, g)), p)
+        frontier = [basis[j] for j in basis.keys() - before]
+        if not frontier:
+            raise AssertionError(("proper orbit algebra", layers, p, ranks))
+        ranks.append(len(basis))
+    expected = [1, 9] + [min(n, 4 * (2 * d + 1)) for d in range(2, n // 8 + 1)]
+    if ranks != expected:
+        raise AssertionError((layers, p, ranks, expected))
+    print(f"n={n}, p={p}, four sets of positions, ranks={ranks}")
+
+
+def wild_span(signs, d, h):
+    """Span the d factors of length h in residue characteristic three.
+
+    For the alternating word also work modulo pi, twice the valuation of
+    the uniformizer of the local base. Its scalar ring includes E*y^6.
+    After extending to F9 the scaled orbit generators have F3 coefficients,
+    so elimination over the prime field suffices.
+    """
+    size = d * h
+
+    def mul(v, w):
+        return tuple(sum(v[o + j] * w[o + k - j] for j in range(k + 1)) % 3
+                     for o in range(0, size, h) for k in range(h))
+
+    one = tuple(int(i % h == 0) for i in range(size))
+    y = tuple(int(i % h == 1) for i in range(size))
+    gens = [y]
+    for a in range(6):
+        # Hensel lift sqrt(1 + (-1)^a y^2) with the selected signs.
+        target = tuple((b + (-1)**a * c) % 3 for b, c in zip(one, mul(y, y)))
+        v = [signs[(a + i // h) % 6] * b % 3 for i, b in enumerate(one)]
+        for k in range(1, h):
+            square = mul(v, v)
+            for o in range(0, size, h):
+                v[o + k] = (target[o + k] - square[o + k]) * 2 * v[o] % 3
+        if mul(v, v) != target:
+            raise AssertionError("incorrect square root")
+        gens.append(tuple(v))
+
+    w = tuple((b + c) % 3 for b, c in zip(y, gens[1]))
+    fourth = mul(mul(w, w), mul(w, w))
+    basis = {0: one}
+    scalars = [one]
+    if size > 12:
+        uniformizer = tuple(((-1)**(i // h) if i % h == 6 else 0) % 3
+                            for i in range(size))
+        scalars.append(uniformizer)
+        insert(basis, uniformizer, 3)
+    ranks = []
+    for _ in range(3):
+        for v in tuple(basis.values()):
+            for g in gens:
+                insert(basis, mul(v, g), 3)
+        ranks.append(len(basis))
+    for scalar in scalars:
+        insert(basis, mul(scalar, fourth), 3)
+    if len(basis) != size:
+        raise AssertionError(("quartic failed", signs, ranks))
+    return tuple(ranks)
+
+
+def wild_ranks(signs):
+    d = next(i for i in range(1, 7) if signs[i:] + signs[:i] == signs)
+    ranks = wild_span(signs, d, 12 // d)
+    if 12 - ranks[-1] != int(d <= 2):
+        raise AssertionError(("unexpected cubic defect", signs, ranks))
+    if d == 2:
+        lifted = wild_span(signs, d, 12)
+        if 24 - lifted[-1] != 2:
+            raise AssertionError(("alternating word", signs, lifted))
+    return d, ranks
+
+
+def split_cubic(p):
+    """Check both defects in (Z/p^2)[t]/(t^3-p) on four components."""
+    modulus = p * p
+
+    def lift_root(order):
+        base = next(x for x in range(2, p) if pow(x, order, p) == 1
+                    and all(pow(x, order // q, p) != 1 for q in prime_factors(order)))
+        return pow(base, p, modulus)
+
+    d, omega = lift_root(8), lift_root(3)
+    i = d * d % modulus
+    c = (i, i, -i, -i)
+    one = (1, 0, 0) * 4
+
+    def mul(v, u):
+        result = []
+        for j in range(0, 12, 3):
+            poly = [0] * 3
+            for a, b in product(range(3), repeat=2):
+                carry, degree = divmod(a + b, 3)
+                poly[degree] += p**carry * v[j + a] * u[j + b]
+            result.extend(x % modulus for x in poly)
+        return tuple(result)
+
+    def sigma(v):
+        return tuple(v[(j + 3) % 12] * omega**(j % 3) % modulus for j in range(12))
+
+    def length(rows):
+        # Eliminate unit pivots first. The remaining rows are multiples
+        # of p, and after division determine the second layer.
+        units, divided = {}, {}
+        for row in rows:
+            for j, pivot in units.items():
+                row = tuple((x - row[j] * b) % modulus for x, b in zip(row, pivot))
+            j = next((j for j, x in enumerate(row) if x % p), None)
+            if j is None:
+                insert(divided, tuple(x // p for x in row), p)
+            else:
+                scale = pow(row[j], -1, modulus)
+                units[j] = tuple(x * scale % modulus for x in row)
+        # Reproject divided rows, as new unit pivots may have appeared.
+        layer = {}
+        for row in list(units.values()) + list(divided.values()):
+            insert(layer, tuple(x % p for x in row), p)
+        return 24 - len(units) - len(layer)
+
+    for ratio in (1, -1, d, pow(d, -1, modulus), 2):
+        x = (1, ratio, 1, ratio)
+        # W=C(1+u)/(1-u), u=tX/(2C). All terms of degree >=6 vanish.
+        w = []
+        for a, b in zip(c, x):
+            u = b * pow(2 * a, -1, modulus) % modulus
+            poly = [a, 0, 0]
+            for j in range(1, 6):
+                poly[j % 3] += 2 * a * u**j * p**(j // 3)
+            w.extend(z % modulus for z in poly)
+        orbit = [tuple(w)]
+        for _ in range(11):
+            orbit.append(sigma(orbit[-1]))
+        if sigma(orbit[-1]) != orbit[0] or mul(orbit[0], orbit[6]) != one:
+            raise AssertionError(("reciprocity", p, ratio))
+        rows = [one] + orbit + [mul(a, b) for a, b in combinations_with_replacement(orbit, 2)]
+        cubic = mul(mul(orbit[1], orbit[1]), orbit[6])
+        defect = ratio % p in (1, p - 1) or pow(ratio, 4, p) == p - 1
+        if length(rows) != int(defect) or length(rows + [cubic]) != 0:
+            raise AssertionError(("local length or correction", p, ratio))
+    print(f"Split degree twelve at p={p}: both defect types and cubic checked modulo p^2")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--m", nargs="+", type=int, default=(*range(7, 22, 2), 33),
+                        help="odd parameters >= 7 for the sharp family")
+    parser.add_argument("--four", nargs="+", type=int, default=(7, 9, 15, 33, 65),
+                        help="odd parts >= 7 for degrees divisible by four")
+    args = parser.parse_args()
+    for m in args.m:
+        sharp_fibre(m)
+    for layers in args.four:
+        four_fibre(layers)
+    print("n e nonempty generating pair_test deficient_N2 deficient_N3")
+    for n in (12, 16):
+        for e in range(1, n + 1):
+            if n % e == 0:
+                supports(n, e)
+    print("All cubic deficiencies excluded by the odd-square test.")
+    print("Wild family at three: sign period, ranks N1..N3, word count")
+    for (period, ranks), count in sorted(Counter(map(wild_ranks, product((-1, 1), repeat=6))).items()):
+        print(period, ranks, count)
+    for prime in (73, 97, 193):
+        split_cubic(prime)
+    print("PASS")
