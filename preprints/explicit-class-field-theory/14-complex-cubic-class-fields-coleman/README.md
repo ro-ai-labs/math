@@ -72,6 +72,20 @@ python3 -IBO companions/verify_pisot_reflection.py
 python3 -BO companions/verify_planar_single.py
 ```
 
+## The least field of exponents for a special value
+
+[Which exponents are needed for a complex number?](companions/exponent_fields.pdf) · [LaTeX source](companions/exponent_fields.tex)
+
+This companion assumes the [complex Schanuel bound](https://math.mit.edu/~drew/schanuel/#schanuel). Start with the algebraic closure of the iterated exponential tower. Allow algebraic operations, arbitrary complex logarithms and powers with exponents from a subfield $H$ of that tower. [Theorem 1](companions/exponent_fields.pdf#page=1) proves that each number obtainable this way has a least, finitely generated field of exponents. It gives an exact criterion for joint linear disjointness and computes the transcendence degree of powers over a compositum even when the fields overlap.
+
+[Theorem 7 and Corollaries 8–9](companions/exponent_fields.pdf#page=7) apply this to $F(v)$ and $F(1-v)$. Over the field of operations with abelian algebraic exponents these two values are algebraically independent. The ratio $F(1-v)/F(v)$ requires the complex cubic field, its phase requires the real cubic field, and its modulus requires the degree-six splitting field. These conclusions use the known metric and leave algebraicity of $B$ open.
+
+The verifier uses exact rational arithmetic to check the exponent ranks for all six subfields of the splitting field. The last column of the table has an additional hypothesis on $B$.
+
+```bash
+python3 -IBO companions/verify_exponent_fields.py
+```
+
 ## A single series for the base phase
 
 [A twisted Lambert series for the elliptic gamma product of discriminant $-31$](companions/lambert_reduction.pdf) · [LaTeX source](companions/lambert_reduction.tex)

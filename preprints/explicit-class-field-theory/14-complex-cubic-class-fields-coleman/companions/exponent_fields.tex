@@ -1,0 +1,743 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\acl}{\operatorname{acl}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ii}{\pi i}
+\title{Which exponents are needed for a complex number?\\
+\large Intersections of fields closed under logarithms and powers}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assuming the complex Schanuel bound, we prove that closure under
+algebraic operations, arbitrary logarithms and powers with exponents
+in a given field preserves arbitrary intersections of exponent fields
+when the starting field is the exponential tower. We give an exact
+criterion for joint linear disjointness. Each expressible number has
+a smallest finitely generated field of exponents. For the cubic
+canonical product of discriminant $-31$, every nontrivial monomial
+in the two reflected absolute values requires the full splitting
+field. We determine when the two complex values are algebraically
+independent over these closures without assuming algebraicity of
+the corresponding elliptic gamma product.
+\end{abstract}
+
+\section{Allowed operations and results}
+
+Write $\acl$ for algebraic closure inside $\C$. Start with
+$E_0=\overline\Q$, put $E_{n+1}=\acl(E_n(\exp E_n))$ and
+$E=\bigcup_n E_n$. For any subfield $H\subseteq E$, let $\D_H$
+be the smallest algebraically closed subfield of $\C$ containing
+$E$ and closed under the following two operations:
+\[
+    x\longmapsto t\quad(e^t=x\ne0),\qquad
+    x\longmapsto e^{ht}\quad(e^t=x\ne0,\ h\in H).
+\]
+All branches are allowed. The restriction on powers starts after
+forming $E$. In particular multiplication of a logarithm by an
+arbitrary algebraic number is allowed as a field operation, but
+exponentiation of the result is a separate question.
+
+We use the following external hypothesis throughout, including in
+the applications. For every finite tuple $z$ of complex numbers,
+\begin{equation*}\tag{S}\label{S}
+ \trd_{\Q}\Q(z,e^z)\ \ge\ \dim_{\Q}\Span_{\Q}(z).
+\end{equation*}
+Here exponentiation of tuples is componentwise. This is the complex
+Schanuel bound, stated on a rational basis in \cite{Schanuel,Check}.
+All deductions below are relative to precisely \eqref{S}.
+The exponential tower and the disjointness of the separate
+exponential and logarithmic towers under \eqref{S} are studied in
+\cite{Cheng}. For the broader theory of fields with specified powers
+see \cite{GK}. Here we compare different exponent fields inside
+one copy of $\C$, allowing logarithms and the permitted powers to
+alternate arbitrarily.
+
+\begin{theorem}\label{th:closure}
+Assume \eqref{S}.
+\begin{enumerate}
+\item For every nonempty family of subfields of $E$,
+\[
+                 \bigcap_\alpha\D_{H_\alpha}
+                  =\D_{\bigcap_\alpha H_\alpha}.
+\]
+Thus every $x\in\D_E$ has a least field $H(x)\subseteq E$ with
+$x\in\D_{H(x)}$, and $H(x)$ is finitely generated over $\Q$.
+\item For subfields $H_1,\ldots,H_s$ of $E$ containing $I$, the
+fields $\D_{H_i}$ are jointly linearly disjoint over $\D_I$
+if and only if addition induces an injection
+\begin{equation}\label{sum}
+       \bigoplus_i H_i/I\longrightarrow E/I
+\end{equation}
+of rational vector spaces. Joint disjointness means injectivity
+of the multiplication map from the tensor product over $\D_I$.
+\item Without any disjointness assumption, write $C$ for the
+compositum of the $\D_{H_i}$ and $J=\sum_i H_i$ for the
+\emph{additive} sum. Take any rationally independent logarithms
+$t_1,\dots,t_r$ of nonzero algebraic numbers. For finitely many
+columns $a_k=(a_{1k},\ldots,a_{rk})\in E^r$,
+\begin{equation}\label{rank}
+ \trd_C C\left(\exp\Big(\sum_j a_{jk}t_j\Big):k\right)
+   =\dim_\Q\Span_\Q\{a_k+J^r:k\}\quad\text{in }E^r/J^r .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+For example, adjoining the two fields of operations for
+$\Q(\sqrt2)$ and $\Q(\sqrt3)$ still leaves all the numbers
+$p^{\sqrt6}$, for rational primes $p$, algebraically independent
+over the compositum. Indeed $\sqrt6$ lies outside the additive sum
+and the real logarithms of the primes are rationally independent.
+In the field of operations for the biquadratic compositum each of
+these numbers is available in one step.
+
+\section{Equality in the dimension bound}
+
+For a rational vector space $V\subset\C$ put
+$F(V)=\acl(\Q(V,\exp V))$. Finite tuples always suffice to witness
+algebraic dependence. Also exponentiating a rational linear
+combination gives an element algebraic over the original
+exponentials.
+
+\begin{lemma}\label{base}
+If $z$ is rationally independent modulo $E$, then
+\[
+           \trd_E E(z,e^z)\ge |z|.
+\]
+For $x\in E$, $e^x\in\overline\Q$ implies $x=0$.
+\end{lemma}
+\begin{proof}
+Every finite set in $E$ has a finite list of arguments $u_i\in E$
+such that each $u_i$ is algebraic over the preceding exponentials
+and the given set is algebraic over all $e^{u_i}$. Follow the
+definition down through the finitely many stages used, then
+order the list from the lowest stage up. Discard successively
+any argument in the rational span of its predecessors. The
+remaining $u$ are rationally independent, so \eqref{S} forces
+their exponentials to be algebraically independent.
+To handle $x$ append $x$ itself before this elimination. If
+$e^x$ is algebraic, clearing denominators in the expression for
+$x$ forces all coefficients to vanish. For the first assertion,
+a smaller transcendence degree would already occur over the
+algebraic closure of a field generated by finitely many
+coefficients from $E$. Use a list $u$ for those coefficients.
+Applying \eqref{S} to $(u,z)$ gives the contradiction.
+\end{proof}
+
+We give details about equality in this relative bound to handle
+infinite intersections. Let $B$ be an argument space satisfying
+\begin{equation}\label{relative}
+ \trd_{F(B)} F(B)(z,e^z)\ge |z|
+ \quad\text{for every finite tuple independent modulo }B .
+\end{equation}
+All linear independence of arguments is over $\Q$ unless
+otherwise specified. We start with $B=E$ by Lemma~\ref{base}.
+For $V\supseteq B$ of finite relative dimension put
+\[
+  \delta_B(V)=\trd_{F(B)}F(V)-\dim_\Q(V/B).
+\]
+Call $V$ tight over $B$ when $\delta_B(V)=0$. For arbitrary
+dimension use the same term if every finite subset lies in
+a finite-dimensional extension of $B$ inside $V$ with this
+equality.
+
+\begin{lemma}\label{intersection}
+Let $U,V$ be tight over $B$.
+\begin{enumerate}
+\item $U+V$ and $U\cap V$ are tight over $B$, and
+$F(U)\cap F(V)=F(U\cap V)$.
+\item The bound \eqref{relative} holds with $U$ replacing $B$.
+If $W$ is tight over $U$, then $W$ is tight over $B$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First suppose both spaces have finite dimension over $B$.
+The field $F(U+V)$ is the algebraic closure of the compositum.
+Submodularity of transcendence degree and the dimension formula give
+\[
+  0\le \delta_B(U+V)+\delta_B(U\cap V)
+   \le \delta_B(U)+\delta_B(V)=0 .
+\]
+An element common to the fields and transcendental over $F(U\cap V)$
+would make the second inequality strict, by including it in both
+transcendence bases over $F(U\cap V)$. This proves part 1 in finite
+dimension. Take finite witnesses inside the two spaces to get the
+general case, including witnesses for any common field element.
+
+For the relative bound at $U$, a violation would be witnessed over
+$F(U')$ for a finite tight part $U'$ of $U$ over $B$. Append the
+tuple to a basis of $U'/B$ and apply \eqref{relative}. For the last
+assertion take a basis $z$ of any finite tight part of $W$ over $U$.
+The upper bound $\trd_{F(U)}F(U)(z,e^z)\le |z|$ is witnessed by
+finitely many coefficients. Choose $U'$ as above supporting them.
+Then $U'+\Span_\Q z$ is tight over $B$ by \eqref{relative}.
+We may include in $U'$ any finitely many offsets in $U$ needed to
+cover a specified finite subset of $W$.
+\end{proof}
+
+We will repeatedly use two immediate consequences of
+\eqref{relative} at a space $V$. If $z_1,\ldots,z_m\in F(V)$
+are independent modulo $V$, their exponentials are algebraically
+independent over $F(V)$. In particular
+\begin{equation}\label{both}
+       x,e^x\in F(V)\quad\Longrightarrow\quad x\in V .
+\end{equation}
+Second, suppose $t\notin V$, $e^t\in F(V)$ and
+$E\subseteq V$. Then $t$ is transcendental over $F(V)$.
+For $1,b_2,\ldots,b_m$ independent in $E$, apply the bound to
+$t,b_2t,\ldots,b_mt$ to obtain
+\begin{equation}\label{block}
+          t,\quad e^{b_2t},\ldots,e^{b_mt}
+         \quad\text{algebraically independent over }F(V).
+\end{equation}
+Indeed all the arguments are in $F(V)(t)$ and $e^t$ is already
+present. Thus $V+Ht$ is tight over $V$ for any $H\subseteq E$
+as above, using finite spans containing $1$.
+
+\section{Building the fields}
+
+Fix $I\subseteq E$. Begin with $V=E$, then take logarithms of
+nonzero elements of $F(V)$. Each time a logarithm $t$ lies
+outside $V$, replace $V$ by $V+It$. This preserves $I$-linearity
+and tightness over $E$ by \eqref{block} and Lemma~\ref{intersection}.
+The field $E$ and all fields obtained by these operations are
+countable. One may enumerate the ambient closure under all the
+operations with exponents from $E$, revisit each element infinitely
+often, and adjoin it as a logarithm whenever its exponential belongs
+to the current field. At the union we have
+\begin{equation}\label{space}
+ V_I=E\oplus\bigoplus_j I t_j,\qquad
+ F(V_I)=\D_I,\qquad V_I=\{t:e^t\in\D_I\}.
+\end{equation}
+Indeed all additions are allowed in $\D_I$. Conversely every
+logarithm of every nonzero element at the union has been included
+in the argument space. Its $I$-multiples lie there as well,
+which gives closure under the required powers. The $t_j$ are
+algebraically independent over $E$ by \eqref{block}. The union
+is tight over $E$ since every finite subset lies in one stage.
+
+We can start with any finite rationally independent list of
+logarithms of algebraic numbers as the first $t_j$, in particular
+with $\ii$. Such a list is independent modulo $E$ by
+Lemma~\ref{base}. First adjoin its rational span to $E$.
+This is tight and the logarithms are algebraically independent
+over $E$ since their exponentials are algebraic. Then adjoin
+all their $I$-multiples. The new arguments are in the current
+field, so exponentiating any independent list modulo the current
+space gives algebraically independent elements. This again
+gives tightness, and the construction can proceed as before.
+
+For $H\supseteq I$, first enlarge the argument space in
+\eqref{space} to
+\[
+                  U_H=E\oplus\bigoplus_j Ht_j\ \subseteq\ \D_I .
+\]
+This is tight over $V_I$ by \eqref{relative}, since all arguments
+already lie in $\D_I$. Then add logarithms in blocks $Ht$ as
+before, obtaining $V_H$ and $\D_H$. In this construction
+\begin{equation}\label{slice}
+            V_H\cap\D_I=U_H .
+\end{equation}
+Any element outside $U_H$ has a last new logarithm with a
+nonzero coefficient. That logarithm is transcendental over the
+preceding field, which contains $\D_I$. In particular
+\begin{equation}\label{membership}
+           e^{\ii a}\in\D_H
+              \quad\Longleftrightarrow\quad a\in H
+              \qquad(a\in E).
+\end{equation} Take $\ii$ as the
+first $t_j$ and use \eqref{space} and \eqref{slice}.
+
+\section{Arbitrary intersections}
+
+The following step detects an exponent even if a presentation
+uses many successive logarithms. Throughout this section tightness
+is relative to $V_I$.
+
+\begin{lemma}\label{first}
+If $V_I\subsetneq W\subseteq V_H$ and $W$ is tight of finite
+relative dimension, then $W\cap U_H$ strictly contains $V_I$.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. Take the first stage $P+Ht$ after $U_H$
+at which $W'=W\cap(P+Ht)$ strictly contains $V_I$. There is
+such a stage since each element occurs after finitely many
+additions. We have $W'\cap P=V_I$, and $W'$ is tight by
+Lemma~\ref{intersection}. Represent a basis of $W'/V_I$ by
+\[
+             v_i=p_i+b_it,\qquad
+             p_i\in P,\quad b_i\in H,\qquad 1\le i\le m .
+\]
+Then the $b_i$ are rationally independent. If their rational
+span misses one, \eqref{block} makes $t,e^{b_1t},\ldots,e^{b_mt}$
+algebraically independent over $F(P)$. Thus $v_1,e^{v_1},\ldots,
+e^{v_m}$ are also algebraically independent there. This contradicts
+$\trd_{\D_I} F(W')=m$.
+
+Otherwise some $v=p+t$ lies in $W'$ with $p\in P$. Then
+$e^v\in F(P)\cap F(W')=\D_I$ by Lemma~\ref{intersection},
+so $v\in V_I$ by \eqref{space}, contradicting $t\notin P$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:closure}, part 1]
+Set $I=\bigcap_\alpha H_\alpha$. Suppose $x$ belongs to all
+$\D_{H_\alpha}$ and lies outside $\D_I$. In each $V_{H_\alpha}$
+choose a finite tight extension of $V_I$ whose associated field
+contains $x$. Such witnesses exist by tightness and finite
+character of algebraic closure. Among all witnesses choose $W$
+of minimum relative dimension. Its intersection with any other
+witness is again a witness by Lemma~\ref{intersection}, so $W$
+lies in all $V_{H_\alpha}$. Lemma~\ref{first} applied to just one
+of the fields gives an element of $W\cap\D_I$ outside $V_I$.
+But \eqref{slice} puts this element in
+\[
+           \bigcap_\alpha U_{H_\alpha}
+             =E\oplus\bigoplus_j I t_j=V_I
+\]
+by uniqueness of the coefficients over $E$. This contradiction
+proves the intersection formula. The reverse inclusion also
+follows directly by monotonicity.
+
+For $x\in\D_E$, intersect all fields of exponents that work.
+In the resulting field a finite expression for $x$ uses only
+finitely many exponents. The field they generate already works
+and hence is the least one.
+\end{proof}
+
+\section{Disjointness}
+
+\begin{proof}[Proof of Theorem~\ref{th:closure}, part 2]
+If \eqref{sum} fails, take $a_i\in H_i$ with sum in $I$ and
+some $a_i\notin I$. Then $\prod_i e^{\ii a_i}$ lies in $\D_I$
+but some factor does not by \eqref{membership}. Its value is
+therefore in the intersection of one field with the compositum
+of the others outside the base, precluding joint disjointness.
+
+Assume now that \eqref{sum} is injective. Start with
+$P_i=U_{H_i}$ as above and put $P=\sum_i P_i$. Modulo $V_I$
+this is a direct sum. All arguments lie in $\D_I$, so the
+exponentials of a union of bases of $P_i/V_I$ are algebraically
+independent over $\D_I$. Thus $P$ is tight over $V_I$, and
+$F(P_i)$ have jointly algebraically independent transcendence
+bases over $\D_I$. We use the elementary field fact that over
+an algebraically closed base this implies joint linear
+disjointness. Indeed it suffices to take finitely generated
+subfields. Enlarge them by finite parts of the chosen bases
+over which their generators are algebraic. Then their joint
+transcendence degree is the sum of the individual degrees.
+The tensor product of their affine coordinate
+domains is a domain, since a product of irreducible varieties
+over an algebraically closed field is irreducible and reduced
+in characteristic zero. A nonzero kernel would lower dimension
+below the sum of the transcendence degrees.
+
+Process the further logarithms for the fields one at a time,
+keeping these two properties of $P$ and the $F(P_i)$. A step in
+field $i$ has $e^t\in F(P_i)$, $t\notin P_i$. We claim $t\notin P$.
+Otherwise write $t=u+v$ with $u\in P_i$ and $v$ a sum from the
+other spaces. Then $e^v$ belongs to $F(P_i)$ and to the
+compositum of the other fields, hence lies in $\D_I$ by
+disjointness. Thus $v\in V_I$ by \eqref{space}, a contradiction.
+By \eqref{block}, adjoining $H_i t$ to $P_i$ appends a transcendence
+basis independent even over $F(P)$ and keeps the new sum tight.
+The union gives the desired disjointness since a relation would
+already occur at a finite stage.
+
+\end{proof}
+
+\paragraph{Rings of exponents.}
+Parts 1 and 2 work unchanged for unital $\Q$-subalgebras of $E$
+in place of subfields, with finite generation as an algebra in
+part 1. Only the rational vector space operations and closure
+under multiplication were used for the exponents. In particular
+\eqref{membership} applies to a single such ring. For example
+allowing $e$ and all polynomial expressions in it over $\Q$ as
+exponents still leaves $e^{\pi i/e}$ transcendental over the
+resulting field, since $e$ is transcendental.
+
+\section{Powers over an arbitrary compositum}\label{pr:val}
+
+Why is the additive sum enough in \eqref{rank}? If the fields
+overlap, logarithms added at different stages may cancel across
+several of them. We construct a single projection that records
+the initial coefficients and respects all subfields simultaneously.
+We also allow unital $\Q$-subalgebras $H$ here.
+
+Fix $I$ and the construction \eqref{space}, and set
+$U=U_E=E\oplus\bigoplus_j E t_j$. Construct $V_E$ from $U$ by
+successively adjoining blocks $Et$ with $e^t\in F(P)$ and $t\notin P$,
+where $P$ denotes the preceding argument space. Each stage is
+$E$-linear. For every $I\subseteq H\subseteq E$, the space $V_H$
+of \eqref{space} is intrinsic, since it is the full inverse image
+of $\D_H^\times$ under exponentiation. In particular $V_H\subseteq V_E$.
+
+\begin{lemma}\label{step}
+Let $P'=P+Et$ be such a step, $W=P\cap V_H$ and $W'=P'\cap V_H$.
+Either $W'=W$ or there is $p_H\in P$ such that
+\[
+        W'=W+H(t+p_H),\qquad \exp(t+p_H)\in F(W).
+\]
+\end{lemma}
+\begin{proof}
+Keep $P,P'$ fixed and run through the construction of $V_H$
+starting at $Q=U_H$. At each stage put $M=P'\cap Q$ and let
+$L\subseteq E$ be its space of coefficients of $t$ modulo $P$.
+It is an $H$-module and initially zero.
+At a step $Q\mapsto Q+Hz$ with $e^z\in F(Q)$, suppose the
+intersection grows. Then $hz+q_0\in P'$ for some $q_0\in Q$
+and nonzero $h\in H$. Thus $z\in F(P'+Q)$ since $1/h\in E$.
+Lemma~\ref{intersection} and \eqref{both} give $z\in P'+Q$.
+Consequently we can write
+\[
+           \ell=z+q=p+bt,\qquad q\in Q,\quad p\in P .
+\]
+The new intersection is $M+H\ell$, since $Q+Hz=Q+H\ell$.
+Also $e^\ell\in F(P')\cap F(Q)=F(M)$ by Lemma~\ref{intersection}.
+Thus $e^{bt}\in F(P+M)$, which forces $b\in\Q+L$. Indeed
+$P+M=P+Lt$, and if $b\notin\Q+L$ then \eqref{block}, applied
+to a rational basis of $\Q+L$ starting with one and extended
+by $b$, makes $e^{bt}$ transcendental even over $F(P+Lt)(t)$.
+Only finite subsets of the basis are needed.
+
+It follows inductively that $L\subseteq H$. At its first
+nonzero increase $b\in\Q^\times$ and $M\subseteq W$ before
+the step. Divide $\ell$ by $b$. Its exponential belongs to
+$F(W)$ by algebraic closure, and the new vector has
+$t$-coefficient one. Thereafter $L=H$, proving the lemma.
+\end{proof}
+
+\begin{lemma}\label{retract}
+There is an $E$-linear retraction $R:V_E\to U$ carrying each
+$V_H$ into $U_H$ for $I\subseteq H\subseteq E$.
+\end{lemma}
+\begin{proof}
+At every stage $P$ construct $R$ on $P$ together with an
+additive valuation $\nu$ of $F(P)$ and a rational linear map
+$\rho$ from its value group to $U/V_I$. Maintain
+\begin{align}
+  \rho\nu(e^p)&=R(p)+V_I \qquad(p\in P),\label{r1}\\
+  \rho\nu(F(P\cap V_H)^\times)&\subseteq U_H/V_I
+                    \qquad(I\subseteq H\subseteq E).\label{r2}
+\end{align}
+These imply $R(P\cap V_H)\subseteq U_H$.
+
+We recall the valuation facts used here. On adjoining algebraically
+independent generators, prescribe values rationally independent
+modulo the old group in a larger ordered group. The minimum
+of the values of the terms defines the valuation of a polynomial.
+Distinct monomials have distinct values, so the minimum is
+unique and multiplicative. Extend to fractions and then to the
+algebraic closure by the valuation extension theorem
+\cite[Section 10.50]{Stacks}. The group at algebraic closure
+is the rational span of the former group. Indeed in a polynomial
+relation on a nonzero algebraic element at least two terms
+must attain the minimum, and an algebraically closed field has
+all roots. This argument also applies to restricted valuations.
+
+At $P=U$ use $R=\mathrm{id}$. Start with the trivial valuation
+on $\D_I$. Give the exponentials of representatives of a rational
+basis of $U/V_I$ independent values and send these values by
+$\rho$ to the corresponding basis vectors. This is possible
+by \eqref{relative}. For any other basis the same independence
+of values holds by rational linearity, since the valuation of
+$\exp V_I$ is zero. In particular it holds for a basis of
+$U_H/V_I$. Now $U\cap V_H=U_H$ by \eqref{slice}, so both
+conditions follow.
+
+For a new block $P'=P+Et$, first choose $r\in U$ lifting
+$\rho\nu(e^t)$ and put $R(t)=r$, extending $E$-linearly.
+This is possible since $e^t\in F(P)$ and $t$ is transcendental
+over $F(P)$. In the second case of Lemma~\ref{step},
+\[
+         r+R(p_H)+V_I=\rho\nu(e^{t+p_H})\ \in U_H/V_I .
+\]
+Thus $R(t+p_H)\in U_H$.
+
+Give $t$ and the exponentials $e^{bt}$ for $b$ ranging over
+representatives of a rational basis of $E/\Q$ independent
+new values modulo the old group, using \eqref{block}. Place
+$\nu(t)$ below every old value by using a negative leading
+coordinate in a lexicographic order, with the old group and
+the other new values having leading coordinate zero. Extend
+$\rho$ by
+\[
+           \nu(t)\longmapsto 0,\qquad
+           \nu(e^{bt})\longmapsto br+V_I .
+\]
+Here $br$ is formed in $U$ before taking its class. The quotient
+$U/V_I$ need only be a rational vector space. Since
+$\rho\nu(e^t)=r+V_I$, this gives \eqref{r1} for all of $P'$.
+
+It remains to check \eqref{r2} when $W'$ grows. Use the
+notation of Lemma~\ref{step}. Over $F(W)$ the field $F(W')$
+is the algebraic closure after adjoining
+\[
+        t+p_H,\qquad e^{b(t+p_H)}
+              \quad(b\text{ from a rational basis of }H/\Q).
+\]
+Their values are independent modulo the old group. The first
+has value $\nu(t)$, the others differ from the corresponding
+$\nu(e^{bt})$ only by old values. Their images under $\rho$
+are zero and $bR(t+p_H)+V_I$, respectively, all in $U_H/V_I$.
+Taking the rational span proves \eqref{r2}. The retractions
+are compatible under inclusion, so taking the union finishes
+the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:closure}, part 3]
+Let $P=\sum_i V_{H_i}$. It is tight over $V_I$ by
+Lemma~\ref{intersection}, and $F(P)=\acl(C)$. The retraction
+fixes $U$ pointwise, so
+\[
+ P\cap\D_I=P\cap U=\sum_i U_{H_i}
+                   =E\oplus\bigoplus_j Jt_j ,
+\]
+where the first equality uses \eqref{slice} for $H=E$.
+In particular for \emph{any} $x\in\D_I$,
+\[
+  e^x\in\acl(C)\quad\Longleftrightarrow\quad
+  x\in\sum_i U_{H_i}\quad\Longleftrightarrow\quad e^x\in C .
+\]
+Indeed the forward implication is \eqref{both} at $P$,
+and sums in the middle exponentiate to products.
+Start \eqref{space} with the prescribed logarithms. The
+rational rank of the arguments $\sum_j a_{jk}t_j$ modulo $P$
+is now the right side of \eqref{rank}. These arguments all
+lie in $\D_I$. The relative bound at $P$ gives algebraic
+independence for the exponentials of a basis, and clearing
+denominators gives the opposite inequality.
+\end{proof}
+
+\section{The cubic canonical product}
+
+Let $\theta^3+\theta=1$, $\Im\theta>0$, $K=\Q(\theta)$ and
+$N$ the splitting field of $X^3+X-1$ over $\Q$. Write $x^*$ for the real
+image of $x\in K$. We apply the result to the entire function
+of \cite{Reflection} with simple zeros
+$\{x\in\Z[\theta]:0\le x^*<1\}$, obtained by normalizing the
+genus-two canonical product by a quadratic exponential so that
+\[
+             F(z)=F(z/\theta)F((z-\theta)/\theta^3).
+\]
+Set
+\[
+  \lambda=\theta^5,\quad v=(1-\lambda)^{-1},\quad
+  A=F(v),\quad A'=F(1-v).
+\]
+The inputs from \cite[Theorem 4 and its proof]{Reflection} are
+\begin{align}
+  (-B)^{-1}&=\lambda e^{\ii b} A^2,&
+   A'/A&=-\lambda e^{\ii g},\label{inputs}\\
+ b&=(218-52\theta+48\theta^2)/341,&
+ g&=(-17-46\theta-10\theta^2)/341 .\notag
+\end{align}
+Here $B$ is the signed base elliptic gamma product of Paper~14.
+The known metric gives $|B|\in\overline\Q^\times$.
+The conjectured exact complex evaluation of $B$ is not used.
+
+\begin{theorem}\label{th:cubic}
+Assume \eqref{S}.
+\begin{enumerate}
+\item For every $(m,n)\in\Z^2\setminus\{(0,0)\}$ the smallest
+field of exponents for $|A|^m |A'|^n$ is $N$. The smallest one
+for $A'/A$ is $K$.
+\item For any subfield $H\subseteq E$ stable under complex
+conjugation, the pair $A,A'$ is algebraically independent
+over $\D_H$ if and only if $K\not\subseteq H$.
+In particular the independence holds for $H=\Q^{\mathrm{ab}}$.
+\item If $B$ is algebraic, or more generally if $B\in\D_\Q$,
+then $H(A)=H(A')=K$, and $A,A',\bar A,\overline{A'}$
+are algebraically independent over $\D_{\Q^{\mathrm{ab}}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The determinant of the $\theta,\theta^2$ coefficients of $b,g$
+is $8/341$. For any $c\in K\setminus\Q$ one has
+\begin{equation}\label{six}
+                      \Q(c-\bar c)=N .
+\end{equation}
+Indeed $K$ has prime degree so $c$ generates it. The cubic is
+irreducible by the rational root test and has discriminant $-31$,
+so the Galois group permutes the three conjugates as $S_3$.
+Their six ordered differences are distinct. A coincidence would
+either repeat a conjugate or put the three in arithmetic progression,
+with middle term $\operatorname{Tr}(c)/3\in\Q$.
+
+By \eqref{inputs}, the fourth power of $|A|^m|A'|^n$ is a
+nonzero algebraic multiple of $e^{\ii(c-\bar c)}$ for
+$c=-(m+n)b+2ng$. This $c$ is irrational by the determinant.
+Equation~\eqref{membership}, algebraic closure and \eqref{six}
+give the first assertion. The ratio uses $\Q(g)=K$ directly.
+
+For part 2, the ratio proves dependence if $K\subseteq H$.
+Otherwise $\D_H$ is closed under conjugation by its definition.
+Write $r=A'/A$. By \eqref{membership} this $r$ is transcendental
+over $\D_H$. We have
+\[
+             b-\bar b\notin H+\Q g+\Q\bar g .
+\]
+Indeed if $b-\bar b=h+u g+w\bar g$ for $h\in H$ and $u,w\in\Q$,
+subtract the conjugate to put $c-\bar c$ in $H$ with
+$c=2b-(u-w)g$. This contradicts \eqref{six}. By \eqref{rank}
+with the single logarithm $\ii$ and exponent field $H$,
+$|A|^4$ is therefore transcendental over $\D_H(r,\bar r)$.
+If $A,A'$ were dependent then $A$ would be algebraic over
+$\D_H(r)$, since $\D_H(A,A')=\D_H(A,r)$. Conjugating would
+make $|A|^4$ algebraic over $\D_H(r,\bar r)$, a contradiction.
+
+Finally $K$ is nonnormal, so $K\not\subseteq\Q^{\mathrm{ab}}$.
+If $B\in\D_\Q$, the exponents for $A^2$ and $(A')^2$ after
+removing factors in $\D_\Q^\times$ are $-b$ and $2g-b$.
+Each generates $K$, giving the two minimal fields.
+The four numbers $b,g,\bar b,\bar g$ are independent modulo
+$\Q^{\mathrm{ab}}$. Indeed a rational combination in that
+field lies in $N\cap\Q^{\mathrm{ab}}=\Q(\sqrt{-31})$.
+The alternating sum over $S_3$ vanishes on $K+\bar K$ since
+each summand field is fixed by a transposition. On the quadratic
+field this sum detects the coefficient of $\sqrt{-31}$, so
+the combination is rational. Now $K\cap\bar K=\Q$ and the
+determinant force every coefficient to vanish. Apply
+\eqref{rank} to the two exponents and the negatives of their
+conjugates. Passing from the squares to the values proves
+part 3.
+\end{proof}
+
+\begin{corollary}\label{angles}
+Assume \eqref{S}. Put $K_0=\Q(\theta^*)$, the real cubic
+subfield of $N$. For $z=A'/A$ the least exponent fields of
+$z$, its phase and its modulus are respectively
+\[
+        H(z)=K,\qquad H(z/|z|)=K_0,\qquad H(|z|)=N .
+\]
+The three fields $\D_K,\D_{\bar K},\D_{K_0}$ are pairwise
+linearly disjoint over $\D_\Q$, yet fail joint disjointness.
+If $B\in\D_\Q$, the displayed formulas hold for every
+$z=A^m(A')^n$ with $(m,n)\ne(0,0)$.
+\end{corollary}
+\begin{proof}
+In each case $z^2=d e^{\ii c}$ with $d\in\D_\Q^\times$ and
+$c\in K\setminus\Q$. For the ratio take $c=2g$ by
+\eqref{inputs}. For the general monomial under the additional
+hypothesis take $c=-(m+n)b+2ng$. Thus
+\[
+    (z/|z|)^4=(d/\bar d)e^{\ii(c+\bar c)},\qquad
+    |z|^4=d\bar d\, e^{\ii(c-\bar c)} .
+\]
+Use \eqref{membership}, \eqref{six} and
+$c+\bar c=\operatorname{Tr}(c)-c^*$, which generates $K_0$.
+Finally each pair of cubic fields intersects in $\Q$ while
+$\theta+\bar\theta+\theta^*=0$. Apply
+Theorem~\ref{th:closure}, part 2.
+\end{proof}
+
+For example, even over the compositum of these three fields
+of operations all $p^{\sqrt{-31}}$ for rational primes $p$ are
+algebraically independent. Indeed the alternating sum kills
+$K+\bar K+K_0$ and is nonzero on $\sqrt{-31}$. Apply
+\eqref{rank} to finite lists of real prime logarithms.
+
+\begin{corollary}\label{desc}
+Assume \eqref{S}. For any $m,n\in\Z$ with $m+n\ne0$, one has
+\[
+  A^m(A')^n\in\D_K
+      \quad\Longleftrightarrow\quad B\in\D_K
+      \quad\Longleftrightarrow\quad B\in\D_\Q .
+\]
+More generally, if $B\in\D_E$, then its least exponent field is
+stable under conjugation. It equals $\Q$ if it lies in any
+$H\subseteq E$ with $H\cap\bar H=\Q$.
+\end{corollary}
+\begin{proof}
+Put $z=A^m(A')^n$. By \eqref{inputs},
+\[
+  z^2=(-\lambda)^{2n}(-\lambda B)^{-m-n}
+          \exp\big(\ii(2ng-(m+n)b)\big).
+\]
+Since $\D_K$ is algebraically closed, membership of $z$ is
+equivalent to that of $B$. For any exponent field $H$ we have
+$\overline{\D_H}=\D_{\bar H}$ directly from the operations.
+The metric gives $\bar B=|B|^2/B$ with $|B|^2$ algebraic and
+nonzero. Thus $B\in\D_H$ implies $B\in\D_{\bar H}$ and hence
+$B\in\D_{H\cap\bar H}$ by Theorem~\ref{th:closure}. Apply this first
+to $H=K$ and then to $H=H(B)$ when it exists.
+\end{proof}
+
+This descent uses the metric and gives an exact limitation on
+formulas built with cubic exponents. It leaves open whether
+$B$ belongs even to $\D_E$. Membership in $\D_\Q$ alone would
+not prove algebraicity. For instance $|B|e^i$ lies in $E$, has
+the same modulus and is transcendental by Lemma~\ref{base}.
+
+\paragraph{Ranks over all subfields of $N$.}
+Put $r=A'/A$ and $\rho=r/|r|$. Each entry is the transcendence
+degree of the indicated tuple over $\D_H$ under \eqref{S}.
+Only the last column assumes in addition $B\in\D_\Q$.
+\[
+\begin{array}{c|c|c|c}
+ H & (|A|,|A'|)&(|A|,|A'|,\rho)&
+       (A,A',\bar A,\overline{A'})\\\hline
+ \Q,\ \Q(\sqrt{-31}) &2&3&4\\
+ K,\ \bar K,\ K_0    &2&2&2\\
+ N                   &0&0&0
+\end{array}
+\]
+Indeed the successive exponent spans modulo rationals are
+\[
+ \langle b-\bar b,g-\bar g\rangle
+ \ \subset\
+ \langle b-\bar b,g-\bar g,g+\bar g\rangle
+ \ \subset\
+ \langle b,g,\bar b,\bar g\rangle .
+\]
+Apply \eqref{rank} with $t_1=\ii$. In the middle span each
+cubic subfield contributes one dimension modulo rationals,
+generated respectively by $g,\bar g,g+\bar g$. This follows
+by comparing coordinates in the last basis, since $K_0$
+is the fixed field of conjugation in $N$. The quadratic field
+contributes none by the alternating sum.
+The script \texttt{verify\_exponent\_fields.py} checks all six
+sets of rational ranks in the basis $1,x,x^2,y,xy,x^2y$ for
+$x=\theta$, $y=\bar\theta$. It checks the input arithmetic,
+independently of the transcendence argument.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Cheng} C.~Cheng, B.~Dietel, M.~Herblot, J.~Huang,
+H.~Krieger, D.~Marques, J.~Mason, M.~Mereb and S.~R.~Wilson,
+\href{https://arxiv.org/abs/0804.3550}{Some consequences of
+Schanuel's conjecture}.
+\bibitem{GK} F.~Gallinaro and J.~Kirby,
+\href{https://arxiv.org/abs/2304.06450}{Quasiminimality of
+complex powers}.
+\bibitem{Schanuel} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean}{Complex Schanuel bound},
+Lean source at commit \texttt{0a7d702ba75d}.
+\bibitem{Check} A.~Sutherland,
+\href{https://math.mit.edu/~drew/schanuel/\#schanuel}{Verification
+record and formal statement of the Schanuel challenge}, December 2026.
+\bibitem{Stacks} The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/00I8}{Valuation rings},
+Tag 00I8.
+\bibitem{Reflection} Paper~14, \emph{Reflection and finite identities
+for a cubic canonical product}, \texttt{pisot\_reflection.tex}.
+\end{thebibliography}
+\end{document}
