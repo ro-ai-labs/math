@@ -110,12 +110,15 @@ python3 -BO companions/verify_cubic_moments.py
 
 [Theorem 4](companions/split_reductions.pdf#page=4) shows that at least one seventh of those geometric branches miss the value one at every admissible prime. For all but finitely many admissible primes, the three multipliers vary independently through eleventh roots of unity. In each orbit of 1,331 branches, **at most four** can give one. [Theorem 5](companions/split_reductions.pdf#page=6) proves that four is sharp for the coefficient equation. It is unknown whether a branch orbit attains four.
 
-[Theorem 6](companions/split_reductions.pdf#page=8) follows three paths in the real cubic field to produce ramification after reduction. The genus divided by the degree grows at least logarithmically in the prime. For all but finitely many admissible primes the geometric gonality is at least 61.
+[Theorem 6](companions/split_reductions.pdf#page=8) follows three paths in the real cubic field to produce ramification after reduction. The genus divided by the degree grows at least logarithmically in the prime.
 
-The standard-library Python check includes a matrix of rank 257 and 1,650 parallel configurations. The C++17 check classifies 2,066,930 configurations after symmetry reduction. Neither check determines the finite exceptional set.
+[Theorem 7](companions/split_reductions.pdf#page=10) extends the ramification bound to every nontrivial intermediate cover. For a fixed $c>0$ and all sufficiently large admissible primes $p$, every map to the projective line of degree below $c\log p$ factors through the natural projection. The geometric gonality is at least $\min(d,c\log p)$ where $d$ is the projection degree, hence at least 1,331 eventually. Growth of $d$ remains open.
+
+The Python checks use only the standard library. They verify a matrix of rank 257, 1,650 parallel configurations and a unique minimum-cost determinant term for a second matrix of size 254. The C++17 check classifies 2,066,930 configurations after symmetry reduction. The finite exceptional sets are unspecified.
 
 ```bash
 python3 -IBO companions/verify_split_reductions.py
+python3 -IBO companions/verify_split_minor.py
 build_dir=$(mktemp -d)
 g++ -O3 -std=c++17 companions/verify_hit_bound.cpp -o "$build_dir/verify_hit_bound"
 "$build_dir/verify_hit_bound"

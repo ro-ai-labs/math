@@ -20,24 +20,17 @@
 \maketitle
 
 \begin{abstract}
-A positive-density set of split primes gives a finite algebraic
-description of every coefficient of the rational test series for
-the cubic gamma value modulo $p$. Over $\overline{\F}_p(Z)$ the reduction generates a
-Kummer extension of degree divisible by eleven. It has no pole
-or ramification above the evaluation point, yet averaging its
-values there gives $-5/11$ instead of the conjectural $1$.
-Outside finitely many exceptions the geometric Galois group
-contains a copy of $(\Z/11\Z)^3$. Of the
-$1331$ branches in each orbit, at most four can give one.
-We prove independence by a finite group ring calculation and
-the sharp four-point bound for the associated equation by
-eliminating six coefficients. The genus divided by the degree
-grows at least logarithmically in $p$, as seen by following
-three paths in the real embedding. At every admissible prime the
-original series has radius exactly one and its terms do not
-tend to zero at one. This rules out two direct
-local interpretations of the rational test. Its real value
-remains open.
+At split primes in a set of positive density, the rational test
+series for the cubic gamma value has algebraic reduction but
+diverges $p$-adically at one. The reduced curve is unramified
+over one. Its geometric branches there have mean $-5/11$.
+Outside finitely many exceptions the Galois group contains
+$(\Z/11\Z)^3$, and at most four branches in each orbit of
+$1331$ give the predicted value one. On every nontrivial
+intermediate cover the number of branch points grows at least
+logarithmically in $p$. We deduce geometric gonality at least
+$1331$ for sufficiently large primes. These local results
+leave the value of the convergent real series open.
 \end{abstract}
 
 \section{The test and the primes}
@@ -773,6 +766,262 @@ by $G$, which would force its degree to be at least $d$ if
 nonconstant.
 \end{proof}
 
+\section{Ramification in every quotient}
+
+We strengthen the gonality estimate by controlling cancellations.
+Individual branches gave the paths in Theorem~\ref{geometry}.
+A character instead involves all three recurrences and may have
+arbitrary order. Write $\pi:C_p\to\mathbf P^1$ for the original
+projection.
+
+\begin{theorem}\label{gonality}
+There is a constant $\epsilon>0$ such that at every sufficiently
+large admissible prime the following statements hold.
+\begin{enumerate}
+\item Every nontrivial intermediate cover of $\pi$ is ramified
+over at least $\epsilon\log p$ distinct points of the base.
+\item Every nonconstant map $C_p\to\mathbf P^1$ of degree less
+than $\epsilon(\log p)/2$ factors through $\pi$. In particular
+the geometric gonality is at least
+$\min(d,\epsilon(\log p)/2)$, hence at least $1331$ eventually.
+\end{enumerate}
+\end{theorem}
+
+This conclusion permits bounded degree $d$. It does not assert
+that the gonality tends to infinity. We first give a device for
+lifting a short list of coincidences from a residue field.
+
+\subsection*{Lifting a small support}
+
+Let $\mathcal T$ be a fixed finite family of affine maps
+$x\mapsto ax+b$ over $N$ with $a\ne0$, and $S$ a fixed
+finite subset of $N$. Reduce at a degree-one prime of $N$
+over $p$, excluding bad denominators and zero slopes.
+For $s$ distinct elements $z_1,\ldots,z_s$ of $\F_p$, consider
+all equalities among
+\[
+             T(z_j)\quad(T\in\mathcal T,\ 1\le j\le s)
+                    \quad\text{and the elements of } S .
+\]
+There is a constant $A>1$ depending only on the fixed data
+such that if $p>A^{s+1}$ these equalities lift simultaneously
+to $N$, with the chosen lifts integral at the given prime
+and reducing to the given elements. There are no extra
+equalities after lifting.
+
+Indeed join indices related by an equality. In each connected
+component, choose a root and a spanning tree. Express all its
+entries as affine functions of the root by following the tree.
+The maps used are drawn from the fixed finite set $T^{-1}T'$.
+The remaining equalities, including those with $S$, now have
+the form $aX+b=0$ on the root. All coefficients can be
+cleared to algebraic integers by a common denominator of size
+at most $B^{s+1}$ with all conjugates of the cleared coefficients
+bounded by $B^{s+1}$ for fixed $B$. For example, clear the fixed
+affine matrices by a common positive integer and multiply at most
+$s+1$ matrices before subtracting. A nonzero cleared coefficient
+or two by two minor therefore has absolute norm at most
+$A^{s+1}$ upon increasing $A$. None of these can reduce to zero.
+Thus any equation with zero slope is an identity. If some slope
+is nonzero, its unique root is integral at the prime and satisfies
+every equation, since the corresponding minors vanish. Otherwise
+any lift of the root works. Reduction rules out new coincidences.
+
+We will use this observation for finite sums of translated
+and dilated rows, keeping the coefficients in the original
+coefficient group. A row identity lifts when all coincidences
+of its arguments lift. The bound is uniform in the coefficients.
+
+\subsection*{A minor valid in every residual characteristic}
+
+Take the matrix \eqref{row} without the last three columns.
+It has a $254$ by $254$ minor $\Delta\in\Z[N^+]$ which is
+nonzero modulo every prime $\ell$. We give the certificate
+since a nonzero minor over $\Q$ alone would be insufficient.
+
+Order $\mathcal H$ lexicographically, take rows at each point
+in order $i=1,2,3$ when present, and number from zero. Delete
+rows
+\[
+           30,48,57,59,117,121,132,152,184,201 .
+\]
+To each entry $\pm[z]$ assign the cost
+\[
+ (-113,302,6,-351,-225,475)\cdot\operatorname{coord}(141z).
+\]
+Here we use the basis $(1,t,t^2,u,tu,t^2u)$ with
+$t=\theta_1,u=\theta_2$. The coordinates are integral since
+\[
+   141b_i=-95-50\theta_i-106\theta_i^2,\qquad
+   141d'_i=-31-46\theta_i+4\theta_i^2 .
+\]
+The cost is additive on products. The minimum cost of a
+determinant term is $-2544014$, attained exactly once.
+To check this, permute the rows as in
+\texttt{verify\_split\_minor.py}. For each occupied position
+of cost $c_{ij}$ the script verifies
+\[
+             c_{ij}-c_{ii}+v_i-v_j\ge0
+\]
+with integer potentials $v_j$. In a determinant term the
+potentials cancel, so only positions of equality can occur
+in a term of minimum cost. Of the $513$ such positions, the
+diagonal alone gives a permutation. Indeed, repeatedly selecting
+a row with a single remaining choice and removing that row
+and column exhausts the matrix. The unique term of least
+cost therefore has group ring coefficient $\pm1$.
+
+\subsection*{Eliminating two of the rows}
+
+Take any $h\in\Z^3$ giving a nontrivial character of $G$.
+Put $B=\sum h_i\nu_i$ as a rational row on $\F_p$.
+Its coefficients cannot all be integral. Otherwise the product
+$\prod\overline W_i^{h_i}$ would be rational by Lemma~\ref{product}.
+Fix a prime $\ell$ such that $B$ has nonempty support modulo
+$\Z_{(\ell)}$, and denote the size of this support by $s$.
+We claim that $s\gg\log p$ uniformly in $h,\ell$.
+
+Suppose $s$ is smaller than a sufficiently small constant times
+$\log p$. Then $\Delta B$ has nonempty support modulo
+$\Z_{(\ell)}$. Indeed multiply $B$ by a power of $\ell$ to
+keep just its highest denominator layer, identifying
+$\ell^{-1}\Z_{(\ell)}/\Z_{(\ell)}$ with $\F_\ell$.
+If $\Delta B$ vanished, the resulting nonzero row would be
+annihilated by $\Delta$ over $\F_\ell$. The small support
+observation for the translations in $\Delta$ lifts this
+identity to $N$. This is impossible in the group ring of a
+finitely generated additive subgroup of $N$ over $\F_\ell$,
+which is a Laurent polynomial ring.
+
+Apply the same elimination as in \eqref{row}, now in the
+rational group ring, keeping the error exactly. With
+$U_{i,s'}=h_i\sigma_{l_{s'}}\nu_i$ for $s'\in\mathcal H$,
+substitute
+\[
+           U_{3,s'}=\sigma_{l_{s'}}B-U_{1,s'}-U_{2,s'} .
+\]
+The right sides are sums of the fixed rows
+$h_i\sigma_{l_{s'}}R_i/11$ and, for $i=3$, integer combinations
+of affine images of $B$. Multiplying by the adjugate and taking
+$s'=0$ shows that each $F_i=\Delta h_i\nu_i$ has support of size
+$O(1+s)$ modulo $\Z_{(\ell)}$. For the third use
+$F_3=\Delta B-F_1-F_2$. At least one $F_i$ has nonempty
+support there.
+
+\subsection*{No short recurrence after clearing the minor}
+
+Fix such an $i$, and abbreviate $\sigma=\sigma_{q_i}$,
+$\Delta_j=\sigma^j\Delta$ and $F=F_i$.
+Equation \eqref{affine} gives
+\[
+  \Delta_1\Delta_3 F
+  -[b_i]\Delta\Delta_3\sigma F
+  -[d'_i]\Delta\Delta_1\sigma^3 F
+       =\Delta\Delta_1\Delta_3 h_i R_i/11.
+\]
+Again pass to the highest denominator layer of $F$ at $\ell$.
+More precisely let $a\ge1$ be the largest exponent with
+$\ell^a$ dividing one of its reduced denominators.
+Multiply by $\ell^a$ and reduce
+coefficients modulo $\ell$. The new row is nonzero and the
+right side has scalar $\rho=\ell^a h_i/11$ reduced modulo
+$\ell$, necessarily zero unless $\ell=11$ and $a=1$.
+
+All translations and dilations acting on the new row are from
+a fixed finite list. The possible right side has fixed finite
+support before reduction. Lift the entire identity at once
+using the small support observation. This is possible for all
+large $p$ with $s<c\log p$ by taking $c$ small enough, since
+the new row has at most $C(1+s)$ entries for a fixed $C$.
+The lifts lie in $\Gamma=D^{-1}\mathcal O_N$ for some positive
+integer $D$ which can depend on the lifts. Enlarge $D$ to
+include all the fixed arguments as well. This lattice is
+stable under $q_i^{\pm1}$, since $q_i$ is a unit.
+
+Let $F^*$ denote the lifted row. In the fraction field of
+the Laurent polynomial ring $\F_\ell[\Gamma]$ divide by
+$\Delta\Delta_1\Delta_3$ to obtain
+\begin{equation}\label{cleared}
+  A-[b_i]\sigma A-[d'_i]\sigma^3 A=\rho R_i,\qquad
+                  A=F^*/\Delta\ne0 .
+\end{equation}
+All the determinant factors here are nonzero by the certificate.
+In fact $A$ belongs to the Laurent polynomial ring. Every
+nonunit irreducible has infinite orbit under $\sigma$ up to
+associates. Otherwise the differences of its support points,
+a finite set containing a nonzero element, would be invariant
+under a positive power of $q_i$, which has infinite order.
+If $A$ had a pole along one such orbit, take the last pole in
+the forward direction. Three steps later only the third term
+on the left could have a pole. Its multiplier is a unit, so
+this contradicts \eqref{cleared}.
+
+Undo the affine change $Y_i$ on the finite row $A$.
+The result $J$ is nonzero and satisfies
+\[
+                 J-(T_0)_*J-(T_1)_*J=\rho\,(11P_i)
+\]
+with integral coefficients on the right reduced modulo
+$\ell$. Use the embedding of $N$ in which $\theta_i=\theta$
+is real and positive. The support of $J$ is real. In fact
+a point of greatest nonzero absolute imaginary part would
+give, by $T_1$, an uncancelled term beyond the imaginary
+range of both $J$ and $(T_0)_*J$.
+
+The right side is supported in $(0,1)$, since it vanishes
+unless $\ell=11$ and then the $22[v]$ term disappears.
+If the least support point $x$ of $J$ satisfies $x\le\theta$,
+then $T_1 x\le0$ is strictly less than both $x$ and $T_0 x$,
+an impossibility. If the greatest support point is larger
+than $x_*=\theta/(1-\theta^2)$, its $T_1$ image strictly exceeds
+both other maxima and is greater than one. Thus the support
+lies in $(\theta,x_*]$.
+
+For any support point $x$ strictly between $\theta$ and $x_*$,
+the equation at $qx>1$ forces another support point among
+$qx$ and $\theta+\theta^2x$. The latter lies strictly between
+$x$ and $x_*$. Once $x\ge1$ the first is impossible since
+$q>x_*$. In odd characteristic the endpoint $x_*$ cannot
+occur, as its two images coincide beyond $x_*$ with combined
+coefficient twice its coefficient. Strict increase now
+contradicts finiteness. In characteristic two the equation is
+homogeneous. Its least support point must be $1$, since for
+$x<1$ one has $T_1x<x$ and for $x>1$ both images exceed $x$.
+Iterating $x\mapsto\theta+\theta^2 x$ from one gives infinitely
+many distinct support points strictly below $x_*$.
+This final contradiction proves the claim $s\gg\log p$.
+
+\subsection*{From characters to maps of curves}
+
+Every character of $G$ is represented by some $h$ as above,
+by restriction from $\prod_i\mu_{n_i}$. Its nonintegral
+coefficients in $B$ give distinct base points where it is
+nontrivial on inertia. Indeed at $t^{-1}$ the valuation of
+$\prod\overline W_i^{h_i}$ relative to the base is the
+coefficient of $[t]$, and at infinity it is the coefficient
+of $[0]$ up to an integer. A nonintegral valuation forces
+ramification in the subfield generated by this product.
+Thus every nontrivial character detects at least
+$\epsilon\log p$ points for some uniform $\epsilon>0$.
+Taking a character of any nontrivial quotient proves part 1.
+
+Let $f$ be a nonconstant map of degree $m$ and $G_0$ its
+stabilizer. Put $D_0=|G/G_0|$ and suppose $D_0>1$.
+Sum the number of detected points over all nontrivial
+characters of this quotient. Where inertia has order $e_z$
+in the quotient, exactly $D_0(1-1/e_z)$ characters detect it.
+Consequently
+\[
+ (D_0-1)\epsilon\log p
+   \ \le\ \sum_z D_0(1-1/e_z)
+   \ \le\ 2(m/|G_0|)(D_0-1).
+\]
+For the last inequality, the middle sum counts fixed points of
+all nonidentity elements on $C_p/G_0$, with multiplicity across
+elements. The descended map has trivial stabilizer and degree
+$m/|G_0|$, so the diagonal argument of Theorem~\ref{geometry}
+applies to each translate. This proves part 2. \hfill$\square$
+
 \section{An explicit constraint on the branches at one}
 
 There is an additional simplification for individual branches.
@@ -803,19 +1052,22 @@ None of these finite characteristic assertions identifies a
 distinguished branch with the real evaluation of $D$.
 
 \section*{Reproduction}
-Run both checks from the directory of this manuscript.
+Run the three checks from the directory of this manuscript.
 \begin{verbatim}
 python3 -IBO verify_split_reductions.py
+python3 -IBO verify_split_minor.py
 g++ -O3 -std=c++17 verify_hit_bound.cpp -o /tmp/verify_hit_bound
 /tmp/verify_hit_bound
 \end{verbatim}
-The Python script uses only the standard library. It checks the
+Both Python scripts use only the standard library. The first checks the
 coefficient determinant and admissibility at $2017$, and the
 rational weight and branch identities separately at three smaller
 degree-one places. It verifies the rank over $\F_{11^3}$ and the
 $1650$ parallel configurations. The C++17 program checks the
-entire table of Theorem~\ref{th:full-hit}. Neither computation
-lists the finite exceptional set of Theorem~\ref{fraction}.
+entire table of Theorem~\ref{th:full-hit}. The second Python
+script verifies the unique minimum in the determinant for
+Theorem~\ref{gonality}. The computations do not list the
+finite exceptional sets.
 
 \begin{thebibliography}{1}
 \bibitem{Moments} \emph{One recurrence for a cubic gamma value
