@@ -83,6 +83,20 @@ The verifier uses NumPy and python-flint for the finite estimates, including all
 python3 -B companions/verify_angular_nonvanishing.py
 ```
 
+## Elliptic products for the missing angle
+
+[Elliptic products on a single curve for the complex cubic gamma phases](companions/elliptic_return.pdf) · [LaTeX source](companions/elliptic_return.tex)
+
+[Theorem 1](companions/elliptic_return.pdf#page=2) and [Theorem 4](companions/elliptic_return.pdf#page=5) recover both Lambert rectangles together at every level. The same elliptic curve and translation give the full complex product as a limit. At the base, the proposed algebraic identity is equivalent to a condition on which quadrants the resulting trace errors visit infinitely often.
+
+[Theorem 3](companions/elliptic_return.pdf#page=4) proves that the largest order for $M$ copies of the character in this family of integral lifts is $5+10v_{11}(M)$. [Section 7](companions/elliptic_return.pdf#page=8) accelerates convergence by taking successive eleventh roots. At the seventh return the first root step has relative error below $10^{-30}$ against the analytic target.
+
+[Theorem 5](companions/elliptic_return.pdf#page=6) proves differential algebraic independence across the tower as functions of the translation variable. Neither this result nor the finite precision comparisons settle the special value at $1/11$.
+
+```bash
+python3 -B companions/verify_elliptic_return.py
+```
+
 ## Continuation and the limits of the pointwise relations
 
 [Continuation of a cubic angular Dirichlet series and a pole in the odd twists](companions/lambert_continuation.pdf) · [LaTeX source](companions/lambert_continuation.tex)
