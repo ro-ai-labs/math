@@ -55,6 +55,23 @@ The python-flint 0.9.0 verifier checks the base and all three conductor-nine cla
 python3 -BO companions/verify_planar_phase.py
 ```
 
+## The base value and its exponential correction
+
+[Reflection and finite identities for a cubic canonical product](companions/pisot_reflection.pdf) · [LaTeX source](companions/pisot_reflection.tex)
+
+[Theorem 1](companions/pisot_reflection.pdf#page=1) normalizes the entire function by exact subdivision of its zeros and computes its reflection constant. Put $v=1/(1-\theta^5)$ and $b=(218-52\theta+48\theta^2)/341$. [Theorem 4](companions/pisot_reflection.pdf#page=4) reduces the 86 factors at the base to one value of the normalized function $F$,
+
+$$(-B)^{-1}=\theta^5\exp(\pi i b)F(v)^2.$$
+
+The moduli of $F(v)$ and $F(1-v)$ are multiplicatively independent modulo algebraic numbers. The proof uses the known base metric. If $e^{\pi i c}F(v)$ is algebraic for any $c$ in the cubic field, then $c=b/2$ modulo rational numbers. The algebraicity of the corrected value remains open.
+
+[Theorem 5](companions/pisot_reflection.pdf#page=6) determines the exact freedom left by the two functional equations on the tower. They allow independent phase changes in each bin when values are treated formally. The script for the base checks the integer identity and both scalar multipliers independently of the algorithm that generates the certificate.
+
+```bash
+python3 -IBO companions/verify_pisot_reflection.py
+python3 -BO companions/verify_planar_single.py
+```
+
 ## A single series for the base phase
 
 [A twisted Lambert series for the elliptic gamma product of discriminant $-31$](companions/lambert_reduction.pdf) · [LaTeX source](companions/lambert_reduction.tex)
