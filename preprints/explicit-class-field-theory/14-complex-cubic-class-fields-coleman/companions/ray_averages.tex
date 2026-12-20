@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
-\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[hmargin=0.95in,vmargin=0.86in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
 \usepackage[expansion=false]{microtype}
@@ -58,7 +58,11 @@ cutoff in terms of degree, discriminant and ideal norm. A deformation
 gives the distribution over all lifts of a division point, including
 the lifts with smaller denominators. A single holomorphic function
 on a torus with scale in the entire right half-plane realizes both
-specializations. In the complex cubic of discriminant $-31$ the
+specializations. For each real parameter $s\ge0$ a weighted
+mean over lifts preserves the corresponding values. For $s>0$
+any nonconstant system obeying this law forces growth in total
+variation of at least order $(\log X)^s$ through primes of norm
+up to $X$. In the complex cubic of discriminant $-31$ the
 calculation distinguishes all $162$ signed labels at level $27$.
 \end{abstract}
 
@@ -111,6 +115,10 @@ The Taylor coefficients in $w$ at zero at marked arguments belong
 to $K[s]$.
 \end{theorem}
 
+Theorem~\ref{weightedthm} recovers the first system by restricting
+the average to lifts of maximal denominator. Theorem~\ref{variation}
+shows that every nonconstant system satisfying the second
+averaging law is unbounded across the tower.
 On $A$ alone with positive signs, the labels at a fixed $\tm$
 all have image $[\tm]$ in $G_{\OO,\Sigma}$. Auxiliary tori
 allow the other ideal classes.
@@ -559,6 +567,152 @@ same function. The proof uses interpolation of an arithmetic
 array on $\Lambda$, with its entries supplied by finite local
 arithmetic.
 
+
+\section{Weighted lifts and an obstruction to bounded measures}\label{weightedlaw}
+The parameter $s$ has a probability interpretation on the entire
+nonnegative real axis. This leads to a limitation on \emph{any}
+system satisfying the division law. We keep $S$ fixed.
+
+\begin{theorem}\label{weightedthm}
+Let $s\ge0$. At a point of denominator $\tn$, give its $Q=\N\pp$
+lifts under $\pi_\pp$ the following probabilities.
+\begin{itemize}
+\item If $\pp\mid\tn$, use the uniform probability $1/Q$.
+\item Otherwise give each of the $Q-1$ lifts of denominator
+$\pp\tn$ probability $1/(Q-1+s)$ and the lift of denominator
+$\tn$ probability $s/(Q-1+s)$.
+\end{itemize}
+For every ideal, successive weighted lifting is independent
+of the prime ordering and its mean gives the downstairs
+value of $W(w,s)$ in torus notation. At $w=1$ the full label
+set gives a normal basis for every rational $s\ge0$.
+In particular at $s=0$ the same base function $\mathcal P$
+recovers all completely normal samples by restricting every
+fibre to lifts of maximal denominator.
+\end{theorem}
+\begin{proof}
+For a prime use the proof of Proposition~\ref{dist}, replacing
+the multiplier identity by
+\[
+   (Q-1)\left(1+s\,\frac{1-z}{Q-1}\right)+sz=Q-1+s.
+\]
+At rational $s\ge0$ the coefficients still transform by reciprocity,
+and the real part of each multiplier is at least one.
+For a fixed level even complete normality holds outside a finite
+exceptional set of rational parameters. Every intermediate basis
+determinant is polynomial in $s$ and nonzero at zero by
+\cite[Theorem~6]{Kernel}, and there are only finitely many subgroups.
+
+For any given final lift its intermediate points are determined
+by projection. At a prime $\pp$ occurring $e$ times, the valuation
+of the denominator increases by one at every step once positive.
+Other primes leave it unchanged. If initially zero and finally $k$
+then precisely the first $e-k$ steps at $\pp$ kept it zero.
+Thus the product of probabilities depends only on the two
+denominators and the ideal. This also proves the assertion at
+zero by the sign and covering argument of Section~5, using the
+weighted inner mean at $x/\beta_\xi$ and uniform outer sign mean.
+\end{proof}
+
+\subsection{Growth forced by the law}
+Consider arbitrary complex functions $f_{\tn}$ of signed ray
+labels, without any analytic hypotheses. Assume that for each
+$\pp$ the weighted lifting rule of Theorem~\ref{weightedthm}
+recovers $f_\tn$. In label language the generator lifts are
+uniform over the fibre of $G_{\pp\tn,S}\to G_{\tn,S}$. When
+$\pp\nmid\tn$ the extra lift has label $[\pp]^{-1}g$ at level
+$\tn$. This describes a process on labels alone. Write
+$\widehat f_\tn(\chi)$ for the uniform mean against
+$\overline{\chi(g)}$.
+
+\begin{theorem}\label{variation}
+Suppose $\widehat f_\tm(\chi)\ne0$ for some nontrivial character
+of $G_{\tm,S}$. Start uniformly at this level and lift successively
+through each $\pp\nmid\tm$ of norm at most $X$ once. Write
+$Z_X$ for the final function value at the resulting label and
+denominator. For the fixed parameter $s>0$ in the law we have
+\begin{align*}
+ \mathbb E|Z_X|
+ &\ge |\widehat f_\tm(\chi)|
+  \prod_{\substack{\pp\nmid\tm\\ Q\le X}}
+ \frac{s+(Q-1)|1+s(1-\chi(\pp)^{-1})/(Q-1)|}{Q-1+s}\\
+ &\sim c(\tm,\chi,s)\,|\widehat f_\tm(\chi)|\,(\log X)^s,
+             \qquad c(\tm,\chi,s)>0 .
+\end{align*}
+Here the asymptotic refers to the lower bound. Equality in the
+inequality is possible for a single character mode at every $X$.
+Consequently a nonconstant system cannot be bounded at all
+levels. Its compatible cylinder masses on this path space cannot
+come from a complex measure of finite total variation. At
+$s=0$ the system \eqref{weighted} is uniformly
+bounded by two.
+\end{theorem}
+\begin{proof}
+Averaging the law against $\overline{\chi}$ shows that the
+coefficient of the inflated character after adjoining a new prime
+is the old coefficient times
+$1+s(1-\chi(\pp)^{-1})/(Q-1)$. In fact, for the new label
+the uniform fibre average followed by the uniform mean below
+is the uniform mean above. The extra lift gives the original
+coefficient times $\chi(\pp)^{-1}$ by translation.
+
+Each prime is retained in the denominator independently with
+probability $(Q-1)/(Q-1+s)$. Conditional on the retained subset
+the label is uniform, since both uniform lifting and translation
+preserve uniformity. The conditional mean of the absolute value
+dominates the absolute Fourier coefficient at the inflated $\chi$.
+Taking expectation gives the product. For equality take just the
+$\chi$ term of \eqref{weighted} with coefficient one, setting it
+to zero on levels not carrying $\chi$. This satisfies the same
+law by the fibre calculation.
+
+The logarithm of each factor is
+$s(1-\Re\chi(\pp))/Q+O_s(Q^{-2})$. The Mertens theorem for
+Chebotarev sets \cite{AKK} in the abelian extension cut out by
+$\chi$ gives a sum $\log\log X+C+o(1)$ for $1/Q$ and a convergent
+sum for $\Re\chi(\pp)/Q$, by orthogonality. Exponentiating gives
+the stated asymptotic.
+
+Assign to each cylinder its probability times the current
+function value. These masses are consistent by the mean law.
+On the partition up to $X$ their absolute values sum to
+$\mathbb E|Z_X|$, precluding a finite total variation bound.
+Any system constant on each group separately must have the
+same constant throughout by the law and common refinement.
+The last bound follows from Lemma~\ref{rowproof}.
+In that case the cylinder masses do extend to a finite measure.
+The functional on locally constant functions has norm at most
+two and extends by density on the compact path space.
+\end{proof}
+
+This obstruction already applies to the ordinary division law
+$s=1$. It concerns simultaneous boundedness on the entire
+tower. Holomorphy at each positive scale is consistent with
+growth as the scales approach zero.
+
+\begin{corollary}\label{singular}
+For the single mode attaining equality, $|Z_X|/(\log X)^s$
+converges almost surely to a finite strictly positive limit.
+For any two distinct $s\ge0$ the lifting probabilities on
+infinite paths are mutually singular.
+\end{corollary}
+\begin{proof}
+The product of absolute multipliers over all primes in the
+theorem, divided by $(\log X)^s$, has a positive limit by the
+same logarithm estimate. For omitted primes the sum of $1/Q$
+has finite expectation, since omission has probability
+$s/(Q-1+s)$. Their product therefore converges almost surely
+to a positive finite number. Dividing by this product proves
+the first assertion.
+
+The number $N_X$ of omitted primes has expectation
+$s\log\log X+O_s(1)$ and variance at most its expectation by
+independence. Along $\log\log X=k^2$ Chebyshev's inequality
+and Borel--Cantelli give $N_X/\log\log X\to s$ almost surely.
+Monotonicity fills the gaps. The limiting statistic separates
+the probability laws, including $s=0$.
+\end{proof}
+
 \section{A cutoff before computing any ray groups}\label{sec:raycutoff}
 Use the cyclotomic list of \cite[\S2]{Kernel}, with no prescribed
 ordinary inputs at the front. Write $Y_j$ for the group generated
@@ -748,6 +902,22 @@ For the character of discriminant $-4$, the three lifts of $1/4$
 are $1/12,5/12,3/4$. Their values at $s=0$ are $1,1,-1$, of mean
 $1/3$ instead of $1$. At $s=1$ they are $2,2,-1$, of mean $1$.
 
+\paragraph{Exact weighted lift tests.}
+Run \texttt{python3 -IBO verify\_lift\_weights.py} in the same
+directory as \texttt{verify\_division\_law.py}. For $s=0,1/2,1,2$ the program
+compares the divisor sum from simultaneous unit fillings with the
+primitive Euler formula. On all $420$ points killed by $420$, the
+six primes $2,3,5,7,11,13$ and sixteen quadratic words give $161280$
+weighted identities. For lift degrees $6,12,18,8,35,44,77,225$ at
+six initial points, the test verifies $3072$ further identities and
+compares $528$ ordered lift laws with weights read directly from the
+final denominator. For the characters of discriminants $-4$ and $-3$,
+starting uniformly at exact denominator $4$ and $3$ respectively,
+it checks the first absolute moment at all four parameters, with
+squarefree lift degrees $1155$ and $770$. At $s=1/2$ the respective
+moments are $23/13$ and $1265/567$. The same answers hold separately
+for each starting label.
+
 \paragraph{A ball calculation of the theta extraction.}
 Run \texttt{python3 -BO verify\_ray\_theta.py} with
 \texttt{python-flint} 0.9.0. In the first sign mode, divided by
@@ -933,6 +1103,9 @@ at frequencies of conductor $d$ and zero elsewhere.
 
 \begin{thebibliography}{9}
 \raggedright
+\bibitem{AKK} S.~Arango-Pi\~neros, D.~Keliher and C.~Keyes,
+\href{https://arxiv.org/abs/2103.14747}{Mertens' theorem for
+Chebotarev sets}, 2021.
 \bibitem{DLMF} NIST,
 \href{https://dlmf.nist.gov/20.5.E3}{Digital Library of Mathematical
 Functions, Eq.~20.5.3}.

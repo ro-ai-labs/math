@@ -189,13 +189,16 @@ gp -fq companions/verify_cubic_full.gp
 
 [Theorem 1](companions/ray_averages.pdf#page=1) gives a holomorphic function on a torus at every scale with positive real part. At one parameter value the samples give the compatible generators above. At another, averaging over all lifts of a division point implements arithmetic Frobenius or reduction at common primes. The proof builds on [Howe, Huffman, Kohlmeyer and Kruer](https://hexagonmath.org/2612.02201v1). To get every label one uses the auxiliary ideal classes and signs. The averaging scale must work for all lifts.
 
-[Sections 2–4](companions/ray_averages.pdf#page=2) compute the coefficients by finite translations and local unit averages. All factors use the same replacement at each nonunit coordinate. This also recovers the earlier entire function without supplying a conductor table. [Proposition 7](companions/ray_averages.pdf#page=7) bounds the required prefix in terms of the base discriminant, degree and modulus norm. The bound is large. The calculation still uses cyclotomic inputs, ideal arithmetic and lattice interpolation. Its simultaneous image can be as large as a full ray group. The identification with cubic elliptic gamma values remains open.
+[Sections 2–4](companions/ray_averages.pdf#page=2) compute the coefficients by finite translations and local unit averages. All factors use the same replacement at each nonunit coordinate. This also recovers the earlier entire function without supplying a conductor table. [Proposition 10](companions/ray_averages.pdf#page=9) bounds the required prefix in terms of the base discriminant, degree and modulus norm. The bound is large. The calculation still uses cyclotomic inputs, ideal arithmetic and lattice interpolation. Its simultaneous image can be as large as a full ray group. The identification with cubic elliptic gamma values remains open.
 
-[Section 7](companions/ray_averages.pdf#page=8) checks the finite averages, 80,640 division identities and all 162 signed labels at level 27 over the discriminant $-31$ cubic. The theta check uses python-flint 0.9.0 for rigorous bounds on one quadratic mode. The other scripts need only the standard library.
+[Theorem 7](companions/ray_averages.pdf#page=7) gives a family of probability laws on lifts. Weight zero restricts to maximal denominators and weight one averages all lifts equally. [Theorem 8 and Corollary 9](companions/ray_averages.pdf#page=8) give a limitation for every positive weight $s$. For any nonconstant system satisfying the law, starting uniformly at a suitable level, the expected absolute value grows at least as fast as $(\log X)^s$ on adjoining primes of norm up to $X$ away from that level. A single character attains this rate. Different parameters give mutually singular probability laws.
+
+[Section 8](companions/ray_averages.pdf#page=10) checks the finite averages, 80,640 ordinary and 164,352 weighted division identities and all 162 signed labels at level 27 over the discriminant $-31$ cubic. The theta check uses python-flint 0.9.0 for rigorous bounds on one quadratic mode. The other scripts need only the standard library.
 
 ```bash
 python3 -IBO companions/verify_ray_averages.py
 python3 -IBO companions/verify_division_law.py
+python3 -IBO companions/verify_lift_weights.py
 python3 -BO companions/verify_ray_theta.py
 python3 -IBO companions/verify_cubic_means.py
 ```
