@@ -97,6 +97,18 @@ python3 -B companions/verify_hecke_slit.py
 python3 -B companions/verify_hecke_odd.py
 ```
 
+## A zeta derivative that fixes the square-root signs
+
+[A single zeta derivative for cubic gamma products and their compatible square roots](companions/slit_derivative.pdf) · [LaTeX source](companions/slit_derivative.tex)
+
+Moving the argument cut to the segment for $1+\theta$ keeps every contributing ideal off the cut. [Theorem 2](companions/slit_derivative.pdf#page=2) gives an entire series over ideals for each norm class, zero at every nonpositive integer. Exponentiating its derivative at zero gives the complex gamma product. Taking half the derivative before exponentiating gives its compatible square root with the sign fixed. A single integer cone sum accounts for the change in logarithm. [Corollary 6](companions/slit_derivative.pdf#page=6) covers the base by omitting just the prime $(1+\theta)$.
+
+[Corollary 4](companions/slit_derivative.pdf#page=4) shows that the translated spectral series is entire and all its strictly negative even values vanish. Algebraicity of the exponentiated derivatives remains open. The verifier compares two cone computations and checks the signs independently by Bernoulli corrections at 13 and 17 through conductor 81.
+
+```bash
+python3 -B companions/verify_slit_derivative.py
+```
+
 ## Bernoulli corrections to the cubic gamma products
 
 [Bernoulli corrections to cubic elliptic gamma products](companions/bernoulli_defect.pdf) · [LaTeX source](companions/bernoulli_defect.tex)
