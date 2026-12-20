@@ -59,8 +59,14 @@ python3 -IBO companions/verify_lambert_symbols.py
 
 [Theorem 1](companions/lambert_ideals.pdf#page=1) separates the known absolute value from a weighted sum over ideals. Changing summation order contributes exactly two thirds of the argument of the fundamental unit. The weighted series has sharp ordinary and absolute convergence thresholds $2/3$ and $1$ for individual ideals. The finite check compares the orbit calculation for 3,453 ideals with counts from the Euler factors through norm 8,000.
 
+[Theorem 4](companions/lambert_ideals.pdf#page=6) recovers every positive layer by twisting the same ideal sum with even Dirichlet characters. An explicit cubic Gauss sum supplies the factor, and a second correction vanishes at conductor 9 and is nonzero for every primitive twist thereafter.
+
+[Corollary 6](companions/lambert_ideals.pdf#page=9) gives a necessary condition for the proposed class-field construction. If all the ratios between entries above the same lower index lie in $K^{\rm ab}$, every primitive angular value $Z_\lambda(1)/\pi^2$ at that level is transcendental. Independently of this hypothesis, rigorous bounds give $1.48<|Z_\lambda(1)|<3.48$ for all 26 primitive even characters through conductor 81. These bounds use the rapidly converging logarithm series. The separate ideal check truncates at norm 8,000 and does not bound the missing ideal tail.
+
 ```bash
 python3 -BO companions/verify_lambert_ideals.py
+python3 -B companions/verify_lambert_twists.py
+python3 -B companions/verify_wall_units.py --full
 ```
 
 ## Bernoulli corrections to the cubic gamma products

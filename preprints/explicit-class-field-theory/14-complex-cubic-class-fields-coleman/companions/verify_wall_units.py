@@ -228,12 +228,44 @@ def candidates(t, radical):
     return values
 
 
+def angular_bounds(t, R, logs):
+    """Enclose |Z_lambda(1)| using Theorem 4, independently of ideal cutoffs."""
+    m = R//3
+    labels = {s*pow(2, j, R) % R: j for j in range(m) for s in (-1, 1)}
+    steps = [0]*m
+    for w in labels:
+        value = 1+sum(1 if h in SQUARES else -1
+                      for h in range(1, 11) if h*R+11*w > 11*R)
+        steps[labels[(11*w)**3 % R]] += value
+    if R >= 27:
+        pair = tuple(steps[labels[(11*v)**3 % R]] for v in (1, 1+m//3))
+        require(pair == {27: (0, -2), 81: (2, -2)}[R], "step pair")
+    angles = [z.imag-2*t.arg()*d/3 for z, d in zip(logs, steps)]
+    bounds = []
+    for k in range(m):
+        if k % 3:
+            z = sum((acb(2*k*j)/m).exp_pi_i()*a for j, a in enumerate(angles))
+            value = abs(z)*2*arb.pi()**2/arb(341*R**3).sqrt()
+            require(148 < 100*value < 348, ("angular value", R, k, value))
+            bounds.append(value)
+    require(len(bounds) == 2*m//3, "primitive count")
+    print(f"PASS R={R}, 1.48 < |Z(1)| < 3.48 for {len(bounds)} primitive twists.")
+
+
+def residue_test():
+    require(all(67 % d for d in range(2, 9)), "prime 67")
+    roots = [x for x in range(67) if (x**3+x-1) % 67 == 0]
+    require(roots == [4, 9, 54] and [pow(x, 22, 67) for x in roots] == [29, 1, 37],
+            "noncube ratios at 67")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="include conductor 81")
     args = parser.parse_args()
     winding()
     base_corrections()
+    residue_test()
     r, t, radical = cubic_roots_D31(140)
     require(r.lower()**3+r.lower() < 1 < r.upper()**3+r.upper(), "real bracket")
     u = (t+t*t+radical)/2
@@ -250,6 +282,7 @@ def main():
         for j, sign in enumerate(prior_signs):
             require(prod(signs[j::len(prior_signs)]) == sign, ("sign norm", R, j))
         logs = logarithms(t, R)
+        angular_bounds(t, R, logs)
         for j, log in enumerate(logs):
             predicted = prod(top[j::len(logs)])
             require(abs(log.exp()/predicted**2-1) < tol, ("complex value", R, j))

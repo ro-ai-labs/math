@@ -35,8 +35,13 @@ The other gives an unbounded weight. Switching the summation order
 introduces a correction of two thirds of the argument of a fundamental
 unit. The weighted Dirichlet series converges for $\Re s>2/3$,
 with absolute convergence for $\Re s>1$. Both thresholds are sharp for
-summation over individual ideals. The phase formula is analytic and
-leaves its proposed algebraic evaluation open.
+summation over individual ideals. The same weight gives the angles
+throughout the cyclotomic tower by twisting with primitive characters.
+The correction vanishes at conductor nine and is nonzero for every
+primitive twist thereafter. Abelian algebraicity of the relative products would force
+nonvanishing of every primitive angular twist. We verify
+nonvanishing through conductor $81$. The proposed algebraic
+evaluations remain open.
 \end{abstract}
 
 \section{The formula}
@@ -408,7 +413,361 @@ as a finite linear combination of unitary Hecke characters.
 This is a restriction on such a representation of the summands.
 It does not exclude identities among the resulting special values.
 
+\section{All cyclotomic twists of the angle}\label{sec:all}
+
+We now keep the same weight $W$ on ideals and vary the conductor.
+Write $Q=3^k$, $k\ge2$, $m=Q/3$. Let $\lambda$ be a primitive
+even Dirichlet character modulo $Q$, extended by zero on nonunits.
+For a vector $F$ indexed by $j\bmod m$ use the transform
+\[
+           [F]_\lambda=\sum_{j=0}^{m-1}\lambda(2)^j F_j.
+\]
+Let $D_Q=(D_{Q,j})_j$ be the vector in \cite[Theorem 1]{Wall}.
+Here $D_Q$ consists of the logarithms given by the series, with no
+reduction of their imaginary parts modulo $2\pi$. Put
+\begin{align*}
+ L_\lambda(s)&=\sum_{\A}
+       \frac{\eta(\A)\bar\lambda(\N\A)}{(\N\A)^s},&
+ Z_\lambda(s)&=\sum_{\A}
+       \frac{\eta(\A)\bar\lambda(\N\A) W(\A)}{(\N\A)^s},\\
+ e(x)&=\exp(2\pi i x),&
+ g_Q(\lambda)&=\sum_{v\bmod Q}\lambda(v)e(v/Q).
+\end{align*}
+Define the real step function $M(x)$ and the two factors by
+\begin{align*}
+ M(x)&=\sum_{h=1}^{10}\chi(h)\left(\tfrac12-\{x+h/11\}\right),\\
+ c_\lambda&=\sum_{w\bmod Q}\lambda((11w)^3) M(w/Q),\qquad
+ G_\lambda=(-1)^k\lambda(341)g_Q(\lambda)^3 .
+\end{align*}
+At the arguments in use $M(x)=1+\sum_{h>11(1-x)}\chi(h)$
+for $0\le x<1$ and $1\le h\le10$ in the sum.
+
+\begin{theorem}\label{th:twist}
+For every such $\lambda$ we have
+\begin{align}
+  [\Re D_Q]_\lambda&=
+      \frac{\sqrt{341}}{4\pi^2}G_\lambda L_\lambda(1),\notag\\
+  [\Im D_Q]_\lambda&=
+      \frac{2\psi}{3}c_\lambda
+       -\frac{\sqrt{341}}{2\pi^2}G_\lambda Z_\lambda(1).
+       \label{eq:phase-twist}
+\end{align}
+Both series have truncation error $O_Q(X^{-1/3}\log^2(2X))$
+at one. The two sharp abscissae for $Z$ in Theorem~\ref{main}
+also hold for $Z_\lambda$. We have $|G_\lambda|=Q^{3/2}$.
+The term $c_\lambda$ vanishes for $Q=9$ and is nonzero for
+every primitive even $\lambda$ at $Q\ge27$.
+\end{theorem}
+
+Only primitive twists are required. Indeed each nontrivial
+character on $(\Z/Q\Z)^\times/\{\pm1\}$ comes from a primitive
+character at some level $3^a$ with $2\le a\le k$. The logarithmic
+projection in \cite[Theorem 1]{Wall} gives the same transform there.
+The trivial transform is $4D-2\pi i$. Hence ordinary finite Fourier
+inversion recovers all entries of $D_Q$. In particular, the second
+line of \eqref{eq:phase-twist} separates the remaining analytic
+problem from the Hecke $L$-values that give the absolute values.
+
+\subsection*{The cubic Gauss sum}
+
+Use $L=\OO_K$ and $\Delta=11/(2+\theta)=5-2\theta+\theta^2$
+in the following finite calculation.
+\begin{lemma}\label{lem:cubic-gauss}
+Write $e_Q(x)=\exp(2\pi i x/Q)$.
+For $y=a+(2-\theta)b+w\Delta$ one has
+\[
+ G_\lambda=\lambda(11)\sum_{a,b,w\bmod Q}
+       \lambda(\mathrm N y)e_Q(w)
+   =(-1)^k\lambda(341)g_Q(\lambda)^3 .
+\]
+\end{lemma}
+\begin{proof}
+Put $f(X)=X^3+X-1$. The indicated coordinates are unimodular and
+$w=[y]_{\theta^2}=\operatorname{Tr}(y/f'(\theta))$ by Lagrange
+interpolation. Equivalently, on writing $x=(2+\theta)y$,
+the trace coefficient is $1/((2+\theta)f'(\theta))$ and
+$\lambda(11)\lambda(\mathrm N y)=\lambda(\mathrm N x)$.
+Since $\mathrm N f'(\theta)=31$, substitution of
+$y=f'(\theta)z$ gives an outside factor $\lambda(341)$ and
+leaves the additive character $e_Q(\operatorname{Tr}z)$.
+
+Set $A=\Z/Q\Z$. The factorization
+$f\equiv(X+1)(X^2-X-1)\bmod3$ lifts to give
+$L/QL\simeq A\times A[i]$, $i^2=-1$.
+Indeed the discriminant of the quadratic factor is a unit
+congruent to $-1$ modulo three, hence minus a square by Hensel.
+The linear factor contributes $g_Q(\lambda)$. Compare the
+quadratic factor with the split one by putting
+\[
+ S_\pm=\sum_{x,y\in A}\lambda(x^2\pm y^2)e_Q(2x).
+\]
+We need $S_+$, whereas $S_-=g_Q(\lambda)^2$ by the invertible
+change of coordinates $x+y,x-y$.
+
+Translation of $y$ by $Q/3$ kills the sum on $3\nmid y$.
+Indeed on each orbit with unit norm the multiplier is
+$\lambda(1\pm(2y/(x^2\pm y^2))Q/3)$, nontrivial by primitivity.
+For the remaining terms $x$ is a unit. Set $y=xz$ to obtain
+\[
+ S_\pm=\left(\sum_{x\in A^\times}\lambda(x)^2e_Q(2x)\right)
+              \sum_{z\in3A}\lambda(1\pm z^2).
+\]
+In the last sum, if $v_3(z)=j$ and $2j<k-1$, translation
+by $3^{k-1-j}$ preserves $z/3^j\bmod3$ and multiplies the
+summand by $\lambda(1\pm 2(z/3^j)Q/3)\ne1$. Only the central
+terms remain. For $k=2t$ both sums over $z$ equal $3^t$.
+For $k=2t+1$ they equal $3^t(1+2\omega^{\pm1})$, with
+$\omega=\lambda(1+Q/3)$ a primitive cube root of unity.
+These last two values are negatives of each other, proving
+$S_+=(-1)^k S_-$.
+\end{proof}
+
+For $y=a+(2-\theta)b+w\Delta$ define
+\[
+  B(n,l,h)=\sum_{a,b,w\bmod Q}\lambda(11\N y)
+                  e_Q(nw-la-hb).
+\]
+In coordinates \eqref{coords}, $nw-la-hb=\Tr(\alpha y/f'(\theta))$
+by taking the $\theta^2$ coefficient. Hence
+\begin{equation}\label{eq:B}
+              B(n,l,h)=G_\lambda\bar\lambda(P(n,l,h)).
+\end{equation}
+For a unit $\alpha$ modulo $3$ substitute $\alpha y$ for $y$.
+Otherwise choose $z\bmod3L$ supported on a residue field
+factor where $\alpha$ vanishes and with nonzero trace modulo three.
+Multiplication of $y$ by $1+(Q/3)z$ preserves the additive
+phase and multiplies the weight by the nontrivial scalar
+$\lambda(1+(Q/3)\Tr z)$, giving zero.
+The same primitive character argument in one variable and
+Parseval give $|g_Q(\lambda)|^2=Q$.
+
+\subsection*{Fourier expansion of the two rectangles}
+
+Set
+\begin{align*}
+ C_\lambda&=\frac1{Q^2}\sum_{n\ge1}\frac{\chi(n)}n
+       \sum_{l,h\bmod Q} B(n,l,h)
+        \cot\frac{\pi(l+n\tau)}{Q}\cot\frac{\pi(h+n\sigma)}{Q},\\
+ H_\lambda&=\sum_{n\ge1}\frac{\chi(n)}n A(n),\qquad
+ A(n)=\frac{1}{Q^2}\sum_{l,h\bmod Q}B(n,l,h)
+     =\sum_{w\bmod Q}\lambda((11w)^3)e_Q(nw).
+\end{align*}
+Both series converge. Indeed the cotangents tend to $-i$
+exponentially, and multiplying any $Q$-periodic sequence by
+$\chi(n)$ gives mean zero by coprimality. We claim
+\begin{equation}\label{eq:cot}
+             [D_Q]_\lambda=\frac{i\sqrt{11}}2(C_\lambda+H_\lambda).
+\end{equation}
+Indeed the two exponential numerators in \cite[(1)]{Wall}
+give the two rectangles of Section~7 there. The second uses
+$y\mapsto-y$ and hence evenness of $\lambda$.
+Expanding the two geometric denominators gives $a>0,b\ge0$
+and $a\ge0,b>0$ with weight
+$\sum_w\lambda(11\N y)e_Q(nw)$. Fourier inversion in $a,b$
+replaces this weight by $Q^{-2}\sum_{l,h} B(n,l,h)e_Q(la+hb)$.
+For $u=(l+n\tau)/Q$, $v=(h+n\sigma)/Q$ the two quadrant sums
+of $e(au+bv)$ give
+\[
+  \frac{e(u)+e(v)}{(1-e(u))(1-e(v))}
+                  =-\frac{1+\cot(\pi u)\cot(\pi v)}2 .
+\]
+This proves \eqref{eq:cot} term by term in $n$.
+
+The Fourier series of $1/2-\{x\}$ off the integers and the
+quadratic Gauss sum give
+\[
+ M(w/Q)=\frac{\sqrt{11}}\pi\sum_{n\ge1}
+                     \frac{\chi(n)}n\cos(2\pi nw/Q).
+\]
+Since $w$ and $-w$ have equal weights,
+$H_\lambda=\pi c_\lambda/\sqrt{11}$.
+For $k=2$, $\lambda^3$ is trivial on units, so
+$A(n)=9\ind_{9\mid n}-3\ind_{3\mid n}$. The terms cancel in
+$H_\lambda$ because $\chi(3)=1$. For $k\ge3$ let $\mu$ be the
+primitive character inducing $\lambda^3$, of conductor $Q/3$
+since $\lambda$ has order $3^{k-1}$. Summing over the three
+lifts of $w\bmod Q/3$ gives
+\[
+ H_\lambda=\lambda(11)^3 g_{Q/3}(\mu)L(1,\chi\bar\mu)\ne0
+\]
+by Dirichlet nonvanishing. This proves the claimed dichotomy.
+
+\subsection*{A periodic weight in the change of order}
+
+Define $C_{\lambda,X}$ by inserting $B(n,l,h)$ in the sum
+defining $C_X$. We prove
+\begin{equation}\label{eq:periodic}
+ C_{\lambda,X}=C_\lambda+
+      \left(1-\frac{4\psi}{3\pi}\right)H_\lambda+
+                          O_Q(X^{-1/3}\log^2(2X)).
+\end{equation}
+Use the notation of Lemma~\ref{defect}, including
+$R=(X/11)^{1/3}$, independent of the fixed conductor $Q$.
+For fixed $l,h$, the partial sums of $\chi(n)B(n,l,h)$ are
+$O_Q(1)$ by periodicity and coprimality. Thus all the dyadic
+estimates leading to \eqref{split} apply unchanged up to
+constants depending on $Q$. In the first sum over $V$, split
+$l,h$ into residue classes modulo $Q$. For $w=\tau,\sigma$
+the symmetric partial fractions in a residue class $a$ have limit
+\[
+  \lim_{R\to\infty}
+     \sum_{\substack{|l|\le R\\l\equiv a\bmod Q}}\frac1{l+nw}
+             =\frac{\pi}{Q}\cot\frac{\pi(a+nw)}{Q}.
+\]
+The same error and derivative estimates used after \eqref{split}
+hold with constants depending on $Q$. Pair $a+Qj$ and $a-Qj$,
+using $0\le a<Q$. For $j\ge2$ the paired denominator has
+modulus $\gg_Q j^2+n^2$, and the possible unmatched endpoint
+costs $O_Q(1/(R+n))$ with derivative $O_Q(1/(R+n)^2)$.
+Partial summation therefore gives $\pi^2 C_\lambda$ for the
+first term, up to $O_Q(R^{-1}\log(2R))$.
+
+In the second term the coefficient of $g(J_0-V)$ is the
+periodic function
+\[
+             F(l,h)=\sum_{n\ge1}\chi(n) B(n,l,h)/n
+\]
+of mean $H_\lambda$ over $l,h\bmod Q$. Its nonconstant
+Fourier modes cost $O_Q(R^{-1}\log(2R))$ in total.
+To see this, use boxes of scales $T\ge U$ for the larger and
+smaller absolute coordinates, splitting by signs and which is
+larger. Omit both axes since $g$ vanishes there.
+On the support of $J_0-V$, $T\gg R$, and the larger absolute
+coordinate is confined to $O(U)$ possible integers uniformly
+in the smaller one. Indeed its cube is within $O(UT^2)$
+of $R^3$ by the binary form estimate of Lemma~\ref{defect}.
+For a mode nontrivial in the larger variable, sum over that
+variable first. Each slice consists of boundedly many intervals,
+by the cubic inequalities, so partial summation costs
+$O_Q(1/(TU))$ per slice. There are $O(U)$ slices.
+If the mode is nontrivial only in the smaller variable, sum
+there first. The same slice bound applies and the confinement
+just proved gives $O(U)$ slices again. Summing $O_Q(1/T)$ per
+box proves the estimate. The constant mode contributes
+$H_\lambda E_R$, proving \eqref{eq:periodic}.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:twist}]
+By \eqref{eq:B} and evenness of $\lambda$, every unit orbit
+in \eqref{ideal} acquires exactly the factor
+$G_\lambda\bar\lambda(\N\A)$. Consequently
+\[
+ C_{\lambda,X}=-\frac{\sqrt{31}}{\pi^2}G_\lambda
+     \sum_{\N\A\le X}\frac{\eta(\A)\bar\lambda(\N\A)}{\N\A}
+                          \left(W(\A)+\frac i2\right).
+\]
+Since $G_{\bar\lambda}=\overline{G_\lambda}$ and
+$c_{\bar\lambda}=\overline{c_\lambda}$, apply the same formula
+to $\bar\lambda$ and conjugate. Addition and subtraction of
+the two cutoff identities separate the two limits, with the
+stated errors by \eqref{eq:periodic}. Inserting them into
+\eqref{eq:cot} gives precisely \eqref{eq:phase-twist} since
+$\sqrt{11}(4\psi/(3\pi))H_\lambda/2=2\psi c_\lambda/3$.
+Partial summation and the absolute estimates carry over from
+Theorem~\ref{main}. For sharpness restrict the examples
+$\alpha_m$ there to $3\mid m$, so that their norms are units
+at three. The twist has modulus one on this subsequence.
+\end{proof}
+
+\subsection*{A nonvanishing test for abelian values}
+
+The angle formula has an arithmetic consequence even without
+a specified Galois action on the entries. Put $s=m/3$ and
+$A_j=\exp D_{Q,j}$. Denote by $K^{\rm ab}$ the maximal abelian
+extension of $K$ in $\mathbb C$.
+
+\begin{corollary}\label{cor:test}
+If $A_j/A_{j+s}\in K^{\rm ab}$ for all $j$, then
+$Z_\lambda(1)/\pi^2$ is transcendental for every primitive even
+$\lambda$ modulo $Q$. In particular, a zero for any one such
+twist would rule out abelian algebraicity of the entire vector.
+Unconditionally,
+\[
+                 1.48<|Z_\lambda(1)|<3.48
+               \qquad(Q=9,27,81)
+\]
+for all $26$ primitive even characters at these conductors.
+\end{corollary}
+\begin{proof}
+The finite bounds follow from \eqref{eq:phase-twist} by the
+ball calculation below. To prove the implication define integers
+\[
+ d_j=\sum_{\substack{w\bmod Q\\(11w)^3\equiv\pm2^j\bmod Q}}M(w/Q),
+ \qquad [d]_\lambda=c_\lambda,
+ \qquad t_j=\Im D_{Q,j}-\tfrac23\psi d_j .
+\]
+Then $[t]_\lambda=-\sqrt{341}G_\lambda Z_\lambda(1)/(2\pi^2)$
+by \eqref{eq:phase-twist}.
+Let $N$ be the splitting field of $f$ and set $a=\theta/\bar\theta$.
+Under the hypothesis, for $x_j=A_j/A_{j+s}$ the number
+$x_j/\bar x_j$ lies in $N^{\rm ab}$. Indeed an abelian extension
+of $K$ and its complex conjugate both become abelian over $N$.
+The numbers $u_j=6i(t_j-t_{j+s})$ are logarithms of algebraic
+numbers, since
+\[
+             \exp u_j=(x_j/\bar x_j)^3 a^{-2(d_j-d_{j+s})}.
+\]
+Suppose $Z_\lambda(1)/\pi^2$ is algebraic. Then
+$[u]_\lambda=6i(1-\lambda(2)^{-s})[t]_\lambda$ is algebraic.
+Expand the $u_j$ in a rational basis of their span chosen
+among them. By Baker's theorem \cite{Baker}, the basis elements
+and $1$ are independent over $\overline{\Q}$. Thus $[u]_\lambda=0$
+and each rational coefficient vector has zero transform.
+Each corresponding polynomial of degree less than $m$ is
+divisible by $\Phi_m(X)=1+X^s+X^{2s}$ since $\lambda(2)$
+has order $m$. Therefore $u_j=u_{j+s}=u_{j+2s}$. Their sum
+is zero by definition, giving $t_j=t_{j+s}$ for every $j$.
+For $Q=9$ this contradicts the finite nonvanishing bound.
+
+For $Q\ge27$ we exhibit a pair of indices in one such triple
+with $d_j-d_{j'}$ prime to three. If $v$ is a unit modulo
+$m$, let $j(v)$ be specified by
+$(11v)^3\equiv\pm2^{j(v)}\bmod Q$. Its fibre among units
+modulo $Q$ consists of the six lifts of $\pm v$ modulo $m$,
+by cyclicity. The cosine series for $M$ gives
+$\sum_{b=0}^2 M((x+b)/3)=M(x)$ at the arguments in use since
+$\chi(3)=1$. Hence $d_{j(v)}=2M(v/m)$.
+The classes $v=1,1+s$ give distinct indices equal modulo $s$
+since $v_3((1+s)^3-1)=k-1$. Direct evaluation gives
+\[
+ (d_{j(1)},d_{j(1+s)})=
+ \begin{cases}
+ (0,-2)&m=9,\\
+ (2,-2)&m=27,\\
+ (2,0)&m\ge81 .
+ \end{cases}
+\]
+Taking these indices in $t_j=t_{j'}$ now places a cube root
+of $a$ in $N^{\rm ab}$, by the exponential identity and
+B\'ezout, using an inverse ratio if necessary.
+
+This is impossible. The prime $67$ splits completely in $N$,
+since the three roots of $f$ modulo $67$ are $4,9,54$.
+Their $22$nd powers are respectively $29,1,37$, so the ratio
+of any two distinct roots is a noncube. Thus $X^3-a$ is
+irreducible over $N$. The only quadratic subfield of the
+$S_3$-extension $N/\Q$ is $\Q(\sqrt{-31})$, so $\zeta_3\notin N$.
+Adjoining one cube root gives a nonnormal cubic extension
+of $N$, contradicting abelianity.
+\end{proof}
+
+In fact the field hypothesis can be weakened. If all
+$x_j/\bar x_j$ are algebraic, the Baker argument already
+shows that $Z_\lambda(1)/\pi^2$ is either zero or transcendental.
+Thus algebraicity alone suffices at the three levels checked here.
+At any $Q\ge27$ the contradiction at $67$ needs membership in
+$N^{\rm ab}$ only for $x/\bar x$ with
+$x=A_{j(1)}/A_{j(1+s)}$, in addition to algebraicity of all
+$x_j/\bar x_j$.
+
 \section*{Independent finite checks}
+
+For Corollary~\ref{cor:test} run
+\texttt{python3 -B verify\_wall\_units.py --full}. With the logarithm
+enclosures of \cite[Section 7]{Wall} and the integer step sums
+above, evaluate $2\pi^2|[t]_\lambda|/\sqrt{341Q^3}$ using
+$\lambda(2)=e(b/m)$ for $0\le b<m$, $3\nmid b$.
+The resulting intervals are contained in $(1.48,3.48)$.
+This avoids any effective estimate for the ideal cutoff.
 
 Run \texttt{python3 -B verify\_lambert\_ideals.py} with
 \texttt{python-flint}. The script enumerates the $3453$ integral
@@ -440,7 +799,34 @@ Here the Lambert tail is below $10^{-48}$ by $|q|,|p|<2/3$.
 These are finite comparisons only. The proof of the limiting
 formula and the correction term is independent of them.
 
-\begin{thebibliography}{1}
+The additional command \texttt{python3 -B verify\_lambert\_twists.py}
+checks all eight primitive even characters at $Q=9,27$. It verifies
+every coefficient of \eqref{eq:B} and the Gauss sum identity by
+exact reduction modulo the cyclotomic polynomial. The step sums
+are $0$ at $9$ and $2(\lambda(2)^6-1)$ at $27$.
+The cotangent expansion agrees with the direct logarithms to
+absolute error below $10^{-24}$. To bound its tail, put
+$b=\exp(-2/(5Q))$. The two exponential moduli in the cotangent
+identity are bounded by $b^n$. After $K_0=160Q$ terms the
+combined remainder for \eqref{eq:cot} is at most
+\[
+  \frac{\sqrt{11 Q^3}}2\,
+  \frac{4b^{K_0+1}}{(1-b^{K_0+1})^2(1-b)(K_0+1)} .
+\]
+This uses $|B|\le Q^{3/2}$ and retains the cancellation of
+the constant term. The sums over ideals converge much more
+slowly. For all eight transforms of the complex logarithms the
+absolute discrepancy at cutoff $8000$, divided by $|G_\lambda|$,
+lies between $0.135$ and $0.191$. These comparisons include
+the error of truncating the unit orbits. They do not give
+a numerical upper bound on the omitted ideals beyond that cutoff.
+
+\begin{thebibliography}{9}
+\bibitem{Baker} A.~Baker, linear independence of logarithms, as stated
+in M.~Waldschmidt, \href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/IMC34.pdf\#page=44}{IMC34, p.~44}.
+\bibitem{Wall}
+\emph{Removing the auxiliary prime from cubic elliptic gamma products},
+Paper~14 companion, \texttt{wall\_units.tex}.
 \bibitem{Lambert}
 \emph{A twisted Lambert series for the elliptic gamma product of
 discriminant $-31$}, Paper~14 companion,
