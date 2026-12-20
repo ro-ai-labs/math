@@ -4,6 +4,29 @@
 
 This directory is a self-contained source package (zero source-level dependencies on any other paper in this repository) for explicit class field theory over noncyclotomic complex cubic fields ($r_1 = 1, r_2 = 1$).
 
+## Individual elliptic gamma units at period three
+
+[Elliptic gamma units in a ray class field of degree seventy-two](companions/period_three_units.pdf) · [LaTeX source](companions/period_three_units.tex) · [Polynomial data](companions/period_three_field.json)
+
+For $\beta^3=\beta+1$ and $\Im\beta<0$, let $K=\mathbb Q(\beta)$, $\mathfrak q=(19,\beta-6)$ and $\mathfrak r=(109,\beta-26)$. [Theorem 1](companions/period_three_units.pdf#page=1) gives a proposed proof of the [Bergeron–Charollois–García conjecture](https://arxiv.org/pdf/2311.04110#page=11) for $\mathfrak r$ and $\mathfrak q\mathfrak r$ for every allowed auxiliary prime and every ray class. The smoothed values generate fields of degrees 4 and 72 over $K$, or 12 and 216 over $\mathbb Q$.
+
+* [Theorem 5](companions/period_three_units.pdf#page=9) recovers the 36 individual normalized ratios from the cyclic trace below. Four triples of shifts give 36 equations. An algebraic norm bound proves that the candidate tuple satisfies them exactly. An interval Jacobian then gives uniqueness in a box containing both tuples.
+* [Sections 5 and 6](companions/period_three_units.pdf#page=11) resolve the sign at norm 109, give the two Stark units and their norms, and determine the minimum number of auxiliary primes that generate the smoothing group with signs. Two suffice at norm 109 and three at norm 2,071.
+* [Proposition 9](companions/period_three_units.pdf#page=17) explains why this system alone cannot isolate individual ratios at higher prime periods coprime to 19. At period five there are 3,306 variables and at most 60 independent equations.
+
+These are research drafts awaiting external review. The computations check the finite parts of the proofs. The analytic identities in the preceding companions and their use here remain outside Lean.
+
+From this directory with Python 3 and python-flint 0.9.0 run
+
+~~~bash
+python3 -BO companions/verify_period_three_phases.py
+python3 -BO companions/verify_period_three_field.py
+python3 -BO companions/verify_period_three_roots.py
+python3 -BO companions/verify_pure109.py
+~~~
+
+For an independent numerical check of the partial zeta derivatives for all 76 classes, run `(cd companions && gp -fq -s 256M compare_period_three_stark.gp)` with PARI/GP. This optional comparison has no certified error bound.
+
 ## A fixed field from growing moduli
 
 [Cyclic traces of elliptic gamma products over the cubic field of discriminant $-23$](companions/cyclic_gamma_traces.pdf) · [LaTeX source](companions/cyclic_gamma_traces.tex)
@@ -13,7 +36,7 @@ For $n\ge2$ prime to 19, [Theorem 1](companions/cyclic_gamma_traces.pdf#page=2) 
 * For prime $n\ne19$ one term per orbit suffices. [Section 7](companions/cyclic_gamma_traces.pdf#page=11) uses two auxiliary prime ideals of the same norm to express the summands in smoothed elliptic gamma values. Every input modulus has a prime factor of norm at least $n+1$.
 * At $n=3$ there are 36 orbits, with moduli of norms 109 and 2,071. The [direct calculation](companions/verify_cyclic_trace.py) checks 1,080 instances of the third trace independently of the algebraic elimination.
 
-This research draft builds on the discriminant $-23$ companion below. The result concerns sums. Algebraicity of individual values at the new moduli remains open here. The proofs await external review and have no Lean formalization.
+This research draft builds on the discriminant $-23$ companion below. This note evaluates sums. The [period-three companion](companions/period_three_units.pdf) above recovers individual values at norms 109 and 2,071. The proofs await external review and have no Lean formalization.
 
 Run with Python 3 and python-flint 0.9.0. The first and third scripts use only the standard library and local code.
 
