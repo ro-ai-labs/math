@@ -24,6 +24,20 @@ python3 -BO companions/verify_base_phase.py
 python3 -BO companions/verify_smoothing_ideals.py --full
 ```
 
+## Direct periods throughout the cubic tower
+
+[Removing the auxiliary prime from cubic elliptic gamma products](companions/wall_units.pdf) · [LaTeX source](companions/wall_units.tex)
+
+[Theorem 1](companions/wall_units.pdf#page=1) expresses every canonical positive-layer product as the exponential of a series at one fixed pair of cubic periods. The character modulo 11 cancels the triangle correction. [Theorem 2](companions/wall_units.pdf#page=2) gives the finite moment criterion for this cancellation in arbitrary dimension.
+
+The logarithms project exactly between positive levels. Their sum at each level is $4D_1-2\pi i$. [Theorem 6](companions/wall_units.pdf#page=6) uses that extra turn and exact Bernoulli sums to select the compatible square roots. The algebraic candidate in the normalization with product $u^2$ is **the negative** of the tabulated $V_3$ and its successive norms. The square is unchanged.
+
+With python-flint 0.9.0 the full check evaluates all 39 positive entries and their signed roots to relative error below $10^{-30}$ against the candidates. These bounds leave the exact complex identities open.
+
+```bash
+python3 -B companions/verify_wall_units.py --full
+```
+
 ## A single series for the base phase
 
 [A twisted Lambert series for the elliptic gamma product of discriminant $-31$](companions/lambert_reduction.pdf) · [LaTeX source](companions/lambert_reduction.tex)
@@ -32,8 +46,21 @@ python3 -BO companions/verify_smoothing_ideals.py --full
 
 [Theorem 4](companions/lambert_reduction.pdf#page=6) proves algebraic independence of the variable series and its indicated exponential over a field containing classical modular functions. This is a result about functions. It leaves the special cubic value open. [Theorem 6 and Corollary 7](companions/lambert_reduction.pdf#page=7) reconstruct the function from a Laplace integral, a mixed series and an explicit constant of phase $\pi/2$. The verifier compares the gamma products, the direct series and the reconstruction using python-flint 0.9.0.
 
+[Theorem 8 and Lemma 9](companions/lambert_reduction.pdf#page=10) identify the constant with a period of a CM elliptic curve of discriminant $-11$ and compute the integral modular-symbol lattice. [Theorem 10](companions/lambert_reduction.pdf#page=12) gives an equivalent field-membership criterion for the remaining phase. It also rules out expressing any nonzero power of the residual exponential using the indicated periods and metabelian algebraic numbers alone.
+
 ```bash
 python3 -B companions/verify_lambert_reduction.py
+python3 -IBO companions/verify_lambert_symbols.py
+```
+
+## An ideal sum for the missing angle
+
+[An ideal sum for the phase of the elliptic gamma product of discriminant −31](companions/lambert_ideals.pdf) · [LaTeX source](companions/lambert_ideals.tex)
+
+[Theorem 1](companions/lambert_ideals.pdf#page=1) separates the known absolute value from a weighted sum over ideals. Changing summation order contributes exactly two thirds of the argument of the fundamental unit. The weighted series has sharp ordinary and absolute convergence thresholds $2/3$ and $1$ for individual ideals. The finite check compares the orbit calculation for 3,453 ideals with counts from the Euler factors through norm 8,000.
+
+```bash
+python3 -BO companions/verify_lambert_ideals.py
 ```
 
 ## Bernoulli corrections to the cubic gamma products
