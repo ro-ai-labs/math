@@ -97,6 +97,18 @@ python3 -B companions/verify_angular_nonvanishing.py
 python3 -B companions/verify_elliptic_return.py
 ```
 
+## Differential independence as the periods vary
+
+[Differential independence of elliptic gamma functions and one-period products at torsion points](companions/gamma_torsion.pdf) · [LaTeX source](companions/gamma_torsion.tex)
+
+[Theorem 1](companions/gamma_torsion.pdf#page=2) and [Theorem 6](companions/gamma_torsion.pdf#page=10) treat the periods $z$ and $Mz$ for $M\in\mathrm{SL}_2(\mathbf Z)$ moving infinity. At level $N>2$ the gamma functions have differential transcendence degree $J_3(N)/2$, where $J_k(N)=N^k\prod_{p\mid N}(1-p^{-k})$. Over the smaller field of germs specified in the paper, adjoining the one-period sums adds $J_2(N)/2$. At level 11 the combined degree is $665+60=725$.
+
+[Corollary 7](companions/gamma_torsion.pdf#page=12) gives joint differential algebraic independence for the two Lambert rectangles with arbitrary odd periodic weights chosen from a basis. This rules out a functional identity of the stated type along the whole curve. An identity at the cubic point remains possible. The script tests the finite rank matrices for $2\le N\le16$ and all ten theta multipliers at the cubic point.
+
+```bash
+python3 -B companions/verify_gamma_torsion.py
+```
+
 ## Continuation and the limits of the pointwise relations
 
 [Continuation of a cubic angular Dirichlet series and a pole in the odd twists](companions/lambert_continuation.pdf) · [LaTeX source](companions/lambert_continuation.tex)
