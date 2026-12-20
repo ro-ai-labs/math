@@ -1,0 +1,1377 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,mathrsfs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\B}{\mathcal B}
+\renewcommand{\Im}{\operatorname{Im}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{proposition}[theorem]{Proposition}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\ceilp}[1]{\left\lceil #1\right\rceil_{60}}
+\title{Algebraicity of elliptic gamma values\\by interpolation on affine orbits}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the cubic field of discriminant $-23$ we prove algebraicity
+of the smoothed elliptic gamma values of Bergeron, Charollois
+and Garc\'ia at eight further ray moduli, accounting for $72\,678$
+classes. We give an interpolation criterion for signed affine actions over any odd prime field. The trace formula gives differences of moments, leaving
+the translation average unknown. Pairing invariant sums with
+differences removes that average. Two matrices of order $1931$
+then give polynomial equations over a sextic field in groups
+of nine or eighteen variables. We certify nonsingularity at the
+analytic point by interval arithmetic and integer residual tests.
+We also give a common field bound for all auxiliary primes,
+distribution identities and an extension of the trace result to
+lists of length thirteen.
+\end{abstract}
+
+\section{A common number field}
+
+Put $\beta^3=\beta+1$, $\Im\beta<0$ and $K=\Q(\beta)$.
+The unique real embedding sends $\beta$ to a number greater
+than one. Include this real place in every ray modulus below.
+We write $\Nm$ for the absolute ideal norm.
+
+\begin{theorem}\label{th:main6}
+Let $\mathfrak f$ run over the finite divisors of
+$(\beta^{54}-1)$ for which the real place becomes complex in
+the ray field. Take any auxiliary prime $\mathfrak a$ of prime
+norm $p\nmid6\Nm\mathfrak f$. For every ray class, every
+representative and every admissible shift in \cite[Section 2]{BCG},
+the smoothed elliptic gamma value is algebraic. All these values
+together lie in one number field of degree over $K$ at most
+\[
+  18\cdot6\cdot72\cdot20^{34443}\cdot 2^{28}
+  \cdot D^{29}(D/181),\qquad D=(19^{54}+1)/2.
+\]
+There are twelve such moduli. The eight beyond periods two
+and three have norms
+\[
+ 763,\quad 5149,\quad 14497,\quad 29539,\quad 36043,\quad
+ 206773,\quad 561241,\quad 3928687.
+\]
+\end{theorem}
+
+The field bound is deliberately coarse. At the largest modulus
+the predicted degree over $K$ is only $58\,320$. Identifying
+the predicted fields, proving integrality and determining the
+Artin action at the eight new levels remain open here.
+The conjecture and the partial zeta formula are due to
+Bergeron, Charollois and Garc\'ia \cite{BCG}. For related cocycle
+relations see Gray \cite{Gray}. The earlier calculations
+\cite{Sextic,Three,Four,Five} supply the small periods in the
+argument. The proof uses their analytic and arithmetic results,
+including their finite verifications.
+
+\paragraph{Recovering equations from differences.}
+The input is a set of $34\,443$ unknown rows, each indexed by
+$\F_{19}$. We know certain differences of sums taken over
+all rows. How can they give an equation for a single row?
+In multivariate Prony interpolation, kernels of moment
+matrices supply polynomials vanishing at the unknown points,
+as in \cite{Sauer}. Here one ingredient is missing. Our trace
+formula loses the constant Fourier coefficient, so it cannot
+supply an arbitrary product of two test functions.
+
+We arrange for one test function to be invariant under
+translation and for the other to be a difference of translates.
+Their product is again a difference. Signed changes of scale
+group the rows into $1931$ orbits. This gives a pairing $P^tQ$
+over a fixed sextic field even before we know that the entries
+of $P$ or $Q$ are algebraic. Once $P$ has full row rank, the
+kernel of this pairing is the kernel of $Q$. Every relation in
+it vanishes on each orbit separately. The equations so obtained
+have a nonsingular derivative at the given point on each orbit.
+Other solutions need not be classified.
+
+We first prove the criterion in general. Section~\ref{sec:affine6}
+supplies the inputs for the cubic field. Section~\ref{sec:cert6} verifies the ranks and gives
+a consequence at arbitrary periods. Section~\ref{sec:transfer6}
+passes from the ratio table to the smoothed gamma values. The
+last step uses distribution down to norm $109$ to eliminate a
+factor of $181$ from the common degree bound.
+Section~\ref{sec:counts6} counts the orbits at every period,
+including noncyclic quotients, and shows why a fixed label
+prime eventually limits this method.
+
+\subsection{Interpolation from differences over a prime field}
+\label{sec:general6}
+
+Here is a version independent of the cubic field and the
+period. It separates the general argument from the rank tests
+needed in an application.
+
+Let $p$ be an odd prime, $H=\F_p^\times$, and
+$\chi:H\to\{\pm1\}$ a character. Let $Y$ be a nonempty finite
+$H$-set with action $\rho$ and orbits $\Omega_i$ of sizes $d_i$,
+$1\le i\le d$. For nonzero complex variables $z_y$ define rows
+\[
+ v_y(z)_0=1,\qquad
+ v_y(z)_t=z_{\rho(t)^{-1}y}^{\chi(t)}\quad (t\ne0).
+\]
+Then $v_y(z)_{ut}^{\chi(u)}=v_{\rho(u)^{-1}y}(z)_t$.
+
+An integer table $C$ on $\F_p$ has mass
+$r(C)=\sum_{C_t>0} C_t$. Call it admissible if its sum is
+zero and its first $k$ moments vanish modulo $p$ for a fixed
+$k\ge0$. This condition is additive and stable under affine
+changes of label by binomial expansion. Write
+$M_C(v,j)=\prod_t v_{j+t}^{C_t}$.
+Suppose that, for a number field $E$ and some point $Z$ of the
+torus, all the numbers
+\begin{equation}\label{eq:gen6}
+  \sum_{y\in Y}\big(M_C(v_y(Z),j)-M_C(v_y(Z),j')\big)
+\end{equation}
+lie in $E$ for admissible tables of mass at most $a+b$.
+Here $a,b$ are positive integers. Construct matrices with the
+following columns indexed by admissible tests, one row per orbit.
+\begin{align*}
+ P_C(i;z)&=\sum_{u\in H}\sum_{h\in\F_p}
+          \prod_t v_y(z)_{h+ut}^{\chi(u) C_t}
+                  &&(y\in\Omega_i,\ r(C)\le a),\\
+ Q_{C;j,j'}(i;z)&=\sum_{y\in\Omega_i}
+        \big(M_C(v_y(z),j)-M_C(v_y(z),j')\big)
+                  &&(r(C)\le b).
+\end{align*}
+The first expression is independent of the choice of $y$
+because it is invariant under the signed affine permutations.
+Allow linear combinations over $E$ and omit $Z$ from the
+notation at the given point.
+
+\begin{lemma}\label{lem:pair6}
+All entries of $P^tQ$ belong to $E$.
+\end{lemma}
+
+\begin{proof}
+Expand an entry as a sum over $y\in Y$. In the first half
+of a difference substitute $h=j+c$ and in the second
+$h=j'+c$. For fixed $u,c$ this yields \eqref{eq:gen6}
+for the table
+\[
+           F_t=C'_t+\chi(u) C_{(t-c)/u}
+\]
+where $C,C'$ are the tests for $P,Q$ respectively.
+It is admissible and has mass at most $a+b$.
+\end{proof}
+
+\begin{theorem}\label{th:local6}
+Suppose $P$ has row rank $d$ and $Q=(Q_0,Q_1)$ with $Q_0$
+square and invertible. Set $T_*=Q_0^{-1}Q_1$. For each $i$
+take the logarithmic Jacobian at $Z$ of the entries in row
+$i$ of
+\[
+                  Q_1(z)-Q_0(z)T_*
+\]
+with respect to $z_y$ for $y\in\Omega_i$, holding $T_*$
+fixed. If the rank is $d_i$ for every $i$, then all the
+coordinates are algebraic. More precisely,
+\[
+            [E(Z_y:y\in\Omega_i):E]\le(4b)^{d_i}.
+\]
+\end{theorem}
+
+\begin{proof}
+Select any $d$ columns of $P$ giving an invertible matrix
+$P_0$. Lemma~\ref{lem:pair6} gives
+\[
+ T_*=(P_0^tQ_0)^{-1}(P_0^tQ_1)\in M_{d,r}(E).
+\]
+Here $r$ denotes the number of columns of $Q_1$.
+Thus the displayed equations in the statement have coefficients
+in $E$. Each row only sees the variables of its own orbit.
+In particular its Jacobian is obtained by differentiating
+a sum of Laurent monomials with their signed integer exponents,
+adding exponents when labels give the same variable.
+
+Select $d_i$ equations with nonsingular Jacobian in each row.
+If the coordinates of that row had positive transcendence
+degree over $E$, a nonzero $E$-derivation of their field
+would exist by differentiating a transcendence basis and
+extending by separability. Applying it to the equations would
+put the logarithmic derivatives of the coordinates in the
+kernel of an invertible matrix. This contradiction proves
+algebraicity. Introducing reciprocals as new variables gives
+$d_i$ equations of degree at most $2b$ and $d_i$ equations
+$z_l z'_l=1$. Every conjugate yields a distinct isolated
+simple solution since the derivative has full rank on the
+torus. B\'ezout's bound gives the stated degree, since any finite
+set of simple solutions persists under a small generic perturbation
+of the coefficients with finite projective intersection.
+
+\end{proof}
+
+There are two immediate necessary conditions. If $Q$ uses
+$d+r$ columns then $r\ge\max_i d_i$. Moreover one needs
+at least $d$ independent affine invariants. These tests can
+rule out a proposed choice of masses before any evaluation
+of the analytic functions. Neither count alone guarantees rank.
+
+\section{Trace differences on affine orbits}\label{sec:affine6}
+
+We will use two types of functions of a row of nineteen ratios.
+One type is constant under all affine changes of label, with
+a sign convention for nonsquares. The other type compares two
+translations. Their products are accessible from the trace
+differences. This will give equations over a fixed sextic field
+in at most eighteen variables at a time.
+
+\subsection{The coefficient field through rank eleven}
+
+We use the conventions of \cite{Higher}. In particular
+$\beta^3=\beta+1$, $\Im\beta<0$,
+$\lambda=\beta^{-9}=\beta^2+\beta-3$,
+$a=1/19$, $\zeta=\e(a)$, $T=(\lambda-1)/19$, $S=T/\lambda$,
+$L=T\cO_K$ with ordered basis $(1,T,S)$, and
+\[
+  C_n=\sum_{i=0}^{n-1}\lambda^i,\qquad
+  \mathcal Z_n=C_n^{-1}L/L,\qquad
+  R_n(y,t)=\frac{V_n(y+ta)}{V_n(y)} .
+\]
+Here $V_n$ is the product over $n$ successive shifts by
+$\lambda^{-1}$ in \cite[Section 2]{Higher}, with the same
+half-open convention even when a point has smaller period.
+Write $E=K(\mathfrak q)$ for the narrow ray field with
+$\mathfrak q=(19,\beta-6)$. It is quadratic over $K$.
+We use $\e(z)=\exp(2\pi i z)$, so $\zeta$ is a primitive
+nineteenth root. By \cite[Section 6]{Higher} we have
+$E\cap\Q^{\rm ab}=\Q$.
+
+An integer table $C=(C_t)_{t\in\F_{19}}$ is admissible if
+\[
+  \sum C_t=0\ \text{in }\Z,\qquad
+  \sum t C_t=\sum t^2 C_t=0\ \text{in }\F_{19}.
+\]
+Put $r(C)=\sum_{C_t>0}C_t$. For any row $x$ of nonzero complex
+numbers write $M_C(x,j)=\prod_t x_{j+t}^{C_t}$ and set
+\[
+  x_n(y)_t=\zeta^{-13nt^3}R_n(y,t).
+\]
+Replacing a row by $x_t\zeta^{l t+m t^2}$ does not change any
+$M_C(x,j)$ for admissible $C$.
+
+\begin{lemma}\label{lem:field6}
+For $19\nmid n$, admissible $C$ with $r(C)\le11$ and any $j,j'\in\F_{19}$ we have
+\[
+ \sum_{0\ne y\in\mathcal Z_n}
+     \big(M_C(x_n(y),j)-M_C(x_n(y),j')\big)\in E .
+\]
+\end{lemma}
+
+\begin{proof}
+Assume $C\ne0$. Then $2\le r(C)\le11$. Center the positive and
+negative lists at their common mean and negate the second list as
+in \cite[Section 2]{Higher}. This simply translates the indices
+$j,j'$. The cubic moment is unchanged by translation, so the
+factor from the powers of $\zeta$ is precisely $\alpha^{-n}$
+in that paper. We explain why the coefficient field in
+\cite[Corollary 9]{Higher} may now be taken to be $E$.
+
+For $1\le k\le5$ the individual sums over $y$ without taking a
+difference already belong to $E$. The cases $k\le3$ are in the
+proof of \cite[Theorem 2]{Higher}. At $k=4,5$ use
+\cite[Sections 2, 4--5]{Four} and \cite[Sections 1, 4--5]{Five}.
+The normalized rows $U$ there differ from $x_k$ by quadratic and
+linear phases. For $y\ne0$ it is the normalized $U$-row that
+has entries in the narrow ray field of $(\lambda^k-1)$. Any automorphism over $E$ permutes the
+rows with the label $t$ fixed. In fact the positive generator
+of a representing ideal has square residue modulo $\mathfrak q$,
+so can be multiplied by a power of $\beta$ to have residue one.
+Its Artin action is then multiplication on the $y$-index in
+every column. This proves the assertion, including the shorter
+orbits at $k=4$. This argument for the small periods works
+for any admissible table, with no restriction on its mass.
+
+Consequently the first five traces for both lists and their
+reflections in \cite[Section 2]{Higher} lie in $E(\zeta)$, with
+$\zeta\mapsto\zeta^v$ over $E$ multiplying the kernel label by $v$.
+Newton's identities recover coefficients through degree five.
+The determinant belongs to $E$ independently of the label and
+the inverse identity gives the other coefficients since
+$r(C)\le 2\cdot5+1$. The equivariance therefore holds for all
+subsequent traces. The Fourier inversion for differences in
+that same proof takes values in $E$, proving the lemma.
+\end{proof}
+
+\subsection{The period-six label action}
+
+Write
+\[
+ N=206773=7\cdot109\cdot271,\quad w=T/C_6,\quad
+ Nw=(-481,1544,14235)^t.
+\]
+Thus $\mathcal Z_6$ is cyclic on $w$ with $\lambda,\beta$
+acting respectively by $A=134987$ and $B=159493$ modulo $N$. For verification,
+the matrices of $\lambda$ and $\beta$ on $L$ are
+\[
+ \begin{pmatrix}1&-1&0\\19&-8&1\\0&-1&0\end{pmatrix},\qquad
+ \begin{pmatrix}-13&3&-1\\-57&13&-4\\-19&4&0\end{pmatrix}.
+\]
+One checks $\det C_6=N$, $C_6(Nw)=(0,N,0)^t$ and the two
+scalar congruences by multiplication. Each of the last two
+coordinates of $Nw$ is coprime to $N$. In particular no nonzero
+point or its translate by $ja$ is on a strip wall.
+
+Use $[y]$ for the $\lambda$-orbit of $y=kw$, and let $Y$ be the
+set of such orbits of length six. A row is unchanged on passing
+from $y$ to $\lambda y$ by cyclic reindexing. Put
+$H=\F_{19}^{\times}$ and write $u=s6^i$ with $s=\pm1$,
+$0\le i<9$. The quadratic character is $\chi(u)=s$ and
+\[
+         \rho(u)[y]=[s\beta^i y]
+\]
+defines an action since $\beta^9=\lambda^{-1}$.
+
+For $m=N/\gcd(k,N)$ the orbit length under $\lambda$ is the
+order of $A$ modulo $m$. The two shorter cases $m=7,109$ have
+lengths two and three respectively. These give exactly the
+nonzero points of $\mathcal Z_2$ and $\mathcal Z_3$, as
+$C_2,C_3$ divide $C_6$ and have norms $7,109$. On them
+$x_6(y)$ is the third or second power of $x_2(y)$ or $x_3(y)$
+respectively. Their contributions in Lemma~\ref{lem:field6}
+can be subtracted over $E$ by the same row permutation
+argument. For the other $m$ the following table counts the
+$H$-orbits $\Omega_i$ in $Y$.
+\[
+ \begin{array}{c|r|r|r|r}
+ \gcd(k,N)&m&\#\text{ orbits of }\lambda&
+           d_i=|\Omega_i|&\#\text{ orbits of }H\\\hline
+ 1&206773&29160&18&1620\\
+ 7&29539&4860&18&270\\
+ 109&1897&270&9&30\\
+ 271&763&108&18&6\\
+ 763&271&45&9&5
+ \end{array}
+\]
+Indeed the third column is $\varphi(m)/6$ and the fourth is
+$|\langle A,-1,B\rangle\bmod m|/6$, found by enumerating
+$sA^j B^i$ for $s=\pm1$, $0\le j<6$, $0\le i<9$.
+Thus $|Y|=34443$ and $d=\#(Y/H)=1931$.
+
+\begin{lemma}\label{lem:normalize6}
+There exist $l_y,m_y\in\F_{19}$, constant on each orbit in $Y$,
+such that, writing
+\[
+ U(y,t)=x_6(y)_t\,\zeta^{l_y t+m_y t^2},
+ \qquad Z_{[y]}=U(y,1),
+\]
+one has
+\[
+     U(y,0)=1,\qquad
+     U(y,t)=Z_{\rho(t)^{-1}[y]}^{\chi(t)}\quad(t\ne0).
+\]
+\end{lemma}
+
+\begin{proof}
+For a table $x=x(y,t)$ on $Y\times\F_{19}$ put
+$(T_u x)(y,t)=x(\rho(u)[y],ut)^{\chi(u)}$.
+Take $x(y,t)=x_6(y)_t$. We first prove
+\begin{equation}\label{eq:phase6}
+             \prod_t ((T_u x)(y,t)/x(y,t))^{C_t}=1
+\end{equation}
+for every admissible $C$, without a bound on $r(C)$.
+
+For $u=6$ use the triangle comparison in
+\cite[Section 6.1]{Cyclic} with the positive unit $\beta$.
+More explicitly, transporting the initial row $R_0$ to
+$R_0\circ\beta$ gives the quotient of strip products
+$V_6(\beta y+6ta)/V_6(y+ta)$ since $\beta a\equiv6a\bmod L$.
+The product of these quotients with weights $C_t$ is independent
+of $y$. This step in the comparison only uses invertibility on
+$L/19L$ and preservation of the line of $1$, both true for
+$\beta$. Indeed one joins the two rows in the graph of that
+comparison, translates by the six successive powers of
+$\lambda^{-1}$ and decomposes each loop into triangles.
+For each triangle the mean-zero solution $F$ of
+$\prod_{i=1}^3(1-P^{h_i})F=C$ for the three nonzero ray
+labels $h_i$, with $P$ translation by one, is constant
+modulo $\Z$. This follows as in that proof since
+$P^v C-C$ has vanishing moments through degree three modulo
+nineteen. The half-open box point count is independent of
+the shift, giving the asserted independence. There is no
+auxiliary prime in this step.
+
+The cubic correction in $x$ is independent of $y$ as well.
+At $y=0$ we use the literal half-open strip product here.
+The exceptional contour terms $h_j$ in the Fourier inversion
+of \cite{Higher} lie in $E$ and enter that calculation separately.
+The constant-shift formula in \cite[Section 2]{Higher}
+gives $x_6(0)_t=\zeta^{6(14t^2+12t)}e_t^6$, with $e_{6t}=e_t$.
+Thus the weighted quotient is one. This proves \eqref{eq:phase6}
+for $6$. For $-1$ use $R_6(-y,-t)=R_6(y,t)^{-1}$ at nonzero
+$y$ by reflection, since there are no walls. These two elements
+generate $H$, and admissibility is preserved by dilation and
+negation of weights, proving \eqref{eq:phase6}.
+
+On tables of sum zero the first two moments map onto
+$\F_{19}^2$, by using the differences of masses at $\pm1$
+with the mass at zero. Since the annihilator of their common kernel is the character
+group of $\F_{19}^2$ and $x(y,0)=1$, \eqref{eq:phase6}
+therefore gives $T_ux/x=\zeta^{b_u(y,t)}$ with $b_u$ a linear
+combination of $t,t^2$. In additive notation $T_u$ on the
+exponents multiplies by $\chi(u)$ instead of raising to that
+power. We have $b_{uv}=b_u+T_u b_v$, so
+$b=18^{-1}\sum_{v\in H}b_v$ in characteristic nineteen
+satisfies $b_u=b-T_u b$. Hence $U=x\zeta^b$ is fixed by all
+$T_u$. Taking the column of label one proves the formula,
+including on orbits with nontrivial stabilizer.
+\end{proof}
+
+\subsection{Applying the criterion}
+
+In Section~\ref{sec:general6} take $p=19$, $k=2$, the quadratic
+character, $a=b=5$ as mass bounds and the set of length-six
+orbits for $Y$. By Lemma~\ref{lem:normalize6} the monomial
+rows in that criterion are exactly $U$. The phases disappear
+from every admissible evaluation, also after translation.
+By Lemma~\ref{lem:field6}, subtracting the short orbits and
+dividing by six gives \eqref{eq:gen6} even at mass eleven.
+Lemma~\ref{lem:pair6} therefore also applies to products
+of tests with masses five and six.
+
+In the notation of Section~\ref{sec:general6} we have
+\[
+ P_C(i;z)=\frac{18}{d_i}
+  \sum_{[y]\in\Omega_i}\sum_{h\in\F_{19}} M_C(v_{[y]}(z),h).
+\]
+Indeed changing the translation variable to $uh$ gives each
+row $18/d_i$ times. The corresponding sum in $Q$ uses each
+row just once. The general degree bound now reads $20^{d_i}$.
+
+\section{Certifying the interpolation}\label{sec:cert6}
+
+\begin{theorem}\label{th:cert6}
+At the period-six analytic point all the hypotheses of
+Theorem~\ref{th:local6} hold for the columns below. In particular
+all the ratios $R_6(y,t)$ are algebraic, and the degree bound
+$20^{d_i}$ holds for the normalized coordinates of each orbit.
+\end{theorem}
+
+\begin{proof}[Computer-assisted proof]
+We give the finite choices and the inequalities verified by
+\path{verify_affine6.py} and \path{matrix6.cpp}. All matrices
+in the proof are complex. Only the proposed approximate
+solutions and inverses use unverified linear algebra.
+The acceptance tests use integers, starting with enclosures of
+the analytic inputs by complex ball arithmetic.
+
+\paragraph{Choice of tests.}
+Form all ordered pairs of disjoint multisets of size five
+in $\{0,\ldots,18\}$ with both sums zero and equal sums of
+squares modulo nineteen. The first gives the positive entries
+of $C$, the second the negative entries. Sort each list in
+ascending order. Out of each orbit under simultaneous dilation,
+interchanging the lists for a nonsquare multiplier and sorting
+again, take the lexicographically least concatenation.
+This gives $3190$ patterns. Read the ten digits in base nineteen
+with a leading digit one to give $v$. Sort on
+\[
+           (v^3+83v^2-23v)\bmod 1000000007
+\]
+with ties broken by $v$. This ordering just specifies a
+reproducible minor. Use the first $1931$ patterns for $P,Q_0$
+and the next $50$ for $Q_1$. For $Q$ take $j=1,j'=0$.
+In the test of $P$ alone we drop the row factor $18/d_i$,
+which preserves invertibility. Lemma~\ref{lem:pair6} uses
+the full sum.
+
+\paragraph{Enclosing the inputs.}
+The routine \path{orbit45.py} uses the strip series of
+\cite[Section 4]{Higher}. In the basis $(1,T,S)$ reduce the
+three coordinates of $kw$ into $[0,1)$, giving $u_k$ in the
+open strip for $k\ne0$. Let $q=\e(T)$, $p=\e(S)$ and
+\[
+ f(u)=\sum_{h\ge1}\frac{\e(hu)}{h(1-q^h)(1-p^h)} .
+\]
+Then $u_{-k}\equiv T+S-u_k\bmod\Z$. For an orbit $[kw]$
+of length $l$ put
+\[
+ f_{[k]}(t)=\frac{6}{l}\sum_{hw\in[kw]} f(u_h+ta).
+\]
+Since $\lambda a=a\bmod L$, the exponential of
+\[
+ f_{[k]}(t)-f_{[-k]}(-t)-f_{[k]}(0)+f_{[-k]}(0)
+\]
+is $R_6(kw,t)$. We group series terms by their index modulo
+nineteen and apply the finite Fourier transform. For every $k$
+we verify $0<r=|\e(u_k)|<1$, $|q|,|p|<1$ and choose a cutoff
+$M$ satisfying
+\[
+ \frac{r^{M+1}}{(M+1)(1-r)(1-|q|)(1-|p|)}<2^{-96}.
+\]
+This bounds the omitted tail uniformly for the nineteen shifts.
+We pad each component of the exponent by $24\cdot2^{-96}$.
+The series evaluation has $48$ guard bits above the working
+precision of $128$ bits.
+
+We multiply the ratios by $\zeta^{-78t^3}$. For each resulting
+entry and its reciprocal, both components are enclosed within
+$2^{-64}$ of integer multiples of $2^{-64}$. All these steps
+are checked in Arb/Acb. The phases in
+Lemma~\ref{lem:normalize6} need never be evaluated. They cancel
+in each translated monomial. To differentiate it, each occurrence
+of the label $t\ne0$ contributes its numerator or denominator
+sign times $\chi(t)$ at the index $\rho(t)^{-1}[y]$. The code
+also uses the sign of the translation difference. Write
+$(D_0,D_1)$ for these derivatives of $(Q_0,Q_1)$, with one
+row per variable in the corresponding orbit.
+
+\paragraph{Integer enclosures.}
+For a scalar let $|z|_1=|\Re z|+|\Im z|$. Write $\|A\|_i$
+for the sum of these sizes in row $i$ and $\|A\|$ for the
+largest row sum. These norms are submultiplicative in the
+form $\|AB\|_i\le\|A\|_i\|B\|$. Write $\ceilp{x}$ for rounding
+up to a multiple of $2^{-60}$.
+
+In units of $1/U$, $U=2^{64}$, represent a running product by
+its center $(x,y)$ and error $e$ in $|\cdot|_1$. For a factor
+with center $(a,b)$ the input error is at most two. Floor each
+of the four real products after division by $U$, and replace
+the error by
+\[
+  6+\left\lfloor\frac{e(|a|+|b|)}{U}\right\rfloor+
+    \left\lfloor\frac{2(|x|+|y|+e)}{U}\right\rfloor .
+\]
+Four units cover the center operations and two cover the last
+two floors. The sums of monomials use exact additions, adding
+errors regardless of sign.
+
+Scale each row of $P$, $(Q_0,Q_1)$ and $(D_0,D_1)$ by dividing
+by the least power of two at least one making the maximum
+center size at most one. These scalings preserve invertibility,
+$T_*$ and the local ranks, respectively. All subsequent formulas
+use these scaled matrices. Truncate each center to $60$
+fractional bits. If the total shift of the integer words is
+$h\ge4$, charge $2+\lceil e/2^h\rceil$ units of $2^{-60}$ per
+entry. Denote the center matrix by a bar and the resulting
+row error bounds by $E_i^P,E_i^Q,E_i^D$. In particular the
+errors cover both parts of each paired row together.
+The largest bound is at most $110000\cdot 2^{-60}$.
+
+\paragraph{The two square matrices.}
+For $A=P,Q_0$ let $V$ be the proposed left inverse with $42$
+fractional bits. We check by integer dot products that
+\[
+ \eta=\max_i\left(\|I-V\bar A\|_i+
+        \sum_j |V_{ij}|_1 E_j^A\right)<2^{-22},
+ \qquad E_j^{Q_0}=E_j^Q.
+\]
+Thus $\|I-VA\|<1$ and both matrices are invertible.
+
+\paragraph{Enclosing the relations.}
+Keep $V$ for $Q_0$. Let $\widehat T$ be the proposed solution
+of $Q_0T=Q_1$ with $48$ fractional bits, and put
+$t=\max(1,\|\widehat T\|)$. Form
+\begin{align*}
+ b_j&=\ceilp{\|\bar Q_1-\bar Q_0\widehat T\|_j+tE_j^Q},\\
+ g_i&=\ceilp{\sum_j |V_{ij}|_1 b_j},\qquad
+ g=\max_i g_i,\qquad \delta_i=g_i+\ceilp{g/1024}.
+\end{align*}
+Then $g_i$ bounds row $i$ of $V(Q_1-Q_0\widehat T)$.
+To get $T_*-\widehat T$ we multiply on the left by
+$(VQ_0)^{-1}$. The nonconstant terms of the Neumann series
+cost at most $\eta g/(1-\eta)<g/1024$ for $g>0$.
+This proves $\|T_*-\widehat T\|_i\le\delta_i$.
+The test gives $\max_i\delta_i<2^{-15}$.
+
+\paragraph{The local derivatives.}
+Within a group of $d_i$ variables put $S=D_1-D_0 T_*$,
+a $d_i\times50$ matrix. Let $Y$ be the truncation of
+$\bar D_1-\bar D_0\widehat T$ to $40$ fractional bits. Then
+\[
+ \|S-Y\|_j\le e_j^S=
+ \ceilp{(t+1) E_j^D}+100\cdot2^{-40}
+ +\ceilp{\sum_l|(\bar D_0)_{jl}|_1\delta_l}.
+\]
+Indeed $\max(1,\|T_*\|)\le t+1$. The middle term covers
+truncation in both components of all fifty entries. Using
+a proposed right inverse $K_i$ of $Y$ with $36$ fractional
+bits, we verify
+\[
+           \max_j\big(\|I-YK_i\|_j+e_j^S\|K_i\|\big)<1/4 .
+\]
+This gives $\|I-SK_i\|<1$ and hence row rank $d_i$ for
+every group.
+
+\paragraph{Range of integer arithmetic.}
+The following bounds refer to integer numerators. Before a
+product step the center size plus error is less than $2^{108}$
+and each input component is less than $2^{72}$ in magnitude.
+For a real product split each operand into a signed high word
+and an unsigned low word at $2^{64}$. Only the product of low
+words needs unsigned $128$-bit arithmetic. Its upper half and
+the other three terms give the floor, also for negative operands.
+All signed intermediate magnitudes here are below $2^{120}$.
+Completed monomials have size plus error less than $2^{100}$,
+and even a derivative entry uses at most $360$ additions.
+
+After packing, entries have size at most $2^{60}$. Each row
+sum of the proposed left inverse is below $2^{64}$, bounding
+its dot products by $2^{124}$. Partial sums of its residual
+test are checked below $2^{91}$ after each addition.
+For $\widehat T$ the entry sizes and row sums are below
+$2^{56}$ and $2^{60}$. In the residual dot products the
+tightest bound, including subtraction, is
+\[
+             1931\cdot 2^{116}+2^{108}<2^{127}.
+\]
+Thus division by $2^{68}$ to store the local centers gives
+components smaller than $2^{59}$ in magnitude. In computing
+$b_j$ the residual entries are checked below $2^{108}$,
+and the rounded $b_j$ below $2^{60}$. The dot products for
+$g_i$ are then below $2^{124}$. The verified $\delta_l$
+have numerators below $2^{45}$, so the sum in the last
+term of $e_j^S$ is below $2^{116}$ before rounding.
+Finally $e_j^S$ and the row sums of $K_i$ are checked below
+$2^{66}$ and $2^{54}$, respectively. A dot product for
+$YK_i$ is below $50\cdot2^{114}$ and each residual entry
+is checked below $2^{76}$ before scaling by $2^{20}$.
+This keeps the entire final test in signed $128$ bits.
+
+These checks prove the rank assertions. Theorem~\ref{th:local6}
+now applies.
+The original ratios follow by Lemma~\ref{lem:normalize6},
+the shorter periods and the constant-shift formula.
+\end{proof}
+
+\begin{corollary}
+For every $19\nmid n$ the trace differences in
+Lemma~\ref{lem:field6} are algebraic for $r(C)\le13$.
+\end{corollary}
+\begin{proof}
+Use \cite[Theorem 2]{Higher} with six input periods.
+The first five are treated in Lemma~\ref{lem:field6} and
+the sixth in Theorem~\ref{th:cert6}. This use of the trace
+recurrence only requires algebraicity. The smaller field
+assertion of Lemma~\ref{lem:field6} covers masses through eleven.
+\end{proof}
+
+\section{From period-six ratios to the ray classes}\label{sec:transfer6}
+
+Here we isolate the exact implication of algebraicity of the
+ratio table. The calculation uses the ratios with their original
+phases. It does not require choosing an equivariant normalization.
+
+In this section $N(\cdot)$ denotes the field norm.
+Use the notation of \cite[Sections 4 and 6]{Higher}, with
+$\beta^3=\beta+1$, $\lambda=\beta^{-9}$,
+$c=1-\lambda$, $\mathfrak q=(c)$, $a=1/19$,
+$D_6=\lambda^6-1$, $C_6=D_6/(\lambda-1)$ and
+$\mathcal Z_6=C_6^{-1}L/L$.
+Write $K(\mathfrak f)$ for the ray field including the real
+place and $G_{\mathfrak f}$ for its ray group.
+For a rational prime $p$ in the following table denote by
+$\mathfrak p_p$ the ideal $(p,\beta-x)$, where $x$ is the
+second entry of its triple. The third entry is the order of
+$\beta$ in the residue field. We have
+\[
+  D_6=1887-176\beta-943\beta^2,\qquad
+  |N(D_6)|=3928687=7\cdot19\cdot109\cdot271 ,
+\]
+\[
+  (7,5,6),\qquad (19,6,9),\qquad
+  (109,26,27),\qquad (271,145,54).
+\]
+In particular $\mathfrak p_{19}=\mathfrak q$. The last prime
+differs from $(271,\beta-80)$ at period five. Their residue
+orders are $54$ and $45$, respectively. The two moduli of norm
+$5149$ in these periods must therefore be counted separately.
+
+For $m\mid206773=|N(C_6)|$ put
+$\mathfrak f_m=\prod_{p\mid m}\mathfrak p_p$.
+We call $\mathfrak f_m$ pure and $\mathfrak q\mathfrak f_m$
+mixed. The primitive nonzero denominators of the shifts
+$y\in\mathcal Z_6$ are precisely the pure levels $m>1$.
+Adding $ta$ for $t\ne0\bmod19$ gives the corresponding mixed
+level, including $\mathfrak q$ when $y=0$. Indeed
+$D_6^{-1}L/L=\mathcal Z_6\oplus\langle a\rangle$ since the
+two factors of $D_6$ are coprime.
+
+\paragraph{Counting classes.}
+The narrow class number is one and $\beta$ generates the
+positive units by \cite[Section 9]{Sextic}. The narrow ray
+group is the product of the indicated multiplicative residue
+groups modulo the image of $\beta$. Its order is the product
+of their orders divided by $d_{\mathfrak f}$, the least common
+multiple of the orders of $\beta$ there. The real place becomes
+complex exactly when no power of $\beta$ is $-1$ modulo the
+whole modulus. This excludes the pure levels $7,271,1897$.
+The four previously treated levels of norms $19,109,133,2071$
+have respectively $2,4,6,72$ classes \cite{Sextic,Three}.
+For each of the remaining eight, $d_{\mathfrak f}=54$.
+The entries in the last column are the nontrivial cyclic
+factors in divisibility order.
+\[
+ \begin{array}{c|r|r|l}
+ \mathfrak f&\Nm\mathfrak f& |G_{\mathfrak f}| &\text{orders}\\\hline
+ \mathfrak f_{763}&763&12&12\\
+ \mathfrak q\mathfrak f_{271}&5149&90&90\\
+ \mathfrak q\mathfrak f_{763}&14497&216&6,36\\
+ \mathfrak f_{29539}&29539&540&540\\
+ \mathfrak q\mathfrak f_{1897}&36043&540&6,90\\
+ \mathfrak f_{206773}&206773&3240&6,540\\
+ \mathfrak q\mathfrak f_{29539}&561241&9720&18,540\\
+ \mathfrak q\mathfrak f_{206773}&3928687&58320&6,18,540
+ \end{array}
+\]
+Thus the new levels contribute $72678$ classes, and all twelve
+together $72762$. The file \path{verify_transfer6.py} checks
+these assertions by residue arithmetic and determinant divisors.
+As in \cite[Section 6]{Higher}, each predicted field meets
+$K\Q^{\rm ab}$ only in $K$. At every rational prime there is
+an unramified place of $K$ outside the modulus, including at
+$271$ where only one of the three degree-one primes is used.
+Thus no base change of a nontrivial abelian extension of
+$\Q$ can occur.
+
+\subsection{An explicit power from reflection}
+
+Let $F$ be the number field generated over $K$ by $\mu_{19}$, the four old ray
+fields and all the numbers
+\[
+ R_6(y,t)=V_6(y+ta)/V_6(y)
+ \qquad(y\in\mathcal Z_6,\ t\in\F_{19}).
+\]
+For an auxiliary prime $\mathfrak a=(b)$ of prime norm
+$p\nmid6\Nm\mathfrak f$, with $b$ positive at the real place,
+write $G_{\mathfrak a,\mathfrak f}(\rho)$ for the smoothed
+elliptic gamma value of \cite[Section 2.3]{BCG} at the ray class
+$\rho$ of $\mathfrak b$. If $w$ is a positive generator of
+$L\mathfrak b\mathfrak f^{-1}$, the defining-edge comparison
+of \cite[Section 6.3]{Cyclic} gives
+\[
+ G_{\mathfrak a,\mathfrak f}(\rho)
+   = B_b(w;\beta^{-d_{\mathfrak f}}),\qquad
+ B_b(w):=B_b(w;\lambda^6)
+   =G_{\mathfrak a,\mathfrak f}(\rho)^{54/d_{\mathfrak f}} .
+\]
+This covers all admissible shifts and all representatives.
+In the notation of \cite[Section 6]{Higher}, $B_b$ is a
+smoothed path product. Positive unit invariance identifies the
+classes with primitive shifts modulo powers of $\beta$.
+Multiplication of a shift by a positive generator of an ideal
+prime to its denominator induces the arithmetic Artin translation
+of the label. This convention is a statement about indices.
+
+\begin{proposition}\label{pr:transfer6}
+For each of the eight levels above, put $m=\Nm\mathfrak f$ in
+the pure case and $m=\Nm\mathfrak f/19$ in the mixed case.
+The following powers of every $G_{\mathfrak a,\mathfrak f}(\rho)$
+belong to $F^\times$.
+\[
+ \begin{array}{c|ccc}
+ m&271,1897&763&29539,206773\\\hline
+ \text{exponent}&1&19^6+1&19^{54}+1
+ \end{array}
+\]
+Consequently algebraicity of the ratio table implies
+algebraicity at every listed level for every allowed smoothing.
+\end{proposition}
+
+\begin{proof}
+For $y$ of exact pure denominator $\mathfrak f_m$ set
+\[
+ J(y)=B_c(y)=\prod_{t\bmod19} R_6(y,t)^{-1}.
+\]
+This follows by addition of the nineteen shifts on the standard
+path as in \cite[Proposition 10]{Higher}. For $p\ne19$,
+commutation of the two enlargements and the path comparison for
+shifted ratios in the same proof give
+\begin{align}
+  B_b(y)^{19}/B_b(cy)&=J(y)^p/J(by),\label{eq:c6}\\
+  \left(B_b(y+ta)/B_b(y)\right)^{19}
+     &=\left(R_6(y,t)^p/R_6(by,st)\right)^{19},
+           \qquad s=b\bmod\mathfrak q .\label{eq:mixed6}
+\end{align}
+Their proofs use only $\lambda^6$ fixing the shifts and the
+coprimality of $(C_6)$ and $\mathfrak q$. In particular the
+quotient before taking powers in \eqref{eq:mixed6} is in $F$
+since $\mu_{19}\subset F$. For $p=19$ there is just the prime
+$\mathfrak q$, allowed only at pure levels, and $J$ already
+handles it.
+
+Reflection gives $B_b(-y)=B_b(y)^{-1}$ without a sign.
+Indeed the additive order $m$ of $y$ is prime to $p$, so
+the rows of a good path can all be chosen nonintegral on $y$
+by separate congruences modulo $p$ and $m$. The endpoints
+are compatible since $\lambda^6$ fixes $y$. Both lattices
+are then free of walls and both edge logarithms change sign,
+as in \cite[Section 6.3]{Cyclic}. For $m=271,1897$ one has
+$\beta^{27}y=-y$ modulo $L$. Concatenate a path ending at the
+initial row precomposed with $\beta^{27}$ with its translate
+by this power. The halves cancel by reflection, so $B_b(y)=1$.
+
+For the other three pure denominators the following congruences
+hold on $\mathcal Z_6$ at the indicated level.
+\[
+ \begin{array}{c|ccc}
+ m &763&29539&206773\\\hline
+ j&6&54&54\\
+ u&3&27&27
+ \end{array}
+ \qquad c^j\equiv-\beta^u\bmod\mathfrak f_m .
+\]
+Set $M_j=19^j+1$ and
+\[
+  T_m(y)=\prod_{i=0}^{j-1}J(c^iy)^{19^{j-1-i}}\in F^\times .
+\]
+Iteration of \eqref{eq:c6} and positive unit invariance now give
+\begin{equation}\label{eq:rad6}
+ B_b(y)^{M_j}=T_m(y)^p/T_m(by).
+\end{equation}
+The plus sign follows from the exact inversion just proved.
+The mixed comparison and $d_{\mathfrak f}=54$ finish the proof.
+\end{proof}
+
+\subsection{Stark candidates and distribution}
+
+For $i=1,2$ take $b_i=1+u_iD_6$, $\mathfrak a_i=(b_i)$ with
+\[
+ \begin{array}{c|c|r|r}
+ i&u_i&p_i=N(b_i)&v_i\\\hline
+ 1&1+\beta-\beta^2&2965351&1506888\\
+ 2&-1+\beta&8165387&-547243
+ \end{array}
+\]
+Both $p_i$ are prime with $-23$ a nonsquare modulo $p_i$, so
+each has just one ideal of that norm by the factorization type
+of the cubic. Both generators are positive and ray trivial at all
+twelve levels, and $\sum_i v_i(p_i-1)=2$. Define
+\[
+ \epsilon_{\mathfrak f}(\rho)=
+  \prod_{i=1}^2 G_{\mathfrak a_i,\mathfrak f}(\rho)^{v_i}.
+\]
+
+\begin{proposition}\label{pr:stark6}
+For each of the twelve levels, each ray class and every allowed
+auxiliary ideal,
+\[
+ G_{\mathfrak a,\mathfrak f}(\rho)^2
+    =\frac{\epsilon_{\mathfrak f}(\rho)^p}
+           {\epsilon_{\mathfrak f}(\sigma_{\mathfrak a}\rho)},
+ \qquad
+ \zeta'_{\mathfrak f}(\rho,0)
+    =-\tfrac12\log|\epsilon_{\mathfrak f}(\rho)|^2 ,
+\]
+where the modulus on the right is the ordinary complex one.
+If $\mathfrak f,\mathfrak f\mathfrak l$ both occur and
+$\mathfrak l$ is prime then
+\[
+ \prod_{\rho'\mapsto\rho}\epsilon_{\mathfrak f\mathfrak l}(\rho')
+   =\frac{\epsilon_{\mathfrak f}(\rho)}
+          {\epsilon_{\mathfrak f}(\sigma_{\mathfrak l}^{-1}\rho)}.
+\]
+The same distribution holds for the smoothed values whenever
+the auxiliary prime is allowed at both levels. For each of the
+eight new levels the corresponding exponent in
+Proposition~\ref{pr:transfer6} can be halved for $\epsilon$ if
+even. In particular every $\epsilon$ has an odd power in $F$.
+\end{proposition}
+
+\begin{proof}
+The argument of \cite[Theorem 11 and Proposition 12]{Higher}
+applies with the new pair. Indeed commutation with $b_i$ at
+the fundamental period gives
+\[
+ G_{\mathfrak a,\mathfrak f}(\rho)^{p_i-1}
+  =G_{\mathfrak a_i,\mathfrak f}(\rho)^p/
+   G_{\mathfrak a_i,\mathfrak f}(\sigma_{\mathfrak a}\rho).
+\]
+For $p=p_i$ the equality is tautological by uniqueness of the
+prime. Taking the two powers $v_i$ gives the square formula.
+The logarithm follows by applying \cite[Theorem 3.2]{BCG}
+at the two ray-trivial primes.
+
+For distribution, choose a positive generator $\pi$ of
+$\mathfrak l$ and a path simultaneously good at $b,\pi$ for
+the fundamental period at $\mathfrak f$. Addition over the lifts
+$\pi w'=w\bmod L$ gives the product at $w$ by transport from
+$\pi^{-1}L\subseteq(b\pi)^{-1}L$. The unique lift with the old
+denominator gives the factor at $\sigma_{\mathfrak l}^{-1}\rho$.
+The other lifts form orbits of size
+$d_{\mathfrak f\mathfrak l}/d_{\mathfrak f}$ under
+$\beta^{-d_{\mathfrak f}}$. Concatenating the paths along
+each orbit gives the fundamental period at the higher level,
+as in \cite[Proposition 12]{Higher}. This proves the formula for
+the smoothings and hence for their fixed combination.
+
+For the three new pure levels, $b_i y=y\bmod L$ so
+\eqref{eq:rad6} gives $\epsilon_{\mathfrak f_m}(\rho)^{M_j}=T_m(y)^2$.
+Thus $\epsilon_{\mathfrak f_m}(\rho)^{M_j/2}=\pm T_m(y)$.
+Equation~\eqref{eq:mixed6} gives the same inclusion in $F$
+at the corresponding mixed levels. The other new levels
+already have exponent one, and $M_j/2$ is odd since $j$ is even.
+\end{proof}
+
+\subsection{Thirty radicals suffice for the odd part}
+
+\begin{theorem}\label{th:small6}
+Put $D=(19^{54}+1)/2$. Over $F$ the field generated by all the
+smoothed values at the twelve levels has degree at most
+$2^{28}D^{29}(D/181)$. After adjoining $\mu_{2D}$ to the base,
+the extension is abelian of exponent dividing $2D$.
+\end{theorem}
+
+\begin{proof}
+For $m=763,29539,206773$ put $G_m=G_{\mathfrak f_m}$,
+$Q_m=G_m/\langle\sigma_{(c)}\rangle$, and
+$\epsilon_m=\epsilon_{\mathfrak f_m}$.
+The following arithmetic uses only residue classes in the
+preceding table and is checked in \path{verify_transfer6.py}.
+\[
+ \begin{array}{c|r|r|r}
+ m&|G_m|&\operatorname{ord}_{G_m}(\sigma_{(c)})&|Q_m|\\\hline
+ 763&12&12&1\\
+ 29539&540&108&5\\
+ 206773&3240&108&30
+ \end{array}
+\]
+Let $W$ be generated over $F$ by the thirty top pure
+$\epsilon_{206773}$, one at an arbitrary representative of each
+class in $Q_{206773}$. Then $[W:F]\le D^{30}$. The square
+formula at $(c)$ gives
+\[
+ \epsilon_m(\sigma_{(c)}\rho)
+     =\epsilon_m(\rho)^{19}/J(y)^2 ,
+\]
+where $y$ has class $\rho$. Thus all top pure candidates lie in
+$W$, with square class in $W$ constant on each of the thirty
+orbits.
+
+We improve the bound for $W$ by projecting to the old pure
+level $109$. The image of $\sigma_{(c)}$ generates $G_{109}$
+of order four. Choose all thirty representatives $r_i$ over
+the identity of this group and set $x_i=\epsilon_{206773}(r_i)$.
+This choice gives the same $W$ by the recurrence.
+The full fiber consists of the classes
+$\sigma_{(c)}^{4j}r_i$ for $0\le j<27$ and $1\le i\le30$.
+By two applications of distribution, first to $763$ and then
+to $109$, the product of the candidates on the fiber belongs
+to $F$. The recurrence gives
+\[
+  \left(\prod_i x_i\right)^g\in F,\qquad
+  g=\sum_{j=0}^{26}19^{4j},\qquad \gcd(g,D)=D/181 .
+\]
+Indeed $19^2+1=2\cdot181$ divides $19^{54}+1$, and
+$g=(D/181)(19^{54}-1)/(19^2-1)$. The second factor is
+coprime to $181$ since $19^{54}\equiv-1\bmod181$.
+Since every $x_i^D$ lies in $F$, adjoining the first $29$
+and then the product gives $[W:F]\le D^{29}(D/181)$.
+
+For each of the other two pure levels let $\mathfrak l$ be
+the omitted prime in $(C_6)$. The following positive generators
+$\pi$ have the indicated orders in $G_m$, and
+$\pi^s\equiv-\beta^u\bmod\mathfrak f_m$.
+\[
+ \begin{array}{c|r|c|r|rr}
+ m&\Nm\mathfrak l&\pi&\operatorname{ord}_{G_m}(\sigma_{\mathfrak l})&s&u\\\hline
+ 763&271&6-3\beta+\beta^2&12&6&21\\
+ 29539&7&1-\beta+\beta^2&30&15&15
+ \end{array}
+\]
+Distribution gives $\epsilon_m(\rho)/
+\epsilon_m(\sigma_{\mathfrak l}^{-1}\rho)\in W$. Iterating
+$s$ times gives $\epsilon_m(\rho)^2\in W$ by reflection at
+the two defining smoothings. Since an odd power is in $F$, we
+have $\epsilon_m(\rho)\in W$. All mixed candidates now belong to
+$W$ by \eqref{eq:mixed6}, the trivial pure paths at $271,1897$,
+and the inclusion of the old fields in $F$.
+
+It remains to count the square roots needed over $W$.
+Use additive notation for $W^\times/W^{\times2}$, a vector
+space over $\F_2$. At each of the three pure levels every
+$G_{\mathfrak a,\mathfrak f_m}(\rho)^2$ has class a sum of two
+classes of $\epsilon_m$, since $p$ is odd. At $763$ it is
+therefore zero. For $29539$ the image of
+$\sigma_{\mathfrak l}$ generates $Q_m$, since its order $30$
+does not divide $108$. Differences along this generator span
+all pair sums of the five classes. Distribution expresses each
+such difference as a sum of six top classes, since
+$3240/540=6$. Thus every required pair sum is an even sum of
+the thirty top classes. The same suffices at the mixed levels
+by \eqref{eq:mixed6}.
+
+Finally distribution to $763$ gives the zero class on the
+right, so the sum over a fiber of $270$ top classes is zero.
+The subgroup generated by $\sigma_{(c)}$ maps onto $G_{763}$
+with kernel of size $108/12=9$, so the fiber meets each of the
+thirty orbits nine times. Consequently the sum of all thirty
+classes is zero. This is a nonzero relation vector in the
+even-sum subspace of $\F_2^{30}$, reducing the dimension bound
+from $29$ to $28$. At most $28$ square roots therefore suffice.
+The abelian assertion follows from Proposition~\ref{pr:transfer6},
+since $19^6+1$ divides $19^{54}+1$ and the old values are
+already in $F$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main6}]
+The computations at the start of this section exhaust the
+divisors since $(D_6)=(\beta^{54}-1)$. The older ray fields
+are contained in the compositum of those of norms $133$ and
+$2071$, of degrees $6$ and $72$ over $K$. This compositum
+contains $E$. By Theorem~\ref{th:cert6} the normalized
+coordinates of the long orbits together cost at most
+$\prod_i 20^{d_i}=20^{34443}$ in degree over $E$. Adjoining
+$\zeta$ costs at most $18$, recovers the original ratios via
+Lemma~\ref{lem:normalize6}, and also suffices for the short
+periods over the older fields. This bounds $[F:K]$.
+Propositions~\ref{pr:transfer6} and~\ref{pr:stark6} and
+Theorem~\ref{th:small6} finish the proof.
+\end{proof}
+
+\section{Counting rows and blocks at arbitrary period}\label{sec:counts6}
+
+The orbit counts used above follow from a formula for all
+$n\ge1$. It also applies when the additive group of shifts
+has several invariant factors or the modulus contains prime
+powers. This is a count of the labels. Analytic trace formulas
+and rank tests have their own hypotheses.
+
+Keep the cubic field and basis $(1,T,S)$, and write $B,\Lambda$
+for the integral multiplication matrices of $\beta,\lambda$
+in this basis. Put
+\[
+  M_n=I+\Lambda+\cdots+\Lambda^{n-1},\qquad
+  N_n=\det M_n,\qquad G=-B .
+\]
+Then $\mathcal Z_n$ is the kernel of $M_n$ on $(\Q/\Z)^3$.
+The generator $-6$ of $H=\F_{19}^{\times}$ acts on
+$\lambda$-orbits by $G$. Indeed $G^{18}=\Lambda^{-2}$.
+For $h\mid n$ and $b\mid18$, let $a_n(h,b)$ count the
+$H$-orbits of size $b$ on the set of nonzero $\lambda$-orbits
+of length exactly $h$. Each such block accounts for $hb$
+points of $\mathcal Z_n$.
+
+\begin{theorem}\label{th:counts6}
+For an integral matrix $D$ of column rank three with three
+columns, write $\delta(D)$ for the positive greatest common
+divisor of its three-row minors. For $d\mid n$ and $e\mid18$
+define
+\[
+ U_n(d,e)=\frac{1}{d}\sum_{j=0}^{d-1}
+ \left(\delta\begin{pmatrix}
+       M_n\\ \Lambda^d-I\\ G^e-\Lambda^j
+ \end{pmatrix}-1\right).
+\]
+With $\mu$ the ordinary M\"obius function,
+\begin{align}
+ a_n(h,b)&=\frac1b\sum_{d\mid h}\sum_{e\mid b}
+       \mu(h/d)\mu(b/e)\,U_n(d,e),\label{eq:blocks6}\\
+ \sum_{b\mid18}b\,a_n(h,b)
+   &=\frac1h\sum_{d\mid h}\mu(h/d)
+      \big(N_d\gcd(n/d,19)-1\big).\label{eq:rows6}
+\end{align}
+Equivalently, for a nontrivial ideal divisor
+$\mathfrak f\mid(C_n)$, write $h_{\mathfrak f}$ for the order
+of $\lambda$ in $(\cO_K/\mathfrak f)^\times$ and
+$b_{\mathfrak f}$ for the order of $-\beta$ in the quotient
+of that group by $\langle\lambda\rangle$. Then
+\[
+ a_n(h,b)=\frac1{hb}
+   \sum_{\substack{\mathfrak f\mid(C_n),\ \mathfrak f\ne\cO_K\\
+            (h_{\mathfrak f},b_{\mathfrak f})=(h,b)}}
+       |(\cO_K/\mathfrak f)^\times|.
+\]
+\end{theorem}
+
+\begin{proof}
+Smith reduction shows that the kernel of $D$ on $(\Q/\Z)^3$
+has size $\delta(D)$, the product of the three invariant
+factors. Thus the summand before subtraction counts the points
+$y$ with $\lambda^dy=y$ and $(-\beta)^e y=\lambda^j y$.
+Subtracting one removes the origin. A $\lambda$-orbit of
+length $h\mid d$ fixed as a set by $(-\beta)^e$ contributes
+$h$ choices of $y$ and $d/h$ choices of $j$ for each of them.
+All other orbits contribute zero. Therefore
+\[
+ U_n(d,e)=\sum_{h\mid d}\sum_{b\mid e} b\,a_n(h,b).
+\]
+Inverting on both divisor lattices gives \eqref{eq:blocks6}.
+
+Multiplication by $C_n/T$ identifies $\mathcal Z_n$
+equivariantly with $\cO_K/(C_n)$. For any integral element $u$
+the kernel of multiplication by $u$ on this quotient has size
+$|\cO_K/((C_n)+(u))|$, by counting the cokernel.
+For $d\mid n$ put $P=1+\lambda^d+\cdots+\lambda^{n-d}$.
+Since $C_n=C_dP$ and $\lambda^d-1=C_d(\lambda-1)$,
+\[
+ (C_n)+(\lambda^d-1)=(C_d)\big((P)+\mathfrak q\big),
+ \qquad P\equiv n/d\bmod\mathfrak q .
+\]
+Here $\mathfrak q=(\lambda-1)$ has norm nineteen. It follows
+that the number of fixed points of $\lambda^d$ including zero
+is $N_d\gcd(n/d,19)$. After removing zero and inverting over
+$d\mid h$, division by $h$ yields \eqref{eq:rows6}.
+
+Finally, group the nonzero elements of $\cO_K/(C_n)$ by
+annihilator $\mathfrak f$. At a prime power $\mathfrak p^r$
+in $(C_n)$ the elements with annihilator $\mathfrak p^s$,
+$1\le s\le r$, have valuation $r-s$ and number
+$\mathrm N\mathfrak p^s-\mathrm N\mathfrak p^{s-1}$. For
+$s=0$ only zero occurs. The Chinese remainder theorem now
+gives $|(\cO_K/\mathfrak f)^\times|$ elements in each stratum.
+On each of them two multipliers agree precisely when they
+are congruent modulo $\mathfrak f$. Thus the two orbit lengths
+are $h_{\mathfrak f},b_{\mathfrak f}$, proving the ideal formula.
+\end{proof}
+
+If $19\nmid n/d$, the fixed set of $\lambda^d$ in
+$\mathcal Z_n$ is exactly $\mathcal Z_d$ by inclusion and
+cardinality. At $n=19$ there are already eighteen nonzero
+fixed points for $d=1$. The correction in \eqref{eq:rows6}
+detects these even though $\mathcal Z_1$ is trivial.
+Also $G^9=-\Lambda^{-1}$, so a block has odd size precisely
+when reflection preserves its individual $\lambda$-orbits.
+For $2y\ne0$ this is equivalent to $h$ even and
+$\lambda^{h/2}y=-y$, since a cyclic orbit has a unique
+translation of order two in that case.
+
+\paragraph{Recovering the analytic coordinates.}
+Let $X$ denote multiplication by $\beta$ in the power basis
+and $e_1,e_2,e_3$ the standard columns. The basis change and
+both multipliers follow from $\beta^3=\beta+1$ and
+$\lambda=\beta^{-9}$ by
+\[
+  D=\big(19e_1,\ (X^{-9}-I)e_1,\ (I-X^9)e_1\big),\qquad
+  B=D^{-1}XD,\qquad \Lambda=B^{-9}.
+\]
+The norm and the numerator of $w_n=T/C_n$ are
+\[
+ N_n=\frac{\operatorname{Tr}_{K/\Q}(\lambda^{-n})
+                -\operatorname{Tr}_{K/\Q}(\lambda^n)}{19},
+ \qquad W_n=N_n w_n=\operatorname{adj}(M_n)e_2
+\]
+in the period basis. The norm formula follows by expanding
+$\mathrm N_{K/\Q}(\lambda^n-1)$ using $\mathrm N\lambda=1$
+and $\mathrm N(\lambda-1)=-19$.
+
+The order of $w_n$ is $N_n$ divided by the common gcd of
+$N_n$ and the three coordinates of $W_n$. It generates if
+and only if $\mathcal Z_n$ is cyclic. Indeed it corresponds
+to $1$ in the quotient ring, whose additive order equals the
+exponent of the additive group. In that case the first
+coordinate $W_{n,1}$ is invertible modulo $N_n$. To see this,
+$\Lambda W_n\equiv A_n W_n\bmod N_n$ for a scalar $A_n$.
+If a prime dividing $N_n$ divided $W_{n,1}$, the first two
+rows of $\Lambda$, namely $(1,-1,0)$ and $(19,-8,1)$, would
+force the other two coordinates to vanish at the same prime.
+Thus for $N_n>1$ the multiplier of either $D'=B$ or
+$D'=\Lambda$ is
+\[
+                    (D'W_n)_1 W_{n,1}^{-1}\pmod{N_n}.
+\]
+More generally one may use any integral row $u$ with
+$uW_n\equiv1\bmod N_n$ and compute $uD'W_n\bmod N_n$.
+The script obtains such a row by successive gcd calculations.
+
+The first and third rows of $\Lambda$ also give
+$W_{n,2}\equiv(1-A_n)W_{n,1}$ and
+$A_nW_{n,3}\equiv-W_{n,2}\bmod N_n$. Since $A_n$ is a unit,
+the fixed-point count at $d=1$ implies
+\[
+ \gcd(W_{n,2},N_n)=\gcd(W_{n,3},N_n)
+   =\gcd(1-A_n,N_n)=\gcd(n,19).
+\]
+Thus in the cyclic case all nonzero shifts avoid both strip
+walls exactly when $19\nmid n$. Enumerating $kw_n$ in
+increasing $k$ preserves the least positive representative
+of each orbit.
+
+\paragraph{Examples.}
+The table gives the Smith factors of $M_n$ and the block
+counts for $h=n$ only. The column marked rows is
+$\sum_b b\,a_n(n,b)$.
+\[
+ \begin{array}{c|c|r|rrrrrr}
+  n&\operatorname{Smith}(M_n)&\text{rows}&
+    b=1&2&3&6&9&18\\\hline
+  3&(1,1,109)&36&0&0&0&0&0&2\\
+  4&(1,1,1295)&322&1&0&0&1&5&15\\
+  5&(1,1,16531)&3306&0&0&0&2&0&183\\
+  6&(1,1,206773)&34443&0&0&0&0&35&1896\\
+  7&(2,2,650246)&371569&1&0&0&8&0&20640\\
+  8&(5,5,1306655)&4083135&0&0&1&17&350&226660
+ \end{array}
+\]
+The script \path{formula_orbit.py} computes the counts using
+$6\sum_{d\mid n}d$ simultaneous kernels with at most nine rows
+each, independently of the size of the quotient. For periods
+three through six it also checks the result by explicit orbit
+enumeration. At periods seven and eight the same counting
+formula applies without choosing a cyclic coordinate.
+
+\begin{corollary}\label{cor:walls6}
+Suppose $19\nmid n$ and the invariant factors of $M_n$ are
+$s_1\mid s_2\mid s_3$. The number of nonzero points on at
+least one strip wall is
+\[
+                       2s_1s_2-s_1-1 .
+\]
+Thus every nonzero point avoids the walls if and only if the
+additive quotient is cyclic.
+\end{corollary}
+
+\begin{proof}
+Write $\pi_i$ for the three coordinate projections to $\Q/\Z$.
+The rows $\pi_1,\pi_1\Lambda,\pi_1\Lambda^2$ form a unimodular
+matrix. Consequently the order of the image of $\pi_1$ on
+$\mathcal Z_n$ is its exponent $s_3$. Indeed any integer killing
+that image kills all three coordinates after this basis change,
+since $\Lambda$ preserves $\mathcal Z_n$.
+The same image order holds for
+$\pi_2=\pi_1(I-\Lambda)$ and $\pi_3=-\pi_2\Lambda^{-1}$,
+since $I-\Lambda$ is invertible on $\mathcal Z_n$ by the
+fixed-point formula. Each wall therefore contains $s_1s_2$ points.
+
+Their intersection consists of the points $x e_1$ with
+$x M_n e_1$ integral, so its order is the gcd of the entries
+of $M_n e_1$. This gcd equals $s_1$. In fact it divides all
+entries of $M_n(e_1,\Lambda e_1,\Lambda^2e_1)$ by commutation.
+The last basis matrix has determinant $-19^2$, and the gcd
+is prime to nineteen since $M_ne_1\equiv ne_1\bmod19$.
+Hence it divides every entry of $M_n$ and the converse is
+immediate. Inclusion-exclusion and removal of the origin
+give the formula.
+\end{proof}
+
+A strip product encounters a wall if any iterate meets one.
+For $d\mid n$ the points fixed by $\Lambda^d$ encounter a
+wall precisely when some $\pi_2\Lambda^j$ vanishes for
+$0\le j<d$, since $\pi_3=-\pi_2\Lambda^{-1}$.
+For nonempty $J\subseteq\{0,\ldots,d-1\}$ let $D_J$ stack
+$M_n$, $\Lambda^d-I$ and the rows $\pi_2\Lambda^j$ for $j\in J$.
+There are
+\[
+  \sum_{\varnothing\ne J\subseteq\{0,\ldots,d-1\}}
+           (-1)^{|J|+1}\big(\delta(D_J)-1\big)
+\]
+such nonzero points. As in \eqref{eq:rows6}, divisor inversion
+and division by the period count the affected orbits.
+The routine \texttt{wall\_counts} gives five wall points
+affecting one orbit of length seven at $n=7$, and forty-four
+wall points affecting thirteen orbits of length eight at $n=8$.
+
+\subsection{How far can a fixed set of labels go?}
+
+The count gives a limitation even if all desired trace
+identities are available. Let $\beta_0>1$ be the real root
+of $x^3-x-1=0$ and put $R=\beta_0^9$.
+Let $d(n)=\sum_b a_n(n,b)$ be the number of blocks
+of exact period $n$.
+
+\begin{corollary}\label{cor:growth6}
+As $n$ tends to infinity, the number of length-$n$ rows is
+asymptotic to $R^n/(19n)$. Consequently, for any use of
+Theorem~\ref{th:local6} on all these rows with the same
+nineteen labels, the mass $a$ of the invariant tests satisfies
+\[
+  (2a+1)^{18}\ \ge\ d(n)\ \ge\
+             \frac{(1+o(1))R^n}{342n}.
+\]
+In particular a mass growing polynomially with the period
+cannot suffice for this interpolation at all periods.
+\end{corollary}
+
+\begin{proof}
+The two nonreal conjugates of $\beta$ have modulus
+$\beta_0^{-1/2}$ by the norm. The trace expression for $N_n$
+therefore gives $N_n=R^n/19+O(R^{n/2})$. The proper divisor
+terms in \eqref{eq:rows6} total $O(n R^{n/2})$ before division
+by $n$, since each proper divisor is at most $n/2$. This gives
+the equivalent for the rows. A block has at most eighteen rows.
+An integer table of mass at most $a$ is determined by eighteen
+coordinates in $[-a,a]$ because its sum is zero. Even before
+imposing the moment conditions or identifying signed affine
+translates there are at most $(2a+1)^{18}$ tests, whereas
+the theorem requires invariant rank $d(n)$.
+\end{proof}
+
+This obstruction concerns the specified interpolation matrix
+with a fixed label prime. It places no restriction on the
+algebraicity of the values. The proof also shows why the
+choice of label prime matters. On $\F_p$ the same elementary
+upper bound on the number of tests is $(2a+1)^{p-1}$.
+
+\section{Reproducing the calculation}
+
+Run the following in the directory containing this manuscript,
+using Python 3.11, python-flint 0.9.0, NumPy 1.26.4, SciPy
+1.13.1 and GNU C++20 with OpenMP and signed and unsigned
+128-bit integers.
+\begin{verbatim}
+python3 -IBO formula_orbit.py 3 4 5 6 7 8 19
+python3 -IBO verify_transfer6.py
+python3 -BO  verify_affine6.py
+\end{verbatim}
+The first two scripts use only the standard library. The third
+builds the integer verifier in a temporary directory, generates
+the analytic inputs from scratch and proposes the inverses and
+solutions. It also uses \path{orbit45.py}, \path{verify_cyclic_trace.py}
+and \path{verify_sextic_cones.py}. No file of previously computed
+ratios or numerical inverses is needed. A reference run gave
+the following upper bounds. The last digits may vary with
+the numerical proposals. The inequalities in
+Section~\ref{sec:cert6} are the acceptance conditions.
+\[
+ \begin{array}{l|r|c}
+ \text{quantity}&\text{numerator}&\text{unit}\\\hline
+ \text{largest packed row error}&101921&2^{-60}\\
+ \text{left residual for }P&22030073517&2^{-60}\\
+ \text{left residual for }Q_0&15475535412&2^{-60}\\
+ \max_i\delta_i&5021293561180&2^{-60}\\
+ \text{largest local right residual}&232064053587629&2^{-52}
+ \end{array}
+\]
+The checks certify the finite computations. The analytic
+identities, field arguments and the deductions from the
+inequalities are mathematical proofs outside the verifier.
+
+\begin{thebibliography}{99}
+\bibitem{BCG} N.~Bergeron, P.~Charollois and L.~E.~Garc\'ia,
+\href{https://arxiv.org/abs/2311.04110}{Elliptic units for complex cubic fields}.
+\bibitem{Gray} T.~Gray,
+\href{https://arxiv.org/abs/2610.10365}{Cocycle relations and elliptic gamma values}.
+\bibitem{Sextic} Paper~14 companion, \emph{Elliptic gamma units
+for a cyclic sextic ray class field over the cubic field of
+discriminant $-23$}, \path{sextic_gamma_units.tex}.
+\bibitem{Three} Paper~14 companion, \emph{Elliptic gamma units
+in a ray class field of degree seventy-two}, \path{period_three_units.tex}.
+\bibitem{Cyclic} Paper~14 companion, \emph{Cyclic traces of elliptic
+gamma products over the cubic field of discriminant $-23$},
+\path{cyclic_gamma_traces.tex}.
+\bibitem{Higher} Paper~14 companion, \emph{Algebraicity of elliptic
+gamma values at seventeen cubic ray moduli},
+\path{higher_gamma_traces.tex}.
+\bibitem{Four} Paper~14 companion, \emph{Elliptic gamma units
+in a cubic ray field of relative degree $432$},
+\path{period_four_units.tex}.
+\bibitem{Five} Paper~14 companion, \emph{Elliptic gamma units from
+short Fourier products in a cubic ray field of relative degree
+6480}, \path{period_five_units.tex}.
+\bibitem{Sauer} T.~Sauer,
+\href{https://arxiv.org/abs/1602.02352}{Prony's method in several variables}.
+\end{thebibliography}
+\end{document}

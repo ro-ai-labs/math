@@ -1,4 +1,4 @@
-"""Rigorous gamma ratios and signed orbit indices for periods four and five.
+"""Rigorous gamma ratios and signed orbit indices for periods four through six.
 
 Run with Python 3 and python-flint 0.9.0. Period three provides a check
 against a direct open-strip series using the original cyclic coordinates.
@@ -9,59 +9,10 @@ from math import ceil, log, prod
 from flint import acb, acb_mat, acb_poly, arb, ctx
 
 from verify_cyclic_trace import e, gamma_table, orbit, require
-from verify_sextic_cones import C, I, L, X, add, det, mm, mv
+from formula_orbit import PARAMS, Q, orbits
 
-BETA = ((-13, 3, -1), (-57, 13, -4), (-19, 4, 0))
-PARAMS = {
-    # norm, N times the coordinates of T/C_n, beta, lambda, #orbits
-    3: (109, (-7, -19, -2), 26, 45, 36),
-    4: (1295, (26, 108, 129), 642, 993, 325),
-    5: (16531, (-246, -655, 859), 6584, 11355, 3306),
-}
-Q = 19
 J = range(Q)
 BLOCK = 64
-
-
-def orbits(n):
-    N, w, beta, lam, num = PARAMS[n]
-    # The matrix C has columns 19,19T,19S in the power basis of beta.
-    require(mm(C, BETA) == mm(X, C), "beta in the period basis")
-    require(mm(C, L) == mm(add(add(mm(X, X), X), I, -3), C), "lambda")
-    mat = I
-    for _ in range(1, n):
-        mat = add(mm(mat, L), I)
-    require(det(mat) == N and mv(mat, w) == (0, N, 0), "cyclic generator")
-    for mat, residue in ((L, lam), (BETA, beta)):
-        require(all((x-residue*y) % N == 0 for x, y in zip(mv(mat, w), w)), "action")
-    require(pow(beta, -9, N) == lam and pow(lam, n, N) == 1, "periods")
-    points = [tuple(k*a % N for a in w) for k in range(N)]
-    require(len(set(points)) == N and all(t*s for x, t, s in points[1:]),
-            "distinct shifts and no walls")
-    ids = {0: -1}
-    reps = []
-    old = set()
-    for k in range(1, N):
-        if k not in ids:
-            row = len(reps)
-            reps.append(k)
-            orb = {k*lam**i % N for i in range(n)}
-            if len(orb) != n:
-                require(n == 4 and len(orb) == 2, "short orbit")
-                old.add(row)
-            for h in orb:
-                ids[h] = row
-    require(len(reps) == num and len(old) == (3 if n == 4 else 0), "number of orbits")
-    shifts = {sign*6**j % Q: (sign, sign*pow(beta, -j, N))
-              for sign in (-1, 1) for j in range(9)}
-    require(len(shifts) == 18, "quadratic labels")
-    indices = []
-    for k in reps:
-        idx = [0]*Q
-        for t, (sign, scale) in shifts.items():
-            idx[t] = sign*(1+ids[k*scale % N])
-        indices.append(idx)
-    return points, ids, reps, indices, old
 
 
 def powers(a, n):
@@ -132,7 +83,11 @@ def gamma_sums(n, points, ids, reps, old, T, S, tol):
         # The forward DFT uses a negative exponent. Reverse indices so
         # the argument of F gains t/19 rather than losing it.
         freq = acb.dft(row)
-        factor = n//2 if i in old else 1
+        # A shorter cycle occurs with multiplicity n divided by its length.
+        factor = 1
+        if i in old:
+            cycle = {reps[i]*pow(PARAMS[n][3], j, N) % N for j in range(n)}
+            factor = n//len(cycle)
         result.append([factor*freq[-t] for t in J])
     return result
 

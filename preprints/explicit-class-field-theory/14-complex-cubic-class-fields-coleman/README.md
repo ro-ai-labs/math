@@ -4,6 +4,28 @@
 
 This directory is a self-contained source package (zero source-level dependencies on any other paper in this repository) for explicit class field theory over noncyclotomic complex cubic fields ($r_1 = 1, r_2 = 1$).
 
+## Period six and interpolation on affine orbits
+
+[Algebraicity of elliptic gamma values by interpolation on affine orbits](companions/period_six_algebraicity.pdf) · [LaTeX source](companions/period_six_algebraicity.tex)
+
+[Theorem 1](companions/period_six_algebraicity.pdf#page=1) proposes a proof of algebraicity for all the allowed smoothings at the twelve divisors of $(\beta^{54}-1)$ where the real place becomes complex. Four of the moduli occur in the period-two and period-three results. The eight further moduli account for **72,678 ray classes**. The prime over 271 at period six has $\beta=145$ in the residue field, so the modulus of norm 5,149 differs from the one at period five.
+
+* [Theorem 3](companions/period_six_algebraicity.pdf#page=2) gives an interpolation criterion for any odd prime field. If the two test families have masses at most $a,b$ and the rank hypotheses hold, the coordinates of a block of size $h$ generate an extension of degree at most $(4b)^h$ over the field of the differences.
+* [Sections 2–3](companions/period_six_algebraicity.pdf#page=3) pair translation-invariant sums with differences. Two matrices of order 1,931 give equations for 34,443 rows in groups of nine or eighteen. The verifier checks the analytic inputs by ball arithmetic and certifies both inverses and all 1,931 local ranks by integer inequalities. [Corollary 7](companions/period_six_algebraicity.pdf#page=8) gives algebraic trace differences through mass thirteen at every period prime to nineteen.
+* [Section 4](companions/period_six_algebraicity.pdf#page=8) gives a common field bound for all auxiliary primes. Distribution to the modulus of norm 109 saves a factor of 181 in the bound. Identifying the eight new ray fields from the values and proving integrality and reciprocity there remain open in this draft.
+* [Section 5](companions/period_six_algebraicity.pdf#page=13) counts rows and blocks at every period by determinants and divisor inversion. It gives the number of boundary points from the Smith factors and proves that a fixed label prime eventually requires tests of exponentially growing mass. The counts apply to the noncyclic groups at periods seven and eight. The analytic calculation here covers period six.
+
+The proof relies on the earlier companions and awaits external review. It is outside Lean. From this directory use Python 3.11, python-flint 0.9.0, NumPy 1.26.4, SciPy 1.13.1 and GNU C++20 with OpenMP and 128-bit integers.
+
+```bash
+cd companions
+python3 -IBO formula_orbit.py 3 4 5 6 7 8 19
+python3 -IBO verify_transfer6.py
+python3 -BO verify_affine6.py
+```
+
+The computation starts from the defining series and needs no GPU or precomputed tables.
+
 ## Period five and a rank bound for every period
 
 [Elliptic gamma units from short Fourier products in a cubic ray field of relative degree 6480](companions/period_five_units.pdf) · [LaTeX source](companions/period_five_units.tex)

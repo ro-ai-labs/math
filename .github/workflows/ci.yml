@@ -15,6 +15,27 @@ permissions:
   contents: read
 
 jobs:
+  cubic-period-six:
+    name: Paper 14 period-six ray classes and affine interpolation
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install ball arithmetic and numerical linear algebra
+        run: python3 -m pip install python-flint==0.9.0 numpy==1.26.4 scipy==1.13.1
+      - name: Check ray arithmetic, affine interpolation and local Jacobians
+        working-directory: preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions
+        run: |
+          python3 -IBO formula_orbit.py 3 4 5 6 7 8 19
+          python3 -IBO verify_transfer6.py
+          python3 -BO verify_affine6.py
+
   cubic-gamma-traces:
     name: Paper 14 higher elliptic gamma traces
     runs-on: ubuntu-latest
