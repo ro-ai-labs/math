@@ -94,10 +94,13 @@ python3 -IBO companions/verify_phase_deformations.py
 
 [Theorem 8](companions/hecke_slit.pdf#page=15) recovers the coefficients of any finite combination of the base series and primitive twists from any tail of its residues at negative odd integers. Every nonzero combination has infinitely many poles. This inversion recovers the arithmetic weights and leaves the algebraic evaluation of the angle open.
 
+[Theorems 9 and 10](companions/hecke_slit.pdf#page=21) connect the first moment of the normalized residues to a sum over coprime pairs. For all angular parameters outside a countable set, every zero of its Dirichlet $L$-function denominator survives as a pole of full order. [Equation (39)](companions/hecke_slit.pdf#page=23) recovers the supremum of the real parts of the zeros from the growth of a mean square. This gives an equivalent growth criterion for the family of twists, without proving any new zero-free region. [Theorem 11](companions/hecke_slit.pdf#page=24) evaluates the difference of the two Lambert sums by a Barnes derivative. The first moment is provably nonzero at the base and at conductor nine.
+
 ```bash
 python3 -B companions/verify_hecke_slit.py
 python3 -B companions/verify_hecke_odd.py
 python3 -B companions/verify_hecke_inverse.py
+python3 -B companions/verify_hecke_moment.py
 ```
 
 ## Fields and denominators of the spectral values
