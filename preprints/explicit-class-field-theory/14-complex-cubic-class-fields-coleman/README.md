@@ -41,6 +41,20 @@ With python-flint 0.9.0 the full check evaluates all 39 positive entries and the
 python3 -B companions/verify_wall_units.py --full
 ```
 
+## A single entire function for the cubic tower
+
+[One planar product for a tower of cubic gamma values](companions/planar_phase.pdf) · [LaTeX source](companions/planar_phase.tex)
+
+[Theorem 1](companions/planar_phase.pdf#page=1) recovers the complex products at every level from a single entire function of order two. Its zeros are the algebraic integers whose real embedding lies in $[0,1)$, viewed in the complex plane. The base uses exactly 86 arguments. The products are unchanged by multiplying the function by the exponential of any cubic polynomial.
+
+[Theorem 3](companions/planar_phase.pdf#page=3) turns the gamma divisor into two differences and explains the correction at coincident points. [Theorem 5 and Corollary 6](companions/planar_phase.pdf#page=5) give the sharp decay exponent $4+10v_{11}(M)$ for this construction and exponentially accurate approximations to successive powers using a quadratic number of planar points. The algebraic identification of the complex products remains conjectural.
+
+The python-flint 0.9.0 verifier checks the base and all three conductor-nine classes by exact arithmetic. It also compares the eleventh power at the base with the independent Lambert series, using 69,405 planar points and enclosing the relative discrepancy below $4\times10^{-8}$.
+
+```bash
+python3 -BO companions/verify_planar_phase.py
+```
+
 ## A single series for the base phase
 
 [A twisted Lambert series for the elliptic gamma product of discriminant $-31$](companions/lambert_reduction.pdf) · [LaTeX source](companions/lambert_reduction.tex)
