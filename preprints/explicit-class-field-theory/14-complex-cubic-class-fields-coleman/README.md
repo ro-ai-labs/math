@@ -28,13 +28,16 @@ python3 -BO companions/verify_smoothing_ideals.py --full
 
 [Bernoulli corrections to cubic elliptic gamma products](companions/bernoulli_defect.pdf) · [LaTeX source](companions/bernoulli_defect.tex)
 
-[Theorems 1 and 3](companions/bernoulli_defect.pdf#page=2) show why ordinary elliptic gamma products require a correction. For each of the edges at 13 and 17, the coefficient of $\theta$ in the Bernoulli sum has valuation $-1-v_3(R)$ at every positive layer and in every norm class. The correction has transcendental absolute value. Each product of uncorrected absolute values over an entire layer is transcendental. Algebraicity of the corrected products remains open.
+[Theorems 1 and 3](companions/bernoulli_defect.pdf#page=2) separate the two ordinary gamma products in every norm class at every positive level. The scaled Bernoulli coefficients for the edges at 13 and 17 are 8 and 2 modulo 9. Thus the quotient of their absolute values is always transcendental. The two-digit calculation treats the singular norm fibres separately.
 
-[Corollary 5](companions/bernoulli_defect.pdf#page=6) gives multiplicative rank two modulo positive algebraic numbers for each family of comparisons. The first script checks the exact tables through conductor 81. The second uses python-flint 0.9.0 to evaluate the original infinite products independently at conductor 9.
+[Corollary 6 and Theorem 7](companions/bernoulli_defect.pdf#page=7) give multiplicative rank two modulo positive algebraic numbers and extend the comparison to ideals with cyclic additive quotient. [Theorem 8](companions/bernoulli_defect.pdf#page=9) uses the external independence theorem for logarithms. For each such ordinary product at least 2, 3 and 4 moduli are transcendental at conductors 9, 27 and 81 respectively. At least four remain transcendental per layer thereafter. The final statement on algebraic independence uses the stronger Schanuel bound. Algebraicity of the corrected products remains open.
+
+The first script uses exact rational arithmetic through conductor 81. The other two use python-flint 0.9.0 to check the original infinite products at conductor 9 and all 79,065 interval determinants for Theorem 8.
 
 ```bash
 python3 -IBO companions/verify_bernoulli_defect.py
 python3 -BO companions/verify_bernoulli_values.py
+python3 -B companions/verify_bernoulli_minors.py
 ```
 
 ## Regulator and unit lattices

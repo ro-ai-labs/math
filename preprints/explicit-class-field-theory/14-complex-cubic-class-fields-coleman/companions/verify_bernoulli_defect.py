@@ -128,7 +128,12 @@ def residue_table():
             require(dx % 3 or dy % 3 or weight % 3 == 0, "singular weight")
             total += weight
         require(total % 3 == (2 if z == 0 else 0), "weighted fibre")
-    print("Weighted norm fibres at three and the digit sum at eleven pass.")
+    # Each lift contributes a digit 2q-11. The sum over all three
+    # lifts equals the original digit minus 2, before twisting by h.
+    for q in range(11):
+        lifted = [((q-u)*pow(3, -1, 11)) % 11 for u in range(3)]
+        require(sum(2*w-11 for w in lifted) == 2*q-13, "digit recurrence")
+    print("Weighted norm fibres, digit sum and digit recurrence pass.")
 
 
 def moments(w, a, b, c):
@@ -224,6 +229,12 @@ def check_layer(r, previous):
         for j in range(s):
             h = (j+shift) % s
             require(sub(c[h], scale(d, c[j])) == scale(2, k[h]), "difference equation")
+            for x, residue in ((k[j], {13: 8, 17: 2}[p]),
+                               (common[p][j], 7)):
+                y = 3*r*x[1]
+                require(y.denominator % 3 and
+                        (y.numerator-residue*y.denominator) % 9 == 0,
+                        "second theta digit")
             for x in (k[j], c[j]):
                 y = 3*r*x[1]
                 require(y.denominator % 3 and (y.numerator-2*y.denominator) % 3 == 0,
@@ -237,7 +248,7 @@ def check_layer(r, previous):
     for i in range(s):
         require(common[13][i][1:] == common[17][i][1:], "common correction")
         require(sums[13][i][1:] != sums[17][i][1:], "two-edge separation")
-    print(f"R = {r}, {s} bins of {80*s*s} shifts, corrections and separation pass.")
+    print(f"R = {r}, {s} bins of {80*s*s} shifts, two digits and separation pass.")
     return sums
 
 
