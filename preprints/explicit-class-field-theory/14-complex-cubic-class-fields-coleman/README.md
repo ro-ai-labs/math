@@ -4,6 +4,35 @@
 
 This directory is a self-contained source package (zero source-level dependencies on any other paper in this repository) for explicit class field theory over noncyclotomic complex cubic fields ($r_1 = 1, r_2 = 1$).
 
+## Three elliptic gamma units at discriminant $-23$
+
+[Elliptic gamma units for a cyclic sextic ray class field over the cubic field of discriminant $-23$](companions/sextic_gamma_units.pdf) · [LaTeX source](companions/sextic_gamma_units.tex)
+
+The quadratic unit in [Paper 14, Section 5](complex_cubic_class_fields_coleman.tex) has trace $\beta^2$ for $\beta^3=\beta+1$. The new companion recovers this unit from complex gamma values and constructs a larger ray field. It takes the conjugate embedding $\Im\beta<0$ and the primes $\mathfrak q=(19,\beta-6)$ and $\mathfrak l=(7,\beta-5)$.
+
+Put $\lambda=\beta^{-9}$, $T=(\lambda-1)/19$, $S=T/\lambda$, $U=(4+T+S)/7$, $\zeta=\exp(2\pi i/19)$. With $(d_1,d_2,d_3)=(6,9,1)$, the three quotients are
+
+$$Z_k=\zeta^{-d_k}\frac{\Gamma(kU+1/19;T,S)}{\Gamma(kU-1/19;T,S)}.$$
+
+* [Theorem 3](companions/sextic_gamma_units.pdf#page=5) and [Proposition 4](companions/sextic_gamma_units.pdf#page=9) compute a second trace with 133 contributions. Two differences of Fourier coefficients determine $u=-Z_1Z_2Z_3$ with $u+u^{-1}=\beta^2$ and $|u|>1$. Two further differences give the sum of the three units and the sum of their inverses.
+* [Theorem 5](companions/sextic_gamma_units.pdf#page=10) and [Corollary 6](companions/sextic_gamma_units.pdf#page=12) give $\mathbb Q(Z_k)=H$, the narrow ray field of $\mathfrak q\mathfrak l$, and $\mathcal O_H=\mathcal O_K[Z_k]$. This field has degree 18 over the rationals. The three units form a basis modulo sign for the norm-one units over its degree-nine subfield.
+* [Theorem 7](companions/sextic_gamma_units.pdf#page=13) gives the [Bergeron–Charollois–García conjecture](https://arxiv.org/abs/2311.04110) for $\mathfrak q$ and $\mathfrak q\mathfrak l$, for all ray classes and every allowed auxiliary prime. [Corollary 8](companions/sextic_gamma_units.pdf#page=16) computes the index of the smoothed units. [Corollary 9](companions/sextic_gamma_units.pdf#page=17) uses the BCG limit formula to give the Stark units $-1/u$ and $Z_3^{-2}$ with $N_{H/K(u)}(Z_3^{-2})=u^{-2}$.
+
+This research draft builds on the edge and matrix theorems of the [discriminant $-31$ companion](companions/cubic_gamma_value.pdf). The analytic arguments await external review and have no Lean formalization. The two fixed moduli leave higher conductors and Hilbert’s twelfth problem in general open.
+
+The first two checks use the Python standard library. The next five use python-flint 0.9.0. The optional PARI/GP comparison of all eight partial zeta derivatives is numerical and has no certified error bound.
+
+~~~bash
+python3 -IBO companions/verify_sextic_cones.py
+python3 -IBO companions/verify_sextic_elimination.py
+python3 -BO companions/verify_sextic_field.py
+python3 -BO companions/verify_sextic_units.py
+python3 -BO companions/verify_sextic_bcg.py
+python3 -BO companions/verify_sextic_traces.py
+python3 -BO companions/verify_sextic_signs.py --also-11
+gp -fq companions/compare_sextic_stark.gp
+~~~
+
 ## A complex elliptic gamma value at discriminant $-31$
 
 [Elliptic gamma units for a ray class field of the cubic field of discriminant $-31$](companions/cubic_gamma_value.pdf) · [LaTeX source](companions/cubic_gamma_value.tex) · [Main manuscript, Corollary 3.5](complex_cubic_class_fields_coleman.pdf#page=11)
