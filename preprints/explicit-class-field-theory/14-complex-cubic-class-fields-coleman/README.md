@@ -69,6 +69,20 @@ python3 -B companions/verify_lambert_twists.py
 python3 -B companions/verify_wall_units.py --full
 ```
 
+## Nonvanishing and the distribution of angular twists
+
+[Nonvanishing of cubic angular twists in a cyclotomic tower](companions/angular_nonvanishing.pdf) · [LaTeX source](companions/angular_nonvanishing.tex)
+
+[Theorem 1 and Corollary 2](companions/angular_nonvanishing.pdf#page=2) give $-\sqrt{31}\,\mathbb E_Q Z_\lambda(1)>4$ for the primitive even characters at every $Q=3^k$ with $k\ge2$. If every relative phase $x_j/\overline{x_j}$ at a level is algebraic, **every** $Z_\lambda(1)/\pi^2$ there is transcendental. This removes the earlier assumption about the abelian field of definition.
+
+[Theorem 4](companions/angular_nonvanishing.pdf#page=5) proves unconditionally that the proportion of nonzero twists tends to one. The limiting distribution has a density on the complex plane. The proof uses a random multiplicative model and two inert primes. Isolated zeros and the algebraicity of the proposed units remain open.
+
+The verifier uses NumPy and python-flint for the finite estimates, including all five small conductors and two lists of residue classes that control every higher level. The limiting argument is a proof on paper.
+
+```bash
+python3 -B companions/verify_angular_nonvanishing.py
+```
+
 ## Continuation and the limits of the pointwise relations
 
 [Continuation of a cubic angular Dirichlet series and a pole in the odd twists](companions/lambert_continuation.pdf) · [LaTeX source](companions/lambert_continuation.tex)
