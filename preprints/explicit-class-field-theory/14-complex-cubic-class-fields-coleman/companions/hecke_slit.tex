@@ -1,0 +1,1247 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathrm N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\pv}{\operatorname{pv}}
+\newcommand{\A}{\mathfrak a}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ang}{\operatorname{arg}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\title{The cubic elliptic gamma phase and the special values\\of a spectral Dirichlet series}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the complex cubic field of discriminant $-31$, we express
+the phase of the base elliptic gamma product as a regularized sum
+of Hecke values at zero. The same formula applies to primitive even twists in the cyclotomic tower.
+The test function is a branch of an
+argument on a two-dimensional torus cut along a single line segment.
+The change from ideal norm truncation to angular smoothing introduces
+an explicit correction. We continue a spectral Dirichlet series meromorphically
+to the whole plane. Its value at zero recovers the angle.
+All negative even values admit explicit algebraic formulas,
+with the first generating a sextic field at the base and the
+compositum with a cyclotomic field at conductors $3^k\ge27$.
+The base series has a simple pole at $-1$.
+The algebraic evaluation of the phase remains open.
+\end{abstract}
+
+\section{The segment and the logarithm}
+Bergeron, Charollois and Garc\'ia \cite{BCG} relate logarithmic
+absolute values of elliptic gamma products to partial zeta
+derivatives. Recovering a proposed complex unit also requires
+its angle. In the example below the quadratic extension is
+ramified above just one of the two primes over eleven.
+In particular it lies outside the cyclotomic extensions of
+the cubic field treated by Zhang \cite{Zhang}. The ramification
+will reappear in Theorem~\ref{th:fields} as a restriction on
+what negative even values can recover.
+
+Use the notation of \cite{Ideals}. Thus $f(X)=X^3+X-1$ has real root
+$r$ and upper half-plane root $\theta$, $K=\mathbb Q(\theta)$,
+$\pi_0=2+\theta$, $\chi(n)=(n/11)$ is the quadratic character, and
+\[
+ \tau=(2+\theta)/11,\quad \sigma=(4-\theta^2)/11,\quad
+ \psi=\arg\theta,\quad \rho=\theta/r,\quad \ell=\log|\rho|.
+\]
+For $q=\exp(2\pi i\tau)$ and $p=\exp(2\pi i\sigma)$ put
+\[
+ D=-i\sqrt{11}\sum_{n\ge1}\frac{\chi(n)}n
+       \frac{q^n+p^n}{(1-q^n)(1-p^n)}.
+\]
+The base product is $-\exp D$, with $D$ the principal logarithm
+of its negative. Every nonzero integral ideal $\A$ has a generator
+$\alpha=n+\pi_0(h-\theta l)$ positive at the real place,
+unique up to powers of $\theta$. Use
+\[
+ \eta(\A)=\chi(n),\qquad
+ X(\A)=\alpha_1/\alpha_0\ \in\mathcal T=\C^\times/\rho^\Z,
+\]
+where subscripts $0,1$ indicate the real and chosen complex embeddings.
+On $\mathcal T$ take Haar probability measure $dx\,d\phi/(2\pi\ell)$,
+where $z=\exp(x+i\phi)$. Its unitary characters and their Hecke
+series are
+\[
+ \omega(z)=e^{im\phi+itx},\qquad
+ m\in\Z,\quad t\ell+m\psi\in 2\pi\Z,\qquad
+ L_\omega(s)=\sum_\A\eta(\A)\omega(X(\A))(\N\A)^{-s}.
+\]
+Only the trivial character has $t=0$. Otherwise $\theta/\bar\theta$
+would be a root of unity, impossible by the sizes of its conjugates.
+
+The segment from $1$ to $\rho$ has a polar parametrization
+\begin{equation}\label{segment}
+ z(\phi)=\frac{e^{i\phi}}{2|c|\cos(\phi-a)},\qquad
+ c=\frac{\theta-r}{\theta-\bar\theta},\quad a=\arg c,
+ \qquad 0\le\phi\le\psi .
+\end{equation}
+Indeed $\Re c=\Re(c\bar\rho)=1/2$. This segment is exactly the
+set of ratios of embeddings of $A+B\theta$, $A,B\ge0$, $A+B>0$.
+Let $V$ be the branch of $\phi-\psi x/\ell$ modulo $2\pi$
+on the torus cut along this segment, jumping up by $2\pi$
+as $x$ increases across it. To specify it up to boundary values,
+start with the representative in $[0,2\pi)$ and add $2\pi$ on
+the periodization, counted with multiplicity, of
+\[
+ 0<\phi<\psi,\qquad
+ \log|z(\phi)|<x<\ell\phi/\psi .
+\]
+Here $\log|z(\phi)|$ is convex. This bounded function satisfies
+$\partial_xV=-\psi/\ell+2\pi\delta_{x=\log|z(\phi)|}$
+on the torus, with the delta integrated against $d\phi$ along
+the displayed segment. Thus, for $\omega\ne1$,
+\begin{equation}\label{V}
+ \widehat V(\omega)=\int_{\mathcal T} V\bar\omega
+   =\frac1{it\ell}\int_0^\psi\bar\omega(z(\phi))\,d\phi .
+\end{equation}
+
+Choose any smooth radial nonnegative bump $b$ in the unit disk
+of integral one for plane area $dA$, and set, for $0<\epsilon<1/2$,
+\[
+ M_\epsilon(\omega)=
+ \int_{\C} b(v)\omega(\exp(\epsilon v))\,dA(v).
+\]
+\begin{theorem}\label{main}
+The limit
+\[
+ \mathcal B=\lim_{\epsilon\downarrow0}\sum_{\omega}
+  M_\epsilon(\bar\omega)\widehat V(\omega)L_\omega(0)
+\]
+exists independently of $b$. Each sum converges absolutely for
+fixed $\epsilon$. The term with $\omega=1$ vanishes. We have
+\begin{equation}\label{phase}
+                \boxed{\Im D-\frac{\psi}{\ell}\Re D=\psi-\mathcal B.}
+\end{equation}
+Consequently for $u=(\theta+\theta^2+\sqrt{-2-\theta})/2$ with
+$|u|>1$, the assertion that the base product equals $-u$
+is equivalent to
+$\mathcal B=\psi-\arg u+(\psi/\ell)\log|u|$ with principal argument.
+\end{theorem}
+
+The last equality is open. The regularization specifies the
+summation of the Hecke values even when the cut contains rational
+points. In particular it cannot be replaced without proof by
+a termwise choice of arguments on those points.
+
+\section{Angular Fourier coefficients}
+
+Write $d=\pi_0/(2+r)$, $w=-\bar c$, $c'=c\bar\rho$, and put
+$y=11\alpha/(\pi_0 f'(\theta))$, so $y_1/y_0=wX(\A)/d$ up to
+the unit action. As in \cite[Lemma 2]{Ideals}, for positive generators,
+\begin{align}
+ K(\alpha)&=\frac1{n(l+n\tau)(h+n\sigma)},&
+ W(\A)&=-\frac{\N\A}{\sqrt{31}}\Re\sum_{j\in\Z}K(\theta^j\alpha)
+ \qquad(\eta(\A)\ne0).\label{K}
+\end{align}
+We extend $K$ using the real coordinates $n,l,h$ on $K\otimes\R$.
+For $z=y_1/y_0$, the angular calculation there gives
+\[
+ -\frac{\N\alpha}{\sqrt{31}}\Re K(\alpha)
+ =\frac{|z|^2}{1+2\Re z}\Im\left(\frac1{\bar z+c'}-
+                                       \frac1{\bar z+c}\right).
+\]
+Use signed norm in this equality. For area divided by $|z|^2$
+the right side has density
+\begin{equation}\label{density}
+ \tfrac12\{H(z-\rho w)-H(z-w)\},\qquad
+ H(z)=\pv\frac{\Im z}{\Re z\,|z|^2}.
+\end{equation}
+Take symmetric principal value in the real coordinate, also
+at the origin. This is well-defined by subtracting the test
+function reflected across the imaginary axis. The result is a
+distribution of order at most one on compact sets.
+
+Let $\mathcal W$ on $\mathcal T$ be the periodization of this
+angular function pulled back by $X\mapsto wX/d$. Thus its
+density for computing Fourier coefficients is \eqref{density}
+divided by $2\pi\ell$, summed over the unit translates.
+At $|z|\asymp R\to0$ the action of \eqref{density} on a test
+of bounded scaled $C^1$ norm is $O(R^2)$. At infinity it is
+$O(1/R)$ since both centers have the same real coordinate
+and the other factors in the difference cancel to one extra
+order. More explicitly, on a rescaled annulus the common
+principal value acts on a smooth difference bounded by $O(1/R)$
+in $C^1$. These bounds justify the periodization.
+
+\begin{lemma}\label{Fourier}
+Set
+\[
+ J_\omega=\int_{-\pi/2}^{\pi/2}e^{-imv}(\cos v)^{-it}\,dv,
+ \qquad
+ I_\omega=\int_{a-\psi}^{a}e^{-imv}(\cos v)^{-it}\,dv .
+\]
+Then
+\begin{equation}\label{W}
+ \widehat{\mathcal W}(\omega)
+ =\frac{\bar\omega(d)}{2\ell}
+           \left(\psi-\pi\frac{I_\omega}{J_\omega}\right).
+\end{equation}
+In particular the mean is zero.
+\end{lemma}
+
+\begin{proof}
+For the plane Fourier transform with kernel $e^{-2\pi i x\cdot\xi}$,
+\[
+ \widehat H(\xi)=h(\arg\xi),\qquad
+ h(\beta)=2\pi((\beta\bmod\pi)-\pi/2).
+\]
+Indeed multiplying $H$ by the real coordinate gives
+$\partial_{y}\log |z|$ for $z=x+iy$. Since
+$\Delta\log|z|=2\pi\delta_0$, this gives
+$\partial_{\xi_x}\widehat H=-2\pi\xi_y/|\xi|^2$.
+Here homogeneity of the transform of $\partial_y\log|z|$ excludes any additional distribution supported at zero.
+The displayed sawtooth has the same derivative as a distribution
+and the same oddness in $\xi_x$, giving equality.
+The standard beta integral
+\begin{equation}\label{beta}
+ J_\omega=\frac{\pi 2^{it}\Gamma(1-it)}
+ {\Gamma(1+(m-it)/2)\Gamma(1+(-m-it)/2)}
+\end{equation}
+is nonzero for the indicated characters. This integral follows
+also by evaluating the cases $m=0,1$ by beta substitution
+and integrating by parts to step by two.
+
+Write $p_\beta(z)=\Re(ze^{-i\beta})$. For Schwartz $g$ whose Fourier transform vanishes near zero, the functions
+$F(z)=\int_0^{2\pi}e^{-im\beta}g(p_\beta(z))\,d\beta$
+satisfy
+\[
+ \langle H(\cdot-u),F\rangle
+  =\int_0^{2\pi}e^{-im\beta}h(\beta)g(p_\beta(u))\,d\beta .
+\]
+This is plane Fourier inversion in polar coordinates, since
+$h(\beta+\pi)=h(\beta)$. For general Schwartz $g$ take the
+difference at $u=\rho w,w$ and cut out $|\xi|\le\delta$
+smoothly in its one-dimensional transform. The removed function
+is $\delta g_\delta(\delta\,\cdot)$ with $g_\delta$ uniformly
+Schwartz. Its angular average is $O(\delta)$ in scaled $C^1$
+on every annulus, by differentiating radially and moving the
+angular derivative to the exponential. The annular bounds above
+justify the limit.
+
+Now take $g(s)=\ind_{s>0}s^{-it}$, by smooth truncation at zero
+and infinity with $g,sg'$ uniformly bounded. The averages converge
+in $C^1$ on compact annuli by dominated convergence in the angular
+coordinate, and the same bounds apply. Then $F=J_\omega\bar\omega$.
+In the first integral on the right replace $\beta$ by $\beta+\psi$,
+using $\omega(\rho)=1$. The difference of multipliers becomes
+\[
+ h(\beta+\psi)-h(\beta)=
+ 2\pi\psi-2\pi^2\ind_{\pi-\psi<\beta\bmod\pi<\pi}
+\]
+almost everywhere. In the half-circle $p_\beta(w)>0$ the indicated
+sector is $\pi-\psi<\beta<\pi$, since $\arg w=\pi-a$ and
+$0<a,\psi-a<\pi/2$. Translation by $\arg w$ now gives the ratio
+$I_\omega/J_\omega$. Including the factor $1/(4\pi\ell)$ in the
+density and the change $X=dz/w$ gives \eqref{W}.
+\end{proof}
+
+\section{Twists and the Hecke functional equation}
+
+Use the vectors $D_Q$, transforms $[\cdot]_\lambda$, and constants
+$c_\lambda,G_\lambda$ of \cite[Section 5]{Ideals}, for
+$Q=3^k$, $k\ge2$, and a primitive even character $\lambda$
+modulo $Q$. Define
+\[
+ L_{\lambda,\omega}(s)
+   =\sum_\A \frac{\eta(\A)\lambda(\N\A)\omega(X(\A))}
+                     {(\N\A)^s}.
+\]
+In particular $L_{\bar\lambda,1}(s)$ is $L_\lambda(s)$ of
+\cite{Ideals}. The character at zero below is $\lambda$ itself.
+\begin{theorem}\label{twisted}
+With exactly the same branch and smoothing as in Theorem~\ref{main},
+\[
+ [\Im D_Q]_\lambda-\frac{\psi}{\ell}[\Re D_Q]_\lambda
+ =\psi c_\lambda-
+ \lim_{\epsilon\downarrow0}\sum_\omega
+ M_\epsilon(\bar\omega)\widehat V(\omega)L_{\lambda,\omega}(0).
+\]
+\end{theorem}
+The proofs of both phase formulas will follow from the same
+calculation. We include the base as $Q=1$, $\lambda=1$,
+$c_1=G_1=1$, $L_{1,\omega}=L_\omega$. At the base use $D$
+in place of $D_Q$ and let the transform act as the identity.
+
+
+\begin{lemma}
+For $\omega\ne1$,
+\begin{equation}\label{fe}
+ L_\omega(1)=\frac{4\pi}{it\sqrt{341}}\,
+       \omega\!\left(\frac{d}{2\bar c}\right)
+       J_\omega L_{\bar\omega}(0).
+\end{equation}
+The value $L_1(0)$ is zero.
+\end{lemma}
+\begin{proof}
+We include the local constants. Set $e\in\{0,1\}$ with
+$e\equiv m+1\bmod 2$, $j=|m|$, and
+$\gamma=\pi_0 f'(\theta)$. With
+$\Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2)$ and
+$\Gamma_\C(s)=2(2\pi)^{-s}\Gamma(s)$ the completion is
+\[
+ \Lambda_\omega(s)=341^{s/2}
+ \Gamma_\R(s+it+e)\Gamma_\C(s+(j-it)/2)L_\omega(s).
+\]
+It satisfies
+\[
+ \Lambda_\omega(s)=
+ i(-i)^{e+j}\omega(\gamma_1/\gamma_0)
+                    \Lambda_{\bar\omega}(1-s).
+\]
+Indeed let $g(v,z)=v^e |z|^j e^{im\arg z}\exp(-\pi v^2-2\pi|z|^2)$
+and form $\Theta_\omega(Y,Z)=\sum_\alpha\chi(n)g(Y\alpha_0,Z\alpha_1)$
+over all of $\mathcal O_K$. With Fourier kernel $\exp(-2\pi i\Tr(xy))$
+and self-dual measure $2\,dv\,dA(z)$ the transform of $g$ is
+$(-i)^{e+j}\bar g$ by the Gaussian transform. The dual of
+$\pi_0\mathcal O_K$ is $\gamma^{-1}\mathcal O_K$, and that lattice
+before dualizing has covolume $11\sqrt{31}$.
+Since $\Tr(\beta/\gamma)=n(\beta)/11$, the finite transform is
+$i\sqrt{11}\chi(n(\beta))$. Poisson summation therefore gives
+\[
+ \Theta_\omega(Y,Z)=
+ \frac{i(-i)^{e+j}e^{im\arg\gamma_1}}{\sqrt{341}\,YZ^2}
+ \Theta_{\bar\omega}\left(\frac1{Y\gamma_0},
+                              \frac1{Z|\gamma_1|}\right).
+\]
+Integrate against $Y^{s+it}Z^{2s-it}\,dY\,dZ/(YZ)$ on the
+positive quadrant modulo multiplication by $(r,|\theta|)$.
+The integrand is invariant by $m\psi+t\ell\in2\pi\Z$.
+Unfolding the unit sum in $\Re s>1$ and pairing the two signs
+gives $341^{-s/2}\Lambda_\omega(s)/4$ by Gaussian integration.
+On a domain with $Y/Z$ bounded above and below, the theta
+identity gives exponential decay at the small end as well as
+at infinity since both zero terms vanish. This proves entire
+continuation of the completion and the stated equation.
+In particular $L_1(0)=0$.
+
+For $t\ne0$, substitute \eqref{beta} using duplication and reflection.
+Explicitly, with $b=it/2$ the beta factor is
+\[
+ J_\omega=(-1)^{\lfloor j/2\rfloor}(-1)^m\sqrt\pi\,b\,
+ \frac{\Gamma(e/2-b)}{\Gamma((1+e)/2+b)}
+ \frac{\Gamma(j/2+b)}{\Gamma(1+j/2-b)} .
+\]
+Since $\gamma_1/\gamma_0=-d/\bar c$ and
+$i(-i)^{e+j}=(-1)^{\lfloor j/2\rfloor}$,
+this gives \eqref{fe}.
+\end{proof}
+
+\subsection*{The finite transform}
+For $Q>1$ take the weight $\eta(\A)\bar\lambda(\N\A)$.
+In the functional equation replace $\gamma$ by $Q\gamma$ and
+$341$ by $341Q^3$. For the finite transform write the residue
+modulo $Q\pi_0$ as $Qv+\pi_0 y$, with $v\bmod\pi_0$ and
+$y\bmod Q$. Since $\chi(Q)=1$, the transform is
+\[
+ i\sqrt{11}\chi(n(\beta))
+ \sum_{y\bmod Q}\bar\lambda(11\N y)
+    \exp\big(2\pi i\Tr(y\beta/f'(\theta))/Q\big)
+ =i\sqrt{11}\chi(n(\beta)) G_{\bar\lambda}\lambda(\N\beta)
+\]
+by the cubic Gauss sum calculation of \cite{Ideals}.
+The archimedean ratio of $Q\gamma$ is unchanged.
+Consequently \eqref{fe} holds with $L_\omega(1)$ replaced by
+$G_\lambda L_{\bar\lambda,\omega}(1)$ and $L_{\bar\omega}(0)$
+by $L_{\lambda,\bar\omega}(0)$, since
+$G_\lambda G_{\bar\lambda}=Q^3$. Again $L_{\lambda,1}(0)=0$.
+
+\subsection*{The spectral sum}
+For smooth $F$ on the torus the sum
+\[
+ S(F)=\sum_\A \frac{\eta(\A)}{\N\A}F(X(\A))
+\]
+ordered by norm converges with tail $O(X^{-1/3}\|F\|_{C^1})$
+after norm $X$. Choose positive generators with
+$r(\N\A)^{1/3}<\alpha_0\le (\N\A)^{1/3}$.
+For $\N\A\asymp T^3$ all coordinates are $O(T)$ and both
+embedding sizes are comparable to $T$. For fixed $l,h$ the
+conditions in $n$ are boundedly many intervals by polynomial
+inequalities. Partial summation against $\chi(n)$ costs
+$O(T^{-3}\|F\|_{C^1})$ per pair, since the derivative of
+the remaining summand is $O(T^{-4}\|F\|_{C^1})$.
+This proves the assertion and gives polynomial growth of
+$L_\omega(1)$ in $|m|+|t|$.
+
+The same estimate holds for $S_{\bar\lambda}$ with the extra
+weight $\bar\lambda(\N\A)$ and constant depending on $Q$.
+Split $n$ by residue modulo $Q$ before summing against $\chi$.
+For any smooth radial $b$ supported on a fixed disk, with
+mass $b_0^*=\int b(v)\,dA(v)$, use the average
+\[
+ F_\epsilon(X)=\int b(v)F(\exp(\epsilon v)X)\,dA(v).
+\]
+Its multiplier $M_\epsilon(\omega)$ is rapidly decreasing for
+fixed $\epsilon>0$. This also defines smoothing of distributions.
+Put
+\[
+ R_\omega=(m^2+t^2)^{1/2},\qquad
+ b_{\lambda,\omega}=\widehat V(\omega)L_{\lambda,\omega}(0),\qquad
+ H_{\lambda,b}(\epsilon)=\sum_{\omega\ne1}
+ M_\epsilon(\bar\omega)b_{\lambda,\omega}.
+\]
+The coefficients have polynomial growth. Indeed the completed
+functional equation before simplification, evaluated at one,
+bounds $L_{\lambda,\omega}(0)$ by a polynomial times
+$|L_{\bar\lambda,\bar\omega}(1)|$. In solving for the value
+at zero the gamma ratios have numerator arguments with larger
+real part. Stirling's formula applies uniformly in the closed
+right half-plane away from the origin, and the reciprocal gamma
+function is bounded near zero. The $C^1$ estimate for $S$ and
+its twisted version give the required bound at one. Also $V$
+is bounded. These bounds give absolute convergence for fixed smoothing.
+
+
+Let $\delta_d$ denote the probability point mass at $d$ with
+respect to Haar probability and put
+$\mathcal U=\mathcal W-\psi\delta_d/(2\ell)$.
+By \eqref{W} the subtraction removes the first term of each
+Fourier coefficient. The constant term of $\mathcal U$ is
+$-\psi/(2\ell)$. For every nonconstant character,
+\[
+ \omega(1/(2\bar c)) I_\omega
+       =\int_0^\psi\omega(z(\phi))\,d\phi
+\]
+by $v=a-\phi$. Hence \eqref{fe}, its twisted version and \eqref{V}
+give the exact identity
+\begin{equation}\label{spectral}
+ G_\lambda S_{\bar\lambda}(\mathcal U_\epsilon)=
+ -\frac{\psi b_0^*}{2\ell}G_\lambda L_{\bar\lambda,1}(1)
+ +\frac{2\pi^2}{\sqrt{341}}H_{\lambda,b}(\epsilon).
+\end{equation}
+Indeed, for $\omega\ne1$, the product of
+$\widehat{\mathcal U}(\omega)$ and
+$G_\lambda L_{\bar\lambda,\omega}(1)$ is
+$2\pi^2 b_{\lambda,\bar\omega}/\sqrt{341}$. Smooth Fourier
+inversion and the $C^1$ estimate justify summation.
+
+\section{A full heat expansion by Poisson summation}\label{allorders}
+
+On the full
+three-dimensional space the singular kernel has a bounded Fourier
+transform. Its jumps lie on just two rational planes. After
+Poisson summation in two variables, the samples on the intersection
+of these planes account for every positive even power.
+
+Put $\mathcal B_1=\mathcal B$, write $\mathcal B_\lambda$
+for the limit in Theorem~\ref{twisted} when $Q>1$, and define
+the spectral Dirichlet series, initially for $\Re z$ large, by
+\[
+  \mathcal D_\lambda(z)=\sum_{\omega\ne1}
+    b_{\lambda,\omega}R_\omega^{-z}.
+\]
+Let
+$H_\lambda(\epsilon)=\sum_{\omega\ne1}b_{\lambda,\omega}
+e^{-\epsilon^2R_\omega^2}$. Here $H_\lambda(\epsilon)$ is the
+heat sum, distinct from the scalar $H_\lambda$ used in the periodic
+correction.
+\begin{theorem}\label{allheat}
+For every integer $J\ge1$ there are coefficients such that
+\[
+ H_\lambda(\epsilon)=\mathcal B_\lambda+
+ \sum_{1\le j<J}h_{\lambda,j}\epsilon^j+
+ O_{J,\lambda}(\epsilon^J)
+ \qquad(\epsilon\downarrow0).
+\]
+Consequently $\mathcal D_\lambda$ extends meromorphically to
+$\C$ with at most simple poles at the negative odd integers. We have
+$\mathcal D_\lambda(0)=\mathcal B_\lambda$ and for $j\ge1$,
+
+\[
+ \mathcal D_\lambda(-2j)=(-1)^j j!\,h_{\lambda,2j},
+ \qquad
+ \mathop{\rm Res}_{z=1-2j}\mathcal D_\lambda(z)=
+            \frac{2h_{\lambda,2j-1}}{\Gamma(1/2-j)} .
+\]
+\end{theorem}
+
+\subsection*{The full-space kernel}
+Write $e(x)=\exp(2\pi i x)$ in this section and take the Fourier
+transform with negative sign and ordinary Lebesgue measure in
+the coordinates $(n,l,h)$. Introduce the real, odd distribution
+\begin{equation}\label{fullkernel}
+ T=\pv_n\Re K+
+              2\pi\psi\,\delta(n)\delta(l)\pv_h(1/h).
+\end{equation}
+The first term uses the symmetric deletion $|n|\le\delta$ followed
+by $\delta\downarrow0$. This prescription agrees on the chart $\alpha_0\ne0$
+with the angular prescription \eqref{density} and the factor
+$-\sqrt{31}/\N\alpha$ in \eqref{K}. Indeed in this chart we have $y_0\ne0$ and $n=y_0(1+2\Re z)$ for $z=y_1/y_0$.
+With $y_0$ fixed the deletion is symmetric in
+$\Re z+1/2$, exactly the real coordinate of each translated $H$
+in \eqref{density}. This works also at their centers by the
+reflected test estimate there, locally uniformly in $y_0$.
+All algebraic inputs other than zero lie in this chart, and
+the smoothing below preserves it. On $n=y_0=0$ away from the
+origin both $l,h$ are nonzero, so there the extension uses the
+ordinary principal value in $n$ times a smooth factor.
+Every point with $n\ne0$ is regular for $\Re K$.
+
+The second term supplies the subtraction of $\psi\delta_d/(2\ell)$
+before multiplying by $-\sqrt{31}/\N\alpha$. Indeed the unsummed
+mass in the $X$ plane is $2\pi\ell |d|^2\delta_{\C}(X-d)$.
+Here
+\[
+ X-d=\frac{(1-d)n-\pi_0(\theta-r)l}{\alpha_0}.
+\]
+The absolute Jacobian of the numerator in $(n,l)$ is
+$|\theta-r|^2\Im\theta/(2+r)=\sqrt{31}/(2(2+r))$.
+On the ray $n=l=0$ we have $\alpha_0=(2+r)h$ and
+$\N\alpha=11h^3$. This proves the claimed coefficient on both
+rays using signed norm.
+
+Let $w=(\nu,\xi,\kappa)$ be the dual coordinates and set
+\[
+ Z=\nu-\tau\xi-\sigma\kappa,\qquad
+ B=|\xi|\Im\tau+|\kappa|\Im\sigma.
+\]
+Then, up to values on the two planes,
+\begin{equation}\label{symbol}
+ \widehat T(w)=4\pi^2 i\,P(w),\qquad
+ P(w)=\ind_{\xi\kappa>0}\arctan\frac{\Re Z}{B}
+                            -\frac\psi2\operatorname{sgn}\kappa .
+\end{equation}
+To verify existence and the transform at the same time, first
+take the Fourier transform in $l,h$ at $n\ne0$. Closing the two
+contours for the reciprocal linear factors, and including the
+complex conjugate with weight $1/2$, gives for $\Re K$
+\[
+ -\frac{2\pi^2}{n}\ind_{\xi\kappa>0}\,
+ e\big(n(\xi\Re\tau+\kappa\Re\sigma)\big)e^{-2\pi |n|B}.
+\]
+These are ordinary bounded multipliers in the two frequencies
+at fixed $n$, by the one-dimensional transforms in $L^2$.
+For the remaining integral pair $n$ and $-n$. The integrals
+$\int_\delta^R e^{-2\pi n B}\sin(2\pi n\Re Z)\,dn/n$
+are uniformly bounded in all parameters by the bounded sine
+integral and monotonicity. They tend to $\arctan(\Re Z/B)$
+almost everywhere, by integration of the elementary Laplace
+transform. Dominated convergence against Schwartz tests proves
+the asserted distributional limit on all of $\R^3$, with no
+exceptional term at zero. The transform of $\pv(1/h)$ is
+$-i\pi\operatorname{sgn}\kappa$.
+
+\subsection*{Logarithmic smoothing}
+For now let $b$ be a smooth radial function supported in a fixed
+disk, with mass $b_0^*$. Write $A_{\epsilon,v}$ for the real
+linear map fixing $\alpha_0$ and multiplying $\alpha_1$ by
+$\exp(\epsilon v)$. Put
+\begin{align}
+ T_\epsilon&=\int_{\C} b(v)\det(A_{\epsilon,v})\,
+                     T(A_{\epsilon,v}\,\cdot)\,dA(v),\notag\\
+ P_\epsilon(w)&=\int_{\C} b(v)P(A_{\epsilon,v}^{-t}w)\,dA(v),
+ \qquad \widehat{T_\epsilon}=4\pi^2 iP_\epsilon .
+ \label{average}
+\end{align}
+The determinant cancels the change of norm, as required for
+averaging on the logarithmic plane. We use $-t$ on a matrix
+to mean inverse transpose. By the trace coordinates
+$\nu n+\xi l+\kappa h=\Tr(Zy)$, with the three embeddings
+understood as real-linear coordinates, the dual action leaves
+the real embedding of $Z$ fixed and replaces its complex one by
+$Z\exp(-\epsilon v)$. For clarity the real embedding here is
+$\nu-\tau_0\xi-\sigma_0\kappa$, obtained by substituting $r$
+for $\theta$.
+
+For sufficiently small $\epsilon>0$ the chart
+$\exp(-\epsilon v)=1+\epsilon u$ changes the test to
+\begin{equation}\label{inversechart}
+ b_\epsilon(u)=|1+\epsilon u|^{-2}
+                     b\big(-\log(1+\epsilon u)/\epsilon\big)
+\end{equation}
+on a fixed larger disk. This extends smoothly through
+$\epsilon=0$ with uniform bounds in each fixed smooth norm.
+The dual argument is now $w+\epsilon L_w u$, with $L_w$ real
+linear and linear in $w$. In particular its two transverse
+components are
+\begin{equation}\label{transverse}
+ (L_w u)_\xi=2\Re(-\theta U Z u),\qquad
+ (L_w u)_\kappa=2\Re(U Z u),\qquad U=11/f'(\theta).
+\end{equation}
+These follow by varying the complex embedding in $\Tr(Zy)$
+on $n=0$.
+
+On each of the four closed sign quadrants away from the origin,
+$P$ has a smooth one-sided extension with bounded derivatives
+on the unit sphere. At $B=0$ use the complementary arctangent.
+On the two equal-sign quadrants one can also write the first
+term of $P$ as
+\begin{equation}\label{anglesymbol}
+ \pi/2+\operatorname{sgn}(\kappa)\arg Z
+\end{equation}
+with the argument in $(-\pi,0)$ for $\kappa>0$ and $(0,\pi)$
+for $\kappa<0$. The line $Z=0$ is the span of
+$(1,-r(2+r),2+r)$, separated on the unit sphere from both
+jump planes. In a neighborhood of either plane, therefore,
+\eqref{transverse} divided by $|w|$ is uniformly invertible as
+a map from two real variables to two real variables.
+
+It follows that $P_\epsilon$ is smooth off the origin for
+each sufficiently small $\epsilon>0$. More precisely
+\begin{equation}\label{nudiff}
+       |\partial_\nu^l P_\epsilon(w)|\ll_l |w|^{-l}
+          \qquad(w\ne0)
+\end{equation}
+uniformly in $\epsilon$. Away from the jumps this is ordinary
+differentiation. Near either jump use the two components of
+\eqref{transverse} divided by $|w|$ as integration variables.
+The transformed test and Jacobian are smooth with uniformly
+compact support and their $l$-th $\nu$ derivatives cost
+$O_l(|w|^{-l})$. The quadrant integrals now have rectangular
+cuts at
+\[
+    -\frac{\xi}{\epsilon|w|},\qquad
+    -\frac{\kappa}{\epsilon|w|}.
+\]
+Where they meet the support, the $l$-th $\nu$ derivatives of
+these endpoints are also $O_l(|w|^{-l})$, since the numerators
+are independent of $\nu$. Leibniz's rule on each rectangle
+gives \eqref{nudiff}, including at a simultaneous cut. The
+smooth extensions on the closed quadrants allow every boundary
+derivative in this argument.
+
+In particular $T_\epsilon$ is smooth off zero, homogeneous
+of degree $-3$ and odd. For smoothness, decompose its bounded
+homogeneous multiplier into dyadic annuli. On a compact set away
+from the origin the high annuli have rapidly decreasing inverse
+transforms, with all derivatives, by integration by parts, and
+the low annuli are summable by volume. Thus
+$f_\epsilon(l,h)=T_\epsilon(1,l,h)$ is integrable with
+integrable derivatives of all orders. Its Fourier transform
+$F_\epsilon$ at $p=(\xi,\kappa)\ne0$ is
+\begin{equation}\label{slice}
+ F_\epsilon(p)=4\pi^2 i\,(-2\pi i)^{-l}
+  \int_{\R} e(\nu)\partial_\nu^lP_\epsilon(\nu,p)\,d\nu
+                   \qquad (l\ge2).
+\end{equation}
+Indeed Fourier inversion in $\nu$ holds as distributions.
+On a neighborhood of $n=1$, differentiating $l$ times in $\nu$
+amounts to multiplying the inverse transform by $(-2\pi i n)^l$.
+The resulting integral is continuous locally for $p\ne0$ by
+\eqref{nudiff}, and the physical slice transforms are continuous
+there by the integrable spatial bound, so evaluation is valid.
+For $p=0$, homogeneity and oddness give
+$P_\epsilon(\nu,0)=c(\epsilon)\operatorname{sgn}\nu$ with
+$c(\epsilon)=P_\epsilon(1,0,0)$. Hence
+\begin{equation}\label{zeroslice}
+                  F_\epsilon(0)=-4\pi c(\epsilon).
+\end{equation}
+To justify this restriction first let $p\to0$ in the inverse
+transform in $\nu$ against tests in $n$ supported near one.
+Bounded convergence in frequency and continuity of the spatial
+slices give precisely this restriction. The inverse transform
+of $\operatorname{sgn}\nu$ at one is $i/\pi$.
+
+\subsection*{Uniform Taylor expansion at the samples}
+For each nonzero sample $p\in Q^{-1}\Z^2$ and any $J,A\ge1$,
+\begin{equation}\label{sampleexp}
+ F_\epsilon(p)=\sum_{j=0}^{J-1}F_j(p)\epsilon^j
+          +O_{J,A,Q}(\epsilon^J(1+|p|)^{-A}).
+\end{equation}
+Here and below $F_j$ indexed by a nonnegative integer denotes a
+Taylor coefficient. To prove this, fix $w=(\nu,p)$.
+For $\epsilon|w|<c_Q$ with sufficiently small $c_Q>0$, any
+nonzero component of $p$ keeps its sign throughout the support.
+Each zero component gives the fixed cut at zero in the transverse
+variables. Thus there are smooth one-sided Taylor coefficients
+$P_j(w)$ in $\epsilon$ with
+$|\partial_\nu^l P_j(w)|\ll_{l,j}|w|^{-l}$, by the same
+coordinate changes used for \eqref{nudiff}. In particular
+the constants do not deteriorate as a nonzero component becomes
+small relative to $|w|$ since its sign is frozen and all derivatives
+are taken on its closed quadrant. Taylor remainders after
+$\partial_\nu^l$ cost $O_{l,J}(\epsilon^J|w|^{-l})$ in this
+range. Outside the range use \eqref{nudiff} and the coefficient
+bounds directly. Together, since $|w|\ge1/Q$, these give
+\[
+ \left|\partial_\nu^l\Big(P_\epsilon(w)-
+                     \sum_{j<J}P_j(w)\epsilon^j\Big)\right|
+       \ll_{l,J,Q}\epsilon^J |w|^{J-l}.
+\]
+In \eqref{slice} take $l>J+A+1$ to get \eqref{sampleexp}, with
+$F_j$ given by \eqref{slice} applied to $P_j$. These coefficients
+are rapidly decreasing on the nonzero samples. At $p=0$ both
+transverse cuts are fixed, so $c(\epsilon)$ extends smoothly
+from the right by \eqref{inversechart} and the closed-quadrant
+formulas. We set $F_j(0)=-4\pi[\epsilon^j]c(\epsilon)$.
+
+In fact for $p\ne0$,
+\begin{equation}\label{noeven}
+                    F_{2j}(p)=0\quad(j\ge1).
+\end{equation}
+If both components are nonzero then for each fixed $w$ the
+quadrant is unchanged for sufficiently small $\epsilon$.
+By \eqref{anglesymbol} its only possible variation is linear
+in $\epsilon\Im v$, with average zero by radiality. If just
+one component vanishes, use \eqref{inversechart} with the same
+transverse half-plane choice for either sign of $\epsilon$,
+giving a smooth extension of the positive-side average.
+For negative $\epsilon$, changing $v$ to $-v$ in this extension
+selects the complementary half-plane at the corresponding
+positive $\epsilon$, because the transverse cut used the sign
+of the increment divided by $\epsilon$. In the sum of the two
+averages the arctangent branch occurs exactly once, with sign
+fixed by the nonzero component. Its angular variation again
+averages to zero. The last term of \eqref{symbol} either stays
+constant or cancels. The sum is constant in $\epsilon$, proving
+\eqref{noeven}.
+
+\subsection*{Summing the expansion}
+Let $H_{\lambda,b}(\epsilon)$ denote the spectral sum with
+multiplier $\int b(v)\bar\omega(\exp(\epsilon v))\,dA(v)$.
+Write $A(n,l,h)=\bar\lambda(\N\alpha)$ for the periodic
+coefficient used in Theorem~\ref{twisted}, with $A=1$ at the base.
+Set
+\[
+ A_n(j,k)=Q^{-2}\sum_{l,h\bmod Q}
+               A(n,l,h)e((jl+kh)/Q).
+\]
+Equation~\eqref{spectral} and Poisson summation give
+\begin{align}
+ H_{\lambda,b}(\epsilon)&=
+ \frac{\sqrt{341}G_\lambda}{2\pi^2}
+ \left(\frac{\psi b_0^*}{2\ell}L_{\bar\lambda,1}(1)
+                    -\frac{Y_{\lambda,b}(\epsilon)}{\sqrt{31}}\right),
+                   \label{Yidentity}\\
+ Y_{\lambda,b}(\epsilon)&=
+ \sum_{n\ge1}\frac{\chi(n)}n\sum_{j,k\in\Z}
+              A_n(j,k) F_\epsilon(nj/Q,nk/Q).\label{Ysum}
+\end{align}
+For the second identity first use the full kernel \eqref{fullkernel}
+with the logarithmic average \eqref{average}. This amounts to
+multiplying the angular distribution with its point mass subtracted
+by $-\sqrt{31}/\N\alpha$ and summing along each unit orbit.
+With a norm cutoff these orbit sums converge absolutely by geometric
+growth since $T_\epsilon$ is smooth and homogeneous off zero.
+The simultaneous negation of the three coordinates replaces
+$\alpha_0>0$ by $n>0$ by oddness of $T_\epsilon$ and $\chi$,
+and evenness of $A$.
+The norm cutoff can be removed before summing in the stated
+order. In a dyadic shell of largest coordinate $T'$, summing
+in $n$ against $\chi(n)$ on each residue class modulo $Q$ costs
+$O_{\epsilon,Q}((T')^{-3})$ per pair by homogeneity and partial
+summation, uniformly with any interval cutoff in $n$ and the
+cubic norm cutoff. The $O((T')^2)$ pairs give a summable bound. This is uniform
+also under truncation to $n$ in any initial interval, so we may
+sum first over $l,h$ and then over $n$.
+Now apply Poisson summation in $l,h$ for each $n>0$, using
+$T_\epsilon(n,l,h)=n^{-3}f_\epsilon(l/n,h/n)$.
+The decay of the function and its derivatives gives a continuous
+absolutely convergent periodization with absolutely convergent
+Fourier series. This proves \eqref{Ysum}.
+
+For $(j,k)\ne(0,0)$ use \eqref{sampleexp} with $A>3$ to obtain
+absolute summability, including the remainders, over $n,j,k$.
+The zero sample multiplies only
+$\sum_{n\ge1}\chi(n)A_n(0,0)/n$, convergent by periodicity
+and coprimality. Consequently \eqref{Yidentity} has a complete
+one-sided expansion in integral powers of $\epsilon$. In particular
+\begin{equation}\label{evenpole}
+ [\epsilon^{2j}]H_{\lambda,b}(\epsilon)=
+  \frac{2\sqrt{11}G_\lambda}{\pi}
+  \left(\sum_{n\ge1}\frac{\chi(n)}n A_n(0,0)\right)
+       [\epsilon^{2j}]c(\epsilon)\qquad(j\ge1).
+\end{equation}
+By the periodic correction in \cite[Section 5]{Ideals},
+\[
+ G_\lambda\sum_{n\ge1}\chi(n)A_n(0,0)/n=\pi c_\lambda/\sqrt{11}.
+\]
+At the base this is $L(1,\chi)=\pi/\sqrt{11}$.
+Thus the prefactor in \eqref{evenpole} is $2c_\lambda$.
+
+\section{Identification of the constant term}\label{spec}
+We now prove Theorems~\ref{main} and~\ref{twisted}.
+Take $b$ of mass one. At $(1,0,0)$ the transverse forms
+in \eqref{transverse} have angle $\pi-\psi$. Their signs agree
+with probability $\psi/\pi$ for radial averaging, and the sign
+of the second form alone has mean zero. Thus $c(0+)=\psi/2$
+and $F_0(0)=-2\pi\psi$.
+
+For $p=(\xi,\kappa)\ne0$, the limiting multiplier in
+\eqref{slice} is the indicated quadrant value off the axes
+and the arithmetic mean of the two one-sided values on a single
+axis. The latter follows from the limiting half-plane cut with
+a radial test. The sign term is independent of $\nu$, so
+inverting the remaining term at $n=1$ gives
+\[
+ F_0(p)=-2\pi^2 e(\xi\Re\tau+\kappa\Re\sigma)
+                   e^{-2\pi B}d(p),\qquad
+ d(p)=\begin{cases}
+  1&\xi\kappa>0,\\
+  0&\xi\kappa<0,\\
+  1/2&\xi\kappa=0 .
+ \end{cases}
+\]
+Indeed the arctangent on the axis gives half the same inverse
+transform as in \eqref{symbol}. These are exactly the symmetric
+Fourier values for rectangular summation. The only change is
+at the joint zero, where the symmetric value would be
+$(-i\pi)^2=-\pi^2$.
+
+More explicitly put
+\[
+ C^*_\lambda=
+ \sum_{n\ge1}\frac{\chi(n)}n\frac1{Q^2}
+ \sum_{l,h\bmod Q} A(n,l,h)
+ \Re\left(\cot\frac{\pi(l+n\tau)}{Q}
+              \cot\frac{\pi(h+n\sigma)}{Q}\right).
+\]
+The real part is taken before applying the weight. Expanding
+each cotangent as $-i(1+2\sum_{j\ge1}e(jz))$ at argument
+$\pi z$ and taking the real part gives exactly the preceding
+weights on $p=(nj/Q,nk/Q)$, with the symmetric constant
+$-\pi^2$ after multiplication by $\pi^2$. Therefore
+\[
+ G_\lambda Y_{\lambda,b}(0+)=
+      \pi^2G_\lambda C^*_\lambda+
+      (\pi^2-2\pi\psi)\pi c_\lambda/\sqrt{11}.
+\]
+On the other hand, the two rectangular expansions in
+\cite[Section 5]{Ideals} give
+\[
+ [\Im D_Q]_\lambda=\frac{\sqrt{11}}2
+           (G_\lambda C^*_\lambda+\pi c_\lambda/\sqrt{11}).
+\]
+Indeed subtract the conjugated formula at $\bar\lambda$ from
+the one at $\lambda$ and divide by $2i$, using
+$\overline{G_{\bar\lambda}}=G_\lambda$. At the base use directly
+the displayed cotangent expansion in the series defining $D$.
+Consequently
+\[
+ \frac{\sqrt{11}}{2\pi^2}G_\lambda Y_{\lambda,b}(0+)
+                     =[\Im D_Q]_\lambda-\psi c_\lambda.
+\]
+Using $[\Re D_Q]_\lambda=\sqrt{341}G_\lambda
+L_{\bar\lambda,1}(1)/(4\pi^2)$ from \cite{Ideals} in
+\eqref{Yidentity} proves both phase identities. The criterion
+at the base follows since $\Re D=\log|u|$ and $D$ is the
+principal logarithm of its exponential.
+
+\subsection*{Proof of Theorem~\ref{allheat}}
+All coefficient and remainder bounds through any fixed order
+use finitely many smooth norms of $b$ on a fixed disk. For mass
+other than one, the constant term scales with the mass.
+Take now $b(u)=e^{-|u|^2/4}/(4\pi)$ on the whole plane.
+Split it by a smooth radial partition into a central disk and
+annuli of radii $A=2^j\ge1$. Rescaling each to a fixed disk
+replaces $\epsilon$ by $A\epsilon$. All fixed smooth norms
+of the rescaled bumps, including the area factor, decrease
+faster than any power of $A$ on the outer annuli. For small
+$A\epsilon$ rescaling the remainder costs at most an additional
+$A^J$ for order $J$, absorbed by Gaussian decay. For $A\epsilon$ bounded below, rapid Fourier decay and
+polynomial coefficient growth bound each sum by finitely many
+of these norms. This tail, including its main terms, is smaller
+than any fixed power of $\epsilon$. The same tail
+estimate holds for the Taylor coefficients including their powers
+of $A$. The Gaussian Fourier transform gives the asserted heat
+expansion. For $\Re z$ sufficiently large,
+\[
+ \frac{\Gamma(z/2)}{2}\mathcal D_\lambda(z)
+ =\int_0^\infty H_\lambda(\epsilon)\epsilon^{z-1}d\epsilon.
+\]
+The integral above one is entire by the spectral gap above zero.
+On $(0,1)$ subtract the expansion through order $J-1$, giving
+a holomorphic remainder for $\Re z>-J$. Each term
+$h_{\lambda,j}\epsilon^j$ contributes $h_{\lambda,j}/(z+j)$,
+including $h_{\lambda,0}=\mathcal B_\lambda$. The residues of
+$\Gamma(z/2)/2$ at $-2j$ are $(-1)^j/j!$. Division proves all
+claims of Theorem~\ref{allheat}.
+
+\section{Algebraic values at negative even integers}\label{sec:even}
+
+Put $\beta=\arg(11/f'(\theta))$, $b_*=\pi/2-\beta$,
+$a_*=b_*-\psi$, and $c_1=1$ for the base. Define rational
+coefficients and a trigonometric polynomial by
+\[
+ \left(\frac{z}{-\log(1-z)}\right)^k
+    =\sum_{j\ge0} h_{k,j} z^j,\qquad
+ G_k(u)=-\frac1{k^2}\sum_{d=1}^k
+              d\,h_{k,k+d}h_{k,k-d}\sin(2du).
+\]
+\begin{theorem}\label{th:negative}
+For every $k\ge1$ and every index including the base,
+\[
+ \boxed{\displaystyle
+ \mathcal D_\lambda(-2k)=
+     (-4)^k(k!)^2 c_\lambda\big(G_k(b_*)-G_k(a_*)\big).}
+\]
+In fact $\mathcal D_\lambda(-2k)\in c_\lambda\sqrt{31}\,\mathbb Q(r)$.
+In particular
+\[
+ \mathcal D_\lambda(-2)
+       =\tfrac23 c_\lambda\cos(2\beta+\psi)\sin\psi
+       =c_\lambda\frac{18+3r-r^2}{6\sqrt{31}}.
+\]
+At the base $\mathcal D_1(-2)$ generates
+$\mathbb Q(r,\sqrt{31})$. At conductor nine all the displayed values vanish. At every
+higher conductor the value at $-2$ is nonzero.
+\end{theorem}
+
+\begin{proof}
+By \eqref{noeven} and \eqref{evenpole} it suffices to find
+the even coefficients of $c(\epsilon)=P_\epsilon(1,0,0)$.
+The last term of \eqref{symbol} gives no such coefficient,
+by the same complementary half-plane argument as for
+\eqref{noeven}, applied to the second transverse cut alone.
+Compute first at fixed $|v|$ and then integrate radially.
+For $s=\epsilon v$,
+$\xi',\kappa'$ are the values of the transformed functional on
+the $l,h$ coordinate vectors, respectively. Their $y_1$ values
+are $-11\theta/f'(\theta)$ and $11/f'(\theta)$. Hence
+\[
+  \xi'=2\Re\left((1-e^{-s})\frac{11\theta}{f'(\theta)}\right),
+ \qquad
+  \kappa'=-2\Re\left((1-e^{-s})\frac{11}{f'(\theta)}\right).
+\]
+The product is positive precisely when
+$u=\arg(1-e^{-s})\in(a_*,b_*)\bmod\pi$.
+For fixed $|s|=x$ small and positive write $s=xe^{i\phi}$.
+The angular map has an increasing lift
+\[
+ F_x(\phi)=\phi+\Im\log\frac{1-e^{-xe^{i\phi}}}{xe^{i\phi}},
+ \qquad F_0(\phi)=\phi.
+\]
+Let $J_x$ be its local inverse. The argument term
+$-\operatorname{sgn}(\kappa')x\sin\phi$ on the selected arcs has
+only odd powers after averaging. Indeed in continuing from $x>0$
+use $-\operatorname{sgn}\cos(F_x(\phi)+\beta)$ for the sign of
+$\kappa'$. Under $(x,\phi)\mapsto(-x,\phi+\pi)$ the selector is
+unchanged and this sign reverses. The constant $\pi/2$ in the
+angle therefore gives the entire even part of the mean, namely
+\[
+ \frac14\big(J_x(b_*)-J_x(a_*)+
+          J_x(b_*+\pi)-J_x(a_*+\pi)\big).
+\]
+
+For completeness, write $p(z)=-\log(1-z)/z$ and
+$p_\pm(t)=p(te^{\pm iu})$. If $1-e^{-s}=te^{iu}$, then
+\[
+ x=t\sqrt{p_+(t)p_-(t)},\qquad
+ J_x(u)=u+\frac{\log p_+(t)-\log p_-(t)}{2i}.
+\]
+Lagrange inversion with $\partial=t\,d/dt$ gives, writing
+$h_\pm=p_\pm^{-k}$,
+\[
+ [x^{2k}]J_x(u)=
+ -\frac1{4ik^2}[t^{2k}]
+       \big((\partial h_+)h_- - h_+(\partial h_-)\big)
+ =G_k(u).
+\]
+The mean thus has coefficient
+$(G_k(b_*)-G_k(a_*))/2$ at $x^{2k}$. The radial moment of
+$|v|^{2k}$ for $e^{-|v|^2/4}dA(v)/(4\pi)$ equals $4^k k!$.
+
+Applying \eqref{evenpole} and the gamma residue from
+Theorem~\ref{allheat} gives the claimed formula.
+
+The numbers $e^{2ia_*},e^{2ib_*}$ are in the cubic splitting
+field $\mathbb Q(r,i\sqrt{31})$, being minus the ratios to
+their conjugates of $(11/f'(\theta))^{-1}\theta^{-1}$ and
+$(11/f'(\theta))^{-1}$ respectively. Hence all the sines in
+the formula are in $\sqrt{31}\,\mathbb Q(r)$.
+For $k=1$ use $h_{1,2}=-1/12$ and the difference of two sines.
+Since $2\Im\theta=\sqrt{31}/f'(r)$,
+$|f'(\theta)|^2=31/f'(r)$ and $|\theta|^2=1/r$, we obtain
+\[
+ \tfrac23\cos(2\beta+\psi)\sin\psi
+ =\frac{r\Re(\theta f'(\bar\theta)^2)}{3\sqrt{31}}
+ =\frac{18+3r-r^2}{6\sqrt{31}},
+\]
+using $\theta^2+r\theta+1+r^2=0$ and $r^3=1-r$.
+The numerator is positive and its square is $318+115r-28r^2$,
+which generates $\mathbb Q(r)$ since it is irrational and
+the degree is prime. Thus the base value generates the stated
+sextic field. The conductor assertions follow from
+\cite[Theorem 4]{Ideals}.
+\end{proof}
+
+This sextic field is contained in $\R$ in the chosen embedding.
+The quadratic extension of the complex cubic proposed in
+Paper~14 has no real embedding. The negative values here
+therefore do not provide the proposed base unit.
+
+\section{The field generated by one value}\label{sec:field}
+
+\begin{theorem}\label{th:fields}
+For $Q=3^k\ge27$ put $d=Q/9$ and let $\lambda$ be any
+primitive even character modulo $Q$. Then
+\[
+ \boxed{\quad\mathbb Q(\mathcal D_\lambda(-2))=
+   \mathbb Q(r,\sqrt{31},\zeta_d),\qquad
+   [\mathbb Q(\mathcal D_\lambda(-2)):\mathbb Q]=6\varphi(d).\quad}
+\]
+Every negative even value for this character lies in the same
+field. The field generated by all negative even values over the
+base and the whole tower is precisely
+$\mathbb Q(r,\sqrt{31},\mu_{3^\infty})$.
+Even its normal closure misses the quadratic extension
+$K(\sqrt{-2-\theta})$.
+\end{theorem}
+\begin{proof}
+We first show that $c_\lambda^2$ generates $\mathbb Q(\zeta_d)$.
+Use $\zeta_d=\lambda(2)^3$, a primitive $d$-th root.
+Recall the definitions in \cite[Section 5]{Ideals}.
+\[
+ M(x)=\sum_{h=1}^{10}\chi(h)(1/2-\{x+h/11\}),\qquad
+ c_\lambda=\sum_{w\bmod Q}\lambda((11w)^3) M(w/Q).
+\]
+Put $R=3d$. At our arguments $M$ is even and satisfies
+$\sum_{t=0}^2 M((x+t)/3)=M(x)$ by the first Bernoulli
+distribution and $\chi(3)=1$. On the intervals with
+$\lfloor11\{x\}\rfloor=0,\ldots,10$, away from endpoints,
+its values in order are
+\[
+                (1,0,1,0,-1,-2,-1,0,1,0,1).
+\]
+As $\lambda^3$ factors through $R$, summing over the three
+lifts to $Q$ and pairing the two signs gives
+\begin{equation}\label{steps}
+ c_\lambda=2\sum_{j\bmod d}p_j\zeta_d^j,\qquad
+ p_j=M(w_j/R),\quad 11w_j\equiv 2^j\bmod R .
+\end{equation}
+This is well defined since $2^d\equiv-1\bmod R$.
+Set $s=d/3$. A rational coefficient vector of length $d$
+represents zero at $\zeta_d$ exactly when it is constant on
+each triple of indices modulo $s$, by
+$\Phi_d(X)=1+X^s+X^{2s}$.
+
+It suffices to inspect the two triples
+$P=(p_{1+ts})_{t=0}^2$ and $P'=(p_{-1-ts})_{t=0}^2$.
+Indeed $(-2)^s\equiv1-d\bmod R$ by successive cubing starting
+at $-2=1-3$. The least positive representatives $w_1,w_{-1}$
+satisfy $11w_1=2+AR$, $22w_{-1}=1+BR$, and both are
+one modulo three. Thus up to sign the arguments are given by
+$w_1-td$ and $w_{-1}+td$ respectively. To use the interval
+list above, take floors modulo eleven of
+$A-11t/3+2/R$ and $B/2+11t/3+1/(2R)$. The final positive
+fractions do not change these floors since $R\ge9$ and $B$
+is odd. The five powers of three modulo $22$ give
+\[
+ \begin{array}{c|rr|rrr|rrr}
+ R\bmod22&A&B&\multicolumn{3}{c|}{P}&\multicolumn{3}{c}{P'}\\\hline
+ 9 &1&17& 0&1&-1& 1&0&-1\\
+ 5 &4&13&-1&1&0&-1&1& 1\\
+ 15&5&19&-2&0&1& 0&1&-2\\
+ 1 &9&21& 0&-2&0& 1&0&-1\\
+ 3 &3& 7& 0&1&-1& 0&0&1
+ \end{array}
+\]
+Neither $P+P'$ nor $P-P'$ is constant in any row. Hence
+complex conjugation cannot take $c_\lambda$ to $\pm c_\lambda$.
+For $d>3$, the automorphism $\zeta_d\mapsto\zeta_d^{1+s}$
+has order three. It cycles the coefficients of $P$ since
+$3\mid s$. Fixing $c_\lambda$ would make their successive
+differences constant, hence zero. This contradicts the table.
+An element of order three fixing $c_\lambda^2$ would have to
+fix $c_\lambda$ itself. As $(\mathbb Z/d\mathbb Z)^\times$ is
+cyclic of order $2s$, every nontrivial subgroup contains its
+subgroup of order two or three. This proves the claim also
+when $d=3$, where only conjugation is needed.
+
+Now put $x=\mathcal D_1(-2)$. The normal closure of
+$\mathbb Q(x)=\mathbb Q(r,\sqrt{31})$ is unramified outside
+$2,31$ by the discriminants. It is disjoint from
+$\mathbb Q(\zeta_d)$ by total ramification at three.
+If an automorphism of their compositum fixes $xc_\lambda$,
+the quotient of its image of $c_\lambda$ by $c_\lambda$
+lies in their intersection $\mathbb Q$. This quotient has
+finite order, so it equals $\pm1$. The preceding claim forces
+the automorphism to fix $\zeta_d$, hence also $x$.
+This proves the field equality and the degree. The other
+inclusions follow from Theorem~\ref{th:negative} and
+\eqref{steps}. Finally every finite layer of the normal closure
+is unramified at eleven, whereas $-2-\theta$ has norm $-11$
+and valuation one at the prime $(2+\theta)$.
+\end{proof}
+
+\section{A genuine pole at minus one}\label{sec:pole}
+The first odd power does occur. For the base series we have
+\begin{equation}\label{firstodd}
+ 0.770843650<h_{1,1}<0.770843652,\qquad
+ -0.434901960<\mathop{\rm Res}_{z=-1}\mathcal D_1(z)<-0.434901957 .
+\end{equation}
+We derive a rapidly convergent formula that makes a small ball
+calculation sufficient.
+
+For a radial bump $b$ write
+$\mu=2\int_0^\infty b(r)r^2\,dr$, equal to $1/\sqrt\pi$ for the
+heat Gaussian. For the half-plane $\Re(q u)>0$, $q\ne0$, let
+$v_q=\bar q/|q|$ be its inward unit normal. Its first complex
+moment against $b$ is $\mu v_q$. By \eqref{inversechart},
+\[
+ [\epsilon]b_\epsilon(u)
+  =-\Re u\left(2b(|u|)+\tfrac12|u|b'(|u|)\right).
+\]
+The integral of this derivative over the half-plane equals
+$-\mu\Re v_q/2$ by radial integration by parts. These calculations
+apply to the heat Gaussian by the same dyadic rescaling as above.
+
+Return to $a=\arg c$ of \eqref{segment}.
+For $w=(1,0,0)$ put $v_1=v_{-\theta U}=e^{i(a-\psi)}$ and
+$v_2=v_U=e^{i(a-\pi)}$. The two equal-sign sectors are opposite,
+so the derivative of the density integrates to zero against their
+common constant $\pi/2$. The angular derivative from
+\eqref{anglesymbol} is $\operatorname{sgn}(\kappa')\Im u$,
+where $\kappa'$ denotes the displaced coordinate.
+On the equal-sign sectors this sign with the indicator equals
+the half-sum of the two displaced signs, and the half-sum vanishes
+on the other sectors. The final sign in \eqref{symbol} contributes
+$\mu\psi\Re v_2/2$. Thus
+\[
+ [\epsilon]c(\epsilon)=\mu C_1,\qquad
+ C_1=\sin(a-\psi)-\sin a-\tfrac\psi2\cos a .
+\]
+
+For positive frequencies on just one axis use the table
+\[
+ \begin{array}{c|ccc}
+ (\xi,\kappa)&\beta&\alpha&\delta\\\hline
+ (k,0)&\tau&a-\pi&\psi\\
+ (0,k)&\sigma&a-\psi&0
+ \end{array}
+ \qquad(k>0).
+\]
+Set $x=(\nu-k\Re\beta)/(k\Im\beta)$, $g=\arctan x$, and put
+\[
+ f_{\alpha,\delta}(x)=\cos(\alpha-g)+
+                                  \tfrac12(g-\delta)\sin(\alpha-g).
+\]
+Then $P_1(\nu,\xi,\kappa)=\mu f_{\alpha,\delta}(x)$.
+Indeed $Z=k\Im\beta\,(x-i)$, so the half-plane in
+\eqref{transverse} selecting equal signs has normal
+$v=i\exp(i(\alpha-g))$. The angular derivative gives
+$\mu\Im v$ and the density derivative gives
+$-\mu(g-\delta)\Re v/2$. The $\delta$ term comes from the
+point mass only when $\kappa=0$. All frequencies with both
+coordinates nonzero have zero first coefficient.
+
+Set $d_k=\sum_{n\mid k}\chi(n)/n$ and
+\[
+ I_k(\beta,\alpha,\delta)=
+  \int_\R e\big(k(\Re\beta+x\Im\beta)\big)
+                              f'_{\alpha,\delta}(x)\,dx .
+\]
+Using one derivative in \eqref{slice} is valid here since
+$f'=O((1+x^2)^{-1})$. It gives $-2\pi\mu I_k$ for a positive
+sample. The opposite sample is its complex conjugate since the
+physical kernel is real. Collecting divisors in \eqref{Ysum}
+and using \eqref{Yidentity} gives
+\begin{equation}\label{oddformula}
+ h_{1,1}=-\frac{2\sqrt{11}}{\pi\sqrt\pi}
+  \left(-\frac{\pi C_1}{\sqrt{11}}
+    -\sum_{(\beta,\alpha,\delta)}\sum_{k\ge1}
+                      d_k\Re I_k(\beta,\alpha,\delta)\right).
+\end{equation}
+The outer sum runs over the two rows.
+
+For a reproducible enclosure, deform the line to
+$x=\pm t+i(1+t)/2$, $t\ge0$, traversed from left to right.
+Use $g=(\log(1+ix)-\log(1-ix))/(2i)$ with principal logarithms.
+The deformation crosses neither cut and the end segments vanish
+by the inverse-square bound at infinity. On the rays
+$1\le |x+i|/|x-i|\le4$, hence $|\Im g|\le\log 2$ and
+$|\Re g|\le\pi/2$. Also $|1+x^2|\ge1/4$. Thus $|g-\delta|<4$
+and
+\[
+ f'_{\alpha,\delta}(x)=
+   \frac{3\sin(\alpha-g)-(g-\delta)\cos(\alpha-g)}{2(1+x^2)}
+ \quad\Longrightarrow\quad
+ |f'_{\alpha,\delta}(x)\,dx/dt|\le32 .
+\]
+Since $\pi\Im\beta>1/5$ and $|d_k|\le k$, the two rays beyond
+$t=T$ for one row at index $k$ cost at most
+$320\exp(-k(1+T)/5)$ including $d_k$.
+Cutting both $t$ and $k$ at $M=220$ therefore costs at most
+\[
+ 640\exp(-(M+1)/5)\big((1-e^{-1/5})^{-1}+M\big)<10^{-13}
+\]
+in the parentheses in \eqref{oddformula}.
+Run \texttt{python3 -B verify\_hecke\_odd.py} with
+\texttt{python-flint} 0.9.0. It integrates the four finite rays
+at $128$-bit precision, evaluating the finite exponential sum
+by Horner's rule. Adding the displayed tail proves \eqref{firstodd}
+since the residue is $-h_{1,1}/\sqrt\pi$.
+
+\section*{Finite checks}
+Run \texttt{python3 -B verify\_hecke\_slit.py} with
+\texttt{python-flint} 0.9.0. It uses $160$-bit ball arithmetic
+and requires the absolute discrepancy in each comparison to be
+below $10^{-20}$. For nine characters, including the trivial one,
+the script integrates the two sawtooth multipliers of
+Lemma~\ref{Fourier} before combining the jumps and compares
+the result with the beta factor and an independent straight-line
+parametrization of \eqref{segment}. At each endpoint of the
+complete integral the substitution $|v|=\pi/2-e^{-x}$ leaves
+a tail at $x=70$ bounded by $e^{-70}$ before the multiplier.
+For the eight nonconstant characters the wedge defining $V$
+also gives a direct check on the dual coefficient after
+removing the point mass. The ellipse integral uses
+$v=|\theta|e^x$, with both tails outside $[-70,70]$ together
+bounded by $12e^{-70}$ by the logarithmic series.
+
+For a separate sign check the script sums both sides of the theta
+identity at $Y=\gamma_0^{-1/2}$, $Z=|\gamma_1|^{-1/2}$ for
+$m=0,1,2,3$. For $\alpha=A+B\theta+C\theta^2$, put
+$H=\max(|A|,|B|,|C|)$ and
+$S=Y^2\alpha_0^2+2Z^2|\alpha_1|^2$.
+The three coordinates are traces of $\alpha/f'(\theta)$ times
+$1+\theta^2,\theta,1$ respectively. Cauchy--Schwarz gives
+$H^2\le4S$ by the checked dual norms. For $H\ge13$ each summand
+has modulus at most $S^2 e^{-\pi S}\le e^{-H^2/2}$.
+There are at most $26H^2$ terms per shell, giving total
+tail below $10^{-31}$.
+
+For $1\le k\le8$ the verifier solves each angular boundary
+directly as a power series. In
+$\Im(e^{-iu}(1-\exp(-xe^{i\phi})))/x=0$ the derivative with
+respect to $\phi$ at $(x,\phi)=(0,u)$ is one. Solving degree
+by degree at the four endpoints gives an independent check
+of the Lagrange coefficients through degree sixteen, including
+$0.58615<\mathcal D_1(-2)<0.58616$.
+
+The script also evaluates the original step sums by integer
+arithmetic at conductors $27,81,243,729,2187$. It checks the
+five rows in Theorem~\ref{th:fields} and compares all conjugates
+up to sign by reduction modulo $\Phi_d$.
+
+Finally for all eight primitive even characters at $Q=9,27$,
+the script evaluates the finite transform directly modulo
+$Q\pi_0$ at five dual arguments, including nonunits.
+For the periodic correction it sums the odd periodic weight
+$F(n)=\chi(n)G_\lambda Q^{-2}\sum_{l,h\bmod Q}A(n,l,h)$
+using the partial fractions
+\[
+ \sum_{n\ge1}\frac{F(n)}n
+   =\frac{\pi}{22Q}\sum_{n=1}^{11Q-1}
+                      F(n)\cot\frac{\pi n}{11Q}.
+\]
+This is compared with $\pi c_\lambda/\sqrt{11}$ from the
+integer step sums. These finite checks address normalization
+and signs. They provide no numerical estimate on the spectral
+limit and do not establish the proposed algebraic evaluation.
+
+\begin{thebibliography}{9}
+\bibitem{BCG} N.~Bergeron, P.~Charollois and L.~E.~Garc\'ia,
+\href{https://arxiv.org/abs/2311.04110}{Elliptic units for complex cubic fields}.
+\bibitem{Zhang} R.~Zhang,
+\href{https://arxiv.org/abs/2611.33349}{Stark units and cyclotomic
+Iwasawa theory over complex cubic fields}.
+\bibitem{Ideals}
+\emph{An ideal sum for the phase of the elliptic gamma product
+of discriminant $-31$}, Paper~14 companion, \texttt{lambert\_ideals.tex}.
+\end{thebibliography}
+\end{document}

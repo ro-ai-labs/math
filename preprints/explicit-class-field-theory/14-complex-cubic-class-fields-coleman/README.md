@@ -84,6 +84,19 @@ python3 -B companions/verify_lambert_continuation.py
 python3 -IBO companions/verify_phase_deformations.py
 ```
 
+## A spectral formula for the angle
+
+[The cubic elliptic gamma phase and the special values of a spectral Dirichlet series](companions/hecke_slit.pdf) · [LaTeX source](companions/hecke_slit.tex)
+
+[Theorem 1](companions/hecke_slit.pdf#page=2) and [Theorem 3](companions/hecke_slit.pdf#page=4) recover the base angle and every primitive twist from Hecke values at zero. The test function is a branch of the argument on a torus cut along a single line segment. [Theorem 5](companions/hecke_slit.pdf#page=6) continues the resulting spectral Dirichlet series meromorphically to the whole plane. Its only possible poles are simple poles at negative odd integers. [Section 8](companions/hecke_slit.pdf#page=13) proves that the base series has a pole at $-1$ with residue between $-0.434901960$ and $-0.434901957$.
+
+[Theorem 6](companions/hecke_slit.pdf#page=11) evaluates every negative even value algebraically. For any primitive even character of conductor $Q=3^k\ge27$, [Theorem 7](companions/hecke_slit.pdf#page=12) shows that the single value at $-2$ generates $\mathbb Q(r,\sqrt{31},\zeta_{Q/9})$, where $r$ is the real root of $r^3+r=1$. Even the normal closure of the fields from all negative even values misses the proposed quadratic extension ramified at eleven. The phase requires the value at zero. Its identification with the angle of the proposed unit is open.
+
+```bash
+python3 -B companions/verify_hecke_slit.py
+python3 -B companions/verify_hecke_odd.py
+```
+
 ## Bernoulli corrections to the cubic gamma products
 
 [Bernoulli corrections to cubic elliptic gamma products](companions/bernoulli_defect.pdf) · [LaTeX source](companions/bernoulli_defect.tex)
