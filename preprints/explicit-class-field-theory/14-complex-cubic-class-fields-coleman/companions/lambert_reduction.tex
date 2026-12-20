@@ -1,0 +1,805 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Lam}{\mathcal L}
+\newcommand{\Log}{\operatorname{Log}}
+\title{A twisted Lambert series for the elliptic gamma product\\
+of discriminant $-31$}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We express the signed base product of Paper 14 as the negative
+exponential of a single series twisted by the quadratic character
+modulo eleven. The two periods on a suitable edge are related
+by an element of $\Gamma_0(11)$. The eta multiplier cancels the
+nonrational part of the Bernoulli correction and fixes the sign.
+The known metric determines the imaginary part of the series.
+The remaining phase is equivalent to an explicit equality of
+real numbers, with no ambiguity modulo a period. As functions of
+the variable period, the series and its indicated exponential
+are algebraically independent over a field containing classical
+modular functions. We compute the poles of the Borel transform
+at a cusp, the difference of lateral sums and an exact reconstruction
+with a gamma product at elevenths.
+\end{abstract}
+
+\section{The reduction}
+Let $\theta^3+\theta=1$ with $\Im\theta>0$, $K=\Q(\theta)$,
+$L=\Z[\theta]$ and $\e(z)=\exp(2\pi i z)$. Write
+\[
+ \pi_0=2+\theta,\qquad \Delta=11/\pi_0=5-2\theta+\theta^2,
+ \qquad \chi(n)=\left(\frac n{11}\right).
+\]
+Set
+\[
+ \tau=\frac{2+\theta}{11},\qquad
+ \sigma=\frac{4-\theta^2}{11}=\frac{5\tau-1}{11\tau-2},\qquad
+ q=\e(\tau),\quad r=\e(\sigma).
+\]
+Both imaginary parts are positive. For the second, use
+$\Re\theta<0$. Put
+\begin{equation}\label{series}
+ \Lam=\sum_{n\ge1}\frac{\chi(n)}{n}
+            \frac{q^n+r^n}{(1-q^n)(1-r^n)}.
+\end{equation}
+
+The base product is $B=P_{13}^9P_{17}^{-8}$, where
+$P_p=P_{p,1,0}$ in \cite{Paper,Smooth}. For clarity we give its
+full definition. For $\Im t,\Im s>0$ put
+\[
+ \Gamma(z;t,s)=\prod_{j,k\ge0}
+       \frac{1-\e((j+1)t+(k+1)s-z)}{1-\e(jt+ks+z)}.
+\]
+Take $\mathcal H=\{1,3,4,5,9\}$, the nonzero squares modulo $11$,
+and use the following bases and residue vectors.
+\[
+\begin{array}{c|ccc|c}
+ p&\alpha_p&\beta_p&\gamma_p&\nu_p\\\hline
+13&-\theta+3\theta^2&-\theta^2&1-3\theta+6\theta^2&(-2,1,5)\\
+17&\theta+2\theta^2&\theta^2&1+2\theta+6\theta^2&(-1,6,5)
+\end{array}
+\]
+Let $t_p=-\alpha_p/\gamma_p$, $s_p=\beta_p/\gamma_p$.
+For $(x,y,z)$ the least nonnegative residues of $h\nu_p$ modulo $11$,
+write $Z_{p,h}=(1-x/11)t_p+(y/11)s_p+z/11$. Define
+\[
+ P_p=\prod_{h\in\mathcal H}
+ \frac{\Gamma(Z_{p,h};t_p,s_p)^p}
+      {\Gamma(pZ_{p,h};pt_p,ps_p)} .
+\]
+The strip conditions and orientations are checked below.
+
+\begin{theorem}\label{main}
+The series \eqref{series} converges absolutely and
+\[
+                 \boxed{\ B=-\exp(-i\sqrt{11}\,\Lam)\ } .
+\]
+In particular $\Log(-B)=-i\sqrt{11}\,\Lam$ for the principal
+logarithm.
+\end{theorem}
+
+\begin{corollary}\label{phase}
+Let $u=(\theta+\theta^2+\sqrt{-2-\theta})/2$, with the sign
+chosen so that $|u|>1$. Then
+\[
+ \sqrt{11}\Im\Lam=\log|u|,\qquad
+ B=-u\quad\Longleftrightarrow\quad
+           \sqrt{11}\Re\Lam=-\arg u,
+\]
+where $\arg$ is principal. Equivalently, the remaining identity is
+$2\cos(\sqrt{11}\Lam)=\theta+\theta^2$.
+\end{corollary}
+\begin{proof}
+The base metric of \cite[\S3]{Paper} gives $|B|=|u|$
+by the cubic Kronecker limit formula of \cite{BCG} and the
+relative class number formula. This is the only arithmetic
+special-value input in the corollary. Taking real and imaginary
+parts in Theorem~\ref{main} gives the first two assertions.
+The two roots of $X^2-(\theta+\theta^2)X+1$ are $u,u^{-1}$.
+Since $|-B|>1$, the cosine identity selects $u$.
+\end{proof}
+
+\section{A triangle identity including the walls}
+
+We use the geometric gamma functions and half-open conventions of
+\cite[\S2.1, (16)--(19)]{Morain}. We give a residue proof for the
+unimodular triangles needed here because the new edge has both
+shift coordinates on the boundary.
+
+Identify elements of $L$ with columns in the power basis and
+integral forms with rows. Write $a\times b$ for the column of
+the ordinary cross product. Let $\theta_0\in(0,1)$ be the real
+root of the defining cubic. The map $L\otimes\R\to\C$ from the
+chosen embedding has kernel spanned by
+$\xi=(1+\theta_0^2,\theta_0,1)^{\mathsf T}$.
+For real columns $v,w$, writing their images by the same symbols,
+\[
+      \Im(\bar v w)=\Im(\theta)\det(v,w,\xi).
+\]
+This follows on the basis vectors using $2\Re\theta=-\theta_0$
+and $|\theta|^2=1+\theta_0^2$.
+
+Let $a,b$ be two rows extending to a unimodular matrix, both
+negative on $\xi$. Choose integral dual columns $\alpha,\beta$
+with $(a(\alpha),b(\alpha))=(1,0)$ and
+$(a(\beta),b(\beta))=(0,1)$. Put $\gamma=a\times b$.
+Then $(\alpha,\beta,\gamma)$ is a positive basis of $L$.
+Both $t=-\alpha/\gamma$ and $s=\beta/\gamma$ have positive
+imaginary part since $\det(\gamma,\alpha,\xi)=b(\xi)$
+and $\det(\gamma,\beta,\xi)=-a(\xi)$.
+For $\lambda\in K/L$, choose a lift $v$ with
+$0\le a(v),b(v)<1$ and define
+\[
+             G_\lambda(a,b)=\Gamma(t+v/\gamma;t,s)^{-1}.
+\]
+In fact $t+v/\gamma=(1-a(v))t+b(v)s+z$ for some rational $z$.
+Since $1-a(v)>0$ and $b(v)<1$, the imaginary part lies strictly
+between zero and $\Im(t+s)$, even when both coordinates vanish. Choices of columns or of lift change the
+periods or argument by integers only. An absolutely convergent
+logarithm of this product is
+\begin{equation}\label{log}
+ \sum_{k\in\Z\setminus\{0\}}
+ \frac{\e(kv/\gamma)}
+ {k(1-\e(k\alpha/\gamma))(1-\e(k\beta/\gamma))}.
+\end{equation}
+Indeed the terms for $k>0$ are the negative of the denominator
+contribution to $\log\Gamma$ and those for $k<0$ the negative
+of its numerator contribution. This also proves
+$G_\lambda(b,a)=G_\lambda(a,b)^{-1}$ by reversing $\gamma$
+and swapping the dual columns.
+
+For a unimodular matrix $M$ with rows $a_i$ negative on $\xi$,
+let $v_i$ denote the columns of $M^{-1}$. Write
+$v=\sum_i r_i v_i$ for the unique lift of $\lambda$ with
+$0\le r_i<1$. Define
+\[
+ \mathfrak B_M(\lambda)=\det M\,[z^0]\,
+       \frac{\exp(vz)}{\prod_i(1-\exp(v_i z))}.
+\]
+Here $[z^0]$ takes the constant Laurent coefficient. In particular
+a zero coordinate uses $r_i=0$, with no averaging over the two
+faces.
+
+\begin{lemma}\label{triangle}
+For $M=(a,b,c)$ in row notation,
+\[
+ \frac{G_\lambda(a,b)G_\lambda(b,c)}{G_\lambda(a,c)}
+         =\e(\mathfrak B_M(\lambda)).
+\]
+\end{lemma}
+\begin{proof}
+Integrate
+\[
+          \frac{\exp(vz)}{z\prod_i(1-\exp(v_i z))}
+\]
+around expanding circles avoiding its poles. To see the required
+decay, $\sum_i (-a_i(\xi))v_i=0$ in $\C$, with strictly
+positive coefficients. Thus we can add a small positive multiple
+of this relation, expressing the same complex number $v$ with
+all coefficients in $(0,1)$. This affects only the estimate.
+Choose radii tending to infinity a fixed positive distance from
+all $2\pi |k|/|v_i|$, $k\in\Z$. Such radii exist because each
+unit interval contains boundedly many of these numbers. On these
+circles
+\[
+      |1-\exp(v_i z)|\gg \exp(\max(0,\Re(v_i z))).
+\]
+This follows from the elementary exponential estimate outside a
+vertical strip and compactness modulo $2\pi i$ inside. Since the
+$v_i$ span $\C$ over $\R$, $\sum_i |\Re(v_i z)|\gg|z|$.
+The contour integrals therefore tend to zero exponentially.
+
+The nonzero poles are simple and disjoint since every ratio
+$v_i/v_j$ for $i\ne j$ is nonreal by the determinant formula.
+At $z=2\pi i k/v_3$ the residue is
+\[
+ -\frac{\e(kv/v_3)}
+ {2\pi i k(1-\e(kv_1/v_3))(1-\e(kv_2/v_3))}.
+\]
+Since $a\times b=(\det M)v_3$, summing over $k\ne0$ gives
+$-\det M$ times \eqref{log} divided by $2\pi i$. The same
+holds cyclically. The residue at zero is
+$(\det M)\mathfrak B_M(\lambda)$. The residue theorem and
+reversal of the last edge prove the formula.
+\end{proof}
+
+\section{A change of edge at the conductor}
+
+For $\lambda_h=h\Delta/11\bmod L$ write
+$G(a,b)=\prod_{h\in\mathcal H}G_{\lambda_h}(a,b)$ and
+$\mathcal B(a,b,c)=\sum_{h\in\mathcal H}\mathfrak B_{(a,b,c)}(\lambda_h)$.
+Use the rows
+\[
+\begin{array}{c|rrr|rrr}
+ &\multicolumn{3}{c|}{a}&\multicolumn{3}{c}{b}\\\hline
+ (A_{13},B_{13})&-3&-1&0&-3&-3&-1\\
+ (A_{17},B_{17})&-2& 1&0&-2&-2& 1\\
+ (U,V)          & 0& 0&-1&-1& 0& 0\\
+ (A_0,B_0)      &-1&-2& 1& 0&-1&-2
+\end{array}
+\]
+All are negative on $\xi$. In every row pair $b=ga$, where
+$ga(x)=a(\theta^{-1}x)$. Since multiplication by $\theta$
+has determinant one and $\theta\Delta\equiv9\Delta\bmod11L$,
+\[
+                       G(ga,gb)=G(a,b).
+\]
+Indeed multiplication transports both dual columns and the common
+period, preserving the ratios, and permutes the five shifts.
+
+Set $G_p=G(A_p,B_p)$, $G_*=G(U,V)$ and $G_0=G(A_0,B_0)$.
+The bases at $13,17$ in Section~1 have the displayed dual rows
+and $\gamma_p=A_p\times B_p$. The coordinates of $\Delta$
+in those bases reduce to $\nu_p$. Thus $G_p$ is the product
+of the five reciprocals of $\Gamma(Z_{p,h};t_p,s_p)$.
+As in \cite[\S2]{Defect}, let
+\[
+ b_{13}=3+\theta+3\theta^2,\quad b_{17}=2-\theta+2\theta^2,
+ \qquad (\chi_{13},\chi_{17})=(-1,1).
+\]
+The identities
+\[
+ b_p\gamma_p=p\theta,\qquad U(b_p x)=A_p(x),\qquad V(b_p x)=B_p(x)
+\]
+show that $b_p\alpha_p,b_p\beta_p,\theta$ are a dual pair
+and the positive period for $(U,V)$. Transporting the shift
+by $b_p$ multiplies the last coordinate by $p$. Hence the
+reciprocal of $\Gamma(pZ_{p,h};pt_p,ps_p)$ is
+$G_{b_p\lambda_h}(U,V)$. Modulo $\pi_0$, the multipliers are
+$2,1$, respectively, so the shifts run through $-\lambda_h$
+for $13$ and $\lambda_h$ for $17$. On the edge $(U,V)$ both
+coordinates of these shifts are nonzero modulo one. Negation
+therefore replaces the gamma argument $z$ by $t+s-z$ modulo
+one, inverting the gamma value. We obtain
+\begin{equation}\label{transport}
+                       P_p=G_p^{-p}G_*^{\chi_p}.
+\end{equation}
+
+The new edge has dual columns $-1,2-\theta$ and period
+$A_0\times B_0=\Delta$. Both shift coordinates now vanish.
+Thus the half-open rule gives exactly
+\begin{equation}\label{wall}
+           G_0=\prod_{h\in\mathcal H}
+                  \Gamma(\tau+h/11;\tau,\sigma)^{-1}.
+\end{equation}
+The reflection used for \eqref{transport} is not applied on this
+edge. Omitting the $\tau$ in \eqref{wall} would change the product.
+
+For $p=13,17$ define
+\[
+ K_p=\mathcal B(A_p,U,V)-\mathcal B(A_p,B_p,V),\qquad
+ K_0=\mathcal B(A_0,B_0,U)-\mathcal B(B_0,U,V).
+\]
+The pairs of determinants in these differences are
+$(-1,-1),(1,-1),(-1,-1)$, respectively. By Lemma~\ref{triangle},
+cancelling the connecting edges by $G(ga,gb)=G(a,b)$, we get
+\[
+             G_*/G_p=\e(K_p),\qquad G_0/G_*=\e(K_0).
+\]
+For the last quotient the cancelled edges are $(A_0,U)$ and
+$(B_0,V)$. Direct evaluation gives
+\[
+\begin{array}{c|r}
+ &\text{coefficients on }(1,\theta,\theta^2)\\\hline
+ K_{13}&(1480,343,-749)/18876\\
+ K_{17}&(-1799,196,-428)/12342\\
+ K_0&(208,-26,13)/726
+\end{array}
+\]
+For instance, take $r_i=\langle h a_i(\Delta)\rangle_{11}/11$,
+where brackets denote the least nonnegative residue.
+With $D_M=\sum_i(2r_i-1)v_i$ the coefficient to sum is
+\[
+ \mathfrak B_M(\lambda_h)
+ =-\det M\,\frac{D_M^3-D_M\sum_i v_i^2}{48v_1v_2v_3}.
+\]
+This follows by expanding $(z/2)/\sinh(z/2)$.
+Substitute in \eqref{transport} to find
+\begin{equation}\label{reduced}
+ B=G_0^2\e(C),\qquad
+ C=117K_{13}-136K_{17}-2K_0
+   =\frac{938}{33}+\frac5{132}(\theta+\theta^2).
+\end{equation}
+
+\section{Cancellation by the eta multiplier}
+
+For $n\ge1$ put $S_n=\sum_{h\in\mathcal H}\e(nh/11)$.
+The quadratic Gauss sum gives
+\[
+     2S_n=-1+11\mathbf1_{11\mid n}+i\sqrt{11}\,\chi(n).
+\]
+For the sign, $S_1+\bar S_1=-1$, and $|S_1|^2=3$ since
+each nonzero difference occurs twice among ordered pairs of
+squares. Also $\Im S_1>0$, pairing the term at $9$ with
+the term at $3$ and using $\sin(6\pi/11)>\sin(4\pi/11)$.
+
+Expanding the logarithms in \eqref{wall} gives
+\[
+ G_0^2=\exp\left(-2\sum_{n\ge1}
+       \frac{S_n q^n-\bar S_n r^n}{n(1-q^n)(1-r^n)}\right).
+\]
+All series here converge absolutely. The twisted part of the
+exponent is $-i\sqrt{11}\Lam$. For the remaining part, use
+\[
+ \frac{q^n-r^n}{(1-q^n)(1-r^n)}
+              =\frac{q^n}{1-q^n}-\frac{r^n}{1-r^n}.
+\]
+Writing $P(x)=\prod_{k\ge1}(1-x^k)$, its exponential is
+\[
+ \frac{P(r)P(q^{11})}{P(r^{11})P(q)}
+  =\e\left(\frac5{12}(\sigma-\tau)\right)
+       \frac{\eta(\sigma)\eta(11\tau)}{\eta(11\sigma)\eta(\tau)},
+ \qquad \eta(z)=\e(z/24)P(\e(z)).
+\]
+Here $\sigma$ and $11\sigma$ are the transforms of $\tau$ and
+$11\tau$ by
+\[
+      \begin{pmatrix}5&-1\\11&-2\end{pmatrix},
+      \qquad \begin{pmatrix}5&-11\\1&-2\end{pmatrix}.
+\]
+Both have the same square-root factor $(-i(11\tau-2))^{1/2}$ in
+the eta transformation formula \cite[(23.18.5)--(23.18.7)]{DLMF}.
+For $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ with
+$c>0$, the remaining factor is
+$\exp(\pi i((a+d)/(12c)+s(-d,c)))$, with
+\[
+ s(h,c)=\sum_{j=1}^{c-1}\frac jc\left(\frac{hj}c-
+               \left\lfloor\frac{hj}c\right\rfloor-\frac12\right).
+\]
+Since $s(2,11)=5/22$ and $s(2,1)=0$, both factors are
+$\exp(\pi i/4)$. Thus the eta quotient equals one.
+Finally
+\[
+               C+\frac5{12}(\sigma-\tau)=\frac{57}{2}.
+\]
+Equation~\eqref{reduced} proves the exponential identity with
+the stated minus sign.
+
+\paragraph{An equivalent cotangent series.}
+The identity $\cot(\pi z)=-i(1+\e(z))/(1-\e(z))$ gives
+\[
+ \sum_{n\ge1}\frac{\chi(n)}n\cot(\pi n\tau)\cot(\pi n\sigma)
+        =-2\Lam-\frac{\pi}{\sqrt{11}}.
+\]
+The series is taken in increasing order of $n$. Indeed the
+constant part uses $\sum_{n\ge1}\chi(n)/n=\pi/\sqrt{11}$,
+obtained from the Gauss sum above by
+$\sum_{n\ge1}\sin(2\pi n x)/n=\pi(1/2-x)$ for $0<x<1$
+and $\sum_{a=1}^{10}a\chi(a)=-11$.
+
+\section{What the modular relation does not determine}\label{cusp}
+
+The relation between the two periods raises a question about a
+possible proof. Could the value be read off from an algebraic
+relation for a modular function restricted to this pair of periods?
+Here we rule out global algebraic relations in a particular field.
+The result concerns functions of a variable and says nothing about
+transcendence at the cubic point.
+
+For related asymptotic expansions Dorigoni--Kleinschmidt
+\cite{DK} treat Lambert series near roots of unity and
+Broadhurst--Dorigoni \cite{BD} treat divisor sums with
+Dirichlet characters near $1$. Here we need the character at
+the nontrivial cusp $5/11$ and the interaction of two nomes.
+The calculation below derives the required formulas directly.
+
+For $z$ in the upper half-plane let $M z=(5z-1)/(11z-2)$.
+In \eqref{series} replace $\tau,\sigma$ by $z,Mz$ and write
+$D(z)$ for the resulting series times $-i\sqrt{11}$. It is
+holomorphic by normal convergence. Put
+\[
+ t=\frac{2\pi i}{121(z-2/11)},\qquad Q_N=\e(z/N)
+        \quad(N\ge1).
+\]
+Let $\mathcal F$ be the union over $N$ of the fraction fields
+of convergent power series in $t,Q_N$ at $(0,0)$, evaluated
+near $z=2/11+i\infty$. These evaluations are injective.
+Along $z=2/11+iY$, $t=2\pi/(121Y)$ is positive and $Q_N$ is
+exponentially small in $1/t$. Thus the first nonzero coefficient
+in powers of $Q_N$ dominates all subsequent terms. The fields
+form a directed system under divisibility of $N$.
+
+\begin{theorem}\label{functional}
+The functions $D(z)$ and $\exp D(z)$ are algebraically
+independent over $\mathcal F$. In particular no nonzero polynomial
+relation exists over the field generated by $z$, both nomes,
+and modular functions for congruence subgroups meromorphic at
+the cusps, evaluated at either $z$ or $Mz$.
+\end{theorem}
+
+Indeed $Mz=5/11+it/(2\pi)$, so $\e(Mz)$ is analytic in $t$.
+The modular functions in the statement have convergent Laurent
+expansions in some $Q_N$ after the indicated substitution.
+
+\begin{proof}
+We compute all algebraic orders in the radial asymptotic
+expansion. This is the type of expansion familiar from
+$q$-products at roots of unity \cite{GZ}. We give the
+calculation because noncancellation of the leading large-order
+terms is essential.
+
+Write $\zeta=\e(1/11)$ and $F_a(v)=1/(\exp(v)\zeta^{-5a}-1)$
+for $1\le a\le10$. Terms involving $\e(z)$ in the expansion
+of the summand are exponentially small in total as $t\to0^+$.
+Indeed $\chi(n)=0$ for $11\mid n$ and otherwise
+$|1-\zeta^{5n}\exp(-nt)|$ is bounded below uniformly.
+Thus, up to an error smaller than any power of $t$,
+\[
+   D(z)=-i\sqrt{11}\sum_{a=1}^{10}\chi(a)
+       \sum_{\substack{n\ge1\\n\equiv a\bmod11}}\frac{F_a(nt)}{n}.
+\]
+Differentiate the inner sum with respect to $t>0$. By shifted
+Euler--Maclaurin summation the result has expansion
+\[
+  \sum_{m\ge0} F_a'((11m+a)t)
+  \sim -\frac{F_a(0)}{11t}
+       -\sum_{k\ge1}\frac{B_k(a/11)}{k!}
+                    F_a^{(k)}(0)(11t)^{k-1},
+\]
+where $B_k(x)$ denotes the Bernoulli polynomial with
+$B_1(x)=x-1/2$. All derivatives are smooth and decay
+exponentially on the positive ray, so the integral remainder
+gives the expansion to arbitrary order. The pole-subtracted
+derivative is bounded at zero, allowing termwise integration
+with one constant of integration.
+
+By the finite Gauss sum and $\chi(5)=1$,
+$\sum_a\chi(a)F_a(0)=i\sqrt{11}$. To see this, expand
+$F_a(0)=-1-\sum_{b=1}^{10}b\zeta^{5ab}/11$.
+Consequently
+\begin{equation}\label{asym}
+   D(z)\sim-\log t+C_0+\sum_{k\ge1}c_k t^k,\qquad
+   c_k=\frac{i\sqrt{11}\,11^{k-1}}{k}
+       \sum_{a=1}^{10}\chi(a) B_k(a/11)
+            \frac{F_a^{(k)}(0)}{k!}
+\end{equation}
+for a complex constant $C_0$.
+
+Put $A=121/(4\pi^2)$ and $s(n)=\sum_{b\mid n,\ b>0}\chi(b)/b$
+for $n>0$. We claim that for $k\ge2$,
+\begin{equation}\label{ck}
+    \frac{c_k}{(k-1)!}
+    =\frac{\sqrt{11}}{\pi}(-A)^k
+         \sum_{d\in\Z\setminus\{0\}}
+               \frac{\zeta^{9d}s(|d|)}{d^k}.
+\end{equation}
+Indeed use the Fourier expansion of the Bernoulli polynomial
+and the partial fractions of the cotangent,
+\[
+ B_k(a/11)=-\frac{k!}{(2\pi i)^k}\sum_{l\ne0}\frac{\zeta^{al}}{l^k},
+ \qquad
+ \frac{F_a^{(k)}(0)}{k!}
+ =-\sum_{m\equiv5a\bmod11}\left(\frac{11}{2\pi i m}\right)^{k+1}.
+\]
+The second formula follows by differentiating
+$F_a(v)=\tfrac12\coth((v-2\pi i\,5a/11)/2)-\tfrac12$.
+Group the absolutely convergent double sum by $d=lm$.
+As $a\equiv9m\bmod11$, the twist is $\zeta^{9d}$ and
+$\chi(a)=\chi(m)$. The positive and negative divisors give
+equal contributions. This proves \eqref{ck}.
+
+Now $0<s(n)\le1+\log n$ by the Euler factors and the harmonic
+sum bound. Thus the sum in \eqref{ck} equals
+$\zeta^9+(-1)^k\zeta^{-9}+O(2^{-k})$.
+Neither parity gives zero in the leading term. Hence the
+formal power series $\Phi(t)=\sum_{k\ge1}c_k t^k$ has radius
+zero. Its formal exponential $H$ is transcendental over the
+field of convergent Laurent series in $t$. Otherwise $H$
+would be convergent by the convergent Puiseux theorem and
+its local logarithm would give a convergent $\Phi$.
+
+Suppose there were a polynomial relation in $D,\exp D$ over
+$\mathcal F$. Clear denominators and remove the largest
+common power of $Q_N$ for a common $N$. Setting $Q_N=0$
+now leaves a nonzero polynomial $P$ with analytic coefficients
+in $t$. Its value on the two functions is smaller than every
+power of $t$, since $D=O(1+|\log t|)$ and $\exp D=O(1/t)$.
+Uniqueness of power-log expansions forces the formal identity
+\[
+ P\big(-X+C_0+\Phi,\ e^{C_0}t^{-1}H\big)=0,\qquad X=\log t
+ \text{ treated as an indeterminate}.
+\]
+Indeed the first nonzero Laurent coefficient would be a
+nonzero polynomial in $\log t$ and could not be flat.
+Taking the leading coefficient in $X$ contradicts the
+transcendence of $H$.
+\end{proof}
+
+\begin{corollary}\label{jump}
+The Borel transform of the power series part of \eqref{asym}
+has a simple pole at every nonzero point of $A^{-1}\Z$ and
+no others. Its two lateral Laplace integrals above and below
+the positive ray, in that order, differ by
+\[
+   2i\sqrt{11}\sum_{m\ge1}
+          \frac{\chi(m)\e(mz)}{m(1-\e(mz))},\qquad z=2/11+iY,\quad Y>0.
+\]
+\end{corollary}
+\begin{proof}
+Equation~\eqref{ck} gives
+\[
+ \widehat\Phi(v)=\sum_{k\ge1}c_k\frac{v^{k-1}}{(k-1)!}
+  = c_1+\frac{\sqrt{11}}{\pi}
+       \sum_{d\ne0}\zeta^{9d}s(|d|)\frac{A^2v}{d(d+Av)} .
+\]
+The series converges normally away from the poles on compact sets.
+The residue at $-d/A$ is $-\sqrt{11}\,\zeta^{9d}s(|d|)/\pi$,
+which never vanishes. Integrate $\exp(-v/t)\widehat\Phi(v)\,dv$
+along rays of arguments $\pm\epsilon$ for
+$0<\epsilon<\pi/2$. Away from fixed small discs about the
+poles the series has polynomial growth, by splitting at
+$|d|=2A|v|$. Close clockwise on arcs with radii halfway
+between successive poles. The difference is $-2\pi i$ times
+the sum of the positive-ray residues including the exponential
+weight. Since
+$\zeta^{-9n}\exp(-n/(At))=\e(nz)$ for $n>0$, expanding $s(n)$
+gives the stated sum.
+\end{proof}
+This identity compares two sums of the asymptotic series.
+It does not identify either one with the original function
+after subtraction of the logarithm and constant. The terms
+discarded as exponentially small in the proof of
+Theorem~\ref{functional} matter for such a reconstruction.
+
+\subsection*{Reconstruction in the right half-plane}
+
+We now restore the terms smaller than every power of $t$.
+For $\Re t>0$ put
+\[
+ z=\frac2{11}+\frac{2\pi i}{121t},\qquad
+ q=\zeta^2\exp(-1/(At)),\qquad r=\zeta^5\exp(-t).
+\]
+Write $\mathcal S_\pm(t)$ for the two Laplace integrals in
+Corollary~\ref{jump}, taking angles $\pm\epsilon$ sufficiently
+small that $\Re(e^{\pm i\epsilon}/t)>0$. Deforming within each
+sector shows that these functions are well defined and holomorphic.
+Use the principal logarithm in this half-plane.
+
+\begin{theorem}\label{reconstruct}
+For $\Re t>0$ the exact reconstruction is
+\[
+ D(z)=-\Log t+C_0+\mathcal S_-(t)
+       -2i\sqrt{11}\sum_{n\ge1}
+          \frac{\chi(n)(qr)^n}{n(1-q^n)(1-r^n)}.
+\]
+Here the constant in \eqref{asym} is
+\[
+ C_0=-\frac{i\sqrt{11}}{11}\sum_{a=1}^{10}\chi(a)
+ \left[
+   \int_0^\infty\frac{F_a(v)-F_a(0)e^{-v}}{v}\,dv
+    - F_a(0)\sum_{j=1}^{10}\zeta^{-aj}\Log(1-\zeta^j)
+ \right].
+\]
+In particular this holds at $t=2\pi i/(11\theta)$.
+\end{theorem}
+\begin{proof}
+It suffices to work on $t>0$. Denote the contribution from
+$r^n/(1-r^n)$ alone by
+\[
+ R(t)=-i\sqrt{11}\sum_{a=1}^{10}\chi(a)
+       \sum_{n\ge1,\ n\equiv a\bmod11} F_a(nt)/n .
+\]
+Subtract $F_a(0)e^{-nt}$ inside the numerator. The resulting
+sum tends by Riemann summation to $1/11$ times the displayed
+integral. The terms removed sum by the roots-of-unity filter
+to $-F_a(0)\sum_{j=0}^{10}\zeta^{-aj}\Log(1-\zeta^j e^{-t})/11$
+before the outside factor. This proves the expression for
+$C_0=\lim_{t\to0^+}(R(t)+\log t)$.
+
+To reconstruct the derivative, periodize the function equal to
+$F_a'(v)$ for $v>0$ and zero for $v<0$, with period $11t$.
+Its Fourier series converges at $at$ since $1\le a\le10$.
+After differentiation of the original absolutely convergent
+series on compact subintervals, this gives
+\[
+ R'(t)=\frac{-i\sqrt{11}}{11t}
+ \sum_{a=1}^{10}\chi(a)\sum_{l\in\Z}\zeta^{al}
+ \int_0^\infty F_a'(v)\exp(-2\pi i l v/(11t))\,dv ,
+\]
+using symmetric Fourier sums. The term $l=0$ is $-1/t$.
+For $l>0$ rotate the integration ray to angle
+$-\pi/2+\epsilon$, and for $l<0$ to $\pi/2-\epsilon$.
+No pole is crossed since all poles lie on the imaginary axis.
+The arcs vanish by exponential decay in the closed subsectors
+used here.
+
+Set $u=2\pi i l v/11$. The terms with $l>0$ now run on
+the upper ray and those with $l<0$ on the lower. Define
+\[
+ K(u)=\sum_{l\ne0}\frac{-i\sqrt{11}}{2\pi i l}
+       \sum_{a=1}^{10}\chi(a)\zeta^{al}
+           F_a'\left(\frac{11u}{2\pi i l}\right).
+\]
+The two halves of the sum are equal as functions, by
+$(l,a)\mapsto(-l,11-a)$ and $F_{11-a}'(-v)=F_a'(v)$.
+Each half converges locally normally after subtracting the
+constant terms, whose series converge by Dirichlet's test.
+On the respective rays the differences
+$F_a'(11u/(2\pi i l))-F_a'(0)$ are bounded by a constant
+times $\min(1,|u/l|)$. This justifies integration of the
+series on each ray against $\exp(-u/t)$.
+
+We have $K(u)=(u\widehat\Phi(u))'$. Indeed the Taylor
+coefficient of $u^{k-1}$ in $K$ equals $k c_k/(k-1)!$
+by the Fourier expansion of $B_k(a/11)$, now including
+$k=1$ by symmetric summation. The identity extends along both
+rays by continuation. Thus the nonzero frequencies give
+\[
+ R'(t)+1/t
+  =\frac1{2t}\sum_\pm\int_{0}^{e^{\pm i\epsilon}\infty}
+                e^{-u/t}(u\widehat\Phi(u))'\,du
+  =\tfrac12(\mathcal S_+'(t)+\mathcal S_-'(t))
+\]
+by integration by parts. Both integrals defining $\mathcal S_\pm$
+tend to zero as $t\to0^+$. Therefore $R(t)$ is the arithmetic
+mean of the two lateral sums plus $C_0-\log t$.
+Finally split $(q^n+r^n)/((1-q^n)(1-r^n))$ into the two
+one-variable fractions and the mixed term
+$2(qr)^n/((1-q^n)(1-r^n))$. By Corollary~\ref{jump} the
+$q$-only term in $D$ is $-(\mathcal S_+-\mathcal S_-)/2$,
+selecting the lower ray. This proves the formula on the
+positive axis, hence in the right half-plane.
+\end{proof}
+
+\begin{corollary}\label{constant}
+The constant has imaginary part $\pi/2$. More precisely, writing
+$\Gamma_{\rm E}$ for Euler's gamma function, one has
+\[
+\begin{gathered}
+  C_0=\sum_{b=1}^{10}\chi(b)\log\Gamma_{\rm E}(b/11)
+       -\log11+\sum_{j=1}^{10}x_j\Log(1-\zeta^j),\\
+  (x_j)_{j=1}^{10}=(-1,1,1,-1,-1,0,0,2,0,0).
+\end{gathered}
+\]
+\end{corollary}
+\begin{proof}
+Multiply the integrand in Theorem~\ref{reconstruct} by $v^s$.
+For $\Re s>1$ its integral equals
+\[
+ \Gamma_{\rm E}(s)
+  \left(11^{-s}\sum_{b=1}^{11}\zeta^{5ab}\zeta_H(s,b/11)
+      -F_a(0)\right),
+\]
+where $\zeta_H$ is the Hurwitz zeta function. The integral is
+holomorphic at zero by the subtraction, hence the parenthesis
+vanishes there. Its derivative gives the desired integral.
+By \href{https://dlmf.nist.gov/25.11.E18}{Lerch's formula}
+$\zeta_H'(0,x)=\log\Gamma_{\rm E}(x)-\tfrac12\log(2\pi)$.
+The constant term cancels under summation against $\zeta^{5ab}$.
+Now sum over $a$ using the Gauss sum. For the last term the
+coefficients are
+$x_j=\chi(-j)+\sum_{b=1}^{10}b\chi(5b-j)/11$ by the finite
+expansion of $F_a(0)$. Finally
+$\arg(1-\zeta^j)=\pi(j/11-1/2)$ gives the stated phase.
+\end{proof}
+
+At the cubic point $\arg t=\pi/2-\arg\theta$. Thus the
+constant and logarithm together contribute exactly the argument
+of the cubic unit $\theta$. In particular the remaining phase
+test of Corollary~\ref{phase} takes the form
+\[
+  \Im\left(\mathcal S_-(t)-2i\sqrt{11}\sum_{n\ge1}
+          \frac{\chi(n)(qr)^n}{n(1-q^n)(1-r^n)}\right)
+           =\arg u-\arg\theta,\qquad t=\frac{2\pi i}{11\theta}.
+\]
+It remains open. This formulation isolates the two terms
+that would have to account for the difference of the arguments.
+
+\section{The logarithm branch and reproducibility}
+
+Run \texttt{python3 -B verify\_lambert\_reduction.py} with
+\texttt{python-flint}. The script uses no saved gamma values.
+It computes the six triangle sums over $\Q$ by multiplying the
+degree-three series for $\exp(vz)$ and the three factors
+$z/(1-\exp(v_i z))$. This checks the constant terms independently
+of the cubic formula, including the zero shift coordinates.
+It also checks the two eta multipliers by finite rational sums.
+
+For $|q|,|r|<b<1$, truncation of \eqref{series} after $N$ terms
+has error at most
+\[
+                 \frac{2b^{N+1}}{(N+1)(1-b)^3}.
+\]
+Ball evaluation at $400$ bits gives $|q|,|r|<2/3$ and this error
+is below $10^{-70}$ for $N=400$. Writing $D_N=-i\sqrt{11}\Lam_N$,
+the same calculation gives
+\[
+   \frac14<\Re D_{400}<\frac13,\qquad 2<\Im D_{400}<3,
+   \qquad |D_{400}-\Log u|<10^{-65}.
+\]
+The imaginary part stays in $(-\pi,\pi)$ on adding the tail.
+This completes the proof of the branch assertion of
+Theorem~\ref{main}.
+
+As an independent orientation check, truncate each defining
+gamma product of Section~1 to $0\le j,k<200$. With $b=3/4$
+all period exponentials have modulus below $b$, and each omitted
+exponential has modulus at most $b^{j+k}$ by the strip condition.
+Using $|\log(1-z)|\le2|z|$ for $|z|\le1/2$, the two omitted
+strips in the numerator and denominator give total logarithmic
+error in $B$ at most
+\[
+      5(9\cdot14+8\cdot18)\frac{8b^{200}}{(1-b)^2}<10^{-19}.
+\]
+The finite product divided by $-\exp(D_{400})$ is within
+$10^{-18}$ of one. These comparisons do not prove the equality
+of the series with $i\Log u/\sqrt{11}$ in Corollary~\ref{phase}.
+
+The same script checks the logarithmic coefficient in
+\eqref{asym} and compares \eqref{asym} with \eqref{ck} for
+$2\le k\le16$. It computes the Taylor coefficients of $F_a$
+by series inversion, and bounds the divisor sum after
+$|d|=512$ by twice the integral of $(1+\log x)/x^k$ from
+$512$ to infinity. These finite checks concern the normalization
+of the asymptotic expansion.
+
+Finally the script checks Theorem~\ref{reconstruct} directly
+at the cubic argument using $2048$ bits. Rotate the lower ray
+to angle $\arg t<0$. Put $\beta=At$, $w=d/\beta$ and use the principal
+exponential integral $E_1$. With $N=512$ and $K=16$, evaluate
+$\mathcal S_-(t)$ by
+\[
+ \sum_{k=1}^K c_k t^k
+ +\frac{\sqrt{11}}\pi\sum_{0<|d|\le N}\zeta^{9d}s(|d|)
+ \left(\frac1w-e^w E_1(w)
+       -\sum_{k=2}^K(-1/w)^k(k-1)!\right).
+\]
+Indeed the substitution $v=tx$ gives
+$\int_0^\infty e^{-x}/(x+w)\,dx=e^w E_1(w)$ off the
+negative real axis. The sum in parentheses subtracts the
+integrated Taylor terms already included. The omitted error
+is bounded by
+\[
+ \frac{8\sqrt{11}}\pi K!|\beta|^{K+1}
+ \frac{1+\log N+1/K}{K N^K}< 2\cdot10^{-27}.
+\]
+This follows from the geometric remainder with
+$|1+\beta x/d|\ge|\sin\arg t|>1/4$ for real $x\ge0$, and the
+same divisor bound. The mixed sum after $400$ terms costs less
+than $10^{-100}$ by geometric summation. The two truncated
+evaluations of $D(\tau)$ agree within $10^{-28}$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BD} D.~Broadhurst and D.~Dorigoni,
+\href{https://arxiv.org/abs/2507.21352}{Resurgent Lambert series with characters}.
+\bibitem{DK} D.~Dorigoni and A.~Kleinschmidt,
+\href{https://arxiv.org/abs/2001.11035}{Resurgent expansion of Lambert series
+and iterated Eisenstein integrals}.
+\bibitem{BCG} N.~Bergeron, P.~Charollois and L.~E.~Garc\'ia,
+\href{https://arxiv.org/abs/2311.04110v2}{Elliptic units for complex
+cubic fields}, arXiv:2311.04110v2.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/23.18}{\S23.18, Modular transformations}.
+\bibitem{GZ} S.~Garoufalidis and D.~Zagier,
+\href{https://arxiv.org/abs/1812.07690}{Asymptotics of Nahm sums at roots of unity},
+Ramanujan J. \textbf{55} (2021), 219--238.
+\bibitem{Morain} P.~L.~L.~Morain,
+\href{https://arxiv.org/abs/2602.06561}{Geometric families of multiple
+elliptic Gamma functions and arithmetic applications, II},
+arXiv:2602.06561.
+\bibitem{Paper} Paper~14, \texttt{complex\_cubic\_class\_fields\_coleman.tex},
+Section~3.
+\bibitem{Smooth} Paper~14, companion
+\texttt{compatible\_smoothing.tex}, Sections~3--6.
+\bibitem{Defect} Paper~14, companion
+\texttt{bernoulli\_defect.tex}, Sections~1--2.
+\end{thebibliography}
+\end{document}

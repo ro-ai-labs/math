@@ -24,6 +24,18 @@ python3 -BO companions/verify_base_phase.py
 python3 -BO companions/verify_smoothing_ideals.py --full
 ```
 
+## A single series for the base phase
+
+[A twisted Lambert series for the elliptic gamma product of discriminant $-31$](companions/lambert_reduction.pdf) · [LaTeX source](companions/lambert_reduction.tex)
+
+[Theorem 1 and Corollary 2](companions/lambert_reduction.pdf#page=2) give $B=-\exp(-i\sqrt{11}\,\mathcal L)$ for the signed base product. The two periods in the series are related by a modular transformation. The known metric determines the imaginary part of $\mathcal L$. The remaining conjecture is the exact real equality $\sqrt{11}\Re\mathcal L=-\arg u$ on the principal branch.
+
+[Theorem 4](companions/lambert_reduction.pdf#page=6) proves algebraic independence of the variable series and its indicated exponential over a field containing classical modular functions. This is a result about functions. It leaves the special cubic value open. [Theorem 6 and Corollary 7](companions/lambert_reduction.pdf#page=7) reconstruct the function from a Laplace integral, a mixed series and an explicit constant of phase $\pi/2$. The verifier compares the gamma products, the direct series and the reconstruction using python-flint 0.9.0.
+
+```bash
+python3 -B companions/verify_lambert_reduction.py
+```
+
 ## Bernoulli corrections to the cubic gamma products
 
 [Bernoulli corrections to cubic elliptic gamma products](companions/bernoulli_defect.pdf) · [LaTeX source](companions/bernoulli_defect.tex)
@@ -76,10 +88,13 @@ python3 -IBO companions/verify_abelian_intersections.py
 
 [Theorem 1](companions/phase_degrees.pdf#page=2) classifies all algebraic numbers of the proposed modulus whose absolute degree is indivisible by four. They are the proposed unit and its conjugate, each up to sign. No abelian extension is assumed. [Theorem 3 and Corollary 4](companions/phase_degrees.pdf#page=3) give the sharp degree thresholds for density, $8m$ in general and $12m$ for algebraic integers. [Corollary 6](companions/phase_degrees.pdf#page=4) reduces the base identity to the degree condition for either one of the two smoothed products.
 
-At conductors 9, 27 and 81, [Corollary 8 and Theorem 9](companions/phase_degrees.pdf#page=5) use the external logarithmic independence input (L). The complex identities at each conductor are equivalent to odd algebraic degrees for all reciprocal traces $T_j=Z_j+1/Z_j$ and a nonzero field trace for just one $T_j$. The real identities have a separate trace test without degree bounds. [Section 6](companions/phase_degrees.pdf#page=7) constructs arbitrarily close algebraic examples showing why the determinant and norm constraints with odd trace degrees alone are insufficient. Proving the arithmetic hypotheses for the analytic products remains open.
+At conductors 9, 27 and 81, [Corollary 8 and Theorem 9](companions/phase_degrees.pdf#page=5) use the external logarithmic independence input (L). The complex identities at each conductor are equivalent to odd algebraic degrees for all reciprocal traces $T_j=Z_j+1/Z_j$ and a nonzero field trace for just one $T_j$. The real identities have a separate trace test without degree bounds. [Section 6](companions/phase_degrees.pdf#page=9) constructs arbitrarily close algebraic examples showing why the determinant and norm constraints with odd trace degrees alone are insufficient. Proving the arithmetic hypotheses for the analytic products remains open.
+
+[Proposition 11](companions/phase_degrees.pdf#page=7) rules out the full size-eleven finite Fourier system of [Radchenko and Wheeler](https://arxiv.org/abs/2609.21892) for the base products. All values of a finite quantum dilogarithm at that size lie together in an extension of degree at most two over the maximal abelian extension of the rationals. The cubic squared modulus has degree twelve over that field. The finite checker tests all ten pairings and thirty eigenspaces.
 
 ```bash
 python3 -B companions/verify_phase_degrees.py
+python3 -IBO companions/verify_fourier_obstruction.py
 python3 -IBO companions/verify_metric_rotations.py
 ```
 
