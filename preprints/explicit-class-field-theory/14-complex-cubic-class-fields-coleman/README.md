@@ -67,6 +67,19 @@ Given the metric identity, [Corollary 6](companions/abelian_intersections.pdf#pa
 python3 -IBO companions/verify_abelian_intersections.py
 ```
 
+## Degree tests for the cubic elliptic gamma conjecture
+
+[Algebraic numbers of prescribed modulus and the cubic elliptic gamma conjecture](companions/phase_degrees.pdf) · [LaTeX source](companions/phase_degrees.tex)
+
+[Theorem 1](companions/phase_degrees.pdf#page=2) classifies all algebraic numbers of the proposed modulus whose absolute degree is indivisible by four. They are the proposed unit and its conjugate, each up to sign. No abelian extension is assumed. [Theorem 3 and Corollary 4](companions/phase_degrees.pdf#page=3) give the sharp degree thresholds for density, $8m$ in general and $12m$ for algebraic integers. [Corollary 6](companions/phase_degrees.pdf#page=4) reduces the base identity to the degree condition for either one of the two smoothed products.
+
+At conductors 9, 27 and 81, [Corollary 8 and Theorem 9](companions/phase_degrees.pdf#page=5) use the external logarithmic independence input (L). The complex identities at each conductor are equivalent to odd algebraic degrees for all reciprocal traces $T_j=Z_j+1/Z_j$ and a nonzero field trace for just one $T_j$. The real identities have a separate trace test without degree bounds. [Section 6](companions/phase_degrees.pdf#page=7) constructs arbitrarily close algebraic examples showing why the determinant and norm constraints with odd trace degrees alone are insufficient. Proving the arithmetic hypotheses for the analytic products remains open.
+
+```bash
+python3 -B companions/verify_phase_degrees.py
+python3 -IBO companions/verify_metric_rotations.py
+```
+
 ## Sharp exponents for intersections of class fields
 
 [Manuscript](companions/class_field_exponents.pdf) · [LaTeX source](companions/class_field_exponents.tex)
@@ -408,6 +421,8 @@ python3 -B companions/verify_real_saturation.py
 
 [Theorem 12](companions/rank_two.pdf#page=17) and [Theorem 13](companions/rank_two.pdf#page=20) use the logarithmic independence statement (L) specified in Section 9. Under this input the full complex identities are equivalent to algebraicity of the coefficients of one trace polynomial with joint normal closure avoiding the splitting field of $X^4+2X^3-5X^2+5X-2$. There is no degree or height bound on these coefficients. This combines the phase test with the metric test. Proving the coefficient condition is still open. The Python check verifies the approximation at conductor 9 and all 22 lattice bounds used at conductors 27 and 81.
 
+[Theorem 16](companions/rank_two.pdf#page=23) gives a separate test without (L). With explicit height and exponent bounds, identifying 1, 6 or 23 absolute values suffices at conductors 9, 27 or 81 respectively. At conductor 9 one power of a single absolute value may match the modulus of any unit of the degree-18 field, with exponent and logarithmic height at most $10^{14}$. [Proposition 17](companions/rank_two.pdf#page=24) gives the local dimension for every pattern of missing coordinates under the real determinant constraints. The finite checks cover 50,553 minors and six lattice bounds. Run the PARI/GP unit check separately for the unrestricted conductor-nine test.
+
 [Theorem 1](companions/rank_two.pdf#page=2) gives an independent conductor-nine test with auxiliary norms 289, 433 and 433. Its bound of $10^{305}$ uses the modulus and real part of a single normalized Fourier coefficient.
 
 The checks use python-flint 0.9.0. They verify the finite identities, conductor-nine interval, Hecke sums, lattice bounds and norm comparisons. The conductor-81 error and unit-index inputs have separate certificates in the period and regulator companions above.
@@ -416,6 +431,8 @@ The checks use python-flint 0.9.0. They verify the finite identities, conductor-
 python3 -B companions/verify_rank_two.py
 python3 -B companions/verify_rank81_index.py
 python3 -B companions/verify_metric_log_rigidity.py
+python3 -B companions/verify_metric_samples.py
+gp -fq companions/verify_metric_units.gp
 ```
 
 ## Contents
