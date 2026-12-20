@@ -10,34 +10,30 @@ This directory is a self-contained source package (zero source-level dependencie
 
 Let $L/K$ be cyclic of even degree $n$ and tame at every finite prime. Let $j$ be the involution and let $W$ be a unit satisfying $jW=W^{-1}$ and $\mathcal O_K[gW:g\in G]=\mathcal O_L$. Write $N_d$ for the $\mathcal O_K$-span of products of at most $d$ conjugates, including $1$.
 
-**Sharp range.** Write $n=2^h m$ with $m$ odd. For each fixed $h\ge1$ and all sufficiently large $m$, the maximum possible length is exactly $(m-1)/2$. For $h\ge3$, [Theorem 11](companions/reciprocal_orbit_length.pdf#page=13) gives this equality whenever $m\ge2C(h)+1$, where
+**Sharp range.** Write $n=2^h m$ with $m$ odd. The worst-case length $D(n)$ is the maximum over all such extensions and units, allowing the base to vary. [Theorem 1](companions/reciprocal_orbit_length.pdf) gives $D(n)=(m-1)/2$ for $m\ge4h+3$, and already for $m\ge4h+1$ when $h\ge3$. The examples can be unramified at every finite prime, with $j$ complex conjugation at a real place of the base.
 
-$C(r)=\min\{5\cdot2^r,20(r+1)(r+3)^2+5+r\}.$
+For all $h\ge1$ put $L_0=\lfloor\log_2 m\rfloor$. Theorem 1 and [Theorem 11](companions/reciprocal_orbit_length.pdf#page=8) together give
 
-The theorem applies to each power of two dividing $n$. Take the smallest applicable upper bound below. In particular, degree $2^h$ requires at most $O(h^3)$ factors.
+$$
+D(2^h m)\le\max\left\{(m-1)/2,\ h+\min\left(\max\{L_0,\lceil(m-1)/4\rceil\},4L_0^2+L_0\right)\right\}.
+$$
 
-| Degree | Sufficient $d$ for $N_d=\mathcal O_L$ |
-| --- | --- |
-| All even $n$ | $\max(3,\lfloor n/4\rfloor)$ |
-| $4\mid n$, $16\le n<32$ | $\lceil(n-1)/5\rceil$ |
-| $4\mid n$, $32\le n\le128$ | $\lceil(n-1)/6\rceil$ |
-| $4\mid n$, $n>128$ | $\lfloor n/8\rfloor$ |
-| $2^r\mid n$, $r\ge3$ | $\max(\lfloor n/2^{r+1}\rfloor,C(r))$ |
+Rounding the integer relations between character indices by a discrepancy theorem lowers the sufficient threshold to $2h+O((\log h)^{3/2})$. The exact transition is open. For instance, the bounds give $4\le D(36)\le5$.
 
-[Theorem 1](companions/reciprocal_orbit_length.pdf) and [Theorem 9](companions/reciprocal_orbit_length.pdf#page=10) attain the first bound at every $n\equiv2\bmod 4$ from 14 and the $\lfloor n/8\rfloor$ bound at every $n\equiv4\bmod 8$ above 128. The examples are unramified at every finite prime. The base fields can vary, and the involution can be taken to be complex conjugation at a real place of the base. The proofs use products of linear codes, integer relations among character indices and a logarithmic bound for the extra factors needed at tame primes.
+**Powers of two.** [Theorem 2](companions/reciprocal_orbit_length.pdf) gives $\min\{d\ge1:2^h+d<2\cdot3^d\}\le D(2^h)\le h$, with upper bound $h-1$ for $h\ge4$. In particular $D(16)=3$. The [ramified construction](companions/reciprocal_orbit_length.pdf#page=14) has exact local rank in degree $d\ge1$ equal to the count of $0\le i<2^h$ with ternary digit sum $s_3(i+d)\le2d$. Its local length gives the lower bound for the global maximum.
 
 In degree twelve with wild ramification, four factors always suffice. An infinite family has $[\mathcal O_L:N_3]=9^4$ and $\mathcal O_L=N_3+\mathcal O_K W^4$.
 
-[Theorem 17](companions/reciprocal_orbit_length.pdf#page=17) extends the local calculation below to **every** residue field for tame inertia of order three in degree twelve. There are two types of quadratic defect. In either case $(\sigma W)^2/W$ fills the missing residue line for the generator $\sigma$ in the theorem.
+[Theorem 13](companions/reciprocal_orbit_length.pdf#page=16) extends the local calculation below to **every** residue field for tame inertia of order three in degree twelve. There are two types of quadratic defect. In either case $(\sigma W)^2/W$ fills the missing residue line for the generator $\sigma$ in the theorem.
 
 These are draft proofs over the base integers, independent of the Stark unit identifications and hypothesis (L). The following section treats the separate question of generation over $\mathbb Z$. The exact checks use only the Python standard library. Run them from `companions`.
 
 ```bash
 python3 -BO check_orbit_length.py
-python3 -BO check_orbit_length.py --m 9 15 21 --four 65 67 --family 3 81 --family 5 321
+python3 -BO check_orbit_length.py --m 9 15 21 --four 65 67 --family 5 321 --ternary 1 20
 ```
 
-Use `--m` and `--four` for odd parameters in degrees $2m$ and $4m$. The repeatable `--family H M` option constructs the fibre at degree $2^h m$ for $h\ge2$ and odd $m\ge7$. The program computes span dimensions by separating the two frequencies, compares them with direct elimination in smaller cases, checks both local corrections modulo $p^2$, and tests all 64 sign words above three in the wild family. The existence of number fields in the second tame family uses Hilbert irreducibility. The script checks the prescribed reductions.
+Use `--m` and `--four` for odd parameters in degrees $2m$ and $4m$. The repeatable `--family H M` option constructs the fibre at degree $2^h m$ for $h\ge2$ and odd $m\ge3$. Use `--ternary FIRST LAST` to compare the series expansion and every product support with the digit formula through saturation for an inclusive range of exponents. The program computes span dimensions by separating the two frequencies, compares them with direct elimination in smaller cases, checks both local corrections modulo $p^2$, and tests all 64 sign words above three in the wild family. The existence of number fields in the second tame family uses Hilbert irreducibility. The script checks the prescribed reductions.
 
 ## How many factors of a Stark unit do we need?
 
