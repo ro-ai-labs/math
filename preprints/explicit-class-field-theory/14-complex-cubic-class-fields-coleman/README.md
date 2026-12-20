@@ -167,6 +167,18 @@ Moving the argument cut to the segment for $1+\theta$ keeps every contributing i
 python3 -B companions/verify_slit_derivative.py
 ```
 
+## The conductor cut and the order of differentiation
+
+[The conductor cut in an angular cubic zeta function](companions/conductor_cut.pdf) · [LaTeX source](companions/conductor_cut.tex)
+
+[Theorem 1](companions/conductor_cut.pdf#page=2) moves the argument cut to the prime over 11 while retaining all ideals. The two derivatives continued along the axis recover the base logarithm up to $2\pi i\cdot488/1089$. Taking the derivative along the diagonal instead strictly increases the modulus after exponentiation, so that prescription cannot give the proposed unit.
+
+[Theorem 3](companions/conductor_cut.pdf#page=5) gives meromorphic continuation in two variables for rational cuts missing the support and even periodic weights invariant under the fundamental unit, with period prime to 11. [Theorem 4](companions/conductor_cut.pdf#page=7) determines exactly which cuts retain the leading pole for primitive even twists of three-power conductor. The script checks the Laurent coefficients, the correction and both example cuts at conductors 9 and 27.
+
+```bash
+python3 -B companions/verify_conductor_cut.py
+```
+
 ## Bernoulli corrections to the cubic gamma products
 
 [Bernoulli corrections to cubic elliptic gamma products](companions/bernoulli_defect.pdf) · [LaTeX source](companions/bernoulli_defect.tex)
