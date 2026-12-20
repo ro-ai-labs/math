@@ -4,19 +4,33 @@
 
 This directory is a self-contained source package (zero source-level dependencies on any other paper in this repository) for explicit class field theory over noncyclotomic complex cubic fields ($r_1 = 1, r_2 = 1$).
 
-## The question behind the calculations
+## A complex elliptic gamma value at discriminant $-31$
 
-The [main manuscript](complex_cubic_class_fields_coleman.pdf) asks how much of a unit can be recovered from its absolute values. For the cubic field of discriminant $-31$, a remaining problem is to determine the complex argument of one elliptic gamma product. Take $\theta^3+\theta=1$ with positive imaginary part. If $B$ denotes the signed base product and $V=-B$, the prediction is
+[Elliptic gamma units for a ray class field of the cubic field of discriminant $-31$](companions/cubic_gamma_value.pdf) · [LaTeX source](companions/cubic_gamma_value.tex) · [Main manuscript, Corollary 3.5](complex_cubic_class_fields_coleman.pdf#page=11)
 
-$$V+V^{-1}=\theta+\theta^2.$$
+The [Bergeron–Charollois–García conjecture](https://arxiv.org/abs/2311.04110) predicts units and their Galois action from elliptic gamma values. This research draft gives a proof for **one field and modulus**, including both ray classes and every auxiliary ideal allowed in that conjecture. The proof awaits external review.
 
-Since $|V|>1$, this would determine $V$ uniquely. **The equality remains open.** Three ways to approach it are worth distinguishing.
+Take $\theta^3+\theta=1$ with positive imaginary part. Put $K=\mathbb Q(\theta)$, $\lambda=\theta^5$, $T=(\lambda-1)/11$, $S=T/\lambda$ and $\zeta=\exp(2\pi i/11)$. [Theorem 1](companions/cubic_gamma_value.pdf#page=1) gives
 
-* [The regular integral](companions/beta_orbit.pdf#page=2) vanishes exactly when the prediction holds. [Ten traces](companions/elliptic_period_matrix.pdf#page=7) give the integral, but their characteristic polynomials still contain the unknown phase.
-* [Three integer power series](companions/beta_orbit.pdf#page=2) test the same claim at an isolated common zero of the first two. [Other simple common zeros](companions/cubic_zero_locus.pdf#page=2) make the third expression exponentially large. A proof must distinguish the specified zero.
-* [One series with rational coefficients](companions/cubic_moments.pdf#page=2) has real sum one exactly when the prediction holds. [Reduction at split primes](companions/split_reductions.pdf#page=4) explains the difficulty with evaluating that series locally at one.
+$$V=\zeta^2\frac{\Gamma(T-1/11;T,S)}{\Gamma(T+1/11;T,S)},\qquad V+V^{-1}=\theta+\theta^2,\qquad |V|>1.$$
 
-A different question is how to generate abelian extensions of this cubic field when radicals are allowed. The [construction using elliptic units and cyclotomic differences](companions/abelian_cubic.pdf) is independent of the phase conjecture. Even an exact evaluation at the base would leave the identities at higher conductors and the general form of Hilbert’s twelfth problem open. These manuscripts await external review.
+This determines the complex value. The field $H=K(V)=K(\sqrt{-2-\theta})$ is the narrow ray class field of $(2+\theta)$, of degree six over the rationals. It lies outside $K\mathbb Q^{\rm ab}$. [Corollary 8](companions/cubic_gamma_value.pdf#page=17) gives a second quotient $w$ with $\mathcal O_H=\mathbb Z[w]$ and $\mathcal O_H^\times=\langle-1,\theta,w\rangle$.
+
+* [Theorem 7](companions/cubic_gamma_value.pdf#page=12) computes a trace of a square at 33 points. The 22 extra points pair off. A lattice of index three reduces those products to powers of $V$. [Section 7](companions/cubic_gamma_value.pdf#page=15) compares this formula with the determinant and inverse of the operator. Two polynomial differences have a quadratic greatest common divisor.
+* [Corollary 9](companions/cubic_gamma_value.pdf#page=17) gives $P_{13,1,0}=-V^{-7}$, $P_{17,1,0}=-V^{-8}$ and the signed base product $B=-V$. The earlier [regular integral](companions/beta_orbit.pdf#page=2) therefore vanishes and the [rational series](companions/cubic_moments.pdf#page=2) sums to one.
+* [Theorem 10](companions/cubic_gamma_value.pdf#page=20) gives the unit and Artin reciprocity statements for every auxiliary ideal of prime norm $p\nmid 66$. Section 10 gives a finite rule for the sign. The two primes above 31 give opposite signs.
+
+The first three checks use only Python. The last two use python-flint 0.9.0. They certify the embedding and compare the trace calculations and the eleven auxiliary prime ideals through norm 47. The analytic proofs are on paper and outside the Lean audit.
+
+~~~bash
+python3 -IBO companions/verify_third_edge.py
+python3 -IBO companions/verify_sqpoly.py
+python3 -IBO companions/verify_short_bridge.py
+python3 -BO companions/verify_square_loc.py
+python3 -BO companions/verify_auxiliary_signs.py
+~~~
+
+**What remains open.** Earlier drafts below describe the base phase as open at the time of those reductions. The new proof supersedes that status for the base. At conductor nine we have the product $\prod_j\mathscr A_{9,j}=V^4$. The three individual complex identities remain open, as do the higher layers and Hilbert’s twelfth problem in general. The [construction using elliptic units and cyclotomic differences](companions/abelian_cubic.pdf) uses radicals and is independent of this evaluation.
 
 ## Companion on complex norms
 
@@ -61,7 +75,7 @@ python3 -B companions/verify_wall_units.py --full
 
 [Theorem 1](companions/planar_phase.pdf#page=1) recovers the complex products at every level from a single entire function of order two. Its zeros are the algebraic integers whose real embedding lies in $[0,1)$, viewed in the complex plane. The base uses exactly 86 arguments. The products are unchanged by multiplying the function by the exponential of any cubic polynomial.
 
-[Theorem 3](companions/planar_phase.pdf#page=3) turns the gamma divisor into two differences and explains the correction at coincident points. [Theorem 5 and Corollary 6](companions/planar_phase.pdf#page=5) give the sharp decay exponent $4+10v_{11}(M)$ for this construction and exponentially accurate approximations to successive powers using a quadratic number of planar points. The algebraic identification of the complex products remains conjectural.
+[Theorem 3](companions/planar_phase.pdf#page=3) turns the gamma divisor into two differences and explains the correction at coincident points. [Theorem 5 and Corollary 6](companions/planar_phase.pdf#page=5) give the sharp decay exponent $4+10v_{11}(M)$ for this construction and exponentially accurate approximations to successive powers using a quadratic number of planar points. The positive-layer complex identities remain conjectural.
 
 The python-flint 0.9.0 verifier checks the base and all three conductor-nine classes by exact arithmetic. It also compares the eleventh power at the base with the independent Lambert series, using 69,405 planar points and enclosing the relative discrepancy below $4\times10^{-8}$.
 
@@ -77,7 +91,7 @@ python3 -BO companions/verify_planar_phase.py
 
 $$(-B)^{-1}=\theta^5\exp(\pi i b)F(v)^2.$$
 
-The moduli of $F(v)$ and $F(1-v)$ are multiplicatively independent modulo algebraic numbers. The proof uses the known base metric. If $e^{\pi i c}F(v)$ is algebraic for any $c$ in the cubic field, then $c=b/2$ modulo rational numbers. The algebraicity of the corrected value remains open.
+The moduli of $F(v)$ and $F(1-v)$ are multiplicatively independent modulo algebraic numbers. The proof uses the known base metric. If $e^{\pi i c}F(v)$ is algebraic for any $c$ in the cubic field, then $c=b/2$ modulo rational numbers. The base evaluation now gives algebraicity for $c=b/2$ by the displayed square identity.
 
 [Theorem 5](companions/pisot_reflection.pdf#page=6) determines the exact freedom left by the two functional equations on the tower. They allow independent phase changes in each bin when values are treated formally. The script for the base checks the integer identity and both scalar multipliers independently of the algorithm that generates the certificate.
 
@@ -90,7 +104,7 @@ python3 -BO companions/verify_planar_single.py
 
 [One recurrence for a cubic gamma value and its local measures](companions/cubic_moments.pdf) · [LaTeX source](companions/cubic_moments.tex)
 
-[Theorem 1](companions/cubic_moments.pdf#page=2) builds one power series over the cubic field. At one it gives the inverse of the negative base product in the complex embedding and exactly one in the real embedding. Taking a trace reduces the proposed complex identification to the single absolutely convergent rational sum $\sum_{n\ge0}d_n=1$. The sum remains unevaluated.
+[Theorem 1](companions/cubic_moments.pdf#page=2) builds one power series over the cubic field. At one it gives the inverse of the negative base product in the complex embedding and exactly one in the real embedding. Taking a trace now gives the absolutely convergent rational sum $\sum_{n\ge0}d_n=1$.
 
 [Theorem 2](companions/cubic_moments.pdf#page=5) determines boundedness of the local measures at degree-one primes of type $(1,2)$ and the exact convergence radius at a failed test. [Theorem 7 and Corollary 8](companions/cubic_moments.pdf#page=8) recover global unit orbits and the winding number. For the input $[v]$, varying the weights detects the obstruction already in the first derivative.
 
@@ -130,7 +144,7 @@ g++ -O3 -std=c++17 companions/verify_hit_bound.cpp -o "$build_dir/verify_hit_bou
 
 This companion assumes the [complex Schanuel bound](https://math.mit.edu/~drew/schanuel/#schanuel). Start with the algebraic closure of the iterated exponential tower. Allow algebraic operations, arbitrary complex logarithms and powers with exponents from a subfield $H$ of that tower. [Theorem 1](companions/exponent_fields.pdf#page=1) proves that each number obtainable this way has a least, finitely generated field of exponents. It gives an exact criterion for joint linear disjointness and computes the transcendence degree of powers over a compositum even when the fields overlap.
 
-[Theorem 7 and Corollaries 8–9](companions/exponent_fields.pdf#page=7) apply this to $F(v)$ and $F(1-v)$. Over the field of operations with abelian algebraic exponents these two values are algebraically independent. The ratio $F(1-v)/F(v)$ requires the complex cubic field, its phase requires the real cubic field, and its modulus requires the degree-six splitting field. These conclusions use the known metric and leave algebraicity of $B$ open.
+[Theorem 7 and Corollaries 8–9](companions/exponent_fields.pdf#page=7) apply this to $F(v)$ and $F(1-v)$. Over the field of operations with abelian algebraic exponents these two values are algebraically independent. The ratio $F(1-v)/F(v)$ requires the complex cubic field, its phase requires the real cubic field, and its modulus requires the degree-six splitting field. These conclusions use only the metric. The new evaluation determines $B$ separately.
 
 The verifier uses exact rational arithmetic to check the exponent ranks for all six subfields of the splitting field. The last column of the table has an additional hypothesis on $B$.
 
@@ -142,9 +156,9 @@ python3 -IBO companions/verify_exponent_fields.py
 
 [A twisted Lambert series for the elliptic gamma product of discriminant $-31$](companions/lambert_reduction.pdf) · [LaTeX source](companions/lambert_reduction.tex)
 
-[Theorem 1 and Corollary 2](companions/lambert_reduction.pdf#page=2) give $B=-\exp(-i\sqrt{11}\,\mathcal L)$ for the signed base product. The two periods in the series are related by a modular transformation. The known metric determines the imaginary part of $\mathcal L$. The remaining conjecture is the exact real equality $\sqrt{11}\Re\mathcal L=-\arg u$ on the principal branch.
+[Theorem 1 and Corollary 2](companions/lambert_reduction.pdf#page=2) give $B=-\exp(-i\sqrt{11}\,\mathcal L)$ for the signed base product. The two periods in the series are related by a modular transformation. The known metric determines the imaginary part of $\mathcal L$. The base evaluation now gives the exact real equality $\sqrt{11}\Re\mathcal L=-\arg u$ on the principal branch.
 
-[Theorem 4](companions/lambert_reduction.pdf#page=6) proves algebraic independence of the variable series and its indicated exponential over a field containing classical modular functions. This is a result about functions. It leaves the special cubic value open. [Theorem 6 and Corollary 7](companions/lambert_reduction.pdf#page=7) reconstruct the function from a Laplace integral, a mixed series and an explicit constant of phase $\pi/2$. The verifier compares the gamma products, the direct series and the reconstruction using python-flint 0.9.0.
+[Theorem 4](companions/lambert_reduction.pdf#page=6) proves algebraic independence of the variable series and its indicated exponential over a field containing classical modular functions. This is a result about functions. [Theorem 6 and Corollary 7](companions/lambert_reduction.pdf#page=7) reconstruct the function from a Laplace integral, a mixed series and an explicit constant of phase $\pi/2$. The verifier compares the gamma products, the direct series and the reconstruction using python-flint 0.9.0.
 
 [Theorem 8 and Lemma 9](companions/lambert_reduction.pdf#page=10) identify the constant with a period of a CM elliptic curve of discriminant $-11$ and compute the integral modular-symbol lattice. [Theorem 10](companions/lambert_reduction.pdf#page=12) gives an equivalent field-membership criterion for the remaining phase. It also rules out expressing any nonzero power of the residual exponential using the indicated periods and metabelian algebraic numbers alone.
 
@@ -153,7 +167,7 @@ python3 -B companions/verify_lambert_reduction.py
 python3 -IBO companions/verify_lambert_symbols.py
 ```
 
-## An ideal sum for the missing angle
+## An ideal sum for the base angle
 
 [An ideal sum for the phase of the elliptic gamma product of discriminant −31](companions/lambert_ideals.pdf) · [LaTeX source](companions/lambert_ideals.tex)
 
@@ -237,9 +251,9 @@ For $\lambda=\theta^5$, $T=(\lambda-1)/11$, $S=T/\lambda$ and $\zeta=\exp(2\pi i
 
 $$B=-\zeta^2\frac{\Gamma(T-1/11;T,S)}{\Gamma(T+1/11;T,S)}.$$
 
-The proof matches the divisors over five successive powers of the cubic unit, cancels the shift factors and reduces the ambiguity to roots of unity of order dividing 22. The 192-bit verifier resolves all ten nonzero labels. [Corollary 4](companions/parabolic_orbit.pdf#page=4) turns the missing algebraic identification $B=-u$ into a single contour integral evaluation. That evaluation remains open.
+The proof matches the divisors over five successive powers of the cubic unit, cancels the shift factors and reduces the ambiguity to roots of unity of order dividing 22. The 192-bit verifier resolves all ten nonzero labels. [Corollary 4](companions/parabolic_orbit.pdf#page=4) expresses $B=-u$ as a single contour integral evaluation, now a consequence of the base identity.
 
-[Theorem 5](companions/parabolic_orbit.pdf#page=4) gives an order-ten shift equation for the moving moment and proves differential independence of ten successive translates. The finite identities allow a phase change at the level of germs. [Theorem 6](companions/parabolic_orbit.pdf#page=7) constructs a series from consecutive products of one theta quotient. Its simple poles are exactly $X_0\lambda^m$ for $m\ge0$. Every pole occurs. The base product is $B=-\lambda\zeta^8X_0^2$, making the phase conjecture a polynomial test on the first pole. The verifier checks the shift matrix, the first three theta segments and the coefficient bound ruling out missing poles.
+[Theorem 5](companions/parabolic_orbit.pdf#page=4) gives an order-ten shift equation for the moving moment and proves differential independence of ten successive translates. The finite identities allow a phase change at the level of germs. [Theorem 6](companions/parabolic_orbit.pdf#page=7) constructs a series from consecutive products of one theta quotient. Its simple poles are exactly $X_0\lambda^m$ for $m\ge0$. Every pole occurs. The base product is $B=-\lambda\zeta^8X_0^2$, so the base evaluation gives a polynomial identity for the first pole. The verifier checks the shift matrix, the first three theta segments and the coefficient bound ruling out missing poles.
 
 ```bash
 python3 -B companions/verify_parabolic_orbit.py
@@ -290,7 +304,7 @@ python3 -IBO companions/verify_phase_deformations.py
 
 [Theorem 1](companions/cone_identities.pdf#page=1) computes the differential transcendence degree for fixed cubic periods by the rank of an integer matrix. It allows different cones, full lattices and affine changes of argument over the cubic field. [Theorem 3 and Corollaries 4–5](companions/cone_identities.pdf#page=4) classify rescalings and show that the base sign can change while all positive levels remain fixed. Requiring commutation with all field dilations and one nonzero translation in the field removes every such rescaling.
 
-[Corollary 6](companions/cone_identities.pdf#page=5) proves joint differential algebraic independence of the moving base product and both halves of every positive level over a field containing all affine substitutions into the planar function. Thus the one-value formula at the marked origin cannot extend to a functional identity of this kind. This argument concerns functions and leaves the arithmetic of the value at the origin open.
+[Corollary 6](companions/cone_identities.pdf#page=5) proves joint differential algebraic independence of the moving base product and both halves of every positive level over a field containing all affine substitutions into the planar function. Thus the one-value formula at the marked origin cannot extend to a functional identity of this kind. The base evaluation concerns the single marked value.
 
 ## Differential identities for arbitrary complex scales
 
@@ -300,7 +314,7 @@ python3 -IBO companions/verify_phase_deformations.py
 
 [Theorems 2 and 4](companions/planar_identities.pdf#page=2) give an endpoint matrix for products from projected lattices, with a proof by moving the real windows. [Theorem 5](companions/planar_identities.pdf#page=6) determines the intersections of the differential fields generated by all translates at different scales. In one unit class a finite intersection is generated by iterated multiplicative differences. Infinitely many distinct scales up to sign leave just the coefficient field.
 
-[Corollary 6](companions/planar_identities.pdf#page=8) shows why even this full family of identities still permits rescaling the marked function $F(z+v)$. Such a differential automorphism fixes constants and need not commute with evaluation at zero. The predicted phase of the base product remains open.
+[Corollary 6](companions/planar_identities.pdf#page=8) shows why even this full family of identities still permits rescaling the marked function $F(z+v)$. Such a differential automorphism fixes constants and need not commute with evaluation at zero. The trace of the square now fixes the base phase.
 
 ## A spectral formula for the angle
 
@@ -308,9 +322,9 @@ python3 -IBO companions/verify_phase_deformations.py
 
 [Theorem 1](companions/hecke_slit.pdf#page=2) and [Theorem 3](companions/hecke_slit.pdf#page=4) recover the base angle and every primitive twist from Hecke values at zero. The test function is a branch of the argument on a torus cut along a single line segment. [Theorem 5](companions/hecke_slit.pdf#page=6) continues the resulting spectral Dirichlet series meromorphically to the whole plane. Its only possible poles are simple poles at negative odd integers. [Section 8](companions/hecke_slit.pdf#page=13) proves that the base series has a pole at $-1$ with residue between $-0.434901960$ and $-0.434901957$.
 
-[Theorem 6](companions/hecke_slit.pdf#page=11) evaluates every negative even value algebraically. For any primitive even character of conductor $Q=3^k\ge27$, [Theorem 7](companions/hecke_slit.pdf#page=12) shows that the single value at $-2$ generates $\mathbb Q(r,\sqrt{31},\zeta_{Q/9})$, where $r$ is the real root of $r^3+r=1$. Even the normal closure of the fields from all negative even values misses the proposed quadratic extension ramified at eleven. The phase requires the value at zero. Its identification with the angle of the proposed unit is open.
+[Theorem 6](companions/hecke_slit.pdf#page=11) evaluates every negative even value algebraically. For any primitive even character of conductor $Q=3^k\ge27$, [Theorem 7](companions/hecke_slit.pdf#page=12) shows that the single value at $-2$ generates $\mathbb Q(r,\sqrt{31},\zeta_{Q/9})$, where $r$ is the real root of $r^3+r=1$. Even the normal closure of the fields from all negative even values misses the proposed quadratic extension ramified at eleven. The phase requires the value at zero. At the base the identification with the unit follows from the complex evaluation.
 
-[Theorem 8](companions/hecke_slit.pdf#page=15) recovers the coefficients of any finite combination of the base series and primitive twists from any tail of its residues at negative odd integers. Every nonzero combination has infinitely many poles. This inversion recovers the arithmetic weights and leaves the algebraic evaluation of the angle open.
+[Theorem 8](companions/hecke_slit.pdf#page=15) recovers the coefficients of any finite combination of the base series and primitive twists from any tail of its residues at negative odd integers. Every nonzero combination has infinitely many poles. This inversion recovers the arithmetic weights.
 
 [Theorems 9 and 10](companions/hecke_slit.pdf#page=21) connect the first moment of the normalized residues to a sum over coprime pairs. For all angular parameters outside a countable set, every zero of its Dirichlet $L$-function denominator survives as a pole of full order. [Equation (39)](companions/hecke_slit.pdf#page=23) recovers the supremum of the real parts of the zeros from the growth of a mean square. This gives an equivalent growth criterion for the family of twists, without proving any new zero-free region. [Theorem 11](companions/hecke_slit.pdf#page=24) evaluates the difference of the two Lambert sums by a Barnes derivative. The first moment is provably nonzero at the base and at conductor nine.
 
@@ -325,7 +339,7 @@ python3 -B companions/verify_hecke_moment.py
 
 [A regular integral for the first pole and the eleven theta characters](companions/beta_orbit.pdf) · [LaTeX source](companions/beta_orbit.tex)
 
-[Theorems 1 and 2](companions/beta_orbit.pdf#page=2) express the missing quadratic identity as the vanishing of a regular integral, or equivalently as the existence of a common zero of three integer power series in a rational box. The first two series have exactly one common zero in the box. It is simple. The absolute value of the third there is below $10^{-50}$, and its exact vanishing remains open.
+[Theorems 1 and 2](companions/beta_orbit.pdf#page=2) express the quadratic identity as the vanishing of a regular integral, or equivalently as the existence of a common zero of three integer power series in a rational box. The first two series have exactly one common zero in the box. It is simple. The new base identity gives exact vanishing of the third at that point.
 
 [Theorem 3](companions/beta_orbit.pdf#page=4) shows that the integrand belongs to the span of balanced elliptic beta densities at the same periods with elliptic coefficients of level $N$ exactly when $11\mid N$. [Theorem 4](companions/beta_orbit.pdf#page=7) gives one density and a multiplier with exactly thirty separated terms. The lower bound concerns this multiplier. Identities obtained after integration are still possible.
 
@@ -355,7 +369,7 @@ python3 -BO companions/verify_cubic_zero_locus.py
 
 [Theorem 1](companions/elliptic_period_matrix.pdf#page=2) computes the three characteristic coefficients of ten rank-three integral operators in terms of $V=-B$. They have a common determinant $(-s)^3 V^{9/2}$ with $s=(\lambda-1)/\sqrt{\lambda}$. The reflected operators recover the inverses up to conjugacy and a scalar. The repeated argument requires a derivative in each basis.
 
-[Theorem 2](companions/elliptic_period_matrix.pdf#page=3) gives a determinant and inverse in any size $n\ge2$ by applying the type $A$ elliptic beta integral to the determinant and its cofactors. [Corollary 4](companions/elliptic_period_matrix.pdf#page=7) recovers the regular integral as a weighted trace. Fourier inversion recovers the chosen square root of $V$ from the traces, leaving its algebraic identification open.
+[Theorem 2](companions/elliptic_period_matrix.pdf#page=3) gives a determinant and inverse in any size $n\ge2$ by applying the type $A$ elliptic beta integral to the determinant and its cofactors. [Corollary 4](companions/elliptic_period_matrix.pdf#page=7) recovers the regular integral as a weighted trace. Fourier inversion recovers the chosen square root of $V$ from the traces. The new trace of the square determines it algebraically.
 
 The verifier uses python-flint 0.9.0. It checks the label arithmetic and independently integrates all nine matrix entries for the first character on two displaced contours. The three nonleading characteristic coefficients agree with the formulas using the independent Lambert series to within $10^{-18}$.
 
@@ -369,7 +383,7 @@ python3 -BO companions/verify_elliptic_period_matrix.py
 
 [Theorem 1](companions/rarefied_periods.pdf#page=2) proves that divisibility of the coefficient level by eleven is still necessary and sufficient for finite interpolation of the regular integrand in the stated class, even with arbitrary periods, affine changes and derivatives of balanced rarefied densities.
 
-[Theorem 6](companions/rarefied_periods.pdf#page=8) identifies precisely ten independent combinations among ninety integrands that telescope under the original shift with elliptic multipliers. One combination integrates to one on the displaced cycle after normalization. [Theorem 8](companions/rarefied_periods.pdf#page=10) accounts for the crossed residues and identifies the ninety corrected periods with ten matrices of common nonzero determinant. The missing regular integral remains unevaluated.
+[Theorem 6](companions/rarefied_periods.pdf#page=8) identifies precisely ten independent combinations among ninety integrands that telescope under the original shift with elliptic multipliers. One combination integrates to one on the displaced cycle after normalization. [Theorem 8](companions/rarefied_periods.pdf#page=10) accounts for the crossed residues and identifies the ninety corrected periods with ten matrices of common nonzero determinant. The new base result evaluates the regular integral separately.
 
 The python-flint 0.9.0 verifier checks the label signs and independently integrates two identities on a displaced contour.
 
@@ -395,7 +409,7 @@ python3 -B companions/verify_hecke_even_field.py
 
 For every odd prime, some embedding obstructs meromorphic interpolation of the original values $\mathcal D_1(-2k)$ on at least one branch. The obstruction occurs near weight zero at [unramified nonsplit primes](companions/hs_kummer.pdf#page=2) and at 31, and near weight one at [completely split primes](companions/hs_kummer.pdf#page=4). The usual Euler correction to the Bernoulli moments gives the same obstruction.
 
-[Theorems 5 and 6](companions/hs_kummer.pdf#page=6) construct a modified sequence with Kummer congruences. Its principal value at zero is $\log_p(H_p)/(2ip^2)$, where $H_p$ generates the cubic splitting field. [Corollary 7](companions/hs_kummer.pdf#page=8) proves that cycling the roots gives a transcendental ratio of principal values at every odd prime other than 31. This logarithm belongs to the modified measure. The complex phase identity remains open.
+[Theorems 5 and 6](companions/hs_kummer.pdf#page=6) construct a modified sequence with Kummer congruences. Its principal value at zero is $\log_p(H_p)/(2ip^2)$, where $H_p$ generates the cubic splitting field. [Corollary 7](companions/hs_kummer.pdf#page=8) proves that cycling the roots gives a transcendental ratio of principal values at every odd prime other than 31. This logarithm belongs to the modified measure.
 
 ```bash
 python3 -IBO companions/verify_hs_kummer.py
@@ -419,7 +433,7 @@ python3 -B companions/verify_slit_derivative.py
 
 [Theorem 1](companions/mixed_barnes.pdf#page=2) evaluates the entire real contribution to the slit derivative. Two translates of one cone give a single complex Barnes derivative and an even integral correction by the cubic unit. [Theorem 3](companions/mixed_barnes.pdf#page=4) turns the derivative into explicit products in the cubic field. [Theorem 6](companions/mixed_barnes.pdf#page=6) gives simultaneous congruences at three.
 
-[Theorem 5](companions/mixed_barnes.pdf#page=5) gives a rational sequence $S_v$ using only these products and traces. If the proposed identity $B=-u$ holds, then every $|S_v|<1/1000$. Otherwise some $S_v>1/4$. The verifier computes $\lfloor10^{12} S_0\rfloor=126781$ exactly. Proving the bound at every index remains open.
+[Theorem 5](companions/mixed_barnes.pdf#page=5) gives a rational sequence $S_v$ using only these products and traces. The identity $B=-u$ now gives $|S_v|<1/1000$ for every index. The verifier computes $\lfloor10^{12} S_0\rfloor=126781$ exactly.
 
 [Theorem 7](companions/mixed_barnes.pdf#page=7) finds the smallest interpolation cutoff for integer weights on reciprocal nodes. [Lemma 8 and Theorem 9](companions/mixed_barnes.pdf#page=8) use a multiplication table to obtain error $O_R(2^{-D})$ with lattice indices $O_R(D^2)$ and no root extraction. The exponents may be large. [Theorem 10](companions/mixed_barnes.pdf#page=11) handles arbitrary finite supports.
 
@@ -743,7 +757,7 @@ PARI/GP certifies the class numbers and local data in the proof. Check the final
 
 [Section 7](companions/cubic_ray_tower.pdf#page=7) shows how to prescribe a finite initial segment of the unit sequence and realize every compatible lift of its transferred character under the stated class group condition. For the cubic of discriminant $-31$ the second unit is $(1+\theta\zeta_9)/(1+\theta\zeta_9^{-1})$. Five inputs determine the [level-27 sample](companions/cubic_ray_tower.pdf#page=11) of the entire function above. It generates a degree-486 field over the rationals. The least distance between its 162 relative conjugates lies between $10^{-497}$ and $10^{-496}$.
 
-This manuscript uses complex multiplication over the quadratic resolvent and Kummer radicals. The elliptic gamma phase identities remain open. The sample calculation uses python-flint 0.9.0. The independent PARI/GP checks cover class numbers, ray groups, explicit polynomials, transfer labels and a case where the hypothesis fails. Look for the final PASS lines and check for GP errors.
+This manuscript uses complex multiplication over the quadratic resolvent and Kummer radicals. The higher elliptic gamma phase identities remain open. The sample calculation uses python-flint 0.9.0. The independent PARI/GP checks cover class numbers, ray groups, explicit polynomials, transfer labels and a case where the hypothesis fails. Look for the final PASS lines and check for GP errors.
 
 ```bash
 python3 -IBO companions/verify_cubic_twist.py
@@ -807,7 +821,7 @@ gp -fq -s 512M companions/verify_tame_elliptic.gp
 
 [Theorem 1](companions/cubic_three_completion.pdf#page=1) gives a construction of the missing order-three factors for the same cubic. [Section 3](companions/cubic_three_completion.pdf#page=5) uses a Frobenius sum at inert primes and gives an explicit rule for choosing the prime of the quadratic resolvent. At split primes and primes of type $(1,2)$, [Sections 5–6](companions/cubic_three_completion.pdf#page=9) match the valuations of an elliptic-unit derivative to those of a Jacobi sum before taking a cube root in a known field. The unit correction uses only the cyclotomic root and translates of a single elliptic unit.
 
-Together with the previous companion, [Corollary 7](companions/cubic_three_completion.pdf#page=12) gives a finite prescription for the abelian extensions of degree $2^a3^b$ of this field. The result uses radicals and fixed fields. Algebraicity of the conjectural elliptic gamma values and the general twelfth problem remain open. This research draft awaits external review.
+Together with the previous companion, [Corollary 7](companions/cubic_three_completion.pdf#page=12) gives a finite prescription for the abelian extensions of degree $2^a3^b$ of this field. The result uses radicals and fixed fields. Algebraicity at the higher layers and the general twelfth problem remain open. This research draft awaits external review.
 
 [Section 8](companions/cubic_three_completion.pdf#page=12) gives explicit cyclic nonics over the cubic at 97 and 1117 using prime generators. PARI/GP checks their conductors, discriminants and defining polynomials. The Python check uses python-flint 0.9.0 for the real trace, then tests both prime choices at all 71 eligible inert primes below 3,000, 234 Jacobi sums and the finite group ring calculations. These checks do not evaluate the general higher derivatives or formalize the proof in Lean.
 

@@ -1,5 +1,7 @@
 \documentclass[11pt,a4paper]{amsart}
 
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
 \usepackage{lmodern}
@@ -53,70 +55,22 @@ Phase-Free Reconstruction, Elliptic Gamma Reciprocity, and Norm-Compatible Units
 {\small\setbox0=\hbox{$X$}}
 
 \begin{abstract}
-Explicit class field theory for complex cubic fields ($r_1 = r_2 = 1$) poses sharp structural
-difficulties outside the totally real and CM realms: the positive norm-one unit group has rank one,
-forcing every degree-two cohomology class to restrict to zero on it, while for odd characters
-$\chi$ the rank-one Stark conjecture prescribes only real archimedean logarithms without complex
-phases. We establish five concrete theoretical, algorithmic, and computational results in this
-setting:
-\begin{enumerate}
-\item \emph{Phase-free metric reconstruction and fixed-dimensional recognition:}
-For any complex cubic field $K$, any odd-degree totally real extension $F/\Q$ linearly disjoint
-from $K$, and any non-base-change quadratic extension $H = K(\sqrt{\delta})$ complexifying the
-real place, the symmetrized squared modulus $Y = |z_1|^2 + |z_1|^{-2}$ of a relative norm-one
-element $z \in (HF)^\times \setminus \{\pm 1\}$ satisfies a unique irreducible quadratic
-$Y^2 - BY + (S - 4) = 0$ over the real copy $\iota_0(E)$ of $E = KF$. Adding~$4$ to the constant
-term yields $S$, which inverts algebraically to $T^2 = \frac{1}{2}\Tr_{E/F}(S) - S$. Introducing
-the fixed auxiliary radical $\omega = \sqrt{\iota_0(\Nm_{K/\Q}(\delta)/\delta)}$ and inverting the
-real embedding matrix of $F$ collapses the $(6m+1)$-dimensional relation problem at layer
-$m = [F:\Q]$ into $m$ independent $7$-entry integer relations (with explicit denominator bounds
-when $dB, dC \in \OO_E$). In our $m = 27$ benchmark, real cyclotomic unit preconditioning reduces
-maximum cosine-basis coefficient heights from $65$ to $16$ decimal digits, and the $27$
-seven-dimensional LLL reductions finish in $0.0081$\,s.
-\item \emph{Direct two-prime Bergeron--Charollois--Garc\'{\i}a (BCG) elliptic gamma evaluation
-and $180$-digit complex-phase test:} Using a unimodular Shintani domain, primitive-edge cocycle
-composition, and an exact group-ring B\'ezout identity
-$a(X)(-13-X) + b(X)(X^{21}-17) = 2$ in $\Z[X]/(X^{27}-1)$ combining smoothing ideals of norms
-$13$ and $17$, we form unsmoothed complex elliptic gamma products $\mathscr{A}_{R,j}$ with no
-Hecke $L$-function input and no root extraction, and prove unconditionally that
-$\log|\mathscr{A}_{R,j}|^2 = r^{\mathrm{an}}_{n,j}$ equals the analytic partial-zeta derivative
-vector across $R \in \{9,27,81\}$ on $D = -31$, $\frq = (11,\theta-9)$. In $180$-digit FLINT ball arithmetic with explicit elliptic gamma tail enclosures, the base
-product agrees numerically with $-\iota(u)$, while the positive-layer products agree with
-$\iota(\sigma^j A_n)$ in \emph{both modulus and complex phase} across degrees $18, 54, 162$; at
-$R = 81$ ($3{,}149{,}280$ factors), the maximum observed upper relative discrepancy is
-$\le 1.03 \times 10^{-152}$. The reconstruction algorithm uses the real BCG metrics and the stated
-recognition parameters without accessing the reference coefficient table or invoking its
-decompressor, recovering the degree-$162$ unit $A_3$ (and computing its digest before comparison
-with the decompressed certificate) in $0.36$\,s; $A_3$ is certified unconditionally modulo $9397$
-to generate $H_3$ over $\Q$, and the conductor-$81$ real metrics are numerically cross-checked
-against nine primitive Hecke derivatives (modulo conjugation) to $\le 1.531 \times 10^{-47}$.
-\item \emph{Global minus-unit freeness and local Coleman isomorphism:} For the $D = -31$,
-$\frq = (11,\theta-9)$ cyclotomic $\Z_3$-tower $H_n = H\Q(\zeta_{3^{n+1}})^+$, we prove
-unconditionally for every $n \ge 0$ that $U_n^- = (\OO_{H_n}^\times \otimes \Z_3)^- \simeq \Z_3[G_n]$,
-$\Cl(H_n)[3^\infty]^- = 0$, every relative norm on global anti-units is surjective (extending our
-finite segment $(u^4, A_1, A_2, A_3)$ to an infinite compatible system), localization
-$U_n^- \xrightarrow{\sim} (U^1_{L_n})^-$ is an isomorphism, and the integral Coleman logarithm of
-any compatible extension has unit augmentation, yielding $\mu = \lambda_{\mathrm{Iw}} = 0$.
-Distinguished-polynomial interpolation guarantees $41$ forced coefficients mod~$3$ ($14$ mod~$9$,
-$5$ mod~$27$, $2$ mod~$81$).
-\item \emph{Kazhdan property~(T) profinite vanishing and inert-at-$3$ benchmarks:} We prove
-$H^1(\Delta, M) = 0$ for $\Delta = \Gamma'_0(N)$ ($p \nmid N$), any odd character $\eta$, and any
-congruence-factoring profinite $\SL_3(\Z_p)$-measure or distribution module $M$, and
-$H^1(\widetilde{\Delta}, M) = 0$ for $\widetilde{\Delta} = \Gamma'_0(N;\Z[1/p])$ whenever the
-action extends to the same module. For two further complex cubic
-fields where $3$ is inert ($D = -23$ and $D = -44$), providing interior points of the Drinfeld
-plane $\Omega^2(\Q_{27})$, we verify an initial degree $6 \to 18 \to 54$ tower at $D = -23$,
-$\frq_{19} = (19,\beta-6)$ (exact norms $\Nm(A_1) = u'^2$ and $\Nm(A_2) = A_1$, signed Fourier
-discrepancies $\le 7.60 \times 10^{-203}$, $\F_{3^6}$ Coleman jet, and $\mu = \lambda_{\mathrm{Iw}} = 0$
-with corrected Frobenius augmentation $(2+\beta+\beta^2)d' \bmod 3$), a split-in-$H/K$ companion
-$\frq_{59}$ with $\log_3 v \in \Q_{27}$, a base example on $D = -44$, and four real quadratic
-twists $D' \in \{5,8,12,13\}$ over $D = -31$.
-\item \emph{Kernel-checked Lean~4 formalization:} Selected algebraic lemmas, cohomological descent
-steps, Jordan-block criteria, B\'ezout convolutions, exact degree-$54$ norms, $\F_9/\F_{3^6}$
-Coleman jets, and the finite mod-$9397$ residue certificate ($63$ explicit named theorems, $138$
-namespace theorem declarations, $306$ total imported declarations) are verified in a standalone
-Lean~4.36.0 package with no axioms outside \texttt{[propext, Classical.choice, Quot.sound]}.
-\end{enumerate}
+Can one recover a complex unit from its absolute values? For a class of quadratic
+extensions of complex cubic fields we give an algebraic reconstruction from
+symmetric traces. Over an odd-degree totally real auxiliary field of degree $m$,
+the method reduces recognition to $m$ integer relations of length seven.
+
+For the cubic field of discriminant $-31$, a companion evaluates the complex
+elliptic gamma product for the narrow ray field of the prime of norm eleven.
+We study the resulting units in the cyclotomic $\Z_3$-tower. Two auxiliary
+primes remove smoothing through degree $162$. We prove the analytic metric
+identities and certify algebraic generators and their norms. The individual
+complex identities in the three positive layers remain conjectural, with
+relative discrepancies below $2\times 10^{-152}$ at the highest layer.
+
+We prove freeness of the completed global minus units and a local Coleman
+isomorphism throughout this tower. We also give a cohomological vanishing
+theorem and compare two cubic fields in which $3$ is inert.
 \end{abstract}
 
 \maketitle
@@ -157,7 +111,10 @@ linear combinations at the complex place) without specifying complex phases.
 Bergeron--Charollois--Garc\'{\i}a~(BCG)~\cite{BCG2023} construct smoothed elliptic gamma products
 on $\SL_3(\Z)$ whose moduli provably reproduce smoothed partial zeta derivatives
 (Theorem~3.2 of~\cite{BCG2023}), while the algebraicity of the complex elliptic gamma values
-themselves and their exact Galois reciprocity remain conjectural. Recent work of
+themselves and their exact Galois reciprocity remain conjectural in general.
+For $\frf=\frq$ at discriminant $-31$, the companion~\cite{CubicGammaValue}
+gives an evaluation using the trace of the square of a rank-three integral operator.
+Recent work of
 Gray~\cite{Gray2026} and Morain~\cite{Morain2026III} develops complementary cocycle constructions
 and arithmetic applications of elliptic gamma functions, while Zhang~\cite{Zhang2026} establishes
 the admissible-element independence used below (building on the product identity
@@ -165,26 +122,83 @@ of~\cite{Morain2026II}).
 \end{enumerate}
 
 Throughout this paper we write $|\cdot|$ for the ordinary complex modulus and $|x|_w = |x|^2$ for
-the normalized complex absolute value, never squaring the latter. In this work we bypass the phase
-obstacle algebraically via symmetric trace inversion, prove the analytic product identification
-for an explicit two-prime unsmoothed BCG construction through degree~$162$, test the resulting
-complex phases at $180$-digit working precision without $L$-function input, prove unconditional
-global minus-unit freeness and local Coleman isomorphism for the $D = -31$ tower, construct an
-initial tower segment and local Coleman data at the inert prime $3$ for $D = -23$ (together with
-a base example on $D = -44$) yielding interior points of the Drinfeld plane $\Omega^2(\Q_{27})$,
-and verify selected algebraic lemmas and finite certificates in Lean~4.
+the normalized complex absolute value, never squaring the latter.
+
+\subsection*{Results and computational scope}
+\begin{enumerate}
+\item \emph{Phase-free metric reconstruction and fixed-dimensional recognition.}
+For any complex cubic field $K$, any odd-degree totally real extension $F/\Q$ linearly disjoint
+from $K$, and any non-base-change quadratic extension $H = K(\sqrt{\delta})$ complexifying the
+real place, the symmetrized squared modulus $Y = |z_1|^2 + |z_1|^{-2}$ of a relative norm-one
+element $z \in (HF)^\times \setminus \{\pm 1\}$ satisfies a unique irreducible quadratic
+$Y^2 - BY + (S - 4) = 0$ over the real copy $\iota_0(E)$ of $E = KF$. Adding~$4$ to the constant
+term yields $S$, which inverts algebraically to $T^2 = \frac{1}{2}\Tr_{E/F}(S) - S$. Introducing
+the fixed auxiliary radical $\omega = \sqrt{\iota_0(\Nm_{K/\Q}(\delta)/\delta)}$ and inverting the
+real embedding matrix of $F$ collapses the $(6m+1)$-dimensional relation problem at layer
+$m = [F:\Q]$ into $m$ independent $7$-entry integer relations (with explicit denominator bounds
+when $dB, dC \in \OO_E$). In our $m = 27$ benchmark, real cyclotomic unit preconditioning reduces
+maximum cosine-basis coefficient heights from $65$ to $16$ decimal digits, and the $27$
+seven-dimensional LLL reductions finish in $0.0081$\,s.
+\item \emph{Direct two-prime Bergeron--Charollois--Garc\'{\i}a (BCG) elliptic gamma evaluation
+and $180$-digit complex-phase test.} Using a unimodular Shintani domain, primitive-edge cocycle
+composition, and an exact group-ring B\'ezout identity
+$a(X)(-13-X) + b(X)(X^{21}-17) = 2$ in $\Z[X]/(X^{27}-1)$ combining smoothing ideals of norms
+$13$ and $17$, we form unsmoothed complex elliptic gamma products $\mathscr{A}_{R,j}$ with no
+Hecke $L$-function input and no root extraction, and prove unconditionally that
+$\log|\mathscr{A}_{R,j}|^2 = r^{\mathrm{an}}_{n,j}$ equals the analytic partial-zeta derivative
+vector across $R \in \{9,27,81\}$ on $D = -31$, $\frq = (11,\theta-9)$.
+At $R=1$ the companion on elliptic gamma units gives the exact complex
+identity $\mathscr{A}_{1,0}=-\iota(u)$ and proves reciprocity for this modulus for
+all allowed auxiliary primes. At positive levels, $180$-digit FLINT ball arithmetic
+with explicit tail bounds gives agreement with $\iota(\sigma^j A_n)$ in
+\emph{both modulus and complex phase} across degrees $18,54,162$. At
+$R = 81$ ($3{,}149{,}280$ factors), the maximum observed upper relative discrepancy is
+$\le 1.03 \times 10^{-152}$. The reconstruction algorithm uses the real BCG metrics and the stated
+recognition parameters without accessing the reference coefficient table or invoking its
+decompressor, recovering the degree-$162$ unit $A_3$ (and computing its digest before comparison
+with the decompressed certificate) in $0.36$\,s. The element $A_3$ is certified unconditionally modulo $9397$
+to generate $H_3$ over $\Q$, and the conductor-$81$ real metrics are numerically cross-checked
+against nine primitive Hecke derivatives (modulo conjugation) to $\le 1.531 \times 10^{-47}$.
+\item \emph{Global minus-unit freeness and local Coleman isomorphism.} For the $D = -31$,
+$\frq = (11,\theta-9)$ cyclotomic $\Z_3$-tower $H_n = H\Q(\zeta_{3^{n+1}})^+$, we prove
+unconditionally for every $n \ge 0$ that $U_n^- = (\OO_{H_n}^\times \otimes \Z_3)^- \simeq \Z_3[G_n]$,
+$\Cl(H_n)[3^\infty]^- = 0$, every relative norm on global anti-units is surjective (extending our
+finite segment $(u^4, A_1, A_2, A_3)$ to an infinite compatible system), localization
+$U_n^- \xrightarrow{\sim} (U^1_{L_n})^-$ is an isomorphism, and the integral Coleman logarithm of
+any compatible extension has unit augmentation, yielding $\mu = \lambda_{\mathrm{Iw}} = 0$.
+Distinguished-polynomial interpolation guarantees $41$ forced coefficients mod~$3$ ($14$ mod~$9$,
+$5$ mod~$27$, $2$ mod~$81$).
+\item \emph{Vanishing and examples with $3$ inert.} We prove
+$H^1(\Delta, M) = 0$ for $\Delta = \Gamma'_0(N)$ ($p \nmid N$), any odd character $\eta$, and any
+congruence-factoring profinite $\SL_3(\Z_p)$-measure or distribution module $M$, and
+$H^1(\widetilde{\Delta}, M) = 0$ for $\widetilde{\Delta} = \Gamma'_0(N;\Z[1/p])$ whenever the
+action extends to the same module. For two further complex cubic
+fields where $3$ is inert ($D = -23$ and $D = -44$), providing interior points of the Drinfeld
+plane $\Omega^2(\Q_{27})$, we verify an initial degree $6 \to 18 \to 54$ tower at $D = -23$,
+$\frq_{19} = (19,\beta-6)$ (exact norms $\Nm(A_1) = u'^2$ and $\Nm(A_2) = A_1$, signed Fourier
+discrepancies $\le 7.60 \times 10^{-203}$, $\F_{3^6}$ Coleman jet, and $\mu = \lambda_{\mathrm{Iw}} = 0$
+with corrected Frobenius augmentation $(2+\beta+\beta^2)d' \bmod 3$), a split-in-$H/K$ companion
+$\frq_{59}$ with $\log_3 v \in \Q_{27}$, a base example on $D = -44$, and four real quadratic
+twists $D' \in \{5,8,12,13\}$ over $D = -31$.
+\item \emph{Kernel-checked Lean~4 formalization.} Selected algebraic lemmas, cohomological descent
+steps, Jordan-block criteria, B\'ezout convolutions, exact degree-$54$ norms, $\F_9/\F_{3^6}$
+Coleman jets, and the finite mod-$9397$ residue certificate ($63$ explicit named theorems, $138$
+namespace theorem declarations, $306$ total imported declarations) are verified in a standalone
+Lean~4.36.0 package with no axioms outside \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{enumerate}
 
 \begin{remark}[Demarcation of proved theorems, computations, and conjectures]
 \label{rem:demarcation}
 We maintain a strict boundary between unconditional proofs, finite computations, and open
 conjectures. Theorems~\ref{thm:phase-free}, \ref{thm:balanced-7dim}, \ref{thm:two-prime-bezout},
 \ref{thm:deg162-cert}, \ref{thm:global-freeness}, \ref{thm:local-iso}, and~\ref{thm:property-t},
-together with Proposition~\ref{prop:base-arith}, are proved unconditionally. By contrast,
-higher-layer Stark algebraicity at $R \in \{9,27,81\}$ ($r^{\mathrm{alg}}_{n,j} = r^{\mathrm{an}}_{n,j}$)
+together with Proposition~\ref{prop:base-arith}, are proved unconditionally.
+Corollary~\ref{cor:base-phase} uses the analytic proof in~\cite{CubicGammaValue}.
+Higher-layer Stark algebraicity at $R \in \{9,27,81\}$ ($r^{\mathrm{alg}}_{n,j} = r^{\mathrm{an}}_{n,j}$)
 and the complex-phase equality $\mathscr{A}_{R,j} = \iota(\sigma^j A_n)$
-(Conjecture~\ref{conj:bcg-phase}) remain open: our $152$--$164$-digit interval complex-phase
-agreements and $47$--$205$-digit numerical $L$-derivative agreements constitute reproducible
-evidence, not proofs of algebraicity. Likewise, our main and inert constructions furnish finite
+(Conjecture~\ref{conj:bcg-phase}) remain open. The $152$--$164$-digit interval
+complex-phase agreements and $47$--$205$-digit numerical $L$-derivative
+agreements give evidence for these identities. Our main and inert constructions furnish finite
 initial segments; only the extension theorems (Theorems~\ref{thm:global-freeness}
 and~\ref{thm:local-iso}) supply infinite compatible systems, without determining their analytic
 special values.
@@ -819,7 +833,27 @@ discrepancy $\bigl||W|-1\bigr| \le 2.025 \times 10^{-50}$ in $9.06$\,s (excludin
 numerical truncation error).
 \end{remark}
 
-\begin{conjecture}[Finite-Layer BCG Complex-Phase Algebraicity]
+\begin{corollary}[The signed base product]\label{cor:base-phase}
+For the embedding $\iota$ sending $\theta$ to $t$ and $\sqrt{-2-\theta}$ to $d$,
+\[
+ P_{13,1,0}=-\iota(u)^{-7},\qquad P_{17,1,0}=-\iota(u)^{-8},\qquad
+ \mathscr{A}_{1,0}=-\iota(u).
+\]
+\end{corollary}
+\begin{proof}
+Put $\lambda=t^5$, $T=(\lambda-1)/11$, $S=T/\lambda$ and $\zeta=e(1/11)$.
+Theorem~1 of~\cite{CubicGammaValue} gives
+\[
+ V=\zeta^2\frac{\Gamma(T-1/11;T,S)}{\Gamma(T+1/11;T,S)},\qquad
+ V+V^{-1}=t+t^2,\qquad |V|>1.
+\]
+Thus $V=\iota(u)$ by the choice of $d$. Corollary~9 there uses the bases
+and the five shifts of~\eqref{eq:bcg-prod} to give the stated values of $P_{13,1,0}$
+and $P_{17,1,0}$. Since $a(1)=9$ and $b(1)=-8$, the sign in~\eqref{eq:unsmoothed-A}
+is negative and the exponent of $V$ is $-63+64=1$.
+\end{proof}
+
+\begin{conjecture}[Positive-layer BCG complex phases and compatibility]
 \label{conj:bcg-phase}
 Fix the embedding $\iota : H_n \hookrightarrow \C$ extending $t$, $d$, and
 $w_m \mapsto 2\cos(2\pi/(3m))$.
@@ -828,8 +862,6 @@ $w_m \mapsto 2\cos(2\pi/(3m))$.
 $\mathscr{A}_{R,j} = \iota(\sigma^j A_n)$. In particular, $\mathscr{A}_{R,0}$ is an algebraic
 anti-unit with $\Nm_{H_1/H}(\mathscr{A}_{9,0}) = \iota(u^4)$ and
 $\Nm_{H_n/H_{n-1}}(\mathscr{A}_{3^{n+1},0}) = \mathscr{A}_{3^n,0}$ for $n = 2, 3$.
-\item At the base layer $R = 1$, $\mathscr{A}_{1,0} = -\iota(u)$ (where $a(1) = 9, b(1) = -8$
-predicts sign $(-1)^{9-8} = -1$ and exponent $-63 + 64 = 1$).
 \item Extending the definition of $r^{\mathrm{an}}_{n,j}$ in~\eqref{eq:r-an} to every $n \ge 1$
 with $m = 3^n$ and $R = 3^{n+1}$, there exists a single norm-compatible sequence $(A_n)_{n \ge 0}$
 of global anti-units $A_n \in \OO_{H_n}^{\times,-}$ with $A_0 = u^4$, agreeing with $A_1, A_2, A_3$
@@ -1243,6 +1275,8 @@ $D=-31$ & $(1,2)$ & $D'\frq_{11}$ & four sextic & $D'\in\{5,8,12,13\}$ twists in
 \section{Lean~4 Formalization and Local Axiom Audit}
 \label{sec:lean}
 
+The analytic arguments in~\cite{CubicGammaValue}, including the contour
+deformations underlying Corollary~\ref{cor:base-phase}, are outside the Lean audit.
 The standalone Lean~4.36.0 package in \texttt{lean/} formalizes selected algebraic lemmas,
 cohomological descent steps, Jordan-block criteria, and finite computational certificates with
 zero source-level dependencies on other papers, zero \texttt{sorry}, and zero
@@ -1328,7 +1362,10 @@ of $100$, all cubic and complementary square roots mod~$9397$, inverse of~$2$, t
 By combining fixed-dimensional phase-free recognition, cyclotomic unit preconditioning, exact
 two-prime smoothing removal for BCG elliptic gamma products, and global minus-unit freeness, we
 have verified explicit noncyclotomic complex cubic class-field generators through degree~$162$ and
-established a second initial tower at an inert prime ($D = -23$). The decisive remaining
+established a second initial tower at an inert prime ($D = -23$).
+At $D=-31$, Corollary~\ref{cor:base-phase} determines the base elliptic gamma
+product. Theorem~10 of~\cite{CubicGammaValue} treats both ray classes for
+$\frf=\frq$ and all auxiliary ideals of prime norm coprime to $66$. The decisive remaining
 theoretical milestone is an unconditional algebraicity proof---including the explicit complex
 phase---at the first noncyclotomic order-six layer $R = 9$ ($\mathscr{A}_{9,0} = \iota(A_1)$),
 together with a geometric construction of $F(\lambda)$ via divisor cocycles in~\eqref{eq:mero-seq}
@@ -1337,6 +1374,11 @@ or locally analytic distributions.
 \FloatBarrier
 
 \begin{thebibliography}{99}
+
+\bibitem{CubicGammaValue}
+Paper~14 companion, \emph{Elliptic gamma units for a ray class field
+of the cubic field of discriminant $-31$},
+\texttt{companions/cubic\_gamma\_value.tex}, research draft, December 2026.
 
 \bibitem{BekkaDeLaHarpeValette2008}
 B.~Bekka, P.~de~la~Harpe, and A.~Valette,
