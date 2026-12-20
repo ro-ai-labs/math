@@ -299,6 +299,20 @@ The check uses python-flint 0.9.0. It encloses the Jacobian on the entire box, v
 python3 -BO companions/verify_beta_orbit.py
 ```
 
+## The full characteristic polynomials of ten elliptic integral operators
+
+[A determinant and inversion formula for elliptic periods and the cubic gamma phase](companions/elliptic_period_matrix.pdf) · [LaTeX source](companions/elliptic_period_matrix.tex)
+
+[Theorem 1](companions/elliptic_period_matrix.pdf#page=2) computes the three characteristic coefficients of ten rank-three integral operators in terms of $V=-B$. They have a common determinant $(-s)^3 V^{9/2}$ with $s=(\lambda-1)/\sqrt{\lambda}$. The reflected operators recover the inverses up to conjugacy and a scalar. The repeated argument requires a derivative in each basis.
+
+[Theorem 2](companions/elliptic_period_matrix.pdf#page=3) gives a determinant and inverse in any size $n\ge2$ by applying the type $A$ elliptic beta integral to the determinant and its cofactors. [Corollary 4](companions/elliptic_period_matrix.pdf#page=7) recovers the regular integral as a weighted trace. Fourier inversion recovers the chosen square root of $V$ from the traces, leaving its algebraic identification open.
+
+The verifier uses python-flint 0.9.0. It checks the label arithmetic and independently integrates all nine matrix entries for the first character on two displaced contours. The three nonleading characteristic coefficients agree with the formulas using the independent Lambert series to within $10^{-18}$.
+
+```bash
+python3 -BO companions/verify_elliptic_period_matrix.py
+```
+
 ## Fields and denominators of the spectral values
 
 [Fields and denominators of the negative even spectral values for the cubic of discriminant $-31$](companions/hecke_even_field.pdf) · [LaTeX source](companions/hecke_even_field.tex)
