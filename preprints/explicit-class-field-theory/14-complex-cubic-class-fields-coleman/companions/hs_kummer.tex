@@ -1,0 +1,670 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Alt}{\mathcal A}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Nm}{\operatorname{N}}
+\title{A Frobenius obstruction and a $p$-adic logarithm\\for the even spectral values of a complex cubic}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We express the negative even spectral values from the cubic field
+of discriminant $-31$ as a transform of the Bernoulli numbers.
+For every odd prime, some embedding obstructs meromorphic
+interpolation of the original values on at least one branch. At nonsplit
+primes the obstruction occurs near weight zero, and at completely
+split primes it occurs at weight one. The same holds with the usual
+Euler correction in the Bernoulli moments. Smoothing those moments at two
+and restricting a second variable to units gives a bounded measure
+with full Kummer congruences. At weight zero the resulting function
+is an explicit nonzero $p$-adic logarithm, up to an algebraic factor.
+Its argument generates the cubic splitting field for every odd prime.
+Away from $31$, cycling the three roots gives a second principal
+value whose ratio to the first is transcendental.
+\end{abstract}
+
+\section{The Bernoulli transform}
+
+Put $f(X)=X^3+X-1$ and denote its roots by $x=r$ real, $y=\theta$
+in the upper half-plane and $z=\bar\theta$. Write $E=\Q(x,y)$.
+The polynomial has no rational root and discriminant $-31$, so $E$
+has Galois group $S_3$. Define
+\[
+ B=\frac{y-x}{z-x},\qquad A=B\frac zy,\qquad
+ \Alt g=\frac{g(B)-g(B^{-1})-g(A)+g(A^{-1})}{2i}.
+\]
+In the notation of \cite{Slit}, $B=e^{2ib_*}$ and $A=e^{2ia_*}$.
+The negative even value formula of that paper reads
+\begin{equation}\label{old}
+ D_k:=\mathcal D_1(-2k)=(-4)^k\Alt F_k,\quad
+ F_k(t)=-\frac{(k!)^2}{k^2}\sum_{d=1}^k d\,h_{k,k+d}h_{k,k-d}t^d,
+ \qquad k\ge1,
+\end{equation}
+where $h_{k,j}=[u^j](u/(-\log(1-u)))^k$.
+All the twisted values at a given conductor and character are
+$c_\lambda D_k$ for a constant independent of $k$.
+We use only \eqref{old} from the spectral computation.
+
+For the Stirling numbers of the second kind $S(k,d)$ put
+\[
+ P_k(m,t)=k![X^k](1+t(e^X-1))^{-m}
+   =\sum_{d=1}^k S(k,d)(-t)^d m(m+1)\cdots(m+d-1)
+   =\sum_{j=1}^k p_{k,j}(t)m^j .
+\]
+In particular $p_{k,j}\in\Z[t]$ and $p_{k,k}=(-t)^k$.
+Write $X/(e^X-1)=\sum B_n X^n/n!$.
+\begin{lemma}\label{bern}
+For $k\ge1$ one has
+\[
+ \boxed{\displaystyle F_k(t)=-\sum_{j=1}^k p_{k,j}(t)\frac{B_{k+j}}{k+j}.}
+\]
+\end{lemma}
+\begin{proof}
+Lagrange inversion for $u=1-e^{-X}$ gives
+$[X^k]u^{\pm d}=\pm(d/k)h_{k,k\mp d}$, also for the Laurent
+power by formal residues. Thus $F_k(t)$ equals
+\[
+ \sum_{d=1}^k\frac{t^d}{d}
+ \left(k![X^k](1-e^{-X})^d\right)
+ \left(k![Y^k](1-e^{-Y})^{-d}\right).
+\]
+The first factor in parentheses is $(-1)^{k+d}d!S(k,d)$.
+Expand the second function for $Y>0$ in powers of $e^{-Y}$.
+The coefficient of $e^{-mY}$ is $\binom{m+d-1}{d-1}$, and the
+constant term may be omitted since $k>0$. Consequently
+\[
+ F_k(t)=(-1)^k k![Y^k]\sum_{m\ge1}P_k(m,t)e^{-mY}/m .
+\]
+Here one takes the Laurent coefficient after summation.
+Indeed the sum with $m^{j-1}$ is
+$(-d/dY)^{j-1}(e^Y-1)^{-1}$.
+Its coefficient times $(-1)^k k!$ is
+$(-1)^{k+j-1} B_{k+j}/(k+j)$.
+Odd Bernoulli numbers of index at least three vanish.
+\end{proof}
+
+\section{An obstruction at nonsplit primes}
+
+Let $p$ be odd. For the moment assume $p\ne31$.
+All four evaluation points of $\Alt$ are units at every prime over $p$
+since the roots are units and the differences have norm of absolute
+value $31$. Define
+\[
+ F_k^*(t)=-\sum_{j=1}^k p_{k,j}(t)(1-p^{k+j-1})\frac{B_{k+j}}{k+j},
+ \qquad D_k^*=(-4)^k\Alt F_k^* .
+\]
+
+\begin{theorem}\label{obs}
+Suppose $f$ does not split completely modulo $p$.
+For some embedding of $E(i)$ into $\overline{\Q}_p$, neither $D_k$ nor
+$D_k^*$ is the restriction of a meromorphic germ at zero, even when
+only the sequence $k=k_n=(p-1)p^n$, $n\to\infty$, is prescribed.
+If $f$ is irreducible modulo $p$, this holds at every embedding.
+\end{theorem}
+\begin{proof}
+For $k=k_n$ and integral $t$ one has
+\begin{equation}\label{pole}
+ p^{n+1} F_k(t)\equiv p^{n+1}F_k^*(t)
+     \equiv \frac{t^k}{2(p-1)}\pmod p.
+\end{equation}
+Indeed $p B_s\equiv -\ind_{p-1\mid s}\pmod p$ for $s\ge1$.
+To see this directly, expand
+\[
+ p B_s=\sum_{a=0}^{p-1}\sum_{j=0}^s
+        \binom{s}{j}a^{s-j}p^j B_j
+\]
+by the Bernoulli distribution identity, obtained by summing
+$Xe^{aX}/(e^{pX}-1)$. Induction, moving $p^{s+1}B_s$ to the left
+and using $B_1=-1/2$, leaves only the power sum modulo $p$.
+For $k<s<2k$, a multiple of $p^{n+1}$ can only be $p^{n+1}$,
+an odd index with vanishing Bernoulli number. If $v_p(s)=n$, then
+$p-1\nmid s$. Thus only $s=2k$ can contribute to \eqref{pole},
+with leading coefficient $t^k$.
+
+Let $\sigma$ be arithmetic Frobenius on $E$ at the chosen embedding, and put
+\[
+ \delta_\sigma=\frac{\sigma B}B-\frac B{\sigma B}
+                -\frac{\sigma A}A+\frac A{\sigma A}.
+\]
+Since $(-4)^k\equiv1\pmod p$, for $V_k=D_k$ or $D_k^*$,
+\[
+ p^{n+1}V_k\equiv
+  \frac{\sigma^n\delta_\sigma}{4i(p-1)}\pmod p.
+\]
+If $(\sigma-1)\delta_\sigma$ is a unit, the residues are periodic
+and nonconstant. The sequence $k_n V_{k_n}$ is bounded but has no
+limit. A meromorphic germ with this boundedness has at worst a
+simple pole, so $k_n V_{k_n}$ would have a limit.
+
+Here are the exact norm tests. Each row is obtained by multiplying
+the six substitutions of $(x,y,z)$ and reducing by
+$z=-x-y$, $y^2=-xy-1-x^2$, $x^3=1-x$.
+\[
+\begin{array}{c|c}
+ \sigma & \Nm_{E/\Q}((\sigma-1)\delta_\sigma)\\ \hline
+ (y\,z)& 2^6\,3^4\,521^2/31^3\\
+ (x\,y),\ (x\,z)& 2^6\,13^2\,17^2/31\\
+ (x\,y\,z),\ (x\,z\,y)&3^2\,89^2\,631^2/31^5
+\end{array}
+\]
+For a transposition one may choose the first or second row by
+conjugating the prime. Their numerators have no common odd factor.
+For a three-cycle the possible exceptions $3,89,631$ have roots
+$2,75,385$ respectively for $f$ modulo the indicated prime,
+which excludes them.
+\end{proof}
+\section{A different obstruction at completely split primes}
+
+At a completely split prime the leading residues in \eqref{pole}
+cancel under $\Alt$. We instead approach weight one. The following
+calculation is independent of the cubic.
+
+\begin{lemma}\label{split}
+Let $p\ge7$, $n\ge1$, $k=1+(p-1)p^n$, and $t\in\Z_p^\times$.
+Then
+\[
+ p F_k(t)\equiv p F_k^*(t)\equiv \frac{1-t^2}{24t}\pmod p .
+\]
+\end{lemma}
+\begin{proof}
+Put $P=p-1$, $M=p^n$ and write $s_p(a)$ for the base-$p$ digit
+sum of $a$. Set
+\[
+ U_\ell=-\ell![X^\ell]\log(1+t(e^X-1))
+       =\sum_{d=1}^\ell(-t)^d(d-1)!\,S(\ell,d).
+\]
+In particular $U_1=-t$, $U_2=t(t-1)$ and $U_3=U_2(1-2t)$.
+For $\ell>1$ with $s_p(\ell)=1,2,3$ the respective reductions
+of $U_\ell$ are $0,U_2,U_3$. Indeed the formula for $S(\ell,d)$
+by finite differences shows periodicity in $\ell\ge1$ modulo $P$
+for $d<p$, after reduction modulo $p$. The $d=p$ term contributes
+$t^p$ precisely for $\ell\equiv1\bmod P$ and $\ell>1$, since
+\[
+ \sum_{\ell\ge p}S(\ell,p)X^\ell
+ =\frac{X^p}{\prod_{a=1}^p(1-aX)}
+ \equiv\frac{X^p}{1-X^P}\pmod p .
+\]
+Use $t^p\equiv t$ and note that $d>p$ gives zero.
+
+Expand $P_k(m,t)$ as the exponential of
+$m\sum_{\ell\ge1} U_\ell X^\ell/\ell!$, taking the coefficient of
+$X^k$ times $k!$. A partition with multiplicities $a_\ell$,
+$\sum\ell a_\ell=k$ and $\sum a_\ell=j$, contributes to $p_{k,j}$
+the term
+\[
+ V\prod_\ell U_\ell^{a_\ell},\qquad
+ V=\frac{k!}{\prod_\ell a_\ell!(\ell!)^{a_\ell}} .
+\]
+Write $s=k+j$. If $P\nmid s$, then $B_s/s$ is $p$-integral.
+For a direct proof choose a primitive root $c$ modulo $p$ and
+apply $(Z\,d/dZ)^{s-1}$ at $1$ to the series
+$(Z-1)^{-1}-c/(Z^c-1)\in\Z_p[[Z-1]]$.
+The result is $(1-c^s)B_s/s$.
+
+It thus suffices to consider $P\mid s$. Write $\nu=v_p(s)$,
+so $\nu\le n$ by $s\le2k<Pp^{n+1}$. Since $j\equiv-1\bmod p^\nu$
+and $j\equiv-1\bmod P$,
+\[
+ s_p(j)\ge\nu P+p-2,\qquad
+ L:=\sum_\ell a_\ell(s_p(\ell)-1)\equiv2\bmod P .
+\]
+Legendre's factorial formula gives
+\[
+ P v_p(V)=\sum_\ell s_p(a_\ell)+L-p
+       \ge s_p(j)+2-p\ge\nu P .
+\]
+Consequently $V/s$ is integral. Because $-pB_s\equiv1\bmod p$,
+both reductions in the lemma are obtained by summing
+$(V/s)\prod U_\ell^{a_\ell}$ over the equality cases.
+They require $L=2$, $s_p(j)=\nu P+p-2$ and no carries in the
+addition of the $a_\ell$.
+
+A part equal to a power of $p$ larger than one gives zero by the
+reduction of $U_\ell$. Thus apart from parts equal to one, there
+is a single part of digit sum three or two parts of digit sum two.
+Denote the number of these parts by $h=1,2$ and their sum by $S$.
+Write $S$ as a sum of $h+2$ powers of $p$ using their digits.
+If all powers are one, $s=2PM$. Otherwise let $b$ count the powers
+larger than one, and denote their sum by $T$. Then
+\[
+ j=PM+b-1-T,\qquad s\equiv b\bmod p.
+\]
+Here $1\le b\le4$ gives $\nu=0$. Since $s_p(j)=p-2$ and
+$s_p(T)=b$, the addition $j+T=PM+b-1$ is carry-free.
+Hence every positive exponent in $T$ equals $n$.
+The units digit $b-1$ of $j$ must be at least $h$, again by
+the absence of carries, so $b=h+1$ or $h+2$.
+
+This gives the following complete list. In the first two rows
+cancel $s=2(k-1)$ before reduction. In the other rows use the
+digit formula for multinomial coefficients modulo $p$, or expand
+$(X_1+\cdots+X_l)^k$ as
+$(X_1+\cdots+X_l)(X_1^M+\cdots+X_l^M)^P$ modulo $p$.
+\[
+ \begin{array}{c|c|c}
+ \text{parts larger than one}& V/s\bmod p&
+                  \prod U_\ell^{a_\ell}\bmod p\\ \hline
+ 3 &-1/12& U_3/t^2\\
+ 2,2& 1/8&-U_2^2/t^3\\
+ 3M &-1/3& U_3/t^2\\
+ 2M+1&1/2& U_3/t^2\\
+ 2M,2M&3/4&-U_2^2/t^3\\
+ 2M,M+1&-1&-U_2^2/t^3
+ \end{array}
+\]
+Summing gives $U_3/(12t^2)+U_2^2/(8t^3)=(1-t^2)/(24t)$.
+\end{proof}
+
+\begin{corollary}\label{splitcon}
+If $p\ne31$ is odd and $f$ splits completely modulo $p$, then
+at every embedding and for $k=1+(p-1)p^n$, $n\ge1$,
+\[
+ pD_k\equiv pD_k^*\equiv-D_1\not\equiv0\pmod p.
+\]
+Thus neither family admits meromorphic interpolation in a
+neighborhood of one agreeing with its value at one.
+\end{corollary}
+\begin{proof}
+The primes $3,5$ do not split completely. The splitting assumption
+puts $A,B$ in $\Z_p^\times$ at every embedding.
+Use $\Alt(t^{-1})=-\Alt(t)$, $(-4)^k\equiv-4$ and $F_1(t)=t/12$
+in Lemma~\ref{split}. The explicit formula in \cite{Slit} is
+\[
+ D_1=(18+3r-r^2)/(6\sqrt{31}),\qquad
+ \Nm_{\Q(r)/\Q}(18+3r-r^2)=13\cdot17\cdot31 .
+\]
+Neither $13$ nor $17$ splits completely, as each has just the root
+$6$ modulo that prime. Thus $D_1$ and $D_1^*=(1-p)D_1$ are units.
+Both sequences along the indicated weights are bounded of valuation
+$-1$, which excludes a pole and also convergence to either prescribed
+value at one.
+\end{proof}
+Together with Theorem~\ref{obs} this rules out interpolation of all
+positive weights on all branches, at some embedding for every odd
+unramified prime. Both obstructions persist under multiplication
+by any fixed nonzero $c_\lambda$.
+
+\subsection*{The ramified prime}
+
+At $p=31$ choose a place at which $x,y$ reduce to the double
+root $17$ and $z$ reduces to $28$. At this place
+$v_p(A)=v_p(B)=1/2$ and $B/A\equiv-1/2$ in the residue field.
+For $k=15\cdot31^n$ one has
+\[
+ v_p(D_k)=v_p(D_k^*)=-1-n-k/2 .
+\]
+Indeed by the argument of \cite[Theorem 5]{Fields} only the
+leading coefficient of $p^{n+1} F_k$ survives modulo $p$.
+This holds equally after inserting $1-p^{k+j-1}$, since these
+factors are units congruent to one. The two inverse leading
+powers cannot cancel because $(B/A)^k$ reduces to $-1$.
+As $k\to0$ along this branch, a meromorphic germ with a pole
+of order $l$ could only have valuation $-ln+O(1)$. Thus this
+embedding also obstructs interpolation. The measure below
+uses a different embedding at the ramified prime.
+
+\section{A measure in two variables}
+
+Fix an odd prime $p$ and an embedding such that $A,B$ are units.
+For $p=31$ this is possible by taking $x$ to reduce to the simple
+root of $f$. Let $\mathcal O$ be the valuation ring in the completion
+of $E(i)$. For $m\in\Z_p$, $t\in\mathcal O$, use the bounded
+$\mathcal O$-valued measure on $\Z_p$ defined by
+\begin{equation}\label{binom}
+ \int Z^u\,d\mu_t^m(u)=(1+t(Z-1))^{-m}\qquad(|Z-1|_p<1).
+\end{equation}
+For an elementary construction, first take $m=-a$ with $a$ a
+nonnegative integer, and assign mass $\binom au t^u(1-t)^{a-u}$
+at each integer $0\le u\le a$. As $a\to-m$ in $\Z_p$ the masses of
+every residue class modulo $p^b$ converge, by finite Fourier inversion
+in \eqref{binom} at the $p^b$-th roots of unity. The limits are
+integral, compatible and continuous in $m$. Approximation by locally
+constant functions gives \eqref{binom} and weak continuity.
+The $k$-th moment is $P_k(m,t)$ by substitution $Z=e^X$.
+
+Independently define $\nu(a+p^b\Z_p)=(-1)^a/2$ for $0\le a<p^b$.
+Compatibility follows by an alternating sum of odd length. Geometric
+summation gives
+\[
+ C(Z)=\int Z^m d\nu(m)=\frac{1}{1+Z}
+       =\frac{1}{Z-1}-\frac{2}{Z^2-1},\qquad
+ C^\times(Z)=\int_{\Z_p^\times} Z^m d\nu(m)=C(Z)-C(Z^p),
+\]
+since $\nu$ on $p\Z_p$ is the image of $\nu$ under multiplication by $p$.
+Thus for $s\ge1$,
+\begin{equation}\label{smooth}
+ \int_{\Z_p^\times}m^{s-1}d\nu(m)
+  =(1-2^s)(1-p^{s-1})\frac{B_s}{s}.
+\end{equation}
+
+Write $U=\Z_p^\times$. For all $k\ge0$ set
+\begin{equation}\label{sharp}
+ F_k^\sharp(t)=-\int_U m^{k-1}\int_U u^k\,d\mu_t^m(u)\,d\nu(m),
+ \qquad D_k^\sharp=(-4)^k\Alt F_k^\sharp .
+\end{equation}
+The changes to \eqref{old} can be made entirely algebraically
+at positive weights. Omitting the restriction $u\in U$ in
+\eqref{sharp} gives
+\[
+ -\sum_{j=1}^k p_{k,j}(t)(1-2^{k+j})(1-p^{k+j-1})\frac{B_{k+j}}{k+j}
+\]
+by \eqref{smooth}. To include both restrictions put
+\[
+ Z_\zeta=(1-t+t\zeta)^{-1},\qquad t_\zeta=t\zeta Z_\zeta,\qquad
+ L_Z=Z\,d/dZ.
+\]
+Then for $k\ge1$
+\begin{equation}\label{finite}
+ F_k^\sharp(t)=-
+ \sum_{\zeta^p=1}\left(\ind_{\zeta=1}-\frac1p\right)
+ \sum_{j=1}^k p_{k,j}(t_\zeta)
+       (L_Z^{k+j-1}C^\times)(Z_\zeta).
+\end{equation}
+Indeed $1-p^{-1}\sum_{\zeta^p=1}\zeta^u$ is the unit indicator,
+and inserting $\zeta^u$ replaces $P_k(m,t)$ by
+$Z_\zeta^m P_k(m,t_\zeta)$ by \eqref{binom}.
+The full sum belongs to $\Q(t)$ for algebraic $t$.
+In particular the smoothing acts on the separate indices $k+j$,
+so this operation is more than multiplication of $D_k$ by
+a scalar Euler factor.
+
+\begin{theorem}\label{mom}
+The sequence $D_k^\sharp$ is the sequence of moments of a bounded
+$\mathcal O$-valued measure on $U$. For any finite family
+$a_k$ in the fraction field of $\mathcal O$ and any ideal
+$I$ of $\mathcal O$,
+\[
+ \sum a_k v^k\in I\quad(v\in U)
+ \quad\Longrightarrow\quad \sum a_k D_k^\sharp\in I .
+\]
+In particular weights congruent modulo $(p-1)p^b$ give moments
+congruent modulo $p^{b+1}$. On each branch $k\equiv j\bmod(p-1)$
+the values interpolate to a unique analytic function on $\Z_p$.
+\end{theorem}
+\begin{proof}
+Apply $\Alt$ to the pushforward of
+$-m^{-1}d\mu_t^m(u)d\nu(m)$ on $U^2$ under $(m,u)\mapsto-4mu$.
+Integration gives both the moment formula and the congruences.
+For $v=\omega(v)\langle v\rangle$ with $\omega(v)^{p-1}=1$
+and $\langle v\rangle\in1+p\Z_p$, integrate
+$\omega(v)^j\exp(s\log\langle v\rangle)$.
+The series converges uniformly for $|s|_p\le1$ because $p$ is odd.
+Uniqueness follows from density of the indicated integer weights.
+\end{proof}
+
+\section{The principal value at zero}
+
+Define rational functions and an element of $E$ by
+\[
+ N_p(t)=\prod_{\zeta^p=1}\big(1+(1-t+t\zeta)^p\big),\quad
+ R_p(t)=\frac{N_p(t)}{((2-t)^p+t^p)^p},\qquad
+ H_p=\frac{R_p(B)R_p(1/A)}{R_p(1/B)R_p(A)} .
+\]
+All factors are units at the specified embedding. Indeed
+$1-t+t\zeta$ reduces to $1$, and $(2-t)^p+t^p$ reduces to $2$.
+In particular $H_p\equiv1$ in the residue field.
+
+\begin{theorem}\label{log}
+At every odd prime and embedding admitted in Theorem~\ref{mom},
+the branch $j=0$ has value
+\[
+ \boxed{\displaystyle D_0^\sharp=\frac{\log_p H_p}{2ip^2}.}
+\]
+One has $\Q(H_p)=E$. In particular $D_0^\sharp$ is nonzero
+and transcendental over $\Q$.
+\end{theorem}
+\begin{proof}[Proof of the formula]
+At weight zero the root-of-unity filter gives
+\[
+ F_0^\sharp(t)=\frac1p\sum_{\zeta^p=1}
+       \int_U\frac{Z_\zeta^m-1}{m}\,d\nu(m).
+\]
+The integral as a function of $Z_\zeta$ is
+$L(Z_\zeta)-p^{-1}L(Z_\zeta^p)$, where
+$L(Z)=\log_p(2/(1+Z^{-1}))$. Indeed it vanishes at $1$ and
+its logarithmic derivative is $C^\times(Z)$.
+This identity holds throughout the open unit disc about $1$ by
+power series there. Since $\prod_{\zeta^p=1}(2-t+t\zeta)=(2-t)^p+t^p$,
+we obtain
+\[
+ F_0^\sharp(t)=p^{-2}\log_p\!\big(2^{p(p-1)}R_p(t)\big).
+\]
+The constant cancels under $\Alt$, giving the stated value.
+\end{proof}
+
+\begin{proof}[Proof of generation and transcendence]
+The transposition $(y\,z)$ sends $H_p$ to its inverse.
+If $H_p\ne\pm1$ then no transposition can fix it, since
+the product of two distinct transpositions has odd order.
+It remains to exclude membership in the quadratic fixed field of
+the three-cycles. Membership would force every conjugate to have
+absolute value one, by the inversion identity.
+
+Use the complex embedding with $y=r$ and $x$ in the upper half-plane.
+In this paragraph and the estimates below, the letters $A,B$ refer to
+their images at this embedding. Both satisfy $\bar t=1-t$.
+Putting $b=|B|^2$ and $a=|A|^2$ gives
+\[
+ b=\frac{3r^2+1}{3r^2+4}\in(0.44,0.45),\qquad
+ a=\frac b{r^3}\in(1.39,1.40)
+\]
+by $0.6823<r<0.6824$. For $t=A,B$ let $q_t=(1-t)/t$.
+For $s=|t|$, the absolute values of its six conjugates are
+$1,1,s,s,s^{-1},s^{-1}$ by permutation of the three roots.
+In particular $q_t$ has infinite order. Since
+\[
+ q_B=\frac{z-y}{y-x},\qquad q_A=\frac{x(z-y)}{z(y-x)},
+\]
+the absolute norm of $1-q_t^n$ is at least $31^{-n}$ for $n\ge1$.
+Bounding the four factors away from the chosen complex pair using
+$s,s^{-1}<2$ gives
+\begin{equation}\label{lower}
+ |1-q_t^n|\ge \frac14(2\sqrt{31})^{-n}.
+\end{equation}
+
+For $t$ one of $A,B,1/A,1/B$ define
+\[
+ J(t)=\int_0^1\log^+|1-t+t e^{2\pi i u}|\,du,\qquad
+ M(t)=\max(|2-t|,|t|).
+\]
+Here $\log^+ v=\log\max(1,v)$. Jensen's circle identity shows that
+$J(t)$ is the double circle mean of
+$\log|1-t+t\zeta+\xi|$. Multiplying the corresponding polynomial
+for $1/t$ by $-t$ and changing $(\zeta,\xi)$ to $(-\xi,-\zeta)$
+therefore gives
+\begin{equation}\label{mahler}
+ J(t)-J(1/t)=\log|t|.
+\end{equation}
+We quantify the approximation of $J(t)$ by a finite product.
+Set $T=|1-t|$, $S=|t|$. In all four cases
+$1<T+S<3$ and $TS/(T+S)^2>1/5$, by the bounds on $a,b$.
+The integrand in $J$ has total variation at most $2\log 3$,
+since the squared modulus is a shifted cosine plus a constant.
+Its mean on the $p$-th roots thus differs from $J$ by at most
+$2(\log 3)/p$.
+
+Put $w=1-t+t\zeta$. The upper bound
+$|1+w^p|\le 2\max(1,|w|^p)$ and this variation estimate give
+\begin{equation}\label{upper}
+ \log|N_p(t)|\le p^2J(t)+p(2\log3+\log2).
+\end{equation}
+For the opposite bound and $\zeta\ne1$, use
+\[
+ \frac{|1+w^p|}{\max(1,|w|^p)}
+ \ge\frac{\big|1-|w|^2\big|}{\max(1,|w|^2)}
+ \ge \frac{TS}{(T+S)^2}\,|\zeta-1|\,|\zeta-v|,
+ \qquad v=\frac{\bar t(1-t)}{t(1-\bar t)} .
+\]
+The factorization follows by multiplying $|w|^2-1$ by $\zeta$.
+Here $v=q_t^2$ for $t=A,B$, and $v=q_{1/t}$ for $t=1/A,1/B$.
+Write $e=2,1$ respectively for those exponents. The product
+of the last two distance factors over $\zeta\ne1$ is
+$p|1-v^p|/|1-v|$. The omitted factor at $1$ has ratio $2$.
+Applying \eqref{lower} and $|1-v|\le2$ yields
+\begin{equation}\label{low}
+ \log|N_p(t)|\ge p^2J(t)
+              -p\big(2\log3+\log5+e\log(2\sqrt{31})\big).
+\end{equation}
+Finally $\min(|2-t|,|t|)/M(t)<9/10$ in each case.
+Thus for $p\ge7$ the error in replacing
+$\log|(2-t)^p+t^p|$ by $p\log M(t)$ is at most $\log 2$.
+
+In $\log|H_p|$ use \eqref{upper} at $B,1/A$ and \eqref{low}
+at $A,1/B$. By \eqref{mahler} we obtain
+\[
+ \log |H_p|\le \frac{p^2}{2}\log\frac{2+a}{(2+b)(4a-1)}
+    +p\big(8\log3+6\log2+2\log5+3\log(2\sqrt{31})\big).
+\]
+Indeed for $t=A,B$ one has $M(t)^2=2+|t|^2$ and
+$|t|^2M(1/t)^2=\max(1,4|t|^2-1)$.
+The argument of the first logarithm is less than $1/3$
+and the linear coefficient is less than $29$.
+This proves $|H_p|<1$ for $p\ge59$.
+
+For the remaining odd primes, reduce modulo $293$ at the two
+ordered triples $(37,42,214)$ and $(42,214,37)$ of roots of $f$.
+These substitutions differ by a three-cycle. The entries are the
+two residues of $H_p$, with nonzero denominators.
+\[
+\begin{array}{c|rrrrrrrr}
+ p&3&5&7&11&13&17&19&23\\ \hline
+ 1&256&211&125&123&109&260&284&186\\
+ 2&145&48&129&59&4&220&278&117\\ \hline
+ p&29&31&37&41&43&47&53\\ \hline
+ 1&258&150&264&199&107&191&73\\
+ 2&68&197&119&285&142&61&243
+\end{array}
+\]
+To reproduce a column take the determinant of multiplication by
+$1+(1-t+tZ)^p$ on $\mathbb F_{293}[Z]/(Z^p-1)$ for $N_p(t)$.
+The two residues differ in every column. This proves generation
+for all odd primes.
+
+The only roots of unity of $E$ are $\pm1$, since its maximal
+abelian subfield is $\Q(\sqrt{-31})$. Thus $H_p$ has infinite
+order. A sufficiently large $p$-power of $H_p$ lies in the disc
+of inversion of the $p$-adic exponential and logarithm.
+Its nonzero logarithm is transcendental by Mahler's theorem
+\cite{Mahler}, since its exponential is algebraic. Dividing by the
+$p$-power and by $2ip^2$ proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{indep}
+For any three-cycle $\tau\in\operatorname{Gal}(E/\Q)$ and
+any odd prime $p$, at a fixed embedding in $\mathbb C_p$ the
+numbers
+\[
+           \log_p H_p,\qquad \log_p(\tau H_p)
+\]
+are linearly independent over $\overline{\Q}$. Here
+$\log_p p=0$. In particular, for $p\ne31$ the two principal
+values at zero obtained by cycling the three roots have
+transcendental ratio.
+\end{corollary}
+\begin{proof}
+Put $h=H_p$. The three elements $h,\tau h,\tau^2h$ all have
+absolute norm one, since a transposition inverts $h$.
+On their multiplicative group the kernel of $\log_p$ consists
+of torsion. Indeed for any element $z$ of this group choose $m>0$
+and $l\in\Z$ making $z^m p^{-l}$ a local unit. If the logarithm
+vanishes this unit is a root of unity by local inversion after
+taking a power. Taking global norms gives $l=0$.
+
+Any rational linear relation between the two displayed logarithms
+would therefore yield $h^a(\tau h)^b=1$ for integers $a,b$ not
+both zero, after raising to a power. Cycling twice gives
+$h^{a^3+b^3}=1$. Since $h$ has infinite order, $a=-b$ and
+$\tau h/h$ is a root of unity in $E$. It must be $1$ as the only
+possibilities are $\pm1$ and $\tau$ has order three. This
+contradicts $\Q(h)=E$.
+Apply the Baker--Brumer theorem \cite{Brumer} to the two
+algebraic arguments after making them local units as above
+and taking powers sufficiently close to one. These operations
+only multiply the logarithms by nonzero integers. This proves
+linear independence over the algebraic numbers. For $p\ne31$
+all embeddings are admitted by Theorem~\ref{mom}. Extend
+$\tau$ to fix $i$, possible since $\Q(i)\not\subset E$.
+Now use Theorem~\ref{log} for the two choices of embedding.
+\end{proof}
+
+\begin{corollary}
+At $p=3$ there exists an embedding where the entire principal
+branch in Theorem~\ref{mom} takes unit values.
+\end{corollary}
+\begin{proof}
+For $m\equiv a\bmod p$ with $1\le a\le p-1$, reduce the
+construction of $\mu_t^m$ on $\Z/p\Z$ modulo $p$.
+In the group algebra one has $(1-t+tZ)^p=1$ because $Z^p=1$.
+Thus the mass of $p\Z_p$ reduces to the constant coefficient
+of $(1-t+tZ)^{p-a}$, namely $(1-t)^{p-a}$.
+For $p=3$ this gives
+\[
+ F_0^\sharp(t)\equiv
+  \tfrac12\big(1-(1-t)^2\big)-\tfrac14t\equiv t^2\pmod3.
+\]
+At a prime with Frobenius $\sigma=(x\,y)$ the reduction of
+$2iD_0^\sharp$ is therefore $\delta_\sigma$ from Theorem~\ref{obs}.
+The second row of its norm test shows this is a unit.
+All points on the principal branch have the same reduction by
+Theorem~\ref{mom} and continuity.
+\end{proof}
+The logarithm in Theorem~\ref{log} belongs to the modified measure.
+It makes no assertion about the complex spectral value at zero
+or the conjectural elliptic gamma unit.
+
+
+\section*{Finite checks}
+The script \texttt{verify\_hs\_kummer.py} checks the obstruction
+norms, the small-prime generation table and the input bounds for
+the archimedean comparison. It checks Lemma~\ref{split} at
+fifteen pairs of weight and argument through $k=2163$. It also
+compares finite distributions in \eqref{sharp} with the logarithm
+at zero, the smoothed Bernoulli formula when $k\ge b$ modulo
+$p^b$, and Kummer congruences through weight $24$.
+
+For the last check use the polynomial model for the inner measure
+with exponent congruent to $-m$ modulo $p^{2b-1}$.
+Indeed $(1-t+tZ)^{p^b}$ is one modulo $p$ in the group ring
+with $Z^{p^b}=1$. Raising to the power $p^{b-1}$ gives one
+modulo $p^b$. In the outer integral it suffices to take $m$
+modulo $p^b$. To see this, convolution by the binomial measure
+of exponent $p^b$ preserves $g(u)=\ind_{p\nmid u}u^k$ modulo
+$p^b$. For $1\le j\le p^b$, $g(u+j)-g(u)$ is divisible by
+$p^{v_p(j)}$, while $\binom{p^b}j$ supplies the remaining
+powers of $p$. This proves invariance under the shift by
+$p^b$ and then by its $\Z_p$-multiples by continuity.
+
+\begin{thebibliography}{9}
+\bibitem{Brumer}
+A.~Brumer, \href{https://doi.org/10.1112/S0025579300003703}{On
+the units of algebraic number fields}, Mathematika 14 (1967), no.~2.
+\bibitem{Slit}
+\emph{The cubic elliptic gamma phase and the special values
+of a spectral Dirichlet series}, companion to Paper 14,
+section on algebraic values at negative even integers,
+\texttt{hecke\_slit.tex}.
+\bibitem{Fields}
+\emph{Fields and denominators of the negative even spectral values
+for the cubic of discriminant $-31$}, companion to Paper 14,
+\texttt{hecke\_even\_field.tex}.
+\bibitem{Mahler}
+K.~Mahler, \emph{Ein Beweis der Transzendenz der $P$-adischen
+Exponentialfunktion} (1932), reprinted in
+\href{https://ems.press/books/dms/252/4974}{\emph{The Legacy of
+Kurt Mahler}}, Documenta Math., Extra Volume (2019), 325--331.
+\end{thebibliography}
+\end{document}

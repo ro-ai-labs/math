@@ -112,6 +112,18 @@ python3 -B companions/verify_hecke_inverse.py
 python3 -B companions/verify_hecke_even_field.py
 ```
 
+## Interpolation at odd primes
+
+[A Frobenius obstruction and a $p$-adic logarithm for the even spectral values of a complex cubic](companions/hs_kummer.pdf) · [LaTeX source](companions/hs_kummer.tex)
+
+For every odd prime, some embedding obstructs meromorphic interpolation of the original values $\mathcal D_1(-2k)$ on at least one branch. The obstruction occurs near weight zero at [unramified nonsplit primes](companions/hs_kummer.pdf#page=2) and at 31, and near weight one at [completely split primes](companions/hs_kummer.pdf#page=4). The usual Euler correction to the Bernoulli moments gives the same obstruction.
+
+[Theorems 5 and 6](companions/hs_kummer.pdf#page=6) construct a modified sequence with Kummer congruences. Its principal value at zero is $\log_p(H_p)/(2ip^2)$, where $H_p$ generates the cubic splitting field. [Corollary 7](companions/hs_kummer.pdf#page=8) proves that cycling the roots gives a transcendental ratio of principal values at every odd prime other than 31. This logarithm belongs to the modified measure. The complex phase identity remains open.
+
+```bash
+python3 -IBO companions/verify_hs_kummer.py
+```
+
 ## A zeta derivative that fixes the square-root signs
 
 [A single zeta derivative for cubic gamma products and their compatible square roots](companions/slit_derivative.pdf) · [LaTeX source](companions/slit_derivative.tex)
