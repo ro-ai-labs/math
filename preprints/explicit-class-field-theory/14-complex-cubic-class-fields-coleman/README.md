@@ -4,6 +4,29 @@
 
 This directory is a self-contained source package (zero source-level dependencies on any other paper in this repository) for explicit class field theory over noncyclotomic complex cubic fields ($r_1 = 1, r_2 = 1$).
 
+## Period five and a rank bound for every period
+
+[Elliptic gamma units from short Fourier products in a cubic ray field of relative degree 6480](companions/period_five_units.pdf) · [LaTeX source](companions/period_five_units.tex)
+
+[Theorem 1](companions/period_five_units.pdf#page=1) proposes a proof of the Bergeron–Charollois–García unit and reciprocity conjecture for all seven nontrivial divisors of $(\beta^{45}-1)$ in the cubic field of discriminant $-23$. The modulus of norm 19 occurs in earlier work. The six other moduli account for 6,982 ray classes. Together with period four this covers all 17 moduli in the higher trace calculation below.
+
+* [Sections 2–5](companions/period_five_units.pdf#page=3) reconstruct the values from Fourier products with at most six factors. Two Gram matrices remove possible denominators. Three Frobenius elements generate the predicted group of order 6,480. The analytic identification uses 3,306 trace differences.
+* [Sections 6–8](companions/period_five_units.pdf#page=11) recover the pure units using a normal basis. At the six new levels, conjugates of every nonzero power of each smoothed value give a basis over every intermediate field. One unsmoothed lift at norm 5,149 misses a quadratic character, with span of dimension 107 out of 108.
+* [Theorem 13](companions/period_five_units.pdf#page=19) gives Stark rank 3,230 at the largest modulus and 3,240 across the seven levels. Three levels suffice for full rank and five are needed to generate the Stark subgroup. The two auxiliary ideals of norms 7 and 97 specified there suffice to generate all smoothed values. The unit index formulas retain the class number ratio.
+* [Section 10](companions/period_five_units.pdf#page=21) bounds the rank of the matrix of translates of partial zeta derivatives. For every complex cubic field, the rank of the corresponding logarithm matrix approaches the full odd rank along growing unit periods. [Theorem 17](companions/period_five_units.pdf#page=24) proves pairwise distinct translates at every full period $(\beta^{9m}-1)$ here. This last result does not assume algebraicity. [Corollary 18](companions/period_five_units.pdf#page=26) extends the separation to ratios for every $m\ge 3$.
+* [Section 11](companions/period_five_units.pdf#page=26) combines the gamma values into one product whose logarithms recover the primitive odd derivatives up to a common multiplier and smoothing. The logarithm formula applies to abelian extensions of any complex cubic field in which the real place becomes complex. The field generators and unit indices in Theorem 20 require unit reciprocity at the contributing levels. At period five, [Proposition 21 and Corollary 22](companions/period_five_units.pdf#page=28) give a product of three values with full relative unit rank. Taking norms gives generators for 532 intermediate fields. Quadratic traces then give generators for the other 224, counting the two endpoints. No two levels suffice for this norm construction. [Theorem 23](companions/period_five_units.pdf#page=30) gives the least multipliers for exact recovery, 3,240 for Stark units and 1,620 for smoothed units.
+
+The research draft depends on the earlier companions. Its mathematical proofs await external review and are outside Lean. From this directory use Python 3.11 and python-flint 0.9.0 to run
+
+~~~bash
+python3 -BO companions/verify_period5.py
+python3 -BO companions/stark_index5.py
+python3 -IBO companions/verify_period_ranks.py
+python3 -BO companions/primitive5.py
+~~~
+
+The first command evaluates the gamma values once at 768 bits and reuses the enclosures for each stage, including the complete normality tests. The other three check the unit indices, the finite estimates for the rank bound, the subgroup counts and the projections used to prove minimality. The differential and trace checks appear under **Algebraicity at periods four and five** below.
+
 ## Elliptic gamma units at period four
 
 [Elliptic gamma units in a cubic ray field of relative degree 432](companions/period_four_units.pdf) · [LaTeX source](companions/period_four_units.tex)
@@ -37,7 +60,7 @@ For the complex cubic field of discriminant $-23$, [Theorem 1](companions/higher
 * [Lemma 7 and Theorem 8](companions/higher_gamma_traces.pdf#page=10) use 6,678 pairs of six-element sets. They certify nonsingular systems of 322 and 3,306 equations at periods four and five. A simple isolated solution gives algebraicity without identifying its minimal polynomial.
 * [Proposition 10 and Theorem 11](companions/higher_gamma_traces.pdf#page=13) give explicit powers in a common number field and remove the auxiliary prime. [Proposition 12](companions/higher_gamma_traces.pdf#page=14) gives distribution relations for the complex values themselves.
 
-The period-four companion above addresses 11 of the 17 moduli. For the six remaining period-five moduli the unit property, membership in the predicted ray fields and Artin action remain open here. The draft uses the earlier contour and gamma unit proofs below. Those arguments and the deductions here await external review and are outside Lean.
+The period-four and period-five companions above propose proofs of the unit property, membership in the predicted ray fields and Artin action for all 17 moduli. The draft uses the earlier contour and gamma unit proofs below. Those arguments and the deductions here await external review and are outside Lean.
 
 From this directory with Python 3.11, python-flint 0.9.0, NumPy, SciPy and g++ with OpenMP run
 
