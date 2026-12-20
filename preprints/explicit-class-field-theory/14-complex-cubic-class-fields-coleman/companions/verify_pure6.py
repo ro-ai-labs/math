@@ -34,7 +34,7 @@ def separation(values):
             "the identity label has distinct modulus")
 
 
-def pure(U, X, m):
+def pure_tables(U, X, m):
     dims, keys = chart(m)
     print("pure level", m, "generators", CHARTS[m], flush=True)
 
@@ -55,6 +55,12 @@ def pure(U, X, m):
     require(all(0 < abs(v) < 11 for v in x.flat), "pure unit bound")
     require(all(abs(prod(row.values())) < 2**63 for row in rows), "norm bound")
     separation(x)
+    return keys, anchors, x
+
+
+def pure(U, X, m):
+    _, anchors, x = pure_tables(U, X, m)
+    dims = x.shape
     denoms = []
     for r in (1, 3, 5):
         corr = candidate([x**r]+anchors, real_factor=(Q-1)**2)

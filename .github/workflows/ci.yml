@@ -65,6 +65,25 @@ jobs:
           python3 -BO test_descent6.py
           python3 -BOu verify_descent6.py --jobs 2
 
+  cubic-period-six-orders:
+    name: Paper 14 period-six integral orders and moment formulas
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install ball arithmetic and numerical linear algebra
+        run: python3 -m pip install python-flint==0.9.0 numpy==1.26.4 scipy==1.13.1
+      - name: Test the local formulas and reconstruct all eight orders from the series
+        working-directory: preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions
+        run: |
+          python3 -BO test_orders6.py
+          python3 -BOu verify_orders6.py --jobs 2
+
   cubic-gamma-traces:
     name: Paper 14 higher elliptic gamma traces
     runs-on: ubuntu-latest
