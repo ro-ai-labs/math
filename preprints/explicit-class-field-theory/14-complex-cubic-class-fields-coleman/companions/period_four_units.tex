@@ -1,0 +1,1726 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,mathrsfs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\B}{\mathcal B}
+\renewcommand{\Im}{\operatorname{Im}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{proposition}[theorem]{Proposition}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Nm}{\operatorname{N}}
+\title{Elliptic gamma units in a cubic ray field\\of relative degree 432}
+\author{A companion to Paper 14}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $K$ be the cubic field of discriminant $-23$. We prove
+the unit and reciprocity conjecture of Bergeron, Charollois
+and Garc\'ia for eleven finite moduli dividing the ideal generated
+by $\beta^{36}-1$, where $\beta$ is a fundamental unit.
+Nine of the moduli are new to this calculation. For the largest,
+the narrow ray group is $C_2\times C_6\times C_{36}$.
+We reconstruct a table of units from abelian resolvents.
+Products of pairs and triples of resolvents constrain every
+Galois automorphism to act by a translation. Correlations of the
+units then detect inertia and Frobenius. We identify the resulting
+algebraic table with the analytic one using integral trace
+differences and the differential of a system of $322$ equations.
+The full modulus gives $209$ independent Stark units.
+Including its divisors gives all $216$ relative directions,
+and we compute the index of the resulting subgroup in terms
+of a ratio of class numbers. Two auxiliary primes suffice to
+generate all the smoothed values as a group, and one cannot suffice.
+\end{abstract}
+
+\section{From algebraicity to reciprocity}
+
+Write $\beta^3=\beta+1$ with $\Im\beta<0$ and $K=\Q(\beta)$,
+$\cO=\Z[\beta]=\cO_K$. Every ray modulus includes the real
+place and $K(\mathfrak f)$ denotes the narrow ray field.
+Let
+\[
+  \mathfrak p_\ell=(\ell,\beta-b_\ell),\qquad
+  (b_5,b_7,b_{19},b_{37})=(2,5,6,13),\qquad
+  \mathfrak q=\mathfrak p_{19}.
+\]
+These four primes have product
+$\mathfrak D=(\beta^{36}-1)$ of norm $24605$.
+We consider all $\mathfrak f\mid\mathfrak D$ for which
+$K(\mathfrak f)$ is totally complex. The finite moduli are
+determined by their norms in the table
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ N\mathfrak f&19&35&95&133&259&665&703&1295&3515&4921&24605\\\hline
+ [K(\mathfrak f):K]&2&2&2&6&6&12&18&24&72&108&432
+\end{array}
+\]
+
+\begin{theorem}\label{th:main4}
+For every modulus in the table, every integral ideal $\mathfrak b$
+prime to $\mathfrak f$, every auxiliary ideal $\mathfrak a$ of
+prime norm $p\nmid6N\mathfrak f$ and every admissible $h$,
+\[
+  \Gamma_{\mathfrak a,h}(\mathfrak f\mathfrak b^{-1})
+            \in\cO_{K(\mathfrak f)}^\times .
+\]
+This value is independent of $h$, depends on $\mathfrak b$ through
+its narrow ray class and has modulus one at all places over the
+real place of $K$. Arithmetic Artin at $\mathfrak c$ prime to
+$\mathfrak f$ replaces the class of $\mathfrak b$ by that of
+$\mathfrak b\mathfrak c$.
+\end{theorem}
+
+For example, at norm $24605$ each smoothed value generates
+a field of degree $1296$ over $\Q$. Its squared absolute value
+at the specified embedding has degree $559872$.
+The table contains $684$ ray classes with their moduli.
+For the two norms $19$ and $133$ the unit and Artin assertions
+already follow from \cite{Sextic}. The other nine moduli account
+for $676$ classes.
+
+\paragraph{Strategy.}
+Bergeron, Charollois and Garc\'ia \cite{BCG} relate logarithmic
+absolute values to partial zeta derivatives. Gray \cite{Gray}
+and Zhang \cite{Zhang} treat the admissible shift.
+The trace calculation of \cite{Higher} gives algebraicity, leaving
+the field and the unit property undetermined in the nine cases.
+The fields meet $K\Q^{\rm ab}$ only in $K$ by
+\cite[Section 6]{Higher}. For results on the cyclotomic case
+see \cite{Zhang}.
+
+Before one knows the symmetries, the splitting field of a single
+defining polynomial could be very large. We construct the whole
+table in Fourier coordinates. Its arithmetic is first certified
+up to a subgroup of a known permutation group. We identify the
+subgroup and its action by the behavior at finite primes. Only
+then do we use the trace equations to prove that the analytic
+table and the algebraic one coincide. A separate calculation
+recovers the values for shifts without a nineteenth component,
+including the choice of a cube root at norm $35$.
+
+\subsection{The analytic inputs}
+Use the conventions of \cite{Higher}, including
+$\e(z)=\exp(2\pi i z)$,
+\[
+ \lambda=\beta^{-9}=\beta^2+\beta-3,\quad
+ a=1/19,\quad \zeta=\e(a),\quad T=(\lambda-1)/19,\quad S=T/\lambda.
+\]
+Write $L=T\cO=\Z+\Z T+\Z S$, $C_n=\sum_{i=0}^{n-1}\lambda^i$,
+$D_n=\lambda^n-1$. For $w'\in D_n^{-1}L/L$ let $v_i$ represent
+$\lambda^{-i}w'$ with $T,S$ coordinates in $(-1,0]$, $[0,1)$
+respectively. Then
+\[
+ V_n(w')=\prod_{i=0}^{n-1}\Gamma(T+v_i;T,S),\qquad
+ \Gamma(u;T,S)=\prod_{i,j\ge0}
+ \frac{1-\e((i+1)T+(j+1)S-u)}{1-\e(iT+jS+u)} .
+\]
+For $y\in C_n^{-1}L/L$ put $R_n(y,t)=V_n(y+ta)/V_n(y)$.
+The constant shifts use the units of \cite{Sextic}
+\[
+ X=\frac{\zeta\,\Gamma(T;T,S)}{\Gamma(T+a;T,S)},\quad E=K(X)=K(\mathfrak q),\quad e_j=\begin{cases}
+ 1&j=0,\\
+ X^{-1}&j\text{ a nonzero square},\\
+ X/\lambda&j\text{ a nonsquare}.
+ \end{cases}
+\]
+
+On rows of the lattice basis put $gR=R\circ\lambda^{-1}$.
+Write $B_b(w';\eta)$ for the path product of \cite[Section 6.2]{Higher}
+for the enlargement $L\subset b^{-1}L$, where $b$ is a positive
+generator of the auxiliary prime ideal and $\eta$ a positive unit
+fixing $w'$ modulo $L$. Positivity always refers to the real place.
+With period $n$ fixed use $B_b(w')=B_b(w';\lambda^n)$.
+We recall two identities from \cite[Section 6]{Higher}. For $b,c$
+of distinct prime norms $p,r>3$,
+\begin{equation}\label{eq:commute45}
+ B_b(w';\eta)^r/B_b(cw';\eta)=B_c(w';\eta)^p/B_c(bw';\eta).
+\end{equation}
+For $n=4,5$, $19\ne p>3$, $s=b\bmod\mathfrak q$ and $y\in C_n^{-1}L/L$,
+\begin{equation}\label{eq:mixed45}
+ \left(\frac{B_b(y+ta)}{B_b(y)}\right)^{19}
+   =\left(\frac{R_n(y,t)^p}{R_n(by,st)}\right)^{19}.
+\end{equation}
+These identities are used also at zero. The representation
+of the gamma values by paths is recalled when we pass to the
+ray classes. Our proofs depend on the manuscript arguments in
+\cite{Base,Sextic,Cyclic,Three,Higher}, including the analytic
+trace formulas. Section~\ref{sec:replay4} lists the finite checks.
+
+\section{An exact normalization at periods four and five}\label{sec:phase45}
+
+Fix $n\in\{4,5\}$, $N=N(C_n)$, $w=T/C_n$ and $R(k,t)=R_n(kw,t)$, with
+$k\bmod N$ and $t\bmod19$. Multiplication by $\beta$ and $\lambda$
+on $w$ has multipliers $B$ and $A$ respectively, with
+\[
+  (N,B,A)=(1295,642,993)\quad\text{or}\quad(16531,6584,11355).
+\]
+For a positive
+generator $b$ of prime norm $p>3$, $p\ne19$, write $b_N$ and $s$
+for its multipliers on $w$ and $a$, and put
+\[
+ L_b(k,t)=B_b(kw+ta)/B_b(kw).
+\]
+Here the path uses $\lambda^n$, even on the shorter orbits.
+We allow $p\mid N$ in this section.
+
+\begin{proposition}\label{pr:phase45}
+There are unique $U(k,t)\in R(k,t)\mu_{19}$ satisfying
+\begin{equation}\label{eq:phase45-smooth}
+ L_b(k,t)=U(k,t)^p/U(b_Nk,st)
+\end{equation}
+for every such $b$. They have the form
+\[
+ U(k,t)=\zeta^{g_k(t)} R(k,t),\qquad
+ g_k(t)=l_kt+m_kt^2-13nt^3\quad\bmod19.
+\]
+We have $U(0,t)=e_t^n$ and $U(k,0)=1$. For $k\ne0$ write
+$Z_k=U(k,1)$, constant on each orbit of $A$. This normalized
+$Z_k$ differs from the original ratio $R_n(kw,1)$ by $\zeta^{g_k(1)}$.
+Then
+\begin{equation}\label{eq:phase45-table}
+ U(k,\pm6^i)=Z_{\pm B^{-i}k}^{\pm1}\qquad(0\le i<9).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use $b_*=2-\lambda=5-\beta-\beta^2$, of prime norm $P=59$.
+Its two multipliers are $H=2-A\bmod N$ and $1$. The key facts are
+\[
+ \begin{array}{c|r|r|r|r}
+ n&H&d&H^d\bmod N&P^d\bmod19\\\hline
+ 4&304&12&1&11\\
+ 5&5178&60&1&7
+ \end{array}
+\]
+By \eqref{eq:mixed45} the quotient
+$L_{b_*}(k,t)R(Hk,t)/R(k,t)^P$ is a nineteenth root of unity.
+Write it as $\zeta^{P D_k(t)}$. To obtain
+\eqref{eq:phase45-smooth} for this one prime we must solve
+\[
+ P g_k(t)-g_{Hk}(t)=P D_k(t)\quad\bmod19.
+\]
+Iterating gives the unique solution
+\begin{equation}\label{eq:phase45-sum}
+ g_k(t)=\frac{1}{P^d-1}
+              \sum_{i=0}^{d-1}P^{d-i}D_{H^ik}(t)
+                     \quad\text{in }\F_{19}.
+\end{equation}
+This works on every orbit, including $k=0$.
+
+For another $b$ put
+$Q_b(k,t)=L_b(k,t)U(b_Nk,st)/U(k,t)^p\in\mu_{19}$
+by \eqref{eq:mixed45}. For $p\ne59$, dividing
+\eqref{eq:commute45} at $kw+ta$ by its specialization at $kw$
+gives $Q_b(k,t)^P=Q_b(Hk,t)$. $d$ iterations give $Q_b=1$.
+For any other prime of norm $59$ use $c=6+2\beta-\beta^2$ of prime norm
+$167$, for which the identity now holds. Its multiplier on $a$
+is one. With $(c_N,d')=(936,6)$ or $(8400,60)$ respectively, we
+have $c_N^{d'}\equiv1\bmod N$ and $167^{d'}\equiv11\bmod19$.
+The same iteration gives $Q_b=1$ also in this case.
+
+For the degree of $g_k$, use the smoothed comparison of
+\cite[Section 6]{Cyclic} for $b_*$. For any integer table $F$ of
+sum zero and first two moments zero modulo nineteen,
+\[
+ \prod_t L_{b_*}(k,t)^{F(t)}
+   =\prod_t\left(\frac{(\zeta^{-13nt^3}R(k,t))^P}
+                        {\zeta^{-13nt^3}R(Hk,t)}\right)^{F(t)} .
+\]
+Consequently $g_k(t)+13nt^3$ pairs to zero with every such $F$,
+by the same $d$ iterations. It vanishes at zero by
+\eqref{eq:phase45-sum}. On tables of sum zero the two moments
+are onto $\F_{19}^2$ by the differences of the masses at $\pm1$
+with the mass at zero. This proves the claimed quadratic remainder.
+At $k=0$ the comparison at constant shifts in
+\cite[Section 6.2]{Cyclic} gives $L_{b_*}(0,t)=e_t^{n(P-1)}$.
+Since $e_t^n\in R(0,t)\mu_{19}$, uniqueness gives $U(0,t)=e_t^n$.
+
+Cyclic reindexing and unit transport of $B_b$ show by uniqueness
+that $U(Ak,t)=U(k,t)$. By \cite[Lemma 6]{Higher} and its path proof,
+$R(Bk,6t)/R(k,t)\in\mu_{19}$ for $k\ne0$.
+The smoothed values are invariant under this transport, so
+uniqueness gives $U(Bk,6t)=U(k,t)$. For reflection,
+$R(-k,-t)=R(k,t)^{-1}$ as neither strip coordinate is on a wall
+for $k\ne0$. For $B_{b_*}$ use the $n$ successive edges starting
+at $(0,-1,0)\circ b_*$. Every row has nonintegral value on both
+shifts $kw,kw+ta$, since $H$ is invertible modulo $N$ and the
+strip coordinates of every nonzero class are nonintegral.
+Reflection therefore inverts the products on both lattices.
+Uniqueness gives $U(-k,-t)=U(k,t)^{-1}$. These two identities
+give \eqref{eq:phase45-table} since $6$ has order nine.
+\end{proof}
+
+\subsection{Two boxes of index one}\label{sec:phase45-boxes}
+
+The following calculation evaluates \eqref{eq:phase45-sum} with
+only integer arithmetic. Write $R_0=(0,-1,0)$, $R_1=(0,0,1)$ and
+$C_i=R_i\circ b_*$ for $i=0,1$. Multiplication by $b_*$ has matrix
+\[
+ M_*=\begin{pmatrix}1&1&0\\-19&10&-1\\0&1&2\end{pmatrix}.
+\]
+As in \cite[Section 2]{Three}, use the two oriented triangles
+$(R_0,R_1,C_0)$ and $(R_1,C_1,C_0)$ and their first $n-1$
+translates by precomposition with $\lambda^{-1}$. Their boundary
+gives the $R$ path minus the $C$ path, since the two connecting
+edges cancel on the periodic shifts. The signed defects therefore
+give the quotient of the strip ratios for the two starting rows,
+since the edge logarithms enter strip products with a minus sign.
+More precisely, if $R_C(k,t)$ is the ratio starting at $C_0$, the
+path formula of \cite[Section 6]{Cyclic} gives
+\[
+  \left(\frac{R_C(k,t)}{R(k,t)}\right)^P
+   = \frac{L_{b_*}(k,t)R(Hk,t)}{R(k,t)^P}=\zeta^{P D_k(t)}.
+\]
+Both sides before raising to $P$ are in $\mu_{19}$ by the path
+comparison of \cite[Section 4]{Higher}, so $R_C(k,t)/R(k,t)=\zeta^{D_k(t)}$.
+
+For each triangle take cyclic cross products of the rows, divide
+out their contents and multiply by the sign of the row determinant.
+Denote by $W_0$ the matrix of the three resulting columns divided
+by nineteen in the basis $(1/19,T,S)$. Put $h$ equal to its first
+row and $v=W_0^{-1}[Nw]$, where the coordinate column $[Nw]$ is
+$(494,108,129)^t$ or $(-4674,-655,859)^t$ in this basis.
+Both row determinants are $-19$, so the signed box formula of
+\cite[Section 2]{Sextic} uses a plus sign in each case. We get
+\[
+\begin{array}{c|c|c|c|c}
+ &h&v^t\ (n=4)&v^t\ (n=5)&|\det W_0|\\\hline
+ 1&(-10,-1,1)&(-108,129,-457)&(655,859,2735)&1\\
+ 2&(-21,10,1)&(129,366,-457)&(859,1063,2735)&1
+\end{array}
+\]
+There is one point in each translated half-open box. Its label
+is $u_k=-h\lfloor kv/N\rfloor\bmod19$, since subtracting
+$W_0\lfloor kv/N\rfloor$ from the shift puts the point in the box.
+For each row of the table let $F_{h,t}$ be the mean-zero solution
+of
+\[
+ \prod_{i=1}^3(1-\mathcal P^{h_i})F_{h,t}
+     =19(\mathbf1_t-\mathbf1_0),\qquad
+ (\mathcal P F)(u)=F(u+1).
+\]
+The right hand side is in the fourth power of the augmentation
+ideal, so the solution is integral as in \cite[Section 2]{Wall}.
+The signed box formula gives
+\[
+ D_k(t)=\sum_{j=0}^{n-1}\sum_{(h,v)}
+ F_{h,t}\big(-h\lfloor A^j k v/N\rfloor\bmod19\big)\pmod{19}.
+\]
+In this expression the $n$ shifts occur with multiplicity.
+At period four the orbits represented by $185,370,555$ have length
+two and are counted twice.
+
+The script \path{phase45.py} takes $n$ as its argument and prints $k,l_k,m_k,r_k$ in order of
+least positive orbit representative, with $r_k=g_k(1)$ and
+$Z_k=\zeta^{r_k}R(k,1)$. It independently checks transport by
+$\beta^4=\lambda+3$ using two further boxes of index one, and
+checks the cubic formula at every label. The three shorter
+orbits give $(l_k,m_k,r_k)=(12,0,17),(2,0,7),(15,0,1)$.
+
+\section{Certifying a table by its resolvents}\label{sec:res4}
+
+From here on $n=4$, $N=1295$, $w=T/C_4$. Put
+\[
+ G=C_2\times C_6\times C_{36},\qquad h=|G|=432,\quad
+ \omega=\e(1/36),\qquad J=K(\omega).
+\]
+We write $G$ additively, with coordinates starting at zero.
+Identify $g=(i,j,l)$ also with the multiplicative pair
+$(s,r)=((-1)^i,r_g)$ where $r_g\bmod N$ is given by
+\[
+        r_g\equiv 1\bmod5,\quad 3^j\bmod7,\quad 2^l\bmod37 .
+\]
+These $r_g$ for $i=0$ represent
+$(\Z/N)^\times/\langle993\rangle$ since $993$ generates
+$(\Z/5)^\times$ and has order four modulo $N$.
+Let $c_0=(1,0,0)$ and write
+$\langle u,g\rangle=18u_0i+6u_1j+u_2l\bmod36$.
+For $d$ in $\mathcal I=\{1,5,7,35,37,185,259\}$,
+consider the analytic table and its Fourier transform
+\[
+ a_{d,g}=Z_{d r_g}^{(-1)^i},\qquad
+ A_{d,u}=\sum_{g\in G}\omega^{-\langle u,g\rangle}a_{d,g}.
+\]
+The labels in a row of this table are defined modulo the orbit
+relation $k\sim993k$ in \eqref{eq:phase45-table}. Each nonzero
+orbit label occurs in a unique row with $d=\gcd(k,N)$, possibly with multiplicity.
+
+\begin{theorem}\label{th:res4}
+There are algebraic units $Z^*_k$, constant on these orbits, with
+\[
+             |(Z_k^*)^{\pm1}-Z_k^{\pm1}|<10^{-105}
+                     \quad (1\le k<N).
+\]
+They have modulus one above the real place of $K$. Every
+automorphism over $K$ acts simultaneously by a pair $(s,r)\in G$
+through $Z_k^*\mapsto (Z^*_{rk})^s$.
+\end{theorem}
+
+We give details of both the algebra and the computation. The
+calculation in \path{resolvents4.py} uses $640$-bit complex balls
+at the analytic stage. No equality is deduced from numerical
+recognition alone.
+
+\subsection{The finite data}
+
+Let $T_{36}=(\Z/36)^\times$. The field $K$ is nonnormal of
+prime degree, hence linearly disjoint from $\Q(\omega)$.
+Use the ring $\Z[\beta,\omega]$ in $J$ with relations
+\[
+             \beta^3=\beta+1,\qquad \omega^{12}=\omega^6-1.
+\]
+Write $\tau_t$ for $\omega\mapsto\omega^t$ over $K$.
+We construct numbers $F_{d,u}$ as chosen $36$th roots of integers
+$N_{d,u}$ of this ring satisfying
+\[
+ \tau_t N_{d,u}=N_{d,tu},\qquad
+ |F_{d,u}-A_{d,u}|<10^{-110}.
+\]
+The following recipe specifies the calculation, including how to
+find the integers.
+
+\begin{enumerate}
+\item Evaluate the $Z_k$ by \eqref{eq:phase45-sum} and
+\cite[Section 4.1]{Higher} with $640$ bits and $48$ guard bits
+for the series, giving $1/11<|Z_k|<11$. The sums for the
+$A_{d,u}$ are ordinary Fourier transforms of lengths $36,6,2$
+in succession.
+\item In each $T_{36}$-orbit take the lexicographically least $u$.
+Interpolate the $12$ values $(A_{d,tu}^{36})_{t\in T_{36}}$
+at the points $\omega^t$ by a polynomial of degree at most $11$.
+For each coefficient $v$ propose an integer of $K$ by the rule
+below with shift $870$. The polynomial with these coefficients
+evaluated at $\omega$ defines $N_{d,u}$. Use its exact conjugates
+for the rest of the orbit, checking agreement for repeated indices.
+\item For zero powers take $F_{d,u}=0$. Otherwise select the root
+by the inequality above. All selected nonzero roots have modulus
+greater than $10^{-8}$ and all $F_{1,u}$ have modulus greater
+than one. This separates the choices at both working precisions.
+At the real embedding of $K$, all the powers $N_{d,u}$ have
+absolute value less than $512^{36}$ for every lift, checked using
+the same permutation of the indices.
+\end{enumerate}
+
+The integer proposal rule is used throughout. For shift $b$
+take the vector of the real embedding and the real and imaginary
+parts of the chosen complex embedding in the basis $1,\beta,\beta^2$.
+Invert this real matrix on
+$(0,\Re(v\beta^{-b}),\Im(v\beta^{-b}))^t$, round to integers
+and multiply the resulting element by $\beta^b$.
+This exploits the real embedding of $\beta$ being greater than
+one. The choice of zero in the first position is a means of
+finding candidates. It imposes no hypothesis on their size.
+
+\subsection{Forcing a translation}
+
+Put $F_u=F_{1,u}$. With $v$ ranging over the three coordinate
+generators of $G$, the products
+\begin{equation}\label{eq:triples4}
+ Q_{d,u}=F_{d,u}F_{-u},\qquad
+ T_{u,v}=F_u F_v F_{-u-v}
+\end{equation}
+belong to $\Z[\beta,\omega]$ and transform under $\tau_t$ by
+multiplication of all character indices by $t$. Here $d$ is
+a row index and stays fixed.
+
+To check this, repeat the interpolation rule on the twelve
+indicated products with doubled or tripled sets of factors,
+using shifts $80$ and $90$ respectively. For the proposed
+integer $b$ check exactly that $b^{36}$ is the product of
+the corresponding $N$'s by reduction modulo the two monic
+relations. For each $t$, compare $\tau_t b$ with the product
+at the multiplied indices by complex balls. The absolute
+discrepancy is strictly less than one tenth the modulus of
+the latter for every nonzero product. Their ratio is a
+$36$th root of unity and $2\sin(\pi/36)>1/10$, proving
+equality. Zero factors are detected directly from the powers
+and remain zero under every $\tau_t$. In the real embedding
+of $K$ with $\omega$ unchanged the signs of $Q_{1,v}$ for
+the three generators in coordinate order are $-,+,+$.
+Indeed each is fixed by $\tau_{-1}$, and the same evaluation
+checks the sign of its real part.
+
+\begin{proof}[Proof of Theorem~\ref{th:res4}]
+Take $\sigma$ over $K$ with restriction $\tau_t$ to $J$. Put
+$b_u=\sigma(F_u)/F_{tu}$. The pair products give
+$b_ub_{-u}=1$, and the triples give
+\[
+ b_{u+v}=b_u b_v
+\]
+for every $u$ and each coordinate generator $v$. These steps
+connect the whole group, so $b$ is a character. The other
+pair products now give
+$\sigma(F_{d,u})=b_uF_{d,tu}$ also for all the remaining rows.
+Write $b_u=\omega^{\langle u,a'\rangle}$ for some $a'\in G$.
+The inverse transforms
+\[
+             x_{d,g}=\frac1h\sum_{u\in G}
+                       \omega^{\langle u,g\rangle}F_{d,u}
+\]
+satisfy $\sigma(x_{d,g})=x_{d,g+t^{-1}a'}$ by substitution.
+The translation is unique since every coefficient in the first
+row is nonzero.
+
+Thus $M=K((x_{d,g})_{d,g})$ is Galois with group embedded in
+$G$. In particular $h x_{d,g}$ is an algebraic integer, by
+the monic equations defining the resolvents. Each inverse
+transform differs from $a_{d,g}$ by less than $10^{-105}$,
+by Fourier inversion and the root bounds above.
+If $g_0=0$ and $d r_g\sim d$, the computation checks
+$\langle u,g\rangle=0$ for every $u$ with $N_{d,u}\ne0$.
+Hence translation by such $g$ fixes the row exactly.
+
+At every embedding over the real place of $K$ we have
+$|x_{d,g}|<512$ by the bounds on the powers.
+The numbers
+\[
+              h^2(x_{d,g}x_{d,g+c_0}-1)
+\]
+are algebraic integers. Over the chosen complex embedding all
+their conjugates have absolute value less than $10^{-88}$ by the
+translation law and the two inverse approximations. The same
+holds over the conjugate embedding. At the real place the bound
+is $h^2(512^2+1)<10^{11}$. Thus the absolute norm is less than
+one and $x_{d,g+c_0}=x_{d,g}^{-1}$.
+
+Choose a lift $\rho$ of the real embedding with $\rho(\omega)=\omega$.
+Complex conjugation acts on the $x$'s there by some translation
+$g'$. Consequently
+\[
+  \overline{\rho(F_v)}
+     =\omega^{-\langle v,g'\rangle}\rho(F_{-v}).
+\]
+Since conjugation squares to the identity, the signs of the
+three pair products identify $g'=c_0$. Conjugation at every
+other lift induces the same translation since $M/K$ is abelian.
+It follows that the $x$'s have modulus one over the real place.
+
+It remains to remove possible denominators over two and three.
+Write $Z^*_{d r_g}=x_{d,g}$ for $g_0=0$, extended by orbit
+invariance. For each row form the reciprocal polynomial
+\[
+ P_d(Y)=\prod_{\substack{[k]\\\gcd(k,N)=d}}
+             (Y-Z_k^*)(Y-1/Z_k^*) .
+\]
+Each orbit occurs once. The degrees, in the order of $\mathcal I$,
+are $432,108,72,18,12,6,2$. By translation the coefficients are in
+$K$. For the coefficient $a_j$ at distance $j$ from the top,
+$h^j a_j$ is integral. Recompute the same roots from the exact
+powers at $6000$ bits. For $1\le j\le\deg(P_d)/2$ use shift
+$1100$ to propose $a'_j\in\cO$ and check
+\[
+ |a_j-a'_j|<2^{-3200},\qquad |(a'_j)_{\rm real}|\le2^{433}.
+\]
+The real conjugate of $a_j$ has modulus at most $2^{432}$
+by the unit circle bound. Therefore
+\[
+ |N_{K/\Q}(h^j(a_j-a'_j))|
+ \le432^{3j} 2^{434-6400}<1
+\]
+since $j\le216$. This proves integrality, with the other half
+following by reciprocity. The constant term is one, so all
+the $Z_k^*$ are units, as claimed.
+\end{proof}
+
+\subsection{An independent test of the size of the image}
+
+The $36$th powers also give a short check that the translations
+over $J$ already fill $G$. Choose the following degree-one
+primes of $J$, specified by the reductions $b,u$ of $\beta,\omega$.
+Let $v_0,v_1,v_2$ be the coordinate generators.
+\[
+\begin{array}{c|c|c|c|c}
+ p&b&u&(N_{1,v_i}\bmod p)_{i=0}^2&g\\\hline
+ 109&26&2&(46,16,21)&(1,2,20)\\
+ 181&30&17&(139,49,52)&(1,1,14)\\
+ 613&396&39&(143,116,222)&(0,0,29)
+\end{array}
+\]
+Indeed $b^3=b+1$ and $u$ has order $36$ in each residue
+field. Since the primes avoid the discriminants of the two
+defining polynomials, these reductions specify primes of $J$.
+At a prime of $MJ$ above such a prime choose a lift of arithmetic
+residue Frobenius over $J$. Its translation $g$ on the $x$'s
+satisfies
+\[
+ u^{\langle v_i,g\rangle}\equiv F_{v_i}^{p-1}
+             =N_{1,v_i}^{(p-1)/36}\pmod p ,
+\]
+using that the displayed powers are nonzero in the residue field.
+These three coordinates determine each $g$. They generate $G$,
+as checked in \path{resolvents4.py}. Thus $[M:K]=432$ and
+$M\cap J=K$. We next give a second computation that identifies
+the field and the action.
+
+\section{The ray field and its arithmetic Frobenius}\label{sec:inertia4}
+
+A small family of invariant sums determines both the possible
+ramification and the orientation of the Artin action. The sums
+run over all labels, and this argument does not require the preceding
+Frobenius test or the index of a power basis.
+
+Put $N=1295$, $\mathfrak p_p=(p,\beta-b_p)$ for
+\[
+ (p,b_p)=(5,2),(7,5),(19,6),(37,13),\qquad
+ \mathfrak m=\mathfrak D=\prod_p\mathfrak p_p=(\lambda^4-1).
+\]
+We write the group of labels multiplicatively as
+\[
+ G=\{\pm1\}\times
+       (\mathbb Z/N\mathbb Z)^\times/\langle993\rangle.
+\]
+Each second coordinate has a unique representative $r\equiv1\pmod5$
+since $993$ has order four modulo both $5$ and $N$.
+Thus $G\simeq C_2\times C_6\times C_{36}$ by reduction at $7,37$.
+
+\begin{theorem}\label{th:inertia4}
+Let $Z^*_k$ be the period-four algebraic units indexed by nonzero
+$k\bmod N$, constant on $993$-orbits. The following three properties
+suffice for the field calculation.
+\begin{enumerate}
+\item Every $K$-embedding of $M=K(Z^*_k:k\ne0)$ acts simultaneously
+by $Z^*_k\mapsto (Z^*_{rk})^s$ for some $(s,r)\in G$.
+\item All $Z^*_k$ have modulus one at every place above the real
+place of $K$.
+\item At the chosen complex embedding each $Z^*_k$ lies within $10^{-60}$
+of the corresponding phase-corrected analytic ratio.
+\end{enumerate}
+Then $K(Z^*_1)=M$ is the narrow ray field of $\mathfrak m$, of
+degree $432$ over $K$. For every positive generator $b$ of an
+integral ideal prime to $\mathfrak m$, write
+$b\equiv s6^i\pmod{\mathfrak p_{19}}$ with
+$s=\pm1$, $0\le i<9$. The arithmetic Artin action is
+\[
+  \sigma_{(b)} Z^*_k=(Z^*_{rk})^s,\qquad
+  r\equiv s b\beta^{-i}\pmod{(C_4)}
+       \quad\text{up to multiplication by }993.
+\]
+Here reduction modulo $(C_4)$ sends $\beta$ to $642\bmod N$.
+\end{theorem}
+
+\begin{proof}
+The first property gives normality. Put $z_{(s,r)}=(Z^*_r)^s$,
+so each $K$-automorphism translates the labels of the $z_g$.
+For $a\in G$ and $j\ge1$ put
+\[
+  C_j(a)=\sum_{g\in G}z_g^j z_{ga},\qquad C(a)=C_1(a).
+\]
+Each sum is invariant and integral, hence in $\mathcal O_K$.
+Its modulus at the real place is at most $432$ by the second
+property.
+
+\paragraph{Exact recovery from the complex embedding.}
+For a sum $x$ use $t_i=\operatorname{Tr}_{K/\mathbb Q}(\beta^i x)$.
+These are integers even for negative $i$ since $\beta$ is a unit.
+With subscripts $c,0$ for the complex and real embeddings, we have
+\[
+  \big|t_i-2\operatorname{Re}(\beta_c^i x_c)\big|
+    \le432\beta_0^i .
+\]
+For $i=-60,-59,-58$ the resulting intervals each contain a unique
+integer. The script \path{inertia4.py} checks this for every sum
+used below at $512$ bits, first enlarging both coordinates of
+each input ratio by $10^{-60}$ before taking powers or reciprocals.
+The recursion $t_{i+3}=t_{i+1}+t_i$ gives $t_0,t_1,t_2$.
+The coordinates of $x$ in $1,\beta,\beta^2$ are
+\[
+ \frac1{23}
+ \begin{pmatrix}5&-6&4\\-6&-2&9\\4&9&-6\end{pmatrix}
+ \begin{pmatrix}t_0\\t_1\\t_2\end{pmatrix}
+\]
+by the trace pairing. For instance, for the ordered test labels
+$A=((1,1),(1,6),(1,11))$ the triples for $C(a)$ are
+$(28,17,-37),(39,-3,-6),(23,56,-65)$.
+
+\paragraph{Inertia.}
+For every prime-order $h\in G$ put
+\[
+  d_h=\gcd_{a\in A}
+       \big|N_{K/\mathbb Q}(C(a)-C(ah))\big|.
+\]
+The exact results are
+\[
+\begin{array}{c|r}
+ h& d_h\\\hline
+ (1,36)&3515\\
+ (1,741),(1,186),(1,926)&133\\
+ (1,211),(1,491)&703\\
+ \text{other prime-order elements}&19 .
+\end{array}
+\]
+There are seven elements of order two and eight of order three.
+All the gcds are nonzero. Thus the array $(z_g)_g$ has trivial
+translation stabilizer, since a nontrivial stabilizer would
+contain an element of prime order. Consequently each automorphism
+has a unique label and $\operatorname{Gal}(M/K)$ embeds in $G$.
+
+At any ramified finite prime $\mathfrak p$ take a prime of $M$
+above it and a prime-order element $h$ of its inertia group.
+Then $z_g\equiv z_{gh}$ there for every $g$, so $\mathfrak p$
+divides all three differences. For every $p\mid d_h$ the script
+checks that the differences vanish at $\beta=b_p\bmod p$.
+Since $d_h$ is squarefree, no second prime over the same $p$
+can divide all three differences. Hence $\mathfrak p\mid\mathfrak m$.
+The four residue characteristics are prime to $432$, so all finite
+ramification is tame. By class field theory $M$ lies in the narrow
+ray field of $\mathfrak m$.
+
+\paragraph{Orientation.}
+For a degree-one prime $\mathfrak l=(p,\beta-u)$ outside the
+modulus, let $h$ be its arithmetic Frobenius label. At a prime
+above $\mathfrak l$ we have $z_g^p\equiv z_{gh}$. Reindexing gives
+\[
+ C_p(a)\equiv C(ah^{-1})\pmod{\mathfrak l}.
+\]
+In each row of the following table the three residues determine
+a unique $h$ among all $432$ possibilities. The element $b$ is a
+positive generator of $\mathfrak l$, as verified by its norm and
+reduction.
+\[
+\begin{array}{c|c|c|c|c|c}
+ p&u&b&(C_p(a)\bmod\mathfrak l)_{a\in A}&h&\operatorname{ord}(h)\\\hline
+ 11&6&2\beta-1&(3,4,7)&(1,131)&36\\
+ 17&5&1+2\beta^2&(1,13,4)&(1,431)&36\\
+ 23&10&3\beta^2-1&(12,5,13)&(-1,206)&18
+\end{array}
+\]
+These three labels generate $G$, as verified by multiplying their
+cyclic subgroups. The action is therefore surjective. No two
+$z_g$ coincide, since translating such an equality by every label
+would give a nontrivial translation stabilizer. In particular
+$Z^*_1$ generates $M$.
+
+Finally the narrow class number is one and the positive units
+are generated by $\beta$. Thus the narrow ray group is the
+product of the four residue unit groups modulo the image of
+$\beta$. The formula in the theorem identifies it with $G$.
+Indeed $6$ has order nine modulo $19$, and
+$642^{-9}\equiv993\bmod N$, so changing the unit representative
+does not affect the label. Every $(s,r)$ is obtained by taking
+residues $s$ at $19$ and $sr$ modulo $(C_4)$, and the two groups
+have order $432$. Applying this formula to the three displayed
+generators gives exactly the Frobenius labels in the table.
+This proves the field equality and the formula for every class.
+\end{proof}
+
+Each finite inertia group has order $p-1$, since $\beta$ still
+has order $36$ on the other three residue factors. The real place
+becomes complex, with conjugation labelled $(-1,1)$, the image of
+the residue tuple $(-1,-1,-1,-1)$. Thus the full conductor is
+$\mathfrak m\infty$ and the relative discriminant is
+\[
+  \mathfrak p_5^{324}\mathfrak p_7^{360}
+  \mathfrak p_{19}^{408}\mathfrak p_{37}^{420}
+\]
+by tame ramification. The three primes in the Frobenius table
+have respectively $12,12,24$ primes above them in $M$.
+
+\section{Identifying the analytic table}\label{sec:identify4}
+
+\begin{theorem}\label{th:identify4}
+For every $k\ne0\bmod1295$ we have $Z_k=Z^*_k$.
+In particular at the class of any positive $b$ prime to
+$\mathfrak D$,
+\[
+   \sigma_{(b)} U(k,t)=U(b_N k,\bar b_{19}t)
+\]
+where $\bar b_{19}$ denotes the residue at $\mathfrak q$.
+\end{theorem}
+
+\begin{proof}
+The Artin assertion follows from equality, by
+Theorem~\ref{th:inertia4} and \eqref{eq:phase45-table}.
+We prove equality in three steps.
+
+\paragraph{The short orbits.}
+For $k=185j$, $j=1,2,3$, we have
+$kw=3j(4+T+S)/7\bmod L$. The fourth product is the square
+of the second. In the notation of \cite[Section 2]{Sextic},
+$R(k,1)=W_{3j,1}^2$. The phases $17,7,1$ of
+Section~\ref{sec:phase45} cancel the exponents
+$2q_{3j}(1)$, where the subscript is taken modulo sign and seven.
+Thus $Z_k$ is the square of the corresponding sextic unit.
+In particular $Z_k$ and $Z^*_k$ both lie in
+$K(\mathfrak q\mathfrak p_7)$. For the latter this follows
+from the action, since the kernel of projection to the two
+residue factors fixes this orbit. At the real place all conjugates
+have modulus one, and at the chosen complex place and its
+conjugate they have modulus at most $12$ by the bounds on the
+table and inversion, using the Artin actions on the three pairs.
+The difference is integral. At one embedding its modulus is
+less than $10^{-105}$, and $24^{17}10^{-105}<1$. This proves
+equality on all three short orbits.
+
+\paragraph{The trace equations.}
+Take any two disjoint six-element sets $A,B\subset\F_{19}$,
+each of sum zero, with equal sums of squares.
+For $j=0,1$ put
+\[
+  W_j(k)=\frac{\prod_{u\in A} U(k,j+u)}
+              {\prod_{v\in B} U(k,j+v)},\qquad
+  D=\sum_{k=1}^{1294}\big(W_1(k)-W_0(k)\big).
+\]
+Use a star for the same expressions formed from $Z^*_k$ by
+\eqref{eq:phase45-table}. The polynomial $g_k$ in the phase
+correction contributes exactly $\alpha^{-4}$ in each product,
+where $\alpha=\zeta^{13(\sum_{u\in A}u^3-\sum_{v\in B}v^3)}$.
+Thus $D$ is the difference $S_{4,1}-S_{4,0}$ of
+\cite[Section 2]{Higher} with lists $A,-B$. In particular
+$D\in\cO_E$ by \cite[Theorem 5]{Higher}. Also $D^*\in\cO_E$
+since the subgroup $s=1$ fixes $E$ and permutes the terms.
+
+We describe the other embedding over $K$ explicitly.
+Let $\iota$ be the involution of $E/K$. Then $\iota D$ is the
+difference for $-A,-B$ at shifts $-1,0$. Indeed in the first
+three periods of \cite[Section 2.3]{Higher}, the normalized
+nonconstant entries satisfy $U_l(y,t)\mapsto U_l(y,-t)$,
+$l=2,3$, using a class of residues $-1$ at $\mathfrak q$ and
+$1$ at the other prime. The constant entries $e_t$ go to
+$e_{-t}$. The exceptional choices in $h_j$ are preserved when
+both the lists and $j$ are negated. Extend $\iota$ by fixing
+$\zeta$, possible by disjointness. Thus the Fourier traces through
+period three transform by negating the character and the lists.
+The determinant transforms by negating the lists as well.
+The inverse formula and Newton's identities preserve these
+transformations at period four. Fourier inversion proves the claim.
+By reflection on the fourth table and reindexing $k\mapsto-k$
+the transformed sum is the same expression with every $W_j(k)$
+inverted. The same description of $\iota D^*$ follows directly
+from $(-1,1)\in G$.
+
+Consequently at all four embeddings over the two complex
+embeddings of $K$ we have
+\[
+ |D-D^*|<2\cdot1294\cdot12\cdot12^{11}\cdot10^{-105}<10^{-88}.
+\]
+At the remaining two embeddings $\lambda$ lies between $1/20$
+and $1/10$ and $1\le |e_t|<5$. For either pair of lists the
+first three traces $t_i$ of a normalized matrix in
+\cite[Section 2]{Higher} have
+$|t_i|<2\cdot19\cdot109\cdot5^{18}<10^{17}$ by the trace
+formula, since the nonconstant terms are products of units
+of modulus one there. The determinant has modulus at most
+$20^{21}$. For the coefficients of $\det(1-xB_h)$ this gives
+$|a_i|\le10^{17i}$ for $1\le i\le3$ by Newton, and
+$|a_4|\le20^{21}10^{34}$ by the reflected inverse.
+Thus $|t_4|<10^{70}$ and Fourier inversion gives
+$|D|<10^{72}$, using $|h_j|^4\le5^{24}$.
+Also $|D^*|\le2588$. Hence
+\[
+           |N_{E/\Q}(D-D^*)|<(10^{-88})^4(10^{73})^2<1.
+\]
+We have proved the equations exactly, with no numerical
+evaluation of a fourth trace on the right hand side.
+
+\paragraph{Uniqueness.}
+Subtract the short orbits, then divide by four and sum once per
+full orbit. For the $322$ rows of \cite[Section 5]{Higher}
+the two tuples now have the same image under a Laurent map $f$.
+The change from the original variables to $Z_k$ multiplies each
+coordinate by a fixed nineteenth root of unity and the equations
+by $\alpha^{-4}$ row by row. Hence the logarithmic Jacobian at
+the analytic tuple differs from the one certified there only by
+these row factors.
+
+Let $J$ be this logarithmic Jacobian. Its inverse has maximum
+row sum in the usual complex modulus less than $2\cdot10^5$.
+Indeed the row scaling in \cite[Lemma 7]{Higher} is at most
+$2^{40}/2^{35}=32$, the proposed inverse of the scaled matrix
+has norm at most $3600$, and the residual has norm below $1/1000$.
+Those bounds used $|\Re z|+|\Im z|$, which dominates the usual
+modulus. Removing the phase factors does not change the latter.
+
+Write $Z_k^*=Z_k\exp(u_k)$ with the small logarithm, so
+$\|u\|_\infty<10^{-102}$. Connect the two points by
+$(Z_k\exp(tu_k))_k$, $0\le t\le1$. Each monomial in a row
+has total absolute exponent at most twelve and modulus below
+$12^{12}$ along this path. Its change from the initial value
+is bounded by $12^{13}\|u\|_\infty$ by integration.
+Its contribution to a logarithmic derivative row changes in
+row sum by at most $12^{14}\|u\|_\infty$. Each row has at
+most $644$ terms. The integrated Jacobian therefore differs
+from $J$ in norm by less than $10^{-80}$. It is invertible
+and kills $u$ since the two images agree. Thus $u=0$.
+\end{proof}
+
+\section{Removing the prime above nineteen}\label{sec:pure4}
+
+The mixed ratios give a norm relation at
+$c=1-\lambda$. Its inversion introduces a root of unity of order
+up to $19^4-1$. We fix the branch by an orbit product on the
+smaller modulus, then identify the resulting units by reciprocal
+polynomials of degrees $2,6,24$.
+
+For $m=35,259,1295$ put
+\[
+ z_m=(1295/m)w,\quad
+ \mathfrak f_m=\{d\in\cO:dz_m\in L\},\quad
+ G_m=(\Z/m)^\times/\langle642\rangle,\quad M_m=K(\mathfrak f_m).
+\]
+Here and below the ray field is narrow. For a positive generator
+$b$ of an auxiliary prime of norm $p\nmid6m$, let $b_m$ denote
+its residue at $\mathfrak f_m$, using $\beta\mapsto642\bmod m$.
+In particular $c_m=303\bmod m$. Write
+\[
+ H_{m,k}=\prod_{t\bmod19}U((1295/m)k,t),\qquad k\in G_m.
+\]
+We use the integral ray-unit assertion for the mixed table, with
+Artin action by multiplication on both labels and reflection
+$U(-j,-t)=U(j,t)^{-1}$ for $j\ne0$. Thus $H_{m,k}$ is a unit
+of $M_m$ and $\sigma_{\mathfrak a}H_{m,k}=H_{m,b_mk}$ for
+$\mathfrak a=(b)$ as above. Indeed the kernel of restriction
+to $M_m$ acts by permuting the factors, by the Chinese remainder
+theorem and positive unit invariance. This also proves the formula
+for $\mathfrak a=(c)$ by lifting its class away from nineteen.
+At every place above the real embedding the absolute value of
+$H_{m,k}$ is one, since complex conjugation acts there by the
+class of $-1$ and $H_{m,-k}=H_{m,k}^{-1}$.
+
+\begin{theorem}\label{th:pure4}
+There are units $X_{m,k}$ generating $M_m$ over $K$, indexed by
+$k\in G_m$, with
+\[
+ \sigma_{\mathfrak a}X_{m,k}=X_{m,b_m k},\qquad
+ X_{m,-k}=X_{m,k}^{-1},\qquad
+ H_{m,k}=X_{m,c_m k}/X_{m,k}^{19}.
+\]
+For every auxiliary prime as above, including the prime of norm
+nineteen,
+\begin{equation}\label{eq:pure4}
+ B_b(kz_m;\lambda^4)=X_{m,k}^p/X_{m,b_mk}.
+\end{equation}
+At $m=35$ let $Y_1$ be the root of $Y^2-\beta Y+1=0$ of
+absolute value greater than one at our chosen complex embedding,
+and $Y_{-1}=Y_1^{-1}$. Then
+\[
+ Y_k^3=X_{35,k},\qquad
+ B_b(kz_{35};\beta^{-12})=Y_k^p/Y_{b_{35}k}.
+\]
+\end{theorem}
+
+For $m=259,1295$ the unit $\lambda^4$ already gives one period.
+At $m=35$ the last assertion removes the third power. For
+$m=5,7,37,185$ use $X_{m,k}=1$ in \eqref{eq:pure4}. In each
+case a power of $\beta$ is $-1$ at the modulus, so the two
+halves of a path avoiding walls cancel by reflection as in
+\cite[Section 6.3]{Cyclic}. This last convention is useful for
+the mixed moduli.
+
+
+\subsection{The orbit product on a composite modulus}
+
+Fix $m$ and suppress it in subscripts. Use paths $\mathcal P$
+from $R$ to $g^4R$ for the enlargement
+$L\subset L+\Z z_m$. At each prime $\ell\mid m$ require the
+rows to annihilate $m z_m$ modulo $\ell L$, with distinct
+projective reductions on consecutive rows. The rows have the
+usual primitivity and half-space conditions. Put
+\[
+ \Phi_{\mathcal P}(k)=\exp\left(-\sum_{(P,Q)\in\mathcal P}
+       \big(E^L_{kz_m}(P,Q)-E^L_0(P,Q)\big)\right).
+\]
+We give the modification of \cite[Section 5]{Three} needed when
+the modulus is composite.
+
+For an integral weight $f$ on $\Z/m$ with sum zero, the mean-zero
+solution of
+\[
+ \prod_{i=1}^3(1-P^{u_i})F=f,\qquad (PF)(t)=F(t+1),
+ \qquad u_i\in(\Z/m)^\times,
+\]
+is integral exactly when $\sum_t t^j f(t)=0\bmod m$ for
+$j=1,2,3$. Indeed the augmentation ideal $I$ in
+$\Z[x]/(x^m-1)$ is generated by each $1-x^{u_i}$ because
+$u_i$ is invertible modulo $m$. The image of $I$ under the
+displayed operator is $I^4$, and on mean-zero rational tables
+the operator is invertible. Modulo $(x-1)^4$, writing $u=x-1$,
+the relation $(1+u)^m-1$ generates the same ideal as $mu$,
+since $\binom m2,\binom m3$ are multiples of $m$ and the
+remaining factor has constant term one. The binomial moments
+of degrees one through three give the equivalent ordinary
+moments since $6$ is invertible.
+
+The primitive rays of a triangle reduce modulo $mL$ to
+$u_i m z_m$ with $u_i$ units by the distinct reductions at
+each prime. Hence the signed box formula of
+\cite[Section 2]{Sextic} applies with this cyclic quotient.
+Indeed subdivision uses the small rays divided by $m$, each of
+which generates the quotient, and three differences as above.
+An integral mean-zero solution gives trivial exponential around
+the triangle. The same coning argument as in
+\cite[Section 10.1]{Base} applies. Any two vertices can be joined
+by at most two edges, so adjoining paths of length at most two
+from one base vertex decomposes any loop into loops of at most
+five edges. At each $\ell\mid m$ choose a point in the projective
+line of annihilators unused by these at most five vertices.
+There are $\ell+1\ge6$ choices before exclusions. Lift the
+chosen points simultaneously into the required open half-space
+avoiding the finitely many rational spans of consecutive rows,
+then divide by the content to obtain a cone vertex. This is
+possible since the simultaneous congruences give a full lattice
+coset and division by the content preserves the projective
+classes. Thus the
+exponential is independent of path, and transport by $g^4$
+gives independence of the starting row since all shifts are fixed.
+
+Apply this argument first to $m(\mathbf1_0-\mathbf1_k)$ and then to
+$\sum_{i=0}^{h-1}(\mathbf1_0-\mathbf1_{642^i k})$, where
+$h=\operatorname{ord}_m(642)$ is $12,36,36$ respectively.
+For the second weight the moments vanish because the orders
+$4,6,36$ at the individual primes all exceed three. Consequently
+$\Phi_{\mathcal P}(k)^m$ and
+$\prod_{i=0}^{h-1}\Phi_{\mathcal P}(642^ik)$ are independent
+of the path and its starting row. Unit transport makes
+$\Phi_{\mathcal P}(k)^m$ invariant under $k\mapsto642k$.
+Since $(h,m)=1$, there is a unique
+$A_k\in\Phi_{\mathcal P}(k)\mu_m$ satisfying
+\[
+ A_k^h=\prod_{i=0}^{h-1}\Phi_{\mathcal P}(642^ik).
+\]
+It is independent of $\mathcal P$ and descends to $G_m$.
+
+
+Take a path good at $m$ and simultaneously at $p$ for the
+$b$-enlargement. The same choice of projective classes and
+Chinese remaindering gives such a path. Multiplication by $b$
+carries the path on $b^{-1}L$ to a path $\mathcal P'$ on $L$
+still good at $m$, since $b$ acts invertibly there and preserves
+the line of $m z_m$ at each prime. Transport gives
+\[
+ \frac{B_b(kz_m)}{B_b(0)}
+    =\frac{\Phi_{\mathcal P}(k)^p}{\Phi_{\mathcal P'}(b_m k)}
+    =\frac{A_k^p}{A_{b_m k}} .
+\]
+For the last equality the quotient is in $\mu_m$ and its
+$h$th power is one by the orbit product and unit invariance of
+$B_b$. For $p\ne19$, the fourth power of the one-edge eta
+evaluation in \cite[Section 9.3]{Sextic} gives
+$B_b(0)=\lambda^{2(p-1)}$. At $p=19$ there is just the prime
+$(c)$. The path starting at $(0,-1,0)$ and using the four
+successive translates by $g$ gives
+\[
+ B_c(kz_m)=V_4(kz_m)^{19}\Big/\prod_{t\bmod19}V_4(kz_m+ta)
+\]
+by addition over the nineteen cosets. At zero this gives
+$B_c(0)=\lambda^{36}$ by \cite[Theorem 2]{Sextic}, since the
+sum of the phase polynomial is zero modulo nineteen. At nonzero
+$k$ it gives $B_c(kz_m)=H_{m,k}^{-1}$ by the same phase
+cancellation in Proposition~\ref{pr:phase45}. Thus
+$X_{m,k}=\lambda^2 A_k$ satisfies \eqref{eq:pure4} and the
+claimed norm relation.
+
+\subsection{An analytic branch for each class}
+
+The following table gives positive generators $d_m$ of
+$\mathfrak f_m$ and the residues $r_m$ of $d_m z_m$ in
+$L/d_m L$, identified with $\Z/m$ by the basis element $1$.
+\[
+ \begin{array}{c|c|c|c}
+ m&d_m&r_m&\operatorname{ord}_{G_m}(303)\\ \hline
+ 35&3\beta-1&26&2\\
+ 259&3-\beta+4\beta^2&255&1\\
+ 1295&C_4&393&4
+ \end{array}
+\]
+Indeed $d_m$ has norm $m$ and vanishes at $\beta=642\bmod m$.
+In the basis $1,T,S$ the coordinates of $d_m z_m$ are respectively
+$(-13,-54,-9)$, $(3,14,7)$ and $(0,1,0)$.
+For the residues use $m z_m=26+108T+129S$ and reduce the
+coefficients of $d_m z_m$ in the basis $1,T,S$ by
+$T\mapsto992/19$, $S\mapsto992/(19\cdot993)$ modulo $m$.
+Write $i,j$ for the least nonnegative residues of $T,S$.
+Take $R=(0,-1,0)\circ d_m$ and its four successive translates.
+The first edge has diagonal columns and primitive ray
+\[
+ (i-T)/d_m,\qquad(S-j)/d_m,\qquad m/d_m.
+\]
+These form a basis of $L$, by reduction and the determinant
+before division by $d_m$. Hence the two rows have independent
+reductions at each divisor prime, and the period divided by
+$m$ generates the enlargement. Setting $t=(T-i)/m$, $s=(S-j)/m$
+gives
+\[
+ \Phi_{\mathcal P}(k)=\prod_{\ell=0}^3
+ \frac{\Gamma(t+r_m993^\ell k/m;t,s)}{\Gamma(t;t,s)} .
+\]
+The exponents may run forward because $993^4=1\bmod m$.
+
+
+Here are the precision and branch checks in \path{pure4.py}.
+For the logarithmic gamma series at $t+v/m$, write
+$x=\e(nt)$, $y=\e(ns)$ for series index $n\ge1$.
+To accelerate convergence split the coefficient of
+$-\e(-nv/m)/n$ as
+\[
+ \frac{y}{(1-x)(1-y)}
+ =\sum_{j=1}^{12}y^j+
+       \frac{xy}{(1-x)(1-y)}+\frac{y^{13}}{1-y}.
+\]
+The finite sum contributes $\sum_{j=1}^{12}\log(1-\e(js-v/m))$
+to the full series. With $u=|\e(t)|$, $v_0=|\e(s)|$ the
+remaining series, including its positive-frequency part,
+has absolute tail after $J\ge960m$ at most
+\[
+ \sum_{\rho\in\{u,uv_0,v_0^{13}\}}
+ \frac{\rho^{J+1}}{(J+1)(1-\rho)(1-u)(1-v_0)}<10^{-16}.
+\]
+Grouping by residues modulo $m$ and taking the finite Fourier
+transform gives all logarithms together. At $160$ bits, testing
+the $m$ possible values of $A_k/\Phi_{\mathcal P}(k)$ against
+the orbit equation leaves just one for each $k$.
+
+For higher precision use the already established analytic identity
+\[
+ X_{m,k}^{D}=\prod_{i=0}^{f-1} H_{m,303^i k}^{-19^{f-1-i}},
+ \qquad f=\operatorname{ord}_{G_m}(303),\quad D=19^f-1 .
+\]
+Distinct branches have relative separation at least
+$4/D>3\cdot10^{-5}$. Hence the branch within $10^{-6}$ in
+relative distance of the first enclosure is unique. The script
+selects it at $640$ bits from the mixed table, checks this
+inequality and obtains more than $545$ relative bits. It checks
+$|X_{m,k}X_{m,-k}-1|<10^{-6}$ as well. Since the product has
+$D$th power one by reflection on $H$, this proves inversion.
+
+\subsection{Identification by reciprocal polynomials}
+
+For brevity put $X_k=X_{m,k}$, $H_k=H_{m,k}$ and $n=|G_m|$.
+The next argument needs only the action of the single class
+$303$ on candidate roots. For each $m$ the script proposes a
+monic reciprocal $P\in\cO[x]$ of degree $n$ by rounding
+coefficients of $\prod_{k\in G_m}(x-X_k)$ in the cubic field.
+The largest absolute coordinate in the basis $1,\beta,\beta^2$
+is $2610$. At $m=35$ we get $P=x^2-(1-2\beta)x+1$.
+All the following checks are independent of the rounding rule.
+
+
+At our complex embedding isolate the $n$ distinct roots $x_k$
+of $P$ with $|X_k/x_k-1|<10^{-6}$. At the real embedding write
+$P(x)=x^{n/2}L_0(x+1/x)$ and check alternating signs of $L_0$
+at $n/2+1$ ordered points of $[-2,2]$, including the two
+endpoints. Thus every root at the real embedding has modulus one.
+Propose $Q\in\cO[x]$ of degree less than $n$ by rounding
+\[
+ \sum_k x_{303k}\prod_{j\ne k}(x-x_j).
+\]
+Check the homogeneous relation
+\[
+ P'(x)^n P\big(Q(x)/P'(x)\big)\equiv0\pmod{P(x)}
+\]
+by exact arithmetic using $\beta^3=\beta+1$. Thus
+$Q(x_k)/P'(x_k)$ is a root, and interval evaluation excludes
+all roots except $x_{303k}$ for each $k$.
+
+Put $h_k=x_{303k}/x_k^{19}$. The monic polynomial with roots
+$h_k$, counted with multiplicity, lies in $\cO[x]$. Indeed the
+roots are units and the formula with $Q/P'$ is defined over $K$,
+so the multiset is Galois invariant. Compare with
+$\prod_k(x-H_k)\in\cO[x]$ using the mixed table. Both
+polynomials have all their roots on the unit circle at the real
+embedding. Thus each coefficient difference has real absolute
+value at most $2^{n+1}$, and the script checks complex absolute
+value below $10^{-5}$. Its absolute norm is less than
+$2^{25}10^{-10}<1$, forcing equality. For each $k$ only the
+enclosure for $H_k$ overlaps that for $h_k$, so $H_k=h_k$ and
+all $H_k$ are distinct. Now $(X_k/x_k)^D=1$ by the same
+iteration as above, and the branch bound gives $X_k=x_k$.
+
+Finally $H_k$ has $n$ distinct images under the Artin action.
+Therefore $M_m=K(H_k)\subset K(x_k)$, and equality holds by
+the degree of $P$. The Artin action on $X_k$ is the claimed one
+since the map $x_k\mapsto h_k$ is defined over $K$ and is
+injective on the roots.
+
+
+\subsection{The single period at norm thirty-five}
+
+Write $B_b^*(k)=B_b(kz_{35};\beta^{-12})$. The trace identity
+$\beta^3-3\beta=1-2\beta$ gives $Y_1^3=X_{35,1}$, the root
+being selected by modulus in the script. Thus $Y_k$ belongs to
+$M_{35}$ and has the asserted action, since its degree is at most
+two and its cube generates the quadratic field.
+
+To fix the remaining cube root of unity we need only one edge
+at one prime. For $c$ the edge from $R=(0,-1,0)$ to
+$R\circ\beta^{12}=(-19,4,1)$ has diagonal columns $4S-T,S$
+and period $v=1+19S$. These form a basis, and
+$v/19\equiv a\bmod L$. Put
+\[
+ t=(T-4S)/v,\qquad s=S/v,\qquad z=(26+3t+32s)/35 .
+\]
+Indeed $z_{35}/v=(26+108t+67s)/35$ gives the indicated
+argument by the half-open strip convention. Addition over
+the cosets of the enlarged lattice yields
+\[
+ B_c^*(1)=\Gamma(z;t,s)^{19}\Big/
+                 \prod_{j\bmod19}\Gamma(z+j/19;t,s).
+\]
+Since $303$ represents $-1$ in $G_{35}$, its cube is
+$X_{35,1}^{20}=Y_1^{60}$. In the logarithmic series keep
+only $19\nmid n$ and multiply by nineteen. Before this
+multiplication the tail beyond $32000$ has absolute bound
+\[
+ \sum_{\rho\in\{|\e(z)|,|\e(t+s-z)|\}}
+ \frac{\rho^{32001}}
+ {32001(1-\rho)(1-|\e(t)|)(1-|\e(s)|)}<10^{-40}.
+\]
+The script verifies $|B_c^*(1)/Y_1^{20}-1|<10^{-5}$, proving
+$B_c^*(1)=Y_1^{20}$.
+
+For every allowed $b$, reflection gives
+$B_b^*(-k)=B_b^*(k)^{-1}$. Indeed choose a good path with
+rows nonintegral on $kz_{35}$ by imposing this condition
+modulo $35$ separately from the conditions at $p$.
+All the rows are integral on $b^{-1}L$, so both lattices
+are free of walls. Thus $B_c^*(k)=Y_k^{20}$ for both classes.
+For $p\ne19$, commutation \eqref{eq:commute45} now gives
+\[
+ B_b^*(k)^{20}
+  =B_c^*(k)^p/B_c^*(b_{35} k)
+  =(Y_k^p/Y_{b_{35}k})^{20}.
+\]
+Their cubes agree by \eqref{eq:pure4}, and $(3,20)=1$.
+This proves Theorem~\ref{th:pure4}.
+
+\section{Individual generators and the degrees of their absolute squares}
+\label{sec:generation4}
+
+\subsection{Denominators and ray labels}
+For $1<m\mid1295$ put
+\[
+  \mathfrak f_m=\prod_{p\mid m}\mathfrak p_p,\qquad
+  d=1295/m,\qquad z_m=dw,\qquad w=T/C_4.
+\]
+Use $\mathfrak q=\mathfrak p_{19}$. The proper denominator ideals
+of the shifts $kz_m$ and $kz_m+ta$ for $(k,m)=1$, $t\ne0\bmod19$
+are respectively $\mathfrak f_m$ and $\mathfrak q\mathfrak f_m$.
+Indeed $w$ generates the cyclic module of order $1295$ with
+$\beta$ acting by $642$, and the $19$-component is independent.
+The remaining nonzero shifts $ta$ have denominator $\mathfrak q$.
+
+The pure labels are $k\in(\mathbb Z/m\mathbb Z)^\times$ modulo
+$\langle642\rangle$. For the mixed labels write $t=s6^i$, so
+multiplication by $\beta^{-i}$ takes $(k,t)$ to $(642^{-i}k,s)$.
+The residual action on the first coordinate is multiplication by
+$\langle993\rangle$ since $\beta^{-9}=\lambda$. Equivalently, use
+the label $(s,s642^{-i}k\bmod\langle993\rangle)$. Thus the
+projections of $(s,r)\in G$ to the pure and mixed ray groups are
+$sr\bmod\langle642\rangle$ and $(s,r\bmod\langle993\rangle)$
+respectively, with the residues reduced modulo $m$.
+These are the Artin actions on the shifts relative to the initial
+shifts $z_m$ and $z_m+a$.
+
+Here are the degrees $h$ and the counts $e$ of fundamental periods
+in the path for $\lambda^4$. A dash marks an omitted pure modulus,
+where a negative unit is congruent to one.
+\[
+\begin{array}{c|rrrrrrr}
+ m&5&7&35&37&185&259&1295\\\hline
+ (h,e)\text{ pure}&-&-&(2,3)&-&-&(6,1)&(24,1)\\
+ (h,e)\text{ mixed}&(2,1)&(6,2)&(12,1)&(18,1)&(72,1)&(108,1)&(432,1)
+\end{array}
+\]
+Indeed $e=36/\operatorname{ord}_m(642)$ in the pure case and
+$e=4/\operatorname{ord}_m(993)$ in the mixed case. At
+$\mathfrak q$ alone $(h,e)=(2,4)$. If $\mathfrak f$ is the
+denominator ideal and $y$ a positive lift of a shift, the class
+represented by $(y)\mathfrak f L^{-1}$ gives the defining
+Bergeron--Charollois--Garc\'ia value
+$B_b(y;\beta^{-36/e})$ by the defining-edge comparison of
+\cite[Section 6.3]{Cyclic}. In particular $B_b(y;\lambda^4)$
+is its $e$th power. This convention counts moduli separately
+even when the fields coincide, as for $\mathfrak q$ and
+$\mathfrak q\mathfrak f_5$.
+
+\subsection{The ratio and the mixed unit}
+Here $Z_k=U(k,1)$ after identification of the algebraic candidates.
+Set $X_{m,k}=1$ for an omitted pure modulus, where the pure path
+product is one by \cite[Section 6.3]{Cyclic}. For the mixed
+shift with $t=1$ distinguish the ratio $Z_{dk}$ from the unit
+\[
+ V_{dk}=X_{m,k} Z_{dk}.
+\]
+For general $t=s6^i$, the mixed unit is
+\[
+ X_{m,k}U(dk,t)=V_{s642^{-i}dk}^{\,s}
+\]
+by transport and $X_{m,-k}=X_{m,k}^{-1}$.
+The pure and mixed smoothing identities therefore take the form
+\begin{equation}\label{eq:smoothing4}
+    B_b(y;\lambda^4)=\theta^p/\sigma_{\mathfrak a}(\theta),
+    \qquad \mathfrak a=(b),\quad p=N(\mathfrak a),
+\end{equation}
+where $\theta$ is the pure or mixed unit of the shift, as
+appropriate. In the mixed case this follows by multiplying the
+pure identity by the smoothed ratio identity. Here
+$\sigma_{\mathfrak a}$ is taken in the field of the actual
+denominator. Only coprimality with that denominator and
+$p>3$ are required for an auxiliary ideal of prime norm.
+
+\begin{proof}[Proof of Theorem~\ref{th:main4}]
+All classes occur since $K$ has narrow class number one, so
+positive lifts of the primitive shifts realize every ray label.
+The defining-edge comparison above includes independence of
+the admissible $h$ \cite{Gray,Zhang}. For $e=1$ the result now
+follows from \eqref{eq:smoothing4}, Theorems~\ref{th:identify4}
+and~\ref{th:pure4} and the projection of the Artin action.
+In particular the class of $-1$ inverts the units, so they and
+their smoothings have absolute value one above the real place.
+For pure $m=35$ use the same argument with $Y_k$ and the
+single-period identity of Theorem~\ref{th:pure4}. For the two
+remaining moduli $\mathfrak q$ and $\mathfrak q\mathfrak f_7$
+use \cite[Section 9]{Sextic}. The prime norm restriction agrees
+with ideal coprimality for $p>3$, since the cubic has only one
+root modulo each of $5,7,19,37$.
+\end{proof}
+
+\begin{theorem}\label{th:individual4}
+For the three included pure levels and all seven mixed levels, each nonzero integral
+power of each corresponding $X_{m,k}$ or $V_{dk}$ generates the
+narrow ray field over $K$. The same holds for $Z_{dk}$ for the
+mixed modulus. For every allowed auxiliary ideal the assertion
+also holds for each individual smoothed value at all eleven
+moduli, including $\mathfrak q$.
+\end{theorem}
+
+\begin{proof}
+Membership and the label action follow from the ratio and pure
+field calculations. We separate the labels by their logarithmic
+absolute values at the chosen complex embedding. To reproduce
+the check using only the normalized ratio table, set
+\[
+  \ell_j=\log|Z_j|,\qquad
+  h_k=\sum_{s=\pm1}\sum_{i=0}^8 s\ell_{s642^{-i}dk},
+  \qquad x_k=\log|X_{m,k}|.
+\]
+The product over $t\ne0$ gives $h_k=x_{303k}-19x_k$ since
+$1-\lambda\equiv303\bmod(C_4)$. On omitted pure levels it
+gives $h_k=0$ by applying the trivial pure path identity to
+$\mathfrak q$. Thus with $u=\operatorname{ord}_m(303)$ one has
+\[
+  x_k=-\frac{\sum_{i=0}^{u-1}19^{u-1-i}h_{303^ik}}{19^u-1}.
+\]
+For each included pure level take the list of $x_k$ indexed by
+the pure labels. For each mixed level take two separate lists
+\[
+    (s\ell_{dk})_{s,k},\qquad (s(\ell_{dk}+x_k))_{s,k},
+\]
+with $k$ modulo $\langle993\rangle$ and $s=\pm1$.
+Within each list all successive gaps in increasing order exceed
+$4\cdot10^{-5}$. The check in \path{inertia4.py} uses real balls
+with the same input enlargement as Theorem~\ref{th:inertia4}.
+It also checks the projections and label counts. The lists have
+length $h$, so they prove generation for all nonzero powers.
+
+If an automorphism $\tau$ fixes a nonzero power of the right side
+of \eqref{eq:smoothing4}, then $v=\tau(\theta^j)/\theta^j$ for
+that exponent $j$ satisfies $\sigma_{\mathfrak a}v=v^p$ by
+commutativity. Iteration makes $v$ a root of unity, impossible
+for $\tau\ne1$ by the separation just proved. This proves
+generation for every nonzero power of the fundamental smoothed
+value once it is in the field. For $e=1$ membership is immediate.
+For pure $m=35$ use the single-period formula, and for mixed
+$m=7$ and $\mathfrak q$ use \cite[Section 9]{Sextic}. At
+$\mathfrak q$ that formula is a sign times a nonzero power of
+a quadratic unit with reciprocal conjugate and modulus greater
+than one, which also proves generation there.
+\end{proof}
+
+\subsection{Absolute degrees}
+
+\begin{corollary}\label{cor:absolutedegrees4}
+For a modulus in Theorem~\ref{th:individual4} write $M_1$ for
+its narrow ray field and $h=[M_1:K]$. Each generator $\theta$
+in that theorem, including any indicated nonzero power, satisfies
+\[
+  \mathbb Q(\theta)=M_1,\qquad
+  [\mathbb Q(|\theta|^2):\mathbb Q]=3h^2 .
+\]
+Exactly $h$ conjugates of $|\theta|^2$ are real. They are the
+pairwise distinct absolute squares of the $h$ conjugates over $K$. At the full modulus these degrees are
+$1296$ and $559872$, respectively.
+\end{corollary}
+
+\begin{proof}
+Let $F$ be the normal closure of $K$, and let $K_i$,
+$i=1,2,3$, be the cubic fields corresponding to the three roots
+$\beta_i$, with $\beta_1=\beta$ and
+$\beta_2=\overline\beta$. Let $M_i$ denote the corresponding
+conjugates of $M_1$. Since the cubic discriminant is $-23$,
+$F/\mathbb Q$ has group $S_3$. Its only ramified prime is $23$,
+with tame inertia of order two by the single double root of the
+cubic modulo $23$. Thus $|\operatorname{disc} F|=23^3$.
+The Minkowski bound
+$(4/\pi)^3(6!/6^6)\sqrt{23^3}$ is below four. Both $2$ and $3$
+are inert in $K$, so $F$ has no ideals of norm two or three.
+Consequently $F$ has class number one.
+
+We have $F\cap M_i=K_i$. Indeed $F=K_i(\sqrt{-23})$
+ramifies over the simple-root prime $(23,\beta_i-3)$,
+whereas $M_i/K_i$ is unramified there. The extensions
+$FM_i/F$ are abelian of degree $h$. Their finite ramification
+sets are pairwise disjoint. A prime above a given
+$p\in\{5,7,19,37\}$ can ramify in $FM_i/F$ only if
+$\beta_i$ reduces to $b_p$ there, and the three roots are
+distinct modulo that prime. Each $FM_i$ therefore intersects
+the compositum of the other two over $F$ in an everywhere
+unramified abelian extension of $F$, necessarily trivial.
+This gives the direct product of the three Galois groups
+over $F$.
+
+Write $S_i$ for the $h$ conjugates of the transported $\theta$
+over $K_i$. Each member generates $M_i$ over $K_i$, even after
+squaring. In particular none is in $F$. Thus the $S_i$ are
+pairwise disjoint and give $3h$ conjugates over $\mathbb Q$.
+For the absolute square, the orbit consists of the products
+$xy$ with $x\in S_i$, $y\in S_j$, $i<j$. All such products
+occur by the direct product action and the permutations of the
+three cubic fields. Products from different pairs cannot agree,
+since we can move just the factor indexed by a field present on
+only one side. For the same pair an equality $xy=x'y'$ forces
+$x/x'=y'/y$ to lie in $F$, hence in $K_i$. As $x,x'$ are
+conjugate over $K_i$, iterating the automorphism taking $x'$ to
+$x$ makes this ratio a root of unity in $K_i$, hence $\pm1$.
+Generation by $x^2$ gives $x=x'$ and then $y=y'$.
+Complex conjugation interchanges $S_1,S_2$ and preserves $S_3$.
+By uniqueness a real product must therefore use the pair
+$\{1,2\}$ and have $y=\overline x$. This proves both assertions.
+\end{proof}
+
+\section{How much of the unit group is generated?}\label{sec:index4}
+
+Let $M=K(\mathfrak D)$, let $c_0=(-1,1)$ in multiplicative
+coordinates and put $M^+=M^{\langle c_0\rangle}$. Write
+$E_D=\cO_D^\times$, $h_D$ and $R_D$ for the unit group, ordinary
+class number and regulator of a number field $D$. We use twice
+the usual logarithm at complex places. The superscript $+$ means
+a fixed field, which in this example has complex places as well.
+
+For each of our eleven moduli and each narrow ray class $\rho$
+write $G_{\mathfrak a,\mathfrak f}(\rho)$ for the value in
+Theorem~\ref{th:main4}. Take the Stark units of
+\cite[Theorem 11]{Higher}, with the signs fixed there by
+\[
+  \epsilon_{\mathfrak f}(\rho)=
+  G_{\mathfrak a_1,\mathfrak f}(\rho)^{-18344478}
+  G_{\mathfrak a_2,\mathfrak f}(\rho)^{10289591}.
+\]
+The two primes used there are ray trivial, of norms $p_1=250251919$
+and $p_2=446153867$. Theorem~\ref{th:main4} shows that these
+products are units of $K(\mathfrak f)$ permuted by arithmetic Artin.
+For each of the nine moduli beyond $19,133$ the unit
+$\epsilon_{\mathfrak f}(\rho)$ is the square of the corresponding
+single-period unit in Section~\ref{sec:generation4}, since
+$-18344478(p_1-1)+10289591(p_2-1)=2$.
+Here the single-period unit at norm $35$ is $Y_k$.
+The two earlier cases are treated in \cite{Sextic}.
+
+Let $E_{\rm St}$ be generated by $E_{M^+}$ and all the
+$\epsilon_{\mathfrak f}(\rho)$, and let $E_\Gamma$ be generated by
+$E_{M^+}$ and all the $G_{\mathfrak a,\mathfrak f}(\rho)$,
+allowing every admissible auxiliary prime. Then
+$E_{\rm St}\subseteq E_\Gamma\subseteq E_M$.
+
+\begin{theorem}\label{th:index4}
+The Stark units at the full modulus alone span a group of rank
+$209$. Over all eleven moduli their rank is $216$, the rank of
+the relative units for $M/M^+$. Including the units of $M^+$,
+one has
+\[
+ [E_M:E_{\rm St}]=2^{434}\frac{h_M}{h_{M^+}},\qquad
+ [E_M:E_\Gamma]=2^{223}\frac{h_M}{h_{M^+}},\qquad
+ E_\Gamma/E_{\rm St}\simeq(\Z/2)^{211}.
+\]
+\end{theorem}
+
+\begin{proof}
+Both families of units are inverted by $c_0$, since they have
+absolute value one at the places above the real embedding of $K$.
+The signatures of $M$ and $M^+$ are $(0,648)$ and $(216,216)$,
+respectively. Both have only the roots of unity $\pm1$ by
+$M\cap K\Q^{\rm ab}=K$. In particular the relative unit rank is
+$647-431=216$.
+
+\paragraph{Separating the Euler factors.}
+Use the ring $R=\Z[G]/(1+c_0)$ with the $216$ basis elements
+$[(1,r)]$, and subscripts $\Q,\R$ for scalar extension.
+For each prime $\mathfrak p\mid\mathfrak D$ write $I_{\mathfrak p}$
+for its inertia group and $F_{\mathfrak p}$ for a lift of
+arithmetic Frobenius modulo inertia. Put
+\[
+ e_I=|I|^{-1}\sum_{g\in I}[g],\qquad
+ H_{\mathfrak f}=\Gal(M/K(\mathfrak f)),
+\]
+\[
+ B_{\mathfrak f}=
+ \left(\sum_{g\in H_{\mathfrak f}}[g]\right)
+ \prod_{\mathfrak p\mid\mathfrak f}
+     (1-e_{I_{\mathfrak p}}[F_{\mathfrak p}^{-1}]),\qquad
+ \Lambda=\sum_{\mathfrak f} R B_{\mathfrak f}\subset R_\Q.
+\]
+Only the eleven moduli are summed. The factor with $e_I$ is
+independent of the choice of lift. The map on relative units
+\[
+ \ell(u)=\tfrac12\sum_{g\in G}\log |g(u)|^2 [g^{-1}]\in R_\R
+\]
+is equivariant. Each pair $g,c_0g$ contributes a single logarithm
+of a squared modulus in the chosen coordinates.
+
+For a character $\chi$ with $\chi(c_0)=-1$, let
+$L(s,\chi^{-1})$ be the primitive Hecke function with the
+arithmetic Frobenius convention. We claim
+\begin{equation}\label{eq:stark4}
+ \chi(\ell(\epsilon_{\mathfrak f}(1)))=
+      -L'(0,\chi^{-1})\,\chi(B_{\mathfrak f}).
+\end{equation}
+Indeed, each such primitive function has a zero at zero by
+the complex gamma factor and holomorphy of the completed function
+for a nontrivial character. These zeros are simple, since
+\[
+ \prod_{\chi(c_0)=-1}L(s,\chi^{-1})=\zeta_M(s)/\zeta_{M^+}(s)
+\]
+has order $216$ there by the analytic class number formula.
+The same formula gives
+\[
+   \prod_{\chi(c_0)=-1}|L'(0,\chi^{-1})|
+      =\frac{h_M R_M}{h_{M^+}R_{M^+}} .
+\]
+If $\chi$ is nontrivial on $H_{\mathfrak f}$, both sides of
+\eqref{eq:stark4} vanish. Otherwise
+$\log|\epsilon_{\mathfrak f}(\rho)|^2=-2\zeta'_{\mathfrak f}(\rho,0)$
+by \cite[Theorem 11]{Higher}. Summing these partial zeta
+derivatives with weights $\chi^{-1}(\rho)$ gives the derivative
+of the imprimitive function, with multiplicity $|H_{\mathfrak f}|$
+in the lift to $G$. A removed Euler factor contributes
+$1-\chi^{-1}(F_{\mathfrak p})$ when unramified and one otherwise.
+These are exactly the evaluations of the factors in $B_{\mathfrak f}$.
+
+Every odd character occurs at its conductor, whose finite part
+is among the eleven moduli since the real place ramifies there.
+At this modulus $\chi(B_{\mathfrak f})=|H_{\mathfrak f}|$.
+Thus $\Lambda$ has full rank. By \eqref{eq:stark4} the Stark
+logarithm lattice is the image of $\Lambda$ under the real
+linear map diagonal in character coordinates with eigenvalues
+$-L'(0,\chi^{-1})$. Its covolume, with $R$ of volume one, is
+\[
+   \operatorname{covol}(\Lambda)\frac{h_M R_M}{h_{M^+} R_{M^+}} .
+\]
+The same linear map computes the ranks of the separate levels.
+
+\paragraph{Allowing every smoothing.}
+Let $\mathfrak j=(2,[g]-1:g\in G)$ in $R$.
+By \cite[Theorem 11]{Higher} and Theorem~\ref{th:main4},
+\[
+  G_{\mathfrak a,\mathfrak f}(1)^2
+    =\epsilon_{\mathfrak f}(1)^{p-\sigma_{\mathfrak a}} .
+\]
+The logarithm lattice for all smoothed values therefore comes
+from $\tfrac12\mathfrak j\Lambda$ under the same linear map.
+Indeed any lift of $\sigma_{\mathfrak a}$ to $G$ gives the same
+product with $B_{\mathfrak f}$ and $p$ is odd. Conversely the
+two ray-trivial primes give $2$ in the ideal of smoothing
+operators. The primes of norms $11,17,23$ in
+Section~\ref{sec:inertia4} then give $[g]-1$ for three generators,
+hence for all $g$ by the product rule.
+
+\paragraph{The two integer matrices.}
+We give the finite calculation in \path{stark_index4.py}.
+Use the image of the $p$-component of the residue group for
+$I_{\mathfrak p_p}$ and the product of the omitted inertia
+groups for $H_{\mathfrak f}$. To lift Frobenius, reduce the
+following positive generator at the other primes and put
+one in its own residue component.
+\[
+\begin{array}{c|cccc}
+ p&5&7&19&37\\\hline
+ b&1+\beta^2&-1+2\beta^2&2+\beta^2&-2+3\beta\\
+ F_{\mathfrak p_p}&(-1,1206)&(-1,331)&(1,356)&(1,411)
+\end{array}
+\]
+Take one translate of $216 B_{\mathfrak f}$ per coset of
+$H_{\mathfrak f}\langle c_0\rangle$. These rows are integral.
+The two rank rows refer to the current level
+alone and to the union through that level, respectively.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ N\mathfrak f&19&35&95&133&259&665&703&1295&3515&4921&24605\\\hline
+ \text{rows}&1&1&1&3&3&6&9&12&36&54&216\\
+ \text{rank}&1&1&1&3&3&6&8&11&35&50&209\\
+ \text{cumulative rank}&1&2&2&4&7&9&17&25&52&92&216
+\end{array}
+\]
+The $342$ rows have Hermite basis $D$ of absolute determinant
+$8\cdot216^{216}$. Stack the rows of $2D$ and the differences
+between each row of $D$ and its translates by the two coordinate
+generators of $C_6\times C_{36}$. The remaining generator $c_0$
+acts by $-1$. The new Hermite basis has absolute determinant
+$32|\det D|$. Thus
+\[
+ \operatorname{covol}(\Lambda)=8,\qquad
+ [\Lambda:\mathfrak j\Lambda]=32,\qquad
+ [\tfrac12\mathfrak j\Lambda:\Lambda]=2^{211}.
+\]
+
+\paragraph{The regulator comparison.}
+In the regulator of $M$ omit one row over the real place of $K$.
+For units of $M^+$ the $215$ remaining rows over that place
+are doubled. For relative units those rows vanish. The other
+rows come in $216$ pairs $(A,B),(A,-B)$ for the fixed and
+relative units respectively. Subtract the first row of each
+pair from the second. The regulator for the combined subgroup
+is thus $2^{215+216}R_{M^+}$ times the covolume of the relative
+logarithms. One may use a basis of the logarithm lattice here,
+since the only relative units in $E_{M^+}$ are $\pm1$ and the
+relative logarithm has exactly this kernel by Dirichlet's theorem.
+Dividing by $R_M$ gives the asserted indices, all torsion being
+in $E_{M^+}$. The square identity gives exponent dividing two
+for the quotient, proving its structure.
+\end{proof}
+
+The index formulas do not require the numerical class numbers
+of the two fields. One can also work without adjoining the
+units of the fixed field, provided one keeps track of signs.
+
+\begin{theorem}\label{th:two4}
+Let $S_\Gamma$ and $T_{\rm St}$ be the groups generated by the
+smoothed values and by the indicated Stark units, respectively,
+over all eleven moduli, without adjoining $E_{M^+}$. Then
+\[
+ S_\Gamma/T_{\rm St}\simeq(\Z/2)^{212}.
+\]
+The two auxiliary ideals $(1+2\beta^2)$ and $(4+\beta^2)$,
+of norms $17$ and $101$, suffice to generate $S_\Gamma$ using
+all classes. No single auxiliary prime suffices.
+\end{theorem}
+
+\begin{proof}
+First work with the logarithm lattice. Write $a=[(1,431)]$
+and $b=[(1,51)]$ in $R$. The Artin classes for these two
+ideals have images $a,-b$ by Theorem~\ref{th:inertia4}.
+Their smoothing operators generate the ideal
+$\mathfrak k=(17-a,101+b)$. In $R$ we have $b^{12}=a^9 b^3=1$.
+Reducing modulo $\mathfrak k$ therefore gives
+\[
+     \gcd(101^{12}-1,17^9\,101^3+1)=2\in\mathfrak k .
+\]
+Thus $2\Lambda\subseteq\mathfrak k\Lambda
+\subseteq\mathfrak j\Lambda$. To check the second inclusion is
+equality, take the row basis $D$ of the preceding proof.
+For $r=431,51$ let $P_r$ act on row coordinates by translating
+the basis elements by $(1,r)$. Stack the two integral matrices
+$D(P_r-1)D^{-1}$ and reduce modulo two. The rank is $211$ by
+\path{stark_index4.py}, equal to the dimension of
+$\mathfrak j\Lambda/2\Lambda$. This proves equality.
+
+At $\mathfrak q$ the two values for the identity class are
+$-Y^{-8}$ and $Y^{-51}$, respectively, with $Y=X^2/\lambda$
+as in \cite[Section 9]{Sextic}. Indeed $\beta$ reduces to $5$
+and $20$, a nonsquare modulo $17$ and a square modulo $101$.
+Raising the first value to $51$ and the second to $-8$ and
+multiplying gives $-1$. The logarithm comparison now proves
+generation including signs.
+
+For a single prime away from $\mathfrak D$ the image of its
+operator on $\Lambda/2\Lambda$ has dimension at most $210$.
+Indeed modulo two it is translation by $(1,r)$ minus the identity.
+On the rational space the latter difference has kernel dimension
+$216/\operatorname{ord}(r)\ge6$ by the regular action, and rank
+cannot increase under reduction in the lattice basis. A prime
+dividing $\mathfrak D$ is allowed only at levels omitting that
+prime. All those values lie in its inertia fixed field, a proper
+subfield of $M$, whereas a full-level value generates $M$.
+
+Finally $-1\notin T_{\rm St}$. All its indicated generators
+except at $\mathfrak q$ are squares in $M$, by the single-period
+formulas including \cite[Section 9]{Sextic} at norm $133$.
+At $\mathfrak q$ the generators are up to sign $Y^{\pm1}$, so
+their square classes are those of $\pm\beta$. Neither $\beta$
+nor $-\beta$ is a square in $M$. Indeed $2$ is inert in $K$
+and unramified in $M$. At any prime above it the only possible
+residue of a square root is $\beta^4$, so its square must be
+$\beta^8$ modulo four in the local ring. But
+$\beta^8=2\beta^2+3\beta+2$ differs from both $\pm\beta$
+modulo four since $1,\beta,\beta^2$ are independent modulo two.
+A product using an odd total exponent at $\mathfrak q$ therefore
+cannot be $-1$. With even total exponent, the common sign at
+$\mathfrak q$ cancels and the product is a square, also impossible
+since $i\notin M$. The kernel on passing from $S_\Gamma/T_{\rm St}$
+to $E_\Gamma/E_{\rm St}$ thus has order two. Since
+$S_\Gamma^2\subseteq T_{\rm St}$, Theorem~\ref{th:index4}
+gives the claimed structure.
+\end{proof}
+
+\section{Reproducing the calculations}\label{sec:replay4}
+
+From the companion directory with Python 3.11 and
+\texttt{python-flint} 0.9.0, run
+\begin{verbatim}
+python3 -IBO phase45.py 4
+python3 -IBO phase45.py 5
+python3 -BO resolvents4.py
+python3 -BO inertia4.py
+python3 -BO pure4.py
+python3 -BO stark_index4.py
+\end{verbatim}
+The first two runs use only integer arithmetic. The period-five
+calculation stops at Proposition~\ref{pr:phase45}. The next
+three scripts recompute their analytic inputs using \path{units4.py}
+and \path{orbit45.py}. They verify the resolvent and polynomial
+certificates, the invariant sums and label separation, and the
+pure unit and branch calculations. The last script uses only
+rational and integer arithmetic for the two lattices. All checks
+are active under \texttt{-O}.
+
+For the differential and trace inputs, replay the instructions
+in \cite{Higher}, including the period-four Jacobian. The finite
+calculations here rely on the mathematical arguments in this
+paper and the cited companions. These proofs await independent
+review and are outside the Lean development.
+
+\begin{thebibliography}{9}
+\bibitem{BCG} N.~Bergeron, P.~Charollois and L.~E.~Garc\'ia,
+\href{https://arxiv.org/abs/2311.04110}{Elliptic units for complex cubic fields}.
+\bibitem{Gray} T.~Gray,
+\href{https://arxiv.org/abs/2610.10365}{Cocycle relations and elliptic gamma values}.
+\bibitem{Base} Paper~14 companion, \emph{Elliptic gamma units
+for a ray class field of the cubic field of discriminant $-31$},
+\path{cubic_gamma_value.tex}.
+\bibitem{Sextic} Paper~14 companion, \emph{Elliptic gamma units
+for a cyclic sextic ray class field over the cubic field of
+discriminant $-23$}, \path{sextic_gamma_units.tex}.
+\bibitem{Three} Paper~14 companion, \emph{Elliptic gamma units
+in a ray class field of degree seventy-two}, \path{period_three_units.tex}.
+\bibitem{Zhang} R.~Zhang,
+\href{https://arxiv.org/abs/2611.33349}{Stark units and cyclotomic
+Iwasawa theory over complex cubic fields}.
+\bibitem{Cyclic} Paper~14 companion, \emph{Cyclic traces of elliptic
+gamma products over the cubic field of discriminant $-23$},
+\path{cyclic_gamma_traces.tex}.
+\bibitem{Higher} Paper~14 companion, \emph{Algebraicity of elliptic
+gamma values at seventeen cubic ray moduli},
+\path{higher_gamma_traces.tex}.
+\bibitem{Wall} Paper~14 companion, \emph{Removing the auxiliary
+prime from cubic elliptic gamma products}, \path{wall_units.tex}.
+\end{thebibliography}
+\end{document}

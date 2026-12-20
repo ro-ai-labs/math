@@ -4,6 +4,29 @@
 
 This directory is a self-contained source package (zero source-level dependencies on any other paper in this repository) for explicit class field theory over noncyclotomic complex cubic fields ($r_1 = 1, r_2 = 1$).
 
+## Elliptic gamma units at period four
+
+[Elliptic gamma units in a cubic ray field of relative degree 432](companions/period_four_units.pdf) · [LaTeX source](companions/period_four_units.tex)
+
+For the cubic field of discriminant $-23$, [Theorem 1](companions/period_four_units.pdf#page=1) proposes a proof of the Bergeron–Charollois–García unit and reciprocity conjecture at eleven finite moduli. These are all the divisors of $(\beta^{36}-1)$ with totally complex narrow ray field, where $\beta^3=\beta+1$. The norms 19 and 133 overlap the sextic calculation. The nine additional moduli account for 676 ray classes.
+
+* [Sections 3–5](companions/period_four_units.pdf#page=5) recover the units from products of two and three Fourier coefficients. Two Frobenius calculations give all 432 automorphisms. Integral traces and a certified inverse Jacobian identify the units with the analytic values.
+* [Sections 6–7](companions/period_four_units.pdf#page=11) treat the divisors without the prime over 19, including the cube root at norm 35. Every nonzero integer power of an individual smoothed value generates the corresponding field. At norm 24,605 the degrees over $\mathbb Q$ are 1,296 for the value and 559,872 for its squared absolute value.
+* [Theorems 9 and 10](companions/period_four_units.pdf#page=18) give rank 209 for the Stark units of the largest modulus alone and 216 across all eleven. They compute unit indices in terms of a class number ratio. The two auxiliary ideals of norms 17 and 101 specified there generate the entire subgroup of smoothed values as the classes and moduli vary. One auxiliary prime cannot suffice.
+
+This is a research draft. The proofs use the earlier companions below and await external review. They are outside Lean. The finite checks use Python 3.11 and python-flint 0.9.0. From this directory run
+
+~~~bash
+python3 -IBO companions/phase45.py 4
+python3 -IBO companions/phase45.py 5
+python3 -BO companions/resolvents4.py
+python3 -BO companions/inertia4.py
+python3 -BO companions/pure4.py
+python3 -BO companions/stark_index4.py
+~~~
+
+The first two runs print the phase corrections, including those for period five. The next three use [units4.py](companions/units4.py) for analytic inputs and candidate reconstruction. The last uses exact arithmetic for ranks, lattice indices and the two-prime test. The differential and trace checks are in the next section.
+
 ## Algebraicity at periods four and five
 
 [Algebraicity of elliptic gamma values at seventeen cubic ray moduli](companions/higher_gamma_traces.pdf) · [LaTeX source](companions/higher_gamma_traces.tex)
@@ -14,7 +37,7 @@ For the complex cubic field of discriminant $-23$, [Theorem 1](companions/higher
 * [Lemma 7 and Theorem 8](companions/higher_gamma_traces.pdf#page=10) use 6,678 pairs of six-element sets. They certify nonsingular systems of 322 and 3,306 equations at periods four and five. A simple isolated solution gives algebraicity without identifying its minimal polynomial.
 * [Proposition 10 and Theorem 11](companions/higher_gamma_traces.pdf#page=13) give explicit powers in a common number field and remove the auxiliary prime. [Proposition 12](companions/higher_gamma_traces.pdf#page=14) gives distribution relations for the complex values themselves.
 
-The general unit property, membership in the predicted ray fields and Artin action remain open for these new examples. The draft uses the earlier contour and gamma unit proofs below. Those arguments and the deductions here await external review and are outside Lean.
+The period-four companion above addresses 11 of the 17 moduli. For the six remaining period-five moduli the unit property, membership in the predicted ray fields and Artin action remain open here. The draft uses the earlier contour and gamma unit proofs below. Those arguments and the deductions here await external review and are outside Lean.
 
 From this directory with Python 3.11, python-flint 0.9.0, NumPy, SciPy and g++ with OpenMP run
 

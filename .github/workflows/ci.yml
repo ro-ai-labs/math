@@ -37,6 +37,15 @@ jobs:
           python3 -BO orbit45.py
           python3 -BO verify_rank_six.py
           python3 -BO verify_many_traces.py --five
+      - name: Check period-four units, Artin action and Stark indices
+        working-directory: preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions
+        run: |
+          python3 -IBO phase45.py 4 > "$RUNNER_TEMP/phase4.txt"
+          python3 -IBO phase45.py 5 > "$RUNNER_TEMP/phase5.txt"
+          python3 -BO resolvents4.py
+          python3 -BO inertia4.py
+          python3 -BO pure4.py
+          python3 -BO stark_index4.py
 
   metadata-and-python:
     name: Python Suite, Checksums & Comparator Spec
