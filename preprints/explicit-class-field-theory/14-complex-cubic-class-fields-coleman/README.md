@@ -1,8 +1,64 @@
-# Paper 14 — Phase-Free Reconstruction, Elliptic Gamma Reciprocity, and Norm-Compatible Units over Noncyclotomic Complex Cubic Fields
+# Paper 14 — Phase-Free Reconstruction, Elliptic Gamma Products, and Norm-Compatible Units over Noncyclotomic Complex Cubic Fields
 
-**Attribution:** Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3.
+**Author:** Mihai Cvasnievschi  
+*AI-assistance disclosure:* Gemini 4 Neon and OpenAI GPT Astra 6.3 assisted with symbolic and numerical computations, Lean formalization, verification scripts, and manuscript drafting; the author takes full responsibility for all proofs, computations, and claims.
 
-This directory is a self-contained source package (zero source-level dependencies on any other paper in this repository) for explicit class field theory over noncyclotomic complex cubic fields ($r_1 = 1, r_2 = 1$).
+This directory is a self-contained source package (zero source-level dependencies on any other paper in this repository) for explicit class field theory over noncyclotomic complex cubic fields ($r_1 = 1, r_2 = 1$). The base-layer ($R = 1$) complex elliptic gamma evaluation and reciprocity proof for $D = -31$, $\mathfrak{q} = (11, \theta - 9)$ has been audited and promoted to the standalone manuscript **[Paper 23](../23-elliptic-gamma-units-discriminant-31/README.md)**.
+
+## Paper 14 Contents
+
+- `complex_cubic_class_fields_coleman.tex` / `.pdf` — Revised manuscript (`Mihai Cvasnievschi`, with self-contained proof of Theorem 3.3, conditional Corollary 3.6 resting on Paper 23, and Appendix A reproducibility details).
+- `requirements.txt` — Pinned Python dependency (`python-flint==0.9.0`, Python 3.10+).
+- `src/` — Standalone verification suite:
+  - `hecke_lfun_engine.py` — Numerical inverse-Mellin approximate functional equation engine using Miller's backward ODE table (`x f''' + f'' + 2f = 0`) and class-number-1 complex cubic Dirichlet coefficient builder.
+  - `verify_deg162_and_coleman41.py` — Exact two-prime group-ring Bézout identity mod $X^{27}-1$, degree-162 decompression (`SHA-256`), Pell identity, exact $V_3 \sigma^9(V_3)\sigma^{18}(V_3) = V_2$ and $N_{H_3/H_2}(A_3) = A_2$, unconditional degree-162 certificate mod `9397`, and exact 41-term Coleman interpolation over $\mathbb{Z}_3[i][y]$ (checking valuation thresholds at mod $3, 9, 27, 81$ and residuals mod $3^{36}$).
+  - `verify_bcg_elliptic_gamma.py` — Direct 180-digit FLINT ball-arithmetic Bergeron–Charollois–García (BCG) elliptic gamma evaluation (retaining interval radii and explicit rigorous Fourier tail bounds) for $\mathfrak{a}_{13}, \mathfrak{a}_{17}$ across $R \in \{1, 9, 27, 81\}$ (degrees 6, 18, 54, 162), two-prime unsmoothed complex-phase verification ($\le 1.03\times 10^{-152}$ at $R=81$ on fresh runs), independent degree-162 reconstruction from pure real BCG logarithms without accessing the reference coefficient table or invoking its decompressor, and Miller-ODE cross-check of 9 primitive conductor-81 Hecke $L'(0, \chi\psi_{27}^k)$ twists (mod conjugation, with independent $t = 0.97$ third split).
+  - `verify_inert3_and_twists.py` — Numerical base $L'(0)$ checks (with $t = 0.97$ third split) for $D = -23$ ($\mathfrak{q}_{19}, \mathfrak{q}_{43}, \mathfrak{q}_{59}$) and $D = -44$ ($\mathfrak{q}_{43}$), exact $\log_3 v \in \mathbb{Q}_{27}$ at $\mathfrak{q}_{59}$, local Coleman integrality and Frobenius augmentation $(2+\beta+\beta^2)d' \bmod 3$ at $D = -23, \mathfrak{q}_{19}$, and numerical character tests for the four real quadratic twists $D' \in \{5, 8, 12, 13\}$ over $D = -31$.
+  - `verify_supplement.py` — Exact lower-layer Pell, norm, and split-prime generation certificates ($m = 3, 9$ for $D = -31$ mod `4447`, `8101` and $D = -23$ mod `15733`, `17443`), cosine-basis height reduction check ($65 \to 16$ digits), Artin shift and $R = 243$ Bézout check, all-layers coprimality and explicit $R = 243$ split-prime witness $q_4 = 30133$, exact $D = -23$ ($\mathfrak{q}_{19}, \mathfrak{q}_{43}$) unit checks, and (under `--full`) 660-bit signed Fourier comparisons for $D = -23, \mathfrak{q}_{19}$ through $R = 27$ ($\le 7.60 \times 10^{-203}$).
+  - `verify_paper14.py` — Master Python verification harness (`--fast` / default, and `--full`).
+  - `verify_hecke_pari.gp` — Independent native PARI/GP (`2.13.3`) cross-check of base/tower class numbers, algebraic decompression/Pell/norm checks, and all 14 Hecke $L$-derivatives ($R=1,9,27,81$, 39 conjugates) to $\le 1.49 \times 10^{-54}$.
+  - `cuda_bcg_verify.cu` — Standalone C++/CUDA (`sm_89`) double-double ($\sim 31$-digit) verifier independently recomputing all 4 BCG complex-phase layers ($R \in \{1,9,27,81\}$, $3{,}149{,}280$ factors at $R=81$) to $\le 7.45 \times 10^{-25}$ on an RTX 4090 with zero shared Python/FLINT code.
+- `lean/` — Standalone Lean 4.36.0 + Mathlib package (`Paper14`, 8 modules checking finite computational certificates and abstract algebraic/cohomological lemmas; no main theorem of the paper is formalized as stated). Note: `lakefile.toml` points `packagesDir` to the repository's shared pinned Mathlib checkout (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) for offline builds.
+- `results/` — Machine-generated 180-digit interval verification outputs (`bcg_deg162_summary.json`, `bcg_R81_logs.json`). Replaying the serialized `R=81` interval cache via `--reuse-R81-logs` yields a slightly wider maximum relative enclosure (`<= 1.874e-152`) due to outward interval serialization; Table 1 (`<= 1.03e-152`) comes from the fresh in-memory run before serialization.
+
+## Reproducing Paper 14 Checks
+
+```bash
+# Fast Python verification (~14s): exact degree-162/lower-layer algebra, split-prime certificates,
+# 41-term Coleman interpolation, 180-digit interval BCG complex phases through R=27 (deg 54),
+# inert-at-3 base L-values & local Coleman integrality, and four quadratic twists:
+python3 -B preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/src/verify_paper14.py --fast
+
+# Full Python verification (~5m on 15 cores): adds 660-bit D=-23 signed Fourier checks through R=27,
+# fresh recomputation of all 3,149,280 180-digit interval R=81 BCG factors, independent
+# degree-162 reconstruction, and numerical conductor-81 Miller-ODE Hecke L-derivative cross-checks:
+python3 -B preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/src/verify_paper14.py --full
+
+# Independent native PARI/GP 2.13.3 Hecke L-derivative cross-check (~88s, deg 6..162):
+gp -fq -s 512M preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/src/verify_hecke_pari.gp
+
+# Independent RTX 4090 CUDA double-double BCG verifier (~2.9s across R=1,9,27,81):
+nvcc -O3 -arch=sm_89 preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/src/cuda_bcg_verify.cu -o /tmp/cuda_bcg_verify && /tmp/cuda_bcg_verify
+
+# Lean 4 kernel build and local axiom + signature-stability audit:
+lake --dir preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/lean build
+lake --dir preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/lean env lean \
+  preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/lean/scripts/Audit.lean
+```
+
+Verbatim output of `Audit.lean` (pinned Mathlib commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, zero `sorry`, zero `native_decide`):
+
+```text
+AUDIT PASS: 65/65 explicit named theorems verified (20 typed signature guards).
+140 namespace theorem declarations and 310 imported Paper14 declarations checked.
+No axioms outside [propext, Classical.choice, Quot.sound].
+```
+
+---
+
+## Companion Research Drafts
+
+The `companions/` directory contains 73 companion research drafts extending these methods across higher periods and related moduli (the discriminant `-31` base evaluation draft `cubic_gamma_value.tex` has also been audited and issued as standalone [Paper 23](../23-elliptic-gamma-units-discriminant-31/README.md)).
 
 ## How many factors does a reciprocal unit orbit need?
 
@@ -1246,37 +1302,4 @@ python3 -B companions/verify_rank81_index.py
 python3 -B companions/verify_metric_log_rigidity.py
 python3 -B companions/verify_metric_samples.py
 gp -fq companions/verify_metric_units.gp
-```
-
-## Contents
-
-- `complex_cubic_class_fields_coleman.tex` / `.pdf` — Complete preprint manuscript.
-- `requirements.txt` — Pinned Python dependency (`python-flint==0.9.0`, Python 3.10+).
-- `src/` — Standalone Python + `python-flint 0.9.0` verification suite (zero PARI/GP dependency):
-  - `hecke_lfun_engine.py` — Numerical inverse-Mellin approximate functional equation engine using Miller's backward ODE table (`x f''' + f'' + 2f = 0`) and class-number-1 complex cubic Dirichlet coefficient builder.
-  - `verify_deg162_and_coleman41.py` — Exact two-prime group-ring Bézout identity mod $X^{27}-1$, degree-162 decompression (`SHA-256`), Pell anti-unit identity, exact $V_3 \sigma^9(V_3)\sigma^{18}(V_3) = V_2$ and $N_{H_3/H_2}(A_3) = A_2$, unconditional degree-162 certificate mod `9397`, and exact 41-term Coleman interpolation over $\mathbb{Z}_3[i][\lambda]$ (checking valuation thresholds at mod $3, 9, 27, 81$ and residuals mod $3^{36}$).
-  - `verify_bcg_elliptic_gamma.py` — Direct 180-digit FLINT ball-arithmetic Bergeron–Charollois–García (BCG) elliptic gamma evaluation (retaining interval radii and explicit rigorous Fourier tail bounds) for $\mathfrak{a}_{13}, \mathfrak{a}_{17}$ across $R \in \{1, 9, 27, 81\}$ (degrees 6, 18, 54, 162), two-prime unsmoothed complex-phase verification ($\le 1.03\times 10^{-152}$ at $R=81$ on fresh runs), independent degree-162 reconstruction from pure real BCG metrics without accessing the reference coefficient table or invoking its decompressor (`0.0081s` LLL), and independent numerical cross-check of the 9 primitive conductor-81 Hecke $L'(0, \chi\psi_{27}^k)$ twists (mod conjugation, with independent $t = 0.97$ third split).
-  - `verify_inert3_and_twists.py` — Numerical base $L'(0)$ checks (with $t = 0.97$ third split) for $D = -23$ ($\mathfrak{q}_{19}, \mathfrak{q}_{43}, \mathfrak{q}_{59}$) and $D = -44$ ($\mathfrak{q}_{43}$), exact $\log_3 v \in \mathbb{Q}_{27}$ at $\mathfrak{q}_{59}$, local Coleman integrality and corrected Frobenius augmentation $(2+\beta+\beta^2)d' \bmod 3$ at $D = -23, \mathfrak{q}_{19}$, and numerical character tests for the four real quadratic twists $D' \in \{5, 8, 12, 13\}$ over $D = -31$.
-  - `verify_supplement.py` — Exact lower-layer Pell, norm, and split-prime generation certificates ($m = 3, 9$ for $D = -31$ mod `4447`, `8101` and $D = -23$ mod `15733`, `17443`), exact cosine-basis height reduction check ($65 \to 16$ digits), Artin shift and $R = 243$ Bézout check, all-layers coprimality & explicit $R = 243$ split-prime witness $q_4 = 30133$ with closed-form Bézout identity mod $X^{81} - 1$, exact $D = -23$ ($\mathfrak{q}_{19}, \mathfrak{q}_{43}$) anti-unit and discriminant checks, and (under `--full`) 660-bit signed Fourier comparisons for $D = -23, \mathfrak{q}_{19}$ through $R = 27$ ($\le 7.60 \times 10^{-203}$).
-  - `verify_paper14.py` — Master verification harness (`--fast` / default, and `--full`).
-- `lean/` — Standalone Lean 4.36.0 + Mathlib formalization (`Paper14`, 8 modules, **65 explicit named theorems**, **20 typed signature guards across all 8 modules**, **140 namespace theorem declarations**, **310 imported declarations**, zero `sorry`, zero `native_decide`, no axioms outside `[propext, Classical.choice, Quot.sound]`, locally audited by `lean/scripts/Audit.lean`). Note: `lakefile.toml` points `packagesDir` to the repository's shared pinned Mathlib checkout (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) for offline builds; for an external release, remove `packagesDir` and regenerate the manifest cleanly without `.lake/package-overrides.json`.
-- `results/` — Machine-generated 180-digit interval verification outputs (`bcg_deg162_summary.json`, `bcg_R81_logs.json`). Note: replaying the serialized `R=81` interval cache via `--reuse-R81-logs` yields a slightly wider maximum relative enclosure (`<= 1.874e-152`) due to outward interval serialization; the Table 1 values (`<= 1.03e-152`) come from the fresh in-memory calculation before disk serialization.
-
-## Reproducing the Checks
-
-```bash
-# Fast verification (~14s): exact degree-162/lower-layer algebra, split-prime certificates,
-# 41-term Coleman interpolation, 180-digit interval BCG complex phases through R=27 (deg 54),
-# inert-at-3 base L-values & local Coleman integrality, and four quadratic twists:
-python3 -B preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/src/verify_paper14.py --fast
-
-# Full verification (~5m on 15 cores): adds 660-bit D=-23 signed Fourier checks through R=27,
-# fresh recomputation of all 3,149,280 180-digit interval R=81 BCG factors, independent
-# degree-162 reconstruction, and numerical conductor-81 Hecke L-derivative cross-checks:
-python3 -B preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/src/verify_paper14.py --full
-
-# Lean 4 kernel build and local axiom + signature-stability audit:
-lake --dir preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/lean build
-lake --dir preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/lean env lean \
-  preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/lean/scripts/Audit.lean
 ```
