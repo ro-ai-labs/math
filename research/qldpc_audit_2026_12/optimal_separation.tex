@@ -1,0 +1,157 @@
+\subsection{The two minima cannot be attained together}\label{sec:gate-separation}
+
+\noindent\textbf{Claim.}
+Every pattern of $6m+12r$ gates in the model of
+Theorem~\ref{thm:local-gate-cost} has a qubit in at least
+four gates. In particular four layers are necessary and
+sufficient at the minimum count.
+
+\begin{proof}
+Equality in the counting bound forces exactly one gate of each
+of the six different-direction assignments per cube. Every
+other gate has two horizontal inputs with the same fixed label
+$s\in\{r-1,D-1\}$ and one base input. Call an interval
+\emph{nonfixed} if its horizontal label is neither of these.
+No extra gate can lie in a cube over a nonfixed interval.
+
+\paragraph{Which vertex tests are local?}
+Insert the coboundaries of three vertex indicators into the
+physical tensor. The result is zero. A gate contributes one
+exactly when each edge is incident to the specified vertex
+in its slot. In local coordinates on a cube, a triple of
+vertices spans an axis if it takes both values in that
+coordinate. For a cube over a nonfixed interval, a triple
+spanning all three axes belongs only to that cube. A triple
+spanning the horizontal axis and just one base axis belongs
+to the two cubes sharing that face, both nonfixed.
+
+Here is the lift detail. With one vertex lift fixed, relative
+base displacements inside a cube have coordinates in
+$\{-1,0,1\}$. Their possible differences are periods with
+both coordinates bounded by two. For $r>2$ this forces
+uniqueness. For $r=2$ the only ambiguity is a displacement
+between diagonally opposite base corners, changed to the
+opposite displacement by a period $(\pm2,\pm2)$. Three
+distinct projected corners determine their relative lifts
+by adjacent steps. If only two opposite corners occur,
+changing the relative lift reflects the horizontal labels
+of the vertices at one corner by $x\mapsto -x-1$.
+This reflection sends a nonfixed interval to a disjoint
+one, since a shared endpoint would force the reflection
+to exchange the two endpoints and fix the interval.
+If one corner uses both horizontal endpoints, keep it fixed.
+The reflected vertices at the other corner cannot be in
+that interval. Otherwise the two corners use opposite
+endpoints, which after reflection of one are distinct of
+the same parity and hence cannot be adjacent. Thus the
+ambiguity gives no other cube. Once the base lift is fixed,
+the horizontal interval is unique since $D\ge4$.
+This proves the locality assertions, including repeated
+vertices in the test.
+
+\paragraph{A classification on one cube.}
+On each nonfixed cube the six gates are determined by three
+orders of the slots, one per axis. In a gate with slot $t$
+assigned the edge parallel to a given axis, the other slots'
+edges have coordinate zero on that axis if they precede $t$
+in its order, and one if they follow $t$.
+
+To prove this, describe an ordered triple of vertices by its
+three words of length three, one word per axis, with bits in
+slot order. In each axis a gate allows a pair of words differing
+in the slot assigned to that axis. The other two bits are fixed.
+This pair is an edge of the three-dimensional bit cube.
+Restrict to the six nonconstant words by deleting $000$ and
+$111$. Each edge leaves a singleton or an adjacent pair.
+Either determines the original edge, hence the assigned slot.
+Indeed a word of weight one has only $000$ as a constant
+neighbor, and a word of weight two has only $111$.
+Write the indicator vectors of the three restricted sets
+of a gate as $X,Y,Z\in\F^6$. The spanning vertex tests say
+\[
+                       \sum_{\rm gates} X\otimes Y\otimes Z=0.
+\]
+
+Fix a word in the first axis used by some gate. The sum of
+$Y\otimes Z$ over the gates using this word is zero.
+These rank-one matrices are distinct, since their two factors
+determine two assigned slots and thus the entire direction
+assignment. There must be at least four summands. In fact if
+three distinct rank-one matrices sum to zero, the first two
+have a common left or right factor, since otherwise their sum
+has rank two. Over $\F$ the third has that same factor as
+well. But each slot occurs just twice for any given axis.
+
+There are at most twelve occurrences of words on the first
+axis, so at most three distinct words occur. If there are
+three, each gate must contribute an adjacent pair. The six
+nonconstant words induce a hexagon. Among any three vertices
+some vertex has at most one neighbor in the set. It can
+therefore occur at most twice, since the incident edge fixes
+a slot. This contradicts the lower bound of four.
+
+A single word or two nonadjacent words would allow only
+singleton restrictions and thus at most two assigned slots.
+So there are exactly two adjacent words. Their edge and the
+two edges to the deleted vertices form a path from $111$ to
+$000$ changing each bit once. All three labels occur, forcing
+each gate to use the step with its assigned label. The order
+of these steps is precisely the order in the claim. Repeating
+the argument on each axis proves the classification.
+The standalone \path{verify_separation.py} independently
+matches the signatures of the first three direction assignments
+against the last three. It finds exactly $6^3=216$ patterns.
+
+\paragraph{A face determines the horizontal order.}
+In one axis, write the three vertex bits in that axis's
+slot order. For each possible active slot form the bit
+indicating whether the other two coordinates follow the
+order rule. These three indicators, indexed in the original
+slots, form a vector in $\F^3$. For a constant word this is
+a unit vector. For a nonconstant word it is zero except
+on $011$ and $001$ in the given order, where it is supported
+on the first two or the last two slots respectively.
+These facts follow by checking the two endpoints of each
+step of the path $111,011,001,000$.
+
+The six-gate evaluation on the vertex triple is the determinant
+of the three axis vectors, by expansion over assignments in
+characteristic two. On triples spanning a face, one vector
+is a unit vector. The determinant is one precisely when the
+other two are nonzero and distinct, since two distinct vectors
+of weight two span the even-weight plane. Hence, on a face
+containing the horizontal direction, the horizontal words
+occurring in nonzero evaluations are exactly the two words
+just described. Each can be paired with at least one of the
+other axis's two choices. Together they recover the horizontal
+order, since the zero of the weight-two word is its first
+slot and the one of the weight-one word is its last slot.
+
+On a shared face the two evaluations must agree, by the
+vertex test and locality. Thus the horizontal order is
+transported along both base directions. Reversing the
+horizontal coordinate complements the two words, which
+reverses the recovered order. For each nonfixed horizontal
+label the order is independent of $j$ and of $i$ by transport
+along $w$ and the non-wrap steps of $v$. At the reflected
+label the order is reversed by transport across the wrap.
+
+\paragraph{The incidence obstruction.}
+Fix $s=r-1$. Its two neighboring intervals $s-1,s+1$
+are nonfixed and are exchanged by reflection. Take the slot
+which is last in the horizontal order at the left neighbor,
+so it is first at the right neighbor. In that block count
+the $v$- and $w$-edges starting in horizontal columns $s,s+1$.
+There are $4b$ such qubits. The pair of columns is preserved
+by reflection, so the count also applies above the wrap.
+
+In each cube of the left neighbor the four assignments
+putting a base edge in this slot place it at the right
+endpoint of the horizontal interval. At the right neighbor
+they place it at the left endpoint. Thus the two neighbors
+use $8b$ incidences on the counted qubits. The fixed interval
+itself adds $4b$ more, exhausting the three-layer capacity.
+Yet the contraction with $F_s$ in the other two slots
+requires at least $D$ further gates on these same qubits.
+This proves the claim.
+\end{proof}

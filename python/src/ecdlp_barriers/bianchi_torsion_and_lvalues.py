@@ -1,13 +1,7 @@
-"""Paper 5 (v3.3.0): Torsion Bianchi Cohomology Generation by Pure-Integer Sczech
-Eisenstein Cup Products, Mod-q Bar-Resolution Hecke Spectra, Two-Prime Absolute
-Irreducibility Certificates, Three-Ring Character Selection Laws, Odd-Prime Lutz
-Mordell-Weil Rank Certificates, and High-Precision K1-Bessel Bianchi L(E/K, 1).
+"""Integral cup filtrations, local symmetries and Hecke actions for Paper 05.
 
-All cohomology ranks, mod-q 2-cycles, Berkowitz characteristic polynomials, two-prime
-irreducibility certificates, representation multiplicities, and Mordell-Weil point
-multiples use 100% exact integer / finite-field / rational arithmetic (zero floats).
-Only the numerical K1-Bessel central L-value evaluations use IEEE-754 float64
-(verified via functional-equation spread across t in {1.0, 1.3, 1.7} to <= 1e-12).
+All cohomology and point calculations are exact. Numerical central values
+are diagnostics. Conditional rigorous enclosures are in bianchi_central_bounds.
 """
 from __future__ import annotations
 
@@ -21,8 +15,6 @@ import numpy as np
 from scipy.special import kn
 
 from ecdlp_barriers import bianchi_cup_products as bcp
-
-_P0 = 1_000_003
 
 
 # ==============================================================================
@@ -129,8 +121,10 @@ def certify_two_prime_abs_irreducibility(
     g2_tr: int,
     g2_det: int,
 ) -> dict[str, Any]:
-    """Certify Paper 5 Theorem 2 (Two-Prime Absolute Irreducibility Criterion over F_q-bar):
-    checks that disc(g1) is a non-square in F_q and disc(g2) is a nonzero square in F_q.
+    """Test the two discriminants in Paper 5's irreducibility criterion.
+
+    The implication assumes F_q-valued trace and determinant on the whole group.
+    The two Frobenius values alone cannot verify this hypothesis.
     """
     assert q >= 3, "Requires odd prime q"
     d1 = (g1_tr * g1_tr - 4 * g1_det) % q
@@ -142,6 +136,7 @@ def certify_two_prime_abs_irreducibility(
     sqrt_d2 = next((s for s in range(1, q) if (s * s) % q == d2), None)
     return {
         "modulus_q": q,
+        "hypothesis": "Trace and determinant take values in F_q on the entire group.",
         "g1_label": g1_label,
         "g1_tr_mod_q": g1_tr % q,
         "g1_det_mod_q": g1_det % q,
@@ -153,13 +148,140 @@ def certify_two_prime_abs_irreducibility(
         "g2_disc_mod_q": d2,
         "g2_disc_is_nonzero_square": d2_nz_sq,
         "g2_disc_sqrt": sqrt_d2,
-        "absolutely_irreducible_over_Fq_bar": bool(d1_nonsq and d2_nz_sq),
+        "two_prime_criterion_satisfied": bool(d1_nonsq and d2_nz_sq),
     }
 
 
 # ==============================================================================
 # 2. Exact Mod-q Torsion Cohomology & Sczech Cup Surjection Certifier
 # ==============================================================================
+
+def _matrix_product_mod(x, y, q):
+    a, b, c, d = x
+    e, f, g, h = y
+    return ((a*e+b*g) % q, (a*f+b*h) % q, (c*e+d*g) % q, (c*f+d*h) % q)
+
+
+def certify_gaussian_image(spec: dict) -> dict:
+    """Check the finite steps in the two large-image arguments of Paper 05.
+
+    Galois attachment, descent and unramifiedness outside S are proved in
+    the manuscript. This calculation uses only the recorded scalar actions.
+    """
+    q = spec["modulus_q"]
+    key = (tuple(spec["level"]), q)
+    if spec["ring"] != "zi" or spec["auxiliary"]["commutant_dimension"] != 1:
+        raise ValueError("A scalar Gaussian system is required")
+    records = {tuple(p["normalized_prime"]): p for p in spec["hecke_spectra"]}
+
+    def datum(pi):
+        v = records[pi]
+        t, d = v["interior_scalar_mod_q"], v["norm"] % q
+        if t is None or d == 0 or v["norm"] in (2, sum(z*z for z in spec["level"])):
+            raise ValueError("Not a good Frobenius witness")
+        return t, d
+
+    if key == ((5, 2), 3):
+        t, d = datum((-1, -2))
+        a = (0, -d % q, 1, t)
+        p = (1, 0, 0, 1)
+        for k in range(1, 5):
+            p = _matrix_product_mod(a, p, q)
+            if (p[0] == p[3] and p[1] == p[2] == 0) != (k == 4):
+                raise AssertionError("Expected projective order four")
+        if p != (2, 0, 0, 2):
+            raise AssertionError("Missing scalar generator")
+
+        # A quadratic extension unramified outside 2,3,29 is generated
+        # by a square root of a product of the five indicated S-units.
+        basis = [(0, 1), (1, 1), (3, 0), (5, 2), (5, -2)]
+        primes = [(-1, -2), (3, 2), (1, 4), (-1, 6), (-1, -6)]
+        rows = []
+        for pi in primes:
+            if datum(pi)[0] == 0:
+                raise AssertionError("A Cartan witness needs nonzero trace")
+            norm = bcp.gauss_norm(pi)
+            i = -pi[0]*pow(pi[1], -1, norm) % norm
+            if (i*i+1) % norm or any(norm % x == 0 for x in range(2, math.isqrt(norm)+1)):
+                raise AssertionError("Invalid split prime")
+            values = [pow(a+b*i, (norm-1)//2, norm) for a, b in basis]
+            if any(x not in (1, norm-1) for x in values):
+                raise AssertionError("Invalid residue symbol")
+            rows.append([int(x == norm-1) for x in values])
+        if _rank_fq(rows, 2) != len(basis):
+            raise AssertionError("A quadratic character remains possible")
+        return {"projective_order": 4, "quadratic_basis": list(map(list, basis)),
+                "nonzero_trace_primes": list(map(list, primes)), "residue_bits": rows,
+                "residue_rank": 5, "image_order": 48}
+
+    if key == ((6, 1), 5):
+        t, d = datum((3, 2))
+        u, v = datum((3, -2))
+        # Fix the nonsplit element in companion form. Exhaust the other
+        # matrix with the required trace and determinant in this same basis.
+        if (t*t-4*d) % q in {x*x % q for x in range(q)}:
+            raise AssertionError("First element is not nonsplit")
+        a = (0, -d % q, 1, t)
+        orders = Counter()
+        for b in itertools.product(range(q), repeat=4):
+            if (b[0]+b[3]) % q != u or (b[0]*b[3]-b[1]*b[2]) % q != v:
+                continue
+            seen = {(1, 0, 0, 1)}
+            todo = deque(seen)
+            while todo:
+                g = todo.popleft()
+                for h in (a, b):
+                    gh = _matrix_product_mod(g, h, q)
+                    if gh not in seen:
+                        seen.add(gh)
+                        todo.append(gh)
+            orders[len(seen)] += 1
+        if orders != {480: 30}:
+            raise AssertionError("The pair may generate a proper subgroup")
+        return {"companion_matrix": list(a), "second_trace": u, "second_determinant": v,
+                "second_matrices_checked": 30, "image_order": 480}
+
+    raise ValueError("The image tests apply only to the two specified systems")
+
+
+# Zero-based pairs in the concatenated Gaussian basis (x_0,...,x_5,y_0,...,y_5).
+_GAUSSIAN_CUP = {(4, 8): 1, (5, 9): 1, (2, 10): -1, (3, 11): -1}
+
+
+def verify_gaussian_boundary_relation() -> None:
+    """Verify both bilinear cancellations in Lemma 2.1 using only level two."""
+    cx = bcp.build_zi_bianchi_complex(None)
+
+    def periods(matrix):
+        values = [bcp._zi_weighted_base_values(matrix(m)) for m in cx["gens"]]
+        if any(z % 256 for row in values for z in row):
+            raise AssertionError("Expected integral Gaussian characters")
+        return [
+            [[sum(sign * v[g] for g, sign in word) // 256 for word in torus]
+             for torus in cx["tori"]]
+            for v in zip(*values)
+        ]
+
+    x = periods(lambda m: m)
+    if len(x) != 6 or len(cx["tori"]) != 6:
+        raise AssertionError("Expected six Gaussian characters and six base cusps")
+    for unit in ((1, 0), (0, 1)):
+        def conjugate(m):
+            (a, b), (c, d) = m
+            return ((d, bcp.gauss_neg(bcp.gauss_div_exact(c, unit))),
+                    (bcp.gauss_neg(bcp.gauss_mul(unit, b)), a))
+
+        slopes = x + periods(conjugate)
+        for cusp in range(6):
+            determinant = dot = 0
+            for (j, k), sign in _GAUSSIAN_CUP.items():
+                a, b = slopes[j][cusp]
+                c, d = slopes[k][cusp]
+                determinant += sign * (a*d - b*c)
+                dot += sign * (a*c + b*d)
+            if determinant or dot:
+                raise AssertionError(f"Nonzero Gaussian boundary at {unit}, cusp {cusp}")
+
 
 def _build_complex_and_primitive_eis(ring: str, level: tuple[int, int]):
     if ring == "zi":
@@ -179,6 +301,73 @@ def _build_complex_and_primitive_eis(ring: str, level: tuple[int, int]):
     return cx, eis_p, eval_fast, gcds
 
 
+def _cup_boundary_row(ua: list[int], ub: list[int], tori: list) -> list[int]:
+    """Ordinary cup on each oriented torus. Antisymmetrization doubles this row."""
+    row = []
+    for uw, vw in tori:
+        u1 = sum(s * ua[g] for g, s in uw)
+        v1 = sum(s * ua[g] for g, s in vw)
+        u2 = sum(s * ub[g] for g, s in uw)
+        v2 = sum(s * ub[g] for g, s in vw)
+        row.append(u1 * v2 - v1 * u2)
+    return row
+
+
+def _rank_fq(rows: list[list[int]], q: int) -> int:
+    return len(bcp.sparse_rref_mod([dict(enumerate(row)) for row in rows], q))
+
+
+def _scalar_on_boundary_kernel(
+    X: list[list[int]], boundary: list[list[int]], q: int, roots: dict[int, int]
+) -> int | None:
+    """Find a with vX = av for every row v satisfying vB = 0, if unique.
+
+    This holds iff adjoining the columns of X-aI to B preserves its rank.
+    Characteristic roots supply candidates only, including when a Jordan block
+    or a coincident boundary eigenvalue makes multiplicities inconclusive.
+    """
+    rank = _rank_fq(boundary, q)
+    if rank == len(boundary):
+        return None
+    for a in roots:
+        augmented = [b + row for b, row in zip(boundary, X, strict=True)]
+        for i, row in enumerate(augmented):
+            row[len(boundary[i]) + i] -= a
+        if _rank_fq(augmented, q) == rank:
+            return a
+    return None
+
+
+def _ordered_columns(cx, characters):
+    """Ordinary signed bar cups, including the inverse-edge correction."""
+    columns = []
+    for u, v in itertools.combinations(characters, 2):
+        col = {}
+        for j, word in enumerate(cx["rels"]):
+            s = value = 0
+            for g, sign in word:
+                if sign < 0:
+                    value += u[g]*v[g]
+                value += sign*s*v[g]
+                s += sign*u[g]
+            if value:
+                col[j] = value
+        columns.append(col)
+    return columns
+
+
+def _saturated_basis(characters):
+    from flint import fmpz_mat
+
+    y = fmpz_mat(characters).transpose()
+    rows = sorted(set(tuple(r) for r in y.tolist()))
+    r = fmpz_mat([row for row in fmpz_mat(rows).hnf().tolist() if any(row)])
+    basis, denominator = (y*r.inv()).numer_denom()
+    if denominator != 1:
+        raise AssertionError("Failed to normalize character lattice")
+    return [[int(x) for x in col] for col in basis.transpose().tolist()]
+
+
 def certify_torsion_cup_surjection(
     ring: str,
     level: tuple[int, int],
@@ -187,7 +376,7 @@ def certify_torsion_cup_surjection(
     """Certify exact H_1(Gamma, Z)[q] torsion dimensions and mod-q Sczech cup-product
     ranks (separating boundary rank drop from interior/torsion rank) for all moduli q.
     """
-    cx, eis_p, _, _ = _build_complex_and_primitive_eis(ring, level)
+    cx, eis_p, _, contents = _build_complex_and_primitive_eis(ring, level)
     ng = len(cx["gens"])
     rels = cx["rels"]
     d_eis = len(eis_p)
@@ -215,20 +404,20 @@ def certify_torsion_cup_surjection(
                 if acc:
                     row[ri] = acc
             cup_int.append(row)
-            bv: dict[int, int] = {}
-            for ti, (uw, vw) in enumerate(cx["tori"]):
-                u1 = sum(s * ua[g] for g, s in uw)
-                v1 = sum(s * ua[g] for g, s in vw)
-                u2 = sum(s * ub[g] for g, s in uw)
-                v2 = sum(s * ub[g] for g, s in vw)
-                val = u1 * v2 - v1 * u2
-                if val:
-                    bv[ti] = val
-            tori_int.append(bv)
+            tori_int.append(dict(enumerate(_cup_boundary_row(ua, ub, cx["tori"]))))
 
-    rk_d1_0 = len(bcp.sparse_rref_mod([{k: v % _P0 for k, v in d.items() if v % _P0} for d in d1_int], _P0))
-    rk_tot_0 = len(bcp.sparse_rref_mod([{k: v % _P0 for k, v in d.items() if v % _P0} for d in d1_int + cup_int], _P0)) - rk_d1_0
-    rk_b_0 = len(bcp.sparse_rref_mod([{k: v % _P0 for k, v in d.items() if v % _P0} for d in tori_int], _P0))
+    # Compute the integral presentation first, including its nonunit pivots.
+    from .bianchi_torsion_lattices import integral_torsion_cups
+
+    # The same four mixed cups in the primitive basis at all Gaussian levels.
+    if ring == "zi" and any(g != 1 for g in contents):
+        raise AssertionError("Gaussian cup formula requires the unscaled pullbacks")
+    integral = integral_torsion_cups(
+        cx, eis_p, cup_int, tori_int, combination=_GAUSSIAN_CUP if ring == "zi" else None,
+    )
+    rk_d1_0 = integral["relator_rank"]
+    rk_tot_0 = integral["cup_rank"]
+    rk_b_0 = integral["boundary_rank"]
     b1_Q = ng - rk_d1_0
     b2_Q = b1_Q - 1
     cusps = len(cx["tori"])
@@ -240,10 +429,41 @@ def certify_torsion_cup_surjection(
         rk_d1_q = len(bcp.sparse_rref_mod(d1_q, q))
         h1_tors_q = rk_d1_0 - rk_d1_q
         dim_h2_fq = (ng - rk_d1_q) - 1
-        cup_q = [{k: v % q for k, v in d.items() if v % q} for d in cup_int]
+        columns = _ordered_columns(cx, eis_p) if q == 2 else cup_int
+        cup_q = [{k: v % q for k, v in d.items() if v % q} for d in columns]
         rk_tot_q = len(bcp.sparse_rref_mod(d1_q + cup_q, q)) - rk_d1_q
         rk_b_q = len(bcp.sparse_rref_mod([{k: v % q for k, v in d.items() if v % q} for d in tori_int], q))
+        def length_mod(factors):
+            return sum(d % q == 0 for d in factors)
+
+        t = length_mod(integral["torsion_smith"])
+        layers = {}
+        for tag in ("chosen_characters", "saturated_characters"):
+            quot = integral[tag]
+            free = rk_tot_0 - length_mod(quot["free_quotient"])
+            pure = t - length_mod(quot["torsion_quotient"])
+            total = rk_tot_0 + t - length_mod(quot["total_quotient"])
+            layers[tag] = {
+                "free_rank": free,
+                "torsion_from_integral_torsion": pure,
+                "torsion_from_divisible_free_part": total - free - pure,
+                "invisible_torsion": length_mod(quot["torsion_in_image"]) - pure,
+                "total_rank": total,
+                "boundary_rank": rk_b_0 - length_mod(quot["boundary_quotient"]),
+            }
+            if min(layers[tag].values()) < 0:
+                raise AssertionError("Inconsistent integral cup filtration")
+        if q == 2:
+            # Alternating cochains have zero class in characteristic two.
+            ordered = _ordered_columns(cx, _saturated_basis(eis_p))
+            direct = len(bcp.sparse_rref_mod(d1_q + ordered, q)) - rk_d1_q
+            if direct != layers["saturated_characters"]["total_rank"]:
+                raise AssertionError("Ordinary mod-two cup rank disagrees with the lattice")
+        chosen = layers["chosen_characters"]
+        if (t, chosen["total_rank"], chosen["boundary_rank"]) != (h1_tors_q, rk_tot_q, rk_b_q):
+            raise AssertionError("Smith factors and independent modular reductions disagree")
         mod_results[str(q)] = {
+            "layers": layers,
             "q": q,
             "dim_H1_tors_Fq": h1_tors_q,
             "dim_H2_Fq": dim_h2_fq,
@@ -267,6 +487,7 @@ def certify_torsion_cup_surjection(
         "b1_cusp_Q": b1_cusp,
         "acuspidal": (b1_cusp == 0),
         "Q_bdry_rank": rk_b_0,
+        "integral": integral,
         "Q_total_cup_rank": rk_tot_0,
         "Q_cusp_hit": rk_tot_0 - rk_b_0,
         "moduli": mod_results,
@@ -403,6 +624,70 @@ def _build_zw_rewriter(level_n: tuple[int, int], expected_gens: list):
     return rewrite
 
 
+def _interior_restrictions(boundary, operators, q):
+    """Restrict row actions to ker(boundary), checking the intertwining identity."""
+    from flint import nmod_mat
+
+    def mod(rows):
+        return nmod_mat([[int(x) % q for x in row] for row in rows], q)
+
+    ns, rank = mod(boundary).transpose().nullspace()
+    if rank == 0:
+        raise ValueError("This level has zero interior space")
+    basis = mod(ns.transpose().tolist()[:rank]).rref()[0]
+    pivots = [next(j for j, x in enumerate(r) if x) for r in basis.tolist()]
+    for op in operators:
+        image = basis * mod(op)
+        restricted = [[int(r[j]) for j in pivots] for r in image.tolist()]
+        if mod(restricted) * basis != image:
+            raise AssertionError("Operator failed to preserve the boundary kernel")
+        yield restricted
+
+
+def _commutant_dimension(generators, q):
+    """Dimension of the solutions to AX = XA for all given matrices A."""
+    d = len(generators[0])
+    rows = [
+        [int(i == k)*g[t][j] - int(t == j)*g[i][k] for k in range(d) for t in range(d)]
+        for g in generators for i in range(d) for j in range(d)
+    ]
+    return d*d - _rank_fq(rows, q)
+
+
+def _algebra_dimension(generators, q):
+    """Close the span of the identity under right multiplication by the generators."""
+    d = len(generators[0])
+    todo = deque([[[int(i == j) for j in range(d)] for i in range(d)]])
+    rows = []
+    while todo:
+        m = todo.popleft()
+        v = list(itertools.chain.from_iterable(m))
+        if _rank_fq(rows + [v], q) > len(rows):
+            rows.append(v)
+            todo.extend(mat_mul_fq(m, g, q) for g in generators)
+    return len(rows)
+
+
+def _dyadic_step(j, m):
+    """Left cosets h_j = [[1, 2j], [0, 1+i]] at the Gaussian prime above 2."""
+    pi = (1, 1)
+    (a, b), (c, d) = m
+    u = bcp.gauss_add(a, bcp.gauss_mul((2*j, 0), c))
+    v = bcp.gauss_add(b, bcp.gauss_mul((2*j, 0), d))
+    half = bcp.gauss_div_exact(v, (2, 0))
+    k = sum(half) % 2
+    z = (2*k, 0)
+    h = ((u, bcp.gauss_div_exact(bcp.gauss_sub(v, bcp.gauss_mul(z, u)), pi)),
+         (bcp.gauss_mul(pi, c), bcp.gauss_sub(d, bcp.gauss_mul(z, c))))
+
+    def rep(i):
+        return (((1, 0), (2*i, 0)), ((0, 0), pi))
+
+    if bcp.gmat_mul(h, rep(k)) != bcp.gmat_mul(rep(j), m):
+        raise AssertionError("Incorrect dyadic coset transition")
+    return k, h
+
+
 def extract_mod_q_bar_hecke_spectrum(
     ring: str,
     level: tuple[int, int],
@@ -502,6 +787,12 @@ def extract_mod_q_bar_hecke_spectrum(
     ]
     M_pair_inv = mat_inv_fq(M_pair, q)
     sel_pairs = [cup_pairs[i] for i in sel_cup_idx]
+    boundary = [
+        [(2 * x) % q for x in _cup_boundary_row(eis_p[a], eis_p[b], cx["tori"])]
+        for a, b in sel_pairs
+    ]
+    boundary_rank = _rank_fq(boundary, q)
+    joint_constraints = [[] for _ in sel_pairs]
 
     used_rels: set[int] = set()
     for z in cycles:
@@ -511,258 +802,200 @@ def extract_mod_q_bar_hecke_spectrum(
         for g, _ in rels[ri]:
             used_gens.add(g)
 
-    # 4. Ring-specific fast 1-cocycle evaluator and Hecke coset stepper
+    # Use Paper 04's checked good-prime transport on the selected cycles.
+    inputs = {"pairs": cup_pairs, "indep_pair_indices": sel_cup_idx, "z_cycles": cycles}
+    auxiliary = None
     if ring == "zi":
         gens = cx["gens"]
-        gen_invs = [bcp.gmat_inv(m) for m in gens]
-        phi_cache: dict[Any, list[int]] = {}
+        act = cx["act"]
+        e2g = cx["e2g"]
+        phi_cache = {}
 
         def eval_phi(m):
             if m in phi_cache:
                 return phi_cache[m]
-            raw = eval_fast(m)
-            vec = [(raw[k] // gcds[k]) % q for k in range(d_eis)]
+            w = []
+            cur = 0
+
+            def step(i, sign):
+                nonlocal cur
+                key = cur, i, sign
+                if e2g[key] is not None:
+                    w.append(e2g[key])
+                cur = act[key]
+
+            for letter, z in bcp.factor_sl2_zi(m):
+                if letter == "S":
+                    step(2, 1)
+                else:
+                    for idx, coord in enumerate(z):
+                        for _ in range(abs(coord)):
+                            step(idx, 1 if coord > 0 else -1)
+            if cur != 0:
+                raise AssertionError("Gaussian factor does not belong to the level")
+            vec = [sum(sgn*v[g] for g, sgn in w) for v in eis_p]
             phi_cache[m] = vec
             return vec
 
-        def run_hecke_prime(pi):
-            Np = bcp.gauss_norm(pi)
-            # Enumerate residue reps mod pi
-            reps = []
-            B = math.isqrt(Np) + 3
-            for a in range(-B, B + 1):
-                for b in range(-B, B + 1):
-                    r = bcp.gauss_mod_ideal((a, b), pi)
-                    if r not in reps:
-                        reps.append(r)
-                        if len(reps) == Np:
-                            break
-                if len(reps) == Np:
-                    break
-            assert len(reps) == Np
-            r2i = {r: idx for idx, r in enumerate(reps)}
-            n_cos = Np + 1
-            # Scale pi by unit in {1, i, -1, -i} so pi ≡ 1 mod (2) when odd
-            # For Z[i]: odd prime a+bi has a+b odd; multiply by i if a even -> a odd, b even!
-            if pi[0] % 2 == 0:
-                pi_use = bcp.gauss_mul((0, 1), pi)
-            else:
-                pi_use = pi
-            assert pi_use[0] % 2 == 1 and pi_use[1] % 2 == 0
-
-            def coset_step(j, gamma):
-                (a, b), (c, d) = gamma
-                if j == Np:
-                    if bcp.gauss_mod_ideal(c, pi_use) == (0, 0):
-                        return Np, ((a, bcp.gauss_mul(pi_use, b)), (bcp.gauss_div_exact(c, pi_use), d))
-                    r = bcp.gauss_mod_ideal(
-                        bcp.gauss_mul(d, bcp.gauss_inv_mod(bcp.gauss_mul((2, 0), c), pi_use)), pi_use
-                    )
-                    tr = bcp.gauss_mul((2, 0), r)
-                    return r2i[r], (
-                        (bcp.gauss_mul(pi_use, a), bcp.gauss_sub(b, bcp.gauss_mul(tr, a))),
-                        (c, bcp.gauss_div_exact(bcp.gauss_sub(d, bcp.gauss_mul(tr, c)), pi_use)),
-                    )
-                tr = bcp.gauss_mul((2, 0), reps[j])
-                u0 = bcp.gauss_add(a, bcp.gauss_mul(tr, c))
-                u1 = bcp.gauss_add(b, bcp.gauss_mul(tr, d))
-                if bcp.gauss_mod_ideal(u0, pi_use) == (0, 0):
-                    return Np, ((bcp.gauss_div_exact(u0, pi_use), u1), (c, bcp.gauss_mul(pi_use, d)))
-                rp = bcp.gauss_mod_ideal(
-                    bcp.gauss_mul(u1, bcp.gauss_inv_mod(bcp.gauss_mul((2, 0), u0), pi_use)), pi_use
-                )
-                trp = bcp.gauss_mul((2, 0), rp)
-                return r2i[rp], (
-                    (u0, bcp.gauss_div_exact(bcp.gauss_sub(u1, bcp.gauss_mul(trp, u0)), pi_use)),
-                    (bcp.gauss_mul(pi_use, c), bcp.gauss_sub(d, bcp.gauss_mul(trp, c))),
-                )
-
-            return Np, n_cos, coset_step, eval_phi, gens, gen_invs
-
+        arithmetic = dict(
+            norm=bcp.gauss_norm, mod=bcp.gauss_mod_ideal, div=bcp.gauss_div_exact,
+            inv=bcp.gauss_inv_mod, mul=bcp.gauss_mul, sub=bcp.gauss_sub,
+            matmul=bcp.gmat_mul, mod2_key=bcp._gauss_mod2_key,
+        )
+        units = [(1, 0), (0, 1)]
     elif ring == "o7":
-        gens = cx["gens"]
-        gen_invs = [((m[1][1], bcp.o7_neg(m[0][1])), (bcp.o7_neg(m[1][0]), m[0][0])) for m in gens]
-        phi_cache = {}
+        def eval_phi(m):
+            return [bcp._checked_division(x, g) for x, g in zip(eval_fast(m), gcds, strict=True)]
+
+        arithmetic = dict(
+            norm=bcp.o7_norm, mod=bcp.o7_mod_ideal, div=bcp.o7_div_exact, inv=bcp.o7_inv_mod,
+            mul=bcp.o7_mul, sub=bcp.o7_sub, matmul=bcp.m7_mul, mod2_key=bcp._o7_mod2_key,
+        )
+        units = [(1, 0)]
+    else:
+        rewrite_zw = _build_zw_rewriter(level, cx["gens"])
 
         def eval_phi(m):
-            if m in phi_cache:
-                return phi_cache[m]
-            raw = eval_fast(m)
-            vec = [(raw[k] // gcds[k]) % q for k in range(d_eis)]
-            phi_cache[m] = vec
-            return vec
-
-        def run_hecke_prime(pi):
-            Np = bcp.o7_norm(pi)
-            reps = []
-            seen = set()
-            B = Np + 2
-            for a in range(-B, B + 1):
-                for b in range(-B, B + 1):
-                    r = bcp.o7_mod_ideal((a, b), pi)
-                    if r not in seen:
-                        seen.add(r)
-                        reps.append(r)
-                        if len(reps) == Np:
-                            break
-                if len(reps) == Np:
-                    break
-            assert len(reps) == Np
-            r2i = {r: idx for idx, r in enumerate(reps)}
-            n_cos = Np + 1
-
-            def coset_step(j, gamma):
-                (a, b), (c, d) = gamma
-                if j == Np:
-                    if bcp.o7_mod_ideal(c, pi) == (0, 0):
-                        return Np, ((a, bcp.o7_mul(pi, b)), (bcp.o7_div_exact(c, pi), d))
-                    r = bcp.o7_mod_ideal(bcp.o7_mul(d, bcp.o7_inv_mod(bcp.o7_mul((2, 0), c), pi)), pi)
-                    tr = bcp.o7_mul((2, 0), r)
-                    return r2i[r], (
-                        (bcp.o7_mul(pi, a), bcp.o7_sub(b, bcp.o7_mul(tr, a))),
-                        (c, bcp.o7_div_exact(bcp.o7_sub(d, bcp.o7_mul(tr, c)), pi)),
-                    )
-                tr = bcp.o7_mul((2, 0), reps[j])
-                u0 = bcp.o7_add(a, bcp.o7_mul(tr, c))
-                u1 = bcp.o7_add(b, bcp.o7_mul(tr, d))
-                if bcp.o7_mod_ideal(u0, pi) == (0, 0):
-                    return Np, ((bcp.o7_div_exact(u0, pi), u1), (c, bcp.o7_mul(pi, d)))
-                rp = bcp.o7_mod_ideal(bcp.o7_mul(u1, bcp.o7_inv_mod(bcp.o7_mul((2, 0), u0), pi)), pi)
-                trp = bcp.o7_mul((2, 0), rp)
-                return r2i[rp], (
-                    (u0, bcp.o7_div_exact(bcp.o7_sub(u1, bcp.o7_mul(trp, u0)), pi)),
-                    (bcp.o7_mul(pi, c), bcp.o7_sub(d, bcp.o7_mul(trp, c))),
-                )
-
-            return Np, n_cos, coset_step, eval_phi, gens, gen_invs
-
-    else:  # ring == "zw"
-        gens = cx["gens"]
-        gen_invs = [bcp.emat_inv(m) for m in gens]
-        rewrite_zw = _build_zw_rewriter(level, gens)
-        phi_cache = {}
-
-        def eval_phi(m):
-            if m in phi_cache:
-                return phi_cache[m]
             w = rewrite_zw(m)
-            vec = [sum(sgn * eis_p[e][g] for g, sgn in w) % q for e in range(d_eis)]
-            phi_cache[m] = vec
-            return vec
+            return [sum(sgn*v[g] for g, sgn in w) for v in eis_p]
 
-        def run_hecke_prime(pi):
-            pi_use = pi
-            for u in ((1, 0), (0, 1), (-1, -1)):
-                up = bcp.eisenstein_mul(u, pi)
-                if up[0] % 2 == 1 and up[1] % 2 == 0:
-                    pi_use = up
-                    break
-            assert pi_use[0] % 2 == 1 and pi_use[1] % 2 == 0
-            Np = bcp.eisenstein_norm(pi_use)
-            reps = []
-            B = math.isqrt(Np) + 3
-            for a in range(-B, B + 1):
-                for b in range(-B, B + 1):
-                    _, r = _zw_divmod((a, b), pi_use)
-                    if all(_zw_divmod(bcp._e_sub(r, prev), pi_use)[1] != (0, 0) for prev in reps):
-                        reps.append(r)
-                        if len(reps) == Np:
-                            break
-                if len(reps) == Np:
-                    break
-            assert len(reps) == Np
-            n_cos = Np + 1
+        arithmetic = dict(
+            norm=bcp.eisenstein_norm, mod=bcp._e_mod_ideal, div=bcp._e_div_exact, inv=_zw_inv_mod,
+            mul=bcp.eisenstein_mul, sub=bcp._e_sub, matmul=bcp.emat_mul, mod2_key=bcp._e_mod2_key,
+        )
+        units = [(1, 0), (0, 1), (-1, -1)]
 
-            def find_rep(z):
-                for idx, r in enumerate(reps):
-                    if _zw_divmod(bcp._e_sub(z, r), pi_use)[1] == (0, 0):
-                        return idx
-                raise AssertionError("Representative not found mod pi")
-
-            def coset_step(j, gamma):
-                (a, b), (c, d) = gamma
-                if j == Np:
-                    if _zw_divmod(c, pi_use)[1] == (0, 0):
-                        return Np, ((a, bcp.eisenstein_mul(pi_use, b)), (bcp._e_div_exact(c, pi_use), d))
-                    idx_r = find_rep(bcp.eisenstein_mul(d, _zw_inv_mod(bcp.eisenstein_mul((2, 0), c), pi_use)))
-                    tr = bcp.eisenstein_mul((2, 0), reps[idx_r])
-                    return idx_r, (
-                        (bcp.eisenstein_mul(pi_use, a), bcp._e_sub(b, bcp.eisenstein_mul(tr, a))),
-                        (c, bcp._e_div_exact(bcp._e_sub(d, bcp.eisenstein_mul(tr, c)), pi_use)),
-                    )
-                tr = bcp.eisenstein_mul((2, 0), reps[j])
-                tc = bcp.eisenstein_mul(tr, c)
-                td = bcp.eisenstein_mul(tr, d)
-                u0 = (a[0] + tc[0], a[1] + tc[1])
-                u1 = (b[0] + td[0], b[1] + td[1])
-                if _zw_divmod(u0, pi_use)[1] == (0, 0):
-                    return Np, ((bcp._e_div_exact(u0, pi_use), u1), (c, bcp.eisenstein_mul(pi_use, d)))
-                idx_rp = find_rep(bcp.eisenstein_mul(u1, _zw_inv_mod(bcp.eisenstein_mul((2, 0), u0), pi_use)))
-                trp = bcp.eisenstein_mul((2, 0), reps[idx_rp])
-                return idx_rp, (
-                    (u0, bcp._e_div_exact(bcp._e_sub(u1, bcp.eisenstein_mul(trp, u0)), pi_use)),
-                    (bcp.eisenstein_mul(pi_use, c), bcp._e_sub(d, bcp.eisenstein_mul(trp, c))),
-                )
-
-            return Np, n_cos, coset_step, eval_phi, gens, gen_invs
-
-    spectra: list[dict[str, Any]] = []
-    for plbl, pi in primes:
-        Np, n_cos, coset_step, eval_phi_fn, gens_l, gen_invs_l = run_hecke_prime(pi)
-        step_pos: dict[int, list[int]] = {}
-        step_neg: dict[int, list[int]] = {}
-        phi_pos: dict[int, list[list[int]]] = {}
-        phi_neg: dict[int, list[list[int]]] = {}
+    def operator_matrix(n_cos, coset_step):
+        """Auxiliary Gaussian correspondences on the same detecting cycles."""
+        steps, inverse, periods = {}, {}, {}
         for g in used_gens:
-            m = gens_l[g]
-            mi = gen_invs_l[g]
-            sp, sn, pp, pn = [], [], [], []
+            sp, sn, pp = [], [None]*n_cos, []
             for j in range(n_cos):
-                nj, h = coset_step(j, m)
+                nj, h = coset_step(j, gens[g])
+                if sn[nj] is not None or cx["kfn"](h) != cx["kfn"](bcp.G_I):
+                    raise AssertionError("Invalid auxiliary coset or level")
                 sp.append(nj)
-                pp.append(eval_phi_fn(h))
-                nj2, h2 = coset_step(j, mi)
-                sn.append(nj2)
-                pn.append(eval_phi_fn(h2))
-            step_pos[g] = sp
-            step_neg[g] = sn
-            phi_pos[g] = pp
-            phi_neg[g] = pn
+                sn[nj] = j
+                pp.append(eval_phi(h))
+            steps[g], inverse[g], periods[g] = sp, sn, pp
 
-        rel_hecke: dict[int, list[int]] = {}
+        rel_hecke = {}
         for ri in used_rels:
-            rel = rels[ri]
-            vals = [0] * dim_h2_fq
+            vals = [0]*dim_h2_fq
             for j0 in range(n_cos):
                 j = j0
-                pref = [0] * d_eis
-                for g, sgn in rel:
-                    if sgn == 1:
-                        pv = phi_pos[g][j]
-                        j = step_pos[g][j]
-                    else:
-                        pv = phi_neg[g][j]
-                        j = step_neg[g][j]
+                pref = [0]*d_eis
+                for g, sgn in rels[ri]:
+                    if sgn == -1:
+                        j = inverse[g][j]
+                    pv = periods[g][j]
                     for idx_p, (a, b) in enumerate(sel_pairs):
-                        vals[idx_p] = (vals[idx_p] + pref[a] * pv[b] - pref[b] * pv[a]) % q
+                        vals[idx_p] += sgn*(pref[a]*pv[b] - pref[b]*pv[a])
                     for k in range(d_eis):
-                        pref[k] = (pref[k] + pv[k]) % q
-                if j != j0:
-                    raise AssertionError("Hecke relator permutation failed to close")
+                        pref[k] += sgn*pv[k]
+                    if sgn == 1:
+                        j = steps[g][j]
+                if j != j0 or any(pref):
+                    raise AssertionError("Auxiliary relator transport did not close")
             rel_hecke[ri] = vals
 
         M_h = [
             [sum(coeff * rel_hecke[ri][r_idx] for ri, coeff in cycles[zi].items()) % q for zi in range(dim_h2_fq)]
             for r_idx in range(dim_h2_fq)
         ]
-        X = mat_mul_fq(M_h, M_pair_inv, q)
+        return mat_mul_fq(M_h, M_pair_inv, q)
+
+    deck = []
+    parity_dimensions = {}
+    if ring == "zi" and q % 2:
+        # Conjugation by each upper translation is a one-coset operator.
+        # On the boundary kernel a one-dimensional common sign space gives
+        # a prime-field eigenline for every commuting good Hecke operator.
+        for translation in (bcp.G_A, bcp.G_U):  # shifts by 1 and i, respectively
+            inverse = bcp.gmat_inv(translation)
+
+            def deck_step(j, m):
+                return j, bcp.gmat_mul(bcp.gmat_mul(translation, m), inverse)
+
+            D = operator_matrix(1, deck_step)
+            assert mat_mul_fq(D, D, q) == [
+                [int(i == j) for j in range(dim_h2_fq)] for i in range(dim_h2_fq)
+            ]
+            deck.append(D)
+        assert mat_mul_fq(deck[0], deck[1], q) == mat_mul_fq(deck[1], deck[0], q)
+        for signs in ("++", "+-", "-+", "--"):
+            constraints = [row.copy() for row in boundary]
+            for sign, D in zip(signs, deck, strict=True):
+                value = 1 if sign == "+" else -1
+                for i, row in enumerate(D):
+                    constraints[i].extend(x - value * (i == j) for j, x in enumerate(row))
+            parity_dimensions[signs] = dim_h2_fq - _rank_fq(constraints, q)
+        assert sum(parity_dimensions.values()) == dim_h2_fq - boundary_rank
+
+        # The lower translation reduces to [[1,0],[1,1]] at level two.
+        lam = level if level[0] % 2 else bcp.gauss_mul((0, 1), level)
+        lower = (((1, 0), (0, 0)), (lam, (1, 0)))
+        li = bcp.gmat_inv(lower)
+
+        def lower_step(j, m):
+            return j, bcp.gmat_mul(bcp.gmat_mul(lower, m), li)
+
+        deck.extend((operator_matrix(1, lower_step), operator_matrix(2, _dyadic_step)))
+        def unit_step(j, m):
+            (a, b), (c, d) = m
+            return j, ((a, bcp.gauss_mul((0, 1), b)), (bcp.gauss_mul((0, -1), c), d))
+
+        unit = operator_matrix(1, unit_step)
+        local = list(_interior_restrictions(boundary, deck, q))
+        unit_local = next(_interior_restrictions(boundary, [unit], q))
+        unit_fixed = len(unit_local) - _rank_fq([
+            [x - int(i == j) for j, x in enumerate(r)] for i, r in enumerate(unit_local)
+        ], q)
+        deck.append(unit)
+        auxiliary = {
+            "interior_matrices": dict(zip(("T_1", "T_i", "lower", "dyadic"), local, strict=True)),
+            "diagonal_unit": unit_local,
+            "unit_fixed_dimension": unit_fixed,
+            "deck_commutant_dimension": _commutant_dimension(local[:3], q),
+            "commutant_dimension": _commutant_dimension(local, q),
+            "generated_algebra_dimension": _algebra_dimension(local, q),
+        }
+
+    spectra: list[dict[str, Any]] = []
+    for plbl, pi in primes:
+        pi_use = next(z for u in units if (z := arithmetic["mul"](pi, u))[0] % 2 and z[1] % 2 == 0)
+        Np = arithmetic["norm"](pi_use)
+        pairing = bcp._hecke_cup_pairings(cx, pi_use, eval_phi, inputs, **arithmetic)
+        X = mat_mul_fq(pairing, M_pair_inv, q)
+        if mat_mul_fq(X, M_pair, q) != [[x % q for x in row] for row in pairing]:
+            raise AssertionError("Incorrect operator in the selected cup basis")
+        for D in deck:
+            assert mat_mul_fq(X, D, q) == mat_mul_fq(D, X, q)
         cp = charpoly_fq_berkowitz(X, q)
         roots, rem = factor_linear_fq(cp, q)
+        eis = (Np + 1) % q
+        boundary_is_eis = mat_mul_fq(X, boundary, q) == [
+            [(eis * x) % q for x in row] for row in boundary
+        ]
+        if not boundary_is_eis:
+            raise AssertionError("Unexpected action on the boundary")
+        interior = next(_interior_restrictions(boundary, [X], q))
+        shifted = [[x-eis*(i == j) for j, x in enumerate(r)] for i, r in enumerate(interior)]
+        scalar = _scalar_on_boundary_kernel(X, boundary, q, roots)
+        if scalar is not None:
+            for i, row in enumerate(X):
+                joint_constraints[i].extend(x - scalar * (i == j) for j, x in enumerate(row))
         spectra.append({
             "prime_label": plbl,
             "prime": list(pi),
+            "normalized_prime": list(pi_use),
+            "interior_ranks_after_degree_shift": [
+                _rank_fq(shifted, q), _rank_fq(mat_mul_fq(shifted, shifted, q), q),
+            ],
             "norm": Np,
-            "eis_eigenvalue_mod_q": (Np + 1) % q,
+            "eis_eigenvalue_mod_q": eis,
+            "boundary_action_is_eisenstein": boundary_is_eis,
+            "interior_scalar_mod_q": scalar,
             "charpoly_roots_mod_q": {str(k): v for k, v in roots.items()},
             "remaining_factor": rem,
             "splits_completely_over_Fq": (rem == [1]),
@@ -775,6 +1008,15 @@ def extract_mod_q_bar_hecke_spectrum(
         "index": cx["index"],
         "b1_Fq": b1_fq,
         "dim_H2_Fq": dim_h2_fq,
+        "boundary_rank": boundary_rank,
+        "interior_dimension": dim_h2_fq - boundary_rank,
+        "interior_deck_sign_dimensions": parity_dimensions,
+        "auxiliary": auxiliary,
+        "joint_eigenspace_dimension": (
+            dim_h2_fq - _rank_fq(joint_constraints, q)
+            if spectra and all(s["interior_scalar_mod_q"] is not None for s in spectra)
+            else None
+        ),
         "surjects_full_H2_Fq": True,
         "n_certified_mod_q_cycles": len(cycles),
         "hecke_spectra": spectra,
@@ -1188,12 +1430,9 @@ def certify_single_bianchi_L1(
     }
 
 
-def certify_all_bianchi_central_L_values(M: int = 800) -> list[dict[str, Any]]:
-    """Certify exact root numbers and central L-values L(E/K, 1) across all 12
-    characterized HIT and MISSED elliptic curves over Q(i) and Q(sqrt(-7))
-    (each certified to functional-equation spread <= 5e-12).
-    """
-    specs = [
+def bianchi_curve_specs() -> list:
+    """Curve coefficients, bad-prime traces and proposed conductor norms."""
+    return [
         # Z[i] HIT (5 curves)
         ("zi", "24a1 [Z[i] 3, V3*sgn, HIT 3/3]", ((0,0),(-1,0),(0,0),(-4,0),(4,0)), {(1,1): 0, (3,0): 1}, 72),
         ("zi", "E_{4+i} [Z[i] 4+i, sgn+V3, HIT 4/4]", ((0,0),(-1,2),(0,0),(-1,0),(0,0)), {(1,1): 0, (4,1): 1}, 272),
@@ -1209,6 +1448,11 @@ def certify_all_bianchi_central_L_values(M: int = 800) -> list[dict[str, Any]]:
         # O_{-7} HIT (3 curves)
         ("o7", "14a1 [O_{-7} 1-2t, stdxstd, HIT 4/4]", ((1,0),(0,0),(1,0),(4,0),(-6,0)), {(0,1): -1, (1,-1): -1, (1,-2): 1}, 28),
         ("o7", "E_{1+2t}^(1) [O_{-7} 1+2t, stdxstd, HIT 4/4]", ((1,0),(1,-1),(0,0),(1,0),(1,0)), {(0,1): -1, (1,-1): 1, (1,2): -1}, 44),
-        ("o7", "E_{1+2t}^(2) [O_{-7} 1+2t, sgnxstd, HIT 2/2]", ((0,1),(0,0),(0,1),(0,-1),(1,-1)), {(0,1): -1, (1,-1): 0, (1,2): -1}, 88),
+        ("o7", "E_{1+2t}^(2) [O_{-7} 1+2t, sgnxstd, HIT 2/2]", ((0,1),(0,0),(0,1),(0,-1),(1,-1)), {(0,1): 0, (1,-1): -1, (1,2): -1}, 88),
     ]
-    return [certify_single_bianchi_L1(ring, nm, c, bd, Nc, M=M) for ring, nm, c, bd, Nc in specs]
+
+
+def certify_all_bianchi_central_L_values(M: int = 800) -> list[dict[str, Any]]:
+    """Floating-point diagnostics, separate from the conditional interval proof."""
+    return [certify_single_bianchi_L1(ring, nm, c, bd, Nc, M=M)
+            for ring, nm, c, bd, Nc in bianchi_curve_specs()]

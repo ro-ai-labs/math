@@ -1,22 +1,9 @@
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Data.Int.GCD
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-
 import Paper2.HolomorphicReciprocity
 
 /-!
-# Paper 3 — Universal Elliptic Sczech 1-Cocycles, Pure-Integer D = -7 Reciprocity, and Two-Bridge Links
+# Paper 03 — Linking Numbers from Holonomy and Integral Sczech Characters
 
-Cross-paper Lean 4 module: imports `Paper2.HolomorphicReciprocity` from Paper 02
-(directly reusing `m2mul`, `m2inv`, `m2comm` for 2×2 matrix commutator and longitude proofs).
+The matrix proofs reuse `m2mul`, `m2inv` and `m2comm` from Paper 02.
 -/
 
 namespace Paper3.UniversalSczech
@@ -24,30 +11,19 @@ namespace Paper3.UniversalSczech
 open Paper2.HolomorphicReciprocity
 
 /-!
-## Wave 12: Universal `G₂*`-Corrected Sczech Cocycles, Pure-Integer `D = -7` Reciprocity,
-   and Complete Arithmetic Two-Bridge Link Algebra (`6_2^2`, `6_3^2`)
+The results below cover polar and weight cancellation, algebraic torsion data,
+peripheral matrix identities, Gaussian and discriminant −7 shears, and the bound
+4/7 on the squared covering radius. The final section proves character extension
+by transfer and identification by generator powers (Lemma 4.1).
 
-Machine-checked algebraic and geometric supporting lemmas for Paper 3
-(`universal_bianchi_sczech_cocycles.tex`):
-1. Exact `SL₂` origin polar telescoping identity `c_M/(h₁ H₁) + c_N/(H₁ K₁) = c_{MN}/(h₁ K₁)`;
-2. Exact terminal `G₂*`-boundary cancellation under `∑ r_j = 0`;
-3. Exact `E_{-7}: y² = x³ - 35x + 98` two-torsion factorization, `G₂* = +1`, duplication
-   values `Z²(U)`, `Z²(U + T₀)`, `Z(U)Z(U + T₀)`, `F₂`, and `2`-torsion residue zero-sum;
-4. Exact peripheral longitudes and `J_θ` / `J_{τ₇}` involutions for the arithmetic two-bridge
-   links `6_2^2 = S(10, 3)` (`SL₂(ℤ[ω])`) and `6_3^2 = S(12, 5)` (`SL₂(𝒪_{-7})`);
-5. Exact Gaussian unipotent shift matrix `N_{r, q} ∈ Γ(2(1+i))` determinant, additivity, and
-   column-shift identities;
-6. Exact `𝒪_{-7}` norm multiplicativity and `4/7` Voronoi Dirichlet cell covering-radius bound;
-7. Exact `𝒪_{-7}` conjugated-shear factorizations for `𝒦_{-7,+}(-1, c)` and `𝒦_{-7,+}(2, c)`.
-
-Note: as in earlier waves, these lemmas formalize the finite algebraic and geometric steps
-supporting Paper 3; the complex-analytic Haar-zero / `L¹` integrability arguments, Jacobi-theta
-asymptotics, and finite Schreier-generator / cusp-rank audits are certified outside Lean.
+Paper3.Shifted proves the analytic cocycle identity. The topology and lower
+bounds on the number of conjugates are in the paper. Python checks the Schreier generators, peripheral
+tables, Smith forms and quotient transitions.
 -/
 
 section UniversalSczechAndTwoBridge
 
-/-- **Exact `SL₂` Origin Polar Telescoping Identity (Paper 3 Theorem 2.1 Origin Row `(O, O)`)**:
+/-- **Exact `SL₂` Origin Polar Telescoping Identity (alternative calculation for Theorem 2.1, row `(O, O)`)**:
 Over any field `K`, for `M = [[a_M, b_M], [c_M, d_M]]` with `a_M d_M - b_M c_M = 1`,
 `N = [[a_N, b_N], [c_N, d_N]]`, `(H₁, H₂) = (h₁, h₂) M`, `K₁ = a_N H₁ + c_N H₂`, and
 `c_{MN} = c_M a_N + d_M c_N`, assuming `h₁, H₁, K₁ ≠ 0`:
@@ -71,7 +47,7 @@ theorem sl2_origin_polar_telescoping_identity {K : Type*} [Field K]
   dsimp only [H1, H2, K1, cMN]
   linear_combination -cN * h1 * hdet
 
-/-- **Universal `G₂*`-Boundary Terminal Cancellation (Paper 3 Corollary 2.3)**:
+/-- **Universal `G₂*`-Boundary Terminal Cancellation (Paper 3 Corollary 2.2)**:
 In any commutative ring `R`, whenever the `2`-torsion residues satisfy `r₀ + r₁ + r₂ = 0`,
 the `j`-independent terminal `G₂*`-correction `(d/c - conj(d/c)) * G₂*` cancels identically
 across the three `2`-torsion terms of `W_Scz^{E, U}` on every complex elliptic curve `E`. -/
@@ -434,5 +410,111 @@ theorem k_neg7_primary_conjugated_shear_identities {R : Type*} [CommRing R]
   · dsimp only [H1, Tmq', M2, m2mul, m2inv]; ext <;> dsimp only <;> ring
 
 end UniversalSczechAndTwoBridge
+
+/-! ## Extending an invariant integral character from a normal subgroup -/
+
+section InvariantCharacter
+
+variable {G : Type*} [Group G] {H : Subgroup G}
+
+/-- Any rational extension is determined at `g` by any positive power belonging to `H`. -/
+theorem character_power_formula (f : H → ℤ) (F : G → ℚ)
+    (hadd : ∀ a b, F (a * b) = F a + F b) (hres : ∀ h : H, F h = f h)
+    (g : G) {m : ℕ} (hm : 0 < m) (hg : g ^ m ∈ H) :
+    F g = (f ⟨g ^ m, hg⟩ : ℚ) / m := by
+  have hp (n : ℕ) : F (g ^ n) = n * F g := by
+    induction n with
+    | zero =>
+      rw [pow_zero, Nat.cast_zero, zero_mul]
+      exact add_eq_left.mp (by simpa only [one_mul] using (hadd 1 1).symm)
+    | succ n ih =>
+      rw [pow_succ, hadd, ih, Nat.cast_succ, add_mul, one_mul]
+  rw [eq_div_iff (by exact_mod_cast hm.ne' : (m : ℚ) ≠ 0), mul_comm, ← hp]
+  exact hres ⟨g ^ m, hg⟩
+
+/-- To identify the extension with an integral character, it suffices to
+check one positive power in the subgroup for each generator. -/
+theorem character_eq_of_generator_powers (f : H → ℤ) (F : G → ℚ) (L : G → ℤ)
+    (hadd : ∀ a b, F (a * b) = F a + F b) (hres : ∀ h : H, F h = f h)
+    (hL : ∀ a b, L (a * b) = L a + L b)
+    {S : Set G} (hgen : Subgroup.closure S = ⊤)
+    (htest : ∀ x ∈ S, ∃ m : ℕ, 0 < m ∧ ∃ hx : x ^ m ∈ H, f ⟨x ^ m, hx⟩ = m * L x)
+    (g : G) : F g = L g := by
+  have hF1 : F 1 = 0 := add_eq_left.mp (by simpa only [one_mul] using (hadd 1 1).symm)
+  have hL1 : L 1 = 0 := add_eq_left.mp (by simpa only [one_mul] using (hL 1 1).symm)
+  have hg : g ∈ Subgroup.closure S := by rw [hgen]; trivial
+  induction hg using Subgroup.closure_induction with
+  | mem x hx =>
+    obtain ⟨m, hm, hx', heq⟩ := htest x hx
+    rw [character_power_formula f F hadd hres x hm hx', heq, Int.cast_mul, Int.cast_natCast]
+    exact mul_div_cancel_left₀ _ (by exact_mod_cast hm.ne')
+  | one => rw [hF1, hL1, Int.cast_zero]
+  | mul x y _ _ hx hy => rw [hadd, hL, Int.cast_add, hx, hy]
+  | inv x _ hx =>
+    have e₁ := hadd x x⁻¹
+    have e₂ := congrArg (Int.cast : ℤ → ℚ) (hL x x⁻¹)
+    rw [mul_inv_cancel, hF1, hx] at e₁
+    rw [mul_inv_cancel, hL1, Int.cast_zero, Int.cast_add] at e₂
+    exact add_left_cancel (e₁.symm.trans e₂)
+
+variable [hN : H.Normal] [H.FiniteIndex]
+
+/-- The factor left over after expressing `g * q.out` in the chosen transversal. -/
+noncomputable def schreierStep (H : Subgroup G) [H.Normal] (g : G) (q : G ⧸ H) : H :=
+  ⟨(QuotientGroup.mk' H g * q).out⁻¹ * (g * q.out), by
+    have sec (x : G ⧸ H) : QuotientGroup.mk' H x.out = x := Quotient.out_eq x
+    apply (QuotientGroup.eq_one_iff _).mp
+    change QuotientGroup.mk' H _ = 1
+    rw [map_mul, map_inv, sec, map_mul, sec, inv_mul_cancel]⟩
+
+/-- Average the character on the Schreier factors over the finite quotient. -/
+noncomputable def transferAverage (f : H → ℤ) (g : G) : ℚ :=
+  let _ := H.fintypeQuotientOfFiniteIndex
+  (∑ q : G ⧸ H, (f (schreierStep H g q) : ℚ)) / H.index
+
+/-- Averaging is additive since left multiplication permutes the cosets. -/
+theorem transfer_average_add (f : H → ℤ) (hf : ∀ a b, f (a * b) = f a + f b) (a b : G) :
+    transferAverage f (a * b) = transferAverage f a + transferAverage f b := by
+  let _ := H.fintypeQuotientOfFiniteIndex
+  have step (q : G ⧸ H) :
+      schreierStep H (a * b) q =
+        schreierStep H a (QuotientGroup.mk' H b * q) * schreierStep H b q := by
+    apply Subtype.ext
+    simp only [schreierStep, Subgroup.coe_mul, map_mul, mul_assoc, mul_inv_cancel_left]
+  have perm := Equiv.sum_comp (Equiv.mulLeft (QuotientGroup.mk' H b))
+    (fun q => (f (schreierStep H a q) : ℚ))
+  simp only [Equiv.coe_mulLeft] at perm
+  simp only [transferAverage, step, hf, Int.cast_add, Finset.sum_add_distrib, perm, add_div]
+
+/-- Conjugation invariance makes every summand at `h ∈ H` equal to `f h`. -/
+theorem transfer_average_restrict (f : H → ℤ)
+    (hinv : ∀ (h : H) (g : G), f ⟨g⁻¹ * h * g, hN.conj_mem' h h.property g⟩ = f h) (h : H) :
+    transferAverage f h = f h := by
+  let _ := H.fintypeQuotientOfFiniteIndex
+  have fac (q : G ⧸ H) : f (schreierStep H h q) = f h := by
+    have hk : QuotientGroup.mk' H h = 1 := (QuotientGroup.eq_one_iff _).mpr h.property
+    refine Eq.trans (congrArg f ?_) (hinv h q.out)
+    apply Subtype.ext
+    simp only [schreierStep, hk, one_mul, mul_assoc]
+  have hn : (H.index : ℚ) ≠ 0 := by exact_mod_cast (Subgroup.index_pos (H := H)).ne'
+  simp only [transferAverage, fac, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
+    ← Nat.card_eq_fintype_card, ← Subgroup.index_eq_card]
+  exact mul_div_cancel_left₀ _ hn
+
+/-- A conjugation-invariant integral character of a finite-index normal subgroup
+extends uniquely to a rational character of the ambient group. -/
+theorem invariant_character_extension (f : H → ℤ) (hf : ∀ a b, f (a * b) = f a + f b)
+    (hinv : ∀ (h : H) (g : G), f ⟨g⁻¹ * h * g, hN.conj_mem' h h.property g⟩ = f h) :
+    ∃! F : G → ℚ, (∀ a b, F (a * b) = F a + F b) ∧ (∀ h : H, F h = f h) := by
+  have ha := transfer_average_add f hf
+  have hr := transfer_average_restrict f hinv
+  refine ⟨transferAverage f, ⟨ha, hr⟩, ?_⟩
+  rintro F ⟨hadd, hres⟩
+  funext g
+  have hpos : 0 < H.index := Subgroup.index_pos
+  exact (character_power_formula f F hadd hres g hpos (H.pow_index_mem g)).trans
+    (character_power_formula f (transferAverage f) ha hr g hpos (H.pow_index_mem g)).symm
+
+end InvariantCharacter
 
 end Paper3.UniversalSczech

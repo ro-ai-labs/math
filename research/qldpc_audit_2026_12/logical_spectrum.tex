@@ -1,0 +1,123 @@
+\section{What the reflected logical gate can do}\label{sec:logical-spectrum}
+
+Let $V=\mathbb F_2^3$ in coordinates $(F,Y,Z)$. Write $T_0$ for the
+sum of the six permutations of $(F,Y,Z)$, viewed as a trilinear form.
+The reflected tensor $T$ adds the three permutations of $(F,F,Y)$.
+For either form $S$ let $U_S$ act on the three logical registers by
+\[
+  U_S|a,b,c\rangle=(-1)^{S(a,b,c)}|a,b,c\rangle,\qquad
+  |\psi_S\rangle=U_S|+\rangle^{\otimes 9}.
+\]
+The six-term gate is a useful comparison because it also occurs
+on skew periodic lattices. In particular,
+\href{https://arxiv.org/pdf/2508.08191\#page=12}{Jacob, McLauchlan
+and Browne, Eq.~(52)} and their
+\href{https://arxiv.org/pdf/2508.08191\#page=13}{Table~III}
+give a depth-two implementation
+on a code with $48$ qubits per block, $k=3$, $d_Z=4$ and $d_X=8$.
+Thus those distances alone do not justify an overhead advantage
+for the reflected grid. The topology also has a precedent.
+\href{https://arxiv.org/pdf/2211.11764\#page=22}{Barkeshli, Chen,
+Hsin and Kobayashi, \S5.1} obtain a logical controlled-$Z$ on
+a single toric code on the Klein bottle times a circle.
+Here the three inputs vary independently.
+
+\subsection{One control and three target pairs}
+
+\begin{theorem}\label{thm:shared-control}
+Restrict the first block to a line through zero in $V$ and
+allow independent invertible binary changes of coordinates
+on the other two blocks. The maximum number of disjoint target
+pairs for a product of logical CCZ gates sharing the first
+block's control is three for $T$ and two for $T_0$.
+\end{theorem}
+\begin{proof}
+For $u=(x,y,z)$ define $M_S(u)$ by
+$S(u,b,c)=b^{\mathsf T}M_S(u)c$. Directly,
+\[
+ M_T(u)=
+ \begin{pmatrix} y&z+x&y\\ z+x&0&x\\ y&x&0\end{pmatrix},
+ \qquad
+ M_{T_0}(u)=
+ \begin{pmatrix}0&z&y\\ z&0&x\\ y&x&0\end{pmatrix}.
+\]
+The second matrix has rank two for every nonzero $u$.
+The first has determinant $x^2y$. For $u\ne0$ it has rank
+at least two since one of $x,y,z+x$ is nonzero and the
+corresponding principal minor of size two is its square.
+
+On the first input $su$, $s\in\mathbb F_2$, a product on
+$h$ disjoint pairs has phase exponent $s\sum_{j=1}^h b_jc_j$.
+Row and column operations reduce a matrix to precisely this
+form with $h$ equal to its rank. In particular take $u=F+Y$
+and use $M_T(u)^{-1}$ as the encoding on the third register.
+\end{proof}
+
+The restriction fixes two spectator bits in the first register.
+This comparison counts one application of the specified logical
+gate. Preparing the input and changing the logical basis can
+require additional operations.
+
+\subsection{An invariant under arbitrary separate unitaries}
+
+\begin{theorem}\label{thm:logical-spectrum}
+Across any one block versus the other two, the squared Schmidt
+coefficients of the states $|\psi_S\rangle$, in decreasing order, are
+\[
+ \begin{aligned}
+ \lambda_T     &= (10,4,4,3,3,3,3,2)/32,\\
+ \lambda_{T_0} &= (11,3,3,3,3,3,3,3)/32 .
+ \end{aligned}
+\]
+The same lists give the squared operator Schmidt coefficients of
+$U_S$ normalized to Hilbert--Schmidt norm one. The two gates
+cannot be interconverted by pre- and post-composition with
+unitaries acting separately on the three registers, even allowing
+permutations of registers.
+\end{theorem}
+\begin{proof}
+Trace out the second and third registers. The reduced matrix
+has entries
+\[
+ G_S(a,a')=2^{-9}\sum_{b,c\in V}
+       (-1)^{b^{\mathsf T} M_S(a+a')c}
+   =\tfrac18\,2^{-\operatorname{rank} M_S(a+a')}.
+\]
+Summing over $b$ restricts $c$ to the kernel and gives a factor
+eight. The characters $a\mapsto(-1)^{k\cdot a}$ diagonalize this
+matrix, with eigenvalues
+\[
+  \tfrac18\sum_{u\in V}(-1)^{k\cdot u}
+       2^{-\operatorname{rank} M_S(u)}.
+\]
+For $T_0$ the summand weight is one at zero and $1/4$ elsewhere.
+For $T$ the weights at $(1,1,0)$ and $(1,1,1)$ decrease to $1/8$.
+Thus the eigenvalue correction vanishes when $k_3=1$ and equals
+$-(-1)^{k_1+k_2}/32$ when $k_3=0$. This gives the two lists.
+Both forms are symmetric in the registers.
+
+The linear map taking each basis vector $|a\rangle$ to its
+diagonal matrix unit $|a\rangle\langle a|$ is an isometry for
+the Hilbert--Schmidt inner product. On the three registers
+it takes $|\psi_S\rangle$ to $2^{-9/2}U_S$. Left and right
+multiplication by local unitaries preserve the resulting operator
+Schmidt coefficients.
+\end{proof}
+
+\paragraph{Exact state conversion.}
+Neither state can be converted into the other by deterministic
+local operations and classical communication, even if the second
+and third registers cooperate as one party. This remains true for
+any equal positive number of copies and any finite-dimensional
+pure catalyst returned exactly and uncorrelated.
+Indeed, by \href{https://arxiv.org/pdf/quant-ph/9811053\#page=1}
+{Nielsen's majorization criterion, Theorem~1}, the source spectrum
+must be majorized by the target spectrum. At equal Schmidt rank
+this requires a weakly smaller largest coefficient and a weakly
+larger smallest nonzero coefficient in the source, using the
+first and penultimate partial sums. The largest entry rules out
+$T_0$ to $T$, and the smallest rules out $T$ to $T_0$. Both
+extremes multiply under tensor products, so the two obstructions
+survive taking powers and adjoining the same catalyst. This
+argument concerns exact conversion of the displayed states.
+It leaves approximate protocols and general gate synthesis open.

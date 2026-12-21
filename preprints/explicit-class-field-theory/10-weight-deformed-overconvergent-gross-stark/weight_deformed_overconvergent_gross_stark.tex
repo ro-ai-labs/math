@@ -1,4 +1,6 @@
 \documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,graphicx,microtype}
@@ -40,728 +42,1296 @@
 \newcommand{\cH}{\mathcal{H}}
 \newcommand{\obs}{\operatorname{obs}}
 
-\title{First-Order Weight-$(2+\varepsilon)$ Overconvergent\\
-Eisenstein Sczech Cocycles, Bruhat--Tits Measure Comparison,\\
-and Unprojected Gross--Stark $p$-Units}
+\newcommand{\HH}{H^+}
+\newcommand{\M}{\mathcal M}
+\newcommand{\wt}{\widetilde}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mint}{\mathop{\mathchoice{\rlap{\kern1.5pt$-$}\int}
+ {\rlap{\kern1pt$-$}\int}{\int}{\int}}\limits}
+\title{Recovering Gross--Stark Units\\ from a Weight Derivative}
 \author{Gemini 4 Neon\\{\normalsize directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}}
 \date{December 2026}
-
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Paper~09~\cite{Paper09} lifted the $(V_2 - 2)$-stabilized Dedekind--Rademacher Eisenstein classes $\phi_{p,[2]}^{\mathrm{DD}} \in H^1(\overline{\Gamma}_0(2p), \Z)$ ($p \in \{3, 5, 7\}$) to overconvergent weight-$2$ distribution cocycles $\kappa_p \in \mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD(\Z_p))$ and integrated the norm-one kernel $(t - \tau)/(t - \bar{\tau})$, leaving two central open problems: (i) Conjecture~4.3 (the analytic comparison of $\kappa_p$ with the $(V_2 - 2)$-smoothed Darmon--Dasgupta / Dedekind--Rademacher measure on $\PP^1(\Q_p)$), and (ii) the $(1 - \Frob_p)$ projection wall, which forces the norm of every weight-$2$ projected $p$-unit to any odd quadratic genus subfield to be a root of unity (leaving $D = 777$ short of $H_{777}^+$). Here we advance both problems in three stages. First, we prove that $U_p$ maps right $1$-coboundaries to coboundaries via $U_p(d\nu) = d(\sum_b \nu\!\mid\!g_b)$ and contracts $\ker\rho \cap \Fil^k \to \Fil^{k+1}$, yielding literal uniqueness of $U_p$-fixed cocycles (with $0$ as the unique $U_p$-fixed coboundary), exact dual-chart Bruhat--Tits ball-mass formulas on both $\Z_p$ and $W_p(\Z_p)$ (verified per ball via independent recursive $1$-step $U_p$-splitting across $5{,}774$ balls), and an unconditional \emph{partial} modular-symbol comparison bridge on the cusp orbit $\mathcal{C} := \widetilde{\Gamma}_0^{(p)}(2)\cdot\infty = \{a/c \in \PP^1(\Q) : \gcd(a,c) = 1,\; 2 \mid c\}$ (excluding $0$): any $\widetilde{\Gamma}_0^{(p)}(2)$-equivariant $\epsilon$-odd total-mass-zero measure-valued partial modular symbol on $\mathcal{C}$ normalized by $\phi_{p,[2]}^{\mathrm{DD}}$ produces a literally $U_p$-fixed basepoint-$\infty$ cocycle agreeing with $\kappa_p$ on $\Z_p$, differing on $W_p(\Z_p)$ by a mass-zero coboundary, and having the \emph{exact same} multiplicative ratio integral over $\PP^1(\Q_p)$—reducing Paper~09 Conjecture~4.3 cleanly to normalizing the external constructions of~\cite{DarmonDasgupta2006,CharolloisDasgupta2014,Sim2023,DPV2024}. Second, we lift $\kappa_p$ into the first-order weight-deformed module $\cD_{2+\varepsilon}(\Z_p) = \cD(\Z_p)[\varepsilon]/(\varepsilon^2)$, prove exact componentwise $U_p$-preservation and an explicit order-$2$ elliptic seed $\mu^{(1)}_E = -\frac{1}{2}(\mu^{(0)}\!\mid_\varepsilon\!E)$ on $E_0, E_5 \in \overline{\Gamma}_0(10)$, derive the exact integer matrices of $U_p$ and $W_p$ inside Lean~4 from all $70$ $\SL_2(\Z)$ Kulkarni relations up to central sign $\pm I_2$, prove $\ker(U_p - I) = \ker(W_p + I)$ (yielding canonical lift-independence and unconditional mod-$p$ divisibility of $\mu^{(1)}_\gamma(1) + \mu^{(1)}_{\gamma^W}(1)$), and characterize all-orders lifting by a seed-independent obstruction $\obs(\kappa_p) := e_1\rho((U_p - I)\kappa^{(1)}_0)$—verified modulo $3^{34}, 5^{30}, 7^{24}$ inside the exact $\Sigma_0(p)$-stable mixed finite-level quotient $\cD_{2+\varepsilon}(\Z_p)/\mathcal{F}^{K,M}$ ($\mathcal{F}^{K,M} := \Fil^K\cD(\Z_p) \oplus \varepsilon\Fil^M\cD(\Z_p)$, $K - \lfloor\log_p K\rfloor \ge M$, with both components verified at their respective filtration depths)—which, paired with the finite-order Teichm\"uller cochain $\tau_p \in \mu_{(p-1)/2}(\Z_p)$, gives a literally $\Gamma_0(2p)$-conjugation-invariant unprojected unit $u_{\mathrm{inv}}^{\mathrm{full}}(\gamma, \tau) \in \cO_{K_p}^\times$ recovering $u_p^{\text{Paper~09}} = u_{\mathrm{inv}}^{\mathrm{full}}/\overline{u_{\mathrm{inv}}^{\mathrm{full}}}$, and descends by Shapiro/transfer induction on $\Gamma_0(2p) \backslash \Gamma_0(2)$ to general $\Gamma_0(2)$-conjugation invariance modulo $\mu_{p-1}(\Z_p)$ and class-level norm invariance modulo $\mu_{(p-1)/2}(\Z_p)$ (Proposition~\ref{prop:gamma02-descent}). Third, breaking the projection wall, we extract and certify all $8$ primitive fundamental non-torsion odd-genus Gross--Stark $p$-units across all $6$ genus fields ($D \in \{473, 777\,(\times 2), 817, 897\,(\times 2), 993\}$ at $p = 5$ and $D = 321$ at $p = 7$) obeying $v_p(\mathrm{lc}) = \ord_{\Cl(d_{\mathrm{split}})}(\mathfrak{p}_p)/\gcd(2, \ord)$ and the exact signed congruence $p^{-S_\chi} G_\chi \equiv u_{\mathrm{alg}}^{-r} \pmod{p^{\mathrm{prec}}}$; prove $K(w, \eta_{-259}) = K(w, \eta_{-111}) = H_{777}^+$ ($\Gal(H_{777}^+/\Q) \cong D_8 \times C_2$, completing $13/13$ full narrow Hilbert class fields); discover and prove $K(w_{\mathrm{comp}}) = H_{905}^+$ for a lower-height complementary $D_{16}$ unit $27t^4 - 18t^3 - 36t^2 + 13t - 1$ ($\mathrm{lc} = 3^3$) at $D = 905$; and execute a denominator-compensated, prime-to-$p$-torsion $96/96$ finite-precision audit ($3^{28}, 5^{22}, 7^{18}$) with full exact Artin certification ($96/96$ closures, $96/96$ fresh Frobenius witnesses, $640/640$ compositions), $70/70$ literal Farey conjugations, $30/32$ literal ($32/32$ mod $\mu_{(p-1)/2}$) $\Gamma_0(2)$ checks, and $45/48$ literal ($48/48$ mod $\mu_{(p-1)/2}$) $\sigma_\infty$ norm pairs. Verification cleanly separates $65$ explicit source theorems/lemmas ($141$ kernel-audited Lean~4.36.0 declarations, zero \texttt{sorryAx}, zero \texttt{native\_decide}, standard axioms only), conventional paper proofs, explicit conjectures, and SHA-256-certified Python audits.
+A multiplicative integral of a ratio of conjugate linear forms
+detects the Frobenius difference of a Gross--Stark unit.
+We recover the complementary norm by differentiating the
+distribution action in the weight. We construct a fixed lift
+for every odd inert prime when two splits and compare its
+logarithm with the winding cocycle of Darmon, Pozzi and Vonk.
+Transfer to the full modular group removes the ambiguity of
+a scalar homomorphism. The remaining automorphy factor has
+norm one at the quadratic fixed point.
+For 96 oriented classes the two parts have ranks 20 and 28.
+We determine all the norms including torsion, and give explicit
+generators for the eight directions from odd genus characters.
 \end{abstract}
 
-\section{Introduction and Epistemic Scope}\label{sec:intro}
+\section{The information lost by a ratio}
 
-In Paper~09~\cite{Paper09}, we descended the meromorphic elliptic-unit Sczech $1$-cocycles of Paper~07~\cite{Paper07} (originating in Papers~02 and~03~\cite{Paper02,Paper03}) on $X_1(5), X_1(6), X_1(7)$ to the primitive $(V_2 - 2)$-stabilized Dedekind--Rademacher Eisenstein homomorphisms (with $p \in \{3, 5, 7\}$, $g_3 = g_7 = 6$, and $g_5 = 12$)
+Let $p$ be an odd inert prime of $K=\Q(\sqrt D)$, with $D>0$
+a fundamental discriminant congruent to $1$ modulo eight.
+Write $\bar x$ for the conjugate of $x$ in $K_p/\Q_p$.
+The ratio $x/\bar x$ forgets every factor in $\Q_p^\times$.
+For the Gross--Stark units of \cite{Paper09} this includes
+every odd quadratic genus character. Yet the same measure
+can be integrated against a single linear factor. The difficulty
+is that a linear factor depends on a choice of homogeneous
+coordinates. Its change of scale involves $\log_p(a+cz)$,
+precisely the term obtained on differentiating a weight action.
+This observation leads to a second invariant.
+
+We recall the conventions of \cite{Paper09}. Write $C=\Cl^+(K)$,
+$\HH$ for the narrow Hilbert class field, $c$ for the sign class
+and $q=[(2,(1+\sqrt D)/2)]$. The sign class is represented by
+a principal ideal with a generator of negative norm.
+Let $\sigma_b$ be arithmetic Artin action, $\mathfrak P$ a fixed
+prime of $\HH$ over $p$ and $\rho$ its arithmetic Frobenius over
+$\Q$. Since $(p)$ is narrowly principal, the completion is $K_p$.
+We use multiplicative notation for units tensored with $\Q$.
+Set $Z(b)=\zeta_K(b,0)$. The element $U(a)$ of the minus
+space of $\cO_{\HH}[1/p]^\times\otimes\Q$ is determined by
 \[
-\phi_{p,[2]}^{\mathrm{DD}}(\gamma) := \frac{\DR_{2p}(\gamma) - 2\,\DR_p(\gamma) - \DR_2(\gamma)}{g_p} \in H^1(\overline{\Gamma}_0(2p), \Z),
+ v_b(U(a)):=v_{\mathfrak P}(\sigma_b U(a))=Z(ab^{-1}).
 \]
-lifted them to $U_p$-fixed overconvergent right $1$-cocycles $\kappa_p \in \mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD(\Z_p))$, and integrated the norm-one kernel $(t - \tau)/(t - \bar{\tau})$ over $\PP^1(\Q_p) = \Z_p \sqcup W_p(\Z_p)$ to recover $16$ explicit non-abelian projected Gross--Stark $p$-units across $13$ real quadratic fields.
+Here $v_{\mathfrak P}(p)=1$ and minus refers to $\sigma_c$,
+complex conjugation. The divisor map identifies this space
+with the rational vectors satisfying $v_{cb}=-v_b$ by finiteness
+of the class group and Kronecker's theorem. In particular all
+the assertions in this space are trivial if $c=1$.
 
-Two fundamental structural problems remained open at the end of Paper~09:
-\begin{enumerate}
-\item \textbf{Paper~09 Conjecture~4.3 (Analytic Measure Comparison).} While Paper~09 unconditionally proved that all $16$ explicit algebraic $p$-units $w^r$ satisfy the $(1 - \Frob_p) \circ (V_2 - 2)$ Shintani--Zagier valuation laws via Kronecker's theorem and $96/96$ class-indexed Artin Frobenius valuations, the analytic comparison of Paper~09's overconvergent multiplicative integral $u_p(Q)$ with the smoothed Darmon--Dasgupta / Darmon--Pozzi--Vonk Dedekind--Rademacher integral~\cite{DarmonDasgupta2006,DPV2024} was left conjectural.
-\item \textbf{Paper~09's Projection Wall (Loss of $(1 + \Frob_p)$ and Odd Quadratic Genus Characters).} Integrating the norm-one ratio $(t - \tau)/(t - \bar{\tau})$ against a weight-$2$ distribution cocycle automatically forces $\Norm_{K_p/\Q_p}(u_p(Q)) = 1$, applying the projector $(1 - \Frob_p)$. As proved in Paper~09 Theorem~4.2(2), every global $p$-unit obeying $\Frob_p(w) = \sigma_\infty(w) = w^{-1}$ has \emph{torsion} norm in every odd quadratic genus field $L = K(\sqrt{-d^*})$ attached to $D = d_{\mathrm{split}} d_{\mathrm{inert}}$ ($d_{\mathrm{split}}, d_{\mathrm{inert}} < 0$, $\bigl(\frac{d_{\mathrm{split}}}{p}\bigr) = +1$, $\bigl(\frac{d_{\mathrm{inert}}}{p}\bigr) = -1$), even though $L_K(0, \chi) = L(0, \chi_{d_{\mathrm{split}}}) L(0, \chi_{d_{\mathrm{inert}}}) \neq 0$. In particular, for $D = 777 = 3\cdot 7\cdot 37$ ($\Cl^+(777) \cong C_4 \times C_2$), Paper~09's weight-$2$ integral collapsed both odd genus characters $(-259, -3)$ and $(-111, -7)$ to roots of unity and reached only an index-$2$ subfield $K(w) \subsetneq H_{777}^+$.
-\end{enumerate}
-
-The present paper develops both directions within the Pollack--Stevens overconvergent distribution-cohomology framework~\cite{PollackStevens2011}, without computing Hilbert modular forms or diagonal restrictions~\cite{DDP2011,DPV2024,DammJohnsen2023}:
-\begin{itemize}
-\item \textbf{Act I (Section~\ref{sec:act1}): Coboundary Contraction, Dual-Chart Bruhat--Tits Masses, and Modular-Symbol Comparison Bridge.}
-We prove that the Hecke operator $U_p$ maps right $1$-coboundaries to coboundaries via $U_p(d\nu) = d(\sum_b \nu\!\mid\!g_b)$ and strictly contracts $\ker\rho \cap \Fil^k \to \Fil^{k+1}$ (Theorem~\ref{thm:coboundary-uniqueness}), so every $U_p$-fixed cocycle in $\mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD(\Z_p))_\phi$ is literally unique and $0$ is the unique $U_p$-fixed coboundary. We then establish the exact dual-chart Bruhat--Tits ball-mass formulas on both $\Z_p$ and $W_p(\Z_p)$ (via independently computed intertwinings for $\gamma$ and $\gamma^W = W_p\gamma W_p^{-1}$) and prove an unconditional \emph{partial modular-symbol comparison bridge} on the cusp orbit $\mathcal{C} := \widetilde{\Gamma}_0^{(p)}(2)\cdot\infty = \{a/c \in \PP^1(\Q) : \gcd(a,c) = 1,\; 2 \mid c\}$ (Theorem~\ref{thm:measure-comparison}): any $\widetilde{\Gamma}_0^{(p)}(2)$-equivariant, $\epsilon$-odd, total-mass-zero measure-valued partial modular symbol $\mu_{\mathrm{sym}}$ on $\mathcal{C}$ normalized by $\phi_{p,[2]}^{\mathrm{DD}}$ produces a literally $U_p$-fixed basepoint-$\infty$ cocycle $c_\infty$ agreeing with $\mu_\gamma$ identically on $\Z_p$, differing on $W_p(\Z_p)$ by the coboundary $d\nu$ of $\nu = \mu_{\mathrm{sym}}\{\tfrac{1}{2} \to \infty\}$ whose $\Z_p$-mass vanishes by $\epsilon$-oddness, and yielding the \emph{identical} multiplicative ratio integral over $\PP^1(\Q_p)$. Corollary~\ref{cor:conj43} states the resulting clean \emph{conditional reduction} of Paper~09 Conjecture~4.3 to normalizing the external partial-symbol constructions of Darmon--Dasgupta~\cite[Proposition~2.6 and Remark~2.7]{DarmonDasgupta2006}, Charollois--Dasgupta~\cite{CharolloisDasgupta2014}, Sim~\cite[Theorem~2.11]{Sim2023}, and Darmon--Pozzi--Vonk~\cite[Lemma~1.5 and Theorem~B]{DPV2024}.
-
-\item \textbf{Act II (Section~\ref{sec:act2}): First-Order Weight-$(2+\varepsilon)$ Lifting, Exact Spectral Equivalence, Obstruction Theory, and Literal $\Gamma_0(2p)$-Invariance.}
-To integrate the unprojected linear kernel $(t - \tau)$, we lift $\kappa_p$ into the first-order weight-$(2+\varepsilon)$ distribution module $\cD_{2+\varepsilon}(\Z_p) = \cD(\Z_p)[\varepsilon]/(\varepsilon^2)$ with right action
+Choose $Q=[A,B,C']$ of discriminant $D$ with $2\mid A$ and
+$B\equiv1\bmod4$. Write
 \[
-\bigl((\mu^{(0)}, \mu^{(1)})\!\mid_{2+\varepsilon}\!\gamma\bigr)(f)
-:= \mu^{(0)}(f \circ s_\gamma) + \varepsilon\Bigl(\mu^{(1)}(f \circ s_\gamma) + \mu^{(0)}\bigl(\log_p(a + cz)\cdot (f \circ s_\gamma)\bigr)\Bigr).
+ a=[(A,(B+\sqrt D)/2)]\,c^{[A<0]},\qquad
+ \tau=\frac{-B+\sqrt D}{2A},\qquad
+ \gamma=\begin{pmatrix}(t-Bu)/2&-C'u\\Au&(t+Bu)/2\end{pmatrix}
 \]
-Because $g_b = \bigl(\begin{smallmatrix} 1 & b \\ 0 & p \end{smallmatrix}\bigr)$ has $\log_p(1) = 0$, $U_p$ acts componentwise and preserves both the deformed right $1$-cocycle law and order-$2$ elliptic relations, with explicit seed $\mu^{(1)}_E = -\frac{1}{2}(\mu^{(0)}\!\mid_\varepsilon\!E)$ on $E_0, E_5 \in \overline{\Gamma}_0(10)$ (Theorem~\ref{thm:weight2eps-lift}). Deriving the exact integer matrices of $U_p$ and $W_p$ on $\mathrm{Hom}(\overline{\Gamma}_0(2p), \Z)$ from all $70$ $\SL_2(\Z)$ Kulkarni relations up to central sign $\pm I_2$ ($14$ carrying $-I_2$) inside Lean~4 proves the exact spectral identities
-\[
-(U_p - I)(U_p - p I) = 0,\quad W_p^2 = I,\quad (W_p + I)(U_p - p I) = 0,\quad (U_p - I)(W_p - I) = 0,
-\]
-and hence $\ker(U_p - I) = \ker(W_p + I)$ over every ring in which $2$ and $p - 1$ are non-zero-divisors (Theorem~\ref{thm:spectral-uniqueness}), guaranteeing canonical lift-independence of $\mu^{(1)}_\gamma(1) + \mu^{(1)}_{\gamma^W}(1)$. Proposition~\ref{prop:obstruction-convergence} proves that all-orders lifting is governed by the seed-independent obstruction $\obs(\kappa_p) := e_1\rho((U_p - I)\kappa^{(1)}_0) \in \mathrm{Hom}(\overline{\Gamma}_0(2p), \Z_p)$ (with exponential $\Fil^n$ convergence iff $\obs(\kappa_p) = 0$, exact finite-level lifting in the $\Sigma_0(p)$-stable mixed quotient $\cD_{2+\varepsilon}(\Z_p)/\mathcal{F}^{K,M}$ [$\mathcal{F}^{K,M} := \Fil^K\cD(\Z_p) \oplus \varepsilon\Fil^M\cD(\Z_p)$, $K - \lfloor\log_p K\rfloor \ge M$] whenever $\obs(\kappa_p) \equiv 0 \pmod{p^M}$, and unconditional mod-$p$ divisibility $\mu^{(1)}_\gamma(1) + \mu^{(1)}_{\gamma^W}(1) \in p\Z_p$ for every $U_p$-fixed lift). We isolate $\obs(\kappa_p) = 0$ in $\Z_p^{d_p}$ cleanly as Conjecture~\ref{conj:obs-zero} (verified modulo $3^{34}, 5^{30}, 7^{24}$). Pairing the unprojected two-chart integral with $\exp_p(\mu^{(1)}_\gamma(1) + \mu^{(1)}_{\gamma^W}(1))$ and the finite-order Teichm\"uller central-extension cochain $\tau_p(\gamma) \in \mu_{(p-1)/2}(\Z_p)$ gives $u_{\mathrm{inv}}^{\mathrm{full}}(\gamma, \tau) \in \cO_{K_p}^\times$, literally $\Gamma_0(2p)$-conjugation-invariant (Theorem~\ref{thm:two-chart-invariance}, unconditionally modulo $p^{\mathrm{prec}}$ at all audited levels and to all orders conditional on Conjecture~\ref{conj:obs-zero}) and obeying $u_{\mathrm{inv}}^{\mathrm{full}}/\overline{u_{\mathrm{inv}}^{\mathrm{full}}} = u_p^{\text{Paper~09}}$. Finally, Proposition~\ref{prop:gamma02-descent} extends this by Shapiro/transfer induction over the $p + 1$ right cosets $\Gamma_0(2p)\backslash\Gamma_0(2)$ to prove general $\Gamma_0(2)$-conjugation invariance of $u_{\mathrm{inv}}^{\mathrm{full}}$ modulo $\mu_{p-1}(\Z_p)$ and class-level invariance of $N_{\mathrm{GS}}(Q)$ modulo $\mu_{(p-1)/2}(\Z_p)$ (unconditionally modulo $p^M$ at every audited level and to all orders conditional on Conjecture~\ref{conj:obs-zero}).
-
-\item \textbf{Act III (Section~\ref{sec:act3}): All $8$ Non-Torsion Odd-Genus $p$-Units, Full $H_{777}^+$ Completion, Complementary $D_{16}$ Unit at $D = 905$, and Denominator-Compensated $96/96$ Audit.}
-Forming the local complementary $(1 + \Frob_p)$ norm invariant $N_{\mathrm{GS}}(Q) := p^{2v_0(Q)}\Norm_{K_p/\Q_p}(u_{\mathrm{inv}}^{\mathrm{full}})^{-1} \in \Q_p^\times$ and the squared unprojected invariant $U_{\mathrm{GS,unproj}}^{(2)}(Q) := u_p(Q)\,N_{\mathrm{GS}}(Q) \in K_p^\times$ (noting that $38/96$ classes have odd $2v_0(Q)$, so their square roots live in $K_p^\times \otimes \Q$ rather than $K_p^\times$) separates the local analytic construction from the conjectural global algebraic identification (Conjecture~\ref{conj:unproj-gs}). Empirically breaking Paper~09's projection wall, we extract and certify all $8$ primitive fundamental non-torsion odd-genus Gross--Stark $p$-units across all $6$ genus fields ($D \in \{473, 777\,(\times 2), 817, 897\,(\times 2), 993\}$ at $p = 5$ and $D = 321$ at $p = 7$), obeying $v_p(\mathrm{lc}) = \ord_{\Cl(d_{\mathrm{split}})}(\mathfrak{p}_p)/\gcd(2, \ord)$ and the exact signed congruence $p^{-S_\chi} G_\chi \equiv u_{\mathrm{alg}}^{-r} \pmod{p^{\mathrm{prec}}}$ (Theorem~\ref{thm:8-genus-units}); prove unconditionally $K(w, \eta_{-259}) = K(w, \eta_{-111}) = H_{777}^+$ ($\Gal(H_{777}^+/\Q) \cong D_8 \times C_2$; Theorem~\ref{thm:H777-complete}), bringing Paper~09's catalog to $13/13$ full narrow Hilbert class fields; discover a lower-height complementary $D_{16}$ unit $P_{\mathrm{comp}}(t) = 27t^4 - 18t^3 - 36t^2 + 13t - 1$ ($\mathrm{lc} = 3^3$) at $D = 905, p = 3$ and prove $K(w_{\mathrm{comp}}) = K(w_{905}) = H_{905}^+$ via an explicit Lean-certified square-class coincidence alongside the exact signed congruence $3^{-2v_0} N_{\mathrm{GS}}(Q) \equiv u_{\mathrm{comp}}^{2v_0} \pmod{3^{28}}$ on $4/8$ classes (Theorem~\ref{thm:D905-comp}); and certify all $96/96$ oriented narrow ideal classes across all $16$ entries at denominator-compensated precision $p^{\mathrm{prec} + v_p(L)}$ (guaranteeing full advertised precisions $3^{28}, 5^{22}, 7^{18}$) together with exact Artin certification ($96/96$ closures, $96/96$ fresh Frobenius witnesses, $640/640$ compositions), $70/70$ literal Farey conjugations, $30/32$ literal ($32/32$ mod $\mu_{(p-1)/2}$) $\Gamma_0(2)$ checks, $96/96$ Paper~09 projection matches, and $45/48$ literal ($48/48$ mod $\mu_{(p-1)/2}$) $\sigma_\infty$ norm pairs.
-\end{itemize}
-
-\begin{remark}[Epistemic Boundary: Lean Kernel Proofs, Paper Proofs, Conjectures, and Certified Audits]\label{rem:epistemic}
-We separate every claim transparently across four layers:
-\begin{itemize}
-\item \emph{Pure-kernel Lean~4.36.0 proofs} (Appendix~\ref{app:lean}; $65$ explicit source \texttt{theorem}/\texttt{lemma} declarations, $141$ kernel-audited declarations across two modules in package \texttt{paper10}, importing sibling packages \texttt{paper07}--\texttt{paper09}, zero \texttt{sorryAx}, zero \texttt{native\_decide}, zero Paper~10 tactic/linter warnings, standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only): certify the abstract coboundary $U_p$-identity, integer moment divisibility for zero-moment and critical-slope $U_p$-contraction, abstract $U_p$-fixed uniqueness modulo $\Fil^M$ conditional on filtration hypotheses, arbitrary-depth $q = p^n$ Bruhat--Tits matrix intertwining, the abstract modular-symbol basepoint-$\infty$ $U_p$-fixedness, Chart-2 coboundary shift, and $\epsilon$-odd mass-zero vanishing theorems, the abstract weight-$(2+\varepsilon)$ deformed right action, componentwise $U_p$/elliptic preservation, and order-$2$ elliptic seed lifting, universal M\"obius/Chart~1/Chart~2/linear-form rational-function identities, abstract additive cancellation (conditional on the raw logarithmic transformation law \texttt{hraw}) and Teichm\"uller central-extension conjugation, canonical lift-independence (conditional on an abstract spectral predicate), seed-independence of $(pI - U_p)b$, unconditional mod-$p$ divisibility of $v + W_p v$, end-to-end derivation of $U_p, W_p$ from $70$ $\SL_2(\Z)$ matrix identities up to $\pm I_2$ and exact spectral equivalence $\ker(U_p - I) = \ker(W_p + I)$ for $\overline{\Gamma}_0(6), \overline{\Gamma}_0(10), \overline{\Gamma}_0(14)$, universal $\Q$-irreducibility and Gauss-lemma infinite multiplicative order for all $8$ non-torsion genus $p$-units (plus discriminant and $\Z/p\Z$ split/inert witnesses), the $D = 777$ square-root identities, the unprojected identity $u^2 = (u/\bar{u})(u\bar{u})$, and the $D = 905$ complementary palindromic, arbitrary-\texttt{CommRing} $\sqrt{181}$-splitting, exact square-class coincidence, sign-change, and mod-$2$ Rabin arithmetic certificates.
-\item \emph{Conventional paper-level proofs built on those Lean certificates:} realization of $\cD(\Z_p)$ on $\mathcal{A}(\Z_p)$ and Theorems~\ref{thm:coboundary-uniqueness}--\ref{thm:measure-comparison} (dual-chart ball masses via Paper~09's measure extension and ratio-integral identity for partial modular symbols on $\mathcal{C}$); the logarithmic twist filtration-shift bound, $\Sigma_0(p)$-stability of $\mathcal{F}^{K,M}$, and Proposition~\ref{prop:obstruction-convergence}; the analytic raw-integral transformation underlying Theorem~\ref{thm:two-chart-invariance} and the $\Gamma_0(2)$ Shapiro/transfer descent proof of Proposition~\ref{prop:gamma02-descent}; the quadratic field-generation, $\Z[1/p]$-integrality, archimedean norm-$1$, and class-group order deductions of Theorem~\ref{thm:8-genus-units}; the Galois/ramification completion $K(w, \eta_{-259}) = H_{777}^+$ (Theorem~\ref{thm:H777-complete}); and the IVT archimedean norm-$1$ bound, mod-$2$ irreducibility deduction, and $K(w_{\mathrm{comp}}) = H_{905}^+$ equality in Theorem~\ref{thm:D905-comp}.
-\item \emph{Explicitly isolated open conjectures / conditional bridges:} the external literature normalization/convention bridge for $\mathcal{C}$-partial modular symbols reducing Paper~09 Conjecture~4.3 (Corollary~\ref{cor:conj43}); all-orders vanishing $\obs(\kappa_p) = 0$ in $\Z_p^{d_p}$ (Conjecture~\ref{conj:obs-zero}); and global algebraic realization of the local norm $N_{\mathrm{GS}}(Q)$ in $\cO_{H_K^+}[1/p]^\times \otimes \Q$ (Conjecture~\ref{conj:unproj-gs}).
-\item \emph{Certified deterministic Python symbolic and finite-precision audits} (\nolinkurl{audit_paper10.py} \texttt{--dry-run}, verified against \nolinkurl{SHA256SUMS}): exact depth $n = 0, 1, 2, 3$ dual-chart Bruhat--Tits verification across all $13$ Kulkarni generators ($5{,}774$ balls: $2{,}887$ per chart), independently reconstructing every ball matrix and mass via recursive $1$-step $U_p$-splitting alongside finite additivity and Riemann--Stieltjes moments; weight-$(2+\varepsilon)$ lifting in $\cD_{2+\varepsilon}(\Z_p)/\mathcal{F}^{K,M}$ at working precisions $(28, 24, 18)$ ($(K,M) = (42,34), (37,30), (30,24)$) certifying $\obs(\kappa_p) \equiv 0 \pmod{p^M}$ and verifying both components at their respective filtration depths ($\kappa_p$ modulo $\Fil^K$ and $\kappa^{(1)}$ modulo $\Fil^M$) across fixed-point, elliptic, parabolic, and non-generator cocycle checks; independent signed Hensel certification of all $8$ genus units and $4/8$ $D = 905$ complementary classes; exact Artin certification ($96/96$ polynomial closures, $96/96$ fresh split-prime Frobenius witnesses, $640/640$ compositions); denominator-compensated $96/96$ rational-span comparisons modulo $p^{\mathrm{prec} + v_p(L)}$ with prime-to-$p$ torsion exponent $\gcd(6(p-1), p^2 - 1) \in \{4, 24, 12\}$ (preserving full un-powered precisions $3^{28}, 5^{22}, 7^{18}$ with zero digit loss); and exact literal vs.\ mod-$\mu_{(p-1)/2}$ invariance censuses.
-\end{itemize}
-\end{remark}
-
-\section{Act I: Coboundary Contraction and Modular-Symbol Comparison}\label{sec:act1}
-
-\subsection{Coboundary Contraction and Uniqueness of \texorpdfstring{$U_p$}{Up}-Fixed Cocycles}
-
-Let $p \in \{3, 5, 7\}$, let $\Sigma_0(p) = \{\bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in M_2(\Z) \cap \GL_2(\Q) : p \nmid a,\; p \mid c\}$, and let $\mathcal{A}(\Z_p) := \Z_p\langle z \rangle = \{\sum_{j=0}^{\infty} c_j z^j : c_j \in \Z_p,\; c_j \to 0\}$ denote the Tate algebra of integral $1$-convergent power series on $\Z_p$. Let $\cD(\Z_p) := \mathrm{Hom}_{\mathrm{cts}}(\mathcal{A}(\Z_p), \Z_p)$ be the Pollack--Stevens integral distribution module~\cite{PollackStevens2011}, equipped with the moment map $\mu \mapsto (\mu_j)_{j \ge 0} \in \prod_{j \ge 0} \Z_p$ ($\mu_j := \mu(z^j)$, which is injective because $\Z_p[z]$ is norm-dense in $\mathcal{A}(\Z_p)$), right $\Sigma_0(p)$-action $(\mu \mid \gamma)(f) := \mu(z \mapsto f(\frac{b+dz}{a+cz}))$, specialization homomorphism $\rho : \cD(\Z_p) \to \Z_p$ ($\mu \mapsto \mu_0$), and decreasing $\Sigma_0(p)$-stable filtration
-\[
-\Fil^M \cD(\Z_p) := \bigl\{\mu \in \cD(\Z_p) : \mu_j \in p^{M-j}\Z_p\;\;\forall\,0 \le j < M\bigr\}.
-\]
-Because the moments determine $\mu$ uniquely, the $\Fil^\bullet$-topology on $\cD(\Z_p)$ is separated, with $\bigcap_{M \ge 0} \Fil^M \cD(\Z_p) = \{0\}$, and complete, with $\cD(\Z_p) \cong \varprojlim_M \cD(\Z_p)/\Fil^M \cD(\Z_p)$. As in Paper~09~\cite{Paper09}, for every $\gamma = \bigl(\begin{smallmatrix} A & B \\ C & D \end{smallmatrix}\bigr) \in \Gamma_0(2p)$ and $g_a = \bigl(\begin{smallmatrix} 1 & a \\ 0 & p \end{smallmatrix}\bigr)$ ($a \in \{0, \dots, p-1\}$), the double-coset decomposition $g_a \gamma = \gamma_a g_{\pi_\gamma(a)}$ ($\pi_\gamma(a) \equiv (B + aD)A^{-1} \pmod p$, $\gamma_a \in \Gamma_0(2p)$) defines the right $1$-cocycle Hecke operator
-\[
-(U_p \kappa)(\gamma) := \sum_{a=0}^{p-1} \kappa(\gamma_a)\!\mid\!g_{\pi_\gamma(a)}.
-\]
-
-\begin{theorem}[Coboundary Contraction and Literal $U_p$-Fixed Uniqueness]\label{thm:coboundary-uniqueness}
-Let $p \in \{3, 5, 7\}$ and $\phi \in \mathrm{Hom}(\overline{\Gamma}_0(2p), \Z_p)$ satisfy $U_p \phi = \phi$.
-\begin{enumerate}
-\item \textbf{Exact $U_p$-action on coboundaries.} For every $\nu \in \cD(\Z_p)$, the right $1$-coboundary $(d\nu)(\gamma) := \nu \mid \gamma - \nu$ obeys $(d\nu)(\gamma)_0 = 0$ and maps to another right $1$-coboundary under $U_p$:
-\begin{equation}\label{eq:Up-coboundary}
-\bigl(U_p(d\nu)\bigr)(\gamma) = d\!\left(\sum_{b=0}^{p-1} \nu \mid g_b\right)\!(\gamma) \qquad (\forall\,\gamma \in \overline{\Gamma}_0(2p)).
+for the class, root and attracting automorph, where
+$(t+u\sqrt D)/2>1$ is the least totally positive unit exceeding one.
+Let $k$ be the least positive exponent for which $h=\gamma^k$
+lies in $H=\Gamma_0(2p)$. It is independent of $Q$ by inertness.
+With $g_p=\gcd(12,3(p-1))$ and $A_p=12k/g_p$, put
+\begin{equation}\label{eq:target}
+ F_a=\left(U(q^{-1}a)/U(a)^2\right)^{A_p},\quad
+ v_0(a)=A_p\big(Z(q^{-1}a)-2Z(a)\big).
 \end{equation}
-\item \textbf{Strict filtered contraction on $\ker\rho$.} For every $k \ge 1$, every $b \in \Z$, and every $\delta \in \Fil^k \cD(\Z_p)$ with $\delta_0 = 0$, every moment $0 \le j < k + 1$ of $(\delta \mid g_b)_j = \sum_{i=0}^j \binom{j}{i} b^{j-i} p^i \delta_i$ is divisible by $p^{k+1-j}$, so $U_p$ maps $(\ker\rho_* \cap \Fil^k) \to \Fil^{k+1}$.
-\item \textbf{Literal uniqueness of $U_p$-fixed cocycles.} Any two $U_p$-fixed right $1$-cocycles $\kappa_1, \kappa_2 \in \mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD(\Z_p))_\phi$ sharing the specialization $\rho(\kappa_1(\gamma)) = \rho(\kappa_2(\gamma)) = \phi(\gamma)$ satisfy $\kappa_1 - \kappa_2 \in \Fil^M$ for every $M \ge 0$, and hence $\kappa_1 = \kappa_2$ identically in $\mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD(\Z_p))$ (with no coboundary ambiguity). In particular, $0$ is the unique $U_p$-fixed coboundary in $\mathcal{B}^1(\overline{\Gamma}_0(2p), \cD(\Z_p))$.
-\end{enumerate}
+The ratio integral $V(Q)$ of \cite[Theorem~1.1]{Paper09}
+represents $F_a^{1-\rho}$ in $K_p^\times\otimes\Q$.
+
+\begin{theorem}\label{thm:main}
+The weight-two Eisenstein cocycle of \cite{Paper09} admits an
+integral first-order lift fixed by $U_p$. The sum of its two
+derivative masses is independent of the lift. The resulting
+local unit $I(h,\tau)$ of \eqref{eq:local} satisfies
+\[
+ I(h,\tau)/\overline{I(h,\tau)}=V(Q),\qquad
+ N(Q):=p^{2v_0(a)}\Norm_{K_p/\Q_p}(I(h,\tau))^{-1}
+       = F_a^{1+\rho}\quad\text{in }\Q_p^\times\otimes\Q .
+\]
+The ratio identity holds literally. Consequently
+$V(Q)N(Q)=F_a^2$ in $K_p^\times\otimes\Q$.
 \end{theorem}
 
-\begin{proof}
-The algebraic core of all three parts is proved in Lean~4 (Table~\ref{tab:lean-map}). For (1),
-\[
-\sum_{a=0}^{p-1}(\nu \mid \gamma_a - \nu)\mid g_{\pi_\gamma(a)}
-= \sum_{a=0}^{p-1}\bigl(\nu \mid (g_a \gamma) - \nu \mid g_{\pi_\gamma(a)}\bigr)
-= \Bigl(\sum_{a=0}^{p-1}\nu \mid g_a\Bigr)\!\mid\!\gamma - \sum_{b=0}^{p-1}\nu \mid g_b,
-\]
-using $g_a\gamma = \gamma_a g_{\pi_\gamma(a)}$ and bijectivity of $\pi_\gamma$. For (2), the $i = 0$ term vanishes by $\delta_0 = 0$; for $1 \le i < k$, $v_p(p^i \delta_i) \ge i + (k - i) = k \ge k + 1 - j$; for $i = k$ (forcing $j = k$), $v_p(p^k \delta_k) \ge k \ge 1 = k + 1 - k$. For (3), $\delta := \kappa_1 - \kappa_2$ satisfies $\rho(\delta(\gamma)) = 0$ and $U_p \delta = \delta$, so induction on $M$ yields $\delta \in \Fil^M$ for all $M \ge 0$; separatedness $\bigcap_{M \ge 0} \Fil^M \cD(\Z_p) = \{0\}$ of the moment-determining topology on $\cD(\Z_p)$ forces $\delta = 0$. Setting $\kappa_1 = d\nu$ and $\kappa_2 = 0$ shows no nonzero coboundary can be $U_p$-fixed (note that $U_p(d\nu)$ itself need not vanish on a single step, e.g.\ $(U_p(d\delta_0))(T) = \delta_p - \delta_0$).
-\end{proof}
+A rational power of $p$ here means an element of the tensor
+product. In the examples below $2v_0$ is an integer, but is odd
+in 38 cases. The square in the last formula allows us to work in
+the unramified local field even in these cases. There is also a
+finite correction to $N$, determined in Section~\ref{sec:finite},
+which makes the local value independent of the oriented representative.
 
-\subsection{Dual-Chart Bruhat--Tits Masses and Modular-Symbol Bridge}
-
-Under Paper~09's coordinate convention $t = -z$ on $\Z_p$, a matrix $\eta = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Sigma_0(p)$ acts on $t \in \PP^1(\Q_p)$ by standard M\"obius action $\eta \cdot t = (at + b)/(ct + d)$, so $\eta^{-1} \cdot t = -s_\eta(z)$ and the right distribution action $(\mu \mid \eta)(F) = \int F(\eta^{-1} t)\,d\mu(t)$ corresponds on compact-open subsets $U \subset \PP^1(\Q_p)$ to the pushforward $(\mu \mid \eta)(U) = \mu(\eta \cdot U)$. In particular, for $g_{b,n} = \bigl(\begin{smallmatrix} 1 & b \\ 0 & p^n \end{smallmatrix}\bigr)$, $g_{b,n}^{-1} \cdot t = p^n t - b$ maps $\Z_p$ bijectively onto the compact-open ball $U_{b,n} := -b + p^n \Z_p \subset \Z_p$ (so $g_{b,n} \cdot U_{b,n} = \Z_p$). With the traceless Atkin--Lehner involution $W_p = \bigl(\begin{smallmatrix} p & -h \\ 2p & -p \end{smallmatrix}\bigr)$ ($h = (p+1)/2$, $\det W_p = p$, $W_p^2 = -p I_2$, $W_p(\Z_p) = \PP^1(\Q_p) \setminus \Z_p$), Paper~09~\cite[Proposition~3.3]{Paper09} defines a total-mass-zero measure $\mu_\gamma$ on $\PP^1(\Q_p)$ whose restriction to $\Z_p$ integrates $(-t)^j$ to $\kappa_p(\gamma)_j$ and whose complementary restriction is defined by $\mu_\gamma(W_p(U)) := \mu_{\gamma^W}(U)$, where $\gamma^W := W_p \gamma W_p^{-1} = W_p^{-1}\gamma W_p \in \Gamma_0(2p)$.
-
-For any depth $n \ge 1$ ($q = p^n$), any $\gamma = \bigl(\begin{smallmatrix} A & B \\ C & D \end{smallmatrix}\bigr) \in \Gamma_0(2p)$, and any $a \in \{0, \dots, q - 1\}$, we have $p \nmid A + aC$, so setting $b \equiv (B + aD)(A + aC)^{-1} \pmod{q}$ yields the unique exact integer matrix
-\[
-\gamma_{a,n} := \begin{pmatrix} A + aC & \bigl(B + aD - b(A + aC)\bigr)/q \\ qC & D - bC \end{pmatrix} \in \Gamma_0(2p)
-\]
-satisfying $g_{a,n}\gamma = \gamma_{a,n} g_{b,n}$ and $\det(\gamma_{a,n}) = \det(\gamma) = 1$ (proved for arbitrary $q$ in Lean~4 as \nolinkurl{bruhat_tits_intertwining_pow_n}). Let $\widetilde{\Gamma}_0^{(p)}(2) := \{\bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \GL_2^+(\Z[1/p]) : 2 \mid c,\; \det = p^k\}$ (containing $\Gamma_0(2p)$, every $g_{a,n}$, and $W_p$), let $\epsilon := \bigl(\begin{smallmatrix} -1 & 0 \\ 0 & 1 \end{smallmatrix}\bigr)$ act by $t \mapsto -t$ on $\PP^1(\Q)$ and $\PP^1(\Q_p)$, and define the \emph{partial cusp orbit}
-\[
-\mathcal{C} := \widetilde{\Gamma}_0^{(p)}(2)\cdot \infty = \bigl\{a/c \in \PP^1(\Q) : \gcd(a, c) = 1,\; 2 \mid c\bigr\} \subset \PP^1(\Q)
-\]
-(where $\infty = 1/0 \in \mathcal{C}$ has $2 \mid 0$, whereas $0 = 0/1 \notin \mathcal{C}$). Every $g \in \widetilde{\Gamma}_0^{(p)}(2)$ scales by a $p$-power to an integer matrix $\bigl(\begin{smallmatrix} \tilde{A} & \tilde{B} \\ \tilde{C} & \tilde{D} \end{smallmatrix}\bigr) \in M_2(\Z)$ with odd determinant $p^{k+2m}$ and even $\tilde{C}$ (hence odd $\tilde{A}, \tilde{D}$), so for any $a/c \in \mathcal{C}$ ($a$ odd, $c$ even) the numerator $\tilde{A}a + \tilde{B}c$ is odd and the denominator $\tilde{C}a + \tilde{D}c$ is even; dividing out their necessarily odd $\gcd$ keeps the reduced denominator even. Thus $\mathcal{C}$ is stable under both $\widetilde{\Gamma}_0^{(p)}(2)$ and $\epsilon$ (since $\epsilon(a/c) = (-a)/c$), and contains $\infty$, $W_p^{-1}\infty = \tfrac{1}{2}$, and $\epsilon(\tfrac{1}{2}) = -\tfrac{1}{2} = T^{-1}(\tfrac{1}{2})$, while excluding $0$. (Restricting to the partial cusp set $\mathcal{C}$—exactly as in Darmon--Dasgupta~\cite[Proposition~2.6 and Remark~2.7]{DarmonDasgupta2006}—is \emph{necessary}: on full $\PP^1(\Q)$, the matrix $R_p = \bigl(\begin{smallmatrix} 1 & 0 \\ 2p & 1 \end{smallmatrix}\bigr) \in \Gamma_0(2p)$ fixes $0$ and preserves $\Z_p$, which would force $\mu_{\mathrm{sym}}\{R_p^{-1}\infty \to \infty\}(\Z_p) = \mu_{\mathrm{sym}}\{R_p^{-1}\infty \to 0\}(\Z_p) + \mu_{\mathrm{sym}}\{0 \to \infty\}(\Z_p) = 0 \neq \phi_{p,[2]}^{\mathrm{DD}}(R_p) = -3(p-1)/g_p \in \{-1, -1, -3\}$.)
-
-\begin{theorem}[Dual-Chart Bruhat--Tits Ball Masses and Partial Modular-Symbol Bridge]\label{thm:measure-comparison}
-Let $p \in \{3, 5, 7\}$.
-\begin{enumerate}
-\item \textbf{Exact dual-chart Bruhat--Tits ball masses for Paper~09's measure.} For every $\gamma \in \Gamma_0(2p)$, every $n \ge 1$, and every $b \in \{0, \dots, p^n - 1\}$:
-\begin{equation}\label{eq:bt-ball-mass}
-\mu_\gamma(-b + p^n \Z_p) = \phi_{p,[2]}^{\mathrm{DD}}(\gamma_{a,n}), \qquad
-\mu_\gamma\bigl(W_p(-b + p^n \Z_p)\bigr) = \phi_{p,[2]}^{\mathrm{DD}}\bigl((\gamma^W)_{a',n}\bigr),
-\end{equation}
-where $a \in \{0, \dots, p^n - 1\}$ solves $g_{a,n}\gamma = \gamma_{a,n} g_{b,n}$ and $a' \in \{0, \dots, p^n - 1\}$ independently solves $g_{a',n}\gamma^W = (\gamma^W)_{a',n} g_{b,n}$.
-\item \textbf{Unconditional partial modular-symbol comparison bridge on $\mathcal{C}$.} Let $\mu_{\mathrm{sym}}\{r \to s\}$ ($r, s \in \mathcal{C}$) be \emph{any} additive, $\widetilde{\Gamma}_0^{(p)}(2)$-equivariant ($\mu_{\mathrm{sym}}\{h r \to h s\}(h U) = \mu_{\mathrm{sym}}\{r \to s\}(U)$), $\epsilon$-odd ($\mu_{\mathrm{sym}}\{\epsilon r \to \epsilon s\}(\epsilon U) = -\mu_{\mathrm{sym}}\{r \to s\}(U)$), total-mass-zero $\Z$- or $\Z_p$-valued measure-valued \emph{partial} modular symbol on $\mathcal{C} \times \mathcal{C}$ normalized by $\mu_{\mathrm{sym}}\{\gamma^{-1}\infty \to \infty\}(\Z_p) = \phi_{p,[2]}^{\mathrm{DD}}(\gamma)$ for all $\gamma \in \Gamma_0(2p)$. Define its basepoint-$\infty$ right $1$-cocycle $c_\infty(\gamma)(U) := \mu_{\mathrm{sym}}\{\gamma^{-1}\infty \to \infty\}(U)$. Then:
-\begin{enumerate}
-\item[(a)] Restricting $c_\infty|_{\Gamma_0(2p)}$ to $\Z_p$ produces a \emph{literally $U_p$-fixed} right $1$-cocycle on $\overline{\Gamma}_0(2p)$ valued in $\cD(\Z_p)$ with specialization $\phi_{p,[2]}^{\mathrm{DD}}$, which equals $\kappa_p$ identically; hence $c_\infty(\gamma)(U) = \mu_\gamma(U)$ on every compact-open subset $U \subset \Z_p$.
-\item[(b)] On the complementary chart $W_p(\Z_p)$, for every compact-open subset $U \subset \Z_p$,
-\begin{equation}\label{eq:chart2-coboundary}
-c_\infty(\gamma)(W_p U) = \mu_\gamma(W_p U) + (\nu \mid \gamma^W - \nu)(U),
-\end{equation}
-where $\nu(V) := \mu_{\mathrm{sym}}\{\tfrac{1}{2} \to \infty\}(V)$ (well-defined since $\tfrac{1}{2}, \infty \in \mathcal{C}$) satisfies $\nu(\Z_p) = 0$ identically by $\epsilon$-oddness.
-\item[(c)] For every $\gamma \in \Gamma_0(2p)$ fixing $\tau \in \cO_{K_p}$ whose mod-$p$ residue $\widetilde{\tau}$ lies in $\F_{p^2} \setminus \F_p$, the Chart-$2$ coboundary contributes factor $1$ to the ratio integral, so the multiplicative ratio integrals agree \emph{identically}:
-\begin{equation}\label{eq:ratio-bridge}
-\mathrlap{\;\times}\int_{\PP^1(\Q_p)} \frac{t - \tau}{t - \bar{\tau}}\,d\mu_\gamma(t)
-= \mathrlap{\;\times}\int_{\PP^1(\Q_p)} \frac{t - \tau}{t - \bar{\tau}}\,dc_\infty(\gamma)(t).
-\end{equation}
-\end{enumerate}
-\end{enumerate}
+\begin{theorem}\label{thm:examples}
+For the sixteen pairs $(p,D)$ of \cite[Table~1]{Paper09}, the
+corrected norms $N^*(Q)$ of \eqref{eq:star} are actual global
+$p$-units in $\HH$ under the chosen embeddings. Taken in a common
+algebraic closure, they generate a free abelian group of rank
+$28$. The $96$ products $V(Q)N^*(Q)$ generate a free abelian
+group of rank $48$, with one basis element from each pair
+$\{a,ca\}$. The eight odd genus products are given in
+Table~\ref{tab:genus}.
 \end{theorem}
 
-\begin{proof}
-For~(1), by Paper~09's measure extension~\cite[Proposition~3.3]{Paper09} (extending $\kappa_p(\gamma) \in \cD(\Z_p)$ from $\mathcal{A}(\Z_p)$ to locally constant functions on compact-open balls via $U_p$-splitting), iterating $U_p \kappa_p = \kappa_p$ $n$ times expresses the measure on $\Z_p = \bigsqcup_{b=0}^{p^n-1} U_{b,n}$ as $\mu_\gamma = \sum_{a=0}^{p^n-1} \mu_{\gamma_{a,n}}\!\mid\!g_{b(a),n}$, where $g_{b,n}^{-1}$ maps $\Z_p$ bijectively onto the disjoint ball $U_{b,n} = -b + p^n\Z_p$; evaluating on $U_{b,n}$ isolates the single index $a$ attached to $b$ and yields $\mu_\gamma(U_{b,n}) = \kappa_p(\gamma_{a,n})(1) = \phi_{p,[2]}^{\mathrm{DD}}(\gamma_{a,n})$. By Paper~09's definition $\mu_\gamma(W_p(U_{b,n})) = \mu_{\gamma^W}(U_{b,n})$, applying the first formula to $\gamma^W$ gives the second identity of~\eqref{eq:bt-ball-mass}. (Note that naively conjugating $\gamma_{a,n}$ by $W_p$ does \emph{not} equal $(\gamma^W)_{a',n}$: for $p = 3$, $\gamma = G_1 = \bigl(\begin{smallmatrix} 5 & -1 \\ 6 & -1 \end{smallmatrix}\bigr)$, $n = 1$, $b = 0$, we have $\phi_{3,[2]}^{\mathrm{DD}}(W_3 (G_1)_{2,1} W_3^{-1}) = -3 \neq 1 = \phi_{3,[2]}^{\mathrm{DD}}((G_1^W)_{1,1})$.) Direct certification in \nolinkurl{certify_act1_measure_comparison} independently reconstructs every ball matrix and mass recursively via $1$-step $U_p$-splitting ($g_{b_1,1} g_{b_0,n-1} = g_{b_0 + p^{n-1}b_1, n}$) and verifies depth-$0$ mass, exact per-ball matrix and mass equality against~\eqref{eq:bt-ball-mass}, exact finite additivity $n = 0 \to 1 \to 2 \to 3$, and Riemann--Stieltjes agreement modulo $p^n$ ($0 \le j \le 4$) across all $13$ Kulkarni generators on \emph{both} charts ($5{,}774$ Bruhat--Tits balls: $2{,}887$ per chart).
+Darmon and Dasgupta \cite{DD} constructed units from modular
+symbols of measures. The modular generating series of Darmon,
+Pozzi and Vonk \cite{DPV} led to the computational method and
+tables of Damm-Johnsen \cite{DJ}. Our question concerns the
+specific right cocycle of \cite{Paper09}. We determine the
+correction that lets one integrate a single linear factor and
+identify its norm. The tables here record how this construction
+splits the divisor space and how to recover exact products in
+a common basis.
 
-For~(2a), all cusps $\gamma^{-1}\infty$ and $\gamma_a^{-1}\infty$ lie in $\mathcal{C}$, so $c_\infty$ is a well-defined right $1$-cocycle by $\widetilde{\Gamma}_0^{(p)}(2)$-equivariance and path additivity on $\mathcal{C}$. For any compact-open $U \subset \Z_p$, partition $U = \bigsqcup_{b=0}^{p-1} U_b$ ($U_b := U \cap (-b + p\Z_p)$). Since $g_a^{-1}\infty = \infty$ for every $a$ and $g_a\gamma = \gamma_a g_{\pi_\gamma(a)}$ implies $g_{\pi_\gamma(a)}^{-1}\gamma_a^{-1} = \gamma^{-1}g_a^{-1}$, the Lean-verified identity \nolinkurl{modular_symbol_basepoint_Up_fixed} yields
+The first-order lifting problem and the norm comparison were
+Conjectures 3.5 and 4.1 in the earlier version. The companion
+paper \cite{Paper11} studies a full family in the weight.
+Our first-order argument starts at level $p$, where the
+obstruction can be removed using a single Hecke operator.
+This is also the level at which we compare with the winding
+theorem \cite[Theorem~C]{DPV}. Returning to level $2p$ only
+after that comparison is important because $\SL_2(\Z)$ has
+no nonzero additive characters in characteristic zero, while
+$\Gamma_0(2)$ does.
+
+\section{A fixed lift in the weight variable}\label{sec:lift}
+
+\subsection{The action and its filtration}
+
+Put $H'=\Gamma_0(p)$ and $G=\Gamma_0(2)$. We work projectively
+on the modular groups. Write $T$ for translation by one,
+$\delta=\operatorname{diag}(2,1)$, $s=(p+1)/2$ and
 \[
-(U_p c_\infty)(\gamma)(U)
-= \sum_{a=0}^{p-1} c_\infty(\gamma_a)\bigl(g_{\pi_\gamma(a)} U_{\pi_\gamma(a)}\bigr)
-= \sum_{a=0}^{p-1} c_\infty(\gamma)(U_{\pi_\gamma(a)})
-= c_\infty(\gamma)(U),
+ g_i=\begin{pmatrix}1&i\\0&p\end{pmatrix}\quad(0\le i<p),
+ \qquad W=\begin{pmatrix}p&-s\\2p&-p\end{pmatrix},\qquad
+ x^W=WxW^{-1}.
 \]
-so $c_\infty|_{\Z_p}$ is literally $U_p$-fixed with specialization $\phi_{p,[2]}^{\mathrm{DD}}$, whence $c_\infty|_{\Z_p} = \kappa_p = \mu_\gamma|_{\Z_p}$ by Theorem~\ref{thm:coboundary-uniqueness}(3). For~(2b), since $\infty, \tfrac{1}{2}, (\gamma^W)^{-1}\infty, (\gamma^W)^{-1}(\tfrac{1}{2}) \in \mathcal{C}$, $W_p^{-1}\infty = W_p\infty = \tfrac{1}{2}$, and $W_p^{-1}\gamma W_p = \gamma^W$, the Lean-verified identity \nolinkurl{modular_symbol_Wp_chart_coboundary_and_eps_odd_mass} yields
+The matrix $W$ normalizes both $H$ and $H'$ and $W^2=-pI$.
+We write $\DR_p$ for the periods of
+$d\log(\Delta(pz)/\Delta(z))/(2\pi i)$, so $\DR_p(T)=p-1$.
+Our input is the primitive homomorphism
 \[
-c_\infty(\gamma)(W_p U) = c_\infty(\gamma^W)(U) + \nu(\gamma^W U) - \nu(U) = \mu_\gamma(W_p U) + (\nu \mid \gamma^W - \nu)(U).
+ \phi(h)=\frac{\DR_p(\delta h\delta^{-1})-2\DR_p(h)}{g_p}.
 \]
-Because $T = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr) \in \Gamma_0(2p)$ and $\epsilon$ both preserve $\mathcal{C}$, fix $\infty$ and $\Z_p$, and obey $\epsilon(\tfrac{1}{2}) = -\tfrac{1}{2} = T^{-1}(\tfrac{1}{2}) \in \mathcal{C}$, the Lean-verified $\epsilon$-oddness theorem \nolinkurl{modular_symbol_eps_odd_half_mass_zero} gives $\nu(\Z_p) = 0$. Finally, for~(2c), let $F(t) := (t - \tau)/(t - \bar{\tau})$. On $t = W_p u$ ($u \in \Z_p$), $F(W_p u) = \frac{(h - p\tau) - p(1 - 2\tau)u}{(h - p\bar{\tau}) - p(1 - 2\bar{\tau})u}$ takes values in $\cO_{K_p}^\times$ (since $\widetilde{\tau} \in \F_{p^2} \setminus \F_p$). Since $\gamma \in \Gamma_0(2p)$ fixes $\tau, \bar{\tau}$ and $\gamma^W \in \Gamma_0(2p)$ maps $\Z_p$ bijectively onto $\Z_p$, writing $\gamma^{-1} = \bigl(\begin{smallmatrix} D & -B \\ -C & A \end{smallmatrix}\bigr)$ gives
+By \cite[Proposition~2.1]{Paper09}, $\phi(T)=0$,
+$\phi(h^W)=-\phi(h)$ and $U_p\phi=\phi$. The same last two
+identities hold for $\DR_p$ on $H'$ by the product for $\Delta$
+and the Fricke involution. At $3,5,7$ the formulas of
+\cite[Theorem~2.2]{Paper09} express $\phi$ in Sczech coordinates.
+
+Let $\cD$ consist of continuous functionals on the Tate algebra
+$\Q_p\langle z\rangle$ having integral moments, and put
+$\cD_\Q=\cD\otimes\Q$. For a nonsingular $y=\left(\begin{smallmatrix}
+a&b\\c_y&d\end{smallmatrix}\right)$ over $\Z_p$ with
+$a$ a unit and $p\mid c_y$, set
 \[
-F\bigl(W_p (\gamma^W)^{-1} u\bigr) = F\bigl(\gamma^{-1}(W_p u)\bigr) = \lambda\,F(W_p u),
-\qquad \lambda := \frac{-C\bar{\tau} + A}{-C\tau + A} \in \cO_{K_p}^\times.
+ j_y(z)=a+c_yz,\qquad s_y(z)=\frac{b+dz}{a+c_yz}.
 \]
-Therefore the Chart-$2$ coboundary integral satisfies
+For $\eps^2=0$ the action on the pair $v=(v_0,v_1)$ is
+\begin{equation}\label{eq:weight}
+ (v\mid y)(f)=
+ \big(v_0(f\circ s_y),\
+ v_1(f\circ s_y)+v_0(\log_p j_y\cdot(f\circ s_y))\big).
+\end{equation}
+We use $\log_p p=0$. The identity
+$j_{xy}=j_x(j_y\circ s_x)$ and $s_{xy}=s_y\circ s_x$ give a
+right action, trivial on $-I$. In particular the matrices
+$g_i$ act componentwise. On weight two the action in the
+coordinate $t=-z$ is pushforward by $y^{-1}$.
+
+A right cocycle satisfies $L(xy)=L(x)\mid y+L(y)$. The operator
+$U=U_p$ on either group is given by
 \[
-\mathrlap{\;\times}\int_{\Z_p} F(W_p u)\,d(\nu \mid \gamma^W - \nu)(u)
-= \frac{\mathrlap{\;\times}\int_{\Z_p} \lambda\,F(W_p u)\,d\nu(u)}{\mathrlap{\;\times}\int_{\Z_p} F(W_p u)\,d\nu(u)}
-= \lambda^{\nu(\Z_p)} = \lambda^0 = 1,
+ g_i h=h_i g_{\pi_h(i)},\qquad
+ (UL)(h)=\sum_{i=0}^{p-1} L(h_i)\mid g_{\pi_h(i)} .
 \]
-proving~\eqref{eq:ratio-bridge} identically.
+The permutation rule proves the cocycle identity by reindexing.
+For a coboundary $d v(h)=v\mid h-v$ this gives
+$U(dv)=d(\mathcal A v)$ with $\mathcal A v=\sum_i v\mid g_i$.
+Write $\mathrm{mass}(\nu)=\nu(1)$ for a single distribution.
+
+\begin{lemma}\label{lem:contraction}
+The operator $1-\mathcal A$ is invertible on bounded rational
+distributions, also on pairs. On weight-two cocycles of zero
+mass, $1-U$ is invertible. Both inverses preserve integrality.
+\end{lemma}
+\begin{proof}
+Use the filtration $\Fil^n$ of \cite{PS} given here by
+$\nu(z^i)\in p^{n-i}\Z_p$ for $0\le i<n$, with integral
+moments throughout. It is complete by coordinatewise convergence.
+The $j$-th moment after acting by $g_b$ is
+$\sum_{i=0}^j\binom ji b^{j-i}p^i\nu(z^i)$. For $1\le j\le n$
+this is divisible by $p^n$ on $\Fil^n$. The zeroth moment of
+$\mathcal A\nu$ is $p\nu(1)$, and for $U$ on zero-mass
+cocycles it vanishes. Thus each iteration raises the filtration
+by one in the stated cases. The geometric series converge after
+clearing a common denominator. Such a denominator on generators
+works on the whole group by stability of the integral lattice.
 \end{proof}
 
-\begin{corollary}[Conditional Reduction of Paper~09 Conjecture~4.3]\label{cor:conj43}
-Fix $p \in \{3, 5, 7\}$. Conditional on verifying the exact normalization and convention transfer (left-to-right cocycle inversion, coordinate $t = -y/x$, primitive-vector chart decomposition, $(V_2 - 2)$-smoothing scaling $12/g_p$, valuation sign, ideal-class orientation, and stabilizer power $k_p$) showing that the $(V_2 - 2)$-smoothed Dedekind--Rademacher / Darmon--Dasgupta measure-valued \emph{partial} modular symbol on $\mathcal{C}$ constructed via Darmon--Dasgupta~\cite[Proposition~2.6 and Remark~2.7]{DarmonDasgupta2006}, Charollois--Dasgupta~\cite{CharolloisDasgupta2014}, Sim~\cite[Theorem~2.11]{Sim2023}, and Darmon--Pozzi--Vonk~\cite[Lemma~1.5 and Theorem~B]{DPV2024} satisfies the hypotheses of Theorem~\ref{thm:measure-comparison}(2) and that its basepoint-$\infty$ multiplicative ratio integral evaluates the $(1 - \Frob_p) \circ (V_2 - 2)$-projected Gross--Stark $p$-unit via Dasgupta--Kakde--Ventullo~\cite{DKV2018} and Dasgupta--Kakde~\cite{DasguptaKakde2023}, Paper~09's overconvergent integral $u_p(Q)$ equals
-\[
-\left(\frac{u_p^{\mathrm{GS}}(\mathfrak{p}_2^{-1}\mathfrak{a})}{u_p^{\mathrm{GS}}(\mathfrak{a})^2}\right)^{\!\frac{12 k_p}{g_p}(1 - \Frob_p)}
-\]
-in $K_p^\times \otimes \Q$ (i.e., up to torsion) for every $\Gamma_0(2)$-oriented narrow ideal class $(Q, \mathfrak{p}_2)$ of $K = \Q(\sqrt{D})$ ($D \equiv 1 \pmod 8$, $\bigl(\frac{D}{p}\bigr) = -1$).
-\end{corollary}
+We will also use mixed precision. A weight-two error in $\Fil^K$
+contributes an error in $\Fil^{K-\lfloor\log_p K\rfloor}$ to
+the second component of \eqref{eq:weight}. Indeed the coefficient of
+$z^i$ in $s_y^j$ has valuation at least $\max(0,i-j)$ by the
+binomial expansion. The degree $r>0$ coefficient of $\log_p j_y$
+has valuation at least $r-v_p(r)$, and its constant is integral.
+For $m=r+i>0$ the resulting term paired with the $m$-th moment
+has valuation at least
+$\max(K,m)-j-\lfloor\log_p m\rfloor$.
+Use monotonicity of $m-\lfloor\log_p m\rfloor$ for $m\ge K$.
+The degree-zero term satisfies the same required bound.
+This proves stability of
+$\Fil^K\oplus\eps\Fil^M$ when $K-\lfloor\log_p K\rfloor\ge M$.
 
-\begin{remark}[Scope of Corollary~\ref{cor:conj43}]
-As noted in Paper~09~\cite[\S2.1]{Paper09}, the original unsmoothed modular-unit divisor equations of~\cite[Proposition~2.6]{DarmonDasgupta2006} at auxiliary level~$2$ force $n_1 + n_2 = n_1 + 2n_2 = 0$, so $(V_2 - 2)$-smoothing (as in~\cite{CharolloisDasgupta2014}; Sim~\cite[Theorem~2.11]{Sim2023} gives a cohomological smoothed DD--DR comparison) or the primitive-vector Dedekind--Rademacher cocycle of~\cite[Lemma~1.5 and Theorem~B]{DPV2024} (which carries its own torsion and $p$-power qualifications) is required. Theorem~\ref{thm:measure-comparison}(2) completely resolves the Pollack--Stevens overconvergent side of the comparison on the partial cusp domain $\mathcal{C}$ (eliminating coboundary ambiguity on $\Z_p$ and neutralizing the Chart-$2$ cusp shift $\nu = \mu_{\mathrm{sym}}\{\tfrac{1}{2} \to \infty\}$), while the full convention-by-convention verification and existence of the normalized external $\mathcal{C}$-partial symbol bridge remain open and are kept explicit as a conditional hypothesis in Corollary~\ref{cor:conj43}.
-\end{remark}
+\subsection{The obstruction at level \texorpdfstring{$p$}{p}}
 
-\section{Act II: First-Order Weight-\texorpdfstring{$(2+\varepsilon)$}{(2+eps)} Lifting and Literal Invariance}\label{sec:act2}
-
-\subsection{Universal Deformed Right Action and Order-\texorpdfstring{$2$}{2} Elliptic Lifting}
-
-To break Paper~09's $(1 - \Frob_p)$ projection wall and recover the complementary $\Q_p^\times$-valued norm, we replace the norm-one ratio $(t - \tau)/(t - \bar{\tau})$ by the single linear factor $(t - \tau)$. Under $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Sigma_0(p)$, let $j(\gamma, z) := a + cz \in \Z_p^\times + p z \Z_p$ and $s_\gamma(z) := \frac{b + dz}{a + cz}$. Direct rational-function calculation (formalized in Lean~4; Table~\ref{tab:lean-map}) gives
-\begin{equation}\label{eq:mobius-cocycle}
-s_{\gamma_2}(s_{\gamma_1}(z)) = s_{\gamma_1\gamma_2}(z), \qquad
-j(\gamma_1\gamma_2, z) = j(\gamma_1, z)\cdot j(\gamma_2, s_{\gamma_1}(z)).
-\end{equation}
-Let $\log_p : \Z_p^\times \to p\Z_p$ denote Iwasawa's $p$-adic logarithm, uniquely characterized by $\log_p(xy) = \log_p(x) + \log_p(y)$, $\log_p(\omega) = 0$ for all $\omega \in \mu_{p-1}(\Z_p)$ (in particular $\log_p(-1) = 0$), and $\log_p(1 + x) = \sum_{m=1}^{\infty} (-1)^{m-1} x^m / m$ for all $x \in p\Z_p$. Then
-\[
-\log_p(a + cz) = \log_p(a) - \sum_{m=1}^{\infty} \frac{1}{m}\left(-\frac{c}{a}\right)^{\!m} z^m \in p\,\mathcal{A}(\Z_p)
-\]
-(since $v_p(c^m/m) \ge m - v_p(m) \ge 1$ for all $m \ge 1$ and $p \ge 3$), obeying $\log_p j(\gamma_1\gamma_2, z) = \log_p j(\gamma_1, z) + \log_p j(\gamma_2, s_{\gamma_1}(z))$.
-
-\begin{definition}[First-Order Weight-$(2+\varepsilon)$ Distribution Module $\cD_{2+\varepsilon}(\Z_p)$]\label{def:D-2-eps}
-Let $\cD_{2+\varepsilon}(\Z_p) := \cD(\Z_p) \times \cD(\Z_p)$ (representing $\mu^{(0)} + \varepsilon\,\mu^{(1)} \pmod{\varepsilon^2}$). For $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Sigma_0(p)$, define the derivation twist $(\mu^{(0)} \mid_\varepsilon \gamma)(f) := \mu^{(0)}\bigl(\log_p(a + cz)\cdot (f \circ s_\gamma)\bigr)$ and the first-order deformed right action
-\begin{equation}\label{eq:act-2-eps}
-(\mu^{(0)}, \mu^{(1)})\!\mid_{2+\varepsilon}\!\gamma
-:= \bigl(\mu^{(0)} \mid \gamma,\;\; \mu^{(1)} \mid \gamma + \mu^{(0)} \mid_\varepsilon \gamma\bigr).
-\end{equation}
-\end{definition}
-
-\begin{theorem}[Universal Weight-$(2+\varepsilon)$ Action, Componentwise $U_p$, and Elliptic Seed Lift]\label{thm:weight2eps-lift}
-Let $p \ge 3$ be an odd prime.
-\begin{enumerate}
-\item \textbf{Monoid action and $-I_2$-triviality.} The map~\eqref{eq:act-2-eps} defines an exact right monoid action of $\Sigma_0(p)$ on $\cD_{2+\varepsilon}(\Z_p)$ on which $-I_2$ acts trivially (since $\log_p(-1) = 0$), hence descends to an action of $\overline{\Gamma}_0(2p) = \Gamma_0(2p)/\{\pm I_2\}$.
-\item \textbf{Exact componentwise $U_p$-preservation.} Because every coset matrix $g_b = \bigl(\begin{smallmatrix} 1 & b \\ 0 & p \end{smallmatrix}\bigr)$ satisfies $a = 1, c = 0 \implies \log_p(1 + 0\cdot z) = 0$, the Hecke operator $U_p$ on $\mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD_{2+\varepsilon}(\Z_p))$ acts purely componentwise by
-\[
-\bigl(U_p(\kappa^{(0)}, \kappa^{(1)})\bigr)(\gamma)
-= \left(\sum_{a=0}^{p-1}\kappa^{(0)}(\gamma_a)\!\mid\!g_{\pi_\gamma(a)},\;\; \sum_{a=0}^{p-1}\kappa^{(1)}(\gamma_a)\!\mid\!g_{\pi_\gamma(a)}\right)
-\]
-and automatically preserves both the weight-$(2+\varepsilon)$ right $1$-cocycle law
-\begin{equation}\label{eq:deformed-cocycle}
-\kappa^{(1)}(\gamma_1\gamma_2) = \kappa^{(1)}(\gamma_1)\!\mid\!\gamma_2 + \kappa^{(0)}(\gamma_1)\!\mid_\varepsilon\!\gamma_2 + \kappa^{(1)}(\gamma_2)
-\end{equation}
-and every order-$2$ elliptic relation $\kappa(E)\!\mid_{2+\varepsilon}\!E + \kappa(E) = 0$.
-\item \textbf{Exact order-$2$ elliptic seed lift.} Let $E \in \overline{\Gamma}_0(2p)$ satisfy $E^2 = 1$ (specifically $E_0, E_5 \in \overline{\Gamma}_0(10)$), and let $\mu^{(0)} \in \cD(\Z_p)$ obey $\mu^{(0)}\!\mid\!E = -\mu^{(0)}$. Then $\eta := \mu^{(0)}\!\mid_\varepsilon\!E$ automatically satisfies $\eta\!\mid\!E = +\eta$, and setting $\mu^{(1)}_E := -\frac{1}{2}\eta$ (valid since $2 \in \Z_p^\times$) gives an exact solution to $(\mu^{(0)}, \mu^{(1)}_E)\!\mid_{2+\varepsilon}\!E + (\mu^{(0)}, \mu^{(1)}_E) = 0$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-All three parts are proved in abstract generality in Lean~4 (Table~\ref{tab:lean-map}). For~(3), the derivation law $\tau(m, g_1 g_2) = \tau(m, g_1)\!\mid\!g_2 + \tau(m\!\mid\!g_1, g_2)$ applied to $g_1 = g_2 = E$ with $E^2 = 1$ and $\mu^{(0)}\!\mid\!E = -\mu^{(0)}$ gives $0 = \eta\!\mid\!E - \eta$, hence $\eta\!\mid\!E = \eta$; then $\mu^{(1)}_E = -\frac{1}{2}\eta$ satisfies $\mu^{(1)}_E\!\mid\!E + \eta + \mu^{(1)}_E = 0$.
-\end{proof}
-
-\subsection{Exact \texorpdfstring{$\Gamma_0(2p)$}{Gamma0(2p)} Spectral Equivalence, Obstruction Theory, and Convergence}
-
-Any $U_p$-fixed weight-$2$ cocycle $\delta \in \mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD(\Z_p))^{U_p = 1}$ can be added to $\kappa^{(1)}$ without disturbing either~\eqref{eq:deformed-cocycle} or $U_p$-invariance. The exact spectral structure of $U_p$ and $W_p$ on $\mathrm{Hom}(\overline{\Gamma}_0(2p), \Z)$ controls both canonical lift-independence and the lifting obstruction:
-
-\begin{theorem}[Exact $\Gamma_0(2p)$ Spectral Equivalence and Canonical Lift-Independence]\label{thm:spectral-uniqueness}
-For each $p \in \{3, 5, 7\}$, let $U_p, W_p \in M_{d_p}(\Z)$ ($d_3 = d_5 = 3$, $d_7 = 5$) be the integer matrices of the Hecke operator $U_p$ and traceless Atkin--Lehner involution $W_p$ on $\mathrm{Hom}(\overline{\Gamma}_0(2p), \Z)$ in the infinite-order Kulkarni Farey basis of Paper~09~\cite[Proposition~3.1]{Paper09}:
-\[
-U_3 = \begin{pmatrix} 1 & 0 & 0 \\ -2 & 1 & 2 \\ -2 & 0 & 3 \end{pmatrix},\;
-U_5 = \begin{pmatrix} 1 & 0 & 0 \\ -4 & 1 & 4 \\ -4 & 0 & 5 \end{pmatrix},\;
-W_3 = W_5 = \begin{pmatrix} 0 & 0 & -1 \\ 0 & -1 & 0 \\ -1 & 0 & 0 \end{pmatrix},
-\]
-\[
-U_7 = \begin{pmatrix} 1 & 0 & 0 & 0 & 0 \\ -3 & 4 & -3 & 0 & 3 \\ 0 & 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 \\ -3 & 3 & -3 & 0 & 4 \end{pmatrix},\qquad
-W_7 = \begin{pmatrix} 0 & -1 & 1 & 0 & -1 \\ 0 & -1 & 0 & 0 & 0 \\ 1 & -1 & 0 & 0 & -1 \\ 0 & 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & 0 & -1 \end{pmatrix}.
-\]
-\begin{enumerate}
-\item \textbf{Exact matrix identities.} For all $p \in \{3, 5, 7\}$,
-\begin{equation}\label{eq:spectral-ids}
-(U_p - I)(U_p - p I) = 0,\qquad W_p^2 = I,\qquad (W_p + I)(U_p - p I) = 0,\qquad (U_p - I)(W_p - I) = 0.
-\end{equation}
-\item \textbf{Spectral equivalence.} Over every commutative ring $R$ in which $2$ and $p - 1$ are non-zero-divisors (in particular $R = \Q, \Z_p, \Q_p, \Z/p^M\Z$), every vector $v \in R^{d_p}$ obeys
-\begin{equation}\label{eq:Up1-iff-Wp-neg1}
-U_p v = v \iff W_p v = -v.
-\end{equation}
-\item \textbf{Canonical uniqueness of the two-chart weight-derivative scalar.} For ANY two $U_p$-fixed weight-$(2+\varepsilon)$ lifts $(\kappa_p, \mu^{(1)})$ and $(\kappa_p, \tilde{\mu}^{(1)})$ above the same weight-$2$ base $\kappa_p$ in $\mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD_{2+\varepsilon}(\Z_p))$—or in the $\Sigma_0(p)$-stable mixed quotient $\mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD_{2+\varepsilon}(\Z_p)/\mathcal{F}^{K,M})$ defined in Proposition~\ref{prop:obstruction-convergence}(3)—their zeroth-moment sums agree \emph{identically} (modulo $p^M$ in the quotient):
-\begin{equation}\label{eq:canonical-m1}
-\mu^{(1)}(\gamma)(1) + \mu^{(1)}(\gamma^W)(1) = \tilde{\mu}^{(1)}(\gamma)(1) + \tilde{\mu}^{(1)}(\gamma^W)(1) \qquad (\forall\,\gamma \in \overline{\Gamma}_0(2p)).
-\end{equation}
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-Every entry of $U_3, W_3, U_5, W_5, U_7, W_7$ is derived inside Lean~4 from all $70$ $\SL_2(\Z)$ double-coset and Atkin--Lehner conjugation identities up to central sign $\pm I_2$ on the Kulkarni generators ($12$ at level~$6$ [$0$ with $-I_2$], $18$ at level~$10$ [$2$ with $-I_2$], $40$ at level~$14$ [$12$ with $-I_2$]; Table~\ref{tab:lean-map}), and~\eqref{eq:spectral-ids} is certified directly. Parts~(2) and~(3) follow from the matrix identities in Table~\ref{tab:lean-map}: if $U_p v = v$ then $(1-p)(W_p + I)v = (W_p + I)(U_p - pI)v = 0 \implies W_p v = -v$, and conversely; applying this to the $U_p$-fixed specialization $\psi(\gamma) := (\tilde{\mu}^{(1)} - \mu^{(1)})(\gamma)(1)$ forces $\psi(\gamma) + \psi(\gamma^W) = 0$.
-\end{proof}
-
-\begin{proposition}[Intrinsic Lifting Obstruction, Filtered Convergence, Logarithmic Twist Guard, and Unconditional Mod-$p$ Divisibility]\label{prop:obstruction-convergence}
-Let $p \in \{3, 5, 7\}$, and let $e_1 := (p - 1)^{-1}(p I - U_p) \in M_{d_p}(\Z_p)$ denote the ordinary projector onto $\ker(U_p - I)$ on $\mathrm{Hom}(\overline{\Gamma}_0(2p), \Z_p) \cong \Z_p^{d_p}$.
-\begin{enumerate}
-\item \textbf{Seed-independent lifting obstruction.} Let $(\kappa_p, \kappa^{(1)}_0) \in \mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD_{2+\varepsilon}(\Z_p))$ be any initial deformed cocycle above $\kappa_p$ (for instance $\kappa^{(1)}_0(G) = 0$ on infinite-order Kulkarni generators and $\kappa^{(1)}_0(E) = -\frac{1}{2}(\kappa_p(E)\!\mid_\varepsilon\!E)$ on $E_0, E_5 \in \overline{\Gamma}_0(10)$), with untwisted defect $b := (U_p - I)\kappa^{(1)}_0 \in \mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD(\Z_p))$. Then the ordinary projection
-\[
-\obs(\kappa_p) := e_1\,\rho(b) \in \mathrm{Hom}(\overline{\Gamma}_0(2p), \Z_p)
-\]
-is \emph{independent of the choice of seed $\kappa^{(1)}_0$}.
-\item \textbf{Exact obstruction criterion and exponential convergence.} A $U_p$-fixed lift $(\kappa_p, \kappa^{(1)}) \in \mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD_{2+\varepsilon}(\Z_p))$ exists \emph{if and only if} $\obs(\kappa_p) = 0$. When $\obs(\kappa_p) = 0$, the iterates $\kappa^{(1)}_n := U_p^n \kappa^{(1)}_0$ satisfy $U_p^n b \in \Fil^n \cD(\Z_p)$ for every $n \ge 1$ and converge in the $\Fil^\bullet$-complete module $\cD(\Z_p)$ to a $U_p$-fixed lift $\kappa^{(1)} = \kappa^{(1)}_0 + \sum_{k=0}^{\infty} U_p^k b$. Likewise, in any $\Sigma_0(p)$-stable mixed finite-level quotient $\cD_{2+\varepsilon}(\Z_p)/\mathcal{F}^{K,M}$ ($K - \lfloor\log_p K\rfloor \ge M$; part~(3) below) above $\kappa_p \bmod \Fil^K$, a $U_p$-fixed lift exists in $\mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD_{2+\varepsilon}(\Z_p)/\mathcal{F}^{K,M})$ if and only if $\obs(\kappa_p) \equiv 0 \pmod{p^M}$, in which case $U_p^M \kappa^{(1)}_0$ is already $U_p$-fixed modulo $\Fil^M$.
-\item \textbf{Uniform logarithmic twist filtration shift and mixed finite-level quotient $\cD_{2+\varepsilon}(\Z_p)/\mathcal{F}^{K,M}$.} Although the derivation twist $\mid_\varepsilon \gamma$ does not preserve $\Fil^K$ literally (for $\delta$ supported at moment~$p$ and $\gamma = \bigl(\begin{smallmatrix} 1 & 0 \\ 2p & 1 \end{smallmatrix}\bigr)$, $(\delta \mid_\varepsilon \gamma)_0 = (2p)^p/p \in p^{p-1}\Z_p$, so the naive componentwise quotient $\cD_{2+\varepsilon}(\Z_p)/(\Fil^M \times \Fil^M)$ is \emph{not} $\Sigma_0(p)$-stable), for every odd prime $p \ge 3$, every $K \ge 1$, every $\gamma \in \Sigma_0(p)$, and every $\delta \in \Fil^K \cD(\Z_p)$,
-\begin{equation}\label{eq:log-fil-shift}
-\delta \mid_\varepsilon \gamma \in \Fil^{K - \lfloor\log_p K\rfloor}\cD(\Z_p).
-\end{equation}
-Consequently, whenever $K - \lfloor\log_p K\rfloor \ge M$, the mixed filtration subgroup
-\begin{equation}\label{eq:mixed-fil}
-\mathcal{F}^{K, M} := \Fil^K \cD(\Z_p) \oplus \varepsilon\,\Fil^M \cD(\Z_p) \subset \cD_{2+\varepsilon}(\Z_p)
-\end{equation}
-is an \emph{exact $\Sigma_0(p)$-stable submodule} of $\cD_{2+\varepsilon}(\Z_p)$ (for $(\delta^{(0)}, \delta^{(1)}) \in \mathcal{F}^{K,M}$, $\delta^{(0)}\!\mid\!\gamma \in \Fil^K$, $\delta^{(1)}\!\mid\!\gamma \in \Fil^M$, and $\delta^{(0)}\!\mid_\varepsilon\!\gamma \in \Fil^{K - \lfloor\log_p K\rfloor} \subseteq \Fil^M$). Thus the quotient $\cD_{2+\varepsilon}(\Z_p)/\mathcal{F}^{K,M}$ carries a well-defined exact right $\overline{\Gamma}_0(2p)$-action and componentwise $U_p$-operator, and lifting $\kappa_p$ once modulo $\Fil^K$ renders all quotient evaluations of $\kappa^{(1)}_0$ and every iterate $U_p^n \kappa^{(1)}_0$ modulo $\Fil^M$ exact with zero error propagation.
-\item \textbf{Unconditional mod-$p$ divisibility of the two-chart sum.} For \emph{every} $U_p$-fixed lift $(\kappa_p, \kappa^{(1)})$ in $\cD_{2+\varepsilon}(\Z_p)$ (or in $\cD_{2+\varepsilon}(\Z_p)/\mathcal{F}^{K,M}$, $M \ge 1$)—even after shifting $\kappa^{(1)} \mapsto \kappa^{(1)} + \kappa_p$, for which individual zeroth moments $\mu^{(1)}_\gamma(1)$ need \emph{not} lie in $p\Z_p$—the canonical two-chart sum automatically obeys
-\begin{equation}\label{eq:m1-sum-mod-p}
-\mu^{(1)}(\gamma)(1) + \mu^{(1)}(\gamma^W)(1) \in p\Z_p \qquad (\forall\,\gamma \in \overline{\Gamma}_0(2p)).
-\end{equation}
-\end{enumerate}
+\begin{proposition}\label{prop:upstairs}
+On $H'$ there is a bounded rational cocycle $L=(\lambda,\lambda_1)$
+for \eqref{eq:weight} with $UL=L$ and
+$\mathrm{mass}(\lambda)=\DR_p$. Its first component is unique.
 \end{proposition}
-
 \begin{proof}
-For~(1), any other seed has the form $\kappa^{(1)}_0 + \delta$ for an untwisted cocycle $\delta$, shifting $\rho(b)$ by $(U_p - I)\rho(\delta)$; by $(U_p - pI)(U_p - I) = 0$ (\nolinkurl{deformed_obstruction_seed_independent} in Lean~4), $(pI - U_p)(\rho(b) + (U_p - I)\rho(\delta)) = (pI - U_p)\rho(b)$. For~(2), if $U_p\kappa^{(1)} = \kappa^{(1)}$ then $b = (I - U_p)(\kappa^{(1)} - \kappa^{(1)}_0)$, so $e_1\rho(b) = 0$. Conversely, if $\obs(\kappa_p) = 0$, then $(pI - U_p)\rho(b) = 0$, so $U_p^k\rho(b) = p^k\rho(b) \in p^k\Z_p$ for all $k \ge 0$. We prove $U_p^k b \in \Fil^k$ by induction on $k \ge 1$: for $k = 1$, $\rho(U_p b) = p\,\rho(b) \in p\Z_p$ gives $U_p b \in \Fil^1$; given $U_p^k b \in \Fil^k$, $\rho(U_p^{k+1} b) = p^{k+1}\rho(b) \in p^{k+1}\Z_p$, while every higher moment $1 \le j < k + 1$ of $(U_p^k b \mid g_b)_j$ is divisible by $p^{k+1-j}$ by our Lean-certified critical-slope contraction theorem \nolinkurl{crit_eigen_Up_fil_contraction}, proving $U_p^{k+1} b \in \Fil^{k+1}$. The same induction modulo $\Fil^M$ proves the finite-level statement.
+A finite-index subgroup of $\PSL_2(\Z)=C_2*C_3$ is a free
+product of a free group and finite cyclic groups by the subgroup
+theorem for free products. Thus one may lift a scalar cocycle
+to distributions and a distribution cocycle to pairs over $\Q_p$.
+On a cyclic generator $E$ of order $m$ project any lift $v$ to
+$v-m^{-1}\sum_{i=0}^{m-1}v\mid E^i$. This preserves its image
+and imposes the relation. At weight two apply
+Lemma~\ref{lem:contraction} to the zero-mass defect of any seed
+above $\DR_p$ to obtain $\lambda$ and uniqueness.
 
-For~(3), let $M' := K - \lfloor\log_p K\rfloor$ and $0 \le j < M'$. Since $p \mid c$ and $p \nmid a$, expanding $s_\gamma(z) = \frac{b + dz}{a + cz} = \frac{b}{a} + \frac{ad - bc}{a^2}\sum_{t \ge 1} (-c/a)^{t-1} z^t = \sum_{t \ge 0} \beta_t z^t$ gives $v_p(\beta_0) \ge 0$ and $v_p(\beta_t) \ge t - 1$ for all $t \ge 1$. Consequently, in $s_\gamma(z)^j = \sum_{s \ge 0} \gamma_{j,s} z^s$, every $j$-fold product $\beta_{t_1}\cdots\beta_{t_j}$ with $t_1 + \dots + t_j = s$ satisfies $v_p(\beta_{t_1}\cdots\beta_{t_j}) \ge \sum_{i=1}^j (t_i - 1) = s - j$, so $v_p(\gamma_{j,s}) \ge \max(0, s - j)$ for all $j, s \ge 0$. Writing $\log_p(a + cz) = \sum_{r \ge 0} \lambda_r z^r$, we have $v_p(\lambda_0) = v_p(\log_p a) \ge 1$ and $v_p(\lambda_r) \ge r - v_p(r)$ for all $r \ge 1$. For every monomial term $\lambda_r \gamma_{j,s} \delta_m$ ($m = r + s$) contributing to $(\delta \mid_\varepsilon \gamma)_j = \sum_{m \ge 0}\bigl(\sum_{r+s=m}\lambda_r \gamma_{j,s}\bigr)\delta_m$, we check $v_p(\lambda_r) + v_p(\gamma_{j,s}) + v_p(\delta_m) \ge M' - j$:
-\begin{itemize}
-\item If $r = 0$ ($s = m$): for $m < K$, $v_p \ge 1 + \max(0, m - j) + (K - m) \ge K - j + 1 > M' - j$; for $m \ge K$, $v_p \ge 1 + (m - j) \ge K - j + 1 > M' - j$.
-\item If $r \ge 1$ and $m < K$: then $1 \le r < K$ so $v_p(r) \le \lfloor\log_p K\rfloor$, and $v_p \ge (r - v_p(r)) + \max(0, s - j) + (K - r - s) = K - \min(j, s) - v_p(r) \ge K - j - \lfloor\log_p K\rfloor = M' - j$.
-\item If $r \ge 1$ and $m \ge K$: using that $t \mapsto t - \lfloor\log_p t\rfloor$ is non-decreasing on integers $t \ge 1$ (since $\lfloor\log_p(t+1)\rfloor - \lfloor\log_p t\rfloor \le 1$), for $s \ge j$ we have $v_p \ge (r - v_p(r)) + (s - j) \ge m - \lfloor\log_p m\rfloor - j \ge K - \lfloor\log_p K\rfloor - j = M' - j$, while for $s < j$ we have $r = m - s > K - j \ge 1$ and hence $v_p \ge r - \lfloor\log_p r\rfloor \ge (K - j) - \lfloor\log_p(K - j)\rfloor \ge K - \lfloor\log_p K\rfloor - j = M' - j$.
-\end{itemize}
-Thus $(\delta \mid_\varepsilon \gamma)_j \in p^{M' - j}\Z_p$ for all $0 \le j < M'$, proving~\eqref{eq:log-fil-shift}.
+Choose a lift $X$ of $\lambda$ to pairs. Write
+$(U-1)X=(0,b)$. The mass of $b$ is a homomorphism, and
+\begin{equation}\label{eq:cusp}
+ \mathrm{mass}(b(T))=0 .
+\end{equation}
+Indeed $g_iT=g_{i+1}$ except for $g_{p-1}T=Tg_0$, and $g_0$
+preserves both masses. There are two cusps. Their loops sum
+to zero in rational homology, so this homomorphism is parabolic.
+For $p=3,5,7$ this already finishes the proof by
+Lemma~\ref{lem:contraction}, since $X_0(p)$ has genus zero.
 
-For~(4), because $\log_p(a + cz) \in p\,\mathcal{A}(\Z_p)$, the deformed cocycle law~\eqref{eq:deformed-cocycle} reduces modulo $p$ to an \emph{untwisted} homomorphism $v(\gamma) := \mu^{(1)}(\gamma)(1) \bmod p \in \mathrm{Hom}(\overline{\Gamma}_0(2p), \F_p)$ obeying $U_p v \equiv v \pmod p$. Applying the Lean-certified theorem \nolinkurl{two_chart_m1_sum_div_by_p} (using $(W_p + I)(U_p - pI) = 0$ directly over $\Z$) forces $v(\gamma) + v(\gamma^W) \equiv 0 \pmod p$ for every $\gamma \in \overline{\Gamma}_0(2p)$, proving~\eqref{eq:m1-sum-mod-p}.
+For general $p$ use the projector of \cite[\S4.2]{Paper09}.
+Let $P\in\Q[X]$ be the characteristic polynomial of $T_2$ on
+$S_2(\Gamma_0(p))$ and set $e=P(T_2)/P(3)$. The weight-two
+bound $|a_2|\le2\sqrt2$ ensures $P(3)\ne0$.
+On scalar homomorphisms $e$ kills parabolic cohomology by
+Eichler--Shimura and fixes $\DR_p$ by its Eisenstein differential.
+Use the same polynomial on pairs, with $T_2$ given by the
+three representatives $\delta$ and
+$\left(\begin{smallmatrix}1&i\\0&2\end{smallmatrix}\right)$,
+$i=0,1$. All act by \eqref{eq:weight}.
+
+We detail why $U$ and $T_2$ commute here up to a coboundary.
+In a double sum the representatives are the products in the
+two orders, by applying the coset rule twice. For the upper
+triangular representatives of first entry one the two products
+range over all upper-right entries $0,\ldots,2p-1$. The remaining
+products $g_i\delta$ and $\delta g_j$ agree up to left multiplication
+by a translation when $i\equiv 2j\bmod p$. More generally replacing
+representatives $B_i$ by $t_iB_i$, $t_i\in H'$, adds
+$d(\sum_i X(t_i)\mid B_i)$ to the Hecke sum by the cocycle
+identity. Hecke sums take coboundaries to coboundaries.
+It follows that
+\[
+ (U-1)eX=(0,eb)+d\mu
+\]
+for a bounded pair $\mu$. Add $d(1-\mathcal A)^{-1}\mu$ to $eX$.
+Its new defect is $(0,eb)$, of mass zero since specialization
+of the second component alone at first component zero commutes
+with $T_2$. The new first component is fixed with mass $\DR_p$,
+hence equals $\lambda$. Lemma~\ref{lem:contraction} now removes
+the remaining defect in the second component.
 \end{proof}
 
-\begin{conjecture}[All-Orders Vanishing of the Weight-$(2+\varepsilon)$ Obstruction]\label{conj:obs-zero}
-For $p \in \{3, 5, 7\}$, the intrinsic lifting obstruction vanishes identically in $\mathrm{Hom}(\overline{\Gamma}_0(2p), \Z_p)$:
+\subsection{Smoothing and the integral lift}
+
+Define $(VL)(x)=L(\delta x\delta^{-1})\mid\delta$ on $H$.
+For $0\le i<p$ put $\alpha(i)=[2i]_p$ in $[0,p-1]$ and
+$t_i=T^{\lfloor2i/p\rfloor}$. Then
+$\delta g_i=t_i g_{\alpha(i)}\delta$. Put
+\begin{equation}\label{eq:neumann}
+ \mu=\sum_{i=0}^{p-1}L(t_i)\mid g_{\alpha(i)}\delta,\qquad
+ B=(1-\mathcal A)^{-1}\mu,\qquad
+ L_H=\frac{VL+dB-2L|_H}{g_p}.
+\end{equation}
+We have $UVL=VUL+d\mu$. Indeed if $g_i x=x_i g_j$ and
+$g_{\alpha(i)}(\delta x\delta^{-1})=y_{\alpha(i)}g_{\alpha(j)}$,
+then $\delta x_i\delta^{-1}t_j=t_i y_{\alpha(i)}$.
+Expand $L$ on both sides and act by $g_{\alpha(j)}\delta$.
+The two sums containing the $t_i$ give $\mu\mid x-\mu$.
+Consequently $L_H$ is fixed. Its first component equals the
+integral cocycle $\kappa$ of \cite[Proposition~3.4]{Paper09}
+by uniqueness and specialization to $\phi$.
+
+\begin{lemma}\label{lem:transfer}
+For a scalar homomorphism $\psi$ on $H$ with values in
+$\Z_p,\Q_p$ or $\Z/p^n\Z$ write $W\psi(x)=\psi(x^W)$ and
+$e_2=\DR_2|_H$. Then
 \[
-\obs(\kappa_p) = e_1\,\rho\bigl((U_p - I)\kappa^{(1)}_0\bigr) = 0,
+ U\psi+W\psi=(\psi(T)+W\psi(T))e_2,\qquad
+ U\psi=\psi\ \Longleftrightarrow\ W\psi=-\psi .
 \]
-so an exact all-orders $U_p$-fixed weight-$(2+\varepsilon)$ lift $(\kappa_p, \kappa^{(1)}) \in \mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD_{2+\varepsilon}(\Z_p))$ exists (reflecting the fact that the ordinary $(V_2 - 2)$-smoothed Eisenstein Hida family $E_{k,[2]}^{(p)}$ has constant $U_p$-eigenvalue $1$, $\alpha_p'(2) = 0$).
-\end{conjecture}
-
-\begin{remark}[Certified Finite-Level Lifting in $\cD_{2+\varepsilon}(\Z_p)/\mathcal{F}^{K,M}$]\label{rem:Up-conv}
-Without assuming Conjecture~\ref{conj:obs-zero}, Proposition~\ref{prop:obstruction-convergence}(2)--(3) gives an \emph{unconditional} exact finite-level cocycle lift on $\overline{\Gamma}_0(2p)$ valued in $\cD_{2+\varepsilon}(\Z_p)/\mathcal{F}^{K,M}$ whenever $K - \lfloor\log_p K\rfloor \ge M$ and $\obs(\kappa_p) \equiv 0 \pmod{p^M}$. Our deterministic audit \nolinkurl{audit_paper10.py} directly verifies $(pI - U_p)\rho(b) \equiv 0 \pmod{p^M}$ and $K - \lfloor\log_p K\rfloor \ge M$ for $p = 3$ ($\mathrm{prec} = 28, K = 42, M = 34$, converging in $34$ steps), $p = 5$ (advertised $\mathrm{prec} = 22$, working $\mathrm{prec}_{\mathrm{work}} = 24, K = 37, M = 30$, converging in $30$ steps while preserving both order-$2$ elliptic relations on $E_0, E_5$ modulo $\Fil^{30}$), and $p = 7$ ($\mathrm{prec} = 18, K = 30, M = 24$, converging in $24$ steps), verifying all fixed-point, elliptic, parabolic, and non-generator cocycle relations on $\kappa_p$ modulo $\Fil^K$ and on $\kappa^{(1)}$ modulo $\Fil^M$ simultaneously, with $\kappa_p(T) \equiv 0 \pmod{\Fil^K}$ and $\kappa^{(1)}(T) \equiv 0 \pmod{\Fil^M}$ in all three cases.
-\end{remark}
-
-\subsection{Two-Chart Automorphy Cancellation and Exact Teichm\"uller Restoration}
-
-Equip $\PP^1(\Q_p) = \Z_p \sqcup W_p(\Z_p)$ with the two primitive sections $s_1, s_2 : \Z_p \to \Z_p^2$ and homogeneous linear form $\ell_\tau\binom{X}{Y} := X - \tau Y$:
-\[
-s_1(z) := \begin{pmatrix} -z \\ 1 \end{pmatrix}, \qquad
-s_2(z) := -W_p\begin{pmatrix} -z \\ 1 \end{pmatrix} = \begin{pmatrix} h + pz \\ p(1 + 2z) \end{pmatrix} \quad \Bigl(h = \frac{p+1}{2}\Bigr),
-\]
-so that $\ell_\tau(s_1(z)) = -z - \tau$ (on $-b + p\Z_p$: $(-b - \tau) - pz$) and $\ell_\tau(s_2(z)) = (h - p\tau) + p(1 - 2\tau)z$. Throughout, we write $\widetilde{\tau} \in \F_{p^2}$ for the mod-$p$ residue reduction of $\tau \in \cO_{K_p}$ and reserve $\bar{\tau}$ exclusively for $\Frob_p$-conjugation in $K_p/\Q_p$. For $\gamma \in \Gamma_0(2p)$ and $\tau \in \cO_{K_p}$ with $\widetilde{\tau} \in \F_{p^2} \setminus \F_p$, define the raw unprojected two-chart multiplicative integral
-\begin{equation}\label{eq:u-unp}
-\begin{aligned}
-u_{\mathrm{unp}}(\gamma, \tau)
-:= \left(\prod_{a=0}^{p-1} \mathrlap{\;\times}\int_{\Z_p} \bigl((-b_a - \tau) - pz\bigr)\,d\kappa_p(\gamma_a)(z)\right) \\
-\cdot \mathrlap{\;\times}\int_{\Z_p} \bigl((h - p\tau) + p(1 - 2\tau)z\bigr)\,d\kappa_p(\gamma^W)(z) \in \cO_{K_p}^\times,
-\end{aligned}
-\end{equation}
-where $b_a = \pi_\gamma(a)$, $\gamma^W := W_p \gamma W_p^{-1}$, and each disc integral uses exact integer zeroth-moment exponents $\phi_{p,[2]}^{\mathrm{DD}}(\gamma_a), \phi_{p,[2]}^{\mathrm{DD}}(\gamma^W) \in \Z$.
-
-Let $\omega_p : (\Z/p\Z)^\times \to \mu_{p-1}(\Z_p)$ denote the Teichm\"uller character, and define the finite-order \emph{Teichm\"uller central-extension cochain} $\tau_p : \overline{\Gamma}_0(2p) \to \mu_{(p-1)/2}(\Z_p)$ on the Kulkarni free product by $\tau_p(G) := 1$ on every Kulkarni generator $G$ and extending via
-\begin{equation}\label{eq:teich-cochain}
-\tau_p(\gamma_1\gamma_2) := \tau_p(\gamma_1)\,\tau_p(\gamma_2)\,\omega_p(a(\gamma_2))^{2\,\phi_{p,[2]}^{\mathrm{DD}}(\gamma_1)}
-\end{equation}
-(well-defined on $E_0, E_5 \in \overline{\Gamma}_0(10)$ because $\phi_{5,[2]}^{\mathrm{DD}}(E_i) = 0$; identically $1$ for $p = 3$, taking values in $\{\pm 1\}$ for $p = 5$ and in $\mu_3(\Z_7)$ for $p = 7$, determined up to $\mathrm{Hom}(\overline{\Gamma}_0(2p), \mu_{(p-1)/2}(\Z_p))$).
-
-\begin{theorem}[Two-Chart Automorphy Cancellation and Literal $\Gamma_0(2p)$-Conjugation Invariance]\label{thm:two-chart-invariance}
-Let $p \in \{3, 5, 7\}$, and let $(\kappa_p, \kappa^{(1)})$ be a $U_p$-fixed weight-$(2+\varepsilon)$ lift in the mixed quotient $\mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD_{2+\varepsilon}(\Z_p)/\mathcal{F}^{K,M})$ ($K - \lfloor\log_p K\rfloor \ge M$; unconditional at all audited levels $(K, M) = (42, 34), (37, 30), (30, 24)$ by Remark~\ref{rem:Up-conv}, and to all orders in $\cD_{2+\varepsilon}(\Z_p)$ conditional on Conjecture~\ref{conj:obs-zero}), and let $\tau \in \cO_{K_p}$ with $\widetilde{\tau} \in \F_{p^2} \setminus \F_p$. By Proposition~\ref{prop:obstruction-convergence}(4), the canonical sum $m_1(\gamma) := \kappa^{(1)}(\gamma)(1) + \kappa^{(1)}(\gamma^W)(1)$ lies unconditionally in $p\Z_p$ (so $\exp_p(m_1(\gamma))$ converges in $1 + p\Z_p$ regardless of lift choice). Set
-\begin{equation}\label{eq:u-inv-full}
-u_{\mathrm{inv}}(\gamma, \tau) := u_{\mathrm{unp}}(\gamma, \tau)\cdot \exp_p\!\bigl(m_1(\gamma)\bigr),\qquad
-u_{\mathrm{inv}}^{\mathrm{full}}(\gamma, \tau) := \tau_p(\gamma)\cdot u_{\mathrm{inv}}(\gamma, \tau) \in \cO_{K_p}^\times
-\end{equation}
-(considered modulo $p^{\mathrm{prec}}$ whenever $(\kappa_p, \kappa^{(1)})$ is lifted in $\cD_{2+\varepsilon}(\Z_p)/\mathcal{F}^{K,M}$ with $M - \lfloor\log_p M\rfloor \ge \mathrm{prec}$). Then:
-\begin{enumerate}
-\item \textbf{Exact recovery of Paper~09's projected integral.} Because $\exp_p(m_1(\gamma)) \in \Z_p^\times$ and $\tau_p(\gamma) \in \Z_p^\times$ are fixed by $\Frob_p \in \Gal(K_p/\Q_p)$,
-\begin{equation}\label{eq:proj-recovery}
-\frac{u_{\mathrm{inv}}^{\mathrm{full}}(\gamma, \tau)}{\overline{u_{\mathrm{inv}}^{\mathrm{full}}(\gamma, \tau)}}
-= \frac{u_{\mathrm{inv}}(\gamma, \tau)}{\overline{u_{\mathrm{inv}}(\gamma, \tau)}}
-= u_p^{\text{Paper~09}}(\gamma, \tau).
-\end{equation}
-\item \textbf{Exact $\Gamma_0(2p)$-conjugation invariance.} For every $g \in \Gamma_0(2p)$ and every $\gamma \in \Gamma_0(2p)$ fixing $\tau$ (whenever $\widetilde{\tau}, \widetilde{g\tau} \in \F_{p^2} \setminus \F_p$), one has
-\[
-u_{\mathrm{inv}}(g\gamma g^{-1}, g\tau) = \omega_p(a(\gamma))^{-2\phi(g)}\,\omega_p(a(g))^{2\phi(\gamma)}\,u_{\mathrm{inv}}(\gamma, \tau),
-\]
-and $\tau_p$ cancels this root of unity on the nose:
-\begin{equation}\label{eq:literal-conj}
-u_{\mathrm{inv}}^{\mathrm{full}}(g\gamma g^{-1}, g\tau) = u_{\mathrm{inv}}^{\mathrm{full}}(\gamma, \tau).
-\end{equation}
-\end{enumerate}
-\end{theorem}
-
+\end{lemma}
 \begin{proof}
-Part~(1) is immediate because $\overline{\ell_\tau(s_i(z))} = \ell_{\bar{\tau}}(s_i(z))$ while both correction factors lie in $\Z_p^\times$. For~(2), every $\eta = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Gamma_0(2p)$ satisfies the universal matrix identities (proved in Lean~4; Table~\ref{tab:lean-map}):
-\begin{align*}
-\eta^{-1} s_1(z) &= (a + cz)\,s_1(s_\eta(z)), &
-\eta^{-1} s_2(z) &= (a_W + c_W z)\,s_2(s_{\eta^W}(z)), \\
-\ell_\tau(\eta^{-1} v) &= (c\tau + d)\,\ell_{\eta\tau}(v), &
-&\quad \eta^W := W_p \eta W_p^{-1} = \begin{pmatrix} a_W & b_W \\ c_W & d_W \end{pmatrix}.
-\end{align*}
-Consequently,
-\[
-(c\tau + d)\,\ell_{\eta\tau}(s_1(z)) = (a + cz)\,\ell_\tau(s_1(s_\eta(z))),\qquad
-(c\tau + d)\,\ell_{\eta\tau}(s_2(z)) = (a_W + c_W z)\,\ell_\tau(s_2(s_{\eta^W}(z))).
-\]
-Writing $a + cz = \omega_p(a)\exp_p(\log_p(a + cz))$ and expanding the right $1$-cocycle law $\kappa_p(g\gamma g^{-1}) = (\kappa_p(g)\!\mid\!\gamma - \kappa_p(g))\!\mid\!g^{-1} + \kappa_p(\gamma)\!\mid\!g^{-1}$ (and its $W_p$-conjugate) inside $u_{\mathrm{unp}}(g\gamma g^{-1}, g\tau)$:
-\begin{itemize}
-\item Every constant $(c\tau + d)$ and $\gamma$-eigenvalue $(c_\gamma \tau + d_\gamma)$ drops out identically by total integer mass zero $\phi_{p,[2]}^{\mathrm{DD}}(\cdot) + \phi_{p,[2]}^{\mathrm{DD}}((\cdot)^W) = 0$.
-\item Taking $p$-adic logarithms, the $1$-unit automorphy factors $\log_p(a + cz)$ and $\log_p(a_W + c_W z)$ transform the raw integral by the exact negative of the zeroth-moment cocycle defects $\Delta_1(\gamma_1, \gamma_2) := \kappa_p(\gamma_1)(\log_p j(\gamma_2, z))$ and $\Delta_2(\gamma_1, \gamma_2) := \kappa_p(\gamma_1^W)(\log_p j(\gamma_2^W, z))$ appearing in $\mu^{(1)}(\gamma_1\gamma_2)(1) = \mu^{(1)}(\gamma_1)(1) + \Delta_1(\gamma_1, \gamma_2) + \mu^{(1)}(\gamma_2)(1)$ (and its $W_p$-conjugate). Applying the Lean-verified additive cancellation identity \nolinkurl{two_chart_log_automorphy_cancellation} shows that adding $m_1(\gamma) = \mu^{(1)}_\gamma(1) + \mu^{(1)}_{\gamma^W}(1)$ cancels every $1$-unit automorphy and boundary defect identically.
-\item On the Teichm\"uller factor, since $W_p\bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr)W_p^{-1} \equiv \bigl(\begin{smallmatrix} d & * \\ 0 & a \end{smallmatrix}\bigr) \pmod p$ and $ad \equiv 1 \pmod p$, we have $\omega_p(a_W) = \omega_p(a)^{-1}$ while $\phi(\cdot^W) = -\phi(\cdot)$. Thus Chart~1 and Chart~2 combine via $\omega_p(a)^{\phi}\,(\omega_p(a)^{-1})^{-\phi} = \omega_p(a)^{2\phi}$, so $u_{\mathrm{inv}}$ acquires the shift $\omega_p(a(\gamma))^{-2\phi(g)}\,\omega_p(a(g))^{2\phi(\gamma)}$. By the Lean-verified central-extension conjugation law \nolinkurl{teichmuller_central_ext_conjugation},
-\[
-\tau_p(g\gamma g^{-1}) = \tau_p(\gamma)\,\omega_p(a(\gamma))^{2\phi(g)}\,\omega_p(a(g))^{-2\phi(\gamma)},
-\]
-cancelling the root of unity on the nose and proving~\eqref{eq:literal-conj}. \qedhere
-\end{itemize}
+Adjoin $A_\infty=W$ to $A_i=g_i$. For $x\in G$ put
+$A_i x=d_i(x)A_{\pi_x(i)}$. Matching row lines modulo $p$
+gives a permutation and $d_i(x)\in H$. Indeed
+$A_ix\operatorname{adj}(A_j)$ is divisible by $p$, its
+lower-left entry by $2p^2$. The same calculation works on
+$G'=\SL_2(\Z)$ with $H'$ in place of $H$ and $p^2$ in
+place of $2p^2$.
+The sum $\sum_i\psi(d_i(x))$ is a homomorphism on $G$, since
+$d_i(xy)=d_i(x)d_{\pi_x(i)}(y)$. It restricts to $(U+W)\psi$
+on $H$. Now $G/\{\pm I\}=\langle T\rangle*\langle E\mid E^2=1\rangle$
+with $E=\left(\begin{smallmatrix}1&-1\\2&-1\end{smallmatrix}\right)$
+by the standard fundamental polygon of $\Gamma_0(2)$.
+Thus the sum is determined by its period at $T$, giving the
+first identity by \eqref{eq:cusp}'s coset calculation.
+If $U\psi=\psi$ the sum on $H$ is $W$-invariant, whereas
+$e_2(T)=1$ and $e_2(T^W)=p$ since $T^W$ is conjugate in $G$
+to $T^p$ by $\left(\begin{smallmatrix}1&0\\2&1\end{smallmatrix}\right)$.
+The coefficient vanishes since $p-1$ is a unit.
+The converse is immediate.
 \end{proof}
 
-\begin{proposition}[$\Gamma_0(2)$ Descent Modulo $\mu_{p-1}(\Z_p)$ and Class-Level Norm Invariance Modulo $\mu_{(p-1)/2}(\Z_p)$]\label{prop:gamma02-descent}
-Let $p \in \{3, 5, 7\}$, $G := \Gamma_0(2)$, $H := \Gamma_0(2p)$, and $\tau \in \cO_{K_p}$ with $\widetilde{\tau} \in \F_{p^2} \setminus \F_p$. Let $g \in G$ and $\gamma \in H$ fix $\tau$ such that $g\gamma g^{-1} \in H$.
-\begin{enumerate}
-\item \textbf{Unconditional finite-level descent.} For every $U_p$-fixed lift $(\kappa_p, \kappa^{(1)})$ in the mixed quotient $\mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD_{2+\varepsilon}(\Z_p)/\mathcal{F}^{K,M})$ with $K - \lfloor\log_p K\rfloor \ge M \ge 1$ (unconditional at all audited levels $(K, M) = (42, 34)$, $(37, 30)$, $(30, 24)$ by Remark~\ref{rem:Up-conv}), there exists a unique root of unity $\zeta \in \mu_{p-1}(\Z_p)$ such that
-\begin{equation}\label{eq:gamma02-descent-modM}
-\begin{aligned}
-u_{\mathrm{inv}}^{\mathrm{full}}(g\gamma g^{-1}, g\tau)
-&\equiv \zeta\,u_{\mathrm{inv}}^{\mathrm{full}}(\gamma, \tau) \pmod{p^M}, \\
-\Norm_{K_p/\Q_p}\!\bigl(u_{\mathrm{inv}}^{\mathrm{full}}(g\gamma g^{-1}, g\tau)\bigr)
-&\equiv \zeta^2\,\Norm_{K_p/\Q_p}\!\bigl(u_{\mathrm{inv}}^{\mathrm{full}}(\gamma, \tau)\bigr) \pmod{p^M},
-\end{aligned}
-\end{equation}
-with $\zeta^2 \in \mu_{(p-1)/2}(\Z_p)$. In particular, for any two $\Gamma_0(2)$-equivalent primitive indefinite binary quadratic forms $Q = [A, B, C]$ and $Q' = Q \cdot g_2 = [A', B', C']$ ($g_2 \in G$) of discriminant $D$ ($\bigl(\frac{D}{p}\bigr) = -1$) with $2 \mid A, A'$, $p \nmid A, A'$, and $B \equiv B' \equiv 1 \pmod 4$, the representative-level norm invariant $N_{\mathrm{GS}}(Q)$ of~\eqref{eq:N-GS-def} satisfies
-\begin{equation}\label{eq:N-GS-descent}
-\frac{N_{\mathrm{GS}}(Q')}{N_{\mathrm{GS}}(Q)} \equiv \zeta^{-2} \pmod{p^M} \qquad (\zeta^{-2} \in \mu_{(p-1)/2}(\Z_p)),
-\end{equation}
-and hence descends unconditionally modulo $p^M$ (in particular modulo $p^{\mathrm{prec}}$) to a class-level invariant of $[Q]$ in $(\Q_p^\times / (1 + p^M\Z_p)) / \mu_{(p-1)/2}(\Z_p)$ (literally class-invariant at $p = 3$ since $\mu_1(\Z_3) = \{1\}$).
-\item \textbf{Conditional all-orders descent.} Conditional on Conjecture~\ref{conj:obs-zero}, the same equalities~\eqref{eq:gamma02-descent-modM}--\eqref{eq:N-GS-descent} hold literally in $\cO_{K_p}^\times$ and $\Q_p^\times$, so $N_{\mathrm{GS}}(Q)$ descends to a class-level invariant in $\Q_p^\times / \mu_{(p-1)/2}(\Z_p)$ (and in $\Q_p^\times \otimes \Q$).
-\end{enumerate}
+\begin{proposition}\label{prop:integral}
+There is an integral $U$-fixed lift $(\kappa,\kappa_1)$ on $H$.
+For every such lift
+\[
+ m(x)=\kappa_1(x)(1)+\kappa_1(x^W)(1)
+\]
+is independent of the lift and belongs to $p\Z_p$.
 \end{proposition}
-
 \begin{proof}
-Because $p$ is odd, $[G : H] = p + 1$, and two elements of $G$ lie in the same right coset of $H$ if and only if their bottom rows are proportional in $\F_p^2$. Setting $h := (p + 1)/2$ (so $2h - p = 1$), $I := \{\infty, 0, \dots, p - 1\}$, and
+Choose an integral seed above $\kappa$. Elliptic averaging
+is integral here, since for $p=3$ there is no order-three
+factor in $\overline{\Gamma}_0(6)$ and otherwise the orders
+are prime to $p$. Let $b$ be the second component of its
+$U-1$ defect, with mass $b_0$. Subtracting the seed from
+\eqref{eq:neumann} shows $b_0=(1-U)v$ for a rational
+homomorphism $v$. By Lemma~\ref{lem:transfer},
 \[
-r_\infty := I_2, \qquad
-r_b := -\frac{1}{p} W_p g_b = \begin{pmatrix} -1 & h - b \\ -2 & p - 2b \end{pmatrix} \in G \quad (0 \le b < p),
+ b_0=(1+W)v-t e_2,\qquad
+ t=((1+W)v)(T),\qquad (Wb_0)(T)=(1-p)t .
 \]
-we have $\det(r_b) = 2h - p = 1$, with bottom rows $(0, 1)$ and $(-2)(1, b) \pmod p$ exhausting $\PP^1(\F_p)$, so $\{r_i : i \in I\}$ is a complete set of right coset representatives for $H \backslash G$. For every $x \in G$ and $i \in I$, write $r_i x = \eta_i(x)\,r_{\pi_x(i)}$ with unique $\pi_x(i) \in I$ and $\eta_i(x) \in H$, and set $d_i(x) := \eta_i(x)^W = W_p\eta_i(x)W_p^{-1} \in H$. Then $\pi_{xy} = \pi_y \circ \pi_x$ (each $\pi_x$ a bijection on $I$) and $d_i(xy) = d_i(x)\,d_{\pi_x(i)}(y)$. On $x \in H$, $r_\infty x = x\,r_\infty$ gives $\pi_x(\infty) = \infty, d_\infty(x) = x^W$, while for $0 \le a < p$ the $U_p$-decomposition $g_a x = x_a g_{b_a}$ gives $r_a x = -\frac{1}{p} W_p x_a g_{b_a} = x_a^W r_{b_a}$, whence $\pi_x(a) = b_a$ and $d_a(x) = (x_a^W)^W = x_a$.
+Hence $t$ is integral and $v'=(b_0+t e_2)/2$ is integral with
+$(1-U)v'=b_0$. Add to the second component a weight-two
+cocycle above $v'$ and remove the remaining zero-mass defect
+by Lemma~\ref{lem:contraction}. This proves existence and the
+vanishing of the ordinary lifting obstruction.
 
-Next, define $p + 1$ induced primitive sections $S_i(z) := r_i^{-1} s_2(z)$ ($i \in I$). Then $S_\infty(z) = s_2(z)$, while since $W_p^2 = -p I_2$ gives $r_b^{-1} = -p\,g_b^{-1} W_p^{-1} = g_b^{-1} W_p$, we obtain $S_b(z) = g_b^{-1}(-W_p^2)s_1(z) = p\,g_b^{-1}s_1(z) = \binom{-b - pz}{1}$, so $\ell_\tau(S_b(z)) = (-b - \tau) - pz$ and $\ell_\tau(S_\infty(z)) = (h - p\tau) + p(1 - 2\tau)z$ coincide verbatim with the $p + 1$ integrands of~\eqref{eq:u-unp} and take values in $\cO_{K_p}^\times$ whenever $\widetilde{\tau} \in \F_{p^2} \setminus \F_p$. Note that every $y \in G \subset \SL_2(\Z)$ preserves $\F_{p^2} \setminus \F_p$ modulo $p$, so $c_y\tau + d_y \in \cO_{K_p}^\times$ and $\widetilde{y\tau} \in \F_{p^2} \setminus \F_p$ automatically. Using $y^{-1} r_j^{-1} = r_{\pi_y(j)}^{-1}\eta_j(y)^{-1}$ together with the Chart-$2$ automorphy law $\eta_j(y)^{-1}s_2(z) = j(d_j(y), z)\,s_2(s_{d_j(y)}(z))$ (Theorem~\ref{thm:two-chart-invariance}) and $\ell_\tau(y^{-1}v) = (c_y\tau + d_y)\ell_{y\tau}(v)$ yields, for all $y \in G$ and $j \in I$,
-\[
-(c_y\tau + d_y)\,\ell_{y\tau}(S_j(z)) = j(d_j(y), z)\,\ell_\tau\bigl(S_{\pi_y(j)}(s_{d_j(y)}(z))\bigr).
-\]
-
-Recall the elementary transfer fact: if $\psi : G \to A$ is any homomorphism to an abelian group $A$ with $\psi|_H = 0$, then $\eta_i(x) = r_i x r_{\pi_x(i)}^{-1} \in H$ gives
-\[
-0 = \sum_{i \in I}\psi(\eta_i(x)) = (p + 1)\,\psi(x) + \sum_{i \in I}\psi(r_i) - \sum_{i \in I}\psi(r_{\pi_x(i)}) = (p + 1)\,\psi(x).
-\]
-Consider the transferred total mass $M_0(x) := \sum_{i \in I} \phi_{p,[2]}^{\mathrm{DD}}(d_i(x)) \in \Z$. By $d_i(xy) = d_i(x)\,d_{\pi_x(i)}(y)$ and bijectivity of $\pi_x$, $M_0 : G \to \Z$ is a homomorphism; on $x \in H$, $M_0(x) = \phi_{p,[2]}^{\mathrm{DD}}(x^W) + \sum_{a=0}^{p-1}\phi_{p,[2]}^{\mathrm{DD}}(x_a) = (W_p + U_p)\phi_{p,[2]}^{\mathrm{DD}}(x) = 0$ by Theorem~\ref{thm:spectral-uniqueness}(2). Hence $(p + 1)M_0(x) = 0$ in $\Z$, forcing $M_0(x) = 0$ for all $x \in G$.
-
-Now define the induced raw integral (unconditionally well-defined in $\cO_{K_p}^\times$ from the all-orders cocycle $\kappa_p \in \mathcal{Z}^1(\overline{\Gamma}_0(2p), \cD(\Z_p))$, and agreeing modulo $p^{K - \lfloor\log_p K\rfloor} \subseteq p^M$ when evaluated from $\kappa_p \bmod \Fil^K$) by
-\[
-U_{\mathrm{raw}}(x, \tau) := \prod_{i \in I}\mathrlap{\;\times}\int_{\Z_p} \ell_\tau\bigl(S_{\pi_x(i)}(z)\bigr)\,d\kappa_p(d_i(x))(z) \in \cO_{K_p}^\times,
-\]
-and define
-\begin{align*}
-\Delta_G(x, y) &:= \sum_{i \in I}\kappa_p(d_i(x))\Bigl(\log_p j\bigl(d_{\pi_x(i)}(y), z\bigr)\Bigr) \in p\Z_p, \\
-\zeta(x, y) &:= \prod_{i \in I}\omega_p\bigl(a(d_{\pi_x(i)}(y))\bigr)^{\phi_{p,[2]}^{\mathrm{DD}}(d_i(x))} \in \mu_{p-1}(\Z_p).
-\end{align*} Expanding $\kappa_p(d_i(xy)) = \kappa_p(d_i(x))\!\mid\!d_{\pi_x(i)}(y) + \kappa_p(d_{\pi_x(i)}(y))$ inside $U_{\mathrm{raw}}(xy, \tau)$, substituting the section automorphy law with $j = \pi_x(i)$, re-indexing the second product by $j = \pi_x(i)$, and using $(c_y\tau + d_y)^{M_0(x)} = 1$ gives the exact identity
-\[
-U_{\mathrm{raw}}(xy, \tau) = \zeta(x, y)^{-1}\exp_p\bigl(-\Delta_G(x, y)\bigr)\,U_{\mathrm{raw}}(x, y\tau)\,U_{\mathrm{raw}}(y, \tau).
-\]
-Next set $M_1(x) := \sum_{i \in I}\kappa^{(1)}(d_i(x))(1)$ (in $\Z/p^M\Z$ for~(1), or in $\Z_p$ for~(2)). Evaluating~\eqref{eq:deformed-cocycle} at $f = 1$ and summing over $i \in I$ gives $M_1(xy) = M_1(x) + \Delta_G(x, y) + M_1(y)$ (modulo $p^M$ in~(1), since $\Delta_G(x, y) \bmod p^M$ depends only on $\kappa_p \bmod \Fil^K$ by Proposition~\ref{prop:obstruction-convergence}(3), and literally in~(2)). Since $\Delta_G(x, y) \in p\Z_p$, $\overline{M}_1(x) := M_1(x) \bmod p$ is a homomorphism $G \to \F_p$. On $x \in H$, $M_1(x) = \kappa^{(1)}(x^W)(1) + (U_p\kappa^{(1)})(x)(1) = \kappa^{(1)}(x^W)(1) + \kappa^{(1)}(x)(1) = m_1(x)$ (by $U_p$-fixedness of $\kappa^{(1)}$), which vanishes modulo $p$ by Proposition~\ref{prop:obstruction-convergence}(4). By the transfer fact, $(p + 1)\overline{M}_1(x) = 0$ in $\F_p$, and since $p + 1 \equiv 1 \pmod p$, we conclude $M_1(x) \in p\Z_p$ (resp.\ $p\Z/p^M\Z$) for all $x \in G$. Because $p \ge 3$ and $v_p((u - v)^n / n!) \ge nM - (n - 1)/2 \ge M$ for all $n \ge 1$ whenever $u \equiv v \pmod{p^M}$ in $p\Z_p$, $\exp_p(M_1(x))$ is well-defined modulo $p^M$ in~(1) and literally in $1 + p\Z_p$ in~(2).
-
-Setting $U_{\mathrm{inv}}(x, \tau) := U_{\mathrm{raw}}(x, \tau)\exp_p(M_1(x))$, the factors $\exp_p(\pm\Delta_G(x, y))$ cancel, leaving $U_{\mathrm{inv}}(xy, \tau) = \zeta(x, y)^{-1}U_{\mathrm{inv}}(x, y\tau)U_{\mathrm{inv}}(y, \tau)$. Raising to the $(p - 1)$-st power kills $\zeta(x, y) \in \mu_{p-1}(\Z_p)$ and gives the exact $1$-cocycle law
-\[
-U_{\mathrm{inv}}(xy, \tau)^{p-1} = U_{\mathrm{inv}}(x, y\tau)^{p-1}\,U_{\mathrm{inv}}(y, \tau)^{p-1}
-\]
-(modulo $p^M$ in~(1), literally in~(2)). On $x \in H$, we showed $U_{\mathrm{raw}}(x, \tau) = u_{\mathrm{unp}}(x, \tau)$ and $M_1(x) = m_1(x)$, and since $\tau_p(x) \in \mu_{(p-1)/2}(\Z_p) \subset \mu_{p-1}(\Z_p)$, we have $U_{\mathrm{inv}}(x, \tau)^{p-1} = u_{\mathrm{inv}}^{\mathrm{full}}(x, \tau)^{p-1}$. Also $U_{\mathrm{inv}}(I_2, \tau) = 1$, so $U_{\mathrm{inv}}(g, \tau)^{p-1}U_{\mathrm{inv}}(g^{-1}, g\tau)^{p-1} = 1$. Applying the $1$-cocycle law twice to $g\gamma g^{-1} \in H$ at $g\tau$ (with $g^{-1}(g\tau) = \tau$ and $\gamma\tau = \tau$) gives
-\[
-u_{\mathrm{inv}}^{\mathrm{full}}(g\gamma g^{-1}, g\tau)^{p-1}
-= U_{\mathrm{inv}}(g, \tau)^{p-1}\,U_{\mathrm{inv}}(\gamma, \tau)^{p-1}\,U_{\mathrm{inv}}(g^{-1}, g\tau)^{p-1}
-= u_{\mathrm{inv}}^{\mathrm{full}}(\gamma, \tau)^{p-1}.
-\]
-Putting $w := u_{\mathrm{inv}}^{\mathrm{full}}(g\gamma g^{-1}, g\tau)/u_{\mathrm{inv}}^{\mathrm{full}}(\gamma, \tau) \in \cO_{K_p}^\times$, we have $w^{p-1} \equiv 1 \pmod{p^M}$ (resp.\ $w^{p-1} = 1$). Since $X^{p-1} - 1$ splits in $\F_p^\times \subset \F_{p^2}^\times$, there is a unique $\zeta = \omega_p(\widetilde{w}) \in \mu_{p-1}(\Z_p)$ with $w = \zeta(1 + x)$, $x \in p\cO_{K_p}$; because $p \nmid (p - 1)$, $v_p((1 + x)^{p-1} - 1) = v_p(x)$, forcing $v_p(x) \ge M$ in~(1) and $x = 0$ in~(2). Taking $\Norm_{K_p/\Q_p}$ uses $\overline{\zeta} = \zeta$ (as $\zeta \in \Z_p^\times$) to give $\Norm_{K_p/\Q_p}(\zeta) = \zeta^2 \in \mu_{(p-1)/2}(\Z_p)$, proving~\eqref{eq:gamma02-descent-modM}.
-
-Finally, if $Q' = Q \cdot g_2$ with $g_2 \in G$, $2 \mid A, A'$, $p \nmid A, A'$, and $B \equiv B' \equiv 1 \pmod 4$, then $g := g_2^{-1} \in G$ satisfies $\tau_{Q'} = g\tau_Q$ and $\gamma_{Q'} = g\gamma_Q g^{-1}$. Writing $\gamma_Q^k = \bigl(\begin{smallmatrix} (t_k - Bu_k)/2 & -Cu_k \\ Au_k & (t_k + Bu_k)/2 \end{smallmatrix}\bigr)$ where $(t_k + u_k\sqrt{D})/2 = (\varepsilon_D^+)^k$, the condition $p \nmid A, A'$ implies $\gamma_Q^k \in H \iff p \mid u_k \iff \gamma_{Q'}^k \in H$, so $k_p(Q) = k_p(Q') =: k_p$ and $\gamma_Q^{k_p} \equiv \pm I_2 \pmod p$ (since $t_{k_p}^2 = 4 + D u_{k_p}^2 \equiv 4 \pmod{p^2}$). Thus $\gamma_{Q'}^{k_p} = g\gamma_Q^{k_p} g^{-1} \in H$, while $Q$ and $Q'$ represent the same $\Gamma_0(2)$-oriented narrow ideal class, so $v_0(Q') = v_0(Q)$. Applying~\eqref{eq:gamma02-descent-modM} to $(g, \gamma_Q^{k_p}, \tau_Q)$ yields~\eqref{eq:N-GS-descent}.
+The difference of two second components is untwisted and
+fixed, so its mass is killed by $1+W$ by Lemma~\ref{lem:transfer}.
+This holds over $\Q_p$ as well, so one may use $L_H$ to evaluate
+$m$. Finally $\log_p j_y\in p\Z_p\langle z\rangle$. Reduction of
+the integral derivative mass modulo $p$ therefore gives an
+untwisted fixed homomorphism. The same lemma proves $m=0\bmod p$.
 \end{proof}
 
-\section{Act III: All 8 Non-Torsion Genus \texorpdfstring{$p$}{p}-Units, \texorpdfstring{$H_{777}^+$}{H777+} Completion, and 96/96 Unprojected Audit}\label{sec:act3}
-
-\subsection{The Complementary \texorpdfstring{$(1 + \Frob_p)$}{(1 + Frob\_p)} Norm Invariant and Unprojected Target Space}
-
-For each of Paper~09's $16$ entries $(p, D)$ ($13$ real quadratic fields, $96$ uniformly $\Gamma_0(2)$-oriented narrow ideal classes represented by deterministic canonical quadratic forms $Q = [A, B, C]$ with $2 \mid A$, $p \nmid A$, $B \equiv 1 \pmod 4$ selected by \nolinkurl{orient_form_B_mod_4(narrow_class_forms(D, p, 2))}, fixing $\mathfrak{p}_2 = (2, (1+\sqrt{D})/2)$), let $\gamma_Q^{k_p} \in \Gamma_0(2p)$ and $\tau_Q = (-B + \sqrt{D})/(2A) \in \cO_{K_p}$ be as in Paper~09~\cite{Paper09}. Define the exact Shintani--Zagier valuation
-\begin{equation}\label{eq:two-v0}
-v_0(Q) := \frac{12 k_p}{g_p}\Bigl(\zeta_K(\mathfrak{p}_2^{-1}\mathfrak{a}, 0) - 2\,\zeta_K(\mathfrak{a}, 0)\Bigr) \in \tfrac{1}{2}\Z,
-\qquad 2v_0(Q) \in \Z,
+There is a useful computational consequence. Write $c_1(x)$ for
+the second mass of the initial seed. The proof gives the exact
+identity
+\begin{equation}\label{eq:seed}
+ m(x)=c_1(x)+c_1(x^W)+b_0(x)+
+ \frac{b_0(T^W)}{1-p}\,\DR_2(x).
 \end{equation}
-and define the local representative-level complementary $(1 + \Frob_p)$ norm invariant in $\Q_p^\times$ by
-\begin{equation}\label{eq:N-GS-def}
-N_{\mathrm{GS}}(Q) := p^{2v_0(Q)} \cdot \Norm_{K_p/\Q_p}\!\bigl(u_{\mathrm{inv}}^{\mathrm{full}}(\gamma_Q^{k_p}, \tau_Q)\bigr)^{-1} \in \Q_p^\times
-\end{equation}
-(well-defined in $\Q_p^\times / (1 + p^{\mathrm{prec}}\Z_p)$ at every audited level, and in $\Q_p^\times$ conditional on Conjecture~\ref{conj:obs-zero}). By Theorem~\ref{thm:two-chart-invariance}(2), $N_{\mathrm{GS}}(Q)$ is \emph{literally} invariant under $\Gamma_0(2p)$-equivalence of the representative $Q$, and by Proposition~\ref{prop:gamma02-descent} it descends under \emph{arbitrary} $\Gamma_0(2)$-equivalence preserving $p \nmid A$ and $B \equiv 1 \pmod 4$ modulo $\mu_{(p-1)/2}(\Z_p)$ (unconditionally modulo $p^M$ at every audited level and to all orders conditional on Conjecture~\ref{conj:obs-zero}). This residual $\mu_{(p-1)/2}(\Z_p)$ ambiguity is genuinely realized at $p = 7$: for instance, at $p = 7, D = 377$, $Q = [-188, 93, -11]$ and $Q' = Q \cdot \bigl(\begin{smallmatrix} 1 & 0 \\ 2 & 1 \end{smallmatrix}\bigr) = [-46, 49, -11]$ represent the same oriented class with $N_{\mathrm{GS}}(Q')/N_{\mathrm{GS}}(Q) \equiv 4 \pmod 7 \in \mu_3(\Z_7)$, even though the literal evaluated cochain values are $\tau_7(\gamma_Q^{k_p}) = \tau_7(\gamma_{Q'}^{k_p}) = 1$ (so the ratio $4 \bmod 7$ reflects the residual $\mu_3(\Z_7)$ Teichm\"uller ambiguity of Proposition~\ref{prop:gamma02-descent}, compatible with the choice of finite-character normalization on $\overline{\Gamma}_0(14)$ rather than coming directly from the evaluated values of $\tau_7$). Accordingly, $N_{\mathrm{GS}}(Q)$ defines a literal invariant on $\Gamma_0(2p)$-equivalence classes and a proved class-level invariant of $[Q]$ in $\Q_p^\times / \mu_{(p-1)/2}(\Z_p)$ (modulo $p^M$ unconditionally, and in $\Q_p^\times \otimes \Q$ under Conjecture~\ref{conj:obs-zero}, as used in Conjecture~\ref{conj:unproj-gs}); all literal finite-precision products in Theorems~\ref{thm:8-genus-units}(3) and~\ref{thm:D905-comp}(3) are evaluated on our canonical deterministic representatives (at $p = 3$, $\mu_{(p-1)/2}(\Z_3) = \{1\}$ so $N_{\mathrm{GS}}(Q)$ is unconditionally literally class-invariant modulo $3^{34}$). Because $K_p/\Q_p$ is unramified quadratic (with normalized valuation group $\Z$) and exactly $38/96$ oriented classes in our catalog—all at $p = 5$: $D = 473$ ($6$), $777$ ($8$), $817$ ($10$), $897$ ($8$), and $993$ ($6$)—have \emph{odd} $2v_0(Q)$, the half-integral power $p^{v_0(Q)}$ does \emph{not} lie in $K_p^\times$. Instead, the \emph{squared} unprojected invariant
-\begin{equation}\label{eq:unproj-square}
-U_{\mathrm{GS,unproj}}^{(2)}(Q) := p^{2v_0(Q)}\,\overline{u_{\mathrm{inv}}^{\mathrm{full}}(\gamma_Q^{k_p}, \tau_Q)}^{-2} = u_p(Q) \cdot N_{\mathrm{GS}}(Q) \in K_p^\times
-\end{equation}
-lies cleanly in $K_p^\times$ for every representative (by the Lean-verified universal identity $u^2 = (u/\bar{u})(u\bar{u})$, \nolinkurl{unprojected_unit_square_factorization}), and its square root is unambiguously defined on oriented narrow ideal classes in the rationalized group $K_p^\times \otimes \Q$.
+Only one application of $U$ is required to find $b_0$. No iteration
+of the derivative is needed to evaluate the invariant.
 
-We cleanly separate the local analytic quantity $N_{\mathrm{GS}}(Q) \in \Q_p^\times$ from its conjectural global algebraic counterpart:
+\section{Transfer and the norm comparison}\label{sec:comparison}
 
-\begin{conjecture}[Unprojected Gross--Stark Norm Identification]\label{conj:unproj-gs}
-For every $(p, D)$ and every $\Gamma_0(2)$-oriented narrow ideal class $(Q, \mathfrak{p}_2)$ as above, there exists a global algebraic $p$-unit element $N_{\mathrm{GS}}^{\mathrm{alg}}(Q) \in (\cO_{H_K^+}[1/p]^\times \otimes \Q)^{1 + \Frob_p}$ whose Artin valuations at our chosen prime $\mathfrak{P}_0 \mid p$ of $H_K^+$ obey the complementary $(1 + \Frob_p) \circ (V_2 - 2)$ Shintani--Zagier law
-\begin{align}\label{eq:shintani-plus}
-v_{\mathfrak{P}_0}\!\bigl(\sigma_{\mathfrak{b}}(N_{\mathrm{GS}}^{\mathrm{alg}}(Q))\bigr)
-= \frac{12 k_p}{g_p}\Bigl[&\bigl(\zeta_K(\mathfrak{p}_2^{-1}\mathfrak{a}\mathfrak{b}^{-1}, 0) - 2\,\zeta_K(\mathfrak{a}\mathfrak{b}^{-1}, 0)\bigr) \nonumber \\
-&+ \bigl(\zeta_K(\mathfrak{p}_2\mathfrak{a}^{-1}\mathfrak{b}^{-1}, 0) - 2\,\zeta_K(\mathfrak{a}^{-1}\mathfrak{b}^{-1}, 0)\bigr)\Bigr]
-\qquad (\forall\,[\mathfrak{b}] \in \Cl^+(D))
-\end{align}
-(with a \emph{plus} sign complementary to Paper~09's \emph{minus} sign~\cite[eq.~(11)]{Paper09}), and under $H_K^+ \hookrightarrow K_p$ the local norm~\eqref{eq:N-GS-def} equals $\iota_p(N_{\mathrm{GS}}^{\mathrm{alg}}(Q))$ in $\Q_p^\times \otimes \Q$.
-\end{conjecture}
+\subsection{Integrating a single linear factor}
 
-\subsection{All 8 Non-Torsion Odd-Genus Gross--Stark \texorpdfstring{$p$}{p}-Units and Exact Class-Order Law}
-
-Whenever $D$ admits a signed fundamental factorization $D = d_{\mathrm{split}} \cdot d_{\mathrm{inert}}$ with $d_{\mathrm{split}}, d_{\mathrm{inert}} < 0$, $d_{\mathrm{split}} \equiv d_{\mathrm{inert}} \equiv 1 \pmod 4$, $\bigl(\frac{d_{\mathrm{split}}}{p}\bigr) = +1$, and $\bigl(\frac{d_{\mathrm{inert}}}{p}\bigr) = -1$, let $\chi : \Cl^+(D) \to \{\pm 1\}$ be the associated odd quadratic genus character ($\chi(Q) = \bigl(\frac{d_{\mathrm{split}}}{m_Q}\bigr)$ for any integer $m_Q$ represented by $Q$ coprime to $d_{\mathrm{split}}$). Whereas Paper~09 Theorem~4.2(2) proved that $\chi$ collapses every weight-$2$ projected unit to a root of unity, forming the $\chi$-weighted product of our weight-$(2+\varepsilon)$ norms over the canonical oriented class representatives $Q$
+Write $s_1(z)=(-z,1)^t$ for the column section (distinct from
+the fractional map $s_y$), and $\ell_\tau(X,Y)=X-\tau Y$.
+The $p+1$ sections $S_i=p A_i^{-1}s_1$ of the preceding transfer
+are
 \[
-G_\chi := \prod_{[Q] \in \Cl^+(D)} N_{\mathrm{GS}}(Q)^{\chi(Q)} \in \Q_p^\times
+ S_b(z)=(-b-pz,1)^t,\qquad
+ S_\infty(z)=(s+pz,p(1+2z))^t .
 \]
-has $p$-adic valuation $S_\chi := \sum_{[Q] \in \Cl^+(D)} \chi(Q)\,2v_0(Q) < 0$ across all $8$ genus characters in our catalog and matches an explicit primitive fundamental $p$-unit in $\cO_{\Q(\sqrt{d_{\mathrm{split}}})}[1/p]^\times$ in every single case:
+They represent the disjoint balls $B_i=A_i^{-1}\Z_p$ covering
+$\PP^1(\Q_p)$. For $\tau$ integral with reduction outside $\F_p$
+the linear factors on these sections are units, constant modulo
+$p$. We use the notation $\mint$ for a multiplicative integral,
+the limit of products with integer masses in the exponents.
 
-\begin{theorem}[All $8$ Non-Torsion Odd-Genus Gross--Stark $p$-Units and Class-Order Law]\label{thm:8-genus-units}
-Across Paper~09's $13$ real quadratic fields, there are exactly $8$ odd quadratic genus characters $(p, D; d_{\mathrm{split}}, d_{\mathrm{inert}})$ with $p$ split in $\Q(\sqrt{d_{\mathrm{split}}})$ and inert in $\Q(\sqrt{d_{\mathrm{inert}}})$ (spanning all $6$ genus fields $D \in \{473, 777\,(\times 2), 817, 897\,(\times 2), 993\}$ at $p = 5$ and $D = 321$ at $p = 7$), listed in Table~\ref{tab:8-genus-units}.
-\begin{enumerate}
-\item \textbf{Unconditional irreducibility and infinite multiplicative order.} For every entry $a X^2 + b X + a = 0$ in Table~\ref{tab:8-genus-units}, the palindromic quadratic $Q(X) = a X^2 + b X + a \in \Z[X]$ is primitive with $a = p^k > 1$, has discriminant $b^2 - 4a^2 = d_{\mathrm{split}}\,m^2 < 0$, is unconditionally irreducible over $\Q$, generates $\Q(\sqrt{d_{\mathrm{split}}})$, and every root $\eta$ is a global $p$-unit of infinite multiplicative order ($\eta^m \neq 1$ for all $m \ge 1$) with $|\iota(\eta)| = 1$ at the archimedean place.
-\item \textbf{Exact class-order valuation law.} In every one of the $8$ cases, writing $\mathfrak{p}_p$ for a split prime above $p$ in $\Q(\sqrt{d_{\mathrm{split}}})$, the leading $p$-adic valuation $k = v_p(a)$ obeys the exact class-group order law
-\begin{equation}\label{eq:class-order-law}
-v_p(a) = \ord_{\Cl(d_{\mathrm{split}})}\!\bigl([\mathfrak{p}_p / \bar{\mathfrak{p}}_p]\bigr) = \frac{\ord_{\Cl(d_{\mathrm{split}})}([\mathfrak{p}_p])}{\gcd\!\bigl(2,\,\ord_{\Cl(d_{\mathrm{split}})}([\mathfrak{p}_p])\bigr)},
+For $h\in H$ write $g_i h=h_i g_{\pi_h(i)}$ as above. Define
+\begin{equation}\label{eq:local}
+\begin{split}
+ R(h,\tau)&=\prod_{i=0}^{p-1}
+ \mint_{\Z_p}\ell_\tau(S_{\pi_h(i)}(z))\,d\kappa(h_i)(z)
+ \ \cdot\mint_{\Z_p}\ell_\tau(S_\infty(z))\,d\kappa(h^W)(z),\\
+ I(h,\tau)&= R(h,\tau)\exp_p m(h).
+\end{split}
 \end{equation}
-so $\eta$ is a primitive fundamental generator of $\cO_{\Q(\sqrt{d_{\mathrm{split}}})}[1/p]^{\times,\Norm=1}/\mu$.
-\item \textbf{Exact signed finite-precision analytic matching.} For every entry in Table~\ref{tab:8-genus-units}, $S_\chi = \sum_Q \chi(Q)\,2v_0(Q) = -k r < 0$ (with $r$ even). Independently Newton--Hensel lifting the unique root $\eta_{\mathrm{alg}} = p^k u_{\mathrm{alg}} \in \Q_p^\times$ ($v_p(\eta_{\mathrm{alg}}) = k > 0$, $u_{\mathrm{alg}} \in \Z_p^\times$, simple Hensel derivative $v_p(f'(u_{\mathrm{alg}})) = 0$, margins $22$ at $p=5$ and $18$ at $p=7$) certifies the exact \emph{signed} congruence
-\begin{equation}\label{eq:genus-signed-match}
-p^{-S_\chi}\,G_\chi \equiv u_{\mathrm{alg}}^{-r} \pmod{p^{\mathrm{prec}}}
+The distribution $\kappa$ is the integer measure of
+\cite[Proposition~3.4]{Paper09} in the finite chart. In particular
+the constants in $R$ are raised to exact integer powers.
+Proposition~\ref{prop:integral} justifies the exponential.
+The scalar disappears on dividing by the conjugate, so at
+$h=\gamma^k$ the ratio is exactly $V(Q)$.
+
+For an arbitrary fixed pair $X$ on $H$ or $H'$ with base
+specialization $\phi$ or $\DR_p$, respectively, define
+\[
+ P_{i,\tau}(v)=v_0(\log_p\ell_\tau(S_i))+v_1(1),\qquad
+ \mathcal L_X(x,\tau)=
+ \sum_{i\in\{\infty,0,\ldots,p-1\}}P_{\pi_x(i),\tau}(X(d_i(x))).
+\]
+Here $x$ belongs to $G$ or $G'$ respectively. The chart logarithms
+are in the Tate algebra. On $H$, specialization of $U X=X$
+in the second component gives
+$\mathcal L_{L_H}(h,\tau)=\log_p I(h,\tau)$ by independence of $m$.
+
+\begin{lemma}\label{lem:scalar}
+With $j(x,\tau)=c_x\tau+d_x$ for the bottom row $(c_x,d_x)$,
+we have
+\[
+ \mathcal L_X(xy,\tau)=\mathcal L_X(x,y\tau)+\mathcal L_X(y,\tau).
+\]
+At a fixed point of $h\in H$,
+\begin{equation}\label{eq:deg}
+ g_p\mathcal L_{L_H}(h,\tau)=
+ \mathcal L_L(\delta h\delta^{-1},2\tau)-2\mathcal L_L(h,\tau).
 \end{equation}
-(equivalently $G_\chi \equiv \eta_{\mathrm{alg}}^{-r}$ to relative precision $p^{\mathrm{prec}}$: $5^{22}$ and $7^{18}$) across all $8/8$ entries.
-\end{enumerate}
+\end{lemma}
+\begin{proof}
+The total mass $\sum_i X_0(d_i(x))(1)$ is a homomorphism
+which vanishes on the subgroup by $U=1$, $W=-1$ on the
+specialization. Thus it vanishes everywhere by finite index.
+The column identity
+\[
+ x^{-1}S_i(z)=j_{d_i(x)}(z)\,S_{\pi_x(i)}(s_{d_i(x)}(z))
+\]
+gives
+\[
+ P_{\pi_x(i),\tau}(v\mid d_i(x))
+ =P_{i,x\tau}(v)+v_0(1)\log_p j(x,\tau).
+\]
+The cross term in \eqref{eq:weight} supplies precisely the
+logarithm of the scaling factor. The cocycle law for $X$ and
+the vanishing total mass now give the first assertion.
+
+For the second, extend the permutation $\alpha$ in
+\eqref{eq:neumann} by fixing $\infty$ and put
+\[
+ t_\infty=\delta W\delta^{-1}W^{-1}
+ =\begin{pmatrix}p+2&-s\\ p&1-s\end{pmatrix}.
+\]
+Thus $\delta A_i=t_i A_{\alpha(i)}\delta$ for all $i$.
+For $j=\pi_h(i)$, $h'=\delta h\delta^{-1}$ and
+$\eta_i=L(t_i)\mid t_i^{-1}\delta+B$, the same expansion as
+in \eqref{eq:neumann} gives
+\[
+ (VL+dB)(d_i(h))=
+ L(d_{\alpha(i)}(h'))\mid t_j^{-1}\delta
+ +\eta_i\mid d_i(h)-\eta_j .
+\]
+The first term pairs by
+$P_{j,\tau}(v\mid t_j^{-1}\delta)=P_{\alpha(j),2\tau}(v)$.
+Indeed $j_y(z)s_1(s_y(z))=\operatorname{adj}(y)s_1(z)$
+and $2\ell_\tau(\delta^{-1}v)=\ell_{2\tau}(v)$ for columns $v$.
+The last two terms sum at a fixed point to
+$\log_p j(h,\tau)\sum_i(\eta_i)_0(1)$.
+The finite $t_i$ contribute $(p-1)^2/2$ and
+$\DR_p(t_\infty)=p-1$. For the latter, the Rademacher formula
+gives $(p-1)(p+5)/(2p)+12s(2,p)=p-1$ by Dedekind
+reciprocity, with $s(2,p)$ the Dedekind sum.
+Finally $B_0(1)=-(p-1)/2$ since $\mathcal A$ multiplies mass by
+$p$. The sum is $(p-1)^2/2+(p-1)-(p+1)(p-1)/2=0$.
+This proves \eqref{eq:deg}.
+\end{proof}
+
+\subsection{The scalar ambiguity at level \texorpdfstring{$p$}{p}}
+
+Use the Eisenstein projection of the winding cocycle $J_w$ of
+Darmon, Pozzi and Vonk \cite{DPV}. We recall two precise inputs
+from \cite[\S4]{Paper09}. In right conventions the measure of
+$J_w(x^{-1})$ has mass on $\Z_p$ equal to
+$\pm 2\DR_p(x)/(p-1)$ for $x\in H'$. At an attracting quadratic
+point $\tau$ with automorph $\gamma$, the logarithm of its
+real multiplication value is
+\begin{equation}\label{eq:winding}
+ \log_p J_w[\tau]=\frac{24}{p-1}\log_p U_\tau .
+\end{equation}
+Here $U_\tau$ has the convention of \cite[(4)]{DPV}.
+Indeed the Eisenstein projector $e$ in Proposition~\ref{prop:upstairs}
+preserves the period of the cusp loop and the constant coefficient
+of the modular form of \cite[Theorem~C]{DPV}. The first mass
+follows from the winding residue \cite[(26)--(27)]{DPV}.
+The ratio of first to constant Fourier coefficients on the
+weight-two Eisenstein line is $24/(p-1)$.
+
+Scale the right measure cocycle by the signed factor $(p-1)/2$
+which makes its edge period $\DR_p$, and denote it by $d$.
+It is defined on $\Lambda'=\PSL_2(\Z[1/p])$. On $G'$ choose
+the corresponding logarithmic lift $f(x,\tau)$ from \cite{DPV},
+taking a twelfth power before lifting and dividing the logarithm
+by twelve. Linear combinations allow rational coefficients.
+It satisfies the additive cocycle law of Lemma~\ref{lem:scalar}.
+The difference $f(x,\tau)-f(x,\tau_0)$ is the integral of
+$\log_p((t-\tau)/(t-\tau_0))$ against $d(x)$ by the multiplicative
+van der Put isomorphism \cite[Theorem~12]{Gehrmann}.
+Using the inverse argument in the right convention contributes
+a common sign at a fixed point. Thus
+\begin{equation}\label{eq:liftedvalue}
+ f(\gamma,\tau)=\pm12\log_p U_\tau .
+\end{equation}
+
+\begin{proposition}\label{prop:potential}
+There is a scalar $b_p\in\Q_p$ such that at every such fixed
+point
+\[
+ \mathcal L_L(\gamma,\tau)= f(\gamma,\tau)+b_p\log_p j(\gamma,\tau).
+\]
+In particular the extra term vanishes after adding the value
+of its local conjugate.
+\end{proposition}
+\begin{proof}
+We first justify using all $A_i$ in the measure cocycle.
+Write $W_0=\left(\begin{smallmatrix}0&-1\\p&0\end{smallmatrix}\right)$.
+The class of $d$ is odd for $J=\operatorname{diag}(-1,1)$.
+Conjugation by $W_0$ with transport of coefficients preserves
+oddness and its edge period. Indeed $W_0$ takes $\Z_p$ to its
+complement and negates $\DR_p$ on $H'$. The edge injectivity
+argument of \cite[Lemma~4.1]{Paper09} applies verbatim to
+$\Lambda'$ with edge stabilizer $H'$ (omit the condition at two).
+Average the representative to be both $J$-odd and $W_0$-invariant,
+since the two commute projectively. When $d$ changes by the
+coboundary of a total-zero measure $\nu$, add
+$B_\nu(x\tau)-B_\nu(\tau)$ to $f$, with $B_\nu$ defined as
+below. This preserves the ratio formula and fixed-point values.
+Extend $d$ to the projective group generated by $\Lambda'$ and
+$W_0$ by setting $d(W_0)=0$. This is consistent since $W_0$
+normalizes $\Lambda'$ and has projective order two.
+All $A_i W_0^{-1}$ belong to $\Lambda'$.
+
+For the following measure computations the right action is
+$(\nu\mid x)(B)=\nu(xB)$. On the finite chart it agrees with
+\eqref{eq:weight} at weight two. Put $B_{\rm fin}=\Z_p$,
+$\lambda'(h)=d(h)|_{B_{\rm fin}}$ on $H'$ and
+$\nu_i=d(A_i)|_{B_i}$. For $x\in G'$ and $j=\pi_x(i)$,
+the cocycle identity on $A_i x=d_i(x)A_j$ gives
+\begin{equation}\label{eq:chart-restrict}
+ \lambda'(d_i(x))\mid A_j=d(x)|_{B_j}+\nu_i\mid x-\nu_j .
+\end{equation}
+Indeed $xB_j=B_i$. For $x\in H'$ summing the finite indices
+yields $U\lambda'=\lambda'+d_{\rm cob}\nu$ where
+$\nu=\sum_{i\ne\infty}\nu_i$ and $d_{\rm cob}$ denotes coboundary.
+Hence $\lambda=\lambda'+d_{\rm cob}\xi$ for
+$\xi=(1-\mathcal A)^{-1}\nu$ by uniqueness. Here $\xi$ is a
+bounded measure. On a ball of depth $n$, $\mathcal A^r\nu$
+has mass $p^{r-n}\nu(\Z_p)$ for $r\ge n$, since exactly
+$p^{r-n}$ affine words map the whole chart into that ball.
+The partial sums are uniformly bounded on all balls. Their
+limits give the same moments by uniform polynomial approximation
+by locally constant functions.
+
+Sum \eqref{eq:chart-restrict} over all indices and include the
+correction by $\xi$. The measure associated with $\mathcal L_L$
+is
+\[
+ \sum_i\lambda(d_i(x))\mid A_{\pi_x(i)}
+   =d(x)+\Omega\mid x-\Omega,\qquad
+ \Omega=\sum_i(\nu_i+\xi\mid A_i).
+\]
+The potential $\Omega$ need not have total mass zero. Put
+$b_p=\Omega(\PP^1(\Q_p))$. To see its precise effect choose
+continuous primitive column sections $S(t)$ and put
+$B(\tau)=\int\log_p\ell_\tau(S(t))\,d\Omega(t)$.
+In differences between $\tau$ and $\tau_0$ all choices of
+section cancel. Since
+$\ell_\tau(x^{-1}v)=j(x,\tau)\ell_{x\tau}(v)$, the function
+\[
+ \mathcal L_L(x,\tau)-f(x,\tau)
+ -B(x\tau)+B(\tau)-b_p\log_p j(x,\tau)
+\]
+is independent of $\tau$. Each term or coboundary satisfies
+the additive cocycle law. This constant is therefore a
+homomorphism on $\SL_2(\Z)$, necessarily zero by its finite
+abelianization. At a fixed point the $B$ terms cancel.
+Finally $j(\gamma,\tau)$ and $j(\gamma,\bar\tau)$ multiply to
+one, being the two eigenvalues of $\gamma$.
+
+As a check, the simultaneous averaging even gives $b_p=0$.
+Indeed $Jg_iJ=g_{-i}$ and $g_{p-i}=Tg_{-i}$ for $i>0$.
+The zeroth chart contributes zero by oddness, and each other
+pair of finite charts contributes $\DR_p(T)=p-1$ to the mass of
+$\nu$. Thus $\xi(\Z_p)=-(p-1)/2$. The remaining chart contributes
+$p-1$ since $W=\left(\begin{smallmatrix}s&1\\p&2\end{smallmatrix}\right)W_0$
+and that integral matrix has period $p-1$ by Dedekind reciprocity.
+The same three terms as in Lemma~\ref{lem:scalar} cancel.
+\end{proof}
+
+\subsection{Determining the norm sign modulo nine}
+
+By \eqref{eq:deg} and Proposition~\ref{prop:potential} the
+logarithm of $\Norm I$ is determined up to a single common
+sign. In detail the four ideal classes of
+$\tau,\bar\tau,2\tau,2\bar\tau$ in \cite[(4)]{DPV} are
+$a^{-1},ca,qa^{-1},cq^{-1}a$ by \cite[\S4.3]{Paper09}.
+The automorph at the second point in each pair is the inverse.
+Writing $f(\gamma,\bar\tau)=-f(\gamma^{-1},\bar\tau)$ therefore
+gives a difference of logarithms of Gross--Stark elements.
+The sign class changes the sign of the zeta value, so the
+associated divisor at $b$ for the first pair is, up to convention,
+\[
+ Z(a^{-1}b^{\pm1})+Z(ab^{\pm1})=Z(ab^{-1})+Z(ab).
+\]
+This is the divisor of $U(a)^{1+\rho}$ since $\rho$ inverts
+Artin symbols and fixes $\mathfrak P$. The second pair replaces
+$a$ by $q^{-1}a$. The equality for $\mathcal L_L$ at the two
+points computes the logarithm and its conjugate because its
+distributions have coefficients in $\Q_p$.
+Using \eqref{eq:liftedvalue} and taking the $k$-th power gives
+\begin{equation}\label{eq:sign}
+ \log_p N(Q)=\pm\log_p F_a^{1+\rho}.
+\end{equation}
+The signs from the winding residue, inverse cocycle and orientation
+are uniform in $p,D$ as in \cite[\S4.3]{Paper09}. In particular
+the loop at infinity meets the winding path once with the same
+orientation at each level, and the projector preserves this period.
+No reciprocity sign remains in the displayed sum.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Take $p=3$, $D=305$, $Q=[2,1,-38]$. Then $k=2$,
+$\gamma=\left(\begin{smallmatrix}461&2128\\112&517\end{smallmatrix}\right)$
+and $\tau\equiv2+7\sqrt{305}\bmod9$. The masses on
+$-b+9\Z_3$ for $h=\gamma^2$ and on $-b+3\Z_3$ for $h^W$,
+in increasing order of $b$, are respectively
+\[
+ (2,-2,2,2,2,10,-6,2,-14),\qquad (-2,2,2).
+\]
+They follow from \cite[eq.~(12)]{Paper09} by solving the
+coset permutation for the target ball. The products in
+\eqref{eq:local} on the two charts are $(5,3)$ and $(7,6)$
+in the basis $1,\sqrt{305}$ modulo nine.
+
+Here is a short check of the weight term. Write
+$t_1(x)=\kappa_1(x)(1)\bmod9$, $m_z(x)=\kappa(x)(z)\bmod3$.
+The first moment is $\sum_b b\,\kappa(x)(-b+3\Z_3)$ in the
+$t=-z$ chart. For $y$ with first column $(a,c_y)^t$ use
+\[
+ t_1(xy)=t_1(x)+t_1(y)+\tfrac12(a^2-1)\phi(x)
+              +(c_y/a)m_z(x)\pmod9 .
+\]
+This is the expansion of $\log_3(a+c_yz)$ in \eqref{eq:weight}.
+Start the derivative at zero on the three free generators
+$T,G_1,G_2$ of \cite[Proposition~3.2]{Paper09}.
+One $U$ step gives $(0,6,6)$ modulo nine and the next gives
+the same triple. Subsequent derivative masses depend only on
+these masses and the fixed base. By Lemma~\ref{lem:transfer}
+their sum agrees with that for any fixed lift. The formula gives
+$t_1(h)=6$, $t_1(h^W)=0$. Thus the corrected norm of $I$ is
+$7\cdot4\cdot(1+2\cdot6)=4\bmod9$ and the unit part of $N$ is
+$7\bmod9$. The calculations are reproduced in
+\path{gross_stark_calibration.py}.
+
+On the algebraic side $Z(a)=0$ and $Z(q^{-1}a)=1$, so $2v_0=8$.
+The norm divisor in the order $1,q,q^2,q^3$ is $(8,0,-8,0)$
+by inversion symmetry and $q^2=c$. Hence $F_a^{1+\rho}$
+is $(\sigma_q w)^2$ in the rationalized group by
+\cite[Table~2]{Paper09}. Put $\sigma_q w=81u$.
+The trace $t=w+w^{-1}$ satisfies $81t^2-281t+239=0$,
+so $u^{-1}\equiv81\sigma_q t=281-81t\equiv2\bmod9$.
+Thus $u^2\equiv7\bmod9$, whereas $u^{-2}\equiv4\bmod9$.
+Both candidate unit parts are principal, so injectivity of
+the logarithm distinguishes them and forces the positive sign.
+For general $p,D$ the valuations on both sides are $2v_0(a)$,
+and the kernel of the logarithm on units is torsion. This proves
+the norm identity and hence the theorem.
+\end{proof}
+
+\section{Removing dependence on the representative}\label{sec:finite}
+
+The logarithm cannot distinguish different finite characters.
+Here we fix one by requiring the norm to descend from $H$ to
+$G$. Write $\omega$ for Teichm\"uller lifting from $\F_p^\times$.
+
+\begin{proposition}\label{prop:theta}
+There is a function $\theta:G/\{\pm I\}\longrightarrow\mu_{p-1}$
+such that
+\begin{equation}\label{eq:star}
+ N^*(Q)=\theta(\gamma^k)\,N(Q)
+\end{equation}
+is invariant under proper equivalence preserving the orientation.
+When $2v_0$ is integral this equality and the invariance hold in
+$\Q_p^\times$. For the choices below at $3,5,7$ we also have
+$N^*(ca)=N^*(a)^{-1}$.
+\end{proposition}
+\begin{proof}
+Use the integral lift $X=(\kappa,\kappa_1)$ in the transfer
+of Section~\ref{sec:comparison}. Define
+\[
+ I_G(x,\tau)=
+ \exp_p\left(\sum_i\kappa_1(d_i(x))(1)\right)
+ \prod_i \mint_{\Z_p}\ell_\tau(S_{\pi_x(i)}(z))\,d\kappa(d_i(x))(z).
+\]
+The sum in the exponential is a homomorphism modulo $p$ which
+vanishes on $H$ by Proposition~\ref{prop:integral}. It vanishes
+on $G$ since $T\in H$ detects homomorphisms into $\F_p$.
+The restriction of $I_G$ is $I$. If $a(y)$ denotes the
+upper-left entry, put
+\[
+ \zeta(x,y)=\prod_i
+ \omega(a(d_{\pi_x(i)}(y)))^{\phi(d_i(x))}.
+\]
+The proof of Lemma~\ref{lem:scalar} before taking logarithms gives
+\[
+ I_G(xy,\tau)=\zeta(x,y)^{-1}I_G(x,y\tau)I_G(y,\tau).
+\]
+Indeed the principal-unit part of each $j_{d_i(y)}$ cancels
+by \eqref{eq:weight}, leaving the indicated constant residue.
+Associativity makes $\zeta$ a normalized two-cocycle. It
+descends projectively by total mass zero. Choose
+\[
+ \theta(xy)=\theta(x)\theta(y)\zeta(x,y)^{-2},\qquad
+ \theta(T)=1,\qquad \theta(E)=\pm\zeta(E,E).
+\]
+The free product presentation in Lemma~\ref{lem:transfer} gives
+existence, since $\theta(E)^2=\zeta(E,E)^2$ is the only relation.
+Then $\theta(x)/\Norm I_G(x,\tau)$ satisfies the ordinary
+multiplicative cocycle law. Its value at a fixed point is unchanged
+by simultaneous conjugation. Two oriented equivalent forms
+are related by $G$ by \cite[Proposition~3.5]{Paper09}, proving
+the first assertion.
+
+We specify the signs and the relation to the original computation.
+On $H$ one has $\zeta(x,y)=\omega(a(y))^{2\phi(x)}$.
+The finite charts contribute $\omega(a(y))^{\phi(x)}$.
+On the other chart both $a(y)$ and the sign of the mass invert.
+Let $\tau_p$ be the cochain on $H$ with
+$\tau_p(xy)=\tau_p(x)\tau_p(y)\zeta(x,y)$ and value one on
+the Farey generators of \cite[Proposition~3.2]{Paper09}.
+The order-two relations at $p=5$ hold because $\phi$ vanishes
+on torsion. Then $\beta=\theta|_H\,\tau_p^2$ is a character.
+In the following table the entries denote residues, and the
+last column uses the Farey order starting with $T$.
+\[
+\begin{array}{c|cc|c}
+ p&\zeta(E,E)&\theta(E)&\beta\\\hline
+ 3&2&1&(1,1,1)\\
+ 5&4&4&(1,1,1,1,1)\\
+ 7&6&1&(1,2,4,1,4)
+\end{array}
+\]
+For example, at $7$ write $e=E,t=T,i=T^{-1}$.
+The four generators after $T$ have words
+$eiieie,eiettteie,eieteteie,eieiie$ up to central sign.
+The displayed recurrence gives the table, checked for all
+three primes in \path{gross_stark_characters.py}.
+
+For inversion let $J=\operatorname{diag}(-1,1)$.
+The map $h\mapsto\theta(h)\theta(JhJ)$ is a character on $H$
+because $\phi$ is odd and $a(JhJ)=a(h)$. It is trivial by
+substitution on the same generators. In detail the values of
+$\beta(h)\beta(JhJ)$ at seven are $(1,4,1,1,2)$, canceled by
+$\tau_7(JhJ)^{-2}$, and at three and five all factors are one.
+The sign class is represented by $[-A,B,-C']$ with root $J\tau$
+and automorph $J\gamma J$. The norm values are reciprocal up to
+torsion by Theorem~\ref{thm:main}. To see the residue, on the finite
+chart the masses under $J$ are negated on reflected balls by
+\cite[Proposition~3.4]{Paper09}. The linear factors change by a
+sign which has norm one. On the other chart the factor is $s$
+modulo $p$ and its total mass changes sign. Exponentials reduce
+to one, so the two unit parts are reciprocal modulo $p$.
+Reduction is injective on torsion, which proves the assertion.
+\end{proof}
+
+The character at seven is visible at $D=377$.
+With only the cochain $\tau_7$ the norms for
+$[-188,93,-11]$ and $[-46,49,-11]$ differ by a factor
+$4\bmod 7$ in the second divided by the first. The forms are
+related by $\left(\begin{smallmatrix}1&0\\2&1\end{smallmatrix}\right)$.
+The correcting residues are $2,4$, so the corrected quotient
+is one. In particular a discrepancy of order three can come
+entirely from the finite normalization.
+
+\section{Which characters does the norm recover?}\label{sec:rank}
+
+Write $n$ for the number of characters of $C$ with
+$\chi(c)=-1$ and $t$ for the number of these which are quadratic.
+If $c\ne1$, then $n=|C|/2$. For the general statement we
+work globally with divisors, before evaluation at a single prime.
+
+\begin{theorem}\label{thm:ranks}
+As $a$ runs over $C$, the rational spans of $F_a^{1-\rho}$,
+$F_a^{1+\rho}$ and $F_a$ have dimensions
+\[
+ (n-t)/2,\qquad (n+t)/2,\qquad n
+\]
+respectively. The first two spaces are complementary.
 \end{theorem}
-
 \begin{proof}
-For~(1), the Lean~4 kernel proves primitivity, $a = p^k > 1$, the discriminant identities $b^2 - 4a^2 = d_{\mathrm{split}}\,m^2 < 0$, $\Q$-irreducibility via $4a(ar^2 + br + a) = (2ar + b)^2 + (4a^2 - b^2) > 0$, the $\Z/p\Z$ split/inert witnesses, and infinite multiplicative order via Paper~09's Gauss-lemma theorem for all $8$ entries (Table~\ref{tab:lean-map}). Three standard algebraic deductions complete Part~(1): (i) any root $\eta = (-b \pm m\sqrt{d_{\mathrm{split}}})/(2a)$ ($m \neq 0$) generates $\Q(\eta) = \Q(\sqrt{d_{\mathrm{split}}})$; (ii) dividing $a\eta^2 + b\eta + a = 0$ by $a = p^k$ yields the monic relation $\eta^2 + (b/p^k)\eta + 1 = 0$ over $\Z[1/p]$ (and symmetrically for $\eta^{-1}$), proving $\eta \in \cO_{\Q(\sqrt{d_{\mathrm{split}}})}[1/p]^\times$; and (iii) since $b^2 - 4a^2 < 0$, the two complex roots are non-real complex conjugates with product $\eta\bar{\eta} = a/a = 1$, giving $|\iota(\eta)| = 1$. For~(2), since $\mathfrak{p}_p \bar{\mathfrak{p}}_p = (p)$ is principal in $\Q(\sqrt{d_{\mathrm{split}}})$, we have $[\mathfrak{p}_p/\bar{\mathfrak{p}}_p] = [\mathfrak{p}_p]^2$ in $\Cl(d_{\mathrm{split}})$, whose order is $\ord([\mathfrak{p}_p])/\gcd(2,\ord([\mathfrak{p}_p]))$; exhaustive reduced positive-definite form enumeration in \nolinkurl{weight_deformed_gross_stark.py} certifies $h(d_{\mathrm{split}})$, $\ord([\mathfrak{p}_p])$, and~\eqref{eq:class-order-law} for all $8/8$ entries. Part~(3) is certified in \nolinkurl{audit_paper10.py} directly on $p^{-S_\chi} G_\chi = \prod_Q \Norm_{K_p/\Q_p}(u_{\mathrm{inv}}^{\mathrm{full}}(Q))^{-\chi(Q)}$ modulo $5^{22}$ and $7^{18}$ on the canonical oriented representatives (with no sign-reversing search).
+If $c=1$ all dimensions are zero. Otherwise the columns
+$v_b(F_a)=v_0(ab^{-1})$ diagonalize by characters. Up to the
+choice of inverse character the Fourier coefficients are
+\[
+ A_p(\chi(q)-2)L_K(0,\chi),\qquad
+ L_K(0,\chi)=\sum_{b\in C}\chi(b)Z(b).
+\]
+Every odd coefficient is nonzero. Indeed the product of the
+odd $L$-functions is $\zeta_{\HH}/\zeta_{(\HH)^{\langle c\rangle}}$
+by abelian factorization. The two zeta functions have the
+same order of vanishing at zero since the first field is CM
+with the second as its maximal real subfield. All odd
+characters are nontrivial, so their $L$-functions are regular
+there. This proves nonvanishing without choosing individual
+periods. Also $\chi(q)\ne 2$. Even coefficients vanish by
+$Z(cb)=-Z(b)$. Thus the columns span the entire minus space.
+On these divisors $\rho$ acts by $b\mapsto b^{-1}$.
+Each pair $\chi,\chi^{-1}$ of distinct odd characters therefore
+contributes one dimension to each eigenspace. The self-inverse
+ones contribute only to the norm.
 \end{proof}
 
-\begin{table}[htbp]
+\begin{figure}[ht]
 \centering
-\scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\caption{All $8$ certified primitive fundamental non-torsion odd-genus Gross--Stark $p$-units recovered by the first-order weight-$(2+\varepsilon)$ lift across all $6$ genus fields ($p \in \{5, 7\}$). Every entry is unconditionally proved irreducible of infinite multiplicative order in Lean~4, satisfies $v_p(a) = \ord(\mathfrak{p}_p)/\gcd(2,\ord)$, has simple Hensel derivative $v_p(f') = 0$ (Hensel margins $22$ at $p=5$, $18$ at $p=7$), and satisfies the exact signed congruence $p^{-S_\chi} G_\chi \equiv u_{\mathrm{alg}}^{-r} \pmod{p^{\mathrm{prec}}}$ ($S_\chi = -k r < 0$) to full precision.}
-\label{tab:8-genus-units}
-\begin{tabular}{@{}rrrcclcccc@{}}
-\toprule
-$p$ & $D$ & $(d_{\mathrm{split}}, d_{\mathrm{inert}})$ & $h(d_{\mathrm{split}})$ & $\ord(\mathfrak{p}_p)$ & Quadratic $a X^2 + b X + a = 0$ & $\disc = d_{\mathrm{split}} m^2$ & $v_p(a)$ & $S_\chi$ & $-r$ \\
-\midrule
-$5$ & $473$ & $(-11, -43)$  & $1$ & $1$ & $5 X^2 - X + 5$        & $-11 \cdot 3^2$  & $1$ & $-18$ & $-18$ \\
-$5$ & $777$ & $(-259, -3)$  & $4$ & $4$ & $25 X^2 - 13 X + 25$   & $-259 \cdot 3^2$ & $2$ & $-24$ & $-12$ \\
-$5$ & $777$ & $(-111, -7)$  & $8$ & $8$ & $625 X^2 + 1102 X + 625$ & $-111 \cdot 56^2$ & $4$ & $-48$ & $-12$ \\
-$5$ & $817$ & $(-19, -43)$  & $1$ & $1$ & $5 X^2 + 9 X + 5$      & $-19 \cdot 1^2$  & $1$ & $-18$ & $-18$ \\
-$5$ & $897$ & $(-299, -3)$  & $8$ & $8$ & $625 X^2 - 613 X + 625$ & $-299 \cdot 63^2$ & $4$ & $-16$ & $-4$ \\
-$5$ & $897$ & $(-39, -23)$  & $4$ & $4$ & $25 X^2 + 2 X + 25$    & $-39 \cdot 8^2$  & $2$ & $-24$ & $-12$ \\
-$5$ & $993$ & $(-331, -3)$  & $3$ & $3$ & $125 X^2 - 81 X + 125$ & $-331 \cdot 13^2$ & $3$ & $-18$ & $-6$ \\
-\midrule
-$7$ & $321$ & $(-3, -107)$  & $1$ & $1$ & $7 X^2 + 13 X + 7$     & $-3 \cdot 3^2$   & $1$ & $-48$ & $-48$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{theorem}[Algebraic Completion of the Narrow Hilbert Class Field $H_{777}^+$ ($13/13$ Fields)]\label{thm:H777-complete}
-Let $K = \Q(\sqrt{777})$ ($h^+(777) = 8$, $\Cl^+(777) \cong C_4 \times C_2$), let $w$ be Paper~09's weight-$2$ projected $5$-unit ($25(w + w^{-1})^2 - 83(w + w^{-1}) + 67 = 0$), and let $\eta_{-259}, \eta_{-111}$ be the two non-torsion genus $5$-units of Table~\ref{tab:8-genus-units}. Then unconditionally
-\[
-K(w, \eta_{-259}) = K(w, \eta_{-111}) = H_{777}^+,
-\]
-with $\Gal(H_{777}^+/K) \cong C_4 \times C_2$ and $\Gal(H_{777}^+/\Q) \cong D_8 \times C_2$ (degree $16$ over $\Q$). Together with Paper~09~\cite[Theorems~4.5--4.6]{Paper09}, this supplies explicit generating $p$-units for the complete narrow Hilbert class field of all $13/13$ real quadratic fields in the catalog.
-\end{theorem}
-
-\begin{proof}
-By Paper~09~\cite[Theorem~4.5]{Paper09}, $K(w) = \Q(\sqrt{21}, \sqrt{\beta_0}, \sqrt{37})$ ($\beta_0 = (-13 + \sqrt{21})/2$) is an unramified $C_4$ extension of $K$ with $\Gal(K(w)/\Q) \cong D_8$. A $D_8$ extension of $\Q$ possesses exactly three quadratic subfields; here they are $\Q(\sqrt{21}), \Q(\sqrt{37}), \Q(\sqrt{777})$, all three of which are \emph{real}. By Theorem~\ref{thm:8-genus-units}(1), $\Q(\eta_{-259}) = \Q(\sqrt{-259})$ and $\Q(\eta_{-111}) = \Q(\sqrt{-111})$ are imaginary quadratic fields, so neither lies inside $K(w)$. Inside any field of characteristic $0$, the Lean-certified identities \nolinkurl{D777_genus_completion_identities} show that over $K(w)$ (which contains $\sqrt{21}, \sqrt{37}, \sqrt{777}$), adjoining $\sqrt{-259}$ or $\sqrt{-111}$ is equivalent to adjoining $\sqrt{-3}$ (and simultaneously $\sqrt{-7}$). Since $(-3)(-259) = 777 = D$ with $-3 \equiv -259 \equiv 1 \pmod 4$, the quadratic genus extension $K(\sqrt{-3})/K$ is unramified at every finite place and linearly disjoint from $K(w)/K$, yielding $[K(w, \eta_{-259}) : K] = 8 = h^+(777)$, $\Gal(K(w, \eta_{-259})/K) \cong C_4 \times C_2$, $\Gal(K(w, \eta_{-259})/\Q) \cong D_8 \times C_2$, and $K(w, \eta_{-259}) = K(w, \eta_{-111}) = H_{777}^+$.
-\end{proof}
-
-\subsection{Complementary Lower-Height \texorpdfstring{$D_{16}$}{D16} Unit at \texorpdfstring{$D = 905$}{D = 905} and Denominator-Compensated 96/96 Audit}
-
-In non-genus $D_{16}$ fields ($D \in \{689, 793, 905\}$, $h^+ = 8$), the odd Gross--Stark space $(\cO_{H_K^+}[1/p]^\times \otimes \Q)^-$ has $\Q$-dimension $4$, splitting into complementary $2$-dimensional $(1 - \Frob_p)$ and $(1 + \Frob_p)$ eigenspaces. Evaluating $N_{\mathrm{GS}}(Q)$ at $D = 905, p = 3$ reveals a lower-height complementary $D_{16}$ $3$-unit whose leading coefficient $3^3 = 27$ is strictly smaller than Paper~09's $3^5 = 243$:
-
-\begin{theorem}[Complementary Lower-Height $D_{16}$ Unit at $D = 905$ ($p = 3$)]\label{thm:D905-comp}
-Consider the primitive palindromic octic polynomial $Q_{\mathrm{comp}}(w) = w^4 P_{\mathrm{comp}}(w + w^{-1}) \in \Z[w]$ with
-\begin{align*}
-P_{\mathrm{comp}}(t) &= 27t^4 - 18t^3 - 36t^2 + 13t - 1, \\
-Q_{\mathrm{comp}}(w) &= 27w^8 - 18w^7 + 72w^6 - 41w^5 + 89w^4 - 41w^3 + 72w^2 - 18w + 27.
-\end{align*}
-\begin{enumerate}
-\item Both $P_{\mathrm{comp}}$ and $Q_{\mathrm{comp}}$ are primitive, irreducible modulo $2$ (hence irreducible over $\Q$), and every root $w_{\mathrm{comp}}$ is a global $3$-unit of infinite multiplicative order ($\mathrm{lc}(Q_{\mathrm{comp}}) = 3^3 = 27$) with $|\iota(w_{\mathrm{comp}})| = 1$ at all archimedean places ($P_{\mathrm{comp}}$ has $4$ real roots strictly in $(-2, 2)$).
-\item Over $\Q(\sqrt{181})$, $12\,P_{\mathrm{comp}}(t) = (18t^2 - 6t - 13 + \sqrt{181})(18t^2 - 6t - 13 - \sqrt{181})$ has quadratic discriminant $36(27 - 2\sqrt{181}) = 36\,\beta_0(905)$, matching Paper~09's reduced element $\beta_0$, so $\Q(t_{\mathrm{comp}}) = F_4$. Moreover, setting $s = \sqrt{181}$, $u^2 = 27 - 2s$, $t_{\mathrm{comp}} = (1 + u)/6$, and $t_{\mathrm{old}} = (8 - s + (88 + 7s)u)/54$ (a root of Paper~09's quartic $P_{905}(t) = 243t^4 - 144t^3 - 426t^2 + 175t + 139$) yields the non-degenerate square-class coincidence
-\begin{equation}\label{eq:D905-sq-class}
-t_{\mathrm{comp}}^2 - 4 = 5\left(\frac{u^3 - 5u^2 - 29u + 235}{450}\right)^{\!2}(t_{\mathrm{old}}^2 - 4),
-\end{equation}
-with $(u^3 - 5u^2 - 29u + 235)(u^3 - 13u^2 + 115u + 935) = 218{,}700 \neq 0$. Since $\sqrt{5} = \sqrt{905}/\sqrt{181} \in K(\sqrt{181}) \subset K \cdot F_4$, this proves unconditionally
-\[
-K(w_{\mathrm{comp}}) = K(w_{905}) = H_{905}^+.
-\]
-\item $Q_{\mathrm{comp}}$ has centered $3$-adic Newton polygon slopes $[-1, -1, -1, 0, 0, 1, 1, 1]$ (Figure~\ref{fig:p10-main}(b)). Independently Newton--Hensel lifting the unique root $w_{\mathrm{comp}} = 3\,u_{\mathrm{comp}} \in \Q_3^\times$ ($v_3(w_{\mathrm{comp}}) = 1$, $u_{\mathrm{comp}} \in \Z_3^\times$) certifies the exact \emph{signed} congruence
-\begin{equation}\label{eq:D905-signed}
-3^{-2v_0(Q)}\,N_{\mathrm{GS}}(Q) \equiv u_{\mathrm{comp}}^{2v_0(Q)} \pmod{3^{28}}
-\end{equation}
-(equivalently $N_{\mathrm{GS}}(Q) \equiv w_{\mathrm{comp}}^{2v_0(Q)}$ to relative precision $3^{28}$) on $4/8$ oriented narrow ideal classes of $D = 905$ (at signed exponents $2v_0 \in \{-8, -4, +4, +8\}$).
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-Exact palindromic reciprocity, primitivity and mod-$2$ Rabin irreducibility witnesses (from which $\Q$-irreducibility follows by Gauss's lemma), the $5$-point sign-change witness at $\{-2, -\tfrac{1}{2}, \tfrac{1}{5}, 1, 2\}$ (from which the intermediate value theorem gives $4$ real roots in $(-2, 2)$ and $|\iota(w_{\mathrm{comp}})| = 1$), the arbitrary-\texttt{CommRing} $\sqrt{181}$-splitting, and the exact square-class coincidence~\eqref{eq:D905-sq-class} with nonzero cofactor are all proved inside Lean~4 (Table~\ref{tab:lean-map}). Infinite multiplicative order follows from Paper~09 Theorem~4.1, and $K(w_{\mathrm{comp}}) = K(w_{905}) = H_{905}^+$ follows immediately from~\eqref{eq:D905-sq-class} since $w_{\mathrm{comp}} = (t_{\mathrm{comp}} \pm \sqrt{t_{\mathrm{comp}}^2 - 4})/2$, $w_{905} = (t_{\mathrm{old}} \pm \sqrt{t_{\mathrm{old}}^2 - 4})/2$, and $\sqrt{5} \in K(\sqrt{181}) \subset K(t_{\mathrm{comp}}) = K(t_{\mathrm{old}})$. Part~(3) is certified in \nolinkurl{audit_paper10.py} at precision $3^{28}$.
-\end{proof}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/fig12_weight_deformed_gross_stark.pdf}
-\caption{(a) All $8$ newly recovered primitive fundamental non-torsion odd-genus Gross--Stark $p$-units across all $6$ genus fields ($p \in \{5, 7\}$), showing exact agreement between $\ord_{\Cl(d_{\mathrm{split}})}(\mathfrak{p}_p)$ and $v_p(\mathrm{lc}) = \ord/\gcd(2,\ord)$ (contrasting with Paper~09's collapsed weight-$2$ torsion baseline plotted at $v_p = 0$), with the $D = 777$ pair completing $H_{777}^+$ shaded in green. (b) Centered $3$-adic Newton polygons at $D = 905$ ($D_{16}$), comparing Paper~09's $Q_{905}(w)$ ($\mathrm{lc} = 3^5 = 243$) against Paper~10's complementary $(1 + \Frob_3)$ unit $Q_{905,\mathrm{comp}}(w)$ ($\mathrm{lc} = 3^3 = 27$).}
-\label{fig:p10-main}
+\includegraphics[width=\linewidth]{figures/fig12_weight_deformed_gross_stark.pdf}
+\caption{Each square contributes one to the rank for the indicated
+pair $(p,D)$. A nonquadratic odd character and its inverse contribute
+one square below the line and one above. The eight hatched squares
+come from odd genus characters and occur only in the norm.}
+\label{fig:ranks}
 \end{figure}
 
-Finally, across \emph{all $16$ entries} ($13$ real quadratic fields, $96$ uniformly $\Gamma_0(2)$-oriented narrow ideal classes), our deterministic pipeline \nolinkurl{audit_paper10.py} performs four independent checks on the unprojected data:
-\begin{enumerate}
-\item \textbf{Exact Artin certification inside Paper~10's pipeline.} Reconstructing $\sigma_{\mathfrak{b}}(w) \in K(w)$ for all $96$ classes directly certifies $96/96$ exact polynomial closures $Q(\sigma_{\mathfrak{b}}(w)) = 0$ in $K[w]/(Q)$, $96/96$ fresh split-prime Frobenius witnesses ($\ell_{\mathrm{fresh}} > \max\ell_{\mathrm{CRT}}$), $640/640$ exact narrow-class group compositions $\sigma_{\mathfrak{b}_1} \circ \sigma_{\mathfrak{b}_2} = \sigma_{\mathfrak{b}_1\mathfrak{b}_2}$, and exact automorphism distinctness counts ($\deg Q = [K(w):K]$, i.e.\ $4$ for $D = 777$ and $h^+(D)$ for the remaining $15$ entries).
-\item \textbf{Full odd rational $\Q$-rank spanning.} Combining $\{\sigma_{\mathfrak{b}}(w)\}$ with our $8$ new non-torsion genus $p$-units spans the full $h^+(D)/2$-dimensional odd rational valuation space over $\Q$ on all $16/16$ entries (note that solving over $\Q$ produces nontrivial denominator lcms $L = 7$ at $(3, 905)$, $L = 2$ at $(5, 777)$ and $(5, 897)$, and $L = 5$ at $(5, 817)$, establishing full $\Q$-rank rather than integral lattice saturation).
-\item \textbf{Denominator-compensated, prime-to-$p$-torsion $96/96$ finite-precision comparison.} When comparing $L$-th powers modulo $p^{\mathrm{prec}_{\mathrm{cmp}}}$, any prime factor $p \mid L$ (specifically $L = 5, v_5(L) = 1$ at $D = 817, p = 5$) costs $v_p(L)$ digits of un-powered principal-unit precision. Lifting $p = 5$ at working precision $\mathrm{prec}_{\mathrm{work}} = 24$ ($K = 37, M = 30$) allows every class to be tested modulo $p^{\mathrm{prec} + v_p(L)}$ (specifically $5^{23}$ at $D = 817$) with zero genus sign-mask search via the production predicate \nolinkurl{verify_unprojected_class_comparison}, which checks the ratio against the \emph{prime-to-$p$} permissible torsion exponent $\gcd(6(p - 1), p^2 - 1) \in \{4, 24, 12\}$ for $p \in \{3, 5, 7\}$ (eliminating any $p$-torsion masking such as $(1 + 3^{27})^{12} \equiv 1 \pmod{3^{28}}$ at $p = 3$). This certifies all $96/96$ classes to full un-powered advertised precisions $3^{28}, 5^{22}, 7^{18}$ with zero digit loss, and our regression suite executes that production predicate to reject both the full $4$-class $(1 + 5^{21})^{+1,-1,-1,+1}$ perturbation at $D = 817$ ($p = 5$) and the full $2$-class $(1 + 3^{27})^{+1,-1}$ perturbation at $D = 305$ ($p = 3$).
-\item \textbf{Literal vs.\ torsion-qualified invariance census.} Across all $16$ entries, we observe $96/96$ exact Paper~09 projection matches and $70/70$ \emph{literal} Farey-generator conjugations (as guaranteed by Theorem~\ref{thm:two-chart-invariance}). Outside $\Gamma_0(2p)$, where Proposition~\ref{prop:gamma02-descent} proves descent modulo $\mu_{(p-1)/2}(\Z_p)$, direct $\Gamma_0(2)$ checks ($T$ and $L_2 = \bigl(\begin{smallmatrix} 1 & 0 \\ 2 & 1 \end{smallmatrix}\bigr)$) agree \emph{literally} in $30/32$ cases and modulo $\mu_{(p-1)/2}(\Z_p)$ in $32/32$ cases (the $2$ order-$3$ discrepancies occur under $L_2$ at $p = 7, D \in \{377, 545\}$, where $\tau_7$ itself evaluates identically on the two representatives), and $\sigma_\infty$-inversion norm pairs agree \emph{literally} in $45/48$ pairs and modulo $\mu_{(p-1)/2}(\Z_p)$ in $48/48$ pairs (the $3$ order-$3$ discrepancies occur at $p = 7, D \in \{377, 545\}$, where $\tau_7$ can contribute directly—e.g.\ on $[-218, 109, -13], [178, -99, 13]$ at $D = 545$—and all tested $p = 7$ representative and inversion shifts lie in the residual $\mu_3(\Z_7)$ subgroup removable by a finite-character re-normalization of $\tau_7$ on $\overline{\Gamma}_0(14)$).
-\end{enumerate}
+\subsection{The eight genus products}
+
+Let $D=d_s d_i$ with $d_s,d_i$ negative fundamental discriminants
+and $p$ split at $d_s$ and inert at $d_i$. Write $\chi$ for the
+associated odd genus character. It takes the value
+$\left(\frac{d_s}{m}\right)$ on a class representing $m$ prime to
+$d_s$. These factorizations give the odd quadratic characters
+by genus theory \cite[\S9]{Zagier}. Put
+\[
+ S_\chi=\sum_{a\in C}\chi(a)\,2v_0(a),\qquad
+ k_s=\ord_{\Cl(d_s)}([\mathfrak l/\bar{\mathfrak l}])
+\]
+where $\mathfrak l$ is the prime over $p$ selected by $\mathfrak P$.
+Let $\eta_s$ generate $(\mathfrak l/\bar{\mathfrak l})^{k_s}$.
+It has norm one and is primitive modulo roots of unity among
+norm-one $p$-units of $\Q(\sqrt{d_s})$. Indeed their divisors
+are multiples of $\mathfrak l-\bar{\mathfrak l}$ and $k_s$ is
+the least positive multiple which is principal.
+
+\begin{proposition}\label{prop:genus}
+Write $h_d$ and $w_d$ for the class number and number of roots
+of unity of the imaginary quadratic field of discriminant $d$.
+Then
+\begin{equation}\label{eq:genus}
+ S_\chi=2A_p(\chi(q)-2)\frac{2h_{d_s}}{w_{d_s}}
+                         \frac{2h_{d_i}}{w_{d_i}},\qquad
+ \prod_a N^*(a)^{\chi(a)}=\eta_s^{-r},\qquad r=-S_\chi/k_s.
+\end{equation}
+The equality is in the rationalized local group. The integer $r$
+is positive and even. For the roots specified in Table~\ref{tab:genus}
+the equality holds literally in $\Q_p^\times$.
+\end{proposition}
+\begin{proof}
+The first identity is the Fourier calculation above and
+Kronecker's factorization
+$L_K(s,\chi)=L(s,\chi_{d_s})L(s,\chi_{d_i})$
+\cite[eq.~(9.2)]{Zagier}, followed by the imaginary quadratic
+class number formula at zero. Now $k_s$ divides $h_{d_s}$.
+The discriminants are odd, so the only denominator left in
+the two class number factors can come from $-3$. If this occurs
+then $\chi(q)=-1$ by the symbol at two, so $2-\chi(q)=3$
+cancels it. This proves the assertion about $r$.
+The global norm product has divisor $S_\chi\chi(b)$ by a
+change of variable, and $\eta_s$ has divisor $k_s\chi(b)$
+in $\HH$. Both are minus elements, proving the rationalized
+identity by Theorem~\ref{thm:main}.
+
+For each listed polynomial $aX^2+bX+a$, $a=p^{k_s}$,
+choose the root of positive valuation. Its unit part reduces
+to $-1/b$ modulo $p$ by substituting $X=p^{k_s}u$.
+The last column of the table gives the common unit residue of
+both sides of \eqref{eq:genus}, computed on the analytic side by
+\eqref{eq:residue} below. Since the quotient is torsion,
+these residues prove literal equality.
+\end{proof}
 
 \begin{table}[htbp]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{2.4pt}
-\caption{Denominator-compensated $96/96$ finite-precision unprojected audit across all $16$ entries ($13$ real quadratic fields; full $H_K^+$ generation proved mathematically by Paper~09 Theorems~4.5--4.6 and Theorem~\ref{thm:H777-complete}). Column $\mathrm{prec}_{\mathrm{cmp}}$ ($\max L$) records the powered comparison precision $\mathrm{prec} + v_p(L)$ compensating for the maximum class denominator $L$, guaranteeing full advertised un-powered precisions $3^{28}, 5^{22}, 7^{18}$. Column Farey shows literal conjugations; columns $\Gamma_0(2)$ and $\sigma_\infty$ report literal\,/\,total counts (every entry passes $100\%$ of total checks modulo $\mu_{(p-1)/2}(\Z_p)$).}
-\label{tab:all-16-summary}
-\begin{tabular}{@{}rrrcrrccccc@{}}
+\centering\small
+\caption{Odd genus products. Here $o$ is the order of the class of
+$\mathfrak l$ and $k_s=o/\gcd(2,o)$. The last column is
+$p^{-S_\chi}\eta_s^{-r}\bmod p$.}
+\label{tab:genus}
+\begin{tabular}{rrcrrcrrrr}
 \toprule
-$p$ & $D$ & $\Gal(H_K^+/\Q)$ & $\mathrm{prec}_{\mathrm{cmp}}$ ($L$) & $\Q$-rk & Gen. & Classes & Farey & $\Gamma_0(2)$ & $\sigma_\infty$ & Max tors. \\
+$p$&$D$&$(d_s,d_i)$&$h_{d_s}$&$o$&Polynomial&$k_s$&$S_\chi$&$r$&Res.\\
 \midrule
-$3$ & $305$ & $D_8$        & $28$ ($1$) & $2$ & $0$ & $4/4$   & $3/3$ & $2/2$ & $2/2$ & $1$ \\
-$3$ & $377$ & $D_8$        & $28$ ($1$) & $2$ & $0$ & $4/4$   & $3/3$ & $2/2$ & $2/2$ & $1$ \\
-$3$ & $545$ & $D_8$        & $28$ ($1$) & $2$ & $0$ & $4/4$   & $3/3$ & $2/2$ & $2/2$ & $1$ \\
-$3$ & $689$ & $D_{16}$     & $28$ ($1$) & $4$ & $0$ & $8/8$   & $3/3$ & $2/2$ & $4/4$ & $1$ \\
-$3$ & $905$ & $D_{16}$     & $28$ ($7$) & $4$ & $0$ & $8/8$   & $3/3$ & $2/2$ & $4/4$ & $1$ \\
+$5$ & $473$ & $(-11, -43)$  & $1$ & $1$ & $5 X^2 - X + 5$        & $1$ & $-18$ & $18$ & 1 \\
+$5$ & $777$ & $(-259, -3)$  & $4$ & $4$ & $25 X^2 - 13 X + 25$   & $2$ & $-24$ & $12$ & 1 \\
+$5$ & $777$ & $(-111, -7)$  & $8$ & $8$ & $625 X^2 + 1102 X + 625$ & $4$ & $-48$ & $12$ & 1 \\
+$5$ & $817$ & $(-19, -43)$  & $1$ & $1$ & $5 X^2 + 9 X + 5$      & $1$ & $-18$ & $18$ & 1 \\
+$5$ & $897$ & $(-299, -3)$  & $8$ & $8$ & $625 X^2 - 613 X + 625$ & $4$ & $-16$ & $4$ & 1 \\
+$5$ & $897$ & $(-39, -23)$  & $4$ & $4$ & $25 X^2 + 2 X + 25$    & $2$ & $-24$ & $12$ & 1 \\
+$5$ & $993$ & $(-331, -3)$  & $3$ & $3$ & $125 X^2 - 81 X + 125$ & $3$ & $-18$ & $6$ & 1 \\
 \midrule
-$5$ & $377$ & $D_8$        & $22$ ($1$) & $2$ & $0$ & $4/4$   & $5/5$ & $2/2$ & $2/2$ & $1$ \\
-$5$ & $473$ & $D_{12}$     & $22$ ($1$) & $3$ & $1$ & $6/6$   & $5/5$ & $2/2$ & $3/3$ & $2$ \\
-$5$ & $777$ & $D_8\!\times\!C_2^{\star}$ & $22$ ($2$) & $4$ & $2$ & $8/8$ & $5/5$ & $2/2$ & $4/4$ & $2$ \\
-$5$ & $793$ & $D_{16}$     & $22$ ($1$) & $4$ & $0$ & $8/8$   & $5/5$ & $2/2$ & $4/4$ & $1$ \\
-$5$ & $817$ & $D_{20}$     & $23$ ($5$) & $5$ & $1$ & $10/10$ & $5/5$ & $2/2$ & $5/5$ & $1$ \\
-$5$ & $897$ & $D_8\!\times\!C_2$ & $22$ ($2$) & $4$ & $2$ & $8/8$ & $5/5$ & $2/2$ & $4/4$ & $3$ \\
-$5$ & $993$ & $D_{12}$     & $22$ ($1$) & $3$ & $1$ & $6/6$   & $5/5$ & $2/2$ & $3/3$ & $2$ \\
-\midrule
-$7$ & $321$ & $D_{12}$     & $18$ ($1$) & $3$ & $1$ & $6/6$   & $5/5$ & $2/2$ & $3/3$ & $3$ \\
-$7$ & $377$ & $D_8$        & $18$ ($1$) & $2$ & $0$ & $4/4$   & $5/5$ & $1/2$ & $0/2$ & $3$ \\
-$7$ & $545$ & $D_8$        & $18$ ($1$) & $2$ & $0$ & $4/4$   & $5/5$ & $1/2$ & $1/2$ & $3$ \\
-$7$ & $745$ & $D_8$        & $18$ ($1$) & $2$ & $0$ & $4/4$   & $5/5$ & $2/2$ & $2/2$ & $1$ \\
-\midrule
-\multicolumn{3}{@{}l}{\textbf{Total ($16$ entries, $13$ fields)}} & --- & --- & \textbf{8} & \textbf{96/96} & \textbf{70/70} & \textbf{30/32} & \textbf{45/48} & --- \\
+$7$ & $321$ & $(-3, -107)$  & $1$ & $1$ & $7 X^2 + 13 X + 7$     & $1$ & $-48$ & $48$ & 1 \\
 \bottomrule
 \end{tabular}
-\\[3pt]
-{\scriptsize $^{\star}$For $D = 777$, Paper~09's weight-$2$ projection reached only a $D_8$ subfield; Theorem~\ref{thm:H777-complete} completes $H_{777}^+$ ($\Gal(H_{777}^+/\Q) \cong D_8 \times C_2$). At $D = 897$ ($p = 5$), the max torsion order $3$ arises from $\omega = (-1 + \sqrt{-3})/2 \in H_{897}^+$ whose $5$-adic image lies in $K_5 \setminus \Q_5$; at $p = 7$, order $3$ lies in the permitted residual $\mu_3(\Z_7) = \mu_{(p-1)/2}(\Z_7)$ subgroup (a single character re-normalization of $\tau_7$ on $\overline{\Gamma}_0(14)$ removes the tested $L_2$ and $\sigma_\infty$ shifts, whereas algebraic-comparison torsion across the four $p = 7$ fields belongs to the broader permitted residual torsion rather than a single character choice). All $16/16$ entries pass $96/96$ exact Artin closures, $96/96$ fresh Frobenius witnesses, $640/640$ compositions, and $96/96$ Paper~09 projection matches.}
 \end{table}
 
-\clearpage
+The order calculation uses $\mathfrak l\bar{\mathfrak l}=(p)$.
+Count primitive positive definite reduced forms
+$[a,b,c']$ of discriminant $d_s$ with $|b|\le a\le c'$,
+$b\ge0$ on either equality. For $o$ take the least divisor $j$
+of $h_{d_s}$ for which $4p^j=x^2+|d_s|y^2$ with $x,y$ of
+the same parity and not both divisible by $p$. This is precisely
+principality of one of the two prime powers.
+In each row $b^2-4a^2$ for the printed polynomial is $d_s$
+times a square, and $p\nmid b$. Thus its roots generate the
+indicated field and are primitive by the computed valuation.
+At $777$ this also explains the field in
+\cite[Theorem~5.1]{Paper09}. Indeed
+the cyclic quartic $K(w)/K$ there has real quadratic subfield,
+so adjoining either imaginary quadratic field doubles its degree
+and gives $\HH$.
+
+\section{Integral coordinates for all 96 norms}\label{sec:integral}
+
+We now determine the roots of unity which are invisible in
+Theorem~\ref{thm:main}. There is a second issue. A rational
+solution to the divisor equations need not be integral in the
+generators one starts with. In the original coordinates the
+denominators were $7$ at $905$, $2$ at $777,897$ and $5$ at
+$817$. Each can be removed inside the same field.
+
+Write $w$ for the root in \cite[Tables~1--2]{Paper09},
+$\sigma=\sigma_q$ and $\eta_j$ for the roots of Table~\ref{tab:genus}
+in their printed order within a row. The cyclic rows are ordered
+by powers of $q$. In the two noncyclic rows use
+$1,q,q^2,q^3,c,cq,cq^2,cq^3$.
+For any element $x$ put $P_i(x)=(\sigma^i x)(\sigma^{-i}x)$.
+Here and below the notation $\sigma^i x$ means Galois action.
+
+\subsection{Seventh and square roots}
+
+At $905$ take the octic root $z$ of \cite[\S6.2]{Paper09}.
+It satisfies $z^7=w^{1+2(\sigma+\sigma^{-1})}$ and has first
+four valuations $(0,1,1,1)$. Put $w_*=z$ here and $w_*=w$
+elsewhere. In this row the two symmetric products
+$x=\sigma^2 z$ and $y=(\sigma z)(\sigma^3 z)$ have coordinates
+$(v_1,v_q)=(1,1),(2,1)$, where $v_1$ denotes valuation at the
+identity. Their determinant is a unit. The four products for
+$1,q,q^2,q^3$ will be $x^4 y^{-8},x^{-8}y^4,x^4,x^8$.
+Thus the single powers seen in half the classes belong to a
+two-generator formula. The trace polynomial of $x$ is
+$27t^4-18t^3-36t^2+13t-1$ by the reciprocal octic for $z$.
+
+For $777,897$ take respectively $\epsilon=-1,+1$ and define
+\[
+ h_0=\frac{(1+\eta_1)(1+\eta_2)}
+ {\sqrt{\epsilon(2a_1-b_1)(2a_2-b_2)/(a_1a_2)}} ,
+ \qquad h_0^2=\epsilon\eta_1\eta_2 .
+\]
+Here $a_j,b_j$ are the leading and middle coefficients of the
+two genus quadratics. The identity follows by dividing
+$(1+\eta_j)^2$ by $\eta_j$. The radicands have square classes
+$-259$ and $69$ respectively, so their square roots belong to
+$\HH$ by the genus factorizations. Choose the root for which
+the unit part of $h_0$ reduces to $1$ or $2$ modulo five.
+The square identity implies that $h_0$ is a $5$-unit, and it
+lies in the minus group since all its archimedean absolute
+values are one. It is fixed by $\rho$ since it belongs locally
+to $\Q_5$.
+
+\subsection{A minimal-height unit at discriminant 817}
+
+In the quintic field of \cite[\S5]{Paper09} use the generator
+$z$ with $f(z)=z^5-z^4-6z^3+5z^2+3z-1=0$. Define
+\[
+ T_0=-3z^4+z^3+17z^2-7z-2,\qquad
+ R_0=3z^4-z^3-27z^2+7z+42,\qquad
+ \xi=\frac{T_0+R_0\sqrt{-19}/19}{10}.
+\]
+\begin{proposition}\label{prop:quintic}
+Choose the embedding $z\equiv4$, $\sqrt{-19}\equiv9\bmod25$.
+The five translates of $\xi$ by $\sigma^i$, $0\le i<5$, give
+a basis of the minus $5$-units of $\HH$ modulo torsion.
+The least positive logarithmic Weil height in this group is
+$\log(5)/10$, attained precisely by the conjugates of $\xi$
+up to torsion.
+\end{proposition}
+\begin{proof}
+Reduction modulo $f$ gives $R_0^2=19(100-T_0^2)$ and
+\[
+ t=\xi+\xi^{-1}=T_0/5,\qquad
+ 5t^5-13t^4-15t^3+56t^2-15t-25=0 .
+\]
+All real conjugates of $t$ lie strictly between $-2$ and $2$
+by the square identity. Thus $\xi$ is minus. It is a unit
+away from five by the reciprocal polynomial. The trace
+polynomial has exactly one root of negative valuation by
+its Newton polygon. The chosen simple root of $f$ modulo five
+gives that pole. The other four conjugate traces are integral.
+The choice of $\sqrt{-19}$ gives
+$\xi/5=2/(T_0-R_0\sqrt{-19}/19)\equiv2\bmod5$.
+Thus the first five valuations are $(1,0,0,0,0)$ and the
+last five their negatives. The shifts generate the entire
+integral minus divisor lattice. A unit with zero divisor
+is torsion in this group, proving the basis assertion.
+Every prime over five has local degree two and $[\HH:\Q]=20$,
+so the height is $\log(5)/10$ times the sum of positive
+valuations. Equality at the positive minimum requires exactly
+one positive entry equal to one, proving the characterization.
+\end{proof}
+
+The relation to the original generators is
+\begin{equation}\label{eq:fifth}
+ w=\frac{\sigma^{-1}\xi}{\sigma\xi},\qquad
+ \eta_1=-\xi^{1-\sigma+\sigma^2-\sigma^3+\sigma^4},\qquad
+ \xi^5=-\eta_1w^{-2+4\sigma-\sigma^2+3\sigma^3}.
+\end{equation}
+For the first two identities the divisors agree by the preceding
+calculation and \cite[Table~2]{Paper09}. The quotient in each
+case is torsion. For a residue check use the two quadratic
+factors $Y^2-s_j(z)Y+p_j(z)$ of $f(Y)/(Y-z)$ in \cite[\S5]{Paper09}.
+They contain $\sigma^{\pm j}z$ for $j=1,2$ since $z^{2^j}$ is a
+root of the corresponding factor modulo two, and $f$ has odd
+discriminant. Also $\sigma$ negates $\sqrt{-19}$. Reducing
+$T_0(Y)+(-1)^j R_0(Y)\sqrt{-19}/19$ by these factors and
+dividing by five gives $1,Y+4$ modulo five, respectively.
+Thus $\sigma^{\pm1}\xi$ both reduce to $1/2$ and
+$P_1(\xi),P_2(\xi)$ reduce to $4,3$. Now $w\equiv1$ and
+$\eta_1/5\equiv1$ modulo five. These residues give the two
+signs in \eqref{eq:fifth}. The last identity follows by multiplication
+using $\sigma^5\xi=\xi^{-1}$. In the ring
+$\Z[X]/(X^5+1)$ the quotient by $X^{-1}-X$ and
+$1-X+X^2-X^3+X^4$ is $\Z/5$, by setting $X=-1$.
+This explains the index five of the original orbit and genus
+generators.
+
+\subsection{The product formula}
+
+The following lists give the ordered generators before a fixed
+choice of signs and roots of unity.
+\[
+\begin{array}{c|l}
+ C&\text{generators}\\\hline
+ C_4&\sigma w\\
+ C_6&(\sigma w)/(\sigma^{-1}w),\ \eta_1\\
+ C_8&\sigma^2w_*,\ (\sigma w_*)(\sigma^3w_*)\\
+ C_{10}&\xi,\ P_1(\xi),\ P_2(\xi)\\
+ C_4\times C_2\ (777)&\sigma w,\ \eta_1,\ h_0\\
+ C_4\times C_2\ (897)&(\sigma w)/(\sigma^{-1}w),\ \eta_1,\ h_0
+\end{array}
+\]
+Multiply the entries componentwise by the following constants
+to get $b_1,\ldots,b_l$. All other rows are unchanged.
+\[
+\begin{array}{c|cccccc}
+ D&321&473&777&817&897&993\\\hline
+ \text{factors}&(1,\omega(2))&(1,-1)&(-1,1,-1)&(-1,1,1)&
+ (1,1,-1)&(1,-1)
+\end{array}
+\]
+At $321$ the order-three scalar $\omega(2)$ belongs to
+$\Q(\sqrt{-3})\subset\HH$. Every generator is fixed by $\rho$.
+For the terms in $w_*$ use $\rho w_*=w_*^{-1}$ and
+$\rho\sigma=\sigma^{-1}\rho$. In the noncyclic row at $777$
+one also uses $\sigma^2 w=w^{-1}$ from the cyclic quartic
+subextension and the fact that $\sigma$ has order four there,
+as witnessed by the valuations.
+
+\begin{theorem}\label{thm:products}
+For each row of Table~\ref{tab:coords} the corrected value at
+$q^j$ is
+\[
+ N^*(q^j)=\prod_i b_i^{e_{ij}} .
+\]
+The remaining half of the values are their inverses.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Generator unit residues and exponents for $1,q,\ldots,q^{|C|/2-1}$.}
+\label{tab:coords}
+\begin{tabular}{ccl}
+\toprule
+$(p,D)$&Residues&Exponent columns\\\midrule
+$(3,305)$&$2$&$-4,\ 2$ \\
+$(3,377)$&$2$&$-4,\ 2$ \\
+$(3,545)$&$1$&$-8,\ 4$ \\
+$(3,689)$&$(2,1)$&$(4,6),\ (4,0),\ (-4,-2),\ (-8,-4)$ \\
+$(3,905)$&$(1,2)$&$(4,-8),\ (-8,4),\ (4,0),\ (8,0)$ \\
+$(5,377)$&$3$&$-12,\ 6$ \\
+$(5,473)$&$(2,4)$&$(6,-3),\ (0,3),\ (-6,-3)$ \\
+$(5,777)$&$(3,2,4)$&$(-6,0,-3),\ (3,3,-3),\ (6,0,-3),\ (-3,3,-3)$ \\
+$(5,793)$&$(4,4)$&$(-6,-9),\ (-6,0),\ (6,3),\ (12,6)$ \\
+$(5,817)$&$(3,4,3)$&$(-21,-9,-3),\ (-3,-9,-3),\ (3,3,-3),\ (9,9,9),\ (15,15,3)$ \\
+$(5,897)$&$(3,2,3)$&$(-2,1,-3),\ (1,2,-3),\ (2,1,-3),\ (-1,2,-3)$ \\
+$(5,993)$&$(1,4)$&$(-6,-1),\ (0,1),\ (6,-1)$ \\
+$(7,321)$&$(5,2)$&$(16,-8),\ (0,8),\ (-16,-8)$ \\
+$(7,377)$&$3$&$-16,\ 8$ \\
+$(7,545)$&$4$&$-8,\ 4$ \\
+$(7,745)$&$2$&$-16,\ 8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Here are reproducible checks of both the divisor and the torsion.
+Form the matrix $B_{bi}=v_b(b_i)$ by shifting the valuation
+vectors of \cite[Table~2]{Paper09}, replacing them by the vectors
+above at $905,817$. A genus column has entries $k_s\chi(b)$,
+and the column for $h_0$ is the half-sum of the two genus columns.
+These give $B$ of full column rank in every row. The printed
+columns solve
+\[
+ (Be)_{bj}=v_0(q^jb^{-1})+v_0(q^jb).
+\]
+For an explicit way of filling the right side, use
+$12Z(a)=\sum_i(n_i-3)$ for the least period of the minus
+continued fraction with digits $n_i$ as in
+\cite[Proposition~5.2]{Paper09}, reversing sign on multiplication
+by $c$. The equality can also be checked by the saved
+Artin matrices. This proves equality in the rationalized group
+by Theorem~\ref{thm:main} and the minus divisor map.
+
+For $x\ne0$ write $\langle x\rangle_p=p^{-v_p(x)}x$ in this
+paragraph. The following reduction of \eqref{eq:local}
+determines the remaining root of unity.
+\begin{equation}\label{eq:residue}
+ \langle N^*(a)\rangle_p\equiv
+ \theta(h)\,s^{2\phi(h)}
+ \prod_{i=0}^{p-1}
+ \big((\pi_h(i)+\tau)(\pi_h(i)+\bar\tau)\big)^{-\phi(h_i)}
+ \pmod p .
+\end{equation}
+Indeed the exponential reduces to one and the chart at infinity
+has constant residue $s$ and mass $-\phi(h)$. To compute
+$\phi(h_i)$ use
+$\pi_h(i)=[(h_{12}+ih_{22})h_{11}^{-1}]_p$,
+$h_i=g_i h g_{\pi_h(i)}^{-1}$ and the Rademacher formula of
+\cite[\S2]{Paper09}. The residues in the second column of
+Table~\ref{tab:coords} raised to the indicated powers give the
+right side of \eqref{eq:residue}. The algebraic residues come
+from the same Artin substitutions used for the valuations,
+retaining one more digit after division by the uniformizer.
+The tests in \path{gross_stark_saturation.py} implement these
+small matrix and residue checks. Injectivity on torsion proves
+literal equality. Inversion follows from Proposition~\ref{prop:theta}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:examples}]
+Theorem~\ref{thm:products} proves the assertion about fields.
+In each row the divisors of $F_a$ span by Theorem~\ref{thm:ranks}.
+We justify adding ranks across rows. In the compositum, distinct
+rational primes have disjoint divisor supports. At one prime,
+the nonquadratic constituents of the minus spaces are the
+pairwise nonisomorphic rational dihedral representations of
+\cite[\S6.4]{Paper09}. Indeed the faithful quotient of each
+is dihedral and its unique cyclic rotation subgroup of index
+two cuts out $K$. In these rows the nonquadratic odd characters
+form a single rational orbit per field. The genus lines are
+the quadratic characters of $\Q(\sqrt{d_s})$ by
+Proposition~\ref{prop:genus}, distinct at each prime.
+Extension of divisors to the compositum is injective and
+equivariant, so all these dimensions add. Figure~\ref{fig:ranks}
+gives $20+28=48$.
+
+The $28$ normalized generators of the norms are independent
+by their divisors. The norm products in this free group have
+rank $28$. The $48$ products $V(Q)N^*(Q)$ with one choice
+from each inverse pair have independent divisors because
+they represent $F_a^2$ and span a space of dimension $48$.
+All the other products are literal inverses by
+Proposition~\ref{prop:theta} and \cite[Proposition~3.5]{Paper09}.
+This gives the asserted free basis.
+\end{proof}
+
 \appendix
-\section{Pure-Kernel Lean~4.36.0 Formalization and Reproducibility Map}\label{app:lean}
+\section{Verification and proof scope}\label{app:verification}
 
-The Lean~4.36.0 package \nolinkurl{preprints/10-weight-deformed-overconvergent-gross-stark/lean} (which imports sibling packages \texttt{paper07}, \texttt{paper08}, \texttt{paper09} sharing the workspace Lake cache) builds with zero Paper~10 tactic/linter warnings (upstream Lean~4.36 module-system import notices only) and passes \nolinkurl{scripts/Audit.lean} with \textbf{$65$ explicit source theorems/lemmas ($141$ kernel-audited declarations) across $2$ modules}, zero \texttt{sorryAx}, zero \texttt{native\_decide}, and standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only. Table~\ref{tab:lean-map} maps the verified Lean~4 declarations to their manuscript roles; analytic realization, convergence, IVT/Rabin deductions, and Galois-theoretic conclusions remain conventional paper proofs as detailed in Remark~\ref{rem:epistemic}.
+The finite computations have three different roles. The check
+at $305$ fixes a common sign using two digits. Once the comparison
+is proved, \eqref{eq:residue} determines the finite factors from
+one digit. The longer computations test the implementation and
+the algebraic coordinates independently.
 
-\begin{table}[htbp]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{3.2pt}
-\caption{Exact mapping between Paper~10 results and pure-kernel Lean~4.36.0 declarations ($65$ explicit source theorems/lemmas, $141$ kernel-audited declarations, zero \texttt{sorryAx}, zero \texttt{native\_decide}). Module abbreviations: \texttt{WDC} = \texttt{Paper10.WeightDeformedCocycle}, \texttt{UGSC} = \texttt{Paper10.UnprojectedGrossStarkCerts}.}
-\label{tab:lean-map}
-\begin{tabular}{@{}lll@{}}
-\toprule
-Manuscript result & Module & Key verified declarations \\
-\midrule
-Thm.~\ref{thm:coboundary-uniqueness} (Coboundaries \& $\Fil^M$) & \texttt{WDC} & \texttt{right\_cocycle\_Up\_on\_coboundary}, \\
- & & \texttt{zero\_moment\_Up\_fil\_contraction}, \\
- & & \texttt{Up\_fixed\_cocycle\_unique\_mod\_Fil} \\
-Thm.~\ref{thm:measure-comparison} (Bruhat--Tits \& mod.\ sym.) & \texttt{WDC} & \texttt{bruhat\_tits\_intertwining\_pow\_n}, \\
- & & \texttt{modular\_symbol\_basepoint\_Up\_fixed}, \\
- & & \texttt{modular\_symbol\_Wp\_chart\_coboundary\_and\_eps\_odd\_mass}, \\
- & & \texttt{modular\_symbol\_eps\_odd\_half\_mass\_zero} \\
-Thm.~\ref{thm:weight2eps-lift} (Weight-$(2+\varepsilon)$) & \texttt{WDC} & \texttt{deformedRightAddAction}, \texttt{deformed\_Up\_preserves\_cocycle}, \\
- & & \texttt{deformed\_elliptic\_order2\_lift} \\
-Thm.~\ref{thm:spectral-uniqueness} ($U_p = 1 \Leftrightarrow W_p = -1$) & \texttt{WDC} & \texttt{gamma0\_\{6,10,14\}\_Up\_Wp\_derived\_from\_SL2Z} ($70$ eqs.), \\
- & & \texttt{gamma0\_\{6,10,14\}\_spectral\_identities}, \\
- & & \texttt{gamma0\_\{6,10,14\}\_Up1\_iff\_Wp\_neg1}, \\
- & & \texttt{canonical\_uniqueness\_via\_Wp\_anti\_invariance} \\
-Prop.~\ref{prop:obstruction-convergence} (Obstruction \& mod-$p$) & \texttt{WDC} & \texttt{deformed\_obstruction\_seed\_independent}, \\
- & & \texttt{crit\_eigen\_Up\_fil\_contraction}, \texttt{two\_chart\_m1\_sum\_div\_by\_p} \\
-Thm.~\ref{thm:two-chart-invariance} (Automorphy \& $\tau_p$) & \texttt{WDC} & \texttt{mobius\_j\_cocycle\_identity}, \\
- & & \texttt{chart1\_section\_automorphy}, \texttt{chart2\_section\_automorphy\_exact}, \\
- & & \texttt{two\_chart\_log\_automorphy\_cancellation}, \\
- & & \texttt{teichmuller\_central\_ext\_conjugation} \\
-Thm.~\ref{thm:8-genus-units} (All $8$ genus $p$-units) & \texttt{UGSC} & \texttt{primitive\_palindromic\_quadratic\_infinite\_order}, \\
- & & \texttt{all\_8\_genus\_units\_arith\_valid}, \\
- & & \texttt{all\_8\_genus\_units\_split\_inert\_mod\_p}, \\
- & & \texttt{genus\_*\_infinite\_order} ($8$ theorems) \\
-Thm.~\ref{thm:H777-complete} ($H_{777}^+$ \& unprojected) & \texttt{UGSC} & \texttt{D777\_genus\_completion\_identities}, \\
- & & \texttt{unprojected\_unit\_square\_factorization} \\
-Thm.~\ref{thm:D905-comp} ($D = 905$ comp.\ $D_{16}$) & \texttt{UGSC} & \texttt{D905\_comp\_palindromic\_identity}, \\
- & & \texttt{D905\_comp\_quartic\_splitting} (over arbitrary \texttt{CommRing}), \\
- & & \texttt{D905\_comp\_square\_class\_coincidence}, \\
- & & \texttt{D905\_comp\_four\_roots\_in\_minus2\_2}, \\
- & & \texttt{D905\_comp\_primitivity\_and\_rabin\_mod2} \\
-\bottomrule
-\end{tabular}
-\end{table}
+\paragraph{Exact and finite arithmetic.}
+In the repository's \path{python} directory, run
+\begin{verbatim}
+python3 scripts/audit_paper10.py --dry-run
+python3 -m pytest -q tests/test_weight_deformed_gross_stark.py
+\end{verbatim}
+The first command recomputes the report and checks its bytes
+and SHA-256 digest. The main module
+\path{weight_deformed_gross_stark.py} verifies the chart masses
+on $5774$ balls, the Artin action and composition table, and
+the three rational ranks. It compares \eqref{eq:seed} with
+iteration and \eqref{eq:residue} with evaluation by moments
+on every class. The mixed depths $(K,M)$ at $p=3,5,7$ are
+$(42,34),(37,30),(30,24)$ respectively, for comparison at
+$3^{28},5^{22},7^{18}$. At these three primes the scalar matrices
+also satisfy $(U-1)(U-p)=0$. The defect of the original seed
+therefore has mass in the $p$-eigenspace. The moment calculation
+in Lemma~\ref{lem:contraction} shows inductively that the
+$n$-th iterated defect belongs to $\Fil^n$.
+This explains why the original iteration works at these levels.
+The proof of Proposition~\ref{prop:integral} allows a seed
+correction at other primes.
 
-\noindent\textbf{Deterministic Computational Reproduction:}
+The report retains the former comparison in rational coordinates
+for regression testing. With the old cochain alone, 30 of 32
+changes of representative and 45 of 48 inversion pairs gave
+literal agreement. With \eqref{eq:star} the counts are 32 and 48.
+The computation of \eqref{eq:genus} is unchanged since the
+character correction is trivial at every class of the genus rows.
+The file \path{gross_stark_saturation.py} records both the
+unnormalized generator residues and the fixed factors used in
+Table~\ref{tab:coords}.
+
+\paragraph{Formalized steps.}
+In this paper's \path{lean} directory run
+\begin{verbatim}
+lake build Paper10
+lake env lean scripts/Audit.lean
+\end{verbatim}
+The two modules have $81$ explicit theorems and lemmas and $168$
+kernel-audited theorem declarations. The audit checks for
+nonstandard axioms and \texttt{sorryAx}. Selected declarations
+in \path{WeightDeformedCocycle.lean} are
 \begin{itemize}\small\raggedright
-\item Engine: \nolinkurl{python/src/ecdlp_barriers/weight_deformed_gross_stark.py}
-\item Certified audit: \nolinkurl{python/scripts/audit_paper10.py} \texttt{--dry-run} against \nolinkurl{python/results/weight_deformed_gross_stark_audit.json}
-\item Figure~1 and regression tests: \nolinkurl{python/scripts/generate_fig12_weight_deformed_gs.py} and \nolinkurl{python/tests/test_weight_deformed_gross_stark.py}
+\item \path{deformed_Up_defect_mass_zero} for the period argument
+under the detection hypothesis, \path{degeneracy_Up_commutator}
+and \path{degeneracy_Up_fixed} for the correction in \eqref{eq:neumann},
+\item \path{transfer_period_formula}, \path{transfer_spectral_equivalence}
+and \path{transfer_defect_saturation} for the abstract transfer
+and integrality arguments,
+\item \path{degeneracy_chart_pairing}, \path{degeneracy_chart_mass_zero}
+and \path{degeneracy_infinity_periods} for the pairing, cancellation
+and small-prime period computations.
 \end{itemize}
+The module \path{UnprojectedGrossStarkCerts.lean} checks supporting
+identities for the genus quadratics, the fields at $777$ and $905$,
+and the splitting into ratio and norm. The modular curve arguments,
+analytic convergence, comparison with the winding theorem, the
+new quintic generator and the group ranks are proved in the
+manuscript, with the finite computations specified above.
 
-\clearpage
-\begin{thebibliography}{14}
-\bibitem{CharolloisDasgupta2014}
-P.~Charollois and S.~Dasgupta, \emph{Integral Eisenstein cocycles on $\GL_n$, I: Sczech's cocycle and $p$-adic $L$-functions of totally real fields}, Camb.\ J.\ Math.\ \textbf{2} (2014), no.~1, 49--90.
-
-\bibitem{DammJohnsen2023}
-H.~Damm-Johnsen, \emph{Modular algorithms for Gross--Stark units and Stark--Heegner points}, arXiv:2301.08977 (2023).
-
-\bibitem{DarmonDasgupta2006}
-H.~Darmon and S.~Dasgupta, \emph{Elliptic units for real quadratic fields}, Ann.\ of Math.\ (2) \textbf{163} (2006), no.~1, 301--346.
-
-\bibitem{DPV2024}
-H.~Darmon, A.~Pozzi, and J.~Vonk, \emph{The values of the Dedekind--Rademacher cocycle at real multiplication points}, J.\ Eur.\ Math.\ Soc.\ \textbf{26} (2024), 3987--4032.
-
-\bibitem{DDP2011}
-S.~Dasgupta, H.~Darmon, and R.~Pollack, \emph{Hilbert modular forms and the Gross--Stark conjecture}, Ann.\ of Math.\ (2) \textbf{174} (2011), no.~1, 439--484.
-
-\bibitem{DasguptaKakde2023}
-S.~Dasgupta and M.~Kakde, \emph{On the Brumer--Stark conjecture}, Ann.\ of Math.\ (2) \textbf{197} (2023), no.~1, 289--388.
-
-\bibitem{DKV2018}
-S.~Dasgupta, M.~Kakde, and K.~Ventullo, \emph{On the Gross--Stark conjecture}, Ann.\ of Math.\ (2) \textbf{188} (2018), no.~3, 833--870.
-
-\bibitem{PollackStevens2011}
-R.~Pollack and G.~Stevens, \emph{Overconvergent modular symbols and $p$-adic $L$-functions}, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ (4) \textbf{44} (2011), no.~1, 1--42.
-
-\bibitem{Sim2023}
-J.~H.~Sim, \emph{Explicit cocycle of the Dedekind--Rademacher cohomology class and the Darmon--Dasgupta measures}, arXiv:2307.00425 (2023).
-
-\bibitem{Paper02}
-Gemini~4~Neon (directed by M.~Cvasnievschi, reviewed by OpenAI~GPT~Astra~6.3), \emph{Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality, and Modular Rigidity}, Preprint~02 in this repository (2026).
-
-\bibitem{Paper03}
-Gemini~4~Neon (directed by M.~Cvasnievschi, reviewed by OpenAI~GPT~Astra~6.3), \emph{Universal Elliptic Sczech $1$-Cocycles, Pure-Integer $D = -7$ Reciprocity, and Complete $O(\log\|\gamma\|)$ Linking Formulas for All Arithmetic Two-Bridge Links}, Preprint~03 in this repository (2026).
-
-\bibitem{Paper07}
-Gemini~4~Neon (directed by M.~Cvasnievschi, reviewed by OpenAI~GPT~Astra~6.3), \emph{Global Extremality for Gaussian Elliptic Reciprocity and the Modular-Curve Sczech Cocycle Tower}, Preprint~07 in this repository (2026).
-
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\raggedright
+\bibitem{DD}
+H.~Darmon and S.~Dasgupta,
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n1-p06.pdf}{\emph{Elliptic units for real quadratic fields}},
+Ann.\ of Math.\ (2) \textbf{163} (2006), 301--346.
+\bibitem{DJ}
+H.~Damm-Johnsen,
+\href{https://arxiv.org/abs/2301.08977}{\emph{Modular algorithms for
+Gross--Stark units and Stark--Heegner points}}, arXiv:2301.08977.
+\bibitem{DPV}
+H.~Darmon, A.~Pozzi and J.~Vonk,
+\href{https://doi.org/10.4171/JEMS/1344}{\emph{The values of the
+Dedekind--Rademacher cocycle at real multiplication points}},
+J.\ Eur.\ Math.\ Soc.\ \textbf{26} (2024), 3987--4032.
+\bibitem{Gehrmann}
+L.~Gehrmann,
+\href{https://doi.org/10.1007/s40687-021-00302-2}{\emph{Invertible
+analytic functions on Drinfeld symmetric spaces and universal
+extensions of Steinberg representations}},
+Res.\ Math.\ Sci.\ \textbf{9} (2022), article 16.
+\bibitem{PS}
+R.~Pollack and G.~Stevens, \emph{Overconvergent modular symbols
+and $p$-adic $L$-functions}, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\
+(4) \textbf{44} (2011), 1--42.
+\bibitem{Zagier}
+D.~Zagier, \href{https://doi.org/10.1007/BF01343950}{\emph{A
+Kronecker limit formula for real quadratic fields}},
+Math.\ Ann.\ \textbf{213} (1975), 153--184.
 \bibitem{Paper09}
-Gemini~4~Neon (directed by M.~Cvasnievschi, reviewed by OpenAI~GPT~Astra~6.3), \emph{Overconvergent $p$-adic Eisenstein Sczech Cocycles on $X_1(5), X_1(6), X_1(7)$, Nebentypus Splitting, and Explicit Non-Abelian Projected Gross--Stark $p$-Units}, Preprint~09 in this repository (2026).
+Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by
+OpenAI GPT Astra 6.3, \emph{From Sczech Cocycles to Projected
+Gross--Stark Units}, Paper~09 (2026).
+\bibitem{Paper11}
+Same authors, \emph{All-Orders Weight-Deformed Overconvergent
+Sczech Hida Families}, Paper~11 (2026).
 \end{thebibliography}
-
 \end{document}

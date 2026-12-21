@@ -1,0 +1,225 @@
+\section{A smaller grid from a glide reflection}\label{sec:glide}
+
+The length bound in Theorem~\ref{thm:minimum} uses a fiber
+parallel to a coordinate axis. A reflection interchanging
+two axes permits a shorter code with the same logical operation.
+It also changes the exponential rate for erasures.
+For the general framework of quotient codes and logical gates
+see \href{https://arxiv.org/abs/2611.09538}{Hsin}.
+Here the choice of lattice and the action on the individual
+edge directions determine both the distance and the schedule.
+
+Let $D=2r\ge4$, $b=2r^2$ and $m_g=2r^3$. Take the quotient
+of the cubic grid by the translations $U,A$ and glide $G$
+given by
+\[
+ U=(r,-r,0),\qquad A=(r,r,0),\qquad
+ G(x,y,z)=(y+r,x,z+r).
+\]
+We use the edge qubits and checks of Section~\ref{sec:codes}.
+
+\begin{theorem}\label{thm:glide}
+The glide grid has $n=3m_g=3D^3/4$ qubits per block, $k=3$,
+$d_Z=D$ and $d_X=b$. The ordinary positive cubical diagonal
+implements $T$ in $6m_g$ physical CCZ gates. Every qubit
+participates twice. This list requires exactly three layers.
+\end{theorem}
+
+\begin{proof}
+In the coordinates $s=x+y$, $u=x-y$ the grid points satisfy
+$s\equiv u\bmod 2$. At each of the $r$ heights $0\le z<r$
+we take $s,u$ modulo $2r$, giving $b$ vertices per height.
+The map $G$ takes $(s,u,z)$ to $(s+r,r-u,z+r)$.
+Projection onto $(s,z)$ gives a circle bundle over the torus
+with period basis $(2r,0),(r,r)$ and fiber $u\bmod 2r$.
+This description is in real coordinates, so the section
+$u=r/2$ exists also for odd $r$. The deck group acts freely.
+It is a split extension with commuting base lifts $A,G$,
+which respectively fix and invert $U$ by conjugation.
+Thus $U,A,G$ give a basis of binary homology. Taking $F$
+dual to the section, $Z$ the reflection character and $Y$
+the base character dual to $(2r,0)$ in this basis gives
+$F^2=FZ$ and $\int FYZ=1$ as in Section~\ref{sec:diagonal}.
+The triple cup product is $T$.
+
+\paragraph{Distances.}
+Every nonzero base period has $\ell^1$ length at least $2r$,
+and each step of the grid projects to one base step.
+With zero base period a nonidentity deck element translates
+by a nonzero multiple of $U$, again costing at least $2r$.
+In particular elementary cubes embed. A shortest word for $U$
+gives equality for $d_Z$.
+
+For a nonzero cocycle class we construct $m_g$ closed walks
+pairing to one, with each edge used at most $r$ times in total.
+If the class detects $A$ or $U$, take from every vertex
+$r$ positive $x$ steps followed by $r$ positive or negative
+$y$ steps, respectively. Within each height every fixed step
+permutes the starting vertices, proving the bound.
+
+It remains to consider the class detecting $G$ alone.
+From each starting point in the indicated slab, go up $r$
+steps in $z$, then take $j$ positive $x$ steps followed by
+$r-j$ positive $y$ steps in the lift, where
+\[
+                   0\le j<r,\qquad j\equiv r-u\bmod r .
+\]
+The final $u$ coordinate is $u+2j-r\equiv r-u\bmod 2r$,
+so the endpoint is the image under $G$ up to a power of $U$.
+Each vertical step again permutes the vertices. After $t$
+horizontal steps, $0\le t<r$, the height and $s+t$ recover
+the initial height and $s$ modulo $2r$ in the upper slab.
+For paths about to use an $x$ edge the current transverse
+coordinate is $u+t$. For those about to use a $y$ edge it is
+$u+2j-t\equiv -u-t\bmod 2r$. Both are injective in $u$.
+The two edge directions remain distinct when returning to
+the lower slab. Each edge therefore occurs at most once
+per step, as required. The weight is at least $m_g/r=b$,
+attained by the vertical edges crossing the seam.
+
+\paragraph{Gate list and colors.}
+All deck maps preserve positive edge orientations, permuting
+the coordinate directions. The ordinary product of the three
+interval diagonals is equivariant over $\F$. Its iterated
+degree-$(1,1,1)$ terms on a cube of origin $p$ are the six
+ordered paths with steps $e_i,e_j,e_k$ for permutations
+$(i,j,k)$ of $(x,y,z)$. Each path specifies one gate.
+For an edge in the first slot, its initial vertex determines
+the cube origin and there are two orders for the other steps.
+For the third slot the final vertex likewise determines
+the cube. In the middle slot the other occurrence is
+\[
+             (p+e_i-e_k,\,(k,j,i))
+\]
+in the lifted grid. These are all conflicts because every
+occurrence can be lifted at the given edge. The two
+first-slot choices have distinct third edges, so the gates
+are distinct and each qubit has incidence two.
+
+Represent cube origins in $0\le z<r$ and color by permutation
+parity. The first- and third-slot conflicts swap two steps
+within a cube, and middle-slot conflicts reverse parity
+except across the seam. There the additional exchange of
+$x,y$ makes the two colors equal. Introduce a third color
+on the even permutation with $i=z$ at height $r-1$ and
+the odd permutation with $k=z$ at height zero.
+Each seam pair has exactly one such endpoint. At most one
+gate per cube changes color and its middle-slot conflict is
+at the seam. This proves disjointness.
+
+Conversely, lift any two-coloring to the universal cover.
+The two within-cube transpositions generate the symmetric
+group, so a color must be permutation parity plus a bit
+$c(p)$ in $\F$. The middle-slot conflicts imply
+$c(p+e_i-e_k)=c(p)$ for all distinct $i,k$. Hence $c$
+depends only on $x+y+z$. Both $A$ and $G$ increase this
+sum by $2r$, yet invariance under $A$ requires the bit
+to stay fixed and invariance under $G$ requires it to change.
+This contradiction proves the assertion for the given list.
+\end{proof}
+
+\subsection{Length with a single reflection}
+
+\begin{theorem}\label{thm:glide-length}
+Among free cocompact quotients of the unit cubic grid in
+three dimensions whose group of linear parts consists of the
+identity and one plane reflection, the minimum block length
+at $k=3$, $d_Z\ge D$, $d_X\ge b$ is $3D^3/4$.
+\end{theorem}
+
+\begin{proof}
+A signed permutation fixing a plane pointwise and reversing
+its normal is, up to grid isometry, a sign change of one
+coordinate or an exchange of two coordinates. For the sign
+change the quotient has the coordinate circle fibers of
+Theorem~\ref{thm:minimum}. Indeed projection to the remaining
+coordinates has image a lattice of translations and its kernel
+consists of translations along the fiber, since a reflection
+without displacement in the plane would have a fixed point.
+To check the embedding hypothesis, the generator of the
+kernel survives in binary homology since it and lifts of
+two base generators generate the group and $k=3$. Hence
+the fiber has length at least $D$. A half-turn on the fiber
+would kill that generator by the commutator argument in
+Theorem~\ref{thm:minimum}. A shortest base period therefore
+lifts to a closed path with at most one extra step, and has
+length at least $D-1\ge3$ by primitivity. A projected unit
+square has diameter two, so each elementary cube embeds.
+That theorem gives the stronger bound $3D^3/2$.
+
+For an exchange of $x,y$ project again to $(s,z)$. The image
+is a lattice $\Lambda\subset\Z^2$ and the kernel is generated
+by $U_0=(a,-a,0)$ for some positive integer $a$. The same
+fixed-point argument excludes a reflection in this kernel.
+There are $a$ vertices over each base vertex. The group is
+generated by $U_0$ and lifts of a basis of $\Lambda$, so $k=3$
+forces $U_0$ to survive in binary homology. Hence $2a\ge D$.
+
+For any deck translation let $\delta$ be its displacement
+in $u$. Its commutator with a reflecting element translates
+$u$ by $\pm2\delta$. This is a power of $U_0$, necessarily
+even since the commutator vanishes in homology. Thus
+$\delta\equiv0\bmod 2a$ and we may choose the translation
+with the same base period and zero transverse displacement.
+
+Now take a shortest nonzero base period $(s_0,z_0)$.
+It is primitive, so every closing lift is detected in binary
+homology by projection. For a translation the preceding
+choice gives length $|s_0|+|z_0|$ since $s_0$ is then even.
+For a glide $u\mapsto c-u$ we have $c\equiv s_0\bmod 2$.
+Choose an integral starting vertex with $u=\lfloor c/2\rfloor$.
+The displacement in $u$ is zero or one and at most $|s_0|$.
+The identity
+\[
+        |\Delta x|+|\Delta y|=\max(|\Delta s|,|\Delta u|)
+\]
+again gives a closing path of length $|s_0|+|z_0|$. Therefore
+the base minimum is at least $D$. The open diamond of radius
+$D/2$ embeds in the base torus, giving
+$[\Z^2:\Lambda]\ge D^2/2$. Multiplying by $3a$ proves the
+bound, attained by Theorem~\ref{thm:glide}.
+\end{proof}
+
+\subsection{The cost in erasure probability}
+
+For $B=\binom{2r}{r}$ the number of minimum uncorrectable
+supports is
+\[
+           A_g=r^2(2B+3)+2^{r+1}rB .
+\]
+Indeed every such support is a simple logical Z cycle.
+Count rooted oriented walks from one fixed lift of each
+vertex. The translation subgroup has basis $U,A$ and
+$G^2A^{-1}=(0,0,2r)$. Its length-$D$ vectors consist of
+$\pm U,\pm A$ and the six signed axial vectors of length $D$.
+All are detected, including the last axis since $G^2A^{-1}$
+represents $A$ modulo two. They give $m_g(4B+6)$ walks.
+A reflecting element requires $\Delta z=\pm r$ and
+$\Delta s=\pm r$ at this length. For each of the four
+sign choices there are $B\,2^r$ words by interleaving the
+vertical steps and choosing $x$ or $y$ independently on the
+other steps. For a fixed word the condition
+$2u\equiv r-\Delta u\bmod 2r$ selects one residue modulo $r$,
+hence $m_g/r$ starts. The projected period is primitive.
+All walks counted are simple by minimality, and dividing
+the sum by $2D$ gives the formula. Thus at fixed $D$,
+$P_{\rm glide}(p)=A_gp^D+O_D(p^{D+1})$ as $p\downarrow0$.
+
+For fixed $0<p<p_c$ put $\beta=\xi(1/4,1/4,1/2)$.
+Theorems~\ref{thm:wrap} and~\ref{thm:super} give
+\[
+     P_{\rm glide}(p)\asymp_p \sqrt D\,e^{-\beta D},
+     \qquad \beta<\alpha .
+\]
+Indeed scale by $D$. For a glide the minimum projected
+displacement has absolute coordinates $(1/4,1/4,1/2)$,
+since the unscaled $s,z$ periods are odd multiples of $r$.
+It is detected and the fixed plane has dimension two.
+Each nonzero translation costs at least $\alpha$ in scaled
+units, by the translation basis above and coordinate
+monotonicity of $\xi$. Strict convexity gives the claimed
+inequality by averaging $(1/2,0,1/2)$ and $(0,1/2,1/2)$.
+Consequently the glide grid uses half as many qubits at
+the same distances, but its idle failure probability exceeds
+that of the centered grid by an exponential factor at fixed
+subcritical $p$ and large $D$.

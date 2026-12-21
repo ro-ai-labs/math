@@ -1,17 +1,8 @@
-"""Paper 07: Unconditional Gaussian Global Extremality and the Modular-Curve Sczech Tower.
+"""Generators, modular symbols and independent checks for Paper 07.
 
-Pure-Python + mpmath deterministic verification engine for:
-  Part I  — Unconditional Gaussian integrality, global extremality |K_+(a, c)| < sqrt(N(c))/2,
-            45-disk Voronoi diamond covering + 30-leaf octant BSP certificate, and
-            single-residue mod-p unique lifting for all split primes p = 1 (mod 4).
-  Part II — Universal modular-curve Sczech 1-cocycles W_N in H^1(Gamma(2N), Q(X_1(N)))
-            for N = 5, 6, 7, 11, 13, mod-p cusp-collision congruences (b = 3 mod 5,
-            d = 5 mod 7), exact P^1(Z/2NZ) Manin-symbol factorizations yielding the primitive
-            odd modular symbols Phi_{E_14a1}^- on Gamma_0(14) and Phi_{E_11a1}^- on Gamma_0(22),
-            Hecke / Atkin-Lehner eigenform identities, high-precision (50 working / 35 stored digits)
-            Birch-Stevens twisted L-value verification via exact Dedekind eta products, and
-            Borisov-Gunnells L(f, 1) != 0 selection (explicitly excluding rank-1 E_58a1 at N = 29
-            and E_37a1 at N = 37).
+The finite-field samples and floating-point period ratios are diagnostics.
+The exact pole, winding and envelope calculations and the rigorous twist
+enclosures live in the modules imported by certify_paper07_all.
 """
 from __future__ import annotations
 
@@ -1475,13 +1466,36 @@ def certify_riemann_roch_and_bsd_selection(p: int = 100003) -> dict[str, Any]:
 
 
 def certify_paper07_all(dps: int = 40) -> dict[str, Any]:
-    """Run complete deterministic certification for Paper 07 (Parts I & II)."""
+    """Reproduce the exact, interval and diagnostic computations in Paper 07."""
+    if not __debug__:
+        raise RuntimeError("Run without -O to enable exact checks.")
+    from .gaussian_envelope import certify_gaussian_envelope
+    from .modular_jets import certify_span_ranks
+    from .modular_twists import certify_odd_twists
+    from .modular_winding import certify_winding_ranks
     from .symbolic_tower import verify_exact_symbolic_tables_Q
 
+    ranks = certify_span_ranks()
+    winding = certify_winding_ranks()
+    samples = certify_riemann_roch_and_bsd_selection()
+    for p, sample in samples["riemann_roch_dimensions"].items():
+        assert sample["observed_rank"] == ranks[p]["rank"]
+    for p, sample in samples["bsd_selection_levels"].items():
+        assert sample["cusp_rank"] == 2
+        assert sample["parabolic_dim"] == winding[p]["parabolic_rank"]
+    symbols = certify_e14a1_and_e11a1_modular_symbols(dps=dps)
+    for name, expected in [("E_14a1", {-3: 2, -23: 0}), ("E_11a1", {-3: 0, -15: -4, -47: 0})]:
+        sums = symbols["modular_symbols"][name]["birch_stevens_lvalues"]
+        observed = {r["D"]: r["birch_stevens_int"] for r in sums}
+        assert expected.items() <= observed.items()
     return {
         "paper": "07-modular-curve-reciprocity-tower",
         "part1_gaussian_extremality": certify_gaussian_voronoi_extremality(norm_bound=1000),
+        "gaussian_envelope": certify_gaussian_envelope(),
         "part2_exact_symbolic_table_verification": verify_exact_symbolic_tables_Q(),
-        "part2_modular_symbols_and_congruences": certify_e14a1_and_e11a1_modular_symbols(dps=dps),
-        "part2_riemann_roch_and_bsd_selection": certify_riemann_roch_and_bsd_selection(),
+        "part2_modular_symbols_and_congruences": symbols,
+        "part2_riemann_roch_and_bsd_selection": samples,
+        "jet_ranks": ranks,
+        "winding_ranks": winding,
+        "twist_enclosures": certify_odd_twists(),
     }

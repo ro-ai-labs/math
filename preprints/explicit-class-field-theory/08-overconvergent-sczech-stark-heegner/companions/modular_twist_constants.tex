@@ -1,0 +1,202 @@
+\subsection{The constants for three modular curves}
+\label{sec:modular-constants}
+
+How much of the discrepancy in
+\href{https://arxiv.org/pdf/2401.14514\#page=13}{Banwait--Derickx, \S5}
+comes from the normalization? We use their models of $X_1(N)$
+from \S\S3--4, with $P(a,b)=b^6 f_N(a/b)$, where
+\[
+\begin{aligned}
+ f_{13}&=x^6-2x^5+x^4-2x^3+6x^2-4x+1,\\
+ f_{16}&=x(x^2+1)(x^2+2x-1),\\
+ f_{18}&=x^6+2x^5+5x^4+10x^3+10x^2+4x+1 .
+\end{aligned}
+\]
+Write $K_{\rm pr}$ for the earlier expression with full area,
+initial local term $1$ and primitive pair counts as
+in the paragraph following~\eqref{eq:local-twist}. In $K_{\rm aff}$
+replace $\rho^*(p^k)$ by $p^{k-1}(p-1)$ times the number of roots
+of $f_N$ modulo $p^k$, as in Banwait--Derickx. At level 16 this
+omits the simple projective root at infinity at every prime.
+
+\begin{proposition}\label{prop:modular-constants}
+The entries in the four decimal columns below are accurate to
+within $10^{-5}$.
+\[
+\begin{array}{c|c|rrrr}
+ N&|G|&V_2&\kappa_2&K_{\rm pr}&K_{\rm aff}\\\hline
+ 13&3&3.932851&0.504141&1.658140&1.658140\\
+ 16&2&12.839228&15.502208&45.006155&26.112766\\
+ 18&3&3.518285&0.458594&1.507603&1.507603
+\end{array}
+\]
+These enclosures are unconditional. The application of $\kappa_2$
+to the full asymptotic in Theorem~\ref{thm:twist} uses~\eqref{eq:vojta}.
+\end{proposition}
+
+\paragraph{Comparison with the published samples.}
+Figure~5.1 of Banwait--Derickx uses $1.65,12.4,1.5$. With the
+decimal area inputs and finite cutoffs in their
+\href{https://github.com/isogeny-primes/quadratic-torsion/blob/00f07b36f8978ae0b510004bd79f360e9924a642/granville/kappa_consts.py}{constant calculation}
+(first 5000 primes and five terms at bad primes), we obtain
+$1.647807,12.232264,1.498203$ to within $10^{-5}$.
+At level 16 their area input is $6.132666\ldots$. The full
+area and the root at infinity both increase the prediction there,
+outweighing the decrease from primitivity and the sign quotient.
+
+The table compares their
+\href{https://github.com/isogeny-primes/quadratic-torsion/blob/00f07b36f8978ae0b510004bd79f360e9924a642/granville/results.py}{plotted lists}
+with our count of signed squarefree $n$ with $|n|<10^4$. The
+witnessed column counts the listed twists together with $n=1$,
+which their lists include only at level 16. All have affine witnesses
+with $y\ne0$. These are lower bounds. The next column gives exact
+counts when some representation has $m\le10$. We also show the
+full leading term at $10^4$ to within $0.01$ and the percentage
+of~\eqref{eq:twist-constant} from $m\le10$ to within $0.02$
+percentage points.
+\[
+\begin{array}{c|rrr|rr}
+ N&\text{plotted}&\text{witnessed}&m\le10&
+       \kappa_2\,10^{4/3}&\text{share }(\%)\\\hline
+ 13&14&15&10&10.86&77.46\\
+ 16&55&55&29&333.99&19.88\\
+ 18&9&10&9&9.88&75.41
+\end{array}
+\]
+The normalization brings the predictions closer to the data at
+13 and 18. A substantial gap remains at 16, where over four
+fifths of the limiting coefficient comes from $m>10$. The theorem
+gives no numerical error bound at this cutoff. The twist count
+includes cuspidal witnesses and makes no assertion that a particular
+torsion group occurs over a quadratic field.
+
+To check the data, \path{verify_twist_constants.py} extracts the
+signed squarefree part of $P(a,b)\ne0$ for primitive pairs of height
+at most 112 with $b>0$, together at level 16 with
+$(-242,29)$ and $(-882,1681)$. It compares the resulting sets,
+adjusting $n=1$, with the checksums of the plotted lists.
+This exhausts the range $m\le10$. Indeed, writing $H=\max(|a|,|b|)$,
+at level 16 we have $|P|\ge H^3$ since $|ab|\ge H$ and
+$a^2+b^2\ge H^2$. At the other levels put
+$(c,D)=(1,1),(-1,2)$ respectively. We have
+\[
+ f_N=(x^3-cx^2-2x+c)^2+D(2x^2-2cx)^2 .
+\]
+For $H>1$ all three factors of $ab(a-cb)$ are nonzero and two
+have absolute value at least $H$ and $H/2$ respectively.
+Thus $|P|\ge H^4$, while $|n|m^2<10^6$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:modular-constants}]
+The transformations $x\mapsto(x-1)/x,-1/x,-(x+1)/x$ preserve
+the respective binary forms and have orders $3,2,3$.
+At levels 13 and 18 the Frobenius permutations at 17 and 11,
+respectively, have cycle type $(3,1,1,1)$. Any rational symmetry
+commutes with this action on the six roots. Its restriction to the
+three-cycle is a rotation and determines it uniquely. At level 16
+it must preserve $\{0,\infty\}$ and $\{i,-i\}$, so is among
+$\pm x,\pm1/x$. Only $x,-1/x$ preserve the remaining pair.
+
+For the real place use
+$V_2=\int_{\R}|f_N(x)|^{-1/3}\,dx$, by integrating first in $b$
+with $a=xb$. Invert the part $|x|>1$ to use the reciprocal form
+on $[-1,1]$. At level 16 this doubles the integral on $[-1,1]$
+by reflection. Put $r=\sqrt2-1$. Split at $0,r/2,r$, and on
+each piece use $x=a+ht^3$ from its root endpoint $a$ to its other
+endpoint $a+h$. After cancelling the root, the integrand is
+$3|h|^{2/3}$ times the inverse cube root of
+$(1+x^2)(1-2x-x^2)$ for $a=0$, or $(1+x^2)x(x+r+2)$ for $a=r$.
+All bases are positive. The script uses 192-bit Arb and Acb,
+checking the analytic branch in the quadrature.
+
+\paragraph{Local factors.}
+Put $x=p^{-4/3},\,y=p^{-2},\,z=p^{-7/3}$ in this paragraph.
+At good primes let $l_p$ be the number of roots in the chosen
+chart or projective line. Simple lifting gives the factor
+\[
+       1-e y +l_p(1-1/p)(x-y)/(1-x),
+\]
+where $e=1$ for $\kappa_2$ and $e=0$ for either earlier expression.
+At levels 13 and 18 the bad primes are respectively $2,13$ and
+$2,3$. There are no roots modulo their squares, so use $l_p=0$.
+At level 16 only 2 is bad. Even affine arguments have valuation
+of $f_{16}$ equal to that of the argument, and odd arguments
+give valuation two. Thus use $l_2=2$ projectively or $1$ affinely,
+adding $x-y$ in both cases. The same counts compute the share
+from $m\le10$ by differencing the tail measures in
+\eqref{eq:local-twist}. In $\lambda_1$ the omitted product for
+$p>P_0=10^5$ lies between $1-7/P_0$ and $1$ by summing $7p^{-2}$.
+
+For a tight enclosure of the full product write $Z(s)$ for the
+zeta function of the algebra of the six roots, dropping one
+$\Q$-factor for the affine count at 16. Extract
+\[
+            \frac{Z(4/3)}{Z(2)Z(7/3)\zeta(2)^e}.
+\]
+Indeed for $p>P_0$ the logarithm of the desired local factor differs
+from $l_p(x-y-z)-ey$ by at most $45x^2$. The rational function
+$(1-1/p)(x-y)/(1-x)$ differs from $x-y-z$ by at most $3x^2$,
+and the logarithm costs at most $(7x)^2/(2(1-7x))$ beyond its
+linear term. In $\log Z_p(s)$ the terms beyond $l_p p^{-s}$
+cost at most $6p^{-2s}/(2(1-p^{-s}))$ by the residue degrees.
+Thus after extraction the absolute logarithmic tail is at most
+$60\sum_{j>P_0}j^{-8/3}\le36P_0^{-5/3}$.
+Up to $P_0$ we use exact factorization modulo each good prime.
+
+\paragraph{The root fields.}
+For 16 the algebra is $\Q^2\times\Q(i)\times\Q(\sqrt2)$,
+so Riemann and quadratic Dirichlet $L$-values suffice.
+For 13 and 18 write $w=\sqrt{-D}$ and $K=\Q(w)$. The sextic
+is irreducible, and the sum of squares above shows the root field
+contains $K$. Over $K$ take the cubic factor
+\[
+     x^3-cx^2-2x+c+w(2x^2-2cx).
+\]
+Its discriminant is $\pi_0^2$ with $\pi_0=3+2w,1+2w$
+respectively. The extension is cyclic cubic. By the
+\href{https://www.jmilne.org/math/CourseNotes/CFTc.pdf\#page=174}{conductor--discriminant formula}
+its conductor divides $(\pi_0)$. Both base rings are norm Euclidean.
+Reduction modulo $\pi_0$ sends $w$ to $r=5,4$ in
+$\Z/q\Z$ with $q=13,9$ respectively. The units of $K$ have
+distinct images and the ray class group has order three.
+Consequently this is the ray class field and
+\[
+ Z(s)=\zeta_K(s)|L_K(s,\chi)|^2,\qquad
+ \chi((a+bw))=\psi(a+rb),
+\]
+for real $s>1$, where $\psi$ is the cubic character modulo $q$
+with $\psi(2)=\exp(2\pi i/3)$, extended by zero.
+At 2 the residue degree list is $(3)$ and at the odd prime
+dividing $q$ it is $(1,3)$. Indeed the conductor is supported on
+one prime, necessarily ramified. Generators of the prime above 2
+and of the conjugate odd prime are $1+w,3-2w$ for 13 and
+$w,1+w$ for 18. All have noncube residues modulo $\pi_0$.
+
+For reproducibility let $t=\pi/\sqrt{Dq}$,
+$J_s(z)=z^{-s}\Gamma(s,z)$, $u_K=\#\mathcal O_K^\times$ and
+$\tau=\sum_{j\bmod q}\psi(j)\exp(2\pi i j/q)$. With sums over
+integer pairs put
+\[
+ A_n=\sum_{a^2+Db^2=n}\psi(a+rb),\qquad
+ B_n=\sum_{\substack{Da^2+b^2=qn\\b\equiv ra\bmod q}}
+                    \overline{\psi(a)} .
+\]
+Then
+\[
+ \frac{u_K\Gamma(s)}{t^s} L_K(s,\chi)
+ =\sum_{n\ge1}\left(A_n J_s(nt)
+                 +\frac{\tau}{\sqrt q} B_n J_{1-s}(nt)\right).
+\]
+Indeed take the Mellin integral of $\sum A_n e^{-ntv}$,
+splitting at $v=1$. Below one apply Poisson summation on the
+residue classes modulo $q$ and invert $v$. The finite Fourier
+sum at $(a,b)$ vanishes unless $b\equiv ra\bmod q$, when it is
+$q\tau\overline{\psi(a)}$. Then $q\mid Da^2+b^2$ and the Gaussian
+transform contributes $1/(q\sqrt q\,v)$. The zero frequency vanishes.
+For the three required $s$ and $n>150$, both integrals
+$J_s(nt),J_{1-s}(nt)$ are bounded by
+$\int_1^\infty v^2 e^{-ntv}\,dv\le e^{-nt}$.
+Since $|\tau|=\sqrt q$, the tail is bounded by
+$9(1+q)\sum_{n>150} n e^{-nt}<10^{-40}$ by counting pairs in
+the enclosing squares. These bounds and the finite computations
+in \path{verify_twist_constants.py} give the stated intervals.
+\end{proof}

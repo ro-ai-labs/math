@@ -1,0 +1,195 @@
+\subsection{Frobenius sums and diagonal classes}\label{sec:even-diagonal}
+
+The definite ratio gives a Frobenius difference. The diagonal-class
+theorem of Darmon and Rotger uses a Frobenius \emph{sum} when the
+reduction is split multiplicative. We can compute this second projection
+from the same measures by reversing a single edge.
+
+Take $E=11\mathrm{a}1$ and the four fields of Theorem~\ref{thm:six}.
+Fix a prime $\mathfrak p$ of $H$ over $11$, with Frobenius $\rho$.
+The inert prime $(11)$ of $K$ splits completely in $H/K$ since $11$
+is totally positive, so $H_{\mathfrak p}=K_{11}$.
+For a character $\theta$ of $G$ put $\epsilon=\theta(\delta)$, its
+sign at both real places. Write $\mathcal P^\epsilon_1$ for the
+semi-local Stark--Heegner point of the principal class formed with
+sign $\epsilon$ at infinity, as in \cite[\S2]{DarmonRotger2022}.
+Use the notation
+\[
+ e_\theta=\frac16\sum_{\sigma\in G}\theta(\sigma)\sigma^{-1},
+ \qquad
+ \mathcal P^+_{\theta,\mathfrak p}
+ =j_{\mathfrak p}(1+\rho)e_\theta\mathcal P^\epsilon_1 ,
+\]
+where $j_{\mathfrak p}$ is evaluation at the chosen prime. Local
+points are taken in $E(K_{11})^{\wedge 11}\otimes_{\Z_{11}}L_{11}$,
+with $L_{11}/\Q_{11}$ a sufficiently large finite coefficient field.
+
+\begin{theorem}\label{thm:even-diagonal}
+For $D=316,321,469,568$ and every $\theta$ of order three or six,
+$\mathcal P^+_{\theta,\mathfrak p}\ne0$. Both signs satisfy the weak
+nonvanishing hypothesis of \cite{DarmonRotger2022}. In particular
+there is a nonzero diagonal class in
+\[
+ H^1_f\bigl(\Q,V_{11}(E)\otimes_{\Q_{11}}
+       \operatorname{Ind}_{G_K}^{G_\Q}\theta\bigr)
+\]
+whose Frobenius-plus localization in the sense of
+\cite[Theorem~A]{DarmonRotger2022} equals
+$\mathcal P^+_{\theta,\mathfrak p}$.
+\end{theorem}
+
+\begin{proof}
+For either sign use the primitive symbol $\Phi^\epsilon$ of
+Section~\ref{sec:L-inv}. The construction in Theorem~\ref{thm:measure}
+applies to both signs for positive determinants by \eqref{eq:split-input}.
+For $J=\operatorname{diag}(-1,1)$ the factor is $\epsilon$.
+Use the additive indefinite integral $I^\epsilon_\tau(C')$ on cusp
+divisors of degree zero from \cite[Propositions~1.3, 1.5 and
+Corollary~2.6]{BD2009}, with the branch $\log_q$ killing the Tate period.
+All cusps lie in one $\SL_2(\Z)$-orbit. The integral is equivariant
+under $\SL_2(\Z[1/11])$ and satisfies
+\[
+ I^\epsilon_\tau(C')-I^\epsilon_\eta(C')
+ =\int_{\PP^1(\Q_{11})}\log_q\frac{t-\tau}{t-\eta}\,d\mu^\epsilon_{C'}(t).
+\]
+Uniqueness gives compatibility with conjugation, and with $J$ up to
+$\epsilon$. For $C_Q=\{\gamma_Q\infty\}-\{\infty\}$ put
+\[
+ L_\epsilon(Q)=I^\epsilon_\tau(C_Q)+I^\epsilon_{\bar\tau}(C_Q).
+\]
+As $\gamma_Q$ fixes both roots, changing the base cusp leaves this
+sum unchanged and replacing $\gamma_Q$ by its $m$-th power multiplies
+it by $m$. The integral Pell convention $r^2-Ds^2=1$ in
+\cite[\S2]{DarmonRotger2022} gives respectively $m=2,1,3,1$,
+the least powers of $(T+U\sqrt D)/2$ in $\Z[\sqrt D]$.
+Thus, up to a common nonzero factor for the period, differential and
+Pell convention, $L_\epsilon(Q)$ is the elliptic logarithm of the
+local point for $[Q]$ plus its conjugate. In particular there is no
+free constant for each class. As in Proposition~\ref{prop:local-actions},
+reversing the automorph gives $L_\epsilon(-Q)=-L_\epsilon(Q)$ and
+$L_\epsilon(Q^*)=-\epsilon L_\epsilon(Q)$, so translation by $\delta$
+acts by $\epsilon$.
+
+Put $e=\{\infty\}-\{0\}$ and $S(t)=-1/t$. Since $Se=-e$,
+$2I^\epsilon_\tau(e)=I^\epsilon_\tau(e)-I^\epsilon_{S\tau}(e)$.
+Choose a Farey decomposition $C_Q=\sum_i g_i e$ with $g_i\in\SL_2(\Z)$,
+and set $Q_i=Q\circ g_i$. Pulling the two roots back by $g_i$ and
+multiplying the conjugate ratios gives
+\[
+ 2L_\epsilon(Q)=\sum_i\int_{\PP^1(\Q_{11})}
+     \log_{11}\frac{Q_i(t,1)}{Q_i(-1,t)}\,d\mu^\epsilon_e(t).
+\]
+Constant factors disappear by total mass zero. Both forms take unit
+values on primitive vectors by inertness, so the branch is immaterial.
+Under $S$ both the integrand and the measure change sign. The integral
+outside $\Z_{11}$ therefore repeats the part over $11\Z_{11}$.
+Modulo $121$ evaluate at $t=a$, $0\le a<121$, with weights
+\[
+  (1+\mathbf 1_{11\mid a})\Phi^\epsilon(g_{-a,2} e)
+\]
+by \eqref{eq:ball}. This is exact at that precision since unit ratios
+are constant modulo $121$ on these balls and
+$\log_{11}(u)/11\equiv-(u^{10}-1)/11\bmod 11$.
+
+In the cycle order of Theorem~\ref{thm:six} the resulting residues are
+\[
+ \begin{aligned}
+ L_+/11&\equiv (b,b,-b,-b,0,0),\\
+ L_-/11&\equiv (x,-x,-x,x,y,-y)
+ \end{aligned}
+ \pmod {11},\qquad
+ \begin{array}{c|rrr}
+ D& b& x& y\\\hline
+ 316&4&8&2\\
+ 321&3&5&10\\
+ 469&9&2&8\\
+ 568&5&7&10
+ \end{array}
+\]
+The integer computation in \path{verify_even_diagonal.py} checks
+both symbol tables, the class permutations and the sums with both
+base cusps $0,\infty$ and both stabilizer conventions.
+By \cite[Lemmas~2.1 and 2.4]{DarmonRotger2022} the desired logarithm
+is proportional to $\sum_{[Q]}\theta([Q])L_\epsilon(Q)$, with a
+change of prime contributing only a character value. Inversion pairs
+$0,3$ and $1,2$, while $\delta$ exchanges $0,1$ and $2,3$ and
+interchanges the two ambiguous classes $4,5$. For order three the
+sum divided by $11$ reduces to $\pm2b(\zeta_3-\zeta_3^{-1})$ for a
+primitive cube root $\zeta_3$. For order six the inverse pairs have
+character sums $1,-1$ in some order, and the two ambiguous classes
+have values $1,-1$. The residue is therefore $\pm2x\pm2y$.
+All these possibilities are nonzero.
+
+Here $p=N=11$, $M=1$ in the notation of \cite{DarmonRotger2022},
+and $\alpha=a_{11}=1$. The polynomial $X^2+2X+2$ at $2$ is
+irreducible modulo $11$, proving irreducibility of $E[11]$.
+This is absolute since the two eigenspaces of complex conjugation
+are defined over $\F_{11}$. At $11$ the two residual characters
+are the trivial and cyclotomic characters and are distinct.
+Both characters have conductor one and are nonquadratic. Each can
+serve as the auxiliary character for the other since their signs at
+infinity are opposite. In particular they remain distinct even up
+to inversion modulo $11$. The weak hypothesis requires no disjointness
+of their class fields.
+
+We spell out the auxiliary character in \cite[(5.1)]{DarmonRotger2022}.
+Pair each order-six character $\theta_6$ with $\theta_6^4$, so either
+quotient is the unique quadratic character, cutting out $KB/K$.
+Use the quadratic character $\psi_0$ of $K(\sqrt{\beta})/K$ for
+\[
+\begin{array}{c|rrrr}
+D&316&321&469&568\\\hline
+\beta&\sqrt{316}&107+6\sqrt{321}&21+\sqrt{469}&142+6\sqrt{568}\\
+\Norm_{K/\Q}\beta&-316&-107&-28&-284
+\end{array}
+\]
+The norm is negative, prime to $11$, and its square root generates
+$KB$ over $K$. Thus $\psi_0$ has mixed signature, is unramified at
+$11$, and $\psi_0/\psi_0'$ is the required quotient, with prime
+denoting conjugation. Here we use the conductor condition of
+\cite[Lemma~6.9]{DR17}, coprimality to $N_E$. The stronger
+coprimality to $DN_E$ in the sentence preceding (5.1) would be
+impossible, since $(\sqrt D)$ is fixed by conjugation and represents
+$\delta$. The distinction does not affect the construction here.
+Both original characters are unramified at all finite places, so
+twisting $\psi_0$ by either preserves its conductor $\mathfrak c$.
+The two theta series in \cite[\S5]{DarmonRotger2022} have the same
+level $D\Norm\mathfrak c$, prime to $11$, and the third tame level
+is one. Their inducing characters are distinct from their conjugates
+even modulo $11$ by mixed signature, and Frobenius at $11$ has
+opposite eigenvalues in each induction. Writing $\xi$ for the other
+character and $V_\nu=\operatorname{Ind}_{G_K}^{G_\Q}\nu$ gives
+\[
+ V_{\psi_0\theta}\otimes V_{\psi_0^{-1}}
+ \simeq V_\theta\oplus V_{\theta\psi_0/\psi_0'}
+ =V_\theta\oplus V_\xi
+\]
+by restriction and induction, including at the primes dividing $D$.
+In particular the tame local signs of the triple product are positive.
+Indeed $W=V_\theta\oplus V_\xi$ is self-dual of determinant one.
+At each prime away from $11$ the unitary normalization of the
+elliptic factor is a pair of inverse unramified characters. Its two
+twists of $W$ have root numbers with product $\det W(-1)=1$ by
+local duality.
+
+Theorem~A of \cite{DarmonRotger2022} now applies. Its local map uses the
+$1+\rho$ component after restriction to $H$ and the local Kummer
+identification, as in \cite[(7.8) and Lemma~7.1]{DarmonRotger2022}.
+Nonzero scalar choices in this construction are absorbed over $L_{11}$.
+\end{proof}
+
+\paragraph{The genus component at $469$.}
+Cycle $4$ begins with $[1,21,-7]$ and is principal. Cycle $0$
+begins with $[5,13,-15]$ and maps nontrivially to
+$\Gal(K(\sqrt{-7})/K)$, since its ideal has norm $5$ and
+$(\frac{-7}{5})=-1$. Thus the subgroup $\langle\sigma\rangle$
+of order three consists of cycles $4,1,2$. On this subgroup
+the sum of the three $L_-/11$ is
+$y-2x\equiv 8-4=4\bmod 11$. In particular the odd indefinite
+orbit has nonzero trace to the genus field, already detected by
+its Frobenius sum. The trace-zero orbit of $R_1$ from
+Theorem~\ref{thm:orbit-lifts} cannot give that full orbit even
+up to a common nonzero scalar modulo torsion. This obstruction
+disappears on taking the order-six projection. It also leaves
+open the identification of the Frobenius difference
+\eqref{eq:darmon-int} with the specified global point.

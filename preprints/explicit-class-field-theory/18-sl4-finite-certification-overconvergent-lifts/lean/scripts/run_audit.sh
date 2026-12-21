@@ -2,8 +2,7 @@
 set -euo pipefail
 
 # Official exit-code-gated Lean 4.36.0 audit wrapper for Paper 18.
-# Prints the definitive AUDIT PASS banner ONLY AFTER both `lake build`
-# and `lake env lean scripts/Audit.lean` exit with status 0.
+# Print AUDIT PASS only after the build and both Lean checks succeed.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LEAN_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -17,5 +16,6 @@ fi
 cd "$LEAN_DIR"
 "$LAKE_BIN" build
 "$LAKE_BIN" env lean scripts/Audit.lean
+"$LAKE_BIN" env lean -DwarningAsError=true scripts/SharpCokernel.lean
 
-echo "AUDIT PASS: 51/51 explicit named theorems, 20/20 rfl-pinned public definitions, 11/11 compiler-auxiliary defs, and 17/17 compiler-auxiliary theorems verified with exit 0 across lake build and Audit.lean (102 namespace theorems, 156 imported declarations; axioms strictly within [propext, Classical.choice, Quot.sound]; zero sorryAx, zero Lean.ofReduceBool)."
+echo "AUDIT PASS: Paper18 has 51/51 named theorems, 20/20 rfl-pinned public definitions, 11/11 compiler-auxiliary definitions and 17/17 compiler-auxiliary theorems (102 namespace theorems, 156 imported declarations). The separate SharpCokernel check passed for 8/8 named theorems. Both checks restrict axioms to [propext, Classical.choice, Quot.sound]."

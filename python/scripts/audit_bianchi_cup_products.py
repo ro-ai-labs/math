@@ -1,7 +1,4 @@
-"""Deterministic Audit Script for Paper 4: Pure-Integer Elliptic Sczech Cup Products
-into Cuspidal Bianchi Cohomology H^2_cusp Across D in {-3, -4, -7}, Direct Bar-Resolution
-H^2 Hecke Extraction, Rotation-Dilation Boundary Dichotomy, Central-Involution Parity
-Selection, and Exact-Q Borromean Rings Triple Massey Products.
+"""Exact integral cup lattices, Hecke actions and Massey products for Paper 04.
 
 Supports --dry-run (verifies everything without modifying results JSON).
 """
@@ -18,6 +15,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
+from ecdlp_barriers.bianchi_cup_boundary import certify_boundary_formula
 from ecdlp_barriers.arithmetic import eisenstein_norm
 from ecdlp_barriers.bianchi_cup_products import (
     build_o7_bianchi_complex,
@@ -26,6 +24,8 @@ from ecdlp_barriers.bianchi_cup_products import (
     build_o7_branch_orbit_sczech_basis,
     build_zi_orbit_averaged_sczech_basis,
     build_zw_j3_transfer_basis,
+    certify_base_cup_tables,
+    certify_joint_hecke_eigenspaces,
     certify_borromean_triple_massey_exact_q,
     certify_g2_character_v6_zi,
     certify_zi_central_involution_parity,
@@ -40,10 +40,14 @@ from ecdlp_barriers.universal_sczech import o7_norm
 
 
 def run_audit() -> dict:
+    if not __debug__:
+        raise RuntimeError("Run the audit without Python optimization")
     t0 = time.perf_counter()
+    base_tables = certify_base_cup_tables()
+    old_boundary = certify_boundary_formula(base_tables)
 
     # 1. Exact G_2 character on V_6 = H^1(Gamma(2)) over Z[i]
-    print("[1/5] Certifying G_2 = PSL_2(Z[i]/(2)) character on V_6 = H^1(Gamma(2))...")
+    print("[1/5] Certifying G_2 = SL_2(Z[i]/(2)) character on V_6 = H^1(Gamma(2))...")
     g2_char = certify_g2_character_v6_zi()
     assert g2_char["L_acts_as_minus_identity"] and g2_char["inner_product_V6_V6"] == 2
 
@@ -91,11 +95,13 @@ def run_audit() -> dict:
         b1_cusp = cup["b1"] - cx["cusps"]
         expected_bdry = cx["cusps"] - 2 if ptype == "inert" else cx["cusps"] - 1
         assert cup["rk_bdry"] == expected_bdry
+        assert parity["b1"] == cup["b1"]
         assert cup["cusp_hit"] <= parity["h1_cusp_L_plus"]
 
+        matrices = []
         hecke_out = []
         for pname, pi in hecke_primes:
-            hres = direct_h2_hecke_zi(cx, pi, eval_12, cup)
+            hres = direct_h2_hecke_zi(cx, pi, eval_12, cup, matrices=matrices)
             assert hres["rem_deg"] == 0 and hres["eisenstein_mult"] == cup["rk_bdry"]
             hres["label"] = pname
             if label == "4+i":
@@ -104,8 +110,8 @@ def run_audit() -> dict:
                 assert hres["cuspidal_eigs"] == {str(tr_ec): 4}, f"Mismatch at {pname}: {hres} vs {tr_ec}"
                 hres["ec_trace_E_4pi"] = tr_ec
             elif label == "3":
-                # Match 24a1 over Q(i): y^2 = x^3 - x^2 - 4x + 4 == isomorphic to y^2 = x^3 - 2x^2 - 3x (2-torsion shifted)
-                tr_ec = count_ec_trace_zi((-2, 0), (-3, 0), pi)
+                # Match 24a1 over Q(i): y^2 = x^3 - x^2 - 4x + 4 == isomorphic to y^2 = x^3 + 2x^2 - 3x (2-torsion shifted)
+                tr_ec = count_ec_trace_zi((2, 0), (-3, 0), pi)
                 assert hres["cuspidal_eigs"] == {str(tr_ec): 3}, f"Mismatch at {pname}: {hres} vs {tr_ec}"
                 hres["ec_trace_24a1"] = tr_ec
             hecke_out.append(hres)
@@ -123,6 +129,7 @@ def run_audit() -> dict:
             "b1_cusp": b1_cusp,
             "b2": cup["b1"] - 1,
             "orbit_sizes": orb_sizes,
+            "lattices": cup["lattices"],
             "rk_bdry": cup["rk_bdry"],
             "max_bdry": cx["cusps"] - 1,
             "rk_total": cup["rk_total"],
@@ -132,6 +139,7 @@ def run_audit() -> dict:
             "h1_cusp_L_plus": parity["h1_cusp_L_plus"],
             "h1_cusp_L_minus": parity["h1_cusp_L_minus"],
             "direct_h2_hecke": hecke_out,
+            "joint_eigenspaces": certify_joint_hecke_eigenspaces(matrices, hecke_out, cup) if hecke_out else None,
         }
         zi_results.append(rec)
         print(
@@ -193,9 +201,10 @@ def run_audit() -> dict:
         expected_bdry = cx["cusps"] - 2 if ptype == "inert" else cx["cusps"] - 1
         assert cup["rk_bdry"] == expected_bdry
 
+        matrices = []
         hecke_out = []
         for pname, pi in hecke_primes:
-            hres = direct_h2_hecke_o7(cx, pi, eval_18, cup)
+            hres = direct_h2_hecke_o7(cx, pi, eval_18, cup, matrices=matrices)
             assert hres["rem_deg"] == 0 and hres["eisenstein_mult"] == cup["rk_bdry"]
             hres["label"] = pname
             if label == "1-2*tau_7":
@@ -228,6 +237,7 @@ def run_audit() -> dict:
             "b1_cusp": b1_cusp,
             "b2": cup["b1"] - 1,
             "branch_orbit_sizes": orb_sizes,
+            "lattices": cup["lattices"],
             "rk_bdry": cup["rk_bdry"],
             "max_bdry": cx["cusps"] - 1,
             "rk_total": cup["rk_total"],
@@ -235,6 +245,7 @@ def run_audit() -> dict:
             "exact_det_nonzero": (cup["exact_det"] != 0),
             "exact_det_bitlen": cup["exact_det_bitlen"],
             "direct_h2_hecke": hecke_out,
+            "joint_eigenspaces": certify_joint_hecke_eigenspaces(matrices, hecke_out, cup) if hecke_out else None,
         }
         o7_results.append(rec)
         print(
@@ -267,6 +278,7 @@ def run_audit() -> dict:
             "b1": cup["b1"],
             "b1_cusp": b1_cusp,
             "b2": cup["b1"] - 1,
+            "lattices": cup["lattices"],
             "rk_bdry": cup["rk_bdry"],
             "max_bdry": cx["cusps"] - 1,
             "rk_total": cup["rk_total"],
@@ -281,12 +293,17 @@ def run_audit() -> dict:
         )
 
     all_11 = zi_results + zw_results + o7_results
+    for key, levels in (("zi", zi_results), ("zw", zw_results), ("o7", o7_results)):
+        for rec, expected in zip(levels, old_boundary[key]["primes"], strict=True):
+            assert rec["level"] == expected["level"] and rec["rk_bdry"] == expected["rank"]
     total_hecke = sum(len(r.get("direct_h2_hecke", [])) for r in all_11)
     full_surj = [f"{r['ring']}:{r['level_label']}" for r in all_11 if r["cusp_hit"] == r["b1_cusp"] and r["b1_cusp"] > 0]
 
     payload = {
-        "schema_version": "3.2.0",
-        "title": "Pure-Integer Elliptic Sczech Cup Products into Cuspidal Bianchi Cohomology H^2_cusp",
+        "schema_version": "4.0.0",
+        "base_tables": base_tables,
+        "integral_old_boundary": old_boundary,
+        "title": "Integral Sczech Cup Products and Cuspidal Cohomology of Bianchi Manifolds",
         "zero_floating_point": True,
         "summary": {
             "rings_covered": ["Z[omega] (D=-3)", "Z[i] (D=-4)", "O_{-7} (D=-7)"],
@@ -296,6 +313,10 @@ def run_audit() -> dict:
             "manifolds_with_100pct_cuspidal_surjection": full_surj,
             "all_exact_Q_pairings_nonzero": all(r["exact_det_nonzero"] for r in all_11),
             "total_direct_h2_hecke_prime_certifications": total_hecke,
+            "curve_prime_comparisons": sum(
+                sum(k.startswith("ec_trace_") for k in h)
+                for r in all_11 for h in r.get("direct_h2_hecke", [])
+            ),
             "zi_central_involution_L_plus_obeyed": "5/5",
             "borromean_exact_Q_triple_massey_det": br_massey["exact_2x2_minor_det"],
         },
@@ -315,7 +336,7 @@ def run_audit() -> dict:
                 "primes_matched": 6,
             },
             "E_24a1_over_Qi": {
-                "equation": "y^2 = x^3 - x^2 - 4x + 4 (2-torsion shifted: y^2 = x^3 - 2x^2 - 3x)",
+                "equation": "y^2 = x^3 - x^2 - 4x + 4 (2-torsion shifted: y^2 = x^3 + 2x^2 - 3x)",
                 "base_change": True,
                 "primes_matched": 4,
             },

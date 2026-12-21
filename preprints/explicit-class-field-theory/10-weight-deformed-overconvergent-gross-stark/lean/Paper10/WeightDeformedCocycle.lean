@@ -46,6 +46,18 @@ Proves inside the pure Lean 4.36.0 kernel (`0` sorry, `0` nonstandard axioms, ze
      `Γ_0(14)` (`p = 7`), proving `(U_p - I)(U_p - p I) = 0`, `W_p^2 = I`,
      `(W_p + I)(U_p - p I) = 0`, `(U_p - I)(W_p - I) = 0`, and therefore canonical lift-independence
      of `μ₁(γ)_0 + μ₁(W_p γ W_p⁻¹)_0` (`canonical_uniqueness_via_Wp_anti_invariance`).
+5. **Cusp detection and change of level.**
+   - `deformed_Up_defect_mass_zero` derives zero mass from generation by one translation
+     and finite-order elements, together with the coset identities at the translation.
+   - `degeneracy_Up_commutator`, `degeneracy_neumann_sum` and `degeneracy_Up_fixed`
+     identify the commutator and correct it by a coboundary given a convergent series.
+   - `degeneracy_chart_transport` and `degeneracy_chart_pairing` track the potentials
+     at a fixed point. The next three theorems verify the period arithmetic.
+6. **Transfer at tame level two.**
+   - `transfer_period_formula` and `transfer_Wp_translation` give the transfer
+     formula and the matrix identity for the cusp period.
+   - `transfer_spectral_equivalence` and `transfer_defect_saturation` deduce the
+     spectral criterion and integrality from the transfer identity.
 -/
 
 namespace Paper10
@@ -504,6 +516,395 @@ theorem deformed_elliptic_order2_lift
     rw [this, hm₁, neg_add_cancel]
 
 end WeightDeformation
+
+/-! ## Cusp detection and change of level
+
+At level `p` the hypothesis on the generators comes from the genus-zero,
+two-cusp presentation. The algebra below applies to any group with this
+presentation property. We use unique divisibility for the rational lift. -/
+
+section CuspDetection
+
+variable {H G M R : Type*} [Group H] [Monoid G] [AddCommGroup M]
+  [AddCommGroup R]
+
+/-- A period in characteristic zero is determined by the translation if
+the remaining generators have finite order. -/
+theorem cusp_period_detects_hom [HasUniqueDiv R] (T : H)
+    (hgen : Subgroup.closure {x : H | x = T ∨ IsOfFinOrder x} = ⊤)
+    (f : H → R) (hadd : ∀ x y, f (x * y) = f x + f y) (hT : f T = 0) :
+    ∀ x, f x = 0 := by
+  have hone : f 1 = 0 := by simpa using (hadd 1 1).symm
+  have hpow (x : H) (n : ℕ) : f (x ^ n) = n • f x := by
+    induction n with
+    | zero => simp [hone]
+    | succ n ih => rw [pow_succ, hadd, ih, succ_nsmul]
+  intro x
+  have hx : x ∈ Subgroup.closure {y : H | y = T ∨ IsOfFinOrder y} := by
+    rw [hgen]; exact Subgroup.mem_top x
+  induction hx using Subgroup.closure_induction with
+  | mem y hy =>
+    rcases hy with rfl | hy
+    · exact hT
+    obtain ⟨n, hn, he⟩ := hy.exists_pow_eq_one
+    apply nsmul_right_injective hn.ne'
+    change n • f y = n • (0 : R)
+    rw [← hpow, he, hone, smul_zero]
+  | one => exact hone
+  | mul y z _ _ hy hz => rw [hadd, hy, hz, add_zero]
+  | inv y _ hy =>
+    have h := hadd y y⁻¹
+    rwa [mul_inv_cancel, hone, hy, zero_add, eq_comm] at h
+
+/-- Two deformed cocycles above a common base differ by an ordinary
+cocycle. Its mass is a homomorphism. -/
+theorem deformed_difference_mass_additive
+    (A : RightAddAction G M) (D : WeightDeformationTwist A) (ι : H →* G)
+    (ρ : M →+ R) (hρ : ∀ m x, ρ (A.act m (ι x)) = ρ m)
+    (κ u v : H → M)
+    (hu : IsRightCocycle (deformedRightAddAction A D) ι (fun x => (κ x, u x)))
+    (hv : IsRightCocycle (deformedRightAddAction A D) ι (fun x => (κ x, v x))) :
+    ∀ x y, ρ (u (x * y) - v (x * y)) = ρ (u x - v x) + ρ (u y - v y) := by
+  intro x y
+  rw [((deformed_cocycle_components A D ι κ u).mp hu).2,
+      ((deformed_cocycle_components A D ι κ v).mp hv).2]
+  simp only [map_sub, map_add, hρ]
+  abel
+
+/-- The translation has exactly one nonidentity transition in the Hecke
+sum. Therefore the weight derivative of a seed and that of its Hecke
+image have identical mass, provided the base is fixed. -/
+theorem deformed_Up_defect_mass_zero [HasUniqueDiv R] {p : ℕ}
+    (A : RightAddAction G M) (D : WeightDeformationTwist A) (ι : H →* G)
+    (ρ : M →+ R) (hρ : ∀ m x, ρ (A.act m (ι x)) = ρ m)
+    (T : H) (hgen : Subgroup.closure {x : H | x = T ∨ IsOfFinOrder x} = ⊤)
+    (g : Fin p → G) (hg : ∀ m b, ρ (A.act m (g b)) = ρ m)
+    (htwist : ∀ m b, D.twist m (g b) = 0)
+    (trans : H → Fin p → H) (perm : H → Fin p ≃ Fin p)
+    (hint : ∀ x a, g a * ι x = ι (trans x a) * g (perm x a))
+    (hperm : ∀ x y a, perm (x * y) a = perm y (perm x a))
+    (htrans : ∀ x y a, trans (x * y) a = trans x a * trans y (perm x a))
+    (last : Fin p) (hT : ∀ a, trans T a = if a = last then T else 1)
+    (κ u : H → M)
+    (hκ : IsRightCocycle (deformedRightAddAction A D) ι (fun x => (κ x, u x)))
+    (hfix : ∀ x, (∑ a, A.act (κ (trans x a)) (g (perm x a))) = κ x) :
+    ∀ x, ρ ((∑ a, A.act (u (trans x a)) (g (perm x a))) - u x) = 0 := by
+  have hU := deformed_Up_preserves_cocycle A D ι g htwist trans perm
+    hint hperm htrans κ u hκ
+  simp only [hfix] at hU
+  refine cusp_period_detects_hom T hgen _
+    (deformed_difference_mass_additive A D ι ρ hρ κ _ u hU hκ) ?_
+  have h1 : u 1 = 0 := congrArg Prod.snd
+    (right_cocycle_one (deformedRightAddAction A D) ι _ hκ)
+  have he (a : Fin p) : ρ (u (trans T a)) = if a = last then ρ (u T) else 0 := by
+    rw [hT]; split <;> simp [h1]
+  simp [map_sum, hg, he]
+
+end CuspDetection
+
+section Degeneracy
+
+variable {H K G M : Type*} [Monoid H] [Monoid K] [Monoid G] [AddCommGroup M]
+
+/-- At one coset the failure of commutation is a difference of two
+potentials. In the application `D` is conjugation by `δ` and `t` denotes
+the translation needed to reduce a coset representative. -/
+theorem degeneracy_Up_term
+    (A : RightAddAction G M) (ι : H →* G)
+    (κ : H → M) (hκ : IsRightCocycle A ι κ)
+    (y z t u : H) (r s w x : G)
+    (hprod : y * u = t * z)
+    (hred : r = ι u * s) (hcoset : ι z * s = w * x) :
+    A.act (κ y) r =
+      A.act (κ z) s + (A.act (A.act (κ t) w) x - A.act (κ u) s) := by
+  have he := congrArg (fun h => A.act (κ h) s) hprod
+  change A.act (κ (y * u)) s = A.act (κ (t * z)) s at he
+  rw [hκ, hκ, A.act_add, A.act_add, ← A.act_mul, ← A.act_mul, hcoset, ← hred] at he
+  rw [← A.act_mul]
+  exact (eq_sub_of_add_eq he).trans (by abel)
+
+/-- Hecke commutation up to an explicit coboundary. Here `y` is the
+transition list at the source, `z` the target list in permuted order. -/
+theorem degeneracy_Up_commutator {p : ℕ}
+    (A : RightAddAction G M) (ι : H →* G) (ν : K →* G) (D : K →* H)
+    (κ : H → M) (hκ : IsRightCocycle A ι κ)
+    (δ : G) (g : Fin p → G) (α : Fin p ≃ Fin p) (t : Fin p → H)
+    (x : K) (y : Fin p → K) (z : Fin p → H) (π : Fin p ≃ Fin p)
+    (hconj : ι (D x) * δ = δ * ν x)
+    (hred : ∀ a, δ * g a = ι (t a) * (g (α a) * δ))
+    (hprod : ∀ a, D (y a) * t (π a) = t a * z a)
+    (hcoset : ∀ a, g (α a) * ι (D x) = ι (z a) * g (α (π a))) :
+    (∑ a, A.act (A.act (κ (D (y a))) δ) (g (π a))) =
+      A.act (∑ a, A.act (κ (z a)) (g (α (π a)))) δ +
+        rightCoboundary A ν (∑ a, A.act (κ (t a)) (g (α a) * δ)) x := by
+  have hterm (a : Fin p) :
+      A.act (A.act (κ (D (y a))) δ) (g (π a)) =
+        A.act (A.act (κ (z a)) (g (α (π a)))) δ +
+          (A.act (A.act (κ (t a)) (g (α a) * δ)) (ν x) -
+            A.act (κ (t (π a))) (g (α (π a)) * δ)) := by
+    rw [← A.act_mul, ← A.act_mul]
+    refine degeneracy_Up_term A ι κ hκ _ _ _ _ _ _ _ _ (hprod a) (hred (π a)) ?_
+    rw [← mul_assoc, ← hcoset, mul_assoc, hconj, mul_assoc]
+  simp_rw [hterm]
+  rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, rightCoboundary,
+      A.act_sum, A.act_sum]
+  exact congrArg (fun m => _ + (_ - m))
+    (Equiv.sum_comp π (fun a => A.act (κ (t a)) (g (α a) * δ)))
+
+/-- If the potential solves `N = μ + 𝒰 N`, adding its coboundary
+removes the entire defect. The conclusion holds on cocycles themselves. -/
+theorem degeneracy_Up_fixed {p : ℕ}
+    (A : RightAddAction G M) (ν : K →* G)
+    (g : Fin p → G) (trans : K → Fin p → K) (perm : K → Fin p ≃ Fin p)
+    (hint : ∀ x a, g a * ν x = ν (trans x a) * g (perm x a))
+    (V : K → M) (μ N : M)
+    (hdefect : ∀ x, (∑ a, A.act (V (trans x a)) (g (perm x a))) =
+      V x + rightCoboundary A ν μ x)
+    (hN : N = μ + ∑ b, A.act N (g b)) :
+    ∀ x, (∑ a, A.act ((V + rightCoboundary A ν N) (trans x a)) (g (perm x a))) =
+      (V + rightCoboundary A ν N) x := by
+  intro x
+  simp only [Pi.add_apply, A.act_add, Finset.sum_add_distrib, hdefect]
+  rw [right_cocycle_Up_on_coboundary A ν g trans perm hint]
+  conv_rhs => rw [hN]
+  simp only [rightCoboundary, A.act_add]
+  abel
+
+/-- The sum of the iterates of a continuous additive map solves the
+potential equation whenever the series converges. -/
+theorem degeneracy_neumann_sum [TopologicalSpace M] [IsTopologicalAddGroup M] [T2Space M]
+    (U : M →+ M) (hc : Continuous U) (μ N : M)
+    (hs : HasSum (fun n : ℕ => U^[n] μ) N) : N = μ + U N := by
+  have ht : HasSum (fun n : ℕ => U^[n + 1] μ) (U N) := by
+    simpa only [Function.comp_def, Function.iterate_succ_apply'] using hs.map U hc
+  have hu := hs.unique ht.sum_range_add
+  simpa using hu
+
+end Degeneracy
+
+section DegeneracyPairing
+
+variable {H G M : Type*} [Group H] [Monoid G] [AddCommGroup M]
+
+/-- At the level of primitive sections the transition at the target is
+twisted by `u⁻¹ δ`. The two potential terms include the common correction
+`N` used for the Hecke fixed point. -/
+theorem degeneracy_chart_transport
+    (A : RightAddAction G M) (ι : H →* G)
+    (κ : H → M) (hκ : IsRightCocycle A ι κ)
+    (y z t u : H) (δ x : G) (N : M)
+    (hprod : y * u = t * z) (hconj : ι y * δ = δ * x) :
+    A.act (κ y) δ + (A.act N x - N) =
+      A.act (κ z) (ι u⁻¹ * δ) +
+        (A.act (A.act (κ t) (ι t⁻¹ * δ) + N) x - (A.act (κ u) (ι u⁻¹ * δ) + N)) := by
+  have hred : δ = ι u * (ι u⁻¹ * δ) := by
+    rw [← mul_assoc, ← map_mul, mul_inv_cancel, map_one, one_mul]
+  have hcoset : ι z * (ι u⁻¹ * δ) = ι t⁻¹ * δ * x := by
+    have hu : z * u⁻¹ = t⁻¹ * y := by
+      rw [← inv_mul_eq_iff_eq_mul, inv_inv, ← mul_assoc, ← hprod]
+      simp
+    rw [← mul_assoc, ← map_mul, hu, map_mul, mul_assoc, hconj, mul_assoc]
+  rw [degeneracy_Up_term A ι κ hκ y z t u δ _ _ x hprod hred hcoset, A.act_add]
+  abel
+
+/-- At a stabilizer a chart potential contributes only the logarithm of
+the common eigenvalue times its total mass. -/
+theorem degeneracy_chart_pairing {I R : Type*} [Fintype I] [CommRing R]
+    (A : RightAddAction G M) (π : I ≃ I) (d : I → G)
+    (F : I → M →+ R) (ρ : M →+ R) (L : R)
+    (hF : ∀ i m, F (π i) (A.act m (d i)) = F i m + L * ρ m)
+    (v η : I → M) :
+    (∑ i, F (π i) (v i + (A.act (η i) (d i) - η (π i)))) =
+      (∑ i, F (π i) (v i)) + L * ∑ i, ρ (η i) := by
+  have hp := Equiv.sum_comp π (fun i => F i (η i))
+  simp only [map_add, map_sub, hF, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+    ← Finset.mul_sum, hp]
+  abel
+
+/-- The translating powers in `δg_a = T^(k a) g_(α a)δ` sum to
+`(q-1)(p-1)/2`. Each translation has period `p-1`. -/
+theorem degeneracy_translation_periods {p : ℕ} (hp : 0 < p) (q : ℤ)
+    (α : Fin p ≃ Fin p) (k : Fin p → ℤ)
+    (h : ∀ i, q * (i.val : ℤ) = ((α i).val : ℤ) + (p : ℤ) * k i) :
+    2 * (∑ i, k i * ((p : ℤ) - 1)) = (q - 1) * ((p : ℤ) - 1)^2 := by
+  let a (i : Fin p) : ℤ := i.val
+  have ha : 2 * (∑ i, a i) = (p : ℤ) * (p - 1 : ℤ) := by
+    have hr : ∀ i, a i + a (Fin.revPerm i) = p - 1 := by
+      intro i
+      simp only [a, Fin.revPerm_apply, Fin.val_rev]
+      omega
+    calc
+      _ = ∑ i, (a i + a (Fin.revPerm i)) := by
+        rw [Finset.sum_add_distrib, Equiv.sum_comp Fin.revPerm a, two_mul]
+      _ = _ := by simp_rw [hr]; simp [mul_sub]
+  have hs : q * (∑ i, a i) = (∑ i, a i) + (p : ℤ) * ∑ i, k i := by
+    rw [Finset.mul_sum]
+    change (∑ i : Fin p, q * (i.val : ℤ)) = _
+    simp_rw [h]
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, Equiv.sum_comp α a]
+  rw [← Finset.sum_mul]
+  apply mul_left_cancel₀ (show (p : ℤ) ≠ 0 by omega)
+  linear_combination (q-1)*(p-1)*ha - 2*(p-1)*hs
+
+/-- The nonzero mass of the Hecke correction cancels the sum over all
+`p+1` primitive charts. The input `q` is the diagonal scale, either
+`2` for smoothing or `-1` for reflection. -/
+theorem degeneracy_chart_mass_zero {R : Type*} [Field R] (p q f e n : R)
+    (hp : p ≠ 1) (h2 : (2 : R) ≠ 0)
+    (hfinite : 2 * f = (q - 1) * (p - 1)^2) (hinfty : e = (q - 1) * (p - 1))
+    (hN : n = f + p * n) :
+    f + e + (p + 1) * n = 0 := by
+  apply mul_left_cancel₀ (mul_ne_zero h2 (sub_ne_zero.mpr hp))
+  linear_combination (p-1)*2*hinfty - 2*hfinite - 2*(p+1)*hN
+
+/-- The two matrices at infinity have the required periods at each of
+the three primes, computed with the integral Dedekind sums of Paper 09. -/
+theorem degeneracy_infinity_periods :
+    drHom 3 ⟨5, -2, 3, -1, by decide⟩ = some 2 ∧
+    drHom 5 ⟨7, -3, 5, -2, by decide⟩ = some 4 ∧
+    drHom 7 ⟨9, -4, 7, -3, by decide⟩ = some 6 ∧
+    drHom 3 ⟨-7, 4, 12, -7, by decide⟩ = some (-4) ∧
+    drHom 5 ⟨-11, 6, 20, -11, by decide⟩ = some (-8) ∧
+    drHom 7 ⟨-15, 8, 28, -15, by decide⟩ = some (-12) := by
+  decide
+
+end DegeneracyPairing
+
+/-! ## Transfer at tame level two
+
+The label `none` denotes the complementary chart. Restricting the
+transfer to the subgroup gives the sum of the Atkin--Lehner and Hecke
+operators. Its value at the translation determines the whole period. -/
+
+section Transfer
+
+/-- Coset transfer with a single translation and order-two generators
+at the lower level. This argument also works in odd residue characteristic. -/
+theorem transfer_period_formula {G H R : Type*} [Group G] [Group H] [CommRing R]
+    {p : ℕ} (T : H) (ι : H →* G)
+    (hgen : Subgroup.closure {x : G | x = ι T ∨ x * x = 1} = ⊤)
+    (h2 : ∀ r : R, r + r = 0 → r = 0)
+    (φ : G → R) (hφ : ∀ x y, φ (x * y) = φ x + φ y) (hnorm : φ (ι T) = 1)
+    (d : G → Option (Fin p) → H)
+    (π : G → Option (Fin p) ≃ Option (Fin p))
+    (hd : ∀ x y i, d (x * y) i = d x i * d y (π x i))
+    (last : Fin p) (hT : ∀ i, d (ι T) (some i) = if i = last then T else 1)
+    (ξ : H → R) (hξ : ∀ x y, ξ (x * y) = ξ x + ξ y) (x : G) :
+    ξ (d x none) + (∑ i, ξ (d x (some i))) = (ξ (d (ι T) none) + ξ T) * φ x := by
+  let F (z : G) := ∑ i, ξ (d z i)
+  have hadd (y z : G) : F (y * z) = F y + F z := by
+    simp only [F, hd, hξ, Finset.sum_add_distrib]
+    exact congrArg (fun r => _ + r) (Equiv.sum_comp (π y) (fun i => ξ (d z i)))
+  have hone : ξ 1 = 0 := by simpa using (hξ 1 1).symm
+  have he (i : Fin p) : ξ (d (ι T) (some i)) = if i = last then ξ T else 0 := by
+    rw [hT]; split <;> simp [hone]
+  have hFT : F (ι T) = ξ (d (ι T) none) + ξ T := by
+    unfold F
+    rw [Fintype.sum_option]
+    simp [he]
+  let f (z : G) := F z - F (ι T) * φ z
+  have hmul (y z : G) : f (y * z) = f y + f z := by
+    simp only [f, hadd, hφ, mul_add]
+    abel
+  have hf1 : f 1 = 0 := by simpa using (hmul 1 1).symm
+  have hx : x ∈ Subgroup.closure {y : G | y = ι T ∨ y * y = 1} := by
+    rw [hgen]; exact Subgroup.mem_top x
+  have hh : f x = 0 := by
+    induction hx using Subgroup.closure_induction with
+    | mem y hy =>
+      rcases hy with rfl | hy
+      · simp [f, hnorm]
+      · apply h2
+        rw [← hmul, hy, hf1]
+    | one => exact hf1
+    | mul y z _ _ hy hz => rw [hmul, hy, hz, add_zero]
+    | inv y _ hy =>
+      have h := hmul y y⁻¹
+      rwa [mul_inv_cancel, hf1, hy, zero_add, eq_comm] at h
+  change F x - F (ι T) * φ x = 0 at hh
+  rw [hFT] at hh
+  simpa only [F, Fintype.sum_option] using (sub_eq_zero.mp hh)
+
+/-- The traceless matrix sends the translation to the conjugate of
+its `p`-th power by the lower unipotent at tame level two. -/
+theorem transfer_Wp_translation (s : ℤ) :
+    let p := 2 * s - 1
+    let W : Matrix (Fin 2) (Fin 2) ℤ := !![p, -s; 2*p, -p]
+    W * !![1, 1; 0, 1] = !![1, 0; 2, 1] * !![1, p; 0, 1] * !![1, 0; -2, 1] * W := by
+  intro p W
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [W, p, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+/-- The transfer identity implies `U v = v ↔ W v = -v` as soon as
+`p-1` is regular. Here `f` is evaluation at the translation. -/
+theorem transfer_spectral_equivalence
+    {R X : Type*} [CommRing R] [AddCommGroup X] [Module R X]
+    (p : R) (hp : ∀ t : R, (p - 1) * t = 0 → t = 0)
+    (U W : X →ₗ[R] X) (f : X →ₗ[R] R) (φ : X)
+    (hW : ∀ x, W (W x) = x) (hφ : f φ = 1) (hWp : f (W φ) = p)
+    (htr : ∀ x, W x + U x = f (W x + x) • φ) (v : X) :
+    U v = v ↔ W v = -v := by
+  constructor
+  · intro hu
+    have he := htr v
+    rw [hu] at he
+    have hs : W (W v + v) = W v + v := by rw [map_add, hW, add_comm]
+    have ht : f (W v + v) = 0 := by
+      apply hp
+      rw [he, map_smul, hφ, smul_eq_mul, mul_one]
+      have h := congrArg f hs
+      rw [he, map_smul, map_smul, map_smul, hWp, hφ, smul_eq_mul, smul_eq_mul, mul_one] at h
+      rw [sub_mul, one_mul, mul_comm, h, sub_self]
+    rw [ht, zero_smul] at he
+    exact eq_neg_of_add_eq_zero_left he
+  · intro hw
+    have he := htr v
+    rw [hw, neg_add_cancel, map_zero, zero_smul] at he
+    exact neg_add_eq_zero.mp he |>.symm
+
+/-- If a defect in the lattice `L` is in the image of `1-U` over the
+field, the explicit preimage `(W v + v)/2` belongs to `L`. This uses
+only the integrality of `1/2` and `1/(1-p)` in the subring `O`. -/
+theorem transfer_defect_saturation
+    {K X : Type*} [Field K] [AddCommGroup X] [Module K X]
+    (O : Subring K) (L : Submodule O X) (p : K)
+    (hp : p ≠ 1) (h2 : (2 : K) ≠ 0)
+    (hpinv : (1 - p)⁻¹ ∈ O) (hhalf : (2 : K)⁻¹ ∈ O)
+    (U W : X →ₗ[K] X) (f : X →ₗ[K] K) (φ : X)
+    (hW : ∀ x, W (W x) = x) (hWp : f (W φ) = p)
+    (htr : ∀ x, W x + U x = f (W x + x) • φ)
+    (hWL : ∀ x ∈ L, W x ∈ L) (hfL : ∀ x ∈ L, f x ∈ O) (hφL : φ ∈ L)
+    (b v : X) (hb : b ∈ L) (hv : b = v - U v) :
+    let w := (2 : K)⁻¹ • (W v + v)
+    w ∈ L ∧ b = w - U w := by
+  intro w
+  let t := f (W v + v)
+  have hb' : b = (W v + v) - t • φ := by
+    unfold t
+    rw [hv, ← htr]
+    abel
+  have ht : f (W b) = (1 - p) * t := by
+    rw [hb', map_sub, map_smul, map_add, hW, add_comm v, map_sub, map_smul,
+      hWp, smul_eq_mul]
+    change t - t * p = _
+    ring
+  have hto : t ∈ O := by
+    have h := O.mul_mem hpinv (hfL _ (hWL b hb))
+    rwa [ht, inv_mul_cancel_left₀ (sub_ne_zero.mpr hp.symm)] at h
+  have hsum : W v + v ∈ L := by
+    rw [← sub_add_cancel (W v + v) (t • φ), ← hb']
+    exact L.add_mem hb (L.smul_mem (⟨t, hto⟩ : O) hφL)
+  refine ⟨L.smul_mem (⟨(2 : K)⁻¹, hhalf⟩ : O) hsum, ?_⟩
+  have hw : W w + w = W v + v := by
+    unfold w
+    rw [map_smul, map_add, hW, add_comm v, ← two_smul K,
+      smul_smul, mul_inv_cancel₀ h2, one_smul]
+  rw [hb', ← hw]
+  change W w + w - f (W v + v) • φ = _
+  rw [← hw, ← htr]
+  abel
+
+end Transfer
 
 /-! ## 3. Universal Two-Chart Automorphy Cancellation & Teichmüller Central Extension -/
 

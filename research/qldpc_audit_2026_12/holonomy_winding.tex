@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calH}{\mathcal H}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\title{Winding probabilities on flat quotients\\and two-layer gates on quantum codes}
+\author{Mihai Cvasnievschi, project director\\
+\small Mathematical derivation and verification assisted by OpenAI models}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider independent bond percolation on large flat quotients of
+the cubic lattice in dimension $d\ge2$. For a fixed subcritical
+probability we estimate the probability of an open loop with
+nonzero image under a prescribed homology map. The exponential
+rate $\lambda$ is the shortest detected length in the inverse
+correlation norm. If $f$ is the largest fixed-space dimension of
+a minimizing linear holonomy, the probability is of order
+$R^{(f-1)/2}\exp(-R\lambda)$ at linear scale $R$.
+We prove the lower bound inside an embedded tube by a
+second-moment estimate for connections across a cut.
+In three dimensions we apply the result to two quantum codes
+with identical lengths, distances and logical cubic gates.
+A change of the reflecting periods reduces the probability of
+an uncorrectable independent erasure by a factor of order
+$\sqrt R$ at each fixed subcritical probability. For the
+centered code the minimum depth under cube locality is three,
+but minimizing the number of gates requires four layers.
+For independent flagged phase faults
+on the gates the ratio of failure probabilities of two
+specified schedules decreases exponentially with the distance
+for fault probabilities up to $1/200$. We also determine
+the least length at depth two among flat cubical quotients
+realizing this triple cup product. With $d_Z\ge 2r$ and
+$d_X\ge2r^2$ the minimum is $6r^3$ qubits per block at
+even $r$ and $6r^3+6r$ at odd $r$. We give finite resource
+bounds at three common failure targets.
+\end{abstract}
+
+\section{Which loops survive a quotient?}
+
+On a three-dimensional torus a path that winds once can start
+anywhere. On a reflected quotient an equally short path can
+start near a smaller set. This distinction survives random
+detours of the path. Our main result quantifies it for the
+event that some open loop is detected in homology. We work
+at fixed bond probability as the volume grows. Counting only
+the shortest loops answers a different question, about the
+first coefficient as the probability tends to zero at fixed
+volume.
+
+Fix $d\ge2$. Let $\Gamma$ be a discrete cocompact group of Euclidean
+isometries of $\R^d$ acting freely. Suppose every
+$g(x)=A_gx+b_g$ has signed permutation linear part.
+The translation lattice has finite index. Fix a nonzero
+homomorphism $\chi:\Gamma\to H$ to an abelian group. We say
+that $g$ is detected if $\chi(g)\ne0$. Taking for $\chi$ the
+map to $H_1(\R^d/\Gamma;\F)$ detects all nonzero binary
+homology classes when this group is nontrivial.
+
+For $R\to\infty$ along a sequence, let
+$S_R x=L_Rx+c_R$ with $L_R=RI+O(1)$ commuting with the
+linear parts. Assume each $g_R=S_RgS_R^{-1}$ preserves $\Z^d$.
+Allowing a bounded change of the periods includes the rounding
+in our examples. Put $M_R=\R^d/\Gamma_R$ for
+$\Gamma_R=S_R\Gamma S_R^{-1}$, with the quotient unit
+cubulation. Keep each edge independently with probability
+$p$. Write $W_R$ for the event that the retained edges contain
+a closed walk lifting from some $x$ to $g_R x$ for a detected
+$g$. The choice of lift conjugates $g$, which preserves
+detection.
+
+Fix $0<p<p_c^{\rm bond}(\Z^d)$. Let $\xi$ be the inverse
+correlation norm of infinite-lattice bond percolation at $p$.
+Write $V_g=\ker(I-A_g)$, let $v_g$ be the orthogonal projection
+of $b_g$ to $V_g$, and put
+\[
+  \lambda=\min_{\chi(g)\ne0}\xi(v_g),\qquad
+  f=\max_{\substack{\chi(g)\ne0\\\xi(v_g)=\lambda}}\dim V_g.
+\]
+\begin{theorem}\label{thm:wrap}
+For all sufficiently large $R$,
+\[
+                 \Prob_p(W_R)\asymp
+                    R^{(f-1)/2} e^{-R\lambda}.
+\]
+The two positive comparison constants may depend on $p$, the
+group, the homomorphism and the bound on $L_R-RI$.
+\end{theorem}
+
+For example, on the ordinary cubic torus of side $R$, with
+$\chi$ reduction modulo two of the winding vector,
+$f=d$ and $\lambda=\xi(e_1)$. A reflection in one transverse
+coordinate lowers the power by $1/2$ if all minimizing
+elements reflect and their remaining linear action is trivial.
+The cost of displacement away from an axis is quadratic.
+Accordingly only a width of order $\sqrt R$ in the reflecting
+coordinate contributes appreciably to the rooted count.
+
+\paragraph{Prior results and scope.}
+For the ordinary discrete torus,
+\href{https://arxiv.org/pdf/2011.11903\#page=5}{Duncan, Kahle
+and Schweinhart, Theorem~2} identify the threshold for the
+appearance of essential cycles and the surjectivity of the
+homology map, with exponential estimates off criticality.
+For graph covers compare the threshold result of
+\href{https://arxiv.org/pdf/2011.02603\#page=10}{Woolls and
+Pryadko, Theorem~8}. Here we keep track of the homomorphism
+detecting a loop and estimate both its rate and its polynomial
+factor on a flat quotient. Theorem~\ref{thm:super} gives the
+surface-order exponent for failure of surjectivity above the
+threshold. We do not obtain a limiting multiplicative constant.
+
+\paragraph{Two grids with 48 qubits.}
+The same holonomy also affects the cost of a logical gate.
+Put a qubit on each edge in dimension three. The logical
+operation on three blocks will be the sign given by the
+integrated binary triple cup product $T$ of a reflected
+circle bundle. Each physical gate reads one edge from each
+block, with all three edges in a common cube.
+Two grids below have 48 data qubits per block, distances
+$(d_Z,d_X)=(4,8)$, three logical qubits and the same $T$.
+One needs three layers even after varying the physical list
+of gates. The other admits two. In both cases each trip
+around a reflecting period exchanges the horizontal axes.
+The difference is whether one can detect that exchange from
+the shift of a single height coordinate.
+
+This distinction persists at large distance.
+Theorems~\ref{thm:glide-length} and~\ref{thm:two}, together
+with Lemma~\ref{lem:flat-type}, give the following minimum
+lengths for flat cubical edge codes realizing $T$ by their
+triple cup product, at $d_Z\ge2r$, $d_X\ge2r^2$, $r\ge2$.
+\[
+ \begin{array}{c|cc}
+     &\text{no depth restriction}&\text{at most two layers}\\ \hline
+   r\text{ even}&6r^3&6r^3\\
+   r\text{ odd} &6r^3&6r^3+6r
+ \end{array}
+\]
+The lower bound for two layers requires controlling arbitrary
+physical representatives. We lift the gate equations to a
+cover of odd degree and use three different rounding maps
+back to the original grid. This forces six local parities.
+The two-layer capacity then forces a rigid pattern on each
+cube, reducing the coloring question to a character on the
+period lattice. The minimizing grid for odd $r$ is unique
+up to grid isometry (Corollary~\ref{cor:odd-unique}).
+
+\paragraph{Which comparison to use.}
+Changing the reflecting periods can suppress rare erasure
+events even with the distances fixed
+(Theorem~\ref{thm:codes}). Compressing the grid can also
+increase the probability of winding by an exponential
+factor (Section~\ref{sec:glide}). For gates, minimizing the
+number of layers and minimizing the number of triples can
+give incompatible requirements on the same grid
+(Theorem~\ref{thm:local-gate-cost}). Theorem~\ref{thm:cyclic-cost}
+reduces the count on the cyclic grid by moving its extra
+gates to two short paths. Section~\ref{sec:two-cost} compares
+four implementations at three common failure targets under
+flagged phase faults. The preferred grid depends on the
+target. Theorem~\ref{thm:logical-spectrum} distinguishes $T$
+from the ordinary toric operation even under separate
+unitaries on the three registers.
+
+\input{winding_upper}
+
+\input{winding_lower}
+
+\input{winding_full}
+
+\input{reflected_codes}
+
+\input{grid_minimum}
+
+\input{finite_erasure}
+
+\input{grid_tensor}
+
+\input{optimal_gates}
+
+\input{optimal_separation}
+
+\input{flagged_phase}
+
+\input{target_resources}
+
+\input{glide}
+\input{flat_types}
+\input{glide_exception}
+
+\input{depth_two}
+\input{odd_uniqueness}
+\input{extra_distance}
+
+\input{cyclic_cost}
+
+\input{two_cost}
+
+\input{logical_spectrum}
+
+\section{Reproducible checks and limitations}
+
+Run the finite checks in the source directory with Python 3.10 or later.
+All checks remain active with \texttt{-O}.
+\begin{verbatim}
+python3 -B twisted.py
+python3 -B verify_schedules.py
+python3 -B verify_winding.py
+python3 -B verify_separation.py
+python3 -B verify_target.py
+python3 -B verify_glide.py
+python3 -B verify_exception.py
+python3 -B verify_depth_two.py
+python3 -B verify_cyclic_cost.py
+\end{verbatim}
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$D$ & $n$ & $d_X$ & cyclic $A$ & centered $A$ &
+depth three & minimum count\\
+\midrule
+4 & 96  & 8  & 56   & 24 & 240 & 216\\
+6 & 324 & 18 & 288  & 54 & 756 & 684\\
+8 & 768 & 32 & 2272 & 96 & 1728 & 1584\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $A$ counts uncorrectable erasure sets of size $D$. The
+last two columns give physical CCZ counts on three centered
+blocks. The table counts data qubits per block. The cyclic
+implementation with the ordinary reflected diagonal has
+$9m$ gates, respectively $288,972,2304$.
+
+The first script builds the checks and the gate tensor and
+independently counts short simple cycles by depth-first search.
+It also tests the odd-fiber variant of the cyclic construction
+described in the research notes. The second script checks the
+layer assignments, the full trilinear descent test and the
+two local rewrites on all $128^3$ triples of cube coboundaries.
+Both scripts check the incidences used in
+Theorem~\ref{thm:phase}. The third checks all $49\,227$
+planar Hermite bases of index $D^2/2$ for the even sizes
+$4\le D\le64$, finding one minimizer per size among the
+two types of reflection and three nonzero characters. It
+also verifies the two Schmidt spectra and the numerical
+inequalities of Theorem~\ref{thm:finite} in rational arithmetic.
+The fourth exhausts the local six-gate patterns in
+Section~\ref{sec:gate-separation}. The fifth checks the finite
+resource comparison by integer walk counts and rational bounds.
+The next two scripts test the glide construction and classify
+the minimum patterns on its smallest grid. The eighth checks
+the two-layer codes through $D=14$, including the two distances,
+gate action, colors and independent walk counts. It also
+enumerates $137\,706$ possible bases at odd half-distances
+through $D=102$ in the range of the length bound. The last
+verifies the smaller cyclic circuit up to $D=12$.
+The all-size arguments rely on the proofs in the text.
+
+The erasure comparison concerns an idle block with known loss
+locations. The circuit comparison covers only flagged phase
+faults and assumes the indicated triples can be executed
+directly. A comparison of total resources per successful
+operation would need a common target error probability and
+costs for routing, basis preparation, repeated checks,
+decoding and recovery.
+
+\end{document}

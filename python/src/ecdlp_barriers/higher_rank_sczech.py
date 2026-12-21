@@ -1,16 +1,8 @@
-"""Higher-Rank Universal Infinitesimal-Flag Elliptic SL_3(O_K) 2-Cocycle Engine (Paper 06).
+"""Infinitesimal-flag elliptic SL_3(O_K) 2-cocycles for Paper 06.
 
-Self-contained implementation (standard library + mpmath only, zero sympy dependency):
-  - Exact quadratic-field arithmetic over Q(omega) (E_1: y^2 = x^3 + 1) and Q(i) (E_{-4}: y^2 = x^3 - x).
-  - Pointwise formal-Laurent infinitesimal-flag 2-cocycle kernel K_eps(M_0, M_1, M_2; m) in K,
-    satisfying the exact 4-term Plucker cocycle identity and SL_3(O_K)-equivariance at EVERY
-    m in O_K^3 \\ {0} (including all singular hyperplanes and lines).
-  - Exact stratified evaluation of the elliptic SL_3(O_K) 2-cocycle Psi^(3)(M_0, M_1, M_2; x)
-    via Kronecker-Eisenstein functions S_1, S_2, S_3 and exact integer column HNF.
-  - Complex 2D Projective Shintani Telescoping verifier (including interior singular covectors),
-    toral H^2 pairing P_x(A, B), bilinearity, conjugation invariance, and exact closed-form
-    degree-6 signature-(0,3) critical Hecke L-value verification across both base-change and
-    irreducible non-base-change GL_3/K fields (plus central vanishing at Pbar_19).
+The pointwise Laurent kernel, partial fractions and finite Shintani sums use
+exact arithmetic in Q(omega) or Q(i). Kronecker-Eisenstein functions, torus
+pairings and comparisons with period formulas use mpmath approximations.
 """
 from __future__ import annotations
 
@@ -117,8 +109,8 @@ class QuadField:
 
     def divmod_int(self, x: QF, d: QF) -> tuple[QF, QF]:
         q_exact = x / d
-        qa = round(float(q_exact.a))
-        qb = round(float(q_exact.b))
+        qa = round(q_exact.a)
+        qb = round(q_exact.b)
         best_q, best_r, best_n = None, None, None
         for da in (-1, 0, 1):
             for db in (-1, 0, 1):
@@ -215,18 +207,23 @@ class EllipticSL3Cocycle:
         if kind == "zi":
             self.Omega = mp.sqrt(self.e1_raw)
         else:
+            # Complex lattice scaling for y^2 = x^3 + 1. The comparisons
+            # below use only its sixth power, independent of the branch.
             self.Omega = (-(self.e1_raw**3)) ** (mp.mpf(1) / 6)
 
     def F_funcs(self, z):
-        """Return (F1, F2, F3) where S_k(z) = sum'_{w in O_K} e^{B(wbar z - w zbar)} / w^k = -F_k(z)."""
+        """Approximate F_k(z) = -S_k(z) for k = 1, 2, 3 away from lattice poles."""
         mp.mp.dps = self.dps
         z = mp.mpc(z)
         b = mp.im(z) / self.A_area
         a = mp.re(z) - b * mp.re(self.tau)
         da = a - mp.nint(a)
         db = b - mp.nint(b)
-        if abs(da) < mp.mpf("1e-22") and abs(db) < mp.mpf("1e-22"):
-            raise ZeroDivisionError("Hit lattice pole in F_funcs")
+        # Allow for rounding in the conversion to lattice coordinates.
+        tol_a = 16 * mp.eps * max(1, abs(a), abs(b * mp.re(self.tau)))
+        tol_b = 16 * mp.eps * max(1, abs(b))
+        if abs(da) <= tol_a and abs(db) <= tol_b:
+            raise ZeroDivisionError("Cannot resolve z from a lattice pole at this precision")
         z_red = da + db * self.tau
         w = mp.pi * z_red
         t0 = mp.jtheta(1, w, self.q_half, 0)
@@ -433,6 +430,7 @@ class EllipticSL3Cocycle:
         return self._ct_eps_rat(num_poly, p_eps[0], p_eps[1], p_eps[2])
 
     def _solve_qf(self, A, b):
+        """Solve an exact linear system, setting free variables to zero."""
         Z, O = self.qf.ZERO, self.qf.ONE
         m, n = len(A), len(A[0])
         M = [list(A[i]) + [b[i]] for i in range(m)]
@@ -453,12 +451,15 @@ class EllipticSL3Cocycle:
             r += 1
             if r == m:
                 break
+        # All nonpivot rows have zero left-hand side after elimination.
+        if any(row[n] for row in M[r:]):
+            raise ValueError("Inconsistent linear system over the quadratic field")
         x = [Z] * n
         for row_idx, col_idx in enumerate(pivots):
             x[col_idx] = M[row_idx][n]
         return x
 
-    # --- Exact Stratum Evaluators ---
+    # --- Numerical stratum evaluations with exact torsion representatives ---
     def eval_1D(self, pu, x):
         p_prim = self.primitive_line(pu)
         z = sum(p_prim[i].conj().to_mp() * x[i] for i in range(3))
@@ -514,7 +515,7 @@ class EllipticSL3Cocycle:
         return det_W.to_mp() * acc / N_D
 
     def psi3(self, M0, M1, M2, x):
-        """Evaluate the universal infinitesimal-flag elliptic SL_3(O_K) 2-cocycle Psi^(3)."""
+        """Numerically evaluate the infinitesimal-flag cocycle at a nonresonant x."""
         mp.mp.dps = self.dps
         Z, O = self.qf.ZERO, self.qf.ONE
         Mbars = [[[M[i][j].conj() for j in range(3)] for i in range(3)] for M in (M0, M1, M2)]
@@ -564,17 +565,23 @@ class EllipticSL3Cocycle:
                 for j in range(len(factors)):
                     if i != j:
                         basis_meta.append(("21", factors[i], factors[j]))
-            n_b = len(basis_meta)
+            # With k first columns along pv, the denominator starts in
+            # degree k in epsilon. The determinant starts in degree >= k-1,
+            # so the constant term can add at most one extra pole. When
+            # r=1 even the degree k-1 determinant vanishes: the projected
+            # leading columns are proportional. Each pole thus has order
+            # <= 3. Clearing all r cubes leaves a homogeneous polynomial
+            # of degree 3r-3 in the plane variables. Thus 3r-2 distinct
+            # nonpole slopes suffice to certify the partial fractions.
+            # Each factor excludes at most one point of the form (t, 1).
+            r = len(factors)
             pts = []
-            for p1 in range(-10, 11):
-                for p2 in range(1, 11):
-                    qp1, qp2 = self.qf.el(p1), self.qf.el(p2)
-                    if all((a * qp1 + b * qp2) for a, b in factors):
-                        pts.append((qp1, qp2))
-                    if len(pts) >= n_b + 6:
-                        break
-                if len(pts) >= n_b + 6:
-                    break
+            for slope in range(4*r + 2):
+                t = self.qf.el(slope)
+                if all(a*t + b for a, b in factors):
+                    pts.append((t, O))
+            if len(pts) < 3*r - 2:
+                raise AssertionError("Too few nonpole slopes to certify the partial fractions")
             A_mat, b_vec = [], []
             for p1, p2 in pts:
                 row = []
@@ -634,13 +641,13 @@ class EllipticSL3Cocycle:
         return total
 
     def torus_pairing(self, A, B, x):
-        """Evaluate the H^2 torus pairing P_x(A, B) = Psi^(3)(I, A, AB; x) - Psi^(3)(I, B, AB; x)."""
+        """Approximate the H^2 pairing P_x(A, B) for commuting A, B fixing x."""
         AB = self.mat_mul3(A, B)
         return self.psi3(self.I3(), A, AB, x) - self.psi3(self.I3(), B, AB, x)
 
 
 def certify_paper06_cocycle_and_pairings(dps: int = 25) -> dict:
-    """Run deterministic Paper 06 certification across SL_3(Z[w]) and SL_3(Z[i])."""
+    """Report numerical residuals for Paper 06 over Z[omega] and Z[i]."""
     results: dict = {"dps": dps}
 
     # 1. Generic, degenerate, and equivariance 4-term cocycle checks on BOTH Z[w] and Z[i]
@@ -685,35 +692,28 @@ def certify_paper06_cocycle_and_pairings(dps: int = 25) -> dict:
         }
     results["cocycle_checks"] = cocycle_checks
 
-    # 2. Certified torus pairings & exact algebraic Omega-power closed forms (all 5 fields!)
+    # 2. Four numerical pairings on three cubic fields.
     eng_w = EllipticSL3Cocycle("zw", dps=dps)
     Zw, Ow, Ww = eng_w.qf.ZERO, eng_w.qf.ONE, eng_w.qf.TAU
 
     # 2a. Non-abelian S_3 over Q(w): f(t) = t^3 + 2w t^2 + (-2-w) t - 1, ramified pi_7 = 2 - w
     C_na = [[Zw, Zw, Ow], [Ow, Zw, eng_w.qf.el(2, 1)], [Zw, Ow, eng_w.qf.el(0, -2)]]
     U2_na = [[(eng_w.qf.el(-1, 1) if i == j else Zw) + C_na[i][j] for j in range(3)] for i in range(3)]
-    # Eigenvector mod (2-w): v = (1, -2, 1), A = C_na, B = U2_na^3? Wait: U2_na = 2*I mod (2-w), so U2_na^3 = I mod (2-w).
-    # Note: in our 25-digit lock we used B = U2_na^3? Check: earlier we used B = U2_na with eigenval 2? No, 2 is a 3rd root of 1 mod 7, wait:
-    # Let's check what fixes v/(2-w) mod Z[w]^3: C_na v = v mod (2-w) and U2_na^3 v = 8 v = v mod (2-w)!
-    # Wait: even simpler, (w * U2_na) has eigenvalue 2*2 = 4, (w^2 * U2_na) has eigenvalue 4*2 = 8 = 1 mod (2-w)!!
-    # Let's use B_na = w^2 * U2_na (det = w^6 = 1, eigenvalue 1 mod pi_7 — TINY determinant!!)!
+    # On v = (1, -2, 1) modulo (2-w), C acts by 1 and U2 by 2.
+    # Multiplication by w^2 fixes the latter eigenvalue to 1 without changing the norm.
     w2 = eng_w.qf.el(-1, -1)
     B_na = [[w2 * U2_na[i][j] for j in range(3)] for i in range(3)]
     assert eng_w.det3(C_na) == Ow and eng_w.det3(B_na) == Ow
     pi7 = eng_w.qf.el(2, -1)
     x_na = [(eng_w.qf.el(c) / pi7).to_mp() for c in (1, -2, 1)]
     P_na_7 = eng_w.torus_pairing(C_na, B_na, x_na)
-    # Exact closed form check: (P_na_7 / Omega^3)^2 = (-7) * disc_bar * 12*sqrt(-3) / (49 * (3+w)^3 * (-9-w))
-    # Since disc_bar = (3+w)^2 * (-9-w), (-7) * disc_bar * 12*sqrt(-3) / (49*(3+w)^3*(-9-w)) = -12*sqrt(-3) / (7 * (3+w))!
-    # Wait: let's check P_na_7^2 / Omega^6 directly!
+    # The predicted ratio is -12 sqrt(-3) / (7 (3+w)) for this embedding.
     w_mp = eng_w.tau
     z_na_sq = (P_na_7**2) / (eng_w.Omega**6)
-    # Expected: -12 * sqrt(-3) / (7 * (3 + w)) or its conjugate (check both since disc_bar uses wbar!)
-    rhs_na_sq = (-12 * mp.mpc(0, mp.sqrt(3))) / (7 * (3 + mp.conj(w_mp)))
-    rhs_na_sq_alt = (-12 * mp.mpc(0, mp.sqrt(3))) / (7 * (3 + w_mp))
-    err_na = min(abs(z_na_sq - rhs_na_sq), abs(z_na_sq + rhs_na_sq), abs(z_na_sq - rhs_na_sq_alt), abs(z_na_sq + rhs_na_sq_alt))
+    rhs_na_sq = (-12 * mp.mpc(0, mp.sqrt(3))) / (7 * (3 + w_mp))
+    err_na = abs(z_na_sq - rhs_na_sq)
 
-    # 2b. Analytic rank >= 1 central vanishing on L_nonab at unramified split prime pi_19 = 3 - 2w!
+    # 2b. Near-zero numerical pairing at the unramified prime pi_19 = 3 - 2w.
     # Mod (3-2w): w = 11 mod 19, root r = 16, u = (-1 + w + r) = 7 mod 19.
     # Since w*u = 77 = 1 (mod 19) and w^2*r^3 = 7*11 = 1 (mod 19),
     # A19 = w^2 * C_na^3 and B19 = w * U2_na both fix v / (3 - 2w) mod Z[w]^3!
@@ -725,13 +725,13 @@ def certify_paper06_cocycle_and_pairings(dps: int = 25) -> dict:
     B19 = [[Ww * c for c in row] for row in U2_na]
     P_vanish_19 = eng_w.torus_pairing(A19, B19, x_19)
 
-    # 2c. Gaussian S_3 fields over Q(i): L_G (ramified at 2+i) AND L_{G,unram} (non-base-change GL_3/Q(i))!
+    # 2c. The Gaussian cubic L_G is ramified at 2+i.
     eng_i = EllipticSL3Cocycle("zi", dps=dps)
     Zi, Oi, Ii = eng_i.qf.ZERO, eng_i.qf.ONE, eng_i.qf.TAU
 
     # L_G: t^3 - i t^2 + (1 - i) t - 1 = 0 => t^3 = 1 + (-1 + i) t + i t^2
     C_g = [[Zi, Zi, Oi], [Oi, Zi, eng_i.qf.el(-1, 1)], [Zi, Oi, Ii]]
-    # Exact rank-2 norm-1 unit U2_g = -1 - i*t (det = 1, eig = -1 - i = -4 = 1 mod (2+i)!)
+    # U2_g = -1 - i*t has determinant 1 and acts by 1 on the chosen eigenvector.
     U2_g = [[(-Oi if i == j else Zi) - Ii * C_g[i][j] for j in range(3)] for i in range(3)]
     assert eng_i.det3(U2_g) == Oi
     pi5 = eng_i.qf.el(2, 1)
@@ -739,21 +739,21 @@ def certify_paper06_cocycle_and_pairings(dps: int = 25) -> dict:
     x_lg = [c.to_mp() for c in v_lg]
     P_lg_5 = eng_i.torus_pairing(C_g, U2_g, x_lg)
     z_lg_4 = (P_lg_5**4) / (eng_i.Omega**12)
-    # Exact 24-digit closed form: P_lg_5^4 / Omega^12 == 16(1 - 2i) / 625!
+    # Compare P_lg_5^4 / Omega^12 with 16(1 - 2i) / 625.
     rhs_lg_4 = mp.mpc(16, -32) / 625
     err_lg = abs(z_lg_4 - rhs_lg_4)
 
-    # 2d. Irreducible NON-BASE-CHANGE GL_3/Q(i) S_3 field L_{G,unram} at unramified pi5 = 2+i!
+    # 2d. The Gaussian cubic L_{G,unram} is unramified at 2+i.
     C_un = [[Zi, Zi, Oi], [Oi, Zi, eng_i.qf.el(4, -3)], [Zi, Oi, eng_i.qf.el(-1, -3)]]
     U2_un = [[(eng_i.qf.el(-1, 2) if i == j else Zi) + C_un[i][j] for j in range(3)] for i in range(3)]
     x_un = [(Oi / pi5).to_mp()] * 3
     P_unram_5 = eng_i.torus_pairing(C_un, U2_un, x_un)
     z_un_4 = (P_unram_5**4) / (eng_i.Omega**12)
-    # Expected: P^4 / Omega^12 = 5(-3+4i) * 16i / (2-i)^3 = 5 * (-(2-i)^2) * 16i / (2-i)^3 = -80i/(2-i) = 16(1-2i)!!
+    # Compare P_unram_5^4 / Omega^12 with 16(1 - 2i).
     rhs_un_4 = mp.mpc(16, -32)
     err_unram = abs(z_un_4 - rhs_un_4)
 
-    # 2e. Bilinearity & Conjugation invariance on L_{G,unram} inside Gamma(2+i) < SL_3(Z[i])
+    # 2e. Test bilinearity in the stabilizer and conjugation by X in Gamma(2+i).
     bilin_checks = []
     for (a, b, c, d) in [(1, 0, 0, -1), (1, 1, 0, 1), (1, -1, 1, 1)]:
         At = eng_i.mat_mul3(eng_i.mat_pow3(C_un, a), eng_i.mat_pow3(U2_un, b))
@@ -776,6 +776,8 @@ def certify_paper06_cocycle_and_pairings(dps: int = 25) -> dict:
     V_L = mp.matrix([[roots[i] ** j for j in range(3)] for i in range(3)])
     det_VL = mp.det(V_L)
     V_L_inv = V_L**-1
+    regulator = mp.matrix([[mp.log(abs(r)), mp.log(abs(-1 + wbar + r))] for r in roots[:2]])
+    orientation = mp.sign(mp.det(regulator))
     shintani_audit = {}
     R_vals = [1, 2, 3, 4, 5, 6, 7, 8, 9]
     A_pows = {a: eng_w.mat_pow3(C_na, a) for a in range(-9, 11)}
@@ -811,7 +813,7 @@ def certify_paper06_cocycle_and_pairings(dps: int = 25) -> dict:
                     if sing_grid[(a, b)]:
                         sh += 1
             prod = tot.to_mp() * det_VL * L_prod
-            err = min(abs(prod - 1), abs(prod + 1))
+            err = abs(prod - orientation)
             conv.append({"R": R, "singular_hits": sh, "error": float(err)})
         shintani_audit[label] = conv
 
@@ -829,7 +831,7 @@ def certify_paper06_cocycle_and_pairings(dps: int = 25) -> dict:
             "P_im": float(mp.im(P_lg_5)),
             "z_4_err": float(err_lg),
         },
-        "L_G_unram_zi_nonbasechange_pi5": {
+        "L_G_unram_zi_pi5": {
             "P_re": float(mp.re(P_unram_5)),
             "P_im": float(mp.im(P_unram_5)),
             "z_4_err": float(err_unram),

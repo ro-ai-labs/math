@@ -1,0 +1,327 @@
+\section{Minimum length at depth two}\label{sec:two}
+
+For the same logical operation one can eliminate an entire
+layer. At odd half-distances $r$ there is a small unavoidable
+increase in length. We allow all free cocompact quotients of
+the unit cubic grid in dimension three, with the edge code and
+integrated triple cup product of Section~\ref{sec:diagonal}.
+We require this product to agree with $T$ up to independent
+invertible binary coordinate changes. The physical model is
+that of Theorem~\ref{thm:local-gate-cost}, with one qubit per
+block in each gate and all three underlying edges in a common cube.
+
+\begin{theorem}\label{thm:two}
+Let $D=2r\ge4$, $e=r\bmod 2$ and $N=2r^2+2e$.
+Under $k=3$, $d_Z\ge D$, $d_X\ge D^2/2$, the minimum number of
+data qubits per block for a realization in at most two layers is
+\[
+                            n=3rN .
+\]
+There is a realizing pattern of $2n$ gates in two full
+layers, with $d_Z=D$ and $d_X=N+e$. For even $r$ this
+length also attains the unrestricted minimum in this class.
+\end{theorem}
+
+\subsection{The construction}
+Use $(s,u,z)=(x+y,x-y,z)$ and fiber generator
+$U=(r,-r,0)$ in the original coordinates. On $(s,z)$ take
+the periods
+\[
+                 P=(r+e,e-r),\qquad Q=(r-e,r+e).
+\]
+Lift each to act on $u$ by $(-1)^\sigma u$, where
+$\sigma(P)=e$ and $\sigma(Q)=1$. Both $s$ displacements
+are even, so these maps preserve the grid. They commute,
+give the section $u=0$ and act on $U$ by the prescribed
+signs. As in Theorem~\ref{thm:glide}, this gives $k=3$
+and the tensor $T$. The base index is $N$ and the number
+of vertices is $rN$.
+
+In coordinates $(s+z,s-z)$ the periods have columns
+$(2e,2r),(2r,-2e)$. The maximum norm of a nonzero combination
+is at least $2r$. Indeed this holds for each column, and
+any other combination has Euclidean norm at least
+$2\sqrt{2(r^2+e^2)}$. Thus nonzero base periods cost at
+least $D$ steps. The fiber realizes $d_Z=D$.
+
+\paragraph{The other distance.}
+Use the translation double cover, where $u$ is well defined
+modulo $2r$. We construct one walk from each of its $2rN$
+vertices, closing downstairs and pairing to one with the
+given nonzero class. Each lifted edge occurs at most $r$ times,
+so the weight downstairs is at least $N$.
+
+If the class detects $U$, use $r$ positive $x$ steps and $r$
+negative $y$ steps. For even $r$ also test the translation $P$,
+with displacement $(r/2,r/2,-r)$ in the original coordinates.
+For odd $r$ test instead $P+Q$, with displacement $(r,r,2)$.
+For a detected translation, take all translates of a fixed
+shortest word. At each step the starts are permuted, so the
+load on a lifted edge is at most the number of steps along its
+axis, at most $r$.
+
+If neither translation is detected, the class detects the
+reflecting generator $Q$ for even $r$ or $P$ for odd $r$.
+Write its period as $(S,Z_0)$, so $S=r+e$ and $|Z_0|\le r$.
+From each start use $Z_0$ signed vertical steps followed by
+$j$ positive $x$ steps and $S-j$ positive $y$ steps, where
+\[
+              e\le j<r+e,\qquad j\equiv S/2-u\bmod r .
+\]
+The end has transverse coordinate $-u\bmod 2r$ as required.
+At horizontal step $t$ starting with $t=0$, a path still
+taking $x$ steps has transverse coordinate $u+t$. A path
+taking $y$ steps has coordinate $S-u-t\bmod 2r$. Each formula
+is injective for its direction, and the base position recovers
+the initial base position in the double cover. Both $j$ and
+$S-j$ are at most $r$. In the odd case no $y$ step occurs at
+$t=0$ and no $x$ step occurs at $t=r$. Thus the load bound
+holds also for the extra horizontal step.
+
+\paragraph{Two colors.}
+Use the six positive paths on each cube. At a lifted cube
+of origin $(x,y,z)$ color a path by its permutation parity
+plus
+\[
+      \left\lfloor\frac{x+y+z}{g}\right\rfloor\bmod 2,
+       \qquad
+       g=\begin{cases}2r&e=0,\\2&e=1.\end{cases}
+\]
+The shift of $s+z$ divided by $g$ on a period has parity
+$\sigma$. This cancels exactly the change in permutation
+parity, so the color descends. All conflicts reverse color by
+the description in Theorem~\ref{thm:glide}. This proves the
+upper bound.
+
+\paragraph{One layer is impossible even without the cube restriction.}
+Suppose a nonempty matching of gates preserves the three
+codespaces. Choose a vertex in the first block incident
+to a used edge. Its coboundary selects $l$ gates, $1\le l\le6$.
+The restrictions of the cocycles in the other two blocks
+to their respective $l$ edges are orthogonal subspaces of
+$\F^l$ by trilinear descent. In either block, even the
+vertex coboundaries restricted to those edges have rank
+at least $1+\lceil\log_2 l\rceil$. Indeed the corresponding
+incidence columns are distinct, nonzero, and no three sum
+to zero. Any loop of length at most three would lift to
+a closed walk on the ordinary grid by the displacement
+bound, excluding triangles, parallel edges and self-loops.
+Thus the columns are disjoint from their translate by any
+one column, giving $2l\le2^{\mathrm{rank}}$. The two ranks
+sum to more than $l$ for $1\le l\le6$, a contradiction.
+
+\subsection{Local constraints on an arbitrary implementation}
+
+By Lemma~\ref{lem:flat-type} and Theorem~\ref{thm:glide-length}
+the lower bound follows already for even $r$. A sign change
+of one axis would require at least $3D^3/2$ qubits by
+Theorem~\ref{thm:minimum}. We study an exchange of $x,y$
+and assume $D\ge6$ for the rest of the lower bound. Keep
+the notation $a,\Lambda$ of Theorem~\ref{thm:glide-length}.
+Write $\sigma:\Lambda\to\F$ for the exchange character.
+
+\begin{lemma}\label{lem:cover-parity}
+For each cube and each of the six assignments of distinct
+directions to the slots, the number of such gates is odd.
+\end{lemma}
+\begin{proof}
+For each gate choose a containing cube and lift the pattern
+by repeating it on every lift of each cube. First we verify
+that trilinear descent still holds on finite covers.
+
+Consider the vertex star upstairs, including all cubes that
+contain the vertex. Its vertices lie in a box of side two.
+Any identification in this box requires a nontrivial deck
+displacement of $\ell^1$ length at most six. All such
+displacements have length at least $D$ by the bounds on the
+base and fiber in Theorem~\ref{thm:glide-length}. Thus the
+only possible coincidence is between opposite corners at
+$D=6$. The two horizontal displacements must have the same
+sign, since otherwise the base displacement has length two.
+Up to sign the base vector must be $(4,2)$ or $(4,-2)$.
+At most one of these occurs since their difference has
+length four. Hence there is at most one pair of identified
+vertices, and its base displacement is primitive in $\Lambda$.
+
+Any cocycle on this box is the gradient of a vertex potential.
+It is the restriction of a cocycle downstairs. Indeed, if
+the two identified vertices have different values, first
+subtract the lift of a base cocycle pairing to one with the
+primitive displacement. Its potential on the box has just
+that difference. The adjusted potential descends on the
+vertices of the box and extends arbitrarily to all vertices
+downstairs. Take its coboundary and add back the base cocycle.
+This also handles a box with no identifications by omitting
+the adjustment.
+
+Consequently the test with a vertex coboundary and two
+cocycles lifts. All contributing gates lie in that box,
+and each contributing gate downstairs lifts uniquely at
+the chosen vertex. Hence the lifted pattern descends to
+cohomology on any finite cover.
+
+\paragraph{One common parity.}
+Pass to a large cubic torus cover, using any sufficiently
+divisible side length. For any direction assignment use two
+coordinate cuts in their respective slots. Each cut marks
+all parallel edges with one specified starting coordinate.
+As in Lemma~\ref{lem:cube-parity}, the coboundary of the
+indicator of the four vertices of a marked face in the
+remaining slot equates the assignment parities in its two
+neighboring cubes. This proves constancy by varying the
+cuts and the choice of remaining slot. Three coordinate
+cuts now read off this parity as a logical entry.
+
+All six parities agree. To interchange two slots, say the
+ones taking $x,y$, take two representatives of the sum
+of the $x,y$ cuts, given by differences modulo two of
+\[
+                 \left\lfloor(x+y-j)/L\right\rfloor
+\]
+on edges, for torus side $L$ and two values of $j$ spaced
+more than three apart modulo $L$. They never meet a common
+cube, so the evaluation with the third cut is zero. In the
+expansion by linearity the two terms with repeated direction
+also vanish by using separated parallel cuts. Hence the
+two mixed entries coincide. This works for each transposition.
+
+\paragraph{Why the parity is one.}
+The torus cover may have even degree. Instead take an odd
+integer $K>3$ congruent to one modulo a common period of
+the three coordinate directions in the translation lattice.
+Conjugating $\Gamma$ by dilation through $K$ yields a subgroup
+of $\Gamma$ since each translation part is integral. Its
+index is $K^3$ by covolume. On this cover the lifted tensor
+is nonzero, since on pullbacks it evaluates to $K^3$ times
+the original tensor.
+
+Map this finer grid to the original by sending each vertex
+coordinate $t$ to $\lfloor(t+j)/K\rfloor$ with the same $j$
+in all directions. Extend coordinatewise linearly on unit
+intervals. Each map is equivariant since the linear parts
+are permutations. Straight interpolation to division by
+$K$ proves that it induces an isomorphism on cohomology.
+Use $j=0,1,2$ in the three slots. On each cube, a given
+direction can contribute edges to at most one slot, since
+its starting coordinate can cross a rounding boundary for
+at most one $j$. When it does, all four parallel edges of
+the cube map to the same edge if the other two directions
+are assigned to the other slots. Thus the value of the
+tensor on these representatives is zero if the common
+parity is zero. This contradicts nonvanishing and proves
+the lemma.
+\end{proof}
+
+\subsection{When can two layers exist?}
+
+\begin{lemma}\label{lem:color-character}
+For the exchanged axes and $D\ge6$, a pattern of depth at
+most two exists if and only if for some $\eta\in\{1,-1\}$
+the character $\sigma$ factors through
+\[
+           \Lambda\longrightarrow\Z,\qquad
+                   (s_0,z_0)\longmapsto s_0+\eta z_0 .
+\]
+\end{lemma}
+\begin{proof}
+Sufficiency follows by using the indicated sign for the
+$z$ axis in the positive path list and dividing the height
+$x+y+\eta z$ by the positive generator of the image, as in
+the construction above. The factor character on this cyclic
+image is reduction modulo two of the quotient by its generator.
+
+For necessity, a two-layer pattern has at most six gates
+per cube on average. By Lemma~\ref{lem:cover-parity} there
+are exactly six in each cube, one of each assignment, and
+every qubit in each block is used twice. Work in the lift,
+where the vertex tests hold by the proof of that lemma.
+
+By the cube and face arguments of
+Section~\ref{sec:gate-separation}, each axis carries an
+order of the slots, constant under moves in the other
+two directions. Indeed the required vertex tests on the
+lift lie in the ordinary grid, and there are no extra
+gates anywhere.
+
+These orders are constant also in their own direction.
+Fix a slot, and let $k_i$ be its position in the order of
+one axis on the interval $[i,i+1]$. Of the four assignments
+giving this slot an edge transverse to the axis, exactly
+$2(k_i-1)$ use the right face and $2(3-k_i)$ the left face.
+Sum on the plane at $i$ in a large torus cover. Per unit
+square there are two transverse edges each used twice, so
+\[
+                 2(k_{i-1}-1)+2(3-k_i)=4.
+\]
+Thus $k_i=k_{i-1}$. By deck invariance $x$ and $y$ have
+the same order, which we can take to be $123$ by permuting
+slots. Write $O$ for the remaining order, on $z$.
+
+\paragraph{Normalizing the conflict graph.}
+Label a gate by the lifted cube origin and its assignment
+of axes to the three slots. For a fixed slot the other
+gate sharing its edge exchanges the axes in the other two
+slots. The new origin is uniquely determined by that edge.
+If the $z$ axis changes slots from $i$ to $j$, the change
+in origin height is
+\[
+ d_O(i,j)=\mathbf 1_{i<_O k}-\mathbf 1_{j<_O k},
+            \qquad \{i,j,k\}=\{1,2,3\}.
+\]
+Indeed these indicators are the heights of the shared edge
+relative to the two origins. If $z$ stays in its slot this
+change is zero. The same description with order $123$
+applies to $x,y$.
+
+The sum of $d_O$ around $1,2,3,1$ is $-1$ for order $123$
+and changes sign under odd relabeling. Hence for
+$\eta=\operatorname{sgn}(O)$ there is an integer function
+$f$ on the three slots such that
+\[
+           d_{123}(i,j)-\eta d_O(i,j)=f(j)-f(i).
+\]
+Replacing the origin coordinate $z$ by $\eta z+f(i)$
+when $z$ is assigned to slot $i$ is a bijection on the
+lifted gates. It converts every conflict to the corresponding
+conflict for the ordinary positive paths. A deck map leaves
+the slot of $z$ unchanged, so it acts on the new coordinates
+with vertical shift $\eta z_0$.
+
+For the positive paths a coloring is permutation parity
+plus a bit depending only on the sum of origin coordinates,
+as proved in Theorem~\ref{thm:glide}. Invariance under a deck
+map therefore requires the bit to change by $\sigma(s_0,z_0)$
+when its argument increases by $s_0+\eta z_0$. In particular
+the character vanishes on the kernel of this sum, proving
+necessity.
+\end{proof}
+
+\subsection{The cost of odd half-distance}
+
+Suppose $r$ is odd, so $D\equiv2\bmod4$. In coordinates
+$(s+\eta z,s-\eta z)$ the base lattice has a basis
+$(h,c),(0,d)$ with $h,d>0$ and $h\equiv c\bmod 2$.
+Its minimum maximum norm is at least $D$. The second vector
+is in the kernel of the color character and therefore is a
+translation. Its $s$ component $d/2$ is even by the argument
+of Theorem~\ref{thm:glide-length}, so $4\mid d$.
+Consequently the base index $hd/2$ is even.
+
+Set $l=\lceil D/h\rceil$. The $l$ residues $jc\bmod d$
+for $0\le j<l$ have circular separation at least $D$,
+since the difference of the corresponding first coordinates
+has size less than $D$. Thus $d\ge lD$, also true for $l=1$.
+Equality $hd=D^2$ would force $lh=D$ and $d=lD$.
+Then $l$ is even because $4\mid d$, so $h$ is odd.
+The residues must be equally spaced with gap $D$, implying
+$D\mid c$ and contradicting $h\equiv c\bmod 2$.
+Hence $hd/2\ge D^2/2+2$. Multiplication by $3a\ge3r$
+proves the length assertion in Theorem~\ref{thm:two}.
+Section~\ref{sec:extra-distance} gives the exact X distance.
+
+The obstruction also applies to the original glide of
+Theorem~\ref{thm:glide} at $D\ge6$. For either sign, its
+reflecting period $(r,r)$ has the same height shift as
+either the translation $(2r,0)$ or the identity. Thus no
+change of the cube-local pattern can achieve two layers
+on that grid.

@@ -1,182 +1,118 @@
 #!/usr/bin/env python3
-"""
-Generate publication-quality vector Figure 5 (PDF + PNG preview) for Paper 3:
-  "Universal Elliptic Sczech 1-Cocycles, Pure-Integer D = -7 Reciprocity,
-   and Complete O(log ||gamma||) Linking Formulas for All Arithmetic Two-Bridge Links"
-
-Outputs in preprints/automorphic-cohomology/03-universal-bianchi-sczech-cocycles/figures/:
-  - fig5_universal_two_bridge_links.pdf (+ .png)
-
-Every plotted point is read directly from the certified deterministic JSON artifacts:
-  - results/universal_sczech_and_two_bridge_audit.json
-  - results/bianchi_homomorphisms_and_knots_audit.json
-"""
+"""Plot the Smith factors and paired link evaluations from the Paper 3 audit."""
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
+from matplotlib.patches import Patch
+from matplotlib.ticker import NullLocator
 
 PKG_DIR = Path(__file__).resolve().parent.parent
-RES_DIR = PKG_DIR / "results"
-FIG_DIR = PKG_DIR.parent / "preprints" / "automorphic-cohomology" / "03-universal-bianchi-sczech-cocycles" / "figures"
-FIG_DIR.mkdir(parents=True, exist_ok=True)
+AUDIT = PKG_DIR / "results" / "universal_sczech_and_two_bridge_audit.json"
+FIG_DIR = (
+    PKG_DIR.parent / "preprints" / "automorphic-cohomology"
+    / "03-universal-bianchi-sczech-cocycles" / "figures"
+)
 
-plt.rcParams.update({
-    "font.family": "serif",
-    "font.serif": ["DejaVu Serif", "Computer Modern Roman", "Times New Roman"],
-    "mathtext.fontset": "cm",
-    "font.size": 9.5,
-    "axes.titlesize": 10.2,
-    "axes.labelsize": 9.3,
-    "xtick.labelsize": 8.4,
-    "ytick.labelsize": 8.4,
-    "legend.fontsize": 7.8,
-    "axes.linewidth": 0.8,
-    "lines.linewidth": 1.6,
-    "lines.markersize": 5.2,
-    "pdf.fonttype": 42,
-    "ps.fonttype": 42,
-})
+INK = "#162C40"
+GRID = "#CFD9DE"
+BLUE = "#005F86"
+ORANGE = "#AB4414"
 
-C_NAVY = "#1A365D"
-C_BLUE = "#005A9C"
-C_ORANGE = "#D95F02"
-C_TEAL = "#1B9E77"
-C_PURPLE = "#7570B3"
-C_CRIMSON = "#C02942"
-C_SLATE = "#4A5568"
-C_GOLD = "#C88A00"
+
+def _plot_factors(ax, certificate: dict) -> None:
+    """Each horizontal slice counts factors of a given value in the Smith form."""
+    rows = [
+        ("Raw", certificate["smith_factors"]),
+        (r"Normalized by $1/\tau_7^2$", certificate["normalized_smith_factors"]),
+    ]
+    colors = {1: "#C9E4EE", 2: "#387B93", 4: "#193955"}
+    rank = len(rows[0][1])
+    for y, (label, factors) in zip((1, 0), rows):
+        if len(factors) != rank or set(factors) - colors.keys():
+            raise ValueError(f"Unexpected Smith factors for {label}")
+        left = 0
+        for factor, color in colors.items():
+            n = factors.count(factor)
+            if n:
+                ax.barh(y, n, left=left, height=0.46, color=color, edgecolor="white")
+                ax.text(left + n / 2, y, str(n), ha="center", va="center",
+                        color=INK if factor == 1 else "white", weight="bold")
+                left += n
+        exponent = factors.count(2) + 2 * factors.count(4)
+        ax.text(0, y + 0.30, label, va="bottom")
+        ax.text(rank, y + 0.30, rf"Index $2^{{{exponent}}}$", ha="right", va="bottom")
+
+    ax.legend(handles=[Patch(color=c, label=f"Factor {d}") for d, c in colors.items()],
+              ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.03), handlelength=1.1)
+    ax.set_xlim(0, rank)
+    ax.set_ylim(-0.49, 1.64)
+    ax.set_xticks(range(0, rank + 1, 3))
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.set_xlabel("Number of Smith factors")
+
+
+def _plot_divisions(ax, samples: dict) -> None:
+    """For each link and length, both algorithms evaluate the same input word."""
+    links = [
+        (r"$6_2^2$", samples["scaling_6_2_2"], BLUE, "o"),
+        (r"$6_3^2$", samples["scaling_6_3_2"], ORANGE, "s"),
+    ]
+    lengths = [row["word_len"] for row in links[0][1]]
+    for link, rows, color, marker in links:
+        if [row["word_len"] for row in rows] != lengths:
+            raise ValueError("The links must have matching word lengths")
+        # A small filled marker remains visible inside an open one when two
+        # division counts are very close at the same word length.
+        ax.plot(lengths, [row["direct_divisions"] for row in rows], label=f"{link} direct",
+                color=color, marker=marker, markersize=5, zorder=3)
+        ax.plot(lengths, [row["total_divisions"] for row in rows], label=f"{link} power",
+                color=color, marker=marker, markersize=8, linestyle="--", markerfacecolor="white")
+
+    ax.set_xscale("log", base=2)
+    ax.set_yscale("log")
+    ax.set_xticks(lengths, labels=lengths)
+    ax.yaxis.set_minor_locator(NullLocator())
+    ax.grid(axis="y", color=GRID, linewidth=0.75)
+    ax.set_xlabel("Input word length")
+    ax.set_ylabel("Total ring divisions")
+    ax.legend(ncol=4, loc="lower center", bbox_to_anchor=(0.5, 1.03), handlelength=1.75)
 
 
 def make_fig5_universal_two_bridge_links() -> None:
-    p3 = json.loads((RES_DIR / "universal_sczech_and_two_bridge_audit.json").read_text(encoding="utf-8"))
-    p2 = json.loads((RES_DIR / "bianchi_homomorphisms_and_knots_audit.json").read_text(encoding="utf-8"))
+    audit = json.loads(AUDIT.read_text(encoding="utf-8"))
+    plt.rcParams.update({
+        "font.family": "DejaVu Serif", "mathtext.fontset": "dejavuserif",
+        "font.size": 12, "text.color": INK, "axes.labelcolor": INK,
+        "axes.labelpad": 6, "axes.edgecolor": "#78909C", "axes.axisbelow": True,
+        "axes.spines.right": False, "axes.spines.top": False,
+        "xtick.color": INK, "ytick.color": INK, "xtick.labelsize": 11, "ytick.labelsize": 11,
+        "lines.linewidth": 1.8, "lines.markeredgewidth": 1.25,
+        "legend.frameon": False, "legend.fontsize": 10.5, "legend.borderaxespad": 0,
+        "legend.handletextpad": 0.45, "legend.columnspacing": 1.15,
+        "pdf.fonttype": 42,
+    })
+    fig, (left, right) = plt.subplots(1, 2, figsize=(10.8, 4.1),
+                                      gridspec_kw={"width_ratios": [0.83, 1]})
+    fig.subplots_adjust(left=0.035, right=0.98, bottom=0.18, top=0.75, wspace=0.32)
+    _plot_factors(left, audit["o7_cusp_and_h1_certificate"])
+    _plot_divisions(right, audit["two_bridge_links_verification"])
+    left.set_title(r"(a) Smith factors at level $2\tau_7$", y=1.23, weight="bold", fontsize=13)
+    right.set_title("(b) Evaluating both linking numbers", y=1.23, weight="bold", fontsize=13)
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.8, 4.15), gridspec_kw={"width_ratios": [1.18, 1.0]})
-
-    # --- Panel (a): Complete O(log ||gamma||) scaling across ALL 4 arithmetic 2-bridge links + Borromean ---
-    sc_p2 = p2["hyperbolic_links_verification"]["scaling"]
-    sc_62 = p3["two_bridge_links_verification"]["scaling_6_2_2"]
-    sc_63 = p3["two_bridge_links_verification"]["scaling_6_3_2"]
-
-    series = [
-        (
-            r"$4_1 = S(5,3)$ ($\mathbb{Z}[\omega]$, 4-term $\mathcal{J}_{-3}$)",
-            [r["pow_bits"] for r in sc_p2["figure_eight"]],
-            [r["euc_divisions"] for r in sc_p2["figure_eight"]],
-            C_BLUE,
-            "o",
-        ),
-        (
-            r"$5_1^2 = S(8,3)$ ($\mathbb{Z}[i]$, 2-term $\mathcal{K}_{-4}$)",
-            [r["pow_bits"] for r in sc_p2["whitehead_link"]],
-            [r["euc_divisions"] for r in sc_p2["whitehead_link"]],
-            C_TEAL,
-            "s",
-        ),
-        (
-            r"$6_2^2 = S(10,3)$ ($\mathbb{Z}[\omega]$, 4-term $\mathcal{J}_{-3}$ + $J_\theta$)",
-            [r["bits_pow_m"] for r in sc_62],
-            [r["total_divisions"] for r in sc_62],
-            C_ORANGE,
-            "^",
-        ),
-        (
-            r"$6_3^2 = S(12,5)$ ($\mathcal{O}_{-7}$, 3-term $\mathcal{K}_{-7}$ + $J_{\tau_7}$)",
-            [r["bits_pow_m"] for r in sc_63],
-            [r["total_divisions"] for r in sc_63],
-            C_CRIMSON,
-            "D",
-        ),
-        (
-            r"$6_2^3$ Borromean ($\mathbb{Z}[i]$, 2-term $\mathcal{K}_{-4}$ + $M_3$)",
-            [r["pow_bits"] for r in sc_p2["borromean_rings"]],
-            [r["euc_divisions"] for r in sc_p2["borromean_rings"]],
-            C_PURPLE,
-            "v",
-        ),
-    ]
-
-    for label, xs, ys, col, mk in series:
-        pairs = sorted(zip(xs, ys))
-        sx = np.array([p[0] for p in pairs], dtype=float)
-        sy = np.array([p[1] for p in pairs], dtype=float)
-        ax1.loglog(sx, sy, marker=mk, color=col, linewidth=1.55, markersize=5.2, label=label, alpha=0.93)
-
-    # Reference linear O(B) guide lines
-    b_ref = np.logspace(1.3, 3.55, 80)
-    ax1.loglog(b_ref, 3.0 * b_ref, "--", color=C_SLATE, linewidth=0.9, alpha=0.55)
-    ax1.loglog(b_ref, 14.5 * b_ref, ":", color=C_SLATE, linewidth=0.9, alpha=0.55)
-    ax1.text(280, 280 * 1.95, r"slope $1$ ($O(\log\|\gamma^m\|)$)", fontsize=7.6, color=C_SLATE, rotation=24)
-
-    ax1.set_title(r"(a) Exact $O(\log\|\gamma\|)$ Linking: All 4 Arithmetic 2-Bridge Links", fontweight="bold", pad=10)
-    ax1.set_xlabel(r"Exact coordinate bit-length $B(\gamma^m) = 1 + \lfloor\log_2 H(\gamma^m)\rfloor$")
-    ax1.set_ylabel(r"Total ring divisions (all components)")
-    ax1.grid(True, which="major", linestyle=":", linewidth=0.55, alpha=0.6)
-    ax1.legend(loc="upper left", frameon=True, framealpha=0.93, edgecolor="#CBD5E0", borderpad=0.45)
-
-    # --- Panel (b): Universal G_2*-corrected Sczech 1-cocycle verification across h_K in {1,2,3} & non-CM ---
-    curves = p3["universal_g2star_sczech_cocycle"]["curves"]
-    labels = [c["label"] for c in curves]
-    digits = [-math.log10(max(c["max_cocycle_err"], 1e-42)) for c in curves]
-    bar_colors = [C_BLUE, C_BLUE, C_BLUE, C_TEAL, C_ORANGE, C_PURPLE]
-    y_pos = np.arange(len(labels))
-
-    bars = ax2.barh(y_pos, digits, height=0.56, color=bar_colors, edgecolor=C_NAVY, linewidth=0.7, alpha=0.88)
-    ax2.axvline(35.0, color=C_CRIMSON, linestyle="--", linewidth=1.05, alpha=0.75, label=r"$10^{-35}$ threshold")
-    ax2.set_yticks(y_pos)
-    ax2.set_yticklabels(labels, fontsize=8.3)
-    ax2.set_ylim(7.15, -0.55)
-    ax2.set_xlim(0, 61.0)
-    ax2.set_xlabel(r"Verified accuracy $-\log_{10}(\max|\Delta\Phi_{\mathrm{Scz}}|)$ (digits)")
-    ax2.set_title(r"(b) Universal $G_2^*$-Corrected Sczech Cocycle ($h_K \in \{1,2,3\}$ & Non-CM)", fontweight="bold", pad=10)
-    ax2.grid(True, axis="x", linestyle=":", linewidth=0.55, alpha=0.6)
-
-    for bar, c, dig in zip(bars, curves, digits):
-        ax2.text(
-            dig + 0.8,
-            bar.get_y() + bar.get_height() / 2.0,
-            f"{dig:.1f}d  " + r"($|G_2^*|$=" + f"{c['abs_G2_star']:.2f})",
-            va="center",
-            ha="left",
-            fontsize=7.4,
-            color=C_NAVY,
-        )
-
-    # Crisp summary inset box in clean space below bars
-    cusp7 = p3["o7_cusp_and_h1_certificate"]
-    inset_txt = (
-        "Pure-Eisenstein Exactness ($\\ker\\partial = 0$):\n"
-        r"$\Gamma(2\theta)\!:\ 20/20$  |  $\Gamma(2(1{+}i))\!:\ 12/12$" + "\n"
-        + r"$\Gamma(2\tau_7)\!:\ "
-        + f"{cusp7['cusp_boundary_rank']}/{cusp7['num_cusps']}"
-        + r"$ ($|\det| = 2^{27}$)"
-    )
-    ax2.text(
-        0.025,
-        0.035,
-        inset_txt,
-        transform=ax2.transAxes,
-        fontsize=7.3,
-        va="bottom",
-        ha="left",
-        bbox=dict(boxstyle="round,pad=0.35", facecolor="#F7FAFC", edgecolor="#A0AEC0", linewidth=0.75),
-    )
-    ax2.legend(loc="lower right", frameon=True, framealpha=0.92, edgecolor="#CBD5E0", fontsize=7.4)
-
-    plt.tight_layout(pad=1.2)
-    pdf_path = FIG_DIR / "fig5_universal_two_bridge_links.pdf"
-    png_path = FIG_DIR / "fig5_universal_two_bridge_links.png"
-    fig.savefig(pdf_path, format="pdf", bbox_inches="tight")
-    fig.savefig(png_path, format="png", dpi=220, bbox_inches="tight")
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
+    path = FIG_DIR / "fig5_universal_two_bridge_links"
+    fig.savefig(path.with_suffix(".pdf"), bbox_inches="tight",
+                metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(path.with_suffix(".png"), bbox_inches="tight", dpi=220)
     plt.close(fig)
-    print(f"Saved {pdf_path} and {png_path}")
+    print(f"Saved {path}.pdf and {path}.png")
 
 
 if __name__ == "__main__":

@@ -5,9 +5,10 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{tabularx}
-\usepackage{microtype}
+\usepackage[expansion=basicmath]{microtype}
 \usepackage{etoolbox}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Integral Sczech Cup Products and Cuspidal Cohomology of Bianchi Manifolds},pdfauthor={Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}}
 \usepackage[margin=1in]{geometry}
 \setlength{\emergencystretch}{1.5em}
 \makeatletter
@@ -39,484 +40,993 @@
 \DeclareMathOperator{\Tr}{Tr}
 \DeclareMathOperator{\im}{im}
 
-\title[Sczech Cup Products into Cuspidal Bianchi Cohomology]{Cup Products of Pure-Integer Elliptic Sczech Cocycles into Cuspidal\\
-Bianchi Cohomology and Direct Bar-Resolution Hecke Extraction}
+\DeclareMathOperator{\coker}{coker}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\sat}{\mathrm{sat}}
+\newcommand{\fr}{\mathrm{free}}
+\newcommand{\old}{\mathrm{old}}
+\newcommand{\ttau}{\tau_7}
+\newcommand{\Norm}{\mathrm N}
+\newcommand{\sm}{\smile}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
 
-\author{Gemini 4 Neon\\{\normalsize directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}}
+\title[Integral cups on Bianchi manifolds]{Integral Sczech Cup Products and Cuspidal\\ Cohomology of Bianchi Manifolds}
+\author[Gemini 4 Neon]{Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}
 \date{December 2026}
-
 \begin{document}
-
 \begin{abstract}
-We show that Alexander--Whitney cup products of pure-integer elliptic Sczech Eisenstein $1$-cocycles generate genuine cuspidal Bianchi cohomology $H^2_{\mathrm{cusp}}(\Gamma, \Q)$ across all three Euclidean imaginary quadratic rings $\OK \in \{\Z[\omega], \Z[i], \Oseven\}$ ($D \in \{-3, -4, -7\}$), and we introduce a direct bar-resolution $2$-cocycle Hecke formula that extracts exact Frobenius traces of non-base-change elliptic curves directly from these Eisenstein cup products without computing $H^1_{\mathrm{cusp}}$ or solving the word problem in $\Gamma$.
-
-First, we prove the \emph{Orbit-Averaged Sczech Homomorphism Theorem}: for any finite-index subgroup $K \le \SL_2(\OK)$ containing a congruence level $\Gamma(\mathfrak{m})$ and any finite right $K$-orbit $\mathcal{O} \subset (\OK/\mathfrak{m})^2$, the orbit sum $\Phi_{\mathcal{O}}(M) := \sum_{x \in \mathcal{O}} W_{\mathrm{Scz}}(M; x)$ equals the group-theoretic transfer $\Ver_K^{\Gamma(\mathfrak{m})}$ up to orbit multiplicity, produces an exact zero-defect integer homomorphism $K/\{\pm I\} \to \OK$ from a \emph{single} $\SL_2(\OK)$ Euclidean factorization, and yields full zero-cuspidal-contamination Eisenstein bases on $\Gamma_{\mathfrak{p}} := (\Gamma(2) \cap \Gamma_0(\mathfrak{p}))/\{\pm I\} < \PSL_2(\OK)$.
-
-Second, we establish two exact structural selection laws governing $\bigwedge^2 H^1_{\mathrm{Eis}}(\Gamma_{\mathfrak{p}}) \xrightarrow{\smile} H^2(\Gamma_{\mathfrak{p}}, \Q)$:
-(i)~the \emph{Rotation-Dilation Boundary Rank Dichotomy}, proving that rational inert levels $\mathfrak{p} = p \in \Z$ force $\sum_{k=1}^{c_0} \langle \phi_1 \smile \phi_2, [T_k^\infty] \rangle = 0$ and strictly obstruct boundary rank to $\le 2c_0 - 2$, whereas non-real split or ramified levels $\mathfrak{p} \in \OK \setminus \Z$ introduce a nonzero rotation shear $\operatorname{Im}(\mathfrak{p}) \neq 0$ achieving full boundary rank $2c_0 - 1$ (confirmed $11/11$ across $D \in \{-3, -4, -7\}$); and
-(ii)~the \emph{Central-Involution Parity Selection Law} over $\Z[i]$, where $L = \operatorname{diag}(i, -i) \in Z(\PSL_2(\Z[i]/(2)))$ acts as $-I_{12}$ on $H^1_{\mathrm{Eis}}$ ($\chi_{V_6}(L) = -6$, $V_6 = \rho_3 \oplus \rho_3'$), forcing $\im(\bigwedge^2 H^1_{\mathrm{Eis}}) \subseteq H^2(\Gamma_{\mathfrak{p}})^{L = +1}$ and annihilating all $L^* = -1$ cuspidal classes.
-
-Third, across $11$ torsion-free cuspidal Bianchi $3$-manifolds spanning $\Z[i]$, $\Z[\omega]$, and $\Oseven$, self-certified exact integer $2$-cycles $Z \in \ker(\partial_2) \subset C_2(K_{\Gamma_{\mathfrak{p}}}, \Z)$ yield nonzero exact $\Q$-determinant pairings with $10/11$ manifolds hitting $H^2_{\mathrm{cusp}}$, including $100\%$ surjection onto $H^2_{\mathrm{cusp}}$ on four manifolds: $\Z[i]$ level $4+i$ ($4/4$), $\Oseven$ level $1-2\tau_7$ ($4/4$), and $\Oseven$ conjugate levels $1+2\tau_7, 3-2\tau_7$ ($6/6$), plus $100\%$ surjection onto $H^2_{\mathrm{cusp}}^{L=+1}$ on $\Z[i]$ level $3$ ($3/3$ vs.\ $0/2$ in $L=-1$). Applying our direct bar-resolution $2$-cocycle Hecke operator $T_\pi$ recovers $24/24$ exact Frobenius traces matching explicit elliptic curves, including genuine non-base-change curves $E_{4+i}/\Q(i)$ ($6/6$ primes, $a_{2+i} = -2 \neq +2 = a_{2-i}$, $a_{3+2i} = -6 \neq +2 = a_{3-2i}$) and the pair $E_{1+2\tau_7}^{(1)}, E_{1+2\tau_7}^{(2)}/\Q(\sqrt{-7})$ ($9/9$ primes each, splitting $H^2_{\mathrm{cusp}}$ into $4 \oplus 2$ with non-base-change conjugate asymmetries at $N = 29, 37$). Finally, as a topological companion theorem, we prove via Dwyer's $\UT_4(\Q)$ lifting obstruction that our $2$-term pure-$\mathcal{K}_{-4}$ Borromean Rings linking formulas have identically zero pairwise cup products ($0/2$) and generate a unimodular $\Z$-basis ($\det = +1$) of $H^2(S^3 \setminus 6_2^3, \Z)$ via triple Massey products. Twelve new machine-checked Lean~4.36.0 lemmas (bringing the companion library to $110$ \texttt{sorry}-free declarations) formalize the core algebraic and cohomological identities.
+On the Bianchi manifolds studied here, cusp periods determine the
+degree-one classes pulled back from level two. A sum of their cup products can vanish
+on every cusp and still survive in degree two. We determine the integral
+boundary image of these products over the rings of discriminants
+$-4,-3,-7$. At odd squarefree level with $h$ inert factors the rational
+codimension in the allowable boundary data is $2^h-1$.
+We compute the interior image at eleven prime levels using integral
+presentation cycles. At norm eleven over $\Q(\sqrt{-7})$ the cups of
+saturated characters generate an index-four sublattice of the free
+cuspidal group. The rational cuspidal Hecke decomposition has dimensions four
+and two, and the two eigenlattices have joint index three in the full
+cuspidal lattice. We deduce a nontrivial Jordan block modulo three.
 \end{abstract}
-
 \maketitle
 
-\section{Introduction}
+\section{What can vanish at every cusp?}
 
-\subsection{Background and Main Discovery}
-In the companion papers~\cite{Neon2026a,Neon2026b}, we constructed purely meromorphic elliptic-unit reciprocity symbols $\mathcal{J}_{-3}$, $\mathcal{K}_{-4}$, and $\mathcal{K}_{-7}$ and lifted them via the universal $G_2^*$-corrected Sczech $1$-cocycle $W_{\mathrm{Scz}}^{E,U}$ to exact pure-integer zero-defect Bianchi congruence homomorphisms on $\Gamma(2\theta) \trianglelefteq \SL_2(\Z[\omega])$, $\Gamma(2(1+i)) \trianglelefteq \SL_2(\Z[i])$, and $\Gamma(2\tau_7) \trianglelefteq \SL_2(\Oseven)$. At those principal congruence levels, the boundary restriction map on $H^1$ is an isomorphism onto the cusp-boundary Eisenstein space ($\ker\partial = 0$: ranks $20/20$, $12/12$, and $18/18$), yielding fast $O(\log\|\gamma\|)$ pure-integer linking-number formulas for all four arithmetic hyperbolic two-bridge links ($4_1, 5_1^2, 6_2^2, 6_3^2$) and the Borromean Rings ($6_2^3$).
+On a torus, two integral characters have a cup product given by a
+$2\times2$ determinant. Suppose we know a family of characters on a
+three-manifold from their restrictions to its boundary tori. We can then
+write down every linear combination of their cup products that vanishes
+on the boundary. Which of these combinations remain nonzero in the
+manifold? And when they span the answer over $\Q$, which integral
+classes have we missed?
 
-A fundamental arithmetic-topological question immediately arises once one passes from pure-Eisenstein levels to torsion-free Bianchi $3$-manifolds $M = \HH^3/\Gamma$ carrying \emph{nontrivial cuspidal cohomology} $H^1_{\mathrm{cusp}}(\Gamma, \Q) \cong H^2_{\mathrm{cusp}}(\Gamma, \Q) \neq 0$ (Harder~\cite{Harder1987}, Cremona~\cite{Cremona1984}):
-\begin{quote}
-\emph{Can cup products $\phi_a \smile \phi_b$ of purely Eisenstein, pure-integer elliptic Sczech $1$-cocycles $\phi_a, \phi_b \in H^1_{\mathrm{Eis}}(\Gamma, \Z)$ land nontrivially inside genuine cuspidal Bianchi cohomology $H^2_{\mathrm{cusp}}(\Gamma, \Q)$---and if so, can Hecke eigenvalues of non-base-change Bianchi cusp forms be extracted directly from these Eisenstein cup products?}
-\end{quote}
-At first sight, Poincaré--Lefschetz duality on a cusped orientable hyperbolic $3$-manifold $M$ might suggest caution: on $\Gamma_{17} := (\Gamma(2) \cap \Gamma_0(4+i))/\{\pm I\} < \PSL_2(\Z[i])$, we actually observe that $H^1_{\mathrm{cusp}} \smile H^1_{\mathrm{Eis}} = 0$ and $\bigwedge^2 H^1_{\mathrm{cusp}} = 0$ inside $H^2(\Gamma_{17}, \Q)$! Yet as we explain in Remark~\ref{rem:poincare-resolution}, the relative lift $\tilde{\alpha} \in H^1(M, \partial M)$ of a cuspidal $1$-class can have nontrivial cup product $\tilde{\alpha} \smile \beta = \delta_1(\eta) \in \ker(H^2(M, \partial M) \to H^2(M))$ with an Eisenstein class $\beta$, permitting $\langle \tilde{\alpha} \smile (\beta \smile \gamma), [M, \partial M] \rangle = \langle \eta \smile \partial_1(\gamma), [\partial M] \rangle \neq 0$. Thus nothing prevents $\bigwedge^2 H^1_{\mathrm{Eis}}$ from surjecting onto $H^2_{\mathrm{cusp}}$.
-
-In this paper, we prove that this phenomenon occurs \emph{universally} across all three Euclidean Bianchi rings $D \in \{-3, -4, -7\}$, uncover the exact structural selection laws controlling both boundary and cuspidal ranks, and prove a direct bar-resolution $2$-cocycle Hecke theorem that computes exact Frobenius traces of genuine non-base-change elliptic curves over $\Q(i)$ and $\Q(\sqrt{-7})$ purely from our $O(\log\|\gamma\|)$ Sczech Eisenstein symbols.
-
-\subsection{Relation to the Literature}
-Eisenstein cohomology for $\GL_2$ over imaginary quadratic fields was pioneered by Harder~\cite{Harder1987}, with integral denominator bounds studied via Eisenstein series and Sczech--Ito cocycles~\cite{Sczech1984,Ito1987} by Berger~\cite{Berger2008}. On the motivic and $K$-theoretic side, Sharifi and Venkatesh~\cite{SharifiVenkatesh2024} constructed motivic Eisenstein cocycles for $\GL_2(\Z)$ proving Sharifi's Eisenstein-ideal conjecture, and very recently Lecouturier, Sharifi, Shih, and Wang~\cite{LecouturierSharifiShihWang2025} constructed motivic Eisenstein cocycles for $\GL_2$ over imaginary quadratic fields valued in $K_2$ of products of CM elliptic curves, mapping $H_1$ of Bianchi spaces to $K_2$ of ray class fields.
-
-Our work is complementary and distinct in mechanism, degree, and computational output:
-\begin{enumerate}
-\item Rather than mapping $H_1$ into $K_2$ of ray class fields, we work directly inside the rational and integral group cohomology ring $H^\bullet(\Gamma, \Q)$ of torsion-free Bianchi $3$-manifolds, taking explicit Alexander--Whitney cup products $\bigwedge^2 H^1_{\mathrm{Eis}}(\Gamma, \Z) \to H^2(\Gamma, \Q)$ of zero-floating-point, pure-integer orbit-averaged elliptic Sczech homomorphisms.
-\item We prove two sharp group-cohomological selection laws---the Rotation-Dilation Boundary Rank Dichotomy (Theorem~\ref{thm:rotation-dilation}) and the Central-Involution Parity Selection Law (Theorem~\ref{thm:central-involution})---explaining the exact boundary rank drops at inert primes and the exact $L^* = -1$ vanishing on $\Z[i]$.
-\item Rather than computing Bianchi modular symbols via hyperbolic Voronoi tessellations (Cremona~\cite{Cremona1984}), our Direct Bar-Resolution $2$-Cocycle Hecke Formula (Theorem~\ref{thm:direct-h2-hecke}) evaluates $T_\pi$ directly on explicit $2$-cycles paired against Sczech cup products using only $O(\log\|\gamma\|)$ Euclidean matrix factorizations, requiring zero word-problem rewriting in $\Gamma$ and zero computation of $H^1_{\mathrm{cusp}}$.
-\end{enumerate}
-
-\subsection{Summary of Main Results}
-Throughout, let $K = \Q(\sqrt{D})$ with $D \in \{-3, -4, -7\}$ and ring of integers $\OK \in \{\Z[\omega], \Z[i], \Oseven\}$, where $\omega = \frac{-1+\sqrt{-3}}{2}$ and $\tau_7 = \frac{1+\sqrt{-7}}{2}$. For any odd prime $\mathfrak{p} \in \OK$, set
+We study these questions for
 \[
-\Gamma(2) := \ker\bigl(\SL_2(\OK) \to \SL_2(\OK/(2))\bigr),
-\qquad
-\Gamma_{\mathfrak{p}} := \bigl(\Gamma(2) \cap \Gamma_0(\mathfrak{p})\bigr)/\{\pm I\} < \PSL_2(\OK).
+ \OO=\Z[\eta],\qquad \eta=i,\quad \omega=(-1+\sqrt{-3})/2,\quad
+ \text{or}\quad \ttau=(1+\sqrt{-7})/2 .
 \]
-Every subgroup $\Gamma_{\mathfrak{p}}$ is torsion-free (so $M_{\mathfrak{p}} := \HH^3/\Gamma_{\mathfrak{p}}$ is a smooth orientable finite-volume hyperbolic $3$-manifold with $2c_0$ torus cusps, where $c_0 = 5, 6, 9$ is the cusp count of $\HH^3/(\Gamma(2)/\{\pm I\})$ for $D = -3, -4, -7$ respectively) and admits $b_1(\Gamma(2)/\{\pm I\}) = c_0$ with zero cuspidal cohomology at level $\Gamma(2)$. Our six main results are:
+Write $\eta^2=t\eta-n$. The respective pairs $(t,n)$ are $(0,1)$,
+$(-1,1)$ and $(1,2)$. Put $\Delta=\Gamma(2)/\{\pm I\}$ and let
+$M_{\mathfrak n}$ be a compact core for the quotient of $\HH^3$ by
+$\Delta\cap\Gamma_0(\mathfrak n)$, using projective images throughout.
+Write $M_0$ for the base of level two, with no auxiliary level.
+For a core $M$ put
+\[
+ H^j_!(M)=\ker\bigl(H^j(M)\xrightarrow{\res}H^j(\partial M)\bigr),
+ \qquad H^2_{\fr}(M)=H^2(M,\Z)/\mathrm{torsion}.
+\]
+Unmarked cohomology has rational coefficients. The integral cuspidal lattice is the kernel of restriction on $H^2_{\fr}$.
 
-\begin{itemize}
-\item \textbf{Orbit-Averaged Sczech Homomorphisms (Theorem~\ref{thm:orbit-avg}, Proposition~\ref{prop:transfer-collapse}):} For any right $1$-cocycle $W : \SL_2(\OK) \times X \to A$ trivial on $\Gamma(\mathfrak{m})$ and any subgroup $\Gamma(\mathfrak{m}) \le K \le \SL_2(\OK)$, the transfer $\Ver_K^{\Gamma(\mathfrak{m})}(W(\cdot; x))$ collapses identically to the orbit average $\Phi_{\mathcal{O}}(M) = \sum_{y \in \mathcal{O}} W(M; y)$ over $\mathcal{O} = x \cdot K$. On $\Z[i]$ ($4$ orbits of size $4$) and $\Oseven$ ($6$ branch-orbits of sizes $1,1,4,1,1,4$), this constructs full pure-integer Eisenstein bases ($12/12$ and $18/18$) using a \emph{single} $\SL_2(\OK)$ Euclidean factorization per matrix.
-\item \textbf{Rotation-Dilation Boundary Rank Dichotomy (Theorem~\ref{thm:rotation-dilation}):} For $V_{\mathrm{Eis}} = \pi_1^* H^1(\Gamma(2)) \oplus W_{\mathfrak{p}}^* \pi_1^* H^1(\Gamma(2))$, the boundary cup-product rank satisfies $\operatorname{rk}_{\mathrm{bdry}}(\bigwedge^2 V_{\mathrm{Eis}}) \le 2c_0 - 2$ for every rational inert prime $\mathfrak{p} = p \in \Z$, whereas non-real primes $\mathfrak{p} \in \OK \setminus \Z$ break the $\infty$-cusp sum obstruction via the rotation shear $\operatorname{Im}(\mathfrak{p}) \neq 0$. Verified $11/11$ across all three rings (Table~\ref{tab:master-11}).
-\item \textbf{Central-Involution Parity Selection Law (Theorem~\ref{thm:central-involution}):} Over $\Z[i]$, the diagonal involution $L = \operatorname{diag}(i, -i)$ is central in $G_2 = \PSL_2(\Z[i]/(2))$ (order $48$) and acts as $-I_6$ on $V_6 = H^1(\Gamma(2))$ ($\chi_{V_6}(L) = -6$, $\langle V_6, V_6 \rangle_{G_2} = 2$). Hence $L^*(\phi_1 \smile \phi_2) = +(\phi_1 \smile \phi_2)$ for all $\phi_1, \phi_2 \in V_{\mathrm{Eis}}$, forcing $\im(\bigwedge^2 V_{\mathrm{Eis}}) \subseteq H^2(\Gamma_{\mathfrak{p}})^{L = +1}$. On $\Gamma_3$, this is sharp: $H^2_{\mathrm{cusp}} = 3_{(L=+1)} \oplus 2_{(L=-1)}$, with Sczech cup products hitting $3/3$ ($100\%$) of $L = +1$ and $0/2$ of $L = -1$.
-\item \textbf{Universal Cross-Field $H^2_{\mathrm{cusp}}$ Generation (Theorem~\ref{thm:universal-cusp-hits}):} Across $11$ cuspidal manifolds spanning $D \in \{-3, -4, -7\}$, self-certified exact integer $2$-cycles $Z \in \ker(\partial_2)$ produce exact nonzero rational pairing determinants $\det(M_{\mathrm{pair}}) \neq 0$, with $10/11$ manifolds hitting $H^2_{\mathrm{cusp}}$ and $4$ achieving $100\%$ cuspidal surjection: $\Z[i]$ level $4+i$ ($4/4$), $\Oseven$ level $1-2\tau_7$ ($4/4$), and $\Oseven$ levels $1+2\tau_7, 3-2\tau_7$ ($6/6$).
-\item \textbf{Direct Bar-Resolution $2$-Cocycle Hecke Formula (Theorems~\ref{thm:direct-h2-hecke} and~\ref{thm:nonbasechange-curves}):} Evaluating $T_\pi(\phi_a \smile \phi_b)$ directly on lifted relator $2$-cycles without $H^1_{\mathrm{cusp}}$ or word rewriting extracts $24/24$ exact cuspidal Frobenius traces matching explicit elliptic curves, including genuine non-base-change curves $E_{4+i}/\Q(i)$ ($6/6$ primes) and $E_{1+2\tau_7}^{(1)}, E_{1+2\tau_7}^{(2)}/\Q(\sqrt{-7})$ ($9/9$ primes each, resolving both the $4$-dimensional and $2$-dimensional newform eigenspaces inside $H^2_{\mathrm{cusp}}$).
-\item \textbf{Borromean Rings Unimodular Triple Massey Basis (Theorem~\ref{thm:borromean-massey}):} On Wielenberg's subgroup $\Gamma_{\mathrm{BR}} < \PSL_2(\Z[i])$ (index $24$, $b_1 = 3$, $b_2 = 2$), all pairwise cup products of our $2$-term pure-$\mathcal{K}_{-4}$ linking homomorphisms $\Phi_A, \Phi_B, \Phi_C$ vanish over $\Q$ ($0/2$, zero indeterminacy), while their Dwyer $\UT_4(\Q)$ triple Massey products evaluate to $(-1, 0, 1)$ and $(1, -1, 0)$ on the three cusp tori ($\det = +1$), giving an exact $\Z$-basis of $H^2(S^3 \setminus 6_2^3, \Z)$.
-\end{itemize}
+Let $\mathfrak n$ be odd and squarefree, with $r$ prime factors. There
+are $m=2^r$ maps $M_{\mathfrak n}\to M_0$, one for each divisor, obtained
+by diagonal changes of variable. Define
+\[
+ V_{\old}=\sum_J f_J^*H^1(M_0,\Z),\qquad
+ V=V_{\old}\otimes\Q,\qquad V_{\sat}=V\cap H^1(M_{\mathfrak n},\Z).
+\]
+For an integral lattice $F$ of characters let $W(F)$ be the image of
+$\bigwedge^2 F$ in $H^2_{\fr}$ and $C(F)=W(F)\cap\ker\res$.
+Write $W,C$ for the corresponding rational spaces. Thus $C$ measures
+an intersection. We need no projection onto cuspidal cohomology.
 
-\section{Orbit-Averaged Pure-Integer Sczech Homomorphisms}
-
-Recall from~\cite{Neon2026a,Neon2026b} that the algebraic Sczech $1$-cocycle $W_{\mathrm{Scz}}(M; x)$ (on $E_{-4}[2(1+i)]$ over $\Z[i]$, or on each branch $j \in \{0, 1, 2\}$ of $E_{-7}[2\tau_7]$ over $\Oseven$) satisfies the exact right-action $1$-cocycle law
-\begin{equation}\label{eq:right-cocycle}
-W(MN; x) = W(M; x) + W(N; x \cdot M)
-\qquad (M, N \in \SL_2(\OK),\; x \in (\OK/\mathfrak{m})^2),
-\end{equation}
-where $\Gamma(\mathfrak{m}) \trianglelefteq \SL_2(\OK)$ acts trivially on $X = (\OK/\mathfrak{m})^2$, so $M \mapsto W(M; x)$ restricts to an exact homomorphism $\Gamma(\mathfrak{m}) \to \OK$. To construct pure-Eisenstein homomorphisms on the coarser torsion-free subgroup $\Gamma(2) \supset \Gamma(\mathfrak{m})$ (where $b_1(\Gamma(2)/\{\pm I\}) = c_0$ has zero cuspidal cohomology), one might apply the group-theoretic transfer $\Ver_{\Gamma(2)}^{\Gamma(\mathfrak{m})}$ over cosets of $\Gamma(2)/\Gamma(\mathfrak{m})$. The following general theorem shows that the transfer collapses identically to a single-factorization orbit average.
-
-\begin{theorem}[Orbit-Averaged Right $1$-Cocycle Homomorphism]\label{thm:orbit-avg}
-Let $G$ be a group acting on the right on a set $X$, let $W : G \times X \to A$ satisfy the right $1$-cocycle identity $W(gh; x) = W(g; x) + W(h; x \cdot g)$ into an abelian group $(A, +)$ with $W(1; x) = 0$, and let $K \le G$ be a subgroup. For any finite $K$-invariant subset $\mathcal{O} \subset X$ (in particular, any finite $K$-orbit $\mathcal{O} = x \cdot K$), the orbit average
-\begin{equation}\label{eq:orbit-avg}
-\Phi_{\mathcal{O}}(g) := \sum_{y \in \mathcal{O}} W(g; y)
-\end{equation}
-is an exact group homomorphism $K \to (A, +)$. Moreover, if $A$ is torsion-free (e.g.\ $A = \Z$ or $\OK$) and $z \in K$ has order $2$ (in particular $z = -I$), then $\Phi_{\mathcal{O}}(z) = 0$ and $\Phi_{\mathcal{O}}(zg) = \Phi_{\mathcal{O}}(g)$ for all $g \in K$, so $\Phi_{\mathcal{O}}$ descends automatically to $K/\{\pm I\}$.
+\begin{theorem}[Boundary image]\label{th:intro}
+Let $c=6,5,9$ respectively and let $h$ count the inert prime factors of
+$\mathfrak n$. The manifold has $mc$ boundary tori. Restriction identifies
+$V$ with the entire image in degree one, of dimension $mc$. In degree two,
+\[
+                 \dim\res W=mc-2^h .
+\]
+Theorem~\ref{th:integral} gives the integral cokernel for $V_{\old}$.
+In particular, at one prime choose a generator $\lambda=a+b\eta\equiv1\bmod2$,
+write $q=\Norm\lambda$, and set
+\[
+              d=\gcd(q^2-1,(q-1)a-tb,(q+1)b).
+\]
+In the lattice of boundary vectors of sum zero the cokernel is
+\[
+               \Z/b\Z\ \oplus\ (\Z/d\Z)^{c-1},
+               \qquad \Z/0\Z=\Z .
+\]
 \end{theorem}
 
-\begin{proof}
-For all $g, h \in K$, summing~\eqref{eq:right-cocycle} over $y \in \mathcal{O}$ gives
+The distinction between the two degree-one lattices already matters at
+$\lambda=1+2\ttau$. Here $b=2$ and $d=8$. After saturation in degree one
+the boundary cokernel vanishes. An obstruction remains in the interior.
+
+\begin{theorem}[Two indices at norm eleven]\label{th:eleven}
+On $M_{(1+2\ttau)}$ put $L=H^2_{\fr}$ and $K=\ker(\res|_L)$.
+The lattice $K$ has rank six and
 \[
-\Phi_{\mathcal{O}}(gh)
-= \sum_{y \in \mathcal{O}} W(g; y) + \sum_{y \in \mathcal{O}} W(h; y \cdot g)
-= \Phi_{\mathcal{O}}(g) + \Phi_{\mathcal{O}}(h),
+ K/C(V_{\sat})\simeq(\Z/2)^2.
 \]
-because $y \mapsto y \cdot g$ is a bijection of $\mathcal{O}$. If $z^2 = 1$, then $2 \Phi_{\mathcal{O}}(z) = \Phi_{\mathcal{O}}(z^2) = \Phi_{\mathcal{O}}(1) = 0$, whence $\Phi_{\mathcal{O}}(z) = 0$ when $A$ is torsion-free, and $\Phi_{\mathcal{O}}(zg) = \Phi_{\mathcal{O}}(z) + \Phi_{\mathcal{O}}(g) = \Phi_{\mathcal{O}}(g)$.
-\end{proof}
-
-\begin{proposition}[Exact Collapse of Group-Theoretic Transfer]\label{prop:transfer-collapse}
-Under the hypotheses of Theorem~\ref{thm:orbit-avg}, suppose $H \trianglelefteq K$ has finite index with right coset representatives $R \subset K$ ($K = \bigsqcup_{r \in R} H r$) and acts trivially on $x \in X$. For $g \in K$, write $r g = h_r \pi_g(r)$ with $h_r \in H$ and $\pi_g$ a bijection of $R$. Then the transfer of the homomorphism $W(\cdot; x)\big|_H$ collapses identically to the orbit sum:
-\begin{equation}\label{eq:transfer-collapse}
-\sum_{r \in R} W(h_r; x) = \sum_{r \in R} W(g; x \cdot r)
-= |\Stab_K(x)/H| \cdot \Phi_{x \cdot K}(g).
-\end{equation}
-\end{proposition}
-
-\begin{proof}
-Since $W(1; x) = 0$, applying~\eqref{eq:right-cocycle} to $a \cdot a^{-1} = 1$ yields $W(a^{-1}; x \cdot a) = -W(a; x)$. Expanding $h_r = (r g) \pi_g(r)^{-1}$ twice by~\eqref{eq:right-cocycle} gives
+Let $T=T_{1-2\ttau}$ be the degree-eight Hecke correspondence of
+Section~\ref{sec:hecke}. On $K_\Q$ its eigenspaces for $-4$ and $2$
+have dimensions four and two. Their intersections $K_4,K_2$ with $K$
+satisfy
 \[
-W(h_r; x) = W(r; x) + W(g; x \cdot r) + W\bigl(\pi_g(r)^{-1};\; x \cdot r g\bigr).
+                  K/(K_4\oplus K_2)\simeq\Z/3 .
 \]
-Because $h_r \in H$ fixes $x$, we have $x \cdot r g = x \cdot (h_r \pi_g(r)) = x \cdot \pi_g(r)$, so the third term equals $-W(\pi_g(r); x)$. Summing over $r \in R$ cancels $\sum_r W(r; x) - \sum_r W(\pi_g(r); x) = 0$ by bijectivity of $\pi_g$, yielding~\eqref{eq:transfer-collapse}.
-\end{proof}
-
-\begin{remark}[Single-Factorization Speedup and Concrete Bases]\label{rem:bases}
-Theorem~\ref{thm:orbit-avg} eliminates all coset multiplications in $\Ver_{\Gamma(2)}^{\Gamma(\mathfrak{m})}$: evaluating $\Phi_{\mathcal{O}}(M)$ across all basis orbits requires only \emph{one} $\SL_2(\OK)$ Euclidean factorization of $M$, followed by finite-table accumulation over $\mathcal{O}$:
-\begin{itemize}
-\item \textbf{$\Z[i]$ ($\mathfrak{m} = 2(1+i)$, $|\Gamma(2)/\Gamma(\mathfrak{m})| = 8$):} Four $\Gamma(2)$-orbits of size $4$ in $(\Z[i]/(2+2i))^2$ (taking real and imaginary coordinates of $W_{128}$) span all $6/6$ pure-Eisenstein classes of $H^1(\Gamma(2)/\{\pm I\}, \Q)$. Adjoining their Atkin--Lehner conjugates $W_{\mathfrak{p}} M W_{\mathfrak{p}}^{-1} = \bigl(\begin{smallmatrix}d & -c/\mathfrak{p} \\ -\mathfrak{p}b & a\end{smallmatrix}\bigr)$ yields a $12/12$ pure-integer Eisenstein basis on $\Gamma_{\mathfrak{p}}$.
-\item \textbf{$\Oseven$ ($\mathfrak{m} = 2\tau_7$, $|\Gamma(2)/\Gamma(\mathfrak{m})| = 8$):} Six branch-orbits $(j, \mathcal{O})$ ($j \in \{0, 1, 2\}$, four of size $1$ and two of size $4$) in $(\Oseven/(2\tau_7))^2$ span all $9/9$ classes of $H^1(\Gamma(2)/\{\pm I\}, \Q)$; adjoining $W_{\mathfrak{p}}$-conjugates yields an $18/18$ pure-integer Eisenstein basis on $\Gamma_{\mathfrak{p}}$.
-\item \textbf{$\Z[\omega]$ ($\mathfrak{m} = 2\theta$, $|\Gamma(2)/\Gamma(2\theta)| = 24$):} Evaluating the exact transfer $\Ver_{\Gamma(2)}^{\Gamma(2\theta)}$ on $\SL_2(\Z[\omega])$-conjugates of our $O(\log N(c))$ pure-integer symbol $\mathcal{J}_{-3}(M(2, 1)^T)$~\cite{Neon2026a} yields $5/5$ base plus $5$ Atkin--Lehner $= 10/10$ exact pure-integer Eisenstein homomorphisms on $\Gamma_{\mathfrak{p}}$.
-\end{itemize}
-Both Theorem~\ref{thm:orbit-avg} and Proposition~\ref{prop:transfer-collapse} are machine-checked in full generality in Lean~4 (\texttt{orbit\_avg\_right\_cocycle\_hom}, \texttt{orbit\_avg\_transfer\_collapse}, \texttt{hom\_kills\_order\_two\_center}).
-\end{remark}
-
-\section{Structural Selection Laws: Rotation-Dilation and Central-Involution Parity}
-
-Let $\Gamma_{\mathfrak{p}} = (\Gamma(2) \cap \Gamma_0(\mathfrak{p}))/\{\pm I\} < \PSL_2(\OK)$ for an odd prime $\mathfrak{p} \in \OK$, and write $M_0 = \HH^3/(\Gamma(2)/\{\pm I\})$ ($c_0 \in \{5, 6, 9\}$ cusps, $b_1(M_0) = c_0$, $b_2(M_0) = c_0 - 1$) and $M_{\mathfrak{p}} = \HH^3/\Gamma_{\mathfrak{p}}$ ($2c_0$ cusps: $c_0$ cusps $T_1^\infty, \dots, T_{c_0}^\infty$ above $\infty \in \mathbb{P}^1(\OK/(\mathfrak{p}))$, and $c_0$ cusps $T_1^0, \dots, T_{c_0}^0$ above $0$). Let $\pi_1 : M_{\mathfrak{p}} \to M_0$ be the natural covering and $\pi_2 := \pi_1 \circ W_{\mathfrak{p}}$, where the Atkin--Lehner involution $W_{\mathfrak{p}}$ swaps $T_k^\infty \leftrightarrow T_k^0$. Define the $2c_0$-dimensional Eisenstein subspace
-\[
-V_{\mathrm{Eis}} := \pi_1^* H^1(M_0, \Q) \oplus \pi_2^* H^1(M_0, \Q) \subseteq H^1(M_{\mathfrak{p}}, \Q).
-\]
-Since $H^2_{\mathrm{cusp}}(M_0, \Q) = 0$, both $\bigwedge^2 \pi_1^* H^1(M_0)$ and $\bigwedge^2 \pi_2^* H^1(M_0)$ lie entirely in $H^2_{\mathrm{Eis}}(M_{\mathfrak{p}})$; every cuspidal class in $\im(\bigwedge^2 V_{\mathrm{Eis}} \xrightarrow{\smile} H^2(M_{\mathfrak{p}}, \Q))$ arises solely from the cross-product $\pi_1^* H^1(M_0) \smile \pi_2^* H^1(M_0)$.
-
-\subsection{The Rotation-Dilation Boundary Rank Dichotomy}
-
-On the boundary $\partial M_{\mathfrak{p}} = \bigsqcup_{k=1}^{c_0} T_k^\infty \sqcup \bigsqcup_{k=1}^{c_0} T_k^0$, the sum of all $2c_0$ fundamental torus classes vanishes in $H_2(M_{\mathfrak{p}}, \Z)$ (bounding $[M_{\mathfrak{p}}, \partial M_{\mathfrak{p}}]$), so the boundary Eisenstein cohomology $H^2_{\mathrm{Eis}}(M_{\mathfrak{p}}, \Q) \cong \im(H^2(M_{\mathfrak{p}}) \to H^2(\partial M_{\mathfrak{p}}))$ has dimension $2c_0 - 1$. The following theorem proves that rational inert primes always lose at least one boundary dimension.
-
-\begin{theorem}[Rotation-Dilation Boundary Rank Dichotomy]\label{thm:rotation-dilation}
-For every odd prime $\mathfrak{p} \in \OK$, consider the boundary evaluation map
-\[
-\partial_{\mathrm{bdry}} : \bigwedge^2 V_{\mathrm{Eis}} \xrightarrow{\;\smile\;} H^2(M_{\mathfrak{p}}, \Q) \longrightarrow \ker\!\Bigl(\textstyle\sum : \Q^{2c_0} \to \Q\Bigr) \cong \Q^{2c_0 - 1}.
-\]
-\begin{enumerate}
-\item \emph{(Rational / inert obstruction)} If $\mathfrak{p} = p \in \Z$ is a rational inert prime, then for \emph{every} $\phi_1, \phi_2 \in V_{\mathrm{Eis}}$,
-\begin{equation}\label{eq:inert-boundary-zero}
-\sum_{k=1}^{c_0} \bigl\langle \phi_1 \smile \phi_2,\; [T_k^\infty] \bigr\rangle = 0
-\qquad\text{and}\qquad
-\sum_{k=1}^{c_0} \bigl\langle \phi_1 \smile \phi_2,\; [T_k^0] \bigr\rangle = 0.
-\end{equation}
-Consequently, $\operatorname{rank}(\partial_{\mathrm{bdry}}) \le 2c_0 - 2 < 2c_0 - 1$: the relative boundary class $\sum_k [T_k^\infty] - \sum_k [T_k^0]$ is strictly orthogonal to $\bigwedge^2 V_{\mathrm{Eis}}$.
-\item \emph{(Non-real rotation shear)} If $\mathfrak{p} \in \OK \setminus \Z$ is split or ramified (with $\operatorname{Im}(\mathfrak{p}) \neq 0$), then on every cusp torus $T_k^\infty$ the pullback $\pi_2^*$ acts by multiplication by $\mathfrak{p}$ on the parabolic lattice $H_1(T_k^\infty) \cong \OK$, introducing a non-scalar rotation-dilation shear that breaks~\eqref{eq:inert-boundary-zero}. Specifically, in $\Z[i]$-coordinates $\mathfrak{p} = a + bi$,
-\begin{equation}\label{eq:rot-dilation-det}
-\sum_{k=1}^{c_0} \bigl\langle \pi_1^*\alpha \smile \pi_2^*\beta,\; [T_k^\infty] \bigr\rangle
-= b \sum_{k=1}^{c_0} \bigl(\alpha_{k,1}\beta_{k,1} + \alpha_{k,2}\beta_{k,2}\bigr),
-\end{equation}
-which vanishes identically when $b = 0$ and is generically nonzero when $b \neq 0$.
-\end{enumerate}
+Consequently $T$ on $K/3K$ has one Jordan block of size two and four
+of size one. There is also a four-dimensional subspace on which every
+good Hecke operator with generator congruent to $1$ modulo $2$ acts
+by its degree modulo $3$.
 \end{theorem}
 
-\begin{proof}
-At each cusp $T_k^\infty$ of $M_{\mathfrak{p}}$ (unramified above the $k$-th cusp $T_k$ of $M_0$), the covering $\pi_1$ restricts to a degree-$1$ homeomorphism $T_k^\infty \xrightarrow{\sim} T_k$, whereas $\pi_2 = \pi_1 \circ W_{\mathfrak{p}}$ sends a parabolic shear $\bigl(\begin{smallmatrix}1 & 2\xi \\ 0 & 1\end{smallmatrix}\bigr)$ at $T_k^\infty$ to a lower shear conjugate in $\Gamma(2)$ to a parabolic translation scaled by $\mathfrak{p}$ on the lattice $\OK \cong \Z^2$ (degree $N(\mathfrak{p})$). On $M_0$, the $c_0$ cusp tori satisfy $\sum_{k=1}^{c_0} [T_k] = 0$ in $H_2(M_0, \Z)$, so for all $\alpha, \beta \in H^1(M_0, \Q)$:
-\begin{itemize}
-\item $\sum_{k=1}^{c_0} \langle \pi_1^*\alpha \smile \pi_1^*\beta, [T_k^\infty] \rangle = \sum_{k=1}^{c_0} \langle \alpha \smile \beta, [T_k] \rangle = 0$;
-\item $\sum_{k=1}^{c_0} \langle \pi_2^*\alpha \smile \pi_2^*\beta, [T_k^\infty] \rangle = N(\mathfrak{p}) \sum_{k=1}^{c_0} \langle \alpha \smile \beta, [T_k] \rangle = 0$.
-\end{itemize}
-For the cross-term $\pi_1^*\alpha \smile \pi_2^*\beta$, let $(\alpha_{k,1}, \alpha_{k,2})$ and $(\beta_{k,1}, \beta_{k,2})$ denote the coordinates of $\alpha, \beta$ on a $\Z$-basis $(1, \tau_D)$ of $H_1(T_k)$. Multiplication by $\mathfrak{p}$ acts on $\Z^2$ by an integer matrix $M(\mathfrak{p})$: for $\mathfrak{p} = p \in \Z$, $M(p) = p I_2$ is scalar, so
+The first index measures generation by ordinary cups. The second measures
+the failure of a rational decomposition to split integrally. In particular,
+at the prime $3$ the cup lattice is already full locally, yet the Hecke
+decomposition still fails to split.
+Sections~\ref{sec:cycles}--\ref{sec:hecke} prove the theorem by exact
+finite calculations and give the other ten levels. Ten of the eleven
+have $C\ne0$, and four have $C=H^2_!$. At the inert prime $3$ over
+$\Q(\sqrt{-7})$ the cuspidal group has dimension five and $C=0$.
+
+\subsection*{Background}
+Sczech's elliptic Dedekind sums \cite{Sczech} provide group cocycles.
+\c{S}eng\"un and T\"urkelli \cite{ST} used Sczech cocycles to compute
+involution traces on Eisenstein cohomology. We use explicit integral
+coordinates from the companion calculations \cite{P2,P3} to evaluate
+characters on matrices. The boundary theorem depends only on three
+small tables of periods, which can also be found by linear algebra
+on presentations. Our use of Hecke operators is related to the study
+of Bianchi cohomology and congruences in \cite{Combes}. We compute the
+operators on the cup span itself and distinguish congruences on a free
+integral lattice from identities of characteristic polynomials.
+
+
+\section{Three level-two period tables}\label{sec:base}
+
+The rings are Euclidean. A finite-order element of $\Delta$ has a lift
+$I+2B$ with determinant one and hence trace $2-4\det B$.
+A finite-order lift has real integral trace in $[-2,2]$, so the trace
+is $\pm2$ and the lift is scalar. Thus the quotients are manifolds.
+Boundary components of $M_0$ are indexed by primitive columns modulo
+$2$ up to units. Indeed, complete a column to a matrix of determinant
+one. After matching first columns modulo $2$, the second columns differ
+by a multiple of the first, which is removed by a translation.
+Every unit modulo $2$ lifts to a unit of $\OO$. The residue rings are
+$\F_2[\varepsilon]/(\varepsilon^2)$, $\F_4$, and $\F_2\times\F_2$,
+giving $c=6,5,9$. The translation lattice at each base cusp in these
+coordinates is $2\OO$.
+
+For a connected oriented compact core with $s$ boundary tori the
+degree-two boundary image over $\Z$ is
 \[
-\bigl\langle \pi_1^*\alpha \smile \pi_2^*\beta,\; [T_k^\infty] \bigr\rangle
-= \det\begin{pmatrix}\alpha_{k,1} & p\beta_{k,1} \\ \alpha_{k,2} & p\beta_{k,2}\end{pmatrix}
-= p\,\bigl\langle \alpha \smile \beta,\; [T_k] \bigr\rangle,
+       \A_s=\ker(\Z^s\xrightarrow{\sum}\Z).
 \]
-whose sum over $k = 1, \dots, c_0$ is $p \cdot 0 = 0$. Since the sum over all $2c_0$ cusps also vanishes, $\sum_k \langle \phi_1 \smile \phi_2, [T_k^0] \rangle = 0$ as well, proving~\eqref{eq:inert-boundary-zero} and $\operatorname{rank}(\partial_{\mathrm{bdry}}) \le 2c_0 - 2$. For $\mathfrak{p} = a + bi \in \Z[i]$, $M(a+bi) = \bigl(\begin{smallmatrix}a & -b \\ b & a\end{smallmatrix}\bigr)$ gives $\det(\alpha_k, M(\mathfrak{p})\beta_k) = a\det(\alpha_k, \beta_k) + b(\alpha_{k,1}\beta_{k,1} + \alpha_{k,2}\beta_{k,2})$; summing over $k$ kills the $a$-term and leaves~\eqref{eq:rot-dilation-det} (and analogously for $\Z[\omega]$ and $\Oseven$, formalized in Lean~4 as \texttt{rotation\_dilation\_boundary\_obstruction}).
-\end{proof}
+This follows from the exact sequence of the pair and the relative
+fundamental class, with compatible orientations on all tori.
+Poincar\'e--Lefschetz duality makes the degree-one boundary image
+Lagrangian over $\Q$ for the sum of the determinant pairings. Its
+dimension is $s$. Also $\chi(M)=0$, so $b_2=b_1-1$.
 
-\subsection{The Central-Involution Parity Selection Law over \texorpdfstring{$\Z[i]$}{Z[i]}}
-
-Over $\Z[i]$, the finite quotient $G_2 := \PSL_2(\Z[i]) / (\Gamma(2)/\{\pm I\}) \cong \PSL_2(\Z[i]/(2))$ has order $48$ (isomorphic to $S_4 \times C_2$). Its center contains the nontrivial order-$2$ diagonal element
+\begin{lemma}[Joint periods]\label{lem:joint}
+Write $\alpha_k=(x_k,y_k)^t$ and $\beta_k=(u_k,v_k)^t$ for the periods
+of $\alpha,\beta\in H^1(M_0,\Z)$ on $(2,2\eta)$ at cusp $k$. Set
 \[
-L := \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix} \in \PSL_2(\Z[i]),
+ h_k=x_kv_k-y_ku_k,\qquad
+ G_k=nx_ku_k-tx_kv_k+y_kv_k.
 \]
-since $i \equiv -i \pmod 2$ makes $L \equiv i I_2 \pmod 2$ commute with every matrix in $\SL_2(\Z[i]/(2))$. Crucially, $L$ also normalizes $\Gamma_0(\mathfrak{p})$ for every odd prime $\mathfrak{p}$ and commutes with the Atkin--Lehner involution $W_{\mathfrak{p}}$ in $\PSL_2(\Q(i))$ (since $W_{\mathfrak{p}} L W_{\mathfrak{p}}^{-1} = \operatorname{diag}(-i, i) = -L \equiv L$ modulo $\{\pm I\}$).
-
-\begin{proposition}[Exact $G_2$-Character of $H^1(\Gamma(2))$ over {$\Z[i]$}]\label{prop:g2-char}
-As a $6$-dimensional $\Q[G_2]$-module, $V_6 := H^1(\Gamma(2)/\{\pm I\}, \Q)$ satisfies:
-\begin{enumerate}
-\item $\langle \chi_{V_6}, \chi_{V_6} \rangle_{G_2} = 2$ and $\langle \chi_{\mathrm{triv}}, \chi_{V_6} \rangle_{G_2} = 0$, with exact character-value distribution $\{-6: 1,\; -2: 3,\; 0: 40,\; 2: 3,\; 6: 1\}$ across all $48$ elements of $G_2$ (hence $V_6 \cong \rho_3 \oplus \rho_3'$ is a direct sum of two distinct $3$-dimensional irreducibles of $S_4 \times C_2$);
-\item The unique element of trace $-6$ is the central involution $L$, which therefore acts as $-I_6$ on all of $V_6$.
-\end{enumerate}
-\end{proposition}
+Then $b_1(M_0)=c$, and the linear map on the tensor square of
+$H^1(M_0,\Z)$ given by $\alpha\otimes\beta\mapsto(h,G)$ is onto
+$\A_c\oplus\Z^c$. In particular the ordinary cups span
+$H^2_{\fr}(M_0)$ integrally.
+\end{lemma}
 
 \begin{proof}
-Verified by exact rational matrix computation in \texttt{certify\_g2\_character\_v6\_zi()}: evaluating the conjugation action $M_g(\phi_i)(x) = \phi_i(g x g^{-1})$ on a $6$-element invertible minor of our orbit-averaged Sczech basis across all $48$ coset representatives $g \in G_2$ gives $M_L = -I_6$ identically, exact integer traces with multiplicities $\{-6:1, -2:3, 0:40, 2:3, 6:1\}$, and $\frac{1}{48}\sum_{g \in G_2} \chi_{V_6}(g)^2 = \frac{96}{48} = 2$.
-\end{proof}
-
-\begin{theorem}[Central-Involution $L^* = +1$ Parity Selection Law]\label{thm:central-involution}
-For every odd prime $\mathfrak{p} \in \Z[i]$, the orientation-preserving involution $L = \operatorname{diag}(i, -i)$ acts as $-I_{12}$ on the entire Eisenstein space $V_{\mathrm{Eis}} = \pi_1^* V_6 \oplus W_{\mathfrak{p}}^* \pi_1^* V_6 \subset H^1(\Gamma_{\mathfrak{p}}, \Q)$. Consequently, for all $\phi_1, \phi_2 \in V_{\mathrm{Eis}}$,
-\begin{equation}\label{eq:L-parity}
-L^*(\phi_1 \smile \phi_2) = L^*(\phi_1) \smile L^*(\phi_2) = (-\phi_1) \smile (-\phi_2) = +(\phi_1 \smile \phi_2),
-\end{equation}
-and therefore the entire Sczech Eisenstein cup-product image obeys the strict parity inclusion
-\begin{equation}\label{eq:L-inclusion}
-\im\!\Bigl(\bigwedge^2 V_{\mathrm{Eis}} \xrightarrow{\;\smile\;} H^2_{\mathrm{cusp}}(\Gamma_{\mathfrak{p}}, \Q)\Bigr)
-\;\subseteq\; H^2_{\mathrm{cusp}}(\Gamma_{\mathfrak{p}}, \Q)^{L = +1}.
-\end{equation}
-In particular, every cuspidal class in $H^2_{\mathrm{cusp}}(\Gamma_{\mathfrak{p}}, \Q)^{L = -1}$ is unconditionally annihilated by $\bigwedge^2 V_{\mathrm{Eis}}$.
-\end{theorem}
-
-\begin{proof}
-By Proposition~\ref{prop:g2-char}, $L^* = -I$ on $\pi_1^* V_6$. Since $W_{\mathfrak{p}} L W_{\mathfrak{p}}^{-1} = L$ in $\PSL_2(\Q(i))$, $L^*$ commutes with $W_{\mathfrak{p}}^*$, so $L^* = -I$ on $W_{\mathfrak{p}}^* \pi_1^* V_6$ as well. Naturality of the cup product then yields~\eqref{eq:L-parity} and~\eqref{eq:L-inclusion}. Because $L \in \PSL_2(\Z[i])$ is orientation-preserving on $\HH^3$, Poincaré--Lefschetz duality identifies $\dim H^2_{\mathrm{cusp}}(\Gamma_{\mathfrak{p}})^{L = \pm 1} = \dim H^1_{\mathrm{cusp}}(\Gamma_{\mathfrak{p}})^{L = \pm 1}$.
-\end{proof}
-
-\section{Universal Cross-Field Generation of \texorpdfstring{$H^2_{\mathrm{cusp}}$}{H2cusp} Across \texorpdfstring{$D \in \{-3, -4, -7\}$}{D in \{-3, -4, -7\}}}
-
-\subsection{Exact Relator Cup Products and Self-Certified Integer $2$-Cycles}
-
-For any finite-index torsion-free subgroup $\Gamma = \langle g_1, \dots, g_G \mid R_1, \dots, R_m \rangle < \PSL_2(\OK)$ obtained via Reidemeister--Schreier lifting from Fine's $8$-relator presentations of $\PSL_2(\Z[i])$ and $\PSL_2(\Z[\omega])$~\cite{Fine1989} or Swan's $4$-relator presentation of $\PSL_2(\Oseven)$~\cite{Swan1971}, the presentation $2$-complex $K_\Gamma$ has a canonical chain map to the bar resolution sending each relator word $R = x_1 x_2 \cdots x_\ell$ ($x_t \in \{g_i^{\pm 1}\}$) to the bar $2$-chain $[R]_{\mathrm{bar}} = \sum_{t=1}^{\ell-1} [x_1 \cdots x_t \mid x_{t+1}] - \sum_{t : x_t = g^{-1}} [g \mid g^{-1}]$. Evaluating the antisymmetrized Alexander--Whitney cup product $\omega(\phi_a, \phi_b)(x, y) := \tfrac{1}{2}(\phi_a(x)\phi_b(y) - \phi_b(x)\phi_a(y))$ on $[R]_{\mathrm{bar}}$ yields the exact integer formula
-\begin{equation}\label{eq:relator-cup}
-2\,\omega(\phi_a, \phi_b)(R) = \sum_{1 \le s < t \le \ell} \bigl(\phi_a(x_s)\phi_b(x_t) - \phi_b(x_s)\phi_a(x_t)\bigr) \in \Z,
-\end{equation}
-which vanishes identically on $[g \mid g^{-1}]$ ($\omega(g, g^{-1}) = 0$) and is invariant under free cancellations and cyclic shifts (Lean~4 lemmas \texttt{aw\_antisym\_cup\_skew\_and\_inv\_zero} and \texttt{aw\_cup\_free\_cancellation\_invariance}). Because $\omega(\phi_a, \phi_b)$ pulls back from $K(\Gamma, 1)$, it vanishes on $\pi_2(K_\Gamma)$ and induces the exact group-cohomology cup product on $H_2(\Gamma, \Q) = \ker(\partial_2 : C_2(K_\Gamma) \to C_1(K_\Gamma))/\pi_2(K_\Gamma)$.
-
-To certify every cup-product rank unconditionally over $\Q$ (with zero prime-modulus ambiguity), we extract $r = \operatorname{rank}(\bigwedge^2 V_{\mathrm{Eis}} \to H^2(\Gamma_{\mathfrak{p}}))$ explicit integer $2$-cycles $Z_1, \dots, Z_r \in \Z^m$ via two-prime CRT rational reconstruction ($P_1 = 1{,}000{,}003$, $P_2 = 1{,}000{,}033$), \emph{self-certify} $\partial_2 Z_q = 0$ identically over exact $\Z$, and compute the exact rational determinant $\det(M_{\mathrm{pair}}) \in \Z \setminus \{0\}$ of the $r \times r$ pairing matrix $M_{\mathrm{pair}}[p, q] = 2\,\omega(\phi_{a_p}, \phi_{b_p})(Z_q)$.
-
-\begin{theorem}[Universal Cross-Field $H^2_{\mathrm{cusp}}$ Generation across $D \in \{-3, -4, -7\}$]\label{thm:universal-cusp-hits}
-Across all $11$ certified cuspidal torsion-free Bianchi $3$-manifolds $\Gamma_{\mathfrak{p}} = (\Gamma(2) \cap \Gamma_0(\mathfrak{p}))/\{\pm I\}$ listed in Table~\ref{tab:master-11} (spanning $\Z[i]$, $\Z[\omega]$, and $\Oseven$):
-\begin{enumerate}
-\item Every manifold satisfies exact boundary orientation conservation ($\sum_{k=1}^{2c_0} \langle \phi_a \smile \phi_b, [T_k] \rangle = 0$ over $\Z$ for every Eisenstein pair) and obeys the Rotation-Dilation Boundary Rank Dichotomy (Theorem~\ref{thm:rotation-dilation}) to the exact integer: $\operatorname{rk}_{\mathrm{bdry}} = 2c_0 - 2$ for all $4$ inert primes and $\operatorname{rk}_{\mathrm{bdry}} = 2c_0 - 1$ for all $7$ split/ramified primes ($11/11$).
-\item Every manifold has a self-certified exact integer $2$-cycle basis $Z_1, \dots, Z_r \in \ker(\partial_2)$ with nonzero exact integer pairing determinant $\det(M_{\mathrm{pair}}) \neq 0$, certifying $10/11$ manifolds with strictly positive cuspidal cup-product rank $\operatorname{rk}_{\mathrm{cusp}} := r - \operatorname{rk}_{\mathrm{bdry}} > 0$ across all three rings.
-\item Four manifolds achieve $100\%$ surjection of pure-integer Sczech Eisenstein cup products onto the entire cuspidal cohomology $H^2_{\mathrm{cusp}}(\Gamma_{\mathfrak{p}}, \Q)$: $\Z[i]$ level $4+i$ ($4/4$), $\Oseven$ level $1-2\tau_7 = -\sqrt{-7}$ ($4/4$), and $\Oseven$ conjugate levels $1+2\tau_7$ and $3-2\tau_7$ ($6/6$).
-\item On all $5$ cuspidal $\Z[i]$ manifolds ($N(\mathfrak{p}) \le 53$), $\operatorname{rk}_{\mathrm{cusp}} \le \dim H^2_{\mathrm{cusp}}(\Gamma_{\mathfrak{p}})^{L=+1}$ (Theorem~\ref{thm:central-involution}), with equality $3/3$ on level $3$ and $4/4$ on level $4+i$.
-\end{enumerate}
-\end{theorem}
-
-\begin{table}[t]
-\centering
-\caption{Master certified cross-field scorecard of pure-integer Sczech Eisenstein cup products $\bigwedge^2 H^1_{\mathrm{Eis}}(\Gamma_{\mathfrak{p}}) \xrightarrow{\smile} H^2(\Gamma_{\mathfrak{p}}, \Q)$ across $11$ torsion-free cuspidal Bianchi $3$-manifolds in $D \in \{-3, -4, -7\}$. Every rank is certified over exact $\Q$ by self-verified integer $2$-cycles ($\partial_2 Z = 0$ in $\Z$) with nonzero exact integer determinant $\det(M_{\mathrm{pair}}) \neq 0$ (bit-length shown in $\log_2|\det|$).}
-\label{tab:master-11}
-\scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\begin{tabular}{@{}lllrrrrrrr@{}}
+We give the finite data and the procedure for obtaining it. Index cusps
+from zero. At each position marked $1$ in the switch column below,
+replace the ordered slopes $(u,v)$ by $(v,-u)$. In these coordinates
+a basis $\alpha_i$ has first periods $\delta_{ki}$ and second periods
+$D_{ki}$. Symmetry of $D$ follows by summing determinants.
+The table specifies $D$ by its diagonal and the pairs $ij$ with
+$i<j$ and $D_{ij}=\pm1$. All other entries vanish.
+\begin{center}
+\small
+\begin{tabular}{@{}cclll@{}}
 \toprule
-Ring & Level $\mathfrak{p}$ & Type ($N$) & Index & Cusps & $b_1^{\mathrm{cusp}}$ & $\operatorname{rk}_{\mathrm{bdry}}$ & $\operatorname{rk}_{\mathrm{tot}}$ & Cusp Hit ($L{=}+1$) & $\log_2|\det|$ \\
+$\eta$ & Switches & Diagonal & Positive pairs & Negative pairs\\
 \midrule
-$\Z[i]$ & $3$ & inert ($9$) & $480$ & $12$ & $5$ & $10/11$ & $13/16$ & $\mathbf{3/5}$ ($3/3$) & $50$ \\
-$\Z[i]$ & $4+i$ & split ($17$) & $864$ & $12$ & $4$ & $11/11$ & $15/15$ & $\mathbf{4/4}$ ($4/4$) & $65$ \\
-$\Z[i]$ & $5+4i$ & split ($41$) & $2{,}016$ & $12$ & $9$ & $11/11$ & $15/20$ & $\mathbf{4/9}$ ($4/7$) & $84$ \\
-$\Z[i]$ & $7$ & inert ($49$) & $2{,}400$ & $12$ & $21$ & $10/11$ & $13/32$ & $\mathbf{3/21}$ ($3/11$) & $67$ \\
-$\Z[i]$ & $7+2i$ & split ($53$) & $2{,}592$ & $12$ & $8$ & $11/11$ & $16/19$ & $\mathbf{5/8}$ ($5/8$) & $79$ \\
+$i$ & \texttt{001011} & $0$ & $02,04,12,15,34$ & $35$\\
+$\omega$ & \texttt{00110} & $(-1,-1,0,0,-1)$ & $02,03,12,14,34$ & ---\\
+$\ttau$ & \texttt{001010111} & $2(e_0+e_1+e_3+e_5)$ &
+$01,02,03,04,12,15,17$ & $08,16,35,38,56$\\
+ & & & $34,36,57,58$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are instructions to reproduce the table without elliptic functions.
+Use the translations $T=T_1$, $U=T_\eta$, inversion $S$, and, for the
+first two rings, $J=\diag(\eta,\eta^{-1})$. The common relators are
+$S^2,(TS)^3,[T,U]$. Append the following relators, using the
+presentations in \cite[\S2.1]{Combes}.
+\[
+\begin{array}{c|l}
+ i & J^2,(SJ)^2,(TJ)^2,(UJ)^2,(USJ)^3\\
+ \omega & J^3,(SJ)^2,JTJ^{-1}TU,JUJ^{-1}T^{-1},(UJS)^3\\
+ \ttau & (USU^{-1}TS)^2
+\end{array}
+\]
+In the middle row the sixth root in that reference is $1+\omega$,
+so its translation is $TU$ and its diagonal is $J^{-1}$ projectively.
+In the last row conjugate by $\diag(-1,1)$, invert the relator and
+cyclically permute.
+
+Enumerate matrices modulo $2$ by breadth-first search from the identity,
+multiplying on the right in the order $T,U,S,J$, each positive letter
+followed immediately by its inverse. Omit $J$ in the last case.
+Take the first vertex in each orbit of the cusp stabilizer
+$\langle T,U,J\rangle$ as cusp representative. Collapse the search
+tree, lift each relator from each vertex and record exponent sums on the
+remaining positive edges. The counts
+\[
+\begin{array}{c|rrrr}
+ \eta & \text{vertices} & \text{edges retained} & \text{relators}
+       & \text{rank modulo }1000003\\ \hline
+ i &48&145&384&139\\
+ \omega &60&181&480&176\\
+ \ttau &36&73&144&64
+\end{array}
+\]
+give $b_1\le c$, hence equality. Impose zero values on the lifted
+relators and the identity on the first slopes, tracing $T^2,U^2$
+at each cusp with the indicated switches. Solving gives integral edge
+values. Evaluating the second slopes gives the displayed $D$.
+The audit verifies the equations on every relator and every first
+slope using the characters of Section~\ref{sec:characters}.
+The identity on the first slopes proves integral primitivity.
+
+Now $h(\alpha_i,\alpha_j)=D_{ij}(e_i-e_j)$. In each row the indicated
+edges connect all vertices, so a spanning tree gives a unimodular minor
+after deleting one coordinate. Also the pair $(2,4)$ for $\eta=i$
+or $\ttau$, and $(2,3)$ for $\omega$, has $h=0$
+and $G=e_0$. Indeed the two period vectors are simultaneously nonzero
+only at cusp zero, where both are $(0,1)^t$.
+The deck group acts transitively on cusps. A change of cusp representative
+acts on slopes by multiplication by a unit, since the stabilizer acts
+by translations and unit rotations. Where $h=0$ the two period vectors
+are proportional, and $G$ is unchanged by this action. To see this,
+$G(\alpha,\alpha)=\Norm(y-x\eta)$ is invariant under the transpose
+of multiplication by a unit, and bilinearity handles proportional pairs
+including a zero vector. Thus every $(0,e_k)$ occurs. Subtraction now
+gives the joint surjection. Finally $b_2=c-1$, so restriction identifies
+$H^2_{\fr}(M_0)$ with $\A_c$.
+\end{proof}
+
+
+\section{Boundary images at squarefree level}\label{sec:boundary}
+
+Choose prime generators $\lambda_i\equiv1\bmod 2$ for the factors of
+$\mathfrak n$, possible by the unit calculation above. Use rational
+primes for inert factors. For $J\subseteq\{1,\ldots,r\}$ put
+$\lambda_J=\prod_{i\in J}\lambda_i$, $D_J=\diag(\lambda_J,1)$.
+Conjugation by $D_J$ carries the level group into $\Delta$ and defines
+$f_J$. Write $M_z$ for the matrix of multiplication by $z$ on $\OO$
+in the basis $(1,\eta)$.
+
+\begin{lemma}[Cusp coordinates]\label{lem:blocks}
+Above each base cusp there is one torus for every subset $S$.
+Its translation lattice is $2\lambda_S\OO$ in suitable coordinates.
+On this torus the map $f_J$ multiplies the normalized slopes by
+$\lambda_{S\triangle J}$, where $\triangle$ denotes symmetric difference.
+\end{lemma}
+\begin{proof}
+Reduction at the auxiliary primes gives a product of projective lines
+as the fibre of the base cover. The translations by $2\OO$ have two
+orbits in each factor, the fixed point and the affine line, independently
+by the Chinese remainder theorem. Let $S$ record the affine choices.
+Choose a matrix $g$ lifting the prescribed base matrix modulo $2$ with
+lower row $(c',d')$, where $\lambda_i\mid c'$ for $i\notin S$ and
+$\lambda_i\mid d'$ for $i\in S$. Such lifts exist since elementary
+matrices generate $\SL_2$ over each local factor. Conjugating translations
+by $g$ gives the claimed lattice, since the lower left entry is
+$-(c')^2$ times the translation parameter. Now
+\[
+ D_Jg=g'\diag(\lambda_{J\setminus S},\lambda_{J\cap S}),
+ \qquad g'\in\SL_2(\OO),\qquad g'\equiv g\bmod 2.
+\]
+Conjugation multiplies $2\lambda_S z$ by the ratio of these two diagonal
+entries. This gives $2\lambda_{S\triangle J}z$ in the same base chart.
+\end{proof}
+
+The action on periods is the transpose of the action on slopes.
+On each cusp the matrix from the $m$ sets of base periods to the $m$
+raised sets is a product of commuting operators. Factor $i$ acts on
+the two possible values of bit $i$ by
+\[
+   \begin{pmatrix}I&M_{\lambda_i}^{t}\\ M_{\lambda_i}^{t}&I\end{pmatrix}.
+\]
+It is invertible over $\Q$ since $\lambda_i$ and its conjugate have
+absolute value greater than one. Lemma~\ref{lem:joint} gives $mc$
+independent characters. Duality gives exactly this dimension for the
+degree-one boundary image. This proves the first assertion of
+Theorem~\ref{th:intro}, including $V\cap H^1_!=0$.
+
+\begin{theorem}[Integral boundary formula]\label{th:integral}
+For $J,K$ ranging over subsets, define integer columns $a_{JK},b_{JK}$
+indexed by $S$ through
+\[
+ \overline{\lambda_{S\triangle J}}\,\lambda_{S\triangle K}
+       =a_{JK}(S)+b_{JK}(S)\eta .
+\]
+Let $R,B$ be the lattices generated by the $a$-columns and the
+$b$-columns respectively in $\Z^m$. Then $B\subseteq\A_m$ and
+\[
+ \A_{mc}/\res W(V_{\old})
+   \ \simeq\ \big(\Z^m/(R+B)\big)^{c-1}\oplus\A_m/B .
+\]
+\end{theorem}
+\begin{proof}
+For $u=\lambda_{S\triangle J}$ and $v=\lambda_{S\triangle K}$ the
+period of $f_J^*\alpha\sm f_K^*\beta$ on torus $(S,k)$ is
+\begin{align*}
+ \det(M_u^t\alpha_k,M_v^t\beta_k)
+ &=\Norm(u)\det(\alpha_k,M_{v/u}^t\beta_k)\\
+ &=a_{JK}(S)h_k-b_{JK}(S)G_k .
+\end{align*}
+Indeed $M_{a+b\eta}$ has columns $(a,b)^t$ and $(-nb,a+tb)^t$.
+The involution $S\mapsto S\triangle J\triangle K$ conjugates the product,
+so each $b$-column sums to zero.
+Split $\Z^c=\A_c\oplus\Z e_0$. Lemma~\ref{lem:joint} lets $h$ and $G$
+vary independently in their lattices by adding products. In the
+resulting decomposition
+$\A_{mc}=(\A_c\otimes\Z^m)\oplus(e_0\otimes\A_m)$ the image is
+\[
+             \big(\A_c\otimes(R+B)\big)\oplus(e_0\otimes B).
+\]
+Taking the quotient gives the formula.
+\end{proof}
+
+\begin{proof}[Proof of the rank and prime formulas in Theorem~\ref{th:intro}]
+The columns with $J=K$ are tensor products of $(1,q_i)^t$ or
+$(q_i,1)^t$ with $q_i=\Norm\lambda_i$. Thus $R$ has full rank.
+Fix all inert bits of $S$. The sum of any $b$-column over the remaining
+bits is zero. Indeed changing the non-inert bits of $J\triangle K$
+conjugates the nonreal factors, and the inert factors are real.
+Conversely take $J,K$ differing only at a non-inert bit $i$. The
+$b$-column is a nonzero multiple of $(1,-1)^t$ in that bit times a
+tensor product of the preceding degree vectors in all other bits.
+Varying the common choices spans all differences along edges in
+direction $i$ over $\Q$. These edges connect precisely the vertices
+with the same inert bits. Hence $\operatorname{rank} B=m-2^h$ and the
+image has dimension $m(c-1)+m-2^h$.
+
+For a single prime, $B$ is generated by $(b,-b)^t$. The other generators
+of $R+B$ can be taken to be $(1,q)^t,(q,1)^t,(a,a+tb)^t$.
+Eliminating the first coordinate gives the gcd in the statement.
+For an inert rational prime $p$, $q=p^2$, $b=0$ and $d=q-1$.
+For split and ramified primes $b\ne0$, so the boundary has full
+allowable rank. The generator used for $4+i$ is $1-4i$, and for
+$6+\omega$ it is $-5-6\omega$. Both are $1$ modulo $2$.
+\end{proof}
+
+For example, the auxiliary levels $(3)(7)$ over $\Z[i]$,
+$(5)(6+\omega)$ over $\Z[\omega]$, and $(1-2\ttau)(1+2\ttau)$
+over $\Oseven$ give ranks $20,18,35$ respectively. Here
+$\Oseven=\Z[\ttau]$. The audit also forms all minors of pairs of pulled
+back periods directly and compares the Smith factors with the formula.
+These three checks concern boundary data alone.
+
+\subsection{Which products can contribute in the interior?}
+Let $U=\sum_J f_J^*H^2(M_0)$. Restriction identifies $U$ with
+$\A_c\otimes\Q^m$ by the same degree matrices. Each summand is generated
+by products from a single copy of $H^1(M_0)$.
+Thus a sum of mixed products can be completed to a class in $C$ by
+subtracting a unique element of $U$ exactly when the boundary sum in
+each block $S$ vanishes. This separates the boundary calculation from
+the question whether the resulting class is nonzero.
+
+\begin{proposition}[Gaussian parity]\label{prop:parity}
+Over $\Z[i]$, the involution $\ell=\diag(i,-i)$ acts by $-1$ on $V$
+and by $+1$ on $W$. In particular $C\subseteq H^2_!{}^{\,\ell=+1}$.
+\end{proposition}
+\begin{proof}
+Modulo $2$, $\ell$ is scalar, hence fixes every base cusp. In the
+coordinates given by any base matrix $g$, we have
+$\ell g=\gamma g\ell$ for $\gamma\in\Delta$. It therefore negates
+both slopes. Restriction is injective on the base in degree one,
+and $\ell$ commutes with every $D_J$. Naturality of the cup product
+gives the second sign.
+\end{proof}
+
+
+\section{Sczech coordinates on the old space}\label{sec:characters}
+
+There are two ways to obtain the characters in Lemma~\ref{lem:joint}.
+Solving the period equations is economical for the base. Evaluating a
+Hecke operator calls for their values on many new matrices. Here a
+cocycle formula avoids rewriting each matrix as a word in the subgroup.
+
+\begin{lemma}[Transfer on a finite orbit]\label{lem:transfer}
+Suppose $X$ is a right $G$-set and a function with values in an additive
+abelian group satisfies
+\[
+             F(gh,x)=F(g,x)+F(h,xg).
+\]
+Its sum over a finite orbit is a homomorphism in $g$. If $H$ has finite
+index in $G$ and fixes $x$, transfer of $F(-,x)|_H$ equals the orbit
+sum multiplied by $[\Stab_G(x):H]$.
+\end{lemma}
+\begin{proof}
+For representatives $r$ of $H\backslash G$ write $rg=h_r r'$.
+The cocycle law gives
+$F(h_r,x)=F(g,xr)+F(r,x)-F(r',x)$.
+The last two terms cancel on summation. The map $Hr\mapsto xr$ has
+the claimed constant fibre size. Additivity of the orbit sum follows
+also by permuting its indices.
+\end{proof}
+
+We recall the normalization to specify which integral characters occur
+in the computation. On a marked CM torus use the Sczech row
+$\Phi(g;u,v)$ of \cite{P3}. Rows act on the right, with states
+$(v,-u)$ after $S$ and $(u,zu+v)$ after $T_z$. The two increments are
+\[
+ Z(u)Z(v),\qquad
+ \begin{cases}
+ -\bar z F_2(u),&u\ne0,\\
+ -z\wp_*(v)+(z-\bar z)G_2^*,&u=0 ,
+ \end{cases}
+\]
+respectively, in the conventions of \cite{P3}, including the regularized
+values at zero. Here $Z$ is the periodic completion of the Weierstrass
+zeta function, $F_2$ the second Eisenstein function and $\wp_*(0)=0$.
+The implementation stores the scaled algebraic products appearing in
+these increments. The three rings use different finite sets of rows.
+
+\smallskip
+\noindent\textit{Discriminant $-7$.}
+Use the three residue factors $r_j$ at the nonzero two-torsion points
+of the marked curve in \cite{P3}. For each $j$ separately sum
+$224r_j\Phi$ over orbits of rows modulo $2\ttau$.
+The image of $\Gamma(2)$ consists of the eight matrices $I+2A$,
+$\Tr A=0$ over $\OO/(\ttau)=\F_2$, by determinant one and elementary
+lifting. Lemma~\ref{lem:transfer} applies to each of the orbits of the
+$64$ rows. Take the two coefficients in $(1,\ttau)$.
+
+\smallskip
+\noindent\textit{Discriminant $-4$.}
+For the weighted expression $W_{128}=128W_{\rm Scz}/(4i)$ of
+\cite{P2,P3}, sum over the four independent shifts by $0$ or $2$ in
+each coordinate of $(a,c)$ modulo $2+2i$. Keep both real and imaginary
+parts for $(i,1+i)$ and $(1,1+i)$, the real part for $(1+i,i)$ and the
+imaginary part for $(1+i,1)$. Divide by $256$.
+This step needs a check because the weights depend on column parameters.
+Each expression $F$ before division is a fixed linear combination
+of initial rows. Its defect $F(gh)-F(g)-F(h)$ depends on $g$ only
+through the permutation of those rows modulo $2+2i$, by the row law.
+The audit takes representatives of all eight residues and all $145$
+base Schreier generators $h$. For each of the $1160$ pairs all six
+defects are zero. The same holds for $-I$ since $\Phi(-I;x)=0$ by
+the two $S$ steps. The identity extends to inverse generators and then
+to arbitrary words. Divisibility is checked on generators. Equivalently,
+averaging the defect identity over the eight residues expresses each
+character as a weighted orbit average.
+
+\smallskip
+\noindent\textit{Discriminant $-3$.}
+Put $\theta=1+2\omega$. On $\Gamma(2\theta)$ use the character from
+\cite{P2} given by evaluating $\mathcal J_{-3}$ on the column
+$g(2,1)^t$. Conjugate by $1,S,T,U,J,TS,US$ in this order and transfer
+to $\Gamma(2)$ using the $24$ cosets before projectivizing. Indeed reduction modulo $\theta$
+gives $\SL_2(\F_3)$ by the Chinese remainder theorem.
+Take the two coefficients in $(1,\omega)$. Integer characters kill
+$-I$, as required to pass to the projective group.
+
+\smallskip
+In each case divide nonzero coordinate vectors by their content and
+retain independent characters until there are $c$. The first-slope
+determinants in absolute value are $4,162,262144$ for $i,\omega,\ttau$.
+Inverting these period matrices gives the integral bases in
+Lemma~\ref{lem:joint}. At a prime level with displayed generator $\rho$
+the code uses $g$ and $S\diag(\rho,1)g\diag(\rho,1)^{-1}S^{-1}$.
+The latter map differs from the normalized second map by an automorphism
+of the base, since $\rho/\lambda$ is a unit. The Sczech coordinates
+therefore span exactly $V$. Their own lattice, the full pullback lattice
+$V_{\old}$ and $V_{\sat}$ must be distinguished. The next calculation
+also works with any rationally equivalent choice of coordinates once
+we saturate.
+
+\section{Integral periods and the interior image}\label{sec:cycles}
+
+\subsection{The factor of two}
+For characters $\phi,\psi$ let $w(g,h)=\phi(g)\psi(h)$ be the ordered
+Alexander--Whitney cup and let $w^-(g,h)=w(g,h)-w(h,g)$. For the
+inhomogeneous coboundary $\delta b(g,h)=b(h)-b(gh)+b(g)$ we have
+\begin{equation}\label{eq:twice}
+        w^-=2w+\delta b,\qquad b(g)=\phi(g)\psi(g).
+\end{equation}
+For a relator $s_1\cdots s_l=1$, put $p_j=s_1\cdots s_j$.
+Its normalized bar chain is
+\[
+       \sum_j[p_{j-1}\mid s_j]
+        -\sum_{s_j=g^{-1}} [g\mid g^{-1}],
+\]
+where the second sum runs over negative letters. Its boundary is
+the signed sum of the generator edges. This defines the comparison
+on two-cells by filling each relator polygon with the prefix triangles
+and reversing the inverse edges. For $w$ each negative letter contributes
+the correction $+\phi(g)\psi(g)$. For $w^-$ every correction is zero.
+Thus alternating prefix sums are convenient, but only on a closed
+cycle does \eqref{eq:twice} identify their half with the ordinary cup.
+On a torus the ordinary period is the determinant used above.
+
+\subsection{From all cycles to Smith factors}
+Let $X$ be the presentation complex, $D$ its matrix of signed exponent
+sums (one row per relator), and $A$ the matrix of alternating prefix
+sums with one column for each pair of characters. Write $B_\partial$
+for the corresponding matrix of ordinary torus determinants, one row
+per torus.
+
+\begin{proposition}\label{prop:periods}
+Let $P$ have rows a lattice basis of
+\[
+       \{z^t A/2:z\in\Z^{\#\mathrm{relators}},\ D^tz=0\}.
+\]
+Let $N$ have columns an integral basis of $\ker B_\partial$ in the
+space of cup coefficients. The nonzero Smith factors of $P$ and $PN$
+are the invariant factors in their saturations of $W(F)$ and $C(F)$,
+respectively, for the input character lattice $F$.
+\end{proposition}
+\begin{proof}
+The interior is hyperbolic, hence the core is a classifying space for
+its fundamental group. The presentation complex maps to this space
+inducing a surjection on integral $H_2$, by the Hopf exact sequence
+(or by adjoining cells of dimension at least three).
+Its $H_2$ is $\ker D^t$. The universal coefficient theorem identifies
+$H^2_{\fr}(M)$ with $\operatorname{Hom}(H_2(M,\Z),\Z)$.
+Consequently a rational combination of the cups is integral in the
+free quotient exactly when its periods are integral on every presentation
+cycle. By \eqref{eq:twice} this is equivalent to integrality of its
+coordinates under $P$. The rows of $P$ are independent, so these
+period coordinates identify the saturation with $\Z^{\operatorname{rank}P}$.
+An integral coefficient vector has zero restriction precisely when it
+belongs to the column lattice of $N$. This proves both assertions.
+\end{proof}
+
+Here is the integer elimination used to compute $P$. Apply unimodular
+row operations to $[D\mid A]$. A unit entry of $D$ allows us to clear
+its column and discard its pivot row, since a kernel vector in the new
+coordinates has coefficient zero there. A zero left row contributes
+half its right row to the period lattice. Finish any residual matrix
+by Hermite reduction with the transformation matrix retained, then take
+a row Hermite basis of the collected periods. For $N$ take the
+transposes of the rows of the unimodular transformation which give
+zero rows in the reduction of $B_\partial^t$. These operations supply
+both rank bounds, even if the presentation has redundant two-cells.
+
+To pass to $V_{\sat}$ let $Y$ list the character values by generator,
+and let $R_1$ be a square row basis for its image lattice, that is, the
+lattice spanned by the rows of $Y$. A coefficient vector $v$ gives an
+integral character exactly when $R_1v$ is integral. Hence $YR_1^{-1}$
+is a basis matrix for $V_{\sat}$. Right multiply $P,B_\partial$ by
+$(\bigwedge^2R_1)^{-1}$ and repeat the kernel and Smith calculations.
+Every denominator must cancel.
+
+For the Hecke calculation we also select small detecting cycles.
+Elimination modulo $1000003$ and $1000033$ guides rational
+reconstruction. We clear denominators and verify $D^tz=0$ over $\Z$
+for every reconstructed vector. A nonzero determinant of their pairings
+with the selected products certifies independence. Its absolute value
+depends on the cycles and includes the alternating factor in every row.
+Only the full period calculation gives the indices reported here.
+
+
+\subsection{The eleven levels}
+Table~\ref{tab:integral} gives the calculation for $F=V_{\sat}$.
+For auxiliary level $(\rho)$, the Schreier construction of
+Section~\ref{sec:base} uses as vertex key the matrix modulo $2$ together
+with the projective class of its bottom row modulo $\rho$. For each
+peripheral orbit trace the two translations from its first vertex.
+Differences of paths reaching the same vertex generate the stabilizing
+translation lattice. Take the positive Hermite basis and verify that
+its determinant equals the translation orbit size. Lifted relators
+and peripheral words then give all inputs to Proposition~\ref{prop:periods}.
+
+\begin{table}[htbp]
+\centering
+\caption{Ranks and indices after saturation in degree one. The three
+indices $I_W,I_\partial,I_C$ refer to the saturations of the total,
+boundary and cuspidal images in their respective ambient lattices.
+The zero lattice has index one in itself.}
+\label{tab:integral}
+\small
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+$\eta$ & $\rho$ & $b_1$ & $\dim W$ & $\dim\res W$ & $\dim C$ &
+ $I_W$ & $I_\partial$ & $I_C$\\
 \midrule
-$\Z[\omega]$ & $5$ & inert ($25$) & $1{,}560$ & $10$ & $9$ & $8/9$ & $13/18$ & $\mathbf{5/9}$ (---) & $93$ \\
-$\Z[\omega]$ & $6+\omega$ & split ($31$) & $1{,}920$ & $10$ & $8$ & $9/9$ & $13/17$ & $\mathbf{4/8}$ (---) & $87$ \\
+$i$ & $3$ &17&13&10&3&1&1&1\\
+ & $4+i$ &16&15&11&4&16&2&8\\
+ & $5+4i$ &21&15&11&4&$175616$&64&2744\\
+ & $7$ &33&13&10&3&192&7776&8\\
+ & $7+2i$ &20&16&11&5&$3981312$&1&$3981312$\\
 \midrule
-$\Oseven$ & $1-2\tau_7$ & ram.\ ($7$) & $288$ & $18$ & $4$ & $17/17$ & $21/21$ & $\mathbf{4/4}$ (---) & $112$ \\
-$\Oseven$ & $3$ & inert ($9$) & $360$ & $18$ & $5$ & $16/17$ & $16/22$ & $0/5$ (---) & $99$ \\
-$\Oseven$ & $1+2\tau_7$ & split ($11$) & $432$ & $18$ & $6$ & $17/17$ & $23/23$ & $\mathbf{6/6}$ (---) & $149$ \\
-$\Oseven$ & $3-2\tau_7$ & split ($11$) & $432$ & $18$ & $6$ & $17/17$ & $23/23$ & $\mathbf{6/6}$ (---) & $149$ \\
+$\omega$ & $5$ &19&13&8&5&1024&16&64\\
+ & $6+\omega$ &18&13&9&4&240&3&80\\
+\midrule
+$\ttau$ & $1-2\ttau$ &22&21&17&4&1&1&1\\
+ & $3$ &23&16&16&0&1&1&1\\
+ & $1+2\ttau$ &24&23&17&6&4&1&4\\
+ & $3-2\ttau$ &24&23&17&6&4&1&4\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{remark}[Resolving the Apparent Poincaré-Duality Paradox]\label{rem:poincare-resolution}
-On $\Gamma_{17} = (\Gamma(2) \cap \Gamma_0(4+i))/\{\pm I\}$, direct computation verifies $\operatorname{rank}(H^1_{\mathrm{cusp}} \smile H^1_{\mathrm{Eis}}) = 0$ and $\operatorname{rank}(\bigwedge^2 H^1_{\mathrm{cusp}}) = 0$ in $H^2(M_{17}, \Q)$, even though $\bigwedge^2 H^1_{\mathrm{Eis}} \twoheadrightarrow H^2_{\mathrm{cusp}}(M_{17}, \Q)$ ($4/4$). This is completely consistent with Poincaré--Lefschetz duality $H^1(M, \partial M) \times H^2(M) \to \Q$: a cuspidal class $\alpha \in H^1_{\mathrm{cusp}}(M) = \ker(H^1(M) \to H^1(\partial M))$ lifts to a relative class $\tilde{\alpha} \in H^1(M, \partial M)$, and for $\beta, \gamma \in H^1_{\mathrm{Eis}}(M)$, vanishing of $\alpha \smile \beta$ in $H^2(M)$ means only that $\tilde{\alpha} \smile \beta \in \ker(H^2(M, \partial M) \to H^2(M)) = \im(\delta_1 : H^1(\partial M) \to H^2(M, \partial M))$. Writing $\tilde{\alpha} \smile \beta = \delta_1(\eta)$ gives
-\[
-\bigl\langle \tilde{\alpha} \smile (\beta \smile \gamma),\; [M, \partial M] \bigr\rangle
-= \bigl\langle \delta_1(\eta) \smile \gamma,\; [M, \partial M] \bigr\rangle
-= \bigl\langle \eta \smile \partial_1(\gamma),\; [\partial M] \bigr\rangle,
-\]
-which can be (and here is) non-degenerate even when $\alpha \smile \beta = 0$ in $H^2(M)$. Note also that the $L^* = +1$ bound in Theorem~\ref{thm:central-involution} is necessary but not sufficient for higher $\Z[i]$ levels ($5+4i$: $4/7$; $7$: $3/11$; $7+2i$: $5/8$), and similarly $\Oseven$ level $3$ has $0/5$ cuspidal hits despite $16/17$ boundary rank; characterizing the finer arithmetic selection criterion (e.g.\ non-vanishing of central $L$-values $L(f \otimes \chi, 1)$ or finer $G_2$-representation types) remains an open problem.
-\end{remark}
-
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/fig6_bianchi_sczech_cup_products.pdf}
-\caption{Certified cross-field Sczech cup-product scorecard and direct bar-resolution $H^2_{\mathrm{cusp}}$ Hecke extraction. \textbf{(a)} Total $b_1^{\mathrm{cusp}}$, $\Z[i]$ central-involution parity ceiling $H^2_{\mathrm{cusp}}(L=+1)$, certified Sczech cup-product cuspidal hits, and exact boundary ranks across all $11$ manifolds in $D \in \{-3, -4, -7\}$ (asterisks mark inert primes, all showing the exact $-1$ Rotation-Dilation drop). \textbf{(b)} Direct bar-resolution $H^2_{\mathrm{cusp}}$ Hecke eigenvalues $a_{\mathfrak{p}}$ (filled markers) overlaid with exact Frobenius traces (open rings) of the three genuine non-base-change elliptic curves $E_{4+i}/\Q(i)$ ($6/6$ primes) and $E_{1+2\tau_7}^{(1)}, E_{1+2\tau_7}^{(2)}/\Q(\sqrt{-7})$ ($9/9$ primes each), with shaded vertical bands highlighting non-base-change conjugate prime asymmetries $a_\pi \neq a_{\bar\pi}$.}
-\label{fig:paper4-main}
+\includegraphics[width=5in]{figures/fig6_bianchi_sczech_cup_products.pdf}
+\caption{Each square represents one dimension of $H^2_!$.
+The right column records the nonunit invariant factors of
+$C(V_{\sat})$ in its saturation, which determine $I_C$.}
+\label{fig:levels}
 \end{figure}
 
-\section{Direct Bar-Resolution \texorpdfstring{$H^2$}{H2} Hecke Extraction and Non-Base-Change Curves}
+For the Gaussian levels we compute the involution on $H^1$ modulo
+$1000003$. Left multiplication by $\ell$ permutes the vertices and
+edges. Subtract a vertex coboundary to restore zero values on tree
+edges.
 
-\subsection{The Direct Bar-Resolution $2$-Cocycle Hecke Theorem}
+The modular dimension agrees with the integer calculation of $b_1$,
+so reduction gives the trace of the integral action modulo this prime. Since $\ell^2=1$ projectively and
+$|\Tr\ell^*|\le b_1$, the centered residue is the exact trace.
+All of $V$ is negative. Equivariant duality pairs $H^1_!$ perfectly
+with $H^2_!$, giving the positive dimensions $3,4,7,11,8$ in
+Figure~\ref{fig:levels}. As a check the $48$
+elements of $\SL_2(\Z[i]/(2))$ have traces $-6,-2,0,2,6$ on base
+$H^1$ with multiplicities $1,3,40,3,1$.
 
-For any prime $\pi \in \OK$ coprime to $2\mathfrak{p}$, consider the standard $N(\pi) + 1$ right coset representatives for the Hecke double coset $\Gamma_{\mathfrak{p}} \bigl(\begin{smallmatrix}1 & 0 \\ 0 & \pi\end{smallmatrix}\bigr) \Gamma_{\mathfrak{p}} = \bigsqcup_{j=1}^{N(\pi)+1} \Gamma_{\mathfrak{p}} \alpha_j$, chosen in $\Gamma(2) \cap \Gamma_0(\mathfrak{p})$-compatible upper-triangular form:
-\begin{equation}\label{eq:hecke-cosets}
-\alpha_b := \begin{pmatrix} 1 & 2r \\ 0 & \pi \end{pmatrix} \quad (r \in \OK/(\pi)),
-\qquad
-\alpha_\infty := \begin{pmatrix} \pi & 0 \\ 0 & 1 \end{pmatrix}.
-\end{equation}
-Because $\pi$ is odd and coprime to $\mathfrak{p}$, for every $\gamma \in \Gamma(2) \cap \Gamma_0(\mathfrak{p})$ and every index $j \in \{1, \dots, N(\pi)+1\}$, there exists a unique index $j \cdot \gamma$ and a unique matrix $h(\gamma, j) \in \Gamma(2) \cap \Gamma_0(\mathfrak{p})$ such that
-\begin{equation}\label{eq:hecke-coset-action}
-\alpha_j \, \gamma = h(\gamma, j)\, \alpha_{j \cdot \gamma}.
-\end{equation}
-This satisfies the right action $j \cdot (\gamma_1 \gamma_2) = (j \cdot \gamma_1) \cdot \gamma_2$ and the cocycle factor identity $h(\gamma_1 \gamma_2, j) = h(\gamma_1, j)\, h(\gamma_2, j \cdot \gamma_1)$, together with $h(\gamma^{-1}, j \cdot \gamma) = h(\gamma, j)^{-1}$.
+Four rows span all of $H^2_!$ over $\Q$. Among these only
+$1-2\ttau$ gives the full integral cuspidal lattice. For $4+i$ the
+nonunit factors are $2,4$, and for each prime above $11$ they are $2,2$.
+The largest index occurs at $7+2i$, where $12\cdot24^4=3981312$ in
+a space of dimension five. Every element of $C(V_{\sat})$ there is divisible
+by $12$ in the free group. This divisibility persists after taking all
+integral characters in the rational old space.
 
-\begin{theorem}[Direct Bar-Resolution $2$-Cocycle Hecke Formula]\label{thm:direct-h2-hecke}
-For any inhomogeneous $2$-cocycle $c : \Gamma_{\mathfrak{p}} \times \Gamma_{\mathfrak{p}} \to \Q$, the Hecke operator $T_\pi$ on $H^2(\Gamma_{\mathfrak{p}}, \Q)$ is represented at the bar-cochain level by
-\begin{equation}\label{eq:bar-hecke-cocycle}
-(T_\pi c)(\gamma_1, \gamma_2) := \sum_{j=1}^{N(\pi)+1} c\bigl(h(\gamma_1, j),\; h(\gamma_2, j \cdot \gamma_1)\bigr).
-\end{equation}
-In particular, for any two pure-integer Sczech homomorphisms $\phi_a, \phi_b : \Gamma_{\mathfrak{p}} \to \Z$ and any $2$-cycle $Z = \sum_R n_R [R] \in \ker(\partial_2) \subset C_2(K_{\Gamma_{\mathfrak{p}}}, \Z)$ (with each relator $R = x_{R,1} \cdots x_{R,\ell(R)} = 1$), evaluating $T_\pi(\phi_a \smile \phi_b)$ on $[Z]$ requires \emph{no} rewriting of $h(x_{R,t}, j)$ into Schreier generators and is given exactly by
-\begin{equation}\label{eq:direct-hecke-eval}
-2\,\bigl\langle T_\pi(\phi_a \smile \phi_b),\; [Z] \bigr\rangle
-= \sum_R n_R \sum_{j_0=1}^{N(\pi)+1} \sum_{1 \le s < t \le \ell(R)}
-\Bigl(\phi_a(h_{R,s,j_0})\phi_b(h_{R,t,j_0}) - \phi_b(h_{R,s,j_0})\phi_a(h_{R,t,j_0})\Bigr),
-\end{equation}
-where $j_t := j_0 \cdot (x_{R,1} \cdots x_{R,t})$ (closing with $j_{\ell(R)} = j_0$) and $h_{R,t,j_0} := h(x_{R,t}, j_{t-1}) \in \Gamma_{\mathfrak{p}}$.
-\end{theorem}
+An apparent discrepancy at Gaussian level $7$ explains why the three
+indices are useful. Let $\Lambda=W\cap H^2_{\fr}$ and
+$\A'=(\res W)\cap\Z^{2c}$. Taking indices in the restriction sequence
+gives
+\[
+           [\A':\res\Lambda]= I_\partial I_C/I_W.
+\]
+Indeed the kernel of $\Lambda/W(V_{\sat})\to
+\res\Lambda/\res W(V_{\sat})$ has order $I_C$.
+At $7$ the quotient on the left has order $7776\cdot8/192=324$.
+Even saturating the total image can therefore leave a proper sublattice
+in the rational boundary span.
 
+
+\section{Hecke operators and the two indices}\label{sec:hecke}
+
+Let $\Gamma$ denote the group at a fixed auxiliary prime level. For a prime element
+$\pi\equiv1\bmod2$ coprime to the level use the degree $Q+1$ operator,
+$Q=\Norm\pi$, with representatives
+\[
+  \alpha_r=\begin{pmatrix}1&2r\\0&\pi\end{pmatrix}
+       \quad(r\bmod\pi),\qquad \alpha_\infty=\diag(\pi,1).
+\]
+The right action on the left cosets $\Gamma\alpha_j$ is determined
+by the kernel lines modulo $\pi$. These lines are distinct, and
+reduction of $\Gamma$ acts transitively by elementary lifting.
+Indeed two such determinant-$\pi$ matrices with the same kernel have
+integral left quotient by the adjugate formula. For matrices congruent
+to the identity modulo $2$ and upper triangular modulo the level, the
+quotient belongs to $\Gamma$. This proves the double coset assertion.
+
+\begin{lemma}\label{lem:stable}
+These operators act by $Q+1$ on degree-two boundary classes. They
+commute with each other, preserve $U$, and in the Gaussian case
+commute with $\ell$. They preserve $W$ at the five levels in
+Table~\ref{tab:splitting}.
+\end{lemma}
 \begin{proof}
-That~\eqref{eq:bar-hecke-cocycle} defines a $2$-cocycle follows directly from $h(\gamma_1\gamma_2, j) = h(\gamma_1, j) h(\gamma_2, j\cdot\gamma_1)$ and the bijectivity of $j \mapsto j \cdot \gamma_1$ (formalized verbatim in Lean~4 as \texttt{bar\_hecke\_2cocycle\_condition}). For any relator $R = x_1 \cdots x_\ell = 1$ with prefix products $p_t = x_1 \cdots x_t$ ($p_0 = p_\ell = 1$), induction on $t$ gives $\alpha_{j_0} p_t = (h_{R,1,j_0} \cdots h_{R,t,j_0}) \alpha_{j_t}$, so $h(p_t, j_0) = h_{R,1,j_0} \cdots h_{R,t,j_0}$ and $h(x_{t+1}, j_0 \cdot p_t) = h_{R,t+1,j_0}$. Substituting into $(T_\pi \omega(\phi_a, \phi_b))([R]_{\mathrm{bar}})$:
-\begin{enumerate}
-\item On the inverse correction term $[g \mid g^{-1}]$, we have $h(g^{-1}, j \cdot g) = h(g, j)^{-1}$, so $\omega(\phi_a, \phi_b)(h(g, j), h(g, j)^{-1}) = 0$ identically for every coset $j$;
-\item On the main bar chain $\sum_{t=1}^{\ell-1} [p_t \mid x_{t+1}]$, bilinearity of $\omega(\phi_a, \phi_b)$ and additivity of $\phi_a, \phi_b$ expand $\sum_{t=1}^{\ell-1} 2\,\omega(\phi_a, \phi_b)(h_{R,1,j_0}\cdots h_{R,t,j_0},\; h_{R,t+1,j_0})$ directly into the double sum~\eqref{eq:direct-hecke-eval};
-\item Because $\partial_2 Z = 0$, the bar boundary $\partial_1(T_\pi [Z]_{\mathrm{bar}}) = \sum_g (\text{signed count of } g \text{ in } Z)\sum_j [h(g, j)] = 0$, confirming that~\eqref{eq:direct-hecke-eval} computes the exact cohomology pairing $\langle T_\pi(\phi_a \smile \phi_b), [Z] \rangle$.
-\end{enumerate}
-Because $\phi_a, \phi_b$ are given by our closed-form orbit-averaged Sczech symbols (Theorem~\ref{thm:orbit-avg}), each value $\phi_a(h_{R,t,j_0})$ is evaluated directly on the $2 \times 2$ matrix $h_{R,t,j_0}$ in $O(\log\|h_{R,t,j_0}\|)$ operations without rewriting $h_{R,t,j_0}$ in terms of generators.
+A primitive cusp column stays in the same class modulo $2$ under
+each representative, even if a common factor $\pi$ must be removed.
+Its lower entry vanishes modulo the auxiliary prime precisely when
+it did before. Thus both maps of the correspondence send each
+lifted cusp to the same cusp downstairs. On degree two, restriction
+along one leg multiplies by its local degree and transfer along the
+other sums the resulting values. The local degrees sum to $Q+1$.
+
+For coprime $\pi,\pi'$ the two orders of multiplying the representatives
+give the same list of left cosets. The two kernel lines modulo the
+primes classify the products by the same adjugate argument. They vary
+independently, since the right factor prescribes its own kernel and is
+invertible at the other prime. For associates the extra diagonal unit
+normalizes the group and permutes the coset parameters by multiplication
+by a unit. The same argument applies to $\ell$, which sends $r$ to $-r$.
+The operators commute with pullback from the base. For the inclusion
+the same representatives work at both levels, and conjugation by
+$\diag(\lambda,1)$ sends $\alpha_r$ to $\alpha_{\lambda r}$, again a
+complete list at the base. Hence $U$ is stable.
+
+At the three split or ramified levels in the table, $W=H^2$ by the
+rank computation. At the inert level over $\Oseven$, $W=U$.
+At Gaussian level $3$, Proposition~\ref{prop:parity} and the dimensions
+give $W=U\oplus H^2_!{}^{\,\ell=+1}$. These descriptions prove stability
+before any operator is reconstructed from pairings.
 \end{proof}
 
-\subsection{Certified Extraction of Genuine Non-Base-Change Elliptic Curves}
-
-Let $V_{\mathrm{cup}} := \im(\bigwedge^2 V_{\mathrm{Eis}} \to H^2(\Gamma_{\mathfrak{p}}, \Q))$ with basis $\Psi_1, \dots, \Psi_r$ and exact integer $2$-cycles $Z_1, \dots, Z_r$ ($\det(M_{\mathrm{pair}}) \neq 0$). On every manifold where we extract Hecke spectra below, $V_{\mathrm{cup}}$ is unconditionally $T_\pi$-invariant: on $\Z[i]$ level $4+i$ ($15/15$), $\Oseven$ level $1-2\tau_7$ ($21/21$), and $\Oseven$ level $1+2\tau_7$ ($23/23$), $V_{\mathrm{cup}}$ equals the \emph{entire} cohomology group $H^2(\Gamma_{\mathfrak{p}}, \Q)$; on $\Oseven$ level $3$ ($16/22$), $V_{\mathrm{cup}} \subset H^2_{\mathrm{Eis}}$ lies entirely in the scalar $(N(\pi)+1)$-eigenspace; and on $\Z[i]$ level $3$ ($13/16$), $V_{\mathrm{cup}} = H^2_{\mathrm{Eis}, 0} \oplus H^2_{\mathrm{cusp}}(\Gamma_3)^{L=+1}$ is $T_\pi$-invariant because $T_\pi$ acts as scalar $N(\pi)+1$ on $H^2_{\mathrm{Eis}}$ and commutes with $L^*$ (since $L \alpha_b L^{-1} = \bigl(\begin{smallmatrix}1 & -2r \\ 0 & \pi\end{smallmatrix}\bigr)$ merely permutes the right cosets~\eqref{eq:hecke-cosets}). Consequently, solving $X_\pi M_{\mathrm{pair}} = M_{\mathrm{hecke}}$ over exact $\Q$ gives the exact representation matrix of $T_\pi\big|_{V_{\mathrm{cup}}}$, and Faddeev--LeVerrier yields its exact monic integer characteristic polynomial splitting cleanly into $(x - (N(\pi)+1))^{\operatorname{rk}_{\mathrm{bdry}}}$ times the exact cuspidal Hecke polynomial $P_{\pi,\mathrm{cusp}}(x)$.
-
-\begin{theorem}[Certified Direct $H^2_{\mathrm{cusp}}$ Hecke Extraction and Explicit Curves]\label{thm:nonbasechange-curves}
-Applying Theorem~\ref{thm:direct-h2-hecke} directly to our orbit-averaged pure-integer Sczech cup products produces exact integer characteristic polynomials $\det(x I - X_\pi) = (x - (N(\pi)+1))^{\operatorname{rk}_{\mathrm{bdry}}} P_{\pi,\mathrm{cusp}}(x)$ matching explicit elliptic curves across $24/24$ cuspidal prime checks (plus $3/3$ pure-Eisenstein null checks on $\Oseven$ level $3$; Table~\ref{tab:hecke-matches}):
-\begin{enumerate}
-\item \textbf{$\Z[i]$, level $4+i$ ($N = 17$, $4/4$ cuspidal hit):} Across all $6$ tested primary primes ($N = 5, 5, 9, 13, 13, 17$), $P_{\pi,\mathrm{cusp}}(x) = (x - a_\pi)^4$ matches the genuine \emph{non-base-change} elliptic curve over $\Q(i)$,
-\begin{equation}\label{eq:E-4pi}
-E_{4+i} : y^2 = x^3 + (-1 + 2i) x^2 - x,
-\qquad
-\Delta = 16 - 64i = -16i(4+i),
-\qquad
-j = \frac{-65536 + 16384 i}{17} \notin \Q,
-\end{equation}
-exhibiting explicit non-base-change conjugate asymmetries $a_{-1+2i} = -2 \neq +2 = a_{-1-2i}$ and $a_{3+2i} = -6 \neq +2 = a_{3-2i}$.
-\item \textbf{$\Z[i]$, level $3$ ($N = 9$, $3/5$ hit $= 100\%$ of $L=+1$):} Across all $4$ tested primes ($N = 5, 5, 13, 13$), $P_{\pi,\mathrm{cusp}}(x) = (x + 2)^3$ matches the base-change of Cremona curve \texttt{24a1} ($y^2 = x^3 - x^2 - 4x + 4$, $2$-torsion model $y^2 = x^3 - 2x^2 - 3x$).
-\item \textbf{$\Oseven$, level $1-2\tau_7 = -\sqrt{-7}$ ($N = 7$, $4/4$ cuspidal hit):} Across all $5$ tested primes ($N = 9, 11, 11, 23, 23$), $P_{\pi,\mathrm{cusp}}(x) = (x - a_\pi)^4$ matches the base-change of Cremona curve \texttt{14a1} ($y^2 + xy + y = x^3 + 4x - 6$).
-\item \textbf{$\Oseven$, level $1+2\tau_7$ ($N = 11$, $6/6$ cuspidal hit):} Across all $9$ tested primes ($N = 7, 9, 11, 23, 23, 29, 29, 37, 37$), $P_{\pi,\mathrm{cusp}}(x) = (x - a_\pi^{(1)})^4 (x - a_\pi^{(2)})^2$ splits $H^2_{\mathrm{cusp}}$ cleanly into two distinct genuine \emph{non-base-change} elliptic curves over $\Q(\sqrt{-7})$,
-\begin{align}
-E_{1+2\tau_7}^{(1)} &: y^2 + xy = x^3 + (1 - \tau_7) x^2 + x + 1,
-& \Delta_1 &= 84 - 316\tau_7,\; N(\Delta_1) = 2^{14}\cdot 11, \label{eq:E-o7-1} \\
-E_{1+2\tau_7}^{(2)} &: y^2 + \tau_7 xy + \tau_7 y = x^3 - \tau_7 x + (1 - \tau_7),
-& \Delta_2 &= 384 + 64\tau_7,\; N(\Delta_2) = 2^{14}\cdot 11, \label{eq:E-o7-2}
-\end{align}
-both having $j \notin \Q$, bad reduction at $1+2\tau_7$ and good reduction at the conjugate prime $3-2\tau_7$, with explicit non-base-change conjugate asymmetries $a_{3-4\tau_7}^{(2)} = +6 \neq -6 = a_{-1+4\tau_7}^{(2)}$, $a_{1+4\tau_7}^{(1)} = +2 \neq -10 = a_{5-4\tau_7}^{(1)}$, and $a_{1+4\tau_7}^{(2)} = -4 \neq +2 = a_{5-4\tau_7}^{(2)}$.
-\end{enumerate}
-\end{theorem}
-
-\begin{table}[t]
-\centering
-\caption{Exact direct bar-resolution $H^2_{\mathrm{cusp}}$ Hecke eigenvalues extracted solely from pure-integer Sczech Eisenstein cup products (Theorem~\ref{thm:direct-h2-hecke}), matching explicit non-base-change elliptic curves $E_{4+i}/\Q(i)$ and $E_{1+2\tau_7}^{(1)}, E_{1+2\tau_7}^{(2)}/\Q(\sqrt{-7})$ across $15$ primes (with $a_\pi \neq a_{\bar\pi}$ conjugate asymmetries in bold).}
-\label{tab:hecke-matches}
-\scriptsize
-\setlength{\tabcolsep}{4.0pt}
-\begin{tabular}{@{}lrrrr|lrrrrr@{}}
-\toprule
-\multicolumn{5}{c|}{$\Z[i]$: $\Gamma(2) \cap \Gamma_0(4+i)$ ($4/4$ cusp)} & \multicolumn{6}{c}{$\Oseven$: $\Gamma(2) \cap \Gamma_0(1+2\tau_7)$ ($6/6 = 4 \oplus 2$ cusp)} \\
-\cmidrule(r){1-5} \cmidrule(l){6-11}
-Prime $\pi$ & $N(\pi)$ & Eis & $P_{\mathrm{cusp}}$ & $a_\pi(E_{4+i})$ & Prime $\pi$ & $N(\pi)$ & Eis & $P_{\mathrm{cusp}}$ & $a_\pi(E^{(1)})$ & $a_\pi(E^{(2)})$ \\
-\midrule
-$-1+2i$ & $5$ & $6^{11}$ & $\mathbf{(-2)^4}$ & $\mathbf{-2}$ & $1-2\tau_7$ & $7$ & $8^{17}$ & $(-4)^4\,2^2$ & $-4$ & $+2$ \\
-$-1-2i$ & $5$ & $6^{11}$ & $\mathbf{(+2)^4}$ & $\mathbf{+2}$ & $3$ & $9$ & $10^{17}$ & $(-2)^4\,4^2$ & $-2$ & $+4$ \\
-$-3$ & $9$ & $10^{11}$ & $(+2)^4$ & $+2$ & $3-2\tau_7$ & $11$ & $12^{17}$ & $0^4\,(-6)^2$ & $0$ & $-6$ \\
-$3+2i$ & $13$ & $14^{11}$ & $\mathbf{(-6)^4}$ & $\mathbf{-6}$ & $3+2\tau_7$ & $23$ & $24^{17}$ & $0^6$ & $0$ & $0$ \\
-$3-2i$ & $13$ & $14^{11}$ & $\mathbf{(+2)^4}$ & $\mathbf{+2}$ & $5-2\tau_7$ & $23$ & $24^{17}$ & $0^6$ & $0$ & $0$ \\
-$-1-4i$ & $17$ & $18^{11}$ & $(+2)^4$ & $+2$ & $3-4\tau_7$ & $29$ & $30^{17}$ & $\mathbf{6^6}$ & $+6$ & $\mathbf{+6}$ \\
- & & & & & $-1+4\tau_7$ & $29$ & $30^{17}$ & $\mathbf{6^4\,(-6)^2}$ & $+6$ & $\mathbf{-6}$ \\
- & & & & & $1+4\tau_7$ & $37$ & $38^{17}$ & $\mathbf{2^4\,(-4)^2}$ & $\mathbf{+2}$ & $\mathbf{-4}$ \\
- & & & & & $5-4\tau_7$ & $37$ & $38^{17}$ & $\mathbf{(-10)^4\,2^2}$ & $\mathbf{-10}$ & $\mathbf{+2}$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{remark}[Scope of Exact Matching]
-Agreement of Frobenius traces across $6$ primes (for $E_{4+i}$) and $9$ primes (for $E_{1+2\tau_7}^{(1)}, E_{1+2\tau_7}^{(2)}$) provides strong exact arithmetic identification of the underlying Bianchi eigenforms, while a full Faltings--Serre proof of modularity isomorphism is outside the scope of this finite-prime computation. The non-rationality of the $j$-invariants and exact discriminant factorizations in~\eqref{eq:E-4pi}--\eqref{eq:E-o7-2} are algebraically certified in Lean~4 (\texttt{e4\_plus\_i\_discriminant\_and\_j\_nonrational} and \texttt{o7\_nonbasechange\_curves\_discriminants}).
-\end{remark}
-
-\section{Borromean Rings Unimodular Triple Massey Products via Pure-\texorpdfstring{$\mathcal{K}_{-4}$}{K\_\{-4\}} Symbols}
-
-When pairwise cup products of Sczech $1$-cocycles vanish, higher Massey products provide the next cohomological operation via Dwyer's unitriangular lifting theorem~\cite{Dwyer1975}. Recall from~\cite{Neon2026a} that on Wielenberg's Borromean Rings subgroup $\Gamma_{\mathrm{BR}} < \PSL_2(\Z[i])$~\cite{Wielenberg1978} (index $24$, $3$ cusps, $b_1 = 3$, $b_2 = 2$), the three component linking numbers $\Phi_A, \Phi_B, \Phi_C \in H^1(\Gamma_{\mathrm{BR}}, \Z)$ are given by our $2$-term pure-$\mathcal{K}_{-4}$ formula $\Phi_A(\gamma) = 2(\mathcal{K}_{-4}(T_i M_3^2 \gamma M_3 T_i^{-1} (1,1)^T) - \mathcal{K}_{-4}(\gamma (1,1)^T))$ and its cyclic $M_3$-conjugates.
-
-For any three homomorphisms $\phi_a, \phi_b, \phi_c \in H^1(\Gamma, \Q)$ with vanishing pairwise Alexander--Whitney cup products ($\phi_a \smile_{\mathrm{AW}} \phi_b = -\delta\alpha_{ab}$, $\phi_b \smile_{\mathrm{AW}} \phi_c = -\delta\alpha_{bc}$), define for each generator $g$ the matrix
+\subsection{Cochains and coordinates}
+Write $\alpha_jg=g_j\alpha_{j\cdot g}$. The bar transfer of a
+two-cocycle $w$ is
 \[
-M_0(g) := \begin{pmatrix}
-1 & \phi_a(g) & \alpha_{ab}(g) & 0 \\
-0 & 1 & \phi_b(g) & \alpha_{bc}(g) \\
-0 & 0 & 1 & \phi_c(g) \\
-0 & 0 & 0 & 1
-\end{pmatrix} \in \UT_4(\Q),
-\qquad M_0(g^{-1}) := M_0(g)^{-1}.
+             (T_\pi w)(g,h)=\sum_j w(g_j,h_{j\cdot g}).
 \]
-Because the $3 \times 3$ blocks are homomorphisms on $\Gamma$, every relator $R = g_{i_1}^{\varepsilon_1} \cdots g_{i_\ell}^{\varepsilon_\ell} = 1$ (and every commuting cusp-torus commutator $[w_1, w_2]$) evaluates to a purely central matrix $P(R) = I_4 + \mu(R)\, E_{1,4} \in Z(\UT_4(\Q))$, whose $(1,4)$-entry $\mu(R) \in \Q$ is the exact triple Massey product $\langle \phi_a, \phi_b, \phi_c \rangle(R)$ (Lean~4 lemmas \texttt{dwyer\_ut4\_assoc\_and\_inv} and \texttt{dwyer\_ut4\_center\_conjugation\_invariance}).
+Indeed $(gh)_j=g_jh_{j\cdot g}$, so the sum commutes with the bar
+differential by reindexing. This is the restriction and transfer
+formula written with the given representatives. For an inverse letter
+traverse the corresponding positive edge backwards. The algorithm
+checks each matrix factorization and membership in $\Gamma$, and that
+each generator permutes the cosets. The transformed relators close.
+It evaluates the Sczech characters of the factors directly.
 
-\begin{theorem}[Borromean Rings Unimodular Triple Massey Basis]\label{thm:borromean-massey}
-On Wielenberg's torsion-free subgroup $\Gamma_{\mathrm{BR}} < \PSL_2(\Z[i])$ ($73$ Schreier generators, $192$ lifted Fine relators, $3$ cusp tori $T_1, T_2, T_3$):
-\begin{enumerate}
-\item All three pairwise cup products $\Phi_A \smile \Phi_B$, $\Phi_B \smile \Phi_C$, and $\Phi_C \smile \Phi_A$ vanish identically in $H^2(\Gamma_{\mathrm{BR}}, \Q)$ (rank $0/2$), so every triple Massey product $\langle \Phi_X, \Phi_Y, \Phi_Z \rangle \in H^2(\Gamma_{\mathrm{BR}}, \Q)$ has \emph{zero indeterminacy}.
-\item Evaluating the exact $\Q$-lifted Dwyer $\UT_4(\Q)$ triple Massey products $\langle \Phi_A, \Phi_B, \Phi_C \rangle$ and $\langle \Phi_B, \Phi_C, \Phi_A \rangle$ on the three cusp-torus commutators $[u_k, v_k]$ yields the exact integer vectors
-\begin{equation}\label{eq:borromean-milnor}
-\bigl\langle \langle \Phi_A, \Phi_B, \Phi_C \rangle,\; ([T_1], [T_2], [T_3]) \bigr\rangle = (-1,\, 0,\, +1),
-\qquad
-\bigl\langle \langle \Phi_B, \Phi_C, \Phi_A \rangle,\; ([T_1], [T_2], [T_3]) \bigr\rangle = (+1,\, -1,\, 0),
+Let $F$ be the nonsingular pairing matrix on the detecting cycles,
+with selected products indexing rows. Compute the analogous matrix
+$F_\pi$ after transfer, using the alternating convention on both sides.
+Solve $X_\pi F=F_\pi$ over $\Q$. Lemma~\ref{lem:stable} makes this a
+matrix of the actual action on $W$. Write $P_0$ for the square submatrix
+of $P$ on the selected columns, using the original input characters.
+The matrix on column vectors in the saturated period lattice is
+\begin{equation}\label{eq:Y}
+                Y_\pi=P_0 X_\pi^t P_0^{-1}.
 \end{equation}
-having exact $2 \times 2$ minor determinant $\det \bigl(\begin{smallmatrix}-1 & 0 \\ 1 & -1\end{smallmatrix}\bigr) = +1$. Thus $\langle \Phi_A, \Phi_B, \Phi_C \rangle$ and $\langle \Phi_B, \Phi_C, \Phi_A \rangle$ form an exact unimodular $\Z$-basis of $H^2(S^3 \setminus 6_2^3, \Z)$ directly realizing Milnor's triple linking invariant $\bar{\mu}(1, 2, 3) = \pm 1$ from $2$-term pure-$\mathcal{K}_{-4}$ elliptic Sczech symbols.
-\end{enumerate}
-\end{theorem}
+The audit verifies integrality and checks the boundary scalar separately.
 
-\begin{remark}[Strict Indeterminacy Audit on Bianchi $\Gamma_3$]\label{rem:massey-indet}
-Because pairwise Sczech cup products on $\Gamma_3 = (\Gamma(2) \cap \Gamma_0(3))/\{\pm I\}$ leave $2/5$ cuspidal classes unhit ($L^* = -1$) while admitting $60$ vanishing Eisenstein pairs in the $W_3$-eigenbasis, we also tested whether Eisenstein triple Massey products $\langle \phi_a, \phi_b, \phi_c \rangle$ can reach the $L^* = -1$ sector. Although particular lifts $\alpha_{ab}, \alpha_{bc}$ produced classes outside $\im(\bigwedge^2 V_{\mathrm{Eis}})$ (raising the raw span from $13/16$ to $15/16$), a strict indeterminacy check confirmed that every such class lay strictly inside its own full-$H^1$ indeterminacy $\phi_a \smile H^1(\Gamma_3) + H^1(\Gamma_3) \smile \phi_c$ (arising from the cuspidal $H^1$-component of the chosen bounding $1$-cochain $\alpha_{bc}$), and zero triples escaped $\im(\bigwedge^2 H^1(\Gamma_3))$ ($15/16$). We therefore make \emph{no} claim of indeterminacy-free cuspidal triple Massey generation on $\Gamma_3$; the zero-indeterminacy theorem above holds strictly for $S^3 \setminus 6_2^3$ where $\bigwedge^2 H^1 = 0$.
-\end{remark}
+\subsection{Simultaneous eigenspaces}
+Let $\Lambda=W\cap H^2_{\fr}$ and $K=\Lambda\cap\ker\res$.
+For each level take the first listed prime $\pi_0$ as separator.
+For each distinct eigenvalue $a$ of $Y_{\pi_0}$ form
+\[
+      P_a=\prod_{b\ne a}\frac{Y_{\pi_0}-bI}{a-b}.
+\]
+We check $P_a^2=P_a$, $Y_{\pi_0}P_a=aP_a$, $\sum P_a=I$ and
+$Y_\pi=\sum_a a_\pi(a)P_a$ entry by entry for every tested prime.
+The dimensions are the traces of these idempotents. In particular
+there is one common decomposition even at primes where eigenvalues
+coincide. Write $E$ for the intersection of the degree eigenspace
+with $\Lambda$ and $K_j$ for the analogous non-degree lattices.
+The latter span $K_\Q$ since the boundary is scalar and the degree
+multiplicity is exactly $\dim\res W$.
 
-\section{Lean 4.36.0 Formalization Scope and Open Problems}
-
-The companion Lean~4.36.0 library (\texttt{TraceCriterion/ClassicalBarrierClosures.lean}) adds $12$ new \texttt{sorry}-free, custom-axiom-free supporting lemmas in Wave~13 (bringing the total library to $110$ declarations, compiled cleanly via \texttt{lake build TraceCriterion.ClassicalBarrierClosures}; Table~\ref{tab:lean-wave13}). In keeping with strict formalization transparency, these declarations machine-check the finite algebraic and cohomological mechanisms (orbit-averaging homomorphism collapse, bar-resolution $2$-cocycle closure of $T_\pi$, free-cancellation cup invariance, $2 \times 2$ rotation-dilation determinant identity, central-involution parity, $\UT_4$ group laws, and elliptic-curve discriminants/$j$-invariants), while the finite-index Reidemeister--Schreier group presentations, exact $\Z$-cycle pairing determinants, and $27$ direct $H^2$ Hecke characteristic polynomials are certified by zero-floating-point exact arithmetic in \texttt{ecdlp\_barriers.bianchi\_cup\_products} and archived deterministically in \texttt{results/bianchi\_sczech\_cup\_products\_audit.json}.
-
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
-\caption{Wave~13 Lean~4.36.0 supporting lemmas (\texttt{TraceCriterion/ClassicalBarrierClosures.lean}, declarations $99$--$110$; $0$ \texttt{sorry}, $0$ custom axioms).}
-\label{tab:lean-wave13}
-\scriptsize
-\setlength{\tabcolsep}{4.0pt}
-\begin{tabular}{@{}ll@{}}
+\caption{Splitting of the saturated period lattice. Each list gives the
+orders of nontrivial cyclic factors. A dash denotes the zero group.
+The first dimension belongs to the degree eigenspace.}
+\label{tab:splitting}
+\small
+\begin{tabular}{@{}llcrccc@{}}
 \toprule
-Lean~4 Declaration & Formalized Mathematical Step \\
+$\eta$ & Level & Dimensions & Primes &
+$\Lambda/(E+K)$ & $K/\sum K_j$ & $\Lambda/(E+\sum K_j)$\\
 \midrule
-\texttt{orbit\_avg\_right\_cocycle\_hom} & Theorem~\ref{thm:orbit-avg}: finite right-orbit average of a $1$-cocycle is a homomorphism \\
-\texttt{orbit\_avg\_transfer\_collapse} & Proposition~\ref{prop:transfer-collapse}: exact transfer collapse $\sum_r W(h_r; x) = \sum_r W(g; x \cdot r)$ \\
-\texttt{hom\_kills\_order\_two\_center} & Theorem~\ref{thm:orbit-avg}: automatic descent of $\Z$-homomorphisms modulo $\{\pm I\}$ \\
-\texttt{aw\_antisym\_cup\_skew\_and\_inv\_zero} & Skew-symmetry, bar $2$-cocycle law, and $\omega(x, x^{-1}) = 0$ \\
-\texttt{aw\_cup\_free\_cancellation\_invariance} & Relator cup invariance under adjacent inverse-pair cancellation \\
-\texttt{bar\_hecke\_2cocycle\_condition} & Theorem~\ref{thm:direct-h2-hecke}: bar-resolution $2$-cocycle closure of $T_\pi$ \\
-\texttt{rotation\_dilation\_boundary\_obstruction} & Theorem~\ref{thm:rotation-dilation}: scalar $p I_2$ obstruction vs.\ rotation shear $b \langle u, v \rangle$ \\
-\texttt{central\_involution\_cup\_parity} & Theorem~\ref{thm:central-involution}: $L^*(\phi_1 \smile \phi_2) = +(\phi_1 \smile \phi_2)$ when $L^*|_{H^1_{\mathrm{Eis}}} = -I$ \\
-\texttt{dwyer\_ut4\_assoc\_and\_inv} & Theorem~\ref{thm:borromean-massey}: exact $\UT_4$ associativity and unitriangular inverse \\
-\texttt{dwyer\_ut4\_center\_conjugation\_invariance} & Theorem~\ref{thm:borromean-massey}: centrality of $(0,0,\mu,0,0,0) \in Z(\UT_4)$ \\
-\texttt{e4\_plus\_i\_discriminant\_and\_j\_nonrational} & Eq.~\eqref{eq:E-4pi}: $c_4, \Delta, N(\Delta) = 2^8\cdot 17$, and $j(E_{4+i}) \notin \Q$ \\
-\texttt{o7\_nonbasechange\_curves\_discriminants} & Eqs.~\eqref{eq:E-o7-1}--\eqref{eq:E-o7-2}: $c_4, \Delta_i, N(\Delta_i) = 2^{14}\cdot 11$, $(1+2\tau_7) \mid \Delta_i$, $(3-2\tau_7) \nmid \Delta_i$ \\
+$i$ & $3$ & $10+3$ &4& $2,4,4$ & --- & $2,4,4$\\
+$i$ & $4+i$ & $11+4$ &6& $2,2,2$ & --- & $2,2,2$\\
+$\ttau$ & $1-2\ttau$ & $17+4$ &5& $3,3,3$ & --- & $3,3,3$\\
+$\ttau$ & $3$ & $16$ &3& --- & --- & ---\\
+$\ttau$ & $1+2\ttau$ & $17+4+2$ &9& $3,3,3,3$ & $3$ & $3,3,3,3,3$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Three concrete open problems stand out for future work:
-\begin{enumerate}
-\item \emph{Finer cuspidal selection law and $L$-value pairing:} Inside $H^2_{\mathrm{cusp}}(\Gamma_{\mathfrak{p}})^{L=+1}$ (e.g.\ $\Z[i]$ levels $5+4i, 7, 7+2i$ and $\Oseven$ level $3$), determine whether vanishing of the Sczech cup-product projection onto a cuspidal eigenform $f$ is governed by $G_2$-representation types, Atkin--Lehner root numbers, or vanishing of central twisted $L$-values $L(f \otimes \chi, 1)$ (in analogy with Rankin--Selberg and Sharifi-type pairings~\cite{SharifiVenkatesh2024,LecouturierSharifiShihWang2025}).
-\item \emph{Higher class numbers ($h_K > 1$):} Using the arbitrary-curve $G_2^*$-corrected Sczech $1$-cocycle of~\cite{Neon2026b}, extend the orbit-averaged cup-product construction and direct bar-resolution $H^2$ Hecke extractor to non-PID imaginary quadratic orders (starting with $D = -15, -20, -23$).
-\item \emph{Integral denominators and Eisenstein congruences:} Relate the exact prime factorization of the integer pairing determinants $\det(M_{\mathrm{pair}})$ in Table~\ref{tab:master-11} to Berger's Eisenstein denominator ideals~\cite{Berger2008} and congruence primes between Eisenstein series and Bianchi cusp forms.
-\end{enumerate}
+To reproduce Table~\ref{tab:splitting}, take integral kernels of
+$Y_{\pi_0}-aI$ by unimodular Hermite transformations and concatenate
+their bases. For $K$ take the kernel of the selected boundary columns
+times $P_0^{-1}$. Smith reduction of the indicated concatenations
+computes the quotients. In the middle column $K$ is primitive, so the
+nonzero Smith factors in $\Lambda$ give exactly the factors in $K$.
+For the last row all three projectors have exact denominator $3$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:eleven}]
+The cup computation gives the index four, and the last row of
+Table~\ref{tab:splitting} gives the second index. To see the effect
+on reduction, let $P_2$ project $K_\Q$ onto the two-dimensional summand
+and put $T=Y_{1-2\ttau}|_K=-4I+6P_2$. Projection identifies
+\[
+             K/(K_4+K_2)\simeq P_2K/K_2.
+\]
+Multiplication by $3$ embeds the latter group in $K_2/3K_2\subset K/3K$,
+since $K_2$ is primitive. Thus $3P_2$ has rank one modulo $3$ and
+$(3P_2)^2=3(3P_2)$. It follows that $T+4I$ has rank one and square
+zero modulo $3$, giving the stated Jordan form.
+
+For the common subspace let $P_K$ be projection onto $K_\Q$ along $E_\Q$.
+Here $\Lambda=L$. By the same argument
+$x\mapsto 3P_Kx\bmod 3K$ embeds $L/(E+K)\simeq(\Z/3)^4$ in $K/3K$.
+Every good operator under consideration commutes with the separator,
+hence preserves $E_\Q$ and $K_\Q$. Restriction is injective on
+$E_\Q$, so the operator acts there by its degree. Projection along
+$K_\Q$ identifies $L/(E+K)$ with the projected lattice modulo $E$,
+on which this degree action persists. The embedding is equivariant,
+as required.
+\end{proof}
+
+This argument concerns the reduction of the free integral cuspidal
+lattice. Cohomology formed directly with $\F_3$ coefficients can
+contain additional classes.
+
+\subsection{Elliptic curves and the scope of the comparison}
+Set $\tau=\ttau$. Consider
+\begin{align*}
+ E_G&:\quad y^2=x^3+(-1+2i)x^2-x,\\
+ E_1&:\quad y^2+xy=x^3+(1-\tau)x^2+x+1,\\
+ E_2&:\quad y^2+\tau xy+\tau y=x^3-\tau x+1-\tau .
+\end{align*}
+The discriminants are $16-64i$, $84-316\tau$ and $384+64\tau$.
+For each curve the discriminant has valuation one at its displayed
+level prime in Table~\ref{tab:primes} and zero at the conjugate.
+The corresponding $c_4$ values $-64i,-55-24\tau,50+21\tau$ are units
+at the level prime. Thus the $j$-invariants have a pole at only one
+of the conjugate primes above $17$ or $11$, excluding descent to $\Q$.
+
+\begin{table}[htbp]
+\centering
+\caption{Non-degree eigenvalues, also obtained independently by point
+counting. The columns have multiplicities $4,4,2$. In the right block
+$\tau=\ttau$.}
+\label{tab:primes}
+\small
+\begin{tabular}{@{}lrr@{\qquad\qquad}lrrr@{}}
+\toprule
+\multicolumn{3}{c}{Level $4+i$} & \multicolumn{4}{c}{Level $1+2\tau$}\\
+\cmidrule(r){1-3}\cmidrule(l){4-7}
+$\pi$ & $Q$ & $E_G$ & $\pi$ & $Q$ & $E_1$ & $E_2$\\
+\midrule
+$-1+2i$&5&$-2$&$1-2\tau$&7&$-4$&2\\
+$-1-2i$&5&2&$3$&9&$-2$&4\\
+$-3$&9&2&$3-2\tau$&11&0&$-6$\\
+$3+2i$&13&$-6$&$3+2\tau$&23&0&0\\
+$3-2i$&13&2&$5-2\tau$&23&0&0\\
+$-1-4i$&17&2&$3-4\tau$&29&6&6\\
+&&&$-1+4\tau$&29&6&$-6$\\
+&&&$1+4\tau$&37&2&$-4$\\
+&&&$5-4\tau$&37&$-10$&2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For Gaussian level $3$ the four primes $-1\pm2i,3\pm2i$ all give
+$-2$ on the three-dimensional space, agreeing with the base change
+of $y^2=x^3-x^2-4x+4$ (Cremona \texttt{24a1}). The shift $x\mapsto x+1$
+gives $y^2=x^3+2x^2-3x$. At level $1-2\tau$ the primes
+$3,1+2\tau,3-2\tau,3+2\tau,5-2\tau$ give $-2,0,0,0,0$ on the
+four-dimensional space, agreeing with $y^2+xy+y=x^3+4x-6$
+(\texttt{14a1}) \cite{LMFDB}. At level $3$ over $\Oseven$ the three
+primes $1-2\tau,1+2\tau,3-2\tau$ give only the degree action on $W$.
+
+In total there are $27$ level--prime pairs. Of these $24$ have a
+nonzero cuspidal intersection and yield $33$ comparisons with
+$Q+1-\#E(\OO/(\pi))$, including $24$ for the three displayed curves.
+These identities are finite checks. An identification of the associated
+Galois representations would require a separate argument.
+
+There is an elementary reason to expect congruences at $3$.
+The points $(1-\tau,2\tau-1)$ on $E_1$ and $(0,1-\tau)$ on $E_2$
+are flexes. Substituting $y=(\tau-3)x-\tau$ and $y=-\tau x+1-\tau$,
+respectively, leaves a monic cube on subtracting the left side from
+the right. They give rational points of order three. At good primes
+away from $3$ this forces both point-count traces to be congruent to
+$Q+1$ modulo $3$. The Jordan block in Theorem~\ref{th:eleven} records
+information beyond that congruence.
+
+
+\section{A comparison with the Borromean rings}
+
+The Borromean rings test the same conventions when all pairwise cups
+vanish and a triple product detects linking. The classical triple linking
+calculation can be recovered using the Sczech characters of \cite{P2}.
+Let $X$ be the link exterior. In the Gaussian holonomy coordinates
+of \cite{P2,Wiel} the three oriented meridians are
+\[
+ A=\begin{pmatrix}1&-1+i\\0&1\end{pmatrix},\qquad
+ B=\begin{pmatrix}1&0\\1-i&1\end{pmatrix},\qquad
+ C=\begin{pmatrix}2-i&-1+i\\1-i&i\end{pmatrix}.
+\]
+The projective group has index $24$. Its image modulo $2+2i$, up to
+sign, has preimage of that same index, as verified by coset enumeration.
+This supplies a presentation with $73$ generators and $192$ relators.
+For the three characters $\Phi_A,\Phi_B,\Phi_C$ we use the two-term
+Gaussian linking formula of \cite{P2} and its cyclic conjugates.
+The formula on the principal subgroup must be evaluated on $g^m$
+and divided by $m$, the order of the chosen lift modulo $2+2i$.
+
+\begin{proposition}
+For compatible torus orientations and the cusp order of the enumeration,
+the two triple products in cyclic order have period vectors
+\[
+ \langle\Phi_A,\Phi_B,\Phi_C\rangle=(-1,0,1),\qquad
+ \langle\Phi_B,\Phi_C,\Phi_A\rangle=(1,-1,0)
+\]
+in the central-extension convention. They form an integral basis of
+$H^2(X,\Z)$.
+\end{proposition}
+\begin{proof}
+Pairwise linking numbers vanish, so each longitude is null-homologous.
+On each torus the restriction of $H^1$ therefore has rank one.
+As $H^2(X,\Z)$ maps isomorphically to $\A_3$ by the homology of a
+link exterior, every pairwise cup vanishes integrally. Thus the
+triple products exist with zero indeterminacy.
+
+For completeness the calculation uses Dwyer's central extension
+\cite{Dwyer}. Place the three characters on the first superdiagonal
+of $\UT_4(\Q)$. For adjacent entries $a,b$ solve $Du=-w_{ab}$ on
+the relators, with $D$ the signed exponent matrix and $w_{ab}$ the
+ordered prefix sum including the inverse corrections above. This
+chooses the next superdiagonal. Put zero in the upper right corner
+of the positive generator lifts and use actual inverses for negative
+letters. Multiplication verifies that every relator is central.
+On each torus the upper right entry of the commutator of the two
+lifted peripheral words gives the indicated period. The first two
+columns of the two period rows have determinant $1$. Naturality
+and zero indeterminacy identify the rational calculation with the
+integral products, since $H^2(X,\Z)$ is torsion-free.
+\end{proof}
+
+\section*{Reproduction and proof scope}
+The script \texttt{audit\_bianchi\_cup\_products.py} generates the
+base period tables, boundary comparisons, integral invariant factors,
+Hecke decompositions and torus commutators. The accompanying data record
+both the chosen and saturated character calculations.
+The Lean module \texttt{Paper4.BianchiCupProducts} checks the transfer
+identity, the ordered and alternating bar formulas on signed words and
+cycles, the Hecke cocycle and coboundary identities, and supporting
+determinant, parity, unitriangular and elliptic-curve identities.
+The manifold arguments and the squarefree theorem are proved here.
+The finite linear algebra and point counts are exact Python computations
+outside the Lean formalization.
 
 \begin{thebibliography}{99}
+\bibitem{Combes}
+L.~Combes, \href{https://doi.org/10.1007/s40993-024-00513-w}
+{\emph{Bianchi period polynomials: Hecke action and congruences}},
+Res.\ Number Theory \textbf{10} (2024). See also
+\href{https://arxiv.org/abs/2306.10877}{arXiv:2306.10877}, \S2.1.
 
-\bibitem{Berger2008}
-T.~Berger, \emph{Denominators of Eisenstein cohomology classes for $\GL_2$ over imaginary quadratic fields}, Manuscripta Math.\ \textbf{125} (2008), no.~4, 427--470.
+\bibitem{Dwyer}
+W.~G.~Dwyer, \href{https://doi.org/10.1016/0022-4049(75)90006-7}
+{\emph{Homology, Massey products and maps between groups}},
+J.\ Pure Appl.\ Algebra \textbf{6} (1975), 177--190.
 
-\bibitem{Cremona1984}
-J.~E.~Cremona, \emph{Hyperbolic tessellations, modular symbols, and elliptic curves over complex quadratic fields}, Compositio Math.\ \textbf{51} (1984), no.~3, 275--324; Addendum and errata, \textbf{63} (1987), no.~2, 271--272.
+\bibitem{P2}
+Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by
+OpenAI GPT Astra 6.3, \emph{Eisenstein Sczech $1$-cocycles on Bianchi
+congruence subgroups, Gaussian integrality, and fast abelianization
+of arithmetic link groups}, Paper~02 companion (2026).
 
-\bibitem{Neon2026a}
-Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, \emph{Holomorphic elliptic-unit reciprocity, Eisenstein integrality, modular rigidity, and $O(\log\|\gamma\|)$ hyperbolic link invariants}, Preprint (2026), companion paper~\texttt{holomorphic\_elliptic\_reciprocity.tex}.
+\bibitem{P3}
+Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by
+OpenAI GPT Astra 6.3, \emph{Linking numbers from holonomy and integral
+Sczech characters}, Paper~03 (2026).
 
-\bibitem{Neon2026b}
-Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, \emph{Universal elliptic Sczech $1$-cocycles, pure-integer $D = -7$ reciprocity, and complete $O(\log\|\gamma\|)$ linking formulas for all arithmetic two-bridge links}, Preprint (2026), companion paper~\texttt{universal\_bianchi\_sczech\_cocycles.tex}.
+\bibitem{LMFDB}
+The LMFDB Collaboration, \emph{The $L$-functions and modular forms
+database}, elliptic curves
+\href{https://www.lmfdb.org/EllipticCurve/Q/14a1/}{\texttt{14a1}} and
+\href{https://www.lmfdb.org/EllipticCurve/Q/24a1/}{\texttt{24a1}}.
 
-\bibitem{Dwyer1975}
-W.~G.~Dwyer, \emph{Homology, Massey products and maps between groups}, J.\ Pure Appl.\ Algebra \textbf{6} (1975), no.~2, 177--190.
+\bibitem{Sczech}
+R.~Sczech, \emph{Dedekindsummen mit elliptischen Funktionen},
+Invent.\ Math.\ \textbf{76} (1984), 523--551.
 
-\bibitem{Fine1989}
-B.~Fine, \emph{Algebraic Theory of the Bianchi Groups}, Monographs and Textbooks in Pure and Applied Mathematics, vol.~129, Marcel Dekker, New York, 1989.
+\bibitem{ST}
+M.~H.~\c{S}eng\"un and S.~T\"urkelli,
+\href{https://www.numdam.org/item/JTNB_2016__28_1_237_0/}
+{\emph{Lower bounds on the dimension of the cohomology of Bianchi groups
+via Sczech cocyles}}, J.\ Th\'eor.\ Nombres Bordeaux \textbf{28} (2016),
+237--260.
 
-\bibitem{Harder1987}
-G.~Harder, \emph{Eisenstein cohomology of arithmetic groups. The case $\GL_2$}, Invent.\ Math.\ \textbf{89} (1987), no.~1, 37--118.
-
-\bibitem{Ito1987}
-H.~Ito, \emph{On a property of elliptic Dedekind sums}, J.\ Reine Angew.\ Math.\ \textbf{377} (1987), 79--96.
-
-\bibitem{LecouturierSharifiShihWang2025}
-E.~Lecouturier, R.~Sharifi, S.-C.~Shih, and J.~Wang, \emph{Eisenstein cocycles for imaginary quadratic fields}, Preprint (2025), arXiv:2504.19125.
-
-\bibitem{Sczech1984}
-R.~Sczech, \emph{Zur Summation von $L$-Reihen}, Invent.\ Math.\ \textbf{76} (1984), no.~3, 523--551.
-
-\bibitem{SharifiVenkatesh2024}
-R.~Sharifi and A.~Venkatesh, \emph{Eisenstein cocycles in motivic cohomology}, Compositio Math.\ \textbf{160} (2024), no.~11, 2407--2479.
-
-\bibitem{Swan1971}
-R.~G.~Swan, \emph{Generators and relations for certain special linear groups}, Adv.\ Math.\ \textbf{6} (1971), no.~1, 1--77.
-
-\bibitem{Wielenberg1978}
-N.~J.~Wielenberg, \emph{The structure of certain subgroups of the Picard group}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{84} (1978), no.~3, 427--436.
-
+\bibitem{Wiel}
+N.~J.~Wielenberg,
+\href{https://doi.org/10.1017/S0305004100055250}
+{\emph{The structure of certain subgroups of the Picard group}},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{84} (1978), 427--436.
 \end{thebibliography}
-
 \end{document}

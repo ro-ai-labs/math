@@ -1,0 +1,421 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\rad}{rad}
+\title{Square divisors and points on quadratic twists}
+\author{A companion to Paper 08\\
+\small Mihai Cvasnievschi, project director\\
+\small Mathematical derivation and verification assisted by OpenAI models}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $ny^2=f(x)$ with $n$ signed and squarefree, how many twists
+have a point with $y\ne0$? Under the rational-point case of
+Vojta's truncated height inequality we obtain asymptotics with a
+power saving for integral points in degree at least three and
+rational points in genus at least two. The exponents agree with
+Granville's Conjecture~1. We derive the local factors by counting
+primitive representatives. A pair of isomorphic sextic models
+shows that the previously displayed rational-point constants
+cannot both be correct. Independently of the height hypothesis,
+the direct squarefree sieve for binary forms gives the lower bound
+with the same leading coefficient for rational points when every
+irreducible factor has degree at most nine. This includes all
+genus-three models and all odd-degree genus-four models.
+For every separable
+palindromic quintic, a double cover gives at least a constant
+times $Z^{1/5}$ twists of its Jacobian of rank at least two
+for $|n|\le Z$, even when the covering form has a fixed square divisor.
+We can prescribe the reduced residue class of $n$ modulo any
+fixed integer supported on sufficiently large primes.
+Among distinct twists obtained with the square-part cutoff,
+the counts of ramified primes in different Frobenius classes
+obey a joint normal law after centering and scaling.
+We enclose the constants for $X_1(13),X_1(16)$ and $X_1(18)$
+and compare them with finite samples.
+
+Under the height hypothesis, for a fixed integral binary form of degree at least
+two with nonzero discriminant and no rational projective root,
+we obtain the squarefree-value density in a box of radius $B$
+with error $O(B^{1+\epsilon})$. Allowing rational roots gives
+error $O(B^{3/2+\epsilon})$. The main estimate counts primitive
+pairs for which the value has a large square divisor. We apply
+the hypothesis to several nearby points at once, using diagonals
+to measure their separation. The resulting bound is local in
+the real slope, so it also controls large square parts near a root.
+\end{abstract}
+
+\paragraph{A guide to the proofs.}
+The question about rational points separates into two parts.
+Writing a binary form value as $nm^2$, we can count distinct
+$n$ when $m$ is small. We need a further estimate to show that
+the other $m$ contribute few new twists. The latter is where
+we use the height hypothesis. Readers interested in the direct
+results can start at Section~\ref{sec:twist} with
+Theorem~\ref{thm:twist}(ii). Sections~\ref{sec:rank-transfer}--%
+\ref{sec:ramification} carry that count over to ranks,
+progressions and ramified primes. Section~\ref{sec:rank-saturation}
+gives a separate local test for two independent classes, illustrated
+on the twist $n=1110$ at the prime $37$.
+
+\section{The assumption and the result}
+
+\paragraph{Height hypothesis.}
+Let $X$ be smooth, projective and integral over $\Q$, let $D$ be
+a reduced divisor with geometric normal crossings, and let $A$
+be a big line bundle. For every rational $\theta>0$ assume that
+there is a proper closed subset $Z\subset X$ containing $D$ such
+that on $(X\setminus Z)(\Q)$
+\begin{equation}\label{eq:vojta}
+ h_{K_X+D}(P)\le N^{(1)}(D,P)+\theta h_A(P)+O(1).
+\end{equation}
+These are logarithmic Weil heights. Take a proper model outside a
+fixed finite set of primes. The count $N^{(1)}$ adds $\log p$
+once for each remaining prime where $P$ reduces into $D$, even
+at a crossing. Changing models changes the count by $O(1)$.
+
+This is the degree-one case over $\Q$ of the statement of
+Theorem~A in OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L252-L265}{\emph{Vojta's conjecture
+and strong Bombieri--Lang}} (11 December 2026,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/CONTENTS.md\#family-383}{family~383}).
+We assume \eqref{eq:vojta} explicitly. We give no verification
+of that preprint and use no effectivity assertion. We need the
+inequality in dimensions depending on the desired error exponent.
+
+Let $F\in\Z[X,Y]$ be fixed, homogeneous of degree $d\ge2$,
+with nonzero discriminant. For $v=(x,y)\in\Z^2$ put
+$H(v)=\max(|x|,|y|)$. Define
+\[
+\begin{aligned}
+ S_F(B)&=\#\{v\in\Z^2:H(v)\le B,\ F(v)\text{ squarefree}\},\\
+ C_F&=\prod_p\left(1-\frac{\#\{v\bmod p^2:F(v)=0\bmod p^2\}}{p^4}\right).
+\end{aligned}
+\]
+We count pairs, allow either sign, and exclude zero values.
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:vojta}, for every $\epsilon>0$,
+\[
+ S_F(B)=4C_F B^2+
+ \begin{cases}
+ O_{F,\epsilon}(B^{1+\epsilon}) & \text{if $F$ has no root in $\PP^1(\Q)$},\\
+ O_{F,\epsilon}(B^{3/2+\epsilon}) & \text{in general}.
+ \end{cases}
+\]
+The product is positive exactly when no prime square divides every
+value. The first estimate applies to every irreducible form of
+degree at least two.
+\end{theorem}
+
+Granville's \href{https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf\#page=3}{Theorem~2}
+gives the density under $abc$, allowing division by a fixed factor.
+For direct sieve results compare
+\href{https://arxiv.org/pdf/math/0309109\#page=45}{Helfgott, Theorem~5.2},
+for degree at most six, and
+\href{https://arxiv.org/pdf/1505.05587\#page=3}{Xiao, Theorem~1.1},
+for power-free values. Here we seek a power saving in the pair
+count. The argument uses no separate result on forms of degree
+seven, and no uniformity in $F$ is asserted.
+
+\section{Several nearby values with large square divisors}
+
+Write $h(v)=\log H(v)$ for a primitive vector, also viewed as the
+height of its point in $\PP^1(\Q)$. For $r\ge2$ and vectors $v_i$
+write $F_i=F(v_i)$ and $\Delta_j=\det(v_1,v_j)$ for $2\le j\le r$.
+
+\begin{lemma}\label{lem:separation}
+Assume \eqref{eq:vojta}. For each integer $r\ge2$ and rational
+$\theta>0$, there is a proper closed subset of $(\PP^1)^r$
+outside which the following holds for primitive vectors with
+$F_i,\Delta_j\ne0$. If $a_i$ are positive integers with $a_i^2\mid F_i$,
+then
+\begin{equation}\label{eq:separation}
+ \sum_{i=1}^r\log a_i\le
+ 2\sum_{i=1}^r h(v_i)
+ -\sum_{j=2}^r\log\frac{H(v_1)H(v_j)}{|\Delta_j|}
+ +\theta\sum_{i=1}^r h(v_i)+O_{F,r,\theta}(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $Y=(\PP^1)^r$ let $H_i$ denote the hyperplane class of the
+$i$-th factor. Let $R_i$ be the divisor $F_i=0$, $R=\sum R_i$
+and $L_j$ the diagonal $\Delta_j=0$. The $R_i$ have geometric
+normal crossings. At a shared root the three divisors
+$R_1,R_j,L_j$ fail to meet transversely. We describe both the
+resolution and its cost.
+
+\paragraph{The resolution.}
+Blow up the intersections $\bigcap_{i\in I}R_i$ for $|I|\ge2$
+in decreasing order of $|I|$, using strict transforms, and write
+$\pi:X\to Y$. These centers are defined over $\Q$. Geometrically
+near a point lying on $k$ root divisors choose coordinates
+$t_i$ vanishing at the respective roots, using the same coordinate
+at equal roots. The centers are coordinate subspaces. The charts
+after blowing up have, up to permutation, the form
+\[
+        t_1=u_1,\quad t_2=u_1u_2,\quad\ldots,\quad
+        t_k=u_1\cdots u_k .
+\]
+Indeed in the first chart divide the other root coordinates by
+the chosen one. The strict transforms left in that chart are the
+coordinate subspaces in these ratios, giving the assertion by
+induction. In particular centers at the same stage are disjoint
+and smooth. Each center of codimension $b$ lies generically in
+exactly $b$ components of the current reduced root boundary.
+Thus, with $R'$ the reduced inverse image,
+\[
+                 K_X+R'=\pi^*(K_Y+R)
+\]
+up to linear equivalence, by the canonical divisor formula
+for a blowup.
+
+Let $L'_j$ be the strict transform of $L_j$ and
+$D=R'+\sum_{j=2}^r L'_j$. This divisor has geometric normal
+crossings. Indeed near a common root the strict transform of
+an equality $t_a=t_b$ for $a<b$ has equation
+$u_{a+1}\cdots u_b=1$. At any point of this transform all those
+coordinates are units. In each block separated by vanishing
+$u_i$, successive partial products of the unit coordinates are
+again coordinates on a torus, starting with the constant one.
+The equations identify pairs of these products. Their edges all
+join the first \emph{original} factor to distinct other factors,
+so they form a forest. Such equalities are independent, as one
+sees by deleting leaves, including when one vertex is fixed at
+one. They are transverse to the vanishing coordinates. Away from
+the roots the diagonals through a point are already independent
+equalities of ordinary coordinates.
+
+\paragraph{The exceptional divisors.}
+Put $E_j=\pi^*L_j-L'_j$. This is the divisor of the pulled-back
+ideal generated locally by $F_j,\Delta_j$. Indeed at a common
+root that ideal is generated by the two root coordinates.
+The charts make one divide the other, and the common factor is
+exactly the one removed to obtain the strict transform of the
+diagonal. Elsewhere the ideal is the unit ideal. Consequently
+\begin{equation}\label{eq:canonical}
+ K_X+D\ \sim\
+ \pi^*\left((d-2)\sum_i H_i+\sum_{j=2}^r(H_1+H_j)\right)
+                    -\sum_{j=2}^r E_j .
+\end{equation}
+
+For $P$ above a tuple off the boundary let
+$g_j=\gcd(|F_j|,|\Delta_j|)$. We claim
+\begin{equation}\label{eq:gcd}
+ h_{E_j}(P)\le d\,h(v_j)-\log|F_j|+\log g_j+O(1).
+\end{equation}
+To see this, take the sections of $H_1+dH_j$ consisting of
+$F_j$ times the two coordinates of $v_1$ and $\Delta_j$ times
+all monomials of degree $d-1$ in $v_j$. They generate the
+indicated ideal after twisting, so on $X$ they define a
+base-point-free system for $\pi^*(H_1+dH_j)-E_j$. On primitive
+vectors their common integer divisor is exactly $g_j$, and their
+maximum absolute value is at least $|F_j|H(v_1)$. The projective
+height of their values proves \eqref{eq:gcd}.
+
+Outside a fixed finite set of primes the model of $D$ maps into
+the union of the original divisors by spreading out. Hence
+\[
+\begin{aligned}
+ N^{(1)}(D,P)
+ &\le \log\rad\left|\prod_i F_i\prod_{j=2}^r\Delta_j\right|+O(1)\\
+ &\le \sum_i\log\frac{|F_i|}{a_i}
+       +\sum_{j=2}^r\log\frac{|\Delta_j|}{g_j}+O(1).
+\end{aligned}
+\]
+Every prime dividing $F_i$ still divides $F_i/a_i$.
+Every prime removed from $\Delta_j$ by $g_j$ divides $F_j$.
+Thus the last bound holds even if some $a_i$ have common factors.
+Adding \eqref{eq:gcd} for the $r-1$ distinct indices $j$ cancels
+the gcd terms. Using $|F_1|\ll_F H(v_1)^d$ gives
+\[
+ N^{(1)}(D,P)+\sum_{j=2}^r h_{E_j}(P)
+ \le d\sum_i h(v_i)-\sum_i\log a_i
+       +\sum_{j=2}^r\log|\Delta_j|+O(1).
+\]
+Apply \eqref{eq:vojta} with the big bundle
+$A=\pi^*\sum H_i$ and use \eqref{eq:canonical}. This gives
+\eqref{eq:separation}. The exceptional set projects to a proper
+closed subset of $Y$ since $\pi$ is proper and birational.
+\end{proof}
+
+\begin{lemma}\label{lem:large}
+Assume \eqref{eq:vojta}. For $H\ge2$, $A\ge1$ the number of
+primitive $v$ with $H\le H(v)<2H$, $F(v)\ne0$ and $a^2\mid F(v)$
+for some integer $a\ge A$ is
+\[
+                  \ll_{F,\epsilon} H^\epsilon(1+H^2/A).
+\]
+\end{lemma}
+\begin{proof}
+Choose $0<\theta<\epsilon/2$ rational and fix $r$ so large that
+$(r-1)\epsilon>2+r\theta$. Cover $\PP^1(\R)$ by the two charts
+in which a coordinate of maximum absolute value is set to one.
+Divide the remaining coordinate interval $[-1,1]$ into intervals
+of length at most
+\[
+             \delta=H^{-\epsilon}\min(1,A/H^2),
+\]
+using $O(1/\delta)$ intervals. For points of one such interval
+we have $|\Delta_j|\le\delta H(v_1)H(v_j)$. If an ordered tuple
+of $r$ distinct qualifying points avoids the exceptional set,
+\eqref{eq:separation} implies
+\[
+ r\log(A/H^2)\le (r-1)\log\delta+r\theta\log H+O(1).
+\]
+This is impossible for large $H$. Indeed for $A\le H^2$ cancel
+$(r-1)\log(A/H^2)$ and use $\log(A/H^2)\ge-2\log H$.
+For $A>H^2$ the right side is negative.
+
+Adjoin the pairwise diagonals to the exceptional set and choose
+one nonzero multihomogeneous polynomial vanishing on the union.
+Its degree is fixed independently of $A,H$. If an interval
+contains a set $S$ of qualifying projective points, the polynomial
+vanishes on $S^r$. Dehomogenizing in the selected chart gives a
+nonzero polynomial, so univariate interpolation in each variable
+bounds $\#S$ by the maximum degree in one variable. Each point
+has just two primitive representatives. This proves the claim,
+enlarging the constant for bounded $H$.
+\end{proof}
+
+\section{The squarefree sieve}
+
+We include the lattice errors because a bound only for large
+prime squares would not give the asserted remainder.
+
+For squarefree $a$ let $\mathcal R_a$ consist of the roots of $F$
+in $\PP^1(\Z/a^2\Z)$, with one formal root at $a=1$. A projective
+point here is a primitive residue vector up to unit multiples.
+Write $\rho(a)=\#\mathcal R_a$. This is multiplicative and
+$\rho(a)\ll_{F,\epsilon}a^\epsilon$, since $\rho(p)\le d$
+away from the discriminant by simple lifting in the two charts.
+Each root determines a lattice $\Lambda$ of index $a^2$ in
+$\Z^2$, the kernel of the determinant against that root modulo
+$a^2$. A primitive vector satisfying $a^2\mid F(v)$ lies in
+exactly one such lattice. Set $\lambda(\Lambda)$ equal to the
+least nonzero maximum norm in $\Lambda$.
+
+\begin{lemma}\label{lem:lattice}
+For one such lattice the number of primitive vectors in
+$[-B,B]^2$ is
+\[
+ \frac{4B^2}{a^2\zeta(2)}
+   \prod_{p\mid a}(1+1/p)^{-1}
+    +O_\epsilon\left(\frac{B^{1+\epsilon}}{\lambda(\Lambda)}\right)
+ \qquad(1\le a\le B).
+\]
+\end{lemma}
+\begin{proof}
+For a planar lattice of determinant $D$ and minimum $\lambda$,
+the number of nonzero vectors in the box is
+$4B^2/D+O(B/\lambda)$. Indeed for $B<\lambda$ use
+$\lambda^2\ll D$. Otherwise slice parallel to a shortest
+vector. Its Euclidean length is comparable to $\lambda$ and
+the spacing of the parallel lattice lines is $D$ divided by
+that length. Rounding on each line costs $O(1+B\lambda/D)$
+in total. The section length as a function of perpendicular
+distance has total variation $O(B)$, so replacing its sum by
+the integral divided by the spacing costs $O(B/\lambda)$ after
+division by the vector length. Removing the origin costs one.
+
+Apply M\"obius inversion to nonzero vectors using
+$\Lambda\cap k\Z^2$, $k\le B$. Its determinant is
+$k^2a^2/(k,a^2)$ since the defining linear functional is
+surjective modulo $a^2$. Its minimum is at least
+$k\lambda(\Lambda)/(k,a^2)$ since
+$kv\in\Lambda$ implies $(k,a^2)v\in\Lambda$.
+The errors sum as claimed by
+\[
+ \sum_{k\le B}\frac{(k,a^2)}k\ll \tau(a^2)\log(2B),
+\]
+where $\tau$ counts divisors. Extending the main term to
+infinity costs $O(B\tau(a^2)/a^2)$, by the same divisor expansion
+of the gcd and summation of $k^{-2}$ on multiples of each divisor.
+This is absorbed since $\lambda(\Lambda)\ll a$.
+The remaining Euler product is
+$\prod_{p\nmid a}(1-p^{-2})\prod_{p\mid a}(1-p^{-1})$.
+\end{proof}
+
+\begin{lemma}\label{lem:minima}
+Assume \eqref{eq:vojta}. If $F$ has no rational projective root,
+then
+\[
+  \sum_{\substack{a\le B\\a\ \mathrm{squarefree}}}
+       \ \sum_{\Lambda\ \mathrm{from}\ \mathcal R_a}
+           \frac1{\lambda(\Lambda)}\ll_{F,\epsilon} B^\epsilon .
+\]
+\end{lemma}
+\begin{proof}
+Fix dyadic ranges $a\asymp D$, $\lambda(\Lambda)\asymp H$,
+where $1\le H\ll D$. Choose a shortest vector $kv$ with $v$
+primitive, $k\ge1$. Then $k\ll H$, $H(v)\asymp H/k$ and
+\[
+        (a/(a,k))^2\mid F(v).
+\]
+Indeed at every $p\mid a$ with $p\nmid k$ one may cancel $k$
+in the lattice condition modulo $p^2$. For a fixed $k$ the
+number of possible $v$ is
+\[
+      \ll_{F,\epsilon} B^\epsilon
+          \left(1+\frac{H^2}{kD}\right)
+\]
+by Lemma~\ref{lem:large} with threshold $\gg D/k$, or the
+trivial count for bounded heights or threshold below one.
+We have $a^2\mid F(kv)\ne0$ since $F$ has no rational root.
+The divisor bound and the bound on $\rho(a)$ give at most
+$O_{F,\epsilon}(B^\epsilon)$ choices of $a$ and root per vector,
+since $|F(kv)|\ll_F B^d$. Summing over $k$ gives
+$O_{F,\epsilon}(B^{2\epsilon}H\log(2B))$ lattices in these
+ranges. Divide by $H$, sum the dyadic ranges and start with
+a smaller $\epsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Every vector counted by $S_F(B)$ is primitive since $d\ge2$.
+Expand the squarefree indicator at nonzero values by
+$\sum_{a^2\mid F(v)}\mu(a)$, truncating at $T=B$ if $F$ has
+no rational projective root and at $T=B^{1/2}$ otherwise.
+By Lemma~\ref{lem:large} summed over dyadic heights and the
+divisor bound for each nonzero value, the truncation costs
+\[
+                    O_{F,\epsilon}\big(B^\epsilon(1+B^2/T)\big).
+\]
+Here and below finitely many factors $B^\epsilon$ and logarithms
+are absorbed by taking smaller initial exponents. The primitive
+zeros omitted in the truncated sum cost $O_d(T)$, since each
+rational root gives only two such vectors.
+
+Apply Lemma~\ref{lem:lattice}. If there are no rational roots
+the combined lattice error is $O_{F,\epsilon}(B^{1+\epsilon})$
+by Lemma~\ref{lem:minima}. Otherwise use $\lambda\ge1$ to get
+$O_{F,\epsilon}(B^{1+\epsilon}T)$. Extending the main term to an
+Euler product costs $O_{F,\epsilon}(B^{2+\epsilon}/T)$ and gives
+\[
+ \frac{4B^2}{\zeta(2)}
+          \prod_p\left(1-\frac{\rho(p)}{p(p+1)}\right)=4B^2 C_F .
+\]
+Indeed the bad residue pairs modulo $p^2$ consist of the $p^2$
+pairs divisible by $p$ in both entries and the $p^2-p$ unit
+multiples of each projective root. The local losses are
+$O_F(p^{-2})$, proving also the assertion about positivity.
+\end{proof}
+\input{twist_counts}
+\input{modular_twist_constants}
+\input{rank_transfer}
+\input{twist_progressions}
+\input{twist_ramification}
+\input{twist_saturation}
+\end{document}

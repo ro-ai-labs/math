@@ -182,6 +182,79 @@ jobs:
           python3 -O preprints/computational-cryptography/12-deterministic-buffer-contracted-ecdlp/verify_paper12.py --dry-run
           pytest -v preprints/computational-cryptography/12-deterministic-buffer-contracted-ecdlp/test_paper12.py
 
+      - name: Check Paper 07 class character ranks, simultaneous nonvanishing, cubic zeros and Hilbert class field descent
+        working-directory: python
+        run: |
+          python3 -BO scripts/verify_paper7_fricke.py
+          python3 -BO scripts/verify_paper7_simultaneous.py
+          python3 -BO scripts/verify_paper7_class_derivative.py
+          python3 -BO scripts/verify_paper7_mixed.py
+          python3 -BO scripts/verify_paper7_mixing.py
+          python3 -BO scripts/verify_paper7_heegner.py
+          python3 -BO scripts/verify_paper7_pairing.py
+          python3 -BO scripts/verify_paper7_cubic_trace.py
+          python3 -BO scripts/verify_paper7_sextic_index.py
+          python3 -IBO scripts/verify_paper7_sextic_selmer.py
+          python3 -BO scripts/verify_paper7_hilbert_heights.py
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp
+          python3 -BO scripts/verify_paper7_hilbert_rows.py
+          python3 -BO scripts/verify_paper7_orbit359.py
+          python3 -BO scripts/verify_paper7_class359.py
+          python3 -BO scripts/verify_paper7_local359.py
+          python3 -BO scripts/verify_paper7_projection.py
+          python3 -BO scripts/verify_paper7_ideal_pairs.py
+          python3 -BO scripts/verify_paper7_split.py
+
+      - name: Check reflected grids, logical gates and winding estimates
+        working-directory: research/qldpc_audit_2026_12
+        run: |
+          python3 -B twisted.py
+          python3 -B verify_schedules.py
+          python3 -BO verify_winding.py
+          python3 -BO verify_separation.py
+          python3 -BO verify_target.py
+          python3 -BO verify_glide.py
+          python3 -BO verify_exception.py
+          python3 -BO verify_depth_two.py
+          python3 -BO verify_cyclic_cost.py
+
+      - name: Verify Paper 08 class field ranks, descents and saturation
+        working-directory: preprints/explicit-class-field-theory/08-overconvergent-sczech-stark-heegner
+        run: |
+          python3 -BO verify_469.py
+          python3 -BO verify_primitive_lines.py
+          python3 -BO verify_even_trace.py
+          python3 -BO verify_even_diagonal.py
+          python3 -BO verify_plane469.py
+          python3 -BO companions/verify_cubic_capitulation.py
+          python3 -BO companions/verify_tangent_pencils.py
+          python3 -BO companions/verify_binary_forms.py
+          python3 -BO companions/check_binary_thresholds.py
+          python3 -IBO companions/verify_power_free.py
+          python3 -IBO companions/verify_power_free_norms.py
+          python3 -BO companions/check_power_free_arb.py
+          python3 -BO companions/verify_octic_geometry.py
+          python3 -BO companions/verify_nonic_covers.py
+          python3 -BO companions/verify_refined_sextic.py
+          python3 -BO companions/verify_twist_counts.py
+          python3 -BO companions/verify_primitive_specialization.py
+          python3 -BO companions/verify_branch_diversity.py
+          python3 -BO companions/verify_diversity_power.py
+          python3 -BO companions/verify_stronger_prime.py
+          python3 -BO companions/verify_signed_heights.py
+          python3 -BO companions/verify_translated_radicals.py
+          python3 -BO companions/verify_twist_constants.py
+          python3 -BO companions/verify_exact_kernel.py
+          python3 -BO companions/verify_unramified_exact.py
+          python3 -BO primitive_derivatives.py
+          gp -fq -s 128M verify_other_fields.gp | tee "$RUNNER_TEMP/other_fields.log"
+          grep -Fx 'All twelve descent bounds verified.' "$RUNNER_TEMP/other_fields.log"
+          gp -fq -s 512M verify_flex_descent.gp | tee "$RUNNER_TEMP/flex.log"
+          grep -Fx 'All thirteen flex-field bounds verified.' "$RUNNER_TEMP/flex.log"
+          gp -fq -s 384M verify_cubic_flex.gp | tee "$RUNNER_TEMP/cubic_flex.log"
+          grep -Fx 'D=469, d=-7: combined rank 8, Selmer dimension at most 2' "$RUNNER_TEMP/cubic_flex.log"
+
       - name: Verify Paper 07 rank-two twists, saturation and refined BSD bounds
         working-directory: preprints/explicit-class-field-theory/07-modular-curve-reciprocity-tower/companions
         run: |
@@ -320,11 +393,28 @@ jobs:
         working-directory: preprints/automorphic-cohomology/16-unitary-galois-tower-iwahori-sl3/companions
         run: python3 -IBO verify_split_generation.py
 
+      - name: Check Paper 17 arithmetic, field census and local densities
+        working-directory: preprints/explicit-class-field-theory/17-sl4-overconvergent-quartic-class-fields
+        run: |
+          python3 -B verify_stickelberger.py
+          python3 -B verify_global_units.py
+          python3 -B verify_resolvent.py
+          python3 -B verify_field_count.py
+          python3 -B verify_local_density.py
+
+      - name: Verify Paper 18 archives and replay the quartic period comparisons
+        working-directory: preprints/explicit-class-field-theory/18-sl4-finite-certification-overconvergent-lifts
+        run: |
+          python3 -BO verify_paper18.py --cpu-only
+          python3 -B src/quartic_precision.py
+          python3 -B src/quartic_prospective.py
+
       - name: Check Paper 19 denominators, distributions, signatures and integral group lattices
         working-directory: preprints/explicit-class-field-theory/19-sl3-primitive-eisenstein-periods-gaussian-denominator/companions
         run: |
           python3 -IBO verify_denominators.py
           python3 -IBO verify_signatures.py
+          gp -fq -s 128M verify_torus_n5_and_cyclotomic.gp
           python3 -IBO verify_distribution_lifts.py
           python3 -IBO verify_adelic_transfer.py
           python3 -IBO verify_mirabolic_comparison.py
@@ -333,6 +423,24 @@ jobs:
           python3 -IBO verify_degree_one.py
           python3 -BO verify_group_lattice.py
 
+      - name: Verify Paper 21 divisor-projection certificates and Arb thresholds
+        working-directory: preprints/analytic-number-theory/21-power-free-values-divisor-projection
+        run: |
+          python3 -BO verify_paper21.py
+          python3 -BO check_power_free_arb.py
+          python3 -BO check_power_free_samples.py
+
+      - name: Verify Paper 22 Kummer-Pascal certificates and Arb thresholds
+        working-directory: preprints/analytic-number-theory/22-multivariate-kummer-pascal-power-free
+        run: |
+          python3 -BO verify_paper22.py
+          python3 -BO check_paper22_arb.py
+          python3 -BO check_paper22_samples.py
+
+      - name: Verify Paper 23 discriminant -31 elliptic gamma units
+        working-directory: preprints/explicit-class-field-theory/23-elliptic-gamma-units-discriminant-31/src
+        run: python3 -BO verify_paper23.py
+
       - name: Verify Paper 05 Comparator specification & zero-sorry gate (Papers 01-05)
         run: python3 preprints/automorphic-cohomology/05-bianchi-sczech-torsion-and-bsd/lean/scripts/verify_comparator_spec.py
 
@@ -340,9 +448,26 @@ jobs:
         working-directory: python
         run: bash reproduce.sh
 
-      - name: Run all 67 automated pytest suites
+      - name: Run the Python test suite
         working-directory: python
         run: pytest -v
+
+  paper19-hecke:
+    name: Paper 19 Hecke correspondence and signed fixed lines
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install matrix dependencies
+        run: python3 -m pip install numpy sympy python-flint
+      - name: Rebuild the correspondence with Paper 13 boundary checks enabled
+        working-directory: preprints/explicit-class-field-theory/19-sl3-primitive-eisenstein-periods-gaussian-denominator/companions
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+        run: python3 -B verify_hecke_line.py
 
   lean4-verification:
     name: Per-Paper Lean 4.36.0 Builds & Kernel Axiom Audits
@@ -366,6 +491,38 @@ jobs:
         run: |
           lake build TraceCriterion TraceCriterion.NonsquareMarkedQuotient TraceCriterion.RotationPairAgreement
           lake env lean scripts/Audit.lean
+
+      - name: Check Paper 07 Fricke ranks and Heegner descent with the shared Mathlib cache
+        working-directory: preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/lean
+        run: |
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/07-modular-curve-reciprocity-tower/lean/scripts/FrickeRank.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/07-modular-curve-reciprocity-tower/lean/scripts/FrickeDoubling.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/07-modular-curve-reciprocity-tower/lean/scripts/MixedProjection.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/07-modular-curve-reciprocity-tower/lean/scripts/HeegnerOrbit.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/07-modular-curve-reciprocity-tower/lean/scripts/HeegnerControl.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/07-modular-curve-reciprocity-tower/lean/scripts/HeegnerReflection.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/07-modular-curve-reciprocity-tower/lean/scripts/SexticDescent.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/07-modular-curve-reciprocity-tower/lean/scripts/HilbertReflection.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/07-modular-curve-reciprocity-tower/lean/scripts/DihedralLift.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/07-modular-curve-reciprocity-tower/lean/scripts/HeegnerLengths.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/07-modular-curve-reciprocity-tower/lean/scripts/ReflectionSplit.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/07-modular-curve-reciprocity-tower/lean/scripts/HalfOrbit.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/07-modular-curve-reciprocity-tower/lean/scripts/HeegnerDerivative.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/07-modular-curve-reciprocity-tower/lean/scripts/HeegnerQuadratic.lean
+
+      - name: Check Paper 08 orbit, Selmer and ramification arguments
+        working-directory: preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/lean
+        run: |
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/08-overconvergent-sczech-stark-heegner/lean/scripts/PrimitiveOrbit.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/08-overconvergent-sczech-stark-heegner/lean/scripts/SelmerInvolution.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/08-overconvergent-sczech-stark-heegner/lean/scripts/Plane469.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/08-overconvergent-sczech-stark-heegner/lean/scripts/BranchDiversity.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/08-overconvergent-sczech-stark-heegner/lean/scripts/DiversityExponents.lean
+          lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/08-overconvergent-sczech-stark-heegner/lean/scripts/SignedHeights.lean
+
+      - name: Check Paper 18 lattice arguments with the shared Mathlib cache
+        working-directory: preprints/algebraic-geometry/00-mixed-conic-sections-genus-two/lean
+        run: lake env lean -DwarningAsError=true ../../../explicit-class-field-theory/18-sl4-finite-certification-overconvergent-lifts/lean/scripts/SharpCokernel.lean
 
       - name: Build and audit Papers 01-12 (isolated packages)
         run: |

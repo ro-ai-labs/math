@@ -5,7 +5,7 @@ Paper 18 — Standalone Reproducible Verifier.
 Modes:
   python3 verify_paper18.py [--cpu-only]
       Pure-repository internal consistency & SHA-256 certificate check (<2s):
-      authenticates results/paper18_certificates.json, results/paper18_cpu_witness.npz,
+      authenticates the original JSON and NPZ, the four quartic_*.npz files,
       and Paper 17 Phi_M12_cert.npz, checks FLINT H-rank == 3, mod-3 determinants,
       small-cutoff and M=12 diagnostics, logarithmic tail bound, and (unless
       --cpu-only is passed) the archived 10x10 Schur SNF & mod-729 identity.
@@ -59,7 +59,19 @@ EXPECTED_WITNESS_NPZ_SHA256 = "10063a107f5414f49bde6ad9c3271303994b981400b6199ec
 EXPECTED_SCHUR_NPZ_SHA256 = "d142a2099f8c63fd85facf397ae087c7e9cedd074494063ef6550c7ae93b1d97"
 
 
+QUARTIC_DIGESTS = {
+    "quartic_primitive.npz": "ca733d709ef9268302c6212641f0dff50e7a72958ecdb3f20a4586a03bb35d13",
+    "quartic_dual.npz": "4dc29c8fd418e0d7c19461ec9aea54d6ed7362278cd49aa8286bcc7cd7948fdc",
+    "quartic_periods.npz": "cea0198ea157f2e79b233cd68f06bca838f479037ab438bcf9bd7efd71a6a7c1",
+    "quartic_prospective.npz": "e897ead8946220aa5e24b843e7640283c18d05297bfdb1519f70f721ba142d9d",
+}
+
+
 def verify_pure_repo(p17_dir, cpu_only=False):
+    # See src/quartic_precision.py and src/quartic_prospective.py for the arithmetic.
+    for name, digest in QUARTIC_DIGESTS.items():
+        path = os.path.join(P18_ROOT, "results", name)
+        require(sha256_file(path) == digest, f"{name} SHA-256 mismatch")
     json_path = os.path.join(P18_ROOT, "results", "paper18_certificates.json")
     npz_path = os.path.join(P18_ROOT, "results", "paper18_cpu_witness.npz")
     phi12_path = os.path.join(p17_dir, "results", "Phi_M12_cert.npz")

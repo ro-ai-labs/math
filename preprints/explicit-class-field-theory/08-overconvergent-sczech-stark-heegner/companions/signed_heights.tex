@@ -1,0 +1,250 @@
+\begin{theorem}\label{thm:lcm}
+Let $r\ge3$ be an integer and $d\ge 2r(8r)^r$. Then
+\[
+ \#\{1\le n\le N:\operatorname{rad}(g(n))\le N^r\}
+       \ll_{g,r,\epsilon} N^{1-1/(r+1)+\epsilon},
+ \qquad
+ \liminf_{N\to\infty}\frac{\log\ell_g(N)}{N\log N}
+                      \ge\frac{r-1}{d-1}.
+\]
+In fact, for any fixed integer $\ell\ge (8r)^{r+1}$ both
+bounds hold counting only primes whose multiplicity is not
+divisible by $\ell$. In the second bound take the product of
+the primes with this property for \emph{at least one} input.
+In particular the general lower coefficient can be taken to be
+\[
+              (1-o_{d\to\infty}(1))\frac{\log d}{d\log\log d}.
+\]
+\end{theorem}
+
+A prime of multiplicity $e-1$ contributes $e-1$ copies to
+$R_e$. After division by one further $e$-th power, only
+one copy remains, in the denominator. This observation allows
+us to use approximation to the \emph{nearest} integer.
+We first show how to count points when both numerator and
+denominator matter.
+
+\paragraph{Counting with separate heights.}
+Here is a variant of Proposition~\ref{prop:adaptive-projective}.
+Take rational affine points $z$ in a fixed number of coordinates,
+of height $M^{O(1)}$, on a variety of dimension at most $D$
+and bounded degree. For each geometrically integral parent
+$A$ defined over $\Q$ of dimension $h>0$ meeting the sample,
+allow the bounded-point alternative as before. Otherwise suppose
+we can choose $h$ polynomials $f_i$ from a common list of bounded
+length over a fixed number field $k$, algebraically independent
+on $A$, with
+\[
+ [\C(A):\C(f_1,\ldots,f_h)]\ge b,\qquad
+ H(f_i(z))\le M^{w_i}
+\]
+on the sample in $A$. Here $H$ is absolute multiplicative height,
+the $w_i$ are positive and the tuples $(b,w_1,\ldots,w_h)$
+range over a fixed finite set with $b$ a positive integer.
+The polynomials have bounded degrees and coefficient heights
+$M^{O(1)}$. The same conclusion holds with $D$ steps and threshold
+\begin{equation}\label{eq:box-cost}
+       \delta_h\ \ge\
+           (h+1)\left(\frac{\prod_i w_i}{h!\,b}\right)^{1/h}.
+\end{equation}
+
+Indeed the only change needed is the simultaneous congruence
+cut. In the affine proof take $m(z)$ to be a common denominator
+of the coordinates of polynomial size. Omit from the pools
+the primes below denominators of the listed polynomials.
+This costs $O(1/\zeta)$ primes in a pool of scale $M^\zeta$
+by the height bound. Over $\C(f_1,\ldots,f_h)$ choose $b$
+independent coordinate monomials of degree at most $b-1$ on $A$.
+The spans by degree grow until they give the full field, since
+a stabilized span is a finite-dimensional subalgebra of a field
+and hence a field. Multiply each monomial by all
+$\prod_i f_i^{j_i}$ with $0\le j_i\le\lfloor t/w_i\rfloor$,
+for a large fixed integer $t$. The resulting
+$L=b t^h/\prod_i w_i+O(t^{h-1})$ columns are independent as
+functions over $\C$.
+
+At each place $v$ of $k$ use absolute values extending the
+usual ones on $\Q$, with local weights $[k_v:\Q_v]/[k:\Q]$
+in the product formula. Each row has local bound
+\[
+ \prod_j\max(1,|z_j|_v)^{b-1}
+       \prod_i\max(1,|f_i(z)|_v)^{\lfloor t/w_i\rfloor}.
+\]
+The weighted product is at most $M^{ht+O(1)}$.
+At every chosen good rational prime $p$, the Taylor argument
+of the appendix gives the additional factor $p^{-s_h(L)}$
+in the determinant bound at \emph{each} $v\mid p$. Indeed the
+coefficients are locally integral, the differences of free
+coordinates lie in $p\Z_p$, and the displayed bounds are at
+least one. The local weights above $p$ sum to one. Thus a
+nonzero determinant would imply
+\[
+              1\le L!\, M^{(ht+O(1))L}
+                      \left(\prod p\right)^{-s_h(L)} .
+\]
+The limit of $(ht+O(1))L/s_h(L)$ is the right side of
+\eqref{eq:box-cost}. With any fixed positive slack the determinant
+therefore vanishes. A dependence over $k$ gives a polynomial
+vanishing on the congruence class and nonzero on $A$. Expanding
+coefficients in a rational basis of $k$ gives rational cuts,
+at least one proper. Their degrees are bounded. The rest of
+the appendix uses only the full affine evaluation kernel and
+is unchanged.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lcm}]
+Call a prime visible if its order $j_p=v_p(g(n))$ is positive
+and, in the version with $\ell$, is not divisible by $\ell$.
+Suppose the product of visible primes is at most $N^r$.
+Write $\delta=1/(r+1)$, $U=N^{1-\delta}$ and
+$A_p=\log_N p$. Discard $n\le U$. By the extraction in
+\eqref{eq:small-square}, outside $O_\epsilon(N^{1-\delta+\epsilon})$
+inputs,
+\[
+           \prod_{p\le U}p^{\lfloor j_p/2\rfloor}\le N^\delta .
+\]
+Indeed $2\delta\le1-\delta$, so a larger product supplies
+a square divisor with square root in $(N^\delta,U]$. Put
+$Z=\sum_{p\le U} A_p j_p$. The bound for repeated primes in
+\eqref{eq:small-part} gives
+\begin{equation}\label{eq:signed-mass}
+ Z+\sum_{\substack{p>U\\p\ {\rm visible}}} A_p
+                      \le r+3\delta .
+\end{equation}
+There are at most $r$ visible primes above $U$ since
+$U^{r+1}=N^r$. There is at least one prime above $U$ dividing
+$g(n)$ since $\log_N|g(n)|\ge (1-\delta)d-o(1)$.
+
+\emph{Choosing two integers.}
+Write $Q=8r$. We find positive integers $a,e$ with $a/e\le1/Q$,
+and nonnegative integers $k_p$ at the prime divisors above $U$,
+at least one positive, such that
+\begin{equation}\label{eq:signed-budget}
+        (a/e) Z + \sum_{p>U} A_p\, |a j_p/e-k_p|
+             \le (r+3\delta)/Q < 1/6 .
+\end{equation}
+Here and below sums over large primes are restricted to divisors
+of the value. Use the elementary fact that for $m$ real numbers
+some multiplier $1\le a\le Q^m$ brings all of them within $1/Q$
+of integers. Apply the pigeonhole principle to $Q^m+1$ multiples
+in the unit cube divided into $Q^m$ boxes, taking $a=1$ for $m=0$.
+
+If a large divisor is invisible, use $e=\ell$ and apply the fact
+to $j_p/e$ at the visible large divisors. We have
+$a\le Q^r\le e/Q$, and every invisible large divisor gives an
+exact positive integer. Otherwise take $e=\max_{p>U} j_p$.
+Then
+\[
+           er\ge (1-\delta)d-o(1)-Z>d/2 ,
+\]
+since all large divisors are visible. In particular $e\ge Q^r$.
+One coordinate $j_p/e$ is already one. Approximate the others
+with $a\le Q^{r-1}\le e/Q$. In both cases round to the nearest
+integer to obtain~\eqref{eq:signed-budget} from~\eqref{eq:signed-mass}.
+All choices of $(a,e)$ lie in a fixed finite set because
+$j_p\le(d+o(1))/(1-\delta)$ at large primes.
+
+\emph{A fractional ideal of small height.}
+Work in $L=\Q(\theta)$ with $b_0\in\Z_{>0}$ chosen so that
+$b_0\theta$ is integral. At each large prime take the
+degree-one lift $\mathfrak P$ selected by $n-\theta$.
+For $\mathfrak J=\prod_{p>U}\mathfrak P^{k_p}$ write
+$(\alpha)=\mathfrak m\mathfrak J$ with $\mathfrak m$ fixed
+in one of finitely many classes. Put
+\[
+            u=1/\alpha,\qquad
+            \beta=(b_0 n-b_0\theta)^a u^e .
+\]
+At the selected lifts the orders of $\beta$ are $a j_p-e k_p$.
+At small primes the total logarithmic norm of the numerator
+before the fixed class correction is $aZ\log N+O(1)$, since
+$\N_{L/\Q}(b_0 n-b_0\theta)$ is a fixed nonzero constant
+times $g(n)$. Thus if $(\beta)=\mathfrak b_+/\mathfrak b_-$
+in lowest terms then
+\[
+      \log_N(\N\mathfrak b_+\N\mathfrak b_-)
+               \le e(r+3\delta)/Q+o(1).
+\]
+Balance $\beta$ at infinity by varying $\alpha$ by a unit.
+The $e$-th powers of units have full logarithmic rank, so
+$H(\beta)^d\ll\max(\N\mathfrak b_+,\N\mathfrak b_-)$.
+In particular every conjugate $\beta_i$ satisfies
+\[
+                           H(\beta_i)\le N^{e/(6d)}
+\]
+for large $N$. The rational coordinates of $u$ in a fixed
+basis have polynomial height, by the equation for $u^e$ and
+inversion of the embedding matrix.
+
+Choose one such $u$ per input. On each fixed choice of
+$(a,e,\mathfrak m)$, $u$ determines $n$. Indeed the ideal
+$\mathfrak J$ has a prime in its support and $k_p>0$ requires
+$j_p\ge Q/2$. Two inputs with the same ideal agree modulo
+$p^2$ by the common lift, and $p^2>N$.
+
+\emph{The determinant thresholds.}
+Apply~\eqref{eq:box-cost} with $M=N$ to the rational affine
+points consisting of $n$ and the $d$ coordinates of $u$.
+Over a splitting field use the invertible linear change to
+the conjugate coordinates $u_i$. The polynomials
+$\beta_i=b_0^a(n-\theta_i)^a u_i^e$ have the separate height
+bounds just proved. A parent on which $n$ or $u$ is constant
+meets the sample at most once.
+
+For a remaining parent of dimension $h\ge2$ extend $n$ to
+a transcendence basis by $h-1$ of the $u_i$. Replacing these
+$u_i$ by $\beta_i$ gives degree at least $e^{h-1}$. Indeed
+over $\C(n)$ these are independent variables raised to $e$-th
+powers up to nonzero scalars. Thus the threshold is at most
+\[
+   \frac{h+1}{(h!)^{1/h}}(6d)^{-1+1/h}
+       \le \frac{(6d)^{1/h}}{2d}=:\delta_h .
+\]
+The factorial bound follows by induction from
+$(1+1/(h+1))^{h+1}<3$.
+
+On a curve let $m$ be the degree of $n$ on the smooth
+projective model. If $m\ge16$, use $n$ for a threshold
+$1/8$ with $b=16$. Otherwise take a nonconstant $u_i$. The degree
+of the pole divisor of $\beta_i$ is at least
+$e\deg(u_i)-am\ge e-15a\ge 3e/8$. Thus $\beta_i$ gives
+a threshold at most $8/(9d)$ using $b=\lceil 3e/8\rceil$. Take $\delta_1=1/8$.
+The thresholds decrease since $d\ge2r(8r)^r\ge 2^{16}$.
+By convexity $(6d)^{1/h}\le1+2(\sqrt{6d}-1)/h$ for $h\ge2$.
+Hence
+\[
+ \sum_{h=1}^{d+1}\delta_h
+     \le\frac18+\frac12+\sqrt{6/d}\log(d+1)
+     \le\frac58+\frac{\sqrt6}{20}<\frac34 .
+\]
+Here $\log(d+1)\le\sqrt d/20$ at $2^{16}$ and the difference
+$\sqrt d/20-\log(d+1)$ increases thereafter. This gives
+$O_\epsilon(N^{3/4+\epsilon})$ remaining inputs, as required
+since $1-\delta\ge3/4$.
+
+\emph{Passing to the union of visible primes.}
+Sum the logarithms of the visible prime products over $n\le N$.
+This gives at least $(r-o(1))N\log N$. Primes $p\le N$ contribute
+at most $(1+o(1))N\log N$ by the prime ideal calculation
+in Theorem~\ref{thm:large-primes}, applied to the full interval. The primes $N<p\le C_g N$
+contribute $O_g(N)$ for fixed $C_g$ since each divides at
+most $d$ values. For $p>C_g N$ this multiplicity is at most
+$d-1$ if $C_g$ is large enough. Indeed, writing
+$g(T)=a_dT^d+a_{d-1}T^{d-1}+\cdots$, the existence of $d$
+distinct roots $n_i\in[1,N]$ modulo $p$ would imply
+\[
+             p\mid a_d\sum_i n_i+a_{d-1}.
+\]
+The right hand side has absolute value less than $p$, hence
+vanishes. Positivity bounds every $n_i$ in terms of $g$,
+impossible for large $p$ since $g$ has no integer root.
+This proves the lower limit. For any fixed $0<\eta<1$ take
+$r=\lfloor(1-\eta)\log d/\log\log d\rfloor$. Then
+$\log(2r(8r)^r)=(1-\eta+o(1))\log d$ as required.
+\end{proof}
+
+For the same $d,r,\ell$ the proportion with a visible prime
+above $N$ in the interval of Theorem~\ref{thm:large-primes} is at least
+$1-1/r-o(1)$. Indeed apart from the exceptional set in
+Theorem~\ref{thm:lcm}, absence of a visible prime above $N$
+forces $z(n)>r$ in the notation of Theorem~\ref{thm:large-primes}.
+Apply the mean bound there on the given progression.

@@ -1,0 +1,199 @@
+\subsection{An exact recurrence for the local factors}\label{sec:local-density}
+
+The local factor in~\eqref{eq:valuation-asymptotic} can be
+computed by a finite sum and a recurrence on the divisors of $m$.
+For related recursions for densities of $p$-adic polynomials with
+prescribed splitting type see
+\href{https://arxiv.org/abs/2211.10425}{Yin, \S\S3--4}.
+Here the constant coefficient lies on the line $\lambda_\zeta\Z_p$,
+a set of Haar measure zero in $R$. This introduces a trace
+condition on the first $v_p(m)$ digits of a logarithm.
+
+Write $q=p^2$, $\lambda=\lambda_\zeta$, $s=v_p(m)$, and
+$E=\operatorname{Frac}R$. Let $A$ be the ring of integers in
+the unramified extension of $E$ of degree $m$, with Frobenius
+$\tau$ over $E$. For $d\mid m$ let $A_d=A^{\tau^d}$ and put
+\[
+  W_d=q^{-m(m/d-1)/2},\qquad
+  c_d=q^{-m}\sum_{a\mid d}\mu(d/a)q^a ,
+\]
+where $\mu$ is the M\"obius function. Define rational numbers
+$U_d$ by
+\begin{equation}\label{eq:local-recurrence}
+  U_m=1,\qquad
+  U_d=W_d\sum_{a\mid m}c_a U_{\operatorname{lcm}(d,a)}
+           \quad(d\mid m,\ d<m).
+\end{equation}
+These equations determine the $U_d$ in decreasing order, since
+$\sum_{a\mid d}c_a=q^{d-m}$ and $W_d q^{d-m}<1$ for $d<m$.
+
+\begin{proposition}\label{prop:local-recurrence}
+Take independent uniform choices from the two finite sets
+\[
+ \begin{split}
+  \beta&\in\{\beta\in\F_{q^m}^\times:
+       \Nm_{\F_{q^m}/\F_q}\beta\in(-1)^m(\lambda\bmod p)\F_p^\times\},\\
+  y&\in\{y\in A/p^s A:\Tr_{A/R}y\in(\Z_p+p^sR)/p^sR\}.
+ \end{split}
+\]
+For $0\le j\le s$, let $d_j$ be the least $d\mid m$ such that
+$\beta\in\F_{q^d}$ and $y\bmod p^j$ lies in the image of $A_d$.
+At $j=0$ only the condition on $\beta$ applies. Then
+\begin{equation}\label{eq:local-factor}
+ \rho_{p,\zeta}
+ =\frac{(1-p^{-1})(1-q^{-m})}{m(1-q^{-1})}
+    \,\mathbb E\left[U_{d_s}\prod_{j=0}^{s-1}W_{d_j}\right].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Conditioning the constant coefficient.}
+For $k\ge1$ put $C_k=\lambda\Z_p^\times+p^kR$.
+Temporarily choose the constant coefficient uniformly on $C_k$
+with the other coefficients as in~\eqref{eq:local-block}.
+The probability of generating the unramified degree-$m$ field
+tends to $\rho_{p,\zeta}/(1-p^{-1})$. Indeed one can sample
+this coefficient as $\lambda b+p^k t$ with $b$ uniform on
+$\Z_p^\times$ and $t$ uniform on $R$, independently. The limiting
+polynomial is separable almost surely by Lemma~\ref{lem:disc-tail},
+so its splitting type eventually stabilizes by Hensel's lemma.
+
+For $x\in A^\times$ put
+\[
+  D(x)=\sum_{0\le i<j<m}v_p(\tau^i x-\tau^j x).
+\]
+The characteristic polynomial map in Lemma~\ref{lem:disc-tail}
+has absolute Jacobian $q^{-D(x)}$, since $A/R$ is unramified.
+Outside the discriminant-zero locus it maps onto the polynomials
+generating this field with unit constant coefficient, with exactly
+$m$ preimages given by the conjugate roots. Thus by $p$-adic
+change of variables the probability for $C_k$ is
+\[
+ \frac{1-q^{-m}}{m(1-q^{-1})}
+ \,\mathbb E_{x\in A^\times}
+    \big[q^{-D(x)}\mid \Nm_{A/R}x\in(-1)^m C_k\big].
+\]
+Indeed normalized Haar measure on $A^\times$ pushes forward to
+normalized Haar measure on $R^\times$ by surjectivity of the norm.
+The factors $1-q^{-m}$ and $1-q^{-1}$ are the additive measures of
+these unit groups. The norm is surjective on residue units by
+cyclicity and on principal units by the logarithm and surjectivity
+of the trace, which follows by reduction to finite fields.
+
+\emph{The trace condition.}
+Write $x=\omega(\beta)\exp(py)$ with $\omega$ the Teichm\"uller
+lift. Before conditioning, $\beta\in\F_{q^m}^\times$ and $y\in A$
+are independent and uniform, since $p$ is odd. The principal unit
+part of $\lambda$ belongs to $1+p\Z_p$, since
+$\lambda/\bar\lambda=\zeta$ is torsion. Taking the norm therefore
+gives exactly the displayed condition on $\beta$ and
+\[
+                  \Tr_{A/R}y\in\Z_p+p^{k-1}R .
+\]
+For $k-1\ge s$, the mean of $q^{-D(x)}$ is unchanged if we replace
+$k-1$ by $s$. To see this, start with the latter condition and
+translate $y$ by an independent uniform $t\in R$. This preserves
+the conditional distribution and $D(x)$, since it scales every
+conjugate of $x$ by $\exp(pt)$. The trace shifts by $mt$,
+uniform on $p^sR$. Thus the probability of satisfying the finer
+condition after translation is $p^{-(k-1-s)}$ for every starting
+point. This proves the claimed equality of means.
+
+\emph{Counting coincident conjugates.}
+It now suffices to sample $\beta,y\bmod p^s$ as in the proposition
+and complete $y$ by independent uniform Teichm\"uller digits.
+Define $d_j$ for all $j\ge0$ by the same rule. It is the orbit
+length of $x\bmod p^{j+1}$ under $\tau$, by the logarithm on
+principal units and uniqueness of the digit expansion. The $m$
+conjugates then fall into $d_j$ residue classes of size $m/d_j$.
+Thus $m(m/d_j-1)/2$ pairs agree modulo $p^{j+1}$. Summing these
+counts over $j\ge0$ gives $D(x)$, so
+$q^{-D(x)}=\prod_{j\ge0}W_{d_j}$.
+
+For $j\ge s$ the next digit has degree $a$ over $\F_q$ with
+probability $c_a$ by M\"obius inversion. The new orbit length
+is $\operatorname{lcm}(d_j,a)$. A digit of degree $m$ occurs
+almost surely eventually, after which all factors equal one.
+Conditioning on the next digit now gives~\eqref{eq:local-recurrence}
+for the expected product starting at a given orbit length.
+This proves~\eqref{eq:local-factor}.
+\end{proof}
+
+When $p\nmid m$ the computation uses only divisors of $m$.
+In fact, for $d\mid m$ put $g_d=\gcd(m/d,p+1)$ and
+\[
+ B_d=\frac{q^d-1}{p+1}\,g_d
+       \,\mathbf{1}_{\ord(\zeta)\mid (p+1)/g_d}.
+\]
+This counts the allowed residues $\beta$ lying in $\F_{q^d}^\times$.
+Indeed the norm there is the $m/d$ power of the norm from
+$\F_{q^d}$ to $\F_q$. The quotient $\F_q^\times/\F_p^\times$
+is cyclic of order $p+1$, and $z\mapsto z/z^p$ identifies the
+class of $(-1)^m\lambda$ with the reduction of $\zeta$, preserving
+its order. Hence for $s=0$ the expectation in~\eqref{eq:local-factor}
+is
+\[
+            \frac{1}{B_m}\sum_{d\mid m} U_d
+                  \sum_{a\mid d}\mu(d/a)B_a .
+\]
+For example, $m=2$ gives $U_1=1/(q+1)$ and $U_2=1$,
+recovering Corollary~\ref{cor:quartic-density}.
+
+For $m=p=3$ the extra trace condition affects the answer.
+Here $B_1=2$, $B_3=182$ and $U_1=10/7381$. Of the $243$ choices
+of $y\bmod 3$ with trace in $\F_3$, all nine elements of $\F_9$
+occur, since they have trace zero. Thus given $d_0=1$ the
+probability of $d_1=1$ is $1/27$, compared with $1/81$ for an
+unrestricted digit. For every phase we obtain
+\[
+ \rho_{3,\zeta}
+ =\frac{2(1-9^{-3})}{9(1-9^{-1})}
+   \left(\frac{90}{91}+\frac{26+U_1}{91\cdot27\cdot9^3}\right)
+ =\frac{968549036}{3922566021}.
+\]
+
+\begin{corollary}[Calculation with divisors only]\label{cor:flags}
+The recurrence requires no arithmetic in extension fields, even
+when $p\mid m$. For any chain $D_0\mid D_1\mid\cdots\mid D_s\mid m$,
+put
+\[
+ t=\min\big(\{s\}\cup\{j-1+v_p(m/D_j):1\le j\le s\}\big).
+\]
+In the conditional distribution of Proposition~\ref{prop:local-recurrence}
+one has
+\[
+ \Pr(d_j\mid D_j\ \text{for all }0\le j\le s)
+   =\frac{B_{D_0}}{B_m}\ p^t
+      \prod_{j=1}^s q^{D_j-m}.
+\]
+Thus subtraction on the finite partially ordered set of chains gives
+the entire distribution of $(d_0,\dots,d_s)$.
+\end{corollary}
+\begin{proof}
+The residue condition gives the first factor. Before conditioning
+the trace, the $j$th digit of $y$ must belong to $\F_{q^{D_j}}$,
+of probability $q^{D_j-m}$. The allowed $y\bmod p^s$ form the
+additive subgroup
+\[
+    \left(\sum_{j=1}^s p^{j-1} A_{D_j}+p^s A\right)/p^s A .
+\]
+Indeed each summand respects every truncation, by nesting.
+Conversely the Teichm\"uller expansion of any allowed element
+gives such a sum. The trace image is $p^tR/p^sR$, since
+$\Tr_{A/R}$ on $A_d$ is $(m/d)\Tr_{A_d/R}$ and the latter
+trace is onto before multiplying by $m/d$. A uniform element
+of this image lies on the rational line with probability
+$p^{-(s-t)}$. The unrestricted probability is $p^{-s}$.
+Their ratio gives $p^t$. Finally the exact lengths form a
+divisibility chain, so subtraction of the probabilities for
+strictly smaller chains, in componentwise divisibility order,
+recovers each point mass.
+\end{proof}
+
+The implementation in \texttt{verify\_local\_density.py} uses
+rational arithmetic throughout. The separate checks in
+\texttt{verify\_field\_count.py} count trace and norm pairs for
+$m=2,3$ over the residue fields for $p=3,5,7$ and enumerate
+quadratic discriminant lifts including the repeated-root classes.
+They also count all $1344$ Gaussian polynomials before orbit
+reduction in Theorem~\ref{thm:global-units}.

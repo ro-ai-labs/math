@@ -2,10 +2,23 @@
 
 **Authors:** Gemini 4 Neon and OpenAI GPT Astra 6.3, directed by Mihai Cvasnievschi  
 **Date:** December 2026  
-**Status:** Standalone, zero-cross-paper-dependency preprint package (LaTeX/PDF + Python/FLINT/NumPy + portable C+OpenMP [compile-time AVX-512IFMA + bit-identical scalar fallback] + CUDA + Lean 4.36.0 + compact CPU-verifiable witnesses in `results/`).  
+**Status** · The arithmetic and original cellular checks run in this package. The new comparison at precision 11 uses the adjacent Paper 18 package.
 *Provenance notice:* Co-developed and verified using Gemini 4 Neon and OpenAI GPT Astra 6.3 under the direction of Mihai Cvasnievschi, and distributed for repositories and venues accepting AI-authored or AI-assisted proofs. For conventional journals with human-only authorship policies, Mihai Cvasnievschi serves as the accountable corresponding human author and this attribution is retained as a full AI-assistance disclosure.
 
-## Main Results (Four-Layer Epistemic Classification)
+**Companion result.** [Paper 18, Sections 7–8](../18-sl4-finite-certification-overconvergent-lifts/README.md) proves that the last $1/3$ transfer denominator is necessary with the lower transfers fixed. It also explains the zero-hit search at precision 10 for the original cutoff-$12$ periods. The corrected infinite periods recover both classes at precisions 10 and 11. This paper retains its original finite data throughout.
+
+## Arithmetic results and the two new fields
+
+[Sections 7–8](sl4_overconvergent_quartic_class_fields.pdf#page=18) ask which units can occur, how many fields admit them and whether the cellular period recovers the classical Brumer–Stark divisor.
+
+- [Theorem 7.1](stickelberger.tex) determines the arithmetic exponent $4h(K(i))$ for the six fields with the stated conventions. The first four have exponent 8. The [predictions](results/prospective_predictions.json) for two further fields were recorded locally before integration. Both prefer the class-number rule modulo $3^{11}$ and exclude the constant rule modulo 9. The [companion calculation](../18-sl4-finite-certification-overconvergent-lifts/README.md#reproducibility) supplies the corrected cellular periods.
+- [Theorem 7.2](global_units.tex) gives [all 168 fields](results/global_units.json), without a discriminant cutoff, for $S_4$ quartics inert at 3 with a norm-one element in $K(i)$ of divisor $\mathfrak P/\bar{\mathfrak P}$. Exactly 116 admit the dyadic norm character in Taylor coordinates and 50 do so with the order maximal at two.
+- [Theorem 7.4](frobenius_plane.tex) classifies Frobenius orbits of the projected logarithms and gives 504 numbers linearly independent over $\overline{\mathbb Q}$. The [sextic resolvent calculation](resolvent_index.tex) gives minimum valuations 1, 2 and 4 in 7, 83 and 78 fields.
+- [Theorem 8.1](field_count.tex) counts fields of every even degree $2m\ge4$ with symmetric Galois group and a prescribed least valuation $e$ for a fixed imaginary quadratic base change and odd prime $p$ inert in both fields. The error is $O_{F,m}((p^e)^{m^2-1/2}\log(2p^e))$. The [local factors](local_density.tex) can be computed exactly, even for $p\mid m$. For $\mathbb Q(i)$ and $e=1$ the quartic count is asymptotic to $\pi(2+\sqrt 2)p^4/3$ as $p\equiv3\bmod4$ grows.
+
+The new proofs are on paper. The programs check finite data and identities. The original Lean audit has unchanged scope. The equality between the cellular period and the signed logarithm at all precisions remains conjectural.
+
+## Original cellular results
 
 1. **Miracle Level $\Gamma = \Gamma_{1,1,2}(2) \cap \Gamma_0''(3) \subset \mathrm{SL}_4(\mathbb{Z})$ and Exact Over-$\mathbb{Q}$ / Over-$\mathbb{Z}$ Cohomology (Layers 1 & 2):**
    - Index $[\mathrm{SL}_4(\mathbb{Z}) : \Gamma] = 105 \times 40 = 4{,}200$, quadratic character $\varepsilon(g) = (-1)^{g_{10}}$ descending to the image of $\Gamma_{1,1,2}(2)$ in $\mathrm{PSL}_4(\mathbb{Z})$, and $27$ balanced even left-coset Hecke representatives $\tilde{k}_{a,b,c} \equiv I_4 \pmod 2$ ($\det = 27$) with proved double-coset decomposition, existence, uniqueness, and mod-$2$ character preservation (`Paper17.hecke_decomp_exists_unique`).
@@ -29,12 +42,11 @@
    - At release precision $B_3 = 9$, the zero-float **Exhaustive $4$D Trace-Ellipsoid Recognition Theorem** ($e = 1$, $c^T G_{\mathcal{O}_K} c < 144$ over full maximal orders $\mathcal{O}_K$: $773, 1{,}287, 357, 431$ points) proves unconditionally that *exactly two* irreducible palindromic degree-$8$ polynomial classes modulo $Y \mapsto -Y$ match each supplied vector: precisely $\{P_8(u), P_8(iu)\}$ (sensitivity: $B_3 = 4,\dots,9$ all give $2$ classes in every field; $B_3 = 10$ gives $0$ in every field).
 4. **Quartic Signature Vanishing-Order and Unit-Rank Dichotomy (Layer 1):**
    - Proves that among quartic signatures $(r_1, r_2)$ with $r_1 + 2 r_2 = 4$, $(4, 0)$ is uniquely characterized by both $r_2 + 1 = 1$ and totally positive unit-torus degree $r_1 + r_2 - 1 = 3$ inside the $6$-dimensional retract $W_4$.
-5. **Conjectural Layer (Layer 4):**
-   - Analytic convergence as $M \to \infty$ to an infinite overconvergent cocycle, theoretical derivation of the multiplier $8$ and orientation sign $-\operatorname{sgn}(R_{\mathrm{or}})$, prospective testing on withheld fields, full $(S, T)$-smoothed Gross--Stark datum identification, and comparison with the torus-bundle Eisenstein class of Roset--Xu (`arXiv:2512.11514`, `arXiv:2612.00415`) remain open conjectures.
+5. **Open comparison.** The lift and truncation estimates are proved in Paper 18. Identifying the normalized cellular class with the arithmetic divisor and explaining its orientation still require a proof. Its relation to the torus-bundle Eisenstein class of Roset and Xu is open.
 
 ## Directory Layout
 
-- `sl4_overconvergent_quartic_class_fields.tex` / `.pdf` — Complete standalone preprint manuscript.
+- `sl4_overconvergent_quartic_class_fields.tex` / `.pdf` — Main text and PDF. Build the TeX from this directory so the included sections are available.
 - `verify_paper17.py` — Standalone zero-float multi-mode verifier (`--check`, `--exact-only`, `--write-results`, `--check-geometry`, `--check-spectrum`, `--check-saturation`, `--check-lifts`, `--check-integrals`, `--check-all`, `--cache-dir`, `--all-tori`, `--use-repo-pylibs`).
 - `requirements.txt` & `requirements-lock.txt` — Portable minimum requirements and exact tested environment lock.
 - `results/paper17_summary.json` — Provenance-tagged zero-float canonical summary JSON (`paper17.v4`, no wall-clock timings; cryptographically embeds the SHA-256 digests of `results/Phi_M12_cert.npz` and `results/paper17_exact_witnesses.json.gz` [compressed and decompressed]).
@@ -69,6 +81,17 @@ pip install -r requirements-lock.txt
 # 2. Fast standalone zero-float verification (~2s, no binary caches or GPU required)
 python3 -B verify_paper17.py --check
 # (Use --exact-only to skip the optional LLL heuristic diagnostic; in the parent workspace without a venv, pass --use-repo-pylibs.)
+
+# New arithmetic, classification, density and prediction checks
+python3 -B verify_stickelberger.py
+python3 -B verify_global_units.py
+python3 -B verify_resolvent.py
+python3 -B verify_field_count.py
+python3 -B verify_local_density.py
+python3 -B prospective_fields.py
+
+# Evaluate rho for p=3, half-degree m=3, phase order 4
+python3 -B verify_local_density.py 3 3 4
 
 # 3. Lean 4.36.0 exit-code-gated audit (76/76 theorems, 29/29 .defnInfo pins, 7-entry allowlist) & 7-mutation suite
 bash lean/scripts/run_audit.sh

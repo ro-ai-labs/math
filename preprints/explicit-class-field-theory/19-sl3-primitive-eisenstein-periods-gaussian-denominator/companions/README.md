@@ -10,8 +10,8 @@ This companion develops the examples in Paper 19 at revision `ad04ef2`. It can b
 
 - [Theorem 1](torus_denominators.pdf#page=1) identifies the denominator of the zero-section class with that of $B_{n,\chi}/n$ for every $n\ge2$ and every primitive character of conductor $N>1$ with $\chi(-1)=(-1)^n$. [Lemma 4](torus_denominators.pdf#page=3) recovers the missing factor of two by pairing opposite residues. At conductor 4 the denominator is 2. At larger powers of two the class is integral.
 - [Theorem 5](torus_denominators.pdf#page=6) covers integral combinations of the specified degeneracy maps. [Corollary 9](torus_denominators.pdf#page=12) singles out the two quartic characters of conductor 13 among all primitive odd characters with $\chi(3)=1$ for the stabilized class in rank three.
-- [Theorem 7](torus_denominators.pdf#page=7) computes the reduction modulo two of a specified integral lift at odd conductor. [Theorem 8](torus_denominators.pdf#page=9) uses signatures of units to determine exactly when the rank-three class is divisible by two in the local lattice. The [criterion for virtually solvable subgroups](torus_denominators.pdf#page=10) reduces detection at principal level $p$ to the existence of a totally real field whose units realize all signs and whose norm-one units have odd-order image modulo $p$.
-- The [cyclotomic construction](torus_denominators.pdf#page=11) works in ranks $dq^k\ge3$ for at least 302 pairs $(q,d)$ and the specified inert or totally ramified primes. These include all 96 odd primes $q\le509$ with $d=1$. The argument uses [Ichimura and Nakajima, Theorem 2](https://www.jstage.jst.go.jp/article/jmath/64/1/64_1_317/_pdf/-char/en#page=2) to pass from the base field to every layer. The other 33 circular-unit tests are inconclusive.
+- [Theorem 7](torus_denominators.pdf#page=7) computes the reduction modulo two of a specified integral lift at odd conductor. [Theorem 8](torus_denominators.pdf#page=9) uses signatures of units to determine exactly when the rank-three class is divisible by two in the local lattice, proves the result unconditionally for **all** odd primes $p$ in rank $n=5$ (via Emma Lehmer's cyclic quintic family, Riemann–Hurwitz genus $4$, and Hasse–Weil on the Frobenius twist), and extends $n=3^k$ ($k\ge 1$) to $p=3$ as well as $p\equiv 2,4,5,7\bmod 9$. The [criterion for virtually solvable subgroups](torus_denominators.pdf#page=10) reduces detection at principal level $p$ to the existence of a totally real field whose units realize all signs and whose norm-one units have odd-order image modulo $p$.
+- The [cyclotomic construction](torus_denominators.pdf#page=11) works in ranks $dq^k\ge3$ for at least 314 pairs $(q,d)$, including all 96 odd primes $q\le509$ with $d=1$ ($302$ by circular units plus $12$ resolved unconditionally via `bnfcertify`/`bnfnarrow` in PARI/GP; $14$ of the remaining pairs genuinely fail, leaving $7$ higher-degree pairs undetermined). The argument uses [Ichimura and Nakajima, Theorem 2](https://www.jstage.jst.go.jp/article/jmath/64/1/64_1_317/_pdf/-char/en#page=2) to pass from the base field to every layer.
 - [Theorem 10](torus_denominators.pdf#page=13) compares group and cellular periods on the stabilized fixed lines. The ambient comparison has nontrivial cokernel at both levels. The normalized lines remain primitive. The integral Hecke lifts are singled out by their vanishing on vertex stabilizers.
 
 | Stabilized level | Group $H^2$ over the indicated ring | Index on cycles | Period ideal of $\kappa_3$ |
@@ -75,11 +75,12 @@ The connecting class is $(1,1)$. [Theorem 4 and Corollary 5](mass_in_degree_one.
 
 ## Reproduction
 
-Run from this directory. The first eight checks need only Python 3.9 or later. The matrix checks use Python 3.10 or later with NumPy, SymPy, python-flint and the [Paper 13 modules](../../13-sl3-overconvergent-cubic-class-fields/src/).
+Run from this directory. The Python checks below (the first eight) need only Python 3.9 or later; the quintic and cyclotomic narrow-class check additionally uses PARI/GP (`gp`). The matrix checks use Python 3.10 or later with NumPy, SymPy, python-flint and the [Paper 13 modules](../../13-sl3-overconvergent-cubic-class-fields/src/).
 
 ```bash
 python3 -IBO verify_denominators.py
 python3 -IBO verify_signatures.py
+gp -q -s 128M verify_torus_n5_and_cyclotomic.gp
 python3 -IBO verify_distribution_lifts.py
 python3 -IBO verify_adelic_transfer.py
 python3 -IBO verify_mirabolic_comparison.py
@@ -93,7 +94,8 @@ OPENBLAS_NUM_THREADS=1 python3 -B verify_hecke_line.py
 | Check | Scope |
 | --- | --- |
 | [Bernoulli arithmetic](verify_denominators.py) | 5,794 rank–character pairs in ranks 2–12 through conductor 75, including 170 at powers of two. Of 31,384 stabilizations, 299 remove a pole completely. A separate, overlapping cubic check covers 2,863 characters through conductor 175. |
-| [Unit signatures](verify_signatures.py) | Cubic construction for 167 odd primes through 1,000. Cyclotomic norm, signature rank, maximal minors and Frobenius orbits in degrees 3, 9, 27, 81 and 243. Base signature ranks for 335 pairs and 335,670 comparisons of Frobenius orders with the stated criterion. |
+| [Unit signatures](verify_signatures.py) | Cubic construction for 167 odd primes through 1,000. Lehmer quintic family across all 168 primes (167 odd) through 1,000. Cyclotomic norm, signature rank, maximal minors and Frobenius orbits in degrees 3, 9, 27, 81 and 243 (including ramified $p=3$). Base signature ranks for 335 pairs and 335,670 comparisons of Frobenius orders with the stated criterion. |
+| [Quintic & PARI gaps](verify_torus_n5_and_cyclotomic.gp) | Unconditional symbolic proof of Lehmer quintic identities ($C_5$ automorphism, $P(t)$ total ramification, $t=\infty$ splitting), irreducible witnesses for $2\le p\le 1000$, $n=3^k$ ($p=3$) Bernoulli valuations, and GRH-free (`bnfcertify`) resolution of 26/33 circular-unit gaps (12 full-signature, 14 negative). |
 | [Distribution identities](verify_distribution_lifts.py) | Primitive generators, reductions, mass and Bernoulli sums at 17 levels across five towers in ranks 3 and 4, including a nonreal character. Checks the diagonal identity and all 40 neighbours of the standard lattices at 2 and 3. |
 | [Joint distributions](verify_adelic_transfer.py) | 11,869 local and 15,051 joint cylinders, 10 local weights, 75,328 vectors at powers of two and 164 cusp denominator examples. Checks 16 scalar cancellations, 8 augmentation ideal depths, 26,108 label lifts, 32 rank-one evaluations and 153 comparison cases over 91,497 residues. |
 | [Mirabolic comparison](verify_mirabolic_comparison.py) | 2,492 restriction identities, 28 exceptional cases at two, 812 normalizations, 2,754 graph checks and 95,364 weight tests. |

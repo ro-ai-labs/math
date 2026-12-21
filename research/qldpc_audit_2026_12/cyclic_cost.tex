@@ -1,0 +1,200 @@
+\section{Moving the correction on the cyclic grid}\label{sec:cyclic-cost}
+
+The cyclic comparator in Section~\ref{sec:phase} implements
+a particular diagonal. It is important to know how much
+of the comparison comes from that choice.
+
+\begin{theorem}\label{thm:cyclic-cost}
+In the model of Section~\ref{sec:optimal-gates} the cyclic
+grid has minimum physical gate count $6m+6D$, exactly the
+same as the centered grid at equal $D$.
+\end{theorem}
+\begin{proof}
+We first force one gate of each mixed type in every cube,
+then construct a list attaining the resulting lower bound.
+
+\paragraph{Lower bound.}
+Identify the dual base vertices, the centers of squares, by the
+labels in $\Z/b$ of their lower corners. The steps $v,w$
+add $1,D-1$ respectively. Use two closed dual paths, starting
+at the indicated labels,
+\[
+                 0:\ v^{D-1} w^{-1},\qquad
+                 D:\ v^r w^r .
+\]
+They have periods $-P,Q$ and meet only at label $1$, where
+both go straight in different directions. Indeed the first
+visits $0,\ldots,D-1$. The second visits $D,\ldots,D+r$,
+then adds $D-1$ at each step, reaching $b+1$ just before
+the last step. This works also at $r=2$.
+
+The cocycles marking the crossed primal edges therefore
+represent a basis on the base, and the only square meeting
+both markings is the one at $1$. There they mark both edges
+of their respective directions. Translate the paths to put
+the crossing in any chosen square. In the third slot take a
+fiber class such as $F$, adjusted by a coboundary to mark
+exactly one desired horizontal interval throughout the prism
+above that square. This adjustment is possible because the
+prism is a circle times a square, and both restrictions
+evaluate to one on the circle. Extend the vertex potential
+arbitrarily off the prism.
+
+The logical evaluation is one, and the contributing triples
+are exactly the mixed gates of the given assignment in the
+chosen cube. Two perpendicular base edges in a square
+determine it uniquely, since their relative starting positions
+are distinct modulo the period lattice of minimum length $D$.
+The horizontal edge then determines the interval. This also
+excludes ambiguity from a gate carried by several cubes.
+All six mixed parities are odd by permuting the slots. The
+contractions with two copies of $F_s$ in
+Section~\ref{sec:optimal-gates} apply unchanged at the two
+fixed horizontal labels, giving $6D$ more gates.
+
+\paragraph{Changing orientations on a collection of squares.}
+Orient the nonfixed horizontal intervals in opposite directions
+on reflected pairs. Their orientations are now preserved by
+transport. Their contribution is six gates per cube. It remains
+to deal separately with the two fixed intervals. For either
+one, the choices of its orientation form a double cover of
+the base with exchange character $\sigma$. Write $\iota$ for
+the deck involution. On this cover use $L,R$ for the two
+endpoint sheets, and $H_i$ for the value on the horizontal
+interval of the cocycle in slot $i$. Thus $H_i$ is a function
+on base vertices. Write $L_i,R_i$ for the evaluations on the
+two lifts of base edges, so $\delta H_i=L_i+R_i$.
+
+On lifted squares and edges respectively put
+\[
+\begin{aligned}
+ \mathcal R &= H_1 R_2 R_3+L_1 H_2 R_3+L_1 L_2 H_3,\\
+ K &= H_1 H_2 R_3+H_1 L_2 H_3+R_1 H_2 H_3 .
+\end{aligned}
+\]
+Here juxtaposition is the ordinary ordered cup product on
+the base grid. In particular a zero-cochain on the left
+of an edge is evaluated at its start and one on the right
+at its end. On a square the product of two one-cochains
+uses the two paths from the lower left to the upper right.
+Thus $\mathcal R$ gives six mixed gates.
+ The identities
+\[
+  \mathcal R+\iota^*\mathcal R=\delta K,\qquad
+  K+\iota^*K=\delta(H_1H_2H_3)
+\]
+follow by the product rule and $\delta H_i=L_i+R_i$.
+For the first one, differentiating the three summands of $K$
+gives
+\[
+    \delta(H_1H_2)R_3+(\delta H_1)L_2H_3+
+      H_1L_2\delta H_3+R_1\delta(H_2H_3).
+\]
+Substitution cancels the mixed terms and leaves the two
+orientations of $\mathcal R$.
+
+Start with each square oriented by the horizontal label at
+its lower corner. The orientation changes across every
+$w$ edge and across no $v$ edge. The starting diagonal
+on a fixed interval is $\mathcal R$ on each square plus
+$K$ on the upper $w$ edge in the frame transported from
+below. Indeed these last three terms are exactly
+$TTV,TUt,Vtt$ of Section~\ref{sec:optimal-gates}.
+The upper edges so lifted form a cycle $\widetilde E_0$
+in the double cover since $w$ preserves the frame.
+
+The projection $E_0$ of this cycle is dual to $\sigma$.
+One can see this by following a frame around a transverse
+loop and counting the changes modulo two. In the base
+torus the nonzero class dual to $\sigma$ is represented
+by the unique shortest unreflected direction among
+$P,Q,P+Q$. Indeed all three have length $D$ and give
+the distinct nonzero binary classes. Take any shortest
+walk $E$ in that direction. Its lift $\widetilde E$ closes
+because it preserves the frame.
+
+Write $E_0+E=\partial B$ for a binary two-chain on the base.
+Change the selected orientation on the squares of $B$.
+For any choice of one lift per square of $B$, giving
+$\widetilde B$, the first identity says this changes the
+mixed sum by $K(\partial\widetilde B)$.
+The cycle
+\[
+           \widetilde E_0+\partial\widetilde B+\widetilde E
+\]
+projects to zero. Hence it consists of both lifts of each
+edge of a base cycle. Indeed the kernel of projection on
+chains consists of the sums of both lifts, and taking both
+lifts commutes with the boundary and is injective.
+The second identity says $K$ evaluates to zero on such a
+cycle, since $H_1H_2H_3$ descends. Thus after the changes
+it suffices to add $K$ only along $\widetilde E$.
+Every correction is a triple in the rectangular face over
+its base edge. The two fixed intervals together cost
+$2\cdot3D$ corrections. This proves attainment.
+\end{proof}
+
+The count alone does not determine the depth or failure
+probability of a realizing circuit. The $9m$ reference circuit
+cannot justify a gate-count advantage at fixed distance against
+an optimized cyclic implementation.
+
+\subsection{Comparison with the smaller cyclic circuit}
+
+For a reproducible representative, use positive orientation
+on nonfixed labels $0,\ldots,r-2$ and negative orientation on
+their reflected partners. On each fixed label start the lifted
+correction path at base zero with positive orientation.
+Use $v^{i}w^j$ with $(i,j)=(r,r)$ for even $r$ and
+$(1-r,r+1)$ for odd $r$. Fix positive orientation on square
+zero. Across a shared edge, transport the orientation of a
+square to its neighbor and reverse it exactly when the edge
+belongs to the path. Consistency follows from duality with
+$\sigma$ as above. For $K$ always use the positive base edge,
+including on the segment traversed backwards.
+
+For the three target comparisons the finite check
+\path{verify_cyclic_cost.py} obtains the following table.
+$M_i$ is the sum of incidence products over minimum cycles
+in slot $i$. The last column gives maxima over all blocks
+for the three directions.
+\[
+\begin{array}{c|r|r|r|c}
+ D&\text{layers}&M_1=M_3&M_2 &(J_h,J_v,J_w)\\ \hline
+4 &5 &3426&1282&(4,4,5)\\
+6 &6 &167634&24930&(6,4,4)\\
+8 &5 &13730250&691698&(4,4,5)\\
+10&6 &775559874&12940354&(6,4,4)\\
+12&5 &60871436050&314022274&(4,4,5)
+\end{array}
+\]
+The script greedily colors gates using the number of already
+forbidden colors as first priority, then checks each layer
+for disjointness. Here the maximum incidence gives the matching
+lower bound for these particular lists. For $M_i$ sum the
+products around the fibers, then add the weighted counts of
+all shortest orders of the unreflected base period from every
+vertex divided by $D$. For the latter, tabulate sums by the
+numbers of letters of each kind used. Each next letter
+multiplies by the incidence of its edge, and its starting
+vertex depends only on the two counts since $v,w$ commute.
+
+With $J=\max J_i$ over directions and $A$ the cyclic number
+of minimum cycles, the lower bound in Section~\ref{sec:targets}
+is at least
+\[
+  \max_i M_i\,\big[q(1-q)^{J-1}\big]^D
+        \left[1-A(Jq)^D-20D(Jq)^2\right].
+\]
+At $q=0.00485$ this exceeds $10^{-6},10^{-9},3\cdot10^{-12},
+3\cdot10^{-15}$ and $6\cdot10^{-18}$ respectively.
+For an upper bound take $\sum_i M_i q^D$ for shortest cycles.
+Use the same universal-cover recurrence as in
+Section~\ref{sec:targets} with step weights $J_h,J_v,J_w$
+at lengths $D+1$ through $D+10$, then the same tail bound
+with $L=D+11$. At $q=0.005$ this gives upper bounds
+$7\cdot10^{-11},1.2\cdot10^{-13},6\cdot10^{-16}$ for
+$D=8,10,12$. Hence the first feasible distances on the
+given interval are still $8,10,12$, with gate counts reduced
+to $1584,3060,5256$. The following comparisons use both
+cyclic implementations.

@@ -1,0 +1,627 @@
+\subsubsection*{The full formula in rank twenty-one}
+
+\begin{theorem}[Birch and Swinnerton-Dyer over the Hilbert class field]
+\label{thm:hilbert-bsd}
+Let $E\colon y^2+xy=x^3-1$ and let $L$ be the Hilbert class
+field of $K=\Q(\sqrt{-431})$. For every intermediate field
+$\Q\subseteq M\subseteq L$,
+\[
+ \operatorname{Sha}(E/M)=0,\qquad
+ L^*(E/M,1)=
+ \frac{\Omega_M\operatorname{Reg}(E/M)\prod_{v<\infty}c_v}
+      {\#E(M)_{\rm tors}^2}.
+\]
+For any generator $\sigma$ of $C=\operatorname{Gal}(L/K)$
+there exists a point $G\in E(F_{21})$ with
+\[
+  2G=(\sigma+\sigma^{-1}-1)Q_1,\qquad
+  E(L)=E[2]\oplus\bigoplus_{i=0}^{20}\Z\,\sigma^i G .
+\]
+The following are the common algebraic and analytic ranks and
+the indices of the Heegner orbit sums modulo torsion.
+Each subfield is conjugate to one of the fields listed.
+\[
+ \begin{array}{c|rr|rr|rr}
+ m &[J_m:\Q]&[F_m:\Q]&
+ \operatorname{rank}E(J_m)&\operatorname{rank}E(F_m)&I_{J_m}&I_{F_m}\\ \hline
+ 1  & 2& 1& 1& 1&2&2\\
+ 3  & 6& 3& 3& 2&2&2\\
+ 7  &14& 7& 7& 4&2^7&2^4\\
+ 21 &42&21&21&11&2^{19}&2^{10}
+ \end{array}
+\]
+\end{theorem}
+
+The rank at the top arises from $21$ simple zeros indexed by
+class characters, with inverse characters giving identical
+factors. The difficulty in going from the rank to the leading
+coefficient is integral. Even though the $21$ conjugates form
+a basis at seven, the quotient of the full free lattice by
+their span is $(\Z/2\Z)^{19}$.
+We first find the missing generators and bound the primes that
+could divide the remaining index. We then calculate the
+two-Selmer group independently.
+
+Two parts of the example are already in the literature.
+\href{https://arxiv.org/pdf/math/0512628#page=7}
+{Casta\~no-Bernard, Table~2 and (1.7)--(1.8)} gives the
+weighted trace coefficient $1$ at $431$ with weight divisor two.
+\href{https://arxiv.org/pdf/math/0105181#page=4}
+{Kilford, \S2} identifies the sextic two-division field and
+the splitting at two.
+For related index questions compare
+\href{https://williamstein.org/papers/bs-heegner/bs-heegner.pdf#page=9}
+{Bradshaw--Stein, Theorem~13}, which assumes BSD.
+For high ranks and primary vanishing in anticyclotomic towers see
+\href{https://jtnb.centre-mersenne.org/item/10.5802/jtnb.1091.pdf#page=6}
+{Matar--Nekov\'a\v r, Theorems~0.17 and~0.22}.
+Here we calculate the integral lattice and all primary parts
+for one ramified conductor over the full class field.
+
+\begin{proof}
+Write $C=\operatorname{Gal}(L/K)$, $c$ for complex conjugation
+and $H_7$ for the subgroup of order seven. The ranks are given
+by Proposition~\ref{prop:heegner431} and the subfield formula.
+By Theorem~\ref{thm:sextic-bsd} and the formulas for $S_M$,
+it remains to compute the indices at $m=7,21$ and to deal with
+the two-primary groups.
+
+\emph{The coordinates of a full orbit.}
+Let $Q=Q_1$ be the point of the identity class and
+$R=\sum_{h\in H_7}hQ=R_0$ in the notation of the sextic example.
+We claim that $x(Q)$ has primitive minimal polynomial
+$g(X)=\sum_{j=0}^{21}g_j X^j$ with coefficients in ascending order
+\[
+\begin{aligned}
+ (&-69277,-416246,-1624514,-152795,1178277,2762460,\\
+  &-676949,-1320482,-1291791,1240342,534623,134350,\\
+  &-427868,48661,48254,56130,-9198,5393,-1299,633,374,49).
+\end{aligned}
+\]
+We give the height calculation, which will also provide the
+determinants needed below.
+
+For this calculation let $\sigma$ correspond to a prime above
+three. For $0\le j\le10$ the reduced forms representing $3^j$
+primitively have, up to inversion, first two coefficients
+listed below in order.
+\[
+\begin{gathered}
+ (1,1),(3,1),(9,1),(4,1),(10,7),(5,3),\\
+ (8,7),(10,3),(6,5),(2,1),(6,1).
+\end{gathered}
+\]
+Indeed a primitive ideal of norm $3^j$ is a power of one of
+the two primes above three. The representations are checked by
+$4a\,3^j=(2ax+by)^2+431y^2$ with $\gcd(x,y)=1$.
+This also verifies that $\sigma$ has order $21$.
+
+For $\rho\in\widehat C$ let $t_\rho$ be the eigenvalue of the
+$L$-Gram matrix on the orbit of $Q$. Define
+\[
+   v_j=\frac1{21}\sum_{\rho\in\widehat C}
+              \rho(\sigma)^{-j}t_\rho,\qquad v_{-j}=v_j.
+\]
+The $v_j$ are the first row of that matrix. Since
+$t_\rho=\sqrt{431}\,L'_{\rm fin}(1,E/K\otimes\rho)/\mathcal A$,
+orthogonality lets us use the Bessel series of
+Proposition~\ref{prop:heegner431} directly for $v_j$, replacing
+$b_k$ by half the number of representations of $k$ by the
+$j$th form. With the same cutoff $30000$ we retain the factor
+$\sqrt{\pi/(2T)}$ in the bound on $K_0$, where
+$T=4\pi\sqrt{30000}/431^{3/4}$. The error after scaling is
+less than $0.002$ per entry. In particular $44<v_0<45$.
+Transforming back gives an independent check of simplicity,
+\[
+      1<L'_{\rm fin}(1,E/K\otimes\rho)<30\qquad(\rho\in\widehat C).
+\]
+
+Hence $h_\infty(Q)=v_0/42$ and
+\[
+ h(x(Q))<3.6,\qquad h(g(x(Q)))\le21h(x(Q))+\log\sum_j|g_j|<93 .
+\]
+At \emph{every} conjugate, evaluating the individual CM integral
+of Proposition~\ref{prop:heegner431} with cutoff $16000$ gives
+$|g(x(\sigma^j Q))|<e^{-100}$. All these enclosures use
+$320$-bit balls in \path{verify_paper7_hilbert_heights.py}.
+A nonzero algebraic number with these bounds would have
+reciprocal of height at least $100$, impossible. The $21$
+abscissas are distinct by independence of the points, proving
+the claim. In particular the abscissa generates $F_{21}$.
+
+\emph{A generator of the odd-degree field.}
+We describe the exact calculations in
+\path{verify_paper7_hilbert_selmer.gp}. Let $\theta$ be the
+unique real root of the following polynomial, obtained as
+\texttt{polclass(-431,1)} in PARI/GP.
+\[
+\begin{aligned}
+ f(X)={}&X^{21}-3X^{20}+6X^{19}-9X^{18}+9X^{17}
+        +4X^{16}-10X^{15}+36X^{14}\\
+       &-30X^{13}+14X^{12}-2X^{11}-66X^{10}+41X^9
+        -83X^8+44X^7-10X^6\\
+       &+21X^5+40X^4+16X^3+15X^2+12X+1 .
+\end{aligned}
+\]
+The following checks identify the field independently of the
+class invariant construction. The polynomial is irreducible,
+$\Q(\theta)$ has discriminant $431^{10}$, and the polynomial
+discriminant has the same valuation at $431$. Modulo $431$
+there are one simple and ten double linear factors. Thus in
+$\Q(\theta)$ every ramification index at $431$ divides two.
+Put $s=\sqrt{-431}$. In $\Q(\theta,s)$ the ramification index
+is two by tame ramification, so the extension of $K$ is
+everywhere unramified.
+
+To check cyclicity, factor $f$ over $\Q(\theta)$. For quadratic
+factors $q$ take $A$ to be minus half the linear coefficient and
+solve $B^2=-\operatorname{disc}(q)/(4\cdot431)$ in $\Q(\theta)$.
+The script finds a root $A+sB$ of $f$ such that the substitution
+$r\colon\theta\mapsto A+sB$, fixing $s$, returns to $\theta$
+after exactly $21$ iterations. This proves cyclicity over $K$.
+Since $h_K=21$, the compositum is $L$, and $\Q(\theta)=F_{21}$.
+Write $\theta_j=r^j\theta$ with subscripts modulo $21$.
+Complex conjugation sends $\theta_j$ to $\theta_{-j}$.
+To fix the matrix entries independent of the order of factors,
+use the generator for which the coefficient of $s\theta^0$ in
+$r\theta$ is $-888502049010/19310139155359$.
+
+\emph{Dividing a difference of traces.}
+The next exact calculation in $F_{21}$ gives
+\[
+                        2A=Q-R,\qquad A\in E(F_{21}).
+\]
+Here and below the field operations are in
+\path{verify_paper7_hilbert_selmer.gp}. The polynomial $g$ has
+a unique root over $F_{21}$, since a reflection fixes just one
+class. Solve for either ordinate of $Q$ and sum its seven
+conjugates under $H_7$ to get $R$. For $b=x(Q-R)$ factor
+\[
+              X^4+8X+1-b(4X^3+X^2-4).
+\]
+There are two roots in $F_{21}$. Taking one, solving for the
+ordinate and choosing its sign gives $A$, checked by exact
+doubling. The choices differ by two-torsion or a common change
+of sign of all points.
+
+\emph{The lattice to be tested.}
+Put $\mathcal M=E(L)/E(L)_{\rm tors}$.
+For a prime $\ell\ne7$ work over $\Z_\ell$ and use the idempotent
+$e=\frac17\sum_{h\in H_7}h$. The $e$-part of $\mathcal M$
+after this base change is the free lattice over $J_3$, by
+averaging. Here the projected $Q$-orbit has index two at
+$\ell=2$ and is a basis after taking distinct projections at
+odd primes, by Theorem~\ref{thm:sextic-bsd}. On the other part,
+\[
+ W=(1-e)\Z_\ell[C] A\ \subseteq\
+                 (1-e)(\mathcal M\otimes\Z_\ell),\qquad
+             (1-e)Q=2(1-e)A .
+\]
+The left side is a copy of the corresponding summand of the
+regular lattice by independence. We will prove equality.
+
+Let $T=\sigma+\sigma^{-1}$. Define $D=D_7 D_{21}$ by
+\[
+ \begin{aligned}
+ D_7(X)&=X^3+X^2-2X-1,\\
+ D_{21}(X)&=X^6-X^5-6X^4+6X^3+8X^2-8X+1.
+ \end{aligned}
+\]
+They satisfy $x^{\deg D_m}D_m(x+x^{-1})=\Phi_m(x)$.
+The $c$-fixed lattice in $W$ is cyclic over $\Z_\ell[T]$,
+isomorphic to $\Z_\ell[X]/D$ with generator
+\[
+                    Z=(2-\sigma^3-\sigma^{-3})A .
+\]
+Indeed on the regular lattice the invariant basis consists of
+the identity and the inverse pairs. These are polynomials in
+$T$ by the two-term recurrence. The same holds after applying
+$1-e$, and formation of invariants here commutes with reduction
+even at two by that permutation basis and the direct summand.
+The operator $2-\sigma^3-\sigma^{-3}$ vanishes on the $e$-part
+and has determinant $7^6$ on its complement, by taking the
+product of $(1-\xi)(1-\xi^{-1})$ over nontrivial seventh roots
+$\xi$, each three times. Finally the nine eigenvalues of $T$
+on the fixed space in characteristic zero are the roots of $D$.
+This proves the assertion by monic division.
+
+If equality fails, reduction modulo $\ell$ has a nonzero
+kernel on $W$. This kernel has a nonzero $c$-fixed vector.
+At two this follows from $(1-c)^2=0$. Otherwise a purely
+negative kernel would have trivial rotation action by inversion
+and oddness, impossible since $e$ kills it.
+Its fixed space is a nonzero ideal in $\F_\ell[X]/\overline D$.
+Consequently for some monic irreducible $f_0\mid\overline D$,
+\begin{equation}\label{eq:hilbert-test}
+             (\overline D/f_0)(T)Z
+                         \ \in\ \ell\mathcal M .
+\end{equation}
+One takes any integral lift of the polynomial. Indeed a proper
+divisor generating the ideal divides $\overline D/f_0$ for
+some $f_0$, even for repeated factors. At three
+$\overline D=\overline D_7^3$, with $\overline D_7$ irreducible,
+so the test uses its square.
+
+\emph{How many primes suffice?}
+For $m=7,21$ take in $\mathcal M$ the lattice of $c$-fixed
+vectors in the rational summand of exact character order $m$.
+Let $j_m$ be the index there of the following $d=\varphi(m)/2$
+vectors. With $A_7=\sum_{i=0}^2\sigma^{7i}A$ and
+$V=(\sigma^3-\sigma^{-3})(\sigma^7-\sigma^{-7})A$, they are
+\[
+\begin{array}{c|l}
+ 7&(\sigma^i+\sigma^{-i}-2)A_7\quad(1\le i\le3),\\
+ 21& V,\quad(\sigma^i+\sigma^{-i})V\quad(1\le i\le5).
+\end{array}
+\]
+For $\ell\nmid 21$ these span the respective summands of
+$W^c$ over $\Z_\ell$. Indeed projection onto order seven
+uses the trace divided by three, and the three differences
+are the augmentation-zero part of the reflection basis on
+seven letters. On the primitive part both differences in
+the definition of $V$ are units since their eigenvalues are
+roots of unity times $1-\xi$ with $\xi$ of order seven and
+three, respectively. Their product kills all other orders and
+commutes with reflection. The six indicated polynomials in
+$T$ are a monic triangular basis in degrees zero through five.
+Since the two factors of $D$ are coprime modulo these primes,
+a test~\eqref{eq:hilbert-test} for $f_0\mid\overline D_m$
+requires $\ell^{\deg f_0}\mid j_m$. Indeed its multiples by
+$T$ give a kernel of dimension at least $\deg f_0$ on this
+summand.
+
+The Gram determinants for $h_\infty$ of these sets of vectors
+are less than $3.2$ and $11$ respectively. To reproduce them,
+use the coefficient vectors as displayed on the $m$ translates
+of $A_7$ or $A$, respectively. In these combinations one may
+replace $A$ by $Q/2$ and $A_7$ by the corresponding trace of
+$Q/2$, since the terms from $R$ cancel. The pairing entry for
+translates at distance $i$ is therefore
+\[
+                    \frac1{8m}\sum_{\substack{0\le j<21\\ j\equiv i\bmod m}} v_j .
+\]
+Indeed the trace has $21/m$ terms, the pairing scales down by
+$42$, and division by two scales it down by four. The interval
+determinants use the same $v_j$ as the polynomial test.
+As a check, the Euclidean Gram determinants of the integer
+coefficient vectors are $56$ and $12096$ respectively.
+Multiplying each by the product of $t_\rho/(8m)$ over one
+character from each inverse pair of exact order $m$ gives
+the same determinant, since these are the eigenvalues on the
+corresponding reflection space.
+
+\emph{A lower bound for heights.}
+Suppose $Y\in E(L)$ has orbit of length $m=7$ or $21$
+modulo torsion under $C=\operatorname{Gal}(L/K)$. Choose one
+conjugate in each of these $m$ classes and let $S$ consist of
+these points and their negatives, translated by all four elements
+of $E[2]\subset E(L)$. The two signs give disjoint orbits modulo
+torsion since $C$ has odd order. Thus $|S|=N=8m$, and symmetry
+and the parallelogram law give
+\[
+   \sum_{\substack{A,B\in S\\A\ne B}} h_\infty(A-B)
+          =2N^2 h_\infty(Y).
+\]
+We use twice the local N\'eron functions of
+\href{https://arxiv.org/pdf/math/0507228#page=2}
+{Baker--Petsche, (2), (13) and \S3.2},
+with the usual local degree weights $[L_v:\Q_v]/[L:\Q]$.
+The factor two corresponds to the double pole of $x$ at the origin.
+Good finite places contribute nonnegatively. At every place over
+$431$ the ramification index is two, and multiplicative reduction
+splits over an unramified extension. Since the Tate parameter has
+valuation one with $v(431)=1$, the component coordinates are
+$0,1/2$ modulo one. The local function is at least
+$B_2(a)\log431$ for component coordinate $a$, where
+$B_2(t)=t^2-t+1/6$ on $[0,1]$. At most $N^2/2$ ordered pairs
+have different components, so the local sum is at least
+$(N^2/24-N/6)\log431$.
+
+At each infinite place scale the period torus to area one, with
+lattice $\Lambda=y^{-1/2}(\Z+\tau\Z)$ and $\tau=1/2+iy$.
+Here $3/4<y=w_-/(2w_+)<1$ by the AGM formulas in
+Proposition~\ref{prop:heegner431}, using $0.92<e<0.93$
+and two iterations. By Poisson summation the heat kernel is
+\[
+ K_t(z)=\sum_{w\in\Lambda^*}
+     e^{-\pi t|w|^2+2\pi i\langle w,z\rangle}
+     =\frac1t\sum_{u\in\Lambda}e^{-\pi|z+u|^2/t}.
+\]
+Thus $K_t\ge0$ and $K_t(0)=t^{-1}K_{1/t}(0)$ since the dual
+lattice is a rotation of $\Lambda$. The doubled local function
+off zero is $\int_0^\infty(K_t(z)-1)\,dt$. Indeed the two
+expressions for $K_t$ give convergence there, and integration gives
+its Fourier coefficients $1/(\pi|w|^2)$ for $w\ne0$ and zero
+mean, as in (13) after scaling and doubling.
+
+For $t<1/N$ the sum of $K_t(A-B)-1$ over unequal pairs is at
+least $-N(N-1)$. For $t\ge1/N$ the sum including the diagonal
+is nonnegative by the Fourier expansion, so the sum over unequal
+pairs is at least $-N(K_t(0)-1)$. By inversion,
+\[
+ \int_{1/N}^\infty(K_t(0)-1)\,dt
+ \le \log N-1+1/N+2\int_1^\infty(K_t(0)-1)\,dt.
+\]
+For each $k\ge1$ there are $6k$ integer pairs $(a,b)$ with
+$\max(|a|,|b|,|a+b|)=k$. Each satisfies
+$|a+b\tau|^2/y\ge a^2+ab+b^2\ge k$.
+Hence the last integral is at most $6/(\pi(\exp(\pi)-1))<0.09$,
+and the archimedean sum is at least $-N(\log N+0.18)$.
+Adding the local bounds gives
+\[
+  2h_\infty(Y)\ge
+  \left(\frac1{24}-\frac1{6N}\right)\log431
+                    -\frac{\log N+0.18}{N}.
+\]
+In particular $h_\infty(Y)>0.07$ for $m=7$ and
+$h_\infty(Y)>0.10$ for $m=21$.
+
+\emph{The finite tests.}
+A nonzero vector in either pure lattice has orbit length $m$
+modulo torsion, by the primitive character decomposition.
+Use the preceding lower bounds $\mu=0.07,0.10$ for squared
+length. For a lattice of minimum length one, Blichfeldt's bound
+on the covolume is $(\pi/2)^{d/2}/\Gamma(2+d/2)$ from below.
+Indeed the sum of $\max(1-2|x|^2,0)$ over any translate of the
+lattice is at most one. For the $k>0$ contributing points,
+$k\sum_i |x_i|^2\ge\sum_{i<j}|x_i-x_j|^2\ge k(k-1)/2$.
+Integration over a fundamental domain proves the bound.
+Scaling and writing $\Delta_m$ for the computed Gram determinant
+now give
+\[
+ j_m\le\sqrt{\Delta_m}\,(2/(\pi\mu))^{d/2}\Gamma(2+d/2),
+ \qquad j_7<170,\quad j_{21}<22000 .
+\]
+Thus at primes other than $2,3,7$ we need only test factors
+with $\ell^{\deg f_0}$ below the corresponding limit.
+At two and three we test every factor. At seven the original
+orbit is already a basis by Proposition~\ref{prop:heegner431}.
+
+We describe the reduction test in detail because at two one
+must allow divisibility modulo torsion. If a fixed point is
+divisible in $\mathcal M$, its quotient is fixed by uniqueness.
+The quotient lifts to $E(F_{21})$ since $H^1(\langle c\rangle,E[2])=0$
+by the exchanged torsion basis of Theorem~\ref{thm:sextic-bsd}.
+For a rational prime $q$ inert in $K$, the field $F_{21}$
+has one place of residue degree one. Write $N_q=\#E(\F_q)$.
+Use only places with $2\ell\mid N_q$. Then multiplication by
+$N_q/\ell$ kills both the reduction of an $\ell$-fold multiple
+and the reduction of every torsion point. A nonzero result
+therefore rules out~\eqref{eq:hilbert-test}.
+
+The verifier uses the eleven points $A$ and
+$(\sigma^i+\sigma^{-i})A$, $1\le i\le10$. It expands
+$(2-\sigma^3-\sigma^{-3})(\overline D/f_0)(T)$ in the
+corresponding basis of the group ring. One can use any generator
+of $C$ in this test, since changing generator permutes the
+irreducible factors within each order and preserves their degrees.
+At each $q$ omit primes dividing the polynomial discriminant
+or the denominators of the coordinates, specialize $\theta$
+to the unique root modulo $q$ and apply the cofactor test.
+There are $2477$ distinct tests at $413$ primes $\ell$.
+All are eliminated by $q\le 3812617$. For instance both factors
+at two are excluded using $(q,N_q)=(83,80),(89,76)$, and the
+test at three by $(q,N_q)=(113,120)$.
+This proves the asserted saturation.
+
+\emph{One integral generator.}
+At every odd prime the original orbit now gives the entire
+free lattice. At two, the $e$-part has index two by
+Theorem~\ref{thm:sextic-bsd}, and on the complementary summand
+of rank $18$ the orbit spans twice the full lattice. Thus
+$I_L=2^{19}$ and the quotient has exponent two.
+
+The correction to the original orbit has a particularly simple
+form. In $\Z[C]$ put
+\[
+  d=\sigma+\sigma^{-1}-1,\qquad
+  h=\sigma(\sigma+1)\sum_{j=0}^6(-\sigma^3)^j .
+\]
+Then $dh=2$, since $(1+\sigma^3)\sum_{j=0}^6(-\sigma^3)^j=2$.
+Both operators are invariant under inversion, the second by
+uniqueness of $2/d$ over $\Q$. Write $U=(1,0)$ and choose the
+sign of $Q$ as before. Since $dR=2U-2R$, the point
+\[
+              G_0=dA+U-R\in E(F_{21})
+               \quad\text{satisfies}\quad 2G_0=dQ .
+\]
+Consequently $\epsilon=Q-hG_0$ lies in $E[2]$. Here $\sigma$
+cycles the three nonzero two-torsion points, so
+$\sigma^2+\sigma+1$ kills $E[2]$ and $h$ acts on it as the
+identity. This gives
+\[
+         G=G_0+\epsilon\in E(F_{21}),\qquad hG=Q,\qquad 2G=dQ .
+\]
+In particular $\sum_{i=0}^{20}\sigma^iG=U$ since $E(K)$ has
+no two-torsion. The script checks the point identities directly.
+
+For $m\mid21$ let $\delta_m$ be the absolute determinant of $d$
+on the regular lattice of the order-$m$ quotient of $C$. Then
+\[
+ \delta_m=\prod_{\xi^m=1}|\xi+\xi^{-1}-1|
+     =\prod_{\Phi_6(\alpha)=0}|\alpha^m-1|
+     =\begin{cases}4&3\mid m,\\1&3\nmid m.\end{cases}
+\]
+In particular the absolute determinant of $h$ at the top is
+$2^{21}/4=I_L$. Since $hG=Q$, the $21$ translates of $G$
+are independent and their span contains the Heegner lattice
+with precisely this index. They therefore give the full free
+lattice. Complex conjugation permutes them by inversion.
+This proves the asserted direct sum integrally, including its
+Galois action.
+
+\emph{Indices over subfields.}
+Taking invariants of this direct sum, the orbit sums of $G$
+give a basis modulo torsion in every subfield. Those of $Q$
+are obtained by $h$ on the corresponding permutation lattice.
+On the order-$m$ quotient, the determinant of $d$ on the
+reflection-fixed subspace has absolute value $\sqrt{\delta_m}$,
+since the eigenvalue at the trivial character is one and each
+other inverse pair contributes once. Hence
+\[
+          I_{J_m}=2^m/\delta_m,\qquad
+          I_{F_m}=2^{(m+1)/2}/\sqrt{\delta_m}.
+\]
+This proves the index table and $S_M=1$ throughout.
+Lemma~\ref{lem:trace-descent} and restriction to the quadratic
+extensions $J_m/F_m$ dispose of all odd primary parts.
+It remains to show independently that the two-primary groups
+vanish.
+
+\emph{The class number.}
+In fact $h_L=1$. The Hilbert class field of $L$ is totally imaginary
+of degree $n=42h_L$ and root discriminant $\sqrt{431}$.
+Apply \href{https://www.numdam.org/item/SDPP_1976-1977__18_1_A6_0.pdf#page=8}
+{Poitou's explicit formula}, in the normalization of
+\href{https://arxiv.org/pdf/1405.1094#page=3}{J.~C.~Miller, \S4},
+with $W(x)=e^{-x^2/256}/\cosh(x/2)$. The transform
+$\Phi(s)=\int_{\mathbb R} W(x)e^{(s-1/2)x}\,dx$
+has nonnegative real part on $0\le\Re s\le1$.
+Indeed on both boundary lines the real part is the Fourier
+transform of the Gaussian, and integration by parts gives
+uniform decay as $|\Im s|\to\infty$, so the minimum principle
+applies. Dropping the zero and prime contributions gives
+\[
+  \log\sqrt{431}\ \ge\
+  \gamma+\log(8\pi)-\int_0^\infty\frac{1-W(x)}{2\sinh(x/2)}\,dx
+               -\frac{32\sqrt\pi}{n}
+  \ \ge\ \gamma+\log(4\pi)-\frac{7\zeta(3)}{512}
+               -\frac{32\sqrt\pi}{n}.
+\]
+Indeed replacing the Gaussian by one gives integral $\log 2$
+by $u=\cosh(x/2)$, and the difference is at most
+$2^{-8}\int_0^\infty x^2/\sinh x\,dx=7\zeta(3)/512$
+by the geometric series. For $n\ge1050$ the last bound exceeds
+$3.036$, whereas $\log\sqrt{431}<3.034$. Thus $h_L<25$.
+
+Let $T=\operatorname{Gal}(L/J_3)$ have order seven.
+On $\operatorname{Cl}(L)[2]$ the sum over $T$ vanishes by the norm
+to $J_3$ and $\operatorname{Cl}(J_3)[2]=0$ from the sextic descent.
+Hence there are no $T$-invariants. The two nontrivial simple
+$\F_2[T]$-modules have dimension three and are exchanged by
+$c$, since $\langle 2\rangle=\{1,2,4\}$ modulo seven.
+Nonzero two-torsion would therefore have order at least $64$.
+
+For an odd prime $\ell\mid h_L$ put $A=\operatorname{Cl}(L)/\ell$.
+Its $C$-coinvariants vanish. Indeed the corresponding unramified
+extension of $L$ is Galois over $K$ with group a central extension
+of the cyclic group $C$, hence abelian. It is therefore contained
+in $L=H_K$. For $\ell\ge5$ the bound forces $\dim_{\F_\ell}A=1$,
+so inversion by $c$ and oddness of $|C|$ force trivial $C$-action.
+For $\ell=3$ we have $\dim_{\F_3}A\le2$. Thus $T$ acts trivially
+since $7\nmid|\GL_2(\F_3)|$, and a nonzero module for $C/T$
+in characteristic three has nonzero coinvariants, as the generator
+minus one is nilpotent. Both cases give contradictions.
+This proves the claim. It also gives $h_{F_{21}}=1$, since
+$L/F_{21}$ is quadratic and ramified at $431$, so an unramified
+abelian extension of $F_{21}$ retains its degree upon base change
+to $L$.
+
+\emph{The relative two-descent.}
+Put $H=\langle r^3\rangle=\operatorname{Gal}(L/J_3)$, and
+$N_H=\sum_{h\in H}h$. On binary modules $N_H$ is the projection
+onto the invariants. By restriction and corestriction, which
+preserve the local Kummer conditions, the invariant part of
+$\operatorname{Sel}_2(E/L)$ is the sextic Selmer group of
+dimension five. It remains to bound the kernel of $N_H$.
+
+As in the sextic calculation, let $\mathcal S$ consist of the
+places above $2$ and $431$. There are six of the former, all of
+residue degree seven, since a prime of $K$ over two has order
+seven. There are $21$ of the latter since the ramified prime
+of $K$ is principal. By the class group calculation, squareclasses
+with even valuations outside $\mathcal S$ are represented by
+$\mathcal S$-units. Their space has dimension
+$20+1+6+21=48$. Its $H$-invariants have dimension twelve by
+the sextic calculation, again by norm and restriction. Thus
+its kernel under $N_H$ has dimension $36$.
+
+Set $d_j=\theta_j-\theta_{j+3}$. The norms of $\theta$ from
+$F_{21}$ and $d_0$ from $L$ to $\Q$ are respectively $-1$ and
+$431$. Use the following $36$ elements, each killed by $N_H$
+modulo squares,
+\[
+      \theta_j\theta_{j+3},\qquad d_jd_{j+3}
+                   \qquad(0\le j<18).
+\]
+Their independence follows from the restriction ranks below.
+Take $t_0$ to be the root of $t^3-t-8$ in $F_{21}$ and
+$t_i=r^it_0$ for $i=1,2$. On two copies of these $36$ columns
+use the Kummer coordinates $\delta_0,\delta_1$ of the sextic
+descent, with $\delta_2=\delta_0\delta_1$ modulo squares.
+
+At each dyadic place the columns are units. On unit squareclasses
+use the additive map
+\[
+             D(u)=(u^{127}-1)/2\bmod 2\ \in\F_{128}.
+\]
+It kills squares since the $127$th power of any unit is one
+modulo two. If $t_i$ is even the necessary condition is
+$D(\delta_i)=0$. Indeed $v_2(t_i)=3$, so at integral $x$ we have
+$4(x-e_i)\equiv1\bmod4$. For nonintegral $x$, the equation
+implies $v_2(x)$ is even, and the other two $e_j,e_k$ are
+integral. Hence $(x-e_j)/(x-e_k)\equiv1\bmod4$ and represents
+the same squareclass as $\delta_i$. Continuity includes the
+exceptional points.
+
+At each place above $431$ let $V$ denote valuation parity and $U$
+the quadratic character of the unit part with respect to $s$,
+written additively. If $t_i$ is the simple root modulo $s$, the
+sextic local argument gives
+\[
+          V(\delta_i)=0,\qquad
+          U(\delta_i)=V(\delta_{i+1}) ,
+          \qquad \text{indices modulo three}.
+\]
+
+Here are the ranks over $\F_2$. The first row uses the maps
+$D$ and $(V,U)$ on the $36$ elements. The second pulls the
+displayed local conditions back to the $72$ columns.
+\[
+\begin{array}{c|rrr}
+                     & 2 & 431 & \text{combined}\\ \hline
+ \text{restrictions} &30&30&36\\
+ \text{equations}    &36&36&54
+\end{array}
+\]
+For reproducibility, take $s\equiv1\bmod8$ at two and use the
+factor $X^7+5X^6+2X^3+6X^2+6X+1$ of $f$ modulo eight.
+It is irreducible modulo two and prime to the complementary
+factor there. At $431$ take the simple root
+$\theta\equiv143630\bmod431^2$. Writing
+$\theta_j=A_j(\theta)+sB_j(\theta)$ in the power basis, the
+script checks that the coefficients have denominator valuations
+at most one at both primes. Thus these data determine the roots
+modulo four and modulo $s^2$, respectively. All $36$ elements
+have valuation at most one at $431$. To get the six dyadic places
+replace the indices $j$ by $k\pm j$ for $0\le k<3$, and to get
+the $21$ ramified places replace them by $k+j$ for $0\le k<21$.
+The same substitutions on the cubic roots identify the index
+$i$ at each place. The file \path{SexticDescent.lean} checks
+the two combined ranks and nullity $18$ by binary matrix
+identities. The script \path{verify_paper7_hilbert_rows.py}
+compares the computed rows with those used in Lean.
+
+We obtain
+\[
+  21+2=\dim_{\F_2}E(L)/2E(L)
+   \le \dim_{\F_2}\operatorname{Sel}_2(E/L)
+   \le 5+72-54=23.
+\]
+Thus $\operatorname{Sha}(E/L)[2^\infty]=0$. The same holds
+over $J_7$ by restriction since $[L:J_7]=3$.
+
+\emph{Descent to the reflection fields.}
+In fact $H^1(\langle c\rangle,E(J_m))=0$ for every $m\mid21$.
+Write $\sigma$ for a generator of $\operatorname{Gal}(J_m/K)$
+and $N=\sum_{j=0}^{m-1}\sigma^j$. If $cX=-X$ then $NX$ is
+anti-invariant in $E(K)=\Z U$, so $NX=0$. Hence
+\[
+ X=(1-c)\left(-\sum_{j=1}^{(m-1)/2}\sigma^j X\right)
+\]
+by inversion. The general coboundary calculation is checked in
+\path{HilbertReflection.lean}. Inflation--restriction now gives
+$\operatorname{Sha}(E/F_m)[2^\infty]=0$ for every $m\mid21$.
+
+This finishes the proof of the theorem.
+\end{proof}

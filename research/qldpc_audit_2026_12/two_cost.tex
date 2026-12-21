@@ -1,0 +1,181 @@
+\section{How much do two layers save?}\label{sec:two-cost}
+
+In the two-layer construction every edge has incidence two
+in its block. Under the flags of Section~\ref{sec:phase},
+within any one block the covered edges are therefore independent
+with probability $p=2q-q^2$. The three blocks share flags.
+Let $Q_2$ be the probability that at least one of them
+supports a logical Z cycle.
+
+\paragraph{Shortest supports.}
+Write $A$ for the number of minimum logical Z supports in
+one block and $B=\binom{2r}{r}$. Then
+\[
+ A=\frac{N}{D}
+ \begin{cases}
+ rB\big(1+\binom{r}{r/2}\big)+B\,2^r+2^{2r}+1,&r\text{ even},\\[2pt]
+ rB+\binom{2r}{r-1}(2^{r-1}+2^{r+1}),&r\text{ odd}.
+ \end{cases}
+\]
+To see this, count shortest walks of one sign per period,
+dividing by $D$ for rotations. The fiber contributes $rNB/D$.
+For nonzero base periods of length $D$ the choices up to sign
+are $P,Q$, also $P+Q,P-Q$ when $r$ is even. This follows
+by the maximum norm calculation in Section~\ref{sec:two},
+with strict inequality for combinations of Euclidean coefficient
+norm at least $\sqrt2$ when $e=1$. All these periods are
+primitive. A reflecting period $(s_0,z_0)$ gives
+$\binom D{|s_0|}2^{|s_0|}$ words by choosing step positions
+and horizontal axes. For each word, closure requires
+$2u\equiv-\Delta u\bmod 2r$. There are $N$ starts, since
+$\Delta u$ is even and each residue of $u$ occurs $N/2$
+times in a system of lifts. Indeed the base contains equally
+many vertices of either $s$ parity. For the sole preserving
+case, $P$ at even $r$, all $rN$ starts work but the $r$
+horizontal steps must split equally between the axes.
+
+\subsection{Accounting for shared flags}
+
+A single-block lower bound at $D=10$, $q=0.00485$ falls
+short of $10^{-15}$. The following estimate resolves the
+comparison without assuming that block failures are independent.
+
+\begin{lemma}\label{lem:shared-flags}
+For $D\ge6$, $0<q\le1/200$, put
+$\delta=Ap^D+20Dp^2$ and let $k_0$ be the least integer
+with $k_0(k_0+1)\ge2D$. Then
+\[
+\begin{aligned}
+ Q_2 &\ge Ap^D(1+J-2\delta),\\
+ J &=\left(\frac{2q(1-q)}p\right)^D
+      (1-2^{-k_0})(1-p)^{5D}
+          (1-50Dp^2-Ap^D).
+\end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+Fix a minimum cycle $C$ in the first block and condition on
+its edges being covered. We show that with conditional
+probability at least $J$ the second block has no covered
+minimum cycle. First require exactly one flag on the two
+gates of each edge of $C$. This gives the first factor in
+$J$. The choices are now independent fair bits.
+
+The $D$ chosen gates cover a set $S$ of at most $D$ edges
+in the second block. Consider the binary boundary of this
+list with multiplicities. Changing one choice toggles a
+pair of vertices. In a lifted positive path whose first
+edge ends at $v$ and has direction $i$, these vertices
+are $v+e_j,v+e_k$ for the other two directions. All $D$
+pairs are distinct. Indeed a pair determines its common
+positive-step predecessor $v$. Any two such length-two paths
+between the pair lift with identical end displacements since
+a nonidentity deck displacement costs at least $D>4$ steps.
+In the grid the difference $e_j-e_k$ recovers the two
+directions, the common predecessor and then the missing
+direction of the incoming edge.
+
+The changes form the incidence columns of a simple graph
+with $D$ edges. A component on $t+1$ vertices has binary
+incidence rank $t$ by a spanning tree and at most
+$t(t+1)/2$ edges. Summing shows rank at least $k_0$.
+Hence the boundary is nonzero with probability at least
+$1-2^{-k_0}$. In this case $S$ contains no cycle of length
+$D$, since that would use the entire list exactly once.
+
+Fix these choices. Outside $S$ the second-block edge events
+are independent with probabilities at most $p$. Some of
+their gates have been fixed to be unflagged. With at most
+$2|S|$ vertices and degree six, at most $5|S|$ additional
+edges have both ends in the vertex set of $S$. Require them
+all to be uncovered, at cost factor at least $(1-p)^{5D}$.
+After this conditioning, a minimum cycle meeting that vertex
+set would need two consecutive edges outside $S$ starting
+there. There are at most $2D\cdot5^2$ such paths, and
+disjoint minimum cycles cost at most $Ap^D$ in total.
+This gives the last factor.
+
+Given coverage of $C$, a second minimum cycle in its own
+block has probability at most $\delta$ by the chord argument
+in Theorem~\ref{thm:finite}. Subtracting this probability
+after bounding $J$ gives at least $Ap^D(J-\delta)$ for
+a unique covered minimum cycle in the first block and none
+in the second. Add the disjoint event of a unique covered
+minimum cycle in the second block, of probability at least
+$Ap^D(1-\delta)$.
+\end{proof}
+
+\subsection{Comparison at the same targets}
+
+Use the upper bound of Section~\ref{sec:targets} with step
+weight $p$ in all directions. In its walk sum, count starts
+for each nonzero displacement with base period in $\Lambda$.
+A translation gives $rN$ starts if $2r\mid\Delta u$, zero
+otherwise. A reflection gives $N$ starts as above. The
+resulting rational enclosures for $0.00485\le q\le0.005$
+use Lemma~\ref{lem:shared-flags} at the lower endpoint
+and the single-block estimate at $D=4$.
+\[
+\begin{array}{c|r|c}
+ D & A & Q_2\\ \hline
+ 4 &154 &(134,459)\,10^{-8}\\
+ 6 &1\,200 &(157,357)\,10^{-11}\\
+ 8 &13\,348 &(161,396)\,10^{-14}\\
+ 10&93\,912 &(101,278)\,10^{-17}\\
+ 12&1\,077\,942 &(70,318)\,10^{-20}
+\end{array}
+\]
+For example, the lower bound at $D=10$ exceeds
+$1.0131\cdot10^{-15}$. The finite adjacency trace minus
+the contractible returns independently gives the same
+short-walk coefficients. The number of returns per starting
+point at even length $2j$ in the universal grid is
+$\binom{2j}{j}\sum_{i=0}^j\binom ji^2\binom{2i}i$ by
+counting signed axis steps, and zero at odd length.
+
+The first feasible members of the respective families are
+as follows. Each entry gives data qubits per block and
+physical CCZs over the three blocks. The two cyclic columns
+use the original circuit and the minimum-count construction
+of Theorem~\ref{thm:cyclic-cost}.
+\[
+\begin{array}{c|cccc}
+ \text{target}&\text{cyclic}&\text{cyclic minimum}&
+    \text{centered}&\text{two layers}\\ \hline
+ 10^{-9}&768,\ 2304 &768,\ 1584 &324,\ 756&384,\ 768\\
+ 10^{-12}&1500,\ 4500 &1500,\ 3060 &768,\ 1728&780,\ 1560\\
+ 10^{-15}&2592,\ 7776 &2592,\ 5256 &1500,\ 3300&1296,\ 2592
+\end{array}
+\]
+The two-layer circuit always saves one layer against the
+centered schedule. At the first target it uses more qubits
+and gates, at the second it uses more qubits but fewer gates,
+and at the third it uses fewer of both. Theorem~\ref{thm:two}
+minimizes length at fixed distance bounds. The table compares
+specified schedules at fixed failure targets. It does not
+minimize resources over all schedules or noise models.
+
+\paragraph{The asymptotic price of compression.}
+At fixed $0<p=2q-q^2<p_c$, write
+$\beta=\xi(1/4,1/4,1/2)$ at $p$. Then
+\[
+  Q_2\asymp_p
+       \begin{cases}
+           D e^{-\beta D} & r\text{ even},\\
+           \sqrt D e^{-\beta D} & r\text{ odd}.
+       \end{cases}
+\]
+One block gives the lower bound and the sum over three
+gives the upper bound. In Theorem~\ref{thm:wrap} the limiting
+base periods are $(1/2,-1/2)$ and $(1/2,1/2)$.
+On the base take the linear map with matrix
+$\left(\begin{smallmatrix}D&-2e\\2e&D\end{smallmatrix}\right)$
+in $(s,z)$ coordinates and on $u$ multiply by $D$.
+It commutes with the exchange and gives exactly the two
+periods of Section~\ref{sec:two}. Each limiting diagonal has
+cost $\beta$ at zero transverse displacement. Other nonzero
+base vectors have a coordinate of absolute value at least one,
+costing at least $\xi(1/2,1/2,0)>\beta$ by convexity and
+coordinate symmetry. A pure fiber period has that same higher
+cost or more. At even $r$ the first diagonal acts by translation.
+At odd $r$ both reflect. This accounts for the two powers of $D$.

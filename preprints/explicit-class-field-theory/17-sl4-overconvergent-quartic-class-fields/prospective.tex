@@ -1,0 +1,98 @@
+\subsection{Two tests of the multiplier}\label{sec:prospective}
+
+In the four original examples the arithmetic exponent $2L_S(0,\chi)$
+is eight. To separate the two predictions we chose the last two
+fields of Theorem~\ref{thm:stickelberger}. Both have $h(K)=1$,
+$\Nm\ff_{\rm fin}=4$ and Taylor root zero. They have different
+values of $h(H)$. For these fields the file
+\texttt{results/prospective\_predictions.json} records both signed
+predictions, the units and the ordered bases before either period
+was evaluated. This is a local record with a pinned digest, without
+an independent timestamp. The selection deliberately uses arithmetic
+information and does not constitute random sampling.
+
+Use the power basis, and let $\eta$ be the triple of units specified
+by the following rows of coefficients in ascending order. The
+positive generators are $\pm\prod_j\eta_j^{A_{ij}}$, choosing
+the sign of positive trace.
+\[
+\begin{array}{c|c|c|r}
+D & \eta & A &\sgn(R_{\rm or})\\\hline
+123968&
+\begin{pmatrix}-1&-1&0&0\\-5&-10&-2&1\\5&-16&-6&2\end{pmatrix}&
+\begin{pmatrix}0&-1&1\\0&1&1\\2&-1&-1\end{pmatrix}&-1\\[6pt]
+640256&
+\begin{pmatrix}7&11&0&-1\\-1&-1&1&0\\3&-11&0&1\end{pmatrix}&
+\begin{pmatrix}0&1&1\\-2&-1&-1\\0&0&2\end{pmatrix}&+1
+\end{array}
+\]
+Here \texttt{prospective\_fields.py} checks total positivity,
+the triviality of $\varepsilon$ on the generators, and the same
+trace bound, exhaustive unit test and regulator sign calculation
+as in Section~\ref{sec:results}. In both cases $|\det A|=4$
+and the sign image including $-1$ has rank three, proving that the
+ordered basis spans the full totally positive group.
+
+\begin{finding}[Prospective comparison]\label{find:prospective}
+Let $J=(1-\sigma)\log_3 u$ and $s=-\sgn(R_{\rm or})$. In the
+two new fields the regularized periods of the companion
+paper~\cite{Paper18} satisfy
+\[
+  I_\infty(T_K)\equiv s\,4h(H)J\bmod 3^{11},
+  \qquad I_\infty(T_K)\not\equiv s\,8J\bmod 9 .
+\]
+The two predictions in the power basis modulo $177147$ are
+\[
+\begin{array}{c|r|r}
+ D & s\,8J & s\,4h(H)J\\\hline
+123968&(78057,31263,15300,39441)&(156114,62526,30600,78882)\\
+640256&(40608,133950,11418,22677)&(66501,95112,68508,136062).
+\end{array}
+\]
+\end{finding}
+
+\begin{proof}
+For each row, $C=A_u-6$ and $D'=B_u$ from the arithmetic
+table satisfy $C^2+(D')^2=36$. Hence $u=(C+iD')/6$ as well as
+$u=(A_u+iB_u)/(A_u-iB_u)$. The arithmetic verifier computes
+$u/3$ by both expressions and evaluates $J$ at precisions $11$
+and $17$. Both rows have $v_3(J)=1$ and the differences $16-8$
+and $48-8$ are units at three.
+
+For the other side we construct new integral chains. Let $M$ be
+a positive definite integral matrix obtained by perturbing a large
+multiple of the inverse trace form. Attach $G M G^t$ to a cube
+vertex, where $G$ is the product over its selected generators.
+Triangulate the cube by the six orders of adjoining generators.
+In a simplex with $k+1$ vertex matrices $M_j$, the search for
+a dual $k$-cell with rays $r_i$ tests whether
+\[
+       \sum_j x_j M_j=\sum_i y_i r_i r_i^t
+\]
+has a one-dimensional solution space with a strictly positive
+generator. There are eleven columns in the ten-dimensional
+space of symmetric matrices when $1\le k\le3$. Starting with
+the oriented boundary, cancel an exposed face by the incident
+cell passing the test. The procedure aborts on ambiguity.
+The crossing test is only a way to find the chains.
+
+The certificate is independent of transversality. The code
+\texttt{src/sl4\_torus\_sections.py} checks the boundary of each
+simplex, the three path, three face and one torus identities of
+Section~\ref{sec:torus-reg}, and reconstruction from signed
+$\SL_4(\Z)$ transports. Thus the resulting chains represent the
+oriented fundamental class by the equivariant comparison with
+the cubical resolution of $\Z^3$. Their top supports have
+$20397$ and $70938$ cells. The companion calculation
+\cite[Section~8]{Paper18} integrates the lift on these chains
+without the predicted unit as input and obtains the rightmost
+column. It includes the two digits beyond the precision guaranteed
+by the uncorrected cutoff.
+\end{proof}
+
+All six comparisons are consistent with
+$I_\infty(T_K)=-\sgn(R_{\rm or})(1-\sigma)\log_3 b$ for the
+classical generator in Theorem~\ref{thm:stickelberger}.
+Proving that the cellular class selects this divisor and this
+orientation is the missing step. In particular we make no such
+assertion for the other fields of Theorem~\ref{thm:global-units}.

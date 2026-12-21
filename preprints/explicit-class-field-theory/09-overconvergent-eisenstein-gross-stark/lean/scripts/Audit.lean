@@ -30,6 +30,6 @@ run_cmd do
         theorems := theorems + 1
   if modules != 2 then
     throwError "Expected 2 target module(s), found {modules}"
-  if theorems != 127 then
-    throwError "Expected exactly 127 audited theorem declarations in Paper 09, found {theorems}"
+  if theorems != 134 then
+    throwError "Expected exactly 134 audited theorem declarations in Paper 09, found {theorems}"
   logInfo m!"[OK] Paper 09: audited {theorems} theorem declarations across {modules} module(s): 0 nonstandard axioms, 0 sorryAx."

@@ -2,28 +2,17 @@ import Mathlib.Tactic
 import Paper5
 
 /-!
-# Paper 06: Universal Infinitesimal-Flag Elliptic SL_3(O_K) 2-Cocycles
-# and Complex 2D Projective Shintani Telescoping
+# Paper 06. Algebra of flag cocycles and unit pairings
 
-Isolated Lean 4.36.0 formalization of the exact algebraic backbone of Paper 06:
-  1. Pointwise 4-term Plucker determinant identity in 3D over any commutative ring R
-     (instantiating over K((eps)), Z[omega], Z[i], and C).
-  2. Pointwise 4-term cocycle identity and SL_3-equivariance for the infinitesimal-flag
-     rational kernel F(v_0, v_1, v_2; m) over any field K.
-  3. Complex 2D Projective Shintani Telescoping: exact 1D boundary partial-fraction
-     telescoping identity and discrete-lattice denominator perturbation factorization.
-  4. Group cohomology H^2 torus pairing P(A, B) = Psi(1, A, AB) - Psi(1, B, AB) for any
-     left-invariant 2-cocycle Psi on an arbitrary group G:
-     skew-symmetry, left and right bilinearity on commuting elements, Z-power linearity,
-     full Z^2 determinant law P(g^a h^b, g^c h^d) = (ad - bc) P(g, h), and exact
-     conjugation invariance P(X A X^{-1}, X B X^{-1}) = P(A, B) for arbitrary X in G.
-  5. Infinite 2-parameter family of cubic norm-1 units det(a I + b C_f) = 1.
-  6. Exact Eisenstein and Gaussian discriminant factorizations and Gauss-sum closed-form
-     identities for the certified S_3 degree-6 fields L_nonab, L_G, and L_{G,unram}.
+The determinant identities apply over a Laurent field before taking constant
+terms. The prism identity compares the two choices of vertices. Torus pairings
+of invariant cocycles obey the determinant law and ignore invariant coboundaries.
+For the cubic family, we check the plane and axis coefficients, the cyclic sum
+and its Vandermonde difference. The discriminant identities concern polynomials.
 
-Scope boundary: Analytic Kronecker-Eisenstein convergence, complex boundary decay
-O(R e^{-cR}), and Meijer-G approximate functional equation L-value evaluations live in
-the manuscript proofs and certified Python audit suite.
+The manuscript gives the distributional arguments, estimates, arithmetic
+hypotheses and passage to special values. Separate exact computations evaluate
+the elliptic functions at the required division points.
 -/
 
 namespace Paper6
@@ -135,6 +124,28 @@ theorem shintani_discrete_denominator_error_algebra {K : Type*} [Field K]
   field_simp [hDu, hDv, hD0u, hD0v]
   ring
 
+/-! ### Comparing choices of vertices -/
+
+/-- Two triangles joining the edges with endpoints given by f and g. -/
+def prismEdge {X Y M : Type*} [AddCommGroup M] (Ψ : X → X → X → M)
+    (f g : Y → X) (x y : Y) : M :=
+  Ψ (f x) (g x) (g y) - Ψ (f x) (f y) (g y)
+
+/-- The change of a two-cocycle along two vertex maps is an edge coboundary. -/
+theorem mixed_prism_identity {X Y M : Type*} [AddCommGroup M] (Ψ : X → X → X → M)
+    (h : ∀ a b c d, Ψ b c d - Ψ a c d + Ψ a b d - Ψ a b c = 0)
+    (f g : Y → X) (x y z : Y) :
+    Ψ (g x) (g y) (g z) - Ψ (f x) (f y) (f z) =
+      prismEdge Ψ f g y z - prismEdge Ψ f g x z + prismEdge Ψ f g x y := by
+  have face (a b c d : X) : Ψ b c d = Ψ a c d - Ψ a b d + Ψ a b c := by
+    rw [← sub_eq_zero]
+    convert h a b c d using 1
+    abel
+  unfold prismEdge
+  rw [face (f x) (g x) (g y) (g z), face (f x) (f y) (g y) (g z),
+    face (f x) (f y) (f z) (g z)]
+  abel
+
 /-! ### Abstract Group-Cohomology H^2 Torus Pairing for Left-Invariant 2-Cocycles -/
 
 section GroupCocycle
@@ -150,6 +161,18 @@ structure LeftInvariantTwoCocycle (G : Type*) [Group G] (M : Type*) [AddCommGrou
 /-- Torus pairing P(A, B) = Psi(1, A, AB) - Psi(1, B, AB) attached to a 2-cocycle Psi. -/
 def torusPairing (Ψ : LeftInvariantTwoCocycle G M) (A B : G) : M :=
   Ψ.val 1 A (A * B) - Ψ.val 1 B (A * B)
+
+/-- An invariant change on edges contributes zero on a commuting square. -/
+theorem torus_pairing_change_by_coboundary (Ψ Φ : LeftInvariantTwoCocycle G M)
+    (edge : G → G → M) (hinv : ∀ u v w, edge (u * v) (u * w) = edge v w)
+    (hd : ∀ u v w, Ψ.val u v w - Φ.val u v w = edge v w - edge u w + edge u v)
+    {A B : G} (hAB : A * B = B * A) :
+    torusPairing Ψ A B = torusPairing Φ A B := by
+  have eA : edge A (A * B) = edge 1 B := by simpa using hinv A 1 B
+  have eB : edge B (A * B) = edge 1 A := by rw [hAB]; simpa using hinv B 1 A
+  unfold torusPairing
+  rw [← sub_eq_zero, sub_sub_sub_comm, hd, hd, eA, eB]
+  abel
 
 /-- 7. Exact skew-symmetry P(B, A) = -P(A, B) on any commuting pair (A, B). -/
 theorem torus_pairing_skew_symmetry (Ψ : LeftInvariantTwoCocycle G M)
@@ -177,8 +200,7 @@ theorem torus_pairing_one_left (Ψ : LeftInvariantTwoCocycle G M) (B : G) :
     (sub_eq_zero.mp (by rw [← h3]; abel)).symm
   rw [hA, hC, hB, sub_self]
 
-/-- 8. Exact left bilinearity P(A1 * A2, B) = P(A1, B) + P(A2, B) on pairwise commuting
-elements A1, A2, B in G (for any left-invariant 2-cocycle Psi). -/
+/-- 8. Left bilinearity when both factors centralize B. -/
 theorem torus_pairing_bilinear_left (Ψ : LeftInvariantTwoCocycle G M)
     {A1 A2 B : G} (h1B : A1 * B = B * A1) (h2B : A2 * B = B * A2) :
     torusPairing Ψ (A1 * A2) B = torusPairing Ψ A1 B + torusPairing Ψ A2 B := by
@@ -229,8 +251,7 @@ theorem torus_pairing_bilinear_right (Ψ : LeftInvariantTwoCocycle G M)
   rw [torus_pairing_skew_symmetry Ψ hA1, torus_pairing_skew_symmetry Ψ hA2]
   abel
 
-/-- 10. Exact Conjugation Invariance P(X A X^{-1}, X B X^{-1}) = P(A, B) for ANY commuting
-pair (A, B) and ANY arbitrary (possibly non-commuting!) element X in G! -/
+/-- 10. Conjugation invariance for a commuting pair and arbitrary conjugating element. -/
 theorem torus_pairing_conjugation_invariance (Ψ : LeftInvariantTwoCocycle G M)
     {A B : G} (hAB : A * B = B * A) (X : G) :
     torusPairing Ψ (X * A * X⁻¹) (X * B * X⁻¹) = torusPairing Ψ A B := by
@@ -367,7 +388,57 @@ theorem torus_pairing_z2_determinant_law (Ψ : LeftInvariantTwoCocycle G M)
 
 end GroupCocycle
 
-/-! ### Parametric Cubic Unit Family and Certified S_3 Field Arithmetic -/
+/-! ### Laurent coefficients for the cyclic matrix with diagonal a, b, c -/
+
+/-- On the nonexceptional part of a coordinate plane the denominator starts
+with Y² Z times the parameter. Extract the constant term of the simple pole. -/
+theorem cyclic_plane_constant_term {K : Type*} [Field K]
+    (a b c Y Z : K) (hY : Y ≠ 0) (hZ : Z ≠ 0) :
+    (a + b + c) / (Y^2 * Z) -
+        (((a+b)*Y + Z)*Y*Z + Y*(b*Y + Z)*Z + Y^2*(c*Z)) / (Y^2 * Z)^2 =
+      -b / (Y^2 * Z) - 2 / Y^3 := by
+  field_simp
+  ring
+
+/-- The axis contribution after restoring the omitted term of the plane sum. -/
+def axisCubic {R : Type*} [CommRing R] (a b c : R) : R :=
+  a^2*b + a*b^2 - (b+c)*(a^2 + a*b + b^2) + (b+c)^2*(a+b) - (b+c)^3
+
+/-- On a coordinate axis the denominator has order three. Divide the numerator
+by (1 + (b+c)X)(1 + cX + c²X²) through degree three. -/
+theorem cyclic_axis_constant_term {R : Type*} [CommRing R] (a b c : R) :
+    let d₁ := b + 2*c
+    let d₂ := b*c + 2*c^2
+    let d₃ := (b+c)*c^2
+    let n₁ := a+b+c
+    let n₂ := a^2 + b^2 + c^2 + a*b + b*c + c*a
+    let n₃ := a^2*(b+c) + b^2*(c+a) + c^2*(a+b) + a*b*c - 2
+    let q₁ := n₁ - d₁
+    let q₂ := n₂ - d₁*q₁ - d₂
+    n₃ - d₁*q₂ - d₂*q₁ - d₃ = axisCubic a b c - 2 := by
+  unfold axisCubic
+  dsimp only
+  ring
+
+/-- Sum of the three corrected axis coefficients. -/
+def cyclicCubic {R : Type*} [CommRing R] (a b c : R) : R :=
+  axisCubic a b c + axisCubic b c a + axisCubic c a b
+
+/-- Swapping two diagonal entries extracts precisely the Vandermonde product. -/
+theorem cyclic_cubic_vandermonde {R : Type*} [CommRing R] (a b c : R) :
+    cyclicCubic a b c - cyclicCubic b a c = (a-b)*(a-c)*(b-c) := by
+  unfold cyclicCubic axisCubic
+  ring
+
+/-- The two triangles with common Fourier argument have the same generic and
+plane terms. Here s and t are the conjugated shifts in the cubic polynomial. -/
+theorem cyclic_pairing_difference {R : Type*} [CommRing R] (s t S₁ S₂ S₃ : R) :
+    let T := fun a b c : R ↦ S₁^3 - (a+b+c)*S₂*S₁ + cyclicCubic a b c * S₃
+    T 0 (-s) (-t) - T (-s) 0 (-t) = s*t*(t-s)*S₃ := by
+  dsimp only
+  linear_combination S₃ * cyclic_cubic_vandermonde 0 (-s) (-t)
+
+/-! ### Cubic unit family and discriminant arithmetic -/
 
 /-- Companion matrix of f(t) = t^3 + c2 t^2 + c1 t - 1 over any commutative ring R. -/
 def cubicCompanion {R : Type*} [CommRing R] (c2 c1 : R) : Fin 3 → Fin 3 → R
@@ -414,7 +485,7 @@ theorem certified_s3_discriminants_and_gauss_sum {R : Type*} [CommRing R] :
       I ^ 2 * (1 + I) ^ 2 - 4 * (1 + I) ^ 3 + 4 * I ^ 3 - 27 - 18 * I * (1 + I)
         = (2 - I) ^ 2 * (5 - 4 * I))
     ∧ ((-1 : ℤ) ^ 2 + (-32) ^ 2 = 5 ^ 2 * 41)
-    -- (3) Irreducible non-base-change Lbar_{G,unram} over Z[i] (I^2 + 1 = 0):
+    -- (3) Fourth polynomial Lbar_{G,unram} over Z[i] (I^2 + 1 = 0):
     --     disc(fbar) = 15 + 144I = 3*(5+48I), norm = 9 * 17 * 137 = 20961
     ∧ (∀ I : R, I ^ 2 + 1 = 0 →
       (1 - 3 * I) ^ 2 * (-4 - 3 * I) ^ 2 - 4 * (-4 - 3 * I) ^ 3 + 4 * (1 - 3 * I) ^ 3

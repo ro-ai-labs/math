@@ -1,0 +1,143 @@
+\subsection{Resources at equal failure targets}\label{sec:targets}
+
+For a fixed $q$ and target $\varepsilon$, minimize the even
+distance $D\ge4$ with $Q\le\varepsilon$ separately for the
+two schedules of Theorem~\ref{thm:phase}. Denote these minima
+by $D_{\rm cen}$ and $D_{\rm cyc}$. This also minimizes the
+number of data qubits and gates within each schedule family,
+since both counts increase with $D$.
+
+\paragraph{Finite comparison.}
+For every $0.00485\le q\le0.005$ the following are the
+first feasible distances. Each pair lists the centered
+schedule first, then the cyclic schedule. Qubits are per
+block and gate counts cover all three blocks.
+\[
+\begin{array}{c|rr|rr|rr}
+ \varepsilon &\multicolumn{2}{c|}{D}
+ &\multicolumn{2}{c|}{\text{data qubits}}
+ &\multicolumn{2}{c}{\text{physical CCZs}}\\ \hline
+ 10^{-9}  &6&8   &324&768   &756&2304\\
+ 10^{-12} &8&10  &768&1500  &1728&4500\\
+ 10^{-15} &10&12 &1500&2592 &3300&7776
+\end{array}
+\]
+
+\begin{proof}
+For one block let $S(y_2,y_3,y_4)$ be the sum over minimum
+logical Z supports of the products of edge weights, with
+weight $y_j$ for incidence $j$. For $u=2\lfloor r/2\rfloor$
+the two sums are
+\[
+\begin{aligned}
+ S_{\rm cyc}&= b\left(y_4^D+\binom{D}{u}y_2^u y_3^{D-u}\right),\\
+ S_{\rm cen}&= D\left(2y_3^D+(r-2)y_2^D\right)
+             +b y_2^D+D\left(y_3^D+(r-1)y_2^D\right).
+\end{aligned}
+\]
+Indeed the cyclic supports are fibers and lifts of the
+unreflected diagonal period, with $u$ steps of type $v$.
+In the centered case the three terms count fibers, pure
+$v$ cycles and pure $w$ cycles. Of the $r$ rows two are
+exceptional for $h$ and one for $w$.
+
+Put $J=3$ for the centered and $J=4$ for the cyclic circuit.
+As in Theorem~\ref{thm:finite}, conditional on one minimum
+support being flagged, a second minimum support either misses
+it or uses two consecutive outside edges starting on it.
+Independence in a single block gives the lower bound
+\[
+ Q\ \ge\ S(p_2,p_3,p_4)
+ \left[1-S(1,1,1)(Jq)^D-20D(Jq)^2\right].
+\]
+
+For an upper bound first sum over simple logical cycles
+of length $l$ in one block. Their probabilities are at most
+$q^l$ times the products of their incidences. Each has $2l$
+rooted orientations. Enlarge this weighted sum to all walks
+closing in the grid with nonzero displacement in the universal
+cover. This only uses the probabilities of the original
+simple cycles. Products of weights on walks with repeated
+edges are extra nonnegative terms.
+
+Here is an integer recurrence for the enlarged sum. For each
+starting base row $s$ put weight one at $(z,i,j)=(0,0,0)$ and
+zero elsewhere. At each step add the weight at each displacement
+times the corresponding incidence to its six neighbors in a fresh
+array. The two signs of each direction have the same incidence.
+In the cyclic grid use $(4,2,3)$ for $(h,v,w)$. In the centered
+grid set $t=(s+i)\bmod r$ and use
+\[
+       (2+\mathbf 1_{t\in\{0,r-1\}},\ 2,\ 2+\mathbf 1_{t=0}).
+\]
+The block with the other exceptional $w$ row gives the same
+sum by sending $s$ to $r-1-s$ and $i$ to $-i$.
+
+Keep only nonzero displacements with $(i,j)\in\Lambda$.
+For a preserving period multiply by $D$ if $D\mid z$, and
+by zero otherwise. For a reflecting period multiply by two
+if $z$ is odd and by zero otherwise, since closure requires
+$2x\equiv-1-z\bmod D$. These multiplicities count starting
+fiber coordinates. Sum over the $r$ centered rows with
+multiplicity $D$ each or use just one cyclic row with
+multiplicity $b$. Divide by $2l$ to obtain $C_l$.
+With $L=D+7$, count longer simple cycles by nonbacktracking
+walks and sum over the three blocks to get
+\[
+ Q\le3\left[\sum_{l=D}^{L-1} C_l q^l+
+      \frac{6m}{10L}\frac{(5Jq)^L}{1-5Jq}\right].
+\]
+The verifier also checks $C_D=S(2,3,4)$. An independent
+calculation of each $2lC_l$ takes the trace of the $l$th
+power of the weighted adjacency matrix on the finite grid
+and subtracts the contribution of walks with zero lift
+displacement. For the latter, track the signed $v$ height
+and the unsigned numbers $H,W$ of $h,w$ steps. At final
+height zero, the signs giving zero displacement in the other
+axes have multiplicity $\binom H{H/2}\binom W{W/2}$ when
+both counts are even, and zero otherwise. The incidences
+depend only on the current row, so these signs are free in
+the lifted coordinates.
+
+The failure event increases with the flag set, so evaluate
+the lower bound at $97/20000$ and the upper at $1/200$.
+The resulting strict enclosures, rounded outwards, are
+\[
+\begin{array}{c|cc}
+ D & Q_{\rm cen} & Q_{\rm cyc}\\ \hline
+ 4 &(621,2480)\,10^{-9}&(198,753)\,10^{-8}\\
+ 6 &(190,926)\,10^{-12}&(193,804)\,10^{-11}\\
+ 8 &(501,3280)\,10^{-16}&(138,643)\,10^{-14}\\
+ 10&(124,1260)\,10^{-19}&(110,620)\,10^{-17}\\
+ 12&\text{unused}&(628,12800)\,10^{-21}
+\end{array}
+\]
+All comparisons are rational. Each claimed first distance
+passes the target and every smaller allowed distance fails.
+No monotonicity in $D$ is assumed.
+\end{proof}
+
+\paragraph{As the target tends to zero.}
+For every fixed $0<q\le1/200$ put
+\[
+       a_q=\frac{4q}{1-20q},\qquad
+       b_q=\sqrt{24}\,q(1-q)^{18}.
+\]
+The preceding asymptotic bounds give
+\[
+ \limsup_{\varepsilon\downarrow0}
+ \frac{D_{\rm cen}}{D_{\rm cyc}}\le
+ \frac{\log(1/b_q)}{\log(1/a_q)}=:s_q<1.
+\]
+Indeed $0<a_q<b_q<1$. Choose $a_q<a'<b'<b_q$. Eventually
+$Q_{\rm cen}\le(a')^D$ and $Q_{\rm cyc}\ge(b')^D$, and
+both probabilities tend to zero. Every fixed distance has
+positive failure probability. Thus the centered minimum is
+at most $\log(1/\varepsilon)/\log(1/a')$ rounded up to an
+even integer, while the cyclic minimum is at least
+$\log(1/\varepsilon)/\log(1/b')$ for sufficiently small
+$\varepsilon$. Passing to the endpoints gives the result.
+The limiting upper ratios for data qubits and gate counts
+are consequently at most $s_q^3$ and $2s_q^3/3$ respectively.
+The finite savings depend on the target and the spacing of
+the available distances. They are not asymptotic percentages.

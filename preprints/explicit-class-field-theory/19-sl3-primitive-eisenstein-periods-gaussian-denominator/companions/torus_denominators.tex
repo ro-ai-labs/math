@@ -21,10 +21,12 @@
 \newcommand{\res}{\operatorname{res}}
 \newcommand{\F}{\mathbb F}
 \title[Denominators and periods of torus Eisenstein classes]{Denominators and periods of torus Eisenstein classes}
+\author{Mihai Cvasnievschi}
 \date{}
 \thanks{Companion to Paper 19, based on the calculation at revision
-\texttt{ad04ef2}. The results await external review.}
-\renewcommand{\shortauthors}{Paper 19 companion}
+\texttt{ad04ef2}. AI assistance from Gemini~4~Neon and OpenAI~GPT~Astra~6.3
+is gratefully acknowledged; responsibility for all mathematical claims and
+exposition rests with the author.}
 \begin{document}
 \begin{abstract}
 For every $n\ge2$ and every nontrivial primitive Dirichlet character
@@ -75,7 +77,8 @@ in Section~\ref{sec:transfer}.
 For a rational class $x$ write $\den(x)$ for the ideal of
 $a\in\OO$ for which $ax$ lies in the image of integral
 cohomology. For $x\in K$ use the same definition with
-$\OO\subset K$. All cohomology is Borel cohomology, retaining
+$\OO\subset K$. All cohomology is group cohomology (equivalently
+sheaf cohomology on the classifying bundle $BG$), retaining
 stabilizers at every prime. Use $B_1(X)=X-1/2$ and put
 \[
  B_{n,\chi}=N^{n-1}\sum_{a=1}^{N-1}\chi(a)B_n(a/N).
@@ -332,7 +335,10 @@ orientation just given. For clarity, the degree-zero condition
 and the lift imply that the residue current is exact on this
 bundle. Take a primitive smooth off the support, for instance
 by applying the Hodge Green operator followed by the
-codifferential. Its restriction has the prescribed residues.
+codifferential; since $\TT_U$ is a compact smooth manifold and
+$\delta_{D_\chi}$ vanishes outside its support, elliptic regularity
+for the Laplacian ensures smoothness of this primitive away from
+$\operatorname{supp}(D_\chi)$. Its restriction has the prescribed residues.
 By~\eqref{eq:thom} we can add a smooth closed form on the
 full bundle to obtain the prescribed restriction class.
 
@@ -481,7 +487,8 @@ $v_\lambda(\chi(5)^{-1}-5^n)=1$. Together with~\eqref{eq:twice}
 and the cusp period, this proves~\eqref{eq:two}.
 Local
 integrality suffices here because these arithmetic groups
-have classifying spaces of finite type in each degree
+have classifying spaces of finite type in each degree by the
+Borel--Serre compactification~\cite{BS}
 (equivalently use a finite-index torsion-free subgroup with
 finite classifying space and the finite quotient).
 \end{proof}
@@ -678,8 +685,11 @@ This construction commutes with restriction.
 Now work modulo two. Restrict the identity $T_N\EE=0$ for the
 integral lift to a small sphere about zero in the equivariant bundle.
 Its preimage consists fiberwise of small spheres about all points
-of $T[N]$. One may use a continuous family of metrics on $V$
-and radii below the injectivity radius, using the same identifications
+of $T[N]$. Endow the torus fibers with a $\Gamma$-equivariantly
+varying Euclidean metric (for instance induced from a metric on the
+contractible symmetric space $\SL_n(\R)/\mathrm{SO}(n)$) and take
+the radii smaller than half the minimum nonzero $T[N]$-translation
+norm on each fiber, using the same identifications
 of tangent spaces by translation. The contribution from zero is
 the pullback of the zero-section value with the central involution
 retained. We calculate the other contributions by transfer.
@@ -758,10 +768,11 @@ and $\chi$ has order a power of two. In the exceptional case
            v_\lambda(E_\chi)=v_\lambda(2)-1,\qquad
            v_\lambda(S)\ge v_\lambda(2).
 \]
-The same conclusion holds in every rank $n=3^k$, $k\ge1$, for
-prime conductor $p\equiv 2,4,5,7\bmod9$ and odd $\chi$ of
-$2$-power order. In these cases the period on a torus in the
-principal congruence subgroup realizes $v_\lambda(E_\chi)$.
+The same conclusion holds in rank $n=5$ for every odd prime
+conductor $p$, and in every rank $n=3^k$, $k\ge1$, for prime conductor
+$p=3$ or $p\equiv 2,4,5,7\bmod9$ and odd $\chi$ of $2$-power order.
+In these cases the period on a torus in the principal congruence
+subgroup realizes $v_\lambda(E_\chi)$.
 \end{theorem}
 
 \begin{proof}
@@ -842,6 +853,96 @@ The order of $p$ modulo sign at level $3^{k+1}$ is $3^k$,
 so $p$ is inert in $F$. Raising the units to
 the odd power $(p^n-1)/(p-1)$ makes their multiplication matrices
 in an integral basis trivial modulo $p$, as required.
+
+For $n=3^k$ and $p=3$, $3$ is totally ramified in $F$: write
+$3\OO_F=\mathfrak{p}^n$ with $\OO_F/\mathfrak{p}\simeq\F_3$. Every Galois conjugate of
+$u\in U_F$ reduces to the same residue $\bar u\in\F_3^\times$, so
+$1=\overline{N_{F/\Q}(u)}=\bar u^n=\bar u$ since $n$ is odd. Thus $U_F$
+maps into the principal unit kernel $1+\mathfrak{p}/\mathfrak{p}^n$, which has odd order
+dividing $3^{n-1}$. Again $U_F$ has full signatures, so the criterion
+supplies a detecting torus in $\Gamma(3)$.
+
+Finally take $n=5$ and any odd prime $p$. Consider Emma Lehmer's
+cyclic quintic family
+\[
+  L_t(x)=x^5+t^2x^4-(2t^3+6t^2+10t+10)x^3+(t^4+5t^3+11t^2+15t+5)x^2
+         +(t^3+4t^2+10t+10)x+1,
+\]
+whose discriminant in $x$ is $Q(t)^2 P(t)^4$ with
+$Q(t)=t^3+5t^2+10t+7$ ($\operatorname{disc}(Q)=-23$) and
+$P(t)=t^4+5t^3+15t^2+25t+25$ ($\operatorname{disc}(P)=5^7$,
+$\operatorname{res}(P,Q)=1$). Over $\Q(t)$ the rational expression
+$\sigma(x)=S(t,x)/Q(t)$, where
+\begin{align*}
+  S(t,x) &= (t+1)x^4+(t^3+2t^2+3t+3)x^3-(t^4+4t^3+9t^2+14t+8)x^2 \\
+         &\quad -(t^4+7t^3+19t^2+29t+19)x+(t^4+6t^3+16t^2+20t+9),
+\end{align*}
+satisfies $L_t(\sigma(x))\equiv0\bmod L_t(x)$ and
+$\sigma^5(x)\equiv x\bmod L_t(x)$ with $\sigma(x)\not\equiv x$.
+Because $Q(t)$ is monic in $t$, $\sigma$ reduces modulo every prime
+to a $\overline{\F}_p(t)$-automorphism of order dividing $5$.
+
+We claim that for every prime $p$ there exists an integer $t\ge0$ with
+$P(t)Q(t)\not\equiv0\bmod p$ such that $L_t(x)$ is irreducible modulo
+$p$. For $p<107$ this holds directly: choosing $t=1$ for
+$p\in\{5,7,43\}$, $t=2$ for $p=101$, and $t=0$ for all remaining primes
+$2\le p<107$ (checked through $p\le1000$ in
+\path{verify_torus_n5_and_cyclotomic.gp} and
+\path{verify_signatures.py}). Assume $p\ge107$. In $\Z[t,x]$ one has
+$5^5 L_t(x)\equiv(5x+t^2)^5\pmod{P(t)}$, and
+$5^5 L_t(-t^2/5)=P(t)R(t)$ with $\operatorname{res}(P,R)=5^{15}$.
+Since $p\notin\{5,23\}$, $P(t)$ has $4$ distinct roots in $\overline{\F}_p$,
+at each of which $L_t(-t^2/5)$ vanishes to exact order $1$. Thus the
+Newton polygon over $\overline{\F}_p[[t-\alpha]]$ is a single segment
+of slope $-1/5$, forcing $L_t(x)$ to be irreducible over $\overline{\F}_p(t)$
+and every root of $P$ to be totally ramified of index $5$. Over
+$t=\infty$ ($s=1/t$), the scaled substitutions $x=s^3z$, $x=sz$,
+$x=s^{-1}+w$, and $x=z/s^2$ yield simple roots $z=-1$, $z=-1$,
+$w\in\{1,2\}$, and $z=-1$ at $s=0$, so $L_t$ splits into five distinct
+points in $\F_p((1/t))$ and $\infty$ is unramified and completely split.
+At any finite place $t=\beta$ with $P(\beta)\ne0$, integrality of $x$
+gives $5-1=4\le v_{t-\beta}(\operatorname{disc}_x L_t)=2v_{t-\beta}(Q)\le2$
+if $\beta$ were ramified (since $\operatorname{disc}(Q)=-23\not\equiv0\bmod p$),
+contradiction. Hence the smooth projective normalization $Y_p/\F_p$ of
+$L_t(x)=0$ is a $C_5$-Galois cover of $\mathbb{P}^1$ branched only at the $4$
+roots of $P$, so by Riemann--Hurwitz $2g(Y_p)-2=5(-2)+4\cdot4=6$ and
+$g(Y_p)=4$. Since $\sigma$ is defined over $\F_p$, twisting $Y_p/\mathbb{P}^1$
+by the Frobenius cocycle $\operatorname{Frob}_p\mapsto\sigma^{-1}$ gives
+a smooth projective curve $Y_p^{(\sigma)}/\F_p$ of genus $4$. Any
+point of $Y_p^{(\sigma)}(\F_p)$ whose base coordinate $t_0\in\F_p$ satisfies
+$P(t_0)Q(t_0)\ne0$ corresponds to a point in the smooth $5$-element fiber
+$L_{t_0}(x)=0$ on which $\operatorname{Frob}_p$ acts as the $5$-cycle
+$\sigma$, forcing $L_{t_0}(x)$ to be irreducible over $\F_p$. Above
+$\infty$ there are no points of $Y_p^{(\sigma)}(\F_p)$ because $\sigma$
+permutes the $5$ $\F_p$-rational branches transitively; above $P(t)=0$
+there are at most $4$, and above $Q(t)=0$ at most $3\cdot5=15$.
+By the Hasse--Weil bound,
+\[
+  \#Y_p^{(\sigma)}(\F_p)\ge p+1-8\sqrt{p}>19 \qquad (p\ge107),
+\]
+proving the claim and supplying an integer $t\ge0$ modulo $p$.
+
+For such $t\ge0$, $Q(t)\ge7>0$, and evaluating $L_t$ at $0$, $t+1$,
+$t+2$, and $t+3$ gives
+\[
+\begin{aligned}
+  L_t(0) &= 1, & L_t(t+1) &= Q(t) > 0, \\
+  L_t(t+2) &= -Q(t) < 0, & L_t(t+3) &= 2t^4+15t^3+45t^2+70t+49 > 0.
+\end{aligned}
+\]
+Thus $L_t$ has a negative root and at least two positive roots. Being
+irreducible modulo $p$, $L_t$ defines a $C_5$-Galois number field
+$F_t=\Q(\theta)$ of degree $5$, which is therefore totally real with
+$3$ negative and $2$ positive roots. Since $L_t(0)=1$, $u=-\theta\in U_{F_t}$
+is a norm-one unit with mixed signature vector $s(u)\in W_{\mathrm{even}}\setminus\{0\}$.
+Because $2$ is a primitive root modulo $5$, $\Phi_5(X)=X^4+X^3+X^2+X+1$
+is irreducible over $\F_2$, so $W_{\mathrm{even}}\simeq\F_{16}$ is a simple
+$\F_2[C_5]$-module and the conjugates of $u$ span all of $W_{\mathrm{even}}$.
+Finally, because $\overline{L}_t(x)\in\F_p[x]$ is irreducible of degree $5$,
+every prime $\mathfrak{p}\mid p$ of $\OO_{F_t}$ has residue degree at least $5$, so
+$p$ is inert with $\OO_{F_t}/p\OO_{F_t}\simeq\F_{p^5}$ and norm-one
+unit image of odd order dividing $(p^5-1)/(p-1)$. By the equivalence below,
+$U_{F_t}(p)$ detects $w_4(V)$ in $\Gamma(p)$.
 \end{proof}
 
 \medskip
@@ -928,8 +1029,10 @@ whenever $p=q$ or
  p^{q-1}&\not\equiv1\pmod{q^2} &&\text{if }k>0.
 \end{aligned}
 \]
-The base hypothesis holds for at least $302$ of the $335$ pairs
-$(q,d)$, including all $96$ with $d=1$.
+The base hypothesis holds for at least $314$ of the $335$ pairs
+$(q,d)$, including all $96$ with $d=1$ ($302$ by circular units and $12$
+further pairs resolved via PARI/GP narrow class groups; $14$ of the remaining
+pairs genuinely fail, leaving $7$ higher-degree pairs undetermined).
 
 \begin{proof}
 \emph{Propagation of signatures.}
@@ -1000,7 +1103,25 @@ signature
 The cyclic shifts of $c$ and the all-ones vector from $-1$
 have binary rank $d$ for $302$ pairs by
 \path{verify_signatures.py}. For $d=1$ the unit $-1$ alone
-suffices. The test leaves the other $33$ pairs undecided.
+suffices. The circular-unit test leaves $33$ pairs undecided.
+
+Using unconditional PARI/GP narrow class group certification without GRH
+(via \path{verify_torus_n5_and_cyclotomic.gp}), the four
+base fields $(q,d) = (163,3), (277,3), (349,3), (397,3)$ have
+$h=h^+=4$ and hence full unit signatures. In each of the $12$ pairs
+$(163,3^m)$ ($1\le m\le4$), $(277,3), (277,69), (349,3), (349,87)$,
+and $(397,3\ell)$ ($\ell\in\{1,3,11,33\}$), circular units already span
+the codimension-$2$ kernel of the norm map $N_{F_0/E_3}$ to the cubic
+subfield $E_3\subseteq F_0$, so adjoining the units of $E_3$ yields
+full signatures for all $12$ pairs ($314/335$). Conversely, the six
+minimal subfields $(29,7), (113,7), (197,7), (239,7), (463,7)$ (each
+with $h=1,h^+=8$) and $(491,7)$ (with $h=8,h^+=64$) strictly fail full
+signatures; because the norm to these subfields sends units of lifted
+constant signature to odd powers of those signatures, failure propagates
+to all $8$ odd-degree overfields $(197,49)$, $(239,119)$, $(463,21)$,
+$(463,77)$, $(463,231)$, $(491,35)$, $(491,49)$, $(491,245)$, settling $14$
+pairs as negative. Only the $7$ pairs $(311,31)$, $(311,155)$, $(337,21)$,
+$(373,31)$, $(373,93)$, $(421,15)$, $(421,105)$ remain open here.
 \end{proof}
 
 \medskip
@@ -1327,8 +1448,9 @@ involving the ordinary Bernoulli denominator. The character
 weights here make the cusp bound sharp. The comparison with a
 real torus tests a different question, the content of an integral
 class. We leave open the full period ideal at general conductor
-and whether every odd rank $n\ge3$ and odd prime $p$ admit a
-detecting torus in $\Gamma(p)$. The criterion concerns virtually
+and whether every odd rank $n\ge7$ and odd prime $p$ admit a
+detecting torus in $\Gamma(p)$; Theorem~\ref{thm:sign} resolves all
+odd primes in ranks $n=3$ and $n=5$. The criterion concerns virtually
 solvable subgroups only. We make no claim of priority for the formulas.
 
 \subsection*{Checks and proof boundaries}
@@ -1340,10 +1462,16 @@ stabilizations at eligible primes among $2,3,5,7,13,19$.
 An overlapping cubic calculation covers $2863$ primitive odd
 characters through conductor $175$. The script
 \path{verify_signatures.py} checks the cubic construction at $167$
-odd primes through $1000$ and the elementary $3$-power construction
-through degree $243$. It certifies the finite count of $302$ base
-signature ranks and checks the Frobenius criterion for all $335$
-pairs at $0\le k\le5$ and primes $p\le1000$ other than $q$.
+odd primes through $1000$, the Lehmer quintic family across all $168$
+primes through $1000$, and the elementary $3$-power construction
+through degree $243$ (including totally ramified $p=3$). It certifies
+the finite count of $302$ circular-unit base signature ranks and
+checks the Frobenius criterion for all $335$ pairs at $0\le k\le5$
+and primes $p\le1000$ other than $q$. The PARI/GP script
+\path{verify_torus_n5_and_cyclotomic.gp} independently verifies the
+symbolic $C_5$-identities, $P(t)$-ramification, $t=\infty$ splitting,
+and unconditional narrow class group certification (\texttt{bnfcertify})
+of $26$ of the $33$ circular-unit gaps ($12$ positive, $14$ negative).
 Passage to all layers uses \cite[Theorem~2]{IN} and the proof
 above. The two matrix calculations in Theorem~\ref{thm:lattice}
 are part of its proof. Paper~13 uses numerical path searches,
@@ -1361,6 +1489,9 @@ Japan. J. Math. \textbf{15} (2020), 311--379.
 N.~Bergeron, P.~Charollois and L.~E.~Garc\'ia,
 \href{https://arxiv.org/pdf/2301.09118#page=36}{Cocycles de groupe
 pour $\mathrm{GL}_n$ et arrangements d'hyperplans}, arXiv:2301.09118.
+\bibitem{BS}
+A.~Borel and J.-P.~Serre,
+\href{https://www.numdam.org/item/CMH_1973__48__436_0/}{Corners and arithmetic groups}, Comment. Math. Helv. \textbf{48} (1973), 436--491.
 \bibitem{Carlitz}
 L.~Carlitz,
 \href{https://doi.org/10.1515/crll.1959.202.174}{Arithmetic properties of generalized Bernoulli numbers}, J. Reine Angew. Math. \textbf{202} (1959), 174--182.

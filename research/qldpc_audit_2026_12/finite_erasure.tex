@@ -1,0 +1,93 @@
+\section{An explicit comparison at finite sizes}\label{sec:finite-p}
+
+The constants in Theorem~\ref{thm:codes} are not numerical.
+A different estimate gives a comparison starting at $D=4$.
+Set $B=\binom{D}{r}$ and $E_0=\binom{D}{2\lfloor r/2\rfloor}$.
+
+\begin{theorem}\label{thm:finite}
+For every even $D\ge4$ and $0<p\le\min(1/500,1/(10D))$,
+\[
+   \frac{P_{\rm centered}(p)}{P_{\rm cyclic}(p)}
+          <\frac{5.88+21p B}{0.995(1+E_0)}<1 .
+\]
+In this range the ratio is $O(p+1/B)$.
+\end{theorem}
+
+\begin{proof}
+Divide probabilities by $bp^D$. In the cyclic grid let
+$A=b(1+E_0)$. Conditional on a given minimum cycle being erased,
+a vertex-disjoint second minimum cycle costs at most $Ap^D$
+by the union bound. There are no chords of a minimum cycle,
+since a chord splits it into two shorter cycles, one necessarily
+nontrivial. Thus a different minimum cycle meeting it must
+use at least two consecutive edges outside the first cycle
+starting on it. There are at most $4D\cdot5$ such two-step paths.
+Counting outcomes with a unique erased minimum cycle gives
+\[
+  \frac{P_{\rm cyclic}(p)}{bp^D}
+        \ge(1+E_0)(1-20Dp^2-Ap^D)>0.995(1+E_0).
+\]
+Here $20Dp^2\le0.004$ and $Ap^D\le D^2(2/500)^D<0.001$.
+
+For the centered grid sum probabilities of erased simple
+nontrivial cycles. First take length $D+t<2D$. The base
+winding is zero, axial or diagonal, since a period
+$r(u,v)$ has $u,v$ of like parity. A zero base winding
+requires at least $D$ horizontal steps with the same sign in
+the transported frame. An axial winding requires at least
+$D$ steps in one signed base direction. In total there are
+six choices of signed direction. Mark $D$ such steps and allow
+any of six steps elsewhere. Counting from $m$ starting vertices
+and dividing by at least $2D$ for roots and orientations bounds
+the combined normalized sum by
+\[
+       3\sum_{t\ge0}\binom{D+t}t(6p)^t
+                  =3(1-6p)^{-D-1}<5.60.
+\]
+Indeed $6p(D+1)/(1-6p)\le0.612/0.988<0.62$.
+
+For each of the four diagonal periods let the base word
+have length $D+2s$ and let $h$ steps be horizontal.
+Reflection has no fixed vertex, so $h\ge1$. Given the
+rooted projected word with signed horizontal steps inserted,
+the closing condition $2x=\mathrm{constant}\bmod D$ allows
+at most two fiber starts. For a given base start the number
+of base words is exactly
+\[
+           \binom{D+2s}{s}\binom{D+2s}{r+s}
+                         \le B(8D)^s/s! .
+\]
+Indeed in coordinates $i+j,i-j$ each base step chooses two
+signs independently. The final displacements have absolute
+values $D,0$ in some order. For the bound use $D+2s<2D$ and
+the fact that the central coefficient grows by at most four
+per pair of steps. Horizontal letters contribute at most
+$(4D)^h/h!$ choices of locations and signs. Summing after
+division by $2D$ as before gives at most
+\[
+       \frac{4B}{D}\exp(8Dp^2)(\exp(4Dp)-1)<21pB,
+\]
+using $Dp^2\le1/5000$ and $0<4Dp\le0.4$.
+
+For lengths $l\ge2D$ there are at most
+$6m5^{l-1}/(2l)$ simple cycles by nonbacktracking walks.
+Their normalized sum is at most
+$0.3(25p)^D/(1-5p)<0.000002$.
+
+Finally join edges sharing a face. Each component of a
+cocycle support is a cocycle, so an X failure contains a
+connected set of $b$ erased edges. There are at most
+$3m\binom{12b}{b-1}\le 3m\,33^b$ such sets. From a root,
+record the discovery of new vertices of the set in a
+breadth-first traversal with twelve ordered neighbor slots
+per vertex, padding unused slots with zeros. For $D\ge6$ the
+normalized bound is at most
+\[
+           3D\big[500(33/500)^{D/2}\big]^D<0.001,
+\]
+as the bracket is below $0.144$ at six and decreases. At
+$D=4$ the bound $\binom{96}{8}(1/500)^4/8<0.266$ suffices.
+Adding proves the first inequality. The second follows at
+$D=4$ by substitution, and for $D\ge6$ from $B\ge20$ and
+$E_0\ge3B/4$.
+\end{proof}

@@ -1,0 +1,773 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Nm}{N}
+\title{Squarefree values of binary forms\\with factors of degree at most nine}
+\author{A companion to Paper 08\\
+\small Mihai Cvasnievschi, project director\\
+\small Mathematical derivation and verification assisted by OpenAI models}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a direct squarefree sieve for binary forms with irreducible
+factors of degree at most nine. We save a power in the box count
+and in the number of distinct squarefree values of bounded absolute
+value. For a prime $p$ with $p^2\mid F(s,t)$ we factor a linear form
+over a root field. Two projective heights then control opposite ends
+of the range of $p$. A valuation of rank $h$ forces degree at least
+$2^{h-1}$ in one projection of an $h$-dimensional subvariety.
+For septics we combine this with the action of a seven-cycle, gonality
+and integral log-concavity of multidegrees. In degree eight the
+prime ideal above $p$ forces a separate zero for each coordinate.
+The extremal low-degree sections yield covers of the projective
+line with prescribed branch values. Their rational images can
+be removed before counting. For nonics the last branch value can
+move. We show that its parameter curve is connected of genus
+$544\,321$, so Faltings' theorem gives finiteness even then. Simultaneous coordinate projections bring
+the higher-dimensional estimates down to divisor classes.
+For varying sextics we obtain a uniform estimate by counting ideals
+with a short element. The argument is independent of $abc$ and of
+truncated height inequalities.
+\end{abstract}
+
+\section{The counting problem}
+
+For a nonzero binary form $F\in\Z[s,t]$ put
+\[
+ \rho_F(n)=\#\{(s,t)\bmod n:F(s,t)\equiv0\bmod n\},
+ \qquad \lambda_F=\prod_p(1-\rho_F(p^2)/p^4).
+\]
+We allow negative squarefree integers and exclude zero. The variables
+range over all integer pairs, since a squarefree value already forces
+primitivity in degree at least two.
+
+\begin{theorem}\label{thm:binary-density}
+Suppose $F$ has degree $d\ge4$, nonzero discriminant and all
+irreducible factors over $\Q$ of degree at most nine.
+Take $\sigma=1/10$ if
+all factors have degree at most six and $\sigma=1/1000$ otherwise.
+Then
+\[
+ \#\{1\le s,t\le W:F(s,t)\text{ squarefree}\}
+     =\lambda_F W^2+O_F(W^{2-\sigma}).
+\]
+For $Z\ge2$ the number of distinct squarefree integers $n$ with
+$|n|\le Z$ represented by $F$ on $\Z^2$ is
+\[
+              c_F Z^{2/d}+O_F(Z^{(2-\sigma/2)/d}).
+\]
+The two leading constants are positive if and only if no prime
+square divides every value. Formula~\eqref{eq:distinct-constant}
+gives $c_F$ in terms of local densities, the real area and rational
+automorphisms of $F$.
+\end{theorem}
+
+For example, take $s^7-2t^7$, $s^8+2st^7+2t^8$, $s^8-2t^8$
+or $s^9-2t^9$. All are Eisenstein at two and take the value one at $(1,0)$.
+The last octic splits over $\Q(\sqrt[8]2,\zeta_8)$, of degree
+dividing $32$, so its group contains no seven-cycle.
+The hypothesis applies factor by factor. It therefore also gives simultaneous squarefreeness
+for products of coprime forms, with the additional requirement that
+the values of different factors be pairwise coprime.
+
+\paragraph{Comparison.}
+Helfgott~\cite[Theorem~5.2]{H1} treats binary forms through degree
+six. For an irreducible sextic the error in
+\cite[Proposition~7.7]{H2} saves a power of the logarithm.
+In the range of Xiao~\cite[Theorem~1.1]{Xiao} and
+Stewart--Xiao~\cite[(1.4) and Theorems~1.1--1.2]{SX}, the condition
+on the excluded power $k$ at largest factor degree seven or eight is the
+strict inequality $k>2$. Those ranges also exclude $k=2$ in
+degree nine. Granville~\cite[Theorem~2]{Granville}
+gives a route to the density via $abc$. Here we estimate the
+large-square contribution directly. The proof borrows the adaptive
+choice of primes from the univariate argument of OpenAI~\cite{OAI}.
+The projective version below permits the choice of a different
+polarization on each successive subvariety.
+
+\paragraph{The point at which the sieve needs geometry.}
+At a prime of good reduction the primitive solutions of
+$p^2\mid F(s,t)$ lie in a bounded number of projective classes
+modulo $p^2$. The angular separation in each class gives a bound
+$O_d(1+W^2/p^2)$. The constant term makes this too costly to sum
+over $p$ near and above $W^2$. We use the following estimate in
+this range. It includes a uniform version for families of sextics.
+
+\begin{theorem}\label{thm:binary-tail}
+Let $F$ be irreducible over $\Q$ of degree $d\in\{6,7,8,9\}$. Let $H$
+be the maximum absolute coefficient, let $a=F(1,0)$ and let
+$D$ be the absolute discriminant of the field generated by a root
+of $F(x,1)$. For $W\ge 2$ let $\mathcal T_F(W,Q)$ count primitive
+pairs of maximum norm at most $W$ with $p^2\mid F(s,t)$ for some
+prime $p\ge Q$ not dividing $a\disc F$. Then
+\begin{align}
+ d=6,\quad W^{19/10}\le Q\le W^2:\quad
+ \mathcal T_F(W,Q)&\ll_\epsilon
+ (WH)^\epsilon D^{1/2}
+ \left(W H^{1/6} Q^{-1/3}\right)^{5.152},\label{eq:six-tail}\\
+ d=7,\quad Q=W^{2-1/1000}:\quad
+ \mathcal T_F(W,Q)&\ll_F W^{2-1/500},\label{eq:seven-tail}\\
+ d=8,\quad Q=W^{2-1/1000}:\quad
+ \mathcal T_F(W,Q)&\ll_F W^{2-1/500},\label{eq:oct-tail}\\
+ d=9,\quad Q=W^{2-1/1000}:\quad
+ \mathcal T_F(W,Q)&\ll_F W^{2-1/500}.\label{eq:nonic-tail}
+\end{align}
+\end{theorem}
+
+For a fixed sextic the right side of~\eqref{eq:six-tail} with
+$Q=W^{19/10}$ is $O_F(W^{1.89})$. In a family the distinction between
+$D$ and the polynomial discriminant matters. The companion
+\emph{Cubic fields that split a prescribed torsor and raise the
+rank of its Jacobian} uses the field of a point of tangency to
+control $D$. Theorem~\ref{thm:refined-sextic} at the end of
+this paper improves the estimate in that application.
+
+\section{From one prime square to two projective points}
+
+
+Let $F$ be irreducible over $\Q$ of degree $4\le d\le9$, with
+the notation of Theorem~\ref{thm:binary-tail}. Write $k=\Q(\theta)$ with
+$F(\theta,1)=0$. We work over all embeddings of $k$, counting
+complex conjugates separately. Choose just one prime $p\ge Q$ with
+$p\nmid a\disc F$ and $p^2\mid F(s,t)$ for each eligible primitive
+pair up to simultaneous sign,
+and put $P\le p<2P$ in dyadic intervals starting at $Q$. Assume
+$Q\ge W^{19/10}$ and $W$ sufficiently large. Always
+$P\ll_d W^{d/2} H^{1/2}$.
+
+\begin{lemma}\label{lem:height-transfer}
+The chosen pairs in each interval can be separated into
+$O_{d,\epsilon}(D^{1/2}(WH)^\epsilon)$ sets. In each set they
+give rational projective points $([\alpha],[\beta])$ in
+$\PP^{d-1}\times\PP^{d-1}$ with heights
+\begin{equation}\label{eq:heights}
+      H([\alpha])\ll_d P^{1/d},\qquad
+      H([\beta])\ll_d W H^{1/d}P^{-2/d}.
+\end{equation}
+In coordinates over $\overline{\Q}$ obtained by fixed linear
+changes in the two factors within this set, the points have no
+zero coordinate and satisfy
+\begin{equation}\label{eq:torus}
+           [x_i^2 y_i]_{i=1}^d=[s-\theta_i t]_{i=1}^d ,
+\end{equation}
+where $\theta_i$ run over the conjugates of $\theta$. The new
+coordinates are permuted by Galois as the roots. In this set
+each $[s:t]$ and each $[\alpha]$ occurs at most once.
+\end{lemma}
+\begin{proof}
+Put $\mathfrak i=(a,a\theta)$. The element $a\theta$ is integral
+by the monic equation obtained from $a^{d-1}F(X/a,1)$. Two
+bounds we need are
+\[
+  \Nm\mathfrak i\ge |a|^{d-1},\qquad
+  \prod_i R_i\le \sqrt{d+1}\,H |a|^{d-1},
+  \qquad R_i=|a|\max(1,|\theta_i|).
+\]
+For the first, the exponent of a rational prime $\ell$ in
+$\Nm\mathfrak i$ is
+$d v_\ell(a)+\sum_i\min(0,v_\ell(\theta_i))$, using all embeddings
+into $\overline{\Q}_\ell$ and $v_\ell(\ell)=1$. By multiplicativity
+of the Gauss norm this is $(d-1)v_\ell(a)$ plus the valuation of
+the content of $F$. For the second, apply Jensen's inequality
+and Parseval to the Mahler measure of $F(X,1)$.
+
+We also have $D\le|\disc F|\ll_d H^{2d-2}$.
+Indeed write $F(X,1)=\sum_{j=0}^d a_jX^{d-j}$. The elements
+$1$ and $\xi_i=\sum_{j=0}^{i-1}a_j\theta^{i-j}$ for $1\le i<d$
+are independent algebraic integers. At places with $|\theta|>1$
+use $\xi_i=-\sum_{j=i}^d a_j\theta^{i-j}$. Their lattice has
+discriminant $\disc F$ by triangular change of basis.
+
+Since $p\nmid a\disc F$, primitivity forces $p\nmid t$.
+The simple root $s/t\bmod p$ selects a degree-one prime
+$\mathfrak p$ of $k$ at which $a(s-\theta t)$ has valuation
+at least two. This follows by lifting the root modulo $p^2$ in
+the \'etale algebra over $\Z_p$.
+Choose $0\ne\alpha\in\mathfrak p$ with
+$\max_i|\alpha_i|\ll_d (p\sqrt D)^{1/d}$ by Minkowski's theorem.
+Here subscripts indicate embeddings. Set
+\[
+       (\alpha)=\mathfrak p\mathfrak m,\qquad
+       \beta=\frac{a(s-\theta t)}{\alpha^2}.
+\]
+Then $\Nm\mathfrak m\ll_d\sqrt D$ and
+$\beta\in\mathfrak i\mathfrak m^{-2}$ since
+$\mathfrak p$ is coprime to $\mathfrak i$.
+The number of possible integral ideals $\mathfrak m$ is
+$O_{d,\epsilon}(D^{1/2+\epsilon})$, by comparison of ideal
+counts with the coefficients of $\zeta(s)^d$. Fix such an ideal.
+If two first factors are rationally proportional, the ratio
+of their ideal norms $p'/p$ is a $d$-th power in $\Q$.
+Consequently $p=p'$, the ratio of the elements is $\pm1$, and
+the two selected prime ideals agree. The two primitive pairs then
+have determinant divisible by $p^2>2W^2$, hence the same direction.
+
+Partition further by $A_i\le|\alpha_i|<2A_i$ with dyadic $A_i$,
+equal for complex conjugates. The maximum bound and
+$|\Nm_{k/\Q}\alpha|\ge1$ cost $O_d((1+\log(WH))^d)$ choices.
+Now $\prod_i A_i\asymp_d P\Nm\mathfrak m$. In the real Minkowski
+spaces we use the norms in the second column of the table below.
+\[
+ \begin{array}{c|c|c|c}
+  \text{lattice}&\text{norm of }z&\text{first minimum at least, up to constants}
+              &\text{selected norm}\\\hline
+  \mathfrak m&\max_i |z_i|/A_i&P^{-1/d}&O(1)\\
+  \mathfrak i\mathfrak m^{-2}&\max_i |z_i|A_i^2/R_i
+       &(P^2/H)^{1/d}&O(W)
+ \end{array}
+\]
+The lower bounds follow by taking the product over embeddings.
+A nonzero element of a fractional ideal has absolute norm at least
+the ideal norm. In the second row the resulting product is at least
+\[
+       \frac{\Nm\mathfrak i}{(\Nm\mathfrak m)^2}
+       \frac{(\prod_i A_i)^2}{\prod_i R_i}\gg_d P^2/H.
+\]
+The upper bounds follow from the definitions.
+
+In each scaled lattice choose independent vectors realizing the
+successive minima $\lambda_1,\ldots,\lambda_d$. They have bounded
+index by Minkowski's second theorem, since their determinant is
+$O_d(\prod_i\lambda_i)$ and the covolume is comparable to this
+product. Cramer's rule gives coordinates $O_d(\|z\|/\lambda_1)$
+with denominators dividing that index. Thus the rational
+projective heights in these bases satisfy~\eqref{eq:heights}.
+The bases consist of elements of $k$ before scaling, so passage
+to the embedding coordinates $x_i=\alpha_i$, $y_i=\beta_i$ gives
+exactly~\eqref{eq:torus} with the asserted Galois action.
+\end{proof}
+
+\section{Projective counting}
+\input{adaptive_projective}
+
+\section{The geometry of the two projections}
+\label{sec:geometry}
+
+Write $V$ for the closure in the product of projective spaces
+of the torus locus
+\[
+                     [x_i^2y_i]_i=[S-\theta_iT]_i.
+\]
+The right hand side describes a line. Each variety obtained from
+Lemma~\ref{lem:height-transfer} is a rational model of $V$ since
+the equations are invariant as a system under the permutation
+of embeddings. On this locus the direction $[S:T]$ is uniquely
+determined. Throughout we consider geometrically integral
+subvarieties $A\subseteq V$ meeting the coordinate torus, since
+all chosen points lie there. We may assume that both $[S:T]$
+and the first projection vary on $A$. Otherwise there is at
+most one chosen point on $A$ by that lemma.
+
+For $h=\dim A$ put
+\[
+ b_j=H_1^j H_2^{h-j}\cdot A,\qquad
+ D_b(u)=\sum_{j=0}^h\binom hj b_j u^j(1-u)^{h-j}.
+\]
+The $b_j$ are nonnegative integers. They have no internal zeros
+and $b_j^2\ge b_{j-1}b_{j+1}$ by the intersection inequalities
+of Khovanskii and Teissier, in the multidegree form of
+\cite[Theorem~21]{Huh}. In particular lower bounds at two indices
+propagate towards the middle, with rounding up at every step.
+
+\subsection{The ambient variety and the second projection}
+\label{sec:second}
+
+The $d-2$ equations of bidegree $(2,1)$ cutting out $V$
+form a complete intersection. Indeed on the torus $x$ and
+$[S:T]$ are free on an open set and determine $y$, giving a
+smooth irreducible locus of dimension $d$. When the product
+vector is nonzero at most one coordinate can vanish. If it
+vanishes, the parameter is fixed, and the other coordinates of
+$y$ are determined up to common scale by the other $x_i$.
+The dimension is at most $d-1$. When every product vanishes the
+supports are disjoint, giving dimension at most $d-2$.
+Thus there is only one component of the expected dimension and
+it has multiplicity one. The cycle class is $(2H_1+H_2)^{d-2}$,
+so for $h=d$ we have
+\begin{equation}\label{eq:top}
+ b_0=b_d=0,\qquad b_j=\binom{d-2}{j-1}2^{d-1-j}
+                       \quad (1\le j<d).
+\end{equation}
+
+Over any $y$ with no zero coordinate the fibre is an integral
+curve of degree $2^{d-2}$. Over $\C$, scale the $x_i$ by square
+roots of $y_i$. This gives the inverse image of the line
+$[S-\theta_iT]_i$ by coordinatewise squaring. Its generic fibre
+over the line is a field, since the $d-1$ ratios
+$(S-\theta_iT)/(S-\theta_dT)$ are independent modulo squares
+by their distinct simple zeros. The squaring map is finite flat,
+so the whole curve is integral, and its degree follows from
+the $d-2$ quadrics.
+
+
+Consequently if the second projection on $A$ has positive-dimensional
+generic fibre, then its image $Y$ has dimension $h-1$ and
+\begin{equation}\label{eq:positive}
+     b_0=0,\qquad b_1=2^{d-2}\deg Y .
+\end{equation}
+For $h\ge2$ we also have $b_{h-1}\ge1$, since the first projection
+has fibres of dimension at most one over the torus. Indeed if
+that image has dimension $h-1$, its generic fibre is a line.
+If it has dimension $h$, cut the first image by $h-1$ general
+hyperplanes. The resulting mixed number is positive by log-concavity
+and $b_1>0$, $b_h>0$.
+
+Suppose further that $Y$ is linear, $h\ge2$, and the $y_i$ on
+$Y$ are pairwise nonproportional. A general line in $Y$ meets
+the coordinate hyperplanes in distinct points. Restrict over it
+by $h-2$ general hyperplanes of the second factor. Over that line
+the $d-2$ equations still give a complete intersection of the
+expected dimension two with one top component. Indeed each
+fibre with a single $y_i=0$ has dimension one, since the parameter
+is then fixed and only $x_i$ remains free up to finitely many
+choices on the other coordinates. The zero-product locus there
+is a point. The component dominating the line is generically
+reduced by the description on the torus. It belongs to the cut of
+$A$ since $A$ contains the full fibres over a dense open in $Y$.
+Thus intersecting with $H_1^2$ gives
+\begin{equation}\label{eq:second-mixed}
+                 b_2\ge (d-2)2^{d-3}.
+\end{equation}
+We use this only for linear $Y$ defined over $\Q$ with $h>d/2$.
+In that case proportionality classes of the restricted $y_i$ have
+equal size by transitivity, and any size greater than one would give
+a span of dimension at most $d/2<h$.
+
+\begin{lemma}[Valuation bound]\label{lem:valuation}
+If the second projection is generically finite on $A$, then
+\[
+                        b_0\ge 2^{h-1}.
+\]
+\end{lemma}
+\begin{proof}
+Choose $h$ algebraically independent ratios $y_i/y_0$, relabelling
+the indices from zero for this proof. They exist since these ratios
+generate the image function field. The extension of
+$\C(y_1/y_0,\ldots,y_h/y_0)$ to $\C(A)$ has degree at most $b_0$.
+Indeed its degree counts the isolated solutions over a general point
+of the coordinate projection, with the generic multiplicity of the
+map to the image. Intersecting the image with these $h$ linear
+equations gives at most its degree in isolated solutions by
+B\'ezout, even with a base locus.
+
+Use the monomial valuation on this rational subfield taking the
+ratios to the standard basis vectors in $\Gamma=\Z^h$ ordered
+lexicographically. Extend it to $\C(A)$, with value group $\Gamma'$.
+For existence one may take a valuation ring of the extension
+dominating the original valuation ring. The index $[\Gamma':\Gamma]$
+is at most the field degree, since elements with values in distinct
+cosets are linearly independent over the subfield.
+
+Among the $h+1$ values of $S-\theta_i T$, all except at most one
+are equal to $\min(v(S),v(T))$. This uses the distinct residues of
+the constants $\theta_i$ and a common choice of representatives.
+For any two of the ordinary indices the value of $y_i/y_j$ is
+therefore in $2\Gamma'$ by the product equations.
+Taking differences from one ordinary index in the affine basis
+$0,e_1,\ldots,e_h$ gives at least $h-1$ independent directions
+in $\Gamma/2\Gamma$. The halves of the
+differences generate at least $2^{h-1}$ cosets in $\Gamma'/\Gamma$,
+as required.
+\end{proof}
+
+\input{projective_linear_images}
+
+For $d\ge6$ and $h=1$ we have $b_0\ge2$ whenever the second
+projection is generically finite. Indeed $b_0=1$ would make it
+birational onto a line, forcing $x$ to be constant by the line
+argument in the proof of Lemma~\ref{lem:quadric-image}.
+
+The geometric bound can fail for $d=4$. Over $\C$ take the
+elliptic double cover of $\PP^1$ branched at the four $\theta_i$,
+with a ramification point as origin. Tripling descends modulo
+sign to a map $[u:v]\mapsto[S:T]$ of degree nine. Above each
+$\theta_i$ it has one simple preimage $\theta_i$ and four double
+preimages, since tripling fixes the two-torsion and its eight
+other preimages of each such point occur in opposite pairs.
+Thus $S-\theta_i T=(u-\theta_i v)x_i^2$ for quartics $x_i$.
+Taking $y_i=u-\theta_i v$ gives $b_0=1$ with $x$ varying, since
+constant $x$ would give a map of degree one.
+
+\input{septic_images}
+\input{octic_general}
+\input{nonic_covers}
+\subsection{Divisor classes in degree nine}
+\input{nonic_divisor}
+\input{nonic_images}
+
+\section{Balancing the heights}
+\label{sec:balance}
+
+\subsection{Sextics}
+
+We apply Proposition~\ref{prop:adaptive-projective} with
+$M=C_1 W H^{1/6} Q^{-1/3}$ for a sufficiently large absolute
+constant $C_1$. For every $0\le u\le1/2$, the bounds
+\eqref{eq:heights} imply
+\[
+          H([\alpha])^u H([\beta])^{1-u}\le M .
+\]
+Indeed the exponent $(3u-2)/6$ of $P$ is negative. At $P=Q$ the
+upper bound $Q^{1/6}$ for the first factor, up to constants, is
+at most $W H^{1/6}Q^{-1/3}$ since $Q\le W^2$. Both heights are
+at most $M^{O(1)}$ by the bounds on $P$.
+
+In increasing order of dimension we use the thresholds
+\[
+       (\delta_1,\ldots,\delta_6)
+          =(1,1.061,0.840,0.750,0.720,0.720).
+\]
+For a generically finite second projection take $u=0$.
+The inequalities $\delta_h^h b_0\ge(1+1/h)^h$ follow from
+$b_0\ge\max(2,2^{h-1})$. Otherwise the following table supplies
+lower bounds for $D_b(u)$ from
+\eqref{eq:top}--\eqref{eq:second-mixed}. Blank entries
+in the conditions impose no restriction on the image degree.
+\[
+\begin{array}{c|c|c|l}
+ h&\deg Y&u&\text{lower bound}\\\hline
+ 1,2,3& &1/2&16h/2^h\\
+ 4&\ge2&1/2&32\cdot4/16\\
+ 4&1&1/2&(16\cdot4+32\cdot6)/16\\
+ 5&\ge2&1/5&32(4/5)^4\\
+ 5&1&2/5&80(2/5)(3/5)^4+320(2/5)^2(3/5)^3\\
+ 6&&1/2&1182/64
+\end{array}
+\]
+In each row $\delta_h^h D_b(u)\ge(1+1/h)^h$. These finite choices
+give $\sum E_h=5.152$. Apply the proposition to each set in
+Lemma~\ref{lem:height-transfer} and sum over the dyadic intervals.
+As $D\ll H^{10}$, the small powers and logarithms can be absorbed
+in $(WH)^\epsilon$. This proves~\eqref{eq:six-tail}.
+
+\subsection{Septics}
+
+Here $F$ is fixed. Take $M=C_F W^{1/7}$, with $C_F$ sufficiently
+large. In the interval
+\[
+ W^{i/1000}\le p<W^{(i+1)/1000},\qquad 1999\le i\le3499,
+\]
+use the two height exponents $a_i=(i+1)/1000$ and
+$b_i'=(7000-2i)/1000$ respectively, with
+$w(u,1-u)=a_i u+b_i'(1-u)$. The final interval may be extended
+up to a fixed multiple of $W^{7/2}$ by the choice of $C_F$.
+One can split the dyadic intervals at these endpoints.
+
+We specify the lower tuples used to check
+\eqref{eq:adaptive-degree}. For $h=7$ take~\eqref{eq:top}.
+For $h=1$ take $(3,1)$, $(2,2)$ or $(0,32)$, according to
+Proposition~\ref{prop:septic-images}, the line argument and
+\eqref{eq:positive}. For $2\le h\le6$ put $k_h=\max(3,2^{h-1})$.
+The following rows list lower constraints on the $b_j$.
+Repeated constraints at one index mean take the maximum.
+\[
+\begin{array}{l|l}
+  \text{case}&\text{lower constraints}\\\hline
+ b_0>0,\ b_h\ge2& b_0\ge k_h,\ b_h\ge2\\
+ b_0>0,\ b_h=1& b_0\ge k_h,\ b_{h-1}\ge10,\ b_h\ge1\\
+ b_0>0,\ b_h=0,\ b_{h-1}\le5&
+      b_0\ge k_h,\ b_{h-2}\ge8,\ b_{h-1}\ge1\\
+ b_0>0,\ b_h=0,\ b_{h-1}\ge6&
+      b_0\ge k_h,\ b_{h-2}\ge4,\ b_{h-1}\ge6\\
+ b_0=0,\ h\le5& b_1\ge32,\ b_{h-1}\ge1\\
+ b_0=0,\ h=6,\ \deg Y=1& b_1\ge32,\ b_2\ge80,\ b_5\ge1\\
+ b_0=0,\ h=6,\ \deg Y\ge2& b_1\ge64,\ b_5\ge1
+\end{array}
+\]
+The bound at $b_0>0$ combines Lemmas~\ref{lem:valuation}
+and~\ref{lem:quadric-image}. The other entries follow from
+Proposition~\ref{prop:septic-images} and
+\eqref{eq:positive}--\eqref{eq:second-mixed}.
+
+Set unspecified entries to zero and every intermediate zero
+between positive entries to one. In increasing order of $j$, repeat
+\[
+             b_j\leftarrow
+             \max(b_j,\lceil\sqrt{b_{j-1}b_{j+1}}\rceil)
+\]
+until unchanged. Each replacement preserves a lower bound by
+log-concavity. For example, the first row in dimension six gives
+$(32,23,16,11,7,4,2)$. Integrality is important here.
+
+\paragraph{Finite calculation.}
+For each resulting tuple $b$ and $0\le j\le40$ with
+$D_b(j/40)>0$, let $m_{bj}$ be the least positive integer satisfying
+\[
+        (hm_{bj})^h\,40^hD_b(j/40)
+          \ \ge\ (10^6(h+1)40)^h .
+\]
+Only integers occur, including in $40^hD_b(j/40)$.
+With the maximum over tuples in dimension $h$, take
+\[
+         \delta_h=\frac{\max_b\min_j
+          \{m_{bj}((i+1)j+(7000-2i)(40-j))\}}{40\cdot10^9}.
+\]
+This choice rounds up the required thresholds and allows a different
+$j$ for each type. The following pseudocode gives the entire remaining
+check, with $m_{bj}$ computed once by integer bisection.
+\begin{verbatim}
+largest = 0
+for i = 1999,...,3499:
+    last = total = 0
+    for h = 7,6,...,1:
+        last = max(last, numerator(i,h))
+        total = total + last
+    largest = max(largest,total)
+\end{verbatim}
+Here \texttt{numerator} is the integer maximum of minima in
+the preceding display. The maximum occurs at $i=2047$.
+The seven running maxima in order are
+\[
+ \begin{gathered}
+  64856281266,\ 76012516104,\ 78931232276,\ 79921196812,\\
+  86153960136,\ 86510959110,\ 86510959110.
+ \end{gathered}
+\]
+Thus $\sum_h E_h\le558897104814/40000000000<13.98$.
+The script \path{verify_binary_forms.py} implements this check.
+As a second calculation, \path{check_binary_thresholds.py} uses
+integer Newton iteration for the roots and forms the lower
+envelope of the affine functions of $i$ for each tuple.
+Between successive changes of minimizing weight all the tuple
+costs are affine. Each running maximum is convex there, as is
+their sum. The endpoints of the resulting $604$ intervals in
+$[1999,3499]$ give a continuous upper bound
+$1376237880250569/98496687500000<13.98$. Checking the adjacent
+integers reproduces the discrete maximum above.
+
+Proposition~\ref{prop:adaptive-projective} and
+Lemma~\ref{lem:height-transfer} give $O_{F,\epsilon}(W^{13.98/7+\epsilon})$
+after summation. Since $13.98/7<2-1/500$, this proves
+\eqref{eq:seven-tail}.
+
+
+As a sensitivity check, keep only $b_0\ge2$ in place of
+$b_0\ge3$ for surfaces, retaining the curve and first projection
+bounds. On replacing the prime mesh $1/1000$ by $1/10000$, the
+corresponding maximum is $5597809249968/400000000000<13.995$.
+Thus even these weaker constraints give a power saving for the
+large primes, though smaller than the one in~\eqref{eq:seven-tail}.
+
+\input{octic_general_thresholds}
+\input{nonic_thresholds}
+
+\section{The squarefree sieve}
+\label{sec:sieve}
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary-density}, box count]
+We prove the count for a region $\mathcal R\subset[-W,W]^2$
+with boundary consisting of a bounded number of rectifiable arcs
+of total length $O_F(W)$. Allow a fixed bounded weight $w$ on
+integer pairs of period $m$ in both variables. The main term is
+$\lambda_F(w)\operatorname{area}(\mathcal R)$, where
+\[
+  \lambda_F(w)=
+  \sum_{r\ge1}\frac{\mu(r)}{l_r^2}
+       \sum_{\substack{v\bmod l_r\\ r^2\mid F(v)}} w(v),
+       \qquad l_r=\operatorname{lcm}(m,r^2).
+\]
+Here $\mu$ denotes the M\"obius function. The implied constants
+can also depend on $w,m$ and the boundary bounds.
+
+At every prime outside a fixed finite set the primitive roots
+modulo $p^2$ lie in at most $d$ projective classes by simple
+lifting. The solutions divisible by $p$ give another $p^2$ pairs.
+Hence $\rho_F(r^2)\ll_{F,\epsilon}r^{2+\epsilon}$ for squarefree
+$r$, by the Chinese remainder theorem. The series converges
+absolutely and gives the stated Euler product for $w=1$.
+
+Put $L=W^{1/4}$. First exclude only prime squares with $p\le L$.
+For $F(v)\ne0$ replace the indicator by
+$\sum_{r\le L,\ r^2\mid F(v)}\mu(r)$. The expressions agree
+unless the product of the offending primes exceeds $L$. In
+that case a partial product gives a squarefree $L<r\le L^2$
+with $r^2\mid F(v)$. As $r^2\le W$, the total number of these
+pairs is
+\[
+        \ll_{F,\epsilon} W^2\sum_{r>L}r^{-2+\epsilon}.
+\]
+Each discrepancy is $O_{F,\epsilon}(W^\epsilon)$ by the divisor
+bound. The excluded zeros of $F$ cost $O_F(WL)$ in the truncated
+sum, since they lie on finitely many lines.
+
+For each residue class modulo $l_r$ the lattice count differs
+from $\operatorname{area}(\mathcal R)/l_r^2$ by $O_F(1+W/l_r)$,
+by covering the boundary with squares of side $l_r$. Summing
+over the $O_{F,m,\epsilon}(r^{2+\epsilon})$ classes and extending
+the main term to infinity costs
+\[
+       O_{F,w,m,\epsilon}\big(W L^{1+\epsilon}
+                      + L^{3+\epsilon}+W^2 L^{-1+\epsilon}\big).
+\]
+Thus all the errors so far are $O_{F,w,m,\epsilon}(W^{7/4+\epsilon})$
+after rescaling $\epsilon$.
+
+We may now charge each pair spoiled by a larger prime square just
+once. For primitive vectors, the count for $L<p<W^{2-\sigma}$
+is bounded by a constant times
+\[
+             \sum_{L<p<W^{2-\sigma}}(1+W^2/p^2)
+                   \ll_F W^{2-\sigma}.
+\]
+Indeed two distinct directions in any one projective class have
+determinant of absolute value at least $p^2$, hence angular distance
+at least $p^2/(2W^2)$ modulo $\pi$. Each direction contributes
+at most two primitive vectors.
+
+For $p\ge W^{2-\sigma}$ and $W$ large, the resultants of the
+distinct irreducible factors and the content of $F$ exclude shared
+prime factors at primitive pairs. Thus $p^2$ divides one factor.
+Degrees at most three are impossible by size for nonzero values.
+For degrees six through nine use Theorem~\ref{thm:binary-tail},
+enlarging the range down to $W^{19/10}$ in the sextic case.
+
+For a factor of degree $r=4$ or $5$, use
+Lemma~\ref{lem:height-transfer} with $P\ge W^{19/10}$. In
+each set the number of second coordinates is
+$O_F(W^r/P^2)$ by counting primitive representatives. For each
+of them the first coordinate lies on the integral curve of
+degree $2^{r-2}$ described in Section~\ref{sec:second}.
+Proposition~\ref{prop:adaptive-projective} with $(u,v)=(1,0)$,
+$w(1,0)=1$, $M\asymp_F P^{1/r}$ and
+$\delta_1=2/2^{r-2}$ bounds the count on this fibre by
+$O_{F,\epsilon}(P^{2/(r2^{r-2})+\epsilon})$. The higher thresholds
+can be arbitrarily small, since the fibre has dimension one.
+The second height is polynomial in $M$. Multiplying and summing
+over dyadic intervals gives $O_F(W^{3/2})$ for both degrees.
+
+Finally write a nonprimitive vector as $g v$ with $v$ primitive,
+$g>1$. Those with $g>L$ cost $O(W^2/L)$ in total. For $g\le L$
+a prime $p>L$ must already spoil $v$, and $L\ge(W/g)^{1/4}$.
+Thus the primitive bound sums to $O_F(W^{2-\sigma})$ by convergence
+of $\sum_g g^{-(2-\sigma)}$. This proves the weighted estimate.
+The unweighted constant is positive exactly when no Euler factor
+vanishes, by absolute convergence.
+\end{proof}
+
+\subsection{Distinct values}
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary-density}, value count]
+Let $G=\{M\in\mathrm{GL}_2(\Q): F\circ M=F\}$. This is finite
+since the projective action permutes at least three distinct
+roots, and only finitely many scalars preserve $F$. Put
+\[
+             w(v)=\frac{1}{\#\{M\in G:Mv\in\Z^2\}} .
+\]
+This is periodic modulo a common denominator of $G$. On the
+integer part of each rational orbit with trivial stabilizer the
+weights sum to one. The exceptional points lie on finitely many
+fixed lines, giving $O_F(1)$ primitive pairs. We claim that
+\begin{equation}\label{eq:distinct-constant}
+        c_F=\lambda_F(w)\operatorname{area}
+                        \{v\in\R^2:|F(v)|\le1\}.
+\end{equation}
+In particular $\lambda_F/|G|\le\lambda_F(w)\le\lambda_F$ by
+the box count.
+
+Write $R=Z^{1/d}$ and $U=R^{1+\sigma/4}$. Apply the weighted
+estimate in the square of radius $U$ intersected with $|F|\le Z$.
+The boundary has length $O_F(U)$ in a bounded number of arcs.
+For example, cut the two smooth level curves at their vertical
+and horizontal tangencies and the edges of the square. The
+number of cuts is bounded by B\'ezout, and on each remaining
+arc both coordinates are monotone.
+
+Outside this square, in a shell of radius $T$ to $2T$,
+the directions with $|F|\le Z$ lie in finitely many intervals
+of length $O_F(Z/T^d)$ around the simple real roots. The area
+lost over all dyadic shells is $O_F(Z/U^{d-2})$, proving also
+finiteness of the area in~\eqref{eq:distinct-constant}. By
+determinant separation the primitive points per shell number
+$O_F(1+Z/T^{d-2})$. Only $O_F(\log(2Z))$ shells contain such
+points with $F\ne0$. Indeed in a bounded slope chart the distance
+to a rational root is $\gg_F T^{-1}$ and that to an irrational
+algebraic root is $\gg_F T^{-3}$ by Roth's theorem. Since $d\ge4$,
+this bounds $T$ by a power of $Z$. Thus passing from the box to
+complete orbits costs $O_F(Z/U^{d-2}+\log(2Z))$.
+
+It remains to identify different orbits giving the same integer.
+An orbit lying entirely outside the box has already been charged
+to the tail. For the others take one representative in the box
+per orbit. Any two giving the same value define a rational point
+of height at most $U$ on the smooth surface
+\[
+                 F(s,t)=F(s',t')\quad\text{in }\PP^3 .
+\]
+Smoothness follows since both partial derivatives of $F$ can vanish
+simultaneously only at the origin. Off its lines the number of
+points is $O_{d,\epsilon}(U^{3/\sqrt d+\epsilon}+U^{1+\epsilon})$
+by the determinant estimate in~\cite[(2.5)]{SXpairs}. A projective
+point has at most two primitive representatives.
+
+A line with nonzero common value somewhere is the graph of an
+invertible linear map. Indeed ranks two and one for the projections
+would make a separable form a power of a linear form. Two ranks
+one require proportional linear parameters, contradicting the
+dimension of the underlying two-plane. A rational graph then
+identifies points in the same orbit. Any other graph contains at
+most one rational projective point, and the graphs are finite in
+number by the same root permutation argument over $\C$.
+These estimates bound the excess of the orbit count over the
+value count. Finally
+\[
+   U^{2-\sigma}\le R^{2-\sigma/2},\qquad
+   Z/U^{d-2}\le R^{2-\sigma/2}.
+\]
+The surface bound is smaller for sufficiently small $\epsilon$.
+Scaling the real area by $R^2$ proves the formula.
+\end{proof}
+
+\input{refined_sextic}
+
+\ifdefined\IncludeSevenCycle
+\appendix
+\section{An alternative proof in the presence of a seven-cycle}
+This special case avoids the removal of the fixed rational maps
+in Lemma~\ref{lem:finite-directions}. We include the independent
+degree estimates and numerical check for comparison.
+\input{octic_images}
+\input{octic_thresholds}
+\fi
+
+\begin{thebibliography}{99}
+\bibitem{Granville} A.~Granville,
+\href{https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf}{\emph{ABC
+allows us to count squarefrees}}.
+\bibitem{H1} H.~A.~Helfgott, \emph{On the square-free sieve},
+\href{https://arxiv.org/abs/math/0309109}{arXiv:math/0309109}.
+\bibitem{H2} H.~A.~Helfgott,
+\href{https://doi.org/10.5802/jtnb.596}{\emph{Power-free values,
+large deviations, and integer points on irrational curves}}.
+\bibitem{Huh} J.~Huh, \emph{Milnor numbers of projective hypersurfaces
+and the chromatic polynomial of graphs},
+\href{https://arxiv.org/abs/1008.4749}{arXiv:1008.4749}.
+\bibitem{OAI} OpenAI, \emph{Squarefree values of quartics and
+power-free values of polynomials},
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Squarefree-values-of-quartics-and-power-free-values-of-polynomials-September-24-2026/build/sections/03-affine-counting.tex}{24 September 2026, \S3}.
+\bibitem{SXpairs} C.~L.~Stewart and S.~Y.~Xiao,
+\emph{On the representation of integers by binary forms},
+\href{https://arxiv.org/abs/1605.03427}{arXiv:1605.03427}.
+\bibitem{SX} C.~L.~Stewart and S.~Y.~Xiao,
+\emph{On the representation of $k$-free integers by binary forms},
+\href{https://arxiv.org/abs/1612.00487}{arXiv:1612.00487}.
+\bibitem{Xiao} S.~Y.~Xiao,
+\emph{Power-free values of binary forms and the global determinant method},
+\href{https://arxiv.org/abs/1505.05587}{arXiv:1505.05587}.
+\end{thebibliography}
+\end{document}

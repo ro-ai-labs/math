@@ -1,0 +1,1190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O_K}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\q}{\mathfrak q}
+\newcommand{\N}{\mathrm N}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Ram}{Ram}
+\title{Large prime divisors and diversity\\of specialization fields}
+\author{A companion to Paper 08\\
+\small Mihai Cvasnievschi, project director\\
+\small Mathematical derivation and verification assisted by OpenAI models}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $g$ be an irreducible integer polynomial of degree at least
+two. For at least a proportion $1/10-o(1)$ of $N/2<n\le N$,
+the positive orders of $g(n)$ at primes $p>N$ have greatest
+common divisor one. Through degree five we obtain order one.
+We group all the large prime powers in one ideal and use
+a determinant bound on a product of projective spaces.
+The fixed denominator of an integer parameter supplies
+independent columns of small size. The proof does not
+require a squarefree-value theorem.
+
+The prime count gives exponential degree growth for the
+compositum of integer specializations of a cover with a
+nonrational finite branch value. Together with Templeton's
+commutator argument this gives the conclusion of Schinzel's
+strong diversity conjecture without using $abc$.
+
+For parameters of absolute height at most $B$ over a number
+field of degree $l$, put $X=B^l$. Three geometric branch
+values suffice for $\gg X^2$ distinct ramification sets,
+even with local conditions and thin-set avoidance. For
+abelian geometric monodromy the logarithm of the compositum
+degree has order $X/\log X$, $X^2/\log X$ or $X^2$ according
+as the largest branch orbit has size one, two or at least
+three. Applications include quadratic twists and class groups.
+Allowing signed remainders of prime multiplicities gives
+a lower bound for radicals in short intervals.
+\end{abstract}
+
+\section{The field-counting problem}
+
+Let $K$ be a number field, $l=[K:\Q]$, and let $\pi:C\to\PP^1_K$
+have degree $n\ge2$ with $C$ smooth, projective and geometrically
+integral. For an unbranched $t\in\PP^1(K)$ with irreducible
+fibre, let $L_t$ be its residue field, of degree $n$ over $K$.
+We count fields up to $K$-isomorphism. In fact we distinguish
+them by their sets $\Ram(t)$ of ramified finite primes of $K$.
+Let $H$ denote absolute multiplicative height.
+
+Write $D$ for the reduced branch divisor, with distinct closed
+points of degrees $d_1,\ldots,d_b$. Put
+\[
+           d=\deg D,\qquad c=\sum_{i=1}^b\min(d_i,2).
+\]
+Thus $c>2$ exactly when $d\ge3$ and $b\ge2$.
+
+\begin{theorem}\label{thm:main}
+Suppose $d\ge3$. Fix a thin subset of $\PP^1(K)$ to avoid and
+nonempty open conditions on $t$ at any fixed finite set of
+places of $K$. Take $2<\sigma<c$ if $b\ge2$,
+or $2<\sigma\le 2.005$ if $b=1$. There are
+$\gg B^{2l}$ different sets $\Ram(t)$ with $H(t)\le B$
+satisfying these restrictions and
+\[
+                      \prod_{\p\in\Ram(t)}\N\p > B^{l\sigma}.
+\]
+Moreover, for every fixed $1\le u<\sigma/2$, each of these sets
+occurs for only $O(1)$ parameters of height at most $B^u$,
+even when the local and thin-set restrictions are dropped.
+The constants can depend on all fixed data.
+\end{theorem}
+
+For integer parameters Section~\ref{sec:integers} proves a
+different assertion. There are $\gg N$ distinct sets of rational
+primes below the ramification sets for $1\le n\le N$ in any fixed
+progression, outside any given thin set. With a branch value
+outside $\Q$, one can choose a set of positive lower density
+such that any $r$ of its point fields generate an extension
+of degree at least $2^r$. The key input is
+Theorem~\ref{thm:large-primes}. Both orderings use the same
+estimate for large perfect powers in Section~\ref{sec:powers}.
+
+How many of the fields can contribute independently to the
+compositum? Theorem~\ref{thm:typical} bounds the number of
+parameters with little ramification. Theorem~\ref{thm:compositum}
+then gives the three growth rates in the abstract. A single
+orbit of size at least three gives the largest rate even for
+nonabelian covers. Corollary~\ref{cor:full-disjoint} gives
+a sufficient condition for linearly disjoint splitting fields
+in both orderings. It requires a branch inertia generator
+whose conjugates generate the geometric group.
+
+The last part asks how much of a polynomial value remains
+after removing powers. Section~\ref{sec:tenth} gives a power
+saving for small residual factors. Theorem~\ref{thm:lcm} gives
+a lower bound for the radical of a least common multiple.
+Here an exponent may be rounded up as well as down, at the
+cost of counting points with denominators. Theorem~\ref{thm:return}
+explains the limitation of rounding only down.
+
+The order of the field count is best possible, since
+$\#\{t\in\PP^1(K):H(t)\le B\}\asymp_K B^{2l}$ by
+Schanuel's theorem. For example, $y^2=x^{11}-2$ has one
+rational branch value and one orbit of length eleven.
+It gives $\gg B^2$ quadratic fields even if one requires
+the product of the ramified primes to exceed $B^{2.9}$.
+
+\begin{theorem}\label{thm:all}
+For every cover as above, regardless of $c$, impose fixed
+nonempty local open conditions and avoid a fixed thin set as in
+Theorem~\ref{thm:main}. There are
+$\gg B^{2l}/(\log B)^2$ distinct sets $\Ram(t)$ for
+$H(t)\le B$. The bound improves to $\gg B^{2l}/\log B$
+if there are no local conditions or if $d=2$ and both
+branch values are rational.
+\end{theorem}
+
+There is an obstruction at two geometric branch values. For
+$z\mapsto z^2$ over $\Q$ the fields for $t=a/b'$ have the form
+$\Q(\sqrt{ab'})$. The number of products $ab'$ with
+$|a|,|b'|\le B$ is $o(B^2)$ by the multiplication table theorem
+of Erd\H os, see \href{https://arxiv.org/pdf/math/0401223\#page=7}{Ford,
+Corollary~3}. Thus one cannot allow $d=2$ even when $b=2$
+in Theorem~\ref{thm:main}.
+
+\paragraph{Comparison.}
+Theorem~\ref{thm:all} gives the exponent proposed in
+\href{https://arxiv.org/pdf/1606.03128\#page=9}{Bilu and Gillibert,
+Remark~3.2}, with $A=2$ in their notation. Corollary~\ref{cor:gain}
+improves this to every $A>3/2$. Their Theorem~3.1
+imposes smallness at finitely many places and avoids a thin set.
+\href{https://arxiv.org/pdf/2111.15582\#page=1}{Kulkarni and Levin,
+Theorems~1.1--1.2} obtain $B^2/(\log B)^2$ over $\Q$ for
+degree-two covers. See also
+\href{https://doi.org/10.1142/S1793042123501154}{Klahn}
+for rational parameters over $\Q$ with a rational branch value.
+We count distinct sets of ramified primes. The compositum estimate in
+Section~\ref{sec:integers} uses a different ordering by positive
+integer parameters.
+
+For example, assume $K(C)=K(\pi,x)$ for a function $x$ of
+degree $m$. In the notation of Bilu and Gillibert, write
+$\mathcal D(L/K)=(\N\Delta_{L/K})^{1/l}$ for the normalized
+relative discriminant. By their Proposition~3.14 we have
+$\mathcal D(L_t/K)\ll H(t)^{2m(n-1)}$ outside finitely many
+parameters. Taking $B$ a small constant times
+$Y^{1/(2m(n-1))}$ in Theorem~\ref{thm:all} gives
+\[
+  \#\{L_t:\mathcal D(L_t/K)\le Y\}
+            \gg Y^{l/(m(n-1))}/(\log Y)^2
+\]
+with the same local and thin-set restrictions. The exponent
+two on the logarithm can be replaced by any $A>3/2$ by
+Corollary~\ref{cor:gain}. When $d\ge3$
+the logarithm can be omitted by Theorem~\ref{thm:main}.
+
+The distribution of values of binary forms in divisibility
+classes is classical. For estimates over $\Q$ see
+\href{https://tenenb.perso.math.cnrs.fr/PPP/friableforms.pdf\#page=3}{Balog,
+Blomer, Dartyge and Tenenbaum, \S2}. We need a lower estimate
+only, so we discard lattices with an unusually short vector.
+For several orbits this suffices. For one orbit the additional
+argument is a count of large powers on a variety built from
+the conjugates of a single root.
+
+\section{Reduction to branch values}
+
+For $v=(a,b')\in\OO^2\setminus\{0\}$ write $I_v=(a,b')$,
+$t_v=[a:b']$ and $\|v\|=\max_\tau \max(|\tau a|,|\tau b'|)$,
+where $\tau$ ranges over the $l$ embeddings, including both
+members of each complex pair. Thus
+\[
+        H(t_v)^l=\frac{\prod_\tau\max(|\tau a|,|\tau b'|)}
+                              {\N I_v}.
+\]
+Write $F=\prod_i F_i$ with $F_i\in\OO[X,Y]$ an irreducible
+homogeneous equation over $K$ for the $i$-th point of $D$.
+Choose a finite exceptional set of primes $S$ containing the
+primes of bad reduction for these forms and the cover. For
+$\p\notin S$ set
+\[
+           j_\p(t_v)=v_\p(F(v))-d\,v_\p(I_v).
+\]
+This is independent of the representative and is nonnegative.
+
+\begin{lemma}\label{lem:local}
+After enlarging $S$, for an unbranched parameter with irreducible
+fibre, ramification at $\p\notin S$ requires $j_\p(t)>0$.
+When $j_\p(t)>0$, let $e$ be the order of geometric
+inertia at the branch value met, after splitting the branches
+locally over an unramified extension. Then
+\[
+             \p\in\Ram(t)\quad\Longleftrightarrow\quad
+                                      e\nmid j_\p(t).
+\]
+In particular a simple contact forces ramification and
+$\prod_{\p\in\Ram(t)}\N\p\ll H(t)^{ld}$.
+\end{lemma}
+\begin{proof}
+Pass to a fixed finite extension splitting the branch values
+and containing the constants of the Galois closure. Over this
+field take the regular geometric Galois closure, in its faithful
+permutation action on the sheets. Exclude primes ramified in
+the fixed extension, primes of bad reduction, collisions of
+branches, and the finite exceptions in
+\href{https://arxiv.org/pdf/1310.2189\#page=9}{Legrand,
+Specialization Inertia Theorem, \S2.2.3}. On the two standard
+charts one may translate by fixed integers so the relevant
+finite branch coordinates are nonzero units outside this set.
+The intersection multiplicity is $j_\p(t)$, by the distinct
+reductions of the linear factors in a primitive chart. The
+cited theorem gives trivial inertia away from the branch
+divisor and otherwise the subgroup generated by the
+$j_\p(t)$-th power of a branch generator. Unramified base
+change preserves the inertia action. It is nontrivial precisely
+when some completion of the irreducible fibre field is ramified.
+For the product bound take norms of $(F(v))I_v^{-d}$ and use
+the archimedean triangle inequality.
+\end{proof}
+
+Two distinct parameters with identical reductions modulo
+every prime dividing a squarefree ideal $J$ satisfy
+\begin{equation}\label{eq:det}
+      \N J\le\N\big((\det(v,w)) I_v^{-1}I_w^{-1}\big)
+       \le 2^l H(t_v)^l H(t_w)^l .
+\end{equation}
+The ideal in the middle is integral and divisible by $J$,
+as seen by taking local primitive representatives.
+For a set of $k$ ramified primes outside $S$, the parameters
+must reduce at each prime to one of at most $d$ branch values.
+Thus if their product of norms exceeds $2^lB^{2lu}$, at
+most $d^k$ parameters of height at most $B^u$ can ramify at
+all those primes.
+
+We may exclude reducible fibres by enlarging the thin set.
+Indeed the exceptional parameters lie in the images of the
+covers parametrizing proper nonempty subsets of a geometric
+fibre, since the monodromy is transitive. A fixed thin set on
+$\PP^1(K)$ contributes $O(B^l)$ at height $B$. To see this,
+normalize the source curves in a thin presentation and complete
+them, ignoring finitely many points. A component not geometrically
+integral over $K$ contributes no smooth $K$-points. On a
+genus-zero source with a rational point the map has degree
+$e\ge2$, hence source height $O(B^{1/e})$ by height comparison,
+and Schanuel's bound applies. In genus one the Mordell--Weil
+lattice gives only a power of $\log(2B)$ points by comparison
+with the canonical height. In higher genus use Faltings' theorem.
+
+\section{An average over the branch orbits}
+
+Put $X=B^l$ and $c_i=\min(d_i,2)$. In the Minkowski space
+$(K\otimes_\Q\R)^2$ of real dimension $2l$ take a fixed open
+rectangular box $\mathcal B$ of positive volume, with closure
+inside $\{\|v\|<1\}$, on which $|\tau b'|$ and
+$|\tau F(v)|$ are bounded away from zero at all embeddings.
+We take it small enough to impose the given archimedean
+conditions on the ratios. Impose the other local conditions
+on $v\in\OO^2$ by one fixed congruence class modulo an ideal
+$\mathfrak a$. Indeed locally one may choose a primitive
+representative, take a small neighbourhood of it and then use
+the Chinese remainder theorem. Enlarge $S$ to include the prime
+divisors of $\mathfrak a$. Write $\mathcal V$ for the resulting
+pairs in $B\mathcal B$. Ordinary lattice counting gives
+$\#\mathcal V\sim c_0 X^2$ for some $c_0>0$.
+
+For $0<\delta<1/4$ use the intervals
+\[
+             \mathcal I_i=(X^\delta,X^{c_i-\delta}].
+\]
+The following average is over pairs, before any primitivity
+restriction.
+
+\begin{lemma}\label{lem:mass}
+For each $i$ we have
+\[
+ \frac1{\#\mathcal V}\sum_{v\in\mathcal V}
+    \sum_{\substack{\N\p\in\mathcal I_i\\\p\mid F_i(v)}}\log\N\p
+             \ \ge\ (c_i-2\delta-o(1))\log X .
+\]
+\end{lemma}
+\begin{proof}
+Let $\rho_i(\p)$ count the roots of $F_i$ in
+$\PP^1(\OO/\p)$. The prime ideal theorem in the residue field
+of the $i$-th closed point gives
+\[
+  \sum_{\N\p\le T}\rho_i(\p)\log\N\p=T+o(T).
+\]
+Outside finitely many primes, roots are precisely the primes
+of relative degree one, and higher relative degrees contribute
+$O(T^{1/2}\log T)$ to the count weighted by logarithms.
+Thus by partial summation,
+\begin{equation}\label{eq:mass}
+ \sum_{\N\p\in\mathcal I_i}\frac{\rho_i(\p)\log\N\p}{\N\p}
+                    =(c_i-2\delta+o(1))\log X .
+\end{equation}
+
+Write $P=\N\p$. For each root take the lattice $\mathcal L$
+of pairs reducing into the corresponding one-dimensional
+subspace, including its zero vector. This is an $\OO$-module
+of index $P$ in $\OO^2$. If $\lambda$ is its first minimum
+and $\nu$ its $(l+1)$-st in the norm above, then
+\[
+               \lambda^l\nu^l\ll_K P,\qquad
+               \text{covering radius of }\mathcal L\ll_K\nu.
+\]
+The first assertion is Minkowski's second theorem. For the
+second take two $K$-independent vectors among $l+1$ real
+independent vectors of size $\le\nu$. Multiplying both by a
+fixed integral basis gives $2l$ real independent vectors
+of size $O_K(\nu)$. The same covering radius bound, up to a
+fixed constant, holds after intersecting with
+$\mathfrak a\oplus\mathfrak a$, by multiplying by a fixed
+nonzero integer in $\mathfrak a$.
+
+For $d_i=1$ the bound $\lambda\ge1$ already gives
+$\nu\ll P^{1/l}\le B^{1-\delta}$. Otherwise fix a small
+$\eta>0$ with $(2-\delta)(1+\eta)<2$. In each dyadic
+interval $Y\le P<2Y$ discard the root lattices with
+$\lambda<Y^{(1-\eta)/(2l)}$. There are $O(Y^{1-\eta})$
+such lattices. Indeed there are this many candidate nonzero
+short vectors $w$, and $F_i(w)\ne0$ by irreducibility.
+The integer $|\N_{K/\Q} F_i(w)|$ has size at most a fixed
+power of $Y$, so only boundedly many primes in the interval
+can occur per vector, each with at most $d_i$ roots.
+The discarded terms in~\eqref{eq:mass} total $o(1)$.
+For every remaining lattice
+$\nu\ll P^{(1+\eta)/(2l)}\ll B^{1-\kappa}$ for some fixed
+$\kappa>0$.
+
+The prescribed congruence cuts out one coset of the intersection
+lattice by coprimality. Tiling with translates of a fundamental
+cell of diameter $O(B^{1-\kappa})$, for instance a Voronoi
+cell, gives
+\[
+       \#(\mathcal V\cap\mathcal L)
+                    =(1+O(B^{-\kappa}))\#\mathcal V/P
+\]
+after decreasing $\kappa$ if necessary. Only a boundary layer
+of relative volume $O(B^{-\kappa})$ matters. Distinct roots at
+one prime overlap only on pairs in $\p\oplus\p$.
+An ideal of norm $P$ contains $O_K(1+X/P)$ elements of
+size at most $B$, by packing since each nonzero element has
+size at least $P^{1/l}$. Here $b'\ne0$, so $P\le X$ for
+overlapping pairs. Their total weighted contribution is
+$O(X^2\sum_{P>X^\delta} P^{-2}\log P)=o(X^2)$, summing over
+prime ideals. The assertion follows from~\eqref{eq:mass}.
+\end{proof}
+
+\begin{lemma}\label{lem:squares}
+For $\p\notin S$ the number of parameters $t\in\PP^1(K)$
+of height $\le B$ with $j_\p(t)\ge2$ is
+$O(1+X^2/(\N\p)^2)$. In particular only $o(X^2/\log X)$
+parameters have such an occurrence with
+$X^\delta<\N\p\le X^{2-\delta}$.
+\end{lemma}
+\begin{proof}
+At most $d$ projective classes modulo $\p^2$ occur by simple
+lifting. For two distinct parameters in one class the ideal
+in~\eqref{eq:det} is divisible by $\p^2$. Keeping the
+archimedean determinant factors rather than bounding them by
+two shows that the product of the $l$ quantities
+\[
+       \frac{|\tau(\det(v,w))|}
+       {\max(|\tau a|,|\tau b'|)\max(|\tau w_1|,|\tau w_2|)}
+\]
+is at least $(\N\p)^2/X^2$. At each archimedean place divide
+by a larger coordinate and work on one of the resulting bounded
+charts. Within the same product chart these ratios are absolute
+differences of affine coordinates. Thus in real dimension $l$
+the sup distance is $\gg ((\N\p)^2/X^2)^{1/l}$. Packing gives
+the bound. Summation gives $O(X^{2-\delta})$ by the linear
+upper bound for the number of ideals of bounded norm.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $b\ge2$]
+Choose $\delta$ with $c-2b\delta>\sigma$. The sum of the
+weights in Lemma~\ref{lem:mass} at each pair is at most
+$d\log X+O(1)$ by the norm of $F(v)$ and coprimality of
+distinct factors at primitive reductions. Even at nonprimitive
+reductions this upper bound holds by adding valuations of
+the factors. Thus a fixed positive fraction of the pairs have
+weight greater than $\sigma\log X$.
+
+Discard pairs with $\N I_v>A$ for a large fixed $A$.
+Their number is $O(X^2/A)$ by the ideal packing bound in
+Lemma~\ref{lem:mass}, summed over ideals of norm between $A$
+and $X$. Choose $A$ large enough to retain a positive fraction.
+There are now only $O(1)$ pairs per parameter. For fixed $I_v$
+two representatives differ by a unit, bounded at every embedding
+by the bounds on $|\tau b'|/B$. The thin set and the parameters
+in Lemma~\ref{lem:squares} also cost $o(X^2)$ pairs.
+
+For $X$ large all selected primes are coprime to $I_v$ and
+outside $S$. They occur in just one factor and have
+$j_\p(t_v)=1$, so they ramify by Lemma~\ref{lem:local}.
+Their product has norm $>X^\sigma$ and their number is
+at most $(d+1)/\delta$. For each ramification set use the
+primes selected by any one representative. Every other
+parameter with this ramification set must reduce to a branch
+value at each of those same primes. Since
+$X^\sigma>2^l B^{2lu}$ for large $B$,~\eqref{eq:det}
+proves the asserted multiplicity bound. This proves the
+theorem.
+\end{proof}
+
+\section{Two primes for one orbit}\label{sec:two}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Riemann--Hurwitz gives $d\ge2$. By Theorem~\ref{thm:main}
+we can restrict to $c=2$. First suppose the branch values
+form a single orbit, so $F$ is irreducible of degree $d\ge2$.
+We choose the primes first and then find a parameter meeting
+both prescribed branch values. Write $X=B^l$.
+
+Put $\gamma=\epsilon$ without local conditions and
+$\gamma=\epsilon/\log X$ with local conditions. We take
+$\epsilon>0$ small and fixed. Take pairs of prime ideals
+with a root of $F$ at each, whose norms $P=\N\p$, $Q=\N\q$
+satisfy
+\[
+        X^{2/3}\le P\le X^{3/4},\qquad
+                  \gamma X^2/P<Q\le 2\gamma X^2/P .
+\]
+There are $\gg \gamma X^2/\log X$ pairs, with the implied
+constant independent of $\epsilon$. Indeed the prime ideal
+estimate in Lemma~\ref{lem:mass} and $\rho_1\le d$ give
+$\gg Y/\log Y$ primes with roots in each interval $(Y,2Y]$.
+For each $\p$ there are $\gg \gamma X^2/(P\log X)$ choices of $\q$,
+and the sum of $1/P$ over the specified $\p$ is bounded below
+by a positive constant, by summing dyadic intervals.
+
+Fix a projective root for each prime. The two linear conditions
+define a lattice $\mathcal L$ of index $PQ$ in $\OO^2$.
+Without local conditions Minkowski's theorem gives a nonzero
+vector $v$ with $\|v\|\le C_K(PQ)^{1/(2l)}\le B$.
+
+With local conditions we must hit the box and congruence
+in Section~3. Write $\lambda,\nu$ for the minima used in
+Lemma~\ref{lem:mass}. For a large fixed $M$, discard pairs with
+$\lambda^l<M\gamma X$. There are
+$O(M^2\gamma^2 X^2)$ such pairs. Indeed the short vector $w$
+has $F(w)\ne0$ by irreducibility. The norm of $F(w)$ is
+$O(X^d)$ for large $X$, so it can account for only boundedly
+many pairs. On all remaining lattices we have
+\[
+        \nu^l\ll_K PQ/\lambda^l\ll_K X/M.
+\]
+Thus the covering radius after imposing the fixed congruence
+is $O_{K,\mathfrak a}(B/M^{1/l})$. As before the coset exists
+by coprimality. Choose $M$ so the radius is smaller than the
+inradius of $B\mathcal B$, then $\epsilon$ so small that
+$O(M^2\gamma^2 X^2)$ is less than half the lower bound for
+the pair count. This is possible since $\gamma\log X=\epsilon$
+in this case. Each retained pair gives a nonzero vector $v$
+satisfying the local conditions.
+
+Fix one such vector for each retained pair in either construction.
+The parameter
+$t_v$ has height at most $B$, and $F(v)\ne0$.
+Since $Q>X$, we have $\q\nmid I_v$. Pairs with $\p\mid I_v$
+number at most
+\[
+             \ll\sum_{\p} (X/P)^2\ll X^{4/3}.
+\]
+Indeed use the ideal packing bound for both coordinates,
+and for each such vector there are boundedly many $\q$
+dividing $F(v)$ since $|\N_{K/\Q}F(v)|\ll X^d$.
+
+For the other pairs both primes divide the integral ideal
+$(F(v))I_v^{-d}$ of norm $O(X^d)$, which depends only on
+$t_v$. Thus each parameter accounts for boundedly many pairs.
+Discarding the thin set and the parameters with contact order
+at least two at either prime still leaves $\gg \gamma X^2/\log X$
+pairs, by Lemma~\ref{lem:squares} with $\delta=1/8$.
+Both primes now ramify. By Lemma~\ref{lem:local} a fixed
+ramification set can contain only boundedly many pairs of
+primes this large. This proves the claim for a single orbit.
+
+\emph{Two rational branch values.}
+After a fixed change of target coordinate we may take the
+branch values to be $0,\infty$. This changes heights by at
+most a constant factor, and preserves thinness and local
+openness. Work with the archimedean boxes and congruences
+of Section~3 in the new coordinates, decreasing $B$ by a
+fixed factor as needed. Both coordinates have absolute value
+$\asymp B$ at every embedding.
+
+For each prime ideal $\p$ of norm $P\in(\epsilon X,2\epsilon X]$
+choose $a\in\p$ satisfying the first box and congruence.
+Indeed $\p$ has covering radius $O_K(P^{1/l})$, since
+multiplication of a shortest nonzero element by a fixed
+integral basis gives $l$ independent vectors of this size by
+Minkowski. As before the fixed congruence changes the bound
+by at most a constant factor, so a sufficiently small fixed
+$\epsilon$ works. Thus $(a)=\p J$ with $\N J=O(1)$. Enlarge
+$S$ to contain the primes of every possible $J$.
+
+There are $\gg X$ choices of $b'$ in the second box and
+congruence, with fixed valuations at $S$, squarefree outside
+$S$, and $\p\nmid b'$. At $S$ fix finer congruences about
+compatible nonzero local elements. For the squarefree condition
+away from $S$ impose the restrictions up to a fixed norm $T$,
+using the Chinese remainder theorem. The density is bounded
+below uniformly in $T$ by a positive constant times
+$\prod_{\q\notin S}(1-(\N\q)^{-2})$. The remaining square
+divisors cost $O(X/T)$ by ideal packing applied to $\q^2$
+with $(\N\q)^2\le X$. Choose $T$ large. Multiples of $\p$
+cost $O_\epsilon(1)$.
+
+Outside $S$ the simple contacts of $a/b'$ are precisely
+$\p$ and the prime divisors of $(b')$ outside $S$, with
+no other contacts. This set determines $\p$ up to bounded
+multiplicity by its size in norm and the bound $O(X^2)$
+on the product. Then $(b')$ is determined, and only boundedly
+many units give repetitions in the box. Thus there are
+$\gg X^2/\log X$ such sets by the prime ideal theorem, even
+before thin-set removal. Each discarded parameter removes at
+most one set. All remaining sets are exactly the ramification
+sets outside $S$ by Lemma~\ref{lem:local}.
+\end{proof}
+
+\subsection{More ramification sets from each pair}\label{sec:gain}
+
+\begin{corollary}\label{cor:gain}
+With all the local and thin-set restrictions of
+Theorem~\ref{thm:all}, for every fixed $\eta>0$ the number
+of distinct sets $\Ram(t)$ is
+\[
+             \gg_\eta B^{2l}/(\log B)^{3/2+\eta}.
+\]
+\end{corollary}
+
+\begin{proof}
+It remains to consider a single orbit with local restrictions.
+The proof of Theorem~\ref{thm:all} used just one point of each
+lattice. We now move in the direction of a shortest vector.
+Keep the same pairs with $\gamma=\epsilon/\log X$ after the
+short-vector exclusion. We may discard every pair for which
+\emph{some} nonzero $v\in\mathcal L$ with $\|v\|\le B$ is bad,
+meaning that $\p\mid I_v$, or that $t_v$ is excluded by the
+thin set or meets one of the two branches to order at least
+two at the selected primes. First remove all pairs with some
+$\p\mid I_v$. On the rest, each offending parameter determines
+only boundedly many pairs, as in the preceding proof.
+The losses $O(X^{4/3})$ and $O(X+X^{2-1/8})$ are negligible.
+
+Let $w$ be a shortest vector and put $U=X/\lambda^l$. Then
+\[
+         (\log X)^{1/2}\ll U\ll\log X
+\]
+by Minkowski and the exclusion. Choose $v_0$ satisfying the
+congruence well inside the box with $\det(w,v_0)\ne0$.
+To see that this is possible, the real span of $Kw$ has
+dimension $l$. A ball of radius a fixed multiple of $B$
+inside the box contains a ball of a quarter of that radius
+disjoint from this span. At the outset choose $M$ large
+enough for the covering argument on this smaller ball.
+For $k\in\mathfrak a$ in a box about zero of side
+$c_1 U^{1/l}$ with $c_1$ sufficiently small, the vectors
+\[
+                    v(k)=v_0+kw
+\]
+therefore satisfy all the conditions. There are $\asymp U$
+choices, with distinct parameters. The nonzero determinant
+generates an ideal divisible by $\p\q$, and the quotient has
+norm $\ll X\lambda^l/(PQ)\ll(\log X)/U\ll U$.
+
+Choose $0<\xi<\min(1,2\eta)$, an integer $h$ large enough,
+and $0<\alpha<\beta$ with
+\[
+           h\alpha>1-\xi,\qquad (h+1)\beta<1.
+\]
+Use auxiliary primes $\mathfrak r$ of norm $R$ in
+$(U^\alpha,U^\beta]$ splitting completely in a fixed splitting
+field of $F$ over $K$, excluding divisors of the determinant
+and primes of $S$. We have $\sum_{\mathfrak r}1/R\asymp1$
+by the prime ideal theorem in that Galois extension, as in
+Lemma~\ref{lem:mass}. The determinant quotient removes only
+$O_\alpha(1)$ primes. At each remaining prime the map
+$k\mapsto t_{v(k)}$ is projectively invertible modulo
+$\mathfrak r$. Hence at least $d-1\ge1$ and at most $d$
+finite classes give contact. Each lifts uniquely to a class
+giving contact of order at least two modulo $\mathfrak r^2$.
+
+Let $W(k)$ count the auxiliary primes giving contact. Then
+\[
+     \sum_k\binom{W(k)}h\gg U,\qquad
+     \sum_k\binom{W(k)}{h+1}\ll U.
+\]
+Indeed for $j=h,h+1$ and any $j$ distinct such primes the
+Chinese remainder theorem gives between $1$ and $d^j$ classes
+modulo their product, of norm $D\le U^{(h+1)\beta}$.
+Each contributes $\asymp U/D$ choices since the covering
+radius for the ideal times $\mathfrak a$ is
+$O(D^{1/l})=o(U^{1/l})$. Summing gives the estimates since
+in the fixed powers of $\sum 1/R$ the repeated indices
+contribute $o(1)$.
+
+On $W>L>h$ the first binomial coefficient is bounded by
+$(h+1)/(L-h)$ times the second. Taking $L$ large and fixed
+therefore leaves $\gg U$ choices with $h\le W\le L$.
+By ideal packing only
+$\ll \sum_{\mathfrak r}(1+U/R^2)=o(U)$ choices have contact
+of order at least two at an auxiliary prime. For each of the
+remaining choices all its contacts at the selected auxiliary primes are
+simple and ramify.
+
+For each resulting ramification set select $h$ such auxiliary
+primes from one witness. Every other witness on this line for
+the same set must give contact at these primes by
+Lemma~\ref{lem:local}. There are at most $d^h$ choices of
+classes, with product modulus of norm $>U^{1-\xi}$, hence
+$O(U^\xi)$ possible $k$ by ideal packing. This gives
+$\gg U^{1-\xi}\gg(\log X)^{(1-\xi)/2}$ distinct sets per
+pair. Each set occurs for only boundedly many pairs by the
+norm bound in Lemma~\ref{lem:local}. Multiplying by
+$\gg X^2/(\log X)^2$ pairs gives the result.
+\end{proof}
+
+\input{diversity_power}
+
+\section{Diversity at the integers}\label{sec:integers}
+
+We now use only $t=1,\ldots,N$, even over a number field $K$.
+This is the ordering in
+\href{https://arxiv.org/pdf/1607.00904\#page=2}{Bilu and Luca,
+Conjecture~1.4} over $\Q$ and
+\href{https://arxiv.org/pdf/1706.05782\#page=1}{Hasson and Obus,
+Conjecture~1.2} over $K$. Two changes matter here. A prime
+larger than $N$ already separates distinct integers modulo that
+prime, and a branch value at infinity makes no contribution.
+
+Let $G\in\Z[T]$ be the primitive squarefree part of
+$\N_{K/\Q}(F(T,1))$, the product of the distinct irreducible
+factors over $\Q$ with contents removed. Let $s$ count those
+factors. Thus $s$ is the number of orbits under
+$\operatorname{Gal}(\overline{\Q}/\Q)$ that meet the finite
+branch locus. Two different $K$-orbits may belong to a single
+such orbit. Write $R(t)$ for the set of rational primes below
+the primes in $\Ram(t)$.
+
+\begin{theorem}\label{thm:integers}
+Suppose $s\ge2$ and $1<\sigma<s$. Among the integers
+$1\le t\le N$ in any fixed arithmetic progression and outside
+any fixed thin subset of $\PP^1(K)$, the unbranched irreducible
+fibres give $\gg N$ distinct sets $R(t)$ with
+\[
+                        \prod_{p\in R(t)}p>N^\sigma .
+\]
+For each fixed $1\le u<\sigma$, each of these sets occurs for
+only $O(1)$ integers $1\le t\le N^u$, without the progression
+and thin-set restrictions. In particular weak diversity holds
+under this orbit hypothesis.
+\end{theorem}
+\begin{proof}
+For all but finitely many rational primes $p$ we have
+\[
+          v_p(G(t))=1\ \Longrightarrow\ p\in R(t)
+                        \ \Longrightarrow\ p\mid G(t)
+\]
+for integral $t$ with unbranched irreducible fibre. Indeed,
+exclude primes below $S$, primes ramifying in $K$, and primes
+dividing the content of the norm. Then $p\mid G(t)$ is equivalent
+to $\p\mid F(t,1)$ for some $\p\mid p$. Also $F(T,1)$ divides
+$G(T)$ over $K$ since the former is separable and all its
+roots occur in the latter. Excluding denominators of the
+quotient, if $v_p(G(t))=1$ then
+$1\le v_\p(F(t,1))\le v_\p(G(t))=1$ at any such divisor.
+Now apply Lemma~\ref{lem:local}.
+
+Choose $0<\delta<1/2$ with $s(1-2\delta)>\sigma$.
+Write $\mathcal A$ for the integers in the progression in
+$[1,N]$, omitting the finitely many zeros of $G$. On this set put
+\[
+ W(t)=\sum_{\substack{N^\delta<p\le N^{1-\delta}\\p\mid G(t)}}\log p .
+\]
+If $\rho(p)$ counts the roots of $G$ modulo $p$, then
+\[
+ \frac{1}{\#\mathcal A}\sum_{t\in\mathcal A} W(t)
+ =\sum_{N^\delta<p\le N^{1-\delta}}\frac{\rho(p)\log p}{p}
+    +O(N^{-\delta}\log N)
+ =\big(s(1-2\delta)+o(1)\big)\log N.
+\]
+Indeed each root contributes $\#\mathcal A/p+O(1)$ integers
+once $p$ exceeds the fixed modulus. The second equality is the
+prime ideal theorem applied to each irreducible factor as
+in~\eqref{eq:mass}. Since $W(t)\le\log|G(t)|\le
+(\deg G)\log N+O(1)$, a positive proportion have
+$W(t)>\sigma\log N$. Simple lifting shows that the number with
+$p^2\mid G(t)$ for some prime in the range is
+\[
+       \ll_G\sum_{N^\delta<p\le N^{1-\delta}}(1+N/p^2)
+                      \ll_G N^{1-\delta}.
+\]
+The excluded thin set, enlarged to remove reducible fibres,
+also costs $o(N)$. Indeed its intersection with $\Q$ is thin
+over $\Q$ since $K/\Q$ is finite, and quantitative Hilbert
+irreducibility over $\Q$ bounds the integer count by
+$O(\sqrt N)$. See \href{https://arxiv.org/pdf/1606.02341\#page=8}
+{Bilu et al., Remark~4.1, Proposition~4.2 and Theorem~4.3}.
+
+For each remaining $t$ of large weight the primes contributing
+to $W(t)$ belong to $R(t)$. Their product exceeds $N^\sigma$
+and their number is at most $(\deg G+1)/\delta$. Any integer
+with the same set $R(t)$ must reduce to a root of $G$ at
+every one of these primes. Each tuple of roots specifies at
+most one integer in $[1,N^u]$ by the Chinese remainder theorem.
+There are boundedly many tuples, which proves both assertions.
+\end{proof}
+
+\input{integer_diversity}
+
+\section{Quadratic fields and twists}
+
+Let $f\in\Z[x]$ be separable of degree $2g+1$ or $2g+2$ with
+$g\ge1$. Let $C$ be the smooth projective curve $v^2=f(x)$ and
+$J_C$ its Jacobian. Put
+\[
+          d=2g+2,\qquad P(a,b')=(b')^d f(a/b').
+\]
+The branch divisor is cut out by $P$, including infinity precisely
+when $f$ has odd degree.
+
+\begin{corollary}\label{cor:twist}
+Count signed squarefree $n$ with $0<|n|\le Z$ for which
+$ny^2=f(x)$ has a rational point with $y\ne0$. One may exclude
+any fixed thin set of $x$ and impose nonempty open conditions
+on $x$ at finitely many places, including locally attainable
+square classes of $f(x)$. The count is
+\[
+                \gg Z^{1/(g+1)}.
+\]
+If one instead requires $x,y\in\Z$ with $y\ne0$, one obtains
+$\gg Z^{1/\deg f}$ such twists with $x>0$ in any fixed
+arithmetic progression and outside a fixed thin set.
+In either case, for any fixed finite list of abelian varieties
+$A/\Q$ we may simultaneously require
+\[
+   \rk A(\Q(\sqrt n))-\rk A(\Q)
+     =\rk A^{(n)}(\Q)
+     \ge \rk\operatorname{Hom}_{\Q}(J_C,A),
+\]
+where $A^{(n)}$ denotes twisting by negation. For $g\ge2$,
+using also the primitive specialization theorem of the companion
+cited below, the full generic lattice specializes isomorphically
+onto a direct summand modulo torsion.
+\end{corollary}
+
+\begin{proof}
+For $x=a/b'$ in lowest terms, $b'>0$, write
+$P(a,b')=nm^2\ne0$ with $m>0$. Then $y=m/(b')^{g+1}$ works.
+Choose $C_f$ such that $|P(a,b')|\le C_f H(x)^d$, and
+take $B=(Z/C_f)^{1/d}$. Apply Theorem~\ref{thm:main}, discarding
+infinity and branch values. Distinct ramification sets give
+distinct quadratic fields $\Q(\sqrt n)$ and hence distinct $n$.
+Square classes are open away from zero at each prescribed place.
+For any fixed $2<\sigma'<\sigma$ as in Theorem~\ref{thm:main} we
+even have $|n|>B^{\sigma'}$ for large $B$, since the product
+of ramified primes is at most $2|n|$. Thus $m$ is bounded
+by a fixed power of $2|n|$ on these parameters.
+
+For integral points choose $N$ a sufficiently small fixed
+multiple of $Z^{1/\deg f}$, rounded down, so that $|f(x)|\le Z$
+for $1\le x\le N$. Apply Theorem~\ref{thm:strong} to the same
+double cover. Each distinct ramification set gives a distinct
+signed squarefree part $n$ of $f(x)$, and $f(x)/n$ is a
+nonzero integer square. This proves the integral bound.
+
+We recall the height argument of \path{rank_transfer.tex}.
+Write $\iota$ for the involution. For a basis of homomorphisms
+$\phi:J_C\to A$ use the sections $T\mapsto\phi([T-\iota(T)])$,
+which induce $2\phi$. For any integral combination $G$ of
+these sections and symmetric ample line bundle $L$ on $A$,
+\[
+   \widehat h_L(G(T))/\log H(x(T))\longrightarrow
+                                      \deg G^*L/2
+        \qquad (H(x(T))\to\infty).
+\]
+Indeed the canonical height differs from a Weil height by a
+bounded amount. Heights of degree-zero bundles on $C$ are
+$o(\log H(x))$ since tensoring either sign of any fixed multiple
+with $x^*\mathcal O(1)$ gives an ample bundle. This holds also
+in genus one. By polarization the limiting Gram matrix is
+rational and positive on nonzero integral vectors, hence positive
+definite. Thus only finitely many rational $x$ need be removed.
+Quadratic descent and the two eigenspaces of conjugation give
+the rank assertion.
+
+For the last statement take the generic lattice of morphisms
+$G:C\to A$ over $\Q$ satisfying $G\circ\iota=-G$, modulo constant
+$A[2](\Q)$. Theorem~1 of \emph{Primitive specialization in quadratic
+twist families} discards $O_{C,A}(B)$ parameters to ensure a basis
+of this lattice extends to a basis of $A^{(n)}(\Q)$ modulo
+torsion. This loss is negligible among rational parameters.
+For integers the same theorem confines the exceptions to
+finitely many images of maps of degree two or four and
+$O_\epsilon(N^\epsilon)$ further parameters. The images form
+a thin set, so taking $\epsilon=1/2$ costs $o(N)$ integers.
+Using the
+full lattice matters since the doubled sections alone may have
+index divisible by two.
+\end{proof}
+
+\paragraph{Two quotients in arbitrary degree.}
+For a separable $p\in\Z[x]$ of degree $2a+1\ge5$ with
+$p(0)\ne0$ take $f(t)=p(t^2)$. The two maps
+\[
+      (t,v)\mapsto(t^2,v),\qquad
+      (t,v)\mapsto(t^{-2},v/t^{2a+1})
+\]
+from $v^2=f(t)$ land on the curves associated to $p(x)$ and
+$x^{2a+1}p(1/x)$ respectively. Their induced homomorphisms are
+nonzero, so both Jacobians gain rank in the same quadratic fields.
+Here $g=2a$, giving the exponent $1/(2a+1)$.
+
+If $p$ is reciprocal, then $p(-1)=0$, so $t^2+1$ divides
+$p(t^2)$. The two targets coincide. For
+$\gg_p Z^{1/(2a+1)}$ signed squarefree twists the classes
+\[
+  [(t^2,y)-\infty],\qquad [(t^{-2},y/t^{2a+1})-\infty]
+    \quad\text{on the Jacobian of }nw^2=p(x)
+\]
+extend together to a basis modulo torsion. Here $ny^2=p(t^2)$
+and we omit $t=0,\infty$. The theorem on reciprocal pairs in
+\path{primitive_specialization.tex} gives a saturated rank-two
+sublattice of the generic lattice, to which we apply
+Corollary~\ref{cor:twist}. No bound on factor degrees enters
+this lower bound. An asymptotic with a specified small square
+part is a separate question.
+
+\section{Class groups of quadratic fields}
+
+For an integer $m>1$ and a finite abelian group $M$ write
+$\rk_m M$ for the largest $r$ such that $(\Z/m\Z)^r$ embeds in $M$.
+
+\begin{corollary}\label{cor:cl}
+Let $C/\Q$ be a curve of genus $g\ge1$ with a double cover of
+$\PP^1$ having a rational branch value. Fix $m>1$ and put
+$r=\rk_m J_C(\Q)_{\rm tors}$. Among quadratic fields $L$ with
+$|\operatorname{disc}L|\le X$ there are
+$\gg_{C,m} X^{1/(g+1)}$ imaginary fields with $\rk_m\Cl(L)\ge r$
+and $\gg_{C,m} X^{1/(g+1)}$ real fields with $\rk_m\Cl(L)\ge r-1$.
+One can retain the rank growth and, for $g\ge2$, direct summand
+conclusions of Corollary~\ref{cor:twist} for the same fields.
+\end{corollary}
+
+\begin{proof}
+We use the specialization argument of
+\href{https://arxiv.org/pdf/2111.15582\#page=7}{Kulkarni and Levin,
+Theorem~4.1 and proof of Theorem~1.3}. Put the rational branch
+value at infinity to obtain $v^2=f_0(x)$ of odd degree $e=2g+1$.
+If the leading coefficient is $u$, substitute $x=ut$ and divide
+both sides by $u^{e+1}$ to get a monic polynomial. Replacing
+$t$ by $t/q^2$ and multiplying by $q^{2e}$ then clears
+denominators for suitable integral $q>0$. Denote the resulting
+monic polynomial by $f\in\Z[t]$.
+
+Let $S_0$ be the primes of bad reduction of $C$. Outside a fixed
+thin set of $t$ the cited theorem gives, for $L=\Q(\sqrt{f(t)})$,
+\[
+     \rk_m\Cl(L)\ \ge\ r+\#S_0-\rk\mathcal O_{L,S_0}^{\times}.
+\]
+Impose $v_p(t)=-1$ at every $p\in S_0$. Then $v_p(f(t))=-e$,
+so every such prime ramifies, including $2$ if present. At
+infinity choose an interval with the desired sign of $f(t)$,
+possible since its degree is odd. The unit rank on the right
+is $\#S_0$ for negative sign and $\#S_0+1$ for positive sign by
+Dirichlet's theorem. For $H(t)\le B$ the homogeneous equation in
+Corollary~\ref{cor:twist} gives
+$|\operatorname{disc}L|\le4|n|\le4C_f B^{2g+2}$.
+Apply Theorem~\ref{thm:main} with $B=(X/(4C_f))^{1/(2g+2)}$.
+The exceptional counts for specialization in
+Corollary~\ref{cor:twist} still apply.
+\end{proof}
+
+In particular for every $m>1$ we get
+\[
+ \begin{aligned}
+ \#\{L\text{ imaginary quadratic}:|\operatorname{disc}L|\le X,\
+          \rk_m\Cl(L)\ge2\}&\gg_m X^{1/m},\\
+ \#\{L\text{ real quadratic}:\operatorname{disc}L\le X,\
+          \rk_m\Cl(L)\ge1\}&\gg_m X^{1/m}.
+ \end{aligned}
+\]
+Indeed $y^2=(x^m-1)(x^m-4)$ has genus $m-1$, rational branch
+value $1$, and torsion $m$-rank at least two by
+\href{https://arxiv.org/pdf/1109.3723\#page=12}{Gillibert and Levin,
+Lemma~3.3} with $b=-5$, $c=2$. This argument removes both
+logarithms from the estimates in
+\href{https://arxiv.org/pdf/2111.15582\#page=3}{Kulkarni and Levin,
+Theorem~1.3 and Corollary~1.4}. Their discussion records earlier
+results of the same order for real fields and even $m$, and
+stronger estimates for certain small $m$.
+
+\subsection{Growing two-rank in the same fields}
+
+The class group and rank conditions above can coexist with
+many ramified primes. Write $b$ for the number of branch orbits
+as before. When $c>2$, in the log-free counts of
+Corollaries~\ref{cor:twist} and~\ref{cor:cl} we may require
+\begin{equation}\label{eq:genus}
+             \rk_2\Cl(L)=(b+o(1))\log\log Z
+\end{equation}
+with $Z$ replaced by $X$ for the discriminant ordering.
+Here and below the assertion concerns the subfamily we count.
+
+Indeed, average over the full integer box $|a|,|b'|\le B$.
+For primes outside $S$ up to $B^{1/10}$ count the events
+$v_p(P(a,b'))=1$, with zero values ignored. The exact
+proportion of classes modulo $p^2$ satisfying this condition is
+\[
+           \frac{\rho(p)}{p}(1-1/p)^2,
+\]
+where $\rho(p)$ is the number of projective roots of $P$.
+Each root gives $p-1$ nonzero vectors modulo $p$, and
+precisely $p^2-p$ lifts of each have valuation one.
+The probabilities for two distinct primes multiply on residue
+classes by the Chinese remainder theorem. In passing to the box
+the absolute error for a modulus $q$ is $O(q/B)$, by counting
+each coordinate separately. Since even the joint moduli are at
+most $B^{4/10}$, the total errors in the first two moments are
+$o(1)$. The prime ideal theorem and partial summation therefore
+give mean $(b+o(1))\log\log B$ and variance $O(\log\log B)$.
+The expected number of these primes with $p^2\mid P$ is bounded,
+by the same count including the zero vector modulo $p$.
+
+By Chebyshev and Markov the exceptional pairs number $o(B^2)$
+if we allow deviations $(\log\log B)^{3/4}$ from the mean and
+the same bound on repeated prime divisors. We may thus restrict
+to primitive pairs in the positive-proportion construction.
+Primes larger than $B^{1/10}$ dividing the nonzero form value
+number $O_f(1)$. By Lemma~\ref{lem:local} the number of ramified
+primes is $(b+o(1))\log\log B$. By Gauss genus theory the
+two-rank of the narrow class group is this number minus one.
+Passing to the ordinary class group costs at most one more in
+the real case. For instance see
+\href{https://www.labmath.uqam.ca/~annales/volumes/29-1/PDF/073-096.pdf\#page=1}
+{The 2-part of the narrow class group of a quadratic number field}.
+This gives~\eqref{eq:genus} since $\log\log B=\log\log Z+O(1)$.
+
+For example, for every odd $m>1$ the preceding construction with
+$(x^m-1)(x^m-4)$ gives $\gg_m X^{1/m}$ imaginary fields with
+$\rk_{2m}\Cl(L)\ge2$ and as many real fields in order of lower
+bound with $\rk_{2m}\Cl(L)\ge1$. Indeed the two-rank tends to
+infinity and the $2$- and $m$-parts combine by coprimality.
+
+\subsection{Two classes of order ten and simultaneous rank growth}
+
+\begin{corollary}\label{cor:ten}
+There are $\gg X^{1/3}$ imaginary quadratic fields $L$ with
+$|\operatorname{disc}L|\le X$ and $\rk_{10}\Cl(L)\ge2$.
+In these same fields each of the two elliptic curves below
+gains at least one rank and the Jacobian of the genus-two
+curve below gains at least two. The real quadratic analogue
+holds with $\rk_{10}\Cl(L)\ge1$.
+\end{corollary}
+
+\begin{proof}
+Use the genus-two example of
+\href{https://arxiv.org/pdf/2502.00845\#page=6}{Bartz, Levin and
+Thamminana, \S3}. Their imaginary quadratic five-rank estimate
+in Theorem~1.3 has denominator $(\log X)^2$. We give short
+polynomial certificates for the torsion needed here. Write
+\[
+       C:\quad v^2=3(1-t^2)(3125t^4+875t^2+608).
+\]
+In their model $C_0$ substitute
+$x=3(1+t)/(5(1-t))-7/5$ and $y=6v/(25(1-t)^3)$.
+The branch values $1,-1$ are rational. Put
+\[
+\begin{array}{ll}
+ E_1:\ Y^2=G_1(z)=z(16z^2-95z+160),&
+       (z,Y)=(125(1-t^2)/48,\,25v/144),\\
+ E_2:\ Y^2=G_2(z)=z(64z^2+697z+4864),&
+       (z,Y)=(19(t^{-2}-1)/6,\,19v/(18t^3)).
+\end{array}
+\]
+These substitutions give degree-two maps $\pi_i:C\to E_i$.
+The involution $t\mapsto-t$ fixes the first map and negates
+the second. Consequently $\pi_{i*}\pi_i^*=[2]$ and
+$\pi_{i*}\pi_j^*=0$ for $i\ne j$, since in the latter case the
+homomorphism equals its negative. In particular the two
+endomorphisms $\pi_i^*\pi_{i*}$ of $J_C$ are independent,
+as seen on the two elliptic images.
+
+The identities
+\[
+\begin{aligned}
+ (4z+5)^2G_1(z)-(-20z^2+85z+16)^2&=256(z-1)^5,\\
+ (16z+9)^2G_2(z)-(528z^2+1219z+128)^2&=16384(z-1)^5
+\end{aligned}
+\]
+give order five for $(1,9)$ on $E_1$ and $(1,75)$ on $E_2$.
+Indeed the function given by the linear factor times $Y$
+minus the displayed quadratic has pole order five at infinity.
+It vanishes only at the indicated point, with multiplicity five
+since the other factor is nonzero there. Pulling these points
+back to $J_C$ gives two independent rational five-torsion
+classes by the push-pull identities. Now use
+Corollary~\ref{cor:cl} with $m=5$ and~\eqref{eq:genus},
+taking $E_1,E_2,J_C$ as the three targets.
+\end{proof}
+
+\input{ramification_growth}
+
+\input{prime_multiplicities}
+
+\section{Verification and scope}
+
+The standalone file \path{BranchDiversity.lean} checks seven
+results in Lean. For rational parameters the determinant
+inequality forces equality of the fractions when the modulus
+exceeds $2B^2$. The cardinality bound assumes a root tuple for
+each parameter and divisibility of the determinant whenever
+two tuples agree. Five polynomial identities verify the
+change of model, the two quotient substitutions and the two
+norm identities in Corollary~\ref{cor:ten} after clearing
+denominators. The divisor arguments, the specialization and
+ramification theorems, and the asymptotic estimates are outside
+the formalization.
+
+The script \path{verify_branch_diversity.py} verifies the
+change of model, both elliptic maps and both order-five
+identities of Corollary~\ref{cor:ten} over $\Q$. It then takes $B=64$ and
+enumerates $|a|\le B$, $1\le b'\le B$, $\gcd(a,b')=1$, omitting
+zeros of the form. It factors each value as $nm^2$ with signed
+squarefree $n$ and verifies the primality of the factors. For
+this finite test select primes of valuation one with $p^4>B$
+and $p\le B$ for a linear factor or $p\le B^2$ otherwise.
+We include bad primes and use the full upper endpoints here
+to test the determinant argument. A pair passes if the product
+of selected primes exceeds $2B^2=8192$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Form & Pairs & Distinct $n$ & Passing pairs & Passing $n$\\
+\midrule
+$ab'$ & 5038 & 914 & 0 & 0\\
+$b'(a^2-2(b')^2)$ & 5039 & 2351 & 2512 & 1239\\
+$b'(a^{11}-2(b')^{11})$ & 5039 & 5039 & 1981 & 1981\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each passing $n$ the script fixes the primes of one witness
+and checks distinct projective root tuples among \emph{all}
+pairs with that $n$. It also checks pairs with the same selected
+prime set. These checks illustrate~\eqref{eq:det}. The examples do not test the asymptotic hypotheses.
+
+\paragraph{A finite test of degree growth.}
+For each $513\le n\le1024$ the same script finds a prime
+$p_n>1024$ dividing $n^5-2$ to odd order and dividing none of
+the earlier values in this interval. It checks primality and
+recomputes each diagonal valuation by integer division. The
+matrix of valuations modulo two is triangular with diagonal
+one. Thus the $512$ square classes are independent and
+\[
+  [\Q(\sqrt{n^5-2}:513\le n\le1024):\Q]=2^{512}.
+\]
+The condition on the order matters. The polynomial
+$T^5-428717898$ is Eisenstein at two, yet at $T=101$ its
+value is $83(103\cdot107)^2$. Both primes above $101$ disappear
+from the square class. Theorem~\ref{thm:large-primes} allows
+such exceptions.
+
+\paragraph{Composita in a height box.}
+For the three double covers following Theorem~\ref{thm:compositum},
+the script takes all $|a|\le B$, $1\le b\le B$ with $\gcd(a,b)=1$.
+At $x=a/b$ the square classes are represented respectively by
+\[
+  ab(a-b)(a-2b),\qquad b(a^2-3b^2)(a-2b),\qquad b(a^3-2b^3).
+\]
+Omit zeros. Infinity is a branch point in each example.
+With no further restrictions, Kummer theory identifies
+$\log_2[E_B:\Q]$ with the binary rank of the rows of signs
+and prime exponent parities. Squares give zero rows.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$B$ & $x(x-1)(x-2)$ & $(x^2-3)(x-2)$ & $x^3-2$\\
+\midrule
+16  & 16  & 58   & 168\\
+32  & 25  & 166  & 666\\
+64  & 44  & 526  & 2526\\
+128 & 77  & 1773 & 9776\\
+256 & 136 & 6096 & 37753\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sparse elimination uses the largest prime in each row first.
+For $B\le64$ a second elimination uses bit vectors and the
+least occupied index. The entries are finite computations
+and do not establish the growth rates.
+
+\paragraph{Numerical inequalities.}
+The separate script \path{verify_diversity_power.py} checks
+the rational inequalities and the uniform induction bounds in
+Proposition~\ref{prop:orbit-count}. For degrees three and
+four it integrates the polynomials by expanding coefficients.
+The separate \path{DiversityExponents.lean} checks the ten rows
+by Boole's five-point rule, including the rational identity for
+polynomials of degree at most four. It also checks the fifteen
+filtered comparisons in degrees five through seven, the
+averaging inequality, the three inductions and the threshold
+sums. Both checks cover the valuation bound at~\eqref{eq:small-part},
+including the obstruction at $e=j=3$, and the losses in the
+exceptional count. Lean also verifies the effect of rounding
+$d/(q+1/128)$ under explicit size hypotheses, the sign of the
+shifted error and the sum of the three remainder bounds.
+Python tests the choice of exponent on sample multiplicity lists.
+
+\paragraph{The stronger estimates.}
+In Section~\ref{sec:tenth}, \path{verify_stronger_prime.py}
+checks 61 cases for squares and the bounds for higher powers.
+The file \path{SignedHeights.lean} proves the simultaneous
+approximation used in~\eqref{eq:signed-budget} on integer
+grids, the weighted error bound even with omitted primes,
+the repeated-contact and curve-degree inequalities, and
+the quotient argument with inertia powers in
+Corollary~\ref{cor:full-disjoint}. It also proves the group
+action step in Corollary~\ref{cor:strong}. Given the two lifts
+and full image, a conjugated commutator fixes the earlier
+fields and the abelian base while moving a prescribed point.
+The local computation
+\path{verify_translated_radicals.py} tests the translated
+root counts on $26{,}010$ grids including nonmonic models,
+negative steps and primes dividing the step.
+
+\paragraph{Signed and one-sided errors.}
+Take $L=16$, $r=3$ in Theorem~\ref{thm:return}. Its construction
+gives
+\[
+  (j_1,j_2,j_3)=(321978368,20049665,73983),\qquad d=342102016 .
+\]
+At $t=17$ the distances of $t j_i/d$ to the nearest integers
+sum to $73983/10061824<1/16$, whereas the fractional parts
+sum to one. The first real $t\ge1$ at which the latter sum is
+less than $1/16$ is $93051748352/20049665$, strictly between
+$4641$ and $4642$.
+
+To check all real times, note that a return requires
+$t\in[q,q+1/L)$ with $q=\lfloor t\rfloor$. On this interval
+the largest possible floors of the $t j_i/d$ are
+\[
+      m_i=\left\lfloor\frac{(qL+1)j_i-1}{dL}\right\rfloor .
+\]
+They occur simultaneously just before the open endpoint.
+Their sum is at most $q$. A return occurs exactly when the
+sum equals $q$, starting at $\max_i dm_i/j_i$.
+The script \path{verify_signed_heights.py} uses this test
+for the example and checks the lower bound in 17 finite cases.
+It also tests the signed approximation and the numerical
+thresholds of Theorem~\ref{thm:lcm}. The last two steps of
+the return construction, the divisibility induction under
+its stated inequalities and the final contradiction, are
+checked over the reals in \path{SignedHeights.lean}.
+
+The geometric arguments, the determinant method and external
+inputs are outside these checks. In particular the proofs in
+Sections~\ref{sec:powers}, \ref{sec:integers}, \ref{sec:typical}
+and~\ref{sec:mult} require independent review. Controlling one
+large prime per value still leaves the other square factors
+unrestricted.
+
+\appendix
+\section{Counting and one-sided approximation}
+\input{adaptive_projective}
+\input{one_sided_return}
+\end{document}

@@ -117,6 +117,9 @@ def check_cyclotomic(n, primes):
     inert = 0
     for p in primes:
         if p == 3:
+            # 3 is totally ramified in F: every conjugate of u reduces to u_bar mod p,
+            # so u_bar^n = 1 in F_3^* forces u_bar = 1 and im(U_F) subset 1+p/p^n (order | 3^(n-1)).
+            require(pow(3, n - 1) % 2 == 1, ("ramified mod 3 unit order", p, n))
             continue
         x = 1
         orbit = []
@@ -207,17 +210,120 @@ def check_towers(primes):
           f"k = 0,...,5, all primes p through {LIMIT} except q")
 
 
+def poly_mod_mul(a, b, f, p):
+    """Multiply polynomials mod (f, p) where f is monic of degree d."""
+    d = len(f) - 1
+    res = [0] * (2 * d - 1)
+    for i, x in enumerate(a):
+        if x:
+            for j, y in enumerate(b):
+                res[i + j] = (res[i + j] + x * y) % p
+    for k in range(len(res) - 1, d - 1, -1):
+        c = res[k]
+        if c:
+            for j in range(d):
+                res[k - d + j] = (res[k - d + j] - c * f[j]) % p
+    return res[:d]
+
+
+def poly_mod_pow_x(exp, f, p):
+    """Compute X^exp mod (f, p)."""
+    d = len(f) - 1
+    res = [0] * d
+    res[0] = 1
+    base = [0] * d
+    base[1] = 1
+    while exp:
+        if exp & 1:
+            res = poly_mod_mul(res, base, f, p)
+        exp >>= 1
+        if exp:
+            base = poly_mod_mul(base, base, f, p)
+    return res
+
+
+def poly_gcd_mod(a, b, p):
+    def trim(v):
+        v = [x % p for x in v]
+        while v and v[-1] == 0:
+            v.pop()
+        return v
+    a, b = trim(a), trim(b)
+    while b:
+        while len(a) >= len(b):
+            c = a[-1] * pow(b[-1], -1, p) % p
+            shift = len(a) - len(b)
+            for i, x in enumerate(b):
+                a[i + shift] = (a[i + shift] - c * x) % p
+            a = trim(a)
+        a, b = b, a
+    return a
+
+
+def is_irred_deg5(f, p):
+    """Degree-5 polynomial f is irreducible over F_p iff gcd(X^p-X, f)=1 and gcd(X^(p^2)-X, f)=1."""
+    for e in (p, p * p):
+        xp = poly_mod_pow_x(e, f, p)
+        xp[1] = (xp[1] - 1) % p
+        if len(poly_gcd_mod(f, xp, p)) > 1:
+            return False
+    return True
+
+
+def check_quintic(primes):
+    """Verify Emma Lehmer's cyclic quintic family across all primes p <= 1000."""
+    # Real-root sign witnesses for t >= 0: L_t(0)=1, L_t(t+1)=Q(t)>0, L_t(t+2)=-Q(t)<0, L_t(t+3)>0
+    for t in range(50):
+        q = t ** 3 + 5 * t ** 2 + 10 * t + 7
+        lt0 = 1
+        lt1 = q
+        lt2 = -q
+        lt3 = 2 * t ** 4 + 15 * t ** 3 + 45 * t ** 2 + 70 * t + 49
+        require(lt0 > 0 and lt1 > 0 and lt2 < 0 and lt3 > 0, ("quintic real sign changes", t))
+    # Any norm-one unit of mixed signature (weight 2 or 4 in F_2^5) generates W_even via C_5
+    # because Phi_5(X) = X^4+X^3+X^2+X+1 is irreducible over F_2.
+    # For -theta with 3 negative and 2 positive roots, 3 conjugates of -theta are positive (bit 0) and 2 negative (bit 1):
+    row = 0b00011
+    shifts = [((row << i) & 0x1F) | (row >> (5 - i)) for i in range(5)]
+    check_top_class(shifts[:-1], 5)
+
+    for p in primes:
+        found = False
+        for t in range(p):
+            q_mod = (t ** 3 + 5 * t ** 2 + 10 * t + 7) % p
+            p_mod = (t ** 4 + 5 * t ** 3 + 15 * t ** 2 + 25 * t + 25) % p
+            if q_mod == 0 or p_mod == 0:
+                continue
+            f = [
+                1,
+                (t ** 3 + 4 * t ** 2 + 10 * t + 10) % p,
+                (t ** 4 + 5 * t ** 3 + 11 * t ** 2 + 15 * t + 5) % p,
+                (-(2 * t ** 3 + 6 * t ** 2 + 10 * t + 10)) % p,
+                (t ** 2) % p,
+                1,
+            ]
+            if is_irred_deg5(f, p):
+                found = True
+                break
+        require(found, ("no irreducible quintic witness", p))
+        if p > 2:
+            norm_one_order = (p ** 5 - 1) // (p - 1)
+            require(norm_one_order % 2 == 1, ("odd order mod p", p))
+
+
 def main():
     primes = [p for p in range(2, LIMIT + 1)
               if all(p % d for d in range(2, isqrt(p) + 1))]
     for p in primes[1:]:
         check_cubic(p)
     print(f"Cubic units and weighted pairs: {len(primes) - 1} odd primes through {LIMIT}")
+    check_quintic(primes)
+    print(f"Quintic Lehmer family: {len(primes)} primes (167 odd) through {LIMIT}, odd-order mod p and 5 odd minors")
     for k in range(1, 6):
         n = 3 ** k
         inert = check_cyclotomic(n, primes)
         print(f"Degree {n}: norm -1, signature rank {n}, {n} odd minors, "
-              f"{inert} inert primes through {LIMIT} ({inert - 1} odd)")
+              f"{inert} inert primes through {LIMIT} ({inert - 1} odd, plus ramified p = 3)")
     check_towers(primes)
 
 

@@ -379,13 +379,21 @@ private def orbitReps48Raw : List M8Raw :=
 
 /-- Exact bound checker on one base matrix `P` across all 48 orbit representatives `g ∈ orbitReps48`.
 Simultaneously certifies sharp bounds `1/4` (`N=1`), `3/4` (`N=2`), `3/2` (`N=4`), `6/5` (`N=5`),
-and `(F4N)^2 ≤ 16 * N^3` for all `1 ≤ N ≤ 20`. -/
+and the remaining eight upper bounds in Table 2 for `1 ≤ N ≤ 20`. -/
 def baseBoundSq (nc : ℤ) : ℤ :=
   if nc == 1 then 1
   else if nc == 2 then 36
   else if nc == 4 then 576
   else if nc == 5 then 576
-  else 16 * nc * nc * nc
+  else if nc == 8 then 32^2
+  else if nc == 9 then 63^2
+  else if nc == 10 then 70^2
+  else if nc == 13 then 88^2
+  else if nc == 16 then 128^2
+  else if nc == 17 then 148^2
+  else if nc == 18 then 126^2
+  else if nc == 20 then 200^2
+  else 0
 
 private def checkBaseMat (P : SL2Zi) : Bool :=
   match factorSL2Fuel 8 P.a P.b P.c P.d with
@@ -940,70 +948,95 @@ private lemma gnorm_ge_25_of_gt_20 (c : GInt) (h : 20 < gnorm c) : 25 ≤ gnorm 
   rw [hx, hy] at hf
   exact hf ⟨h, by omega⟩
 
-/-- Key concave-quadratic algebraic inequality for the `S`-step induction when `y ≥ 5`,
-`1 ≤ x`, and `2 * x^2 ≤ y^2`. -/
-private lemma induction_step_real_ineq {x y : ℝ} (hy : 5 ≤ y) (hx1 : 1 ≤ x) (hx2 : 2 * x ^ 2 ≤ y ^ 2) :
-    (1 : ℝ) / 4 + x + (1 / 2) * (x / y + y / x + 1 / (x * y)) ≤ y := by
-  have hx_pos : 0 < x := by linarith
-  have hy_pos : 0 < y := by linarith
-  set r : ℝ := (7072 / 10000 : ℝ) * y
-  have hx_top : x ≤ r := by
-    have hsq : x ^ 2 ≤ r ^ 2 := by unfold r; nlinarith
-    have hnn : 0 ≤ r := by unfold r; linarith
-    nlinarith [sq_nonneg (r - x)]
-  have hr_gt1 : 0 < r - 1 := by unfold r; linarith
-  -- Clear denominator `4 * x * y > 0`: need
-  -- `Q(x) := (4*y^2 - y)*x - (4*y + 2)*x^2 - (2*y^2 + 2) ≥ 0`.
-  -- From `(x - 1) * (r - x) ≥ 0`, `x^2 ≤ (1 + r)*x - r`, giving a linear lower bound `L(x) = A*x + B`:
-  set A : ℝ := (4 * y ^ 2 - y) - (4 * y + 2) * (1 + r)
-  set B : ℝ := (4 * y + 2) * r - (2 * y ^ 2 + 2)
-  have hL_1 : 0 ≤ A * 1 + B := by unfold A B r; nlinarith
-  have hL_r : 0 ≤ A * r + B := by
-    unfold A B r
-    nlinarith [sq_nonneg (y - 5)]
-  have hLx : 0 ≤ A * x + B := by
-    have hlin : (A * x + B) * (r - 1) = (A * 1 + B) * (r - x) + (A * r + B) * (x - 1) := by ring
-    have hprod : 0 ≤ (A * x + B) * (r - 1) := by rw [hlin]; nlinarith
-    nlinarith
-  have hpoly : x * y + 4 * x ^ 2 * y + 2 * x ^ 2 + 2 * y ^ 2 + 2 ≤ 4 * x * y ^ 2 := by
-    have hconv : x ^ 2 ≤ (1 + r) * x - r := by nlinarith
-    have h1 : (4 * y + 2) * x ^ 2 ≤ (4 * y + 2) * ((1 + r) * x - r) := by nlinarith
-    unfold A B at hLx; linarith
-  have h4xy : 0 < 4 * x * y := by positivity
+/- After clearing 4xy the inequality is concave in x. Check both endpoints
+of [1,r]. Near the start of the induction the small table permits k=3/5. -/
+private lemma step_interval {x y k r : ℝ} (hy : 5 ≤ y) (hx : 1 ≤ x)
+    (ht : x ≤ r) (hk : 0 ≤ k) (hr : 1 < r)
+    (h1 : 0 ≤ (3*y^2-y) - (4*k*y+2) - (2*y^2+2))
+    (h2 : 0 ≤ (3*y^2-y)*r - (4*k*y+2)*r^2 - (2*y^2+2)) :
+    1/4 + k*x + 1/2*(x/y+y/x+1/(x*y)) ≤ 3/4*y := by
+  have hp : 0 < 4*x*y := by
+    have : 0 < x := by linarith
+    have : 0 < y := by linarith
+    positivity
+  have hl := add_nonneg (mul_nonneg h1 (sub_nonneg.mpr ht))
+    (mul_nonneg h2 (sub_nonneg.mpr hx))
+  have hs : 0 ≤ (4*k*y+2)*(r-1)*(x-1)*(r-x) := by
+    have : 0 < y := by linarith
+    have : 0 ≤ x - 1 := by linarith
+    have : 0 ≤ r - x := by linarith
+    have : 0 ≤ r - 1 := by linarith
+    positivity
+  have hq : 0 ≤ (3*y^2-y)*x - (4*k*y+2)*x^2 - (2*y^2+2) := by
+    apply nonneg_of_mul_nonneg_left _ (sub_pos.mpr hr)
+    linarith only [hl, hs]
+  have hx0 : 0 < x := by linarith
+  have hy0 : 0 < y := by linarith
   rw [← sub_nonneg]
-  have hfrac : y - (1 / 4 + x + 1 / 2 * (x / y + y / x + 1 / (x * y))) =
-      (4 * x * y ^ 2 - (x * y + 4 * x ^ 2 * y + 2 * x ^ 2 + 2 * y ^ 2 + 2)) / (4 * x * y) := by
-    field_simp [ne_of_gt hx_pos, ne_of_gt hy_pos]
-    ring
-  rw [hfrac]
-  exact div_nonneg (by linarith) (le_of_lt h4xy)
+  convert div_nonneg hq hp.le using 1
+  field_simp
+  ring
+
+private lemma step_estimate {x y z : ℝ} (hy : 5 ≤ y) (hx : 1 ≤ x)
+    (hred : 2*x^2 ≤ y^2) (hz : z ≤ 3/4*x)
+    (hb : 2 < x → y < 25/4 → z ≤ 3/5*x) :
+    1/4 + z + 1/2*(x/y+y/x+1/(x*y)) ≤ 3/4*y := by
+  have ht : x ≤ 71/100*y := by nlinarith
+  by_cases h : x ≤ 2
+  · have h' := step_interval (k := 3/4) hy hx h (by norm_num) (by norm_num)
+      (by nlinarith) (by nlinarith)
+    linarith
+  by_cases hbig : 25/4 ≤ y
+  · have h' := step_interval (k := 3/4) hy hx ht (by norm_num) (by linarith)
+      (by nlinarith) (by
+        have hsq : 0 ≤ (y-25/4)^2 := sq_nonneg _
+        have hcu := mul_nonneg hsq (sub_nonneg.mpr hbig)
+        linarith)
+    linarith
+  have hz' := hb (by linarith) (by linarith)
+  have h' := step_interval (k := 3/5) hy hx ht (by norm_num) (by linarith)
+    (by nlinarith) (by
+      have hsq : 0 ≤ (y-5)^2 := sq_nonneg _
+      have hcu := mul_nonneg hsq (sub_nonneg.mpr hy)
+      linarith)
+  linarith
+
+private lemma base_coefficient (g : SL2Mod8) (P : SL2Zi)
+    (hlo : 1 ≤ gnorm P.c) (hhi : gnorm P.c ≤ 20) :
+    |FReal g P| ≤ 3/4 * Real.sqrt (gnorm P.c : ℝ) ∧
+    (4 < gnorm P.c → |FReal g P| ≤ 3/5 * Real.sqrt (gnorm P.c : ℝ)) := by
+  have hb := F4N_base_le_20 g P hlo hhi
+  have hd : (0 : ℝ) < gnorm P.c := by exact_mod_cast hlo
+  have table : ∀ i : Fin 21, baseBoundSq i ≤ 9 * (i : ℤ)^3 ∧
+      (4 < (i : ℤ) → 25 * baseBoundSq i ≤ 144 * (i : ℤ)^3) := by decide
+  let i : Fin 21 := ⟨(gnorm P.c).toNat, by omega⟩
+  have hi : (i : ℤ) = gnorm P.c := by simp only [i]; omega
+  have hh := table i
+  rw [hi] at hh
+  constructor
+  · have h : (F4N g P : ℝ)^2 ≤ 9 * (gnorm P.c : ℝ)^3 := by exact_mod_cast hb.trans hh.1
+    apply abs_le_of_sq_le_sq _ (by positivity)
+    unfold FReal
+    rw [div_pow, mul_pow, mul_pow, Real.sq_sqrt hd.le, div_le_iff₀ (by positivity)]
+    nlinarith
+  · intro hn
+    have h : (25:ℝ) * (F4N g P : ℝ)^2 ≤ 144 * (gnorm P.c : ℝ)^3 := by
+      exact_mod_cast (mul_le_mul_of_nonneg_left hb (by decide : (0:ℤ) ≤ 25)).trans (hh.2 hn)
+    apply abs_le_of_sq_le_sq _ (by positivity)
+    unfold FReal
+    rw [div_pow, mul_pow, mul_pow, Real.sq_sqrt hd.le, div_le_iff₀ (by positivity)]
+    nlinarith
 
 private lemma FReal_global_bound_aux :
     ∀ (N : ℕ) (g : SL2Mod8) (P : SL2Zi),
-      gnormNat P.c ≤ N → P.c ≠ (0, 0) → |FReal g P| ≤ Real.sqrt (gnorm P.c : ℝ) := by
+      gnormNat P.c ≤ N → P.c ≠ (0, 0) → |FReal g P| ≤ 3/4 * Real.sqrt (gnorm P.c : ℝ) := by
   intro N
   induction N using Nat.strong_induction_on with
   | ind N ih =>
     intro g P hN hc
     have hnc_pos : 0 < gnorm P.c := (gnorm_pos_iff P.c).mpr hc
     by_cases hbase : gnorm P.c ≤ 20
-    · have hb := F4N_base_le_20 g P (by omega) hbase
-      have hb16 : (F4N g P) ^ 2 ≤ 16 * (gnorm P.c) ^ 3 := by
-        unfold baseBoundSq at hb
-        split_ifs at hb with h1 h2 h4 h5
-        · simp only [beq_iff_eq] at h1; rw [h1]; omega
-        · simp only [beq_iff_eq] at h2; rw [h2]; omega
-        · simp only [beq_iff_eq] at h4; rw [h4]; omega
-        · simp only [beq_iff_eq] at h5; rw [h5]; omega
-        · nlinarith
-      have hncR : (0 : ℝ) < (gnorm P.c : ℝ) := by exact_mod_cast hnc_pos
-      have hsq : (FReal g P) ^ 2 ≤ (Real.sqrt (gnorm P.c : ℝ)) ^ 2 := by
-        rw [Real.sq_sqrt (le_of_lt hncR)]
-        unfold FReal
-        rw [div_pow, div_le_iff₀ (by positivity : (0 : ℝ) < (4 * (gnorm P.c : ℝ)) ^ 2)]
-        have hbR : ((F4N g P : ℝ)) ^ 2 ≤ 16 * (gnorm P.c : ℝ) ^ 3 := by exact_mod_cast hb16
-        nlinarith
-      exact abs_le_of_sq_le_sq hsq (Real.sqrt_nonneg _)
+    · exact (base_coefficient g P (by omega) hbase).1
     · have hge25 : 25 ≤ gnorm P.c := gnorm_ge_25_of_gt_20 P.c (by omega)
       -- Left-shear `P` so `2 * N(a') ≤ N(c)` while preserving `FReal`!
       set q := (divmodNearest P.a P.c).1
@@ -1110,8 +1143,8 @@ private lemma FReal_global_bound_aux :
         rw [div_le_div_iff₀ (by rw [hP1c]; positivity) (by positivity), hP1c]
         have hmul := mul_le_mul_of_nonneg_right h1 (by positivity : (0 : ℝ) ≤ 2 * (x * y))
         nlinarith [hmul, hxy2]
-      -- Combine via triangle inequality and `induction_step_real_ineq`!
-      have htri : |FReal g1 P1| ≤ (1 : ℝ) / 4 + x + (1 / 2) * (x / y + y / x + 1 / (x * y)) := by
+      -- Combine via triangle inequality and the improved coefficient!
+      have htri : |FReal g1 P1| ≤ (1 : ℝ) / 4 + |FReal (g1.mul SL2Mod8.S) P'| + (1 / 2) * (x / y + y / x + 1 / (x * y)) := by
         rw [hrec]
         have ht1 := abs_sub ((sVal4 g1 : ℝ) / 4 + FReal (g1.mul SL2Mod8.S) P' -
             (L4 g1 (gmul P1.a (gconj P1.c)) : ℝ) / (4 * (gnorm P1.c : ℝ)) -
@@ -1128,14 +1161,31 @@ private lemma FReal_global_bound_aux :
             (1 / 2) * (x / y + y / x + 1 / (x * y)) := by ring
         linarith
       rw [hF_eq]
-      exact le_trans htri (induction_step_real_ineq hy5 hx1 hx2)
+      refine htri.trans (step_estimate hy5 hx1 hx2 hIH ?_)
+      intro h1 h2
+      have h4 : 4 < gnorm P'.c := by
+        rw [hP'nc]
+        have : (4:ℝ) < (gnorm P1.a : ℝ) := by nlinarith
+        exact_mod_cast this
+      have h20 : gnorm P'.c ≤ 20 := by
+        rw [hP'nc]
+        have : (gnorm P1.a : ℝ) ≤ 20 := by nlinarith
+        exact_mod_cast this
+      have hbase' := (base_coefficient (g1.mul SL2Mod8.S) P' (by omega) h20).2 h4
+      rw [hP'nc] at hbase'
+      exact hbase'
+
+/-- The uniform three-quarter coefficient is attained at denominator norm four. -/
+theorem FReal_three_quarters (g : SL2Mod8) (P : SL2Zi) (hc : P.c ≠ (0, 0)) :
+    |FReal g P| ≤ 3/4 * Real.sqrt (gnorm P.c : ℝ) :=
+  FReal_global_bound_aux (gnormNat P.c) g P (le_refl _) hc
 
 /-- **MAIN THEOREM OF MODULE 2 (Global Normalized Remainder Bound).**
 For EVERY state `g ∈ SL_2(Z[i]/(2+2i))` and EVERY matrix `P ∈ SL_2(Z[i])` with `P.c ≠ 0`:
     `|F_g(P)| ≤ √(N(P.c))`! -/
 theorem FReal_global_bound (g : SL2Mod8) (P : SL2Zi) (hc : P.c ≠ (0, 0)) :
-    |FReal g P| ≤ Real.sqrt (gnorm P.c : ℝ) :=
-  FReal_global_bound_aux (gnormNat P.c) g P (le_refl _) hc
+    |FReal g P| ≤ Real.sqrt (gnorm P.c : ℝ) := by
+  linarith [FReal_three_quarters g P hc, Real.sqrt_nonneg (gnorm P.c : ℝ)]
 
 /-- Pure-integer equivalent of `FReal_global_bound`: `(F4N g P)^2 ≤ 16 * N(P.c)^3`. -/
 theorem F4N_global_bound (g : SL2Mod8) (P : SL2Zi) (hc : P.c ≠ (0, 0)) :

@@ -1,4 +1,4 @@
-"""Generate SHA-256-certified JSON audit for Paper 09 (Overconvergent Eisenstein Sczech Cocycles & Projected Gross-Stark p-Units)."""
+"""Generate the Paper 09 audit for From Sczech Cocycles to Projected Gross–Stark Units."""
 from __future__ import annotations
 
 import argparse
@@ -67,6 +67,15 @@ def main() -> None:
         f"in {elapsed:.2f}s"
     )
 
+    orbits = [u["class_indexed_valuation_certificate"]["orbit"] for u in units]
+    values = [c for o in orbits for c in o["classes"]]
+    totals = (sum(o["rank"] for o in orbits), sum(o["projected_rank"] for o in orbits),
+              len(values), sum(c["original_denominator"] == 7 for c in values),
+              sum(c["torsion_order"] == 3 for c in values))
+    if totals != (40, 20, 96, 6, 4):
+        raise ValueError(f"Unexpected orbit totals {totals}")
+    print(f"Orbit rank {totals[0]}, projected rank {totals[1]}, {totals[2]} corrected products, "
+          f"{totals[3]} seventh-root cases and {totals[4]} cubic corrections")
     payload = json.dumps(report, indent=2, sort_keys=True) + "\n"
     digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
     out_path = ROOT / "python" / "results" / "overconvergent_eisenstein_gross_stark_audit.json"
@@ -84,6 +93,8 @@ def main() -> None:
         if expected_line not in manifest_lines:
             raise ValueError(f"Digest {expected_line} not found in {sha_manifest}!")
         print(f"[DRY RUN] Verified byte-identical JSON and SHA256SUMS manifest match (sha256={digest})")
+    elif (args.prec3, args.prec5, args.prec7) != (36, 28, 22):
+        print(f"Custom precision run (sha256={digest}). The reference file is unchanged.")
     else:
         out_path.write_text(payload, encoding="utf-8")
         print(f"Wrote certified Paper 09 audit to {out_path} (sha256={digest})")

@@ -1,0 +1,383 @@
+\section{Ranks over the narrow class fields}\label{sec:rank-six}
+
+Return to $E=E_{11a1}$ and the four fields $H=H_D^+$ of
+Theorem~\ref{thm:six}. A character $\psi$ of order six detects the
+sequence of that theorem, since the polynomial
+$X(1+X)(1-X^3)$ vanishes at the other sixth roots of unity.
+We now compute the order of the associated $L$-function and of
+all the complementary factors. We use the finite $L$-function in
+classical normalization throughout.
+
+\begin{theorem}\label{thm:simple-six}
+For $D=316,321,469,568$, every character $\psi$ of $\Gal(H/K)$
+satisfies
+\[
+ \ord_{s=1} L(E/K,\psi,s)=1,\qquad
+ \ord_{s=1} L(E/H,s)=6.
+\]
+For $\psi$ of order $j=3,6$, the entries below are
+$\lfloor 10^{10} L'(E/K,\psi,1)\rfloor$.
+\[
+ \begin{array}{c|rr}
+ D & j=3 & j=6\\ \hline
+ 316&41932433604&21300126073\\
+ 321&108654711425&14335665684\\
+ 469&74108189508&86785762789\\
+ 568&49731003775&51010523716
+ \end{array}
+\]
+\end{theorem}
+\begin{proof}
+Write $D=\Delta_B\Delta_{B'}$ with the two negative fundamental discriminants
+of $B,B'$ in Proposition~\ref{prop:classfield}. For example
+$e=-2$ gives $\Delta_{B'}=-8$. By induction to $\Q$ the trivial
+and quadratic characters give respectively the two products of
+quadratic twists with parameters $(1,D)$ and $(\Delta_B,\Delta_{B'})$. In each
+pair exactly one has sign $-1$, since the sign at $d$ is
+$\chi_d(-11)$ and $11$ is inert in $K$. Their leading values
+$L(1)$ or $L'(1)$ according to sign are all greater than $1/4$.
+Here and below we specify the finite checks in
+\path{primitive_derivatives.py}. For $a_n=a_n(f_{11})$ and
+$c_d=2\pi/(|d|\sqrt{11})$, sum
+\[
+ 2\sum_{n\ge1}\frac{a_n\chi_d(n)}n W(c_dn),
+ \qquad W(x)=
+ \begin{cases} e^{-x}&\text{for sign }+1,\\
+ \int_x^\infty e^{-u}\,du/u&\text{for sign }-1 .
+ \end{cases}
+\]
+These are the two usual split Mellin integrals at the center.
+Use $m=11|d|$ terms and $192$-bit Arb arithmetic. Since $|a_n|\le2n$
+and $c_dm>1$, the error is at most
+$4e^{-c_d(m+1)}/(1-e^{-c_d})$.
+
+For $j=3$ the induced representation is the standard representation
+of $\Gal(N/\Q)=S_3$. For $j=6$ it is its twist by $\chi_{\Delta_B}$
+or equivalently by $\chi_{\Delta_{B'}}$, since twisting the standard
+representation by the sign character preserves it. This follows by
+restriction to $\Gal(H/K)$, where the two summands are $\psi,\psi^{-1}$.
+Put $B_D=11D/(4\pi^2)$. The function
+\[
+ \Lambda(s)=B_D^s\Gamma(s)^2 L(E/K,\psi,s)
+\]
+is entire and satisfies $\Lambda(s)=-\Lambda(2-s)$
+by the Rankin functional equation~\cite[Theorems~3.15 and~3.17]{DarmonBook}.
+Indeed the conductor is $(11D)^2$, and the two real places and the
+unique split multiplicative place over eleven give three signs $-1$.
+The character is unramified at every finite prime and is trivial on
+the ideal $(11)$. The standard boundedness of the completed Rankin
+convolution on vertical strips suffices for the contour shift
+below~\cite{GelbartShahidi}.
+
+Here is the Euler calculation used in \path{primitive_coefficients.py}.
+Write $1-bX+\delta X^2$ for the reciprocal Artin factor at $q$,
+where $\delta=\chi_D(q)$. At $q\nmid D$ take the number of roots
+of $P_D$ modulo $q$ minus one, multiplied for $j=6$ by $\chi_{\Delta_B}(q)$.
+This gives $b$ by the permutation representation. At $q\mid D$
+the inertia subgroup of $S_3$ is a transposition subgroup, hence
+its own normalizer. Frobenius acts trivially on the standard
+invariant line. Thus $b=1$ for $j=3$ and $b=\chi_{\Delta}(q)$ for $j=6$,
+choosing $\Delta\in\{\Delta_B,\Delta_{B'}\}$ prime to $q$. For $q\ne11$ tensoring gives the reciprocal
+factor of $L(E/K,\psi,s)$, with $a=a_q$ and $X=q^{-s}$,
+\[
+ 1-abX+\big(\delta(a^2-2q)+qb^2\big)X^2
+       -q\delta abX^3+q^2\delta^2 X^4 .
+\]
+At eleven the reciprocal factor is $1-X^2$.
+
+Let $c_n$ be the resulting Dirichlet coefficients. Shifting the
+integral of $\Lambda(1+t)/t^2$ from $\Re t=2$ to $\Re t=-2$
+gives twice the integral on the right as the residue $\Lambda'(1)$
+(with measure $dt/(2\pi i)$). Since $\Gamma(1+t)^2/t^2=\Gamma(t)^2$,
+Mellin inversion gives
+\[
+ L'(E/K,\psi,1)=4\sum_{n\ge1}\frac{c_n}{n}K_0(\lambda\sqrt n),
+ \qquad \lambda=\frac{4\pi}{\sqrt{11D}} .
+\]
+Indeed $\int_0^\infty e^{-v-x/v}\,dv/v=2K_0(2\sqrt{x})$ has Mellin
+transform $\Gamma(t)^2$. The local roots give
+$|c_n|\le\sqrt n\,d_4(n)\le8n^{3/2}$ by
+$d_4(n)=\sum_{ab=n}d(a)d(b)$ and $d(a)\le2\sqrt a$.
+Also $K_0(x)=\int_0^\infty e^{-x\cosh u}\,du
+\le e^{-x}\sqrt{\pi/(2x)}$. After $m=120000$ terms the remaining
+absolute sum is therefore at most
+\[
+ 32\int_m^\infty\sqrt t\,e^{-\lambda\sqrt t}\,dt
+ =64 e^{-\lambda\sqrt m}
+ \left(\frac m\lambda+\frac{2\sqrt m}{\lambda^2}+
+                  \frac2{\lambda^3}\right).
+\]
+The integrand decreases on this interval. At $320$ bits the finite
+sums with these error bounds lie strictly inside the intervals
+specified by the table. The order over $H$ now follows by multiplying
+the six factors.
+\end{proof}
+\subsection{A descent through dihedral extensions}
+
+Write $V_J=\operatorname{Sel}_2(E/J)$ and $s(J)=\dim_{\F_2} V_J$.
+Restriction and corestriction preserve these local conditions by
+compatibility of Kummer maps with point inclusion and norm.
+The following form of the dihedral relation works directly on finite
+Selmer groups. It avoids descent in the largest fields.
+
+\begin{lemma}\label{lem:dihedral}
+Suppose $L/T$ is Galois with group $A\rtimes\langle\tau\rangle$,
+where $A$ is abelian of odd order and the involution $\tau$ acts by
+inversion. Put $U=L^{\langle\tau\rangle}$ and $J=L^A$.
+If $E(L)[2]=0$, then
+\[
+ s(L)=s(J)+2\big(s(U)-s(T)\big).
+\]
+\end{lemma}
+\begin{proof}
+Identify all the smaller Selmer groups with their images by
+inflation--restriction. The projector $e=\sum_{a\in A}a$ on
+$V_L$ has image $V_J$ by restriction and corestriction. On $V_U$
+its image is $V_T$, since $A$ represents the embeddings of $U$
+over $T$ and $e$ is the identity on $V_T$.
+Put $W=\ker e$ and choose one member of each nonidentity inverse
+pair of $A$ to form a set $I$. If $x\in W$ is fixed by $\tau$, then
+\[
+ (1+\tau)\sum_{a\in I} ax
+   =\sum_{a\in I}(a+a^{-1})x=x.
+\]
+Thus $W^{\tau=1}=(1+\tau)W=W\cap V_U$, the last equality using
+corestriction from $L$ to $U$. Rank-nullity gives
+$\dim W=2\dim W^{\tau=1}$, proving the formula.
+\end{proof}
+
+We apply this lemma with $L=N$ and then with $L=H$ over each of the
+two imaginary quadratic subfields. As before put $F_i=\Q(t_i)$,
+$F=F_1$, $B=\Q(\sqrt{d^*})$ and $B'=\Q(\sqrt e)$ as in
+Theorem~\ref{thm:orbit-lifts}. The real quadratic field is $K$.
+Write $\rho_i=\sigma^{i-1}\rho\sigma^{1-i}$ for the transposition
+fixing $t_i$ and acting trivially on $B'$.
+There is no $2$-torsion over $H$. Indeed a nonzero such point
+would give a copy of the cubic field $C$ of
+Theorem~\ref{thm:sat469}, ramified at eleven, whereas $H/\Q$ is
+unramified there. Also $s(\Q)=0$ by the two unit columns for $C$
+in that proof, now with no twist.
+
+\begin{lemma}\label{lem:small469}
+At $D=469$ we have $s(F)=s(K)=1$, $s(B)=0$ and $E(F)$ has rank one.
+\end{lemma}
+\begin{proof}
+Continue the descent in Theorem~\ref{thm:sat469} on $E$.
+Over $F$ omit the seventh column of the local test matrix since seven
+is a prime of good reduction. The first six columns still have rank
+five, so $s(F)\le1$. The point
+\[
+ x=\frac{800t_1^2+753t_1-47}{196},\qquad
+ y=\frac{-76800t_1^2-72288t_1+117695}{2744}
+\]
+satisfies the equation by reduction modulo $P_{469}$. It is
+nonrational, hence of infinite order by the torsion calculation.
+
+The $469$-twist has rank one over $\Q$ by the simple zero of
+Theorem~\ref{thm:simple-six} and Gross--Zagier--Kolyvagin.
+To bound $s(K)$ use corestriction to $\Q$. Since the target
+is zero, every class is fixed by $\Gal(K/\Q)$ and descends uniquely
+to $H^1(\Q,E[2])$, thus to a square class of $C$ with square norm.
+Away from seven and $67$ the even valuations over $K$ descend since
+$K/\Q$ is unramified there. The arguments at eleven and two apply
+unchanged over unramified completions. At $67$ the cubic is inert
+and at seven it has splitting type $(1,2)$, so square norm leaves
+at most the parity of the quadratic prime over seven. Positivity
+descends because $K$ is real. At two the linear part $b/a$ vanishes
+after residue extension, hence already over $\F_2$. The units of
+$C$ are detected by the two tests as before, so at most one dimension
+remains.
+
+For $B=\Q(\sqrt{-67})$ the same descent to $\Q$ leaves no parity
+bit, since only $67$ ramifies. The square norm itself implies
+positivity at the unique real place of $C$. Thus $s(B)=0$.
+\end{proof}
+
+The calculation at $469$ can thus be checked with just the
+ideal reductions and unit tests from Section~\ref{sec:sat469}.
+We include that row again in the following independent computation.
+
+\input{other_fields}
+
+\subsection{Ranks and the two norm maps}
+
+\begin{theorem}\label{thm:all-fields}
+For each $D=316,321,469,568$ and every $\Q\subseteq J\subseteq H$,
+the analytic rank of $E/J$, the Mordell--Weil rank and $s(J)$ are
+equal. Their values are
+\[
+ \begin{array}{c|cccccccc}
+ J & \Q,B & B',K & F_i & KB & F_iB & F_iB' & N & H\\ \hline
+ \rank E(J)&0&1&1&2&2&3&3&6
+ \end{array}
+\]
+In particular the $2$-primary part of the Tate--Shafarevich group is
+zero over every such field. The sum of the two eigenspaces of complex
+conjugation has index eight in $E(H)$, and
+\[
+ (1+\iota)E(H)=E(N),\qquad (1-\iota)E(H)=E(H)^{\iota=-1}.
+\]
+\end{theorem}
+\begin{proof}
+\emph{The two halves of the rank.}
+By Lemmas~\ref{lem:dihedral}, \ref{lem:small469} and~\ref{lem:other-fields},
+$s(N)=1+2(1-0)=3$. The simple zeros of the quadratic twists by
+$D$ and by the discriminant of $B'$ give a point of infinite order
+on each of those two character lines over $H$ by
+Gross--Zagier--Kolyvagin~\cite{GrossZagier,Kolyvagin}.
+The conjugates of the point over $F$ span the standard
+representation $W$ of $S_3$, since their trace is torsion.
+The points $P_i$ of Theorem~\ref{thm:orbit-lifts} span
+$W\otimes\chi_{B'}$ by their zero sum, infinite order and Galois
+action. These four representations are distinct. They give three
+independent points over $N$ and three in the odd subgroup.
+
+\emph{The quadratic step.}
+Restriction identifies $V_N$ with $V_H^{\iota=1}$. Indeed global
+inflation--restriction applies since $E(H)[2]=0$. It suffices to
+show that a class whose restriction is locally Kummer was already
+locally Kummer. For a nonsplit local extension $L/k$ with group $G$
+this follows from $H^1(G,E(L))=0$, by local inflation--restriction
+for $E$.
+
+The extension $H/N$ is unramified at finite places and split above
+eleven since $11$ splits in $B'$. At an unramified place of good
+reduction, for a norm-zero point $x$ on the reduced curve solve
+$(\Frob-1)y=x$ over the algebraic closure by surjectivity of
+the isogeny. Then $(\Frob^2-1)y=0$, so $y$ belongs to the residue
+extension. In the formal group each successive quotient is the
+additive residue field, with the same vanishing by additive
+Hilbert 90. Lifting the coboundaries successively converges by
+completeness, also in residue characteristic two. At real places
+the Kummer condition is automatic since $H^1(\R,E[2])=0$,
+as conjugation transposes two nonzero $2$-torsion points.
+
+Since $(1+\iota)^2=0$ on $V_H$, we get $s(H)\le2s(N)=6$.
+The six independent points give equality. Thus $V_H=E(H)/2E(H)$
+via the Kummer map and the image and kernel of $1+\iota$ on it are
+equal of dimension three. Both eigenspaces in $E(H)$ inject modulo
+two into this kernel, since $E(H)[2]=0$, and each has dimension
+three modulo two. Hence the two maps $1\pm\iota$ surject modulo
+two onto their respective eigenspaces. Their images contain twice
+each target, so they surject integrally. The sum of the two
+eigenspaces contains $2E(H)$ and has image of dimension three
+modulo two, giving index $2^3$.
+
+\emph{The remaining fields.}
+The projector $e_3=1+\sigma+\sigma^2$ gives $e_3 V_H=V_{KB}$.
+It projects onto a two-dimensional space, since averaging is
+integral at two and the rank of the fixed lattice is two, from
+the characters $\chi_D,\chi_{B'}$. On that lattice modulo torsion
+$\rho$ acts as $-\iota$ by these two characters. Thus on $e_3 V_H$
+the two operators agree. The image and kernel of $1+\iota$ agree
+also on this summand, so its $\rho$-fixed dimension is one.
+In particular $s(B')\le1$ by restriction, with equality from the
+quadratic twist point. Apply Lemma~\ref{lem:dihedral} to $H/B$
+and $H/B'$ with $A=\langle\sigma\rangle$ and reflections
+$\iota\rho_i$ and $\rho_i$ respectively. It gives
+$s(F_iB)=2+s(B)=2$ and $s(F_iB')=2+s(B')=3$.
+
+The table exhausts the subfields by the subgroups of $S_3\times C_2$.
+The four representations above exhaust $E(H)\otimes\Q$.
+Their fixed dimensions give the displayed ranks. Precisely these
+four irreducible representations have simple central zeros by
+Theorem~\ref{thm:simple-six} and its proof. For any subgroup, the
+multiplicity in its coset representation equals the dimension
+of the fixed space. Artin formalism thus gives the same analytic
+ranks in all rows. The assertion on Tate--Shafarevich groups now
+follows by the Kummer exact sequence.
+\end{proof}
+
+\input{primitive_lines}
+
+\begin{theorem}\label{thm:full-odd}
+For $D=316,321,568$ the lifts of Theorem~\ref{thm:orbit-lifts}
+give the full odd group
+\[
+ E(H)^{\iota=-1}=\Z R_1\oplus\Z R_2\oplus\Z R_3.
+\]
+Its trace-zero subgroup for $H/KB$ is $\Z P_1+\Z P_2$.
+At $469$ this last lattice instead has index three in the odd
+trace-zero group.
+\end{theorem}
+\begin{proof}
+First the trace $T$ generates the odd subgroup of $E(B')$.
+This subgroup is $E^{(e)}(\Q)$ of rank one. On reduction at
+seven and $23$ its twist has group orders $6,25$ in the first
+two cases and $6,23$ in the third, excluding all torsion.
+
+Use the height $\lambda$ and duplication inequalities of
+Theorem~\ref{thm:sat469}. Put $m=5$ for $e=-79,-107$ and $m=10$
+for $e=-2$. For nontorsion $Z\in E(B')$, the point $5Z$ is formal
+above two because the residue field is $\F_2$ or $\F_4$. In the
+ramified case $e=-2$ its formal parameter has valuation at least
+$1/2$ with $v(2)=1$. Doubling raises this to at least one by
+$[2](t)=2t+O(t^2)$. In the unramified cases the valuation is
+already at least one. Eleven splits in $B'$ and $5\mid m$.
+Thus for $Z$ on the odd line, whose abscissa is rational, the
+same proof gives
+\[
+ \lambda(Z)\ge\log(2)/m^2,\qquad
+ \lambda(T)\le\log H_x+\tfrac13\log200
+\]
+where $H_x=1,353,2$ respectively is the multiplicative height of
+$x(T)$. If $T=nZ$ this gives $|n|\le7,16,18$ respectively.
+In the following rows the pairs $(q,\#E^{(e)}(\F_q))$ are ordered
+by the successive primes $\ell$ up to these cutoffs.
+\[
+\begin{array}{c|l}
+316&(13,10),(3,3),(5,5),(47,56)\\
+321&(13,10),(29,30),(3,5),(5,7),(103,88),(31,39)\\
+568&(7,6),(7,6),(3,5),(5,7),(59,55),(31,39),(127,136)
+\end{array}
+\]
+Writing $b$ for the second entry, $[b/\ell]T\ne O$ on each
+reduction, checked in \path{verify_primitive_lines.py}. This proves
+the claim about $T$.
+
+Now take any odd point $X\in E(H)$. By Theorem~\ref{thm:all-fields}
+and the independence in Theorem~\ref{thm:orbit-lifts}, write
+$X=\sum_i a_iR_i$ over $\Q$. For each $i$ the difference
+$(1-\rho_i)X$ belongs integrally to $\Z P_i$ by
+Lemma~\ref{lem:primitive-lines} and conjugation. Since $\rho_i$
+interchanges the other two lifts, all $a_j-a_k$ are integers.
+Subtracting $(a_1-a_3)R_1+(a_2-a_3)R_2$ gives a point whose
+three differences are torsion. Each difference is zero since its
+line is torsion-free. The point is therefore fixed by the three
+transpositions, hence lies in $E(B')^{\iota=-1}=\Z T$.
+This proves the integral basis assertion. The trace sends every
+basis vector to $T$, so its kernel is generated by the differences.
+For $469$ use Theorem~\ref{thm:sat469} and the determinant three
+of $P_1,P_2$ in the basis $R_1,R_2$.
+\end{proof}
+
+\begin{corollary}\label{cor:four-local}
+For all four discriminants choose the signed $P_1$ as in
+Theorem~\ref{thm:six}. With $Q=P^{\rm loc}$ and the respective
+norm-one parameters $J,u'$ define $m_{11}=\log_{11}J/\log_{11}u'$.
+Put $h=12,6,12,4$ in order of increasing discriminant.
+Then $m_{11}\in1+11^{15}\Z_{11}$, and the following three conditions are equivalent.
+\begin{enumerate}
+\item the local sequence of Theorem~\ref{thm:six} is
+$((1-\rho)g^iY)_{i=0}^5$ for some $Y\in E(H)$,
+\item $Q\in E(FB)$,
+\item $m_{11}=n\in\Z$ with $n\equiv1\bmod h$.
+\end{enumerate}
+In this case $Q=nP_1$ and either $n=1$ or
+$\widehat h(Q)\ge(h\cdot11^{15}-1)^2\widehat h(P_1)$.
+A trace-zero lift exists precisely when $D=469$ or $3\mid n$.
+\end{corollary}
+\begin{proof}
+Repeat Theorem~\ref{thm:orbit-criterion} using
+Lemma~\ref{lem:primitive-lines} for the three additional lines.
+The common closed subgroup now has coordinates
+$\Z/h\Z\times\Z_{11}$ by Table~\ref{tab:signed}. All lifts
+are $nR_1+E(B')$ and their traces form $nT+3E(B')$.
+For $D\ne469$ the image of $T$ modulo three has order three by
+Theorem~\ref{thm:orbit-lifts}.
+\end{proof}
+
+Thus at $316$ and $321$ the measured torsion component alone
+excludes a trace-zero global lift. At $568$ the same component
+cannot decide this question. Equality $Q=P_1$ in each of the
+four rows still requires the exact logarithm identity $m_{11}=1$.

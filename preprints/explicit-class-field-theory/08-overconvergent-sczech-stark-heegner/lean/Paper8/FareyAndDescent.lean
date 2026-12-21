@@ -24,6 +24,8 @@ Proves inside the pure Lean 4.36.0 kernel (`0` sorry, `0` nonstandard axioms, ze
    intertwining `mobPS (γ⁻¹) z = -mobStd γ (-z)`, and the Cauchy-kernel transformation identity
    `1 / (mobStd g t - τ) = c / (a - c τ) + (1 / (a - c τ)^2) * (1 / (t - mobStd (g⁻¹) τ))`
    (measure-theoretic extension to `ℙ¹(ℚ_p)` sits on paper).
+5. **Signed six-class identities.** The additive Frobenius calculation, universal
+   six-term sign relations and removal of two-torsion by odd reduction.
 -/
 
 namespace Paper8
@@ -348,5 +350,76 @@ theorem cauchy_kernel_mobius_law {K : Type*} [Field K]
   field_simp [h2, hN]
   simp only [N]
   linear_combination hdet
+
+/-! ## 4. Inversion and signed translation on a cyclic group of order six -/
+
+/-- The six images under 1 - ρ of a signed orbit of three points.
+Only the prescribed action on these points enters the calculation. -/
+theorem signed_frobenius_six {A : Type*} [AddCommGroup A] (g ρ : A →+ A)
+    (R₁ R₂ R₃ : A) (h₁ : g R₁ = -R₂) (h₂ : g R₂ = -R₃) (h₃ : g R₃ = -R₁)
+    (f₁ : ρ R₁ = R₁) (f₂ : ρ R₂ = R₃) (f₃ : ρ R₃ = R₂) :
+    let δ := fun x => x - ρ x
+    let P₁ := R₃ - R₂
+    [δ R₁, δ (g R₁), δ (g (g R₁)), δ (g (g (g R₁))),
+      δ (g (g (g (g R₁)))), δ (g (g (g (g (g R₁)))))] =
+      [0, P₁, P₁, 0, -P₁, -P₁] := by
+  simp [h₁, h₂, h₃, f₁, f₂, f₃, sub_eq_add_neg, add_comm]
+
+/-- In additive coordinates, inversion and translation by three determine
+the entire table from its entries at 0 and 1. The first is killed by two. -/
+theorem signed_ratio_six {A : Type*} [AddCommGroup A] (F : Fin 6 → A)
+    (hinv : ∀ j, F (-j) = -F j) (hhalf : ∀ j, F (j + 3) = -F j) :
+    F 0 + F 0 = 0 ∧ F = ![F 0, F 1, F 1, -F 0, -F 1, -F 1] := by
+  have h₂ : F 2 = F 1 := by
+    rw [show (2 : Fin 6) = -(1 + 3) by decide, hinv, hhalf, neg_neg]
+  refine ⟨eq_neg_iff_add_eq_zero.mp (by simpa only [neg_zero] using hinv 0), ?_⟩
+  funext j
+  fin_cases j
+  · rfl
+  · rfl
+  · exact h₂
+  · exact hhalf 0
+  · exact hhalf 1
+  · exact (hhalf 2).trans (congrArg Neg.neg h₂)
+
+/-- For every target A the universal signed quotient has a free generator u
+and one independent generator t killed by two. -/
+theorem signed_six_universal {A : Type*} [AddCommGroup A] (t u : A) :
+    (∃! F : Fin 6 → A, F 0 = t ∧ F 1 = u ∧
+        (∀ j, F (-j) = -F j) ∧ (∀ j, F (j + 3) = -F j)) ↔ t + t = 0 := by
+  constructor
+  · rintro ⟨F, ⟨rfl, _, h, k⟩, _⟩
+    exact (signed_ratio_six F h k).1
+  · intro ht
+    have ht' := eq_neg_iff_add_eq_zero.mpr ht
+    refine ⟨![t, u, u, -t, -u, -u], ⟨rfl, rfl, ?_, ?_⟩, ?_⟩
+    · intro j
+      fin_cases j
+      · exact ht'
+      · rfl
+      · rfl
+      · exact ht'.symm.trans (neg_neg t).symm
+      · exact (neg_neg u).symm
+      · exact (neg_neg u).symm
+    · intro j
+      fin_cases j
+      · rfl
+      · rfl
+      · rfl
+      · exact (neg_neg t).symm
+      · exact (neg_neg u).symm
+      · exact (neg_neg u).symm
+    · rintro F ⟨h₀, h₁, h, k⟩
+      simpa only [h₀, h₁] using (signed_ratio_six F h k).2
+
+/-- At odd residue characteristic the only square root of one reducing to
+one is one. This removes the exceptional entry in the multiplicative table. -/
+theorem sign_determined_by_reduction {R k : Type*} [CommRing R] [IsDomain R]
+    [Field k] (red : R →+* k) (hodd : (2 : k) ≠ 0)
+    (t : R) (ht : t ^ 2 = 1) (hred : red t = 1) : t = 1 := by
+  rcases sq_eq_one_iff.mp ht with h | h
+  · exact h
+  · rw [h, map_neg, map_one] at hred
+    exact (hodd (by linear_combination -hred)).elim
 
 end Paper8

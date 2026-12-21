@@ -5,9 +5,8 @@ open Lean
 
 /-- Strict axiom, inventory, public-definition pinning, and 100% typed signature-stability
     audit across all declarations in `Paper18`.
-    Run via `scripts/run_audit.sh` (which executes both `lake build` and
-    `lake env lean scripts/Audit.lean` under `set -euo pipefail`, and prints the definitive
-    `AUDIT PASS` banner ONLY after both Lean processes exit with status 0). -/
+    Run via `scripts/run_audit.sh`. The wrapper prints `AUDIT PASS` only after
+    the build, this inventory and the separate SharpCokernel check succeed. -/
 def expectedTheorems : List Name := [
   -- NonArchimedeanSchur (9)
   `Paper18.neumann_isUnit_of_norm_lt_one,

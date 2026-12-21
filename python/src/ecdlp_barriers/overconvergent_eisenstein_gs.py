@@ -1,5 +1,4 @@
-"""Paper 09: Overconvergent p-adic Eisenstein Sczech Cocycles on X_1(5), X_1(6), X_1(7),
-Nebentypus Splitting, and Explicit Non-Abelian Projected Gross-Stark p-Units.
+"""Paper 09. From Sczech Cocycles to Projected Gross–Stark Units.
 
 Authorship & Review Attribution:
     Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3.
@@ -108,13 +107,20 @@ def dr_d(d_div: int, M: Mat2) -> int:
     return rademacher_phi(((a, d_div * b), (c // d_div, d))) - rademacher_phi(M)
 
 
+def period_gcd(p: int) -> int:
+    """Positive generator of the smoothed periods for an odd prime p."""
+    if p < 3 or p % 2 == 0:
+        raise ValueError("Expected an odd prime")
+    return math.gcd(12, 3 * (p - 1))
+
+
 def phi_dd_ell2(p: int, M: Mat2) -> int:
     """Primitive ell=2-smoothed Darmon-Dasgupta Eisenstein homomorphism on Gamma_0(2p):
         p=3: (DR_6  - 2*DR_3 - DR_2) / 6
         p=5: (DR_10 - 2*DR_5 - DR_2) / 12
         p=7: (DR_14 - 2*DR_7 - DR_2) / 6
     Satisfies phi(T) = 0, W_p = -1, U_p = +1."""
-    g_div = 12 if p == 5 else 6
+    g_div = period_gcd(p)
     raw = dr_d(2 * p, M) - 2 * dr_d(p, M) - dr_d(2, M)
     _check(raw % g_div == 0, f"phi_dd_ell2 raw value {raw} not divisible by {g_div}")
     return raw // g_div
@@ -295,6 +301,11 @@ def certify_sczech_eisenstein_descent() -> dict[str, Any]:
     _check(ord_u5 == ord_vals, "psi_ord U_5 eigenvalue mismatch")
     _check(psi_crt(((1, 1), (0, 1))) == 0, "psi_crt(T) != 0")
     _check(psi_ord(((1, 1), (0, 1))) == -2, "psi_ord(T) != -2")
+    f_vals = [(1 - chi5[g[1][1] % 5]) // 2 for g in gens5]
+    _check(crt_vals == [0, -1, -2, 1, 0] and ord_vals == [-2, 3, 0, 1, -2]
+           and f_vals == [0, 1, 0, 1, 0], "Twisted generator table changed")
+    _check(mat_mul(mat_mul(gens5[1], gens5[2]), mat_mul(gens5[3], gens5[0]))
+           == ((1, 0), (0, 1)), "Twisted parabolic relation failed")
 
     # --- 2. X_1(6) on Gamma_0(6) ---
     WS6, WT6 = reconstruct_X1_6()
@@ -574,50 +585,28 @@ class OverconvergentEisensteinCocycle:
         }
         self.lift_iterations: int = 0
         self._lifted: bool = False
+        self._action_rows: dict[Mat2, list[list[int]]] = {}
 
     def act(self, mu: list[int], gamma: Mat2) -> list[int]:
-        """Right action of gamma = [[a,b],[c,d]] in Sigma_0(p) on distribution moments mu_j = int z^j dmu(z),
-        where (mu | gamma)(f) = mu(z -> f((b + dz)/(a + cz)))."""
-        a, b = gamma[0]
-        c, d = gamma[1]
+        """Apply the truncated power series ((b+d*z)/(a+c*z))^j to the moments."""
         mod = self.mod
-        K = self.K
-        _check(a % self.p != 0 and c % self.p == 0, "Matrix not in Sigma_0(p)")
-        inva = pow(a, -1, mod)
-        r = (-c * inva) % mod
-        ba = (b * inva) % mod
-        da = (d * inva) % mod
-        s = [0] * K
-        s[0] = ba
-        coeff1 = (da + ba * r) % mod
-        rp = 1
-        for m in range(1, K):
-            s[m] = (coeff1 * rp) % mod
-            rp = (rp * r) % mod
-            if rp == 0:
-                break
-        out = [0] * K
-        out[0] = mu[0] % mod
-        cur = s[:]
-        for j in range(1, K):
-            val = 0
-            for i in range(K):
-                ci = cur[i]
-                if ci:
-                    val += ci * mu[i]
-            out[j] = val % mod
-            if j + 1 < K:
-                nxt = [0] * K
-                for i in range(K):
-                    ci = cur[i]
-                    if ci == 0:
-                        continue
-                    for m in range(K - i):
-                        sm = s[m]
-                        if sm:
-                            nxt[i + m] += ci * sm
-                cur = [x % mod for x in nxt]
-        return out
+        # The same small set of side pairings acts throughout the iteration.
+        # Row j follows by clearing a+c*z, without power series convolution.
+        rows = self._action_rows.get(gamma)
+        if rows is None:
+            (a, b), (c, d) = gamma
+            _check(a % self.p != 0 and c % self.p == 0, "Matrix not in Sigma_0(p)")
+            inv = pow(a, -1, mod)
+            rows = [[1] + [0] * (self.K - 1)]
+            for _ in range(1, self.K):
+                prev = rows[-1]
+                row = [b * inv * prev[0] % mod]
+                for i in range(1, self.K):
+                    row.append(inv * (b*prev[i] + d*prev[i-1] - c*row[-1]) % mod)
+                rows.append(row)
+            if len(self._action_rows) < 128:
+                self._action_rows[gamma] = rows
+        return [sum(x*y for x, y in zip(row, mu, strict=True)) % mod for row in rows]
 
     def add(self, A: list[int], B: list[int]) -> list[int]:
         mod = self.mod
@@ -1663,7 +1652,7 @@ def _gauss_reduce_cycle_id(A: int, B: int, C: int, D: int) -> tuple[int, int, in
     in the SL_2(Z)-equivalence cycle of (A, B, C) of discriminant D > 0."""
     sq = math.isqrt(D)
     a, b, c = A, B, C
-    while not (b > 0 and sq - 2 * abs(a) < b <= sq and 2 * abs(a) - sq < b):
+    while not (b > 0 and sq - 2 * abs(a) < b <= sq and 2 * abs(a) - sq <= b):
         m = 2 * abs(c)
         if m <= 2 * sq:
             b_new = sq - ((sq + b) % m)
@@ -1720,8 +1709,7 @@ def orient_form_B_mod_4(A: int, B: int, C: int, D: int, p: int, target_b_mod4: i
                 C2 = A * u * u + B * u * v + C * v * v
                 _check(B2 * B2 - 4 * A2 * C2 == D, "Discriminant not preserved")
                 # Reduce |B2| modulo 2*|A2| via T^k (note 2*A2 == 0 mod 4 so B2 mod 4 is preserved!)
-                step = 2 * abs(A2)
-                k_shift = -round(B2 / (2 * A2))
+                k_shift = -round(Fraction(B2, 2 * A2))
                 B2_s = B2 + 2 * A2 * k_shift
                 C2_s = A2 * k_shift * k_shift + B2 * k_shift + C2
                 _check(B2_s * B2_s - 4 * A2 * C2_s == D and B2_s % 4 == target_b_mod4, "Shift failed")
@@ -1885,6 +1873,8 @@ def verify_class_indexed_valuations(
     oriented_forms: list[tuple[tuple[int, int, int], Mat2]],
     cyc_ids: list[tuple[int, int, int]],
     canon_to_zeta0: dict[tuple[int, int, int], Fraction],
+    class_u: list[tuple[int, int]],
+    prec: int,
 ) -> dict[str, Any]:
     """Reconstruct the exact Artin arithmetic Frobenius automorphisms sigma_b in Gal(H_K^+/K)
     (acting on w as sigma_b(w) = X_b(w) + sqrt(D)*Y_b(w)) for EVERY narrow ideal class b in Cl^+(D),
@@ -2073,7 +2063,7 @@ def verify_class_indexed_valuations(
                    f"Galois group homomorphism failed on ({c1}, {c2}) -> {c12}")
 
     # 4. Lift w independently to high precision (50 digits) and verify EVERY SINGLE class-indexed valuation!
-    val_prec = 50
+    val_prec = max(50, prec + 12)
     w_hi, _, _, _ = lift_algebraic_unit_from_trace(p, D, P_desc, Q_desc, t_seed_mod_p, w_sign_hint, val_prec)
     mod_hi = p ** val_prec
     a_hi, b_hi = w_hi
@@ -2126,7 +2116,12 @@ def verify_class_indexed_valuations(
             "predicted_1_minus_Frob_p_V2_minus_2": str(pred_val),
         })
 
+    from .gross_stark_orbits import certify_orbits
+
+    orbit = certify_orbits(p, D, g_p, k_p, r_deg, class_rows, canon_to_zeta0, act,
+                           w_hi, val_prec, cyc_ids, class_u, prec)
     return {
+        "orbit": orbit,
         "verified": True,
         "class_count": h_plus,
         "group_homomorphism_verified": True,
@@ -2149,7 +2144,7 @@ def certify_gross_stark_units(
     for spec in CERTIFIED_GROSS_STARK_SPECS:
         p = spec["p"]
         D = spec["D"]
-        g_p = 12 if p == 5 else 6
+        g_p = period_gcd(p)
         P_desc: list[int] = spec["P_trace"]
         Q_desc = palindromic_from_trace_poly(P_desc)
         dP_desc = deriv_poly(P_desc)
@@ -2203,6 +2198,11 @@ def certify_gross_stark_units(
             class_u.append(u_val)
             class_kp.append(kp)
             class_gpow.append(gpow)
+
+        # An independent product of exact ball masses suffices to determine signs.
+        from .gross_stark_residues import check_class_products
+
+        direct = check_class_products(p, D, cyc_ids, oriented_forms, class_gpow, class_kp, class_u)
 
         # Verify real-signature involution pairing u(Q) * u(sigma_infty * Q) == 1 mod p^prec for ALL classes
         sigma_inf_pairs_ok = True
@@ -2283,6 +2283,8 @@ def certify_gross_stark_units(
             oriented_forms=oriented_forms,
             cyc_ids=cyc_ids,
             canon_to_zeta0=canon_to_zeta0,
+            class_u=class_u,
+            prec=prec,
         )
 
         # Verify conjugation invariance across ALL Farey generators of Gamma_0(2p) AND Gamma_0(2) generators T, L2!
@@ -2342,6 +2344,7 @@ def certify_gross_stark_units(
             "P_trace": P_desc,
             "Q_palindromic": Q_desc,
             "padic_lift_match": matched,
+            "direct_products": direct,
             "class_indexed_valuation_certificate": indexed_val_cert,
             "farey_generators_conjugation_verified": farey_conj_ok,
             "farey_generators_conjugation_count": len(coc.gen_names),
@@ -2391,7 +2394,7 @@ def certify_paper09_full(
     _check(lhs_377 == rhs_377, "D=377 orthogonal-leg identity failed")
 
     return {
-        "paper": "Paper 09: Overconvergent p-adic Eisenstein Sczech Cocycles on X_1(5), X_1(6), X_1(7), Nebentypus Splitting, and Explicit Non-Abelian Projected Gross-Stark p-Units",
+        "paper": "Paper 09. From Sczech Cocycles to Projected Gross–Stark Units",
         "attribution": "Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3",
         "act1_sczech_eisenstein_descent": descent,
         "act2_overconvergent_lifts": lifts_report,

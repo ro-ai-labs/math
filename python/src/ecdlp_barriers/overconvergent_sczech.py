@@ -1,18 +1,7 @@
-"""Paper 08: Overconvergent p-adic Elliptic-Unit Sczech Cocycles, Exact L-Invariants,
-and Non-Abelian Darmon Stark-Heegner Points.
+"""Paper 08. Integral modular symbols, cyclotomic twists and local Darmon integrals.
 
-Deterministic pure-Python verification engine lifting Paper 07's explicit meromorphic
-elliptic-unit Sczech 1-cocycles on X_1(7) (Gamma_0(14), E_14a1, p = 7) and genus-1
-X_1(11) ~= E_11a3 (Gamma_0(22) -> Gamma_0(11), E_11a1, p = 11) directly into:
-  1. Pure Z_p-integral Pollack-Stevens overconvergent distribution cocycles Psi^{Sczech}_p
-     in H^1(Gamma_0(M), D_0(Z_p)), extended to Gamma_0(N_0)-invariant harmonic measures
-     on P^1(Q_p) = Z_p |_| W_p(Z_p) via traceless Atkin-Lehner involutions W_7, W_11.
-  2. Exact Mazur-Tate-Teitelbaum exceptional-zero L-invariants L_7(E_14a1) and L_11(E_11a1)
-     matching the p-adic Tate parameter log_p(q_E) / ord_p(q_E) to full working precision.
-  3. 17 exact algebraic Darmon Stark-Heegner points (2 genus-field, 10 non-abelian D_8
-     quartic, and 5 non-abelian D_12 sextic points including 4 collinear trace-zero S_3
-     points on E_11a1), narrow-class inversion-orbit census across Cl^+(D) ~= Z/6Z, and
-     elementary two-prime good-reduction proofs of infinite order for every single point.
+The two global curves have levels 14 and 11. The algebraic candidates are
+checked independently of their finite-precision matches with local points.
 """
 from __future__ import annotations
 
@@ -20,9 +9,8 @@ from fractions import Fraction
 import math
 from typing import Any
 
-import mpmath as mp
-
 from . import modular_tower as mt
+from .sczech_measures import classical_symbol, certify_measure_lift
 
 
 # ==============================================================================
@@ -361,8 +349,9 @@ def build_paper07_manin_tables() -> tuple[Any, Any, list[int], list[int]]:
         lifts = [i for i, (c2, d2) in enumerate(pts22) if key11(c2, d2) == k11]
         assert len(lifts) == 3
         u11_raw.append(sum(u22_arr[i] for i in lifts))
-    g11 = math.gcd(*[abs(x) for x in u11_raw])
-    u11_arr = [x // g11 for x in u11_raw]
+    if math.gcd(*u11_raw) != 1:
+        raise ArithmeticError("The level-22 trace must already be primitive")
+    u11_arr = u11_raw
     assert all(u11_arr[i] + u11_arr[idx11[key11(d, -c)]] == 0 for i, (c, d) in enumerate(pts11))
     assert all(u11_arr[i] + u11_arr[idx11[key11(d, -c + d)]] + u11_arr[idx11[key11(-c + d, -c)]] == 0 for i, (c, d) in enumerate(pts11))
     assert all(u11_arr[i] + u11_arr[idx11[key11(-c, d)]] == 0 for i, (c, d) in enumerate(pts11))
@@ -869,7 +858,14 @@ class OverconvergentSczechSymbol:
         """Evaluate J_ratio(tau; r1 -> r2) = f_{P^1(Q_p)} ((t-tau)/(t-tau_bar)) dmu_{r1->r2}(t) in O_{K_p}^x."""
         p = self.p
         K = self.K
-        w_sign = -self.w_p  # +1 for split multiplicative (w_p = -1)
+        if Kq.p != p or Kq.prec > self.prec or self.K > p*p:
+            raise ValueError("Incompatible precision for this integral")
+        # Work one digit higher for division by j. The final result is
+        # independent of the extra digit chosen for tau since v_p(j) <= 1
+        # and both log arguments have nonconstant term divisible by p.
+        modulus = Kq.M
+        Kq = QpQuad(p, Kq.D, Kq.prec + 1)
+        w_sign = -self.w_p
         tau_bar = Kq.conj(tau)
         prod_unit = (1, 0)
         log_sum = (0, 0)
@@ -878,9 +874,9 @@ class OverconvergentSczechSymbol:
             mu_a = self.eval_divisor(apply_mat_cusp(ga, r1), apply_mat_cusp(ga, r2))
             if self.a_p == -1:
                 mu_a = self._dist_neg(mu_a)
-            m0 = mu_a[0] % Kq.M
-            if m0 > Kq.M // 2:
-                m0 -= Kq.M
+            # Root-of-unity exponents require actual integer masses.
+            m0 = self.a_p * classical_symbol(self, apply_mat_cusp(ga, r1), apply_mat_cusp(ga, r2))
+            assert (m0 - mu_a[0]) % self.mod == 0
             ap_t = Kq.add((a % Kq.M, 0), tau)
             ap_tb = Kq.add((a % Kq.M, 0), tau_bar)
             prod_unit = Kq.mul(prod_unit, Kq.pow(Kq.mul(ap_t, Kq.inv(ap_tb)), m0))
@@ -899,9 +895,8 @@ class OverconvergentSczechSymbol:
                 cur2 = Kq.mul(cur2, step2)
 
         mu_W = self.eval_divisor(apply_mat_cusp(self.Wp, r1), apply_mat_cusp(self.Wp, r2))
-        mW0 = mu_W[0] % Kq.M
-        if mW0 > Kq.M // 2:
-            mW0 -= Kq.M
+        mW0 = classical_symbol(self, apply_mat_cusp(self.Wp, r1), apply_mat_cusp(self.Wp, r2))
+        assert (mW0 - mu_W[0]) % self.mod == 0
         W00, W01 = self.Wp[0]
         W10, W11 = self.Wp[1]
         A0 = Kq.sub((W01 % Kq.M, 0), Kq.scale(W11 % Kq.M, tau))
@@ -921,7 +916,8 @@ class OverconvergentSczechSymbol:
             log_sum = Kq.add(log_sum, Kq.scale(mu_W[j] % Kq.M, coeff))
             cur1 = Kq.mul(cur1, r1_w)
             cur2 = Kq.mul(cur2, r1_wb)
-        return Kq.mul(prod_unit, Kq.exp_p(log_sum))
+        x, y = Kq.mul(prod_unit, Kq.exp_p(log_sum))
+        return x % modulus, y % modulus
 
 
 # ==============================================================================
@@ -982,7 +978,7 @@ def narrow_class_forms(D: int, p: int, N0: int) -> list[tuple[tuple[int, int, in
             continue
         rem = (D - B * B) // 4
         for A_abs in range(1, sq + 1):
-            if rem % A_abs != 0 or not (sq - B < 2 * A_abs < sq + B):
+            if rem % A_abs != 0 or not (sq - B < 2 * A_abs <= sq + B):
                 continue
             for sgn in (1, -1):
                 A = sgn * A_abs
@@ -1018,14 +1014,11 @@ def narrow_class_forms(D: int, p: int, N0: int) -> list[tuple[tuple[int, int, in
                     r, s = 0, m
                 else:
                     s = pow(m, -1, abs(n))
-                    if n < 0:
-                        s = -s
                     r = (m * s - 1) // n
-                    if m * s - n * r == -1:
-                        r, s = -r, -s
+                assert m * s - n * r == 1
                 Bp = 2 * A * m * r + B * (m * s + n * r) + 2 * C * n * s
                 Cp = A * r * r + B * r * s + C * s * s
-                k_sh = round(-Bp / (2 * Ap))
+                k_sh = round(Fraction(-Bp, 2 * Ap))
                 Bp2 = Bp + 2 * Ap * k_sh
                 Cp2 = Ap * k_sh * k_sh + Bp * k_sh + Cp
                 gamma = (((T - Bp2 * U) // 2, -Cp2 * U), (Ap * U, (T + Bp2 * U) // 2))
@@ -1039,7 +1032,7 @@ def narrow_class_forms(D: int, p: int, N0: int) -> list[tuple[tuple[int, int, in
     return out
 
 
-# Canonical catalog of all 17 certified algebraic Darmon Stark-Heegner points computed directly from Paper 07!
+# Algebraic candidates compared with local definite ratios.
 # Format: (curve, D, form_ABC, f_coeffs_desc, galois_type, notes)
 CERTIFIED_STARK_HEEGNER_CATALOG: list[dict[str, Any]] = [
     # --- E_14a1 (p = 7, Gamma_0(14), direct from Paper 07 X_1(7) Sczech cocycle) ---
@@ -1233,6 +1226,12 @@ def _squarefree_core(r: Fraction) -> int:
 
 def certify_paper08_full(prec_14: int = 18, prec_11: int = 16) -> dict[str, Any]:
     """Run full deterministic certification of Paper 08."""
+    if not __debug__:
+        raise RuntimeError("The Paper 08 audit requires assertions. Run without -O.")
+    from .sczech_cyclotomic import certify_cyclotomic_branches, certify_simple_complex_zeros
+    from .stark_recognition import certify_signed_chart, certify_class_symmetries
+    from .stark_galois import certify_stark_galois
+
     u14_fn, u11_fn, u14_arr, u11_arr = build_paper07_manin_tables()
 
     # 1. Exact overconvergent Pollack-Stevens lifting from Paper 07 Sczech cocycles
@@ -1240,6 +1239,7 @@ def certify_paper08_full(prec_14: int = 18, prec_11: int = 16) -> dict[str, Any]
     oc14.lift()
     oc11 = OverconvergentSczechSymbol(11, 11, 1, u11_fn, prec=prec_11)
     oc11.lift()
+    fixed_points = [certify_measure_lift(oc) for oc in (oc14, oc11)]
 
     # 2. Certify Gamma_0(N_0) harmonic invariance on P^1(Q_p) = Z_p |_| W_p(Z_p)
     harm_checks = {
@@ -1268,7 +1268,7 @@ def certify_paper08_full(prec_14: int = 18, prec_11: int = 16) -> dict[str, Any]
         assert ratio == L7_target
         bs_s = bs if bs < mod7 // 2 else bs - mod7
         mtt14_rows.append({"D": D, "BS": bs_s, "L0": l0, "L1_over_BS_matches_L7": True})
-    # Rank-1 non-exceptional twist D = -43 on E_14a1
+    # Non-exceptional simple zero D = -43 on E_14a1
     bs43, l0_43, l1_43, _ = oc14.padic_L_derivatives(43, [mt.kronecker_symbol(-43, a) for a in range(43)])
     assert bs43 == 0 and l0_43 == 0 and l1_43 != 0
 
@@ -1283,22 +1283,23 @@ def certify_paper08_full(prec_14: int = 18, prec_11: int = 16) -> dict[str, Any]
     r_im = ((l1_im * bs_re - l1_re * bs_im) * inv_n) % mod11
     assert r_im == 0 and r_re == L11_target
 
-    # Double-zero rank-1 exceptional twists D = -7, -8, -19 on E_11a1
+    # Exceptional double zeros D = -7, -8, -19 on E_11a1
     double_zero_rows = []
     for D in [-7, -8, -19]:
         ad = abs(D)
         chi = [mt.kronecker_symbol(D, a) for a in range(ad)]
         bs, l0, l1, l2 = oc11.padic_L_derivatives(ad, chi)
-        assert bs == 0 and l0 == 0 and l1 == 0 and l2 != 0
+        assert bs == 0 and l0 == 0 and l1 == 0 and padic_val(l2, 11) == 2
         double_zero_rows.append({"D": D, "BS": 0, "L0": 0, "L1": 0, "v11_L2": padic_val(l2, 11)})
 
-    # 4. Certify ALL 17 Darmon Stark-Heegner points (p-adic match + exact Galois + infinite order!)
+    # 4. Compare signed local coordinates with an independent algebraic catalogue.
     g_map = {"E_14a1": [4, 1, 18, -23], "E_11a1": [4, -4, -40, -79]}
     weier_map = {"E_14a1": (1, 0, 1, 4, -6), "E_11a1": (0, -1, 1, -10, -20)}
     oc_map = {"E_14a1": oc14, "E_11a1": oc11}
     tate_map = {"E_14a1": tate14, "E_11a1": tate11}
 
     certified_points = []
+    ratios = {}
     for row in CERTIFIED_STARK_HEEGNER_CATALOG:
         cname = row["curve"]
         p = row["p"]
@@ -1329,7 +1330,10 @@ def certify_paper08_full(prec_14: int = 18, prec_11: int = 16) -> dict[str, Any]
 
         vx, x_sc, vy, y_sc, eff_t = tate.tate_point(Kq, J_val)
         assert vx == 0
-        eff = eff_t - 3
+        eff = eff_t
+        assert eff == prec
+        ratios[p, D] = J_val
+        chart = certify_signed_chart(oc, tate, Kq, row, J_val)
         mod_e = p**eff
         assert x_sc[1] % mod_e == 0
         x0 = x_sc[0] % mod_e
@@ -1386,6 +1390,7 @@ def certify_paper08_full(prec_14: int = 18, prec_11: int = 16) -> dict[str, Any]
             "irred_prime_q": irred_q,
             "galois": computed_galois,
             "padic_digits_certified": eff,
+            "recognition": chart,
             "x_tau_mod_peff": str(x0),
             "f_deriv_x_tau_mod_p": fp_mod_p,
             "disc_f": disc,
@@ -1411,7 +1416,7 @@ def certify_paper08_full(prec_14: int = 18, prec_11: int = 16) -> dict[str, Any]
         d0 = D // 4 if D % 4 == 0 else D
         f_sq = 2 if D % 4 == 0 else 1
         Kq = QpQuad(11, d0, prec_11)
-        eff = prec_11 - 3
+        eff = prec_11
         mod_e = 11**eff
         Kq_e = QpQuad(11, d0, eff)
         J_list: list[tuple[int, int]] = []
@@ -1446,6 +1451,7 @@ def certify_paper08_full(prec_14: int = 18, prec_11: int = 16) -> dict[str, Any]
         orbit_census.append({
             "D": D,
             "h_plus": 6,
+            "symmetry": certify_class_symmetries(D, forms, J_list, Kq, ratios[11, D]),
             "ambiguous_class_indices": ambiguous_classes,
             "actual_inverse_class_pairs": [list(pr) for pr in actual_inv_pairs],
             "trivial_ambiguous_classes": len(ambiguous_classes),
@@ -1456,6 +1462,10 @@ def certify_paper08_full(prec_14: int = 18, prec_11: int = 16) -> dict[str, Any]
         })
 
     return {
+        "measure_fixed_points": fixed_points,
+        "cyclotomic": certify_cyclotomic_branches(),
+        "complex_zeros": certify_simple_complex_zeros(),
+        "galois_modules": certify_stark_galois(),
         "u14_manin_table_len": len(u14_arr),
         "u11_manin_table_len": len(u11_arr),
         "overconvergent_lifts": {
@@ -1465,9 +1475,9 @@ def certify_paper08_full(prec_14: int = 18, prec_11: int = 16) -> dict[str, Any]
         "harmonic_invariance": harm_checks,
         "mtt_L_invariants": {
             "E_14a1_p7_twists": mtt14_rows,
-            "E_14a1_rank1_D_neg43_nonzero_L1": True,
+            "E_14a1_D_neg43_nonzero_L1": True,
             "E_11a1_p11_chi4_mod5": {"BS_re": bs_re if bs_re < mod11 // 2 else bs_re - mod11, "BS_im": bs_im if bs_im < mod11 // 2 else bs_im - mod11, "L0_zero": True, "ratio_matches_L11": True},
-            "E_11a1_double_zero_rank1_twists": double_zero_rows,
+            "E_11a1_double_zero_twists": double_zero_rows,
         },
         "stark_heegner_points_count": len(certified_points),
         "stark_heegner_points": certified_points,

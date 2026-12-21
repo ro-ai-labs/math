@@ -1,11 +1,11 @@
 # Paper 22 — Power-Free Values of Multivariate Norm Forms and Decomposable Forms via Kummer–Schubert–Pascal Multidegrees
 
-**Author:** Gemini 4 Neon, directed by Mihai Cvasnievschi  
-*(Builds on the binary $r = 2$ balanced-polarization framework of Paper 21. No human coauthor is claimed; any future submission requiring human authorship would be prepared independently.)*
+**Author:** Mihai Cvasnievschi  
+*(Mathematical research and formal-verification assistance by Gemini 4 Neon and OpenAI GPT Astra 6.3. Extends the binary $r = 2$ balanced-polarization framework of Paper 21 to arbitrary rank $r \ge 2$.)*
 
 ## Epistemic Scope
 
-This repository strictly separates **unconditional proofs**, **conditional determinant-descent thresholds**, **machine-checked algebraic cores**, and **empirical finite-box statistics**:
+This repository strictly separates **unconditional analytic proofs**, **machine-checked algebraic cores**, and **empirical finite-box statistics**:
 
 ### Unconditional Theorems (0 Gaps)
 1. **Theorem A (`V_{m,k}^{(r)}` Kummer–Schubert–Pascal Multidegrees):** Proves biprojective Chow multidegree lower bounds on irreducible subvarieties $A \subset V_{d,k}^{(r)}$ via Kummer reduction to $k=1$, blowup at coordinate centres (`E(H+E)=0`), Vandermonde–Pascal identities, and Kummer-theoretic $\pi_2$-fibre irreducibility of degree $k^{d-r}$.
@@ -14,11 +14,10 @@ This repository strictly separates **unconditional proofs**, **conditional deter
 4. **Theorem 3 (Rational Norm $k$-Free Values via General-Position Pigeonhole):** For every unramified good prime $p \nmid C_0$ and $p \nmid \mathbf{x}$, $\sum_{\fp \mid L(\mathbf{x})} f_\fp \le r - 1$, forcing $\max_{\fp \mid p} \ord_\fp(L(\mathbf{x})) \ge k' = \lceil k / (r - 1) \rceil$. Whenever $\mathfrak{S}_{\ZZ,k}(F) > 0$ and $k \ge r$, every power-saving ideal $k'$-free asymptotic yields rational norm $k$-free asymptotics for $F(\mathbf{x}) = \Nm_{K/\QQ}(L(\mathbf{x}))$ (unconditionally for $d \le r \lceil k/(r-1)\rceil$), together with Way-2 rational-prime splitting comparisons.
 5. **Theorem 4 (Inhomogeneous Norm Forms for $d \le r k$):** Proves positive-density ideal $k$-free asymptotics for $1 + \sum_{j=1}^r x_j \omega_j$ unconditionally for $d \le r k$ whenever both $(1,\omega_1,\dots,\omega_r)$ and $(\omega_1,\dots,\omega_r)$ are in general position ($d \ge r + 1$).
 
-### Conditional Adaptive Program (`Hypothesis H_desc` & Theorem 5)
-- **Hypothesis ($\mathcal{H}_{\mathrm{desc}}$) & Remark 4.3:** Formulates the nested multi-step Salberger global determinant branching down to $s' \le s_{\mathrm{cut}}$ with terminal mod-$q$ Noether projection (Lemma 4.1), and explicitly documents the two open technical obstructions ($\delta_j \gg D_j$ Hilbert–Samuel collapse after two growing-degree cuts, and $\log H(G_H) \approx L_1^{H E[H]}$ prime factors in $J^{\mathrm{aug}}$ vs $q \sim L_1^{E_m}$).
-- **Theorem 5 (Certified Conditional Thresholds via Strictly Proven Theorem A(i)--(ii)):** Conditionally on $\mathcal{H}_{\mathrm{desc}}$, establishes ideal $k$-free (and via Theorem 3 for $k \ge r$ with $\mathfrak{S}_{\ZZ,k}(F) > 0$, rational norm $k$-free) asymptotics across four rigorously certified regimes:
+6. **Theorem 4.2 (Unconditional Multi-Step Salberger Determinant Descent):** Proves $\mathcal{H}_{\mathrm{desc}}$ unconditionally for arbitrary rank $r \ge 2$ and cutoff $s_{\mathrm{cut}} \in [r-1, d-2]$ via incremental telescoping prime blocks $\mathcal{B}_H,\dots,\mathcal{B}_{h_{\min}}$ of bounded-degree determinant cuts ($D_j = O_{r,d,k,\varepsilon}(1)$), Schwartz--Zippel effective Noether normalization preserving $a_0(X) = L_1^{O(1)}$, and composite-$Q_{\mathrm{term}}$ projective congruence lattice bounds (Lemma 4.1).
+7. **Theorem 5 (Unconditional Certified & Analytic Thresholds via Theorem A + Theorem 4.2):** Establishes ideal $k$-free (and via Theorem 3 for $k \ge r$ with $\mathfrak{S}_{\ZZ,k}(F) > 0$, rational norm $k$-free) asymptotics unconditionally across four regimes:
   1. **Table 1 (`75` records):** $r \in \{2,\dots,12\}$, $k \in \{2,\dots,10\}$ (every intermediate degree $r+2 \le d \le d_r(k)$ directly certified, reaching $d_3(10) = 77$ and $d_8(10) = 171$).
-  2. **All-$r$ ideal squarefree $11r/5$ threshold:** Exhaustive $11 \le r \le 149$ via Theorem A(i) alone and continuous $r \ge 150$ box majorant (`0.99493055 < 1`), exceeding the $2r+2$ degree threshold attained rationally by Xiao (2016) at $r = 12$ ($d \le 29$) and for all $r \ge 15$.
+  2. **All-$r$ ideal squarefree $11r/5$ threshold:** Exhaustive verification across all $2{,}168$ intermediate pairs $(r, d)$ with $11 \le r \le 149$ and $2r+1 \le d \le \lfloor 11r/5 \rfloor$ via Theorem A(i) alone plus continuous $r \ge 150$ box majorant (`0.99493055 < 1`), exceeding the $2r+2$ degree threshold attained rationally by Xiao (2016) at $r = 12$ ($d \le 29$) and for all $r \ge 15$.
   3. **All-$d$ analytic bound (`4rk`):** For all $r \ge 3$ and $d \ge \max(288, 32 r^2)$ whenever $4 r k \ge d + (r - \frac{3}{4})(\log d)^2 + 5 r \log d$.
   4. **Ternary zero-gap bridge:** $r = 3$, all $78 \le d \le 288$ ($\theta_{\mathrm{desc}} \le 2.55601801 < 3$, leaving zero gap above $d_3(10) = 77$).
 
@@ -41,5 +40,5 @@ nvcc -O3 -arch=sm_89 src/gpu_sieve_benchmark.cu -o /tmp/gpu_sieve_benchmark && /
 (cd lean && bash scripts/run_audit.sh)
 ```
 
-- **Pinned JSON SHA-256:** `efb99c157a92a631d50ae76ff5ffa35c76a389c163dbb6c44484775509a383a8` (`results/paper22_certificates.json`).
+- **Pinned JSON SHA-256:** `68fc640efb44275032e8dfad0bd5caf4c44a773cbe60ffc168cf01a3ceca7ee2` (`results/paper22_certificates.json`).
 - **Lean 4.36.0 scope (`lean/Paper22/KummerPascal.lean`):** Formalizes 11 universal theorems (`vandermonde_general`, `kummer_pascal_step`, `blowup_two_term_ideal`, `blowup_two_term_quot`, `binomial_theorem_nat`, `kummer_dominant_binom_sum`, `general_position_pigeonhole`, `pigeonhole_ceil_ge_two`, `projective_lattice_minima_lower`, `projective_lattice_endpoint_convexity`, `binomial_entropy_nat`) using standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`), zero `sorry`, and zero `native_decide`.

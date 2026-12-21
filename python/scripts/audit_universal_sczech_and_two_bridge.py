@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Deterministic Certified Audit for Paper 3:
-  "Universal Elliptic Sczech 1-Cocycles, Pure-Integer D = -7 Reciprocity,
-   and Complete O(log ||gamma||) Linking Formulas for All Arithmetic Two-Bridge Links"
+"""Deterministic checks for Paper 03, Linking Numbers from Holonomy and Integral Sczech Characters.
 
-Certifies deterministically (zero wall-clock timestamps in JSON):
+Numerical comparisons and seeded samples are regression checks. Exact finite calculations
+cover the Schreier generators, Smith forms, residue classes and quotient transitions.
   1. Universal G_2*-corrected Sczech 1-cocycle theorem across 6 curves:
-     D = -7, -8, -11 (h = 1), D = -15 (h = 2), D = -23 (h = 3), and non-CM tau = 0.2 + 1.3i,
-     covering generic rows, nonzero exceptional rows, and the origin row (O, O) at 40 digits.
+     D = -7, -8, -11 (h = 1), D = -15 (h = 2), D = -23 (h = 3), and non-CM tau = sqrt(2)/7 + 1.3i,
+     covering generic rows, nonzero exceptional rows, and the origin row (O, O) at 42 digits.
   2. Pure-algebraic E_{-7}[2*tau_7] tables cross-checked against 45-digit Jacobi-theta sums
      (20/20 admissible pairs) plus 256-bit O_{-7} reciprocity (20/20 pairs).
   3. Unconditional Schreier-Lemma certificates on Gamma(2*tau_7) <| SL_2(O_{-7}) (288 cosets,
@@ -58,6 +57,7 @@ from ecdlp_barriers.universal_sczech import (
     O7_I,
     certify_6_2_2_schreier_theorem,
     certify_gaussian_imaginary_branch_and_unipotent,
+    certify_link_transversals,
     certify_o7_cusp_boundary_ranks,
     certify_o7_schreier_theorems,
     eval_k_neg4_imaginary_cocycle,
@@ -66,7 +66,9 @@ from ecdlp_barriers.universal_sczech import (
     eval_w_scz_o7_896,
     gaussian_unipotent_shift_matrix,
     link_6_2_2_linking_numbers_detailed,
+    link_6_2_2_linking_numbers_direct,
     link_6_3_2_linking_numbers,
+    link_6_3_2_linking_numbers_direct,
     m7_inv,
     m7_mod8,
     m7_mul,
@@ -96,8 +98,8 @@ def _mat_height_bits_o7(M) -> int:
 
 
 def _universal_g2star_sczech_audit() -> dict:
-    """[1/6] Verify universal G_2*-corrected Sczech 1-cocycle theorem at 40 digits across
-    D = -7, -8, -11 (h=1), D = -15 (h=2), D = -23 (h=3), and non-CM tau = 0.2 + 1.3i."""
+    """[1/6] Verify universal G_2*-corrected Sczech 1-cocycle theorem at 42 digits across
+    D = -7, -8, -11 (h=1), D = -15 (h=2), D = -23 (h=3), and non-CM tau = sqrt(2)/7 + 1.3i."""
     mp.mp.dps = 42
 
     def audit_one_curve(label: str, tau_val, mats: list) -> dict:
@@ -236,7 +238,7 @@ def _universal_g2star_sczech_audit() -> dict:
     t11 = (1 + 1j * mp.sqrt(11)) / 2
     t15 = (1 + 1j * mp.sqrt(15)) / 2
     t23 = (1 + 1j * mp.sqrt(23)) / 2
-    tnc = mp.mpc("0.2", "1.3")
+    tnc = mp.mpc(mp.sqrt(2) / 7, "1.3")
 
     curves = [
         audit_one_curve("D=-7 (h=1)", t7, [((1, t7), (0, 1)), ((0, -1), (1, 0)), ((1, 1), (t7, 1 + t7)), ((2, 1), (1, 1))]),
@@ -244,7 +246,7 @@ def _universal_g2star_sczech_audit() -> dict:
         audit_one_curve("D=-11 (h=1)", t11, [((1, t11), (0, 1)), ((0, -1), (1, 0)), ((1, 1), (1, 2)), ((2, 1), (1, 1))]),
         audit_one_curve("D=-15 (h=2)", t15, [((1, t15), (0, 1)), ((0, -1), (1, 0)), ((1, 1), (1, 2)), ((2, 1), (1, 1))]),
         audit_one_curve("D=-23 (h=3)", t23, [((1, t23), (0, 1)), ((0, -1), (1, 0)), ((1, 1), (1, 2)), ((2, 1), (1, 1))]),
-        audit_one_curve("non-CM tau=0.2+1.3i", tnc, [((1, 2), (0, 1)), ((0, -1), (1, 0)), ((2, 1), (1, 1)), ((1, -1), (1, 0))]),
+        audit_one_curve("non-CM tau=sqrt(2)/7+1.3i", tnc, [((1, 2), (0, 1)), ((0, -1), (1, 0)), ((2, 1), (1, 1)), ((1, -1), (1, 0))]),
     ]
     return {
         "dps": 42,
@@ -382,6 +384,7 @@ def _two_bridge_links_audit() -> dict:
             M = emat_mul(M, g)
             exps[idx] += sgn
         lks, _m, _st = link_6_2_2_linking_numbers_detailed(M)
+        assert link_6_2_2_linking_numbers_direct(M)[0] == lks
         assert lks == tuple(exps)
         ok62 += 1
 
@@ -396,6 +399,7 @@ def _two_bridge_links_audit() -> dict:
             M = m7_mul(M, g)
             exps[idx] += sgn
         lks, _m, _d = link_6_3_2_linking_numbers(M)
+        assert link_6_3_2_linking_numbers_direct(M)[0] == lks
         assert lks == tuple(exps)
         ok63 += 1
 
@@ -417,7 +421,8 @@ def _two_bridge_links_audit() -> dict:
             M62 = emat_mul(M62, g)
             ex62[idx] += sgn
         lks62, m62, st62 = link_6_2_2_linking_numbers_detailed(M62)
-        assert lks62 == tuple(ex62)
+        vec62, direct62 = link_6_2_2_linking_numbers_direct(M62)
+        assert lks62 == tuple(ex62) == vec62
         # Compute exact bit length of M62^m62
         P62 = M62
         for _ in range(m62 - 1):
@@ -433,6 +438,7 @@ def _two_bridge_links_audit() -> dict:
             "iterations": st62["iterations"],
             "core_divisions": st62["core_divisions"],
             "gcd_divisions": st62["gcd_divisions"],
+            "direct_divisions": direct62,
             "total_divisions": st62["total_divisions"],
             "divs_per_pow_bit": round(st62["total_divisions"] / max(1, b_pow62), 3),
         })
@@ -449,7 +455,8 @@ def _two_bridge_links_audit() -> dict:
             M63 = m7_mul(M63, g)
             ex63[idx] += sgn
         lks63, m63, divs63 = link_6_3_2_linking_numbers(M63)
-        assert lks63 == tuple(ex63)
+        vec63, direct63 = link_6_3_2_linking_numbers_direct(M63)
+        assert lks63 == tuple(ex63) == vec63
         P63 = M63
         for _ in range(m63 - 1):
             P63 = m7_mul(P63, M63)
@@ -461,11 +468,13 @@ def _two_bridge_links_audit() -> dict:
             "bits_pow_m": b_pow63,
             "power_m": m63,
             "lk": list(lks63),
+            "direct_divisions": direct63,
             "total_divisions": divs63,
             "divs_per_pow_bit": round(divs63 / max(1, b_pow63), 3),
         })
 
     return {
+        "transversals": certify_link_transversals(),
         "out_of_sample_exact": {"link_6_2_2": f"{ok62}/200", "link_6_3_2": f"{ok63}/200"},
         "scaling_6_2_2": scale_62,
         "scaling_6_3_2": scale_63,
@@ -655,6 +664,8 @@ def _gaussian_unipotent_and_imaginary_audit() -> dict:
 
 
 def main() -> None:
+    if not __debug__:
+        raise RuntimeError("Run the audit with assertions enabled")
     parser = argparse.ArgumentParser(description="Run deterministic certified Paper 3 audit.")
     parser.add_argument(
         "--write-certified",
@@ -682,12 +693,15 @@ def main() -> None:
     assert sch_o7["link_6_3_2_conjugation_fails"] == 0
     assert cusp_o7["cusp_boundary_rank"] == 18 and cusp_o7["full_h1_rank_on_schreier"] == 18
     assert sch_622["link_6_2_2_conjugation_fails"] == 0
+    assert sch_622["link_6_2_2_phi_X_on_X6_Y2"] == [6, 0]
+    assert sch_o7["link_6_3_2_phi_X_on_X4_Y2"] == [4, 0]
     print("  -> O_{-7} Schreier:", sch_o7)
     print("  -> O_{-7} Cusp/H^1:", cusp_o7)
     print("  -> 6_2^2 Schreier:", sch_622)
 
     print("[4/6] Running 200/200 random words + L=16..512 scaling benchmarks for 6_2^2 and 6_3^2...")
     links = _two_bridge_links_audit()
+    print("  -> Transversal checks:", links["transversals"])
     print("  -> Out-of-sample:", links["out_of_sample_exact"])
     print("  -> 6_2^2 L=512:", links["scaling_6_2_2"][-1])
     print("  -> 6_3^2 L=512:", links["scaling_6_3_2"][-1])

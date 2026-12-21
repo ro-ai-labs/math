@@ -1,0 +1,822 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O_L}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\N}{\mathrm N}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\vol}{\operatorname{vol}}
+\title{Power-free norms and independent conjugate specializations}
+\author{A companion to Papers 08 and 21}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A rational prime can divide a norm twice even if the original
+principal ideal is squarefree. We separate this obstruction from
+large powers of one prime ideal. This transfers two projective
+sieves to arbitrary fixed number fields and to integer polynomials
+in several variables. In particular we obtain the squarefree
+density with a power saving for norms of binary forms with
+factor degrees at most nine over the ground field.
+For covers of the projective line the same separation isolates
+inertia in a single conjugate field. We give a criterion for
+joint linear disjointness of a positive proportion of the
+specializations and all their conjugates over the normal closure
+of the ground field. Several branch orbits can contribute to
+generation even when no individual inertia group suffices.
+The proofs depend on the indicated research drafts.
+\end{abstract}
+
+\section{Two kinds of divisibility}
+
+Let $L$ be a fixed number field of degree $m$, with integers $\OO$.
+Choose an integral basis and use it to identify $\OO^r$ with
+$\Z^{mr}$. For a nonconstant separable $f$ over $\OO$ take either
+$r=1$ and one variable, or $r=2$ and a homogeneous binary form.
+For $z\in\Z^{mr}$ denote the corresponding input by $v$ and put
+\[
+                   G(z)=\N_{L/\Q} f(v)\in\Z[z_1,\ldots,z_{mr}].
+\]
+Write $P=\N\p=\#(\OO/\p)$ for absolute ideal norm.
+The two tests of exponent $k\ge2$ are
+\[
+ \p^k\nmid (f(v))\quad\text{for all }\p,\qquad
+ p^k\nmid G(z)\quad\text{for all rational primes }p.
+\]
+For example, the element $5$ in $\Z[i]$ passes the first
+squarefree test and its norm $25$ fails the second. Its factors
+$2+i$ and $2-i$ each have norm five.
+
+\paragraph{Degree ranges.}
+Use the following list for each irreducible factor over $L$,
+writing $d$ for its degree.
+\begin{itemize}
+\item In two variables allow $d\le9$ for every $k\ge2$.
+In one variable allow $d<k$ and also $d=k=4$.
+\item In either setting for $d\ge5$ allow
+\[
+             4rk\ge d+\tfrac54(\log d)^2+6
+             \qquad\text{or}\qquad L_r(d,k)<r ,
+\]
+where the finite sum $L_r$ is recalled in Section~\ref{sec:transfer}.
+For instance the second test allows $(r,d,k)=(1,9,5),(2,10,3)$
+and $(2,69,12)$.
+\end{itemize}
+The list is sufficient. It omits even some classical small-degree
+cases. The degree of $G$ is $m\deg f$.
+
+\begin{theorem}\label{thm:sieve}
+Suppose every factor is in the list. Let $\mathcal B$ be a fixed
+bounded box with interior in $\R^{mr}$ and put $X=W^m$.
+For either test the number of inputs in $W\mathcal B$ passing
+the test is
+\[
+       \vol(\mathcal B) X^r \prod_p (1-c_p)+O(X^{r-\eta})
+\]
+for some $\eta>0$. Volume is in integral basis coordinates.
+For the ideal test and the rational norm test respectively,
+\begin{align*}
+ 1-c_p&=\prod_{\p\mid p}\left(1-
+       \frac{\#\{v\bmod\p^k:f(v)=0\bmod\p^k\}}{P^{kr}}\right),\\
+ c_p&=p^{-kmr}\#\{z\bmod p^k:G(z)=0\bmod p^k\}.
+\end{align*}
+Zero values are excluded. One may replace the tests at finitely
+many rational primes by arbitrary fixed congruence conditions,
+using the corresponding fractions of allowed residues there.
+The product is positive exactly when all local fractions are
+positive. All constants may depend on the fixed data.
+\end{theorem}
+
+For example, over $\Q(i)$ take $f(s,t)=s^9-3t^9$.
+The prime $3$ is inert, so Eisenstein applies. The integral form
+\[
+              |(a+bi)^9-3(c+di)^9|^2
+\]
+of degree eighteen has positive squarefree density in four
+variables since $f(1,0)=1$. This illustrates the difference
+between relative and total degree.
+
+\paragraph{Inputs and scope.}
+We use the geometric estimates and adaptive determinant count
+of \cite{PF,SQ}, with the number-field conventions of \cite{BD}.
+The balanced calculation in \cite{PF} grew from a calculation
+by Gemini Neon for Paper~21. We include the transfer arguments
+because neither changing coefficients nor multiplying ideal
+densities over primes above $p$ suffices for the norm test.
+Degree nine inherits an ineffective appeal to Faltings' theorem.
+We claim no uniformity in $L$ or $f$.
+
+For the univariate ideal question compare Hinz's range
+$k\ge\max(2,\sqrt{2d^2+1}-(d+1)/2)$ in the archimedean
+regions of \cite[Theorem 2]{Frei}. For general integer polynomials
+of total degree $D$ compare the condition $k\ge(3D+1)/4$
+in \cite[Theorem 1.1]{LX}. The binary norms here can be highly
+degenerate as decomposable forms. Over an algebraic closure,
+all linear factors coming from one embedding lie in a space of
+dimension two. For $m>1$ and $\deg f\ge3$, three of them
+are dependent. The general position hypothesis on the linear
+factors in \cite[eq.~(1.2)]{Xiao} thus fails.
+
+\section{The large-prime estimate over the ground field}\label{sec:transfer}
+
+All archimedean absolute values below are ordinary moduli. Count
+a complex place twice in products. Write $\|v\|$ for the largest
+coordinate modulus at any embedding. We may enlarge the box to
+$\|v\|\le C W$ for upper bounds, absorbing fixed constants into $W$.
+
+\begin{lemma}\label{lem:tail}
+For every $\epsilon_0>0$ the number of inputs with $f(v)\ne0$
+and $\p^k\mid(f(v))$ for some $P>X^{\epsilon_0}$ is
+$O(X^{r-\eta})$ for some $\eta>0$.
+\end{lemma}
+
+\begin{proof}
+Clear denominators in a factorization over $L$.
+Outside finitely many primes, different factors can vanish together
+only at the binary origin modulo $\p$, by their resultants.
+For binary pairs put $\mathfrak a=(s,t)$. Those with
+$\N\mathfrak a>X^\gamma$ cost $O(X^{2-\gamma})$ for any small
+fixed $0<\gamma<\epsilon_0$. Indeed a nonzero coordinate implies
+$\N\mathfrak a\ll X$. The minimum length in an ideal of norm $b$
+is $\gg b^{1/m}$ by the norm, giving $O(X/b)$ elements for
+$b\ll X$, including zero. Sum the squared bound over ideals
+using $\#\{\mathfrak a:\N\mathfrak a\le T\}\ll_L T$.
+
+Keep one pair per direction $[s:t]\in\PP^1(L)$ for the tail
+count. For a fixed ideal $\mathfrak a$, representatives differ
+by units. Any nonzero coordinate of a representative has modulus
+$\gg W^{1-m}$ at each place by its norm. Dirichlet's unit theorem
+therefore bounds the multiplicity over all retained ideals by
+$O_L(X^\gamma(1+\log X)^m)$. We choose $\gamma$ last. Each
+selected pair is primitive at every prime under consideration.
+In one variable take $(s,t)=(v,1)$, with multiplicity one.
+
+Fix an irreducible factor $F$ of degree $d$, homogenized when
+necessary. For $r=2$, $d\le9$ use exponent $b=2$ in the tail
+since $k\ge2$. Otherwise use $b=k$. For $d<br$ choose
+$d/b<\tau<r$. No prime with $P\ge X^\tau$ can occur for large
+$X$ by the norm bound $|\N_{L/\Q}F(s,t)|\ll X^d$.
+In the remaining cases set $\tau=1999/1000$ in two variables
+and $\tau=7/8$ in one.
+
+\paragraph{Intermediate primes.}
+For $X^{\epsilon_0}<P<X^\tau$, simple lifting gives at most $d$
+projective root classes modulo $\p^b$. Each contributes
+$O(1+X^r/P^b)$ directions. For $r=1$ use the ideal minimum.
+For $r=2$ two different directions in a class have determinant
+of absolute norm at least $P^b$. At some archimedean place
+their chordal distance is therefore $\gg(P^b/X^2)^{1/m}$.
+Packing in the product of the archimedean projective lines
+of total real dimension $m$ gives the bound. Summing costs
+$O(X^\tau+X^{r-\epsilon_0})$.
+
+\paragraph{One large prime per direction.}
+It remains to consider $d\ge4$, $P\ge X^\tau$. Restrict still
+to $P>X^{\epsilon_0}$. Choose one such prime per direction.
+Apart from finitely many primes, $t$ is a local unit and a root
+$\theta$ of $F(T,1)$ gives a prime $\mathfrak P$ of
+$K=L(\theta)$ above $\p$ with relative residue degree one and
+$\mathfrak P^b\mid(a(s-\theta t))$, where $a=F(1,0)$.
+This follows by simple lifting in $L_\p$. Each $\p$ gives
+at most $d$ directions since $P^b\gg X^{b\tau}$ exceeds the
+bound $O(X^r)$ for a nonzero determinant norm.
+
+Fix one nonzero $\alpha\in\mathfrak P$ by Minkowski's theorem
+in dimension $md$. Its conjugates have moduli $\ll P^{1/(md)}$,
+hence $\asymp P^{1/(md)}$ by the norm lower bound.
+Then $(\alpha)=\mathfrak P\mathfrak c$ with $\N\mathfrak c\ll1$.
+Clear the finitely many residual denominators by one rational
+integer $B>0$, so that
+\[
+  \beta=B a(s-\theta t)/\alpha^b\in\mathcal O_K,\quad
+  \|\alpha\|^m\ll P^{1/d},\qquad \|\beta\|^m\ll XP^{-b/d}.
+\]
+Use any fixed $L$-basis of $K$, clearing the coordinates of an
+integral $\Z$-basis of $\mathcal O_K$ once and for all. This
+avoids assuming a relative integral basis. The same bounds hold
+for these integral representatives $x,y$ of $[\alpha],[\beta]$.
+
+In the $d$ relative embeddings, after a fixed linear change,
+\[
+                 [x_i^b y_i]_i=[s-\theta_i t]_i .
+\]
+Thus the pair determines the direction. Conversely $[x]$
+determines the chosen prime ideal. Relative ideal norms recover
+$\p$ from its exponent one modulo $d$ outside the fixed support
+of the $\mathfrak c$, since rescaling by $L^\times$ introduces
+a $d$th power. Valuations above $\p$ then recover
+$\mathfrak P$. A fixed $\mathfrak P$ gives just one lifted
+root class and hence one direction.
+
+\paragraph{The determinant cost.}
+Here are the changes to the adaptive projective count
+of \cite[\S3]{SQ}. For a point $x$ use the integral representative
+above and size $\|x\|^m$. Replace the rational parameter $W$ by $X$.
+In a product of projective spaces write $H_1,H_2$ for the
+hyperplane classes. With $\|x\|^{mu}\|y\|^{m(1-u)}\le M^w$
+the cost on an $h$-fold $A$ is still
+\[
+       (1+1/h)w\big((uH_1+(1-u)H_2)^h\cdot A\big)^{-1/h}.
+\]
+Indeed all evaluation ranks and affine equations are now over
+$L$. Intersect components not defined over $L$ with a distinct
+conjugate. The bounded minors furnishing equations and chart
+denominators are integral after clearing the rows, of polynomial
+size at every embedding. Thus every nonzero chart and Jacobian
+product $J$ has absolute norm $M^{O(1)}$. Primitive coordinates
+are unnecessary since the chosen chart coordinates of both
+representatives already divide $J$.
+
+Take pools of degree-one prime ideals of norms in
+$[M^\zeta,2M^\zeta]$ for fixed small $\zeta>0$. The prime ideal
+theorem supplies growing pools. At each good auxiliary prime
+the same implicit power series give the valuation bound
+$s_h(l)$ for an $l$-row determinant, the sum of the $l$ smallest
+monomial degrees in $h$ parameters. For column bounds $M^{w_j/m}$
+at each embedding the absolute determinant norm is at most
+$(l!)^m M^{\sum_j w_j}$. Comparing with the product of prime
+norms to the power $s_h(l)$ gives the same cut. The deletion
+argument uses only monotonicity of the ranks and the bounded
+number of prime divisors of $J$ in a pool. Label counts use
+residue field sizes. This proves the claimed transfer, including
+the suffix maxima in the dimension descent.
+
+For $b=k$, all monomials of bidegree $(k,1)$ are $O(W)$ at each
+embedding. When $t=1$ the coefficient of $\theta$ in
+$\alpha^k\beta$ gives, after fixed clearing, an integral form
+$T_0$ of that bidegree with a fixed nonzero value. In degree
+$n$ of the embedded homogeneous ring $R$, columns in
+$T_0^jR_{n-j}$ can thus be chosen of size $O_n(W^{n-j})$.
+Their determinant norm has exponent at most
+$n\dim R_n-\sum_{i<n}\dim R_i$ in $X$. The tangent inequality
+of \cite[\S4]{PF} removes the factor $1+1/h$ in this case.
+
+\paragraph{Geometry and exponents.}
+For clarity, the separate-zero argument of \cite{PF,SQ} works
+in the splitting field over $L$. If $x_i$ could not vanish
+alone on a first image, the bounded-degree identity
+$(\prod_{j\ne i}x_j)^a=x_i U$ on that image may be solved
+on the selected representatives by minors with a common
+denominator of absolute norm $X^{O(1)}$. At a suitable place
+over each selected $\p$ just $x_i$ is a nonunit, by transitivity,
+relative degree one and the bounded residual ideals. Thus
+each $\p$ divides the relative norm of that denominator.
+Only boundedly many such primes occur. This is the bounded-point
+alternative on directions.
+
+For $d\ge5$ the balanced degrees from \cite[\S3]{PF} are
+\begin{align*}
+ D_1&=2k,\qquad D_d=k^{d-1}\binom{2d-2}{d-1},\\
+ D_h&= k^{h-1}\min\left\{k\binom{2h-1}{h},
+ h+\sum_{j=1}^{h-1}\binom h{j+1}
+                   \max\left(\binom{h-1}{j},d-1-j\right)\right\}
+                         \quad(2\le h<d).
+\end{align*}
+The divisor and reciprocal projections are geometric and
+transitivity over $L$ suffices for the vertex argument.
+Consequently the bound on directions is $O_\epsilon(X^{L_r+\epsilon})$
+where
+\[
+ L_r=L_r(d,k)=\sum_{h=1}^d\max_{h\le j\le d}
+                      (1+(r-1)/j)D_j^{-1/j}.
+\]
+The logarithmic condition implies $L_r<r$ by \cite[\S5]{PF}.
+For $d=4$ replace $D_1$ by $2k-1$, the curve bound
+$1+d(k-1)/2$ when the first degree is one. The other degrees
+are $4k,10k^2,20k^3$. Thus $L_2(4,2)<1.939$ and
+$L_1(4,4)<0.852$. The balanced argument covers $d=5$,
+$r=k=2$ as well.
+
+For $r=b=2$ and $6\le d\le9$ use the two separate height
+bounds above in the intervals of \cite[\S5]{SQ}, with $P$ now
+an ideal norm. The sextic estimate with cutoff $X^{1.9}$
+costs $O_\epsilon(X^{5.152(1-1.9/3)+\epsilon})$. The other
+three bounds with cutoff $X^{1.999}$ cost $O(X^{2-1/500})$
+on directions. To specify the arithmetic dependencies of that
+calculation, take all general sections in the original coordinates
+over the infinite field $L$. The septic transitive group still
+contains a seven-cycle by Cauchy's theorem. The conics in the
+octic argument carrying a selected point are split over $L$.
+The fixed branch sets give finitely many geometric covers of
+the indicated types. Their trivial deck groups give descent of
+isomorphisms between $L$-models. In degree nine work over the
+one fixed splitting field of $F$ over $L$. Normalizing the
+first three simple ramification points gives a point over that
+field on the same Hurwitz curve of genus $544321$. Faltings'
+theorem still gives finiteness. A degree-$a$ map in the finite
+lists contributes $O(X^{2/a})$ directions by height comparison
+and Schanuel's bound on $\PP^1(L)$, since the absolute height
+of a represented direction is $O(W)$. Thus the excluded
+families still give a saving. These transfers use only the
+fixed-form part of \cite{SQ}.
+
+Finally take $\gamma$ smaller than half the smallest saving
+on directions and smaller than $\epsilon_0$. Restoring
+multiplicities proves the lemma.
+\end{proof}
+
+\section{Combining primes over one rational prime}
+
+\begin{lemma}\label{lem:collision}
+Outside finitely many $p$, the event that at least two embedding
+factors of $G$ vanish modulo a place above $p$ has density
+$O(p^{-2})$ modulo $p$. The number of inputs for which
+this occurs for at least one $p>Y$ is $O(W^{mr}/Y+W^{mr-1})$ in the box when $Y=W^\alpha$,
+$\alpha>0$ fixed.
+\end{lemma}
+\begin{proof}
+Over a splitting field the change from basis coordinates to
+embedding coordinates is invertible. The conjugate polynomials
+use disjoint blocks of variables. Separability therefore makes
+$G$ reduced. Two vanishing factors force $G=\nabla G=0\bmod p$.
+Here and below discard finitely many primes of bad reduction.
+
+For completeness take an integral unimodular change of variables
+whose last direction avoids the top form. With $n=mr$ the leading
+coefficient in $z_n$ is a nonzero constant. The resultant
+$R$ with the last derivative is a nonzero polynomial in $n-1$
+variables, since $G$ is reduced and no factor is independent
+of $z_n$. Thus $R=0\bmod p$ is necessary and there are only
+boundedly many last coordinates modulo $p$ above each base
+point. This proves the density bound, with no exceptions in one
+variable outside the discarded primes.
+
+For $Y<p\le W$ count in residue classes, costing $O(W^n/Y)$.
+For $p>W$, a nonzero integer $R(z')$ has size $O(W^{O(1)})$,
+so there are boundedly many possible $p$ and boundedly many
+last entries for each. The integer zeros of $R$ cost
+$O(W^{n-1})$ even allowing all last entries, by the elementary
+polynomial zero bound. This is the codimension-two sieve in
+this setting, compare \cite[Theorem 3.3]{Bh}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sieve}]
+For unramified $p$, the embeddings reducing through a prime $\p$
+occur with multiplicity equal to its residue degree. Thus a prime
+of residue degree greater than one dividing $f(v)$, or two
+different primes above $p$ dividing it, gives the event in
+Lemma~\ref{lem:collision}. Otherwise $p^k\mid G(z)$ requires
+a degree-one prime with $\p^k\mid(f(v))$. This proves the
+large-prime bound for both tests by Lemma~\ref{lem:tail}.
+
+Away from finitely many primes the density of each ideal failure
+is $O(P^{-k}+P^{-2})$ by simple lifting, allowing the entire
+binary origin modulo $\p$. Thus $c_p\ll p^{-2}$ for either
+test. We finish by sieving with rational moduli in both cases.
+Set $n=mr$, $Y=W^{1/(4k)}$, and sieve primes up to $Y$ outside
+the finite set of prescribed conditions. Denote by $c(q)$
+the product of $c_p$ over $p\mid q$ for squarefree $q$ supported
+there. By the Chinese remainder theorem the joint failure
+density is $c(q)\ll_\epsilon q^{-2+\epsilon}$ modulo $q^k$,
+since the ideal test also depends only on these residues.
+
+Truncate inclusion and exclusion at $q\le Y$. When at least
+one prime fails, fix one such $p_0\le Y$. Pair the squarefree
+products $q$ of failing primes avoiding $p_0$ with $qp_0$.
+Unmatched terms have $q\le Y<qp_0\le Y^2$, so the absolute
+error is bounded by the count of failing products in that
+interval. For $q\le Y^2$ the joint count is $O(W^n c(q))$,
+since $q^k\le W^{1/2}$. Thus the truncation and the Euler
+product tail cost $O_\epsilon(W^nY^{-1+\epsilon})$.
+For $q\le Y$ the error in lattice counting summed over all
+residues, including any fixed congruences, is $O(W^{n-1}q^k)$
+per modulus. Even the sum of these errors saves a power.
+Integer zeros of $G$ cost $O(W^{n-1})$. Apply the large-prime
+bound above with $\epsilon_0=1/(4km)$ to conclude.
+\end{proof}
+
+\section{A large rational prime on several factors at once}
+
+Use binary inputs in a fixed box $\mathcal B$ on whose closure
+each coordinate pair has nonzero maximum at every archimedean
+place. Take distinct nonassociate irreducible forms $F_i$ of
+degrees $d_i\ge3$, nonvanishing there at every embedding.
+Here and below the box may be made smaller. For each $i$
+take an admissible exponent $2\le k_i\le d_i$ from the list.
+Let $S$ contain all bad rational primes. Consider the following
+set $\mathcal A$ of pairs in $W\mathcal B$.
+\begin{itemize}
+\item Prescribe nonempty residue classes at $S$ fixing the
+valuations of the nonzero norms $G_i=\N_{L/\Q}F_i$ there.
+\item Outside $S$ require $p^{k_i}\nmid G_i$ for each $i$.
+For any $p$ dividing $\prod_i G_i$, require just one of the
+$F_i$ at just one prime of $L$ above $p$ to vanish, with
+that prime of degree one.
+\end{itemize}
+The last condition applies outside $S$. Assume at least one
+selected factor. We have
+$\#\mathcal A\sim\lambda\vol(\mathcal B)X^2$ for some $\lambda>0$
+after taking $S$ large enough. Indeed the additional collisions
+satisfy Lemma~\ref{lem:collision} for the product, since two
+different factors in one embedding also give a singular zero.
+Use a common modulus $p^{\max k_i}$ and the same sieve.
+The common ideal $(s,t)$ has bounded norm on $\mathcal A$
+because $k_i\le d_i$ and the valuations at $S$ are fixed.
+Each direction occurs a bounded number of times, since for
+each such ideal a rescaling unit has bounded modulus at every
+place by the box condition.
+
+\begin{theorem}\label{thm:large}
+For any fixed $C>0$ the lower limiting proportion in
+$\mathcal A$ on which \emph{each} $G_i$ has a prime divisor
+$p_i>CX^2$ is at least
+\[
+         1-\min\left\{\sum_i b(d_i),\
+              \frac{s+1+(s-1)/\sqrt{2s}}{\min_i d_i}\right\},
+ \qquad b(d)=\frac{4d-3+\sqrt{8d-15}}{4(d-1)^2+2},
+\]
+where $s$ is the number of factors. In particular $b(3)=2/3$
+and $b(d)<2/d$ for $d>3$. The second bound is positive
+for three quintics, five octics or six nonics.
+\end{theorem}
+
+\begin{proof}
+Fix one $F_i$, write $d=d_i$ and $G=G_i$, and take logarithms of
+$|G|\asymp X^d$. We prove
+\begin{equation}\label{eq:mass}
+ \limsup_{X\to\infty}
+ \frac{\sum_{v\in\mathcal A}\sum_{p\le CX^2}v_p(G(v))\log p}
+      {\#\mathcal A\log X}\le2.
+\end{equation}
+This refines the prime-ideal average in \cite{BD} by conditioning
+on a rational sieve. The fixed primes cost $O(X^2)$.
+On $\mathcal A$, outside $S$ each divisor comes from one
+degree-one prime. For terms beyond the first power, the
+bounded multiplicity of directions and packing modulo
+$\p^2$ give cost
+$\ll\sum_{p\le CX^2}(1+X^2/p^2)\log p\ll X^2$,
+since the exponents are bounded.
+
+For the first powers the projective root lattices have index
+$p$. Their count $r(p)$ is the number of degree-one primes
+over $p$ in $L(\theta)$ for a root of $F_i(T,1)$, by the
+simple root correspondence. Thus the prime ideal theorem and
+partial summation give
+\[
+                   \sum_{p\le Y}r(p)\frac{\log p}{p}
+                         =(1+o(1))\log Y.
+\]
+Higher residue degrees contribute a convergent sum here.
+
+Put $n=2m$, $Y=X^2/(\log X)^B$ with $B>2n(n-1)$.
+A lattice is exceptional if its minimum is below
+$p^{1/n}/(\log p)^2$ in basis coordinates. For $R<p\le2R$
+there are $O(R/(\log R)^{2n})$ such lattices. Indeed each
+possible short nonzero vector has nonzero norm value
+$O(R^{d/2})$ by irreducibility, so can occur at only boundedly
+many primes in the interval. Each lattice contains
+$O(1+X^2/p)$ pairs of $\mathcal A$ by the packing proof with
+modulus $\p$. Hence up to $Y$ the exceptional lattices cost
+$O(X^2)$ including logarithmic weights, by dyadic summation.
+The window $Y<p\le CX^2$ costs $O_C(X^2\log\log X)$ by the
+same packing and the rational prime sum.
+
+For the other lattices the last minimum is
+$\ll p^{1/n}(\log p)^{2(n-1)}=o(W)$ uniformly up to $Y$
+by Minkowski's second theorem. Impose only a finite part of the
+sieve through a fixed $M$ containing $S$, of density $\lambda_M$.
+For $p>M$, intersection with each allowed congruence class
+preserves the covering radius bound up to a fixed factor,
+since the intersection lattice contains the fixed modulus
+times the root lattice. Its index is the product of the indices.
+Tiling by fundamental regions of diameter $o(W)$ shows that
+the total count on one such lattice is at most
+\[
+             (\lambda_M\vol(\mathcal B)+o_M(1))X^2/p .
+\]
+Primes through $M$ cost $O_M(X^2)$. Sum and divide to obtain
+the upper bound $2\lambda_M/\lambda$ in~\eqref{eq:mass}.
+Let $M$ tend to infinity. A pair with no prime above $CX^2$
+contributes $d\log X+O(1)$ to the inner sum. We have already
+proved an upper proportion $2/d$ for these pairs. To improve
+it, measure what the other pairs contribute.
+
+\paragraph{Mixed moments on the sieved set.}
+Fix $0<\epsilon<a<1$. For the uniform distribution on
+$\mathcal A$ put
+\[
+ T_i(v)=\sum_{\substack{X^\epsilon<p\le X^a\\p\mid G_i(v)}}
+                         \frac{\log p}{\log X}.
+\]
+We claim that
+\begin{equation}\label{eq:moments}
+ \mathbb E T_i\longrightarrow a-\epsilon,\qquad
+ \operatorname{Cov}(T_i,T_j)\longrightarrow
+              {\bf1}_{i=j}\frac{a^2-\epsilon^2}{2}.
+\end{equation}
+Use the index-$p$ root lattices above for single primes,
+and their intersections for two distinct primes $p,q$,
+possibly on different factors. The latter have index $pq$
+by the Chinese remainder theorem. At one prime hits on
+different factors are excluded on $\mathcal A$.
+
+Write $D$ for either index. Count a lattice as exceptional if
+its minimum is below $D^{1/n}/(\log D)^2$. In $R<D\le2R$
+there are $O_\epsilon(R/(\log R)^{2n})$ exceptional lattices.
+Indeed each nonzero short vector gives nonzero values on
+every factor by irreducibility. The norms are polynomially
+bounded in $X$, so only boundedly many primes $>X^\epsilon$
+can divide them, and each gives boundedly many root choices.
+Each lattice contains $O(1+X^2/D)$ pairs of $\mathcal A$
+by the same determinant packing, using the product of the
+two prime ideals when appropriate. Since $D\le X^{2a}$,
+dyadic summation costs $o(X^2)$ even for the paired count.
+
+For the other lattices the last minimum is
+$O(D^{1/n}(\log D)^{2(n-1)})=o(W)$. On the finite sieve
+through $M$, tiling gives
+$(\lambda_M\vol(\mathcal B)+o_M(1))X^2/D$ pairs per lattice.
+In comparing this sum with that over $\mathcal A$ the total
+error from the extra pairs is
+$O_\epsilon((\lambda_M-\lambda+o_M(1))X^2)$, since each
+pair occurs only boundedly many times by the same norm argument.
+The box avoids the zeros. Also the sum of $1/D$ over the
+exceptional lattices is $o(1)$ by the dyadic bound. Thus we
+can sum the expected counts over all lattices and then let
+$M$ grow.
+
+For single primes partial summation gives
+\[
+ \sum_{X^\epsilon<p\le X^a}\frac{r_i(p)}p
+       \left(\frac{\log p}{\log X}\right)^j
+             \longrightarrow \frac{a^j-\epsilon^j}j\qquad(j=1,2),
+\]
+where $r_i$ counts roots as above. For distinct primes the
+sum factors up to a diagonal $O(\sum_{p>X^\epsilon}p^{-2})$.
+The remaining same-prime term for $T_i^2$ is the single
+sum with $j=2$. This proves~\eqref{eq:moments}.
+
+\paragraph{One factor and the joint bound.}
+Write $S_i$ for the inner prime sum in~\eqref{eq:mass} divided
+by $\log X$ for the $i$-th factor. It dominates $T_i$.
+On failure of the large-prime condition it equals $d_i+o(1)$
+uniformly. Along a subsequence where the failure proportion
+tends to $b$, use Cauchy--Schwarz on the covariance of $T_i$
+with the success indicator. By~\eqref{eq:mass}--\eqref{eq:moments},
+then letting $\epsilon\downarrow0$, $a\uparrow1$, we obtain
+\[
+           2\ge d_i b+1-b-\sqrt{b(1-b)/2}.
+\]
+Solving the quadratic inequality when $(d_i-1)b>1$ gives
+$b\le b(d_i)$, which also holds in the complementary case.
+The union bound proves the first estimate.
+
+For the other estimate let $s$ be the number of factors,
+$\bar T=s^{-1}\sum_i T_i$ and $I$ the indicator that at
+least one fails. Replacing just one failing contribution by
+its full mass gives
+\[
+        \sum_i S_i\ \ge\ \sum_i T_i+I\min_i d_i-\max_i T_i-o(1).
+\]
+Since $\sum_i(T_i-\bar T)=0$, Cauchy--Schwarz gives
+\[
+       \mathbb E\max_i T_i\le\mathbb E\bar T+
+       \left(\frac{s-1}s\,\mathbb E\sum_i(T_i-\bar T)^2\right)^{1/2}.
+\]
+By~\eqref{eq:moments} the expected sum of squares tends to
+$(s-1)(a^2-\epsilon^2)/2$. Taking limits in the same order gives
+$2s\ge s+(\limsup\mathbb E I)\min_i d_i-1-(s-1)/\sqrt{2s}$,
+as claimed.
+\end{proof}
+
+\section{Specializations and all their conjugates}
+
+Let $E$ be the normal closure of $L/\Q$, $J=\Gal(E/\Q)$ and
+$\Sigma=\operatorname{Hom}(L,E)$. Consider a regular $H$-Galois
+cover of $\PP^1_L$, with $H$ finite and nontrivial. Thus all
+deck transformations are defined over $L$. For $t$ with full
+specialization denote its $H$-extension by $M_t/L$. A conjugate
+$M_t^\sigma$ is well defined for $\sigma\in\Sigma$, since
+$M_t/L$ is Galois.
+
+\begin{theorem}\label{thm:wreath}
+Choose distinct closed branch points cut out by $F_i$ as in
+Section~4. Assume that
+\begin{enumerate}
+\item the inertia subgroups at the chosen points together
+normally generate $H$,
+\item each $k_i$ is at most the smallest prime divisor of
+the corresponding inertia order,
+\item the lower bound in Theorem~\ref{thm:large} is positive.
+\end{enumerate}
+There is a single set of parameters $t\in\PP^1(L)$ with
+$\gg W^{2m}$ members of absolute multiplicative height at most
+$W$ for all large $W$, such that for any $a$ distinct members
+the compositum of $E$ and all $ma$ conjugates of their fields
+has Galois group over $\Q$
+\[
+                     (H^\Sigma)^a\rtimes J ,
+\]
+where $J$ permutes the embeddings in each copy. In particular
+the $ma$ extensions after base change to $E$ are jointly
+linearly disjoint. The chosen values satisfy the sieve
+conditions of Section~4 outside a fixed finite set.
+\end{theorem}
+
+\begin{proof}
+Use integral representatives $v=(s,t')$ from Section~4 and
+parameter $[s:t']$, of absolute height $O(W)$. Enlarge $S$ to
+exclude ramification in $E$, bad reduction of the full branch
+divisor, and the exceptions in the specialization inertia
+theorem \cite[\S2.2.3]{Legrand}. Use either primitive chart as
+in \cite{BD}. Nonempty congruence classes with fixed valuations
+exist by choosing a pair away from the zero locus and fixing
+it to sufficient precision. At remaining primes the pair is
+primitive. Discard parameters without full specialization.
+They lie in a thin set by the intermediate covers for maximal
+proper subgroups. This costs $O(X)$ directions, as in
+\cite[\S2]{BD}. For a genus-zero source use height comparison
+for a map of degree at least two and Schanuel's estimate.
+For genus one use the Mordell--Weil lattice and for higher
+genus Faltings' theorem.
+
+Apply Lemma~\ref{lem:collision} to the norm of the entire
+reduced branch form, including unselected orbits of arbitrary
+degree. Discard the $o(X^2)$ pairs with a collision at any
+$p>X^2$. By Theorem~\ref{thm:large}, $\gg X^2$ directions
+remain with witnesses $p_i>X^2$. At each witness precisely
+one prime of $L$ meets the branch divisor, of degree one
+and contact order $1\le j_i<k_i$. This contact is prime to
+the inertia order. Thus specialization preserves the whole
+corresponding inertia subgroup up to conjugacy. For a closed
+branch point, the geometric branches over it have conjugate
+inertia subgroups in $H$, since the cover is regular Galois.
+
+At any prime of $E$ over $p_i$, exactly one embedding in
+$\Sigma$ induces that prime of $L$, by local degree one.
+Consequently just one conjugate specialization can be ramified
+there. As the prime of $E$ varies, each embedding can be
+isolated in this way. Base change is unramified at these
+primes and preserves inertia.
+
+We include the selection across scales. For any rational
+$p>X^2$ only $O(1)$ current directions meet the full branch
+divisor above $p$, by packing with modulus $\p$ at each of
+the at most $m$ primes. Each direction has $O(1)$ such primes
+by the size of the full branch norm. Use successive scales
+$X_j=D^j$ with $D$ a large fixed integer. Remove any candidate
+whose witness divides a previous selected branch norm. Each
+previous norm excludes $O(1)$ candidates. The total cost
+$O(X_j^2/(D^2-1))$ leaves a positive proportion for large $D$.
+Within this scale join two candidates if a witness of either
+divides the other's branch norm. The graph has bounded degree,
+so a greedy independent set retains $\gg X_j^2$ directions.
+Repeated directions can also be removed at the same cost.
+The fixed ratio of scales gives the asserted count at all
+large heights.
+
+Order the fields by scale, then by parameter and embedding.
+The compositum of $E$ with earlier fields is Galois over $E$
+and unramified at the primes isolating this embedding. First
+$M_t^\sigma\cap E=\sigma L$ since its Galois quotient kills
+the generating inertia subgroups. Then $EM_t^\sigma/E$ has
+group $H$, and its intersection with the earlier compositum
+is likewise trivial over $E$. This proves the product assertion
+by induction.
+
+Finally the extension containing every conjugate is normal
+over $\Q$. For each parameter choose extensions of the
+embeddings $\sigma$ to $M_t$. An automorphism over $\Q$
+permutes these embeddings over its element of $J$, followed
+in each position by a unique element of $H$. This embeds the
+group in the displayed semidirect product. The order just
+computed forces equality.
+\end{proof}
+
+For example, adjoin the three square roots of $T^5-q$ for
+$q=2,3,5$ over $\Q(T)$. The three finite branch orbits have
+degree five by Eisenstein. A simple zero in each orbit establishes
+independence even over $\overline{\Q}(T)$, so the cover is
+regular with group $C_2^3$. No cyclic inertia can normally
+generate it. Here $3b(5)=1$, so adding the individual failure
+bounds gives no saving. The mixed moments give lower proportion
+\[
+           1-\frac{4+2/\sqrt6}{5}>0.036
+\]
+for three simultaneous witnesses before disjoint selection. The single-orbit criterion of
+\cite{BD} does not give this example.
+
+As a finite illustration, \path{verify_power_free_norms.py}
+selects $32$ coprime pairs $25\le s,t\le50$. For each of the
+$96$ numbers $t(s^5-qt^5)$ it finds a prime above $2500$ of
+valuation one that divides none of the other numbers. The
+resulting identity minor certifies compositum degree $2^{96}$.
+The factor $t$ is necessary since $(s/t)^5-q$ has denominator
+$t^5$ before passing to square classes.
+
+\section{Quadratic fields from a prescribed module}
+
+There is also an application in which the number of conjugates
+increases from $m$ to $md$. Here the witnesses distinguish
+absolute discriminants as well as fields.
+
+\begin{corollary}\label{cor:rad}
+Let $K=L(\theta)$ with $\theta$ integral of relative degree
+$3\le d\le9$. Write $\widetilde K$ for its normal closure over
+$\Q$. Among the quadratic extensions $K(\sqrt x)$ with
+$x\in\OO+\OO\theta$ and $x\equiv1\bmod4\mathcal O_K$ there
+are $\gg_{K,L,\theta} Z^{2/d}$ distinct absolute discriminants
+at most $Z$ of the form
+\[
+             |\Delta_K|^2\,|\N_{K/\Q}x|,
+         \qquad |\N_{K/\Q}x|\text{ squarefree}.
+\]
+One may choose these fields so that all $md$ conjugate
+quadratic extensions per field are jointly linearly disjoint
+over $\widetilde K$.
+\end{corollary}
+\begin{proof}
+Take $F=\N_{K/L}(s-t\theta)$, $x=s-t\theta$. Require
+$(s,t)\equiv(1,0)$ modulo an integer divisible by four,
+the primes of $S$ and every prime ramifying in $\widetilde K$.
+This keeps the norm a unit at the chosen primes. In a box
+away from the archimedean zeros, Theorem~\ref{thm:large}
+and the bounded-degree selection of Theorem~\ref{thm:wreath}
+give $\gg X^2$ inputs with squarefree norm and a prime $p>X^2$
+dividing no other selected norm. Use one scale only.
+The norms are distinct. As $p$ occurs once, exactly one prime
+of $K$ divides $x$ above $p$, of degree one and valuation one.
+At a place of $\widetilde K$ over $p$ just one conjugate of
+$x$ has valuation one. Moving the place isolates each conjugate
+in turn. Thus the valuation matrix contains an identity minor,
+giving the claimed independence of square classes.
+
+The element $(1+\sqrt x)/2$ is integral and generates an
+order of relative discriminant $(x)$. This ideal is squarefree,
+so the index-discriminant identity gives maximality. Transitivity
+of discriminants proves the formula. Choose $X$ a small fixed
+multiple of $Z^{1/d}$. This proves the count without losing
+a divisor-function factor.
+\end{proof}
+
+For a single field the one-prime criterion for the full wreath
+product is classical, see Kl\"uners \cite[Lemma 4]{Klu}.
+Here we restrict the radicands to a specified module and require
+joint independence. We make no comparison with unrestricted
+field counts.
+
+\paragraph{Finite checks.}
+For $\theta^9=3$ over $\Q(i)$ the script
+\path{verify_power_free_norms.py} computes the following
+failure counts out of $p^8$ by residue enumeration and a
+separate calculation with prime splitting.
+\begin{center}
+\begin{tabular}{r r r}
+\toprule
+$p$& Ideal square & Rational norm square\\
+\midrule
+2&96&96\\
+3&81&729\\
+5&54\,225&60\,625\\
+7&2\,401&2\,401\\
+11&58\,201&5\,285\,401\\
+\bottomrule
+\end{tabular}
+\end{center}
+In $[-3,3]^4$ exactly $964$ of $2401$ inputs give squarefree
+norms, with $121$ distinct norms. A separate set of four
+radicands congruent to one modulo four gives four distinct
+degree-$36$ field discriminants by trace determinants. The
+discriminant of $T^9-3$ has magnitude $3^{26}$ and its root
+generates the full ring of integers by Eisenstein at three.
+Coprimality with $-4$ gives the product basis used in the check.
+These finite computations do not verify the asymptotic bounds.
+
+\begin{thebibliography}{10}
+\bibitem{Bh} M.~Bhargava,
+\href{https://arxiv.org/pdf/1402.0031}{The geometric sieve and the
+density of squarefree values of invariant polynomials}.
+\bibitem{BD} \emph{Large prime divisors and diversity of specialization
+fields}, Paper~08 companion, \path{branch_diversity.tex}.
+\bibitem{Frei} C.~Frei,
+\href{https://arxiv.org/pdf/1009.0447}{On rings of integers
+generated by their units}, Theorem~2, after J.~Hinz.
+\bibitem{Klu} J.~Kl\"uners,
+\href{https://arxiv.org/pdf/1108.5597}{The distribution of number fields
+with wreath products as Galois groups}.
+\bibitem{LX} K.~Lapkova and S.~Y.~Xiao,
+\href{https://arxiv.org/pdf/1801.04481}{Density of power-free values of polynomials}.
+\bibitem{Legrand} F.~Legrand,
+\href{https://arxiv.org/pdf/1310.2189}{Specialization results and
+ramification conditions}, \S2.2.3.
+\bibitem{PF} \emph{Power-free values by reciprocal projection},
+companion to Papers 08 and 21, \path{power_free_values.tex}.
+\bibitem{SQ} \emph{Squarefree values of binary forms with factors of
+degree at most nine}, Paper~08 companion, \path{squarefree_binary_forms.tex}.
+\bibitem{Xiao} S.~Y.~Xiao,
+\href{https://doi.org/10.4153/CJM-2017-060-4}{Square-free values of
+decomposable forms}, Canad. J. Math. 70 (2018), 1390--1415.
+\end{thebibliography}
+\end{document}

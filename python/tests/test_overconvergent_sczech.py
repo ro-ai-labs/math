@@ -4,6 +4,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from ecdlp_barriers.overconvergent_sczech import (
     CERTIFIED_STARK_HEEGNER_CATALOG,
     OverconvergentSczechSymbol,
@@ -54,9 +56,13 @@ def test_overconvergent_lifts_mtt_and_harmonic_invariance() -> None:
     assert ((l1_re * bs_re + l1_im * bs_im) * inv_n) % mod11 == tate11.L_inv % mod11
 
 
-def test_full_paper08_certification_and_audit_json() -> None:
+@pytest.fixture(scope="module")
+def report():
+    return certify_paper08_full()
+
+
+def test_full_paper08_certification_and_audit_json(report) -> None:
     assert len(CERTIFIED_STARK_HEEGNER_CATALOG) == 17
-    report = certify_paper08_full(prec_14=18, prec_11=16)
     assert report["stark_heegner_points_count"] == 17
     assert all(p["infinite_order"]["infinite_order_proved"] for p in report["stark_heegner_points"])
     assert len(report["inversion_orbit_census_Z6"]) == 4
@@ -65,3 +71,59 @@ def test_full_paper08_certification_and_audit_json() -> None:
     assert audit_path.exists(), f"Missing certified Paper 08 JSON at {audit_path}"
     stored = json.loads(audit_path.read_text(encoding="utf-8"))
     assert stored == report
+
+
+def test_moment_certificate_detects_bad_lift() -> None:
+    from ecdlp_barriers.sczech_measures import certify_measure_lift
+
+    _, u11, _, _ = build_paper07_manin_tables()
+    oc = OverconvergentSczechSymbol(11, 11, 1, u11, prec=10)
+    oc.lift()
+    assert certify_measure_lift(oc)["fixed_point_coordinates"] == 12*13
+    for j in (0, 1, oc.M_filt-1):
+        oc.mus[1][j] += 1
+        with pytest.raises(ArithmeticError):
+            certify_measure_lift(oc)
+        oc.mus[1][j] -= 1
+
+
+def test_cyclotomic_orders_and_complex_derivatives(report) -> None:
+    from collections import Counter
+
+    blocks = report["cyclotomic"]
+    orders = Counter(b["order"] for block in blocks.values()
+                     for t in block["twists"].values() for b in t["branches"])
+    assert orders == {0: 53, 1: 8, 2: 3}
+    for D, a, b in [("-7", 5, 9), ("-8", 4, 4), ("-19", 6, 8)]:
+        row = blocks["11"]["twists"][D]["branches"]
+        assert row[0]["leading_mod_p"] == [a, 0] and row[0]["order"] == 2
+        assert row[5]["leading_mod_p"] == [b, 0] and row[5]["order"] == 1
+    assert blocks["11"]["twists"]["quartic"]["birch_stevens"] == [0, -2]
+    values = report["complex_zeros"]
+    assert set(map(int, values)) == {-43, -7, -8, -19, 77, 88, 209}
+    for row in values.values():
+        lo, hi = row["derivative_times_10^12"]
+        assert lo > 0 and hi == lo+1
+
+
+def test_signed_comparison_and_local_indices(report) -> None:
+    points = report["stark_heegner_points"]
+    assert [r["recognition"]["closure_index"] for r in points] == [
+        2, 1, 7, 2, 1, 4, 2, 44, 1, 2, 1, 2, 3, 4, 1, 2, 3]
+    for r in points:
+        assert r["padic_digits_certified"] == {7: 18, 11: 16}[r["p"]]
+        info = r["recognition"]
+        assert info["dual_certificate"]["height_limit"] >= 2*max(map(abs, r["f_desc"]))
+        assert info["b_valuation"] == int(r["D"] == 745)
+    for row in report["inversion_orbit_census_Z6"]:
+        assert row["symmetry"]["signs_relative_to_first"] == [1, -1, 1, -1, 0, 0]
+        assert row["symmetry"]["negation"] == [2, 3, 0, 1, 5, 4]
+
+
+def test_frobenius_lifts_and_trace_obstruction(report) -> None:
+    orbit = report["galois_modules"]
+    assert orbit["orbit_ranks"] == {"E_14a1": 11, "E_11a1": 22}
+    assert orbit["ranks_with_lifts"] == {"E_14a1": 11, "E_11a1": 25}
+    lifts = orbit["cubic_lifts"]
+    assert {d for d, lift in lifts.items() if lift["trace_obstruction"] is None} == {"469"}
+    assert [r["trace_order"] for r in orbit["E14_321_reductions"]] == [6, 3]

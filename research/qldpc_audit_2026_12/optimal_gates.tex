@@ -1,0 +1,327 @@
+\section{Sharp local costs for the reflected gate}\label{sec:optimal-gates}
+
+Here the base periods are $(r,r)$ and $(-r,r)$ with $r\ge2$,
+$a=D=2r$, $b=2r^2$ and $m=ab$. Write the vertices as
+$(x,i,j)$ with $x,j$ taken modulo $D$ and $0\le i<r$.
+The maps $h,w$ increment $x,j$ respectively. The map $v$
+increments $i$ except at $i=r-1$, where it takes the vertex
+to $(-x-1,0,j+r)$. Call this transition the wrap.
+We use positive labels for edges, so a horizontal edge has label
+$x$ when its endpoints have coordinates $x,x+1$, even if the
+orientation used for the diagonal is reversed.
+
+A pattern consists of physical CCZ gates on three copies of
+the code, with one edge from each copy. We require each triple
+of underlying edges to lie in a common elementary cube and the
+whole pattern to preserve the codespace and give the specified
+logical cup product on all three blocks. A layer consists of
+gates with no shared physical qubit. We count the gates directly,
+without auxiliary operations.
+
+\begin{theorem}\label{thm:local-gate-cost}
+The minimum number of physical CCZ gates in this model is
+$6m+12r$. Exactly four layers are needed at this minimum. The minimum
+depth is three, attained by a pattern of $6m+3m/r$ gates.
+These are separate optima.
+\end{theorem}
+
+\subsection{A local parity constraint}
+
+Write $F_s$ for the horizontal cochain marking precisely the
+edges of label $s$ in all fibers, for $s=r-1,D-1$. These are
+the two labels fixed by $x\mapsto -x-2$. Each cochain is dual
+to a section with the same reflection character $Z$. In
+particular, by the section calculation,
+\[
+   \int F_s ZY=1,\qquad \int F_s^2Y=1.
+\]
+We take $Z$ to mark the $v$-wraps. The cochain $Y$ marks the
+$w$-edges at $j=D-1$ and the $v$-wraps with $j\ge r$.
+For any $i_0$ let $V_{i_0}$ mark the $v$-edges starting at
+$i=i_0$, and for any $j_0$ let $W_{j_0}$ mark the $w$-edges
+starting at $j\equiv j_0\bmod r$. They are cocycles by the
+square relations, and every $V_{i_0}$ represents $Z$.
+
+\begin{lemma}\label{lem:cube-parity}
+In each cube, for each assignment of the three different
+directions $h,v,w$ to the three slots, the number of gates
+with that assignment is odd.
+\end{lemma}
+
+\begin{proof}
+A gate with all three directions determines its cube uniquely.
+In the base its two base edges determine the square, since
+they have different directions and the four local choices
+are distinct. Over that square the fiber bundle is trivial
+and the horizontal edge determines the fiber interval.
+To see the base assertion also at $r=2$, the two positive
+edge starts determine the lower $i$ modulo $r$ and the lower
+$j$ modulo $r$. The two squares so specified differ by
+$j\mapsto j+r$ and have disjoint vertex sets.
+
+Fix a direction assignment. The gate tensor vanishes on a
+vertex coboundary in any one slot and cocycles in the other
+two, by preservation of the codespace. We apply this also to
+sums of vertex coboundaries. Choose two of the three marking
+cochains $F_s,V_{i_0},W_{j_0}$ in their corresponding slots.
+In a cube each marking either selects all four edges of its
+direction or selects none. Indeed $j\bmod r$ is unchanged
+by the wrap, and the label $s$ is invariant under reflection.
+Each vertex is incident to at most one marked edge of each
+chosen direction. Thus the square faces in those two directions
+on which both markings are active are pairwise vertex-disjoint
+unless identical. At a shared vertex the two marked edges
+uniquely specify the face. This argument uses $r\ge2$, including
+when the two $w$ cuts are only two steps apart.
+
+For any such face take the indicator of its four vertices
+and put its coboundary in the remaining slot. In cubes with
+both markings active, this coboundary is supported precisely
+on the four transverse edges in each of the two cubes adjacent
+to the face. Indeed each active cube has two opposite marked
+faces, so it either misses the chosen face entirely or has it
+as one of those faces. Consequently the two adjacent cubes
+have equal parity for the specified assignment. This use of
+global cocycles avoids any assumption that a full vertex
+neighborhood lifts injectively at the smallest size.
+
+First choose $V_{i_0},W_{j_0}$ to propagate parity around
+each fiber. Next choose $F_s,W_{j_0}$ and $F_s,V_{i_0}$ to
+propagate it in both base directions at the fixed horizontal
+label $s$. Thus the parity is constant. Evaluate the tensor
+on $F_s,V_0,Y$ in the assigned slots. The $v$ part of $Y$
+cannot contribute since no cube meets both the wrap and
+$V_0$. The three remaining cuts meet in just one cube, with
+horizontal label $s$ and base origin $(0,D-1)$. The evaluation
+is $\int F_s ZY=1$, proving the lemma.
+\end{proof}
+
+The lemma accounts for at least $6m$ gates. Now insert $F_s$
+in two slots. The coefficient vector in the remaining slot is
+a cycle, since it pairs trivially with every coboundary. Its
+pairing with $Y$ is one. Hence its projection to the base
+is homologically nonzero and has at least $D$ edges by the
+base length bound. This requires at least $D$ gates with the
+two horizontal inputs marked by $F_s$ and a base edge in the
+remaining slot. These gates are disjoint as a count from the
+previous $6m$, and the six choices of $s$ and remaining slot
+give disjoint counts as well. This proves the lower bound
+$6m+6D=6m+12r$. A layer has at most $3m$ gates, so at least
+three layers are necessary.
+
+\subsection{Changing the diagonal at a reversed square}
+
+For a cube with horizontal label $x$, let its bottom $hv$
+face have vertices LL, LR, UL, UR, with UL and UR the
+$v$-transports of LL and LR. The edge $B$ runs from LL to LR,
+with the choice of left and right specified below. Write
+$L,R$ for the two $v$-edges and $T$ for the upper horizontal
+edge. It may point from UL to UR or in reverse. Write
+$b',t,l,r'$ for the $w$-translates of $B,T,L,R$, and
+$P,Q,U,V$ for the $w$-edges starting at LL, LR, UL, UR.
+The chosen horizontal orientations are independent of $j$.
+
+A word in three letters means an ordered triple of physical
+edges. In tensor calculations it denotes the product of the
+three cochain evaluations, in slot order, and addition is
+over $\F$. We use the following three lists, with their order
+also fixing the schedule.
+\[
+\begin{array}{c|lllllllll}
+ \mathcal R & Pb'r'&Plt&BQr'&LUt&BRV&LTV\\
+ \mathcal A & LTU&RVt&Pr't&BRV&BQr'&Pb'l&Pb'b'&BVt&TTU\\
+ \mathcal B & LTU&RVt&Qr't&BRU&BQr'&Pb'l&Pb'b'&BQt&TTU
+\end{array}
+\]
+
+For an upper edge pointing from UL to UR we use $\mathcal R$,
+the ordinary interval-product formula. For a reversed edge,
+the reflected square diagonal gives the starting tensor
+\[
+          \mathcal O=\mathcal R+Vtt+TUt+TTV.
+\]
+Indeed the reflected term $T\otimes T$ uses UR as the start
+of $T$, UL as its end, and UR as the final vertex of the
+square. The same calculation works for any choice of
+orientations of the bottom edges. For clarity, on the square
+the two mixed terms $B\otimes R+L\otimes T$ use the two
+paths from LL to UR. When $T$ is reversed the additional
+$T\otimes T$ restores the interval diagonal on that edge,
+since its boundary is
+\[
+       (\mathrm{UL}+\mathrm{UR})\otimes T+
+           T\otimes(\mathrm{UL}+\mathrm{UR}).
+\]
+Thus the face formulas agree on shared edges. Transport in
+the $w$ direction preserves every orientation and the product
+construction applies to the whole grid.
+
+\begin{lemma}\label{lem:gate-rewrite}
+On any column of reversed cubes with $x,i$ fixed, the sum
+of $\mathcal O$ over $j$ can be replaced by the sum of
+$\mathcal A$ or by the sum of $\mathcal B$, without changing
+the tensor on cocycles.
+\end{lemma}
+\begin{proof}
+We use the square equations separately in each slot. In
+particular
+\[
+ B+R=L+T,\qquad b'+r'=l+t,\qquad
+ U+V=T+t,\qquad P+Q=B+b',\qquad Q+V=R+r'.
+\]
+In $\mathcal O+\mathcal A$ the terms starting with $P$
+sum to $Ptt$, since
+$b'(r'+l+b')+(l+r')t=tt$.
+The two terms $BQr',BRV$ each cancel. Grouping the rest gives
+\[
+\begin{aligned}
+ \mathcal O+\mathcal A
+  &=(P+V)tt+(B+R)(U+V)t+(B+R)T(U+V)\\
+  &=(B+R)TT+(b'+r')tt .
+\end{aligned}
+\]
+Also
+\[
+\begin{aligned}
+ \mathcal A+\mathcal B
+   &=(P+Q)r't+BR(V+U)+B(V+Q)t\\
+   &=BRT+b'r't.
+\end{aligned}
+\]
+In each final expression the second tensor is the
+$w$-translate of the first. They cancel in the column sum,
+including columns that cross the $v$-wrap.
+\end{proof}
+
+\subsection{Two schedules}
+
+\paragraph{Depth three.}
+Orient every horizontal edge positively. Use $\mathcal R$
+for $i<r-1$ and $\mathcal A$ at the wrap. Read one color
+digit per gate in the order of its list, with equal digits
+in the same layer.
+\[
+\begin{array}{c|c|c}
+ i & \text{list}&\text{colors}\\ \hline
+ 0\le i<r-2 &\mathcal R&\mathtt{100110}\\
+ i=r-2&\mathcal R&\mathtt{100210}\\
+ i=r-1&\mathcal A&\mathtt{010102122}
+\end{array}
+\]
+The first case is empty for $r=2$. There are $m/r$ reversed
+cubes. The count is $6m+3m/r$.
+
+\paragraph{Minimum count.}
+Give the horizontal labels $x$ four types, listed below.
+Choose the negative orientation only for type $-$. Reflection
+pairs the two open intervals of labels, interchanging $+$
+and $-$. On them transport at the wrap respects the chosen
+orientations. It reverses an edge precisely at the two fixed
+labels, each of which was given positive orientation. Use
+$\mathcal R$ away from the wrap and the indicated list at
+the wrap.
+\[
+\begin{array}{c|c|c|c|c}
+  x &\text{type}& i<r-1 &\text{wrap list}&
+                         \text{wrap colors}\\ \hline
+  0\le x<r-1 &+&\mathtt{100210}&\mathcal R&\mathtt{210031}\\
+  r-1&A&\mathtt{123123}&\mathcal A&\mathtt{212101030}\\
+  r\le x<D-1&-&\mathtt{032001}&\mathcal R&\mathtt{211203}\\
+  D-1&B&\mathtt{120312}&\mathcal B&\mathtt{020203013}
+\end{array}
+\]
+There are only $2D$ reversed cubes now, giving $6m+12r$
+gates. The gates in either construction are distinct. A triple
+using all directions specifies its cube, as above. Each of the
+other three words on a reversed cube uses two horizontal edges
+and one $w$-edge. The $w$-edge determines the starting $j$
+after accounting for the known wrap shift, and the horizontal
+edge determines $x$ after undoing any reflection. The position
+of the $w$-edge distinguishes these three words.
+
+\subsection{Verification of the colors for all sizes}
+
+We give the local check in detail because a change of orientation
+changes which neighboring cubes use a given qubit.
+Forget $j$ in an edge index, retaining its direction, its
+horizontal coordinate and its $i$ coordinate. For any one
+letter of any one gate, varying the cube index $j$ runs
+bijectively over all values of the omitted coordinate. The
+shift is a fixed sum of a possible unit step and a possible
+wrap shift $r$. Consequently two occurrences in the same slot
+and color conflict exactly when their retained indices agree.
+
+Here is the entire index calculation. Put $i'=(i+1)\bmod r$
+and write
+\[
+  \rho_i(u)=
+  \begin{cases}
+    u & i<r-1,\\
+    -u-1 & i=r-1
+  \end{cases}
+  \qquad
+  \tau_i(x)=
+  \begin{cases}
+    x & i<r-1,\\
+    -x-2 & i=r-1 .
+  \end{cases}
+\]
+All horizontal coordinates are read modulo $D$. Let
+$(p,q)=(x,x+1)$ for positive orientation and $(x+1,x)$
+otherwise. The retained indices are
+\[
+\begin{array}{c|l@{\qquad}c|l}
+ B,b' &(h,x,i)&T,t&(h,\tau_i(x),i')\\
+ L,l  &(v,p,i)&R,r'&(v,q,i)\\
+ P    &(w,p,i)&Q&(w,q,i)\\
+ U    &(w,\rho_i(p),i')&V&(w,\rho_i(q),i').
+\end{array}
+\]
+
+Only neighboring columns and rows need to be compared. At a
+horizontal edge one uses its own label and the label transported
+from the preceding row. At a $v$-edge one uses the two incident
+horizontal intervals in the same row. At a $w$-edge one uses
+those two intervals and their preimages in the preceding row.
+Across the wrap the order of the preimages is reversed and
+their types change by the involution interchanging $+$ and
+$-$ and fixing $A,B$. Thus the local calculations depend
+only on the ordered pair of neighboring row types and the
+ordered pair of neighboring horizontal types. In the first
+schedule write $o,p,s$ for an ordinary row, its exceptional
+pre-wrap row and the wrap row. The cyclic row word is
+$o^{r-2}ps$ and horizontal labels all have the same type.
+In the second schedule the row word is $o^{r-1}s$ and
+the horizontal word is $+^{r-1}A-^{r-1}B$. Every neighboring
+pair in either word for $r\ge4$ occurs already at $r=4$.
+The two coordinates vary independently. This reduction leaves
+the three checks $r=2,3,4$.
+
+For reproducibility the table shows the number of distinct
+retained indices in each color, the same in each of the
+three slots. The following loop with the displayed index
+table gives these small finite counts. It requires no
+enumeration of physical $j$ coordinates.
+\begin{verbatim}
+for each schedule and each r in {2,3,4}:
+    start with empty sets S[color,slot]
+    for i = 0,...,r-1 and x = 0,...,2r-1:
+        read list and color string at (x,i)
+        for each word and corresponding color:
+            for slot = 1,2,3:
+                insert the index of its letter into S[color,slot]
+\end{verbatim}
+\[
+\begin{array}{c|rrr|rrrr}
+  &\multicolumn{3}{c|}{\text{depth three}}
+  &\multicolumn{4}{c}{\text{minimum count}}\\
+ r & 0&1&2&0&1&2&3\\ \hline
+ 2&24&20&16&17&15&13&9\\
+ 3&54&48&24&39&32&26&17\\
+ 4&96&88&32&73&55&43&27
+\end{array}
+\]
+The sums in each slot equal the respective gate counts divided
+by $D$, so no insertion is repeated. The reduction proves
+disjointness for every $r$. It remains to rule out attaining
+both minima in the same pattern.

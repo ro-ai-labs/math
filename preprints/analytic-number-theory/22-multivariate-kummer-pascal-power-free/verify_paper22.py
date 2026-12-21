@@ -28,7 +28,7 @@ from typing import Dict
 ROOT = Path(__file__).resolve().parent
 SRC_DIR = ROOT.joinpath("src")
 CERT_PATH = ROOT.joinpath("results", "paper22_certificates.json")
-EXPECTED_SHA256 = "efb99c157a92a631d50ae76ff5ffa35c76a389c163dbb6c44484775509a383a8"
+EXPECTED_SHA256 = "68fc640efb44275032e8dfad0bd5caf4c44a773cbe60ffc168cf01a3ceca7ee2"
 
 
 def must(cond: bool, detail: str) -> None:

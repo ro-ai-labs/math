@@ -1,0 +1,162 @@
+\subsection{The worst time for a one-sided return}\label{sec:return}
+
+When a prime occurs to order $j$, the part left after removing
+$e$-th powers is governed by $\{j/e\}$, where $\{u\}=u-\lfloor u\rfloor$.
+We isolate the approximation problem in Section~\ref{sec:mult},
+replacing its weights $A_i$ by ones and allowing arbitrary positive
+multiplicities. The time needed to make the sum of the remainders
+small can be doubly exponential in their number. We determine the
+leading constant in the logarithm of this time.
+
+Fix an integer $L\ge1$ and put $\tau=1/L$. For $r\ge1$ define
+\[
+ T_L(r)=\sup_{\substack{x_i\in\Q_{>0}\\\sum_{i=1}^r x_i=1}}
+      \inf\left\{t\in\R:\ t\ge1,\quad
+                  \sum_{i=1}^r\{t x_i\}<\tau\right\}.
+\]
+A common denominator is a return time. The infimum allows
+\emph{real} time, so that a lower bound applies in particular
+to choices of the form $t=d/e$ when $x_i=j_i/d$.
+
+\begin{theorem}\label{thm:return}
+Put $P_0=1$ and $P_i=P_{i-1}(1+L P_{i-1})$. Then
+\[
+ T_L(r)\le P_r/L,\qquad
+ \log T_L(r)=\log P_r+O_L(r)=c_L 2^r+O_L(r),
+ \qquad
+ c_L=\sum_{i=0}^\infty 2^{-i-1}\log(L+1/P_i).
+\]
+The upper bound holds also for positive real coordinates with sum one.
+\end{theorem}
+
+The sequence $LP_i$ is the truncated $L$-Sylvester sequence
+of \href{https://arxiv.org/pdf/2308.12719\#page=8}{B\"auerle,
+Definition~3.1}, starting at index one there. Our upper bound
+uses the determinant argument for product-sum inequalities in
+lattice simplices, as in
+\href{https://arxiv.org/pdf/1710.08646\#page=4}{Averkov,
+Kr\"umpelmann and Nill, Theorem~2.2}. We scale a prefix of
+the coordinates until its determinant equals a box volume
+divided by $2^j$. For the lower bound we transfer a small
+amount between two coordinates of a rational partition.
+
+\begin{proof}
+\emph{The upper bound.}
+Order the $x_i$ decreasingly. Write $W_h(x)=1-\sum_{i=1}^h x_i$.
+Take the first $j$ with
+$W_j(x)<\tau^j\prod_{i=1}^j x_i$, which exists since $W_r(x)=0$.
+There is a unique $0<\alpha<1$ for which $y_i=\alpha x_i$,
+$1\le i\le j$, satisfies
+\begin{equation}\label{eq:return-prefix}
+ W_h(y)\ge \tau^h\prod_{i=1}^h y_i \quad(1\le h\le j),
+ \qquad W_j(y)=\tau^j\prod_{i=1}^j y_i .
+\end{equation}
+Indeed the two sides at $j$ vary continuously in opposite directions,
+and decreasing the scale preserves the earlier inequalities.
+
+We claim $W_h(y)\ge1/P_h$ for $h\le j$. Set
+$s_i=1/P_{i-1}-1/P_i=L/(1+LP_{i-1})$.
+Then $\tau^h\prod_{i=1}^h s_i=1/P_h$. If the claim first fails
+at $h$, the sum of the first $h$ coordinates of $y$ exceeds
+that of $s$ by some $a>0$. Put $w=(s_1,\ldots,s_{h-1},s_h+a)$.
+The partial sums of $w-y$ through index $h$ are nonnegative
+and the last is zero. Since $1/y_i$ is nondecreasing, summation
+by parts gives
+\[
+ \sum_{i=1}^h\log(w_i/y_i)
+ \le\sum_{i=1}^h (w_i-y_i)/y_i\le0 .
+\]
+Thus $\prod_{i=1}^h y_i\ge\prod_{i=1}^h w_i>\prod_{i=1}^h s_i$,
+contradicting~\eqref{eq:return-prefix}.
+
+The map $m\mapsto m-y\sum_i m_i$ on $\R^j$ has determinant
+$W_j(y)>0$. The box $\prod_i[-\tau y_i,\tau y_i]$ has volume
+$2^j W_j(y)$. By Minkowski's convex body theorem there exists
+$0\ne m\in\Z^j$ such that
+\[
+         |m_i-q y_i|\le\tau y_i,\qquad q=\sum_{i=1}^j m_i .
+\]
+The equality case follows by enlarging the closed box and using
+discreteness. Since $\tau y_i<1$, we have $q\ne0$. Change sign
+to make $q$ positive. Summing the upper bounds gives
+$q W_j(y)\le\tau(1-W_j(y))$, hence $q+\tau\le\tau P_j$.
+For every $i\le j$ we have $m_i\le(q+\tau)y_i<(q+\tau)x_i$.
+Choose $q<t<q+\tau$ sufficiently close to $q+\tau$ to retain
+$m_i\le t x_i$ for all such $i$. Then
+$\sum_{i=1}^r\{t x_i\}\le t-q<\tau$, proving the upper bound.
+
+\emph{A rational partition with a late first return.}
+Take $r$ sufficiently large and let $h$ be least with $P_h\ge2^r$.
+Then $h\le r-2$ since $P_i\ge2^{2^{i-1}}$ for $i\ge1$.
+Use $D_0=1$ and $D_i=K_i D_{i-1}$ for $1\le i\le r-1$, with
+\[
+      K_i=
+      \begin{cases}
+        L D_{i-1} & i=h+1,\\
+        1+L D_{i-1} & i\ne h+1 .
+      \end{cases}
+\]
+In particular $D_i=P_i$ for $i\le h$. Write $D=D_{r-1}$ and
+prescribe the suffix sums of the partition by
+\[
+ z_i=
+ \begin{cases}
+  1/D_i &0\le i\le h,\\
+  1/D_i-\tau/D^2 &h<i\le r-1 .
+ \end{cases}
+\]
+They decrease strictly from $1$ to a positive number. Take
+$x_i=z_{i-1}-z_i$ for $i<r$ and $x_r=z_{r-1}$. These positive
+rationals sum to one and have common denominator $LD^2$.
+
+Suppose that $1\le t<D^2/D_{h+1}$ is a return. Write
+$q=\lfloor t\rfloor$, $v=\{t\}$ and $R_i=\{tz_i\}$. Since
+the total of the fractional parts is less than $\tau\le1$,
+every suffix has
+\[
+     R_i=\sum_{k=i+1}^r\{t x_k\},\qquad
+     \tau>v=R_0\ge R_1\ge\cdots\ge R_{r-1}\ge0 .
+\]
+Put $b_i=1-D_i z_i$. We prove by induction that
+\[
+      q=D_i\lfloor t z_i\rfloor,\qquad D_i R_i=v-tb_i .
+\]
+Both statements hold at $i=0$. Given the preceding step, the
+integer $q-D_i\lfloor t z_i\rfloor$ is divisible by $D_{i-1}$.
+It is greater than $-1$ and satisfies
+\[
+ q-D_i\lfloor t z_i\rfloor
+   =D_i R_i-v+tb_i
+   \le (K_i-1)v+t(b_i-K_i b_{i-1}).
+\]
+Except at $i=h+1$ the last parenthesis vanishes and the bound
+is strictly less than $D_{i-1}$ because $v<1/L$. At $h+1$
+the extra term is $t\tau D_{h+1}/D^2<\tau$, and the reduction
+by one in $K_{h+1}$ keeps the bound strictly below $D_h$.
+Hence the integer vanishes, proving both statements.
+At the last step $q$ is a positive multiple of $D$, while
+$0\le D R_{r-1}=v-t\tau/D$ forces $t<D$. This contradiction
+proves $T_L(r)\ge D^2/D_{h+1}$.
+
+\emph{Comparison of the logarithms.}
+The first change in the recursion costs
+\[
+ \log(P_{h+1}/D_{h+1})=\log(1+1/(L P_h))\le2^{-r}.
+\]
+At each subsequent step the log ratio at most doubles, since
+$P_i\ge D_i$ and $(1+L P_i)/(1+L D_i)\le P_i/D_i$.
+Thus $\log(P_{r-1}/D)\le1$. Minimality of $h$ gives
+$P_h<(1+L)2^{2r}$ and $\log D_{h+1}=O_L(r)$. As
+$P_r\le(1+L)P_{r-1}^2$, the asserted logarithmic error follows.
+Finally
+$\log P_{i+1}=2\log P_i+\log(L+1/P_i)$ gives the series for
+$c_L$, with a bounded error in $\log P_r$ after truncation
+at $i=r-1$.
+\end{proof}
+
+For the displayed partition take $d=LD^2$ and $j_i=dx_i$.
+For large $r$ the lower bound $D^2/D_{h+1}$ exceeds $\sqrt d$.
+Consequently no integer $\sqrt d\le e\le d$ makes
+$\sum_i\{j_i/e\}<1/L$. This limits an argument using arbitrary
+multiplicities. Whether a polynomial value realizes any such
+pattern is a separate arithmetic question.

@@ -1,0 +1,1123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sha}{\mathcal X}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\tors}{\mathrm{tors}}
+\title{Cubic fields that split a prescribed torsor\\ and raise the rank of its Jacobian}
+\author{Companion to Paper 08\\
+\small Mihai Cvasnievschi, project director\\
+\small Mathematical derivation and verification assisted by OpenAI models}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A/\Q$ be an elliptic curve. We construct cubic fields $F$ of
+either signature with $|\disc F|\le X$ and $\rk A(F)>\rk A(\Q)$,
+distinguishing them by their quadratic resolvents. We obtain
+$\gg X^{8/21}/(\log X)^7$ such resolvents for every
+$A$. If $A(\Q)$ contains a point other than the identity, we obtain
+$\gg X^{11/30}$ even with $\disc F$
+fundamental. For nonsquare conductor the imaginary families can
+also be chosen so that the standard twists vanish to order at
+least two at the center.
+
+We can instead prescribe a nonzero class of order three in the
+Tate--Shafarevich group of $A$ and require that it become trivial
+over $F$. We then obtain $\gg X^{20/57}$ distinct
+fundamental discriminants. Differences of the three points on
+the torsor generate an integral direct summand over the normal
+closure. The proof varies pencils of lines on a plane cubic.
+A rational tangent lowers the degree of the branch form. In its
+absence we use a uniform squarefree sieve for sextics and the
+discriminant of the field of a point of tangency. When $A[3]$
+is irreducible, a fixed set of totally ramified primes allows us
+to prescribe the entire restriction kernel, at the cost of a
+fixed square factor in the cubic discriminant. For $45529\mathrm a1$
+a local calculation at eleven gives an exact kernel even with
+fundamental discriminants.
+\end{abstract}
+
+\section{A question about the field of a point}
+
+For the curve $49379\mathrm{b}2$, the second of four ternary cubics
+in Fisher's tables~\cite{Fisher} has a point over the cubic field
+of discriminant $469$. Its three companions have no point even over
+the normal closure, as shown in Section~8 of Paper~08.
+How many other discriminants can replace $469$ if one prescribes
+the class to be killed? How much does that class tell us about
+the new points on the Jacobian?
+
+Let $C/\Q$ be a smooth plane cubic, let $A=\operatorname{Jac}(C)$,
+and suppose $C(\Q_v)\ne\varnothing$ for all $v$. A rational line
+$\lambda$ meeting $C$ in one closed point of degree three defines
+a cubic field $F_\lambda$ up to isomorphism. If $C(\Q)=\varnothing$,
+every rational line has this property, since any other decomposition
+of a divisor of degree three would give a rational point.
+A splitting type below denotes an unramified cubic algebra over
+$\Q_q$, described by its residue degrees.
+
+\begin{theorem}\label{thm:count}
+Fix a sign and a finite set of primes. At each prescribed prime
+choose type $111$ or $12$. One may also choose type $3$ at primes
+$q\ge17$ of good reduction of the plane model. Write $N_C(X)$ for
+the number of distinct fundamental discriminants $D$ of the given
+sign with $1<|D|\le X$ for which some $F_\lambda$ has discriminant
+$D$ and the prescribed types. Then
+\[
+                 N_C(X)\gg X^{1/3}(\log X)^{2/3} .
+\]
+One may require $D$ to be squarefree and odd, $|D|\ge cX$ for
+some fixed $c>0$, and the normal closure $N$ of $F_\lambda$
+to be disjoint from any fixed finite extension of $\Q$.
+\end{theorem}
+
+Theorem~\ref{thm:cycle-gain} sharpens the logarithmic factor.
+Theorem~\ref{thm:power} gives $N_C(X)\gg X^{20/57}$ by a
+different method. The first step counts the cost of the large
+prime squares uniformly over pencils. A second step sorts the
+ideals in that estimate by the size of their shortest element.
+
+For such a field put $F=F_\lambda$, $K=\Q(\sqrt D)$ and
+$G=\Gal(N/\Q)=S_3$. Then $N/K$ is cyclic cubic and everywhere
+unramified. Indeed $D_K=D$ by fundamentality and the discriminant
+square class. The regular character of $S_3$ is the sum of the
+trivial and sign characters and twice the standard character.
+The conductor--discriminant formula therefore gives
+$|D_N|=|D_K||D_F|^2=|D_K|^3$, so the relative discriminant is
+trivial. There is no ramification at infinity since $[N:K]=3$.
+In particular $3$ divides the ordinary class number
+of $K$. Write $\sigma$ for a three-cycle and $\tau$ for the
+transposition fixing $F$. Put $\Lambda=\Z[\zeta_3]$ and let
+$\Lambda^-$ denote the lattice with actions
+\[
+           \sigma z=\zeta_3 z,\qquad \tau z=-\bar z.
+\]
+Write $\Sha(A/L)$ for the Tate--Shafarevich group over a number
+field $L$.
+
+\begin{theorem}\label{thm:arith}
+The following assertions hold outside a finite set of discriminants
+in Theorem~\ref{thm:count}. We have $\rk A(F)>\rk A(\Q)$.
+If $C(\Q)=\varnothing$, then
+\begin{enumerate}
+\item the nonzero class of $C$ in $\Sha(A/\Q)[3]$ remains nonzero
+over $K$ and dies over $F$ and $N$,
+\item the saturation in $A(N)/A(N)_{\tors}$ of the subgroup
+generated by differences of the three points is an integral
+$\Z[G]$-direct summand isomorphic to $\Lambda^-$.
+\end{enumerate}
+If every prime of bad reduction of $A$ splits completely in $N/K$,
+the maximum number of copies of $\Lambda^-$ in a direct summand
+of this lattice is exactly
+\[
+ \dim_{\F_3}\ker\big(\Sha(A/\Q)[3]\longrightarrow\Sha(A/N)[3]\big).
+\]
+Here the splitting hypothesis concerns the primes of $K$ above
+the bad primes. It holds, for example, if their prescribed types
+over $\Q$ are $111$ or $12$.
+\end{theorem}
+
+Any prescribed nonzero class in $\Sha(A/\Q)[3]$ can be used.
+Indeed on a torsor of period three the degree-three Picard
+scheme has a rational point. Its obstruction to being represented
+by a line bundle lies in $\operatorname{Br}(\Q)$ and is locally
+zero by local solubility. By Brauer--Hasse--Noether it vanishes.
+The resulting complete linear system embeds the torsor as a plane
+cubic. The class thus has index three.
+
+\begin{corollary}\label{cor:analytic}
+Let $A/\Q$ have nonsquare conductor. For negative
+fundamental discriminants $D$ prime to the conductor of $A$, count
+those for which there is a character $\psi$ of order three of
+$\operatorname{Cl}(\Q(\sqrt D))$ with
+\[
+ \operatorname{ord}_{s=1} L(A/\Q(\sqrt D),\psi,s)\ge 2 .
+\]
+The count for $|D|\le X$ is $\gg X^{1/3}(\log X)^{2/3}$.
+One may simultaneously require that a fixed class of
+$\Sha(A/\Q)[3]$ die in the extension cut out by $\psi$.
+\end{corollary}
+
+\paragraph{Comparison and method.}
+Lemke Oliver and Thorne~\cite[Theorems~1.1 and~1.3]{LOT} obtain
+$\gg_\varepsilon X^{1/3-\varepsilon}$ cubic fields with rank
+growth and, given an odd multiplicative prime, the same bound for
+analytic rank at least two of the standard twist. Their proof of
+Theorem~6.1 already separates discriminant square classes. Here
+we obtain a power gain, impose equality of the cubic and quadratic
+discriminants and allow a specified locally soluble torsor.
+Keliher and Park~\cite{KP} study the
+distribution of Selmer ranks with a fixed resolvent. A recent
+preprint of Graham~\cite{Graham} reports positive proportions of
+cubic fields for certain quadratic twists of $19\mathrm a3$.
+We fix the elliptic curve and require the quadratic resolvents to vary.
+
+For a single pencil of lines the discriminant is a binary sextic.
+Its squarefree values naturally give a term of order $X^{1/3}$.
+We first vary the center at a logarithmic scale. A uniform version of
+Helfgott's squarefree sieve controls large square divisors via
+repulsion on quadratic twists of genus-two curves. For the ranks of those twists
+we use the class group bound of Bhargava et al.~\cite{BSTTTZ}.
+The key saving comes from recording the contact point of each tangent.
+Its field discriminant is bounded by a degree-twelve polynomial
+in the center of the pencil (Lemma~\ref{lem:polar}).
+A determinant method bound controls collisions between pencils.
+Theorem~\ref{thm:cycle-gain} raises the logarithmic exponent
+from $2/3$ to $13/10$. A large two-torsion group in the sextic
+field permits more points on a single twist but restricts which
+twists are represented. Counting ideals in cosets of squares
+balances the two estimates. To control the remaining local factors
+we compare the Frobenius permutations of different pencils using
+the diagonal subgroup of $S_6\times S_6$.
+
+\paragraph{When the cubic has a rational point.}
+Theorem~\ref{thm:tangent} gives a power gain without prescribing
+a nonzero class. Fix a tangent and vary the center along it. A
+flex leaves a quartic branch form and yields the bound
+$\gg X^{8/21}/(\log X)^7$ for every elliptic curve. The price is total
+ramification at primes dividing a parameter. A nonidentity
+rational point allows a different embedding, in which the origin
+is a nonflex. Its tangent leaves a quintic and gives the exponent
+$11/30$ with fundamental discriminants. The sieve in both cases counts
+points on curves cut out by diagonal quadrics after base change.
+We multiply the ideals by squares of small prime ideals, then
+use a packing estimate in the field of a residual tangent. In
+the quartic case the collision estimate uses the leading
+coefficient of the surface as well as the lengths of the sides
+of the box. Neither genus-two repulsion nor Frobenius averaging
+is needed for these two bounds.
+
+\paragraph{Beyond a logarithmic gain for torsors.}
+The strongest estimate for a prescribed class uses the uniform
+sextic bound in~\cite{Binary}. It counts points on a product of
+projective spaces. The two heights vary in opposite directions
+with the size of the prime square. Section~\ref{sec:power} combines
+this with the tangency field bound to let the centers grow as a
+power of $X$. Section~\ref{sec:conditional-uniformity} gives a
+separate, conditional result on collisions of square classes
+before the sieve. Section~\ref{sec:exact-kernel} uses flexes
+to distinguish the classes killed by a cubic field.
+For $45529\mathrm a1$ we can go further. In
+Section~\ref{sec:unramified-exact} the multidegree of a hyperplane
+on a regular model at eleven excludes three of the four lines
+in $\Sha[3]$ while keeping the cubic discriminant fundamental.
+
+For a direct route to Theorem~\ref{thm:power}, read the construction
+through Lemma~\ref{lem:polar}, the collision argument in the proof
+of Theorem~\ref{thm:count}, the generic group argument of
+Section~\ref{sec:cycle-gain} and Section~\ref{sec:power}. The proofs
+of the lattice and central vanishing assertions use only the fields
+so constructed. The logarithmic estimates supply a second method
+that does not use the projective counting result of~\cite{Binary}.
+
+Section~\ref{sec:alternating} treats hyperplane sections of prime
+degree $p$. There we measure density among hyperplanes. We obtain
+a split copy of the augmentation lattice over $\Z_p$ and an exact
+multiplicity formula, without a discriminant count for $p>3$.
+
+\section{Discriminants of line sections}
+
+Fix an integral equation $G_0(x,y,z)=0$ for $C$. For two vectors
+$u,v$ let $u\times v$ be the line covector given by their minors.
+There is an integral homogeneous sextic $\Delta$ in line coordinates
+such that
+\begin{equation}\label{eq:dual}
+ \Delta(u\times v)=\disc_{s,t}G_0(su+tv).
+\end{equation}
+Indeed changing a basis by a matrix of determinant $a$ multiplies
+a binary cubic discriminant by $a^6$. On each chart where one
+coordinate of the line is invertible, choose a basis with the given
+minors by solving for that coordinate. The formulas agree and belong
+to the intersection of the three polynomial rings with one variable
+inverted, hence to the integral polynomial ring. Scaling one vector
+proves homogeneity. At a primitive line the two vectors can be
+chosen as a basis of its integral kernel. In particular the
+discriminant records the square class of the associated cubic
+algebra. More precisely an integral separable binary cubic gives
+a cubic order with its discriminant by the Delone--Faddeev
+correspondence~\cite[Theorem~9]{BST}. The generic algebra is that of its
+three zeros. Thus for an irreducible section the line discriminant
+is the field discriminant times an integral square.
+
+\begin{lemma}\label{lem:pencils}
+For every center $P\in\PP^2(\Q)$ off $C$ and the nine geometric
+flex tangents, the restriction of $\Delta$ to the lines through
+$P$ is a binary sextic with six simple roots. A given projective
+equivalence class over $\C$ of these six-point sets occurs for
+at most an absolute constant number of centers.
+\end{lemma}
+\begin{proof}
+Projection from $P$ has degree three. Its ramification is simple
+because the only possible contact of order three is at a flex.
+A line cannot have two contacts of order two. Thus Riemann--Hurwitz
+gives six distinct branch values, exactly the zeros in question.
+
+Identify the target with a fixed projective line carrying the given
+six-point set. A cover of its complement is determined by the
+monodromy of six loops with product one. There are at most $6^6$
+choices with values in $S_3$. An isomorphism on the complement
+extends uniquely across the omitted points by normalization.
+Two projections giving the same cover differ by an automorphism of
+$C_\C$ preserving $\mathcal O_C(1)$, since both pull back
+$\mathcal O_{\PP^1}(1)$ to that line bundle. With a flex as origin,
+such an automorphism is translation by a three-torsion point followed
+by one of at most six origin-preserving automorphisms. Each acts
+projectively on the plane of the complete linear system, so carries
+the center to the other center. This gives the bound $54\cdot6^6$.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+The prescribed types and either real signature can be realized
+simultaneously by a primitive integral line $L_0$. We can also
+require an additional good prime of type $3$.
+\end{lemma}
+\begin{proof}
+Over a local field where $C$ has a point, identify it with its
+Jacobian. Three points cut out a line precisely when their sum
+is the class of the hyperplane in this identification.
+Choose two general local points and take the residual point for
+type $111$. For type $12$ take a conjugate pair in the unramified
+quadratic extension. The residual point is rational and the
+nonrational pair is distinct. The same constructions over $\R$
+give both signatures.
+
+At a good $q\ge17$ use the group law on the reduction. A fibre
+of the point trace from $\F_{q^3}$ to $\F_q$ has at least
+\[
+       \frac{(q^{3/2}-1)^2}{(\sqrt q+1)^2}>9
+\]
+points. Indeed the trace is an isogeny over the algebraic closure,
+and every preimage of a rational point is fixed by the cube of
+Frobenius since $(\Frob-1)(1+\Frob+\Frob^2)=\Frob^3-1$.
+At most nine rational points have prescribed triple. A degree-three
+orbit with the hyperplane sum therefore exists and gives a transverse
+line over $\F_q$. Lift it to $\Q_q$. The local conditions on lines
+are open by separability. Apply weak approximation on the dual
+plane and clear denominators.
+\end{proof}
+
+\section{Counting distinct discriminants}
+
+\subsection{Many pencils with controlled coefficients}
+
+Include in $S$ the prescribed primes, the auxiliary prime of
+Lemma~\ref{lem:local}, all primes at most $13$ and all primes of
+bad reduction of the plane equation. At unspecified primes of $S$
+choose type $111$ except at the auxiliary prime. Extend the
+primitive covector $L_0$ of that lemma to an integral unimodular
+basis $L_0,L_1,L_2$. Since all the local algebras at $S$ are
+unramified, the valuations of $\Delta(L_0)$ there are even. Put
+\[
+ b=\prod_{q\in S} q^{v_q(\Delta(L_0))/2},\qquad
+ f_{u,v}(s,t)=b^{-2}\Delta(su+h t v)
+\]
+for integral covectors $u,v$. Choose $h$ supported on $S$,
+sufficiently divisible that whenever
+$u\equiv L_0,\ v\equiv L_1\bmod h$ the form is integral and
+\[
+       f_{u,v}(s,t)\equiv b^{-2}\Delta(L_0)s^6\pmod{q^2}
+       \qquad(q\in S).
+\]
+Also require that for $s$ a $q$-adic unit and $t$ integral
+the line retains the prescribed type. Both choices are uniform by
+openness at $L_0$.
+
+Write $B=X^{1/6}$, $L=\log B$ and $Y=L^{1/6}$.
+Take $u/Y,v/Y$ in fixed small real boxes about $L_0,L_1$.
+Shrink the boxes so the least singular value of the two-row
+matrix with rows $u,v$ is $\gg Y$. For a fixed rectangle
+$\mathcal R=[a,a']\times[0,\epsilon]$, $0<a<a'$, we can arrange
+that on
+\[
+                      (s,t)\in (B/Y)\mathcal R
+\]
+all the forms have the desired sign and $B^6/8\le |f_{u,v}|\le B^6$.
+Indeed first choose $a,a'$ using the value at $(L_0,L_1)$
+and $t=0$, then use continuity and homogeneity. The coefficient
+height of each sextic is $O(Y^6)$.
+
+\begin{lemma}\label{lem:densities}
+There are $\gg Y^6$ pairs $u,v$ in these boxes with the given
+congruences such that $u\times v$ is primitive, $f=f_{u,v}$
+is irreducible over $\Q$, and
+\[
+ \lambda_f=\prod_q(1-\rho_f(q^2)/q^4)\ge\lambda_*>0,
+ \qquad \rho_f(q^2)=\#\{(s,t)\bmod q^2:f(s,t)=0\bmod q^2\}.
+\]
+The constant is independent of $Y$. We may take the complex
+root sets of these sextics pairwise projectively inequivalent.
+\end{lemma}
+\begin{proof}
+The rank-at-most-one locus of two by three matrices has codimension
+two. No prime in $S$ causes a rank drop. At each remaining prime
+the probability of a drop is $O(q^{-2})$ and strictly less than
+one. The geometric sieve \cite[Lemmas~1 and~2]{PS} therefore
+gives positive density for primitive cross products, by first
+imposing finitely many local conditions and then bounding the tail
+in a containing cube. For the tail one may use any two
+distinct maximal minors, which are coprime polynomials.
+
+The polynomial $\Delta$ is geometrically irreducible. Its zero set
+is the dual curve, irreducible as the image of the tangent map,
+and Lemma~\ref{lem:pencils} rules out a repeated factor.
+Consequently $f_{u,v}(s,1)$ is irreducible over $\Q(u,v)$.
+Indeed $v\mapsto su+hv$ is an invertible affine change over
+$\Q[s,u]$ and we may use Gauss's lemma.
+Hilbert irreducibility in its density form~\cite[Chapter~3]{Serre}
+excludes only $o(Y^6)$ pairs for reducibility.
+
+At $q\in S$ the density factor is $1-1/q$. Elsewhere the pencil
+is still a pencil modulo $q$. The restriction of $\Delta$ is
+nonzero even when the center lies on the reduced cubic. Indeed
+projection has degree three off the curve and degree two on it
+after removing the base point. Both are separable in characteristic
+$q>3$. A general line therefore meets the cubic transversely,
+avoiding also the tangent at the base point if there is one.
+There are at most six projective root directions, simple ones
+lifting uniquely modulo $q^2$. Including the pairs divisible by
+$q$ in both coordinates gives
+\[
+ \rho_f(q^2)/q^4\le
+ \begin{cases}
+  7/q^2 & q\nmid\disc f,\\
+  7/q   & q\mid\disc f .
+ \end{cases}
+\]
+As $q\ge17$, it suffices to bound $\sum_{q\mid\disc f}1/q$
+on a positive proportion of our pairs. Its mean there is bounded.
+After clearing fixed denominators, $\disc f$ is a fixed nonzero
+polynomial in the six coordinates. Outside primes dividing its
+content, each $q\le Y$ divides the polynomial on $O(Y^6/q)$
+pairs by the polynomial zero bound modulo $q$ and counting lifts.
+The prime divisors above $Y$ number $O(1)$ for each retained
+pair by polynomial growth. Sum and apply Markov's inequality.
+
+Exclude centers on $C$ or its flex tangents. This is a proper
+algebraic condition costing $O(Y^5)$ pairs, by the polynomial
+zero bound. Finally each remaining center occurs only $O(1)$ times. Primitivity of the
+cross product means that $u,v$ form a basis of the integral
+covectors through that center. Any other such pair in our boxes
+has bounded integral coordinates in this basis by the singular
+value bound. Lemma~\ref{lem:pencils} now allows us to retain just
+one pair per equivalence class at bounded cost.
+\end{proof}
+
+\begin{lemma}\label{lem:discriminant}
+If $f_{u,v}(s,t)$ for a retained pair is squarefree with absolute
+value greater than one, it equals the field discriminant of the
+indicated section. The normal closure is an $S_3$-extension
+unramified over its quadratic subfield.
+\end{lemma}
+\begin{proof}
+For $q\in S$ squarefreeness forces $q\nmid s$, so the local
+conditions hold, including irreducibility at the auxiliary prime.
+The line is primitive since any common prime outside $S$ would
+contribute a sixth power. At $S$ both the field discriminant and
+$f_{u,v}(s,t)$ are units. Elsewhere the field discriminant agrees with
+$\Delta$ locally up to a unit since the square of a nontrivial local
+index cannot divide a squarefree value. Signs agree by~\eqref{eq:dual}.
+This gives an odd squarefree discriminant congruent to one modulo
+four. Its nonsquareness gives $S_3$. Nontrivial inertia in the
+normal closure is generated by a transposition, since ramification
+is tame and a three-cycle would contribute exponent two to the
+cubic discriminant. This proves unramifiedness over $K$, including
+at infinity by the signature.
+\end{proof}
+
+\begin{lemma}[The field of a tangency point]\label{lem:polar}
+For a retained pencil with center $P=u\times v$ let $k$ be the
+sextic field of a root of $f_{u,v}(x,1)$. Then
+\[
+                        |D_k|\ll Y^{24}.
+\]
+\end{lemma}
+\begin{proof}
+The direct binary discriminant bound would cost $Y^{60}$. Instead
+remember the point of contact. The six tangent lines in the pencil
+correspond Galois-equivariantly to the six points $T$ on $C$ with
+\[
+                   \sum_i P_i\,\partial_i G_0(T)=0 .
+\]
+Each tangent has a unique contact point, and the retained center
+lies off the curve and the flex tangents.
+
+Work over $R=\Z[1/\prod_{q\in S}q]$. As $P$ varies over
+$U=\PP^2_R$, the polar equation defines a divisor $\mathcal D$
+on $C_R\times U$ of bidegree $(2,1)$. Each geometric fibre is
+a conic section of length six. Indeed the directional derivative
+cannot vanish identically, since in characteristic zero or
+greater than three this would make the equation binary after a
+linear substitution, contradicting smoothness. Thus the projection
+$\pi:\mathcal D\to U$ is finite flat, by properness and the
+fibrewise Cartier divisor criterion. Push forward the divisor
+sequence with first term $\mathcal O_{C_R}(-2)\boxtimes
+\mathcal O_U(-1)$. Cohomology and base change and Riemann--Roch
+on the genus-one fibres give
+\[
+ 0\longrightarrow\mathcal O_U\longrightarrow\pi_*\mathcal O_{\mathcal D}
+  \longrightarrow\mathcal O_U(-1)^6\longrightarrow
+             \mathcal O_U\longrightarrow0 .
+\]
+The two constant cohomology modules are free over the localization
+$R$. Thus $\det(\pi_*\mathcal O_{\mathcal D})\simeq\mathcal O_U(-6)$.
+The determinant of the trace pairing is a section of $\mathcal O_U(12)$.
+
+The six distinct contact points exhaust the fibre at $P$ over
+$\overline{\Q}$, so its algebra over $\Q$ is $k$. Evaluating
+the fixed degree-twelve polynomial at the primitive vector $P$
+thus gives a nonzero discriminant of an order in $k$ away from
+$S$, up to local units. At each $q\in S$ the field discriminant
+exponent is bounded in degree six by summing the different bounds
+$e-1+e\,v_q(e)$ with residue-degree weights, where $e$ is the
+local ramification index.
+Clearing fixed denominators gives $|D_k|\ll\|P\|^{12}\ll Y^{24}$.
+\end{proof}
+
+\subsection{A uniform squarefree sieve for the pencils}
+
+We give a quantitative version of the argument because a fixed-form
+asymptotic, such as Stewart--Xiao~\cite[Theorem~1.2]{SX}, would
+require fixing the number of pencils before increasing $X$.
+Our large-square estimate follows Helfgott's genus-two method
+\cite[\S4]{Helfgott}. We keep the dependence on the coefficients
+and use a coarse estimate for the average over twists.
+
+For a retained binary sextic $f$ put $H=\max(2,\max_i|f_i|)$, with $f_i$ the coefficients.
+We use absolute logarithmic heights $h$. In the estimates below
+we use $H\ll Y^6=L$ and take $B$ sufficiently large. Constants can depend
+on the fixed positive constants $c,C_0$ in the box
+\begin{equation}\label{eq:box}
+ cB/Y\le\max(|s|,|t|)\le C_0 B,\quad (s,t)=1,\quad
+                       0<|f(s,t)|\le B^6 .
+\end{equation}
+
+\begin{lemma}\label{lem:twists}
+For $Z\ge2$ the number of pairs in \eqref{eq:box} for which
+$f(s,t)=d y^2$ with $d$ squarefree, $0<|d|\le Z$, is
+\[
+                   \ll L^{0.673} Z (\log(2Z))^{0.322}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{Repulsion on each twist.}
+Write $g(x)=f(x,1)$, $J_d=\operatorname{Jac}(d y^2=g(x))$
+and $r_d=\rk J_d(\Q)$. For each distinct $x=s/t$ choose one
+point on this twist and transport it to $P=(x,v)$ on $v^2=g(x)$
+over $\overline{\Q}$. The ordinate on the twist is $y/t^3$.
+We have $t\ne0$ for large $B$ by primitivity. Choose a Weierstrass
+point $W=(\alpha,0)$. The vectors $[P-W]$ lie in a real
+Mordell--Weil space of dimension at most $r_d$ since their doubles
+come from $J_d(\Q)$, the divisor class of $2W$ being canonical.
+
+Use the squared norm given by the canonical height for twice
+theta on the untwisted Jacobian. Uniformly for distinct abscissae
+$x,u$, with $P'=(u,v')$, we claim
+\begin{equation}\label{eq:angles}
+ \begin{aligned}
+ h(x)-O(\log H)&\le \|[P-W]\|^2\le 2h(x)+O(\log H),\\
+ \|[P-P']\|^2&\ge h(x)+h(u)-O(\log H).
+ \end{aligned}
+\end{equation}
+Indeed use the Kummer coordinates of \cite[\S2 and
+Proposition~4.1]{Muller}, with height as in \cite[\S3]{MS}.
+For $[P-P']$ they are
+\[
+ \left(1:x+u:xu:\frac{G(x,u)+2vv'}{(x-u)^2}\right),
+\]
+where we use $(u,-v')$ for the second point and, for
+$g(x)=\sum_{j=0}^6 a_jx^j$, the polarization
+\[
+ G(x,u)=2\sum_{i=0}^3 a_{2i}(xu)^i
+            +(x+u)\sum_{i=0}^2 a_{2i+1}(xu)^i .
+\]
+In particular the $a_5$ term contains $(xu)^2$, as required by
+$G(x,x)=2g(x)$. The first three
+coordinates have height $h(x)+h(u)+O(1)$ by the height of a
+product of linear polynomials. For $P'=W$ we have
+$h(\alpha)\ll\log H$ and $G(x,\alpha)$ is divisible by $x-\alpha$.
+After cancellation and clearing the remaining denominator the
+coordinates have degree at most two in $x$ and coefficient heights
+$O(\log H)$.
+
+For clarity, the naive Kummer height differs from the canonical
+one by $O(\log H)$ even though the sextic varies. The quartics
+representing duplication have no common projective zero on the
+Kummer surface of any nonsingular sextic in characteristic zero.
+Their coefficients and those of the surface equation are fixed
+polynomials in the model coefficients up to fixed denominators.
+By the Nullstellensatz over $\Q$ applied with the coefficients as
+variables, a power of each coordinate times a power of the
+discriminant and leading coefficient belongs to the ideal of the
+quartics and the surface equation. Indeed the product vanishes
+on their common affine zero set. Take the homogeneous part of
+the identity in the coordinates. These fixed identities give the
+lower height bound $h_\kappa(2z)\ge4h_\kappa(z)-O(\log H)$
+by the projective height inequalities. The quartics give the
+reverse bound, and telescoping proves the assertion. This proves
+\eqref{eq:angles} without a dependence on $d$.
+
+Now $h(x)=\log B+O(\log\log B)$. After division by $\sqrt{\log B}$ the
+vector lengths lie between $1-o(1)$ and $\sqrt2+o(1)$, with
+squared distances at least $2-o(1)$. The cosine rule gives
+pairwise inner products at most $0.5001$ for their unit directions,
+since $(a^2+b^2-2)/(2ab)$ is increasing in both lengths on
+$[1,\sqrt2]^2$. By the Kabatiansky--Levenshtein bound for spherical codes
+\cite[(4.17)]{Helfgott}, the number of such directions in
+dimension $r$ is $\ll 1.322^r$. Indeed, for
+$\theta=\arccos(0.5001)$ and $a=(1/\sin\theta-1)/2$ the upper
+bound on the limiting exponential base is
+$(1+a)^{1+a}/a^a$. This increases with $a$ and $a<31/400$.
+At $31/400$ the strict inequality follows from
+$431^{431}500^{400}<31^{31}400^{400}661^{400}$. The finitely many small
+dimensions cost only an absolute constant.
+Each abscissa costs at most two primitive
+pairs.
+
+\emph{Descent.}
+Consider only $d$ for which a pair occurs.
+Let $k=\Q(\alpha)$, let $a$ be the leading coefficient of $g$
+and put $T=\{q:q\mid 2a\disc g\}$. For $q\notin T$ write $m_q$
+for the number of irreducible factors of $g\bmod q$ and $\nu_q$
+for the number of linear ones. If $q\mid d$, $q\notin T$, then
+$\nu_q\ge1$ by primitivity. We use the bound
+\[
+  2^{r_d}\le 2^{7+6|T|}h_{k,2}
+                 \prod_{q\mid d,\ q\notin T}2^{m_q-2},
+\]
+where $h_{k,2}$ is $|\operatorname{Cl}(k)[2]|$. Here are the details to make
+the uniformity explicit. The even-degree descent map of
+\cite[Lemmas~4.20--4.21]{Helfgott} applied to $y^2=d g(x)$ sends
+$J_d(\Q)/2J_d(\Q)$ to $k^\times/(\Q^\times k^{\times 2})$ with
+kernel of size at most two and square norm. At good primes
+outside $T$ not dividing $d$, valuation parities agree above $q$.
+At $q\mid d$ outside $T$ the norm imposes one nontrivial relation
+on the $m_q$ parities since some residue degree is one. The
+all-ones vector satisfies it and is removed by rational scaling.
+At primes of $T$ use at most six bits each. If all these data
+vanish, rational scaling makes the fractional ideal a square.
+The remaining possibilities number at most $2^6h_{k,2}$ by the
+unit theorem, since the ideal class has order dividing two. This proves the bound.
+
+The field $k$ is the tangency field of Lemma~\ref{lem:polar}.
+By Bhargava, Shankar, Taniguchi, Thorne, Tsimerman and
+Zhao~\cite[Theorem~1.1 and the exponent for $n>4$]{BSTTTZ},
+\[
+ h_{k,2}\ll_\epsilon |D_k|^{5/12+\epsilon}
+                    \ll_\epsilon L^{5/3+\epsilon}.
+\]
+Also $2^{6|T|}\ll_\epsilon L^\epsilon$ by the divisor bound
+since $|2a\disc g|\ll L^{11}$. Put $\beta=1.322$. We have
+$(5/3)\log_2\beta<0.672$ and $\beta^{m_q-2}\le\beta\nu_q$
+for $\nu_q\ge1$ since the nonlinear factors have degree at least
+two. Thus the number of pairs for $d$ is at most a constant times
+\[
+         L^{0.6725} w(|d|),\qquad
+ w(n)=\mu^2(n)\prod_{q\mid n,\ q\notin T}(\beta\nu_q) .
+\]
+
+\emph{Averaging.}
+We need a uniform estimate for the Dedekind zeta function. For
+$1<\sigma\le2$ and $U=\log(3|D_k|)$,
+\[
+                 \zeta_k(\sigma)\ll U^5/(\sigma-1).
+\]
+For $\sigma\ge\sigma_0=1+1/U$ this follows from
+$\zeta_k(\sigma)\le\zeta(\sigma)^6$. Below $\sigma_0$ compare the
+completed functions
+\[
+ \xi_k(s)=s(s-1)|D_k|^{s/2}
+          \Gamma_\R(s)^{r_1}\Gamma_\C(s)^{r_2}\zeta_k(s)
+\]
+at $\sigma$ and $\sigma_0$, with the usual real and complex
+gamma factors and signature $(r_1,r_2)$. In fact $\xi_k$ is
+increasing on the real interval $s>1$. To see this, recall that
+$\xi_k(1/2+z)$ is even entire of order one with zeros in
+$|\operatorname{Re}z|\le 1/2$~\cite[p.~279]{HSW}. Pairing opposite
+zeros in the Hadamard product gives a constant times
+$z^{2m}\prod_\rho(1-z^2/\rho^2)$, one factor per nonzero pair.
+The linear exponential cancels by evenness. Each pair contributes
+positive real part to the logarithmic derivative for real $z>1/2$,
+since both $1/(z-\rho)$ and $1/(z+\rho)$ do.
+In the comparison the ratio of the discriminant factors is at
+most $e^{1/2}$ and the gamma factors are bounded above and below.
+This proves the estimate.
+
+Replacing $Z$ by $\max(Z,3)$, put $\sigma=1+1/\log Z$.
+Chebyshev's bound gives
+$\sum_{q\le Z}(1/q-1/q^\sigma)=O(1)$. Counting the degree-one
+primes of $k$ therefore gives
+\[
+ \sum_{n\le Z}\frac{w(n)}n
+ \le \exp\left(\sum_{q\le Z}\frac{w(q)}q\right)
+ \ll_\epsilon H^\epsilon\zeta_k(\sigma)^{1.322}\ll L^{0.0005}(\log Z)^{1.322}.
+\]
+The factors at $T$ cost $O_\epsilon(H^\epsilon)$
+in the middle inequality, absorbed in the last bound.
+Indeed $\sum_{q\in T}1/q\le |T|=o(\log H)$ as $H\to\infty$.
+Finally
+\[
+ (\log Z)\sum_{n\le Z}w(n)
+   =\sum_{n\le Z}w(n)\big(\log n+\log(Z/n)\big)
+   \ll Z\sum_{n\le Z}\frac{w(n)}n
+\]
+by expanding $\log n=\sum_{q\mid n}\log q$ on squarefree $n$,
+using $w(q)\le9$, Chebyshev's bound, and $\log(Z/n)\le Z/n$.
+Taking the small exponents above so that $0.6725+0.0005=0.673$
+gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:sextic}
+Each retained pencil gives $\gg B^2/Y^2$ squarefree pairs
+in $(B/Y)\mathcal R$, uniformly in the pencil.
+\end{lemma}
+\begin{proof}
+Sieve the primes up to $\eta L$ with $\eta>0$ small and fixed.
+The product of their squares is at most $B^{1/2}$ by Chebyshev.
+By counting complete residue blocks, at least
+$(\lambda_*-o(1))\operatorname{area}(\mathcal R) B^2/Y^2$
+pairs remain. Pairs with a larger prime dividing both coordinates
+number $O(B^2/(Y^2 L))$ by summing the elementary box bound.
+Among $q>\eta L$ only $O(1)$ primes divide $\disc f$,
+since $|\disc f|\ll Y^{60}=L^{10}$. For these exceptional primes
+there are at most six projective root directions modulo $q$ by
+the nonvanishing in Lemma~\ref{lem:densities}. For all other
+$q>\eta L$, primitive pairs with $q^2\mid f(s,t)$ occupy at
+most six projective classes modulo $q^2$. Within each class any
+nonzero determinant is at least $q^2$ in absolute value. Ordering
+the directions in a half circle, consecutive distinct ones have
+angular separation $\gg q^2Y^2/B^2$. Primitivity allows only two
+pairs per direction. For exceptional primes the same argument with
+a determinant at least $q$ bounds their total cost by
+$O(1+B^2/(Y^2L))$. Thus the loss for $\eta L<q\le B^2 L^{0.665}$
+is
+\[
+  \ll 1+\frac{B^2}{Y^2 L}+\sum_{\eta L<q\le B^2 L^{0.665}}
+          (1+B^2/(Y^2 q^2))
+       \ll B^2 L^{-0.335}+B^2/(Y^2L).
+\]
+For a larger prime square the squarefree part has absolute value
+at most $B^2 L^{-1.33}$. By Lemma~\ref{lem:twists} the loss is
+\[
+       \ll B^2 L^{0.673-1.33+0.322}= B^2 L^{-0.335}
+\]
+up to a fixed constant. Both errors are $o(B^2/Y^2)$, as $Y^2=L^{1/3}$
+and $0.335-1/3=1/600$. The script
+\path{verify_cubic_capitulation.py} checks the numerical inequalities
+for the spherical code, the local weights and the exponents by
+rational arithmetic.
+\end{proof}
+
+\subsection{From pairs to distinct discriminants}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+To control collisions, including those within a single pencil,
+consider the smooth projective surface
+\[
+               f_1(x,y)=f_2(u,v)
+                    \quad\text{in }\PP^3 .
+\]
+Smoothness follows because the gradient of either binary form
+vanishes only at the origin. Off the lines contained in this
+surface, the determinant method estimate in
+\cite[(2.5)]{SXpairs} gives
+$O_\varepsilon(B^{3/\sqrt{6}+\varepsilon}+B^{1+\varepsilon})$
+points of height $O(B)$, uniformly in the two forms.
+Our pairs have coprime coordinates by squarefreeness, so passage
+to projective points loses at most a factor of two. This leaves
+$O(B^{3/2})$ collisions off the lines for each pair of pencils.
+
+A line on the surface with nonzero common value somewhere is the
+graph of an invertible linear change of variables. Indeed if one
+projection of the underlying two-plane has rank two and the other
+has rank one, the corresponding squarefree binary form is a sixth
+power, impossible. If both have rank one their two linear parameters
+are independent, forcing both restrictions to vanish. Rank zero is
+also impossible. Thus lines with nonzero values are excluded for
+projectively inequivalent root sets.
+When $f_1=f_2=f$, each integral pair on the left has at most
+$2\cdot6!$ partners on rational graphs, since the rational automorphisms
+permute the six roots with kernel contained in $\{\pm I\}$.
+There are only finitely many complex graphs, by the same argument
+with sixth roots of unity, and each nonrational graph contains
+at most one rational projective point. Discarding every pair involved in
+an off-line collision or a nonrational graph costs at most
+$O(Y^{12}B^{3/2})$ pairs in total. By Lemmas~\ref{lem:densities}
+and~\ref{lem:sextic} there were $\gg Y^6 B^2/Y^2$ pairs, and the
+survivors now have multiplicity at most $2\cdot6!$.
+Lemma~\ref{lem:discriminant} thus gives
+\[
+             N_C(X)\gg B^2Y^4\gg X^{1/3}(\log X)^{2/3}.
+\]
+All values counted have $|D|\ge X/8$. Finally, a nontrivial
+intersection with a fixed finite Galois extension forces $K$
+to be contained in that extension by normality and the normal
+subgroups of $S_3$. Exclude its finitely many quadratic subfields,
+taking a Galois closure first if necessary.
+\end{proof}
+
+\section{The integral lattice and the restriction kernel}
+
+We now prove Theorem~\ref{thm:arith} and strengthen it for the
+fields counted by the sieve. Throughout, $N/\Q$ is an $S_3$-extension,
+$F=N^{\langle\tau\rangle}$, $P=\langle\sigma\rangle$ and $K=N^P$.
+Apart from finitely many $K$ we have
+\begin{equation}\label{eq:tors}
+        A(N)_{\tors}=A(\Q)_{\tors}.
+\end{equation}
+In fact the set of torsion points of degree at most six is finite
+by the height bound and Northcott's theorem. For any one of these
+points, a normal field containing it contains its normal closure.
+Every nontrivial normal subextension of $N/\Q$ contains $K$.
+We henceforth assume~\eqref{eq:tors}.
+
+\subsection{Which integral summand is detected?}
+
+Let $M=A(N)/A(N)_{\tors}$ and put
+\[
+  U=\ker(1+\sigma+\sigma^2:M\to M),\qquad S=(\sigma-1)M .
+\]
+Then $U$ is a free $\Lambda$-module since $\Lambda$ is a principal
+ideal domain, and $\tau$ acts semilinearly. Write $\pi=\zeta_3-1$.
+We have $\pi U\subseteq S\subseteq U$, so $U/S$ is an $\F_3$-space.
+We write $(U/S)^-$ for the ordinary $-1$-eigenspace of $\tau$ on
+this quotient.
+
+\begin{lemma}\label{lem:cap}
+Suppose $N/K$ is unramified and every prime above bad reduction
+splits in $N/K$. Then
+\[
+ \ker\big(\Sha(A/\Q)[3]\to\Sha(A/N)[3]\big)\simeq (U/S)^- .
+\]
+\end{lemma}
+\begin{proof}
+Inflation--restriction identifies the corresponding kernel on
+$H^1$ with $H^1(G,A(N))[3]$. A class in this group is locally
+trivial. Indeed on restriction to $K$ the only nonsplit local
+extensions are unramified cubics at good reduction. Their first
+cohomology with coefficients in the local points vanishes. On
+the reduced group this follows by solving $(\Frob-1)y=x$ for a
+norm-zero point, as then $\Frob^3 y=y$. The successive formal
+group quotients give additive Hilbert 90, and the successive
+corrections converge by completeness. Restriction to $K$ detects
+local triviality at three-primary order by corestriction.
+
+Restriction identifies $H^1(G,A(N))[3]$ with the invariants of
+$H^1(P,A(N))$ under $\tau$, since $[G:P]=2$.
+Writing $T=A(N)_{\tors}$, the groups $H^1(P,T)=T[3]$ and
+$H^2(P,T)=T/3T$ both have $\tau$-action $-1$. Indeed the
+coefficients are fixed, while $\tau$ inverts the generator,
+negating the value of a homomorphism in degree one and the class
+of the cube of a lifted generator in degree two. Thus removing
+torsion induces an isomorphism on the invariant groups in degree
+one by exactness. Finally evaluation of a cocycle at $\sigma$
+identifies $H^1(P,M)$ with $U/S$. Conjugation of the argument adds
+a minus sign to the action of $\tau$, giving the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:summand}
+The largest number of copies of $\Lambda^-$ in a $G$-direct
+summand of $M$ equals $\dim_{\F_3}(U/S)^-$. More precisely, for
+any $R\in U$ with $\tau R=-R$ and $R\notin S$, the saturation
+of $\Lambda R$ is such a summand of rank two over $\Z$.
+\end{lemma}
+\begin{proof}
+Let $W$ be this saturation. It lies in $U$ and is a primitive
+$\Lambda$-line, say $\Lambda e$. As $\tau e=u e$ for a unit
+$u\in\{\pm\zeta_3^i\}$, reduction modulo $\pi$ gives $u\equiv-1$.
+Here $R$ survives modulo $\pi U$. Multiplying $e$ by a power
+of $\zeta_3$ makes $\tau e=-e$. In particular $R=m e$ with
+$m\in\Z$ prime to three, since the scalar is fixed by conjugation.
+
+Choose a linear functional on $U/\pi U$ taking $e$ to one and
+annihilating $S/\pi U$. Extend $e$ to a $\Lambda$-basis of $U$
+and lift the functional to $\ell:U\to\Lambda$ with $\ell(e)=1$.
+A $P$-equivariant retraction onto $W$ is
+\[
+       r(x)=\frac{\ell((\sigma-1)x)}{\pi}e .
+\]
+It is integral by construction. The map
+$-\zeta_3 r-\bar\zeta_3\,\tau r\tau$ is a $G$-equivariant retraction,
+since the weights add to one and $\tau$ exchanges them.
+Finally every negative class in $U/S$ has a negative representative
+by taking $\tau x-x$, which represents $-2x=x$ on this eigenspace.
+Each copy of $\Lambda^-$ contributes exactly one dimension and the
+construction commutes with direct sums. Induction proves equality.
+\end{proof}
+
+This is a way of locating the summand attached to a particular
+point. For the classification of integral dihedral representations
+and the arithmetic study of the corresponding lattices, compare
+Lee~\cite{Lee} and Vavasour--Wuthrich~\cite{VW}.
+
+\subsection{Three points on the torsor}
+
+Write $P_1,P_2,P_3$ for the points of the line section, numbered
+cyclically by $\sigma$ with $\tau P_1=P_1$. Let $\mathcal H$ denote
+the plane hyperplane class. On the Jacobian put
+\[
+ R=P_3-P_2,\qquad
+ Q=(\sigma-\sigma^{-1})R=2P_1-P_2-P_3=3P_1-\mathcal H .
+\]
+All expressions in points of $C$ denote divisor classes of degree
+zero. Then $Q\in A(F)$, $\tau R=-R$, and both have trace zero.
+If $R$ were torsion, it would be rational by~\eqref{eq:tors},
+hence killed by both two and three, contradicting $P_3\ne P_2$.
+Since $(\sigma-\sigma^{-1})^2=-3$ on the trace-zero subgroup,
+$Q$ has infinite order and cannot be rational. This proves the
+rank gain, even if $C$ has a rational point. In addition $R$
+gives a trace-zero point of infinite order on $A^{(D)}(F)$ under
+the twist by $K/\Q$.
+
+Now suppose $\xi=[C]\ne0$. Its order is three by the line divisor.
+It stays nonzero over $K$ and is killed over $F$. Its cocycle
+$\gamma\mapsto P_1^\gamma-P_1$ on $P$ takes the value
+$P_2-P_1=\sigma^2 R$ at $\sigma$. Thus $R$ represents a nonzero
+class in $H^1(P,A(N))$. This class is $\tau$-invariant, so its
+image in $H^1(P,M)$ is still nonzero by the torsion argument of
+Lemma~\ref{lem:cap}, independently of the local splitting hypothesis.
+In particular its image in $U$ does not belong to $S$.
+Lemma~\ref{lem:summand} applies to this very orbit. The two
+lemmas together also give the last assertion of
+Theorem~\ref{thm:arith}. \qed
+
+\subsection{Removing saturation}
+
+\begin{theorem}\label{thm:primitive}
+If $C(\Q)=\varnothing$, Theorem~\ref{thm:count} holds with the
+additional requirement that $\Lambda R$ itself be a $G$-direct
+summand of $M$. In particular the displayed point $Q$ is primitive
+in $A(F)/A(F)_{\tors}$ for the fields so counted.
+\end{theorem}
+\begin{proof}
+Use all the retained pencils from the proof of Theorem~\ref{thm:count}.
+Let $R=m e$ in the notation of Lemma~\ref{lem:summand}. For a
+lift $\widetilde e\in A(N)$,
+\[
+ Q=mQ_0,\qquad Q_0=(\sigma-\sigma^{-1})\widetilde e\in A(F).
+\]
+Indeed $\tau\widetilde e+\widetilde e$ and the discrepancy in
+lifting $R=m e$ are rational torsion, killed by $\sigma-\sigma^{-1}$.
+
+We bound $|m|$ uniformly. The line has integral coefficients
+$O(B)$, so each of its three points has logarithmic height
+$O(1+\log B)$. For instance solve the line equation for a
+coordinate and apply the root height bound to the resulting
+binary cubic. By functoriality for the fixed map
+$P'\mapsto 3P'-\mathcal H$ to $A$ we get
+$\widehat h(Q)\ll 1+\log B$.
+On a fixed rational Weierstrass model, $x(Q_0)$ generates $F$,
+since an abscissa in $\Q$ would give degree at most two and $Q$
+is nonrational. The primitive minimal polynomial of $x(Q_0)$ has
+logarithmic coefficient height at most $3h(x(Q_0))+O(1)$ by
+the Mahler measure formula. Its discriminant is a nonzero multiple
+of $D$ by the cubic order correspondence. Therefore
+\[
+ \log |D|\le 12h(x(Q_0))+O(1)=24\widehat h(Q_0)+O(1).
+\]
+Since $\widehat h(Q)=m^2\widehat h(Q_0)$, only finitely many
+prime divisors of $m$ need be considered.
+
+For each possible prime divisor $l$ we have $l\ne3$ by
+Lemma~\ref{lem:summand}. Choose arbitrarily many fixed large primes
+$q\notin S$ of good reduction splitting completely in $\Q(A[l])$.
+They exist by Chebotarev. At least half the points $P'$ of
+$C(\F_q)$ have $3P'-\mathcal H\notin l A(\F_q)$, by translating to
+$A$ and reducing modulo $l$. Exclude the center of the reduced
+pencil and the points on its at most six nontransverse lines.
+Each remaining point determines a unique line in the pencil,
+with at most three points giving the same line. By Hasse's bound
+at least $q/10$ projective parameters survive, uniformly in the
+pencil for large $q$. Each gives a simple rational intersection
+modulo $q$, hence a degree-one place of $F$ above $q$ by Hensel.
+At that place $Q$ cannot be divisible by $l$, by reduction.
+Here we may choose the embedding of $F$ corresponding to the
+indicated intersection point.
+
+Thus if $l\mid m$, in each pencil $(s,t)$ avoids a fixed positive
+fraction of the residue pairs at every such $q$, even allowing
+the zero pair. The Chinese remainder theorem on the expanding
+rectangles gives $o(B^2/Y^2)$ exceptions per pencil, uniformly:
+first use any fixed number of these primes, then let that number
+increase. Removing the exceptions for all the finitely many $l$
+leaves the counting proof unchanged. Now $|m|=1$.
+Finally
+$(\Lambda^-)^{\tau=1}=(\zeta_3-\bar\zeta_3)\Z$. Hence $Q$
+generates the fixed line in the summand and is primitive even in
+$M^{\tau=1}$.
+\end{proof}
+
+
+\subsection{The generic restriction kernel}
+
+There is an exact answer before specialization. It explains why
+only one line is forced by the construction. Suppose $\xi\ne0$
+and let $k$ be the function field of the dual plane. Let $L/k$ be
+the cubic algebra of the universal line section, and $L'/k$ its
+normal closure. Then
+\[
+ \ker\big(H^1(\Q,A)\to H^1(L',A)\big)=\langle\xi\rangle,\qquad
+ A(L')= A(\Q)\oplus\Z(P_2-P_1)\oplus\Z(P_3-P_2).
+\]
+The same kernel holds for $L$.
+
+Indeed the incidence surface with one marked intersection point
+is a projective line bundle over $C$, so $L\simeq\Q(C)(t)$.
+Marking two ordered points determines the line and its third
+point. This gives $L'=\Q(C\times C)$ since the ordered cover is
+irreducible of degree six. A point on a constant $A$-torsor $T$
+over $L'$ is a rational map $C\times C\dashrightarrow T$.
+Over $\overline{\Q}$ this is a translate of a homomorphism
+$A^2\to A$ by extension and rigidity of maps to abelian varieties.
+The linear part descends to $\Q$, so has the form $(a,b)\in\Z^2$.
+Choosing an origin on $C$ over $\overline{\Q}$ shows by Galois
+descent that $[T]=(a+b)\xi$. Conversely $\xi$ is split already by
+$L$. For $T=A$, the possible linear parts therefore satisfy
+$a+b\equiv0\bmod3$. The two differences have linear parts
+$(-1,1)$ and $(-1,-2)$, of determinant three, so exhaust this
+lattice. Maps with zero linear part are the constant rational
+points. In particular no second independent constant class is
+forced to die. Additional classes could still die upon specialization.
+
+\section{Unramified cubic characters and central vanishing}
+
+\begin{proof}[Proof of Corollary~\ref{cor:analytic}]
+Write $N_A$ for the conductor of $A$ and choose a prime $q_0$
+of odd exponent in $N_A$. Use the given torsor or the embedding
+of $A$ by $|3O|$ for the zero class. Apply Theorem~\ref{thm:count}
+with $D<0$, type $12$ at $q_0$ and type $111$ at every other
+prime dividing $N_A$. Thus $\chi_D(N_A)=-1$ for the quadratic
+character of $K$. Exclude the possible CM field of $A$ from the
+quadratic resolvents. By the root number formula of Dokchitser
+as stated in \cite[Lemma~3.5]{LOT}, the standard representation
+$\rho_F$ of $S_3$ gives
+\[
+             w(A,\rho_F)=w(A)^2\operatorname{sgn}(D)
+                            \chi_D(N_A)=+1.
+\]
+Theorem~\ref{thm:arith} supplies a rank gain over $F$.
+By \cite[Corollary~3.2]{LOT} the analytic rank of this twist is at
+least two. In this application the quadratic resolvent is imaginary,
+as required by that corollary.
+
+The extension $N/K$ supplies an ordinary class character $\psi$
+of order three. Since $\rho_F$ is induced from either nontrivial
+character of $\Gal(N/K)$, Artin formalism identifies this very
+twist with $L(A/K,\psi,s)$. The prescribed class is already
+trivial over $F$. This proves all assertions.
+\end{proof}
+
+For instance, take any of the four lines for $49379\mathrm{b}2$,
+whose conductor is $11\cdot67^2$. Choose type $12$ at eleven and
+type $111$ at $67$. For each chosen line, the fields with its
+integral summand, with $D<0$ and with the stated order of vanishing
+satisfy the same lower bound. The class can be chosen
+before constructing the quadratic fields. We do not obtain an
+upper bound on the new rank or on the number of other lines
+that split for those fields.
+
+
+\input{cubic_examples}
+\input{alternating_extensions}
+\input{frobenius_weights}
+\input{tangent_pencils}
+\input{conditional_uniformity}
+\input{power_gain}
+\input{refined_power}
+\input{exact_kernel}
+\input{unramified_exact}
+
+\begin{thebibliography}{99}
+\bibitem{Binary} \emph{Squarefree values of binary forms with factors
+of degree at most nine}, companion to Paper~08, December 2026,
+\path{squarefree_binary_forms.tex}.
+\bibitem{BST} M.~Bhargava, A.~Shankar and J.~Tsimerman,
+\emph{On the Davenport--Heilbronn theorems and second order terms},
+\href{https://arxiv.org/abs/1005.0672}{arXiv:1005.0672}.
+\bibitem{BSTTTZ} M.~Bhargava, A.~Shankar, T.~Taniguchi, F.~Thorne,
+J.~Tsimerman and Y.~Zhao, \emph{Bounds on 2-torsion in class
+groups of number fields and integral points on elliptic curves},
+\href{https://arxiv.org/abs/1701.02458}{arXiv:1701.02458}.
+\bibitem{BCK} G.~Binyamini, R.~Cluckers and F.~Kato,
+\emph{Sharp bounds for the number of rational points on algebraic
+curves and dimension growth, over all global fields},
+\href{https://arxiv.org/abs/2401.03982}{arXiv:2401.03982}.
+\bibitem{CCDN} W.~Castryck, R.~Cluckers, P.~Dittmann and K.~H.~Nguyen,
+\emph{The dimension growth conjecture, polynomial in the degree and
+without logarithmic factors},
+\href{https://arxiv.org/abs/1904.13109}{arXiv:1904.13109}.
+\bibitem{HSW} E.~Hasanalizade, Q.~Shen and P.-J.~Wong,
+\href{https://doi.org/10.1090/mcom/3665}{\emph{Counting zeros
+of Dedekind zeta functions}}, Math.\ Comp.\ \textbf{91} (2022),
+277--293.
+\bibitem{Fisher} T.~Fisher,
+\href{https://www.dpmms.cam.ac.uk/~taf1000/g1data/order3.html}{\emph{Elements
+of order 3 in the Tate--Shafarevich group}}, table of conductors
+40000--49999.
+\bibitem{Graham} P.~Graham,
+\emph{Elliptic curves with rank zero and rank one over positive
+proportions of cubic fields},
+\href{https://hexagonmath.org/pdf/2612.00556v1}{Hexagon 2612.00556v1},
+4 December 2026.
+\bibitem{Helfgott} H.~A.~Helfgott,
+\emph{On the square-free sieve},
+\href{https://arxiv.org/abs/math/0309109}{arXiv:math/0309109}.
+\bibitem{Kedlaya} K.~S.~Kedlaya,
+\emph{A construction of polynomials with squarefree discriminants},
+\href{https://arxiv.org/abs/1103.5728}{arXiv:1103.5728}.
+\bibitem{KP} D.~Keliher and S.~W.~Park,
+\emph{Rank growth of elliptic curves over $S_3$ extensions with
+fixed quadratic resolvents},
+\href{https://arxiv.org/abs/2502.05705}{arXiv:2502.05705}.
+\bibitem{Lee} M.~P.~Lee,
+\href{https://doi.org/10.1090/S0002-9947-1964-0156896-7}{\emph{Integral
+representations of dihedral groups of order $2p$}},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{110} (1964), 213--231.
+\bibitem{LOT} R.~J.~Lemke Oliver and F.~Thorne,
+\emph{Rank growth of elliptic curves in non-abelian extensions},
+Int.\ Math.\ Res.\ Not.\ \textbf{2021}, 18411--18441.
+Numbering as in \href{https://arxiv.org/abs/1810.04018}{arXiv:1810.04018}.
+\bibitem{Muller} J.~S.~M\"uller,
+\emph{Explicit Kummer surface theory for arbitrary characteristic},
+\href{https://arxiv.org/abs/0910.2589}{arXiv:0910.2589}.
+\bibitem{MS} J.~S.~M\"uller and M.~Stoll,
+\emph{Canonical heights on genus two Jacobians},
+\href{https://arxiv.org/abs/1603.00640}{arXiv:1603.00640}.
+\bibitem{PS} B.~Poonen and M.~Stoll,
+\href{https://math.mit.edu/~poonen/papers/pennstate.pdf}{\emph{A local-global
+principle for densities}}, 1999.
+\bibitem{Serre} J.-P.~Serre, \emph{Topics in Galois Theory}, second
+edition, Research Notes in Mathematics \textbf{1}, A K Peters, 2008.
+\bibitem{SXpairs} C.~L.~Stewart and S.~Y.~Xiao,
+\emph{On the representation of integers by binary forms},
+\href{https://arxiv.org/abs/1605.03427}{arXiv:1605.03427}.
+\bibitem{SX} C.~L.~Stewart and S.~Y.~Xiao,
+\emph{On the representation of $k$-free integers by binary forms},
+\href{https://arxiv.org/abs/1612.00487}{arXiv:1612.00487}.
+\bibitem{Uchida} K.~Uchida,
+\href{https://doi.org/10.2748/tmj/1178242816}{\emph{Unramified
+extensions of quadratic number fields II}}, Tohoku Math.\ J.\
+\textbf{22} (1970).
+\bibitem{VW} T.~Vavasour and C.~Wuthrich,
+\emph{Mordell--Weil groups as Galois modules},
+\href{https://arxiv.org/abs/2306.13365}{arXiv:2306.13365}.
+\end{thebibliography}
+\end{document}

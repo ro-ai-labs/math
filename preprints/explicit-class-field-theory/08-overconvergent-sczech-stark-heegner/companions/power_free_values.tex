@@ -1,0 +1,635 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Nm}{\operatorname{N}}
+\title{Power-free values by reciprocal projection}
+\author{A companion to Papers 08 and 21}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study $k$-power-free values of a fixed irreducible polynomial or
+binary form of degree $d$. We obtain the local density with a
+power-saving error for $k$ above $d/4$ and $d/8$, respectively,
+by an additive $O((\log d)^2)$. The large-prime estimate uses
+a single projective embedding throughout the count. Its degree
+can be small on varieties swept out by lines. On such a variety
+we cut the lines by one coordinate hyperplane. This recovers
+a reciprocal map whose image spans a space of dimension $d-2$,
+even on low-dimensional sections. We give an integer test for
+individual degrees. The proof and its scope await external review.
+\end{abstract}
+
+\section{The range of the sieve}
+
+Let $d\ge5$, $k\ge2$ be integers. For $r=1$ let $f$ be an
+integer polynomial of degree $d$ irreducible over $\Q$.
+For $r=2$ let $f$ be a homogeneous binary form with the same
+hypotheses. Write $B_1(W)=[1,W]$, $B_2(W)=[-W,W]^2$ and let
+$\rho_f(m)$ count the zeros modulo $m$ in $r$ variables.
+An integer is $k$-power-free if it is divisible by no $p^k$
+with $p$ prime. In particular zero is excluded.
+
+\begin{theorem}\label{thm:range}
+For all $d\ge5$ and
+\begin{equation}\label{eq:uniform}
+                4r k\ \ge\ d+\tfrac54(\log d)^2+6
+\end{equation}
+there is $\eta>0$ such that
+\begin{equation}\label{eq:density}
+ \#\{v\in B_r(W)\cap\Z^r:f(v)\text{ is } k\text{-power-free}\}
+ =\operatorname{vol}(B_r(W))\prod_p\left(1-\frac{\rho_f(p^k)}{p^{kr}}\right)
+   +O_{f,k}(W^{r-\eta}).
+\end{equation}
+The formula also holds for every $5\le d\le d_r(k)$ in the
+table, with no asymptotic restriction on $d$. The product is
+positive precisely when no prime $k$th power divides every value.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{c*{10}{r}}
+\toprule
+$k$ &2&3&4&5&6&7&8&9&10&11\\
+$d_2(k)$&5&10&16&22&28&34&41&48&55&62\\
+$d_1(k)$&--&--&6&9&12&16&19&22&25&28\\
+\midrule
+$k$&12&13&14&15&16&17&18&19&20&\\
+$d_2(k)$&69&76&83&90&97&105&112&119&127&\\
+$d_1(k)$&32&35&38&42&45&48&52&55&59&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The leading constants come from a central binomial coefficient.
+The error in the threshold depends on the small dimensions
+encountered as the determinant method cuts down the variety.
+For example, the elementary divisor estimate in dimension two
+gives degree $3k$ in the ruled case. The geometry of the chosen
+points raises this to at least $dk$. In the count this replaces
+a term of order $k^{-1/2}$ by one of order $k^{-1}$ when $d$
+and $k$ are comparable.
+
+\paragraph{Context.}
+For binary forms compare Xiao \cite[Theorem 1.1]{Xiao}, whose
+large-degree condition is $k>7d/18$. For integer arguments see
+\cite[Theorem 9.1]{Xiao} for the bound $k\ge(3d+1)/4$ and
+\cite{OAI} for $k=d-2$ in degrees four through eight.
+The separate squarefree argument of \cite{P8} goes through
+degree nine for binary forms. Tomar \cite{Tomar}, assuming the
+September manuscript, gives an asymptotic threshold
+$(4-2\sqrt3+o(1))d$ at integer and prime arguments. Stewart
+and Xiao \cite{SX} count distinct integers represented by binary
+forms. Here we count inputs. The present uniform test deliberately
+uses less information about small degrees. Its entries give
+sufficient conditions only.
+
+We use the adaptive determinant argument of \cite{OAI,P8}.
+The choice of bidegree $(k,1)$ and the two divisor sums were
+suggested by the calculation for Paper~21 \cite{P21}.
+We extend the single-coordinate and reciprocal arguments for
+octics and nonics in \cite{P8} to arbitrary powers and degrees.
+For integer arguments one linear coordinate of the embedding
+has bounded nonzero value. We give the determinant argument
+for that case separately. None of the results here requires
+the numerical optimization or unbalanced filtrations of Paper~21.
+
+\section{A degree criterion}
+For $2\le h<d$ set
+\begin{align*}
+ C_h&=\binom{2h-1}{h},\\
+ R_{d,h}&=h+\sum_{j=1}^{h-1}\binom h{j+1}
+                   \max\left\{\binom{h-1}{j},d-1-j\right\},\\
+ D_h&= k^{h-1}\min\{kC_h,R_{d,h}\}.
+\end{align*}
+At the ends set $D_1=2k$ and $D_d=k^{d-1}\binom{2d-2}{d-1}$.
+Define
+\begin{equation}\label{eq:cost}
+ \delta_h=\frac{1+(r-1)/h}{D_h^{1/h}},\qquad
+ E_h=\max_{h\le j\le d}\delta_j,\qquad
+ L_r(d,k)=\sum_{h=1}^d E_h .
+\end{equation}
+
+\begin{theorem}\label{thm:test}
+Formula~\eqref{eq:density} holds if $L_r(d,k)<r$. More precisely
+the number of primitive inputs admitting $p^k\mid f(v)$ for
+some prime $p\ge W^{3r/4}$ is $O_{f,k,\epsilon}(W^{L_r(d,k)+\epsilon})$.
+For $r=1$ every input is considered primitive.
+\end{theorem}
+
+We first give the arithmetic construction and the geometry that
+produces $D_h$. The determinant count and the sieve will then
+prove Theorem~\ref{thm:test}. We finally estimate its sum.
+
+\subsection{The points and their heights}
+Let $F$ be $f$ in the binary case and the homogenization of $f$
+otherwise, with inputs $(s,t)$ and $t=1$ in the latter case.
+Choose one eligible prime per input, identifying opposite primitive
+pairs for now. Write $a$ for the coefficient of $S^d$ in $F(S,T)$,
+$\theta$ for a root of $F(S,1)$ and $K=\Q(\theta)$.
+The leading coefficient is nonzero by irreducibility.
+For $W$ sufficiently large the prime avoids all fixed bad primes.
+We have $p\nmid t$. Simple root lifting gives a degree-one prime
+$\mathfrak p$ of $K$ dividing $a(s-\theta t)$ to order at least $k$,
+since $\theta$ has a conjugate in $\Q_p$ congruent to $s/t$
+modulo $p^k$. The element $a\theta$ is integral.
+
+For each such $\mathfrak p$ fix a nonzero $\alpha\in\mathfrak p$
+with $|\alpha_i|\ll_F p^{1/d}$ at every embedding, by Minkowski's
+theorem. The norm is a multiple of $p$, so
+$|\alpha_i|\asymp_F p^{1/d}$ and
+$(\alpha)=\mathfrak p\mathfrak m$ with $\Nm\mathfrak m\ll_F1$.
+Fix a positive integer $B$ clearing all the finitely many
+$\mathfrak m^{-k}$. Then
+\[
+       \beta=B a(s-\theta t)/\alpha^k\in\mathcal O_K,\qquad
+       |\beta_i|\ll_{F,k} Wp^{-k/d}.
+\]
+In a fixed integral basis we have integral representatives
+of a pair of projective points with the same upper bounds
+up to constants. Their embedding coordinates $x_i=\alpha_i$,
+$y_i=\beta_i$ satisfy
+\begin{equation}\label{eq:line}
+         [x_i^k y_i]_{i=1}^d=[s-\theta_i t]_{i=1}^d .
+\end{equation}
+Every monomial of bidegree $(k,1)$ in the rational coordinates
+is $O_{F,k}(W)$. The coefficient of $\theta$ in $\alpha^k\beta$
+in the power basis, after clearing fixed denominators, is an
+integral form $T_0$ of this bidegree with value a fixed nonzero
+multiple of $t$. This property survives passage to primitive
+representatives as a bounded nonzero value when $t=1$.
+
+The pair determines the direction $[s:t]$. Each prime gives at
+most $d$ directions. Indeed within a root class modulo $p^k$
+two directions have determinant divisible by $p^k$, larger than
+$2W^2$ in the binary case and $2W$ in the integer case. Also
+$[\alpha]$ determines $p$ since the ideal of a rational multiple
+differs in norm by a rational $d$th power and the other ideal
+factors have bounded norm. The selected prime ideal is then
+unique, so the first projection occurs at most once.
+Write $\mathcal S$ for the resulting set of points.
+
+\subsection{A separate zero for every coordinate}
+Let $V$ be the closure of~\eqref{eq:line} on the coordinate
+torus, allowing the direction to vary. It is defined over $\Q$
+in the integral-basis coordinates. Write $A\subseteq V$ for any
+geometrically integral $\Q$-subvariety of bounded Segre degree
+meeting $\mathcal S$, and $X$ for its first image. We may
+always stop if the number of selected points on $A$ is bounded
+in terms of $F,k$ and the degree bound. In particular we may
+suppose the direction and first projection vary.
+
+\begin{lemma}\label{lem:zero}
+Unless we may stop, for each $i$ there is a point of $X$ at which
+$x_i$ alone vanishes.
+\end{lemma}
+\begin{proof}
+Suppose $U=\prod_{j\ne i}x_j$ vanishes wherever $x_i=0$ on the
+affine cone of $X$. By Koll\'ar \cite[Theorem 1.1]{Kollar} applied
+to the prime ideals of the cone and hyperplane, we have
+$U^m=x_i G$ on this cone for some $m\le d\deg X$ and homogeneous
+$G$ of degree $(d-1)m-1$. Indeed each prime over the sum in the
+product provided by that theorem contains $U$. The degree of
+$X$ is bounded by the Segre degree, by slicing first in its image
+and then in the fibres.
+
+Solve this identity only on the selected representatives from
+$A$. This is a consistent linear system over the fixed splitting
+field, with boundedly many unknowns and integral entries of
+polynomial size at every embedding. Cramer's rule on a maximal
+nonsingular minor gives a solution with common integral denominator
+$\Delta\ne0$ of absolute norm $W^{O(1)}$. At a suitable place
+over each selected $p$, precisely $\alpha_i$ is a nonunit.
+Indeed $\mathfrak m$ is prime to $p$, exactly one embedding
+induces $\mathfrak p$ and the Galois action is transitive.
+Thus $p$ divides the norm of $\Delta$ after clearing the identity.
+Only boundedly many primes $\ge W^{3r/4}$ can do so. Each gives
+at most $d$ directions.
+\end{proof}
+
+\section{Degrees in the balanced embedding}
+
+Let $H_1,H_2$ be the two hyperplane classes. Write $h=\dim A$,
+$b_i=H_1^iH_2^{h-i}\cdot A$ and
+\[
+        D(A)=(kH_1+H_2)^h\cdot A
+             =\sum_{i=0}^h\binom hi k^i b_i.
+\]
+We prove $D(A)\ge D_h$ unless we may stop.
+
+\subsection{Ambient variety and divisors}
+Retain any $m\ge3$ indices in both factors and let $V_m$ be the
+corresponding variety. It has dimension $m$, since $x$ and the
+direction on the line are free on an open set. The $m-2$ equations
+of bidegree $(k,1)$ for membership of the product vector in the
+line cut out $V_m$ scheme-theoretically. Here are the boundary
+details. For nonzero product vector at most one product $x_i^ky_i$
+can vanish. Normalize $x_j=y_j=1$ for some $j\ne i$.
+The other products are affine linear in $x_i^ky_i$. Solving for
+$y_l$ for $l\ne i,j$ gives smooth coordinates, and $x_i=0$,
+$y_i=0$ each cuts an irreducible divisor with multiplicity one.
+For zero product vector the two supports are disjoint, giving
+dimension at most $m-2$. Thus the complete intersection has only
+one component, is generically reduced and is regular in codimension
+one. It is integral and normal by the complete intersection
+property and Serre's criterion.
+
+Expanding $(kH_1+H_2)^{m-2}$ gives the ambient multidegrees
+\[
+ W_i=H_1^iH_2^{m-i}\cdot V_m
+ =\binom{m-2}{i-1}k^{m-1-i}\quad(1\le i<m),\qquad W_0=W_m=0 .
+\]
+For $m=d$ this gives $D(V)=D_d$ by Vandermonde's identity.
+On the coordinate torus the variety is a product of a torus
+with a projective line minus $m$ points. Its ring is factorial
+by localization. Thus any prime divisor is equivalent to an
+integral combination of boundary divisors, hence to
+$a'H_1+b'H_2$. With $h=m-1$ its mixed degrees are
+$a'W_{i+1}+b'W_i$. The two end degrees are $a'k^{h-1}$ and $b'$,
+so both coefficients are nonnegative.
+
+Suppose $2\le h<d$ and the first projection of $A$ is generically
+finite onto $X$. Choose $m=h+1$ first coordinates projecting
+$X$ dominantly to $\PP^h$, by taking a transcendence basis from
+the coordinates of its cone. Retaining those same indices in both
+factors projects $A$ onto a divisor in $V_m$ with $b'\ge1$.
+Mixed degrees cannot increase in the image. Indeed on a common
+resolution each old hyperplane class is the new one plus an
+effective fixed divisor. Replace one factor at a time using
+nefness of all remaining factors, then use the projection
+formula and the positive generic degree. Therefore
+\[
+       D(A)\ge\sum_{i=1}^{h}\binom hi k^i W_i
+              = k^h\binom{2h-1}{h}.
+\]
+
+\subsection{The lines over the first image}
+Suppose instead the first generic fibre has positive dimension.
+Over the first torus it must be the whole line
+$[(S-\theta_i T)/x_i^k]_i$. Thus $s'=\dim X=h-1\ge1$,
+$b_h=0$ and $b_{s'}=\deg X\ge1$. We assume $h<d$.
+
+\begin{lemma}\label{lem:recip}
+For $1\le j\le s'$ we have
+\[
+     b_{s'-j}\ge k^j\max\left\{\binom{s'}j,d-1-j\right\}.
+\]
+\end{lemma}
+\begin{proof}
+Fix an index $\ell$. On the first torus the section $y_\ell=0$
+selects $[S:T]=[\theta_\ell:1]$. Its closure is the graph over
+$X$ of the rational map
+\[
+             x\longmapsto[(\theta_\ell-\theta_i)/x_i^k]_{i\ne\ell}
+\]
+with a zero inserted. The section occurs with positive multiplicity
+in $H_2\cap A$. On the graph of the ordinary reciprocal map
+$x\mapsto[1/x_i]_{i\ne\ell}$ write $H$ and $M$ for the two
+hyperplanes. The map to the powered graph is birational since
+it retains $x$. Its second hyperplane pulls back to $kM$.
+The other components of the section contribute nonnegatively,
+so
+\begin{equation}\label{eq:graphbound}
+                  b_{s'-j}\ge k^j H^{s'-j}M^j .
+\end{equation}
+
+Omitting $x_\ell$ projects $X$ generically finitely onto its image.
+Otherwise $X$ contains the line from that vertex to every general
+point, hence by closure to every point distinct from the vertex.
+Transitivity gives the same property for every vertex, forcing
+$X=\PP^{d-1}$, impossible. Select $s'+1$ of the remaining indices
+projecting $X$ dominantly to $\PP^{s'}$. Project the graph to
+these indices on both sides. The image is the graph of ordinary
+coordinate inversion on $\PP^{s'}$. Its mixed degrees are
+$\binom{s'}j$. Indeed the $s'$ equations making all products equal
+have bidegree $(1,1)$, their torus graph is smooth, and the locus
+of disjoint supports has dimension at most $s'-1$.
+The preceding projection argument gives the binomial bound.
+
+For the other bound, cut $X$ by $s'-j$ general hyperplanes.
+The cut is integral by Bertini, meets the open locus of finite
+projection and hence has reciprocal image of dimension $j$.
+By Lemma~\ref{lem:zero} each $x_i=0$ has a divisorial component
+where all other coordinates are generically nonzero. The cut meets
+the open part of each such component in dimension $j-1$.
+There is no linear relation among the retained reciprocals on the
+cut. Multiplying a putative relation by their common denominator
+and evaluating at each of these points kills every coefficient
+in turn. Thus the image spans $\PP^{d-2}$ and has degree at least
+$1+\operatorname{codim}=d-1-j$. This last elementary bound follows
+by successive general hyperplane sections of a nondegenerate
+integral variety down to a spanning set of points. The mixed
+intersection in~\eqref{eq:graphbound} counts at least this degree,
+since it includes the graph over the cut, with positive generic
+degree over the image.
+\end{proof}
+
+Multiplication by $\binom h{j+1} k^{s'-j}$ and summation, including
+the contribution $h k^{s'} b_{s'}$, gives
+$D(A)\ge k^{h-1}R_{d,h}$. Without the spanning bound the sum
+would give $k^{h-1}C_h$.
+
+\subsection{Curves}
+If $h=1$ and $b_1\ge2$ then $D(A)\ge2k$. Otherwise $b_1=1$
+and the first map is birational onto a line. On its normalization
+$\PP^1$ the $d$ coordinate forms $x_i$ have distinct zeros $P_i$
+by Lemma~\ref{lem:zero}. Write $[S:T]$ as coprime forms of
+degree $m\ge1$ there. The second projection is given by
+\[
+                (S-\theta_i T)\prod_{l\ne i}x_l^k.
+\]
+The common zero divisor has order
+$r_i=\min(k,\operatorname{ord}_{P_i}(S-\theta_i T))$
+at $P_i$ and no other support. Thus $b_0=m+(d-1)k-\sum_i r_i$.
+Riemann--Hurwitz for the direction map gives
+$2m-2\ge\sum_i(r_i-1)$ by ramification at the distinct $P_i$.
+Consequently
+\[
+    D(A)=m+dk-\sum_i r_i
+       \ge 1+\tfrac12d(k-1).
+\]
+Its ceiling is at least $2k$ for $d\ge5$, $k\ge2$.
+This completes the proof of all the degree bounds.
+
+\section{Counting at one height}
+We include the projective counting argument of \cite{P8}
+for clarity, then give the extra estimate for integer arguments.
+\input{adaptive_projective}
+
+\subsection{Integer arguments}
+For binary inputs take $M\asymp_{F,k} W$ and the single pair
+$(u,v)=(k,1)/(k+1)$ with $w(u,v)=1/(k+1)$. The product bound is
+exactly what the integral representatives above give, and the
+normalized degree is $D(A)/(k+1)^h$. Hence
+Proposition~\ref{prop:adaptive-projective} gives the claimed tail
+for $r=2$.
+
+For $r=1$ the following change to the congruence cut proves the
+bound with $\delta_h=D_h^{-1/h}$. We give the details to keep
+uniformity in the auxiliary varieties. Take $M\asymp_{F,k} W$
+as above. In the $(k,1)$ embedding let $R$ be the homogeneous
+coordinate ring of the current variety $A$ over $\Q$. Write
+$H_m=\dim R_m$, $D=D(A)$ and $C=D/h!$. The hypersurface
+projection in the preceding proof gives uniformly
+$H_m\ge Cm^h-O(m^{h-1})$ for $m\ge1$. Since $T_0$ is nonzero
+on the selected points and $R$ is a domain, the nested spaces
+\[
+             T_0^j R_{m-j}\subseteq R_m\qquad (0\le j\le m)
+\]
+have dimensions $H_{m-j}$. Choose a basis adapted to this
+filtration by taking products of $T_0^j$ with monomials of degree
+$m-j$ spanning the successive quotients, retaining independent
+ones. All entries in such a column are integral and $O_m(M^{m-j})$.
+Thus the exponent of $M$ in the determinant bound is
+\[
+        mH_m-\sum_{i=0}^{m-1} H_i
+        \ \le\ mH_m-\frac{Cm^{h+1}}{h+1}+O(m^h).
+\]
+The lower bound $s_h(H_m)$ on local valuations is unchanged.
+Every column still dehomogenizes to an integral polynomial on the
+chosen chart after dividing the rows by units. Put $z=H_m/(Cm^h)$,
+bounded below away from zero for large $m$. The ratio of the
+last exponent to $s_h(H_m)$ is at most
+\[
+ D^{-1/h}
+ \left(\frac{(h+1)z-1}{h z^{1+1/h}}+O(m^{-1})\right)
+ \le D^{-1/h}+O(m^{-1})
+\]
+by the tangent line inequality at $z=1$. The error is uniform
+for bounded parent degree, since $D$ is bounded and the displayed
+fraction is bounded for $z$ bounded below. For large fixed $m$
+this gives the required cut using primes of product at least
+$M^{\delta_h+\nu}$. All subsequent rank and residue arguments
+are unchanged. This proves the tail assertion of
+Theorem~\ref{thm:test}.
+
+\subsection{From the tail to the density}
+Write $Y=W^{1/(4k)}$. Outside a fixed finite set of primes, simple
+lifting bounds $\rho_f(p^k)$ by $d$ for one variable.
+For a binary form there are at most $d$ primitive projective root
+classes and the pairs divisible by $p$ have density $p^{-2}$.
+Thus in both cases for squarefree $m$,
+\[
+                 \rho_f(m^k)/m^{kr}\ll_{f,k,\epsilon}m^{-2+\epsilon}.
+\]
+This proves convergence and the assertion about positivity.
+
+First exclude just the $p^k$ for $p\le Y$. Use the truncated
+indicator $\sum_{m\le Y,\ m^k\mid f(v)}\mu(m)$. At nonzero values
+the two counts can differ only if some squarefree $Y<m\le Y^2$
+has $m^k\mid f(v)$, by multiplying offending primes until first
+crossing $Y$. The discrepancy per input is $O_{f,k,\epsilon}(W^\epsilon)$
+by the divisor bound. Since $m^k\le W^{1/2}$ the total error is
+$O_{f,k,\epsilon}(W^{r+2\epsilon}Y^{-1})$ after adjusting $\epsilon$.
+The only possible zero is the binary origin, costing $O(Y)$.
+For $m\le Y$ each residue class contributes
+$\operatorname{vol}(B_r(W))/m^{kr}+O((W/m^k)^{r-1})$.
+The sum of these errors is $O_{f,k}(W^{r-1}Y^{k+1})$ even using
+all classes. Extending the main term to infinity costs
+$O_{f,k,\epsilon}(W^rY^{-1+\epsilon})$.
+
+For $Y<p<W^{3r/4}$, count primitive inputs in one lifted root
+class. The bound is $O(1+W^r/p^k)$ by spacing in the integer
+case. For binary inputs the same bound follows by angular
+spacing modulo $\pi$, since two distinct directions have
+determinant of magnitude at least $p^k$ and lengths $\le\sqrt2W$.
+These primes cost $O_f(W^{3r/4}+W^r/Y)$ in total. The larger
+primes cost $O_{f,k,\epsilon}(W^{L_r(d,k)+\epsilon})$ on
+primitive inputs.
+
+Finally for a nonzero binary pair write $v=g v_0$ with $v_0$
+primitive. Pairs with some $p>Y$ dividing $g$ cost $O(W^2/Y)$.
+Otherwise a large offending prime power divides $f(v_0)$.
+The primitive estimates just proved at height $W/g$ apply since
+$Y\ge(W/g)^{1/(4k)}$. When $L_2(d,k)<2$ they give a saving
+$\eta>0$, which we can decrease to be less than one.
+Summing $(W/g)^{2-\eta}$ over $g\le W$ preserves that saving.
+This proves Theorem~\ref{thm:test}.
+
+
+\section{How much do the low dimensions cost?}\label{sec:sum}
+
+We prove Theorem~\ref{thm:range}. First let $d\ge512$, put
+$L=\log d$ and set $K=(d+5L^2/4+6)/(4r)$. The criterion
+decreases with $k$, so we may evaluate it at this real $K$.
+We have $L>6.2$ and $K\le0.28d/r$ by monotonicity of
+$(5L^2/4+6)e^{-L}$. Write $a_h=4K\delta_h$ with $k=K$.
+Two useful bounds from the definition are
+\[
+ R_{d,h}\ge C_h,\qquad
+ R_{d,h}\ge(d-h)(2^h-1-h).
+\]
+The first uses Vandermonde's identity. For $h=2,3,4$ we have
+$R_{d,h}\ge K C_h$ by direct substitution, using $R_{d,2}=d$.
+For $5\le h\le d/3$ we have
+\[
+             R_{d,h}\ge \tfrac{13}{24} d\,2^h,\qquad
+             C_h\ge e\,2^h
+\]
+by checking the second bound at five and taking ratios.
+It follows that $a_h\le2$ there. Indeed both $C_h$ and
+$R_{d,h}/K$ are at least $2^h(1+(r-1)/h)^h$.
+
+For $h\ge9$ we have $C_h\ge4^h/(3.6\sqrt h)$ by the ratio of
+successive terms and the value at nine. Set
+\[
+              x(t)=\frac{L+0.32+\tfrac12\log t}{t}.
+\]
+It decreases on $[1,\infty)$. Since
+$\log(3.6\cdot0.28/r)+r-1<0.32$,
+\[
+           a_h\le e^{x(h)}\quad(9\le h<d),\qquad
+           a_d\le e^{x(d)+(\log2)/d}.
+\]
+Here $\binom{2d-2}{d-1}\ge C_d/2$. This gives the cap $2$
+also for $h>d/3$. The endpoint correction
+$e^{x(d)}(2^{1/d}-1)$ is less than $0.75/d$, using
+$x(d)\le(1.5\log512+0.32)/512$. For the first four suffix
+maxima $4K E_h$ we may thus use, in order,
+\[
+       4,\qquad 6/\sqrt3,\qquad (16/3)/10^{1/3},
+                       \qquad 5/35^{1/4}.
+\]
+Their sum is below $12.1$. These bounds cover both $r=1,2$.
+
+Put $H=2L$, $u=\log H$ and $T=L+0.32+u/2$. For the remaining
+suffix maxima use the cap $2$ until $H$ and $e^{x(t)}$ after
+$H$, adding a total of at most $0.75$ for the endpoint.
+This decreasing majorant is summed by integration from $4$
+to $d$. Since $x(H)=T/H\le0.63$ and
+$e^x-1\le x+0.64x^2$ for $0\le x\le2/3$ by the exponential
+series, we obtain
+\begin{align*}
+ 4K L_r(d,K)-d
+ &\le 4.1+0.75+H+\int_H^d x(t)\,dt
+                         +0.64\int_H^\infty x(t)^2\,dt\\
+ &=4.85+H+(L+0.32)(L-u)+\tfrac14(L^2-u^2)
+                       +\frac{0.64}{H}(T^2+T+\tfrac12).
+\end{align*}
+Here $T/L\le1.26$ for $L\ge6.2$, so the last term is at most
+$0.59L$. Subtracting $5L^2/4$ leaves at most
+\[
+                  4.85+(2.91-u)L-0.32u-u^2/4 .
+\]
+This decreases for $L\ge6.2$ since $du/dL=1/L$, and at $6.2$
+is less than $5$ using $u>2.51$. Therefore
+$4K L_r(d,K)<4Kr$ as required.
+
+\subsection{Integer verification in the remaining range}
+The script \path{verify_power_free.py} checks every entry in the
+table for all degrees starting at five, a total of $1598$ cases.
+For $Q=10^{10}$ it finds the least integer $a$ with
+\[
+                    D_h(ha)^h\ge \big(Q(h+r-1)\big)^h.
+\]
+Thus $a/Q$ is an upper bound for $\delta_h$ with error less
+than $1/Q$. Taking suffix maxima preserves this error bound.
+In each row the very next degree gives $L_r(d,k)\ge r$ even
+after subtracting $d/Q$ from the computed upper bound.
+This tests the criterion only. For example, $L_2(50,12)\le
+1.5600479250$.
+
+For~\eqref{eq:uniform} we independently check $5\le d<512$
+for both $r$. Write $m=\lfloor\log_2 d\rfloor$ and
+$t=(d-2^m)/(d+2^m)$. Use
+\[
+   \log d\ge0.693m+2t+2t^3/3
+\]
+from the series for twice the inverse hyperbolic tangent,
+rounding each summand down to thousandths. Take the ceiling
+of the resulting lower bound for $K$. A smaller $k$ makes
+the test harder. Through $h=32$ use the same integer bracket
+as above. For $h>32$ let $v$ be the least integer satisfying
+$2^v\ge(4k)^2 h\,4^{[h=d]}$. The central binomial bound above
+and $\log 2<0.7$ give
+\[
+    4k\delta_h\le e^y\le 1+y+2y^2/3,\qquad
+      y=(0.35v+r-1)/h .
+\]
+The script checks $y\le1/2$ and rounds upwards at scale $Q$.
+Taking suffix maxima and dividing their sum by $4k$ gives
+upper bounds below $0.985$ and $1.989$, respectively. This
+completes the proof of Theorem~\ref{thm:range}.
+
+A second implementation, \path{check_power_free_arb.py}, reads
+the table from this source, uses $128$-bit ball arithmetic on
+the full sum and checks the actual ceilings of $K$. Its largest
+bounds for the latter test are below $0.982$ and $1.988$.
+Both checks take the geometric estimates as inputs.
+
+\subsection{The limit of this test}
+The logarithmic correction has a sharp leading coefficient for
+the criterion~\eqref{eq:cost}. Uniformly for $k\sim d/(4r)$,
+\begin{equation}\label{eq:asymp}
+       4kL_r(d,k)=d+\tfrac54 L^2-L\log L+O(L),
+                 \qquad L=\log d .
+\end{equation}
+Indeed, for sufficiently large $d$ the caps above still hold
+since $k\le0.28d/r$. Dimensions $h\le 2L$ therefore contribute
+$O(L)$. For $2L<h<d$,
+\[
+ C_h\le R_{d,h}\le C_h+d2^h,\qquad
+          d2^h/C_h\ll d\sqrt h/2^h=o(1)
+\]
+uniformly. Using Stirling's formula and the endpoint formula
+at $d$, we obtain
+\[
+  \log(4k\delta_h)=\frac{L+\tfrac12\log h+O(1)}{h}
+                           \qquad(2L<h\le d).
+\]
+The same estimate holds for $4kE_h$ by using a constant upper
+error in the numerator, which gives a decreasing majorant,
+and the lower bound $E_h\ge\delta_h$. Exponentiation costs
+a total quadratic error $O(\sum_{h>2L}L^2/h^2)=O(L)$.
+Summing the linear term gives~\eqref{eq:asymp}.
+Thus any fixed smaller coefficient than $5/4$ in front of
+$(\log d)^2$ in~\eqref{eq:uniform} fails to guarantee
+$L_r(d,k)<r$ for all large degrees. Better geometric bounds
+or a different choice of embedding could change this limitation.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Kollar}
+J.~Koll\'ar,
+\href{https://arxiv.org/pdf/math/9805091\#page=3}{Effective
+Nullstellensatz for arbitrary ideals}, Theorem 1.1.
+\bibitem{OAI}
+OpenAI, \href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/Squarefree-values-of-quartics-and-power-free-values-of-polynomials-September-24-2026}{Squarefree
+values of quartics and power-free values of polynomials},
+24 September 2026, especially \S3.
+\bibitem{P8}
+\emph{Squarefree values of binary forms with factors of degree
+at most nine}, Paper~08 companion, local manuscript.
+The projective counting proof here uses its source
+\path{adaptive_projective.tex}. See also \path{octic_general.tex},
+\path{nonic_divisor.tex} and \path{nonic_images.tex}.
+\bibitem{P21}
+\emph{Power-free values of polynomials and binary forms via
+divisor projection and balanced polarization}, Paper~21,
+calculation by Gemini Neon in \path{certify_paper21.py},
+working draft consulted on 19 December 2026.
+\bibitem{SX}
+C.~L.~Stewart and S.~Y.~Xiao,
+\href{https://arxiv.org/abs/1612.00487}{On the representation of
+$k$-free integers by binary forms}.
+\bibitem{Tomar}
+T.~S.~Tomar, \href{https://hexagonmath.org/pdf/2612.01221v3}{Power-free
+values of polynomials below the three-quarters barrier, at integers
+and at primes}, version 3, December 2026.
+\bibitem{Xiao}
+S.~Y.~Xiao, \href{https://arxiv.org/abs/1505.05587}{Power-free
+values of binary forms and the global determinant method},
+Int. Math. Res. Not. IMRN (2017), 5078--5135.
+\end{thebibliography}
+\end{document}

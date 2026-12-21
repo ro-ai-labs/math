@@ -1,6 +1,4 @@
-"""Regression and adversarial perturbation tests for Paper 10:
-First-Order Weight-(2+eps) Overconvergent Eisenstein Sczech Cocycles,
-Bruhat-Tits Measure Comparison, and Unprojected Gross-Stark p-Units."""
+"""Regression tests for Paper 10, Recovering Gross–Stark Units from a Weight Derivative."""
 from __future__ import annotations
 
 from fractions import Fraction
@@ -546,3 +544,70 @@ def test_paper10_audit_refuses_python_O():
     )
     assert proc.returncode != 0
     assert "python -O" in proc.stderr or "python -O" in proc.stdout
+
+
+def test_norm_sign_modulo_nine():
+    from ecdlp_barriers.gross_stark_calibration import certify_calibration
+
+    check = certify_calibration()
+    assert check["derivative_masses"] == [6, 0]
+    assert check["corrected_norm_mod_p2"] == 4
+    assert check["analytic_unit_mod_p2"] == check["algebraic_unit_mod_p2"] == 7
+    assert check["inverse_unit_mod_p2"] == 4
+
+
+def test_exact_change_of_representative_and_seed_formula():
+    from ecdlp_barriers.gross_stark_characters import certify_character, character
+
+    p, D, prec = 7, 377, 7
+    c = WeightDeformedEisensteinCocycle(p, prec)
+    values = certify_character(c)["generators"]
+    assert list(values.values()) == [1, 2, 4, 1, 4]
+    t, u = fundamental_pell_unit(D)
+    pairs = []
+    field = QpQuad(p, D, c.M)
+    for a, b, d in [(-188, 93, -11), (-46, 49, -11)]:
+        g = (((t-b*u)//2, -d*u), (a*u, (t+b*u)//2))
+        h = g
+        while h[1][0] % (2*p):
+            h = mat_mul(h, g)
+        inv = pow(2*a, -1, field.M)
+        pairs.append((h, (-b*inv % field.M, inv), c.derivative_sum_from_seed(h)))
+    c.lift()
+    local = QpQuad(p, D, prec)
+    original, corrected = [], []
+    for h, tau, seed in pairs:
+        val, _, mass = c.integrate_unprojected_full(h, field, tau)
+        assert mass == seed % local.M
+        norm = pow(local.norm(val), -1, local.M)
+        original.append(norm)
+        corrected.append(norm*character(c, values, h, prec) % local.M)
+    assert original[1] * pow(original[0], -1, p) % p == 4
+    assert corrected[0] == corrected[1]
+
+
+def test_character_ranks_and_integral_generators():
+    data = json.loads((ROOT / "python/results/weight_deformed_gross_stark_audit.json").read_text())
+    assert data["ranks"] == {"projected": 20, "norm": 28, "full": 48}
+    assert data["sign_calibration"]["sign"] == 1
+    entries = data["act3_all_16_unprojected_entries"]
+    for entry in entries:
+        sat = entry["saturation"]
+        p, h = entry["p"], entry["h_plus"]
+        assert sat["normalized_products_verified"] == len(sat["classes"]) == h
+        assert entry["ranks"]["norm"] == sat["complementary_rank"]
+        assert sp.Matrix(sat["basis_valuations"]).rank() == entry["ranks"]["norm"]
+        assert entry["ranks"]["norm"] - entry["ranks"]["projected"] == entry["genus_units_count"]
+        assert entry["corrected_norm_checks"] == {
+            "seed_formula": h, "direct_residues": h, "inversion": h//2, "change_of_representative": 2,
+        }
+        for i, row in enumerate(sat["classes"]):
+            e = row["exponents"]
+            assert all(isinstance(n, int) for n in e)
+            assert all(x + y == 0 for x, y in zip(e, sat["classes"][i-h//2]["exponents"], strict=True))
+            product = math.prod(pow(x, n, p) for x, n in zip(sat["normalized_basis_parts_mod_p"], e, strict=True))
+            assert row["normalized_match"] and product % p == row["analytic_part_mod_p"]
+    quintic = next(e["saturation"] for e in entries if e["D"] == 817)
+    assert quintic["basis_smith"] == [1, 1, 1]
+    assert quintic["witness"]["fifth_power_w_exponents"] == [-2, 4, -1, 3]
+    assert quintic["witness"]["genus_sign"] == -1

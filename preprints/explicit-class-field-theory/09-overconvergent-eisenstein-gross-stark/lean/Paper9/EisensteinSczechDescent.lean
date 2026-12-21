@@ -7,6 +7,9 @@ import Paper8.FareyAndDescent
 # Atkin–Lehner `W_p`, Kulkarni Farey Certificates for `Γ_0(6)` and `Γ_0(10)`, and Live
 # Cross-Paper Eisenstein / Cuspidal / Nebentypus Descent from `Paper7`
 
+The final section treats the normalized potential for a right cocycle
+on oriented edges, its odd symmetry and the vanishing of the outgoing sums.
+
 Proves inside the pure Lean 4.36.0 kernel (`0` sorry, `0` nonstandard axioms, zero `native_decide`):
 1. **Universal Right 1-Cocycle `U_p` Preservation Theorems (Abstract):**
    over ANY additive commutative group `M` with a right action of a monoid `Σ` and a
@@ -800,5 +803,153 @@ theorem X1_7_schreier_simultaneous_splitting :
       (84, 56, 56, -56), (28, 112, 56, -56), (56, 0, 56, -56),
       (56, 0, 56, -56), (-84, -56, -56, 56), (56, -56, 0, 0), (28, 56, 0, 0)
     ] (by decide) (by decide), by decide, by decide, by decide, by decide, by decide, by decide⟩
+
+/-! ## Edge potentials for group actions
+
+An edge of the Bruhat–Tits tree is represented here by its associated ball.
+The group acts on the left on edges and on the right on functions of edges.
+The following descent uses one orbit up to reversal and the stabilizer test.
+-/
+
+section EdgePotential
+
+variable {G E A : Type*} [Group G] [MulAction G E] [AddCommGroup A]
+
+/-- The cocycle evaluated at the base edge is independent of the chosen transporter. -/
+theorem edge_value_well_defined (c : G → E → A)
+    (hc : ∀ g h e, c (g * h) e = c g (h • e) + c h e)
+    (e₀ : E) (hst : ∀ g : G, g • e₀ = e₀ → c g e₀ = 0)
+    {g h : G} (he : g • e₀ = h • e₀) :
+    c g e₀ = c h e₀ := by
+  have hs : (h⁻¹ * g) • e₀ = e₀ := by rw [mul_smul, he, inv_smul_smul]
+  have h' := hc h (h⁻¹ * g) e₀
+  rwa [mul_inv_cancel_left, hs, hst _ hs, add_zero] at h'
+
+/-- If flips occur, oddness forces their base values to vanish too.
+Only the two base orientations have to be fixed by the symmetry. -/
+theorem edge_flip_vanishes (c : G → E → A)
+    (hc : ∀ g h e, c (g * h) e = c g (h • e) + c h e)
+    (e₀ e₁ : E) (hst : ∀ g : G, g • e₀ = e₀ → c g e₀ = 0)
+    (J : E → E) (Jg : G → G) (hJ₀ : J e₀ = e₀) (hJ₁ : J e₁ = e₁)
+    (hJg : ∀ (g : G) e, J (g • e) = Jg g • J e)
+    (hJc : ∀ g e, c (Jg g) (J e) = -c g e)
+    (hA : ∀ x : A, -x = x → x = 0) :
+    ∀ g : G, g • e₀ = e₁ → c g e₀ = 0 := by
+  intro g hg
+  have he : Jg g • J e₀ = g • e₀ := by rw [← hJg, hg, hJ₁]
+  rw [hJ₀] at he
+  apply hA
+  rw [← hJc, hJ₀]
+  exact edge_value_well_defined c hc e₀ hst he
+
+/-- A transporter to the reversed edge contributes with opposite sign.
+The hypothesis on flips is vacuous for an action preserving vertex types. -/
+theorem reversed_edge_value (c : G → E → A)
+    (hc : ∀ g h e, c (g * h) e = c g (h • e) + c h e)
+    (rev : E → E) (heq : ∀ (g : G) e, rev (g • e) = g • rev e)
+    (hrev : ∀ g e, c g (rev e) = -c g e)
+    (e₀ : E) (hflip : ∀ g : G, g • e₀ = rev e₀ → c g e₀ = 0)
+    {g h : G} (he : g • e₀ = rev (h • e₀)) :
+    c g e₀ = -c h e₀ := by
+  have hs : (h⁻¹ * g) • e₀ = rev e₀ := by rw [mul_smul, he, heq, inv_smul_smul]
+  have h' := hc h (h⁻¹ * g) e₀
+  rwa [mul_inv_cancel_left, hs, hflip _ hs, add_zero, hrev] at h'
+
+/-- There is a unique normalized antisymmetric potential whose right
+coboundary is the given cocycle. Both orientations of an edge are allowed. -/
+theorem edge_potential_existsUnique (c : G → E → A)
+    (hc : ∀ g h e, c (g * h) e = c g (h • e) + c h e)
+    (rev : E → E) (hr : Function.Involutive rev)
+    (heq : ∀ (g : G) e, rev (g • e) = g • rev e)
+    (hrev : ∀ g e, c g (rev e) = -c g e)
+    (e₀ : E) (hst : ∀ g : G, g • e₀ = e₀ → c g e₀ = 0)
+    (hflip : ∀ g : G, g • e₀ = rev e₀ → c g e₀ = 0)
+    (hcover : ∀ e : E, ∃ g : G, g • e₀ = e ∨ g • e₀ = rev e) :
+    ∃! f : E → A, f e₀ = 0 ∧ (∀ e, f (rev e) = -f e) ∧
+        ∀ g : G, ∀ e, c g e = f (g • e) - f e := by
+  choose r h using (fun e => hcover e)
+  classical
+  let f (e : E) := if r e • e₀ = e then c (r e) e₀ else -c (r e) e₀
+  have pos (g : G) : f (g • e₀) = c g e₀ := by
+    unfold f
+    split
+    · exact edge_value_well_defined c hc e₀ hst ‹_›
+    · have h' := reversed_edge_value c hc rev heq hrev e₀ hflip ((h (g • e₀)).resolve_left ‹_›)
+      rw [h', neg_neg]
+  have neg (g : G) : f (rev (g • e₀)) = -c g e₀ := by
+    unfold f
+    split
+    · exact reversed_edge_value c hc rev heq hrev e₀ hflip ‹_›
+    · have h' := (h (rev (g • e₀))).resolve_left ‹_›
+      rw [hr] at h'
+      rw [edge_value_well_defined c hc e₀ hst h']
+  have zero : f e₀ = 0 := by
+    simpa only [one_smul, hst 1 (one_smul G e₀)] using pos 1
+  refine ⟨f, ⟨zero, ?_, ?_⟩, ?_⟩
+  · intro e
+    obtain ⟨g, hg | hg⟩ := hcover e
+    · rw [← hg, neg, pos]
+    · rw [← hg, pos, show e = rev (g • e₀) from (by rw [hg, hr]), neg, neg_neg]
+  · intro g e
+    obtain ⟨k, hk | hk⟩ := hcover e
+    · rw [← hk, ← mul_smul, pos, pos, hc, add_sub_cancel_right]
+    · rw [show e = rev (k • e₀) from (by rw [hk, hr]), hrev, ← heq, ← mul_smul, neg, neg, hc]
+      abel
+  · rintro u ⟨hu, hr', hd⟩
+    have hu' (g : G) : u (g • e₀) = c g e₀ := by rw [hd, hu, sub_zero]
+    funext e
+    obtain ⟨g, hg | hg⟩ := hcover e
+    · rw [← hg, hu', pos]
+    · rw [show e = rev (g • e₀) from (by rw [hg, hr]), hr', hu', neg]
+
+/-- Oddness at the base edge propagates to the normalized potential through
+the conjugating symmetry, also on the opposite orientation. -/
+theorem edge_potential_odd (c : G → E → A) (f : E → A)
+    (hd : ∀ (g : G) e, c g e = f (g • e) - f e)
+    (rev : E → E) (hr : Function.Involutive rev)
+    (hf : ∀ e, f (rev e) = -f e) (e₀ : E) (hf₀ : f e₀ = 0)
+    (hcover : ∀ e : E, ∃ g : G, g • e₀ = e ∨ g • e₀ = rev e)
+    (J : E → E) (Jg : G → G) (hJ₀ : J e₀ = e₀)
+    (hJr : ∀ e, J (rev e) = rev (J e))
+    (hJg : ∀ (g : G) e, J (g • e) = Jg g • J e)
+    (hJc : ∀ g e, c (Jg g) (J e) = -c g e) :
+    ∀ e, f (J e) = -f e := by
+  have pos (g : G) : f (J (g • e₀)) = -f (g • e₀) := by
+    have h := hJc g e₀
+    rw [hd, hd, ← hJg, hJ₀, hf₀, sub_zero, sub_zero] at h
+    exact h
+  intro e
+  obtain ⟨g, hg | hg⟩ := hcover e
+  · rw [← hg, pos]
+  · rw [show e = rev (g • e₀) from (by rw [hg, hr]), hJr, hf, hf, pos]
+
+/-- At each vertex the potential has zero outgoing sum. It suffices that
+each vertex orbit contain one vertex whose outgoing edges are permuted
+by the odd symmetry. In particular there may be two vertex orbits. -/
+theorem edge_potential_harmonic {V I : Type*} [MulAction G V] [Fintype I]
+    (c : G → E → A) (f : E → A)
+    (hd : ∀ (g : G) e, c g e = f (g • e) - f e)
+    (out : V → I → E)
+    (hperm : ∀ (g : G) v, ∃ π : I ≃ I, ∀ i, g • out v i = out (g • v) (π i))
+    (hc : ∀ (g : G) v, ∑ i, c g (out v i) = 0)
+    (J : E → E) (hodd : ∀ e, f (J e) = -f e)
+    (hbase : ∀ v : V, ∃ (g : G) (u : V) (π : I ≃ I), g • u = v ∧
+        ∀ i, J (out u i) = out u (π i))
+    (hA : ∀ x : A, -x = x → x = 0) :
+    ∀ v, ∑ i, f (out v i) = 0 := by
+  intro v
+  obtain ⟨g, u, π, rfl, hJ⟩ := hbase v
+  have hu : ∑ i, f (out u i) = 0 := by
+    apply hA
+    rw [← Finset.sum_neg_distrib]
+    simp_rw [← hodd, hJ]
+    exact Equiv.sum_comp π (fun i => f (out u i))
+  obtain ⟨σ, hσ⟩ := hperm g u
+  have h := hc g u
+  simp_rw [hd, hσ] at h
+  rw [Finset.sum_sub_distrib, hu, sub_zero] at h
+  exact (Equiv.sum_comp σ (fun i => f (out (g • u) i))).symm.trans h
+
+end EdgePotential
 
 end Paper9

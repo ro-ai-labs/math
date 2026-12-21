@@ -1,5 +1,4 @@
-"""Generate SHA-256-certified JSON audit for Paper 10 (First-Order Weight-(2+eps) Overconvergent
-Eisenstein Sczech Cocycles, Bruhat-Tits Measure Comparison, and Unprojected Gross-Stark p-Units)."""
+"""Reproduce the data for Paper 10, Recovering Gross–Stark Units from a Weight Derivative."""
 from __future__ import annotations
 
 import argparse
@@ -78,16 +77,32 @@ def main() -> None:
         f"D=905 complementary D_16 unit ({d905c['matched_classes_count']}/{d905c['total_classes_in_field']} classes, lc=27), "
         f"{tot['oriented_classes_certified']}/96 denominator-compensated classes ({tot['half_integral_v0_classes']} with odd 2v_0), "
         f"Artin {tot['artin_exact_closures']}/96 closures + {tot['artin_fresh_frobenius_witnesses']}/96 fresh Frob + {tot['artin_group_compositions']}/640 comp, "
-        f"{tot['literal_farey_conjugation_checks']}/70 literal Farey + "
+        f"original normalization {tot['literal_farey_conjugation_checks']}/70 literal Farey + "
         f"{tot['gamma0_2_literal_checks']}/32 literal ({tot['gamma0_2_mod_teich_checks']}/32 mod mu) Gamma_0(2) + "
         f"{tot['sigma_infty_literal_pairs']}/48 literal ({tot['sigma_infty_mod_teich_pairs']}/48 mod mu) sigma_infty pairs in {elapsed:.2f}s"
     )
+
+    entries = report["act3_all_16_unprojected_entries"]
+    if report["ranks"] != {"projected": 20, "norm": 28, "full": 48}:
+        raise ValueError("Unexpected Frobenius ranks")
+    if not all(e["saturation"]["normalized_products_verified"] == e["h_plus"] for e in entries):
+        raise ValueError("Incomplete norm products")
+    checks = [e["corrected_norm_checks"] for e in entries]
+    counts = tuple(sum(c[key] for c in checks) for key in
+                   ("seed_formula", "direct_residues", "change_of_representative", "inversion"))
+    if counts != (96, 96, 32, 48):
+        raise ValueError(f"Incomplete checks of corrected norms: {counts}")
+    print("[Paper 10] Ranks 20 + 28 = 48. Verified 96 corrected products, "
+          "32 changes of representative and 48 inverse pairs.")
 
     payload = json.dumps(report, indent=2, sort_keys=True) + "\n"
     digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
     out_path = ROOT / "python" / "results" / "weight_deformed_gross_stark_audit.json"
     sha_manifest = ROOT / "python" / "results" / "SHA256SUMS"
 
+    if (args.prec3, args.prec5, args.prec7) != (28, 22, 18):
+        print(f"Custom precision run (sha256={digest}). The reference file is unchanged.")
+        return
     if args.dry_run:
         if not out_path.exists():
             raise FileNotFoundError(f"Missing certified JSON at {out_path}")

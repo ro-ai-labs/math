@@ -1,0 +1,207 @@
+\subsection{The full odd Mordell--Weil group at discriminant 469}\label{sec:sat469}
+
+Keep the notation of Theorem~\ref{thm:orbit-lifts} at $D=469$.
+Write $F=\Q(t_1)$, where $t_i^3-t_i^2-5t_i+4=0$, so $N$ is its
+normal closure and $H=N(\sqrt{-7})$. The twist of $E=E_{11a1}$ by
+$-7$ has the model
+\[
+ E'\colon Y^2+7Y=X^3+7X^2-490X+6762 .
+\]
+The identification with $E$ has $x=-X/7$ and
+$2y+1=\sqrt{-7}(2Y+7)/49$. On $E'$ put
+\[
+ S=(42,266),\qquad
+ R_i=(-33t_i^2+11t_i+163,\ 396t_i^2-132t_i-2033).
+\]
+These $R_i$ correspond to the earlier lifts with the displayed choice
+of sign. In particular $R_1+R_2+R_3=O$.
+
+\begin{theorem}\label{thm:sat469}
+The $2$-Selmer group of $E'/F$ has dimension two over $\F_2$, and
+the Tate--Shafarevich group has trivial $2$-primary part. Integrally,
+\[
+ E'(F)=\Z S\oplus\Z R_1,\qquad
+ E(H)^{\iota=-1}\simeq E'(N)=\Z S\oplus\Z R_1\oplus\Z R_2 .
+\]
+Thus the full odd trace-zero subgroup for $H/KB$ is the plane
+$\Z R_1\oplus\Z R_2$. Its subgroup fixed by $\rho$ is $\Z R_1$.
+\end{theorem}
+
+\begin{proof}
+We give the finite checks in \path{verify_469.py}.
+First $E(H)_{\rm tors}=E(\Q)_{\rm tors}\simeq\Z/5\Z$. The primes
+$149,389$ split completely in $H$ and the reduction orders are
+$160,405$, respectively. Prime-to-residue-characteristic reduction
+and the rational point $(5,5)$ of order five give the assertion.
+Consequently $E'(N)$ is torsion-free.
+
+\emph{The descent algebra.}
+Let $C=\Q(z)$ with $z^3-z^2+z+1=0$ and $L=FC$.
+Then $r=3z^2-7z+4$ satisfies $r^3-2r^2-40r-158=0$, so $r/2$
+is an abscissa of nontrivial $2$-torsion on $E$. The defining
+polynomials of $F,C$ have discriminants $469,-44$. The second
+becomes Eisenstein at two after translation by one. Both power
+bases are integral bases. The discriminants are coprime, so the
+products $t_1^i z^j$ for $0\le i,j\le2$ form an integral basis
+of $L$, of signature $(3,3)$ and discriminant $(-44\cdot469)^3$.
+
+Both $C$ and $L$ have class number one. The Minkowski bounds are
+less than $2$ and $6000$ respectively. For $L$ the script checks
+all $763$ prime ideals $\mathfrak q$ of norm $m\le6000$. At each
+rational prime $q$ it selects $a$ from $t_1+z,\,t_1+2z,\,t_1^2+z+t_1z$
+whose power basis has index prime to $q$. Factoring the characteristic
+polynomial modulo $q$ gives the ideals $(q,f(a))$ and their norms.
+For each it finds $0\ne b\in\mathfrak q$ with
+$|\Norm_{L/\Q} b|<m^2$. Except for four explicit generators these
+elements are found by lattice reduction, then tested by exact
+determinants. Since $(b)/\mathfrak q$ is integral of norm less
+than $m$, induction proves principality.
+
+\emph{Local restrictions.}
+Use the cubic Kummer map of~\cite[Section~1]{BSPT}.
+For a twist by $d$, write $x$ for the original abscissa.
+The monic cubic model has abscissa $dx$, so the Kummer map is
+$d(x-r/2)$ modulo squares, with square relative norm. We use
+$(d,\text{base field})=(-7,F),(-67,\Q)$, with descent fields $L,C$
+respectively. At each finite place one can represent a local Kummer
+class away from the finite set of points of order dividing two, by
+translation by a double.
+
+At odd places away from $11d$, valuations are even. Indeed, after
+an integral unit scaling the cubic has distinct roots modulo the
+place, and at most one linear factor can have positive valuation.
+A negative valuation of the abscissa is even by the monic equation.
+At eleven the polynomial of $r$ reduces to $(X+7)(X+1)^2$.
+The simple root lifts by Hensel's lemma. Since $\disc(C)=-44$
+has valuation one, the remaining quadratic factor is ramified.
+Both local factors have residue degree one, also after the unramified
+base extension. At most one valuation can be positive,
+so square norm again forces even valuations. At two there is just
+one totally ramified cubic above each base place, and at $67$ for
+$d=-67$ the cubic is inert. Square norm suffices in both cases.
+
+For $d=-7$ there are two places of $F$ above seven. At the ramified
+one $d$ has valuation two, so removing a square reduces to the unit
+case. At the other, given by $t_1\equiv3\bmod7$, there are factors
+of degrees one and two. The linear valuation is even, leaving just
+one possible odd valuation in $L$, at the norm-$49$ prime
+$(7,t_1-3,z^2+z+3)$.
+
+All real components must be positive, by square norm.
+At two write $z=1+\eta$ modulo $(2,\eta^2)$, where $\eta=z-1$ and
+$r\equiv\eta$ in this quotient. For a representative that is a unit
+above two write its reduction as $a+b\eta$. The map
+\[
+   a+b\eta\longmapsto b/a\in \cO_F/2\cO_F
+\]
+is additive on products and kills squares. For base $\Q$ use $\F_2$
+in place of $\cO_F/2\cO_F$. This map kills all local Kummer classes.
+Indeed the twist splits after an unramified extension with residue
+field $\F_2$ or $\F_4$, and $E$ has five points over either field.
+Multiplying by five does not change the square class and puts a
+representative in the kernel of reduction. For a nonidentity point
+there $v_2(x)$ is even and at most $-2$, so
+\[
+ d(x-r/2)=dx\bigl(1-r/(2x)\bigr)
+\]
+has zero linear part after removing a square power of two. The second
+factor is one modulo two and the first is a base scalar. The test
+descends because unramified residue extension is injective.
+
+\emph{The square-class calculation.}
+By Dirichlet's unit theorem there are six unit classes modulo squares
+in the sense of $\F_2$-dimension for $L$. The first six entries of
+\texttt{CLASSES} in the script have absolute norm one and independent
+quadratic residue vectors at the six degree-one primes
+\[
+  (q,t_1,z)=(11,6,3),(11,6,6),(17,14,6),(19,11,16),(47,22,11),(53,32,4).
+\]
+The seventh generates the norm-$49$ prime. Class number one and
+the parity conditions therefore give seven possible generators.
+On these the three real sign bits, in increasing order of $t_1$,
+followed by the coefficients of $b/a$ in the basis $1,t_1,t_1^2$,
+give the matrix
+\[
+ \begin{pmatrix}
+ 1&1&0&0&0&1&1\\
+ 1&1&0&1&0&0&0\\
+ 1&1&1&1&0&1&0\\
+ 0&1&0&0&0&0&1\\
+ 0&0&0&0&1&1&0\\
+ 0&0&0&0&0&0&0
+ \end{pmatrix}
+\]
+of rank five. For $C$ the first two units $-1,-1+z-z^2$ suffice,
+since their sign and linear part already have rank two.
+Thus the $2$-Selmer dimensions are at most two and zero respectively.
+The points $S,R_1$ are independent by trace and torsion-freeness.
+The Kummer exact sequence now gives the Selmer and
+Tate--Shafarevich assertions. Also $E^{(-67)}(\Q)=0$ since
+this twist embeds in $E'(N)$ and has rank zero. Hence
+$E'(K)=E'(\Q)$ by taking differences under $\Gal(K/\Q)$.
+
+\emph{Primitivity.}
+Write $h_x$ for the absolute logarithmic height of $x$ and
+$\lambda(P)=\lim_{n\to\infty}4^{-n}h_x(2^n P)$ for twice the
+canonical height. Duplication on the original abscissa uses
+\[
+ f=x^4+20x^2+158x+21,\qquad g=4x^3-4x^2-40x-79 .
+\]
+Over the reals $\max(|f|,|g|)/\max(1,|x|)^4$ lies between $1/8$
+and $200$. For the lower bound use $f$ for $x\ge0$ or $x\le-8$.
+For $x=-a$ with $0\le a\le4$ use
+$-g=(a-3/2)^2(4a+16)+43-a$, and for $4\le a\le8$ use
+$-g\ge 4a^3-40a\ge 3a^3/2$.
+There is no cancellation in primitive local coordinates away from
+eleven, since the homogeneous resultant is $11^{10}$.
+For $Q\in E'(F)$ of infinite order, $5Q$ reduces to the identity
+at every dyadic place. At eleven the twist splits, the completions
+are unramified, and the split multiplicative component group has
+order five. Thus $5Q$ and its successive doubles have nonsingular
+reduction there, excluding the common zero $x=5\bmod11$.
+Summing the duplication bounds gives
+\[
+ 25\lambda(Q)=\lambda(5Q)\ge 2\log2-\tfrac13\log8=\log2,
+ \qquad
+ \lambda(P)\le h_x(P)+\tfrac13\log200 .
+\]
+Here the first term $2\log2$ comes from the denominator at all
+places above two. Since $x(S)=-6$ and $x(R_1)$ has polynomial
+$7x^3+137x^2-322x-28$, the Mahler measure bound gives
+$h_x(P)\le(\log494)/3$ for either point. If $P=nQ$ then
+$n^2\le25\log(494\cdot200)/(3\log2)<144$.
+
+The following entries give a good prime $q$, the residue of $t_1$
+when needed, and the reduction group order $m$. In each entry
+$[m/l]P\ne O$ on reduction, excluding divisibility by $l$ in
+$E'(F)$ for $R_1$ and in $E'(\Q)$ for $S$.
+\[
+\begin{array}{c|ccccc}
+ l&2&3&5&7&11\\ \hline
+ R_1&(17,14,16)&(79,5,90)&(19,11,20)&(89,29,105)&(103,8,88)\\
+ S&(19,20)&(13,18)&(19,20)&(5,7)&(103,88)
+\end{array}
+\]
+Hence $S$ generates $E'(\Q)$ and $R_1$ generates the kernel of
+$\Tr_{F/\Q}$ on $E'(F)$.
+
+\emph{The integral lattice.}
+For each $Q\in E'(F)$, subtracting its trace from $3Q$ gives a
+trace-zero point. The only possible index is therefore a power of
+three. We check saturation at three already over $N$. The prime
+$107$ splits completely, with the three roots $22,42,44$.
+After reduction and multiplication by $30$ the point $S$ gives
+$A=(38,36)$ of order three and the three $R_i$ give $A,O,-A$
+in the indicated order. All permutations occur by conjugation.
+If $aS+\sum b_iR_i$ is divisible by three, multiplication by $30$
+kills every reduction since the group has order $90$.
+Comparing permutations shows all $b_i$ are equal modulo three
+and $3\mid a$. The sole relation $\sum R_i=O$ now proves
+saturation at three and the assertion over $F$.
+
+Finally let $\rho_i$ transpose the two roots other than $t_i$.
+For $Q\in E'(N)$ each $(1+\rho_i)Q$ belongs to $\Z S+\Z R_i$,
+while $\sum_i\rho_i Q$ is fixed by the three-cycle and hence lies
+in $E'(K)=\Z S$. Subtraction places $3Q$ in the asserted lattice.
+Saturation at three and torsion-freeness finish the proof.
+\end{proof}

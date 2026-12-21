@@ -423,7 +423,9 @@ def eval_theta_with_pre(
 def enclose_mono_window(
     r: int, d: int, k: int, n_iv: int,
     tab_l2: Tuple[int, ...], tab_e2: Tuple[int, ...],
-    t_subset: Tuple[Tuple[int, int], ...] = T_FAST
+    t_subset: Tuple[Tuple[int, int], ...] = T_FAST,
+    half_win: int = 6,
+    early_stop: bool = False,
 ) -> int:
     a_min_n = max(0, r * 1000 - 1)
     a_min_d = 1000 * d
@@ -444,8 +446,8 @@ def enclose_mono_window(
             kp_m1 = pow(k, m - 1)
             for it, (p_t, q_t) in enumerate(t_subset):
                 ap = peak_a_index(h, sp, r, p_t, q_t)
-                a0 = max(r - 1, ap - 6)
-                a1 = min(sp, ap + 6)
+                a0 = max(r - 1, ap - half_win)
+                a1 = min(sp, ap + half_win)
                 S_win = 0
                 for a in range(a0, a1 + 1):
                     S_win += math.comb(h, a) * kp_m1 * math.comb(m - r, m - 1 - a) * pow(p_t, a) * pow(q_t, h - a)
@@ -482,8 +484,10 @@ def enclose_mono_window(
                     val_sc = -((-val_sc) >> (-fl))
                 d_tab[(h, f)] = val_sc
 
+        sc_heur = min(sc_hi, max(sc_lo, r + r // 10))
+        sc_order = [sc_heur] + [s for s in range(sc_lo, sc_hi + 1) if s != sc_heur]
         best_sc = r * SCALE + SCALE
-        for s_cut in range(sc_lo, sc_hi + 1):
+        for s_cut in sc_order:
             h_min = s_cut + 1
             E: Dict[int, int] = {}
             S: Dict[int, int] = {H + 1: 0}
@@ -516,6 +520,8 @@ def enclose_mono_window(
                         tot_max = base + rem
             if tot_max < best_sc:
                 best_sc = tot_max
+            if early_stop and best_sc < r * SCALE:
+                break
         if best_sc > worst:
             worst = best_sc
         if worst >= r * SCALE:
@@ -1159,13 +1165,22 @@ def _worker_small_cell(args: Tuple[int, int, int]) -> Dict[str, object]:
     }
 
 
-def _worker_all_r(r: int) -> Tuple[int, int, int]:
-    d = (11 * r) // 5
-    w = r * SCALE
-    for niv in (8, 12):
-        w = enclose_mono_window(r, d, 2, niv, _G_L2, _G_E2)
-        if w < r * SCALE:
-            break
+def _worker_all_r_pair(args: Tuple[int, int]) -> Tuple[int, int, int]:
+    r, d = args
+    w = enclose_mono_window(r, d, 2, 2, _G_L2, _G_E2, ((1, 5), (1, 2), (1, 1)), half_win=2, early_stop=True)
+    if w >= r * SCALE:
+        for niv in (4, 8, 12):
+            w = enclose_mono_window(r, d, 2, niv, _G_L2, _G_E2, T_FAST, half_win=6, early_stop=True)
+            if w < r * SCALE:
+                break
+    if w >= r * SCALE:
+        w = enclose_mono_window(r, d, 2, 16, _G_L2, _G_E2, T_RATS, half_win=6, early_stop=True)
+    if w >= r * SCALE:
+        pre_d = precompute_log2_S_full(r, d, 2, _G_L2, T_RATS)
+        for niv in (16, 24, 32):
+            w = eval_theta_with_pre(r, d, 2, niv, pre_d, _G_L2, _G_E2, T_RATS)
+            if w < r * SCALE:
+                break
     must(w < r * SCALE, f"11r/5 failed at r={r}, d={d}: {fmt_scaled(w)}")
     return r, d, w
 
@@ -1195,13 +1210,29 @@ def run_all() -> None:
     with ProcessPoolExecutor(max_workers=n_workers, initializer=_init_worker, initargs=(tab_l2, tab_e2)) as pool:
         small_certs = list(pool.map(_worker_small_cell, cell_tasks))
 
-    # Stage 2: All-r squarefree (k=2, d <= floor(11*r/5)) finite range 11 <= r <= 149 + box majorant r >= 150
-    print("Stage 2: Certifying all-r squarefree finite ranks r=11..149 (11r/5) & r>=150 box majorant...", flush=True)
-    all_r_finite: List[Dict[str, object]] = []
+    # Stage 2: All-r squarefree (k=2, 2r+1 <= d <= floor(11*r/5)) exhaustive finite range 11 <= r <= 149 + box majorant r >= 150
+    print("Stage 2: Certifying all-r squarefree finite ranks r=11..149 (all 2r+1 <= d <= floor(11r/5)) & r>=150 box majorant...", flush=True)
+    all_r_pairs = [(r, d) for r in range(11, 150) for d in range(2 * r + 1, (11 * r) // 5 + 1)]
+    all_r_total_degrees = len(all_r_pairs)
+    all_r_by_r: Dict[int, Dict[str, int]] = {}
     with ProcessPoolExecutor(max_workers=n_workers, initializer=_init_worker, initargs=(tab_l2, tab_e2)) as pool:
-        for r, d, w in pool.map(_worker_all_r, range(11, 150)):
-            if r in (11, 20, 40, 60, 80, 100, 120, 149):
-                all_r_finite.append({"r": r, "d": d, "theta_upper": fmt_scaled(w)})
+        for r, d, w in pool.map(_worker_all_r_pair, all_r_pairs, chunksize=8):
+            st = all_r_by_r.setdefault(r, {"checked": 0, "w_top": 0, "worst_w": 0})
+            st["checked"] += 1
+            if w > st["worst_w"]:
+                st["worst_w"] = w
+            if d == (11 * r) // 5:
+                st["w_top"] = w
+    all_r_finite: List[Dict[str, object]] = []
+    for r in (11, 20, 40, 60, 80, 100, 120, 149):
+        st = all_r_by_r[r]
+        all_r_finite.append({
+            "r": r,
+            "d": (11 * r) // 5,
+            "checked_degrees": st["checked"],
+            "theta_upper": fmt_scaled(st["w_top"]),
+            "worst_theta_upper": fmt_scaled(st["worst_w"]),
+        })
 
     box_cert = certify_all_r_box_majorant()
 
@@ -1312,6 +1343,7 @@ def run_all() -> None:
         "all_r_squarefree": {
             "c2": "11/5",
             "finite_r_range": [11, 149],
+            "finite_exhaustive_degrees": all_r_total_degrees,
             "finite_samples": all_r_finite,
             "box_majorant_r_ge_150": box_cert,
         },

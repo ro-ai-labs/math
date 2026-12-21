@@ -1,0 +1,223 @@
+\subsubsection*{A test over a smaller field for arbitrary class groups}
+
+What replaces the rational trace when the class number has
+several prime factors? A rational trace alone sees only the
+trivial character of the prime-to-$\lambda$ part. We give an
+equivalent test for the integral orbit basis using points over a
+field of degree equal to that prime-to-$\lambda$ part. In
+particular, when $H=3\lambda^a$ the test uses two points over
+a cubic field, independently of $a$.
+
+\begin{theorem}[Independence over a reflection field]\label{thm:heegner-reflection}
+Keep $E,p,K,L=H_K$ and $W_p=+1$ as above. Let $\lambda\ge5$
+be a prime distinct from $p$ with $E[\lambda]$ irreducible
+over $\Q$. Allow $C$ to have arbitrary order $H$.
+Let $S$ be its Sylow $\lambda$-subgroup, $D=C/S$, $d=|D|$,
+$F_0=(L^S)^c$, and put $R_a=\sum_{A\bmod S=a}Q_A$.
+The following are equivalent.
+\begin{enumerate}
+\item[(i)] The $(d+1)/2$ points
+\[
+ R_1,\qquad R_a+R_{a^{-1}}\quad
+           (a\ne1,\ \text{one per inverse pair})
+\]
+are independent in $E(F_0)/\lambda E(F_0)$.
+\item[(ii)] The $H$ points $Q_A$ are independent in $E(L)/\lambda E(L)$.
+\item[(iii)] The $Q_A$ form a $\Z_\lambda$-basis of $E(L)\otimes\Z_\lambda$.
+\end{enumerate}
+If these conditions hold, all the conclusions of
+Theorem~\ref{thm:heegner-control} hold for $E/L$ and its subfields.
+All ideal class characters give simple central zeros over $K$,
+and the simultaneous nonvanishing conclusions of
+Corollary~\ref{cor:hilbert359} apply if $H>1$.
+\end{theorem}
+
+\begin{proof}
+\emph{Recovering the orbit.}
+Write $k=\F_\lambda$ and $V=E[\lambda]$. By semistability and
+irreducibility the image is $\GL_2(k)$, by Serre's theorem
+as stated in
+\href{https://www.williamstein.org/edu/Fall2003/252/references/ribet-stein-serre/ribet-stein.pdf#page=16}
+{Ribet--Stein, Proposition~1.1}. As in
+Theorem~\ref{thm:inert-raising}, $L$ is disjoint from $\Q(V)$.
+In particular $E(L)[\lambda]=0$ and divisibility in $L$ of
+a point defined over any subfield descends to that subfield by
+uniqueness. This proves (iii)$\Rightarrow$(ii)$\Rightarrow$(i).
+
+Suppose (i) holds. A nonzero kernel of $k[C]\to E(L)/\lambda E(L)$
+would have a nonzero $S$-fixed part by orbit counting. This part
+is stable under $D$ and $c$, and lies in the copy of $k[D]$ formed
+by the $S$-coset sums. By (i) its $c$-fixed space vanishes, so
+$c$ acts as $-1$. The relation $cac=a^{-1}$ now gives $a^2=1$
+as an operator for every $a\in D$. Oddness forces trivial
+$D$-action. But the $D$-invariants in $k[D]$ are fixed by $c$,
+a contradiction. This proves (ii). The argument on the
+group algebra is formalized in \path{HeegnerReflection.lean}.
+
+All characteristic-zero character sums are therefore nontorsion,
+giving the simple zeros and the nonvanishing at inert primes as in
+Corollary~\ref{cor:hilbert359}. Also $P$ is indivisible by
+$\lambda$. The rational and local arguments of
+Theorem~\ref{thm:heegner-control} up to fixed-space descent
+use only these facts and $E(L)[\lambda]=0$. Thus for
+$W=\operatorname{Sel}_\lambda(E/L)$ we have
+\[
+                   W^C=kP,\qquad
+                   M=\sum_{A\in C} k Q_A\simeq k[C]\ \subseteq W ,
+\]
+where the points denote their Kummer images.
+
+\emph{A potential extra class.}
+The submodule $M$ has a complement stable under $C$ and $c$,
+even if $\lambda\mid H$. Extend the coefficient of $Q_1$ on $M$
+to a linear functional $b$ on $W$ and average it under $c$.
+Then $w\mapsto\sum_A b(A^{-1}w)Q_A$ is an equivariant retraction.
+Its kernel has no $C$-fixed vectors. If nonzero it contains
+$0\ne y$ with $cy=-y$, since otherwise $c$ would act trivially
+and inversion would again force trivial $C$-action.
+
+We exclude $y$ with a single auxiliary prime in Kolyvagin's method.
+For the underlying construction see
+\href{https://www.math.mcgill.ca/darmon/pub/Articles/Research/04.Kolyvagin-descent/paper.pdf#page=5}
+{Bertolini--Darmon, \S3} and
+\href{https://webusers.imj-prg.fr/~jan.nekovar/pu/euler.pdf#page=29}
+{Nekov\'a\v r, \S\S5.9--5.16 and Lemma~5.21}.
+We give the local calculation since the
+conductor prime is ramified in $K$, and we use the whole orbit
+without any division by $H$.
+
+\emph{Choosing the prime.}
+Over $L(V)$ the simultaneous restrictions of the classes of $W$
+give a Galois group
+\[
+             \operatorname{Gal}(B/L(V))=\operatorname{Hom}_k(W,V),
+\]
+where $B$ is cut out by their common kernel. Indeed restriction
+is injective on cohomology since $-I$ kills $H^1(\GL_2(k),V)$.
+The image is a $\GL_2(k)$-submodule of a sum of copies of $V$.
+As in Theorem~\ref{thm:inert-density}, a proper image would give a
+scalar relation between independent classes. The field $B$ is
+Galois over $\Q$ by stability of $W$. Write $J$ for the action
+of complex conjugation on $V$ and choose nonzero vectors
+$v_+,v_-$ on its two sign lines. There is a $c$-equivariant map
+$b_0:W\to V$ taking $Q_1$ to $v_+$, the other $Q_A$ to zero
+and $y$ to $v_-$. Extend from their span and average under $c$.
+
+In $\operatorname{Gal}(B/\Q)$ let $g=\tau c$, using an actual
+complex conjugation and $\tau$ corresponding to $b_0/2$.
+Then $g^2$ corresponds to $b_0$ since conjugation acts on maps
+by $b\mapsto Jbc$. Choose by Chebotarev a prime $q\nmid 6p\lambda$
+with arithmetic Frobenius $g$ at a chosen place. It is inert in
+$K$, with $q+1\equiv a_q(E)\equiv0\bmod\lambda$, and the prime
+of $K$ splits completely in $L$. At the chosen place $w$ of $L$
+the unramified localizations evaluated on Frobenius are
+\[
+ Q_1\longmapsto v_+,\qquad
+ Q_A\longmapsto0\ (A\ne1),\qquad y\longmapsto v_- .
+\]
+Indeed the residue field is $\F_{q^2}$ and $g^2$ acts trivially
+on $V$. At all other places over $q$ the localization of $Q_1$
+vanishes, by conjugating by $C$.
+
+\emph{A class supported at one place.}
+Write $L_q$ for the ring class field of conductor $q$.
+Over $L$ it is cyclic of order $q+1$, totally ramified at
+each prime over $q$ and unramified elsewhere. This follows from
+the local unit quotient $\F_{q^2}^\times/\F_q^\times$, since
+$\cO_K^\times=\{\pm1\}$. Let $Z\in E(L_q)$ be the image, with
+base cusp $\infty$, of a pair obtained from $x_1$ by a cyclic
+$q$-isogeny. By complex multiplication, as in
+\href{https://webusers.imj-prg.fr/~jan.nekovar/pu/euler.pdf#page=23}
+{Nekov\'a\v r, Propositions~4.6, 4.8 and 4.9},
+\[
+ \operatorname{Tr}_{L_q/L} Z=a_q(E)Q_1,\qquad
+           \widetilde Z=\Phi\widetilde Q_1\quad\text{above }q ,
+\]
+where $\Phi$ is $q$-power Frobenius on the reduced curve.
+Indeed the $q+1$ lines in $\cO_K/q$ are permuted simply
+transitively by this unit quotient, all giving conductor $q$.
+The prime-to-$q$ level structure is transported by each isogeny,
+including the unique CM subgroup at $p$. This gives the full
+$T_q$-correspondence and $T_q[\infty]=(q+1)[\infty]$.
+In supersingular reduction every degree-$q$ quotient is relative
+Frobenius up to isomorphism, with the transported $p$-subgroup.
+
+Send a generator $\sigma$ of $\operatorname{Gal}(L_q/L)$ to
+\[
+                    U=\frac{q+1}{\lambda}Z-
+                            \frac{a_q(E)}{\lambda}Q_1 .
+\]
+This defines a cocycle $u$ since $U$ has trace zero. With
+$D_q=\sum_{i=1}^{q} i\sigma^i$ we have
+$\lambda U=(\sigma-1)D_q Z$. After inflation let
+$z(\gamma)=u(\gamma)-(\gamma-1)T$, where $\lambda T=D_q Z$.
+It is a cocycle with values in $V$. At every place away from $q$
+its class belongs to the local Kummer image. In fact its image
+in the local Weil--Ch\^atelet group dies over $L_q$, and at good
+primes the extension is unramified. At $p$ its local degree
+divides two since the ramified ideal of the order of conductor $q$
+squares to $(p)$. Use restriction and corestriction there.
+
+At a place over $q$ take a tame inertia generator mapping to
+$\sigma$. On reduction the term $(\gamma-1)T$ vanishes for
+inertia. Let $\lambda R=Q_1$. With $a=a_q(E)$, the inertia
+value of $z$, identified by reduction on $V$, is
+\[
+  ((q+1)\Phi-a)\widetilde R
+       =-(\Phi-a)(\Phi^2-1)\widetilde R .
+\]
+This follows from $\Phi^2-a\Phi+q=0$. The vector
+$(\Phi^2-1)\widetilde R$ is exactly the unramified Kummer
+evaluation of $Q_1$. Thus $z$ is unramified at all places
+over $q$ except $w$, where its inertia value is $-Jv_+=-v_+$.
+
+The global sum of local Tate pairings of $z$ with $y$ is zero by
+reciprocity. Away from $w$ both classes are in the local Kummer
+images, which are self-annihilating. At good primes above $q$
+these images are precisely the unramified classes. At $w$, the
+unramified value $v_-$ pairs nontrivially with the inertia value
+$-v_+$ by the Weil pairing. Indeed $V$ and $\mu_\lambda$ are
+constant locally, and under the tame residue map the cup product
+of an unramified class and a second class evaluates the first on
+Frobenius and the second on a tame generator, up to a nonzero
+scalar. This contradicts reciprocity.
+
+Consequently $W=M$. Kummer theory and Nakayama now give (iii)
+and $\operatorname{Sha}(E/L)[\lambda^\infty]=0$. The subfield
+and regulator arguments of Theorem~\ref{thm:heegner-control} use
+only oddness of $H$, the simple zeros, the orbit basis and the
+rational factors already established. They therefore apply verbatim.
+\end{proof}
+
+\subsubsection*{Finiteness at the other primes}
+
+There is a separate consequence of the nonvanishing of every
+character derivative. Under the hypotheses of
+Theorem~\ref{thm:heegner-control} or the equivalent tests of
+Theorem~\ref{thm:heegner-reflection},
+$\operatorname{Sha}(E/F)$ is finite for every subfield $F$ of
+$L$. This follows from
+\href{https://doi.org/10.1017/CBO9780511721267.014}
+{Nekov\'a\v r's Euler system theorem}, independently of our
+calculation of the $\lambda$-primary subgroup.
+
+Indeed use
+\href{https://webusers.imj-prg.fr/~jan.nekovar/pu/euler.pdf#page=19}
+{Theorem~3.2 and \S3.1} with the split quaternion algebra over
+$\Q$, level $U_0(p)$, elliptic quotient $E$ and CM point $x_1$
+defined over $L$ relative to $K$. There are no finite ramified
+quaternion places, and multiplicative reduction precludes geometric CM.
+By \href{https://webusers.imj-prg.fr/~jan.nekovar/pu/euler.pdf#page=14}
+{\S1.19} the image of the CM point agrees up to a nonzero
+multiple and torsion with $Q_1$. Its unnormalized character
+sums are nontorsion by independence. Put $\mathcal O=\Z[\mu_H]$
+and $B=\operatorname{Sha}(E/L)\otimes_\Z\mathcal O$.
+The theorem gives finiteness of every integral character eigenspace
+of $B$. Each operator $\sum_A\rho(A)^{-1}A$ has image in one
+such eigenspace and their sum is $H$ times the identity. Thus
+$HB$ is finite, and $B[H]$ is finite by finiteness of the
+$H$-Selmer group. This proves finiteness at the top even at the
+primes dividing $H$. Restriction from a subfield has kernel
+killed by its relative degree by corestriction, so that kernel
+is finite by the same Selmer argument. Finiteness alone gives
+no order formula for the remaining primary parts.

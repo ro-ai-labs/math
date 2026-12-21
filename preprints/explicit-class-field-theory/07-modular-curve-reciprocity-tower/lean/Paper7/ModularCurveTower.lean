@@ -3240,4 +3240,52 @@ theorem odd_prime_riemann_roch_dimension (p : ℤ) (hp : 5 ≤ p)
     rw [hg', hd8']
     nlinarith
 
+/-! ## Residue weights and oldforms -/
+
+/-- In the double shift of an S-entry the two cross terms use the same
+chord slope. The identity is written before dividing by the horizontal gap. -/
+theorem double_shift_cross_terms {R : Type*} [CommRing R]
+    (xP xQ xU yP yQ αP αQ : R)
+    (hP : αP * yP = 2 * (xP - xU)) (hQ : αQ * yQ = 2 * (xQ - xU)) :
+    αP * yQ - αQ * yP = (αP - αQ) * (yP + yQ) + 2 * (xQ - xP) := by
+  linear_combination hQ - hP
+
+/-- Evaluating a residue expression at two distinct marked abscissae
+detects both coefficients of its affine dependence on the mark. -/
+theorem residue_kernel_change_of_mark {K : Type*} [Field K]
+    (B C x y : K) (hne : x ≠ y)
+    (hx : B - x * C = 0) (hy : B - y * C = 0) :
+    B = 0 ∧ C = 0 := by
+  have h : (x - y) * C = 0 := by linear_combination hy - hx
+  have hc : C = 0 := (mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr hne)
+  exact ⟨by simpa [hc] using hx, hc⟩
+
+/-- Determinant of the two oldform coefficient rows (1,1) and (a-1,2). -/
+theorem oldform_U2_determinant {R : Type*} [CommRing R] (a : R) :
+    (1 : R) * 2 - 1 * (a - 1) = 3 - a := by
+  ring
+
+/-- The two rows recover the oldform coordinates up to the determinant,
+including in rings where the determinant cannot be inverted. -/
+theorem oldform_U2_recovery {R : Type*} [CommRing R] (a x y : R) :
+    2 * (x + y) - ((a - 1) * x + 2 * y) = (3 - a) * x ∧
+    (a - 1) * x + 2 * y - (a - 1) * (x + y) = (3 - a) * y := by
+  constructor <;> ring
+
+/-- The level eleven affine model becomes nodal in characteristic eleven.
+The translated coordinates are X = 8 + u and Y = 5 + v. -/
+theorem level_eleven_cusp_translation {R : Type*} [CommRing R]
+    (h : (11 : R) = 0) (u v : R) :
+    (5 + v) ^ 2 + (5 + v) - ((8 + u) ^ 3 - (8 + u) ^ 2) = v ^ 2 - u ^ 2 * (1 + u) := by
+  linear_combination -(2 * u ^ 2 + 16 * u - v + 38) * h
+
+/-- In the normalization the two branches above the node correspond to t = ±1. -/
+theorem level_eleven_node_normalization {R : Type*} [CommRing R]
+    (h : (11 : R) = 0) (t : R) :
+    (5 + t * (t ^ 2 - 1)) ^ 2 + (5 + t * (t ^ 2 - 1)) =
+    (8 + (t ^ 2 - 1)) ^ 3 - (8 + (t ^ 2 - 1)) ^ 2 := by
+  apply sub_eq_zero.mp
+  rw [level_eleven_cusp_translation h]
+  ring
+
 end Paper7

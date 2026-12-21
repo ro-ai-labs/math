@@ -543,15 +543,17 @@ def _check_one_table_degree(args: Tuple[int, int, int, bool]) -> Tuple[int, int,
     return (r, k, d, float(w.upper()))
 
 
-def _check_all_r_entry(r: int) -> Tuple[int, float]:
+def _check_all_r_pair(args: Tuple[int, int]) -> Tuple[int, int, float]:
     ctx.prec = 128
-    d = (11 * r) // 5
+    r, d = args
     w = arb_mono_window(r, d, 2, 2, ((1, 5), (1, 2), (1, 1)), half_win=2)
     if not (w < arb(r)):
         w = arb_mono_window(r, d, 2, 12, T_FAST_PAIRS, half_win=6)
     if not (w < arb(r)):
+        w = arb_theta(r, d, 2, 24)
+    if not (w < arb(r)):
         raise RuntimeError(f"Arb 11r/5 failure at r={r}, d={d}: {w}")
-    return (r, float(w.upper()))
+    return (r, d, float(w.upper()))
 
 
 def _check_bridge_entry(d: int) -> Tuple[int, float]:
@@ -584,13 +586,14 @@ def main() -> None:
         list(pool.map(_check_one_table_degree, tasks, chunksize=8))
     print(f"  [1/4] Table 1 (75 entries + ALL {len(tasks)-75} intermediate degrees): ARB PASS", flush=True)
 
-    # 2. All-r squarefree 11r/5 checks for ALL finite ranks 11 <= r <= 149 + r>=150 box
+    # 2. All-r squarefree 11r/5 checks for ALL (r, d) with 11 <= r <= 149 and 2r+1 <= d <= floor(11r/5) + r>=150 box
+    all_r_pairs = [(r, d) for r in range(11, 150) for d in range(2 * r + 1, (11 * r) // 5 + 1)]
     with ProcessPoolExecutor(max_workers=n_workers) as pool:
-        list(pool.map(_check_all_r_entry, range(11, 150)))
+        list(pool.map(_check_all_r_pair, all_r_pairs, chunksize=8))
     box_u = arb_box_majorant_r150()
     if not (box_u < arb(1)):
         raise RuntimeError(f"Arb r>=150 box majorant failed: {box_u}")
-    print(f"  [2/4] All-r 11r/5 (11..149 exhaustive) & r>=150 box majorant ({float(box_u.upper()):.8f} < 1): ARB PASS", flush=True)
+    print(f"  [2/4] All-r 11r/5 (11..149 exhaustive, {len(all_r_pairs)} pairs) & r>=150 box majorant ({float(box_u.upper()):.8f} < 1): ARB PASS", flush=True)
 
     # 3. Stage 0 analytic constants at d = 288
     L288 = arb(288).log()

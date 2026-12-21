@@ -1,0 +1,298 @@
+\subsection{Adaptive counting in a product of projective spaces}
+\label{sec:adaptive-projective}
+
+We adapt the use of evaluation ranks and random prime deletion in
+OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Squarefree-values-of-quartics-and-power-free-values-of-polynomials-September-24-2026/build/sections/03-affine-counting.tex}{\emph{Squarefree
+values of quartics and power-free values of polynomials}, \S3}
+(24 September 2026). The local determinant argument goes back to
+\href{https://doi.org/10.2307/3062125}{Heath-Brown, \S3} and
+\href{https://doi.org/10.1515/CRELLE.2007.037}{Salberger, \S2}.
+Here the two projective heights can have different bounds. At
+each step we may choose a new bidegree according to the intersection
+numbers of the current variety. We give the proof to specify the
+uniformity, including the treatment of denominators.
+
+Fix an integer $d\ge2$. Let $H_1,H_2$ be the two hyperplane classes on $\PP^{d-1}\times\PP^{d-1}$.
+Measure degrees in the Segre embedding, adding the degrees of the
+geometric components. The height $H(x)$ of a rational projective
+point is the maximum absolute value of its primitive coordinates.
+
+\begin{proposition}\label{prop:adaptive-projective}
+Fix a constant $C>0$, positive real numbers
+$\delta_1,\ldots,\delta_d$, a degree bound $e_0$ and a finite
+set of pairs $(u,v)$ of nonnegative rationals with $u+v=1$.
+Give each pair a fixed real number $w(u,v)>0$.
+Let $M\ge2$ and let $V\subset\PP^{d-1}\times\PP^{d-1}$ be a closed
+algebraic set of dimension at most $d$ and degree at most $e_0$.
+Let $\mathcal S$ be a set of rational points $(x,y)$ on $V$
+satisfying
+\[
+        H(x),H(y)\le M^C,\qquad
+        H(x)^u H(y)^v\le M^{w(u,v)}
+        \quad\text{for every pair }(u,v).
+\]
+
+Suppose that for every fixed $e$, each geometrically integral
+$A\subseteq V$ defined over $\Q$, of degree at most $e$ and
+dimension $h>0$, meeting $\mathcal S$, satisfies one of the
+following alternatives. Either $\#(\mathcal S\cap A)\le C_e$,
+or for some pair in the fixed set,
+\begin{equation}\label{eq:adaptive-degree}
+ ((uH_1+vH_2)^h\cdot A)
+       \ \ge\ \left(\frac{(1+1/h)w(u,v)}{\delta_h}\right)^h .
+\end{equation}
+The constants $C_e$ are uniform in $M,V,\mathcal S,A$. Put
+$E_h=\max_{h\le j\le d}\delta_j$. Then for every $\epsilon>0$,
+\[
+                \#\mathcal S\ll_\epsilon
+                M^{\sum_{h=1}^d E_h+\epsilon}.
+\]
+The implied constant depends only on the fixed data and the
+$C_e$. There is no height restriction on equations for $V$.
+\end{proposition}
+
+\begin{proof}
+It suffices to work on a single product of standard affine charts
+and to restrict $\mathcal S$ accordingly. Write $z$ for the $N=2d-2$
+affine coordinates, the first $d-1$ divided by the chosen homogeneous
+coordinate $x_0$ and the others by $y_0$, relabelling if necessary.
+Take fixed primitive representatives and write $m(z)=x_0y_0\ne0$.
+At a prime $p$ use the residue vector of $z$ if $p\nmid m(z)$,
+and one extra symbol otherwise. All congruences below mean equality
+of these labels at each specified prime.
+
+Degrees in the affine chart are controlled by Segre degree, by
+linear projection in the affine Segre chart. Conversely, closure
+in the product multiplies affine degree by at most $2^N$,
+by pulling back general Segre hyperplanes to equations of degree
+at most two. We apply the hypotheses to these closures.
+
+\emph{Equations near the points.}
+For any closed subset of the chart of bounded degree we can cover
+its points in $\mathcal S$ by a bounded list of data
+$(A,G,\Delta)$ as follows. Here $A$ is a geometrically integral
+$\Q$-subvariety of that subset of dimension $h$, $G$ is a list of
+$N-h$ integral polynomials vanishing on $A$, and $\Delta$ is
+a Jacobian minor on $N-h$ columns. Use the empty minor $1$ for
+$h=N$. A datum covers the points of
+$A$ with $\Delta(z)\ne0$. All degrees are bounded and the
+coefficients of $G,\Delta$ are $O(M^{O(1)})$.
+
+Indeed split into geometric components. A component not defined over
+$\Q$ can be intersected with a distinct conjugate, retaining all
+its rational points in smaller dimension. Indeed if all conjugates
+agreed, the unique reduced row-echelon basis of its equations
+in each bounded degree would be fixed over $\Q$. For a component defined
+over $\Q$ of affine degree $e'$ use equations of degree at most
+$e'$. They have generic Jacobian rank $N-h$. Choose $h$ coordinates
+forming a transcendence basis, and project onto them together with
+each other coordinate in turn. Each image closure is a hypersurface
+of degree at most $e'$, whose equation has nonzero derivative in
+the additional coordinate by separability. These equations give
+a generically invertible diagonal minor.
+
+In the same degree range the space of polynomials vanishing on the
+points of $\mathcal S$ on the component has an integral spanning
+set of polynomial height. Indeed clear the evaluation rows by
+$m(z)^{e'}$ and solve using minors of bounded size. If some
+spanning polynomial cuts the component properly, recurse on this
+intersection. Otherwise the spanning set supplies the required
+equations and a minor nonzero generically. Recurse on its vanishing
+locus for the remaining points. At a single rational point the
+coordinate equations with denominators cleared suffice.
+Dimension drops at each recursion, so B\'ezout bounds all list
+lengths and degrees. Fix the list and its order deterministically
+from the input subset and $\mathcal S$, independently of any
+primes used to obtain that subset.
+
+For a covered point put
+\[
+       J(z)=m(z)^{1+\deg\Delta}\Delta(z).
+\]
+This is a nonzero integer of polynomial size. If $p\nmid J(z)$,
+the affine coordinates are integral at $p$ and the minor is a unit.
+
+\emph{A simultaneous congruence cut.}
+Fix $\nu>0$. Suppose a current $A$ of dimension $h>0$ satisfies
+\eqref{eq:adaptive-degree}. For a covered point $z$ consider distinct
+primes avoiding $J(z)$ with product at least $M^{\delta_h+\nu}$.
+We show that all points of $\mathcal S\cap A$ congruent to $z$
+at these primes lie on a polynomial of bounded degree cutting $A$
+properly.
+
+To avoid a projection of degree greater than one at a zero
+weight, replace $(u,v)$ by
+$(1-\tau)(u,v)+\tau(1/2,1/2)$ for small rational $\tau>0$.
+The new height exponent is at most
+$w'=(1-\tau)w(u,v)+\tau C$ by the two individual bounds.
+The $h$-th root of the intersection number is at least $1-\tau$
+times its original value by nonnegativity of the mixed
+intersections. Since the original $w(u,v)$ are positive and
+range over a finite set, we can fix $\tau$ so that
+\eqref{eq:adaptive-degree} holds with these new weights,
+$w'$ and $\delta_h+\nu/4$.
+Write the new pair as $(c_1,c_2)/(c_1+c_2)$ for positive integers
+$c_1,c_2$.
+The embedding of bidegree $(c_1,c_2)$ has image degree
+$D=((c_1H_1+c_2H_2)^h\cdot A)$, with
+\[
+      (1+1/h)(c_1+c_2)w'D^{-1/h}\le\delta_h+\nu/4.
+\]
+All these choices range over bounded sets for bounded input degree.
+
+In bidegree $(kc_1,kc_2)$ there are at least
+\[
+     L_k=\binom{k+h+1}{h+1}-\binom{k-D+h+1}{h+1}
+         =Dk^h/h!+O(k^{h-1})
+\]
+independent monomials on $A$ for $k\ge D$. Indeed project the
+embedded image generically to $\PP^{h+1}$. The projection preserves
+degree and is birational onto a hypersurface. If the ambient
+space is already $\PP^{h+1}$ use the identity. Otherwise a
+general center misses the variety, and for each pair of distinct
+points the condition that the center meet their joining line has
+codimension $h+1$. Thus only a set of dimension at most $h-1$
+of pairs is identified by a general projection. The morphism is
+finite since the pullback of a hyperplane is ample, and is
+generically one-to-one in characteristic zero. Pulling back the
+degree-$k$ forms on this hypersurface gives the displayed lower
+bound. Dehomogenizing the monomials on our chart preserves
+independence.
+
+Take $L_k$ such monomials. Each square evaluation determinant
+at $L_k$ points in the indicated class, in primitive homogeneous
+coordinates, is an integer of absolute value at most
+$L_k!\,M^{k(c_1+c_2)w'L_k}$. At any of the chosen primes we can
+divide each row by the unit $x_0^{kc_1}y_0^{kc_2}$. The equations
+$G=0$ express the dependent coordinates as integral $p$-adic
+power series in the differences of the $h$ free coordinates
+from those of $z$. Indeed the invertible Jacobian solves the
+coefficients successively, the series converge on $p\Z_p^h$,
+and uniqueness there follows by lifting one digit at a time.
+Consequently the valuation of the determinant is at least the
+sum $s_h(L_k)$ of the $L_k$ smallest total degrees of distinct
+monomials in $h$ variables. In the multilinear expansion repeated
+monomials give zero and each degree contributes at least that
+many powers of $p$. One can truncate modulo any power of $p$.
+Counting monomials by degree gives
+\[
+ s_h(L)=\frac{h}{h+1}(h!)^{1/h}L^{1+1/h}+O_h(L).
+\]
+Hence $k(c_1+c_2)w'L_k/s_h(L_k)\le\delta_h+\nu/2$ for a sufficiently
+large fixed $k$. The product of primes forces every determinant
+to vanish for large $M$. A rational dependence of the evaluation
+columns now gives the desired cut of degree at most $k(c_1+c_2)$.
+The degree bound is uniform for each parent degree bound.
+
+\emph{Keeping track of the primes.}
+Write $h_i=d+1-i$ for $1\le i\le d$. Fix a small $\gamma>0$.
+Choose successive affine degree limits $D_i$ large enough for
+the preceding cut in dimension $h_i$ with $\nu=\gamma/2$.
+These choices are inductive. Intersecting with the common zero
+set of any space of polynomials of degree at most $D_i$ uses
+at most $\binom{N+D_i}{N}$ equations. The preceding construction
+then bounds the degrees for the next step, even if the dimension
+has not decreased.
+
+For any $d$ disjoint blocks of primes, define a path for every
+$z\in\mathcal S$ through all $d$ steps. Start with the first
+datum covering $z$ on the original list. At step $i$ with parent
+$A$, take the entire kernel $K_i$ of evaluation in affine degree
+at most $D_i$ on the points of $\mathcal S\cap A$ congruent to
+$z$ at all primes in blocks $1$ through $i$. Record its codimension
+$\rho_i$. Use the first datum covering $z$ from the list for
+$A\cap V(K_i)$, where $V(K_i)$ denotes the common zero set.
+Continue even in dimension zero. We thus have $d+1$ integers
+$J(z)$, one at each visited datum.
+
+Adding a prime to one block can only decrease the rank vector
+$(\rho_1,\ldots,\rho_d)$ in lexicographic order, or leave it
+unchanged. Until the first change the parents agree, and the new
+kernel contains the old one because the evaluation set shrinks.
+At equal rank they coincide, giving the same next list and
+datum. Thus for this addition or deletion, equality of rank vectors
+preserves every integer along the path of $z$. Number the possible rank vectors in lexicographic
+order from zero to at most $R$, with $R$ fixed by the degree
+limits.
+
+Take $d$ disjoint pools of primes in $[M^\zeta,2M^\zeta]$, each
+of cardinality tending to infinity, for a small fixed $\zeta>0$.
+In each pool choose a block independently by picking its size
+uniformly from $T$ consecutive positive integers, then choosing
+a uniform subset of that size. All sizes are fixed independently
+of $M$. For fixed $z$ the expected fraction of primes in any
+one block dividing the product of its $d+1$ integers is at most
+\[
+                         R/T+o(1).
+\]
+Indeed fix the other blocks and delete one uniformly chosen
+prime from this block. If $f(t)$ is the expected rank-vector
+number at size $t$, the expected increase on deletion at size
+$t$ is $f(t-1)-f(t)$, since the smaller subset is uniform.
+An actual change increases the number by at least one.
+Averaging over the consecutive sizes telescopes to a probability
+at most $R/T$ of change. Given the smaller subset, the deleted
+prime is uniform in its complement. The $d+1$ integers for the
+smaller subset are already fixed and their product has only
+$O(1/\zeta)$ prime factors in the pool by the polynomial height
+bound. Thus the probability of divisibility for these integers is
+$o(1)$ without conditioning on rank stability. Outside the event
+of change they are also the integers for the original block.
+This proves the assertion uniformly.
+
+\emph{Counting residue classes.}
+Set $E_{d+1}=0$ and $a_i=E_{h_i}-E_{h_i+1}$. Take $\xi>0$ so small
+that $\xi(E_1+d\gamma)<\gamma/2$, then take $T$ large enough
+that $dR/(\xi T)<1/4$. Choose $\zeta$ so that
+$\zeta(T+1)\le\gamma$, starting the sizes in block $i$ at
+$\lceil(a_i+\gamma)/\zeta\rceil$. Every allowed size $t_i$
+satisfies
+\[
+          a_i+\gamma\le\zeta t_i\le a_i+2\gamma .
+\]
+By the expectation estimate and Markov's inequality, there is
+one choice of blocks for which at least half the points have
+at most a fraction $\xi$ of primes dividing the product of
+their $d+1$ integers in each block. Retain those points.
+At step $i$ the cumulative product of primes avoiding the
+current integer is at least
+\[
+          M^{(1-\xi)(E_{h_i}+i\gamma)}
+              \ge M^{\delta_{h_i}+\gamma/2}.
+\]
+
+Group the retained paths first by initial datum, and then at
+each step by the new residue labels and next datum. Stop a group
+when the parent has dimension zero or satisfies the bounded-point
+alternative. Inductively each continuing parent at step $i$ has
+dimension $h\le h_i$. At a new prime for which the parent integer
+is a unit there are $O(p^h)$ labels. Fix the $h$ free coordinates
+modulo $p$. Every solution with invertible minor is an isolated
+zero of the other $N-h$ equations, so B\'ezout bounds their
+number even if the fibre has other positive-dimensional components.
+At the remaining primes allow $p^N+1$ labels. Allowing all
+subsets of at most $\xi t_i$ such primes costs a bounded factor.
+Thus each parent has at most
+\[
+           O\big(M^{(a_i+2\gamma)(h_i+N\xi)}\big)
+\]
+groups of new labels. Within a group the kernel is fixed.
+If $h=h_i$, take any retained point in that group. The congruence
+cut above vanishes on the full evaluation set defining its kernel,
+including the discarded points, and cuts the parent properly.
+If $h<h_i$ the required dimension bound for the next step already
+holds. Hence in either case the next list has bounded length and
+all its varieties have dimension at most $h_i-1$.
+
+All terminal groups have bounded size. The sum of the branching
+exponents, which also bounds every prefix sum, is
+\[
+ \sum_i h_i a_i+2\gamma\sum_i h_i+N\xi(E_1+2d\gamma)
+ =\sum_{h=1}^d E_h+d(d+1)\gamma+N\xi(E_1+2d\gamma).
+\]
+Choose $\gamma$ and then $\xi$ sufficiently small for the last
+two terms to total less than $\epsilon$. The degree limits and
+$R$ depend on $\gamma$ but are fixed before $T,\zeta$ and the
+prime pools are chosen. The bound for the retained half proves
+the proposition, with bounded $M$ covered by the height bounds.
+\end{proof}

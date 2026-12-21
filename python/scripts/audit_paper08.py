@@ -1,4 +1,4 @@
-"""Generate SHA-256-certified JSON audit for Paper 08 (Overconvergent Sczech Cocycles & Stark-Heegner Points)."""
+"""Audit Paper 08. Sczech Symbols, Cyclotomic Ranks and Local Stark–Heegner Points."""
 from __future__ import annotations
 
 import argparse
@@ -22,26 +22,17 @@ def main() -> None:
 
     report = certify_paper08_full(prec_14=args.prec14, prec_11=args.prec11)
     lifts = report["overconvergent_lifts"]
-    print(
-        f"[Paper 08] Overconvergent lifts certified in Fil^(prec+3): "
-        f"E_14a1 (p=7^{lifts['E_14a1']['prec']}, M=21, iters={lifts['E_14a1']['iterations']}, min_v={lifts['E_14a1']['min_moment_val']}), "
-        f"E_11a1 (p=11^{lifts['E_11a1']['prec']}, M=19, iters={lifts['E_11a1']['iterations']}, min_v={lifts['E_11a1']['min_moment_val']})"
-    )
-    print(f"[Paper 08] Harmonic P^1(Q_p) invariance spot checks: {all(report['harmonic_invariance'].values())} ({len(report['harmonic_invariance'])} checks)")
-    print(
-        f"[Paper 08] Exact MTT L-invariants: "
-        f"E_14a1 twists={len(report['mtt_L_invariants']['E_14a1_p7_twists'])}/3 exact mod 7^{args.prec14}, "
-        f"E_11a1 chi_4 mod 5 exact={report['mtt_L_invariants']['E_11a1_p11_chi4_mod5']['ratio_matches_L11']} mod 11^{args.prec11}, "
-        f"double-zero rank-1 twists={len(report['mtt_L_invariants']['E_11a1_double_zero_rank1_twists'])}/3"
-    )
-    print(
-        f"[Paper 08] Certified algebraic Darmon Stark-Heegner points: {report['stark_heegner_points_count']}/17 "
-        f"(all fundamental Pell units, simple p-adic roots, mod-q irreducible, two-prime infinite order)"
-    )
-    print(
-        f"[Paper 08] Inversion-orbit census across Cl^+(D) ~= Z/6Z: "
-        f"{len(report['inversion_orbit_census_Z6'])}/4 fields (2 ambiguous + 2 actual inverse-class pairs each)"
-    )
+    for name, lift in lifts.items():
+        print(name, "precision", lift["prec"], "iterations", lift["iterations"])
+    print("Fixed-point coordinates", sum(r["fixed_point_coordinates"] for r in report["measure_fixed_points"]))
+    orders = [b["order"] for block in report["cyclotomic"].values()
+              for twist in block["twists"].values() for b in twist["branches"]]
+    print("Branches of order 0, 1, 2", [orders.count(n) for n in range(3)])
+    print("Simple complex zeros", list(report["complex_zeros"]))
+    print("Signed local comparisons", report["stark_heegner_points_count"])
+    print("Six-class fields", len(report["inversion_orbit_census_Z6"]))
+    for label in ("orbit_ranks", "ranks_with_lifts"):
+        print(label, report["galois_modules"][label])
 
     payload = json.dumps(report, indent=2, sort_keys=True) + "\n"
     digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
@@ -56,6 +47,8 @@ def main() -> None:
         manifest_lines = [ln.strip() for ln in sha_manifest.read_text(encoding="utf-8").splitlines() if ln.strip()]
         assert expected_line in manifest_lines, f"Digest {expected_line} not found in {sha_manifest}!"
         print(f"[DRY RUN] Verified byte-identical JSON and SHA256SUMS manifest match (sha256={digest})")
+    elif (args.prec14, args.prec11) != (18, 16):
+        print(f"Custom precision run (sha256={digest}). The reference file is unchanged.")
     else:
         out_path.write_text(payload, encoding="utf-8")
         print(f"Wrote certified Paper 08 audit to {out_path} (sha256={digest})")

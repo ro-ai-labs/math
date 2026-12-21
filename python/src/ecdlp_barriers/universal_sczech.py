@@ -1,30 +1,16 @@
-"""Universal G_2*-Corrected Elliptic Sczech 1-Cocycles, Pure-Integer O(log N) D = -7
-Reciprocity (K_{-7} in Z[tau_7]), and Complete O(log ||gamma||) Linking-Number
-Algorithms for All Four Arithmetic Two-Bridge Knots and Links (4_1, 5_1^2, 6_2^2, 6_3^2).
+"""Linking numbers from holonomy and integral Sczech characters (Paper 03).
 
-This module implements zero-floating-point exact algebraic algorithms for:
-  1. Exact ring and SL_2(O_{-7}) arithmetic over O_{-7} = Z[tau_7], tau_7 = (1 + sqrt(-7))/2,
-     with nearest-quotient Euclidean division guaranteeing N(r) <= (4/7) N(b).
-  2. Pure-algebraic exact Sczech 1-cocycle tables on E_{-7}[2*tau_7] for the canonical
-     model E_{-7}: y^2 = x^3 - 35x + 98 (exact G_2^* = 1, zero mpmath dependency).
-  3. Pure-integer O(log N(c)) evaluation of K_{-7}(a, c) := D_{E_{-7}, U}(a, c)/c in O_{-7}
-     on all admissible coprime pairs (2 nmid N(c), aU = +/-U) and positive-branch K_{-7,+}(k, c).
-  4. Exact O(log ||gamma||) linking-number evaluators for the two remaining arithmetic
-     two-bridge links:
-       - Link 6_2^2 = S(10, 3) on Gamma_{6_2^2} < SL_2(Z[omega]) via a 4-term pure-J_{-3}
-         functional and exact J_theta-involution symmetry (lk_Y(M) = -lk_X(J_theta M J_theta^{-1}));
-       - Link 6_3^2 = S(12, 5) on Gamma_{6_3^2} < SL_2(O_{-7}) via a 3-term pure-K_{-7}
-         functional Phi_{6_3^2, X} = -(u_1 + u_2 + u_3)/2 and exact J_{tau_7}-involution
-         symmetry (lk_Y(M) = -lk_X(J_{tau_7} M J_{tau_7}^{-1})).
-  5. Unconditional Schreier-Lemma group-theoretic certificates on Gamma(2*tau_7) <| SL_2(O_{-7})
-     (index 288, 178 Schreier generators, 18/18 pure-Eisenstein cusp & H^1 rank with ker(partial)=0),
-     Gamma(2*theta) <| SL_2(Z[omega]) (6_2^2 conjugation invariance on 1,772 Schreier pairs),
-     plus the universal Gaussian unipotent quasi-periodicity matrix N_{r, q} in Gamma(2(1+i))
-     and imaginary-branch integrality K_{-4}(a, c) in i*Z.
+Exact arithmetic for the discriminant -7 symbol, its ideal of values and Smith
+forms, and the Gaussian branch identities. For each of the links 6_2^2 and
+6_3^2, the direct evaluator corrects the matrix using a fixed transversal.
+The power evaluator supplies a separate check. Inputs are assumed to lie in
+the specified link group. The residue checks alone do not prove membership.
 """
 from __future__ import annotations
 
 from fractions import Fraction
+from itertools import combinations
+from math import gcd
 
 from .arithmetic import eisenstein_mul
 from .bianchi_knots import (
@@ -496,7 +482,10 @@ def eval_k_neg7_cocycle(a: O7Int, c: O7Int) -> tuple[O7Int, int]:
     val = _accum_sczech_e7(gens, _IDX8_E7[o7_canon8(a)], _IDX8_E7[o7_canon8(c)])
     if val[0] % 896 != 0 or val[1] % 896 != 0:
         raise AssertionError(f"O_{{-7}}-integrality violation: 896*K={val} at a={a}, c={c}")
-    return (val[0] // 896, val[1] // 896), steps
+    u, v = val[0] // 896, val[1] // 896
+    if (u + 2 * v) % 4:
+        raise AssertionError(f"K={u,v} outside (tau^2) at a={a}, c={c}")
+    return (u, v), steps
 
 
 def eval_k_neg7_plus(k: int | O7Int, c: O7Int) -> tuple[O7Int, int]:
@@ -532,7 +521,7 @@ _L632_CONJS: tuple[tuple[O7Mat, O7Mat], ...] = tuple((g, m7_inv(g)) for g in (L6
 
 
 def link_6_2_2_phi_X_detailed(gamma: EMat) -> tuple[int, dict[str, int]]:
-    """Universal 4-term pure-J_{-3} functional Phi_{6_2^2, X}(gamma) = lk_X(gamma) in Z
+    """Four-term integral character Phi_{6_2^2, X}, equal to lk_X on the link subgroup,
     for gamma in Gamma(2*theta) < SL_2(Z[omega]):
       u_j + v_j*omega := J_{-3}(g_j * gamma * g_j^{-1} (2, 1)^T),
       Phi_{6_2^2, X}(gamma) = (3/2) * [(-u_1 + 2*v_1) - (u_2 + v_2) + u_3 - 2*u_4].
@@ -606,7 +595,7 @@ def link_6_2_2_linking_numbers(M: EMat) -> tuple[tuple[int, int], int, int]:
 
 
 def link_6_3_2_phi_X(gamma: O7Mat) -> tuple[int, int]:
-    """Universal 3-term pure-K_{-7} functional Phi_{6_3^2, X}(gamma) = lk_X(gamma) in Z
+    """Three-term integral character Phi_{6_3^2, X}, equal to lk_X on the link subgroup,
     for gamma in Gamma(2*tau_7) < SL_2(O_{-7}):
       u_j + v_j*tau_7 := K_{-7}(g_j * gamma * g_j^{-1} (1, 1)^T),
       Phi_{6_3^2, X}(gamma) = -(u_1 + u_2 + u_3) / 2.
@@ -658,6 +647,149 @@ def link_6_3_2_linking_numbers(M: O7Mat) -> tuple[tuple[int, int], int, int]:
     return (phi_x // m, -(phi_y_neg // my)), max(m, my), st_x + st_y
 
 
+def _link_transversal(X, Y, mul, inv, power, key, i_range, j_range, k_range) -> dict:
+    """Lift each residue to t = [X,Y]^i X^j Y^k and retain its X exponent j."""
+    C = mul(mul(X, Y), mul(inv(X), inv(Y)))
+    lifts = {}
+    for i in i_range:
+        Ci = power(C, i)
+        for j in j_range:
+            CiXj = mul(Ci, power(X, j))
+            for k in k_range:
+                t = mul(CiXj, power(Y, k))
+                q = key(t)
+                if q in lifts:
+                    raise AssertionError(f"Repeated link residue at {(i, j, k)}")
+                lifts[q] = (t, j)
+    return lifts
+
+
+_L622_LIFTS = _link_transversal(
+    L622_X, L622_Y, emat_mul, emat_inv, emat_pow, emat_key12,
+    range(-2, 3), range(-2, 4), range(1),
+)
+_L632_LIFTS = _link_transversal(
+    L632_X, L632_Y, m7_mul, m7_inv, m7_pow, m7_mod8,
+    range(-2, 4), range(-1, 3), range(2),
+)
+
+
+def _link_direct(M, lifts, key, mul, inv, conjugate, phi) -> tuple[tuple[int, int], int]:
+    # The involution need not preserve the congruence kernel. Reduce each
+    # matrix separately before applying the same X-character to both.
+    def x_coordinate(A):
+        try:
+            t, j = lifts[key(A)]
+        except KeyError as exc:
+            raise ValueError("Residue outside the image of the link group") from exc
+        value, divisions = phi(mul(A, inv(t)))
+        return value + j, divisions
+
+    x, dx = x_coordinate(M)
+    minus_y, dy = x_coordinate(conjugate(M))
+    return (x, -minus_y), dx + dy
+
+
+def _l622_phi_with_divisions(gamma: EMat) -> tuple[int, int]:
+    value, stats = link_6_2_2_phi_X_detailed(gamma)
+    return value, stats["total_divisions"]
+
+
+def link_6_2_2_linking_numbers_direct(M: EMat) -> tuple[tuple[int, int], int]:
+    """Return ((lk_X, lk_Y), Eisenstein divisions) for M in the 6_2^2 group.
+
+    Right multiplication by an inverse lift replaces powering M. The count
+    includes the gcd pass, as in link_6_2_2_linking_numbers.
+    """
+    return _link_direct(
+        M, _L622_LIFTS, emat_key12, emat_mul, emat_inv, emat_j_theta_conj, _l622_phi_with_divisions,
+    )
+
+
+def link_6_3_2_linking_numbers_direct(M: O7Mat) -> tuple[tuple[int, int], int]:
+    """Return ((lk_X, lk_Y), O_{-7} divisions) for M in the 6_3^2 group without powering M."""
+    return _link_direct(
+        M, _L632_LIFTS, m7_mod8, m7_mul, m7_inv, m7_j_tau_conj, link_6_3_2_phi_X,
+    )
+
+
+def _certify_link_transversal(X, Y, lifts, key, mul, inv, conjugate, phi, direct, p, q, linking) -> dict:
+    """Check all positive Schreier edges and the oriented peripheral words of S(p,q)."""
+    identity = mul(X, inv(X))
+    id_key = key(identity)
+    if lifts[id_key] != (identity, 0):
+        raise AssertionError("The identity must lift to the empty word")
+    orders = {}
+    edges = set()
+    checked = 0
+    for t, j in lifts.values():
+        A = t
+        for m in range(1, len(lifts) + 1):
+            if key(A) == id_key:
+                orders[str(m)] = orders.get(str(m), 0) + 1
+                break
+            A = mul(A, t)
+        else:
+            raise AssertionError(f"Missing congruence order for {t}")
+        for g, delta in ((X, 1), (Y, 0)):
+            tg = mul(t, g)
+            target, j_next = lifts[key(tg)]
+            edge = mul(tg, inv(target))
+            # Evaluate the character on the kernel itself, independently
+            # of either linking-number algorithm. Reverse edges negate it.
+            if key(edge) != id_key or phi(edge)[0] != j + delta - j_next:
+                raise AssertionError(f"Failed Schreier edge at lift {t}, meridian {g}")
+            if edge != identity:
+                edges.add(edge)
+            checked += 1
+
+    # The Schubert word starts with Y. Remove its X framing, then invert
+    # the conjugate longitude because J interchanges the inverse meridians.
+    longitude = identity
+    framing = 0
+    for i in range(1, p):
+        g = Y if i % 2 else X
+        negative = (i * q // p) % 2
+        longitude = mul(longitude, inv(g) if negative else g)
+        if i % 2 == 0:
+            framing += -1 if negative else 1
+    for _ in range(abs(framing)):
+        longitude = mul(longitude, inv(X) if framing > 0 else X)
+    longitudes = (longitude, inv(conjugate(longitude)))
+    for meridian, peripheral in zip((X, Y), longitudes):
+        if mul(meridian, peripheral) != mul(peripheral, meridian):
+            raise AssertionError(f"Peripheral words do not commute for S({p},{q})")
+    meridian_values = [list(direct(g)[0]) for g in (X, Y)]
+    longitude_values = [list(direct(g)[0]) for g in longitudes]
+    if meridian_values != [[1, 0], [0, 1]] or longitude_values != [[0, linking], [linking, 0]]:
+        raise AssertionError(f"Incorrect peripheral values for S({p},{q})")
+    return {
+        "normal_forms": len(lifts),
+        "order_distribution": orders,
+        "max_abs_coordinate": max(
+            abs(z) for t, _ in lifts.values() for row in t for entry in row for z in entry
+        ),
+        "edges_checked": checked,
+        "distinct_nonidentity_edges": len(edges),
+        "meridians": meridian_values,
+        "preferred_longitudes": longitude_values,
+    }
+
+
+def certify_link_transversals() -> dict:
+    """Verify both finite normal forms and all 60 + 96 linking-character identities."""
+    return {
+        "link_6_2_2": _certify_link_transversal(
+            L622_X, L622_Y, _L622_LIFTS, emat_key12, emat_mul, emat_inv, emat_j_theta_conj,
+            _l622_phi_with_divisions, link_6_2_2_linking_numbers_direct, 10, 3, 3,
+        ),
+        "link_6_3_2": _certify_link_transversal(
+            L632_X, L632_Y, _L632_LIFTS, m7_mod8, m7_mul, m7_inv, m7_j_tau_conj,
+            link_6_3_2_phi_X, link_6_3_2_linking_numbers_direct, 12, 5, 2,
+        ),
+    }
+
+
 # =============================================================================
 # 4. Unconditional Schreier-Lemma & Cusp-Boundary Certificates
 # =============================================================================
@@ -699,6 +831,9 @@ def certify_o7_schreier_theorems() -> dict:
     admiss_a = tuple(e for e in _ELEMS8_E7 if o7_canon8(o7_mul(e, (1, 1))) in ((1, 1), (3, 1)))
     admiss_c = tuple(e for e in _ELEMS8_E7 if (o7_norm(e) & 1) == 1)
 
+    # tau -> 2 (mod 4) has kernel (tau^2). Two values of determinant
+    # four witness the whole ideal on each admissible residue column.
+    images = {(a, c): set() for a in admiss_a for c in admiss_c}
     int_schreier_fails = 0
     for s in schreier:
         for a0 in admiss_a:
@@ -706,6 +841,14 @@ def certify_o7_schreier_theorems() -> dict:
                 w = eval_w_scz_o7_896(s, a0, c0)
                 if w[0] % 896 != 0 or w[1] % 896 != 0:
                     int_schreier_fails += 1
+                    continue
+                u, v = w[0] // 896, w[1] // 896
+                if (u + 2 * v) % 4:
+                    raise AssertionError("Schreier value outside (tau^2)")
+                images[a0, c0].add((u, v))
+    if len(images) != 8 or any(not {(-2, 1), (0, 2)} <= values for values in images.values()):
+        raise AssertionError("Missing ideal generators")
+    rep_values = {}
 
     int_rep_checked = 0
     int_rep_fails = 0
@@ -716,6 +859,14 @@ def certify_o7_schreier_theorems() -> dict:
             w = eval_w_scz_o7_896(r, a0, c0)
             if w[0] % 896 != 0 or w[1] % 896 != 0:
                 int_rep_fails += 1
+                continue
+            u, v = w[0] // 896, w[1] // 896
+            if (u + 2 * v) % 4:
+                raise AssertionError("Coset value outside (tau^2)")
+            label = f"({u},{v})"
+            rep_values[label] = rep_values.get(label, 0) + 1
+    if int_schreier_fails or int_rep_fails or int_rep_checked != 64:
+        raise AssertionError("Incomplete ideal certificate")
 
     l632_fails = 0
     for h in (L632_X, L632_Y):
@@ -730,6 +881,8 @@ def certify_o7_schreier_theorems() -> dict:
     return {
         "index_sl2_o7": len(reps),
         "schreier_generators": len(schreier),
+        "exact_ideal_classes": len(images),
+        "admissible_rep_values": rep_values,
         "k7_integrality_schreier_pairs": len(schreier) * len(admiss_a) * len(admiss_c),
         "k7_integrality_schreier_fails": int_schreier_fails,
         "k7_integrality_admissible_reps": int_rep_checked,
@@ -756,6 +909,7 @@ def certify_6_2_2_schreier_theorem() -> dict:
     norm_y2 = link_6_2_2_phi_X_detailed(emat_pow(L622_Y, 2))[0]
     return {
         "index_sl2_zw": len(reps),
+        "cusp_table": certify_eisenstein_cusp_table(),
         "schreier_generators": len(schreier),
         "link_6_2_2_conjugation_pairs": len(schreier) * 2,
         "link_6_2_2_conjugation_fails": fails,
@@ -763,14 +917,255 @@ def certify_6_2_2_schreier_theorem() -> dict:
     }
 
 
-def certify_o7_cusp_boundary_ranks() -> dict:
-    """Certify exact pure-Eisenstein cohomology isomorphism on Gamma(2*tau_7) <| SL_2(O_{-7}):
-      - 18 cusps (36 peripheral cusp parabolics g T_4 g^{-1}, g T_{2*tau_7} g^{-1}),
-      - 18/18 exact rank of conjugated pure K_{-7}(g * . * g^{-1} (1,1)^T) on the cusp boundary
-        with exact rational minor determinant -2^27 = -134,217,728,
-      - 18/18 exact rank on ALL 178 Schreier generators, proving ker(partial) = 0 on the
-        spanned 18-dimensional Eisenstein subspace!
+def _exclude_shorter_formulas(rows: list[list[int]], target: list[int], terms: int) -> int:
+    """Test every support of size 'terms' by exact row reduction over Q.
+
+    Each conjugate supplies both integer coordinate rows. Zero coefficients
+    are allowed, so this also excludes every smaller support. Integer pivot
+    operations preserve the rational span even when a pivot is not a unit.
     """
+    def extend(basis, vector):
+        for pivot, row in basis:
+            a = vector[pivot]
+            if a:
+                b = row[pivot]
+                d = gcd(a, b)
+                a, b = a // d, b // d
+                vector = [b * x - a * y for x, y in zip(vector, row)]
+        for pivot, value in enumerate(vector):
+            if value:
+                return basis + [(pivot, vector)]
+        return basis
+
+    checked = 0
+    pairs = list(zip(rows[::2], rows[1::2]))
+    for support in combinations(pairs, terms):
+        basis = []
+        for u, v in support:
+            basis = extend(extend(basis, u), v)
+        if len(extend(basis, target)) == len(basis):
+            raise AssertionError(f"Found a linking formula with at most {terms} terms")
+        checked += 1
+    return checked
+
+
+def _eisenstein_cusp_label(v):
+    """Cusp in P¹(F₄) × P¹(F₃) and exponent of the slope multiplier ω^(2e)."""
+    # Encode 0,1,ω,ω²,∞ by 0,1,2,3,4 in the first factor, ∞ by 3 in the second.
+    a, c = (x % 2 + 2 * (y % 2) for x, y in v)
+    b, d = ((x + y) % 3 for x, y in v)
+    e = (c or a) - 1  # nonzero first-factor scaling unit is ω^e
+    i = 4 if not c else (1 + (a - 1 - e) % 3 if a else 0)
+    j = b * d % 3 if d else 3
+    return i, j, 2 * e % 3
+
+
+def certify_eisenstein_cusp_table() -> dict:
+    """Check the 20-cusp table and its twisted orbit."""
+    reps, _ = build_eisenstein_schreier_generators()
+
+    def chi(p):
+        a, c = emat_vec(p, ((2, 0), (1, 0)))
+        return eval_j_neg3_euclidean_with_divisions(a, c)[0]
+
+    cusps = {}
+    for g in reps.values():
+        i, j, k = _eisenstein_cusp_label((g[0][0], g[1][0]))
+        if k == 0:
+            cusps.setdefault((i, j), g)
+    if len(cusps) != 20:
+        raise AssertionError("Expected 20 cusps modulo Eisenstein units")
+
+    # Slopes 2θ, 2θω. Row 0 has support {0,∞}, all others {1,−1}.
+    A = ((0, 1), (1, 0))
+    rows = (((-2, -2), (2, 0)), A, ((-1, -1), (0, 1)), ((1, 0), (-1, -1)), A)
+    target = ((0, -3), (0, -3), (-3, 3), (-3, 3), (3, 0))
+
+    def table(i, j):
+        return rows[i] if (i == 0) == (j in (0, 3)) else ((0, 0), (0, 0))
+
+    phi = []
+    for (i, j), g in cusps.items():
+        for z, value, x in zip(((2, -2), (2, 4)), table(i, j), target[i]):
+            shear = (((1, 0), z), ((0, 0), (1, 0)))
+            p = emat_mul(emat_mul(g, shear), emat_inv(g))
+            if chi(p) != value or link_6_2_2_phi_X_detailed(p)[0] != x:
+                raise AssertionError(f"Incorrect Eisenstein table at {i}, {j}, {z}")
+            phi.append(x)
+
+    def signature(h):
+        values = []
+        for g in cusps.values():
+            i, j, k = _eisenstein_cusp_label(emat_vec(h, (g[0][0], g[1][0])))
+            s, t = table(i, j)
+            for _ in range(k):
+                s, t = t, (-s[0] - t[0], -s[1] - t[1])
+            values.extend((s, t))
+        return tuple(values)
+
+    orbit = {signature(h) for h in reps.values()}
+    raw = [list(row) for values in orbit for row in zip(*values)]
+    factors = _smith_factors(raw)
+    augmented = _smith_factors(raw + [phi])
+    if len(orbit) != 90 or factors != [1] * 12 + [2] * 8 or augmented != [1] * 13 + [2] * 7:
+        raise AssertionError("Unexpected Eisenstein cusp orbit or lattice")
+    return {
+        "peripheral_values_checked": len(phi),
+        "three_term_supports_excluded": _exclude_shorter_formulas(raw, phi, 3),
+        "orbit_size": len(orbit),
+        "smith_factors": factors,
+        "smith_factors_with_phi_x": augmented,
+    }
+
+
+def _o7_relation_pivots(reps: dict[O7Mat, O7Mat]) -> int:
+    """Upper bound on the abelianization from four verified projective relations.
+
+    Lift the words at every vertex of the projective quotient graph. A negative
+    letter traverses the positive edge at its predecessor with coefficient -1.
+    Only unit pivots are used, so each elimination splits off a free summand.
+    """
+    def projective(m: O7Mat) -> O7Mat:
+        (a, b), (c, d) = m
+        negative = ((o7_neg(a), o7_neg(b)), (o7_neg(c), o7_neg(d)))
+        return min(m7_mod8(m), m7_mod8(negative))
+
+    vertices = sorted({projective(m) for m in reps})
+    if len(vertices) != 144:
+        raise AssertionError("Unexpected projective quotient")
+    index = {x: i for i, x in enumerate(vertices)}
+    generators = (O7_S, O7_T1, O7_TTAU)
+    action = {}
+    for j, g in enumerate(generators, start=1):
+        for letter, step in ((j, g), (-j, m7_inv(g))):
+            action[letter] = [index[projective(m7_mul(x, step))] for x in vertices]
+
+    words = ((1, 1), (1, 2) * 3, (2, 3, -2, -3), (1, 3, 1, 2, -3) * 2)
+    rows = []
+    for word in words:
+        product = O7_I
+        for letter in word:
+            g = generators[abs(letter) - 1]
+            product = m7_mul(product, g if letter > 0 else m7_inv(g))
+        if product not in (O7_I, m7_pow(O7_S, 2)):
+            raise AssertionError(f"Invalid relation {word}")
+        for start in range(len(vertices)):
+            vertex = start
+            row = {}
+            for letter in word:
+                target = action[letter][vertex]
+                edge = (vertex if letter > 0 else target, abs(letter))
+                row[edge] = row.get(edge, 0) + (1 if letter > 0 else -1)
+                if not row[edge]:
+                    del row[edge]
+                vertex = target
+            if vertex != start:
+                raise AssertionError("Lift of relation did not close")
+            rows.append(row)
+
+    pivots = 0
+    while True:
+        rows = [r for r in rows if r]
+        if not rows:
+            return pivots
+        pivot = min(((len(r), i, e) for i, r in enumerate(rows)
+                     for e, v in r.items() if abs(v) == 1), default=None)
+        if pivot is None:
+            raise AssertionError("The remaining relation matrix has no unit pivot")
+        _, i, edge = pivot
+        base = rows.pop(i)
+        for row in rows:
+            if edge in row:
+                scale = row[edge] * base[edge]
+                for e, v in base.items():
+                    row[e] = row.get(e, 0) - scale * v
+                    if not row[e]:
+                        del row[e]
+        pivots += 1
+
+
+def _smith_factors(rows: list[list[int]]) -> list[int]:
+    """Nonzero integral Smith factors, with positive signs."""
+    from sympy import Matrix, ZZ
+    from sympy.matrices.normalforms import smith_normal_form
+
+    diagonal = smith_normal_form(Matrix(rows), domain=ZZ).diagonal()
+    return [abs(int(x)) for x in diagonal if x]
+
+
+def _o7_cusp_label(v):
+    """Primitive column modulo sign in P¹(Z/4) × P¹(F₂), by τ ↦ (2,1)."""
+    row = tuple((a + 2*b) % 4 for a, b in v)
+    return min(row, tuple(-x % 4 for x in row)), tuple((a + b) % 2 for a, b in v)
+
+
+def certify_o7_cusp_table() -> dict:
+    """Compare one character with the cusp table, then use permutations only."""
+    # The two entries at each cusp are χ on g T_4 g⁻¹ and g T_{2τ} g⁻¹.
+    # Columns (0,1) and (1,0) agree. Column (1,1) is distinguished.
+    zero = ((0, 0), (0, 0))
+    A = (zero, ((4, 0), (0, 2)))
+    B = (((0, 0), (0, 2)), ((4, -4), (0, 2)))
+    C = (((-4, 2), (-2, 3)), zero)
+    table = {(0, 1): A, (1, 0): A, (1, 2): B, (2, 1): B, (1, 1): C, (1, 3): C}
+    reps, _ = build_o7_schreier_generators()
+    cusps = {}
+    for g in reps.values():
+        cusps.setdefault(_o7_cusp_label((g[0][0], g[1][0])), g)
+    if len(cusps) != 18:
+        raise AssertionError("Expected 18 primitive columns modulo sign")
+    for (row, col), g in cusps.items():
+        for z, value in zip(((4, 0), (0, 2)), table[row][col == (1, 1)]):
+            shear = (((1, 0), z), ((0, 0), (1, 0)))
+            p = m7_mul(m7_mul(g, shear), m7_inv(g))
+            a, c = m7_vec(p, ((1, 0), (1, 0)))
+            if eval_k_neg7_cocycle(a, c)[0] != value:
+                raise AssertionError(f"Incorrect cusp table at {row}, {col}, {z}")
+
+    def signature(h):
+        values = []
+        for g in cusps.values():
+            r, j = _o7_cusp_label(m7_vec(h, (g[0][0], g[1][0])))
+            values.extend(table[r][j == (1, 1)])
+        return tuple(values)
+
+    orbit = sorted({signature(h) for h in reps.values()})
+    if len(orbit) != 36:
+        raise AssertionError("Incorrect size of the cusp table orbit")
+    raw, normalized = [], []
+    for vals in orbit:
+        raw.extend(map(list, zip(*vals)))
+        divided = [o7_div_tau(o7_div_tau(v)) for v in vals]
+        normalized.extend(map(list, zip(*divided)))
+
+    # The X-character only depends on the first row label modulo 2.
+    phi = []
+    for (u, v), _ in cusps:
+        at_infinity = (u % 2, v % 2) == (1, 0)
+        phi.extend((4, 2) if at_infinity else (-2, 0))
+    for k, triple in enumerate(zip(*(signature(g) for g, _ in _L632_CONJS))):
+        if sum(x for x, _ in triple) != -2 * phi[k]:
+            raise AssertionError("Peripheral formula for the X-character failed")
+
+    factors = _smith_factors(raw)
+    augmented = _smith_factors(raw + [phi])
+    primitive = _smith_factors(normalized)
+    if factors != [1] * 6 + [2] + [4] * 11 or augmented != [1] * 6 + [2] * 2 + [4] * 10:
+        raise AssertionError("Unexpected cusp lattice or linking augmentation")
+    if primitive != [1] * 12 + [2] * 4 + [4] * 2 or _smith_factors(normalized + [phi]) != primitive:
+        raise AssertionError("Unexpected normalized cusp lattice")
+    return {
+        "peripheral_values_checked": 2 * len(cusps),
+        "two_term_supports_excluded": _exclude_shorter_formulas(raw, phi, 2),
+        "orbit_size": len(orbit),
+        "smith_factors": factors,
+        "smith_factors_with_phi_x": augmented,
+        "smith_factors_divided_by_tau_squared": primitive,
+    }
+
+
+def certify_o7_cusp_boundary_ranks() -> dict:
+    """Certify the integral and rational span of the level 2*tau_7 characters."""
     reps, schreier = build_o7_schreier_generators()
     # Enumerate the 18 cusps of Gamma(2*tau_7) = orbits of +/- first column mod 2*tau_7
     cusps: dict[tuple[O7Int, O7Int], O7Mat] = {}
@@ -789,50 +1184,65 @@ def certify_o7_cusp_boundary_ranks() -> dict:
         for T in (T4, T2t):
             parabolics.append(m7_mul(m7_mul(g, T), ginv))
 
-    # Deduplicate across all 288 coset reps of SL_2(O_{-7})/Gamma(2*tau_7) to collect
-    # every distinct conjugated functional M |-> K_{-7}(g M g^{-1} (1, 1)^T) (36 distinct).
-    seen_sigs: set[tuple[tuple[int, ...], tuple[int, ...]]] = set()
-    conjs: list[tuple[O7Mat, O7Mat]] = []
+    # Deduplicate on the generating set itself, before restriction to the cusps.
+    full_rows: list[list[int]] = []
     cusp_rows: list[list[int]] = []
+    seen = set()
     for g in reps.values():
         ginv = m7_inv(g)
-        r0: list[int] = []
-        r1: list[int] = []
-        for M in parabolics:
-            a, c = m7_vec(m7_mul(m7_mul(g, M), ginv), ((1, 0), (1, 0)))
-            kv, _ = eval_k_neg7_cocycle(a, c)
-            r0.append(kv[0])
-            r1.append(kv[1])
-        sig = (tuple(r0), tuple(r1))
-        if sig not in seen_sigs:
-            seen_sigs.add(sig)
-            conjs.append((g, ginv))
-            cusp_rows.append(r0)
-            cusp_rows.append(r1)
 
-    full_rows: list[list[int]] = []
-    for g, ginv in conjs:
-        r0 = []
-        r1 = []
-        for M in schreier:
-            a, c = m7_vec(m7_mul(m7_mul(g, M), ginv), ((1, 0), (1, 0)))
-            kv, _ = eval_k_neg7_cocycle(a, c)
-            r0.append(kv[0])
-            r1.append(kv[1])
-        full_rows.append(r0)
-        full_rows.append(r1)
+        def evaluate(points):
+            values = []
+            for matrix in points:
+                a, c = m7_vec(m7_mul(m7_mul(g, matrix), ginv), ((1, 0), (1, 0)))
+                values.append(eval_k_neg7_cocycle(a, c)[0])
+            return tuple(values)
 
-    cusp_rank, _sel_c, _piv_c, cusp_det = _exact_rational_rank_and_det(cusp_rows)
-    full_rank, _sel_f, _piv_f, _full_det = _exact_rational_rank_and_det(full_rows)
+        signature = evaluate(schreier)
+        if signature not in seen:
+            seen.add(signature)
+            full_rows.extend(map(list, zip(*signature)))
+            cusp_rows.extend(map(list, zip(*evaluate(parabolics))))
+
+    cusp_rank, _, _, cusp_det = _exact_rational_rank_and_det(cusp_rows)
+    full_rank, _, _, _ = _exact_rational_rank_and_det(full_rows)
+    pivots = _o7_relation_pivots(reps)
+    rank_bound = 3 * 144 - (144 - 1) - pivots
+    if not (len(cusps) == 18 and len(seen) == 36 and cusp_rank == full_rank == rank_bound == 18):
+        raise AssertionError("The independent upper and lower bounds do not match")
+
+    def normalized(rows):
+        result = []
+        for u, v in zip(rows[::2], rows[1::2]):
+            pairs = [o7_div_tau(o7_div_tau(z)) for z in zip(u, v)]
+            result.extend(map(list, zip(*pairs)))
+        return result
+
+    normal = _smith_factors(normalized(full_rows))
+    if normal != [1] * 12 + [2] * 4 + [4] * 2 or _smith_factors(normalized(cusp_rows)) != normal:
+        raise AssertionError("Unexpected Smith factors after division by tau^2")
+    factors = _smith_factors(full_rows)
+    phi = [link_6_3_2_phi_X(s)[0] for s in schreier]
+    augmented = _smith_factors(full_rows + [phi])
+    if factors != [1] * 6 + [2] + [4] * 11 or _smith_factors(cusp_rows) != factors:
+        raise AssertionError("Unexpected Smith factors of the symbol lattice")
+    if augmented != [1] * 6 + [2] * 2 + [4] * 10:
+        raise AssertionError("Unexpected lattice after adjoining the linking character")
     return {
         "num_cusps": len(cusps),
         "num_parabolics": len(parabolics),
-        "num_conjugators": len(conjs),
+        "num_conjugators": len(seen),
         "num_schreier_generators": len(schreier),
         "cusp_boundary_rank": cusp_rank,
         "cusp_minor_det": cusp_det,
         "full_h1_rank_on_schreier": full_rank,
         "kernel_of_boundary_dim": full_rank - cusp_rank,
+        "unit_pivots": pivots,
+        "abelianization_rank_bound": rank_bound,
+        "cusp_table": certify_o7_cusp_table(),
+        "smith_factors": factors,
+        "normalized_smith_factors": normal,
+        "smith_factors_with_phi_x": augmented,
     }
 
 

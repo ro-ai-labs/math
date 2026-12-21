@@ -1,36 +1,50 @@
-# [Universal Infinitesimal-Flag Elliptic $\mathrm{SL}_3(\mathcal{O}_K)$ $2$-Cocycles, Complex Projective Shintani Telescoping, and Critical $L$-Values of Non-Abelian Degree-6 Number Fields](higher_rank_elliptic_sczech_cocycles.tex)
+# Elliptic Eisenstein Periods in Odd Rank and a Simple Hecke Zero in Degree Six
 
-**Author:** Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3  
-**Manuscript:** [LaTeX source](higher_rank_elliptic_sczech_cocycles.tex) · [Figure 8](figures/fig8_higher_rank_sl3_shintani.pdf)
+[Read Paper 06](higher_rank_elliptic_sczech_cocycles.pdf) · [LaTeX source](higher_rank_elliptic_sczech_cocycles.tex) · [Single-orbit figure](figures/fig8_higher_rank_sl3_shintani.pdf)
 
-## Abstract
+Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3
 
-We construct an explicit universal infinitesimal-flag elliptic $2$-cocycle $\Psi^{(3)}$ on $\mathrm{SL}_3(\mathcal{O}_K)$ for $\mathcal{O}_K \in \{\mathbb{Z}[\omega], \mathbb{Z}[i]\}$, prove a pointwise complex two-dimensional projective Shintani telescoping theorem in $\mathbb{P}^2(\mathbb{C})$ requiring neither real cones nor small-divisor bounds, establish full $\mathbb{Z}^2$-bilinearity and conjugation invariance for the induced $H^2$ torus pairing on Kazhdan Property (T) congruence subgroups $\Gamma(\pi) \subset \mathrm{SL}_3(\mathcal{O}_K)$, and verify closed-form critical Hecke $L$-values across five degree-$6$ signature-$(0, 3)$ fields—including an irreducible non-base-change $\mathrm{GL}_3/\mathbb{Q}(i)$ $S_3$ extension and an analytic rank $\ge 1$ central vanishing with non-real root number.
+## Main results
+
+For the Gaussian and Eisenstein integers, Paper 06 evaluates a single elliptic Eisenstein class on two kinds of commuting cycles.
+
+- **Unipotent cycles.** In odd rank these periods determine the dimension of the span of torsion classes. The classes and their complex conjugates account for the full image of restriction to the unipotent radicals of hyperplane stabilizers. At rank three this gives lower bounds of 62 and 114 for the second Betti numbers at the Gaussian and Eisenstein prime levels of norms 5 and 7, respectively.
+- **Unit cycles.** Alternating the shifts in a family of monogenic orders leaves a Vandermonde determinant times one elliptic series. For general units, integration on a compact logarithmic torus identifies the period with a continued norm series. The single-orbit estimate in the figure is a separate result.
+- **Central values.** Four cycles give nonzero values of degree-six Hecke series. In the second field a character of conductor norm 19 has an exact central zero. Three nonzero terms cancel on the elliptic curve. An independent interval bound gives $1.162969 \le |L'(1)| \le 1.162981$.
 
 ## Verification
 
-### Lean 4 (`v4.36.0`)
-Isolated Lake package in [`lean/`](lean/) (`paper06`, importing `paper05` via path dependency and sharing `../../../../.lake/packages`), with zero-`sorry`, standard-axioms-only proofs of the exact algebraic backbone in [`lean/Paper6/HigherRankSczech.lean`](lean/Paper6/HigherRankSczech.lean):
+Run the following commands from this directory. The [Lean module](lean/Paper6/HigherRankSczech.lean) checks algebraic identities for determinants, changes of vertices, torus pairings, boundary cancellation and the cubic Vandermonde calculation. Its 23 named theorems generate 38 audited theorem declarations. The proofs of the Fourier comparison, restriction theorem, general odd-rank formula and analytic estimates are in the manuscript.
 
 ```bash
-cd lean
-lake build Paper6
-lake env lean scripts/Audit.lean
+(cd lean && lake build Paper6 && lake env lean scripts/Audit.lean)
 ```
 
-### Python Audit & Tests (standard library + `mpmath` + `matplotlib`)
+The Python audit recomputes the [recorded results](../../../python/results/higher_rank_sczech_audit.json). Run with assertions enabled. Use `--out` for a separate JSON file or omit `--dry-run` to update the recorded file.
+
 ```bash
-PYTHONPATH=../../python/src python3 ../../python/scripts/audit_higher_rank_sczech.py
-PYTHONPATH=../../python/src python3 ../../python/scripts/generate_paper6_figure.py
-PYTHONPATH=../../python/src python3 -m pytest -v ../../python/tests/test_higher_rank_sczech.py
+cd ../../../python
+python3 -m pip install -e '.[dev]'
+python3 scripts/audit_higher_rank_sczech.py --dry-run
+python3 -m pytest -q tests/test_higher_rank_sczech.py
+python3 scripts/generate_paper6_figure.py
 ```
+
+| Computation | Source | Check |
+| --- | --- | --- |
+| Alternating flag sums | [Rank 3 and 5 examples](../../../python/scripts/verify_paper6_alternation.py) | 1,236 rational constant terms |
+| Rings, units and characters | [Field arithmetic](../../../python/src/ecdlp_barriers/higher_rank_fields.py) | Ideal counts, Gauss powers, finite characters, unit boxes and conductor factors |
+| Nonzero periods | [Division-point evaluation](../../../python/scripts/verify_paper6_values.py) | Exact arithmetic in the two quadratic fields |
+| Central cancellation | [Norm 19 calculation](../../../python/scripts/verify_paper6_zero.py) | Laurent corrections, three nonzero residues and six zero column sums |
+| Simple zero | [Mellin integration](../../../python/src/ecdlp_barriers/higher_rank_derivative.py) | 8,000 coefficients, 224-bit balls and explicit tail bounds, given exact vanishing |
+| Numerical diagnostics | [Elliptic series and orbit sums](../../../python/src/ecdlp_barriers/higher_rank_sczech.py) | Cross-checks of the cocycle, periods and both orientations of the boundary sum |
 
 ## Citation
 
 ```bibtex
 @misc{Neon2026HigherRankSczech,
   author       = {{Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}},
-  title        = {Universal Infinitesimal-Flag Elliptic SL_3(O_K) 2-Cocycles, Complex Projective Shintani Telescoping, and Critical L-Values of Non-Abelian Degree-6 Number Fields},
+  title        = {Elliptic Eisenstein Periods in Odd Rank and a Simple Hecke Zero in Degree Six},
   year         = {2026},
   howpublished = {\url{https://github.com/ro-ai-labs/math/tree/main/preprints/automorphic-cohomology/06-higher-rank-elliptic-sczech-cocycles}}
 }

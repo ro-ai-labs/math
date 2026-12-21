@@ -1,0 +1,134 @@
+\section{Two reflected quantum codes}\label{sec:codes}
+
+In dimension three put a qubit on each edge. Use vertex
+stars for X checks and face boundaries for Z checks. These
+are binary Calderbank--Shor--Steane (CSS) codes. The two
+types of checks commute by the boundary identity. The
+computational basis of the code is indexed by $H^1(M_R;\F)$,
+with each basis state the uniform sum over one coset of
+coboundaries in the cocycles. Z logical supports are cycles
+nonzero in binary homology, and X logical supports are
+cocycles nonzero in cohomology. Write $d_Z,d_X$ for their
+minimum weights.
+
+\paragraph{The erasure model.}
+Each edge of one idle block is erased independently with
+probability $p$, with the set $E$ known. Exact recovery fails
+precisely when $E$ supports a nontrivial logical Pauli, by
+the quantum error correction criterion applied to all operators
+on $E$. See \href{https://www.rintonpress.com/xxqic13/qic-13-910/0793-0826.pdf\#page=8}
+{Delfosse and Z\'emor, Proposition~1}. The CSS conditions separate.
+A Z failure means $\calH_R(E)\ne0$. An X failure means
+$\dim\calH_R(E^c)<k$, since a class vanishing on all cycles
+in $E^c$ can be adjusted by a coboundary to vanish on those
+edges. Thus Theorems~\ref{thm:wrap} and~\ref{thm:super}
+apply directly. For $0<p<p_c=p_c^{\rm bond}(\Z^3)$ we have
+$1-p>p_c$ since $p_c\le p_c^{\rm bond}(\Z^2)=1/2$ by the
+square-lattice critical probability theorem. X failure then
+has probability $\exp(-\Theta_p(R^2))$. For $p>p_c$ the
+Z failure probability tends to one. We give no assertion
+at criticality or for noisy syndrome measurements.
+
+\paragraph{The grids.}
+For each $r\ge2$ write $D=2r$, $a=D$, $b=2r^2$, $m=ab$.
+Use the unit grid with fiber coordinate $x$ modulo $a$ and
+base coordinates $(i,j)$ modulo a lattice $\Lambda$ of index
+$b$. The two choices of period basis $P,Q$ and reflection
+character $\sigma$ are
+\[
+\begin{array}{c|cc|cc}
+     &P& Q& \sigma(P)&\sigma(Q)\\ \hline
+ \text{cyclic}&(1-D,1)& (r,r)&1&r\bmod2\\
+ \text{centered}&(r,r)&(-r,r)&1&1 .
+\end{array}
+\]
+A base period acts on the fiber by $x\mapsto -1-x$ when
+$\sigma=1$ and by the identity otherwise. These are commuting
+automorphisms of the fiber circle. The cyclic grid takes
+its name from the base vertex group $\Z^2/\Lambda$.
+
+For the centered grid take $0\le i<r$, $0\le j<D$.
+Write $h,v,w$ for positive steps in $x,i,j$. The steps $h,w$
+are ordinary cyclic increments. A $v$ step leaving $i=r-1$
+lands at $(-1-x,0,j+r)$, with the cyclic coordinates reduced.
+For the cyclic grid one can instead record the base by
+$i+(D-1)j\bmod b$. A $v$ step reflects $x$ and adds one
+to the base label. A $w$ step adds $D-1$ to the label. In this labeling
+the fiber coordinate is obtained from the lifted coordinate by
+applying the reflection when the lifted $i$ is odd, so it
+descends to the quotient.
+
+\begin{theorem}\label{thm:codes}
+Both grids have $n=3m=3D^3/2$ physical qubits per block, $k=3$,
+$d_Z=D$, $d_X=b=D^2/2$, and check weights six and four.
+For each fixed $0<p<p_c$ put $\alpha=\xi(0,1/2,1/2)$.
+The failure probabilities satisfy
+\[
+  P_{\rm cyclic}(p)\asymp_p D e^{-\alpha D},\qquad
+  P_{\rm centered}(p)\asymp_p \sqrt D e^{-\alpha D}.
+\]
+\end{theorem}
+\begin{proof}
+The projection to the base torus has a section through the
+midpoint of the horizontal edge from $-1$ to $0$ in every
+fiber. The fundamental group of the total space is a split
+extension by the fiber group on which inversion acts trivially
+modulo two. This gives $k=3$. The cochain $F$ marking those
+horizontal edges is dual to the section. The remaining two
+generators are pullbacks from the base. Write $Z$ for the
+reflection character and $Y$ for a complementary base class.
+On the centered grid take
+\[
+                 Z(i,j)=i/r\bmod2,\qquad
+                 Y(i,j)=(i+j)/D\bmod2\qquad ((i,j)\in\Lambda).
+\]
+Here $Z$ marks the $v$ wraps, and $Y$ marks the $w$ wraps
+together with $v$ wraps starting at $j\ge r$.
+
+The minimum nonzero base length in the $\ell^1$ norm is $D$.
+For the centered grid this follows by writing out both basis
+coefficients. In the cyclic case $i-j$ is a multiple of $D$,
+and when $i=j$ the coordinate $j$ is a multiple of $r$.
+Any loop with zero base winding and nontrivial fiber winding
+requires at least $a$ horizontal edges on the lifted grid.
+Splitting a cycle into loops now gives $d_Z\ge D$, attained by
+a fiber. A cocycle pairing nontrivially with the fiber costs
+at least $b$ by the disjoint fibers, and $F$ attains this.
+
+Every remaining nonzero cohomology class has representatives
+$\pi^*u+\delta f_0$ where $u$ is a nontrivial cocycle on the
+base and $\pi$ is the projection. Suppose $f_0$ is nonconstant
+on $j_0$ fibers. This costs at least $2j_0$ horizontal edges.
+Choose $P$ or $Q$ pairing to one with $u$. Translate a shortest
+word for it to every base vertex, and lift from every starting
+vertex in each fiber. On a constant starting fiber each path
+pairs to one since its ends are in that fiber. At each step
+the starting vertices are permuted by transport, so an edge
+occurs at most $D$ times over all lifts. The total weight is
+at least $2j_0+a(b-j_0)/D\ge b$.
+
+For the probability estimates use scale $R=D$. In the limiting
+group the fiber has period one and the base lattice is generated
+by $(1/2,1/2)$ and $(-1/2,1/2)$. In the centered case both
+generators reflect. In the cyclic case use instead the basis
+$(-1,0),(1/2,1/2)$ of this same lattice, with characters
+$1,r\bmod2$, treating the two parities separately. The centered
+base scales by $DI$ and the cyclic base scales by
+$\left(\begin{smallmatrix}D-1&1\\-1&D+1\end{smallmatrix}\right)$.
+The fiber coordinate scales by $x\mapsto Dx-1/2$. This gives
+exactly the affine conjugacies in Theorem~\ref{thm:wrap}.
+
+The shortest nonzero base vectors for $\xi$ are the four
+half-diagonals. Indeed strict convexity gives
+$\alpha<\xi(1,0,0)$ by averaging two coordinate unit vectors.
+Each other base vector has a coordinate of absolute value
+at least one, and deleting coordinates cannot increase $\xi$
+by reflection invariance and convexity. A pure fiber period
+also costs at least $\xi(1,0,0)$. Each half-diagonal gives a
+detected element since it is primitive in the base lattice.
+Its minimum cost is exactly $\alpha$, realized by using no
+fiber shift in the limiting model. In the cyclic case one
+pair of half-diagonals acts by translation, giving $f=3$.
+In the centered case all four reflect, giving $f=2$.
+Theorems~\ref{thm:wrap} and~\ref{thm:super} prove the result.
+\end{proof}

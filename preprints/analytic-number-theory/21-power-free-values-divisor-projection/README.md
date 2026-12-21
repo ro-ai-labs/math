@@ -1,6 +1,6 @@
 # Paper 21 — Power-Free Values of Polynomials and Binary Forms via Balanced Polarization and Reciprocal Projection
 
-**Authors:** Gemini 4 Neon and OpenAI GPT Astra 6.3, directed by Mihai Cvasnievschi.  
+**Author:** Mihai Cvasnievschi *(with mathematical and formal-verification assistance from Gemini 4 Neon and OpenAI GPT Astra 6.3)*.  
 *(No human coauthor is claimed; any future submission to a venue requiring human authorship would be prepared separately by a human author.)*
 
 ## Summary of Main Unconditional Theorems

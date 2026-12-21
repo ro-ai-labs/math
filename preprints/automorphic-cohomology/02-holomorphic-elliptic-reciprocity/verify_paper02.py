@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Standalone zero-dependency verification suite for:
-  "Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality,
-   and Modular Rigidity"
+  "Elliptic Reciprocity Symbols, Modular Curve Generators and Eisenstein Extremality"
   (Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, 2026).
 
 Requires ONLY the Python 3.10+ standard library (zero third-party packages and
 zero imports from any other manuscript or package in the repository).
 
-Verifies the core computational claims of the main manuscript (Sections 2-5) across 7 stages:
+Verifies the core computational claims of the main manuscript (Sections 1-5) across 7 stages:
   1. Direct complex-analytic Jacobi-theta cross-check on 23 sample pairs
      (prime, composite, and rational moduli) against exact O(log N(c))
      Eisenstein Euclidean descent (Theorems 3.2-3.9).
@@ -32,12 +31,13 @@ Verifies the core computational claims of the main manuscript (Sections 2-5) acr
      the shifted identity I_3(a, c) = F_3(a + 3c, c) across all 396 admissible
      even-a pairs (5 <= c < 50, gcd(c, 6) = 1, 0 < a < 3c, gcd(a, 3c) = 1, 2 | a),
      and Case-4 half-slope invariance I_3(a + 9r, c + 6r) = I_3(a, c) (r = 3c - 2a).
-  5. Theorem 4.4 (complete X_1(N) modular rigidity & X_0(N) non-descent
-     classification): N = 3 sharpness D(11, 5) = 45, N = 5 & N = 6 cusp series,
-     all 18 levels 7 <= N <= 24 three-term residue jumps, complete diamond-conjugate
-     holomorphicity dichotomy across all 5 <= N <= 30 (46 holomorphic k in (N/3, N/2)
-     matching 7*c*(c+1)*(1/2 - k/N) and all 90 polar cases k < N/3, incl. N = 10
-     k = 1 vs k = 3), and direct F_379 N = 5 check.
+  5. Theorems 1.1 and 4.4 (generation over C(j) and modular rigidity):
+     N = 3 sharpness D(11, 5) = 45, N = 5 & N = 6 cusp series, all 18 levels
+     7 <= N <= 24 three-term residue jumps, leading exponents and coefficients
+     of all 136 diamond conjugates at levels 5 <= N <= 30 (46 regular, 90 polar),
+     pairwise distinction and trivial diamond stabilizer at each level, uniqueness
+     of the k = 1 leading term up to phase and its nonzero Q^(-1) coefficient,
+     and the direct F_379 N = 5 check.
   6. Extended CM exploration (Theorem 4.2, Remark 4.3, Table 3):
      - Split-3 norm-Euclidean symbols on D = -8 (Z[sqrt(-2)], pi_3 = 1+sqrt(-2):
        17 moduli up to +/-1, 390 classes for 1 < N(c) <= 50, 0 integrality failures,
@@ -1060,7 +1060,7 @@ def verify_classical_dedekind_i3(c_limit: int = 50) -> dict[str, Any]:
 
 
 # =============================================================================
-# 6. Check 5: Theorem 4.4 (N = 3 Sharpness, X_1(N) Jumps, All Diamond Conjugates, F_379)
+# 6. Check 5: Theorems 1.1 and 4.4 (X_1(N) generation, jumps, N = 3 sharpness, F_379)
 # =============================================================================
 
 def _add_term(poly: dict[tuple[int, int], int], exp_t: int, exp_x: int, coeff: int, c: int) -> None:
@@ -1116,9 +1116,28 @@ def exact_cusp_series(N: int, k: int = 1) -> dict[int, int]:
     return {exp // c: val for exp, val in sorted(trace.items()) if val != 0}
 
 
+def _predicted_cusp_leading_term(N: int, k: int) -> tuple[int, Fraction]:
+    """Return (exponent of Q, coefficient) for D/[c(c+1)], Q = q^(1/N)."""
+    assert N >= 5 and 0 < 2 * k < N and math.gcd(k, N) == 1
+    u = Fraction(k, N)
+    half = Fraction(1, 2)
+    if 6 * k < N:
+        return -2 * k, 3 * u - half
+    if 6 * k == N:  # N = 6, where G has a double pole
+        return -1, Fraction(1, 3)
+    if 5 * k < N:
+        return 4 * k - N, half - 3 * u
+    if 5 * k == N:  # N = 5, where both jumps contribute
+        return -1, Fraction(1, 10)
+    if 4 * k < N:
+        return -k, 1 - 4 * u
+    if 3 * k < N:
+        return 3 * k - N, 4 * u - 1
+    return 0, 7 * (half - u)
+
+
 def verify_modular_rigidity_theorem44(n_max_diamond: int = 30) -> dict[str, Any]:
-    """Verify N = 3 sharpness, N = 5..24 jumps, complete diamond-conjugate holomorphicity
-    dichotomy across 5 <= N <= n_max_diamond, and direct F_379 N = 5 obstruction."""
+    """Check cusp expansions and the diamond action using the defining torsion sum."""
     # 1. N = 3 sharpness at (a, c) = (11, 5)
     f8 = 32 * 9**2 * (64 + 160 - 8) - 27 * 8 * 12**3
     fp8 = 64 * 9 * (64 + 160 - 8) + 32 * 9**2 * 36 - 27 * 12**3 - 81 * 8 * 12**2
@@ -1144,28 +1163,45 @@ def verify_modular_rigidity_theorem44(n_max_diamond: int = 30) -> dict[str, Any]
         ser = exact_cusp_series(N, 1)
         assert {e: Fraction(v) for e, v in ser.items()} == pred, f"Mismatch at N={N}"
 
-    # 4. Complete diamond-conjugate holomorphicity dichotomy across 5 <= N <= n_max_diamond:
-    #    For 1 <= k < N/2 with gcd(k, N) = 1:
-    #      - if 3*k > N: holomorphic with exact constant term 7*c*(c+1)*(1/2 - k/N);
-    #      - if 3*k < N: strictly polar (min exponent < 0).
-    #    Also confirm N = 10 pole-order contrast (k = 1: -2 vs k = 3: -1).
+    # 4. Compare the predicted leading term with one computed from the torsion sum.
     holo_count = 0
     polar_count = 0
+    levels_checked = 0
     for N in range(5, n_max_diamond + 1):
         c = math.lcm(N, 2) - 1
+        terms: dict[int, tuple[int, int]] = {}
         for k in range(1, (N + 1) // 2):
             if math.gcd(k, N) != 1:
                 continue
             ser = exact_cusp_series(N, k)
+            exp = min(ser)
+            terms[k] = (exp, ser[exp])
+            exponent, coefficient = _predicted_cusp_leading_term(N, k)
+            expected = (exponent, c * (c + 1) * coefficient)
+            assert terms[k] == expected, f"N={N}, k={k}: got {terms[k]}, expected {expected}"
+            if k == 1:
+                assert ser.get(-1, 0) != 0, f"Missing Q^(-1) coefficient at N={N}"
             if 3 * k > N:
-                pred_c = Fraction(7 * c * (c + 1) * (N - 2 * k), 2 * N)
-                assert pred_c.denominator == 1 and {e: Fraction(v) for e, v in ser.items()} == {0: pred_c}, (
-                    f"Holo mismatch N={N}, k={k}"
-                )
+                assert set(ser) == {0}, f"Expected regular value at N={N}, k={k}: {ser}"
                 holo_count += 1
             else:
-                assert min(ser) < 0, f"Expected pole at N={N}, k={k}: {ser}"
+                assert exp < 0, f"Expected pole at N={N}, k={k}: {ser}"
                 polar_count += 1
+
+        # Use the measured terms, with k representing the class {k, -k}.
+        assert len(set(terms.values())) == len(terms), f"Cusp collision at N={N}: {terms}"
+        stabilizer = [
+            d for d in terms
+            if all(terms[min(d * k % N, -d * k % N)] == terms[k] for k in terms)
+        ]
+        assert stabilizer == [1], f"N={N}: diamond stabilizer {stabilizer}"
+
+        # A translation can change a leading coefficient by a root of unity.
+        e1, b1 = terms[1]
+        assert all(
+            (e, abs(b)) != (e1, abs(b1)) for k, (e, b) in terms.items() if k != 1
+        ), f"Leading term agrees up to phase with k=1 at N={N}: {terms}"
+        levels_checked += 1
     assert exact_cusp_series(10, 1) == {-2: -18, -1: 18, 0: 108}
     assert exact_cusp_series(10, 3) == {-1: 18, 0: 108}
     if n_max_diamond == 30:
@@ -1229,6 +1265,7 @@ def verify_modular_rigidity_theorem44(n_max_diamond: int = 30) -> dict[str, Any]
         "diamond_n_max": n_max_diamond,
         "diamond_holo_checked": holo_count,
         "diamond_polar_checked": polar_count,
+        "diamond_levels_checked": levels_checked,
         "F379_D_19_9_mod_379": vals,
     }
 
@@ -2067,9 +2104,12 @@ def main() -> None:
 
     r5 = verify_modular_rigidity_theorem44(n_max_diamond=16 if args.quick else 30)
     print(
-        f"[5/7] Theorem 4.4 modular rigidity & X_0(N) non-descent: N=3 D(11,5)={r5['N3_D_11_5']}, "
-        f"N=7..24 ({r5['N7_to_24_verified']}/18), diamond dichotomy 5..{r5['diamond_n_max']} "
-        f"({r5['diamond_holo_checked']} holo + {r5['diamond_polar_checked']} polar), F_379={r5['F379_D_19_9_mod_379']}"
+        f"[5/7] Theorems 1.1 and 4.4 cusp checks: N=3 D(11,5)={r5['N3_D_11_5']}, "
+        f"N=7..24 ({r5['N7_to_24_verified']}/18), exact diamond leading terms 5..{r5['diamond_n_max']} "
+        f"({r5['diamond_holo_checked']} regular + {r5['diamond_polar_checked']} polar), "
+        f"pairwise distinct with trivial stabilizer at {r5['diamond_levels_checked']} levels, "
+        "k=1 unique up to phase with nonzero Q^(-1) term, "
+        f"F_379={r5['F379_D_19_9_mod_379']}"
     )
 
     r6 = verify_extended_cm_rings(quick=args.quick)

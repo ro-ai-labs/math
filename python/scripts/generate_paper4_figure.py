@@ -1,223 +1,127 @@
 #!/usr/bin/env python3
-"""
-Generate publication-quality vector Figure 6 (PDF + PNG preview) for Paper 4:
-  "Cup Products of Pure-Integer Elliptic Sczech Cocycles into Cuspidal Bianchi
-   Cohomology and Direct Bar-Resolution Hecke Extraction"
-
-Outputs in preprints/automorphic-cohomology/04-bianchi-sczech-cup-products-cuspidal/figures/:
-  - fig6_bianchi_sczech_cup_products.pdf (+ .png)
-
-Every plotted value is read directly from the certified deterministic JSON artifact:
-  - results/bianchi_sczech_cup_products_audit.json
-"""
+"""Plot rational cup ranks and integral cuspidal Smith factors for Paper 04."""
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
-from matplotlib.lines import Line2D
-from matplotlib.patches import Patch
 import matplotlib.pyplot as plt
-import numpy as np
+from matplotlib.patches import Rectangle
 
-PKG_DIR = Path(__file__).resolve().parent.parent
-RES_DIR = PKG_DIR / "results"
-FIG_DIR = PKG_DIR.parent / "preprints" / "automorphic-cohomology" / "04-bianchi-sczech-cup-products-cuspidal" / "figures"
-FIG_DIR.mkdir(parents=True, exist_ok=True)
+PYTHON = Path(__file__).resolve().parents[1]
+AUDIT = PYTHON / "results" / "bianchi_sczech_cup_products_audit.json"
+FIGURES = (
+    PYTHON.parent / "preprints" / "automorphic-cohomology"
+    / "04-bianchi-sczech-cup-products-cuspidal" / "figures"
+)
+NAME = "fig6_bianchi_sczech_cup_products"
 
-plt.rcParams.update({
-    "font.family": "serif",
-    "font.serif": ["DejaVu Serif", "Computer Modern Roman", "Times New Roman"],
-    "mathtext.fontset": "cm",
-    "font.size": 9.3,
-    "axes.titlesize": 10.0,
-    "axes.labelsize": 9.1,
-    "xtick.labelsize": 8.0,
-    "ytick.labelsize": 8.2,
-    "legend.fontsize": 7.6,
-    "axes.linewidth": 0.8,
-    "lines.linewidth": 1.55,
-    "lines.markersize": 5.4,
-    "pdf.fonttype": 42,
-    "ps.fonttype": 42,
+RINGS = (
+    ("zi_manifolds", r"$\mathbb{Z}[i]$"),
+    ("zw_manifolds", r"$\mathbb{Z}[\omega]$"),
+    ("o7_manifolds", r"$\mathcal{O}_{-7}$"),
+)
+LEVELS = {
+    "6+omega": r"6+\omega",
+    "1-2*tau_7": r"1-2\tau_7",
+    "1+2*tau_7": r"1+2\tau_7",
+    "3-2*tau_7": r"3-2\tau_7",
+}
+
+INK, TEAL, RUST = "#172326", "#006B69", "#A44221"
+GRAY, LIGHT, RULE = "#505D60", "#D1DADD", "#95A5A9"
+
+
+def _invariants(record: dict) -> list[int]:
+    """Use the ordinary cups after saturating the degree-one characters."""
+    factors = record["lattices"]["saturated_characters"]["cuspidal"]
+    rank, dim = record["cusp_hit"], record["b1_cusp"]
+    if len(factors) != rank or not 0 <= rank <= dim:
+        raise ValueError(f"Inconsistent cuspidal rank at {record['level_label']}")
+    if any(d < 1 for d in factors) or any(b % a for a, b in zip(factors, factors[1:])):
+        raise ValueError(f"Invalid Smith factors at {record['level_label']}")
+    return [d for d in factors if d != 1]
+
+
+@plt.rc_context({
+    "font.family": "DejaVu Serif", "font.size": 9, "mathtext.fontset": "stix",
+    "pdf.fonttype": 42, "text.color": INK,
 })
+def make_fig6_bianchi_cup_products(audit: Path = AUDIT, output: Path = FIGURES) -> None:
+    data = json.loads(audit.read_text(encoding="utf-8"))
+    rows = [r for key, _ in RINGS for r in data[key]]
+    if len(rows) != 11:
+        raise ValueError("Figure 6 requires all eleven levels")
 
-C_NAVY = "#1A365D"
-C_BLUE = "#005A9C"
-C_ORANGE = "#D95F02"
-C_TEAL = "#1B9E77"
-C_PURPLE = "#7570B3"
-C_CRIMSON = "#C02942"
-C_SLATE = "#4A5568"
-C_LIGHT = "#CBD5E0"
-C_GOLD = "#C88A00"
+    # Work in typographic points so the figure remains legible at five inches.
+    width, header, row, footer = 360, 20, 17, 22
+    height = header + row * len(rows) + footer
+    left, span, slash, factors_x = 87, 118, 237, 273
+    unit = span / max(r["b1_cusp"] for r in rows)
+    fig = plt.figure(figsize=(width / 72, height / 72))
+    ax = fig.add_axes((0, 0, 1, 1), xlim=(0, width), ylim=(height, 0))
+    ax.set_axis_off()
 
+    def label(x, y, text, *, size=9, align="left", color=INK, bold=False):
+        ax.text(x, y, text, va="center", ha=align, color=color, fontsize=size,
+                weight="bold" if bold else "normal")
 
-def make_fig6_bianchi_cup_products() -> None:
-    data = json.loads((RES_DIR / "bianchi_sczech_cup_products_audit.json").read_text(encoding="utf-8"))
+    def block(x, y, w, color):
+        ax.add_patch(Rectangle((x, y - 3.75), w, 7.5, facecolor=color, edgecolor="none"))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.55), gridspec_kw={"width_ratios": [1.18, 1.0]})
+    def parity_tick(x, y):
+        ax.plot([x, x], [y - 5, y + 5], color=RUST, lw=1.35, solid_capstyle="butt")
 
-    # --- Panel (a): 11-Manifold Cross-Field Cuspidal Hit & Parity / Boundary Scorecard ---
-    all_recs = data["zi_manifolds"] + data["zw_manifolds"] + data["o7_manifolds"]
-    labels = []
-    tot_cusp = []
-    l_plus = []
-    hits = []
-    ring_cols = []
-    bdry_tags = []
+    for x, text in ((17, "Ring"), (58, "Level"), (left + span / 2, "Cuspidal dimension"),
+                    (slash, "Rank / dim.")):
+        label(x, 10, text, size=8.3, align="center", bold=True)
+    label(factors_x, 10, "Smith factors > 1", size=8.3, bold=True)
+    ax.hlines([1, header, height - footer], 1, width - 1, color=INK, lw=0.65)
 
-    ring_short = {"Z[i]": r"$\mathbb{Z}[i]$", "Z[omega]": r"$\mathbb{Z}[\omega]$", "O_{-7}": r"$\mathcal{O}_{-7}$"}
-    ring_col_map = {"Z[i]": C_BLUE, "Z[omega]": C_ORANGE, "O_{-7}": C_TEAL}
-    pretty_lvl = {
-        "3": "3",
-        "4+i": "4+i",
-        "5+4i": "5+4i",
-        "7": "7",
-        "7+2i": "7+2i",
-        "5": "5",
-        "6+omega": r"6+\omega",
-        "1-2*tau_7": r"\sqrt{-7}",
-        "1+2*tau_7": r"1+2\tau_7",
-        "3-2*tau_7": r"3-2\tau_7",
-    }
+    top = header
+    for key, ring in RINGS:
+        records = data[key]
+        if top != header:
+            ax.hlines(top, 1, width - 1, color=RULE, lw=0.55)
+        label(17, top + row * len(records) / 2, ring, size=11.5, align="center")
+        for r in records:
+            y = top + row / 2
+            level = r["level_label"]
+            label(58, y, f"${LEVELS.get(level, level)}$", size=10.4, align="center")
+            rank, dim = r["cusp_hit"], r["b1_cusp"]
+            factors = _invariants(r)
+            for k in range(dim):
+                block(left + k * unit, y, unit - 0.6, TEAL if k < rank else LIGHT)
+            if key == "zi_manifolds":
+                even = r["h1_cusp_L_plus"]
+                if not rank <= even <= dim:
+                    raise ValueError(f"Invalid parity bound at {level}")
+                parity_tick(left + unit * even - 0.3, y)
+            label(slash - 4, y, str(rank), align="right", color=TEAL, bold=True)
+            label(slash, y, "/", color=GRAY, align="center")
+            label(slash + 4, y, str(dim))
+            if factors:
+                label(factors_x, y, ", ".join(map(str, factors)), color=RUST, size=8.7)
+            else:
+                label(factors_x, y, "none" if rank else "rank zero", color=GRAY, size=8)
+            top += row
 
-    for r in all_recs:
-        tag = "*" if r["prime_type"] == "inert" else ""
-        pl = pretty_lvl.get(r["level_label"], r["level_label"])
-        labels.append(f"{ring_short[r['ring']]}: ${pl}${tag}")
-        tot_cusp.append(r["b1_cusp"])
-        l_plus.append(r.get("h1_cusp_L_plus", None))
-        hits.append(r["cusp_hit"])
-        ring_cols.append(ring_col_map[r["ring"]])
-        bdry_tags.append(f"{r['rk_bdry']}/{r['max_bdry']}")
+    y = top + footer / 2
+    block(5, y, 10, TEAL)
+    label(19, y, "Cup rank", size=8.2)
+    block(78, y, 10, LIGHT)
+    label(92, y, "Remaining dimension", size=8.2)
+    parity_tick(228, y)
+    label(235, y, r"Gaussian $L^*=+1$ bound", size=8.2)
 
-    y = np.arange(len(all_recs))
-    h_bar = 0.62
-
-    # Background bar: total b_1^cusp
-    ax1.barh(y, tot_cusp, height=h_bar, color="#E2E8F0", edgecolor="#94A3B8", linewidth=0.75, label=r"Total $b_1^{\mathrm{cusp}} = \dim H^2_{\mathrm{cusp}}$")
-
-    # Optional hatched overlay for Z[i] L* = +1 parity bound
-    l_drawn = False
-    for yi, lp in zip(y, l_plus):
-        if lp is not None:
-            ax1.barh(
-                yi,
-                lp,
-                height=h_bar,
-                facecolor="none",
-                edgecolor=C_NAVY,
-                hatch="///",
-                linewidth=0.75,
-                alpha=0.55,
-                label=r"$\mathbb{Z}[i]$ parity ceiling $H^2_{\mathrm{cusp}}(L{=}+1)$" if not l_drawn else None,
-            )
-            l_drawn = True
-
-    # Foreground bar: certified Sczech cup-product cuspidal hits
-    ax1.barh(y, hits, height=h_bar * 0.72, color=ring_cols, edgecolor=C_NAVY, linewidth=0.75, alpha=0.92)
-
-    legend_handles_a = [
-        Patch(facecolor="#E2E8F0", edgecolor="#94A3B8", linewidth=0.75, label=r"Total $b_1^{\mathrm{cusp}} = \dim H^2_{\mathrm{cusp}}$"),
-        Patch(facecolor="none", edgecolor=C_NAVY, hatch="///", linewidth=0.75, alpha=0.65, label=r"$\mathbb{Z}[i]$ parity ceiling $H^2_{\mathrm{cusp}}(L{=}+1)$"),
-        Patch(facecolor=C_BLUE, edgecolor=C_NAVY, linewidth=0.75, label=r"$\mathbb{Z}[i]$ Sczech cups (hit)"),
-        Patch(facecolor=C_ORANGE, edgecolor=C_NAVY, linewidth=0.75, label=r"$\mathbb{Z}[\omega]$ $\mathcal{J}_{-3}$ cups (hit)"),
-        Patch(facecolor=C_TEAL, edgecolor=C_NAVY, linewidth=0.75, label=r"$\mathcal{O}_{-7}$ Sczech cups (hit)"),
-    ]
-
-    for yi, r, bt in zip(y, all_recs, bdry_tags):
-        full_flag = " (100%)" if r["cusp_hit"] == r["b1_cusp"] and r["b1_cusp"] > 0 else ""
-        txt = f"{r['cusp_hit']}/{r['b1_cusp']}{full_flag}  [bdry {bt}]"
-        xpos = max(r["b1_cusp"], r["cusp_hit"]) + 0.35
-        ax1.text(xpos, yi, txt, va="center", ha="left", fontsize=7.2, color=C_NAVY, fontweight="bold" if full_flag else "normal")
-
-    ax1.set_yticks(y)
-    ax1.set_yticklabels(labels, fontsize=8.0)
-    ax1.invert_yaxis()
-    ax1.set_xlim(0, 31.8)
-    ax1.set_xlabel(r"Dimension in $H^2_{\mathrm{cusp}}(\Gamma, \mathbb{Q})$  (* = inert prime: exact $-1$ boundary drop)")
-    ax1.set_title(r"(a) Universal Sczech Cup-Product Hits Across $D \in \{-3, -4, -7\}$", fontweight="bold", pad=10)
-    ax1.grid(True, axis="x", linestyle=":", linewidth=0.55, alpha=0.6)
-    ax1.legend(handles=legend_handles_a, loc="lower right", frameon=True, framealpha=0.95, edgecolor="#CBD5E0", borderpad=0.42)
-
-    # --- Panel (b): Direct Bar-Resolution H^2 Hecke Traces vs Non-Base-Change Elliptic Curves ---
-    zi_17 = next(r for r in data["zi_manifolds"] if r["level_label"] == "4+i")["direct_h2_hecke"]
-    o7_11 = next(r for r in data["o7_manifolds"] if r["level_label"] == "1+2*tau_7")["direct_h2_hecke"]
-
-    prime_labels = [
-        r"$-1{+}2i$", r"$-1{-}2i$", r"$-3$", r"$3{+}2i$", r"$3{-}2i$", r"$-1{-}4i$",
-        r"$1{-}2\tau$", r"$3$", r"$3{-}2\tau$", r"$3{+}2\tau$", r"$5{-}2\tau$",
-        r"$3{-}4\tau$", r"$-1{+}4\tau$", r"$1{+}4\tau$", r"$5{-}4\tau$",
-    ]
-    x_zi = np.arange(6)
-    y_zi_hecke = [int(next(iter(h["cuspidal_eigs"].keys()))) for h in zi_17]
-    y_zi_ec = [int(h["ec_trace_E_4pi"]) for h in zi_17]
-    assert y_zi_hecke == y_zi_ec
-
-    x_o7 = np.arange(6, 15)
-    y_o7_f1_ec = [int(h["ec_trace_f1_dim4"]) for h in o7_11]
-    y_o7_f2_ec = [int(h["ec_trace_f2_dim2"]) for h in o7_11]
-    y_o7_f1_hecke, y_o7_f2_hecke = [], []
-    for h in o7_11:
-        ce = {int(k): int(v) for k, v in h["cuspidal_eigs"].items()}
-        if len(ce) == 1:
-            eig = next(iter(ce.keys()))
-            assert ce[eig] == 6
-            y_o7_f1_hecke.append(eig)
-            y_o7_f2_hecke.append(eig)
-        else:
-            e4 = next(k for k, v in ce.items() if v == 4)
-            e2 = next(k for k, v in ce.items() if v == 2)
-            y_o7_f1_hecke.append(e4)
-            y_o7_f2_hecke.append(e2)
-    assert y_o7_f1_hecke == y_o7_f1_ec and y_o7_f2_hecke == y_o7_f2_ec
-
-    # Subtle shaded bands marking conjugate prime pairs with non-base-change asymmetry a_pi != a_{bar pi}
-    for (x1, x2) in [(0, 1), (3, 4), (11, 12), (13, 14)]:
-        ax2.axvspan(x1 - 0.36, x2 + 0.36, color="#FDE68A", alpha=0.35, zorder=0)
-
-    ax2.axhline(0, color=C_SLATE, linewidth=0.8, alpha=0.55)
-    ax2.axvline(5.5, color=C_SLATE, linestyle="--", linewidth=0.95, alpha=0.65)
-
-    # Plot direct H^2 Hecke eigenvalues (filled markers) + elliptic curve traces (hollow larger rings)
-    ax2.plot(x_zi, y_zi_hecke, "-o", color=C_BLUE, linewidth=1.4, markersize=5.1, zorder=3)
-    ax2.scatter(x_zi, y_zi_ec, facecolors="none", edgecolors=C_NAVY, s=82, linewidths=1.1, zorder=5)
-
-    ax2.plot(x_o7, y_o7_f1_hecke, "-s", color=C_TEAL, linewidth=1.4, markersize=4.9, zorder=3)
-    ax2.scatter(x_o7, y_o7_f1_ec, facecolors="none", edgecolors=C_NAVY, s=82, linewidths=1.1, zorder=5)
-
-    ax2.plot(x_o7, y_o7_f2_hecke, "-^", color=C_CRIMSON, linewidth=1.4, markersize=5.3, zorder=3)
-    ax2.scatter(x_o7, y_o7_f2_ec, facecolors="none", edgecolors=C_NAVY, s=82, linewidths=1.1, zorder=5)
-
-    ax2.text(2.5, 10.9, r"$\mathbb{Z}[i]$: $\Gamma(2){\cap}\Gamma_0(4{+}i)$", ha="center", va="center", fontsize=8.0, color=C_BLUE, fontweight="bold")
-    ax2.text(10.0, 10.9, r"$\mathcal{O}_{-7}$: $\Gamma(2){\cap}\Gamma_0(1{+}2\tau_7)$", ha="center", va="center", fontsize=8.0, color=C_TEAL, fontweight="bold")
-
-    legend_handles_b = [
-        Line2D([0], [0], color=C_BLUE, marker="o", lw=1.4, ms=4.8, label=r"$E_{4+i}/\mathbb{Q}(i)$ (dim 4, 6/6)"),
-        Line2D([0], [0], color=C_TEAL, marker="s", lw=1.4, ms=4.6, label=r"$E^{(1)}_{1+2\tau_7}$ (dim 4, 9/9)"),
-        Line2D([0], [0], color=C_CRIMSON, marker="^", lw=1.4, ms=5.0, label=r"$E^{(2)}_{1+2\tau_7}$ (dim 2, 9/9)"),
-        Line2D([0], [0], color="none", marker="o", mfc="none", mec=C_NAVY, mew=1.1, ms=6.8, label=r"Exact EC trace $a_{\mathfrak{p}}(E)$"),
-        Patch(facecolor="#FDE68A", edgecolor="none", alpha=0.55, label=r"Asymmetry $a_\pi \neq a_{\bar\pi}$"),
-    ]
-
-    ax2.set_xticks(np.arange(15))
-    ax2.set_xticklabels(prime_labels, rotation=42, ha="right", fontsize=7.3)
-    ax2.set_ylim(-11.4, 12.0)
-    ax2.set_ylabel(r"Exact $H^2_{\mathrm{cusp}}$ Hecke eigenvalue $a_{\mathfrak{p}}$")
-    ax2.set_title(r"(b) Direct Bar-Resolution $H^2$ Hecke vs. Non-Base-Change Curves", fontweight="bold", pad=10)
-    ax2.grid(True, linestyle=":", linewidth=0.55, alpha=0.6)
-    ax2.legend(handles=legend_handles_b, loc="upper left", bbox_to_anchor=(0.01, 0.90), frameon=True, framealpha=0.95, edgecolor="#CBD5E0", borderpad=0.35, fontsize=6.9, handlelength=1.6, labelspacing=0.32)
-
-    fig.tight_layout(pad=1.2)
-    pdf_out = FIG_DIR / "fig6_bianchi_sczech_cup_products.pdf"
-    png_out = FIG_DIR / "fig6_bianchi_sczech_cup_products.png"
-    fig.savefig(pdf_out, bbox_inches="tight")
-    fig.savefig(png_out, dpi=220, bbox_inches="tight")
+    output.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output / f"{NAME}.pdf", metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(output / f"{NAME}.png", dpi=300)
     plt.close(fig)
-    print(f"Wrote {pdf_out} and {png_out}")
+    print(f"Wrote {NAME}.pdf and {NAME}.png in {output}")
 
 
 if __name__ == "__main__":

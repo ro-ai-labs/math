@@ -9,11 +9,10 @@ using exact primitive-integer polynomial arithmetic over ZZ[t] via SymPy's exact
 polynomial GCD/division with all coefficients normalized to built-in Python int
 (zero modular interpolation, zero floating point).
 
-Also independently derives the Gaussian E_{-4}: Y^2 = 4X^3 - 4X lookup tables
-(wp4Tab, z2Tab, f24Tab, facDiv4, and the 27 initial states st11) directly over Q(i)
-and compares every modular-curve and Gaussian entry directly against the embedded Lean 4
-tables in Paper7/ModularCurveTower.lean, Paper7/GaussianTables.lean, and
-Paper7/GaussianExtremality.lean.
+Checks the full coordinate lattices and cocycle relations, including all ten
+coordinates at level 11. The Lean tables use the scalar projection at that
+level and all coordinates at levels 5, 6, 7. Also derives the Gaussian E_{-4}
+lookup tables and the 27 initial states over Q(i) and compares them to Lean.
 """
 from __future__ import annotations
 
@@ -23,6 +22,7 @@ from pathlib import Path
 import re
 from typing import Any, TypeVar
 
+from flint import fmpz_mat, nmod_mat, nmod_poly
 from sympy.polys.densearith import dup_exquo
 from sympy.polys.domains import ZZ
 from sympy.polys.euclidtools import dup_gcd
@@ -745,12 +745,91 @@ def _derive_gaussian_e4_tables_exact_Qi() -> tuple[
     return wp4_derived, z2_derived, f24_derived, fac_derived, st11_derived
 
 
+def _reduced_image(N: int, rows: list[list[int]]) -> list[list[int]]:
+    """Reduce at the marked prime and compute the entire normalized image.
+
+    Write each rational basis element as factor * numerator / denominator.
+    Clear the denominator and check every polynomial division before taking
+    row spans. The quotient by factor is polynomial only on the entry span.
+    """
+    t = nmod_poly([0, 1], N)
+    if N == 5:
+        den = t
+        basis = [t, t**0]
+        factor = t - 3
+    elif N == 7:
+        den = t*(t-1)**2
+        basis = [den, t*(t-1), t, (t-1)**2]
+        factor = (t-5)**2
+    elif N == 11:
+        # The reduction of Y^2+Y=X^3-X^2 is nodal at (8,5).
+        X, Y = 7+t**2, 5+t*(t**2-1)
+        assert Y**2+Y == X**3-X**2
+        den = X**3*(X-1)*Y**2*(Y+1)
+        basis = [
+            den, X*den, den//X, den//(Y+1), den//(X**2), Y*(den//X),
+            Y*(den//(X-1)), den//(X*(Y+1)), den//(X**3), (Y-X+1)*(den//(Y**2)),
+        ]
+        factor = (t-4)*(t-2)**3*(t-1)**2*(t+1)**3*(t+2)**2*(t+4)**3
+        assert den*(t-1)**2*(t+1)**3 == factor*(t-4)*(t-2)**4*(t+2)**3
+    else:
+        raise ValueError("Expected level 5, 7 or 11")
+    width = max(v.degree() for v in basis) + 1
+    basis_mat = nmod_mat([[int(v[j]) for j in range(width)] for v in basis], N)
+    assert basis_mat.rank() == len(basis)
+    products = nmod_mat(rows, N) * basis_mat
+    quotients = []
+    for row in products.tolist():
+        q, r = divmod(nmod_poly([int(c) for c in row], N), factor)
+        assert not r
+        quotients.append([int(q[j]) for j in range(width - factor.degree())])
+    rref, rank = nmod_mat(quotients, N).rref()
+    return [[int(c) for c in row] for row in rref.tolist()[:rank]]
+
+
+def _coordinate_certificate(N: int, S: dict, T: dict) -> dict:
+    """Exact presentation check and Smith factors for the scaled rows."""
+    def s(x):
+        i, j, a, b = x
+        return j, (-i) % 2, b, (-a) % N
+
+    def t(x):
+        i, j, a, b = x
+        return i, (i+j) % 2, a, (a+b) % N
+
+    assert S.keys() == T.keys() and len(S) == 4*N*N
+    for x in S:
+        assert S[s(x)] == tuple(-a for a in S[x])
+        assert T[x] == T[s(s(x))] == T[t(x)]
+        y = x
+        terms = []
+        for _ in range(3):
+            terms.extend((S[y], T[s(y)]))
+            y = t(s(y))
+        assert y == s(s(x))
+        assert all(sum(col) == 0 for col in zip(*terms, strict=True))
+
+    rows = [list(v) for table in (S, T) for v in table.values()]
+    matrix = fmpz_mat(rows)
+    rank = matrix.rank()
+    assert rank == matrix.ncols()
+    smith = matrix.snf()
+    return {
+        "rank": rank,
+        "smith": [int(smith[i, i]) for i in range(rank)],
+        "cocycle_states": len(S),
+        "reduced_image_rref": _reduced_image(N, rows) if N != 6 else None,
+    }
+
+
 def verify_exact_symbolic_tables_Q(repo_root: Path | None = None) -> dict[str, Any]:
     """Symbolically compute and verify ALL 1,848 generator entries in characteristic-0 Q(X_1(N))
-    for N in {5, 6, 7, 11} (zero modular interpolation, zero floating point) directly against
-    the embedded Lean 4 tables in Paper7/ModularCurveTower.lean, AND independently derive all
+    for N in {5, 6, 7, 11} (zero modular interpolation, zero floating point), comparing
+    the level-11 projection and other full vectors with Lean. Independently derive all
     Gaussian E_{-4} tables over Q(i) directly against Paper7/GaussianTables.lean and
     Paper7/GaussianExtremality.lean."""
+    if not __debug__:
+        raise RuntimeError("Run without -O to enable the exact table checks")
     if repo_root is None:
         repo_root = Path(__file__).resolve().parents[3]
     tower_lean = (repo_root / "preprints" / "explicit-class-field-theory" / "07-modular-curve-reciprocity-tower" / "lean" / "Paper7" / "ModularCurveTower.lean").read_text(encoding="utf-8")
@@ -898,9 +977,10 @@ def verify_exact_symbolic_tables_Q(repo_root: Path | None = None) -> dict[str, A
 
     # Verify EVERY ONE of the 968 entries of W_11 is an EXACT Q-linear combination of the 10 basis elements
     # with denominator dividing 22, AND its exact 22*(1/X - 4X) projection matches Lean directly!
-    for is_T, sym_tbl, lean_tbl in [
-        (False, WS11, L11S),
-        (True, WT11, L11T),
+    full11_S, full11_T = {}, {}
+    for is_T, sym_tbl, lean_tbl, coords in [
+        (False, WS11, L11S, full11_S),
+        (True, WT11, L11T, full11_T),
     ]:
         for k, elem in sym_tbl.items():
             ec = to_poly_coords(elem)
@@ -915,6 +995,7 @@ def verify_exact_symbolic_tables_Q(repo_root: Path | None = None) -> dict[str, A
             assert rebuilt_coords == ec, f"X1(11) {'T' if is_T else 'S'} symbolic basis residual at {k}"
             for ci in coeffs:
                 assert (22 * ci).denominator == 1, f"X1(11) denom 22 failed at {k}: {ci}"
+            coords[k] = tuple(int(22 * ci) for ci in coeffs)
             proj_exact = int((22 * (coeffs[2] - 4 * coeffs[1])).numerator)
             assert proj_exact == lean_tbl[k], f"X1(11) proj mismatch at {k}"
 
@@ -947,6 +1028,12 @@ def verify_exact_symbolic_tables_Q(repo_root: Path | None = None) -> dict[str, A
     assert len(st11_lean) == 27 and st11_lean == st11_q
 
     return {
+        "coordinate_lattices": {
+            "5": _coordinate_certificate(5, L5S, L5T),
+            "6": _coordinate_certificate(6, L6S, L6T),
+            "7": _coordinate_certificate(7, L7S, L7T),
+            "11": _coordinate_certificate(11, full11_S, full11_T),
+        },
         "characteristic": 0,
         "uses_modular_interpolation": False,
         "method": "exact_symbolic_function_fields_Q_t_Q_X_Y_and_E_neg4_Qi",

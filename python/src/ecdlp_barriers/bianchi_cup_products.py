@@ -1,35 +1,14 @@
-"""Pure-Integer Elliptic Sczech Cup Products into Cuspidal Bianchi Cohomology H^2_cusp,
-Orbit-Averaged Congruence Homomorphisms, Direct Bar-Resolution H^2 Hecke Extraction,
-Rotation-Dilation Boundary Dichotomy, Central-Involution Parity Selection, and
-Zero-Indeterminacy Borromean Rings Triple Massey Products.
+"""Integral Sczech cup products, direct Hecke operators and Massey products.
 
-Implements zero-floating-point exact algebraic algorithms across all three Euclidean
-imaginary quadratic rings D in {-3, -4, -7}:
-  1. Exact Schreier presentation 2-complexes and cusp-torus Z-bases for torsion-free
-     Bianchi 3-manifolds Gamma = (Gamma(2) cap Gamma_0(p)) / {+/-I} in PSL_2(O_K),
-     using Fine's presentations for PSL_2(Z[i]), PSL_2(Z[omega]) and Swan's 4-relator
-     presentation for PSL_2(O_{-7}).
-  2. Orbit-Averaged / Branch-Orbit pure-integer Sczech Eisenstein homomorphisms on
-     Gamma(2) cap Gamma_0(p) (requiring a single SL_2 Euclidean factorization per matrix
-     for Z[i] and O_{-7}, plus exact transfer Ver_{Gamma(2)}^{Gamma(2*theta)} for J_{-3}),
-     with zero cuspidal contamination and exact Z relator verification.
-  3. Exact Alexander-Whitney antisymmetrized cup-product pairing against cusp tori
-     (certifying the Rotation-Dilation Boundary Rank Dichotomy: 2c_0 - 2 for rational
-     inert p in Z vs full 2c_0 - 1 for split/ramified p in O_K \ Z) and against
-     self-certified exact integer 2-cycles Z in ker(d_2: C_2 -> C_1) (exact Q det != 0).
-  4. Direct Bar-Resolution 2-Cocycle Hecke Operator T_pi acting directly on Sczech
-     cup products in H^2(Gamma, Q) (without H^1_cusp or word-problem rewriting),
-     extracting exact Frobenius traces matching genuine non-base-change elliptic curves
-     over Q(i) and Q(sqrt(-7)).
-  5. Exact G_2 = PSL_2(Z[i]/(2)) character decomposition of V_6 = H^1(Gamma(2)) and
-     central-involution L = diag(i, -i) parity eigenspace certification on H^1_cusp.
-  6. Exact Q Dwyer UT_4 triple Massey products <Phi_A, Phi_B, Phi_C>, <Phi_B, Phi_C, Phi_A>
-     from the 2-term pure-K_{-4} Borromean Rings linking formulas, spanning 2/2 (100%)
-     of H^2(S^3 \ 6_2^3, Q) with zero indeterminacy and exact +/-1 Milnor triple pairings.
+Schreier presentations for the discriminants -4, -3 and -7 give characters,
+peripheral words and relator cycles. The integer period module computes exact
+ranks and Smith factors. Detecting cycles also serve as coordinates for the
+Hecke action on the stable spans specified in Paper 04.
 """
 from __future__ import annotations
 
 import math
+from functools import cache
 from collections import Counter, deque
 from fractions import Fraction
 
@@ -234,15 +213,18 @@ def evaluate_cup_ranks_and_exact_cycles(
     *,
     extract_z_cycles: bool = True,
 ) -> dict:
-    """Compute exact b_1, cusp-torus boundary cup rank (checking sum_k = 0 over Z),
-    total Sczech cup rank (double-certified mod P1 & P2), and optionally extract
-    self-certified exact integer 2-cycles Z in ker(d_2) with exact Q det(M_pair) != 0!
+    """Compute rational ranks and integral lattices, with optional detecting cycles.
+
+    The modular eliminations choose small witnesses. Integer elimination on
+    all the relators separately proves the upper and lower bounds.
     """
+    from .bianchi_cup_lattices import integral_cup_lattices
+
     n_rels = len(relators)
     n_e = len(eis_vecs)
     pairs = [(i, j) for i in range(n_e) for j in range(i + 1, n_e)]
 
-    # 1. Cusp-torus boundary pairings (over exact Z!)
+    # 1. Ordinary cup periods on the cusp tori.
     torus_vals = [
         (
             [sum(sgn * eis_vecs[k][gid] for gid, sgn in w1) for k in range(n_e)],
@@ -250,27 +232,11 @@ def evaluate_cup_ranks_and_exact_cycles(
         )
         for w1, w2 in tori
     ]
-    bdry_rows_p1: list[dict[int, int]] = []
-    bdry_rows_p2: list[dict[int, int]] = []
-    for a, b in pairs:
-        row1: dict[int, int] = {}
-        row2: dict[int, int] = {}
-        tot = 0
-        for tk, (u, v) in enumerate(torus_vals):
-            val = u[a] * v[b] - u[b] * v[a]
-            tot += val
-            if val % _P1 != 0:
-                row1[tk] = val % _P1
-            if val % _P2 != 0:
-                row2[tk] = val % _P2
-        if tot != 0:
-            raise AssertionError(f"Boundary orientation check failed: sum_k <cup, T_k> = {tot} != 0")
-        bdry_rows_p1.append(row1)
-        bdry_rows_p2.append(row2)
-    rk_bdry = len(sparse_rref_mod(bdry_rows_p1, _P1))
-    rk_bdry_p2 = len(sparse_rref_mod(bdry_rows_p2, _P2))
-    if rk_bdry != rk_bdry_p2:
-        raise AssertionError(f"Boundary rank prime mismatch: {rk_bdry} vs {rk_bdry_p2}")
+    boundary_rows = [
+        [u[a] * v[b] - u[b] * v[a] for u, v in torus_vals] for a, b in pairs
+    ]
+    if any(sum(row) for row in boundary_rows):
+        raise AssertionError("Boundary periods do not sum to zero")
 
     # 2. Boundary matrix d_2 (rows = generators, cols = relators) & relator cups
     rel_rows: list[dict[int, int]] = []
@@ -300,12 +266,19 @@ def evaluate_cup_ranks_and_exact_cycles(
                 acc[pi] += pref[a] * vals_t[b] - pref[b] * vals_t[a]
             for k in range(n_e):
                 pref[k] += vals_t[k]
+        if any(pref):
+            raise AssertionError("A degree-one character failed a relator")
         for pi in range(len(pairs)):
             cup_on_rels[pi][r_idx] = acc[pi]
 
+    lattices = integral_cup_lattices(n_gens, rel_rows, eis_vecs, cup_on_rels, boundary_rows)
+    exact = lattices["chosen_characters"]
+    rk_bdry = len(exact["boundary"])
     piv1 = sparse_rref_mod(gen_rows, _P1)
     rk_d2 = len(piv1)
-    b1 = n_gens - rk_d2
+    if rk_d2 != lattices["relator_rank"]:
+        raise AssertionError("Modular reduction changed the relator rank")
+    b1 = n_gens - lattices["relator_rank"]
 
     piv_c1 = dict(piv1)
     indep_pair_indices: list[int] = []
@@ -355,7 +328,12 @@ def evaluate_cup_ranks_and_exact_cycles(
     if rk_p2 != len(indep_pair_indices):
         raise AssertionError(f"Cup rank mismatch mod P1 vs P2: {len(indep_pair_indices)} vs {rk_p2}")
 
+    if len(indep_pair_indices) != len(exact["total"]):
+        raise AssertionError("Modular reduction changed the cup rank")
     result: dict = {
+        "period_basis": lattices.pop("period_basis"),
+        "lattices": lattices,
+        "boundary_rows": boundary_rows,
         "b1": b1,
         "rk_bdry": rk_bdry,
         "rk_total": len(indep_pair_indices),
@@ -367,7 +345,7 @@ def evaluate_cup_ranks_and_exact_cycles(
     if not extract_z_cycles:
         return result
 
-    # 3. Extract exact integer 2-cycles via CRT + rational reconstruction + exact Z verification!
+    # 3. Reconstruct detecting cycles by CRT, then check their boundaries over Z.
     def solve_cycles(piv_g: dict[int, dict[int, int]], cols: list[int], p: int) -> list[dict[int, int]]:
         spivs = sorted(piv_g.keys(), reverse=True)
         sols = []
@@ -415,7 +393,7 @@ def evaluate_cup_ranks_and_exact_cycles(
             g = math.gcd(g, abs(v))
         if g > 1:
             ic = {k: v // g for k, v in ic.items()}
-        # Self-certify d_2 * Z == 0 over EXACT INTEGERS Z!
+        # Rational reconstruction only proposes the cycle.
         bdry: dict[int, int] = {}
         for r_idx, coeff in ic.items():
             for gid, mult in rel_rows[r_idx].items():
@@ -510,11 +488,13 @@ def _gauss_mod2_key(m: GMat) -> tuple[int, ...]:
     )
 
 
-def build_zi_bianchi_complex(level_n: GInt) -> dict:
+def build_zi_bianchi_complex(level_n: GInt | None) -> dict:
     """Build exact torsion-free Schreier 2-complex and cusp tori for
     Gamma = (Gamma(2) cap Gamma_0(level_n)) / {+/-I} < PSL_2(Z[i]) (odd prime level_n).
     """
     def kfn(m: GMat):
+        if level_n is None:
+            return _gauss_mod2_key(m)
         return (_gauss_mod2_key(m), _gauss_p1_row(m[1][0], m[1][1], level_n))
 
     cosets = [G_I]
@@ -672,8 +652,7 @@ def build_zi_bianchi_complex(level_n: GInt) -> dict:
 
 
 def build_zi_orbit_averaged_sczech_basis(cx: dict) -> tuple[list[list[int]], object, list[int]]:
-    """Build exact 12-dim pure-integer orbit-averaged Sczech Eisenstein basis
-    (6 base on Gamma(2) + 6 Atkin-Lehner W_n conjugates), factoring each matrix ONCE.
+    """Evaluate six base characters and their Atkin-Lehner pullbacks.
     Returns (all_vecs, eval_12_fast, orbit_sizes).
     """
     gens: list[GMat] = cx["gens"]
@@ -775,6 +754,11 @@ def build_zi_orbit_averaged_sczech_basis(cx: dict) -> tuple[list[list[int]], obj
             orb_to_idx[orb] = len(unique_orbs)
             unique_orbs.append(orb)
 
+    if any(
+        _zi_weighted_base_values(g) != [256*x for x in col] for g, col in zip(gens, zip(*base_vecs))
+    ):
+        raise AssertionError("Unexpected Gaussian coordinates")
+
     def eval_12_fast(m: GMat) -> list[int]:
         gf = factor_sl2_zi(m)
         gf_al = factor_sl2_zi(al_g(m))
@@ -790,11 +774,264 @@ def build_zi_orbit_averaged_sczech_basis(cx: dict) -> tuple[list[list[int]], obj
                 ai += i2
             vb.append((br, bi))
             va.append((ar, ai))
-        out = [vb[orb_to_idx[orb]][comp] // g for orb, comp, g in base_specs]
-        out.extend(va[orb_to_idx[orb]][comp] // g for orb, comp, g in base_specs)
+        out = [_checked_division(vb[orb_to_idx[orb]][comp], g) for orb, comp, g in base_specs]
+        out.extend(_checked_division(va[orb_to_idx[orb]][comp], g) for orb, comp, g in base_specs)
         return out
 
     return all_vecs, eval_12_fast, [len(o) for o in unique_orbs]
+
+
+def _hecke_cup_pairings(
+    cx, pi, evaluate, cup_data, *, norm, mod, div, inv, mul, sub, matmul, mod2_key
+):
+    """Transport the bar chains of the detecting cycles and pair with the selected cups."""
+    q = norm(pi)
+    if (pi[0] % 2, pi[1] % 2) != (1, 0) or q <= 1:
+        raise ValueError("Choose a nonunit prime generator congruent to 1 modulo 2")
+    if mod(cx["level_n"], pi) == (0, 0):
+        raise ValueError("The Hecke prime must be coprime to the level")
+
+    # The finite cosets have distinct slopes 2r mod pi. The last has slope infinity.
+    residues = {(0, 0)}
+    queue = deque(residues)
+    while queue:
+        a, b = queue.popleft()
+        for r in (mod((a + 1, b), pi), mod((a, b + 1), pi)):
+            if r not in residues:
+                residues.add(r)
+                queue.append(r)
+    alphas = [(((1, 0), (2 * a, 2 * b)), ((0, 0), pi)) for a, b in sorted(residues)]
+    slopes = {mod(m[0][1], pi): j for j, m in enumerate(alphas)}
+    if len(slopes) != q:
+        raise AssertionError("Incomplete Hecke residue system")
+    alphas.append(((pi, (0, 0)), ((0, 0), (1, 0))))
+
+    rels = cx["rels"]
+    cycles = cup_data["z_cycles"]
+    active_rels = {r for z in cycles for r in z}
+    active_gens = {g for r in active_rels for g, _ in rels[r]}
+    pairs = [cup_data["pairs"][i] for i in cup_data["indep_pair_indices"]]
+    n_chars = max(j for _, j in cup_data["pairs"]) + 1
+    next_coset = {}
+    prev_coset = {}
+    periods = {}
+    # Distinct Schreier edges can give exactly the same group element.
+    period_cache = {}
+    for gid in active_gens:
+        image = []
+        inverse = [None] * (q + 1)
+        for j, alpha in enumerate(alphas):
+            m = matmul(alpha, cx["gens"][gid])
+            (u, v), (w, z) = m
+            um, wm = mod(u, pi), mod(w, pi)
+            if um == wm == (0, 0):
+                jp = q
+                h = ((div(u, pi), v), (div(w, pi), z))
+            else:
+                slope = mul(v, inv(um, pi)) if um != (0, 0) else mul(z, inv(wm, pi))
+                jp = slopes[mod(slope, pi)]
+                t = alphas[jp][0][1]
+                h = ((u, div(sub(v, mul(t, u)), pi)), (w, div(sub(z, mul(t, w)), pi)))
+            if (
+                matmul(h, alphas[jp]) != m
+                or mod2_key(h) != (1, 0, 0, 0, 0, 0, 1, 0)
+                or mod(h[1][0], cx["level_n"]) != (0, 0)
+            ):
+                raise AssertionError("Invalid Hecke factor or level congruence")
+            if inverse[jp] is not None:
+                raise AssertionError("Hecke cosets do not form a permutation")
+            image.append(jp)
+            inverse[jp] = j
+            if h not in period_cache:
+                period_cache[h] = evaluate(h)
+            periods[gid, j] = period_cache[h]
+        next_coset[gid] = image
+        prev_coset[gid] = inverse
+
+    transformed = {}
+    for r in active_rels:
+        acc = [0] * len(pairs)
+        for start in range(q + 1):
+            j = start
+            pref = [0] * n_chars
+            for gid, sign in rels[r]:
+                # For a negative letter traverse the positive edge backwards.
+                if sign == 1:
+                    vals = periods[gid, j]
+                    j = next_coset[gid][j]
+                else:
+                    j = prev_coset[gid][j]
+                    vals = periods[gid, j]
+                for i, (a, b) in enumerate(pairs):
+                    acc[i] += sign * (pref[a] * vals[b] - pref[b] * vals[a])
+                for k in range(n_chars):
+                    pref[k] += sign * vals[k]
+            if j != start or any(pref):
+                raise AssertionError("Hecke transport does not close on a relator")
+        transformed[r] = acc
+    return [
+        [sum(coeff * transformed[r][i] for r, coeff in z.items()) for z in cycles]
+        for i in range(len(pairs))
+    ]
+
+
+def _certify_hecke_matrix(pi, q, cup_data, pairings, matrices):
+    """Check the operator on a Hecke-stable cup span using exact rational matrices."""
+    from sympy import Matrix, eye, zeros
+
+    m_pair = cup_data["m_pair"]
+    _, x_mat = exact_det_and_solve(m_pair, pairings)
+    x = Matrix(x_mat)
+    if x * Matrix(m_pair) != Matrix(pairings):
+        raise AssertionError("Hecke pairing matrix identity failed")
+    boundary = Matrix([cup_data["boundary_rows"][i] for i in cup_data["indep_pair_indices"]])
+    eis = q + 1
+    if boundary.rank() != cup_data["rk_bdry"] or x * boundary != eis * boundary:
+        raise AssertionError("Hecke action on the boundary is not the degree scalar")
+
+    roots, rem = factor_int_roots(charpoly_exact(x_mat), bound=max(50, eis))
+    if roots.get(eis, 0) != cup_data["rk_bdry"]:
+        raise AssertionError("Unexpected multiplicity of the boundary eigenvalue")
+    # A characteristic polynomial with repeated roots alone cannot detect Jordan blocks.
+    split = len(rem) == 1
+    if split:
+        identity = eye(x.rows)
+        product = identity
+        for root in roots:
+            product = product * (x - root * identity)
+        if product != zeros(x.rows):
+            raise AssertionError("Hecke operator failed the square-free polynomial identity")
+    if matrices is not None:
+        matrices.append(x_mat)
+    return {
+        "pi": list(pi),
+        "norm": q,
+        "eisenstein_eig": eis,
+        "eisenstein_mult": roots[eis],
+        "cuspidal_eigs": {str(r): m for r, m in sorted(roots.items()) if r != eis},
+        "rem_deg": len(rem) - 1,
+        "boundary_scalar": True,
+        "split_semisimple": split,
+    }
+
+
+def _integral_hecke_eigenspaces(cup, matrices, first, projectors):
+    """Measure the simultaneous eigenspace splitting in the saturated cup span.
+
+    Columns of C are periods of the selected cups on a basis of the image
+    of all integral cycles. Thus the saturated lattice in their rational
+    span is Z^r in period coordinates, also when the span is proper.
+    """
+    from flint import fmpz_mat
+    from sympy import Matrix, eye, zeros
+
+    def integral(matrix):
+        if any(not x.is_Integer for x in matrix):
+            raise AssertionError("Nonintegral operator or restriction in period coordinates")
+        return fmpz_mat([[int(x) for x in row] for row in matrix.tolist()])
+
+    def kernel(matrix):
+        # A unimodular Hermite transformation gives a saturated integral kernel.
+        h, u = integral(matrix.T).hnf(transform=True)
+        rows = [v for r, v in zip(h.tolist(), u.tolist()) if not any(r)]
+        return Matrix(rows).T if rows else zeros(matrix.cols, 0)
+
+    def quotient(columns):
+        # The torsion in the cokernel is the index in the column saturation.
+        if not columns.cols:
+            return []
+        smith = integral(columns).snf()
+        diagonal = [abs(int(smith[i, i])) for i in range(columns.cols)]
+        if 0 in diagonal:
+            raise AssertionError("Dependent integral eigenvectors")
+        return [d for d in diagonal if d != 1]
+
+    selected = cup["indep_pair_indices"]
+    c = Matrix(cup["period_basis"])[:, selected]
+    c_inv = c.inv()
+    restriction = Matrix([cup["boundary_rows"][i] for i in selected]).T * c_inv
+    cusp = kernel(restriction)
+    operators = [c * Matrix(x).T * c_inv for x in matrices]
+    for operator in operators:
+        integral(operator)
+
+    identity = eye(c.rows)
+    denominators = {}
+    lattices = {}
+    for key, projector in projectors.items():
+        p = c * projector.T * c_inv
+        denominators[key] = math.lcm(*(int(x.q) for x in p))
+        lattices[key] = kernel(operators[0] - first[key] * identity)
+        if lattices[key].cols != p.trace():
+            raise AssertionError("Integral eigenlattice has the wrong rank")
+    degree = lattices.pop("eisenstein_eig")
+    cuspidal = Matrix.hstack(*lattices.values()) if lattices else zeros(c.rows, 0)
+    if cuspidal.cols != cusp.cols or not (restriction * cuspidal).is_zero_matrix:
+        raise AssertionError("The non-degree eigenvectors do not span the cuspidal kernel")
+    joint = quotient(degree.row_join(cuspidal))
+    boundary_cusp = quotient(degree.row_join(cusp))
+    within_cusp = quotient(cuspidal)
+    if math.prod(joint) != math.prod(boundary_cusp) * math.prod(within_cusp):
+        raise AssertionError("Integral splitting indices are inconsistent")
+    if (joint[-1] if joint else 1) != math.lcm(*denominators.values()):
+        raise AssertionError("The quotient exponent disagrees with projector denominators")
+    return {
+        "projector_denominators": denominators,
+        "joint_quotient": joint,
+        "boundary_cusp_quotient": boundary_cusp,
+        "cuspidal_quotient": within_cusp,
+        "integral_operators": len(operators),
+    }
+
+
+def certify_joint_hecke_eigenspaces(
+    matrices: list, hecke_out: list[dict], cup: dict | None = None
+) -> dict:
+    """Certify a common decomposition on one level, including primes with coincident traces.
+
+    The first prime must separate the proposed eigenvalues. All matrices must use
+    the same cup basis and appear in the same order as the trace records.
+    Pass cup data with a period basis to measure integral splitting indices.
+    """
+    from sympy import Matrix, eye, zeros
+
+    if not matrices or len(matrices) != len(hecke_out):
+        raise ValueError("Supply one matrix for each prime at a nonempty level")
+    first = hecke_out[0]
+    keys = ["eisenstein_eig"] + sorted(k for k in first if k.startswith("ec_trace_"))
+    if len({first[k] for k in keys}) != len(keys):
+        raise ValueError("The first prime must separate the trace families")
+    x = Matrix(matrices[0])
+    identity = eye(x.rows)
+    projectors = {}
+    dimensions = {}
+    for key in keys:
+        value = first[key]
+        projector = identity
+        for other in keys:
+            if other != key:
+                a = first[other]
+                projector = projector * (x - a * identity) / (value - a)
+        if projector * projector != projector or projector * x != value * projector:
+            raise AssertionError("Invalid rational Hecke eigenprojector")
+        if not projector.trace():
+            raise AssertionError("Missing simultaneous eigenspace")
+        projectors[key] = projector
+        dimensions[key] = int(projector.trace())
+    if sum(projectors.values(), zeros(x.rows)) != identity:
+        raise AssertionError("Hecke eigenprojectors do not resolve the identity")
+    for mat, record in zip(matrices, hecke_out):
+        expected = sum((record[k] * projectors[k] for k in keys), zeros(x.rows))
+        if Matrix(mat) != expected:
+            raise AssertionError(f"Joint Hecke decomposition failed at {record['pi']}")
+    result = {
+        "separating_prime": first["pi"],
+        "primes_checked": len(matrices),
+        "dimensions": dimensions,
+    }
+    if cup is not None:
+        result["integral"] = _integral_hecke_eigenspaces(cup, matrices, first, projectors)
+    return result
 
 
 def direct_h2_hecke_zi(
@@ -802,119 +1039,16 @@ def direct_h2_hecke_zi(
     pi: GInt,
     eval_12_fast,
     cup_data: dict,
+    *,
+    matrices: list | None = None,
 ) -> dict:
-    """Apply the Direct Bar-Resolution 2-Cocycle Hecke Operator T_pi to the Sczech
-    cup-product subspace V_cup <= H^2(Gamma, Q) over Z[i] and return exact eigenvalues!
-    """
-    level_n: GInt = cx["level_n"]
-    gens: list[GMat] = cx["gens"]
-    rels = cx["rels"]
-    pairs = cup_data["pairs"]
-    indep_idx = cup_data["indep_pair_indices"]
-    z_cycles = cup_data["z_cycles"]
-    m_pair = cup_data["m_pair"]
-
-    npi = gauss_norm(pi)
-    res_set: dict[GInt, bool] = {}
-    bound = int(math.isqrt(npi)) + 2
-    for a in range(-bound, bound + 1):
-        for b in range(-bound, bound + 1):
-            r = gauss_mod_ideal((a, b), pi)
-            if r not in res_set:
-                res_set[r] = True
-                if len(res_set) == npi:
-                    break
-        if len(res_set) == npi:
-            break
-    alphas = [(((1, 0), (2 * r[0], 2 * r[1])), ((0, 0), pi)) for r in sorted(res_set.keys())]
-    alphas.append(((pi, (0, 0)), ((0, 0), (1, 0))))
-    n_c = len(alphas)
-    b_mod_to_idx = {gauss_mod_ideal(alphas[j][0][1], pi): j for j in range(n_c - 1)}
-    inf_idx = n_c - 1
-
-    active_rels = {r_idx for zc in z_cycles for r_idx in zc}
-    active_gens = {gid for r_idx in active_rels for gid, _ in rels[r_idx]}
-
-    next_c: dict[int, list[int]] = {}
-    inv_next_c: dict[int, list[int]] = {}
-    phi_h: dict[tuple[int, int], list[int]] = {}
-    for gid in active_gens:
-        g = gens[gid]
-        nc_row = [0] * n_c
-        inc_row = [0] * n_c
-        for j, aj in enumerate(alphas):
-            m = gmat_mul(aj, g)
-            u, v = m[0]
-            w, z = m[1]
-            um, wm = gauss_mod_ideal(u, pi), gauss_mod_ideal(w, pi)
-            if um == (0, 0) and wm == (0, 0):
-                jp = inf_idx
-                h = ((gauss_div_exact(u, pi), v), (gauss_div_exact(w, pi), z))
-            else:
-                bt = (
-                    gauss_mod_ideal(gauss_mul(v, gauss_inv_mod(um, pi)), pi)
-                    if um != (0, 0)
-                    else gauss_mod_ideal(gauss_mul(z, gauss_inv_mod(wm, pi)), pi)
-                )
-                jp = b_mod_to_idx[bt]
-                bv = alphas[jp][0][1]
-                h = (
-                    (u, gauss_div_exact(gauss_sub(v, gauss_mul(bv, u)), pi)),
-                    (w, gauss_div_exact(gauss_sub(z, gauss_mul(bv, w)), pi)),
-                )
-            nc_row[j] = jp
-            inc_row[jp] = j
-            phi_h[(gid, j)] = eval_12_fast(h)
-        next_c[gid] = nc_row
-        inv_next_c[gid] = inc_row
-
-    n_indep = len(indep_idx)
-    indep_pairs = [pairs[p] for p in indep_idx]
-    t_cup: dict[int, list[int]] = {}
-    for r_idx in active_rels:
-        rel = rels[r_idx]
-        acc = [0] * n_indep
-        for j0 in range(n_c):
-            cj = j0
-            pref = [0] * 12
-            for gid, sgn in rel:
-                if sgn == 1:
-                    vals = phi_h[(gid, cj)]
-                    cj = next_c[gid][cj]
-                    for ip, (a, b) in enumerate(indep_pairs):
-                        acc[ip] += pref[a] * vals[b] - pref[b] * vals[a]
-                    for k in range(12):
-                        pref[k] += vals[k]
-                else:
-                    pj = inv_next_c[gid][cj]
-                    vals = phi_h[(gid, pj)]
-                    cj = pj
-                    for ip, (a, b) in enumerate(indep_pairs):
-                        acc[ip] += -pref[a] * vals[b] + pref[b] * vals[a]
-                    for k in range(12):
-                        pref[k] -= vals[k]
-            if cj != j0:
-                raise AssertionError("Hecke coset loop failed to close on relator")
-        t_cup[r_idx] = acc
-
-    m_hecke = [[0] * len(z_cycles) for _ in range(n_indep)]
-    for qi, zc in enumerate(z_cycles):
-        for r_idx, coeff in zc.items():
-            vals = t_cup[r_idx]
-            for pi_i in range(n_indep):
-                m_hecke[pi_i][qi] += coeff * vals[pi_i]
-    _, x_mat = exact_det_and_solve(m_pair, m_hecke)
-    cp = charpoly_exact(x_mat)
-    roots, rem = factor_int_roots(cp)
-    eis = npi + 1
-    return {
-        "pi": list(pi),
-        "norm": npi,
-        "eisenstein_eig": eis,
-        "eisenstein_mult": roots.get(eis, 0),
-        "cuspidal_eigs": {str(r): m for r, m in sorted(roots.items()) if r != eis},
-        "rem_deg": len(rem) - 1,
-    }
+    """Evaluate T_pi on a stable Gaussian cup span and optionally collect its matrix."""
+    pairings = _hecke_cup_pairings(
+        cx, pi, eval_12_fast, cup_data, norm=gauss_norm, mod=gauss_mod_ideal,
+        div=gauss_div_exact, inv=gauss_inv_mod, mul=gauss_mul, sub=gauss_sub,
+        matmul=gmat_mul, mod2_key=_gauss_mod2_key,
+    )
+    return _certify_hecke_matrix(pi, gauss_norm(pi), cup_data, pairings, matrices)
 
 
 def certify_zi_central_involution_parity(cx: dict) -> dict:
@@ -1009,7 +1143,7 @@ def certify_zi_central_involution_parity(cx: dict) -> dict:
 
 
 def certify_g2_character_v6_zi() -> dict:
-    """Compute exact character chi_{V_6} of G_2 = PSL_2(Z[i]/(2)) (order 48) on H^1(Gamma(2))."""
+    """Compute exact character chi_{V_6} of G_2 = SL_2(Z[i]/(2)) (order 48) on H^1(Gamma(2))."""
     cosets = [G_I]
     k2i = {_gauss_mod2_key(G_I): 0}
     q = deque([0])
@@ -1135,8 +1269,7 @@ def certify_g2_character_v6_zi() -> dict:
                 a_mat[r2] = [a_mat[r2][c] - f * a_mat[r][c] for c in range(len(gens))]
     b_mat = [[base_vecs[i][used_cols[j]] for j in range(6)] for i in range(6)]
     _, binv = exact_det_and_solve(b_mat, [[1 if i == j else 0 for j in range(6)] for i in range(6)])
-    # Note: exact_det_and_solve solves X * B = I => X = B^{-1} (wait: check row/col order!)
-    # Check B * binv == I:
+    # Also check the inverse by multiplication on the left.
     for i in range(6):
         for j in range(6):
             s = sum(b_mat[i][k] * binv[k][j] for k in range(6))
@@ -1245,11 +1378,13 @@ def _o7_mod2_key(m: O7Mat) -> tuple[int, ...]:
     )
 
 
-def build_o7_bianchi_complex(level_n: O7Int) -> dict:
+def build_o7_bianchi_complex(level_n: O7Int | None) -> dict:
     """Build exact torsion-free Schreier 2-complex and cusp tori for
     Gamma = (Gamma(2) cap Gamma_0(level_n)) / {+/-I} < PSL_2(O_{-7}).
     """
     def kfn(m: O7Mat):
+        if level_n is None:
+            return _o7_mod2_key(m)
         return (_o7_mod2_key(m), _o7_p1_row(m[1][0], m[1][1], level_n))
 
     cosets = [O7_I]
@@ -1424,16 +1559,14 @@ def _accum_branch_e7(gens, j: int, u: int, v: int) -> O7Int:
 
 
 def build_o7_branch_orbit_sczech_basis(cx: dict) -> tuple[list[list[int]], object, list[int]]:
-    """Build exact 18-dim pure-integer branch-orbit Sczech Eisenstein basis on
-    Gamma(2) cap Gamma_0(level_n) < PSL_2(O_{-7}) (9 base + 9 Atkin-Lehner).
-    """
+    """Evaluate nine branch-orbit characters and their Atkin-Lehner pullbacks."""
     gens: list[O7Mat] = cx["gens"]
     rels = cx["rels"]
     level_n: O7Int = cx["level_n"]
 
-    g2_mod8 = {m7_mod8(O7_I)}
-    for g in gens[:200]:
-        g2_mod8.add(m7_mod8(g))
+    # All lifts I + 2A, with A of trace zero over O/(tau) = F_2.
+    g2_mod8 = {(((1 + 2*a, 0), (2*b, 0)), ((2*c, 0), (1 + 2*a, 0)))
+               for a in range(2) for b in range(2) for c in range(2)}
     pts = sorted(
         {
             (o7_canon8((u, v)), o7_canon8((u2, v2)))
@@ -1538,8 +1671,8 @@ def build_o7_branch_orbit_sczech_basis(cx: dict) -> tuple[list[list[int]], objec
                 ai += i2
             vb.append((br, bi))
             va.append((ar, ai))
-        out = [vb[key_to_idx[(j, orb)]][comp] // g for j, orb, comp, g in base_specs]
-        out.extend(va[key_to_idx[(j, orb)]][comp] // g for j, orb, comp, g in base_specs)
+        out = [_checked_division(vb[key_to_idx[(j, orb)]][comp], g) for j, orb, comp, g in base_specs]
+        out.extend(_checked_division(va[key_to_idx[(j, orb)]][comp], g) for j, orb, comp, g in base_specs)
         return out
 
     return all_vecs, eval_18_fast, [len(o) for _, o in unique_keys]
@@ -1550,118 +1683,16 @@ def direct_h2_hecke_o7(
     pi: O7Int,
     eval_18_fast,
     cup_data: dict,
+    *,
+    matrices: list | None = None,
 ) -> dict:
-    """Apply the Direct Bar-Resolution 2-Cocycle Hecke Operator T_pi to the Sczech
-    cup-product subspace V_cup <= H^2(Gamma, Q) over O_{-7}.
-    """
-    gens: list[O7Mat] = cx["gens"]
-    rels = cx["rels"]
-    pairs = cup_data["pairs"]
-    indep_idx = cup_data["indep_pair_indices"]
-    z_cycles = cup_data["z_cycles"]
-    m_pair = cup_data["m_pair"]
-
-    npi = o7_norm(pi)
-    res_set: dict[O7Int, bool] = {}
-    bound = int(math.isqrt(npi)) + 3
-    for a in range(-bound, bound + 1):
-        for b in range(-bound, bound + 1):
-            r = o7_mod_ideal((a, b), pi)
-            if r not in res_set:
-                res_set[r] = True
-                if len(res_set) == npi:
-                    break
-        if len(res_set) == npi:
-            break
-    alphas = [(((1, 0), (2 * r[0], 2 * r[1])), ((0, 0), pi)) for r in sorted(res_set.keys())]
-    alphas.append(((pi, (0, 0)), ((0, 0), (1, 0))))
-    n_c = len(alphas)
-    b_mod_to_idx = {o7_mod_ideal(alphas[j][0][1], pi): j for j in range(n_c - 1)}
-    inf_idx = n_c - 1
-
-    active_rels = {r_idx for zc in z_cycles for r_idx in zc}
-    active_gens = {gid for r_idx in active_rels for gid, _ in rels[r_idx]}
-
-    next_c: dict[int, list[int]] = {}
-    inv_next_c: dict[int, list[int]] = {}
-    phi_h: dict[tuple[int, int], list[int]] = {}
-    for gid in active_gens:
-        g = gens[gid]
-        nc_row = [0] * n_c
-        inc_row = [0] * n_c
-        for j, aj in enumerate(alphas):
-            m = m7_mul(aj, g)
-            u, v = m[0]
-            w, z = m[1]
-            um, wm = o7_mod_ideal(u, pi), o7_mod_ideal(w, pi)
-            if um == (0, 0) and wm == (0, 0):
-                jp = inf_idx
-                h = ((o7_div_exact(u, pi), v), (o7_div_exact(w, pi), z))
-            else:
-                bt = (
-                    o7_mod_ideal(o7_mul(v, o7_inv_mod(um, pi)), pi)
-                    if um != (0, 0)
-                    else o7_mod_ideal(o7_mul(z, o7_inv_mod(wm, pi)), pi)
-                )
-                jp = b_mod_to_idx[bt]
-                bv = alphas[jp][0][1]
-                h = (
-                    (u, o7_div_exact(o7_sub(v, o7_mul(bv, u)), pi)),
-                    (w, o7_div_exact(o7_sub(z, o7_mul(bv, w)), pi)),
-                )
-            nc_row[j] = jp
-            inc_row[jp] = j
-            phi_h[(gid, j)] = eval_18_fast(h)
-        next_c[gid] = nc_row
-        inv_next_c[gid] = inc_row
-
-    n_indep = len(indep_idx)
-    indep_pairs = [pairs[p] for p in indep_idx]
-    t_cup: dict[int, list[int]] = {}
-    for r_idx in active_rels:
-        rel = rels[r_idx]
-        acc = [0] * n_indep
-        for j0 in range(n_c):
-            cj = j0
-            pref = [0] * 18
-            for gid, sgn in rel:
-                if sgn == 1:
-                    vals = phi_h[(gid, cj)]
-                    cj = next_c[gid][cj]
-                    for ip, (a, b) in enumerate(indep_pairs):
-                        acc[ip] += pref[a] * vals[b] - pref[b] * vals[a]
-                    for k in range(18):
-                        pref[k] += vals[k]
-                else:
-                    pj = inv_next_c[gid][cj]
-                    vals = phi_h[(gid, pj)]
-                    cj = pj
-                    for ip, (a, b) in enumerate(indep_pairs):
-                        acc[ip] += -pref[a] * vals[b] + pref[b] * vals[a]
-                    for k in range(18):
-                        pref[k] -= vals[k]
-            if cj != j0:
-                raise AssertionError("O_-7 Hecke coset loop failed to close")
-        t_cup[r_idx] = acc
-
-    m_hecke = [[0] * len(z_cycles) for _ in range(n_indep)]
-    for qi, zc in enumerate(z_cycles):
-        for r_idx, coeff in zc.items():
-            vals = t_cup[r_idx]
-            for pi_i in range(n_indep):
-                m_hecke[pi_i][qi] += coeff * vals[pi_i]
-    _, x_mat = exact_det_and_solve(m_pair, m_hecke)
-    cp = charpoly_exact(x_mat)
-    roots, rem = factor_int_roots(cp)
-    eis = npi + 1
-    return {
-        "pi": list(pi),
-        "norm": npi,
-        "eisenstein_eig": eis,
-        "eisenstein_mult": roots.get(eis, 0),
-        "cuspidal_eigs": {str(r): m for r, m in sorted(roots.items()) if r != eis},
-        "rem_deg": len(rem) - 1,
-    }
+    """Evaluate T_pi on a stable O_{-7} cup span and optionally collect its matrix."""
+    pairings = _hecke_cup_pairings(
+        cx, pi, eval_18_fast, cup_data, norm=o7_norm, mod=o7_mod_ideal,
+        div=o7_div_exact, inv=o7_inv_mod, mul=o7_mul, sub=o7_sub,
+        matmul=m7_mul, mod2_key=_o7_mod2_key,
+    )
+    return _certify_hecke_matrix(pi, o7_norm(pi), cup_data, pairings, matrices)
 
 
 # =============================================================================
@@ -1922,12 +1953,11 @@ def _build_zw_gamma2_over_2theta_cosets() -> tuple[list[EMat], dict]:
 
 
 def build_zw_j3_transfer_basis(cx: dict) -> list[list[int]]:
-    """Build exact 10-dim pure-integer J_{-3} transfer Eisenstein basis on
-    Gamma(2) cap Gamma_0(level_n) < PSL_2(Z[omega]) (5 base + 5 AL), caching each conjugate!
-    """
+    """Evaluate five transferred characters and their Atkin-Lehner pullbacks."""
     reps_e, seen_e = _build_zw_gamma2_over_2theta_cosets()
     reps_e_inv = [emat_inv(r) for r in reps_e]
 
+    @cache
     def transfer_j3(m: EMat, cg: EMat, cg_inv: EMat) -> tuple[int, int]:
         tr, ti = 0, 0
         for r in reps_e:
@@ -1978,7 +2008,7 @@ def build_zw_j3_transfer_basis(cx: dict) -> list[list[int]]:
         c, d = m[1]
         return ((d, _e_neg(_e_div_exact(c, level_n))), (_e_neg(eisenstein_mul(level_n, b)), a))
 
-    # Cache transfer_j3 by unique conjugate cg (cuts evaluations nearly in half!)
+    # Share a transfer across the two components of a conjugate.
     unique_cgs: list[EMat] = []
     for cg, _, _ in base_specs:
         if cg not in unique_cgs:
@@ -1994,12 +2024,12 @@ def build_zw_j3_transfer_basis(cx: dict) -> list[list[int]]:
 
     all_vecs: list[list[int]] = []
     for cg, comp, g in base_specs:
-        v = [z[comp] // g for z in cache_base[cg]]
+        v = [_checked_division(z[comp], g) for z in cache_base[cg]]
         if any(sum(s * v[gid] for gid, s in rel) != 0 for rel in rels):
             raise AssertionError("Z[omega] base transfer relator check failed")
         all_vecs.append(v)
     for cg, comp, g in base_specs:
-        v = [z[comp] // g for z in cache_al[cg]]
+        v = [_checked_division(z[comp], g) for z in cache_al[cg]]
         if any(sum(s * v[gid] for gid, s in rel) != 0 for rel in rels):
             raise AssertionError("Z[omega] AL transfer relator check failed")
         all_vecs.append(v)
@@ -2167,12 +2197,7 @@ def _solve_linear_q(rows: list[dict[int, int]], rhs: list[int], n_vars: int) -> 
 
 
 def certify_borromean_triple_massey_exact_q() -> dict:
-    """Exact Q certification of Borromean Rings (6_2^3) triple Massey products
-    <Phi_A, Phi_B, Phi_C> and <Phi_B, Phi_C, Phi_A> via our 2-term pure-K_{-4} formulas:
-      - Pairwise cup products vanish identically over Q (0/2, zero indeterminacy).
-      - Exact Q Dwyer UT_4 triple Massey 2-cocycles span 2/2 (100%) of H^2(S^3 \ 6_2^3, Q)
-        and evaluate to exact +/-1 Milnor triple linking numbers on the 3 cusp tori!
-    """
+    """Compute two UT₄ obstructions and their periods on the Borromean tori."""
     def psl_mod8(m: GMat):
         k1 = gmat_mod8(m)
         neg_m = ((gauss_neg(m[0][0]), gauss_neg(m[0][1])), (gauss_neg(m[1][0]), gauss_neg(m[1][1])))
@@ -2318,9 +2343,7 @@ def certify_borromean_triple_massey_exact_q() -> dict:
     m_abc = eval_massey_q(phi_a, phi_b, phi_c, alpha_ab, alpha_bc)
     m_bca = eval_massey_q(phi_b, phi_c, phi_a, alpha_bc, alpha_ca)
 
-    # Also build exact Q cusp torus 2-cycles [T_1], [T_2], [T_3] and evaluate <M, [T_k]>!
-    # For each cusp orbit under <A, U, L>, build its commuting parabolic words (w1, w2)
-    # and evaluate the UT_4 commutator M(w1)*M(w2)*M(w1)^{-1}*M(w2)^{-1} directly!
+    # Evaluate the central commutators of oriented peripheral generators.
     seen_c: set[int] = set()
     cusp_orbs = []
     for ci in range(idx):
@@ -2412,17 +2435,129 @@ def certify_borromean_triple_massey_exact_q() -> dict:
     if det2 == 0:
         raise AssertionError("Borromean triple Massey products linearly dependent!")
 
-    # Also verify relator-cohomology rank = 2/2 over Q (via mod P1 & P2 consistency + exact torus rank 2/2)
+    # Three tori give b1 >= 3 by duality. Reduction gives the opposite bound.
+    b1 = len(gens) - len(sparse_rref_mod(d2t_rows, _P1))
+    if b1 != len(cusp_orbs) or b1 != 3 or abs(det2) != 1:
+        raise AssertionError("Incomplete Borromean lattice certificate")
     return {
         "index_in_psl2_zi": idx,
         "schreier_gens": len(gens),
         "lifted_relators": len(rels),
         "cusps": len(cusp_orbs),
-        "b1": 3,
-        "b2": 2,
+        "b1": b1,
+        "b2": b1 - 1,
         "pairwise_cup_rank_exact_Q": 0,
         "triple_massey_rank_exact_Q": 2,
         "torus_pairings_ABC": torus_pairings_abc,
         "torus_pairings_BCA": torus_pairings_bca,
         "exact_2x2_minor_det": det2,
     }
+
+
+def _checked_division(value: int, divisor: int) -> int:
+    q, remainder = divmod(value, divisor)
+    if remainder:
+        raise AssertionError("Inexact division in character coordinates")
+    return q
+
+
+def _zi_weighted_base_values(m: GMat) -> list[int]:
+    """Six unscaled coordinates used by the Gaussian basis builder."""
+    facts = factor_sl2_zi(m)
+    # Each parameter orbit consists of independent shifts by 2 modulo 2+2i.
+    # Indices for 1, i, 1+i are 1, 4, 5 in _ELEMS8.
+    values = []
+    for a, c, components in ((4, 5, (0, 1)), (1, 5, (0, 1)), (5, 4, (0,)), (5, 1, (1,))):
+        summands = [_accum_sczech_e4(facts, u, v) for u in (a, a+2) for v in (c, c+2)]
+        values.extend(sum(x[k] for x in summands) for k in components)
+    return values
+
+
+def _certify_zi_weighted_characters(cx: dict, vectors: list[list[int]]) -> int:
+    """For each generator h the weighted defect F(gh)−F(g)−F(h)
+    depends on g only through its action on rows modulo 2+2i.
+    """
+    reps = {gmat_mod8(g): g for g in cx["gens"]}
+    if len(reps) != 8:
+        raise AssertionError("Missing classes modulo 2+2i")
+    for h, row in zip(cx["gens"], zip(*vectors)):
+        if _zi_weighted_base_values(h) != [256*x for x in row]:
+            raise AssertionError("Gaussian weighted coordinates or divisors changed")
+    for g in reps.values():
+        left = _zi_weighted_base_values(g)
+        for h, row in zip(cx["gens"], zip(*vectors)):
+            if _zi_weighted_base_values(gmat_mul(g, h)) != [x + 256*y for x, y in zip(left, row)]:
+                raise AssertionError("Nonzero weighted Gaussian defect")
+    return len(reps) * len(cx["gens"])
+
+
+def _integral_base_characters(cx: dict, vectors: list[list[int]], bits: str, tree: tuple):
+    """Give the integral H¹ basis dual to chosen first slopes and a cup minor."""
+    n = len(bits)
+    if len(cx["tori"]) != n or len(vectors) != n:
+        raise AssertionError("Wrong number of cusps or base characters")
+
+    def evaluate(v, word):
+        return sum(sign*v[j] for j, sign in word)
+
+    relations = []
+    for word in cx["rels"]:
+        row = Counter()
+        for j, sign in word:
+            row[j] += sign
+        relations.append(row)
+    # The modular rank is a lower bound for rational relation rank.
+    if len(cx["gens"]) - len(sparse_rref_mod(relations, _P1)) != n:
+        raise AssertionError("Unproved upper bound on the first Betti number")
+    first = [pair[int(b)] for pair, b in zip(cx["tori"], bits)]
+    second = [pair[1-int(b)] for pair, b in zip(cx["tori"], bits)]
+    periods = [[evaluate(v, w) for w in first] for v in vectors]
+    identity = [[int(i == j) for j in range(n)] for i in range(n)]
+    det, inv = exact_det_and_solve(periods, identity)
+    basis = []
+    for i, row in enumerate(inv):
+        vals = [sum(x*y for x, y in zip(row, col)) for col in zip(*vectors)]
+        if any(x.denominator != 1 for x in vals):
+            raise AssertionError("Nonintegral normalized character")
+        v = list(map(int, vals))
+        if any(evaluate(v, w) for w in cx["rels"]) or [evaluate(v, w) for w in first] != identity[i]:
+            raise AssertionError("Invalid integral character or first slopes")
+        basis.append(v)
+
+    # At switched cusps use (v,−u) to preserve orientation.
+    C = [[(-1)**int(b)*evaluate(v, w) for v in basis] for b, w in zip(bits, second)]
+    if C != list(map(list, zip(*C))):
+        raise AssertionError("Non-symmetric second-slope matrix")
+    # Each edge (i,j) gives C[i,j]*(e_i−e_j). Delete the last cusp.
+    minor = [[C[i][j]*(int(k == i) - int(k == j)) for k in range(n-1)] for i, j in tree]
+    tree_det, _ = exact_det_and_solve(minor, [r[:-1] for r in identity[:-1]])
+    if abs(tree_det) != 1:
+        raise AssertionError("Expected a unimodular boundary minor")
+    return basis, {
+        "index": cx["index"], "b1": n, "generators": len(cx["gens"]), "relations": len(cx["rels"]),
+        "first_slope_switches": bits, "sczech_index": abs(int(det)), "second_slope_matrix": C,
+        "cup_tree": list(map(list, tree)), "cup_minor_det": int(tree_det), "boundary_rank": n-1,
+    }
+
+
+def certify_base_cup_tables() -> dict:
+    """Prove the level-two slope tables and full base boundary cup ranks."""
+    result = {}
+    for name, builder, chars, bits, tree in (
+        ("zi", build_zi_bianchi_complex, build_zi_orbit_averaged_sczech_basis,
+         "001011", ((4, 0), (0, 2), (2, 1), (1, 5), (5, 3))),
+        ("zw", build_zw_bianchi_complex, build_zw_j3_transfer_basis,
+         "00110", ((3, 0), (0, 2), (2, 1), (1, 4))),
+        ("o7", build_o7_bianchi_complex, build_o7_branch_orbit_sczech_basis,
+         "001010111", ((0, 1), (0, 2), (0, 3), (0, 4), (0, 8), (1, 5), (1, 6), (1, 7))),
+    ):
+        cx = builder(None)
+        # A unit level makes the second degeneracy map a base automorphism.
+        # Keep only the first block of the existing two-block evaluators.
+        raw = chars(dict(cx, level_n=(1, 0)))
+        vectors = (raw if name == "zw" else raw[0])[:len(bits)]
+        _, stats = _integral_base_characters(cx, vectors, bits, tree)
+        if name == "zi":
+            stats["weighted_defect_pairs"] = _certify_zi_weighted_characters(cx, vectors)
+        result[name] = stats
+    return result

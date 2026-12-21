@@ -55,7 +55,7 @@ def v3_int(x, cap=24):
     return v
 
 
-def integrate_torus(P, Phi_pack, td, check_doubling=True):
+def integrate_torus(P, Phi_pack, td, check_doubling=True, *, compare_unit=True):
     """Integrate Phi over the 3-torus td (with exact w_0 regularization) in Q_81 mod 3^{K_int}!"""
     t0 = time.time()
     tag = td['tag']
@@ -403,6 +403,14 @@ def integrate_torus(P, Phi_pack, td, check_doubling=True):
         print(f"  >>> [{tag}] TRANSLATION DOUBLING T+G1*T ({dbl_n_summands} summands, {dbl_n_support} support cells): "
               f"v_3(diff) >= {v_dbl} raw (unscaled >= {v_dbl - sh_eff} ternary digits, mod 3^{K_vec}) <<<", flush=True)
 
+    if v_I < sh_eff:
+        raise ArithmeticError(f"[{tag}] Insufficient divisibility to unscale the integral")
+    I_unsc = tuple((x // POW3_sh) % (3 ** (K_vec - sh_eff)) for x in I_reg)
+    if not compare_unit:
+        return dict(tag=tag, I_reg_raw=I_reg, I_unsc=I_unsc, sh_eff=sh_eff, K_vec=K_vec,
+                    dbl_raw=dbl_raw, dbl_unsc=dbl_unsc, dbl_n_summands=dbl_n_summands,
+                    dbl_n_support=dbl_n_support)
+
     # Compare against candidate pure 3-unit logarithm L_GS = (1 - sigma) log_3(u) in Q_81:
     A_u, B_u = td['A_u'], td['B_u']
     F_hi = q81.Q81Field(poly, 18)
@@ -418,11 +426,6 @@ def integrate_torus(P, Phi_pack, td, check_doubling=True):
 
     v_L = F_v.v3_elem(L_GS_v)
     k_piv = next(k for k in range(4) if v3_int(L_GS_v[k], K_vec) == v_L)
-    if v_I < sh_eff:
-        raise RuntimeError(
-            f"[{tag}] Unscaling divisibility failed: v_3(I_reg)={v_I} < sh_eff={sh_eff}; refusing silent fallback!"
-        )
-    I_unsc = tuple((x // POW3_sh) % (3 ** (K_vec - sh_eff)) for x in I_reg)
     K_rem = K_vec - sh_eff
     M_rem = 3 ** K_rem
     inv_Lp = pow((L_GS_v[k_piv] // (3**v_L)) % M_rem, -1, M_rem)

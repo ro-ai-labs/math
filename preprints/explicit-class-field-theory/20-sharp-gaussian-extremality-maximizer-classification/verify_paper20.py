@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Verification harness for Paper 20:
-Sharp Extremality, Complete Maximizer Classification, and the 4/5 Spectral Gap
-for Gaussian Elliptic Reciprocity Symbols.
+Maxima and Limiting Laws for Gaussian Elliptic Reciprocity Symbols.
 
 Contains TWO distinct verification layers:
 1. Independent second implementation (`IndepGaussianEngine`, using separate quotient
@@ -429,6 +428,17 @@ def run_independent_cross_checks(eng_primary: dict, cert: dict) -> None:
     # 4. Independently sweep all 13 sporadic moduli via centered fundamental square
     catalog = cert["finite_census"]["sporadic_moduli_catalog"]
     require(len(catalog) == 13, "sporadic catalog length != 13")
+    # The Lean definition is a literal list of signed triples in census order.
+    # Check the data here. The kernel audit separately pins the definition.
+    source = PAPER20_DIR.joinpath("lean", "Paper20", "SharpRows.lean").read_text(encoding="utf-8")
+    decl = "def sporadicRows : List (GInt × GInt × ℤ) :="
+    require(source.count(decl) == 1, "Missing or ambiguous Lean sporadicRows definition")
+    rows = ast.literal_eval(source.split(decl)[1].split("end Paper20")[0].strip())
+    expected_rows = [
+        (tuple(entry["c"]), tuple(item["k"]), item["K"])
+        for entry in catalog for item in entry["extra_maximizers"]
+    ]
+    require(len(rows) == 36 and rows == expected_rows, "Signed Lean rows disagree with the census")
     for entry in catalog:
         r, s = entry["c"]
         nc = r * r + s * s
@@ -471,7 +481,7 @@ def run_independent_cross_checks(eng_primary: dict, cert: dict) -> None:
         require(indep.eval_k_plus_full_matrix(k_101, (101, 0)) == exp_101, f"Indep c=101 mismatch at {k_101}")
 
     # 6. Independently sweep ALL 9 primary boundary moduli of norm EXACTLY 4225 (25,536 classes)
-    #    at the exact Lean/Python handoff threshold N(c) = 4225!
+    #    just beyond the independent census.
     boundary_moduli = []
     for r in range(-65, 66):
         s2 = 4225 - r * r
@@ -512,7 +522,7 @@ def verify_zero_assert_and_float_ast() -> None:
     `ast.Assert` nodes, zero `ast.Div` (`/` or `/=`) operators, zero floating-point
     `ast.Constant` literals, and zero `"float"` references in `ast.Name`, `ast.Attribute`,
     `ast.alias`, `ast.keyword`, or `ast.MatchClass.kwd_attrs`."""
-    for rel in ("src/certify_paper20.py", "verify_paper20.py"):
+    for rel in ("src/certify_paper20.py", "verify_paper20.py", "verify_directional.py", "verify_multiples.py", "verify_profiles.py", "verify_edge.py"):
         fpath = PAPER20_DIR.joinpath(rel)
         tree = ast.parse(fpath.read_text(encoding="utf-8"), filename=str(fpath))
         for node in ast.walk(tree):
@@ -624,7 +634,7 @@ def verify_pure_repo() -> None:
     print(
         "PURE-REPO PASS: SHA-256 authenticated, 296,448 base-case triples replayed, and independent "
         "second implementation verified all 384 states, 12 closed forms (N <= 300), norm-5 edge cases, "
-        "all 13 sporadic moduli, witness c=37, and all 9 boundary moduli of norm 4225 (25,536 classes)."
+        "36 signed Lean rows on 13 moduli, witness c=37, and all 9 boundary moduli of norm 4225 (25,536 classes)."
     )
 
 
@@ -641,7 +651,7 @@ def verify_full() -> None:
     require(cert_path.read_bytes() == payload, "Full rebuild bytes differ from archived JSON")
     print(
         f"FULL BUILD PASS: Deterministically rebuilt all 296,448 base-case triples and all 3,094,160 "
-        f"coprime classes (1,655 primary moduli in 5 <= N(c) < 4225; direct Table 1 geometric-regime "
+        f"coprime classes, sharp equality cases and tail maxima through cutoff 3249 (1,655 primary moduli in 5 <= N(c) < 4225; direct Table 1 geometric-regime "
         f"checks passed on all 1,541 moduli > 289); bit-identical SHA-256 = {rebuilt_sha}."
     )
 

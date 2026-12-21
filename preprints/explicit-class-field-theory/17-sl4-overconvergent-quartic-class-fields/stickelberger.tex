@@ -1,0 +1,223 @@
+\subsection{The arithmetic normalization of the quartic units}\label{sec:stickelberger}
+
+The factor eight can be obtained on the arithmetic side without
+evaluating a cellular period. The key input is the class number of
+the CM field, which varies even among orders with the same dyadic
+conductor exponent. We include two additional fields to distinguish
+this normalization from a constant multiplier.
+
+Write $H=K(i)$, $c$ for complex conjugation, and $\chi$ for the
+nontrivial character of $\Gal(H/K)$. Let $S$ contain precisely the
+infinite places of $K$ and the finite primes ramified in $H/K$.
+Write $\Theta_S$ for the Stickelberger element at zero, specified by
+$\psi(\Theta_S)=L_S(0,\psi^{-1})$ for both characters $\psi$.
+The prime $3\OO_K$ splits in $H/K$. Choose $\fP$ above it by
+$v_\fP(u)=1$ for the displayed orientation of
+$u=(A+Bi)/(A-Bi)$. In addition to the four benchmark examples, take
+\[
+\begin{array}{c|l|l|l}
+ \text{order} & f(X) & A & B\\\hline
+ \texttt{D123968}&X^4-2X^3-10X^2-4X+2 &10-\alpha&2+9\alpha+2\alpha^2-\alpha^3\\
+ \texttt{D640256}&X^4-12X^2-4X+2&4-\alpha&2+13\alpha-\alpha^3
+\end{array}
+\]
+where $f(\alpha)=0$.
+
+\begin{theorem}[Brumer--Stark normalization at the split prime]\label{thm:stickelberger}
+For these six fields $h(K)=1$, $w_H=|\mu(H)|=4$, and
+\[
+ L_S(0,\chi)=2h(H),\qquad \Theta_S=h(H)(1-c).
+\]
+In the classical $w_H\Theta_S$ normalization the Brumer--Stark
+anti-unit for $\fP$ is, up to a root of unity,
+\[
+ b=u^{4h(H)}, \qquad
+\begin{array}{c|r|r|r|r}
+ \text{order}&D_K\Nm\ff_{\rm fin}&L_S(0,\chi)& h(H)& v_\fP(b)\\\hline
+ \texttt{D16448}&65792&4&2&8\\
+ \texttt{D99584}&99584&4&2&8\\
+ \texttt{D80672}&322688&4&2&8\\
+ \texttt{D50432}&201728&4&2&8\\
+ \texttt{D123968}&495872&8&4&16\\
+ \texttt{D640256}&2561024&24&12&48
+\end{array}
+\]
+Here $\ff_{\rm fin}$ denotes the finite conductor ideal of $\chi$.
+For any finite nonempty set $T$ of primes of $K$ away from $2,3$,
+the unique $T$-smoothed anti-unit for $\fP$ is
+\[
+ b_T=b^{d_T},\qquad
+ d_T=\tfrac14\prod_{\fq\in T}\big(1-\chi(\fq)\Nm\fq\big)\in\Z .
+\]
+\end{theorem}
+
+We use the classical convention of
+\href{https://math.univ-lyon1.fr/~roblot/resources/bsfam.pdf#page=3}
+{Greither--Roblot--Tangedal} and the smoothed convention
+of~\cite[\S1.1]{DasguptaKakde2024}. The distinction matters for
+the exponent. For example, at a degree-one prime above $5$,
+$d_{\{\fq\}}=-1$.
+
+\begin{proof}
+\emph{Fields and ideal classes.}
+The reproducible calculation in \texttt{verify\_stickelberger.py}
+uses no period data. All class groups and Euler products refer to
+maximal orders. In \texttt{D99584} use $\beta$ as in
+Table~\ref{tab:fields}, so the field discriminant is $6224$.
+In each case the defining polynomial for the maximal order is
+irreducible modulo $3$, has four real roots by Sturm's test, and
+has irreducible cubic resolvent and nonsquare discriminant, giving
+Galois group $S_4$ for the normal closure. The odd discriminant
+part is squarefree. At two all factors are repeated linear factors,
+and $f(r)\equiv2\bmod4$ at each root $r$ of the corresponding
+polynomial modulo two. Dedekind's index criterion gives maximality.
+For each of the two additional examples the prime at two is totally
+ramified, with maximal square defect seven for $-1$ by the same
+successive lifting test as in Table~\ref{tab:fields}. Thus the
+conductor exponent is two in both.
+
+The Minkowski bound is $3\sqrt{D_K}/32$. Factoring the defining
+polynomial modulo primes up to this bound gives respectively
+$4,3,9,7,7,22$ prime ideals of norm at most the bound. For each
+factor $g$ modulo $\ell$ on this list, the verifier finds an
+integral polynomial $a$ of degree at most three with coefficients
+in $[-5,5]$, divisible by $g$ modulo $\ell$, with
+$|\operatorname{Res}(f,a)|=\ell^{\deg g}$. Membership and equality
+of norms prove principality. Hence $h(K)=1$ throughout.
+
+\emph{Class-number formula.}
+There is no intermediate field strictly between $\Q$ and $K$,
+since the point stabilizer $S_3$ is maximal in $S_4$.
+The real subfield of any cyclotomic subfield of $H$ is therefore
+$\Q$, since $K/\Q$ is non-Galois. Since $i\in H$ this forces $w_H=4$.
+Every dyadic ramification index in $K$ is even. Thus
+$(2)=\mathfrak d^2$ in $K$, with $\mathfrak d=(\pi_0)$ by
+principality. The unit $(1+i)/\pi_0$ has quotient by its conjugate
+equal to $i$. For any unit $v$ of $H$, $v/c(v)$ is a root of
+unity by Kronecker. This map has kernel $\OO_K^\times$, and
+sends $\mu(H)$ onto $\{\pm1\}$. It follows that
+$[\OO_H^\times:\mu(H)\OO_K^\times]=2$. The three complex
+logarithmic rows used in the regulator of $H$ each double the
+corresponding real row on units of $K$, so $R_H/R_K=2^3/2=4$.
+Applying the analytic class-number formula at zero to
+$\zeta_H(s)/\zeta_K(s)$ gives
+\[
+ L_S(0,\chi)=
+ \frac{h(H)}{h(K)}\frac{R_H}{R_K}\frac{2}{w_H}=2h(H).
+\]
+The trivial character contributes zero since $\zeta_K$ has order
+three at zero. This proves the formula for $\Theta_S$.
+
+\emph{Certifying the special values.}
+Put $C=\sqrt{D_K\Nm\ff_{\rm fin}}/\pi^2$ and let
+$L(s)=L_S(s,\chi)=\sum a_n n^{-s}$. At an odd prime $\fq$,
+$\chi(\fq)=1$ or $-1$ according as $\Nm\fq\equiv1$ or $3\bmod4$.
+Every dyadic prime is ramified in $H/K$ except the unramified
+inert prime of \texttt{D80672}, which contributes $(1+2^{-s})^{-1}$.
+These data determine the coefficients by polynomial factorization,
+taking one Euler factor per distinct prime ideal. In particular
+$|a_n|\le d_4(n)$, the coefficients of $\zeta(s)^4$.
+
+The entire completed quadratic Hecke function
+$\Lambda(s)=C^s\Gamma((s+1)/2)^4 L(s)$ satisfies
+$\Lambda(s)=\Lambda(1-s)$ by the two Dedekind zeta functional
+equations and the conductor--discriminant formula. Moving the
+contour for $\Lambda(s)/s$ from $\Re s=3$ to $\Re s=-2$ crosses only
+the pole at zero. The horizontal sides vanish by Stirling's formula
+and polynomial growth in vertical strips. Since $\Lambda(0)=\pi^2 L(0)$,
+\[
+ L(0)=\frac{1}{2\pi^3}\int_{\R} F(3+it)\,dt,\qquad
+ F(s)=\Lambda(s)\left(\frac1s+\frac1{s-1}\right).
+\]
+Write $F_N$ for the integrand with the Dirichlet series stopped at
+$N=16384$. For $x>0$ rotation of Euler's gamma integral through
+angle $\operatorname{sgn}(t)\theta$, $0<\theta<\pi/2$, gives
+\[
+ |\Gamma(x+it/2)|\le \Gamma(x)(\cos\theta)^{-x}
+                                \exp(-\theta|t|/2).
+\]
+Shift just the tail integral to $\Re s=13$, where the Dirichlet
+tail is bounded by $N^{-11}\zeta(2)^4$. With $\theta=\pi/8$
+the constant in the gamma bound at $x=7$ is below $1600$.
+Using $1<C<170$, the resulting error in $L(0)$ is at most
+\[
+ \frac{170^{13}\cdot1600^4\cdot16}{2\pi^3N^{11}}
+               \frac{8}{\pi}.
+\]
+
+Throughout $2\le\Re s\le4$ the same gamma bound with $\theta=\pi/4$
+has constant at most six by log convexity of $\Gamma$.
+Consequently $|F_N(s)|\le B e^{-\pi|\Im s|/2}$ with $B=10^{14}$.
+The trapezoidal rule of step $h=1/8$ with $|k|\le256$ gives two
+more error terms, together bounded by
+\[
+ \frac1{2\pi^3}\left(
+   \frac{8B}{\pi(e^{2\pi/h}-1)}
+   +\frac{2Bh e^{-256\pi h/2}}{e^{\pi h/2}-1}
+ \right).
+\]
+Indeed, shifting the Fourier integral of $t\mapsto F_N(3+it)$
+by $\pm i$ bounds its transform at angular frequency $\xi$ by
+$(4B/\pi)e^{-|\xi|}$. Summing at the nonzero multiples of $2\pi/h$
+gives the first term by Poisson summation, and summing the two
+discarded geometric tails gives the second.
+
+All three error bounds sum to less than $10^{-4}$. The finite sum
+\[
+ \frac{h}{2\pi^3}\sum_{k=-256}^{256}F_N(3+ikh)
+\]
+is enclosed by $120$-bit Arb and Acb arithmetic. In each row the
+distance to the tabulated integer, including all errors, is less
+than $10^{-3}$. Since $L(0)=2h(H)$, this fixes the exact value.
+
+\emph{The generators.}
+For each pair $A,B$ the verifier checks in $\Z[\alpha]$ the relation
+\[
+        t(A^2+B^2)=6(A^2-B^2),\qquad 3\nmid t,\qquad 3\nmid A,
+\]
+where $t$ in the order of the table is
+\[
+ \begin{gathered}
+ -2+10\alpha+5\alpha^2-2\alpha^3,\quad
+ 8\alpha+2\alpha^2-\alpha^3,\quad
+ 2-6\alpha-2\alpha^2+\alpha^3,\quad\\
+ -5-2\alpha+\alpha^2,\quad 4-\alpha,\quad -2-\alpha .
+ \end{gathered}
+\]
+As $3\nmid[\OO_K:\Z[\alpha]]$, both nondivisibility tests also hold
+in $\OO_K$. We have $c(u)=u^{-1}$ and $3(u+u^{-1})=t$.
+Thus $3u$ and $3/u$ are integral, being roots of $X^2-tX+9$.
+At either prime over $3$ the valuation of $u$ has absolute value
+one, since $t$ is a local unit. The orientation $v_\fP(u)=1$
+therefore gives $v_\fP(A+Bi)=1$ and $v_\fP(A-Bi)=0$ by $3\nmid A$.
+Consequently
+\[
+       (u)=\fP^{1-c}, \qquad (b)=\fP^{w_H\Theta_S}.
+\]
+The element $b$ is an anti-unit and a fourth power in $H$.
+Adjoining a fourth root to $H$ thus leaves $H/K$ abelian, as
+required in the classical formulation. Two anti-units with this
+divisor differ by a root of unity by Kronecker.
+
+Finally $4\mid1-\chi(\fq)\Nm\fq$ at every $\fq\in T$, so $d_T$
+is integral. Evaluation on both characters gives
+$\Theta_{S,T}=d_Tw_H\Theta_S$. Modulo any prime above $\fq$,
+Frobenius gives $u^{\Nm\fq}\equiv u^{\chi(\fq)}$, whence
+$b^{d_T}\equiv1$ there. These primes are unramified and the
+reduction map is injective on $\mu(H)$, proving the claimed
+congruence modulo $\fq\OO_H$ and uniqueness.
+\end{proof}
+
+The classical generator can also be recovered from the smoothed
+ones without extracting roots. Write $b_q$ for $b_T$ at a singleton
+degree-one prime over $q$. The required primes exist by factoring
+the maximal-order polynomials modulo $q$. We obtain $b=b_5^{-1}$
+in \texttt{D16448}, \texttt{D99584} and \texttt{D640256},
+$b=b_{11}/b_7$ in \texttt{D80672} and \texttt{D50432}, and
+$b=(b_{11}b_{17})^{-1}$ in \texttt{D123968}.
+
+Enlarging $S$ to include every dyadic prime doubles $L_S(0,\chi)$
+in \texttt{D80672}. Including $3\OO_K$ would give zero in every
+row. The theorem fixes the arithmetic exponent for the stated
+minimal $S$. Identifying the normalized cellular period with the
+oriented trace-free logarithm of $b$ requires a separate comparison.

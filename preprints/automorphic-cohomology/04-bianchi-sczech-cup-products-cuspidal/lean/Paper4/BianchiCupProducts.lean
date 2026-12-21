@@ -13,7 +13,7 @@ import Mathlib.Tactic.Linarith
 import Paper3.UniversalSczech
 
 /-!
-# Paper 4 — Cup Products of Pure-Integer Elliptic Sczech Cocycles into Cuspidal Bianchi Cohomology
+# Paper 04 — Integral Sczech Cup Products and Cuspidal Cohomology of Bianchi Manifolds
 
 Cross-paper Lean 4 module: imports `Paper3.UniversalSczech` from Paper 03.
 -/
@@ -21,10 +21,13 @@ Cross-paper Lean 4 module: imports `Paper3.UniversalSczech` from Paper 03.
 namespace Paper4.BianchiCupProducts
 
 /-!
-## Wave 13: Orbit-Averaged Sczech Homomorphisms, Direct Bar-Resolution `H²` Hecke Action,
+## Orbit-Averaged Sczech Homomorphisms, Direct Bar-Resolution `H²` Hecke Action,
 Rotation-Dilation Boundary Dichotomy, Central-Involution Parity, Dwyer `UT₄` Massey Products,
-and Non-Base-Change Elliptic-Curve Invariants (`98 → 110` total declarations)
-Twelve new machine-checked supporting lemmas for Paper 4:
+and Non-Base-Change Elliptic-Curve Invariants
+
+The original twelve supporting lemmas are listed below. The section on ordered cups
+also checks the signed relator correction, the factor of two on cycles and the
+compatibility of Hecke transfer with coboundaries.
 1. `orbit_avg_right_cocycle_hom`: Any finite right-action orbit average `Φ_O(M) = ∑_{x ∈ O} W(M; x)`
    of a right `1`-cocycle `W(M N; x) = W(M; x) + W(N; x · M)` is an exact group homomorphism;
 2. `orbit_avg_transfer_collapse`: Exact collapse of the group-theoretic transfer
@@ -40,8 +43,7 @@ Twelve new machine-checked supporting lemmas for Paper 4:
 7. `rotation_dilation_boundary_obstruction`: Exact `2 × 2` determinant dichotomy showing why
    rational inert `p ∈ ℤ` preserves `∑ det(u_k, p v_k) = p ∑ det(u_k, v_k) = 0`, whereas non-real
    `a + b i` (`b ≠ 0`) adds the rotation shear `b ∑ (u_{k,1} v_{k,1} + u_{k,2} v_{k,2})`;
-8. `central_involution_cup_parity`: If an involution `L*` acts as `-1` on all of `H¹_Eis`, then
-   `L*(φ₁ ∪ φ₂) = +(φ₁ ∪ φ₂)`, annihilating every `L* = -1` cuspidal class;
+8. `central_involution_cup_parity`: Simultaneous negation preserves the alternating expression;
 9. `dwyer_ut4_assoc_and_inv`: Exact associativity and exact unitriangular inverse `M · M⁻¹ = I₄`
    for Dwyer's `UT₄` triple Massey product representation;
 10. `dwyer_ut4_center_conjugation_invariance`: Central `(0, 0, μ, 0, 0, 0) ∈ Z(UT₄)` commutes with
@@ -169,6 +171,117 @@ theorem aw_cup_free_cancellation_invariance {R : Type*} [CommRing R]
       P1 * S2 - P2 * S1 := by
   ring
 
+/-! ## Ordered cups and signed relators over a commutative ring -/
+
+section OrderedCups
+
+variable {G R : Type*} [Group G] [CommRing R]
+
+def orderedCup (φ ψ : G → R) (x y : G) : R := φ x * ψ y
+
+def alternatingCup (φ ψ : G → R) (x y : G) : R :=
+  orderedCup φ ψ x y - orderedCup ψ φ x y
+
+def barCoboundary (b : G → R) (x y : G) : R := b y - b (x * y) + b x
+
+/-- The ordered cup is a cocycle. The alternating difference equals twice that
+cup plus the coboundary of the pointwise product, even in characteristic two. -/
+theorem aw_ordered_cup_coboundary (φ ψ : G → R)
+    (hφ : ∀ x y, φ (x * y) = φ x + φ y) (hψ : ∀ x y, ψ (x * y) = ψ x + ψ y) (x y : G) :
+    (∀ z, orderedCup φ ψ y z - orderedCup φ ψ (x * y) z +
+      orderedCup φ ψ x (y * z) - orderedCup φ ψ x y = 0) ∧
+    alternatingCup φ ψ x y =
+      2 * orderedCup φ ψ x y + barCoboundary (fun g => φ g * ψ g) x y := by
+  constructor
+  · intro z
+    simp only [orderedCup, hφ, hψ]
+    ring
+  · simp only [alternatingCup, orderedCup, barCoboundary, hφ, hψ]
+    ring
+
+/-- In a signed word the Boolean flag is true for an inverse letter. -/
+def signedLetter (x : G × Bool) : G := if x.2 then x.1⁻¹ else x.1
+
+def signedSum (b : G → R) (w : List (G × Bool)) : R :=
+  (w.map (fun x => if x.2 then -b x.1 else b x.1)).sum
+
+/-- Pair a normalized cochain with the bar chain starting at prefix `p`.
+Subtracting `[g | g⁻¹]` for inverse letters corrects the signed boundary. -/
+def barEvaluation (c : G → G → R) (p : G) : List (G × Bool) → R
+  | [] => 0
+  | x :: w => c p (signedLetter x) - (if x.2 then c x.1 x.1⁻¹ else 0) +
+      barEvaluation c (p * signedLetter x) w
+
+private theorem character_inv (f : G → R) (hf : ∀ x y, f (x * y) = f x + f y) (g : G) :
+    f g⁻¹ = -f g := by
+  have h1 : f 1 = 0 := add_eq_left.mp (by simpa only [one_mul] using (hf 1 1).symm)
+  exact eq_neg_of_add_eq_zero_right (by rw [← hf, mul_inv_cancel, h1])
+
+/-- The inverse correction for the ordered cup contributes `+φ(g)ψ(g)`. -/
+theorem aw_ordered_inverse_correction (φ ψ : G → R)
+    (hψ : ∀ x y, ψ (x * y) = ψ x + ψ y) (p g : G) (w : List (G × Bool)) :
+    barEvaluation (orderedCup φ ψ) p ((g, true) :: w) =
+      φ p * ψ g⁻¹ + φ g * ψ g + barEvaluation (orderedCup φ ψ) (p * g⁻¹) w := by
+  simp [barEvaluation, signedLetter, orderedCup, character_inv ψ hψ]
+
+/-- Either orientation of an adjacent inverse pair cancels in the corrected
+ordered sum, without any division by two. -/
+theorem aw_ordered_free_cancellation (φ ψ : G → R)
+    (hφ : ∀ x y, φ (x * y) = φ x + φ y) (hψ : ∀ x y, ψ (x * y) = ψ x + ψ y)
+    (p g : G) (w : List (G × Bool)) (e : Bool) :
+    barEvaluation (orderedCup φ ψ) p ((g, e) :: (g, !e) :: w) =
+      barEvaluation (orderedCup φ ψ) p w := by
+  cases e <;> simp [barEvaluation, signedLetter, orderedCup, hφ,
+    character_inv φ hφ, character_inv ψ hψ] <;> ring
+
+/-- A cochain difference of the form `c - a d = δb` telescopes along every
+signed word, leaving the signed edge sum and two endpoint terms. -/
+theorem bar_word_coboundary (c d : G → G → R) (a : R) (b : G → R) (hb : b 1 = 0)
+    (hcd : ∀ x y, c x y = a * d x y + barCoboundary b x y)
+    (p : G) (w : List (G × Bool)) :
+    barEvaluation c p w =
+      a * barEvaluation d p w + signedSum b w + b p - b (p * (w.map signedLetter).prod) := by
+  induction w generalizing p with
+  | nil => simp [barEvaluation, signedSum]
+  | cons x w ih =>
+    obtain ⟨g, neg⟩ := x
+    cases neg <;>
+      simp [barEvaluation, ih, hcd, signedSum, signedLetter, barCoboundary, hb, mul_assoc] <;> ring
+
+/-- On a cycle of relators, pairing the alternating difference is exactly twice
+pairing the ordered cup. The boundary condition says every signed edge sum vanishes. -/
+theorem aw_cycle_pairing {ι : Type*} [Fintype ι] (w : ι → List (G × Bool)) (n : ι → R)
+    (hrel : ∀ i, ((w i).map signedLetter).prod = 1)
+    (hcycle : ∀ b : G → R, (∑ i, n i * signedSum b (w i)) = 0)
+    (φ ψ : G → R) (hφ : ∀ x y, φ (x * y) = φ x + φ y) (hψ : ∀ x y, ψ (x * y) = ψ x + ψ y) :
+    (∑ i, n i * barEvaluation (alternatingCup φ ψ) 1 (w i)) =
+      2 * ∑ i, n i * barEvaluation (orderedCup φ ψ) 1 (w i) := by
+  have h1 : φ 1 = 0 := add_eq_left.mp (by simpa only [one_mul] using (hφ 1 1).symm)
+  let b := fun g => φ g * ψ g
+  have hb : b 1 = 0 := by simp [b, h1]
+  have hw := bar_word_coboundary (alternatingCup φ ψ) (orderedCup φ ψ) 2 b hb
+    (fun x y => (aw_ordered_cup_coboundary φ ψ hφ hψ x y).2)
+  simp only [hw, hrel, one_mul, hb, add_zero, sub_zero, mul_add, Finset.sum_add_distrib, hcycle]
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ => mul_left_comm _ _ _
+
+/-- The same finite coset action used for Hecke cocycles takes coboundaries
+to coboundaries, so the transfer preserves the cohomology class relation. -/
+theorem bar_hecke_coboundary {H J : Type*} [Group H]
+    (s : Finset J) (step : J → G → J) (fac : J → G → H) (b : H → R)
+    (hfac : ∀ j x y, fac j (x * y) = fac j x * fac (step j x) y)
+    (hbij : ∀ x, Set.BijOn (fun j => step j x) (↑s : Set J) (↑s : Set J)) (x y : G) :
+    (∑ j ∈ s, barCoboundary b (fac j x) (fac (step j x) y)) =
+      barCoboundary (fun z => ∑ j ∈ s, b (fac j z)) x y := by
+  have hsum : (∑ j ∈ s, b (fac (step j x) y)) = ∑ j ∈ s, b (fac j y) :=
+    Finset.sum_bij (fun j _ => step j x) (fun _ hj => (hbij x).mapsTo hj)
+      (fun _ hi _ hj h => (hbij x).injOn hi hj h)
+      (fun k hk => by obtain ⟨j, hj, rfl⟩ := (hbij x).surjOn hk; exact ⟨j, hj, rfl⟩)
+      (fun _ _ => rfl)
+  simp only [barCoboundary, Finset.sum_add_distrib, Finset.sum_sub_distrib, hsum, hfac]
+
+end OrderedCups
+
 /-- **Bar-Resolution `2`-Cocycle Closure of the Direct Hecke Transfer `T_α` (Paper 4 Theorem 5.1)**:
 Given a right coset action `step : J → G → J` (`step (step j x) y = step j (x * y)`) and cocycle
 factor `fac : J → G → H` (`fac j (x * y) = fac j x * fac (step j x) y`), if `c : H → H → A` is
@@ -242,7 +355,7 @@ theorem rotation_dilation_boundary_obstruction {R : Type*} [CommRing R] {ι : Ty
 /-- **Central-Involution `L* = +1` Parity Selection Identity (Paper 4 Theorem 3.3 Core)**:
 If an involution `L` acts by `-1` on two `1`-cocycles (`φ₁(L x) = -φ₁(x)` and `φ₂(L x) = -φ₂(x)`),
 then `L` acts by `+1` on their antisymmetrized Alexander-Whitney cup product `ω(φ₁, φ₂)`.
-Hence every `L* = -1` cuspidal cohomology class lies strictly outside `im(⋀² H¹_Eis)`. -/
+This is the sign identity used for the rational parity argument in the manuscript. -/
 theorem central_involution_cup_parity {R : Type*} [CommRing R]
     (a1 a2 b1 b2 : R) :
     (-a1) * (-b2) - (-a2) * (-b1) = a1 * b2 - a2 * b1 := by
@@ -330,7 +443,7 @@ theorem e4_plus_i_discriminant_and_j_nonrational {R : Type*} [CommRing R]
 /-- **Exact Invariants of Both Non-Base-Change Elliptic Curves `E_{1+2τ₇}^{(1)}, E_{1+2τ₇}^{(2)} / ℚ(√-7)`**:
 In any commutative ring `R` with `τ² = τ - 2` (`τ = τ₇ = (1 + √-7)/2`):
 1. `E^{(1)}: y² + x y = x³ + (1 - τ) x² + x + 1` has `c₄ = -55 - 24 τ`, `Δ₁ = 84 - 316 τ = (1 + 2τ) * (-92 - 44 τ)`,
-   and `N₇(84 - 316 τ) = 180224 = 2¹⁴ · 11`, with `84 + (-316) · 7 ≡ 4 ≠ 0 (mod 11)` (good reduction at `3 - 2τ₇`);
+   and `N₇(84 - 316 τ) = 180224 = 2¹⁴ · 11`, with `84 + (-316) · 7 ≡ 6 ≠ 0 (mod 11)` (good reduction at `3 - 2τ₇`);
 2. `E^{(2)}: y² + τ x y + τ y = x³ - τ x + (1 - τ)` has `c₄ = 50 + 21 τ`, `Δ₂ = 384 + 64 τ = (1 + 2τ) * (128 - 64 τ)`,
    and `N₇(384 + 64 τ) = 180224 = 2¹⁴ · 11`, with `384 + 64 · 7 ≡ 7 ≠ 0 (mod 11)` (good reduction at `3 - 2τ₇`). -/
 theorem o7_nonbasechange_curves_discriminants {R : Type*} [CommRing R]

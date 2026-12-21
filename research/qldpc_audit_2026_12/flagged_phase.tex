@@ -1,0 +1,148 @@
+\section{Independent flagged phase faults}\label{sec:phase}
+
+An idle-block estimate need not translate to a working gate.
+We compare two specified implementations at a common physical
+fault probability. Use the cyclic grid with the nine triples
+per cube of the unmodified reflected diagonal, and the centered
+grid with the three-layer schedule of
+Theorem~\ref{thm:local-gate-cost}. Both implement $T$.
+
+Independently at each CCZ with probability $q$, a flag is
+raised and an arbitrary unknown product of Z errors on its
+three outputs is allowed, including identity. All other
+operations are perfect. Write $Q_{\rm cyc}$ and $Q_{\rm cen}$
+for the probabilities of a flag set for which exact recovery
+of the full encoded state is impossible. The flag set is known.
+This model concerns the ability to correct every allowed
+phase pattern, irrespective of how a pattern is selected.
+
+\begin{theorem}\label{thm:phase}
+For every fixed $0<q\le1/200$,
+\[
+ \limsup_{D\to\infty}
+      \left(\frac{Q_{\rm cen}}{Q_{\rm cyc}}\right)^{1/D}
+ \ \le\ \frac{4}{\sqrt{24}\,(1-20q)(1-q)^{18}}<1 .
+\]
+Moreover both the limit superior and limit inferior on the
+left tend to $\sqrt{2/3}$ as $q\downarrow0$.
+\end{theorem}
+
+\begin{proof}
+Phase errors commute through subsequent gates, so their
+allowed support is the union of flagged triples. Every Z
+product there is allowed. As in Section~\ref{sec:codes}, a
+failure occurs exactly when at least one block supports a
+nontrivial Z cycle on its flagged qubits. Within one block
+the qubit flags are independent because a gate touches only
+one qubit there. At incidence $j$ the probability is
+\[
+           p_j=1-(1-q)^j,\qquad
+           jq(1-q)^{j-1}\le p_j\le jq.
+\]
+We use one block for lower bounds and a union bound over
+three for upper bounds, so no independence between blocks
+is assumed.
+
+In the cyclic pattern the incidences on $h,v,w$ are $4,2,3$
+respectively in each block, by counting occurrences in
+$\mathcal O$. In the centered depth-three pattern all
+incidences are two or three. In each block $v$ has incidence
+two, and $w$ has incidence two except on one row $i$, where
+it has three. Indeed each letter in a fixed row covers all
+$x,j$ bijectively in its target row. In going from
+$\mathcal R$ to $\mathcal A$ the first slot gains one
+$w$-letter at the bottom, the other slots gain one at the top.
+The horizontal letters in each slot gain one occurrence on
+each of the two rows at the wrap.
+
+\paragraph{Upper bound on the centered grid.}
+For a rooted simple cycle of length $D+t$ and nonzero base
+winding choose the two forward signs of the base coordinates.
+At least $D$ letters have these signed directions. Mark $D$
+of them and sum over their locations. To bound the total
+probability of the words, weight each step by its incidence
+times $q$. We may sum the resulting products over unrestricted
+walks since we only need the probability interpretation on
+simple cycles.
+
+In the direction of the chosen $v$ sign, cyclically number
+the rows starting with the exceptional $w$ row at zero. Put
+\[
+  H_0=2,\qquad H_i=1+(i-1)/(r-1)\quad(1\le i<r).
+\]
+Multiply each weight by the ratio of the terminal to the initial
+$H$. This changes any path product by at most a factor two
+in either direction. On a marked step the sum of the two
+modified weights at row zero is at most $3q+2q/2=4q$.
+Elsewhere it is at most
+$2q+2q(1+1/(r-1))$. On an unmarked step the four $h,w$
+directions contribute at most $12q$, the two $v$ directions
+at most $8q$. These row bounds can be multiplied successively.
+For zero base winding a logical loop has $D$ horizontal steps
+of one sign in the transported frame. The earlier base steps
+determine the parity of the number of reflections, hence whether
+this sign selects the positive or negative local direction.
+There is just one choice, of weight at most $3q$.
+The same upper bounds apply. Consequently
+\[
+ Q_{\rm cen}\ll m\,\big[(4+2/(r-1))q\big]^D
+        \sum_{t\ge0}\binom{D+t}t(20q)^t,\qquad
+ \limsup Q_{\rm cen}^{1/D}\le\frac{4q}{1-20q}.
+\]
+
+\paragraph{Lower bound on the cyclic grid.}
+In one block start at a fixed vertex and use all shortest
+orders of the unreflected diagonal period, either $(r,r)$ or
+$(1-r,r+1)$. Each order gives a different simple cycle
+through that vertex. Require exactly that cycle to be a
+connected component of the flagged edges, closing all other
+incident edges. These events are disjoint. The base incidences
+give a product at least $(\sqrt6 q)^D(1-q)^{2D}$.
+At most $4D$ further edges of incidence at most four must be
+unflagged. It follows that
+\[
+    Q_{\rm cyc}\ge E_0(\sqrt6 q)^D(1-q)^{18D}.
+\]
+As $E_0^{1/D}\to2$ this proves the stated upper bound on the
+ratio. The expression increases in $q$, and its square is
+less than one at $q=1/200$ by direct substitution.
+
+\paragraph{Sharp small-$q$ comparison.}
+On the centered grid choose one horizontal step from $x=-1$
+to $x=0$ at the base origin, followed by any shortest word
+for $(r,r)$. Reflection closes the lift. The base path has
+no earlier repeat by minimality, and the supports are distinct
+since the oriented horizontal step is fixed. Isolating these
+cycles in one block as above gives
+\[
+           Q_{\rm cen}\ge B(2q)^{D+1}(1-q)^{13(D+1)}.
+\]
+
+For the cyclic upper bound first consider lengths $D+t<2D-2$.
+The nonzero base periods up to sign are among
+$(1-D,1),(r,r),(1-r,r+1),(1,D+1)$.
+Indeed $i-j$ is $0$ or $\pm D$, and for $i-j=-D$ we have
+$j\equiv1\bmod r$. For $(r,r)$ or $(1-r,r+1)$ mark the
+required $D$ forward letters. Their total weight over orders
+is at most $2(\sqrt{24}q)^D$ since the counts of $v,w$
+differ by at most two. For $(1-D,1)$ the corresponding
+weight is at most $D(3q)(2q)^{D-1}$, and for $(1,D+1)$ just
+mark $D$ steps in the second direction. For zero base winding
+use $D$ horizontal steps of one transported sign as before,
+at cost at most $(4q)^D$. Each unmarked letter has summed
+weight at most $24q$. For lengths at least $2D-2$, count
+all nonbacktracking walks with step weight at most $4q$.
+It follows, again summing over choices of marked positions,
+that
+\[
+      \limsup Q_{\rm cyc}^{1/D}
+             \le\max\left(\frac{\sqrt{24}q}{1-24q},(20q)^2\right).
+\]
+Since $B^{1/D}\to2$, the last two estimates give the matching
+lower limit $\sqrt{2/3}$ as $q\downarrow0$.
+\end{proof}
+
+The theorem is specific to the two schedules and this noise
+model. It does not bound the best schedule on the cyclic code.
+Unflagged errors, faults that propagate through CCZ, timing,
+the syndrome circuit and the decoder require separate analysis.

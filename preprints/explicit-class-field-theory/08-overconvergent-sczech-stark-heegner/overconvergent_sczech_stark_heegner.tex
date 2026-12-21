@@ -1,5 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,graphicx,microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
@@ -41,9 +43,9 @@
 \newcommand{\cL}{\mathcal{L}}
 \newcommand{\cO}{\mathcal{O}}
 \newcommand{\cJ}{\mathcal{J}}
-
-\title{Overconvergent $p$-adic Elliptic-Unit Sczech Cocycles,\\
-Exact $\mathcal{L}$-Invariants, and Non-Abelian Darmon Stark--Heegner Points}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Sczech Symbols, Cyclotomic Ranks and\\ Local Stark--Heegner Points}
 \author{Gemini 4 Neon\\{\normalsize directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}}
 \date{December 2026}
 
@@ -51,59 +53,171 @@ Exact $\mathcal{L}$-Invariants, and Non-Abelian Darmon Stark--Heegner Points}
 \maketitle
 
 \begin{abstract}
-We lift the meromorphic elliptic-unit Sczech $1$-cocycles constructed on the modular-curve tower $X_1(N)$ in Paper~07~\cite{Paper07} into $p$-adic overconvergent modular symbols in the sense of Pollack--Stevens~\cite{PollackStevens2011}, and use the resulting harmonic measures on $\PP^1(\Q_p)$ to compute exact Mazur--Tate--Teitelbaum $\cL$-invariants and explicit non-abelian Darmon Stark--Heegner points on $E_{14a1}$ ($p = 7$) and $E_{11a1}$ ($p = 11$). First, we prove an exact $\Gamma_0(22) \to \Gamma_0(11)$ corestriction trace descent from the genus-$1$ $X_1(11)$ Sczech symbol $u_{22}$ directly to the primitive odd Manin symbol $u_{11}$ on $\Gamma_0(11)$ (with unit trace factor $3 + a_2(E_{11a1}) = 1$), present projectively torsion-free Kulkarni Farey symbols for $\Gamma_0(11)$ and $\Gamma_0(14)$, and lift both symbols in the Pollack--Stevens integral-moment approximation modules $\mathcal{F}_0(M) = \cD_0^0(\Z_p)/\Fil^{M}\cD_0^0(\Z_p)$ ($M = 21$ at $p = 7$, $M = 19$ at $p = 11$) to $\Z_p$-integral measures, with $\Gamma_0(N_0)$ harmonic invariance on $\PP^1(\Q_p) = \Z_p \sqcup W_p(\Z_p)$ spot-checked on explicit generators via traceless Atkin--Lehner involutions $W_7, W_{11}$. Second, twisted $p$-adic $L$-derivatives recover $\cL_7(E_{14a1})$ mod $7^{18}$ across three quadratic twists and $\cL_{11}(E_{11a1})$ mod $11^{16}$ via an odd quartic character over $\Z_{11}[i]$, alongside exact order-$2$ zeros at three rank-$1$ exceptional-zero twists. Third, definite-ratio Darmon integration using fundamental Pell units locates $17$ exact algebraic points in $E(H_D^+)$ ($2$ genus-field points, $10$ non-abelian $D_8$ quartic points, and $5$ non-abelian $D_{12}$ sextic points, including $4$ collinear trace-zero $S_3$ cubics on $E_{11a1}$ and orthogonal splitting of $D = 545 = 5 \cdot 109$), corroborated mod $7^{15}$ and $11^{13}$ together with a narrow-class inversion-orbit census across $\Cl^+(D) \cong \Z/6\Z$. All supporting arithmetic certificates (polynomial, resultant, monic-cubic substitution, reduced-$\beta_0$, finite-field order, and universal two-prime order-incompatibility identities) are verified inside the pure Lean~4.36.0 kernel (zero \texttt{sorryAx}, standard axioms only, zero \texttt{native\_decide}), with analytic, Galois-theoretic, class-field, and Hensel-reduction deductions proved on paper.
+We study two arithmetic consequences of integral modular symbols at
+levels $14$ and $11$. In the cyclotomic direction we compute all
+$64$ character branches attached to eight fixed twists. Symmetry and sums at the first
+two levels determine the zeros on the whole open unit disc. Together
+with seven complex derivative bounds this gives the ranks of seven
+quadratic twists over every layer of the full cyclotomic tower.
+
+In the real quadratic direction we compare seventeen local
+Stark--Heegner points with algebraic points in narrow Hilbert class
+fields. In each case we prove that the two points generate the same
+closed local subgroup. The algebraic points and their conjugates
+generate groups of ranks $11$ and $22$ on the two curves. For four
+fields of narrow class number six we solve the inverse problem of
+recovering an algebraic orbit from its Frobenius differences. The
+resulting points raise the second subgroup rank to $25$. Over each
+of these four narrow class fields the second curve has analytic
+and algebraic rank six. The ranks agree over every intermediate
+field, where we also prove vanishing of the $2$-primary
+Tate--Shafarevich group. A single orbit generates the full
+Mordell--Weil lattice except at discriminant $469$, where the
+least index is three. The $3$-primary groups vanish except over
+the subfields containing $\Q(\sqrt{-67})$, where they are
+$(\Z/3)^2$. The trace-zero lift identifies which of Fisher's four
+lines for $49379\mathrm{b}2$ dies in the narrow class field.
+In all four fields the Frobenius sums verify the weak nonvanishing
+hypothesis of Darmon and Rotger for both signs.
+One $11$-adic multiplier tests global realizability of the six
+local values. Equality of local and algebraic points remains open.
 \end{abstract}
 
-\section{Introduction and Scope}
+\section{Two questions about a modular symbol}
 
-In Paper~07~\cite{Paper07}, lifting the meromorphic elliptic-unit Sczech $1$-cocycle of~\cite{Paper02,Paper03} to the universal elliptic curve over the modular curves $X_1(7)$ and $X_1(11) \cong E_{11a3}$ produced explicit algebraic primitive odd modular symbols $\Phi_{E_{14a1}}^-$ on $\Gamma_0(14)$ and $\Phi_{E_{11a1},22}^-$ on $\Gamma_0(22)$ directly from rational functions on $X_1(N)$. Both underlying elliptic curves have split multiplicative reduction at the odd prime dividing the level:
+Consider the two elliptic curves
 \begin{align*}
-E_{14a1} &: y^2 + xy + y = x^3 + 4x - 6, && N = 14,\; p = 7,\; N_0 = 2,\; a_7 = +1,\; \ord_7(q_E) = 3, \\
-E_{11a1} &: y^2 + y = x^3 - x^2 - 10x - 20, && N = 11,\; p = 11,\; N_0 = 1,\; a_{11} = +1,\; \ord_{11}(q_E) = 5.
+ E_{14a1}&:\ y^2+xy+y=x^3+4x-6, & (M,p,N_0)&=(14,7,2),\\
+ E_{11a1}&:\ y^2+y=x^3-x^2-10x-20, & (M,p,N_0)&=(11,11,1).
 \end{align*}
-Because $a_p = +1$, the $p$-adic $L$-function $L_p(E, \chi, s)$ exhibits a Mazur--Tate--Teitelbaum exceptional zero~\cite{MTT1986} whenever $\chi(p) = 1$, and the $p$-adic upper half-plane $\mathcal{H}_p = \PP^1(\C_p)\setminus\PP^1(\Q_p)$ supports Darmon's construction of Stark--Heegner points~\cite{Darmon2001,DarmonPollack2006} over narrow Hilbert class fields $H_D^+$ of real quadratic fields $K = \Q(\sqrt{D})$ in which $p$ is inert and all primes dividing $N_0$ split.
+Here $M=pN_0$ is the conductor. Each curve has split multiplicative
+reduction at $p$. Their normalized weight-two forms are
+\[
+ f_{14}=\eta(z)\eta(2z)\eta(7z)\eta(14z),\qquad
+ f_{11}=\eta(z)^2\eta(11z)^2 .
+\]
+The curves have the indicated conductors by Tate's algorithm. The
+eta products span the respective one-dimensional cusp spaces by the
+eta quotient criterion and the genus formula, so the identification
+follows by modularity. The odd symbols come from the Sczech cocycles
+of \cite{Paper02,Paper03,Paper07}. In particular the level-$11$
+symbol is obtained by a trace from level $22$.
 
-This paper traces the complete arithmetic pipeline starting directly from Paper~07's elliptic-unit Sczech symbols $u_{14}$ and $u_{22}$:
-\begin{enumerate}
-\item \textbf{Corestriction descent and Farey structure (Section~\ref{sec:descent}).}
-Summing Paper~07's level-$22$ Sczech Manin symbol $u_{22}$ over the $3$-element fibers of $\PP^1(\Z/22\Z) \twoheadrightarrow \PP^1(\Z/11\Z)$ descends directly to the primitive odd Manin symbol $u_{11}$ on $\Gamma_0(11)$ with unit scalar factor $3 + a_2(E_{11a1}) = 1$ (Theorem~\ref{thm:u11-descent}). Both $\overline{\Gamma}_0(11) = \Gamma_0(11)/\{\pm I\}$ and $\overline{\Gamma}_0(14) = \Gamma_0(14)/\{\pm I\}$ are projectively torsion-free free groups (of ranks $3$ and $5$), presented by Kulkarni Farey symbols~\cite{Kulkarni1991} (Proposition~\ref{prop:farey}).
+At level $11$ the quadratic characters of discriminants $-7,-8,-19$
+give zero for both the central sum and the first $11$-adic derivative.
+Are there any further zeros? In Section~\ref{sec:L-inv} we use both
+signs of the modular symbol to answer this on all $64$ branches.
 
-\item \textbf{Overconvergent Pollack--Stevens lifting and $\PP^1(\Q_p)$ harmonic extension (Section~\ref{sec:overconvergent}).}
-Using the exact $t = -z$ intertwining between the Pollack--Stevens semigroup action on $\cD_0(\Z_p)$ and the standard M\"obius action on $\PP^1(\Q_p)$ (Proposition~\ref{prop:intertwining}), $U_p$-iteration on the integral-moment approximation module $\mathcal{F}_0(M) = \cD_0^0(\Z_p)/\Fil^{M}\cD_0^0(\Z_p)$ with $M = \mathrm{prec} + 3$ converges to $\Z_p$-integral measures $\Psi_7^{\mathrm{Sczech}}$ ($M = 21$, $21$ iterations, accurate for integrals mod $7^{18}$) and $\Psi_{11}^{\mathrm{Sczech}}$ ($M = 19$, $19$ iterations, accurate for integrals mod $11^{16}$). Extending from $\Z_p$ to $\PP^1(\Q_p) = \Z_p \sqcup W_p(\Z_p)$ via traceless Atkin--Lehner involutions $W_7, W_{11}$ matches $\Gamma_0(N_0)$ harmonic invariance~\cite[Prop.~1.3]{DarmonPollack2006}, corroborated on $6$ explicit generator spot-checks mod $7^{18}$ and $11^{16}$.
+\begin{theorem}\label{thm:rank-tower}
+Let $E^{(D)}$ be the quadratic twist of the curve in the first
+column and $F_n=\Q(\mu_{p^n})$. The analytic and Mordell--Weil ranks coincide and are
+\[
+\begin{array}{c|c|c|cc}
+ E&p&D&\Q&F_n,\ n\ge1\\\hline
+ E_{14a1}&7&-3,-19,-59&0&0\\
+ E_{14a1}&7&-43&1&1\\
+ E_{11a1}&11&-7,-8,-19&1&2
+\end{array}
+\]
+In the last row the rank rises to two already over $\Q(\sqrt{-11})$.
+\end{theorem}
 
-\item \textbf{Exact Mazur--Tate--Teitelbaum $\cL$-invariants (Section~\ref{sec:L-inv}).}
-Direct $p$-adic integration of $\Psi_p^{\mathrm{Sczech}}$ against odd Dirichlet characters reproduces the Tate-curve $\cL$-invariant $\cL_p(E) = \log_p(q_E)/\ord_p(q_E)$ to full working precision: mod $7^{18}$ for $E_{14a1}$ at $D \in \{-3, -19, -59\}$ (with nonzero rank-$1$ derivative at $D = -43$), and mod $11^{16}$ for $E_{11a1}$ via the odd quartic character $\chi_4 \pmod 5$ over $\Z_{11}[i]$, alongside exact order-$2$ zeros ($L_{11} = L'_{11} = 0$, $v_{11}(L''_{11}) = 2$) at $D \in \{-7, -8, -19\}$.
+The second question concerns multiplicative integrals over
+$\PP^1(\Q_p)$. The local points they define are easy to compute
+to many digits, but what do those digits prove? We use the odd
+measure of Darmon and Pollack~\cite{Darmon2001,DarmonPollack2006}
+in the normalization of Section~\ref{sec:overconvergent}.
+For all seventeen examples we determine the closed subgroup
+generated by the local point, including its index. We also specify
+the algebraic point matching both local coordinates and give a
+degree and height range within which its polynomial is forced.
 
-\item \textbf{Explicit non-abelian Darmon Stark--Heegner points, class-field proofs, and infinite order (Section~\ref{sec:stark-heegner}).}
-Evaluating the definite-ratio Darmon integral $\cJ_p(\tau) \in \cO_{K_p}^\times$ using the exact fundamental positive Pell unit $T^2 - D U^2 = 4$ and applying the Tate uniformization $\Phi_{\mathrm{Tate}}$ locates $17$ exact algebraic points in $E(H_D^+)$ ($6$ on $E_{14a1}$, $11$ on $E_{11a1}$): $2$ genus-field rational-$x$ points, $10$ non-abelian $D_8$ quartic points, and $5$ non-abelian $D_{12}$ sextic points, of which all $4$ on $E_{11a1}$ ($D \in \{316, 321, 469, 568\}$) are collinear trace-zero $S_3$ cubics ($P_1 + P_2 + P_3 = O$). Moreover, the shared discriminant $D = 545 = 5 \cdot 109$ splits orthogonally between $E_{14a1}$ ($\Q(\sqrt{109})$) and $E_{11a1}$ ($\Q(\sqrt{5})$). We supply complete self-contained proofs of narrow Hilbert class-field membership $P \in E(H_D^+)$ (Proposition~\ref{prop:classfield}) and infinite order for all $17$ points (Theorem~\ref{thm:inf-order}), alongside a narrow-class inversion-orbit census across $\Cl^+(D) \cong \Z/6\Z$ (Section~\ref{sec:orbits}).
-\end{enumerate}
+A more delicate issue appears over the four fields of discriminants
+$316,321,469,568$. Each has six narrow ideal classes. The six local
+values are governed by a single point $P^{\rm loc}$ and occur in the
+order
+\[
+ (O,P^{\rm loc},P^{\rm loc},O,-P^{\rm loc},-P^{\rm loc})
+\]
+for a suitable generator. On the algebraic side, putting the candidate
+$P$ in place of $P^{\rm loc}$, can these six values be the differences
+between a Galois orbit and its Frobenius image? The obvious construction
+produces $3P$. Theorem~\ref{thm:orbit-lifts} constructs the orbit for
+$P$ itself. A trace obstruction distinguishes $469$ from the other
+three fields. This is a question about actual divisibility in a
+Mordell--Weil group. It is independent of the conjectural
+identification of the definite integrals with those differences.
 
-\begin{remark}[Epistemic Boundary: Lean Certificates, Paper Proofs, and $p$-adic Recognitions]\label{rem:epistemic}
-We separate three logically distinct layers throughout the paper:
-\begin{itemize}
-\item \emph{Pure-kernel Lean~4.36.0 certificates} (the two modules of Appendix~\ref{app:lean}): formally verify the explicit finite-set, matrix, rational-function, polynomial, determinant, discriminant, resultant, monic-cubic substitution, reduced-$\beta_0$ arithmetic, hardened finite-field order-check, and universal arithmetic two-prime incompatibility theorems ($36$ explicit source theorems / $120$ kernel declarations, zero \texttt{sorryAx}, standard axioms only, zero \texttt{native\_decide}).
-\item \emph{Unconditional paper-level proofs built on those certificates:} Kulkarni hyperbolic-area free-group generation (Proposition~\ref{prop:farey}), measure-theoretic harmonic extension (Proposition~\ref{prop:intertwining}), $D_8$/$D_{12}$ Galois-closure classification and narrow Hilbert class-field membership $P \in E(H_D^+)$ (Theorem~\ref{thm:17-galois} and Proposition~\ref{prop:classfield}), and Hensel lifting plus good-reduction injectivity connecting the verified finite-field orders to infinite order in $E(\Q(P))$ (Theorem~\ref{thm:inf-order}). None of these unconditional algebraic results depends on Darmon's rationality conjecture.
-\item \emph{Certified finite-precision $p$-adic computations (deterministic Python engine):} Pollack--Stevens filtered lifting in $\Fil^{21}$ ($p = 7$) and $\Fil^{19}$ ($p = 11$), the $6$ harmonic-invariance spot-checks, the $\cL$-invariant agreements mod $7^{18}$ and $11^{16}$, the $p$-adic identifications of the $17$ algebraic points with $\Phi_{\mathrm{Tate}}(\cJ_p(\tau))$ mod $7^{15}$ and $11^{13}$, and the narrow-class inversion-orbit census across $\Cl^+(D) \cong \Z/6\Z$. Because Darmon's rationality conjecture remains open in general over real quadratic fields, these finite-precision matches provide computational corroboration rather than an analytic proof of literal equality $\Phi_{\mathrm{Tate}}(\cJ_p(\tau)) = P$.
-\end{itemize}
-\end{remark}
+The complementary sum carries different information. In
+Theorem~\ref{thm:even-diagonal} we compute it modulo $11^2$
+for both signs of the symbol and apply the diagonal-class
+theorem of Darmon and Rotger~\cite{DarmonRotger2022}.
+At $469$ the odd sum has nonzero trace to the genus field.
+This rules out using the trace-zero lift as the whole indefinite
+orbit. Its order-six projection remains a candidate.
 
-\section{Cross-Paper \texorpdfstring{$\Gamma_0(22) \to \Gamma_0(11)$}{Gamma0(22) -> Gamma0(11)} Trace Descent and Farey Symbols}\label{sec:descent}
+For the difference itself, Theorems~\ref{thm:sat469}
+and~\ref{thm:orbit-criterion} show that all possible global
+differences with the required symmetries lie on the primitive line
+$\Z P$. If the local sequence comes from a global orbit,
+its first nonzero term is $nP$ for an integer
+$n\equiv1\bmod 12\cdot11^{15}$. Thus even a very coarse
+upper bound on the height of such a difference would suffice to
+identify it.
 
-Let $u_{14} : \PP^1(\Z/14\Z) \to \{-1, 0, 1\}$ and $u_{22} : \PP^1(\Z/22\Z) \to \{-1, 0, 1\}$ denote the explicit elliptic-unit Sczech Manin symbols derived from $X_1(7)$ and $X_1(11) \cong E_{11a3}$ in Paper~07~\cite[Theorem~4.1]{Paper07}. Because $\Gamma_0(22) \subset \Gamma_0(11)$ has index $[\Gamma_0(11):\Gamma_0(22)] = 3$, the canonical projection $\pi : \PP^1(\Z/22\Z) \twoheadrightarrow \PP^1(\Z/11\Z)$ partitions the $36$ cosets of $\PP^1(\Z/22\Z)$ into $12$ fibers of size $3$.
+The local sequence sees only the characters of order six.
+What accounts for the rest of the Mordell--Weil group? For
+$D=316,321,469,568$ and $H=H_D^+$, Section~\ref{sec:rank-six}
+proves that each of the six characters of $\Gal(H/K)$ contributes
+exactly one dimension to both ranks of $E_{11a1}$ over $H$.
+We prove simplicity at the center by a Bessel series and bound the
+$2$-Selmer group by descent to quadratic and cubic fields. This
+also determines the ranks over all subfields of $H$. For the three
+other discriminants the conjugates of the lift give an integral
+basis of the odd subgroup. At $469$ no single orbit can give such
+a basis. Corollary~\ref{cor:four-local} gives the corresponding
+global orbit test in all four cases.
 
-\begin{theorem}[$\Gamma_0(22) \to \Gamma_0(11)$ Corestriction Trace Descent]\label{thm:u11-descent}
-For each $x \in \PP^1(\Z/11\Z)$, define the corestriction trace
+Section~\ref{sec:three} relates this failure of generation to a
+failure of injectivity on locally trivial torsors. At $469$ the
+lift itself gives a cocycle on the twist by $-67$. Its class
+generates the kernel, of order three, between two groups of order
+nine. Corollary~\ref{cor:plane469} gives a plane cubic representing
+the lost line and determines exactly which subfields contain a
+point. We determine the full integral module in
+Theorem~\ref{thm:integral-basis} and the $3$-primary groups over
+every intermediate field in Theorem~\ref{thm:sha3}.
+
+We give the global algebraic proofs of the orbit construction in Section~\ref{sec:fields}
+before comparing with the local integrals in
+Section~\ref{sec:stark-heegner}. The modular symbols and the arithmetic
+of the candidates can thus be checked separately. For related
+results on genus characters and the role of Frobenius in Darmon's
+construction see \cite{BD2009,DarmonRotger2022}.
+
+\section{Integral symbols at levels 14 and 11}\label{sec:descent}
+
+Write $\{r\}$ for a cusp regarded as a divisor. Our Manin symbol
+$u_M(c,d)$ is the value on $\{g\infty\}-\{g0\}$, where $g\in\SL_2(\Z)$
+has bottom row $(c,d)$. Thus the path $\infty\to0$ contributes
+$-u_M(0,1)$. The Sczech construction of \cite[Theorems~6.1 and 6.2]{Paper07}
+gives the primitive odd symbols $u_{14},u_{22}$. The second is
+attached to the oldform $f_{11}(z)+2f_{11}(2z)$. We first recover a
+symbol for $f_{11}$ with no rational scaling.
+\begin{theorem}[Trace to level eleven]\label{thm:u11-descent}
+Let $\pi$ denote reduction from projective rows modulo $22$ to
+projective rows modulo $11$. For each $x \in \PP^1(\Z/11\Z)$, define the corestriction trace
 \[
 u_{11}(x) \;:=\; \sum_{\tilde{x} \in \pi^{-1}(x)} u_{22}(\tilde{x}).
 \]
-Then:
+The following statements hold.
 \begin{enumerate}
 \item On the canonical ordering $\{(0,1), (1,0), (1,1), \dots, (1,10)\}$ of $\PP^1(\Z/11\Z)$,
 \[
 u_{11} \;=\; (0, 0, 0, 0, -1, -1, 0, 0, 1, 1, 0, 0),
 \]
 so $u_{11}$ is primitive ($\gcd = 1$) and takes values in $\{-1, 0, 1\}$.
-\item For every $x \in \PP^1(\Z/11\Z)$, $u_{11}$ satisfies the exact $2$-term, $3$-term, and odd-involution Manin relations with $S = \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr)$, $U = ST = \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 1 \end{smallmatrix}\bigr)$ (acting on right rows $(c, d)$ by $(c, d)U = (d, -c + d)$), and $J = \bigl(\begin{smallmatrix} -1 & 0 \\ 0 & 1 \end{smallmatrix}\bigr)$:
+\item For every $x \in \PP^1(\Z/11\Z)$, $u_{11}$ satisfies the exact $2$-term, $3$-term, and odd-involution Manin relations with $S = \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr)$, $U = ST = \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 1 \end{smallmatrix}\bigr)$ (acting on right rows $(c, d)$ by $(c, d)U = (d, -c + d)$), and $J = \bigl(\begin{smallmatrix} -1 & 0 \\ 0 & 1 \end{smallmatrix}\bigr)$.
 \[
 u_{11}(x) + u_{11}(xS) = 0, \qquad
 u_{11}(x) + u_{11}(xU) + u_{11}(xU^2) = 0, \qquad
@@ -116,22 +230,29 @@ u_{11}(xJ) = -u_{11}(x).
 Each fiber $\pi^{-1}(x)$ consists of the three lifts of $(c, d) \bmod 11$ to $\PP^1(\Z/22\Z)$ obtained by lifting the mod-$2$ projective coordinate over $\PP^1(\F_2)$, and the right actions of $S, U, J$ commute with $\pi$. Compatibility of the explicit fiber map \texttt{lifts22Of11} with Paper~07's canonical projection \texttt{Paper7.projP1\_22} across all $360$ valid Paper~07 torsion states, together with the explicit evaluation of all $12$ fiber sums on \texttt{Paper7.u22} and all three Manin relations, is formally verified in \texttt{Paper8.FareyAndDescent}.
 \end{proof}
 
-\begin{remark}[Why the Trace Lands Directly on the Primitive Generator]
-In Paper~07, $\Phi_{E_{11a1},22}^-$ lies in the $W_2 = +1$ oldform subspace: $\Phi_{22}(D) = \Phi_{11}(D) + \Phi_{11}(B_2 D)$ with $B_2 = \bigl(\begin{smallmatrix} 2 & 0 \\ 0 & 1 \end{smallmatrix}\bigr)$. Summing over the three cosets of $\Gamma_0(22)\backslash\Gamma_0(11)$ applies $3 + T_2$ to $\Phi_{11}$; since $E_{11a1}$ has $a_2(E_{11a1}) = -2$, the scalar factor is $3 + a_2 = 3 - 2 = 1$, explaining why the corestriction trace requires no division and produces the primitive symbol $u_{11}$ on the nose.
-\end{remark}
+The trace of the first pullback of a differential is three times the
+differential. For the second, the trace is $T_2$, by the double coset
+for $\operatorname{diag}(2,1)$. Taking periods commutes with these
+operations. Since $3+a_2(f_{11})=3-2=1$, this recovers precisely
+the periods of $f_{11}$ with the same odd period factor as at level
+$22$. The table proves primitivity directly.
 
-To lift a classical modular symbol $\Phi \in \Symb_{\Gamma_0(M)}(\Z)$ into rigid analytic distributions via Pollack--Stevens~\cite{PollackStevens2011}, we use a Kulkarni Farey symbol~\cite{Kulkarni1991} for $\overline{\Gamma}_0(M) = \Gamma_0(M)/\{\pm I\}$. Because $-1$ and $-3$ are non-squares modulo $11$, and $-1$ is a non-square mod $7$ while $x^2 + x + 1$ is irreducible over $\F_2$, neither $\overline{\Gamma}_0(11)$ nor $\overline{\Gamma}_0(14)$ has elliptic elements of order $2$ or $3$.
-
-\begin{proposition}[Projectively Torsion-Free Kulkarni Farey Symbols for $\Gamma_0(11)$ and $\Gamma_0(14)$]\label{prop:farey}
+\subsection{Farey polygons}
+We use the following presentations to compute candidate moments.
+The groups $\Gamma_0(11)$ and $\Gamma_0(14)$ are torsion-free
+modulo the center. For order two, $-1$ is a nonsquare modulo $11$
+and $7$. For order three, $-3$ is a nonsquare modulo $11$, and
+$x^2+x+1$ has no root modulo two.
+\begin{proposition}\label{prop:farey}
 Both $\overline{\Gamma}_0(11)$ and $\overline{\Gamma}_0(14)$ are free groups generated by $T = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)$ and $R$ hyperbolic side-pairing matrices $\gamma_1, \dots, \gamma_R \in \Gamma_0(M)$ pairing consecutive unimodular Farey arcs with reversed orientation ($\gamma_r(e_{i_r}) = -e_{j_r}$):
 \begin{enumerate}
-\item For $\Gamma_0(11)$ ($R = 2$, vertices $[0/1, 1/3, 1/2, 2/3, 1/1]$ plus $\infty$):
+\item For $\Gamma_0(11)$ ($R = 2$, vertices $[0/1, 1/3, 1/2, 2/3, 1/1]$ plus $\infty$).
 \[
 \gamma_1 = \begin{pmatrix} 7 & -2 \\ 11 & -3 \end{pmatrix}, \qquad
 \gamma_2 = \begin{pmatrix} 8 & -3 \\ 11 & -4 \end{pmatrix},
 \]
 pairing $e_1 = (0/1 \to 1/3) \mapsto -e_3 = -(1/2 \to 2/3)$ and $e_2 = (1/3 \to 1/2) \mapsto -e_4 = -(2/3 \to 1/1)$.
-\item For $\Gamma_0(14)$ ($R = 4$, vertices $[0/1, 1/4, 2/7, 1/3, 1/2, 2/3, 5/7, 3/4, 1/1]$ plus $\infty$):
+\item For $\Gamma_0(14)$ ($R = 4$, vertices $[0/1, 1/4, 2/7, 1/3, 1/2, 2/3, 5/7, 3/4, 1/1]$ plus $\infty$).
 \[
 \gamma_1 = \begin{pmatrix} 9 & -2 \\ 14 & -3 \end{pmatrix}, \quad
 \gamma_2 = \begin{pmatrix} 41 & -11 \\ 56 & -15 \end{pmatrix}, \quad
@@ -143,194 +264,508 @@ pairing $(0/1 \to 1/4) \mapsto -(1/2 \to 2/3)$, $(1/4 \to 2/7) \mapsto -(5/7 \to
 \end{proposition}
 
 \begin{proof}
-Each Farey polygon has $2R$ finite unimodular boundary arcs plus the two vertical cusp edges joining $0/1$ and $1/1$ to $\infty$ (paired by $T$), giving $2R + 2$ ideal vertices and hyperbolic area $2R\pi$. Dividing by the modular covolume $\operatorname{Area}(\PSL_2(\Z)\backslash\mathcal{H}) = \pi/3$ gives index $6R$: specifically $6 \cdot 2 = 12 = [\PSL_2(\Z):\overline{\Gamma}_0(11)]$ and $6 \cdot 4 = 24 = [\PSL_2(\Z):\overline{\Gamma}_0(14)]$. Because every side-pairing matrix lies in $\Gamma_0(M)$ and reverses its paired unimodular arc, Kulkarni's theorem~\cite{Kulkarni1991} implies that the polygon is a fundamental domain and that $\{T, \gamma_1, \dots, \gamma_R\}$ is a free generating set of $\overline{\Gamma}_0(M)$ (free ranks $3$ and $5$). All unimodularity, determinant, level-divisibility, and endpoint-reversal equations are formally certified in \texttt{Paper8.FareyAndDescent}.
+The unimodular arcs and their reversed pairings form a Farey
+symbol with no elliptic edges. By Kulkarni's theorem~\cite{Kulkarni1991}
+the side pairings freely generate a subgroup with this polygon
+as fundamental domain. The $2R$ finite sides and two vertical
+sides (paired by $T$) give $2R+2$ ideal vertices, hence area
+$2R\pi$. The modular covolume is $\pi/3$, so the subgroup has
+index $6R$. This is $12$ at level $11$ and $24$ at level $14$,
+equal in each case to $[\PSL_2(\Z):\overline{\Gamma}_0(M)]$.
+Every side pairing lies in $\Gamma_0(M)$, so equality of indices
+proves generation. The free ranks are $3$ and $5$, respectively.
+The file \path{Paper8.FareyAndDescent} verifies unimodularity,
+determinants, levels and the reversal of endpoints.
 \end{proof}
 
-\section{Overconvergent Pollack--Stevens Lifting and \texorpdfstring{$\PP^1(\Q_p)$}{P1(Qp)} Harmonic Extension}\label{sec:overconvergent}
+\section{An integral lift and a finite test for its moments}\label{sec:overconvergent}
 
-Let $S_0(p) := \bigl\{\bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in M_2(\Z) : p \nmid a,\; p \mid c,\; ad - bc \neq 0\bigr\}$. Following Pollack--Stevens~\cite{PollackStevens2011}, $S_0(p)$ acts on the left on rigid analytic functions $f \in \mathcal{A}(\Z_p)$ by
+Write $(M,p,N_0)=(14,7,2)$ or $(11,11,1)$, $H=\Gamma_0(M)$,
+$\Gamma=\Gamma_0(N_0)$ and $J=\operatorname{diag}(-1,1)$.
+A divisor $D$ in this section has degree zero on $\PP^1(\Q)$.
+Use the orientation
 \[
-(\gamma \cdot f)(z) \;:=\; f\!\left(\frac{b + dz}{a + cz}\right) \;=\; f(\mathrm{mob}_{\mathrm{PS}}(\gamma)(z)),
+  \Phi(\{g\infty\}-\{g0\})=u_M(c,d),\qquad
+  g=\begin{pmatrix}a&b\\ c&d\end{pmatrix}\in\SL_2(\Z).
 \]
-inducing a right action $(\mu \mid \gamma)(f) := \mu(\gamma \cdot f)$ on weight-$0$ distributions $\cD_0(\Z_p)$, the continuous $\Q_p$-linear dual of $\mathcal{A}(\Z_p)$, represented by moment sequences $\mu_j = \int_{\Z_p} z^j\,d\mu(z)$ ($j \ge 0$). An overconvergent modular symbol $\Psi \in \Symb_{\Gamma_0(M)}(\cD_0(\Z_p))$ satisfies $\Psi(\gamma D) \mid \gamma = \Psi(D)$ for every $\gamma \in \Gamma_0(M)$, acting on cusps $r \in \PP^1(\Q)$ via $\mathrm{mob}_{\mathrm{std}}(\gamma)(r) = (ar + b)/(cr + d)$.
-
-\begin{proposition}[Universal Intertwining, Traceless $W_p$, and Cauchy-Kernel Law]\label{prop:intertwining}
-Over any field $K$ (whenever denominators are nonzero):
-\begin{enumerate}
-\item \emph{(Left semigroup law.)} $\mathrm{mob}_{\mathrm{PS}}(\gamma_1 \gamma_2)(z) = \mathrm{mob}_{\mathrm{PS}}(\gamma_2)(\mathrm{mob}_{\mathrm{PS}}(\gamma_1)(z))$.
-\item \emph{(Exact $t = -z$ intertwining.)} For $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \SL_2(K)$,
+In particular $\Phi(JD)=-\Phi(D)$. Put
 \[
-\mathrm{mob}_{\mathrm{PS}}(\gamma^{-1})(z) \;=\; -\mathrm{mob}_{\mathrm{std}}(\gamma)(-z).
+ g_{b,n}=\begin{pmatrix}1&b\\0&p^n\end{pmatrix},\qquad
+ g_a=g_{a,1},\qquad
+ W_7=\begin{pmatrix}7&-4\\14&-7\end{pmatrix},\quad
+ W_{11}=\begin{pmatrix}0&-1\\11&0\end{pmatrix}.
 \]
-For $\gamma \in \Gamma_0(M)$, $p \mid c$ and $a, d \in \Z_p^\times$, so $\gamma(\Z_p) = \Z_p$; consequently, defining $\mu_D$ on $\Z_p$ via $\int_{\Z_p} g(t)\,d\mu_D(t) := \Psi(D)(z \mapsto g(-z))$ intertwines right $\Gamma_0(M)$-invariance $\Psi(\gamma D) \mid \gamma = \Psi(D)$ with
-\[
-\int_{\Z_p} g(t)\,d\mu_{\gamma D}(t) \;=\; \int_{\Z_p} g(\gamma t)\,d\mu_D(t) \qquad (\gamma \in \Gamma_0(M)).
-\]
-\item \emph{(Traceless Atkin--Lehner involutions.)} The matrices
-\[
-W_{11} = \begin{pmatrix} 0 & -1 \\ 11 & 0 \end{pmatrix}, \qquad
-W_7 = \begin{pmatrix} 7 & -4 \\ 14 & -7 \end{pmatrix}
-\]
-satisfy $\det(W_p) = p$, $\operatorname{tr}(W_p) = 0$, $W_p^2 = -p I$ (so $W_p^{-1} = W_p$ in $\PGL_2(\Q)$), normalize $\Gamma_0(11)$ and $\Gamma_0(14)$ respectively, and yield exact disjoint open-compact decompositions $\PP^1(\Q_p) = \Z_p \sqcup W_p(\Z_p)$.
-\item \emph{(Cauchy-kernel M\"obius law.)} For every $g = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \SL_2(K)$ and $t, \tau \in K$,
-\begin{equation}\label{eq:cauchy}
-\frac{1}{g(t) - \tau} \;=\; \frac{c}{a - c\tau} \;+\; \frac{1}{(a - c\tau)^2}\,\frac{1}{t - g^{-1}(\tau)}.
+The only Hecke data needed for the construction are
+\begin{equation}\label{eq:split-input}
+ \sum_{a=0}^{p-1}\Phi(g_aD)=\Phi(D),\qquad \Phi(W_p D)=-\Phi(D).
 \end{equation}
-\end{enumerate}
-All rational-function and integer-matrix identities in (1)--(4) are formally certified in Lean (Appendix~\ref{app:lean}); the measure-theoretic intertwining and $p$-adic bijection hold on paper.
-\end{proposition}
+They can be checked directly on the $24$ and $12$ Manin rows.
+Indeed $W_p$ normalizes $H$ and for $\gamma\in H$ one has
+$g_a\gamma=\gamma' g_{a'}$ with $\gamma'\in H$ and $a'$ a permutation
+of the residues, as proved below. Thus both sides are $H$-invariant.
+For an explicit path computation, given $r=x/y$ in lowest terms with
+$y>0$, choose $v$ with $xv\equiv1\bmod y$ and $|v|\le y/2$, and put
+$u=(xv-1)/y$. The path $u/v\to r$ has value $u_M(y,v)$.
+Repeat with $u/v$ until reaching $\infty$ and subtract the two
+paths for the endpoints of each transformed edge. This checks
+\eqref{eq:split-input} by integer additions in \path{sczech_measures.py}.
 
-\begin{proof}[Verification of the disjoint partition $\PP^1(\Q_p) = \Z_p \sqcup W_p(\Z_p)$]
-For $W_{11}$, the map $t \mapsto -1/(11t)$ sends $\Z_{11}$ bijectively onto $\{t \in \PP^1(\Q_{11}) : v_{11}(t) \le -1\} = \PP^1(\Q_{11})\setminus\Z_{11}$ (mapping $0 \mapsto \infty$). For $W_7$, every $z \in \Z_7$ satisfies $-7z - 4 \in \Z_7^\times$ and $-14z - 7 \in 7\Z_7$, so $W_7(\Z_7) \subseteq \PP^1(\Q_7)\setminus\Z_7$. Conversely, for any $t \in \PP^1(\Q_7)\setminus\Z_7$ (including $t = \infty$, whose image is $1/2 \in \Z_7$), writing $t = u / 7^k$ with $k \ge 1$ and $u \in \Z_7^\times$ gives
-\[
-W_7(t) \;=\; \frac{7t - 4}{14t - 7} \;=\; \frac{7u - 4 \cdot 7^k}{14u - 7^{k+1}} \;=\; \frac{u - 4 \cdot 7^{k-1}}{2u - 7^k} \;\in\; \Z_7,
-\]
-since $2u - 7^k \in \Z_7^\times$. Because $W_7^2 = -7I$ acts as the identity on $\PP^1(\Q_7)$, $W_7$ restricts to an exact bijection $\Z_7 \xrightarrow{\sim} \PP^1(\Q_7)\setminus\Z_7$.
-\end{proof}
+For $\gamma=\left(\begin{smallmatrix}A&B\\ C&D'\end{smallmatrix}\right)$
+with $p\nmid A$ and $p\mid C$ write
+$\rho_\gamma(z)=(B+D'z)/(A+Cz)$. The right action on distributions is
+$(\nu\mid\gamma)(f)=\nu(f\circ\rho_\gamma)$, since
+$\rho_{\gamma\gamma'}=\rho_{\gamma'}\circ\rho_\gamma$.
+A modular symbol satisfies $\Psi(\gamma D)\mid\gamma=\Psi(D)$
+for $\gamma\in H$. We give the integral construction in these
+coordinates to specify both signs in the passage to the projective line.
+It is the split multiplicative, odd case of
+\cite[Propositions~1.3 and 2.4]{DarmonPollack2006}.
 
-\subsection{Filtered \texorpdfstring{$U_p$}{Up}-Lifting and Harmonic Extension}
-
-On the free presentation of Proposition~\ref{prop:farey}, orient the vertical cusp edge from $\infty$ to $0$ via $\nu := \Psi(\{0\} - \{\infty\})$ and the $R$ paired Farey arcs via $\mu_r := \Psi(e_{i_r})$ ($1 \le r \le R$). Because the boundary of the fundamental polygon (traversed from $\infty \to 0 \to 1 \to \infty$) telescopes to $0$ and the finite boundary $\{0\} - \{1\}$ equals the right translate by $T$ of the paired sum, the distributions satisfy the exact boundary relation
-\begin{equation}\label{eq:boundary}
-\nu \mid (T - 1) \;=\; \Biggl(\sum_{r=1}^{R} \mu_r \mid (\gamma_r^{-1} - 1)\Biggr) \!\Bigm|\! T.
+\begin{theorem}\label{thm:measure}
+There is a unique $U_p$-fixed modular symbol with integral moments
+lifting $\Phi$ in the dual of the Tate algebra $\Q_p\langle z\rangle$.
+It is represented by a measure with \emph{integer} masses
+\begin{equation}\label{eq:ball}
+ \Psi(D)(b+p^n\Z_p)=\Phi(g_{b,n}D),\qquad n\ge0.
 \end{equation}
-Following Pollack--Stevens~\cite[Section~7]{PollackStevens2011}, let $\cD_0^0(\Z_p) := \{\mu \in \cD_0(\Z_p) : \mu_j \in \Z_p \text{ for all } j \ge 0\}$ denote the integral-moment lattice, and lift $\Phi_E^-$ inside the finite-precision quotient $\mathcal{F}_0(M) := \cD_0^0(\Z_p) / \Fil^{M}\cD_0^0(\Z_p)$, where $\Fil^M \cD_0^0(\Z_p) = \{\mu \in \cD_0^0(\Z_p) : \mu_j \in p^{M - j}\Z_p \text{ for } 0 \le j < M\}$. In $\mathcal{F}_0(M)$, the $j$-th moment $\mu_j$ is determined modulo $p^{M - j}$ (while moments $j \ge M$ remain in $\Z_p$), because in every $p$-adic analytic power-series integral $\sum_{j \ge 1} c_j p^j \mu_j$ the $j$-th moment is multiplied by $p^j$ (and $\mu_0 = 0$ for total-measure-$0$ distributions). For the $\log_p$-series (which sums over $j \ge 1$ with denominators $j$), setting $M := \mathrm{prec} + 3$ gives $M \in \{19, 21\} < p^2$ at $p \in \{7, 11\}$, so $v_p(j) \le 1$ for every $1 \le j < M$; hence every filtration error term ($1 \le j < M$) lies in $p^{M - j}\cdot(p^j/j)\Z_p = p^{M - v_p(j)}\Z_p \subseteq p^{M - 1}\Z_p = p^{\mathrm{prec} + 2}\Z_p$, and every omitted tail term ($j \ge M$) has $p$-adic valuation at least $j - v_p(j) \ge M - 1 = \mathrm{prec} + 2$ (as $j - v_p(j) \ge M - 1$ for $M \le j < p^2$, while $j - v_p(j) \ge p^k - k \ge 47 > M - 1$ whenever $v_p(j) = k \ge 2$). Thus all computed $\log_p$ integrals remain exact modulo $p^{\mathrm{prec}}$.
-
-Initializing $\mu_r^{(0)}$ as $\Phi(e_{i_r})\delta_0$ adjusted in its first moment on a single unit-response edge so that the right-hand side of~\eqref{eq:boundary} has total measure $0$ and first moment matching $\Phi(\{0\} - \{\infty\})$, we invert $(T - 1)$ via the upper-triangular binomial recurrence $\sum_{i=0}^{j-1} \binom{j}{i}\nu_i = \mathrm{rhs}_j$ (carrying an internal scaling factor $p^S$ with $S = v_p(K!) + 4$ to clear intermediate $p$-denominators) and iterate the $U_p$-operator
+Under $t=-z$ let $\lambda_D$ be its pushforward to $\Z_p$.
+The measure
 \[
-(\Psi \mid U_p)(D) \;=\; \sum_{a=0}^{p-1} \Psi(g_a D) \mid g_a, \qquad g_a = \begin{pmatrix} 1 & a \\ 0 & p \end{pmatrix}.
+ \mu_D=\lambda_D+(W_p)_*\lambda_{W_pD}
 \]
-In the deterministic audit (\texttt{audit\_paper08.py}), $U_p$-iteration converges in $\Fil^M$:
-\begin{itemize}
-\item For $E_{14a1}$ ($p = 7$, $R = 4$, target $\mathrm{prec} = 18$, filtration $M = 21$): convergence in $21$ $U_7$-iterations; every moment $0 \le j < M$ is exactly $7$-adically integral ($\min v_7(\mu_j) = 0$).
-\item For $E_{11a1}$ ($p = 11$, $R = 2$, target $\mathrm{prec} = 16$, filtration $M = 19$): convergence in $19$ $U_{11}$-iterations; every moment $0 \le j < M$ is exactly $11$-adically integral ($\min v_{11}(\mu_j) = 0$).
-\end{itemize}
-
-Extending $\mu_D$ from $\Z_p$ to $\PP^1(\Q_p) = \Z_p \sqcup W_p(\Z_p)$ via the Atkin--Lehner eigenvalue $w_p = -a_p = -1$,
-\[
-\int_{\PP^1(\Q_p)} g(t)\,d\mu_D(t) \;:=\; \sum_{a=0}^{p-1} \int_{\Z_p} g(-a - pz)\,d\Psi_p(g_a D)(z) \;+\; (-w_p)\int_{\Z_p} g(W_p(-z))\,d\Psi_p(W_p D)(z),
-\]
-yields a $\Gamma_0(N_0)$-invariant harmonic measure on $\PP^1(\Q_p)$ of total measure $\Phi(D) + (-w_p)w_p\Phi(D) = 0$ (Darmon--Pollack~\cite[Prop.~1.3]{DarmonPollack2006}). By~\eqref{eq:cauchy}, the constant term $c/(a - c\tau)$ integrates to $0$, giving the Cauchy-integral identity
-\begin{equation}\label{eq:harmonic}
-\int_{\PP^1(\Q_p)} \frac{d\mu_{\gamma D}(t)}{t - \tau} \;=\; \frac{1}{(a - c\tau)^2}\int_{\PP^1(\Q_p)} \frac{d\mu_D(t)}{t - \gamma^{-1}(\tau)} \qquad (\gamma \in \Gamma_0(N_0)).
+on $\PP^1(\Q_p)$ has total mass zero. For every
+$g\in\GL_2(\Z[1/p])$ with lower left entry in $N_0\Z[1/p]$,
+\begin{equation}\label{eq:full-equivariance}
+ \mu_{gD}=\operatorname{sgn}(\det g)\,g_*\mu_D .
 \end{equation}
-As a numerical consistency check of our lifted moments and $W_p$ extension, \texttt{audit\_paper08.py} verifies~\eqref{eq:harmonic} at $D = \{1/3\} - \{0\}$ and $\tau = 1 + \sqrt{D_{\mathrm{test}}}$ ($D_{\mathrm{test}} = 3$ for $p = 7$, $D_{\mathrm{test}} = 2$ for $p = 11$) for $6$ explicit generators: $T$, $\bigl(\begin{smallmatrix} 1 & 0 \\ 2 & 1 \end{smallmatrix}\bigr)$, and $\bigl(\begin{smallmatrix} 3 & 1 \\ 2 & 1 \end{smallmatrix}\bigr)$ in $\Gamma_0(2)$ mod $7^{18}$, and $T$, $S$, and $\bigl(\begin{smallmatrix} 2 & 1 \\ 1 & 1 \end{smallmatrix}\bigr)$ in $\SL_2(\Z)$ mod $11^{16}$ (all $6/6$ match identically).
-
-\section{Exact Mazur--Tate--Teitelbaum \texorpdfstring{$\cL$}{L}-Invariants}\label{sec:L-inv}
-
-For an odd primitive Dirichlet character $\chi$ of conductor $f$ coprime to $p$, define the algebraic Birch--Stevens value attached to the odd modular symbol $\Phi_E^-$ (with the code's path orientation $\{a/f\} - \{\infty\}$) by $\BS(E, \chi) := \sum_{a=1}^{f-1} \chi(a)\,\Phi_E^-(\{a/f\} - \{\infty\})$, and the $m$-th Taylor derivative at $s = 1$ of the corresponding unnormalized $p$-adic $L$-function by
-\[
-L_p^{(m)}(E, \chi, 1) \;=\; \sum_{a=1}^{f-1} \chi(a) \sum_{\substack{0 \le b < p \\ p \nmid (a + bf)}} \int_{\Z_p} \left(\log_p\!\left(\frac{a + bf}{f} + pz\right)\right)^m d\Psi_p\!\left(\left\{\frac{a + bf}{pf}\right\} - \{\infty\}\right)(z).
-\]
-Whenever $a_p = +1$ and $\chi(p) = +1$, the Mazur--Tate--Teitelbaum exceptional-zero theorem (Greenberg--Stevens~\cite{GreenbergStevens1993}) gives
-\begin{equation}\label{eq:mtt}
-L_p(E, \chi, 1) \;=\; 0, \qquad L'_p(E, \chi, 1) \;=\; \cL_p(E)\,\BS(E, \chi), \qquad \cL_p(E) \;=\; \frac{\log_p(q_E)}{\ord_p(q_E)},
-\end{equation}
-where $q_E \in p^{\ord_p(q_E)}\Z_p^\times$ is the Tate period obtained by inverting $j(q) = q^{-1} + 744 + 196884 q + \cdots$ $p$-adically.
-
-Inverting $j(E_{14a1}) = 5^3 \cdot 43^3 / (2^6 \cdot 7^3)$ ($e = 3$) and $j(E_{11a1}) = -2^{12} \cdot 31^3 / 11^5$ ($e = 5$) yields
-\begin{align*}
-\cL_7(E_{14a1}) &\;\equiv\; 190996678524365 \pmod{7^{18}}, \\
-\cL_{11}(E_{11a1}) &\;\equiv\; 3862175217714935 \pmod{11^{16}}.
-\end{align*}
-Direct integration of $\Psi_7^{\mathrm{Sczech}}$ and $\Psi_{11}^{\mathrm{Sczech}}$ matches~\eqref{eq:mtt} across every tested character (Table~\ref{tab:mtt}):
-\begin{itemize}
-\item On $E_{14a1}$ ($p = 7$), all three rank-$0$ exceptional-zero quadratic twists $D \in \{-3, -19, -59\}$ satisfy $L_7 = 0$ and $L'_7/\BS \equiv \cL_7(E_{14a1}) \pmod{7^{18}}$, while the rank-$1$ twist $D = -43$ ($\chi_{-43}(7) = -1$) gives $L_7 = 0$ and nonzero derivative $L'_7(E_{14a1}, \chi_{-43}, 1) \not\equiv 0 \pmod{7^{18}}$.
-\item On $E_{11a1}$ ($p = 11$), because $N = 11$ is prime, every odd quadratic twist with $\chi_D(11) = +1$ has root number $-1$ (forcing $\BS = 0$); combined with the exceptional zero at $s = 1$, this forces $L_{11}(E_{11a1}, \chi_D, s)$ to vanish to order \emph{at least} $2$. For $D \in \{-7, -8, -19\}$, we confirm $\BS = L_{11} = L'_{11} \equiv 0 \pmod{11^{16}}$ and $v_{11}(L''_{11}) = 2 < 16$, certifying exact vanishing order $2$. To witness $\cL_{11}(E_{11a1})$ at first order, we evaluate the odd quartic character $\chi_4 \pmod 5$ ($\chi_4(2) = i$, $\chi_4(11) = \chi_4(1) = +1$) over $\Z_{11}[i]$: this gives $\BS = -2i$, $L_{11} = 0 + 0i$, and $L'_{11}/\BS \equiv \cL_{11}(E_{11a1}) + 0i \pmod{11^{16}}$.
-\end{itemize}
-
-\begin{table}[t]
-\centering
-\caption{Certified Mazur--Tate--Teitelbaum $\cL$-invariant and order-$2$ zero checks from $\Psi_7^{\mathrm{Sczech}}$ ($E_{14a1}$, mod $7^{18}$) and $\Psi_{11}^{\mathrm{Sczech}}$ ($E_{11a1}$, mod $11^{16}$).}
-\label{tab:mtt}
-\footnotesize
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}llllll@{}}
-\toprule
-Curve & Character $\chi$ & $\chi(p)$ & $\BS(E, \chi)$ & $L_p(1)$ & Derivative certificate \\
-\midrule
-$E_{14a1}$ & $\chi_{-3}$ & $+1$ & $2$ & $0 \pmod{7^{18}}$ & $L'_7/\BS \equiv \cL_7(E_{14a1}) \pmod{7^{18}}$ \\
-$E_{14a1}$ & $\chi_{-19}$ & $+1$ & $18$ & $0 \pmod{7^{18}}$ & $L'_7/\BS \equiv \cL_7(E_{14a1}) \pmod{7^{18}}$ \\
-$E_{14a1}$ & $\chi_{-59}$ & $+1$ & $18$ & $0 \pmod{7^{18}}$ & $L'_7/\BS \equiv \cL_7(E_{14a1}) \pmod{7^{18}}$ \\
-$E_{14a1}$ & $\chi_{-43}$ & $-1$ & $0$ & $0 \pmod{7^{18}}$ & Rank-$1$ nonzero $L'_7 \not\equiv 0 \pmod{7^{18}}$ \\
-\midrule
-$E_{11a1}$ & $\chi_4 \pmod 5$ & $+1$ & $-2i$ & $0 \pmod{11^{16}}$ & $L'_{11}/\BS \equiv \cL_{11}(E_{11a1}) \pmod{11^{16}}$ \\
-$E_{11a1}$ & $\chi_{-7}, \chi_{-8}, \chi_{-19}$ & $+1$ & $0$ & $0 \pmod{11^{16}}$ & Exact order-$2$ zero: $L'_{11} \equiv 0$, $v_{11}(L''_{11}) = 2$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Non-Abelian Stark--Heegner Points, Class Fields, and Infinite Order}\label{sec:stark-heegner}
-
-Let $D > 0$ be a fundamental real quadratic discriminant satisfying the Stark--Heegner hypothesis for $(p, N_0)$: $p$ is inert in $K = \Q(\sqrt{D})$ (so $K_p = \Q_p(\sqrt{D})$ is the unramified quadratic extension of $\Q_p$) and every prime dividing $N_0$ splits in $K$ (for $N_0 = 2$, $D \equiv 1 \pmod 8$). Given a primitive indefinite binary quadratic form $Q(X, Y) = A X^2 + B X Y + C Y^2$ of discriminant $B^2 - 4AC = D$ with $N_0 \mid A$ and $p \nmid A$, its root $\tau = (-B + \sqrt{D})/(2A) \in \mathcal{H}_p(K_p)$ is stabilized by the fundamental Pell automorph
-\[
-\gamma_\tau \;=\; \begin{pmatrix} (T - BU)/2 & -CU \\ AU & (T + BU)/2 \end{pmatrix} \in \Gamma_0(N_0),
-\]
-where $(T, U)$ is the \emph{fundamental} positive solution to $T^2 - D U^2 = 4$ (computed via exact continued fractions of $\sqrt{D/4}$ when $4 \mid D$, and of $(1 + \sqrt{D})/2$ when $D \equiv 1 \pmod 4$, with no search cutoff).
-
-Following Darmon's $\Gamma_0(N_0)$ Stark--Heegner construction for squarefree conductor $N = p N_0$~\cite[Sections~2--4]{Darmon2001} and its overconvergent evaluation in Darmon--Pollack~\cite[eq.~(15)]{DarmonPollack2006} (formulated there for prime conductor $N_0 = 1$, and extending directly to $N_0 = 2$ via the $\Gamma_0(2)$-invariant harmonic measure $\mu_D$ of Section~\ref{sec:overconvergent}), because $\mu_{\{\gamma_\tau\infty\} - \{\infty\}}$ on $\PP^1(\Q_p)$ has total measure $0$ and $(t - \tau)/(t - \bar\tau)$ is a well-defined invertible rigid analytic function on all of $\PP^1(\Q_p)$ (taking value $1$ at $t = \infty$), we define directly the definite multiplicative integral ratio
-\begin{equation}\label{eq:darmon-int}
-\cJ_p(\tau) \;:=\; \mathchoice{\rlap{\kern1.5pt$-$}\int}{\rlap{\kern1pt$-$}\int}{\int}{\int}_{\PP^1(\Q_p)} \left(\frac{t - \tau}{t - \bar{\tau}}\right) d\mu_{\{\gamma_\tau \infty\} - \{\infty\}}(t) \;\in\; \cO_{K_p}^\times.
-\end{equation}
-Because conjugating the integrand yields $\overline{(t - \tau)/(t - \bar\tau)} = ((t - \tau)/(t - \bar\tau))^{-1}$, we have $\Norm_{K_p/\Q_p}(\cJ_p(\tau)) = 1$ unconditionally. Under the Tate uniformization $\Phi_{\mathrm{Tate}} : K_p^\times / q_E^{\Z} \xrightarrow{\sim} E(K_p)$, norm-$1$ units map to Frobenius-anti-invariant local points $\Frob_p(P_\tau^{\mathrm{loc}}) = -P_\tau^{\mathrm{loc}}$; in particular, $x_\tau \in \Q_p$ automatically while $y_\tau \in K_p \setminus \Q_p$ whenever $2 P_\tau^{\mathrm{loc}} \neq O$. In Darmon--Pollack~\cite[eq.~(15), Conj.~1.6 \& Def.~1.8]{DarmonPollack2006} (and Darmon~\cite[Sections~4--5]{Darmon2001} for composite $N = p N_0$), the indefinite multiplicative integral is scaled by a positive torsion/period integer $n$ (using $n\omega_f$); thus, for our primitive unscaled measure $\Psi_p^{\mathrm{Sczech}}$, Darmon's rationality conjecture predicts that $\Phi_{\mathrm{Tate}}(\cJ_p(\tau)^n)$ represents the anti-invariant combination $P_\tau^{\mathrm{indef}} - \Frob_p(P_\tau^{\mathrm{indef}})$ (so $\Phi_{\mathrm{Tate}}(\cJ_p(\tau))$ itself equals an algebraic point of $E(H_D^+)$ up to torsion/period scaling; in Section~\ref{sec:stark-heegner} below, $\Phi_{\mathrm{Tate}}(\cJ_p(\tau))$ already lands directly on exact infinite-order algebraic points of $E(H_D^+)$ in all $17$ cases without extra scaling).
-
-\subsection{The 17 Explicit Algebraic Points, Collinear Trace-Zero Cubics, and Orthogonal Splitting}
-
-Evaluating~\eqref{eq:darmon-int} from $\Psi_7^{\mathrm{Sczech}}$ and $\Psi_{11}^{\mathrm{Sczech}}$ using the exact fundamental Pell unit $(T, U)$ for each discriminant and recognizing $x_\tau \in \Q_p$ produces $17$ exact algebraic minimal polynomials $f(x) = 0$ over $\Z$ ($6$ on $E_{14a1}$ matching $x_\tau \bmod 7^{15}$, $11$ on $E_{11a1}$ matching $x_\tau \bmod 11^{13}$, all with simple roots $f'(x_\tau) \not\equiv 0 \pmod p$), listed in Table~\ref{tab:points}. Write $g_{14}(x) := 4x^3 + x^2 + 18x - 23 = (2y + x + 1)^2$ on $E_{14a1}$, $g_{11}(x) := 4x^3 - 4x^2 - 40x - 79 = (2y + 1)^2$ on $E_{11a1}$, and $d_0 := \operatorname{sqfree}(D)$.
-
-\begin{theorem}[Unconditional Algebraic, Galois, and Collinear Trace-Zero Structure of All 17 Points]\label{thm:17-galois}
-Every polynomial $f \in \Z[x]$ in Table~\ref{tab:points} defines an exact algebraic point $P = (\alpha, \beta) \in E(\Q(P))$ with the following unconditionally proved properties (all polynomial, discriminant, resultant, and irreducibility identities certified in \texttt{Paper8.StarkHeegnerCertificates}):
-\begin{enumerate}
-\item \emph{(Two genus-field points on $E_{14a1}$, $D = 33, 465$.)} For $D = 33$, $x = 7/11$ satisfies $g_{14}(7/11) = -11\cdot(116/121)^2$ ($\Q(P) = \Q(\sqrt{-11})$); for $D = 465$, $x = 721/845$ satisfies $g_{14}(721/845) = -155\cdot(9284/54925)^2$ ($\Q(P) = \Q(\sqrt{-155})$).
-\item \emph{(Five non-abelian $D_{12}$ sextic points, including four collinear trace-zero $S_3$ cubics.)} All five cubics ($E_{14a1}$: $D = 321$; $E_{11a1}$: $D \in \{316, 321, 469, 568\}$) are irreducible over $\Q$ (no roots mod $q \in \{2, 3\}$) and satisfy $\disc(f) = d_0 \cdot m^2 > 0$, together with the exact curve polynomial identities in $\Q[x]$:
-\begin{align*}
-E_{14a1},\; D = 321 &: -107(8560 x^2 - 361 x - 7205)^2 - 9951^2 g_{14}(x) \\
-&\qquad = (-73273600x - 32446252)\,f(x), \\
-E_{11a1},\; D = 316 &: -(7x + 9)^2 - g_{11}(x) = -f(x), \\
-E_{11a1},\; D = 321 &: -3(7 - 8x)^2 - 3^2 g_{11}(x) = -12\,f(x), \\
-E_{11a1},\; D = 469 &: -67(48 - 3x)^2 - 67^2 g_{11}(x) = -67\,f(x), \\
-E_{11a1},\; D = 568 &: -71(18x + 75)^2 - 71^2 g_{11}(x) = -284\,f(x).
-\end{align*}
-Let $F = \Q(\alpha)$, let $N$ be the splitting field of $f$ over $\Q$, and let $B = \Q(\sqrt{d^*})$ ($d^* \in \{-107, -1, -3, -67, -71\}$). Since $\disc(f) = d_0 m^2 > 0$ is not a square in $\Q$, $\Gal(N/\Q) \cong S_3$ with unique quadratic subfield $K = \Q(\sqrt{D})$ and $N$ is totally real. Because $d^* < 0$, $B$ is imaginary, so $N \cap B = \Q$; therefore $[\Q(P):\Q] = [FB:\Q] = 6$ and $\Gal(NB/\Q) \cong S_3 \times C_2 \cong D_{12}$ (dihedral group of order $12$). Moreover, on all four $E_{11a1}$ cubics the polynomial $H(x)$ is \emph{linear} in $x$, so the three Galois conjugates $P_1, P_2, P_3$ over $B$ form the complete intersection divisor of the line $2y + 1 = \frac{H(x)}{\mathrm{denom}}\sqrt{d^*}$ with $E_{11a1}$, proving the exact trace-zero relation
-\[
-P_1 + P_2 + P_3 \;=\; O \qquad\text{in } E_{11a1}(NB).
-\]
-\item \emph{(Ten non-abelian $D_8$ quartic points and orthogonal splitting of $D = 545$.)} All ten quadratics ($E_{14a1}$: $D \in \{377, 545, 745\}$; $E_{11a1}$: $D \in \{205, 305, 545, 776, 777, 876, 897\}$) are irreducible over $\Q$ (no roots mod $q \in \{2, 3, 5\}$) and satisfy
-\[
-\disc(f) = d_1 m_1^2, \qquad
-\Norm_{K_x/\Q}\bigl(g(\alpha)\bigr) = \frac{\Res(f, g)}{\operatorname{lc}(f)^3} = d_2 \left(\frac{u}{v}\right)^2, \qquad
-d_1 d_2 = d_0,
-\]
-where $K_x = \Q(\sqrt{d_1})$ and $d_1, d_2 > 1$ are coprime squarefree integers. Because neither $d_2$ nor $d_1 d_2$ is a square in $\Q$, $d_2$ is not a square in $K_x$ (\texttt{d8\_non\_square\_norm\_criterion}), so $L = \Q(P) = K_x(\sqrt{g(\alpha)})$ is a non-Galois quartic field whose normal closure $M = L(\sqrt{D})$ has dihedral Galois group $\Gal(M/\Q) \cong D_8$ with quadratic resolvent $K = \Q(\sqrt{D})$. At the shared discriminant $D = 545 = 5 \cdot 109$, $E_{14a1}$ ($p = 7$) selects $(d_1, d_2) = (109, 5)$ while $E_{11a1}$ ($p = 11$) selects $(d_1, d_2) = (5, 109)$, reflecting that $109 \equiv 2^2 \pmod 7$ whereas $5 \equiv 4^2 \pmod{11}$ is required for $x_\tau \in \Q_p$.
-\end{enumerate}
 \end{theorem}
 
-\begin{proposition}[Unconditional Narrow Hilbert Class-Field Membership $P \in E(H_D^+)$]\label{prop:classfield}
-For every one of the $17$ algebraic points in Table~\ref{tab:points}, the compositum $K \cdot \widetilde{\Q(P)}$ of $K = \Q(\sqrt{D})$ with the Galois closure $\widetilde{\Q(P)}$ of $\Q(P)$ over $\Q$ is abelian over $K$ and unramified over $K$ at every finite prime; hence $P \in E(H_D^+)$.
-\end{proposition}
-
 \begin{proof}
-We treat the three Galois families in turn (all supporting polynomial, norm, and congruence arithmetic identities below are certified in \texttt{Paper8.StarkHeegnerCertificates}):
-\begin{enumerate}
-\item \emph{Genus-field points ($D = 33, 465$).} Both $33 = (-3)(-11)$ and $465 = (-3)(-155)$ factor as products of two coprime negative fundamental discriminants, so $K \cdot \widetilde{\Q(P)} = K(\sqrt{-11}) = \Q(\sqrt{-3}, \sqrt{-11})$ (resp.\ $K(\sqrt{-155}) = \Q(\sqrt{-3}, \sqrt{-155})$) is a quadratic (hence abelian, $\Gal \cong C_2$) genus extension of $K$ unramified at all finite primes, giving $P \in E_{14a1}(H_D^+)$.
-\item \emph{Five $D_{12}$ cubic points ($D \in \{316, 321, 469, 568\}$).} For each of the five cubics $f(x) = 0$, the supporting polynomial identity \nolinkurl{stark_heegner_D12_monogenic_field_discriminants} shows that the rational quadratic $t = U(\alpha)/\mathrm{den} \in F = \Q(\alpha)$ satisfies a monic integer cubic $P_D(t) = 0$ whose polynomial discriminant equals the fundamental discriminant $D$ literally:
-\begin{align*}
-D = 316 &: P_{316}(t) = t^3 - t^2 - 4t + 2, & D = 321 &: P_{321}(t) = t^3 - t^2 - 4t + 1, \\
-D = 469 &: P_{469}(t) = t^3 - t^2 - 5t + 4, & D = 568 &: P_{568}(t) = t^3 - t^2 - 6t - 2.
-\end{align*}
-Since each $P_D$ is monic in $\Z[t]$ and irreducible over $\Q$ (each has no root mod $2$ or $3$), $F = \Q(t)$, $\Z[t] \subseteq \cO_F$, and $\disc(\cO_F) \mid D$ with square quotient $m^2$. Because $D$ is a fundamental discriminant, $m = 1$ and $\disc(\cO_F) = D$ exactly. By the standard unramifiedness theorem for cubic fields of fundamental discriminant $D$ (Belabas--Bhargava--Pomerance~\cite[Remark~3.2]{BBP2010}; Belabas~\cite{Belabas1997}; Wong~\cite{Wong1999}), the splitting field $N = F(\sqrt{D})$ is cyclic of degree $3$ over $K$ and unramified over $K$ at all finite (and infinite) primes. Finally, $D$ factors into coprime negative fundamental discriminants as $316 = (-4)(-79)$, $321 = (-3)(-107)$, $469 = (-7)(-67)$, and $568 = (-8)(-71)$, so $K(\sqrt{d^*})/K$ is quadratic and unramified at all finite primes; hence $K \cdot \widetilde{\Q(P)} = NB$ is abelian over $K$ ($\Gal(NB/K) \cong C_3 \times C_2 \cong C_6$) and unramified at all finite primes, proving $P \in E(H_D^+)$.
-\item \emph{Ten $D_8$ quartic points.} Every discriminant factors into two coprime positive fundamental discriminants $D = D_1 D_2$ ($D_1 = \disc(K_x)$, with $D_2 = d_2$ odd in $9$ cases and $D_2 = 8$ for $D = 776 = 97 \cdot 8$), so the biquadratic genus field $E_0 = \Q(\sqrt{D_1}, \sqrt{D_2})$ is unramified over $K = \Q(\sqrt{D})$ everywhere. In every case, substituting $\alpha = (-b + m_1\sqrt{d_1})/(2a)$ into the verified polynomial identities of \nolinkurl{stark_heegner_D8_unramified_beta0_certificates} turns the linear multipliers into $s_i^2 \beta_0$ with explicit rational squares $s_i \in \{3, 3, 7936, 28, 83, 173, 7, 1, 1, 1\}$ (respectively across the $10$ quartics in Table~\ref{tab:points}), establishing $\beta_0 g(\alpha) = \gamma^2$ in $K_x$ (so $L = K_x(\sqrt{\beta_0})$) for an explicit algebraic integer $\beta_0 = (u + v\sqrt{d_1})/s_d \in \cO_{K_x}$ of squarefree norm $\Norm_{K_x/\Q}(\beta_0) = d_2$. Moreover, any lift $\sigma \in \Gal(M/K)$ negating both $\sqrt{D_1}$ and $\sqrt{D_2}$ (hence fixing $\sqrt{D} = \sqrt{D_1 D_2}$) maps $\sqrt{\beta_0} \mapsto \epsilon\sqrt{d_2}/\sqrt{\beta_0}$ for some $\epsilon \in \{\pm 1\}$ (since $\beta_0\beta_0' = d_2$) and therefore satisfies $\sigma^2(\sqrt{\beta_0}) = \epsilon(-\sqrt{d_2})/(\epsilon\sqrt{d_2}/\sqrt{\beta_0}) = -\sqrt{\beta_0}$ independently of $\epsilon$, showing that $\Gal(M/K) \cong C_4$ is cyclic (hence abelian). For ramification:
-\begin{itemize}
-\item For all $9$ odd-$d_2$ cases, $\beta_0 \equiv c^2 \pmod{4\cO_{K_x}}$ ($c \in \{1, 1 + \omega\}$), so $L/K_x$ is unramified at all primes above $2$; at every odd prime ideal $\mathfrak{q}$ of $\cO_{K_x}$, squarefreeness of $\Norm(\beta_0) = d_2$ forces $v_\mathfrak{q}(\beta_0) \in \{0, 1\}$, yielding relative discriminant $\mathfrak{d}_{L/K_x} = (\beta_0)$ of norm $d_2$ and $|\disc(\cO_L)| = D_1^2 d_2 = D \cdot D_1$. Because $\gcd(D_1, d_2) = 1$, every $\mathfrak{q} \mid (\beta_0)$ satisfies $v_\mathfrak{q}(d_2) = 1 = v_\mathfrak{q}(\beta_0)$, so by Abhyankar's lemma $M = L \cdot E_0 = E_0(\sqrt{\beta_0})$ is unramified over $E_0$ at all odd primes (and at $2$ since $L/K_x$ is unramified at $2$).
-\item For $D = 776 = 97 \cdot 8$ ($K_x = \Q(\sqrt{97})$, $\beta_0 = (-69 + 7\sqrt{97})/2$, $\Norm(\beta_0) = 2$), because $15^2 - 97 = 128 = 2^7$, Hensel's lemma gives the two dyadic roots $\sqrt{97} \equiv \pm 15 \pmod{64}$ at the split primes $(2) = \mathfrak{p}_2 \mathfrak{p}_2'$ of $\cO_{K_x}$. Dividing by $2$ loses one bit, leaving exact mod-$32$ values: at $\mathfrak{p}_2'$ ($\sqrt{97} \equiv -15 \pmod{64}$), $\beta_0 \equiv 9 \pmod{32}$, hence $\beta_0 \equiv 1 \pmod{8}$ is a local unit square in $\Q_2$; at $\mathfrak{p}_2$ ($\sqrt{97} \equiv +15 \pmod{64}$), $\beta_0 \equiv 18 = 2 \cdot 9 \pmod{32}$ satisfies $\beta_0 / 2 \equiv 9 \pmod{16}$, hence $\beta_0 / 2 \equiv 1 \pmod{8}$ and $\beta_0 \in 2(\Q_2^\times)^2$. Hence $L/K_x$ is unramified at all odd primes and at $\mathfrak{p}_2'$ ($|\disc(\cO_L)| = 97^2 \cdot 8 = 97 \cdot 776$), while over $E_0 = \Q(\sqrt{97}, \sqrt{2})$ the element $\beta_0$ becomes a local square at both $\mathfrak{p}_2$ and $\mathfrak{p}_2'$, so $M = E_0(\sqrt{\beta_0})/E_0$ is unramified at every finite prime.
-\end{itemize}
-In all $10$ cases, $K \cdot \widetilde{\Q(P)} = M$ is abelian over $K$ and unramified at all finite primes, proving $P \in E(H_D^+)$.
-\end{enumerate}
+Changing $b$ by a multiple of $p^n$ inserts a left translation in $H$.
+The $p$ refinements in \eqref{eq:ball} add to the parent mass by
+$g_a g_{b,n}=g_{b+p^na,n+1}$ and \eqref{eq:split-input}.
+These integer masses are $p$-adically bounded, so they define a measure.
+For $\gamma\in H$ and $v\equiv\rho_\gamma(b)\bmod p^n$,
+\[
+ g_{b,n}\gamma g_{v,n}^{-1}
+  =\begin{pmatrix}
+  A+bC&(B+bD'-(A+bC)v)/p^n\\
+  p^n C&D'-Cv
+  \end{pmatrix}\in H .
+\]
+Since $\rho_\gamma$ permutes the balls at each depth, this proves
+modularity. Using $g_{b,n}g_a=g_{a+pb,n+1}$ in the other order gives
+\[
+ \Psi(D)=\sum_{a=0}^{p-1}\Psi(g_aD)\mid g_a .
+\]
+If two lifts have the same masses at depth zero, their difference
+has zeroth moment zero. On such differences $U_p$ sends the
+common ideal of the moments into $p$ times that ideal, since
+$(a+pz)^j-a^j\in p\Z_p[z]$. Iteration proves uniqueness.
+
+Now $\rho_{\gamma^{-1}}(z)=-\gamma(-z)$, so
+$\lambda_{\gamma D}=\gamma_*\lambda_D$ for $\gamma\in H$.
+Write $B_\infty=\PP^1(\Q_p)\setminus\Z_p$ and
+$B_a=-a+p\Z_p=g_a^{-1}\Z_p$. The matrices satisfy $W_p^2=-pI$
+and carry $\Z_p$ onto $B_\infty$. Indeed the numerator is a unit
+and denominator divisible by $p$ on $\Z_p$, and on $B_\infty$
+the substitution $s=1/t\in p\Z_p$ gives an integral quotient
+after dividing numerator and denominator by $p$.
+Thus $\mu_D$ has total mass zero by \eqref{eq:split-input}.
+On the finite balls \eqref{eq:ball} gives the more precise identity
+\[
+ \mu_D|_{B_a}=(g_a^{-1})_*\lambda_{g_aD}.
+\]
+
+Every $\gamma\in\Gamma$ permutes these $p+1$ balls by reduction.
+If $\gamma B_a=B_b$, then $g_b\gamma g_a^{-1}\in H$.
+If $\gamma B_\infty=B_b$, then $g_b\gamma W_p/p\in H$.
+Indeed the first case uses $B+bD'-a(A+bC)\equiv0\bmod p$
+and the second uses $A+bC\equiv0\bmod p$.
+In both cases the displayed chart formulas and $H$-equivariance of
+$\lambda$ give the desired transport. The reverse transition follows
+by inversion, and for $B_\infty$ fixed use $W_p^{-1}HW_p=H$.
+This proves equivariance under $\Gamma$ everywhere.
+Equivariance under $W_p$ follows by interchanging the two charts.
+Since $g_{b,n}J=Jg_{-b,n}$, one has
+$\lambda_{JD}=-J_*\lambda_D$. The same sign holds on $B_\infty$
+because $W_pJW_p^{-1}J\in H$.
+
+Finally these matrices generate the claimed group projectively.
+After multiplication by $J$ if necessary and scaling by a power of
+$p$, take $g$ integral with determinant $p^n$, $n\ge0$.
+If $n>0$, the image modulo $p$ is contained in a line. Choose
+$\gamma\in\Gamma$ sending this line to $\infty$, possible since
+upper and lower elementary matrices of $\Gamma$ generate
+$\SL_2(\F_p)$ after reduction. Then $W_p^{-1}\gamma g$ is integral
+of determinant $p^{n-1}$, still with lower left entry divisible by
+$N_0$. Induction from $n=0$ proves \eqref{eq:full-equivariance}.
 \end{proof}
 
-\begin{table}[t]
+For $g=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)$
+as in the theorem and $\tau\in\C_p\setminus\Q_p$, the constant term
+$c/(a-c\tau)$ of the partial fraction expansion of $1/(g(t)-\tau)$
+integrates to zero. Consequently
+\begin{equation}\label{eq:harmonic}
+ \int_{\PP^1(\Q_p)}\frac{d\mu_{gD}(t)}{t-\tau}
+ =\frac{\operatorname{sgn}(\det g)\det g}{(a-c\tau)^2}
+  \int_{\PP^1(\Q_p)}\frac{d\mu_D(t)}{t-g^{-1}\tau}.
+\end{equation}
+The six numerical comparisons of Cauchy integrals test the implementation.
+The theorem supplies the transformation law for every divisor and every
+matrix in the group.
+
+\subsection{Certifying moments without a bound on the starting lift}
+
+For a distribution $\nu$ put $\nu_j=\nu(z^j)$ and use the filtration
+of \cite[Section~7]{PollackStevens2011} on integral moments.
+The quotient at depth $m$ retains $\nu_j\bmod p^{m-j}$ for $0\le j<m$.
+Write $\Fil^m$ for the kernel. We explain why a finite residual test
+suffices even if the intermediate arrays fail the Manin relations.
+
+Choose one lift $R_i$ of each row of $\PP^1(\Z/M\Z)$ and set
+$D_i=\{R_i\infty\}-\{R_i0\}$. For each $a,i$, expand
+$g_aD_i=\sum_r\epsilon_r\gamma_rD_{i_r}$ with
+$\gamma_r\in H$ and $\epsilon_r=\pm1$ by the backwards path
+algorithm above. Fix these expansions. On arbitrary arrays $v$ of
+moment rows put
+\[
+  (\mathcal U v)_i=\sum_{a,r}\epsilon_r v_{i_r}
+           \mid(\gamma_r^{-1}g_a).
+\]
+
+\begin{proposition}\label{prop:residual}
+Among arrays with prescribed zeroth moments $\Phi(D_i)$ modulo $p^m$,
+the unique solution of $\mathcal U v=v$ modulo $\Fil^m$ is the
+reduction of $(\Psi(D_i))_i$.
+\end{proposition}
+\begin{proof}
+For $\delta=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)$
+in the sum, $p\nmid a$, $p\mid c$ and $\det\delta=p$. Hence
+\[
+ \rho_\delta(z)=\frac ba+\frac{p}{a^2}\frac{z}{1+cz/a}.
+\]
+For every $j$ the coefficient of $z^k$ in $\rho_\delta(z)^j$ lies
+in $p^k\Z_p$. The operator therefore descends to the quotient.
+On differences with zeroth moment in $p^m\Z_p$ it carries $\Fil^n$
+into $\Fil^{n+1}$ for $n<m$. Indeed the new zeroth moments stay
+in $p^m\Z_p$ and all higher moments lie in $p^n\Z_p$.
+Iteration proves the claim since the actual moments give one solution.
+For a matrix in $H$ the same formula with $p$ replaced in the
+numerator by $1$ gives divisibility by $p^{\max(0,k-j)}$,
+which suffices to recover the moments of any path in the quotient.
+\end{proof}
+
+The implementation generates candidates by solving the triangular
+boundary equation on the Farey polygon and iterating $U_p$.
+The separate verifier \path{sczech_measures.py} checks the zeroth
+moments and every coordinate of the fixed-point equation using the
+binomial expansion above. It also recovers the stored Farey rows from
+the verified Manin rows. Thus the precision certificate does not rely
+on an estimate for division in the boundary solver.
+\[
+\begin{array}{c|c|c|c|c|c}
+ M&p&m&\text{branches}&\text{fixed-point coordinates}&
+ \text{Farey coordinates}\\\hline
+ 14&7&21&168&504&105\\
+ 11&11&19&132&228&57
+\end{array}
+\]
+
+\subsection{Precision of the logarithms}
+Let $m=\mathrm{prec}+3$ with $\mathrm{prec}=18$ or $16$ as above.
+On a chart the logarithms used below are constants in $p\cO$
+plus series $\log(1+uz)$ with $u\in p\cO$, where $\cO$ is the
+integer ring of the local field. For $1\le j<m<p^2$ the coefficient
+of $z^j$ has valuation at least $j-1$. For $j\ge m$ the valuation
+is at least $m-1$, since $p^k-k\ge m-1$ for $k\ge2$.
+The quotient therefore determines a log integral modulo $p^{m-1}$
+and a squared-log integral modulo $p^{m-2}$. For the latter, two
+indices below $m$ with sum $j$ contribute valuation at least $j-2$,
+and an index at least $m$ already suffices for the tail.
+These bounds allow for the divisions by the indices when computing
+the series at depth $m$. In a multiplicative integral we also use the
+\emph{exact} integer mass \eqref{eq:ball} for each constant unit
+factor, since its root of unity part has order prime to $p$.
+
+\section{All branches of eight cyclotomic twists}\label{sec:L-inv}
+
+Rohrlich's nonvanishing theorem gives finiteness of the exceptional
+set of cyclotomic twists~\cite{Rohrlich}. For the examples below we
+can list the exceptions and determine all the Iwasawa invariants
+from sums at conductors $fp$ and $fp^2$. The computation uses the
+standard modular-symbol method of \cite{MTT1986,PollackStevens2011}.
+For extensive numerical tables of Iwasawa invariants see
+\cite{PollackTables}.
+
+\subsection{Choice of period and variable}
+
+Use the primitive odd symbol $\Phi^-$ of Section~\ref{sec:descent}
+and the primitive even symbol $\Phi^+$ normalized to be positive on
+$\{\infty\}-\{0\}$. Write $\Phi^\pm(r)$ for their values on
+$\{r\}-\{\infty\}$. The symbols $\Phi^-$ and $\Phi^+$ are proportional, respectively,
+to the imaginary and real parts of
+\[
+ A(r)=2\pi i\int_{i\infty}^{r} f_M(z)\,dz .
+\]
+For clarity, the following construction fixes the even integral
+normalization. In the free row coordinates $v(c,d)$ impose the two
+Manin relations of Theorem~\ref{thm:u11-descent}, evenness under $J$,
+and $T_3 v=a_3v$, with $a_3=-2$ at level $14$ and $-1$ at level
+$11$. Use the four paths obtained by applying $z\mapsto 3z$ and
+$z\mapsto(z+b)/3$, $0\le b<3$, to each edge. Expand the paths by
+the algorithm of Section~\ref{sec:overconvergent}. Row reduction over
+$\Q$ gives ranks $23$ and $11$ in $24$ and $12$ variables. The
+primitive null vectors have $v(0,1)=1$ and $2$ respectively. This
+identifies the real period line, since it satisfies these equations
+and $A(0)$ is real and nonzero by the eta product on the imaginary
+axis. Both signs therefore have $U_p=1$.
+
+Let $\chi_D=(D/\cdot)$, and let $\xi$ be the quartic character modulo
+five with $\xi(2)=i$. Use the following odd characters $\chi$ of
+conductor $f$.
+\[
+\begin{array}{c|l}
+p&\chi\\\hline
+7&\chi_{-3},\chi_{-19},\chi_{-59},\chi_{-43}\\
+11&\chi_{-7},\chi_{-8},\chi_{-19},\xi .
+\end{array}
+\]
+Write $\omega$ for the Teichm\"uller character and
+$\ell(u)=\log_p(u)/\log_p(1+p)$ for a $p$-adic unit $u$.
+For $0\le k<p-1$ take $\epsilon=(-1)^{k+1}$ and define
+\begin{equation}\label{eq:iwa}
+ F_{\chi,k}(X)=\lim_{n\to\infty}
+ \sum_{a\in(\Z/fp^n\Z)^\times}
+ \chi(a)\omega(a)^k(1+X)^{\ell(a/f)}
+ \Phi^\epsilon(a/(fp^n)).
+\end{equation}
+Use any integral lifts of $a$. The masses of the $p$ refinements
+sum to their parent by $U_p=1$. They are integers, so integration of
+the continuous binomial coefficients gives a coefficientwise limit
+in $\cO[[X]]$, where $\cO=\Z_p$ or $\Z_{11}[i]$.
+This variable gives $X=(1+p)^{s-1}-1$ on the branch $k=0$.
+The division by $f$ introduces a unit power series independent of $a$.
+
+\begin{theorem}\label{thm:branches}
+For all $64$ pairs above,
+\[
+ F_{\chi,k}(X)=X^d U_{\chi,k}(X),\qquad
+ U_{\chi,k}\in\cO[[X]]^\times .
+\]
+For $k=0$ the exponent is two for the three quadratic characters
+at $11$ and one otherwise. For $k>0$ the only positive exponents
+are $d=1$ for those same three characters at $k=5$.
+Thus $v_p(F_{\chi,k}(X))=d\,v_p(X)$ for $0<|X|_p<1$.
+\end{theorem}
+
+\begin{proof}
+First locate the exact zeros. Put
+$B_\chi=\sum_{a\bmod f}\chi(a)\Phi^-(a/f)$.
+At $k=0$ partition the children of each $a$ according to divisibility
+by $p$. Their full sum is the parent, while the omitted children
+have total $\chi(p) B_\chi$. Consequently
+$F_{\chi,0}(0)=(1-\chi(p))B_\chi=0$ by the table below.
+
+For level $11$ the odd symbol has an additional symmetry. Put
+$m=fp^n$ and choose $b$ with $ab\equiv1\bmod m$. The matrix
+\[
+ \begin{pmatrix}a&(ab-1)/m\\m&b\end{pmatrix}\in\Gamma_0(11)
+\]
+takes $\infty$ to $a/m$ and $-b/m$ to $\infty$. Invariance and
+oddness give $\Phi^-(a/m)=\Phi^-(b/m)$. For quadratic $\chi$
+this proves that $(1+X)^{\ell(f)}F_{\chi,0}(X)$ is invariant under
+$X\mapsto(1+X)^{-1}-1$. The linear coefficient must vanish.
+At $k=5$, $\omega^5$ is the Legendre symbol modulo $11$, so the
+constant coefficient is an ordinary integer sum at $m=11f$.
+It is zero in all three quadratic cases by direct addition.
+
+It remains to show that each specified leading coefficient is a unit.
+For $d=0,1,2$ compute
+\[
+ \sum_{a\in(\Z/fp^2\Z)^\times}
+ \chi(a)a^k\binom{t(a)}d\Phi^\epsilon(a/(fp^2))
+ \pmod p,\qquad
+ t(a)\equiv\frac{1-(a/f)^{p-1}}p\pmod p .
+\]
+Indeed $t(a)\equiv\ell(a/f)\bmod p$ by taking the logarithm
+of $(a/f)^{p-1}$, and $d!$ is a unit. The calculation in
+\path{sczech_cyclotomic.py} gives the following residues of
+$U_{\chi,k}(0)$ in order of increasing $k$. The last row uses
+$i^2=-1$ in $\F_{11^2}$.
+\[
+\begin{array}{c|r|r|rrrrrrrrrr}
+p&\chi&B_\chi&0&1&2&3&4&5&6&7&8&9\\\hline
+7&-3 &2&6&1&2&6&6&2\\
+ &-19&18&5&2&6&6&4&4\\
+ &-59&18&5&1&4&6&5&2\\
+ &-43&0&1&4&1&3&3&1\\\hline
+11&-7 &0&5&2&2&5&1&9&1&6&2&9\\
+  &-8 &0&4&7&2&1&7&4&7&10&2&4\\
+  &-19&0&6&7&6&4&4&8&4&6&6&4\\
+  &\xi&-2i&-i&2-i&5-i&5-i&7+2i&-i&7-2i&6-i&5+i&9-i
+\end{array}
+\]
+Here and below a discriminant in the character column denotes
+$\chi_D$. Every displayed leading coefficient is nonzero.
+A power series over $\cO$ with unit constant term takes unit values
+throughout the open disc.
+\end{proof}
+
+\subsection{Nonvanishing and the seven simple complex zeros}
+
+\begin{corollary}\label{cor:twist-vanishing}
+Let $\theta$ be any Dirichlet character of $p$-power conductor,
+including the trivial character. Then
+$L(f_M\otimes\overline{\chi\theta},1)$ is nonzero except in the
+following seven cases.
+\[
+ \begin{array}{c|c|l}
+ p&\chi&\theta\\\hline
+ 7&\chi_{-43}&1\\
+ 11&\chi_{-7},\chi_{-8},\chi_{-19}&1,\ \omega^5
+ \end{array}
+\]
+Each of these seven zeros is simple.
+\end{corollary}
+\begin{proof}
+View finite character values in both $\C$ and $\overline{\Q}_p$.
+Write $\theta=\omega^k\rho$ with $\rho$ of $p$-power order on
+$1+p\Z_p$ and trivial on the torsion subgroup.
+For conductor $p^n$, $n\ge1$, specialization at
+$X=\rho(1+p)-1$ gives the level-$fp^n$ sum with character
+$\chi\theta$, times $\rho(f)^{-1}$. The character is primitive there.
+For a primitive character $\eta$ of conductor $b$, Fourier inversion
+and Mellin continuation give
+\[
+ \sum_{a\bmod b}\eta(a)A(a/b)
+       =\tau(\eta)L(f_M\otimes\bar\eta,1).
+\]
+To see this, integrate first to height $y>0$, sum the Fourier
+expansions, then let $y$ tend to zero using cuspidal decay at each
+endpoint. Since $A(-r)=\overline{A(r)}$, the parity of $\eta$
+retains exactly the chosen period, up to $i$ for the odd part.
+The period and Gauss sum are nonzero. Thus Theorem~\ref{thm:branches}
+determines all the vanishing for $n\ge1$. For the trivial character
+use $B_\chi$ directly, without the Euler factor at $p$.
+
+The seven remaining twists are quadratic, with discriminants
+$D=-43$ for $M=14$, and $D=-7,-8,-19,77,88,209$ for $M=11$.
+Indeed $\omega^5=\chi_{-11}$. Write $b=|D|$ and put
+$C=Mb^2$ if $(b,M)=1$, $C=b^2$ otherwise.
+The twisted form has Fricke eigenvalue $+1$ at $C$. In the coprime
+cases this follows from $f_M|W_M=-f_M$ and $\chi_D(-M)=-1$ by
+the translation identity in \cite[Corollary~6.3]{Paper07}.
+For $11\mid b$ put $R_a=\left(\begin{smallmatrix}1&a/b\\0&1\end{smallmatrix}\right)$.
+If $ac\equiv-1\bmod b$, then
+\[
+ R_a W_{b^2}= b\begin{pmatrix}a&(-1-ac)/b\\ b&-c\end{pmatrix} R_c .
+\]
+The middle matrix belongs to $\Gamma_0(11)$ and
+$\chi_D(c)=\chi_D(a)$ for these positive discriminants. Summing
+proves the eigenvalue. The Fourier coefficients are those of the
+quadratic twist, also at the bad primes. At $11\mid b$ the ramified
+twist of the multiplicative local representation has trivial Euler
+factor, as do the other twists at primes dividing $b$.
+
+Set $\alpha=2\pi/\sqrt C$, $b_j=a_j(f_M)\chi_D(j)$.
+Splitting the completed Mellin integral at $1/\sqrt C$ gives the
+difference of the two kernels $t^{s-1}-t^{1-s}$ on $[1,\infty)$.
+Differentiating and integrating by parts yields
+\[
+ L'(f_M\otimes\chi_D,1)=2\sum_{j\ge1}\frac{b_j}{j}E_1(\alpha j),
+ \qquad E_1(x)=\int_1^\infty e^{-xt}\,\frac{dt}t .
+\]
+Take $m=7\lceil\sqrt C\rceil$. By $|b_j|\le 2j$ and
+$E_1(x)\le e^{-x}/x$ the omitted tail is bounded by
+$4e^{-\alpha(m+1)}/(\alpha(m+1)(1-e^{-\alpha}))$.
+For $0<x=\alpha j<47$ use
+\[
+ E_1(x)=-\gamma-\log x-\sum_{k\ge1}\frac{(-x)^k}{k!\,k},
+\]
+with $\gamma$ Euler's constant. The error after $240$ terms is at
+most $x^{241}/(241!\,241)$. Multiplying the integer eta products
+and using $256$-bit Arb intervals with these two errors gives
+$A<10^{12}L'(1)<A+1$, with the following integers.
+\[
+\begin{array}{r|r@{\qquad}r|r}
+ D&A&D&A\\\hline
+ -43&11116332802244&77&8159524032954\\
+ -7&1225566874068&88&2896587415786\\
+ -8&1887913547203&209&4086419221391\\
+ -19&7513916556674&&
+\end{array}
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank-tower}]
+Over $F_n$ the analytic order is the sum of the orders for the
+characters of $\Gal(F_n/\Q)$ by Artin formalism. The algebraic
+rank is the sum of their multiplicities in $E^{(D)}(F_n)\otimes\C$.
+Apply Kato's theorem~\cite[Theorem~14.2(2)]{Kato} to the
+weight-two form of $E^{(D)}$ over the abelian extension $F_n/\Q$.
+For each character with nonzero central value the corresponding
+part of the Selmer group for the Tate module is finite. The Kummer
+map then gives multiplicity zero for that character. Inverting the character does not affect
+the list of exceptions. The surviving characters are trivial or
+quadratic. Their multiplicities are the rational ranks of the
+corresponding quadratic twists by descent. Each is one by
+Corollary~\ref{cor:twist-vanishing} and the Gross--Zagier--Kolyvagin
+theorem~\cite{GrossZagier,Kolyvagin}. At $11$ the second character
+already factors through $\Gal(\Q(\sqrt{-11})/\Q)$.
+\end{proof}
+
+\subsection{A check of the period normalization}
+
+Write $L_p(s)=F_{\chi,0}((1+p)^{s-1}-1)$. For $\chi(p)=1$ the
+exceptional-zero formula of Greenberg and Stevens~\cite{GreenbergStevens1993}
+in this normalization is
+\[
+ L'_p(1)=\cL_p(E)B_\chi,\qquad
+ \cL_p(E)=\log_p(q_E)/\ord_p(q_E).
+\]
+Changing from $a$ to $a/f$ in the logarithm adds a multiple of
+$L_p(1)=0$ to the derivative. The high-precision check integrates
+$\log_p((a+bf)/f+pz)$ and its square against
+$\Psi(\{(a+bf)/(pf)\}-\{\infty\})$, with weight $\chi(a)$, for
+$1\le a<f$, $0\le b<p$ and $p\nmid a+bf$.
+This is \eqref{eq:iwa} by \eqref{eq:ball}. The ratios $L'_p(1)/B_\chi$
+for the first three characters at seven and the quartic character at
+eleven agree with
+\[
+ \cL_7(E_{14a1})\equiv190996678524365\bmod 7^{18},\qquad
+ \cL_{11}(E_{11a1})\equiv3862175217714935\bmod 11^{16}.
+\]
+Independently, solve $q=j(E)^{-1}(qj(q))$ by iteration using the
+integral series $qj(q)=1+744q+\cdots$. Each step gains at least
+$\ord_p(q_E)$ digits, respectively three and five. At the three
+double zeros the second derivative has valuation two, also immediate
+from Theorem~\ref{thm:branches}. The proof of the branch orders uses
+only the integer period sums.
+
+\section{Algebraic points and their conjugates}\label{sec:fields}
+
+We turn to a second application of the odd symbols. The local
+integrals led us to the polynomials in Table~\ref{tab:points}.
+We first study them as algebraic data in their own right.
+For a row with discriminant $D$ write $K=\Q(\sqrt D)$, let
+$H_D^+$ be its narrow Hilbert class field and put $d_0=D$ or
+$D/4$ according as $D$ is odd or even. Write $w=2y+a_1x+a_3$.
+The equations $w^2=g(x)$ are given by
+\[
+ g_{14}(x)=4x^3+x^2+18x-23,\qquad
+ g_{11}(x)=4x^3-4x^2-40x-79 .
+\]
+In each row choose a root $\alpha$ of $f$ and either sign of
+$\sqrt{g(\alpha)}$ to obtain $P$. The points obtained by changing
+the sign are inverses. We use $D_j$ for a dihedral group of order $j$.
+
+\begin{table}[ht]
 \centering
-\caption{All $17$ exact algebraic points in $E(H_D^+)$ located from $\Psi_7^{\mathrm{Sczech}}$ ($E_{14a1}$, $x_\tau$ certified mod $7^{15}$) and $\Psi_{11}^{\mathrm{Sczech}}$ ($E_{11a1}$, $x_\tau$ certified mod $11^{13}$) using fundamental Pell units $T^2 - D U^2 = 4$, with Galois closure, squarefree cores $(d_1, d_2)$, and unramified two-prime infinite-order witnesses $(\ell_1: o_1;\; \ell_2: o_2)$.}
+\caption{Algebraic candidates. The Galois type refers to the normal
+closure of $\Q(P)$. The final column gives two primes and reduction
+orders. The squarefree parts $d_1,d_2$ refer to the polynomial
+discriminant and the norm of $g(\alpha)$, respectively.}
 \label{tab:points}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -360,77 +795,888 @@ $E_{11a1}$ & $897$ & $x^2 + 7x - 5$ & $D_8$ quartic & $69$ & $13$ & $(17: 4;\; 3
 \end{tabular}
 \end{table}
 
-\subsection{Elementary Two-Prime Proof of Infinite Order for All 17 Points}
-
-\begin{theorem}[Two-Prime Unramified Reduction Proof of Infinite Order]\label{thm:inf-order}
-Let $E/\Q$ be an elliptic curve with minimal discriminant $\Delta_E$, let $P = (\alpha, \beta) \in E(\Q(P))$ be an algebraic point whose $x$-coordinate has irreducible minimal polynomial $f \in \Z[x]$, and suppose $\ell_1 \neq \ell_2$ are odd primes with $\ell_i \nmid \Delta_E \cdot \operatorname{lc}(f)$ such that for each $i \in \{1, 2\}$ there exists $(r_{x,i}, r_{y,i}) \in E(\F_{\ell_i})$ satisfying:
-\[
-f(r_{x,i}) \equiv 0 \pmod{\ell_i}, \qquad f'(r_{x,i}) \not\equiv 0 \pmod{\ell_i}, \qquad 2 r_{y,i} + a_1 r_{x,i} + a_3 \not\equiv 0 \pmod{\ell_i}.
-\]
-Let $o_i := \ord_{E(\F_{\ell_i})}(r_{x,i}, r_{y,i})$. If the prime-to-$\{\ell_1, \ell_2\}$ parts of $o_1$ and $o_2$ differ, then $P$ has \textbf{infinite order} in $E(\Q(P))$. Applying this criterion to the $34$ witnesses in Table~\ref{tab:points} proves unconditionally that all $17/17$ algebraic points have infinite order.
+\begin{theorem}\label{thm:17-galois}
+The fields $\Q(P)$ have degree two for the two linear rows,
+four for the ten quadratic rows, and six for the five cubic rows.
+Their normal closures have the Galois groups in Table~\ref{tab:points}.
+For each cubic at level eleven the three points with the common
+choice of sign described below satisfy $P_1+P_2+P_3=O$.
 \end{theorem}
-
 \begin{proof}
-Since $f'(r_{x,i}) \not\equiv 0 \pmod{\ell_i}$ and $\ell_i \nmid \operatorname{lc}(f)$, Hensel's lemma lifts $r_{x,i}$ to a unique root $\alpha_i \in \Z_{\ell_i}$ of $f$; because $2r_{y,i} + a_1 r_{x,i} + a_3 \not\equiv 0 \pmod{\ell_i}$ and $\ell_i$ is odd, Hensel's lemma likewise lifts $r_{y,i}$ to $\beta_i \in \Z_{\ell_i}$ on the minimal Weierstrass model of $E$. This yields a field embedding $\iota_i : \Q(P) \hookrightarrow \Q_{\ell_i}$ sending $P$ to either $(\alpha_i, \beta_i)$ or its elliptic-curve inverse $-(\alpha_i, \beta_i)$ (both of which have identical order and reduce to $\pm(r_{x,i}, r_{y,i}) \in E(\F_{\ell_i})$ of exact order $o_i$). Suppose for contradiction that $P$ has finite order $m \ge 1$. Because $E$ has good reduction at the unramified odd prime $\ell_i \ge 3$, reduction modulo $\ell_i$ is injective on prime-to-$\ell_i$ torsion~\cite[Ch.~VII, Prop.~3.1]{SilvermanAEC}, forcing $m = \ell_i^{a_i} o_i$ for some $a_i \ge 0$ ($i = 1, 2$). Stripping all factors of $\ell_1$ and $\ell_2$ from $\ell_1^{a_1} o_1 = \ell_2^{a_2} o_2$ forces the prime-to-$\{\ell_1, \ell_2\}$ parts of $o_1$ and $o_2$ to coincide. For every one of the $17$ points in Table~\ref{tab:points}, $o_1$ and $o_2$ are coprime to $\ell_1 \ell_2$ and satisfy $o_1 \neq o_2$, a contradiction. The universal divisibility contradiction, the primality and exact modular inverse tables of all $11$ witness primes $\{13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 59\}$, the hardened order verifier (enforcing $\ell, \ord < 64$ and canonical coordinates, with the \texttt{ord = 64} rejection regression test), all $34$ finite-field checks, and the final $17/17$ arithmetic incompatibility theorem are verified in \texttt{Paper8.StarkHeegnerCertificates}.
+Irreducibility of the quadratics and cubics follows by reduction
+modulo a prime in $\{2,3,5\}$ preserving the degree and giving
+no root. The primes are recorded in the audit. On the first curve
+\[
+ g_{14}(7/11)=-11(116/121)^2,\quad
+ g_{14}(721/845)=-155(9284/54925)^2.
+\]
+For the cubic rows direct polynomial multiplication gives
+\begin{align*}
+E_{14a1},\; D = 321 &: -107(8560 x^2 - 361 x - 7205)^2 - 9951^2 g_{14}(x) \\
+&\qquad = (-73273600x - 32446252)\,f(x), \\
+E_{11a1},\; D = 316 &: -(7x + 9)^2 - g_{11}(x) = -f(x), \\
+E_{11a1},\; D = 321 &: -3(7 - 8x)^2 - 3^2 g_{11}(x) = -12\,f(x), \\
+E_{11a1},\; D = 469 &: -67(48 - 3x)^2 - 67^2 g_{11}(x) = -67\,f(x), \\
+E_{11a1},\; D = 568 &: -71(18x + 75)^2 - 71^2 g_{11}(x) = -284\,f(x).
+\end{align*}
+Each discriminant has square class $d_0>1$. Thus the splitting
+field $N$ of the cubic is totally real with Galois group $S_3$
+and quadratic subfield $K$. Write $B=\Q(\sqrt{d^*})$, with
+$d^*=-107,-1,-3,-67,-71$ respectively. The identities give
+$\Q(P)=\Q(\alpha)B$. Since $B$ is imaginary, $N\cap B=\Q$.
+Thus $\Gal(NB/\Q)=S_3\times C_2\simeq D_{12}$.
+For $E_{11a1}$ the identities express $w$ as a linear polynomial
+in $\alpha$ times a fixed $\sqrt{d^*}$. Choosing that sign on
+all three roots puts the points on one line. The chord law gives
+their sum.
+
+For each quadratic row set $K_x=\Q(\alpha)=\Q(\sqrt{d_1})$. Direct
+discriminants and resultants give
+\[
+\disc(f) = d_1 m_1^2, \qquad
+\Norm_{K_x/\Q}\bigl(g(\alpha)\bigr) = \frac{\Res(f, g)}{\operatorname{lc}(f)^3} = d_2 \left(\frac{u}{v}\right)^2, \qquad
+d_1 d_2 = d_0,
+\]
+with coprime squarefree $d_1,d_2>1$. The two conjugates of
+$g(\alpha)$ have independent square classes in $K_x$.
+Indeed each has nonsquare rational norm, and their product has
+class $d_2$, a nonsquare in $K_x$. Adjoining both square roots
+gives degree four over $K_x$ and degree eight over $\Q$. The
+involution of $K_x$ exchanges the two square roots up to signs.
+The signed permutation group has order eight, giving $D_8$.
+The normal closure is $\Q(P)(\sqrt D)$.
 \end{proof}
 
-\subsection{Narrow-Class Inversion-Orbit Census Across \texorpdfstring{$\Cl^+(D) \cong \Z/6\Z$}{Cl+(D) = Z/6Z}}\label{sec:orbits}
+\begin{proposition}\label{prop:classfield}
+The compositum of $K$ with the normal closure in each row is
+abelian over $K$ and unramified at every finite prime.
+In particular $P\in E(H_D^+)$.
+\end{proposition}
+\begin{proof}
+If $D=D_1D_2$ with coprime fundamental discriminants, then
+$\Q(\sqrt{D_1},\sqrt{D_2})/K$ is unramified at finite primes.
+At any prime one of the two quadratic fields is unramified, and
+its base change to $K$ gives the compositum. The linear rows
+follow from $33=(-3)(-11)$ and $465=(-3)(-155)$.
 
-For each of the four collinear $D_{12}$ fields on $E_{11a1}$ ($D \in \{316, 321, 469, 568\}$, each with narrow class group $\Cl^+(D) \cong \Z/6\Z$), we evaluate the definite-ratio integral $\cJ_{11}(\tau_Q)$ of~\eqref{eq:darmon-int} across all $6$ reduced narrow binary quadratic form classes $[Q] \in \Cl^+(D)$ (using the fundamental Pell unit $(T, U)$). Because $11$ is inert in $K = \Q(\sqrt{D})$, the ideal $(11)$ is narrow-principal in $\cO_K$, so its Artin symbol in $\Gal(H_D^+/K) \cong C_6$ is trivial; instead, the Frobenius $\Frob_{11} \in \Gal(H_D^+/\Q) \cong C_6 \rtimes C_2 \cong D_{12}$ lies in the non-trivial \emph{reflection coset}, acting on $\Cl^+(D)$ by class inversion $[Q] \mapsto [Q]^{-1}$ (Darmon--Rotger~\cite[Prop.~2.2]{DarmonRotger2022}). On the three collinear points $(P_1, P_2, P_3)$ of Theorem~\ref{thm:17-galois} (where $P_1$ lies above the unique $\Q_{11}$-rational root $x_0 \in \Z_{11}$ of $f(x) = 0$), this reflection acts by
+For the cubics, the monic polynomials
+\begin{align*}
+ P_{316}(t)&=t^3-t^2-4t+2,& P_{321}(t)&=t^3-t^2-4t+1,\\
+ P_{469}(t)&=t^3-t^2-5t+4,& P_{568}(t)&=t^3-t^2-6t-2
+\end{align*}
+have discriminants $D$. They are irreducible by the rational root
+test and give the same cubic fields as $f$, by the substitutions
+in \path{stark_heegner_D12_monogenic_field_discriminants}.
+The index is one, since a fundamental discriminant divided by a
+nontrivial square cannot be another integral field discriminant.
+The extension $N/K$ is cyclic cubic. We recall the unramifiedness
+argument for fundamental discriminants
+(cf.~\cite{Belabas1997,BBP2010}). If inertia in $N/\Q$ contains a
+three-cycle, it acts transitively on the roots. Thus the cubic field
+is totally ramified there and its discriminant exponent is at least
+two by the different bound. Only the prime two is possible. But then
+$2\mid D$, so inertia also acts nontrivially on $K$ and must be
+all of $S_3$. This is impossible since wild inertia would be a
+normal Sylow two-subgroup. Hence inertia meets $\Gal(N/K)$
+trivially at every finite prime. For the quadratic part $KB/K$ use
 \[
-\Frob_{11}(P_1) = -P_1, \qquad \Frob_{11}(P_2) = -P_3, \qquad \Frob_{11}(P_3) = -P_2,
+ 316=(-4)(-79),\quad 321=(-3)(-107),\quad
+ 469=(-7)(-67),\quad 568=(-8)(-71).
 \]
-so $\pm P_1 = \mp(P_2 + P_3)$ is Frobenius-anti-invariant. Across all $4$ fields ($24$ narrow classes in total), our finite-precision inversion-orbit census (\texttt{audit\_paper08.py}) observes the exact pattern predicted by the reflection action mod $11^{13}$:
-\begin{itemize}
-\item On the $2$ ambiguous classes (identified directly via reduced-form cycles $[A, B, C] = [C, B, A]$), $\cJ_{11}(\tau_Q) \equiv 1 \pmod{11^{13}}$ (yielding $O$);
-\item On the $4$ non-ambiguous classes, the $2$ genuine narrow inverse-class pairs $([Q], [Q]^{-1})$ (computed via $[A, B, C]^{-1} = [C, B, A]$ on reduced-form cycles) satisfy the reflection identity $\cJ_{11}(\tau_Q)\,\cJ_{11}(\tau_{Q^{-1}}) \equiv 1 \pmod{11^{13}}$ ($8/8$ pairs across the $4$ fields), and all $4$ Tate images share the unique $\Q_{11}$-rational root $x_0 \bmod 11^{13}$ of the primitive cubic $f(x) = 0$.
-\end{itemize}
+It follows that $NB/K$ is cyclic of degree six and unramified at
+finite primes.
 
-\begin{figure}[t]
+For the quartics put $D_1=\disc(K_x)$, $D_2=D/D_1$, a pair of
+coprime fundamental discriminants. Here $D_2=d_2$ except at
+$776$, where $D_2=8$. We give the square classes used in the proof.
+For $f=ax^2+bx+c$ choose
+$\alpha=(-b+\sqrt{\disc f})/(2a)$ with positive real square root.
+In the table $z=\sqrt{d_1}$, $\omega=(1+z)/2$ when $d_1\equiv1\bmod4$,
+and $c_0^2\equiv\beta_0\bmod4\cO_{K_x}$ whenever $c_0$ is given.
+\[
+\begin{array}{c|r|c|c@{\qquad}c|r|c|c}
+ M&D&\beta_0&c_0&M&D&\beta_0&c_0\\\hline
+14&377&(-9-z)/2&1+\omega&11&545&(-21-z)/2&1+\omega\\
+14&545&-21+2z&1&11&776&(-69+7z)/2&-\\
+14&745&(-13-z)/2&1+\omega&11&777&-13-2z&1\\
+11&205&(-13-z)/2&1+\omega&11&876&-11-4z&1\\
+11&305&(-17+3z)/2&1+\omega&11&897&-17-2z&1
+\end{array}
+\]
+In each row $\Norm(\beta_0)=d_2$ and $\beta_0g(\alpha)$ is a square
+in $K_x$. These identities follow by substitution into the ten
+polynomial identities of
+\path{stark_heegner_D8_unramified_beta0_certificates}.
+Thus the normal closure is
+$H=E_0(\sqrt{\beta_0})$, where $E_0=K_x(\sqrt{d_2})$.
+A lift over $K$ of the nontrivial automorphism of $E_0/K$ sends
+$\sqrt{\beta_0}$ to $\pm\sqrt{d_2}/\sqrt{\beta_0}$. Its square
+negates $\sqrt{\beta_0}$, so $\Gal(H/K)$ is cyclic of order four.
+
+At odd primes the valuations of $\beta_0$ in $K_x$ are zero or one
+by its squarefree norm. A prime of valuation one lies over $d_2$
+and ramifies in $E_0/K_x$, so all valuations in $E_0$ are even.
+At dyadic primes with $d_2$ odd the displayed congruence gives the
+integral generator $(c_0+\sqrt{\beta_0})/2$ of unit discriminant.
+For $D=776$ the roots of $97$ in $\Q_2$ are congruent to
+$\pm15\bmod64$ since $15^2-97=128$. Thus $\beta_0$ is $18$
+or $9\bmod32$, a square times two or a square in $\Q_2$.
+It becomes a square over $E_0$ at both dyadic primes. This finishes
+the proof.
+\end{proof}
+
+At $D=545$ the two rows have the same normal closure. In the first
+take $a^2=-21+2\sqrt{109}$ and $b=\sqrt5/a$. Then
+$b^2=-21-2\sqrt{109}$ and $((a-b)/2)^2=(-21-\sqrt5)/2$.
+This gives inclusion of the second normal closure, and the degrees
+are equal. The different quadratic fields for the two $x$-coordinates
+are consistent with $109$ being a square modulo seven and $5$
+being a square modulo eleven.
+
+\begin{theorem}\label{thm:inf-order}
+Every point of Table~\ref{tab:points} has infinite order.
+\end{theorem}
+\begin{proof}
+For each displayed prime $\ell$ there is a simple root of $f$ modulo
+$\ell$ at which $g$ is a nonzero square, with the indicated order of
+the resulting point over $\F_\ell$. To check the data one can run
+through all residues $x$, take the two roots of $w^2=g(x)$ and use
+successive additions. The file \path{StarkHeegnerCertificates.lean}
+gives the $34$ witnesses and checks the orders. The two Hensel lifts
+in $x$ and $w$ give an embedding in $\Q_\ell$ carrying $P$ to the
+lifted point up to sign. Good reduction preserves prime-to-$\ell$
+torsion~\cite[Chapter~VII, Proposition~3.1]{SilvermanAEC}. If $P$
+were torsion, the two reduction orders would agree after removing
+all factors of the two residue characteristics. In each row they
+differ even after this removal.
+\end{proof}
+
+\subsection{The rank generated by all conjugates}\label{sec:rank-orbits}
+
+Let $L$ be the compositum of the fields in Proposition~\ref{prop:classfield}.
+For either curve let $\Lambda_E\subset E(L)$ be the subgroup generated by
+the points of Table~\ref{tab:points} on that curve and all their conjugates.
+The choice of a root and a sign in each row does not affect this subgroup.
+
+\begin{theorem}\label{thm:rank-orbits}
+The groups $\Lambda_{E_{14a1}}$ and $\Lambda_{E_{11a1}}$ are free of
+ranks $11$ and $22$, respectively. On each curve the rows are mutually
+orthogonal for the N\'eron--Tate pairing. Apart from identifying inverse
+points, the only relations are the four collinear triples on $E_{11a1}$.
+\end{theorem}
+\begin{proof}
+Work first in $E(L)\otimes\Q$. A genus point spans its quadratic
+character line by Theorem~\ref{thm:inf-order}. For a quartic let $s$
+generate the order-four subgroup over $K$. Its square changes the sign
+of the square root in the ordinate, so $s^2P=-P$. Thus $P,sP$ span
+an irreducible plane over $\Q$, since $X^2+1$ is irreducible. The full
+orbit is $\{\pm P,\pm sP\}$. In particular the plane is faithful for
+$D_8$.
+
+For a cubic let $P_1,P_2,P_3$ be the points on the same choice of the
+square root in the ordinate. Their span is a quotient of the permutation
+representation of $S_3$ twisted by the quadratic character of $B$.
+Its summands are the trace line and the plane of differences. The latter
+is irreducible and faithful for $S_3\times C_2$ since no permutation acts
+by $-I$ on the standard plane. On $E_{11a1}$ collinearity kills the
+trace line, and infinite order forces the plane to survive.
+
+On $E_{14a1}$ at $D=321$ both summands survive. To see this, reduce
+at two primes where the cubic splits into distinct roots and $-107$
+is a square. With $w=2y+x+1$ use
+$9951w=\sqrt{-107}(8560x^2-361x-7205)$. The group law gives
+\[
+\begin{array}{c|c|c|c|c}
+\ell&\sqrt{-107}&(x_1,x_2,x_3)&
+\ord(P_1+P_2+P_3)&(\ord(P_i-P_j))_{i<j}\\ \hline
+79&29&(20,26,32)&6&(6,6,6)\\
+163&43&(48,55,62)&3&(6,30,15)
+\end{array}
+\]
+The two trace orders rule out torsion. Already at $163$ the three
+differences, conjugate up to sign, have different prime-to-$163$
+orders. This rules out torsion for the differences as well.
+
+On each curve the resulting irreducible constituents are pairwise
+nonisomorphic. On $E_{14a1}$ the three lines have radicands
+$-11,-155,-107$. The kernel of each plane fixes its full normal
+closure, and this field determines $K$ by its unique cyclic subgroup of
+order four or six. The corresponding discriminants are distinct on
+each curve. The planes are self-dual, so invariance of the height
+pairing gives orthogonality across rows. The ranks are consequently
+$2+3+3\cdot2=11$ and $7\cdot2+4\cdot2=22$.
+The displayed relations hold integrally, and after eliminating one
+point per collinear triple the remaining generators up to sign are
+independent over $\Q$. This also proves freeness.
+\end{proof}
+
+\begin{figure}[ht]
 \centering
-\includegraphics[width=\textwidth]{figures/fig10_overconvergent_stark_heegner.pdf}
-\caption{Geometric summary of Paper~08: (a) projectively torsion-free Kulkarni Farey fundamental domains for $\Gamma_0(11)$ ($R = 2$, exact pairings $e_1 \leftrightarrow e_3$ via $\gamma_1$ and $e_2 \leftrightarrow e_4$ via $\gamma_2$) overlaid with the Farey arcs of $\Gamma_0(14)$ ($R = 4$); (b) exact collinear trace-zero geometry of the non-abelian $D_{12}$ Stark--Heegner point $P_{321}$ on the quadratic twist $E_{11a1}^{(-3)} : 3Y^2 = -4x^3 + 4x^2 + 40x + 79$ intersected by the line $Y = (7 - 8x)/3$ at the three conjugate cubic roots of $3x^3 + 13x^2 - 58x - 47 = 0$ ($x \approx -6.83, -0.71, +3.21$), proving $P_1 + P_2 + P_3 = O$.}
+\includegraphics[width=\linewidth]{figures/fig10_overconvergent_stark_heegner.pdf}
+\caption{At left, the three real intersections on the twist
+$3Y^2=-g_{11}(x)$ with $Y=w/\sqrt{-3}$, labeled by $x$.
+At right, the Frobenius differences of a lift as the class runs
+around the cyclic group. Each arrow advances the index $j$.
+The signs agree with the exact local pattern in
+Theorem~\ref{thm:six}.}
 \label{fig:paper08}
 \end{figure}
 
-\section{Computational Verification and Reproducibility}
+\subsection{Recovering an orbit from its Frobenius differences}\label{sec:orbit-lifts}
 
-All $p$-adic filtered lifting, harmonic invariance spot-checks, $\cL$-invariant, Darmon integration, and narrow-class inversion-orbit computations are implemented in deterministic Python and reproduced automatically:
-\begin{itemize}
-\item Core engine: \nolinkurl{python/src/ecdlp_barriers/overconvergent_sczech.py};
-\item Audit script ($\approx 21\,\mathrm{s}$, verifying byte-identical JSON and SHA-256 digest): \nolinkurl{python/scripts/audit_paper08.py};
-\item Certified JSON dataset (tracked in \texttt{python/results/SHA256SUMS}): \nolinkurl{python/results/overconvergent_sczech_stark_heegner_audit.json};
-\item Automated regression tests ($3/3$ passing): \nolinkurl{python/tests/test_overconvergent_sczech.py}.
-\end{itemize}
+For each of the four cubics on $E=E_{11a1}$ put $H=NB$, as in
+Proposition~\ref{prop:classfield}. Write $B'=\Q(\sqrt e)$ for the
+other imaginary quadratic field in $KB$, so $d^*e=d_0$.
+Choose a prime over $11$ and write $\rho$ for Frobenius in $H/\Q$.
+It transposes two of the three roots, negates $\sqrt{d^*}$ and fixes
+$\sqrt e$. Indeed $11$ is inert in $K$ and $B$ and splits in $B'$.
+Let $\sigma$ generate $\Gal(H/KB)$, let $\iota$ be complex conjugation
+and put $g=\iota\sigma$, a generator of $\Gal(H/K)$. Number the
+roots so that $\rho$ fixes the first and $\sigma$ cycles them in order.
 
-\section*{Acknowledgments}
-The mathematical proofs, Lean~4 formalizations, computational verification scripts, and manuscript preparation were carried out by Gemini~4 Neon under the direction of Mihai Cvasnievschi (who provided the research context, problem direction, and iterative guidance), with independent mathematical review and verification by OpenAI GPT Astra~6.3. Mihai Cvasnievschi maintains the public repository and welcomes independent verification and correction of any remaining errors.
+Fix one sign for the collinear points $P_i$, with $\sigma P_i=P_{i+1}$
+(indices modulo three). Then $\rho P_1=-P_1$ and $\rho P_2=-P_3$.
+We ask for an actual point $R\in E(H)$ such that
+\begin{equation}\label{eq:orbit-lift}
+ (1-\rho)R=O,\qquad (1-\rho)gR=P_1 .
+\end{equation}
+Within $\langle P_1,P_2,P_3\rangle$ the fixed line is generated by
+$\Delta=P_2-P_3$ and $(1-\rho)g\Delta=3P_1$. Thus dividing by three
+is the obstacle to solving~\eqref{eq:orbit-lift} in that lattice.
 
-\appendix
-\section{Pure-Kernel Lean 4 Formalization Audit}\label{app:lean}
+\begin{theorem}\label{thm:orbit-lifts}
+In all four fields equation~\eqref{eq:orbit-lift} has a solution.
+The solutions are one coset of $E(B')$, and their successive differences
+$((1-\rho)g^iR)_{i=0}^5$ equal
+\[
+ (O,P_1,P_1,O,-P_1,-P_1).
+\]
+There is a solution of trace zero from $H$ to $KB$ exactly for $D=469$,
+and it is unique there. Adjoining the four solutions given below and
+their conjugates to $\Lambda_E$ gives a free subgroup of rank $25$.
+\end{theorem}
+\begin{proof}
+The difference of two solutions is fixed by $\rho$ and $g^{-1}\rho g$,
+which generate $\langle \rho,\sigma\rangle$ with fixed field $B'$.
+Conversely all points over $B'$ preserve the two equations. In particular
+a solution must satisfy $3R=\Delta+T$ with $T\in E(B')$. This
+condition also suffices. Indeed $E(H)[3]=0$, since the $3$-division
+polynomial
+\[
+ 3x^4-4x^3-60x^2-237x-21
+\]
+is irreducible and separable modulo two. If one root belonged to $H$,
+all would, and the Galois group would admit an element inducing a
+four-cycle by reduction at two. No element of $S_3\times C_2$ has
+order divisible by four. Thus we can cancel three in both equations.
+Taking the trace $1+\sigma+\sigma^2$ gives $\operatorname{Tr}_{H/KB} R=T$.
+Consequently all possible traces form a single coset of $3E(B')$.
 
-The isolated package \nolinkurl{preprints/08-overconvergent-sczech-stark-heegner/lean/} (importing \texttt{Paper7.ModularCurveTower} directly from Paper~07) compiles cleanly under Lean~4.36.0 with zero errors (emitting only Mathlib \texttt{module}-system informational notices and inherited Paper~07 linter notices), zero \texttt{sorryAx}, zero \texttt{native\_decide} (\texttt{Lean.ofReduceBool}), and standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), verified by \texttt{scripts/Audit.lean}: $36$ explicit source \texttt{theorem} declarations compiling to $120$ kernel-audited theorem declarations across two modules (Table~\ref{tab:lean}). As stated in Remark~\ref{rem:epistemic}, Lean verifies the supporting arithmetic, matrix, polynomial, determinant, resultant, monic-cubic substitution, reduced-$\beta_0$ arithmetic, finite-field order, and universal order-incompatibility certificates; Kulkarni free-group generation, measure-theoretic harmonic invariance, Hensel lifting and elliptic-curve reduction injectivity, Galois-closure deductions, and class-field unramifiedness are proved on paper, while all $p$-adic Pollack--Stevens lifts, $\cL$-invariant integrals, and finite-precision $p$-adic recognitions live in the deterministic Python verification engine outside Lean.
+Here are explicit solutions. Let $t_i$ be the three roots of $P_D(t)$
+in Proposition~\ref{prop:classfield} with the numbering above.
+In coordinates $(x,w)=(x,2y+1)$ set $R_i=(X(t_i),\sqrt e\,Y(t_i))$.
+\[
+\begin{array}{c|r|l|l}
+D&e&X(t)&Y(t)\\ \hline
+316&-79 &22t^2-11t-94&(-3806t^2+2024t+16247)/79\\
+321&-107&(-22t^2+55t-7)/3&(9592t^2-25674t+4499)/963\\
+469&-7  &(33t^2-11t-163)/7&(792t^2-264t-4059)/49\\
+568&-2  &(7t^2-12t-36)/2&(34t^2-41t-192)/2
+\end{array}
+\]
+Put $T=R_1+R_2+R_3$. In the following table the last column gives
+$(x(T),w(T)/\sqrt e)$ unless $T=O$.
+\[
+\begin{array}{c|l|l}
+D& x(R_3-R_2)\ \text{at }t=t_1&T\\ \hline
+316&(7t^2-6t-34)/4&(0,-1)\\
+321&(-t^2+8t-4)/3&(353/196,1573/1372)\\
+469&(213t^2+295t-793)/268&O\\
+568&(-8t^2+31t+21)/71&(-1/2,-11/2)
+\end{array}
+\]
+For a direct verification reduce $g_{11}(X)-eY^2$ and $f(x(R_3-R_2))$
+modulo $P_D$. Both remainders vanish. To compute the second column
+put $s=t_2+t_3=1-t$ and $q=t_2t_3=s_2-st$, where $s_2$ is the
+coefficient of $t$ in $P_D$. For $Z(t)=at^2+bt+c$ write
+$S_Z=a(s^2-2q)+bs+2c$ and $U_Z=as+b$. The two chords give
+\[
+ x(R_3-R_2)=1-S_X+\frac{eS_Y^2}{4U_X^2(s^2-4q)},\quad
+ x(R_3+R_2)=1-S_X+\frac{eU_Y^2}{4U_X^2}.
+\]
+The scaled ordinate of the sum is
+$-S_Y/2-(U_Y/U_X)(x(R_3+R_2)-S_X/2)$.
+Adding $R_1$ gives the final column. These identities are checked
+over $\Q[t]/(P_D)$ in \path{stark_galois.py}.
+
+Hence $R_3-R_2=P_1$ after choosing the common sign, and changing the
+sign of all $R_i$ handles the opposite choice. Since $\rho R_1=R_1$,
+$\rho R_2=R_3$ and $gR_i=-R_{i+1}$, the asserted sequence follows
+with $R=R_1$ and then for every solution.
+
+The three nonzero traces are of infinite order and are nonzero modulo
+$3E(B')$. The first two pairs below give a prime and the reduction
+order, as in Theorem~\ref{thm:inf-order}. The remaining columns give
+a prime split in $B'$, a root of $e$, the group size and the order of
+the reduced trace.
+\[
+\begin{array}{c|cc|r|r|r|r}
+D&(\ell_1,o_1)&(\ell_2,o_2)&\ell&\sqrt e\bmod\ell&
+\#E(\F_\ell)&\ord(T\bmod\ell)\\ \hline
+316&(13,10)&(19,20)&97&42&105&105\\
+321&(19,5)&(29,15)&29&3&30&15\\
+568&(17,20)&(41,10)&67&20&75&75
+\end{array}
+\]
+In each row multiplication by three cannot produce the full
+$3$-part of the group order attained by $T$. This proves the
+trace assertion, with uniqueness at $469$ from $E(H)[3]=0$.
+
+Finally the differences span the original plane on each row.
+The three nonzero traces add three independent character lines
+of radicands $-79,-107,-2$, giving rank $22+3=25$.
+In each row $\langle P_1,P_2,P_3,T\rangle$ has index three in
+$\langle R_1,R_2,R_3\rangle$. Indeed modulo the differences the
+three $R_i$ become equal, and the trace sets three times this common
+generator equal to zero. There are no further relations, since in the
+nonzero trace cases the three points are independent and at $469$
+their sole relation is $R_1+R_2+R_3=O$. This also proves freeness.
+\end{proof}
+
+The theorem supplies an algebraic orbit with the indicated Frobenius
+differences. Identifying its points with values of a $p$-adic integral
+requires a separate argument. The differences alone cannot distinguish
+a solution from its translates by $E(B')$.
+
+\begin{remark}[Comparison at $D=316$]
+The tenfold multiple of the lift recovers a point already studied by
+Darmon, Pozzi and Vonk~\cite[Example~3]{DPV}. Indeed $x(R_1)$
+has minimal polynomial $Z^3+95Z^2+64Z-158$. In
+$\Q[t]/(t^3-t^2-4t+2)$ apply the group law along the chain
+$1,2,4,5,10$. The primitive part with positive leading coefficient
+of the norm of $Z-x([10]R_1)$ is exactly the cubic displayed there
+for $x(P_\psi)$. The substitution is verified by \path{stark_galois.py}. Thus $P_\psi=\pm[10]R_i$ for some $i$.
+The identification is algebraic. The relation between their
+Eisenstein derivative and the elliptic logarithm of $P_\psi$
+remains a numerical comparison.
+\end{remark}
+
+\section{The local integral and its algebraic comparison}\label{sec:stark-heegner}
+
+Let $D>0$ be a fundamental discriminant, with $p$ inert in
+$K=\Q(\sqrt D)$ and all primes of $N_0$ split. Fix the unramified
+quadratic completion $K_p$ and write a bar for its involution.
+Given a primitive form $Q=[A,B,C]$ of discriminant $D$ with
+$N_0\mid A$, put
+\[
+ \tau=\frac{-B+\sqrt D}{2A},\qquad
+ \gamma_Q=\begin{pmatrix}(T-BU)/2&-CU\\ AU&(T+BU)/2\end{pmatrix}.
+\]
+Here $(T,U)$ is the least positive solution of $T^2-DU^2=4$.
+In particular $\gamma_Q\in\Gamma_0(N_0)$ fixes both $\tau$ and
+$\bar\tau$. Inertness implies $p\nmid A$. For the even
+discriminants use the continued fraction of $\sqrt{D/4}$, and for
+the odd ones that of $(1+\sqrt D)/2$. In the latter case the desired
+convergent is $(T+U)/(2U)$, written with numerator $(T+U)/2$ and
+denominator $U$. Its error is $2/(U(T+U\sqrt D))<1/(2U^2)$
+for our discriminants, so the first convergent of norm one
+gives the fundamental totally positive unit.
+
+For a rational cusp $r$ define the definite multiplicative integral
+\begin{equation}\label{eq:darmon-int}
+ \cJ_p(Q)=\mathop{\mathchoice{\rlap{\kern1.5pt$-$}\int}
+ {\rlap{\kern1pt$-$}\int}{\int}{\int}}\limits_{\PP^1(\Q_p)}
+ \frac{t-\tau}{t-\bar\tau}\,d\mu_{\{\gamma_Qr\}-\{r\}}(t).
+\end{equation}
+We also write $\cJ_p(\tau)$ for this value. This is the limit over
+refinements of the product of function values raised to the
+integer masses of the pieces. The function is continuous, takes
+the value one at infinity, and has norm one. The products converge
+since on sufficiently small balls the factors are constant modulo
+any prescribed $p^n$. Thus $\cJ_p(Q)$ has norm one. Its image under
+Tate uniformization is the local point $P^{\rm loc}$.
+
+The ratio is motivated by Darmon's construction
+\cite{Darmon2001,DarmonPollack2006}. Taking the difference of an
+indefinite integral and its Frobenius conjugate leads to such a
+ratio with the normalization of the chosen period. For this ratio we use the
+primitive odd symbol throughout. A rationality statement for a
+multiple of a local point would not by itself identify that point
+over $H_D^+$. In particular our use of the definite ratio requires
+no choice of an indefinite integral.
+
+\begin{proposition}\label{prop:local-actions}
+The value in \eqref{eq:darmon-int} is independent of $r$ and depends
+only on the $\Gamma_0(N_0)$-class of $Q$. For $Q^*=[A,-B,C]$ one has
+\[
+ \cJ_p(Q^*)=\cJ_p(Q)^{-1},\qquad \cJ_p(-Q)=\cJ_p(Q).
+\]
+\end{proposition}
+\begin{proof}
+Put $f_\tau(t)=(t-\tau)/(t-\bar\tau)$. For a rational fractional
+linear transformation $h$, $f_{h\tau}(ht)/f_\tau(t)$ is constant.
+A constant factor integrates multiplicatively to one against a
+measure of total mass zero. In particular integration of $f_\tau$
+against $\mu_{\gamma_Q D'}$ agrees with integration against
+$\mu_{D'}$ by \eqref{eq:full-equivariance}. Apply this to
+$D'=\{r'\}-\{r\}$ to change base cusp. For $Q\circ h^{-1}$ with
+$h\in\Gamma_0(N_0)$ the root and automorph become $h\tau$ and
+$h\gamma_Qh^{-1}$. Taking base cusp $hr$ proves class invariance.
+
+For $-Q$ the root is $\bar\tau$, and the automorph is
+$\gamma_Q^{-1}$. The integrand inverts, and the divisor is the
+negative of the original divisor transported by $\gamma_Q^{-1}$.
+These two inversions cancel. For $Q^*$ the root is $J\bar\tau$
+and the automorph is $J\gamma_Q^{-1}J$, with $J=\operatorname{diag}(-1,1)$.
+Apply the same argument with base cusp $Jr$. The determinant sign
+of $J$ in \eqref{eq:full-equivariance} gives one additional inversion.
+\end{proof}
+
+\subsection{Signed local comparison and the subgroup it determines}
+\label{sec:signed}
+
+Write $d_0=D$ for odd $D$ and $d_0=D/4$ otherwise. We use
+$\sqrt D=\sqrt{D/d_0}\sqrt{d_0}$ throughout. Put $m=p^n$,
+where $n=18$ at seven and $n=16$ at eleven. For a point $P=(x,y)$
+in $E(K_p)^-=\{P:\bar P=-P\}$ write
+\[
+  2y+a_1x+a_3=b\sqrt{d_0},\qquad d_0 b^2=g(x).
+\]
+Here $g$ is the completed-square cubic for the chosen curve.
+The residue $b_0=p^{-r}b\bmod p$, with $r=v_p(b)$, specifies the
+sign of the ordinate. In the Tate isomorphism from the standard Tate
+model to $E$ we choose the scaling unit $\lambda$ congruent to
+$2\bmod7$ or $1\bmod11$, respectively.
+
+\begin{theorem}\label{thm:signed}
+For the forms in Table~\ref{tab:signed} put $J=\cJ_p(\tau)$ and
+$P^{\rm loc}=\Phi_{\rm Tate}(J)$. Let $f$ be the corresponding
+polynomial of Table~\ref{tab:points}. There is a unique algebraic
+point $P=(\alpha,\beta)$ in $E(K_p)^-$ satisfying $f(\alpha)=0$
+and the displayed residues $x_0,b_0$, with $r=0$ except for $r=1$
+at $(p,D)=(7,745)$. Both coordinates of $P^{\rm loc}$ agree with
+those of $P$ modulo $m$.
+
+These points generate the same closed subgroup of $E(K_p)^-$.
+Its index is $I$ in the table. Both points have infinite order, and
+in five cases each generates a dense subgroup of $E(K_p)^-$.
+\end{theorem}
 
 \begin{table}[ht]
 \centering
-\caption{Exact mapping between Paper~08 arithmetic certificates and pure-kernel Lean~4.36.0 declarations.}
-\label{tab:lean}
-\scriptsize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}
+\small
+\begin{tabular}{rr|rr|rr|rrr}
 \toprule
-Manuscript result & Lean~4 module & Primary declarations \\
-\midrule
-Theorem~\ref{thm:u11-descent} & \texttt{Paper8.FareyAndDescent} & \nolinkurl{lifts22Of11_partition}, \nolinkurl{lifts22Of11_fiber_mem}, \nolinkurl{lifts22Of11_matches_paper7_projP1_22}, \nolinkurl{u11_manin_two_term}, \nolinkurl{u11_manin_three_term}, \nolinkurl{u11_manin_odd}, \nolinkurl{u11_primitive_and_explicit} \\
-Proposition~\ref{prop:farey} & \texttt{Paper8.FareyAndDescent} & \nolinkurl{farey_gamma0_11_certified}, \nolinkurl{farey_gamma0_14_certified} \\
-Proposition~\ref{prop:intertwining} & \texttt{Paper8.FareyAndDescent} & \nolinkurl{traceless_atkin_lehner_involutions}, \nolinkurl{W7_normalizes_gamma0_14}, \nolinkurl{W11_normalizes_gamma0_11}, \nolinkurl{pollack_stevens_left_action_assoc}, \nolinkurl{pollack_stevens_neg_intertwining}, \nolinkurl{cauchy_kernel_mobius_law} \\
-Thm.~\ref{thm:17-galois} \& Prop.~\ref{prop:classfield} & \texttt{Paper8.StarkHeegnerCertificates} & \nolinkurl{sylvester23_eq_det}, \nolinkurl{d8_non_square_norm_criterion}, \nolinkurl{quad_no_rational_root_of_mod_prime}, \nolinkurl{cubic_no_rational_root_of_mod_prime}, \nolinkurl{collinear_cubic_on_E11a1}, \nolinkurl{stark_heegner_genus_points_E14a1}, \nolinkurl{stark_heegner_D12_cubic_identities}, \nolinkurl{stark_heegner_D12_discriminants}, \nolinkurl{stark_heegner_D12_monogenic_field_discriminants}, \nolinkurl{stark_heegner_D12_all_irreducible}, \nolinkurl{stark_heegner_D8_discriminants_and_resultants}, \nolinkurl{stark_heegner_D8_unramified_beta0_certificates}, \nolinkurl{stark_heegner_D8_all_irreducible} \\
-Theorem~\ref{thm:inf-order} & \texttt{Paper8.StarkHeegnerCertificates} & \nolinkurl{two_prime_order_incompatibility}, \nolinkurl{two_prime_coprime_orders_incompatible}, \nolinkurl{false_order_64_rejected}, \nolinkurl{all_witness_primes_prime}, \nolinkurl{all_witness_primes_modInv_exact}, \nolinkurl{all_17_stark_heegner_two_prime_witnesses_valid}, \nolinkurl{all_17_stark_heegner_no_finite_order} \\
+$p$&$D$&$A$&$B$&$x_0$&$b_0$&$h$&$v$&$I$\\\midrule
+7 & 33 & 2 & -1 & 0 & 6 & 4 & 1 & 2\\
+7 & 321 & 2 & -1 & 4 & 6 & 8 & 1 & 1\\
+7 & 377 & -1142 & 225 & 4 & 6 & 8 & 2 & 7\\
+7 & 465 & -1140 & 225 & 0 & 5 & 4 & 1 & 2\\
+7 & 545 & -1340 & 265 & 6 & 3 & 8 & 1 & 1\\
+7 & 745 & -1538 & 305 & 1 & 1 & 2 & 1 & 4\\\midrule
+11 & 205 & -7 & -3 & 4 & 3 & 6 & 1 & 2\\
+11 & 305 & -10 & -5 & 1 & 6 & 3 & 2 & 44\\
+11 & 316 & -10 & -6 & 9 & 9 & 12 & 1 & 1\\
+11 & 321 & -12 & -9 & 4 & 9 & 6 & 1 & 2\\
+11 & 469 & -15 & -13 & 8 & 1 & 12 & 1 & 1\\
+11 & 545 & -13 & -5 & 4 & 4 & 6 & 1 & 2\\
+11 & 568 & -14 & -8 & 10 & 5 & 4 & 1 & 3\\
+11 & 776 & -13 & -10 & 1 & 4 & 3 & 1 & 4\\
+11 & 777 & -14 & -7 & 8 & 1 & 12 & 1 & 1\\
+11 & 876 & -15 & -6 & 4 & 5 & 6 & 1 & 2\\
+11 & 897 & -21 & -15 & 10 & 7 & 4 & 1 & 3\\
 \bottomrule
 \end{tabular}
+\caption{Forms $[A,B,(B^2-D)/(4A)]$, signed residues and local indices.
+Here $h$ is the order of $J\bmod p$, $v=v_p(J^{p+1}-1)$ and
+$I=(p+1)p^{v-1}/h$.}
+\label{tab:signed}
 \end{table}
 
-\begin{thebibliography}{14}
+\begin{proof}
+We detail how the finite calculations in \path{overconvergent_sczech.py}
+and \path{stark_recognition.py} prove the assertions. On each chart
+the integrand takes the form
+\[
+ \frac{L}{\bar L}\frac{1+uz}{1+\bar u z},\qquad
+ (L,u)=
+ \begin{cases}
+ (a+\tau,p/(a+\tau))&t=-a-pz,\\
+ (B'-D'\tau,(C'\tau-A')/(B'-D'\tau))&t=W_p(-z),
+ \end{cases}
+\]
+where $A',B',C',D'$ are the entries of $W_p$ in row order.
+Since $\tau\bmod p\notin\F_p$, $L$ is a unit and $p\mid u$.
+Raise the constant unit $L/\bar L$ to the exact integer mass of the
+chart. For moments $\mu_j$ on that chart multiply this by
+\[
+ \exp_p\left(\sum_{j\ge1}(-1)^{j-1}(u^j-\bar u^j)\mu_j/j\right).
+\]
+One extra digit before division by $j$ suffices for $j<n+3<p^2$.
+The filtration bounds above control the remaining tail.
+In the exponential, terms of index $k$ have valuation at least
+$k-k/(p-1)$. For terms affecting the final residue we have $v_p(k!)\le3$.
+
+Each $J\bmod p$ is distinct from $1$, so the Tate series have unit
+denominators after pairing the terms of indices $j,-j$. Terms with
+$j\,v_p(q_E)\ge n$ may be discarded. For the standard Tate coordinates
+$X,Y$ we use
+\[
+ x=\lambda^2X+\frac{\lambda^2-a_1^2-4a_2}{12},\qquad
+ 2y+a_1x+a_3=\lambda^3(2Y+X),
+\quad
+ \lambda^2=\frac{c_6(E)c_4(q_E)}{c_4(E)c_6(q_E)}.
+\]
+Write $x_\tau,b_\tau$ for the computed coordinates $x,b$.
+For every row $x_0=x_\tau\bmod p$ is a simple root of $f\bmod p$.
+Lift it by Newton iteration to $\alpha\bmod p^{n+r}$. The finite checks are
+\[
+ x_\tau\equiv\alpha\bmod p^n,\qquad
+ v_p(g(\alpha))=2r,\qquad
+ d_0 b_\tau^2\equiv g(\alpha)\bmod p^{n+r}.
+\]
+After division by $p^{2r}$ the last congruence selects the simple
+root $b_0$ of the resulting quadratic, hence its unique lift
+$b/p^r\bmod p^{n-r}$. This proves the claimed precision for both
+coordinates, including the case $D=745$ at seven.
+
+The Tate parameter has odd valuation $3$ or $5$. If $[u]$ is
+anti-invariant, $u\bar u=q_E^j$ forces $j$ even by valuations.
+Dividing by $q_E^{j/2}$ identifies $E(K_p)^-$ with
+$C=\{u\in\cO_{K_p}^\times:u\bar u=1\}$. In particular $P$ has
+a unique parameter $u'\in C$. Integrality of $x$ gives
+$u'\not\equiv1\bmod p$ by the pole of $X$ at $1$. On reduction,
+\[
+ X=\frac{u}{(1-u)^2},\qquad Y=\frac{u^2}{(1-u)^3},\qquad
+ u=\frac{Y}{X+Y}.
+\]
+Thus $u'\equiv J\bmod p$. The derivative of $X$ is a unit except
+at $u\equiv-1$, where the derivative of $Y$ is a unit. Hensel
+uniqueness on this residue disk gives $u'\equiv J\bmod p^n$.
+
+The Teichm\"uller decomposition and logarithm identify $C$ with
+$\mu_{p+1}\times p\sqrt{d_0}\Z_p$. The reduction of $J$ generates
+the subgroup of order $h$ in the first factor. Its logarithm has
+valuation $v$, giving the subgroup $p^v\sqrt{d_0}\Z_p$ in the second.
+The closed subgroup generated is the product of these subgroups by
+the Chinese remainder theorem. The table gives $v<n$ throughout, so
+$u'$ gives the very same product, of index $I$.
+\end{proof}
+
+\subsection{How much does one residue determine?}
+\begin{proposition}\label{prop:bounded-uniqueness}
+Write $d=\deg f$ and let $H(f)$ be the largest absolute coefficient
+of $f$. For each of the seventeen rows every integral polynomial $F$
+of degree at most $d$ and height at most $2H(f)$ satisfying
+$F(x_\tau)\equiv0\bmod m$ is an integer multiple of $f$.
+\end{proposition}
+\begin{proof}
+Let $\langle\cdot\rangle_m$ denote centered reduction. For each
+row the audit provides $d$ integers $k$ such that the vectors
+\[
+ V_k=(\langle kx_\tau^j\rangle_m)_{0\le j\le d}
+\]
+are linearly independent and satisfy $2H(f)\|V_k\|_1<m$.
+One can find such vectors by reducing the lattice generated by
+$(1,x_\tau,\ldots,x_\tau^d)$ and $m\Z^{d+1}$. Verification needs
+only a nonzero minor and the norm bounds. The dot product with
+the coefficient vector of $F$ in ascending order is divisible by $m$
+and smaller than $m$ in absolute value, hence zero. The same holds for
+$f$, and its primitivity gives the assertion.
+For instance at $(p,D)=(11,469)$ the multipliers are
+$240297980728,-386969911618,1642185575821$.
+They certify uniqueness through height $6000$ for $H(f)=2989$.
+\end{proof}
+This uniqueness is conditional on the degree and height limits.
+Neither the comparison nor the subgroup calculation proves
+$P^{\rm loc}=P$.
+
+
+\subsection{The six-class pattern}\label{sec:orbits}
+
+At level eleven $N_0=1$, so proper equivalence is enough for
+Proposition~\ref{prop:local-actions}. Write $G=\Cl^+(D)$ and let
+$\delta$ be the narrow class of a principal ideal with a generator
+of negative norm. In the form--ideal correspondence, $Q^*$ gives
+the inverse class, and $-Q$ gives $\delta[Q]^{-1}$. Indeed for
+$a>0$ the ideal of $[a,b,c]$ is generated by $a$ and
+$(-b+\sqrt D)/2$. For $a<0$ one includes the factor $\delta$ to
+account for orientation. Conjugation inverts the ideal class,
+and negating the whole form also reverses orientation. Thus for
+the function $j:G\to K_p^\times$ of definite ratios,
+\[
+ j(x^{-1})=j(x)^{-1},\qquad j(\delta x)=j(x)^{-1}.
+\]
+In particular the ambiguous classes give signs. If $G$ is cyclic
+of order six and $\delta\ne1$, the combinations of these relations
+on a generator $a$ give
+\begin{equation}\label{eq:signed-six}
+ (j(a^i))_{i=0}^5=(t,u,u,t^{-1},u^{-1},u^{-1}),\qquad t^2=1 .
+\end{equation}
+Conversely any such pair gives a solution of the two relations.
+The group on the six formal symbols subject to these relations is
+therefore $\Z\oplus\Z/2\Z$.
+
+\begin{theorem}\label{thm:six}
+For $D=316,321,469,568$, the field $H$ used in
+Theorem~\ref{thm:orbit-lifts} equals $H_D^+$. The six local values
+have the form \eqref{eq:signed-six} with $t=1$ and $u$ the ratio
+of Table~\ref{tab:signed} after choosing the generator.
+Their Tate images are exactly
+\[
+ (O,P^{\rm loc},P^{\rm loc},O,-P^{\rm loc},-P^{\rm loc}).
+\]
+The corresponding algebraic sequence of
+Theorem~\ref{thm:orbit-lifts} agrees with these images through
+$11^{16}$ in both coordinates at the four nonidentity positions.
+\end{theorem}
+\begin{proof}
+Put $s=\lfloor\sqrt D\rfloor$. Every proper class contains a reduced
+form $[a,b,c]$, which here means $0<b<\sqrt D$ and
+$\big|\sqrt D-2|a|\big|<b$. Indeed choose the smallest possible $|a|$ and
+shear to $\sqrt D-2|a|<b<\sqrt D$. Since $|c|\ge|a|$ by the
+substitution $S$, the identity $4ac=b^2-D$ excludes $b<-\sqrt D$.
+It follows that $4a^2\le D-b^2\le D$, so $2|a|<\sqrt D$
+and $b>0$. Thus the reduced list is obtained by enumerating
+\[
+ 1\le b\le s,\qquad s-b<2|a|\le s+b,\qquad
+ c=(b^2-D)/(4a)\in\Z,\qquad \gcd(a,b,c)=1 .
+\]
+On each list the proper substitutions $ST^k$ with
+$k=\operatorname{sgn}(c)\lfloor(s+b)/(2|c|)\rfloor$ give the cycles
+of $[a,b,c]\mapsto[c,-b+2ck,a-bk+ck^2]$. Their lengths are
+$(6,6,6,6,4,4)$ for $D=316,321,568$ and $(4,4,4,4,2,2)$ for $469$.
+This proves $h^+\le6$. For each of these discriminants the cubic
+normal closure enlarged by the imaginary quadratic field gives,
+by Proposition~\ref{prop:classfield}, a cyclic extension of degree
+six of $K$ unramified at every finite prime. Thus $h^+=6$, these
+extensions are the full narrow Hilbert class fields and the cycles
+are pairwise inequivalent.
+
+Number the cycles from $0$ in order of first appearance, with $b$
+increasing, then $|a|$ increasing, positive $a$ first. The substitutions
+$S$ on $[a,-b,c]$ and $[-a,-b,-c]$ give reduced forms
+$[c,b,a]$ and $[-c,b,-a]$ respectively. Looking them up in the
+lists gives the permutations $(0\,3)(1\,2)$ for inversion and
+$(0\,2)(1\,3)(4\,5)$ for negation in every case. The first cycle
+contains the chosen class from Table~\ref{tab:signed}.
+
+The two permutations differ, hence $\delta$ is nontrivial. The
+first and third cycles are exchanged by negation. One of them
+is a generator $a$ and the other is $a^2$, since negation acts
+by $x\mapsto\delta x^{-1}$. At both ambiguous cycles the product
+of the constant chart factors in the proof of
+Theorem~\ref{thm:signed} reduces to one modulo $11$, using
+the exact masses. The only sign with this reduction is one.
+This proves the local sequence exactly. For the algebraic sequence
+choose the sign of $P_1$ using the residue $b_0$ in
+Table~\ref{tab:signed}. The conclusion follows from
+Theorems~\ref{thm:signed} and~\ref{thm:orbit-lifts}.
+\end{proof}
+
+The comparison orders the two sequences by generators. It does
+not prove a reciprocity law for an indefinite integral. In particular
+the Frobenius differences alone cannot distinguish the translates
+by $E(B')$ found in Theorem~\ref{thm:orbit-lifts}.
+
+\input{even_diagonal}
+
+\input{saturation469}
+
+\subsection{The global orbit criterion at 469}\label{sec:orbit-criterion}
+
+Fix the embedding at eleven and choose the common sign of the $R_i$
+so that $P_1=R_3-R_2$ has the residues in Table~\ref{tab:signed}.
+Let $Q=P^{\rm loc}$ and let $J,u'$ be the norm-one Tate parameters
+of $Q,P_1$ respectively. Define
+\[
+ m_{11}=\frac{\log_{11}J}{\log_{11}u'},\qquad
+ L_0=12\cdot11^{15}=50\,126\,978\,032\,987\,812 .
+\]
+Here $B=\Q(\sqrt{-67})$ and $B'=\Q(\sqrt{-7})$.
+
+\begin{theorem}\label{thm:orbit-criterion}
+The intersection inside the chosen completion is
+\[
+ E(FB)\cap E(K_{11})^-=\Z P_1 .
+\]
+We have $m_{11}\in 1+11^{15}\Z_{11}$, and the following conditions
+are equivalent.
+\begin{enumerate}
+\item Some $Y\in E(H)$ has $((1-\rho)g^iY)_{i=0}^5=(O,Q,Q,O,-Q,-Q)$.
+\item $Q$ belongs to $E(FB)$.
+\item $m_{11}$ is an ordinary integer $n$ with $n\equiv1\bmod12$.
+\end{enumerate}
+In this case $Q=nP_1$, $n\equiv1\bmod L_0$, and the lifts are
+$nR_1+E(B')$. Exactly one has trace zero, namely $nR_1$.
+Either $Q=P_1$ or
+\[
+ \widehat h(Q)\ \ge\ (L_0-1)^2\widehat h(P_1).
+\]
+In particular, under these conditions primitivity of $Q$ in the
+intersection forces $Q=P_1$.
+Unconditionally $Q=P_1$ if and only if $m_{11}=1$.
+\end{theorem}
+
+\begin{proof}
+The Frobenius $\rho$ acts as the local involution, since its order
+is two and it is nontrivial on $K$. The fixed field of $\iota\rho$
+is $FB$, as it fixes $t_1,\sqrt{-67}$ and $[FB:\Q]=6$. Thus the
+intersection is the simultaneous negative eigenspace for $\iota$
+and $\rho$ in $E(H)$. By Theorem~\ref{thm:sat469}, $\rho$ fixes $S$
+and sends $(x,y)$ in the $R_1,R_2$ plane to $(x-y,-y)$. Its
+negative eigenspace has zero $S$-coordinate and $y=2x$. This gives
+$\Z P_1$ since $P_1=-R_1-2R_2$.
+
+If the sequence comes from $Y$, then $\rho Q=-Q$. Comparing entries
+$i=1,4$ gives $\iota Q=-Q$, as $g^3=\iota$ commutes with $\rho$.
+Hence $Q\in E(FB)$. Conversely $Q=nP_1$ gives the lift $nR_1$.
+The kernel and trace argument of Theorem~\ref{thm:orbit-lifts}
+gives all the other lifts and uniqueness at trace zero.
+
+By Theorem~\ref{thm:signed}, $J/u'\equiv1\bmod11^{16}$,
+$u'\bmod11$ has order $12$ and $v_{11}(\log_{11}u')=1$.
+The first and last facts give the stated precision for $m_{11}$.
+Reduction and logarithm, in the coordinates given by $u'$, identify
+$E(K_{11})^-$ with the additive group of
+\[
+ \mathcal R=\Z/12\Z\times\Z_{11},\qquad
+ P_1\longmapsto (1,1),\qquad Q\longmapsto(1,m_{11}).
+\]
+The image of $\Z P_1$ consists of $(n\bmod12,n)$ for $n\in\Z$.
+This proves the equivalences. The Chinese remainder theorem yields
+the modulus $L_0$. If $n\ne1$, then $|n|\ge L_0-1$ and the height
+inequality follows by quadraticity.
+\end{proof}
+
+There is also an integral description for the three distinct
+conjugate Frobenius involutions.
+Put $\rho_i=\sigma^{i-1}\rho\sigma^{1-i}$ and
+$P_i=\sigma^{i-1}P_1$. On the odd trace-zero lattice
+$U=\Z R_1+\Z R_2$, the three differences $1-\rho_i$ in the respective
+bases $P_i$ are
+\[
+ (x,y)\longmapsto(-y,x,y-x).
+\]
+They identify $U$ with $\{(a,b,c)\in\Z^3:a+b+c=0\}$, with inverse
+$(a,b,c)\mapsto(b,-a)$. These formulas still hold over $\mathcal R$.
+We take the trace kernel before extending scalars, since multiplication
+by three on the $S$-line acquires a kernel over $\mathcal R$.
+
+In $U\otimes\mathcal R$ the fixed line of $\rho$ is $\mathcal R R_1$,
+and $(1-\rho)g$ takes $R_1$ to $P_1$. Consequently there is always a
+unique lift of the local sequence in this module, namely
+$(1,m_{11})R_1$, using the above identification on the difference line.
+The open question is whether this scalar is the diagonal integer one.
+
+\input{classfield_ranks}
+\input{three_descent}
+
+\paragraph{Varying the cubic field.}
+The companion \emph{Cubic fields that split a prescribed torsor
+and raise the rank of its Jacobian} starts from these four classes.
+For each fixed nonzero class it constructs line sections over cubic
+fields of either signature. The number of distinct fundamental
+discriminants up to $X$ in absolute value is
+$\gg X^{20/57}$ by its Theorem~21, using a uniform squarefree
+sieve for binary sextics and a count of ideals with a short
+element. In those fields the selected class dies and
+the differences of the three points generate an integral direct
+summand over the normal closure. To select the exact kernel,
+Theorem~22 allows a fixed square factor in the cubic discriminant.
+For $49379\mathrm{b}2$ total ramification at $7,127,109,31$,
+respectively, singles out each of Fisher's four lines. In
+particular $127$ selects the line identified here at $469$.
+The companion's Theorem~16 treats rank growth for every
+elliptic curve by using rational tangents.
+
+\appendix
+\section{Reproducing the calculations}\label{app:lean}
+
+From the repository's \path{python} directory run
+\texttt{python3 scripts/audit\_paper08.py --dry-run} with the project
+dependencies installed. The command recomputes the report, compares
+its bytes with \path{overconvergent_sczech_stark_heegner_audit.json}
+and checks the manifest. The following modules provide the computations.
+\begin{description}
+\item[\path{overconvergent_sczech.py}] Manin symbols, Farey solver,
+Tate series, definite integrals and reductions of the algebraic points.
+\item[\path{sczech_measures.py}] An independent path decomposition,
+the fixed-point test of Proposition~\ref{prop:residual} and integral
+masses for the constant units.
+\item[\path{sczech_cyclotomic.py}] The even symbols, all leading
+coefficients of Theorem~\ref{thm:branches} and the seven derivative
+enclosures of Corollary~\ref{cor:twist-vanishing}.
+\item[\path{stark_galois.py}] Exact computations in the cubic fields,
+the two trace and difference reductions at $D=321$ on the first
+curve, and the trace obstructions on the second.
+\item[\path{stark_recognition.py}] Signed Hensel lifts, subgroup
+indices, height bounds and the four lists of reduced forms.
+\end{description}
+
+In the paper directory \texttt{python3 -BO verify\_even\_diagonal.py}
+checks the residues of the Frobenius sums in
+Theorem~\ref{thm:even-diagonal} for both signs.
+Run \texttt{python3 -BO verify\_469.py}
+with \texttt{python-flint}. This separate calculation verifies the ideal
+reductions, square classes and finite group tests of
+Theorem~\ref{thm:sat469}. The standalone Lean script
+\path{lean/scripts/PrimitiveOrbit.lean} checks the coordinate maps,
+the fixed and negative lines, the unique lift in coordinates and
+the arithmetic of the multiplier and height bounds. Its input is
+the lattice description and the two congruences.
+
+For Section~\ref{sec:rank-six} run
+\texttt{python3 -BO primitive\_derivatives.py} with
+\texttt{python-flint} and \texttt{sympy}. The coefficients from
+\path{primitive_coefficients.py} use integer arithmetic throughout.
+For the twelve descents run
+\texttt{gp -fq -s 128M verify\_other\_fields.gp} in PARI/GP.
+This includes an independent check of the three upper bounds at $469$.
+Run \texttt{python3 -BO verify\_primitive\_lines.py} for the
+remaining divisibility tests on the differences and traces.
+The standalone script \path{lean/scripts/SelmerInvolution.lean}
+checks the characteristic-two dimension and image arguments,
+including the inverse-pair calculation for odd groups. The local
+conditions and the use of restriction and corestriction are proved
+in the text.
+
+For Section~\ref{sec:three} run
+\begin{verbatim}
+python3 -BO verify_even_trace.py
+gp -fq -s 512M verify_flex_descent.gp
+gp -fq -s 384M verify_cubic_flex.gp
+python3 -BO verify_plane469.py
+\end{verbatim}
+The two GP scripts check the rational and cubic descent bounds.
+The standalone script \path{lean/scripts/Plane469.lean} checks
+$34$ theorems, including the secant identities, the norm and trace
+calculation, the cubic point, the change to Fisher's model, a
+B\'ezout certificate for smoothness and the exceptional local
+tests. The descent of the curve, Hasse and Hensel arguments,
+Galois modules and duality are on paper.
+
+From \path{lean} run \texttt{lake build Paper8} and
+\texttt{lake env lean scripts/Audit.lean}. The two modules have
+$40$ source theorems and $124$ audited declarations, with no
+\texttt{sorryAx} or nonstandard axioms. The standalone scripts
+are separate. The package checks the trace, Farey and Atkin--Lehner
+identities, both charts, the six-term relations, sign determination,
+polynomial and square-class data, $34$ finite-field witnesses and
+the torsion obstruction. The arguments on measures, analytic values,
+class fields and Mordell--Weil groups are in the text.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\bibitem{BSPT} D.~Barrera Salazar, A.~Pacetti and G.~Tornar\'ia,
+\emph{On $2$-Selmer groups and quadratic twists of elliptic curves},
+\href{https://arxiv.org/abs/2001.02263}{arXiv:2001.02263}.
+\bibitem{BD2009} M.~Bertolini and H.~Darmon,
+\emph{The rationality of Stark--Heegner points over genus fields
+of real quadratic fields}, Ann.\ of Math.\ (2) \textbf{170} (2009), 343--369.
 
 \bibitem{Belabas1997}
 K.~Belabas, \emph{A fast algorithm to compute cubic fields}, Math.\ Comp.\ \textbf{66} (1997), no.~219, 1213--1237.
@@ -441,17 +1687,46 @@ K.~Belabas, M.~Bhargava, and C.~Pomerance, \emph{Error estimates for the Davenpo
 \bibitem{Darmon2001}
 H.~Darmon, \emph{Integration on $\mathcal{H}_p \times \mathcal{H}$ and arithmetic applications}, Ann.\ of Math.\ (2) \textbf{154} (2001), no.~3, 589--639.
 
+\bibitem{DarmonBook}
+H.~Darmon, \emph{Rational Points on Modular Elliptic Curves},
+CBMS Regional Conference Series in Mathematics \textbf{101}, AMS, 2004.
 \bibitem{DarmonPollack2006}
 H.~Darmon and R.~Pollack, \emph{Efficient calculation of Stark--Heegner points via overconvergent modular symbols}, Israel J.\ Math.\ \textbf{153} (2006), 319--354.
+
+\bibitem{DR17}
+H.~Darmon and V.~Rotger, \emph{Diagonal cycles and Euler systems II.
+The Birch and Swinnerton-Dyer conjecture for Hasse--Weil--Artin
+$L$-functions}, \href{https://web.mat.upc.edu/victor.rotger/docs/DR2.pdf}{J.\
+Amer.\ Math.\ Soc.\ \textbf{30} (2017), 601--672}.
 
 \bibitem{DarmonRotger2022}
 H.~Darmon and V.~Rotger, \emph{Stark--Heegner points and diagonal classes}, arXiv:2207.01310 (2022).
 
+\bibitem{GelbartShahidi}
+S.~Gelbart and F.~Shahidi, \emph{Boundedness of automorphic
+$L$-functions in vertical strips}, J.\ Amer.\ Math.\ Soc.\
+\textbf{14} (2001), 79--107.
 \bibitem{GreenbergStevens1993}
 R.~Greenberg and G.~Stevens, \emph{$p$-adic $L$-functions and $p$-adic periods of modular forms}, Invent.\ Math.\ \textbf{111} (1993), no.~2, 407--447.
+\bibitem{DPV} H.~Darmon, A.~Pozzi and J.~Vonk, \emph{Diagonal restrictions of $p$-adic Eisenstein families}, \href{https://doi.org/10.1007/s00208-020-02086-2}{Math.\ Ann.\ \textbf{379} (2021), 503--548}, Example~3.
 
+\bibitem{GrossZagier}
+B.~H.~Gross and D.~B.~Zagier, \emph{Heegner points and derivatives of $L$-series},
+Invent.\ Math.\ \textbf{84} (1986), 225--320.
+\bibitem{Kato}
+K.~Kato, \emph{$p$-adic Hodge theory and values of zeta functions of modular forms},
+\href{https://archive.numdam.org/item/AST_2004__295__117_0.pdf\#page=120}{Ast\'erisque \textbf{295} (2004), 117--290}.
+\bibitem{Kolyvagin}
+V.~A.~Kolyvagin, \emph{Euler systems}, in \emph{The Grothendieck Festschrift},
+vol.~II, Progr.\ Math.\ \textbf{87}, Birkh\"auser, 1990, 435--483.
 \bibitem{Kulkarni1991}
-R.~S.~Kulkarni, \emph{An arithmetic-geometric method in the study of the subgroups of the modular group}, Amer.\ J.\ Math.\ \textbf{113} (1991), no.~6, 1053--1133.
+R.~S.~Kulkarni, \emph{An arithmetic-geometric method in the study of the subgroups
+of the modular group}, Amer.\ J.\ Math.\ \textbf{113} (1991), 1053--1133.
+\bibitem{PollackTables}
+R.~Pollack, \href{https://math.bu.edu/people/rpollack/Data/data.html}{\emph{Tables of Iwasawa invariants of elliptic curves}}.
+\bibitem{Rohrlich}
+D.~E.~Rohrlich, \emph{On $L$-functions of elliptic curves and cyclotomic towers},
+Invent.\ Math.\ \textbf{75} (1984), 409--423.
 
 \bibitem{MTT1986}
 B.~Mazur, J.~Tate, and J.~Teitelbaum, \emph{On $p$-adic analogues of the conjectures of Birch and Swinnerton-Dyer}, Invent.\ Math.\ \textbf{84} (1986), no.~1, 1--48.
@@ -461,19 +1736,28 @@ R.~Pollack and G.~Stevens, \emph{Overconvergent modular symbols and $p$-adic $L$
 
 \bibitem{SilvermanAEC}
 J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics \textbf{106}, Springer, 2009.
-
-\bibitem{Wong1999}
-S.~Wong, \emph{Elliptic curves and class number divisibility}, Int.\ Math.\ Res.\ Not.\ (1999), no.~12, 661--672.
-
-\bibitem{Paper02}
-Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, \emph{Holomorphic Elliptic-Unit Reciprocity Symbols, Global Extremality, and Modular Rigidity}, Paper~02 (\texttt{../02-holomorphic-elliptic-reciprocity/}).
-
-\bibitem{Paper03}
-Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, \emph{Universal Bianchi Sczech $1$-Cocycles, Gaussian Integrality, and Fast Abelianization of Arithmetic Link Groups}, Paper~03 (\texttt{../03-universal-bianchi-sczech-cocycles/}).
-
-\bibitem{Paper07}
-Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3, \emph{Global Extremality for Gaussian Elliptic Reciprocity and the Modular-Curve Sczech Cocycle Tower}, Paper~07 (\texttt{../07-modular-curve-reciprocity-tower/}).
-
+\bibitem{FisherTables} T.~Fisher,
+\href{https://www.dpmms.cam.ac.uk/~taf1000/g1data/order3.html}{\emph{Elements
+of order 3 in the Tate--Shafarevich group}}, table of
+\href{https://www.dpmms.cam.ac.uk/~taf1000/g1data/sha3eqns.40000-49999}{conductors
+40000--49999}, entry $49379\mathrm{b}2$.
+\bibitem{MilneADT} J.~S.~Milne, \emph{Arithmetic Duality Theorems},
+\href{https://www.jmilne.org/math/Books/ADTnot.pdf}{second edition}, 2006.
+\bibitem{SchaeferStoll} E.~F.~Schaefer and M.~Stoll,
+\emph{How to do a $p$-descent on an elliptic curve},
+\href{https://doi.org/10.1090/S0002-9947-03-03366-X}{Trans.\ Amer.\ Math.\ Soc.\
+\textbf{356} (2004), 1209--1231}. We use the numbering of the
+\href{https://www.mathe2.uni-bayreuth.de/stoll/papers/p-descent-long.pdf}{long version}.
+\bibitem{SteinWuthrich} W.~Stein and C.~Wuthrich,
+\emph{Algorithms for the arithmetic of elliptic curves using Iwasawa theory},
+\href{https://doi.org/10.1090/S0025-5718-2012-02649-4}{Math.\ Comp.\ \textbf{82} (2013), 1757--1792}.
+\bibitem{VW} T.~Vavasour and C.~Wuthrich,
+\emph{Mordell--Weil groups as Galois modules},
+\href{https://arxiv.org/abs/2306.13365}{arXiv:2306.13365}.
+\bibitem{Paper02} Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by
+OpenAI GPT Astra 6.3, \emph{Elliptic Reciprocity Symbols, Modular Curve Generators and Eisenstein Extremality}, Paper~02 (2026).
+\bibitem{Paper03} Same authors, \emph{Linking Numbers from Holonomy and Integral Sczech Characters}, Paper~03 (2026).
+\bibitem{Paper07} Same authors, \emph{Elliptic Sczech Cocycles on Modular Curves and Sharp Gaussian Reciprocity Bounds}, Paper~07 (2026).
 \end{thebibliography}
-
+\endgroup
 \end{document}

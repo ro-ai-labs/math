@@ -1,0 +1,128 @@
+\section{Detecting two independent classes at one prime}
+\label{sec:rank-saturation}
+
+The height argument gives no test on a specified small twist.
+A ramified prime can do more. It can certify that the two classes
+from the cover generate a subgroup saturated at two in the
+Mordell--Weil group modulo torsion. This means that whenever
+twice a class belongs to the subgroup, so does the class itself.
+
+Let $f=f^*$ be separable of degree $2g+1$ with $g\ge2$,
+$f(0)\ne0$, and suppose $h(x)=f(x)/(x+1)$ is irreducible
+over $\Q$. Write $H(t)=h(t^2)$ and let $S$ contain the primes
+dividing $2f(0)f(1)\operatorname{disc}(f)$. Here $f(1)\ne0$,
+since the reciprocity identity would otherwise give $f'(1)=0$.
+Take $S$ finite. For $t\in\Q^\times$ with $f(t^2)=n v^2\ne0$
+and $n$ signed squarefree, define points on $C_n$ by
+\[
+      P_1=(t^2,v),\qquad P_2=(t^{-2},v/t^{2g+1}).
+\]
+Write $D_i=[P_i-\infty]$. These are the undoubled classes, using
+the rational branch point at infinity.
+
+\begin{theorem}\label{thm:rank-saturation}
+If some $p\notin S$ has $v_p(H(t))$ odd, the images of $D_1,D_2$
+in $J_{C_n}(\Q)$ modulo torsion are independent and generate
+a subgroup saturated at two. Such a prime exists for all but
+finitely many $t$.
+\end{theorem}
+
+\begin{proof}
+At such a prime $t$ is a unit. Positive valuation of $t$ gives
+a unit value of $H$, and negative valuation gives
+$4g v_p(t)$. The residue $u=t^2\bmod p$ is a root of $h$,
+distinct from $-1$ by separability and from $1$ by the choice
+of $S$. Its inverse is another root, distinct from $u$.
+Thus $v_p(f(t^2))$ is odd and $p\mid n$.
+
+The curve $C$ has good reduction at $p$ by the odd-degree
+equation with unit leading coefficient and simple roots.
+Transport a rational class on $J_{C_n}$ to $J_C$ over
+$\Q_p(\sqrt n)$ and reduce it. The resulting homomorphism
+\[
+              J_{C_n}(\Q)\longrightarrow J_C(\mathbb F_p)[2]
+\]
+lands in the indicated two-torsion because quadratic conjugation
+acts by negation on the transported class and trivially on the
+residue field of this ramified extension. Here we use good
+reduction of the Jacobian and compatibility of the Abel--Jacobi
+map with reduction, by the relative degree-zero Picard scheme
+of the smooth proper curve. The transported ordinates vanish
+on reduction since their squares have positive valuation.
+Consequently $D_1,D_2$ and $T=[(-1,0)-\infty]$ reduce to the
+branch classes at $u,u^{-1},-1$, respectively.
+
+Over an algebraic closure, in either characteristic here, the
+$2g+1$ finite branch classes have order two and their only
+relation over $\mathbb F_2$ is the sum of all of them. Indeed
+$x-\alpha$ gives the doubling relation at a root $\alpha$, and
+the ordinate gives the sum relation. Any further relation would
+give a nonconstant function with pole only at infinity of order
+at most $2g$ and simple zeros at a nonempty proper subset of the
+branch points. Such a function is a polynomial in $x$ since the
+ordinate has pole order $2g+1$, and hence has even orders there.
+These classes account for all $2^{2g}$ geometric two-torsion
+points. In characteristic zero every class has a unique subset
+representative omitting the rational root $-1$, by complementation.
+Irreducibility of $h$ therefore gives
+$J_{C_n}(\Q)[2]=\langle T\rangle$.
+
+The three reductions are independent since $3<2g+1$. The map
+kills doubles, so $D_1,D_2,T$ are independent modulo twice the
+rational group. The torsion subgroup contributes just one
+dimension modulo two, generated there by $T$. Thus $D_1,D_2$
+are independent modulo two in the free quotient. This gives
+both independence and saturation at two, by Smith normal form.
+
+Finally, if no such prime exists, $H(t)=D z^2$ for a signed
+squarefree $D$ supported on $S$ and $z\in\Q$. There are finitely
+many such $D$. Each of these curves has genus $2g-1\ge3$ since
+$H$ is separable of degree $4g$. Faltings' theorem gives only
+finitely many $t$ in total.
+\end{proof}
+
+In particular the lower bound of Corollary~\ref{cor:palindromic}
+with irreducible $h$ persists with this saturation condition.
+Each exceptional $t$ accounts for at most one $n$. The one-prime
+test itself uses neither Faltings' theorem nor the sieve.
+
+\subsection{The example at 37}
+For $(a,b,c)=(4,1,1)$ take $S=\{2,3,73\}$. With $t=2$,
+\[
+   H(2)=888=2^3\cdot3\cdot37,\qquad
+   f(4)=4440=1110\cdot 2^2.
+\]
+On $1110y^2=f(x)$ the points $(4,2)$ and $(1/4,1/16)$ give
+independent classes modulo torsion, saturated at two. Indeed the
+five roots modulo $37$ are $4,23,28,29,36$, and the three classes
+reduce at $4,28,36$.
+
+In fact for this example the test works for every representation
+with $m=2$ and $n>3$. Write $t=A/B$ in lowest terms and put
+$H_0=B^8H(A/B)$. Then
+\[
+             (A^2+B^2)H_0=4n.
+\]
+A prime outside $S$ dividing $H_0$ occurs to exponent one and
+does not divide $B$. If there is none then
+$H_0\le 8\cdot3\cdot73$. On the other hand
+$H_0\ge2\max(|A|,|B|)^8$, since
+$4-3x+4x^2-3x^3+4x^4\ge4-3x+x^2\ge2$ for $0\le x\le1$,
+where $x$ is the square of the smaller absolute coordinate
+divided by the square of the larger one. Hence the maximum is
+at most two. If it is two, primitivity gives $H_0=888$, already
+handled. The pairs with maximum one give only $n=1,3$.
+
+The script \path{verify_twist_counts.py} checks both rational points,
+the five roots and independence of the three subsets modulo
+complementation. It enumerates the primitive pairs of maximum
+at most two. The reduction homomorphism and the passage to the
+free quotient are justified in the proof above.
+
+For the complementary result at all primes see \emph{Primitive
+specialization in quadratic twist families}, Section~6.
+There the two classes extend to a basis modulo torsion outside
+finitely many parameters with $m\le(2|n|)^K$ for each fixed $K$,
+even when $h$ is reducible. That argument uses curves parametrizing
+division points and gives no explicit list of exceptional parameters.
+The test at $37$ above certifies the indicated twist directly at two.

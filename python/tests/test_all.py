@@ -1168,7 +1168,7 @@ class TestEcdlpBarriers(unittest.TestCase):
 
     def test_v310_universal_g2star_sczech_cocycle_arbitrary_curves(self):
         """Verify the universal G_2*-corrected Sczech 1-cocycle theorem (Paper 3) across
-        D=-7 (h=1), D=-15 (h=2), and non-CM tau=0.2+1.3i on generic, exceptional, and (0,0) rows."""
+        D=-7 (h=1), D=-15 (h=2), and non-CM tau=sqrt(2)/7+1.3i on generic, exceptional, and (0,0) rows."""
         import mpmath as mp
 
         mp.mp.dps = 40
@@ -1298,7 +1298,7 @@ class TestEcdlpBarriers(unittest.TestCase):
                         max_err = max(max_err, float(abs(lhs - rhs)))
             return max_err
 
-        # D = -7 (h = 1), D = -15 (h = 2), non-CM tau = 0.2 + 1.3i
+        # D = -7 (h = 1), D = -15 (h = 2), non-CM tau = sqrt(2)/7 + 1.3i
         t7 = (1 + 1j * mp.sqrt(7)) / 2
         e7 = check_curve(t7, [((1, t7), (0, 1)), ((0, -1), (1, 0)), ((1, 1), (t7, 1 + t7))])
         self.assertLess(e7, 1e-32)
@@ -1307,7 +1307,7 @@ class TestEcdlpBarriers(unittest.TestCase):
         e15 = check_curve(t15, [((1, t15), (0, 1)), ((0, -1), (1, 0)), ((1, 1), (1, 2))])
         self.assertLess(e15, 1e-32)
 
-        tnc = mp.mpc("0.2", "1.3")
+        tnc = mp.mpc(mp.sqrt(2) / 7, "1.3")
         enc = check_curve(tnc, [((1, 2), (0, 1)), ((0, -1), (1, 0)), ((2, 1), (1, 1))])
         self.assertLess(enc, 1e-32)
 
@@ -1334,6 +1334,7 @@ class TestEcdlpBarriers(unittest.TestCase):
             O7_I,
             certify_6_2_2_schreier_theorem,
             certify_gaussian_imaginary_branch_and_unipotent,
+            certify_link_transversals,
             certify_o7_cusp_boundary_ranks,
             certify_o7_schreier_theorems,
             eval_k_neg4_imaginary_cocycle,
@@ -1343,7 +1344,9 @@ class TestEcdlpBarriers(unittest.TestCase):
             gaussian_unipotent_shift_matrix,
             link_6_2_2_linking_numbers,
             link_6_2_2_linking_numbers_detailed,
+            link_6_2_2_linking_numbers_direct,
             link_6_3_2_linking_numbers,
+            link_6_3_2_linking_numbers_direct,
             m7_inv,
             m7_mod8,
             m7_mul,
@@ -1388,7 +1391,28 @@ class TestEcdlpBarriers(unittest.TestCase):
         self.assertEqual(o7_cert["link_6_3_2_conjugation_fails"], 0)
         self.assertEqual(o7_cert["link_6_3_2_phi_X_on_X4_Y2"], [4, 0])
 
+        self.assertEqual(o7_cert["exact_ideal_classes"], 8)
+        self.assertEqual(o7_cert["admissible_rep_values"], {"(0,0)": 54, "(0,2)": 8, "(2,1)": 2})
+
         cusp7 = certify_o7_cusp_boundary_ranks()
+        self.assertEqual(cusp7["unit_pivots"], 271)
+        self.assertEqual(cusp7["abelianization_rank_bound"], 18)
+        self.assertEqual(cusp7["smith_factors"], [1] * 6 + [2] + [4] * 11)
+        self.assertEqual(cusp7["normalized_smith_factors"], [1] * 12 + [2] * 4 + [4] * 2)
+        self.assertEqual(cusp7["smith_factors_with_phi_x"], [1] * 6 + [2] * 2 + [4] * 10)
+        self.assertEqual(cusp7["cusp_table"]["orbit_size"], 36)
+        self.assertEqual(cusp7["cusp_table"]["two_term_supports_excluded"], 630)
+        eisenstein = certify_6_2_2_schreier_theorem()
+        self.assertEqual(eisenstein["link_6_2_2_conjugation_fails"], 0)
+        self.assertEqual(eisenstein["link_6_2_2_phi_X_on_X6_Y2"], [6, 0])
+        self.assertEqual(eisenstein["cusp_table"]["orbit_size"], 90)
+        self.assertEqual(eisenstein["cusp_table"]["three_term_supports_excluded"], 117480)
+        self.assertEqual(eisenstein["cusp_table"]["smith_factors"], [1] * 12 + [2] * 8)
+        tables = certify_link_transversals()
+        for link, count, ell in [("link_6_2_2", 30, 3), ("link_6_3_2", 48, 2)]:
+            self.assertEqual(tables[link]["normal_forms"], count)
+            self.assertEqual(tables[link]["edges_checked"], 2 * count)
+            self.assertEqual(tables[link]["preferred_longitudes"], [[0, ell], [ell, 0]])
         self.assertEqual(cusp7["num_cusps"], 18)
         self.assertEqual(cusp7["cusp_boundary_rank"], 18)
         self.assertEqual(cusp7["full_h1_rank_on_schreier"], 18)
@@ -1406,6 +1430,7 @@ class TestEcdlpBarriers(unittest.TestCase):
                 M = emat_mul(M, g)
                 exps[idx] += sgn
             lks, _m, stats = link_6_2_2_linking_numbers_detailed(M)
+            self.assertEqual(link_6_2_2_linking_numbers_direct(M)[0], lks)
             self.assertEqual(lks, tuple(exps))
             self.assertEqual(stats["core_divisions"] + stats["gcd_divisions"], stats["total_divisions"])
 
@@ -1418,6 +1443,7 @@ class TestEcdlpBarriers(unittest.TestCase):
                 M = m7_mul(M, g)
                 exps[idx] += sgn
             lks, _m, _divs = link_6_3_2_linking_numbers(M)
+            self.assertEqual(link_6_3_2_linking_numbers_direct(M)[0], lks)
             self.assertEqual(lks, tuple(exps))
 
         # 5. Gaussian imaginary branch & universal unipotent quasi-periodicity
@@ -1453,6 +1479,7 @@ class TestEcdlpBarriers(unittest.TestCase):
             build_o7_branch_orbit_sczech_basis,
             build_zi_bianchi_complex,
             build_zi_orbit_averaged_sczech_basis,
+            certify_joint_hecke_eigenspaces,
             certify_zi_central_involution_parity,
             count_ec_trace_o7_general,
             direct_h2_hecke_o7,
@@ -1467,6 +1494,7 @@ class TestEcdlpBarriers(unittest.TestCase):
         self.assertEqual(cup7["rk_total"], 21)
         self.assertEqual(cup7["cusp_hit"], 4)
         self.assertNotEqual(cup7["exact_det"], 0)
+        self.assertEqual(cup7["lattices"]["saturated_characters"]["total"], [1]*21)
         h7_3 = direct_h2_hecke_o7(cx7, (3, 0), eval7, cup7)
         self.assertEqual(h7_3["eisenstein_mult"], 17)
         self.assertEqual(h7_3["cuspidal_eigs"], {"-2": 4})
@@ -1488,8 +1516,12 @@ class TestEcdlpBarriers(unittest.TestCase):
         self.assertNotEqual(cup11["exact_det"], 0)
         ec_f1 = ((1, 0), (1, -1), (0, 0), (1, 0), (1, 0))
         ec_f2 = ((0, 1), (0, 0), (0, 1), (0, -1), (1, -1))
+        sat = cup11["lattices"]["saturated_characters"]
+        self.assertEqual(sat["cuspidal"], [1]*4 + [2, 2])
+        self.assertEqual(sat["boundary"], [1]*17)
+        matrices, records = [], []
         for pi in ((1, -2), (3, 0), (3, -2)):
-            hr = direct_h2_hecke_o7(cx11, pi, eval11, cup11)
+            hr = direct_h2_hecke_o7(cx11, pi, eval11, cup11, matrices=matrices)
             self.assertEqual(hr["rem_deg"], 0)
             self.assertEqual(hr["eisenstein_mult"], 17)
             t1 = count_ec_trace_o7_general(*ec_f1, pi)
@@ -1498,6 +1530,19 @@ class TestEcdlpBarriers(unittest.TestCase):
             exp[str(t1)] = exp.get(str(t1), 0) + 4
             exp[str(t2)] = exp.get(str(t2), 0) + 2
             self.assertEqual(hr["cuspidal_eigs"], exp)
+            hr.update(ec_trace_f1_dim4=t1, ec_trace_f2_dim2=t2)
+            records.append(hr)
+        joint = certify_joint_hecke_eigenspaces(matrices, records, cup11)
+        self.assertEqual(sorted(joint["dimensions"].values()), [2, 4, 17])
+        self.assertEqual(joint["integral"]["joint_quotient"], [3]*5)
+        self.assertEqual(joint["integral"]["boundary_cusp_quotient"], [3]*4)
+        self.assertEqual(joint["integral"]["cuspidal_quotient"], [3])
+        self.assertEqual(set(joint["integral"]["projector_denominators"].values()), {3})
+        with self.assertRaises(ValueError):
+            direct_h2_hecke_o7(cx11, (1, 2), eval11, cup11)
+        matrices[-1][0][0] += 1
+        with self.assertRaises(AssertionError):
+            certify_joint_hecke_eigenspaces(matrices, records, cup11)
 
         # 4. Z[i] inert level 3 (N=9): bdry=10/11 (-1 drop), cusp_hit=3/5 = 100% of L=+1 (3/3 vs 0/2)!
         cx_z3 = build_zi_bianchi_complex((3, 0))
@@ -1513,11 +1558,32 @@ class TestEcdlpBarriers(unittest.TestCase):
 
     def test_31_borromean_exact_q_massey_and_g2_parity(self):
         """Paper 4: Exact Q Borromean Rings (6_2^3) unimodular triple Massey basis (det = +1)
-        and exact G_2 = PSL_2(Z[i]/(2)) character certification (chi_L = -6, <V_6, V_6> = 2)."""
+        and exact G_2 = SL_2(Z[i]/(2)) character certification (chi_L = -6, <V_6, V_6> = 2)."""
         from ecdlp_barriers.bianchi_cup_products import (
+            certify_base_cup_tables,
             certify_borromean_triple_massey_exact_q,
             certify_g2_character_v6_zi,
         )
+
+        from ecdlp_barriers.bianchi_cup_boundary import certify_boundary_formula
+        from ecdlp_barriers.bianchi_cup_lattices import integral_cup_lattices
+
+        base = certify_base_cup_tables()
+        boundary = certify_boundary_formula(base)
+        for key, rank in (("zi", 20), ("zw", 18), ("o7", 35)):
+            self.assertEqual(abs(base[key]["cup_minor_det"]), 1)
+            self.assertEqual(boundary[key]["squarefree"]["rank"], rank)
+        self.assertEqual(boundary["o7"]["primes"][2]["torsion_smith"], [2] + [8]*8)
+
+        # Residual nonunit relation rows give the primitive cycle (-2,1).
+        # Half of (-2,1)·(2,16) is 6. Saturating the two inputs divides by 6.
+        toy = integral_cup_lattices(3, [{2: 2}, {2: 4}], [[2, 0, 0], [0, 3, 0]],
+                                    [[2, 16]], [[0]])
+        self.assertEqual(toy["unit_pivots"], 0)
+        self.assertEqual(toy["chosen_characters"]["cuspidal"], [6])
+        self.assertEqual(toy["saturated_characters"]["cuspidal"], [1])
+        with self.assertRaises(AssertionError):
+            integral_cup_lattices(2, [{}], [[1, 0], [0, 1]], [[1]], [[0]])
 
         br = certify_borromean_triple_massey_exact_q()
         self.assertEqual(br["index_in_psl2_zi"], 24)
@@ -1557,9 +1623,9 @@ class TestEcdlpBarriers(unittest.TestCase):
         self.assertEqual([c["exact_order"] for c in mw["hit_curves_torsion"]], [3, 9])
 
         ir3 = certify_two_prime_abs_irreducibility(3, "-1-2i", 1, 5, "-1+2i", 0, 5)
-        self.assertTrue(ir3["absolutely_irreducible_over_Fq_bar"])
+        self.assertTrue(ir3["two_prime_criterion_satisfied"])
         ir5 = certify_two_prime_abs_irreducibility(5, "3+2i", 3, 13, "3-2i", 4, 13)
-        self.assertTrue(ir5["absolutely_irreducible_over_Fq_bar"])
+        self.assertTrue(ir5["two_prime_criterion_satisfied"])
 
         L_vals = certify_all_bianchi_central_L_values(M=800)
         self.assertEqual(len(L_vals), 12)
@@ -1570,12 +1636,28 @@ class TestEcdlpBarriers(unittest.TestCase):
         self.assertEqual(len(missed_v3), 3)
         self.assertTrue(all(x["root_number_eps"] == -1 and x["L_E_K_1"] == 0.0 for x in missed_v3))
 
+    def test_33_paper5_scalar_action_requires_more_than_multiplicity(self):
+        from ecdlp_barriers.bianchi_torsion_and_lvalues import (
+            _scalar_on_boundary_kernel,
+            charpoly_fq_berkowitz,
+            factor_linear_fq,
+        )
+
+        # Row coordinates: the boundary map is projection onto coordinate 0.
+        # Both matrices have only the root 1, but only the first is scalar
+        # on the kernel. Transposing the first would also break this check.
+        B = [[1], [0], [0]]
+        scalar = [[1, 1, 0], [0, 1, 0], [0, 0, 1]]
+        jordan = [[1, 0, 0], [0, 1, 1], [0, 0, 1]]
+        for X, expected in [(scalar, 1), (jordan, None)]:
+            roots, rem = factor_linear_fq(charpoly_fq_berkowitz(X, 3), 3)
+            self.assertEqual((roots, rem), ({1: 3}, [1]))
+            self.assertEqual(_scalar_on_boundary_kernel(X, B, 3, roots), expected)
+
     def test_33_paper5_torsion_surjection_and_mod_q_bar_hecke(self):
         """Paper 5: Live exact mod-q torsion surjection & direct bar-resolution Berkowitz
         Hecke extraction on Z[i] 4+i (q=3: 16/16 non-Eisenstein matching E_{4+i} mod 3) and
-        O_{-7} 1+2*tau_7 (q=5: 24/24 Eisenstein torsion control), plus certified JSON integrity."""
-        import json
-        import pathlib
+        O_{-7} 1+2*tau_7 (q=5: 24/24 Eisenstein torsion control)."""
         from ecdlp_barriers.bianchi_torsion_and_lvalues import (
             certify_torsion_cup_surjection,
             extract_mod_q_bar_hecke_spectrum,
@@ -1588,6 +1670,8 @@ class TestEcdlpBarriers(unittest.TestCase):
         h4 = extract_mod_q_bar_hecke_spectrum("zi", (4, 1), 3, [("-1+2i", (-1, 2)), ("-1-2i", (-1, -2))])
         self.assertEqual(h4["hecke_spectra"][0]["charpoly_roots_mod_q"], {"0": 11, "1": 5})
         self.assertEqual(h4["hecke_spectra"][1]["charpoly_roots_mod_q"], {"0": 11, "2": 5})
+        self.assertEqual(h4["boundary_rank"], 11)
+        self.assertEqual(h4["interior_dimension"], 5)
 
         # 2. O_{-7} 1+2*tau_7 at q = 5: 24/24 surjection + Eisenstein 5-torsion control
         t11 = certify_torsion_cup_surjection("o7", (1, 2), [5])
@@ -1595,13 +1679,87 @@ class TestEcdlpBarriers(unittest.TestCase):
         h11 = extract_mod_q_bar_hecke_spectrum("o7", (1, 2), 5, [("1-2t", (1, -2))])
         self.assertEqual(h11["hecke_spectra"][0]["charpoly_roots_mod_q"], {"1": 4, "2": 2, "3": 18})
 
-        # 3. Verify certified Paper 5 JSON contains acuspidal 5+2i mod 3 & 6+i mod 5 irreducibility certificates
+    def test_33_paper5_integral_cups_local_algebras_and_images(self):
+        import json
+        import pathlib
+        from ecdlp_barriers.bianchi_torsion_and_lvalues import certify_gaussian_image
+        from ecdlp_barriers.bianchi_torsion_lattices import integral_torsion_cups
+        from flint import nmod_mat
+
         audit_p = pathlib.Path(__file__).resolve().parents[1] / "results" / "bianchi_torsion_and_lvalues_audit.json"
-        if audit_p.exists():
-            aud = json.loads(audit_p.read_text(encoding="utf-8"))
-            self.assertEqual(aud["schema_version"], "3.3.0")
-            self.assertTrue(aud["abs_irreducibility_certificates"]["Z_i_5plus2i_mod3"]["absolutely_irreducible_over_Fq_bar"])
-            self.assertTrue(aud["abs_irreducibility_certificates"]["Z_i_6plusi_mod5"]["absolutely_irreducible_over_Fq_bar"])
+        aud = json.loads(audit_p.read_text(encoding="utf-8"))
+        self.assertEqual(aud["schema_version"], "4.0.0")
+        # A commutator equal to a square. The alternating cochain
+        # vanishes mod two but the integral cup generates Z/2.
+        cx = {"gens": [0, 1, 2], "tori": [],
+              "rels": [[(0, 1), (1, 1), (0, -1), (1, -1), (2, -1), (2, -1)]]}
+        cup = integral_torsion_cups(cx, [[1, 0, 0], [0, 1, 0]])
+        self.assertEqual(cup["cup_rank"], 0)
+        self.assertEqual(cup["torsion_smith"], [2])
+        self.assertEqual(cup["chosen_characters"]["torsion_in_image"], [2])
+        rows = aud["torsion_cohomology_census"]
+        self.assertEqual([r["integral"]["combination_order"] for r in rows[:4]], [3, 3, 3, 15])
+        for i, prime, ranks in [(2, "5", (6, 3, 0, 0)), (3, "3", (5, 3, 1, 0)),
+                                (4, "2", (21, 0, 2, 2)), (6, "3", (9, 0, 0, 1))]:
+            layers = rows[i]["moduli"][prime]["layers"]["saturated_characters"]
+            self.assertEqual(tuple(layers[k] for k in (
+                "free_rank", "torsion_from_integral_torsion",
+                "torsion_from_divisible_free_part", "invisible_torsion")), ranks)
+        self.assertEqual(rows[4]["moduli"]["3"]["dim_H1_tors_Fq"], 0)
+        jordan = aud["norm_eleven_mod_three"]["hecke_spectra"][0]
+        self.assertEqual(jordan["interior_ranks_after_degree_shift"], [1, 0])
+        bounds = aud["conditional_central_bounds"]
+        self.assertEqual([b["conditional_analytic_rank"] for b in bounds], [0]*5 + [1]*3 + [0]*4)
+        for b in bounds:
+            self.assertGreater(b["wrong_sign_gap_numerators"][0], 0)
+            lo, hi = b["value_or_derivative_numerators"]
+            self.assertEqual(hi - lo, 1)
+            self.assertGreater(lo, 0)
+            witness = b["modularity_witness_mod_5"]
+            self.assertIn(witness["discriminant_mod_5"], (2, 3))
+            self.assertNotEqual(witness["inertia_ord_minimal_discriminant"] % 5, 0)
+        systems = {tuple(s["level"]): s for s in aud["mod_q_bar_hecke_spectra"] if s["ring"] == "zi"}
+        # A rank-one projection gives a short, independent certificate of the
+        # local algebra. Use all rows/columns to avoid choosing a normalization.
+        for level, col_rank in [((4, 1), 4), ((5, 2), 6), ((6, 1), 5)]:
+            spec = systems[level]
+            q, w = spec["modulus_q"], spec["interior_dimension"]
+            aux = spec["auxiliary"]
+            U, V, L, D = [nmod_mat(aux["interior_matrices"][name], q)
+                          for name in ("T_1", "T_i", "lower", "dyadic")]
+            identity = nmod_mat([[int(i == j) for j in range(w)] for i in range(w)], q)
+            P = (identity + U) * (identity - V)
+            self.assertEqual(P.rank(), 1)
+            right = (identity, L, L*U, L*D, L*D*U, L*D*D)[:w]
+            left = (identity, L, D, U*L, L*D, D*D)[:col_rank]
+            self.assertEqual(nmod_mat([r for b in right for r in (P*b).tolist()], q).rank(), w)
+            cols = [r for a in left for r in (a*P).transpose().tolist()]
+            self.assertEqual(nmod_mat(cols, q).rank(), col_rank)
+            self.assertEqual(aux["generated_algebra_dimension"], w*col_rank + int(w != col_rank))
+        for level, q, dim, values, key in [
+            ((5, 2), 3, 6, [0, 1, 1, 1, 0, 2, 1, 1], "Z_i_5plus2i_mod3"),
+            ((6, 1), 5, 5, [3, 4, 4, 3, 4], "Z_i_6plusi_mod5"),
+        ]:
+            spec = systems[level]
+            aux = spec["auxiliary"]
+            self.assertEqual(aux["commutant_dimension"], 1)
+            self.assertEqual(aux["unit_fixed_dimension"], 1)
+            self.assertEqual(aux["generated_algebra_dimension"], dim**2)
+            image = certify_gaussian_image(spec)
+            self.assertEqual(image, aud["gaussian_image_certificates"][0 if q == 3 else 1])
+            self.assertEqual(image["image_order"], (q*q-1)*(q*q-q))
+            self.assertEqual(spec["modulus_q"], q)
+            self.assertEqual(spec["boundary_rank"], 11)
+            self.assertEqual(spec["interior_dimension"], dim)
+            self.assertEqual(spec["joint_eigenspace_dimension"], dim)
+            self.assertEqual(spec["interior_deck_sign_dimensions"],
+                             {"++": dim - 3, "+-": 1, "-+": 1, "--": 1})
+            ops = spec["hecke_spectra"]
+            self.assertTrue(all(x["boundary_action_is_eisenstein"] for x in ops))
+            self.assertEqual([x["interior_scalar_mod_q"] for x in ops], values)
+            test = aud["two_prime_tests"][key]
+            self.assertTrue(test["two_prime_criterion_satisfied"])
+            self.assertIn("entire group", test["hypothesis"])
 
     def test_34_paper2_modular_cusp_series_and_x1_n5_obstruction(self):
         """Paper 2 Theorem 4.3: Independent exact integer formal-series verification for

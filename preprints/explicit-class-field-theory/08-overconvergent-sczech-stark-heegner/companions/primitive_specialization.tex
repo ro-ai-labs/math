@@ -1,0 +1,1010 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\tors}{\mathrm{tors}}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Hom}{Hom}
+\title{Primitive specialization in quadratic twist families}
+\author{A companion to Paper 08\\
+\small Mihai Cvasnievschi, project director\\
+\small Mathematical derivation and verification assisted by OpenAI models}
+\date{Research draft, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A/\Q$ be an abelian variety and twist it by the function
+defining a hyperelliptic double cover of genus at least two.
+When does a primitive system of sections specialize to a direct
+summand of the free Mordell--Weil group? Up to $O_\epsilon(B^\epsilon)$
+exceptions among rational parameters of height at most $B$, every
+failure comes from division by two on a finite list of covers of the
+line of degrees two and four. The exceptional count either has leading
+term $cB$, has leading term $c\sqrt B$, or is $O_\epsilon(B^\epsilon)$
+for every $\epsilon>0$. We give examples of both positive powers.
+We count specializations with any prescribed kernel modulo any
+fixed integer. A fixed order greater than one can recur infinitely
+often in the saturation quotient only if it is two, or if the
+genus is two and the order is three or four.
+Examples realize both extra cases on elliptic covers. In one
+family the number of exceptions at three is asymptotic to an
+explicit constant times $\log B$.
+For a pair of sections from any separable reciprocal polynomial of
+odd degree at least five the exceptional count is subpolynomial. With a fixed
+power bound on the square part relative to the twist, this pair
+extends to a basis modulo torsion outside finitely many parameters.
+No bound on irreducible factor degrees is needed.
+\end{abstract}
+
+\section{Independence and divisibility}
+
+Two independent points on a Jacobian can generate a subgroup
+of large index in its saturation. The distinction matters if one
+wants to extend the points to a basis, or to compute a regulator
+on their rational span. We study this question as the quadratic
+field of definition varies.
+
+Let $C$ be the smooth projective curve $y^2=f(t)$ of genus
+$g\ge2$, where $f\in\Z[t]$ is separable of degree $2g+1$ or
+$2g+2$. Write $\iota$ for its involution. Let $A/\Q$ be an
+abelian variety, and let $A^{(u)}$ denote the quadratic twist
+by $u$ acting via negation. Write $M_{\rm free}=M/M_{\tors}$.
+The generic lattice is
+\[
+  \G=A^{(f(t))}(\Q(t))_{\rm free}
+    =\frac{\{F:C\to A\text{ over }\Q:\ F\circ\iota=-F\}}
+           {A[2](\Q)}.
+\]
+Indeed quadratic descent gives the maps and properness extends
+them over $C$. A torsion map is constant. The map $F\mapsto F_*$
+to $\Hom_{\Q}(J_C,A)$ has precisely these constants as kernel
+and contains $2\Hom_{\Q}(J_C,A)$ in its image, by applying a
+homomorphism to $[T-\iota(T)]$. We work with the actual lattice
+$\G$, since taking only these doubled sections can introduce
+an index at two.
+
+Fix a saturated sublattice $\Lambda\subseteq\G$ of rank $r$,
+possibly $\G$ itself. Saturated means that the quotient is
+torsion-free. For $t=a/b\in\Q$ in lowest terms with $f(t)\ne0$,
+write $H(t)=\max(|a|,|b|)$, $h(t)=\log H(t)$, and
+\[
+    d=2g+2,\qquad P(a,b)=b^df(a/b)=n m^2,
+    \qquad n\text{ signed squarefree},\quad m\ge1.
+\]
+Evaluation at $T=(t,\sqrt{f(t)})$ gives
+\[
+                 \Lambda\longrightarrow A^{(n)}(\Q)_{\rm free}
+\]
+up to simultaneous sign. Let $\mathcal E$ consist of parameters
+where this map fails to be injective with saturated image.
+Equivalently, a basis of $\Lambda$ fails to extend to a basis
+of the target. Write $E(B)=\#\{t\in\mathcal E:H(t)\le B\}$.
+
+\begin{theorem}\label{thm:main}
+There is a finite list of rational maps $\PP^1\to\PP^1$ over
+$\Q$, each of degree two or four, such that outside
+$O_{\epsilon}(B^\epsilon)$ parameters of height at most $B$,
+membership in $\mathcal E$ is equivalent to being in one of
+their rational images. These images come from division by two.
+
+If the list is nonempty and its least degree is $k$, there is
+a constant $c>0$ with
+\[
+           E(B)=cB^{2/k}+O(B^{1/k}\log(2B)).
+\]
+If it is empty, $E(B)=O_\epsilon(B^\epsilon)$ for every
+$\epsilon>0$. The list is empty if the geometric branch points
+of $C\to\PP^1$ have no Galois-stable subset of size two or three.
+In particular this holds for irreducible $f$.
+\end{theorem}
+
+Constants can depend on $f,A,\Lambda$. We count rational
+parameters, without identifying parameters that give the same
+quadratic twist. Section~\ref{sec:examples} realizes each positive
+power, and Section~\ref{sec:reciprocal} treats two explicit
+sections on a Jacobian. We give the construction of the list in
+Section~\ref{sec:division}. The estimate does not give a procedure
+to enumerate all remaining exceptions.
+
+\paragraph{Context.}
+The specialization theorem gives independence under appropriate
+hypotheses. For the further question of divisibility, see
+\href{https://msp.org/ant/2011/5-4/ant-v5-n4-p02-p.pdf\#page=2}{Ingram,
+\emph{Specializations of elliptic surfaces, and divisibility in
+the Mordell--Weil group}, pp.~465--467}, including his discussion
+of Silverman's torsion-free quotient theorem. Those results there
+on divisibility concern elliptic surfaces with nonconstant
+$j$-invariant. Our families become constant on the double cover.
+The same fact that makes the specialization height comparison
+elementary here lets us count the fixed points of the involution
+on division covers. For independence of points on twists via
+bounds in small rank, compare
+\href{https://doi.org/10.1112/S0010437X06002168}{Stoll}.
+We impose no upper bound on the specialized rank.
+
+\paragraph{Why all primes can be treated together.}
+For a fixed prime, a failure of saturation produces a point on
+a curve. A union over all primes gives no estimate by itself.
+Instead, a point on a twist of large discriminant must have
+large height. Comparing this lower bound with the heights of
+the sections bounds the possible index in the free lattice.
+The parameters with small discriminant admit a separate count.
+
+\section{Bounding the possible primes}\label{sec:height}
+
+Use on the twists the canonical height for a fixed symmetric very
+ample line bundle $L$ on $A$ over $\Q$, transported to $A$ over
+the quadratic field. This is independent of the choice of
+identification up to sign. Write $\|\cdot\|$ for the square root
+of the canonical height.
+
+\begin{lemma}\label{lem:min}
+Every nontorsion rational point of $A^{(n)}$ satisfies
+$\|Q\|^2\gg_A\log(2|n|)$. Outside finitely many $n$, the rational
+torsion of the twist identifies with $A[2](\Q)$.
+\end{lemma}
+\begin{proof}
+Assume $n\ne1$. A transported nontorsion point generates
+$\Q(\sqrt n)$ since conjugation acts by negation. Some ratio
+$\alpha$ of its projective coordinates is quadratic, with
+$h(\alpha)\le\|Q\|^2+O_A(1)$. The primitive quadratic minimal
+polynomial of $\alpha$ has coefficients $O(\exp(2h(\alpha)))$
+by the product formula for the height in terms of its two roots
+and leading coefficient. Its discriminant is a nonzero integer
+with square class $n$, hence has absolute value at least $|n|$.
+This proves the bound for large $|n|$. Northcott's theorem
+handles the remaining fields and gives only finitely many torsion
+points of degree at most two on $A$. Each nonrational one occurs
+over at most one quadratic field, and a rational one which is
+anti-invariant must be killed by two.
+\end{proof}
+
+\begin{lemma}\label{lem:index}
+Specialization is injective on $\Lambda$ outside finitely many
+parameters. For such a specialization let $I(t)$ be the index of
+the image in its saturation. Then
+\[
+           I(t)\ll \left(1+\frac{h(t)}{\log(2|n|)}\right)^{r/2}.
+\]
+\end{lemma}
+\begin{proof}
+For any fixed morphism $F:C\to A$ the height ratio
+$\|F(T)\|^2/h(t)$ tends to $\deg F^*L/2$ as $h(t)$ tends to
+infinity. Indeed $D=t^*\mathcal O(1)$ has degree two on $C$.
+The height of a degree-zero line bundle $E$ is $o(h(t))$ since
+$D\otimes E^{\pm k}$ is ample, with height bounded below, for
+every positive integer $k$. Apply this to
+$(F^*L)^{\otimes2}\otimes D^{-\deg F^*L}$ and use functoriality
+of heights.
+
+Thus the Gram matrix of a specialized basis, divided by $h(t)$,
+tends by polarization to a rational matrix positive on each
+nonzero integral vector, as such a vector gives a nonconstant
+map. The limit is positive semidefinite by density, and a
+nontrivial kernel would contain a nonzero integral vector.
+This proves injectivity for large height.
+
+The image lattice in its rank $r$ span has covolume
+$O((1+h(t))^{r/2})$ by the same height bound. The saturation
+has covolume $\gg(\log(2|n|))^{r/2}$ by packing balls of radius
+half the minimum distance from Lemma~\ref{lem:min}. Taking the
+quotient gives the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:small}
+For every $\eta>0$ the parameters of height at most $B$ giving
+any one $n$ number $O_{f,\eta}(B^\eta)$, uniformly in $n$.
+Consequently, outside $O_\epsilon(B^\epsilon)$ parameters
+of height at most $B$ the possible indices are bounded by a
+constant depending on $\epsilon$ and the fixed data.
+\end{lemma}
+\begin{proof}
+Write $J=J_C$. First
+\[
+           \rk J^{(n)}(\Q)\ll_f 1+\omega(n),
+\]
+where $\omega$ counts distinct prime factors. Here are details
+of the descent bound. The two-torsion is independent of $n$.
+Fix a number field $K$ splitting it, and bound the rank over $K$.
+The Kummer map embeds $J^{(n)}(K)/2J^{(n)}(K)$ into
+$(K^\times/K^{\times2})^{2g}$. Outside primes above $2n$ and a
+fixed finite set the twist has good reduction, as the quadratic
+extension is unramified there. The preimage of a section under
+multiplication by two on the abelian scheme is finite \'etale.
+Hence each Kummer coordinate has even valuation outside this set
+of primes $S$. The corresponding square classes have dimension
+at most
+\[
+  \dim_{\F_2}(\mathcal O_{K,S}^\times/\mathcal O_{K,S}^{\times2})
+       +\dim_{\F_2}\mathrm{Cl}(\mathcal O_{K,S})[2]
+       \ll_K 1+|S|.
+\]
+Indeed the half-divisor gives the map to the class group and
+the localized class group is a quotient of the fixed class group.
+This proves the rank estimate by the unit theorem.
+
+Apply Lemma~\ref{lem:min} to $J$. The map
+$T\mapsto[T-\iota(T)]$ descends to points of $J^{(n)}(\Q)$,
+has bounded fibres and gives squared norms $O_f(\log(2B))$.
+Packing in the free lattice and the uniform torsion bound thus
+give at most
+\[
+   O_f(1)\left(1+C_f\sqrt{\frac{\log(2B)}{\log(2|n|)}}\right)
+                   ^{C_f(1+\omega(n))}
+\]
+parameters. The logarithm is $o(\log B)$ uniformly. For bounded
+$n$ this is immediate. Otherwise use $\omega(n)=o(\log|n|)$,
+$|n|\ll_f B^d$ and boundedness of
+$x\log(1+C_f/\sqrt{x})$ for $0<x\le d+O_f(1)$, with
+$x=\log(2|n|)/\log(2B)$. Alternatively one can combine the rank
+estimate with the uniform point bound of
+\href{https://arxiv.org/pdf/2001.10276\#page=1}{Dimitrov, Gao
+and Habegger, Theorem~1.1}.
+
+Taking $\eta=\epsilon/2$ allows us to discard $|n|\le B^{\epsilon/2}$
+at the stated cost. Lemma~\ref{lem:index} applies on the remainder.
+\end{proof}
+
+\section{The division covers}\label{sec:division}
+
+Fix a basis $F_1,\ldots,F_r$ represented by anti-invariant
+morphisms. For any integer $N>1$, let $F=\sum a_i F_i$
+with $0\le a_i<N$ and $\gcd(N,a_1,\ldots,a_r)=1$, and take
+$\tau\in A[2](\Q)$. Form the curves
+\begin{equation}\label{eq:covers}
+ V=\{(T,Q)\in C\times A:[N]Q=F(T)+\tau\},\qquad
+ W=V/\langle (T,Q)\mapsto(\iota T,-Q)\rangle .
+\end{equation}
+The map $V\to C$ is finite \'etale. Both curves are smooth
+projective, possibly disconnected, and $W$ maps finitely to
+$\PP^1_t$.
+
+\begin{lemma}\label{lem:descent}
+Outside a fixed finite set of parameters, the quotient of the
+saturation by the specialized lattice has an element of order
+$N$ if and only if $t$ is in the image of $W(\Q)$ for some
+choice in~\eqref{eq:covers}. Every geometric component of $W$
+defined over $\Q$ has degree at least two over the line.
+\end{lemma}
+\begin{proof}
+Exclude the finitely many failures of injectivity and the
+parameters giving $n=1$ or extra torsion in Lemma~\ref{lem:min}.
+There are finitely many such parameters by Faltings' theorem
+on each of the finitely many twists of $C$. In the free lattice,
+an element of order $N$ in the quotient is equivalent to
+divisibility by $N$ of an image vector with coefficients as
+above. Indeed, divide a vector by $N$ in the rational span.
+Its order modulo the image is exactly $N$ if its numerator
+has coefficients satisfying this gcd condition. One can change coefficients
+by multiples of $N$. Lifting to the group before killing torsion
+accounts for $\tau$.
+
+Over the open line away from the branch values we have
+$V=C\times_{\PP^1} W$, by the free action on the two
+points above $t$. A rational point of $W$ above $t$ thus gives
+$Q$ over $\Q(\sqrt n)$ with conjugate $-Q$, and conversely.
+This is exactly divisibility on the twist. A rational point
+belongs to a Galois-stable geometric component because the
+components are disjoint. A degree-one component over $\Q$
+would give the same divisibility over $\Q(t)$ by pulling
+back to the generic point of $C$. This contradicts saturation
+of $\Lambda$ and the coefficient condition.
+\end{proof}
+
+\begin{lemma}\label{lem:genus}
+Let $N=\ell$. A geometric component of $W$ defined over $\Q$
+can have genus zero only for $\ell=2$. In that case, if $q$ is
+its degree over the line and $b$ is the number of geometric
+branch points $T$ of $C$ at which $F(T)=\tau$, the only
+possibilities are
+\[
+                         (q,b)=(2,2g),\ (4,2g-1).
+\]
+\end{lemma}
+\begin{proof}
+We first allow any integer $N>1$ for the degree and genus formulas.
+Over an algebraic closure, translation by $A[N]$ permutes the
+components of $V$ transitively. The stabilizer of one of them
+acts simply transitively on its geometric fibres over $C$, so
+its degree $q$ over $C$ is the order of the stabilizer,
+an $\ell$-power if $N=\ell$. Its genus is
+$1+q(g-1)$. If two such components are exchanged by the
+involution, their quotient is isomorphic to either one. In
+the stable case the quotient has degree $q$ over the line and
+genus $g'$ given by
+\begin{equation}\label{eq:rh}
+                  4g'=4+2q(g-1)-s ,
+\end{equation}
+where $s$ counts fixed points on the component. By
+Lemma~\ref{lem:descent} we need only consider $q>1$ here.
+
+Now set $N=\ell$. Fixed points have $T=\iota T$ and $Q\in A[2]$. For odd $\ell$
+there is at most one fixed point over each of the $2g+2$ branch
+points, giving $g'\ge(q-1)(g-1)/2\ge1$. For $\ell=2$ the
+entire fibre on the component is fixed when $F(T)=\tau$, and
+otherwise none of it is. Thus $s=qb$. Setting $g'=0$ gives
+$q(b-2g+2)=4$, as claimed.
+\end{proof}
+
+\paragraph{The list in Theorem~\ref{thm:main}.}
+Use~\eqref{eq:covers} with $N=2$ and all the indicated choices.
+Keep only the geometric components of $W$ defined over $\Q$
+of genus zero with a rational point. Identify each with $\PP^1$
+over $\Q$ and retain its map to the line, up to isomorphism over
+the target. The complement among the branch points of the set
+$F(T)=\tau$ is Galois-stable and has size two or three by
+Lemma~\ref{lem:genus}. This proves the branch obstruction.
+
+\begin{proposition}\label{prop:primary}
+For any fixed prime $\ell$, $v_\ell(I(t))$ is bounded uniformly
+over the parameters where specialization is injective.
+For a fixed integer $N>1$, the saturation quotient
+can contain an element of order $N$ infinitely often only for
+\[
+           N=2,\qquad\text{or}\qquad g=2,\quad N\in\{3,4\}.
+\]
+In the latter two cases the only possible infinite contributions
+come from curves of genus one.
+\end{proposition}
+\begin{proof}
+Work on a geometric component of $W$ defined over $\Q$. Exchanged
+components upstairs give genus at least two in the quotient.
+Otherwise its unique geometric component upstairs is itself
+defined over $\Q$. Let $H\subseteq A[N]$ be the translation
+stabilizer of that component and $q=|H|$. In fact $H$ has
+exponent $N$. Otherwise some prime $\ell\mid N$ would
+give $[N/\ell]H=0$. Then $[N/\ell]Q$ is constant on fibres
+over $C$ and descends to a morphism
+$G:C\to A$ over $\Q$. Stability under the involution gives
+$G\circ\iota=-G$. Now $[\ell]G=F+\tau$ contradicts primitivity
+at $\ell$ in $\G$. In particular $q\ge N$.
+
+For odd $N$, at most one point of each branch fibre is
+fixed, so~\eqref{eq:rh} gives $g'\ge(q-1)(g-1)/2$.
+For even $N$, fixed points are possible only over the $b$
+branch points with $F(T)=\tau$. There are at most
+$|H[2]|\le 2q/N$ per such fibre since they form a coset of
+$H[2]$ when nonempty and $H$ contains a cyclic subgroup of
+order $N$.
+
+We claim that $b\le2g$. Write $T_0$ for a geometric branch
+point on $C$. The differences $[T-T_0]$ for the other branch
+points generate $J_C[2]$, with their sum the only relation
+over $\F_2$. Indeed move $T_0$ to infinity. The ordinate
+gives the relation, and a proper nonempty subset would require
+a function with no other poles and pole order at most $2g$
+there. Such a function is a polynomial in the abscissa and
+cannot have simple zeros at branch points. Applying $F_*$
+gives $\sum_T F(T)=0$ over all $2g+2$ points, ruling out
+$b=2g+1$. If all values equal $\tau$, then $F_*$ kills
+$J_C[2]$ and factors through multiplication by two. Thus
+$F+\tau=[2]G_0$ for a geometric morphism, by evaluating
+the factor on $[T-T_0]$. Now $[N/2]Q-G_0(T)$ takes values
+in $A[2]$ and is constant on the component. This forces
+$[N/2]H=0$, a contradiction.
+
+Consequently
+\[
+            4g'\ge 4+q(2g-2-4g/N).
+\]
+For $N=4$ the coefficient of $q$ is $g-2$. For even $N\ge6$
+it is positive. These bounds and Faltings' theorem applied
+to the finite list for each $N$ give the claimed restrictions.
+For each fixed prime choose a power beyond this list.
+Outside finitely many parameters it cannot divide the exponent
+of the quotient, which has at most $r$ generators. Enlarging
+the bound for the finitely many remaining injective parameters
+proves the first assertion.
+\end{proof}
+
+\section{Counting distinct exceptional parameters}\label{sec:images}
+
+A fixed finite morphism from a curve of positive genus to the line
+has only $O((\log(2B))^c)$ rational source points over parameters
+of height at most $B$, for some fixed $c$. In genus at least two
+use Faltings' theorem. In genus one with a rational point take it
+as origin. The pullback of $\mathcal O(1)$ has positive degree, so
+the canonical height is $O(\log(2B))$ by height comparison. Count
+points in the Mordell--Weil lattice.
+
+\begin{lemma}\label{lem:images}
+For a nonempty finite collection of rational maps
+$\PP^1\to\PP^1$ over $\Q$ of degrees two and four, let $k$
+be the least degree present. Their rational images together
+contain
+\[
+           cB^{2/k}+O(B^{1/k}\log(2B))
+\]
+distinct points of height at most $B$, for some $c>0$.
+\end{lemma}
+\begin{proof}
+First count rational source points for a fixed degree-$k$ map
+$[U:V]$ with coprime homogeneous integral forms. On primitive
+integer pairs the gcd of their two values divides a fixed
+positive $D$, by resultant identities at both coordinates.
+The gcd is therefore determined modulo $D$. For any residue
+class with gcd $\delta$, count primitive pairs in the dilation
+by $(\delta B)^{1/k}$ of
+\[
+           \{(x,y)\in\R^2:\max(|U(x,y)|,|V(x,y)|)\le1\}.
+\]
+It is compact, with positive area and piecewise smooth boundary,
+by homogeneity and absence of common projective zeros. A dilation
+by $X$ contains in any fixed class primitive pairs numbering
+a constant times $X^2$ with error $O(X\log(2X))$. Indeed remove
+the origin and use M\"obius inversion on common divisors
+$j\ll X$. The simultaneous congruences give either no points or
+a translate of the scalar lattice of step $\operatorname{lcm}(D,j)$.
+The area errors $O(1+X/j)$ sum as required and the main series
+extends with error $O(X)$. Divide by two for the signs.
+The leading constant is positive since the region contains a
+disc about zero and all primitive pairs in the smallest dilation
+are allowed across the classes.
+
+For distinct images divide this source count by the order of the
+group of rational automorphisms over the target. Apart from
+finitely many fixed points its action is free. To bound any
+further coincidences, normalize the fibre product over the
+target, for a map with itself or two maps of the same degree up
+to rational isomorphism. Outside finitely many fibres it is
+\'etale over the line. Components without rational field of
+definition contribute no rational points there. A rational
+component of degree $k$ over the target projects with degree one
+to each source, so it is the graph of an isomorphism. Discard
+these graphs, taking one map per isomorphism class. Every remaining
+component has degree at least $2k$ over the target. The positive
+genus estimate above or the source count in genus zero bounds
+its contribution by $O(B^{1/k})$. This bounds the number of excess
+orbits as well. If $k=2$, all degree-four maps together already
+contribute $O(B^{1/2})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+An index greater than one is detected by some prime $\ell$.
+By Lemma~\ref{lem:small}, outside $O_\epsilon(B^\epsilon)$
+parameters only a fixed finite set of primes depending on
+$\epsilon$ can occur. Include two in this set. Apply
+Lemma~\ref{lem:descent} at each of these primes. Positive genus
+components together contribute $O_\epsilon(B^\epsilon)$ and
+the genus zero components give exactly the list of
+Section~\ref{sec:division}, up to finitely many excluded
+parameters. Lemma~\ref{lem:images} now gives the count by taking
+$\epsilon<1/4$.
+\end{proof}
+
+\subsection{Which denominators occur?}
+
+For an injective specialization write $D_t$ for the quotient of
+the saturation by the image of $\Lambda$, so $|D_t|=I(t)$.
+The exponent of $D_t$ is the largest denominator needed to
+express an integral point of the rational span in the given basis.
+It need not equal the index.
+
+\begin{theorem}\label{thm:orders}
+For a fixed integer $N>1$, count the $t$ of height at
+most $B$ for which $D_t$ contains an element of order $N$.
+If $N=2$ and the list in Theorem~\ref{thm:main} is nonempty,
+this count has the same asymptotic and error as $E(B)$.
+Otherwise it is bounded or equals
+\[
+  c_N(\log B)^{\rho/2}+O\bigl((\log(2B))^{(\rho-1)/2}\bigr)
+   \qquad(c_N>0),
+\]
+where $\rho$ is the largest positive
+Mordell--Weil rank among the genus-one components with a
+rational point for $N$ in~\eqref{eq:covers}. An unbounded
+count requires one of the cases in Proposition~\ref{prop:primary}.
+
+Simultaneously at all primes, $2D_t=0$ outside
+$O_\epsilon(B^\epsilon)$ parameters. If we restrict to
+$m\le(2|n|)^K$ for any fixed $K>0$, then off a finite set
+\[
+                 2D_t=0\quad(g\ge3),\qquad
+                 \operatorname{exp}(D_t)\le4\quad(g=2).
+\]
+\end{theorem}
+\begin{proof}
+For fixed $N$ use Lemma~\ref{lem:descent} and the genus estimates.
+The genus-zero contribution at two follows from
+Lemma~\ref{lem:images}. In its absence only the genus-one
+components with a rational point can give an unbounded count.
+
+For such a component $Y$ fix a rational origin and let $e$
+be its degree over the line. The logarithmic height of the
+image is $e\widehat h+O(1+\sqrt{\widehat h})$ on $Y$, where
+$\widehat h$ is the canonical height for the origin. Indeed
+the residual degree-zero line bundle is a difference of two
+point classes. Its height is the difference of two translated
+canonical heights up to $O(1)$, so the estimate follows by
+Cauchy--Schwarz. In positive rank $a$, counting points in the
+Mordell--Weil lattice in balls of radius
+$\sqrt{\log B/e}+O(1)$ gives a positive constant times
+$(\log B)^{a/2}$ with error $O((\log(2B))^{(a-1)/2})$.
+This follows by comparing volumes across a boundary layer of
+fixed width and multiplying by the torsion order.
+
+To count distinct parameters, let $l_t$ be the number of
+rational points above $t$ in the disjoint union of these
+components. Outside finitely many fibres we can count
+$j!\binom{l_t}{j}$ by the normalized $j$-fold fibre product
+with repeated entries excluded. More precisely, remove the
+branch locus, take the open and closed locus of distinct
+entries there and complete each component smoothly. Every
+component maps finitely to a genus-one curve, hence has
+positive genus. Those of genus at least two contribute
+finitely many points. A genus-one component with a rational
+point is isogenous to any of its projected curves, after
+choosing compatible origins, and therefore has the same rank.
+Apply the lattice estimate to each such component and sum
+$(-1)^{j+1}\binom{l_t}{j}$ up to the total degree. This gives
+the stated expansion. Its leading coefficient is positive
+because the image of any single component of maximal rank
+has bounded fibres.
+
+By Lemma~\ref{lem:small} only a fixed finite set of primes
+needs to be considered off $O_\epsilon(B^\epsilon)$ parameters.
+For these primes the counts for odd primes and for four are
+at most powers of $\log(2B)$, giving the simultaneous assertion.
+
+For the restriction on $m$, every primitive pair with
+$P(a,b)\ne0$ satisfies
+\[
+                   |P(a,b)|\gg_f H(t)^{d-3}.
+\]
+Normalize the pair by its height and use compactness away
+from the real projective roots. Near each root all but one
+factor stay bounded below. In a bounded affine chart the
+remaining distance is $\gg_f H(t)^{-3}$ by Roth's theorem,
+or $\gg_f H(t)^{-1}$ for a rational root. Thus under the
+restriction, $h(t)\ll_{f,K}\log(2|n|)$. Lemma~\ref{lem:index}
+bounds $I(t)$ by a fixed constant. Proposition~\ref{prop:primary}
+now excludes all other orders off a finite set, since a finite
+abelian group contains an element of order its exponent.
+\end{proof}
+
+\subsection{Which combinations become divisible?}
+
+For any integer $M>1$ put
+\[
+     K_{M,t}=\ker\bigl(\Lambda/M\Lambda\longrightarrow
+               A^{(n)}(\Q)_{\rm free}/M A^{(n)}(\Q)_{\rm free}\bigr).
+\]
+Under injectivity, dividing the corresponding specialized
+vectors by $M$ identifies $K_{M,t}$ with $D_t[M]$. The
+subgroup in the source also records the numerators that
+give integral points after division.
+
+\begin{theorem}\label{thm:profile}
+Fix $M>1$ and a nonzero subgroup $L\subseteq\Lambda/M\Lambda$.
+The number of injective specializations with $H(t)\le B$
+and $K_{M,t}=L$ is bounded, has the logarithmic asymptotic
+of Theorem~\ref{thm:orders} for some positive integer $\rho$
+and positive constant, or equals
+\[
+              c_L B^{2/k}+O(B^{1/k}\log(2B)),
+              \qquad k\in\{2,4\},\quad c_L>0 .
+\]
+The last alternative requires $2L=0$. An unbounded count
+requires the exponent of $L$ to be two, or in genus two
+also three or four.
+
+If $g\ge3$ and the branch set has no Galois-stable subset
+of size two, three or four, specialization is injective with
+saturated image outside finitely many parameters satisfying
+$m\le(2|n|)^K$, for every fixed $K>0$. In particular this holds
+for every irreducible $f$ in these genera.
+\end{theorem}
+
+\begin{proof}
+Represent a class of order $N>1$ by $(M/N)\mathbf a$.
+Then $\gcd(N,a_1,\ldots,a_r)=1$. Testing
+this class amounts to division by $N$ of the section with
+coefficients $\mathbf a$, since the target lattice is free.
+Use~\eqref{eq:covers} for each such test. To impose
+$L\subseteq K_{M,t}$, take simultaneous tests for a generating
+list of $L$, allowing a separate torsion shift for each row.
+Take fibre products over the unbranched line and normalize
+their projective completions. A rational point there, away
+from the removed fibres, is exactly a simultaneous solution
+by Lemma~\ref{lem:descent}.
+
+Include a generator of order equal to the exponent of $L$.
+A geometric component defined over $\Q$ maps onto a component
+defined over $\Q$ of the corresponding single test. Thus
+Proposition~\ref{prop:primary} gives the stated restriction
+on unbounded counts and rules out genus zero for exponent
+greater than two. If $2L=0$, the simultaneous test is just
+the construction~\eqref{eq:covers} with $N=2$ in a power
+of $A$, using the tuple of sections. A degree-one component
+over $\Q$ is impossible by any one row. The calculation in
+Lemma~\ref{lem:genus} applies unchanged, with $b$ counting
+simultaneous equalities. Thus genus-zero components with a
+rational point give maps $\phi$ of degrees two and four.
+
+Discard such a map if $\phi$ factors over $\Q$ through any
+individual test cover for a class outside $L$, with any
+allowed shift. Its rational image then gives a further
+relation, apart from the finite exclusions in
+Lemma~\ref{lem:descent}. If a map of degree $k$ survives,
+normalize its fibre products with the individual tests for
+all classes outside $L$. No component defined over $\Q$
+has degree one over the source of $\phi$, since that would
+give such a factorization. Therefore further relations in
+this image cost only $O(B^{1/k})$ parameters by the same
+height argument as in Lemma~\ref{lem:images}. Taking the
+least surviving degree and applying that lemma proves the
+positive-power asymptotic.
+
+Suppose no genus-zero map survives. It remains to count on
+the genus-one sources $Y$ with rational origin. For each
+additional relation form the same fibre product with $Y$.
+Each component maps finitely to $Y$, hence has genus at least
+one. Those of higher genus contribute finitely many points.
+A genus-one component with a rational point maps by a
+translated isogeny, so its rational image in $Y(\Q)$ is a
+coset of a finite-index subgroup. The index is finite by
+the dual isogeny and finite generation. Thus off finitely many
+points, excluding all additional relations leaves a union
+of cosets of a common finite-index subgroup of $Y(\Q)$,
+possibly empty.
+
+Count on these cosets as in Theorem~\ref{thm:orders}. In
+the ordered fibre products the preimage of a coset under
+a translated isogeny is again empty or a coset of finite
+index. Imposing all such conditions therefore still gives
+the same lattice estimate on finitely many disjoint cosets.
+If any positive-rank coset survives, take $\rho$ to be the
+largest such rank. Its image has bounded fibres, so the
+leading coefficient is positive. Otherwise the count is
+bounded.
+
+Finally, genus one for a stable component at two requires
+$b=2g-2$ by~\eqref{eq:rh}, leaving a Galois-stable complement
+of size four. The size-two and size-three exclusions remove
+genus zero. Faltings' theorem and the exponent bound under
+the restriction on $m$ finish the proof.
+\end{proof}
+
+For the zero subgroup, Theorem~\ref{thm:main} discards only
+$O(B)$ parameters from the total $12 B^2/\pi^2+O(B\log(2B))$
+obtained by counting primitive pairs up to sign.
+
+\paragraph{Finite sets of primes.}
+For any fixed finite set $S$ of primes, outside a finite
+set of parameters the entire $S$-primary part of $D_t$ is
+recorded by $K_{M,t}$ with $M$ the part of $12$ supported on
+$S$, taking $K_{1,t}=0$. Indeed Proposition~\ref{prop:primary}
+excludes the higher powers at each prime in $S$. Even when
+$2,3\in S$, order six occurs only finitely often. Passing
+to all primes simultaneously costs the subpolynomial
+exceptional set of Theorem~\ref{thm:orders}, unless one
+imposes the bound on $m$.
+
+\section{Sharp examples in genus two}\label{sec:examples}
+
+The first two families realize both positive powers of $B$.
+The last two show that the extra orders in
+Proposition~\ref{prop:primary} are necessary. In each example
+there is a genus-two
+curve $C$ and a map $F$ to an elliptic curve over $\Q$. The trace
+of $C$ differs from twice the trace of the target at a good prime.
+Thus the complementary elliptic factor of $J_C$ is not isogenous
+over $\Q$ to the target, whose endomorphism ring over $\Q$ is
+$\Z$ by its action on differentials. Consequently $\G$ has rank
+one. We check that $F$ generates it.
+
+We use the usual halving criterion in split Weierstrass form.
+For $Y^2=\prod_{i=1}^3(X-e_i)$ with rational $e_i$, away from
+two-torsion a rational point is twice a rational point if and
+only if all $X-e_i$ are squares. This follows from the Kummer map
+paired with the three rational two-torsion points, using the
+functions $X-e_i$ whose divisors are twice the corresponding
+classes. Equivalently, a tangent through the negative of the
+point gives these squares on evaluation at $e_i$. Conversely choose
+$s_i^2=X-e_i$ with $s_1s_2s_3=-Y$. Writing $u=\sum s_i$ and
+$v=\sum_{i<j}s_i s_j$, the point $(X+v,-Y-uv)$ doubles to
+$(X,Y)$ by the chord and tangent formulas. On twisting by $n$,
+the square classes to test in the original coordinates become
+$n(X-e_i)$ by scaling the abscissa by $n$.
+
+\subsection{A double cover}
+
+Take
+\[
+  C:\ y^2=(t^2-1)(t^2-2)(t^2-5),\quad u=t^2-1,\qquad
+  E:\ y^2=u(u-1)(u-4).
+\]
+Compose the degree-two map $(t,y)\mapsto(u,y)$ with the
+two-isogeny to $E':Y^2=X(X+1)(X+9)$ given by
+\[
+        F=(y^2/u^2,\ y(1-4/u^2)).
+\]
+The traces of $C,E'$ at seven are $-4,0$ by direct counting.
+The degree of $F$ is four. Divisibility modulo constants by a
+prime $\ell$ would force $\ell^2\mid4$. Divisibility by two is
+impossible since $F$ takes two distinct values on the branch
+points, $O$ twice and $T'=(0,0)$ four times. Twice any
+anti-invariant map vanishes at all branch points.
+
+By Lemma~\ref{lem:genus} only the shift $\tau=T'$ can contribute
+a genus-zero image. The abscissa of $F+T'$ is
+$X=9u/((u-1)(u-4))$. Up to squares the three tests
+$nX,n(X+1),n(X+9)$ give $1,u,u$, since $n$ has square class
+$u(u-1)(u-4)$. Here and below finitely many zero denominators
+and torsion fibres are omitted. Hence the image is described by
+\[
+           t^2-1=s^2,\qquad t=\frac{w^2+1}{2w}.
+\]
+In particular, division occurs on rational parameters in this
+image, including when one has to translate by torsion first.
+
+For $w=a/b$ primitive the height of $t$ is
+$(a^2+b^2)/\delta$, where $\delta=2$ if both entries are odd
+and $1$ otherwise. Each of the three primitive parity classes
+has density $2/\pi^2$ in the plane, with error $O(X\log(2X))$
+in dilates of scale $X$ by the same inversion as above.
+Count discs of squared radii $2B,B,B$ in the corresponding
+classes. Each generic $t$ occurs four times including signs
+since the two $w$ are reciprocal. This gives
+\[
+                E(B)=\frac{2}{\pi}B+O(\sqrt B\log(2B)).
+\]
+
+\subsection{A quartic cover}
+
+Now let
+\[
+  C:\ y^2=t(t^2-3)(t^2-4),\quad E:\ Y^2=X^3-4X,\qquad
+  F=(t^3-3t,(t^2-1)y).
+\]
+The traces of $C,E$ at five are $-2,2$. This map has degree
+three by its first coordinate, so no square of a prime divides
+its degree. The branch points $0,\sqrt3,-\sqrt3$ map to $(0,0)$,
+and $2,-2,\infty$ map to the other three two-torsion points.
+Only $\tau=(0,0)$ can contribute a genus-zero image, necessarily
+of degree four. Indeed the cover $V$ for $N=2$ is geometrically
+connected for every shift. A component of degree $q$ over $C$
+maps to $E$ by its second projection with degree $3q/4$,
+so $q=4$.
+
+Write $u=t^3-3t$. Translation by $(0,0)$ gives $X=-4/u$.
+Since $n$ has square class $u(t^2-4)$ the tests reduce to
+$4-t^2,2(2-t),2(2+t)$, using $u\pm2=(t\mp1)^2(t\pm2)$.
+The last two suffice. Writing them as $a_0^2,b_0^2$ gives
+$a_0^2+b_0^2=8$. Parametrizing this circle gives
+\[
+  a_0=\frac{2(1-w^2-2w)}{1+w^2},\qquad
+  b_0=\frac{2(1-w^2+2w)}{1+w^2},\qquad
+  t=\frac{8w(1-w^2)}{(1+w^2)^2}.
+\]
+Thus all four sign choices give rational preimages for a
+generic $t$ in the rational image.
+
+For $w=a/b$ primitive the gcd of $8ab(b^2-a^2)$ and
+$(a^2+b^2)^2$ is four if $a,b$ are both odd and one otherwise.
+Indeed any odd common prime would divide both $a$ and $b$.
+In polar coordinates $(r,\theta)$ the larger absolute form
+value is $r^4\max(1,2|\sin4\theta|)$. Put
+\[
+    \mathcal A=\frac12\int_0^{2\pi}
+                    \frac{d\theta}{\sqrt{\max(1,2|\sin4\theta|)}}.
+\]
+We obtain the three areas $2\mathcal A\sqrt B,\mathcal A\sqrt B,
+\mathcal A\sqrt B$, with density $2/\pi^2$ in each class.
+Dividing by eight for signs and the four preimages gives
+\[
+             E(B)=\frac{\mathcal A}{\pi^2}\sqrt B
+                         +O(B^{1/4}\log(2B)).
+\]
+In each example the exceptions outside the parametrized image
+contribute $O_\epsilon(B^\epsilon)$ by the division-cover argument.
+
+\input{primitive_order_three}
+\input{primitive_order_four}
+
+\section{Two primitive classes on reciprocal twists}\label{sec:reciprocal}
+
+In this section let $X:y^2=p(x)$ with $p\in\Z[x]$ separable
+and reciprocal of odd degree $2a+1\ge5$, so
+$x^{2a+1}p(1/x)=p(x)$. Take
+\[
+           C:\ v^2=p(t^2),\qquad A=J_X .
+\]
+Then $g=2a$. The two maps to $X$ are
+\[
+       \pi_1(t,v)=(t^2,v),\qquad
+       \pi_2(t,v)=(t^{-2},v/t^{2a+1}).
+\]
+Put $F_i(T)=[\pi_i(T)-\infty]$. In genus two these maps appear
+in \href{https://arxiv.org/pdf/2612.01623\#page=10}{Chan, Kim,
+Lupoian, Mamachan, Wang and Yvon, Proposition~4.3} to give a
+rank bound. We ask whether the two classes can be part of an
+integral basis.
+
+\begin{theorem}\label{thm:pair}
+The sections $F_1,F_2$ generate a saturated rank-two lattice in
+$\G$. Outside $O_{p,\epsilon}(B^\epsilon)$ parameters with $H(t)\le B$
+their specializations extend to a basis of $A^{(n)}(\Q)_{\rm free}$.
+For every fixed $K>0$, only finitely many failures occur with
+$m\le(2|n|)^K$.
+\end{theorem}
+\begin{proof}
+Both maps have degree two, and
+\[
+         \pi_{i*}\pi_i^*=[2],\qquad
+         \pi_{i*}\pi_j^*=0\quad(i\ne j).
+\]
+Indeed $t\mapsto-t$ with $v$ fixed acts trivially through the first
+map and by hyperelliptic conjugation through the second. The cross
+terms equal their own negatives and homomorphism groups are
+torsion-free. Thus the two classes are independent. If a
+combination $u_1F_1+u_2F_2$ is divisible modulo constants by
+an odd prime $\ell$, compose its induced homomorphism with
+$\pi_j^*$ to see that $[2u_j]$ is divisible by $\ell$ in
+$\operatorname{End}(A)$. Restriction to $A[\ell]$ gives
+$\ell\mid u_j$ for both $j$.
+
+At the $4a+2$ branch points of $C$, each individual map takes
+each finite branch class of $X$ twice. Their sum corresponds to
+the unordered pair of roots $\{x,x^{-1}\}$, each such value
+occurring at most four times. To justify this, the only relation
+among the $2a+1$ finite branch classes over $\F_2$ is their
+total sum. The ordinate gives that relation, while a function
+realizing a proper nonempty subset would have pole order at
+most $2a$ at infinity and no other poles. It would be a
+polynomial in $x$ and could not have simple zeros at branch
+points. Thus distinct two-element subsets give distinct classes,
+since $2a+1\ge5$. The only self-inverse root is $-1$ since a
+root at $1$ would be multiple. Its two lifts give the zero sum.
+In particular no nonzero combination modulo two is constant on
+the branch points, proving saturation also at two.
+
+In the notation of Lemma~\ref{lem:genus}, for $\ell=2$ we have
+$b\le4$. Hence on every stable component defined over $\Q$ with
+$q>1$,
+\[
+                 4g'\ge 4+q(4a-6)\ge8 .
+\]
+For odd $\ell$ we have $g'\ge(q-1)(2a-1)/2\ge3$. Exchanged
+components also give genus at least two. Thus each fixed prime
+causes only finitely many failures by Faltings' theorem. In
+particular Theorem~\ref{thm:main} gives the stated subpolynomial
+bound.
+
+Under $m\le(2|n|)^K$ Theorem~\ref{thm:orders} leaves only
+division by two off a finite set, since $g=2a\ge4$. The
+preceding genus estimate excludes this as well off a finite set.
+\end{proof}
+
+\paragraph{Counting twists.}
+For a reciprocal quintic, $t^2+1$ divides $p(t^2)$ and the
+cofactor has degree eight. In the notation of the separate
+companion \emph{Square divisors and points on quadratic twists},
+Theorem~6(ii) counts the signed squarefree $n$ represented
+with $|n|\le Z$ and $m\le M=R^{1/10000}$, $R=Z^{1/10}$.
+For $|n|\ge R$ these satisfy the last assertion of
+Theorem~\ref{thm:pair}, with $K=1$. Removing the other $O(R)$
+twists and finitely many exceptions preserves the asymptotic
+\[
+             \kappa_C Z^{1/5}+O_p(Z^{1/5-1/500000})
+\]
+for the represented twists admitting a pair extending to a
+basis. Here $\kappa_C$ is the companion's $\kappa_2$ for the
+covering form. This numerical count depends on the direct sieve
+in that companion. Theorems~\ref{thm:main} and~\ref{thm:pair}
+are independent of it. We draw no conclusion that the rank is
+exactly two.
+
+For arbitrary reciprocal $p$ of degree $2a+1\ge5$, the companion
+\emph{Large prime divisors and diversity of specialization fields}
+gives $\gg_p Z^{1/(2a+1)}$ distinct twists with the basis
+property. Indeed $t^2+1$ divides $p(t^2)$, so the branch
+divisor has at least two orbits. This lower bound needs no
+factor-degree restriction and no squarefree sieve. It allows
+larger square parts than the quintic asymptotic above.
+
+\paragraph{Where a height hypothesis would enter.}
+Suppose for the reduced branch divisor of $C\to\PP^1$ we assume
+the rational-point truncated height inequality
+\[
+         (d-2-\eta)h(t)\le\log\rad |P(a_1,b_1)|+O_\eta(1)
+\]
+for every $\eta>0$. The right side is at most
+$(d h(t)+\log|n|)/2+O_\eta(1)$ because $P=n m^2$.
+Since $d\ge6$, taking $\eta<d/2-2$ gives the height comparison
+for all parameters. Under this assumption the reciprocal pair
+has only finitely many exceptional parameters even without a
+square-part cutoff. We have not proved this last assertion
+unconditionally.
+
+\section{A genus-five application}
+
+There is a second way to combine the specialization theorem
+with the count of distinct twists. Start with the entire generic
+lattice instead of choosing two classes. When counting twists
+in Theorem~6(ii) of \emph{Square divisors and points on quadratic
+twists}, its proof restricts to parameters of height at most
+$U=R^{1+1/5000}$ with loss $O_f(R^{2-1/50000})$, where
+$R=Z^{1/d}$. By Theorem~\ref{thm:main}, only $O(U)$ of these
+parameters fail primitive specialization. Deleting these parameters
+can lose at most the same number of twists. The entire generic
+lattice therefore specializes as a direct summand for at least
+one parameter on each twist in the count, apart from the stated
+error. This argument uses the factor-degree hypothesis on the
+counting theorem.
+
+\begin{corollary}\label{cor:six}
+Let $a,b\in\Z$ with $a(b-3a)(a+b)\ne0$, and put
+\[
+     p(x)=ax^3+bx^2+bx+a,\qquad C:\ y^2=p(t^4).
+\]
+Among the signed squarefree $n$ with $|n|\le Z$, at least
+\[
+               \kappa_C Z^{1/6}-O_{a,b}(Z^{1/6-1/600000})
+\]
+give twists of $J_C$ whose free group contains the specialized
+generic lattice as a direct summand of rank at least six.
+The rank bound is at least seven if $(3a-b)/(4a)$ is a rational
+fourth power.
+\end{corollary}
+
+The generic ranks are those of
+\href{https://arxiv.org/pdf/2612.01623\#page=11}{Chan et al.,
+Proposition~5.3}. Their counting theorem assumes $a$ squarefree
+and arithmetic conditions ensuring smaller factors. We give
+the quotient maps here to make the source of the rank transparent.
+
+\begin{proof}
+The form is separable and
+$p(t^4)=(t^4+1)(at^8+(b-a)t^4+a)$, so the preceding count applies.
+The two maps $(t^4,y)$ and $(t^{-4},y/t^6)$ to $E:y^2=p(x)$ pull
+back the differential to multiples of $t^3\,dt/y$ and $t\,dt/y$.
+The other three differentials come from the genus-three curve
+$G:z^2=u p(u^2)$ via $u=t^2,\ z=ty$. Thus $J_C$ is isogenous
+over $\Q$ to $E^2\times J_G$.
+
+On $G$ put $w=u+1/u$ and $v=z/u^2$. The quotients for
+$(u,z)\mapsto(1/u,\pm z/u^4)$ have equations
+\[
+ v^2=w(aw^2+b-3a),\qquad
+ V^2=w(w^2-4)(aw^2+b-3a),\quad V=(u-1/u)v .
+\]
+The two pullback spaces are opposite eigenspaces of the first
+involution and their dimensions add to three. These positive
+dimensional factors supply two more endomorphisms in addition
+to the four matrix units on $E^2$, in the rational endomorphism
+algebra. If $(3a-b)/(4a)=m_0^4$, put $w=2x$ in the second curve.
+Then $V^2=32a x(x^2-1)(x^2-m_0^4)$. The involution
+$(x,V)\mapsto(m_0^2/x,m_0^3 V/x^3)$ has both signs on the
+differentials, splitting the genus-two Jacobian up to isogeny
+and giving the additional dimension. The generic lattice has
+rank $\rk\operatorname{End}_{\Q}(J_C)$ by Section~1.
+\end{proof}
+
+\paragraph{Reproducibility.}
+The accompanying \path{verify_primitive_specialization.py}
+checks the four Frobenius trace comparisons, isogeny identities, branch fibres,
+the parametrizations and the genus inequalities in finite ranges.
+Enumerating primitive source pairs gives $63\,676$ distinct
+finite nonbranch parameters for the double map up to height
+$10^5$, and $2730$ for the quartic map up to height $10^8$.
+The multiplicities after identifying signs are two and four
+respectively. These are counts of the indicated rational images.
+They do not enumerate exceptions from the other covers.
+The general proofs are in the text.
+\end{document}

@@ -1,40 +1,238 @@
-# [Overconvergent $p$-adic Elliptic-Unit Sczech Cocycles, Exact $\mathcal{L}$-Invariants, and Non-Abelian Darmon Stark–Heegner Points](overconvergent_sczech_stark_heegner.pdf)
+# [Sczech Symbols, Cyclotomic Ranks and Local Stark–Heegner Points](overconvergent_sczech_stark_heegner.pdf)
 
-**Author:** Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3  
-**Manuscript:** [Compiled PDF (14 pages, 0 warnings)](overconvergent_sczech_stark_heegner.pdf) · [LaTeX source](overconvergent_sczech_stark_heegner.tex) · [Figure 10](figures/fig10_overconvergent_stark_heegner.pdf)
+**Author:** Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3
 
-## Abstract
+[PDF](overconvergent_sczech_stark_heegner.pdf) · [LaTeX](overconvergent_sczech_stark_heegner.tex) · [Figure 10](figures/fig10_overconvergent_stark_heegner.pdf) · [Audit data](../../../python/results/overconvergent_sczech_stark_heegner_audit.json)
 
-We lift the meromorphic elliptic-unit Sczech $1$-cocycles constructed on the modular-curve tower $X_1(N)$ in Paper 07 into $p$-adic overconvergent modular symbols in the sense of Pollack–Stevens, and use the resulting harmonic measures on $\mathbb{P}^1(\mathbb{Q}_p)$ to compute exact Mazur–Tate–Teitelbaum $\mathcal{L}$-invariants and explicit non-abelian Darmon Stark–Heegner points on $E_{14a1}$ ($p = 7$) and $E_{11a1}$ ($p = 11$). First, we prove an exact $\Gamma_0(22) \to \Gamma_0(11)$ corestriction trace descent from the genus-$1$ $X_1(11)$ Sczech symbol $u_{22}$ directly to the primitive odd Manin symbol $u_{11}$ on $\Gamma_0(11)$ (with unit trace factor $3 + a_2(E_{11a1}) = 1$), present projectively torsion-free Kulkarni Farey symbols for $\Gamma_0(11)$ and $\Gamma_0(14)$, and lift both symbols in the Pollack–Stevens integral-moment approximation modules $\mathcal{F}_0(M) = \mathcal{D}_0^0(\mathbb{Z}_p)/\mathrm{Fil}^{M}\mathcal{D}_0^0(\mathbb{Z}_p)$ ($M = 21$ at $p = 7$, $M = 19$ at $p = 11$) to $\mathbb{Z}_p$-integral measures, with $\Gamma_0(N_0)$ harmonic invariance on $\mathbb{P}^1(\mathbb{Q}_p) = \mathbb{Z}_p \sqcup W_p(\mathbb{Z}_p)$ spot-checked on explicit generators via traceless Atkin–Lehner involutions $W_7, W_{11}$. Second, twisted $p$-adic $L$-derivatives recover $\mathcal{L}_7(E_{14a1})$ mod $7^{18}$ across three quadratic twists and $\mathcal{L}_{11}(E_{11a1})$ mod $11^{16}$ via an odd quartic character over $\mathbb{Z}_{11}[i]$, alongside exact order-$2$ zeros at three rank-$1$ exceptional-zero twists. Third, definite-ratio Darmon integration using fundamental Pell units locates $17$ exact algebraic points in $E(H_D^+)$ ($2$ genus-field points, $10$ non-abelian $D_8$ quartic points, and $5$ non-abelian $D_{12}$ sextic points, including $4$ collinear trace-zero $S_3$ cubics on $E_{11a1}$ and orthogonal splitting of $D = 545 = 5 \cdot 109$), corroborated mod $7^{15}$ and $11^{13}$ together with a narrow-class inversion-orbit census across $\mathrm{Cl}^+(D) \cong \mathbb{Z}/6\mathbb{Z}$. All supporting arithmetic certificates (polynomial, resultant, monic-cubic substitution, reduced-$\beta_0$, finite-field order, and universal two-prime order-incompatibility identities) are verified inside the pure Lean 4.36.0 kernel (`0 sorryAx`, standard axioms only, zero `native_decide`), with analytic, Galois-theoretic, class-field, and Hensel-reduction deductions proved on paper.
+The odd modular symbols of [Paper 07](../07-modular-curve-reciprocity-tower/README.md) lead to two questions. Which twists acquire points in a cyclotomic tower? How much can a finite computation tell us about the global origin of a local Stark–Heegner point?
 
-## Verification & Scope Boundary
+## Ranks in the cyclotomic tower
 
-### Lean 4 (`v4.36.0`)
-Isolated Lake package in [`lean/`](lean/) (`paper08`, importing `Paper7.ModularCurveTower` from `paper07` via path dependency and sharing `../../../../.lake/packages`), with **two** zero-`sorry`, pure-kernel, standard-axioms-only proof modules (`36` explicit source `theorem` declarations compiling to **`120` kernel-audited theorem declarations**, audited via `scripts/Audit.lean` with `0 sorryAx`, strictly `[propext, Classical.choice, Quot.sound]`, zero `native_decide`):
-- `Paper8.FareyAndDescent` (`16` explicit source theorems): canonical projection compatibility between `lifts22Of11` and `Paper7.projP1_22` across all `360` valid Paper 07 states, exact $\Gamma_0(22) \to \Gamma_0(11)$ corestriction trace descent from `Paper7.u22` to `u11`, Farey unimodularity/determinant/level/endpoint-reversal certificates for $\Gamma_0(11)$ and $\Gamma_0(14)$, traceless Atkin–Lehner matrix identities and conjugation divisibility for $W_7, W_{11}$, and universal Pollack–Stevens rational-function associativity, $t = -z$ intertwining, and Cauchy-kernel identities over any field.
-- `Paper8.StarkHeegnerCertificates` (`20` explicit source theorems): universal two-prime order incompatibility criterion, universal mod-$q$ no-rational-root criteria over $\mathbb{Q}$, exact $5 \times 5$ Sylvester determinant formula, universal $D_8$ non-square norm criterion, conditional Weierstrass implication, exact curve identities, discriminants, resultants, irreducibility, supporting polynomial substitutions into the $4$ monic cubics of discriminant $D$, supporting reduced-$\beta_0$ polynomial/norm/congruence arithmetic certificates, hardened finite-field order verifier (`ℓ ∈ witnessPrimeList`, `rx, ry < ℓ`, `1 ≤ ord < 64`, plus `false_order_64_rejected` regression test), primality and exact modular inverse verification for all $11$ witness primes, all $34$ finite-field checks, and the $17/17$ arithmetic order-incompatibility theorem.
+Theorem 1.1 gives both analytic and Mordell–Weil ranks of seven quadratic twists. Put $F_n=\mathbf Q(\mu_{p^n})$.
 
-**Epistemic boundary:** Lean formally certifies the supporting arithmetic certificates and algebraic/polynomial/matrix/rational-function identities listed above. Kulkarni hyperbolic-area free-group generation, measure-theoretic harmonic extension, Galois-closure and narrow Hilbert class-field unramifiedness deductions, and Hensel lifting plus elliptic-curve good-reduction injectivity (connecting `ecAddMod` to $E(\mathbb{F}_\ell)$ and infinite order in $E(\mathbb{Q}(P))$) are proved on paper. The Pollack–Stevens lifts in $\mathcal{F}_0(21)$ / $\mathcal{F}_0(19)$, $6$ harmonic-invariance spot-checks, Mazur–Tate–Teitelbaum $\mathcal{L}$-invariant agreements mod $7^{18}$ / $11^{16}$, finite-precision $p$-adic recognitions of the $17$ points mod $7^{15}$ / $11^{13}$, and narrow-class inversion-orbit census across $\mathrm{Cl}^+(D) \cong \mathbb{Z}/6\mathbb{Z}$ (verifying actual reduced-form inverse-class pairs) are certified deterministically in pure Python outside Lean.
+| Curve | $p$ | Twist discriminants | Rank over $\mathbf Q$ | Rank over $F_n$ for every $n\ge1$ |
+| --- | --- | --- | --- | --- |
+| 14a1 | 7 | $-3,-19,-59$ | 0 | 0 |
+| 14a1 | 7 | $-43$ | 1 | 1 |
+| 11a1 | 11 | $-7,-8,-19$ | 1 | 2 |
+
+In the last row the rank rises already over $\mathbf Q(\sqrt{-11})$. The proof uses the two signs of the modular symbol. For seven quadratic characters and one quartic character, Theorem 4.1 factors each of 64 power series as $X^d$ times a unit. The exponents are zero in 53 cases, one in eight and two in three. The first two levels suffice to check the leading coefficients. Seven rigorous derivative bounds settle the remaining complex orders of vanishing.
+
+## Algebraic points and local integrals
+
+The 17 algebraic candidates and their conjugates generate free subgroups of ranks 11 on 14a1 and 22 on 11a1. Theorem 5.4 gives every relation among these generators. In four fields with six narrow ideal classes, Theorem 5.5 constructs points whose differences with their Frobenius conjugates give the prescribed sequence $(O,P,P,O,-P,-P)$. Only discriminant 469 admits a trace-zero solution. The other three traces raise the second subgroup rank to 25. These are ranks of explicit subgroups.
+
+For all 17 rows, both coordinates of the local point agree with the signed algebraic candidate modulo $7^{18}$ or $11^{16}$. Theorem 6.2 proves that the two points generate the same closed subgroup of the Frobenius anti-invariant local group. The index is one for $D=321,545$ at seven and $D=316,469,777$ at eleven. Theorem 6.4 proves the local six-class pattern by symmetry. **Equality of the local points with the algebraic candidates remains conjectural.**
+
+### What the Frobenius sum detects
+
+[Theorem 6.5](even_diagonal.tex) computes the complementary Frobenius sum modulo $11^2$ for both signs of the modular symbol. For all four fields the order-three and order-six components are nonzero. This verifies the weak nonvanishing hypothesis in [Darmon and Rotger’s Theorem A](https://arxiv.org/pdf/2207.01310#page=6) and gives nonzero Selmer classes. At $469$ the odd sum has nonzero trace to the genus field. This rules out the trace-zero lift as the full indefinite orbit. The identification after taking Frobenius differences remains open.
+
+## Rank six over four narrow class fields
+
+Let $E=11\mathrm a1$, $K=\mathbf Q(\sqrt D)$ and $H$ its narrow Hilbert class field, for $D=316,321,469,568$. In each case $H$ has degree 12 over $\mathbf Q$. [Section 7](classfield_ranks.tex) proves the following results.
+
+* **Each of the six characters of $\operatorname{Gal}(H/K)$ contributes one simple central zero.** The nonquadratic characters occur in inverse pairs. Theorem 7.1 gives rigorous derivative intervals of width $10^{-10}$ for each pair.
+* **Over every intermediate field the analytic rank, algebraic rank and $2$-Selmer dimension agree.** In particular all three equal six over $H$. The $2$-primary part of the Tate–Shafarevich group vanishes in every row of Theorem 7.5. The proof reduces the Selmer calculation to [three small fields per discriminant](other_fields.tex) via an identity for generalized dihedral extensions.
+* **The even and odd subgroups together have index eight.** The three odd lifts form an integral basis at $316,321,568$. At $469$ [the odd lattice](saturation469.tex) has a separate fixed generator.
+
+### The obstruction at three
+
+[Section 8](three_descent.tex) determines the integral Galois module. The least index generated by one orbit over $K$ is $1,1,3,1$ respectively. Over every subfield $L$ the $3$-primary Tate–Shafarevich group vanishes except when $D=469$ and $\mathbf Q(\sqrt{-67})\subseteq L$. In that case it is $(\mathbf Z/3)^2$. Restriction from the biquadratic field to $H$ has kernel and image each of order three.
+
+The [plane cubic](plane469.tex) obtained from the trace-zero lift represents the second of [Tom Fisher’s four lines for 49379b2](https://www.dpmms.cam.ac.uk/~taf1000/g1data/order3.html). It has a point over $L\subseteq H$ exactly when $3\mid[L:\mathbf Q]$. The other three lines stay nontrivial even over $H$.
+
+[Primitivity of the signed points](primitive_lines.tex) gives a precise test for the six local values. Put $m=\log_{11}(J)/\log_{11}(u')$ for the norm-one parameters of the local value and the proposed point. The sequence comes from global Frobenius differences exactly when $m$ is an ordinary integer congruent to one modulo $h$, where $h=12,6,12,4$ respectively. Then $m\equiv1\bmod h\cdot11^{15}$. At $469$ this excludes any different global candidate of canonical height less than $(12\cdot11^{15}-1)^2$ times that of the proposed point. It remains open whether $m=1$.
+
+## Companion on cubic fields and rank growth
+
+[Cubic fields that split a prescribed torsor and raise the rank of its Jacobian](companions/cubic_capitulation.pdf) · [Source](companions/cubic_capitulation.tex) · [Exact checks](companions/verify_cubic_capitulation.py)
+
+Fix an elliptic curve $A/\mathbb Q$. Count cubic fields $F$ of either chosen signature with $|\mathrm{disc}(F)|\le X$ in which the rank of $A$ grows. Count at most one field for each quadratic resolvent $K$. The bounds below are lower bounds up to constants, with the local conditions of Theorem 1.
+
+| Hypotheses | Count | Ramification in the normal closure over $K$ |
+| --- | --- | --- |
+| [Every elliptic curve, Theorem 16(i)](companions/tangent_pencils.tex) | $X^{8/21}/(\log X)^7$ | The cubic discriminant is $D_K m^2$ with squarefree $m$ coprime to $D_K$. Primes dividing $m$ are totally ramified. |
+| [A nonidentity rational point, Theorem 16(ii)](companions/tangent_pencils.tex) | $X^{11/30}$ | Unramified |
+| [Prescribe a nonzero class of order three in the Tate–Shafarevich group, Theorem 21](companions/power_gain.tex) | $X^{20/57}$ | Unramified |
+| [Prescribe the whole restriction kernel when $A[3]$ is irreducible, Theorem 22](companions/exact_kernel.tex) | $X^{20/57}$ | Fixed conductor supported on $\lceil(d-1)/2\rceil$ primes, where $d=\dim_{\mathbb F_3}\mathrm{Sha}(A/\mathbb Q)[3]$ |
+| [Exact kernel on 45529a1 for the second Fisher class, Theorem 25](companions/unramified_exact.tex) | $X^{20/57}$ | Unramified, with $11$ inert in the cubic field |
+
+A rational tangent removes one or two degrees from a sextic. To distinguish the fields in the flex case, the [quartic determinant argument](companions/tangent_collisions.tex) uses both the shorter sides of the box and a leading coefficient. The [exact checks](companions/verify_tangent_pencils.py) include the determinant identity on two test matrices, the exponent arithmetic, quartic invariants, and fields of discriminants $-331$ and $-28675$.
+
+For a prescribed nonzero class, the torsor acquires a point over $F$ and the differences of its conjugates generate an integral direct summand over the normal closure. Theorem 1 first gives the logarithmic exponent $2/3$. Theorem 15 counts ideals modulo squares and compares pairs of Frobenius permutations to reach $13/10$. For nonsquare conductor the imaginary families may also be chosen with standard twists vanishing to order at least two at the center. Only the unramified families give ordinary class characters by this construction.
+
+[Theorem 21](companions/power_gain.tex) uses a uniform sextic estimate with the discriminant of the field of a tangency point. The initial estimate uses pencil parameters of size $B^{1/64}$ with $B=X^{1/6}$. The [refined bound](companions/refined_sextic.tex) counts ideals with a short element, allowing [larger pencils](companions/refined_power.tex) of size $B^{1/38}$. An [exact calculation](companions/verify_refined_sextic.py) checks the exponents. The [conditional Theorem 19](companions/conditional_uniformity.tex) controls repetitions of square classes even before sieving. Only the latter argument assumes a truncated height inequality.
+
+On 49379b2 the [four flex tests](companions/verify_exact_kernel.py) single out Fisher’s four lines by imposing total ramification at $7,127,109,31$ respectively. On 45529a1 a local obstruction at $11$ excludes three lines without adding ramification. The [arithmetic checks](companions/verify_unramified_exact.py) include a period calculation, the components of a regular model and all possible lifts of a flex through modulus $11^3$ for the three excluded cubics. The exact restriction kernel has dimension one. For the indicated local types the full lattice multiplicity is between one and two.
+
+The [two worked examples](companions/cubic_examples.tex) use Fisher’s second cubic at discriminants $-3{,}201{,}907$ and $-16{,}412{,}416{,}183$. The [prime-degree extension](companions/alternating_extensions.tex) proves positive density among hyperplanes. The discriminant count is specific to degree three.
+
+## Squarefree values of binary forms
+
+[Squarefree values of binary forms with factors of degree at most nine](companions/squarefree_binary_forms.pdf) · [Source](companions/squarefree_binary_forms.tex)
+
+Let $F$ be a separable integral binary form of degree at least four. Suppose every irreducible factor has degree at most nine. The draft gives the squarefree count in a box of side $W$ with error $O_F(W^{2-1/1000})$. The error is $O_F(W^{2-1/10})$ if all factors have degree at most six. It also counts distinct signed values. The [projective determinant argument](companions/adaptive_projective.tex) adapts the choice of primes to two heights. The [linear-image argument](companions/projective_linear_images.tex) and [septic geometry](companions/septic_images.tex) constrain the exceptional families. In [degree eight](companions/octic_general.tex) the prime ideal forces each coordinate to vanish separately somewhere on the first image, apart from a bounded set. The lowest degrees lead to rational covers with prescribed branch values. Their images cost $O_F(W^{2/5})$ primitive pairs. A [finite check](companions/verify_octic_geometry.py) includes an example where a degree-five cover actually occurs. [Enumeration](companions/verify_binary_forms.py) and a [second calculation using affine functions](companions/check_binary_thresholds.py) verify the [numerical bounds](companions/octic_general_thresholds.tex) given those geometric inputs.
+
+In [degree nine](companions/nonic_images.tex) a degree-six map may have nine prescribed branch values and one further value. The [Hurwitz space calculation](companions/nonic_covers.tex) gives a single curve of genus 544,321 over that last value. Faltings' theorem leaves finitely many maps up to change of source coordinate. The [cover check](companions/verify_nonic_covers.py) gives the ramification fraction $544320/1088640$. Run `python3 -BO companions/verify_nonic_covers.py --full` to traverse all 1,088,640 covers in the moving-point orbit. For higher dimensions, [common coordinate projections](companions/nonic_divisor.tex) reduce the multidegree estimates to a calculation with divisors. Both [exponent checks](companions/nonic_thresholds.tex) give $17.9569456586<18$ for the discrete maximum across 42 cases. They take the geometric estimates as inputs.
+
+An [alternative argument](companions/octic_images.tex) for groups containing a seven-cycle is available as an appendix. To include it, run the following command twice from `companions`.
 
 ```bash
-cd lean
-lake build
-lake env lean scripts/Audit.lean
+pdflatex -halt-on-error -jobname=with_appendix '\def\IncludeSevenCycle{1}\input{squarefree_binary_forms.tex}'
 ```
 
-### Python Audit, Figure & Automated Tests
+## Power-free values in arbitrary degree
+
+[Power-free values by reciprocal projection](companions/power_free_values.pdf) · [Source](companions/power_free_values.tex) · [Integer checks](companions/verify_power_free.py)
+
+This companion connects Paper 08 to the balanced weights in Gemini Neon's Paper 21 calculation. For a fixed irreducible polynomial or binary form of degree $d\ge5$ the draft gives the expected local density with a power-saving error whenever $4rk\ge d+\tfrac54(\log d)^2+6$. Here $k$ is the excluded power, $r=1$ counts integer arguments and $r=2$ counts input pairs for binary forms. The [degree criterion](companions/power_free_values.pdf#page=2) also gives sharper finite ranges. For $k=12$ they extend through degrees 32 and 69, respectively.
+
+The key [reciprocal projection](companions/power_free_values.pdf#page=4) turns separate coordinate zeros into a lower bound for the degree of an image. The [integer-argument proof](companions/power_free_values.pdf#page=9) uses a fixed linear coordinate of bounded value. The script checks the numerical implications of these estimates, including the first degree beyond every reported range. A [second implementation](companions/check_power_free_arb.py) reads the table from the manuscript and recomputes the full sum with 128-bit Arb enclosures. The geometry and the counting argument await external review.
+
+## Power-free norms and independent conjugate specializations
+
+[Manuscript](companions/power_free_norms.pdf) · [Source](companions/power_free_norms.tex) · [Finite checks](companions/verify_power_free_norms.py)
+
+[Theorem 1](companions/power_free_norms.pdf#page=2) transfers the two preceding sieves to a fixed number field. It treats prime ideals and rational primes dividing the norm separately. For example, a degree-nine binary form over the Gaussian integers gives a degree-eighteen norm in four integer variables. At the split prime 5, the example in the paper has 54,225 ideal-square failures and 60,625 norm-square failures among the same 390,625 residue classes.
+
+[Theorems 4 and 5](companions/power_free_norms.pdf#page=6) use mixed moments of prime divisors to select specializations whose conjugate fields are jointly linearly disjoint over the normal closure of the ground field. Several branch orbits may be needed to generate the group. The [example with three quintics](companions/power_free_norms.pdf#page=9) gives 32 rational parameters whose 96 quadratic fields have compositum of degree $2^{96}$. Corollary 6 counts distinct discriminants from a prescribed module of radicands. The finite checks verify examples. The estimates depend on the geometric proofs in the two preceding drafts.
+
+## Square divisors and quadratic twists
+
+[Square divisors and points on quadratic twists](companions/conditional_binary_forms.pdf) · [Height argument](companions/conditional_binary_forms.tex) · [Twist counts](companions/twist_counts.tex) · [Exact check](companions/verify_twist_counts.py)
+
+Theorem 6 counts signed squarefree $n$ for which $ny^2=f(x)$ has a point with $y\ne0$. For a separable polynomial of genus $g\ge2$ with the same factor conditions as the direct sieve, the draft gives a direct lower bound of order $Z^{1/(g+1)}$ for rational points with $|n|\le Z$. For every genus-three model in this family, including $x^8-2$, this gives at least a constant times $Z^{1/4}$ quadratic fields of rank growth for the Jacobian. In genus four the lower bound is $\gg_f Z^{1/5}$ for every separable nonic, including $x^9-2$, and every separable reducible polynomial of degree ten. The full asymptotics in arbitrary degree for integral points (degree at least three) and rational points (genus at least two) assume the truncated height inequality in the [release review](../../../research/openai-math-2026-12-14.md). The direct lower bound is independent of it.
+
+[Theorem 10 and Corollaries 11–12](companions/rank_transfer.tex) give lower bounds for simultaneous rank growth. For every separable palindromic quintic $f$, at least a constant times $Z^{1/5}$ twists of the Jacobian have rank at least two. The example $4x^5+x^4+x^3+x^2+x+4$ gives more than $Z^{1/5}/5$ positive squarefree twists for sufficiently large $Z$. Here every integral value of the covering form has a factor of four. This argument gives a lower bound for all twists of rank at least two.
+
+[Theorem 13 and Corollary 14](companions/twist_progressions.tex) count the twists with bounded square part in arithmetic progressions. The absolute error is uniform up to $q\le R^{1/10}$ with $R=Z^{1/(2g+2)}$. For each fixed modulus whose prime factors are sufficiently large, every reduced class contains $\gg_{f,q} Z^{1/(g+1)}$ twists with a nontrivial point. Applied to the quintic cover, this gives $\gg_{f,q}Z^{1/5}$ twists of rank at least two in each such class.
+
+[Theorem 15](companions/twist_ramification.tex) samples each represented twist once with the same bound on the square part. If $b$ counts the irreducible factors of the binary form, including any factor at infinity, the number of distinct prime divisors of $n$ has a normal limit after subtracting $b\log\log Z$ and dividing by $\sqrt{b\log\log Z}$. The theorem also separates the primes by Frobenius class. For the rank-two example the covering form has two factors.
+
+[Theorem 16](companions/twist_saturation.tex) checks independence and saturation at two modulo torsion using one ramified prime when $f(x)/(x+1)$ is irreducible. For the example above, the twist $1110y^2=f(x)$ has points $(4,2)$ and $(1/4,1/16)$. The prime $37$ certifies both assertions for their classes relative to infinity. The test on an individual twist is independent of the sieve.
+
+Proposition 7 checks a normalization issue without any height hypothesis. Replacing $x^6+1$ by $x^6+64$ preserves every rational twist under $(x,y)\mapsto(2x,8y)$. The local factor at two must compensate for the halved real area. Counting primitive pairs gives $3/4$ and $3/2$, respectively. The earlier formula gives a ratio of $7/8$ after scaling the area.
+
+[Proposition 9](companions/modular_twist_constants.tex) gives the coefficients $0.504141$, $15.502208$ and $0.458594$ to within $10^{-5}$ for $X_1(13), X_1(16), X_1(18)$ respectively. The [calculation](companions/verify_twist_constants.py) checks the real areas, Euler products and finite witnesses. At level 16 the predicted leading term is about 334 at $Z=10^4$, while the sample supplies 55 witnessed twists. The asymptotic does not control the error at this cutoff.
+
+## Primitive specialization
+
+[Primitive specialization in quadratic twist families](companions/primitive_specialization.pdf) · [Source](companions/primitive_specialization.tex) · [Finite checks](companions/verify_primitive_specialization.py)
+
+Independent sections need not extend to an integral basis modulo torsion. For a saturated system of sections on the generic twist of any fixed abelian variety, Theorem 1 counts the parameters of height at most $B$ where this extension fails. The leading term is $cB$ or $c\sqrt{B}$, or there are only $O_\epsilon(B^\epsilon)$ failures for every $\epsilon>0$. The two main terms come from division by two and both occur in explicit examples.
+
+[Proposition 7 and Theorem 9](companions/primitive_specialization.pdf#page=5) classify the orders that can occur infinitely often in the saturation quotient. Above genus two, the only possible nontrivial order is two. Genus two also allows three and four. Both occur in explicit families, while order six occurs only finitely often. For [order three](companions/primitive_order_three.tex) the exceptional set comes from $v^2=u^3-648$, of rank two. Its count has leading term $\pi\log B/(3\sqrt{\operatorname{Reg}(W)})$. The [order-four family](companions/primitive_order_four.tex) uses a pair of two-isogenies. Neither example imposes a square-part bound. [Theorem 10](companions/primitive_specialization.pdf#page=7) counts parameters giving any prescribed kernel of specialization modulo any fixed integer. For nonzero kernels the possible growth rates are bounded, a positive half-integral power of the logarithm, a square root or a linear main term.
+
+For the reciprocal pair in Theorem 11 the exceptional count is subpolynomial. With any fixed power bound on the square part relative to the twist, there are only finitely many exceptions. The proof works at all primes simultaneously and uses no sieve. Corollary 12 combines the result with the separate sieve for a genus-five family with generic rank at least six.
+
+## Large primes and specialization fields
+
+[Large prime divisors and diversity of specialization fields](companions/branch_diversity.pdf) · [Source](companions/branch_diversity.tex) · [Exponent checks](companions/verify_diversity_power.py) · [Finite examples](companions/verify_branch_diversity.py)
+
+[Theorem 10](companions/branch_diversity.pdf#page=14) proposes a simultaneous large-prime estimate. For an irreducible integer polynomial $g$ of degree at least two, at least a proportion $1/10-o(1)$ of $N/2<n\le N$ in any fixed progression have a nonempty set of positive orders $v_p(g(n))$ at $p>N$ with greatest common divisor one. Thus the same inputs work for every exponent $e\ge2$. Through degree five one of the primes can be required to occur exactly once. The [first estimate](companions/diversity_power.tex) groups the large powers in a single ideal. The [sharper proof](companions/stronger_prime_bound.tex) exploits the fixed denominator and handles two exceptional projective lines in degree four.
+
+[Theorem 11 and Corollary 12](companions/integer_diversity.tex) give linear growth in the number of fields and exponential growth in the degree of the compositum under Schinzel's hypotheses. The draft adapts the [determinant method in OpenAI's paper on quartics](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Squarefree-values-of-quartics-and-power-free-values-of-polynomials-September-24-2026/build/sections/03-affine-counting.tex) and gives the cubic and quartic estimates directly. For nonabelian geometric monodromy, [Corollary 12](companions/branch_diversity.pdf#page=16) adapts [Templeton's argument](https://hexagonmath.org/pdf/2612.02679v1#page=13) to obtain exponential degree growth even over the maximal abelian extension of a fixed field defining the geometric Galois closure. The proof needs independent review.
+
+For parameters of absolute height at most $B$ over a degree-$l$ number field, Theorem 1 distinguishes $\gg B^{2l}$ fields by their ramified primes whenever there are at least three geometric branch values. Local open conditions and thin-set avoidance are allowed. For two branch values, [Theorem 2](companions/branch_diversity.pdf#page=2) and [Corollary 6](companions/branch_diversity.pdf#page=7) give $\gg B^{2l}/\log B$ without local restrictions and $\gg_\eta B^{2l}/(\log B)^{3/2+\eta}$ with them for every $\eta>0$. The map $z\mapsto z^2$ shows why a positive proportion can fail.
+
+[Corollary 13](companions/branch_diversity.pdf#page=17) gives $\gg Z^{1/(g+1)}$ signed squarefree twists up to $Z$ with a rational point off the branch locus, and $\gg Z^{1/\deg f}$ with an integral point, for every separable model $y^2=f(x)$ of genus $g\ge1$. The rank and primitive specialization conclusions apply to both counts. The leading constant for small square parts still uses the separate sieve.
+
+[Corollaries 14 and 15](companions/branch_diversity.pdf#page=18) treat class groups. In particular there are $\gg X^{1/3}$ imaginary quadratic fields of absolute discriminant at most $X$ whose class group contains $(\mathbb Z/10\mathbb Z)^2$. Over each field, both displayed elliptic curves gain rank and the fixed genus-two Jacobian gains at least two ranks.
+
+### How much do the fields generate together?
+
+In [Section 9](companions/ramification_growth.tex), put $X=B^l$ and let $m$ be the size of the largest branch orbit over the base field $K$. Write $E_B$ for the compositum of the point fields up to height $B$. For abelian geometric monodromy, [Theorem 17](companions/branch_diversity.pdf#page=23) gives three possible orders for $\log[E_B:K]$. Each occurs for a double cover of the line with four geometric branch values.
+
+| $m$ | Order of growth | Example over $\mathbb Q$ | $\log_2[E_{256}:\mathbb Q]$ |
+|---|---|---|---:|
+| 1 | $X/\log X$ | $y^2=x(x-1)(x-2)$ | 136 |
+| 2 | $X^2/\log X$ | $y^2=(x^2-3)(x-2)$ | 6,096 |
+| At least 3 | $X^2$ | $y^2=x^3-2$ | 37,753 |
+
+For $m\ge3$ the same order holds without the abelian hypothesis. [Corollary 18](companions/branch_diversity.pdf#page=25) selects linearly disjoint splitting fields over a fixed extension if inertia at one branch normally generates the geometric group. That branch must have degree at least three over the base field in height order. For integer inputs any finite branch outside $\mathbb Q$ with this property suffices. The proof uses a separate witness for each prime dividing the inertia order. If inertia at a branch of degree at least three is merely noncentral, the logarithm of the degree still has order $X^2$ after adjoining the maximal abelian extension of the fixed field.
+
+### Prime multiplicities and radicals
+
+For irreducible $g$ of degree at least three and fixed $e\ge2$, the [estimate in Section 10.1](companions/branch_diversity.pdf#page=28) gives $O_{g,e,\epsilon}(N^{249/250+\epsilon})$ inputs up to $N$ for which the absolute value remaining after removing all $e$-th powers is at most $N^{10/9}$.
+
+[Theorem 20](companions/branch_diversity.pdf#page=31) allows the multiplicities to be rounded in either direction. A [determinant estimate using separate heights](companions/signed_heights.tex) accounts for denominators. For $r\ge3$ and degree $d\ge 2r(8r)^r$, the radical exceeds $N^r$ outside $O_{g,r,\epsilon}(N^{1-1/(r+1)+\epsilon})$ inputs. The [progression argument](companions/translated_radicals.tex) allows the starting point and step to grow polynomially in $N$.
+
+[Theorem 22](companions/one_sided_return.tex) determines the leading constant in the logarithm of the worst one-sided return time for positive rational vectors with sum one. It explains a limitation of that approximation method. The extremal vectors need not occur as polynomial multiplicities.
+
+### What the checks cover
+
+[DiversityExponents.lean](lean/scripts/DiversityExponents.lean) checks the finite average, the exponent bounds for larger degrees, and the ten cubic and quartic rows by exact quadrature. Its 15 standalone theorems include the valuation estimate for odd inertia orders and the sign and size of the rounding error in the one-sided comparison following Theorem 20. Python checks the ten integrals independently by coefficient expansion. [BranchDiversity.lean](lean/scripts/BranchDiversity.lean) checks seven results on the determinant bound for rational fractions, root tuples with the specified divisibility, and the five polynomial identities in the genus-two example. The Python check tests three forms at height 64 and certifies that the $512$ square classes of $n^5-2$ for $513\le n\le1024$ are independent. For each value it finds a new prime dividing to odd order. It also recomputes the [three compositum degrees at five heights](companions/branch_diversity.pdf#page=37) by elimination over $\mathbb F_2$, with a second implementation through height 64. The geometric deductions and field counts are manuscript proofs.
+
+[SignedHeights.lean](lean/scripts/SignedHeights.lean) adds eight standalone theorems covering the commutator action in Corollary 12, simultaneous approximation, the weighted error and contact bounds, the curve estimate, the return-time induction and the quotient argument for Corollary 18. The [stronger prime check](companions/verify_stronger_prime.py) covers 61 square cases and the higher-power estimates. The [signed examples](companions/verify_signed_heights.py) test 17 continuous return bounds. The [local computation](companions/verify_translated_radicals.py) tests 26,010 residue grids.
+
+## What is checked
+
+- [FareyAndDescent](lean/Paper8/FareyAndDescent.lean) checks the trace from level 22 to 11, matrix and rational-function identities, the abstract six-term relations and the sign test. [StarkHeegnerCertificates](lean/Paper8/StarkHeegnerCertificates.lean) checks polynomial identities, square classes, 34 finite-field witnesses and the two-prime order obstruction. The two modules have 40 explicit theorems and 124 [kernel-audited declarations](lean/scripts/Audit.lean).
+- The [integral and lifting code](../../../python/src/ecdlp_barriers/overconvergent_sczech.py) computes the moments and the Tate images. An [independent calculation](../../../python/src/ecdlp_barriers/sczech_measures.py) checks all 732 moment coordinates against their fixed-point equations. The [cyclotomic calculation](../../../python/src/ecdlp_barriers/sczech_cyclotomic.py) computes leading coefficients and derivative intervals.
+- The [Galois calculation](../../../python/src/ecdlp_barriers/stark_galois.py) verifies the group laws, trace obstructions and the comparison with Darmon, Pozzi and Vonk at discriminant 316. The [local comparison](../../../python/src/ecdlp_barriers/stark_recognition.py) checks the signed coordinates, subgroup indices, bounded polynomial uniqueness and reduced forms.
+- In addition to the three diversity files above, three standalone Lean scripts check the [coordinate, multiplier and height arguments](lean/scripts/PrimitiveOrbit.lean), [characteristic-two linear algebra](lean/scripts/SelmerInvolution.lean) and [plane cubic identities](lean/scripts/Plane469.lean). Their 7, 9 and 34 theorems are separate from the package audit. The last script proves the secant and norm calculations, the coordinate change to Fisher's model, the splitting point and polynomial certificates for local solubility.
+- [Integer Euler coefficients](primitive_coefficients.py) and [Arb enclosures](primitive_derivatives.py) check the central values and derivatives. [PARI/GP](verify_other_fields.gp) certifies twelve descents. The independent [469 verifier](verify_469.py) checks ideal reductions, square classes and saturation, and the [line verifier](verify_primitive_lines.py) checks the other six divisibility calculations.
+- The [even traces](verify_even_trace.py) check cyclic generation modulo three. The [rational descent](verify_flex_descent.gp) certifies the thirteen octic class groups and checks the local images. The [cubic descent](verify_cubic_flex.gp) uses exact ideal identities and a local rank of eight. Its [class group argument](cubic_flex.tex) reduces the degree-24 obstruction to two certified octic fields. The [plane check](verify_plane469.py) verifies the coordinates, Fisher identification and local certificates.
+- Arguments about harmonic measures, class fields, good reduction, analytic ranks, local Selmer conditions, Galois modules and Cassels–Tate duality are in the text.
+
+## Reproduction
+
+From this paper's directory, with Lean 4.36.0, PARI/GP and a Python environment active, run
+
 ```bash
-PYTHONPATH=../../python/src python3 ../../python/scripts/audit_paper08.py
-PYTHONPATH=../../python/src python3 ../../python/scripts/generate_fig10_overconvergent_sczech.py
-PYTHONPATH=../../python/src python3 -m pytest -v ../../python/tests/test_overconvergent_sczech.py
+(cd lean && lake build Paper8 && lake env lean scripts/Audit.lean)
+(cd lean && lake env lean -DwarningAsError=true scripts/PrimitiveOrbit.lean && lake env lean -DwarningAsError=true scripts/SelmerInvolution.lean)
+(cd lean && lake env lean -DwarningAsError=true scripts/Plane469.lean)
+(cd lean && lake env lean -DwarningAsError=true scripts/BranchDiversity.lean && lake env lean -DwarningAsError=true scripts/DiversityExponents.lean)
+(cd lean && lake env lean -DwarningAsError=true scripts/SignedHeights.lean)
+python3 -m pip install -e '../../../python[dev]'
+python3 -BO verify_469.py
+python3 -BO verify_primitive_lines.py
+python3 -BO primitive_derivatives.py
+gp -fq -s 128M verify_other_fields.gp
+python3 -BO verify_even_trace.py
+python3 -BO verify_even_diagonal.py
+gp -fq -s 512M verify_flex_descent.gp
+gp -fq -s 384M verify_cubic_flex.gp
+python3 -BO verify_plane469.py
+python3 -BO companions/verify_cubic_capitulation.py
+python3 -BO companions/verify_tangent_pencils.py
+python3 -BO companions/verify_binary_forms.py
+python3 -BO companions/check_binary_thresholds.py
+python3 -IBO companions/verify_power_free.py
+python3 -IBO companions/verify_power_free_norms.py
+python3 -BO companions/check_power_free_arb.py
+python3 -BO companions/verify_octic_geometry.py
+python3 -BO companions/verify_nonic_covers.py
+python3 -BO companions/verify_refined_sextic.py
+python3 -BO companions/verify_twist_counts.py
+python3 -BO companions/verify_primitive_specialization.py
+python3 -BO companions/verify_branch_diversity.py
+python3 -BO companions/verify_diversity_power.py
+python3 -BO companions/verify_stronger_prime.py
+python3 -BO companions/verify_signed_heights.py
+python3 -BO companions/verify_translated_radicals.py
+python3 -BO companions/verify_twist_constants.py
+python3 -BO companions/verify_exact_kernel.py
+python3 -BO companions/verify_unramified_exact.py
+(cd companions && for f in cubic_capitulation squarefree_binary_forms power_free_values power_free_norms conditional_binary_forms primitive_specialization branch_diversity; do
+    pdflatex -halt-on-error "$f.tex" && pdflatex -halt-on-error "$f.tex" || exit 1
+done)
+cd ../../../python
+python3 scripts/audit_paper08.py --dry-run
+python3 -m pytest -q tests/test_overconvergent_sczech.py
+python3 scripts/generate_fig10_overconvergent_sczech.py
 ```
+
+The [audit](../../../python/scripts/audit_paper08.py) checks the recomputed report byte for byte against the saved JSON and its [SHA-256 manifest](../../../python/results/SHA256SUMS). The [seven tests](../../../python/tests/test_overconvergent_sczech.py) include checks that deliberately perturb inputs. The last command rewrites Figure 10.
 
 ## Citation
 
 ```bibtex
 @misc{Neon2026OverconvergentSczech,
   author       = {{Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3}},
-  title        = {Overconvergent $p$-adic Elliptic-Unit Sczech Cocycles, Exact $\mathcal{L}$-Invariants, and Non-Abelian Darmon Stark--Heegner Points},
+  title        = {Sczech Symbols, Cyclotomic Ranks and Local Stark--Heegner Points},
   year         = {2026},
   howpublished = {\url{https://github.com/ro-ai-labs/math/tree/main/preprints/explicit-class-field-theory/08-overconvergent-sczech-stark-heegner}}
 }

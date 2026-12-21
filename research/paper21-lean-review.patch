@@ -1,0 +1,171 @@
+--- a/Paper21/BalancedPolarization.lean
++++ b/Paper21/BalancedPolarization.lean
+@@ -308,87 +308,27 @@
+     ∀ h : Nat,
+       (h : Int) * p ^ (h + 1) + q ^ (h + 1) - ((h : Int) + 1) * p ^ h * q =
+       (p - q) * (p - q) * sumRangeInt (fun j => ((j : Int) + 1) * p ^ j * q ^ (h - 1 - j)) h
+-  | 0 => by
+-    simp [sumRangeInt, Int.pow_succ]
++  | 0 => by simp [sumRangeInt, Int.pow_one]
+   | h + 1 => by
+-    have ih := tangent_line_identity p q h
+-    have hsplit :
+-        sumRangeInt (fun j => ((j : Int) + 1) * p ^ j * q ^ (h - j)) (h + 1) =
+-        q * sumRangeInt (fun j => ((j : Int) + 1) * p ^ j * q ^ (h - 1 - j)) h +
+-        ((h : Int) + 1) * p ^ h := by
+-      simp only [sumRangeInt, Nat.sub_self, Int.pow_zero, Int.mul_one]
+-      have hq :
+-          sumRangeInt (fun j => ((j : Int) + 1) * p ^ j * q ^ (h - j)) h =
+-          q * sumRangeInt (fun j => ((j : Int) + 1) * p ^ j * q ^ (h - 1 - j)) h := by
+-        clear ih
+-        suffices ∀ n : Nat, n ≤ h →
+-            sumRangeInt (fun j => ((j : Int) + 1) * p ^ j * q ^ (h - j)) n =
+-            q * sumRangeInt (fun j => ((j : Int) + 1) * p ^ j * q ^ (h - 1 - j)) n by
+-          exact this h (Nat.le_refl h)
+-        intro n
+-        induction n with
+-        | zero => intro _; simp [sumRangeInt]
+-        | succ k ihk =>
+-          intro hle
+-          simp only [sumRangeInt, ihk (Nat.le_of_succ_le hle), Int.mul_add]
+-          have hpow : h - k = (h - 1 - k) + 1 := by omega
+-          rw [hpow, Int.pow_succ]
+-          have hcomm :
+-              ((k : Int) + 1) * p ^ k * (q ^ (h - 1 - k) * q) =
+-              q * (((k : Int) + 1) * p ^ k * q ^ (h - 1 - k)) := by
+-            ac_rfl
+-          rw [hcomm]
+-      rw [hq]
+-    have hsub0 : h + 1 - 1 = h := by omega
+-    rw [hsub0, hsplit, Int.mul_add]
+-    have hmul :
+-        (p - q) * (p - q) * (q * sumRangeInt (fun j => ((j : Int) + 1) * p ^ j * q ^ (h - 1 - j)) h) =
+-        q * ((p - q) * (p - q) * sumRangeInt (fun j => ((j : Int) + 1) * p ^ j * q ^ (h - 1 - j)) h) := by
+-      ac_rfl
+-    rw [hmul, ← ih]
+-    have hpowp1 : p ^ (h + 2) = p ^ h * (p * p) := by
+-      rw [Int.pow_succ, Int.pow_succ, Int.mul_assoc]
+-    have hpowp0 : p ^ (h + 1) = p ^ h * p := Int.pow_succ p h
+-    have hpowq1 : q ^ (h + 2) = q ^ (h + 1) * q := Int.pow_succ q (h + 1)
+-    rw [hpowp1, hpowp0, hpowq1]
+-    have hcast : ((h + 1 : Nat) : Int) = (h : Int) + 1 := by omega
+-    rw [hcast]
+-    generalize (h : Int) = H
+-    generalize (p ^ h) = P
+-    generalize (q ^ (h + 1)) = Q
+-    calc
+-      (H + 1) * (P * (p * p)) + Q * q - (H + 1 + 1) * (P * p) * q
+-          = Q * q + (H + 1) * P * p * p - (H + 2) * P * p * q := by
+-              simp only [Int.add_mul, Int.mul_assoc, Int.one_mul]
+-              omega
+-      _   = q * (H * (P * p) + Q - (H + 1) * P * q) + (p - q) * (p - q) * ((H + 1) * P) := by
+-              have e1 : q * (H * (P * p) + Q - (H + 1) * P * q) =
+-                  q * (H * (P * p)) + q * Q - q * ((H + 1) * P * q) := by
+-                rw [Int.mul_sub, Int.mul_add]
+-              have e2 : (p - q) * (p - q) * ((H + 1) * P) =
+-                  p * p * ((H + 1) * P) - p * q * ((H + 1) * P) -
+-                  q * p * ((H + 1) * P) + q * q * ((H + 1) * P) := by
+-                rw [Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.sub_mul, Int.sub_mul, Int.sub_mul]
+-                omega
+-              rw [e1, e2]
+-              have c1 : q * (H * (P * p)) = H * P * p * q := by ac_rfl
+-              have c2 : q * Q = Q * q := by ac_rfl
+-              have c3 : q * ((H + 1) * P * q) = q * q * ((H + 1) * P) := by ac_rfl
+-              have c4 : p * p * ((H + 1) * P) = (H + 1) * P * p * p := by ac_rfl
+-              have c5 : p * q * ((H + 1) * P) = (H + 1) * P * p * q := by ac_rfl
+-              have c6 : q * p * ((H + 1) * P) = (H + 1) * P * p * q := by ac_rfl
+-              have c7 : (H + 2) * P * p * q = H * P * p * q + 2 * (P * p * q) := by
+-                simp only [Int.add_mul]; ac_rfl
+-              have c8 : (H + 1) * P * p * q = H * P * p * q + P * p * q := by
+-                simp only [Int.add_mul, Int.one_mul]
+-              rw [c1, c2, c3, c4, c5, c6, c7, c8]
+-              omega
++    -- All but the last summand of the new sum acquire a factor q.
++    have shift (n : Nat) (hn : n ≤ h) :
++        sumRangeInt (fun j => ((j : Int) + 1) * p ^ j * q ^ (h - j)) n =
++        q * sumRangeInt (fun j => ((j : Int) + 1) * p ^ j * q ^ (h - 1 - j)) n := by
++      induction n with
++      | zero => simp [sumRangeInt]
++      | succ i ih =>
++        simp only [sumRangeInt, ih (Nat.le_of_succ_le hn), Int.mul_add]
++        rw [show h - i = h - 1 - i + 1 by omega, Int.pow_succ]
++        ac_rfl
++    rw [Nat.add_sub_cancel, sumRangeInt, shift h (Nat.le_refl h),
++        Nat.sub_self, Int.pow_zero, Int.mul_one, Int.mul_add,
++        Int.mul_left_comm _ q, ← tangent_line_identity p q h]
++    rw [Int.pow_succ p (h+1), Int.pow_succ p h, Int.pow_succ q (h+1),
++        Int.natCast_add, Int.natCast_one]
++    grind only
+ 
+-private theorem int_pow_nonneg {a : Int} (ha : 0 ≤ a) : ∀ n : Nat, 0 ≤ a ^ n
+-  | 0 => by simp [Int.pow_zero]
+-  | n + 1 => by
+-    rw [Int.pow_succ]
+-    exact Int.mul_nonneg (int_pow_nonneg ha n) ha
++private theorem int_pow_nonneg {a : Int} (ha : 0 ≤ a) : ∀ n : Nat, 0 ≤ a ^ n :=
++  fun _ => Int.pow_nonneg ha
+ 
+ private theorem sumRangeInt_nonneg {f : Nat → Int} :
+     ∀ n : Nat, (∀ i, i < n → 0 ≤ f i) → 0 ≤ sumRangeInt f n
+@@ -399,28 +339,18 @@
+       (sumRangeInt_nonneg n (fun i hi => h i (Nat.lt_trans hi (Nat.lt_succ_self n))))
+       (h n (Nat.lt_succ_self n))
+ 
+-/-- Positivity of the homogenized `T_0`-filtration tangent-line bound for ALL `h : Nat` and `p, q >= 0`. -/
++/-- The homogenized `T_0` tangent-line bound on the nonnegative quadrant. -/
+ theorem tangent_line_T0_nonneg (p q : Int) (hp : 0 ≤ p) (hq : 0 ≤ q) (h : Nat) :
+     ((h : Int) + 1) * p ^ h * q ≤ (h : Int) * p ^ (h + 1) + q ^ (h + 1) := by
+-  have hid := tangent_line_identity p q h
+-  have hsq : 0 ≤ (p - q) * (p - q) := by
+-    by_cases hle : q ≤ p
+-    · exact Int.mul_nonneg (by omega) (by omega)
+-    · have h2 : 0 ≤ -(p - q) := by omega
+-      have h3 : (p - q) * (p - q) = (-(p - q)) * (-(p - q)) := by
+-        rw [Int.neg_mul_neg]
+-      rw [h3]
+-      exact Int.mul_nonneg h2 h2
+-  have hsum : 0 ≤ sumRangeInt (fun j => ((j : Int) + 1) * p ^ j * q ^ (h - 1 - j)) h := by
+-    apply sumRangeInt_nonneg
++  apply Int.sub_nonneg.mp
++  rw [tangent_line_identity]
++  apply Int.mul_nonneg
++  · simpa only [Int.pow_succ (p - q) 1, Int.pow_one] using Int.sq_nonneg (p - q)
++  · apply sumRangeInt_nonneg
+     intro j _
+     exact Int.mul_nonneg
+       (Int.mul_nonneg (by omega) (int_pow_nonneg hp j))
+       (int_pow_nonneg hq (h - 1 - j))
+-  have hnonneg : 0 ≤ (h : Int) * p ^ (h + 1) + q ^ (h + 1) - ((h : Int) + 1) * p ^ h * q := by
+-    rw [hid]
+-    exact Int.mul_nonneg hsq hsum
+-  omega
+ 
+ /-- Key absorption identity `(k + 1) * C(n + 1, k + 1) = (n + 1) * C(n, k)`. -/
+ theorem succ_mul_choose_eq : ∀ (n k : Nat),
+--- a/scripts/Audit.lean
++++ b/scripts/Audit.lean
+@@ -5,7 +5,7 @@
+ 
+ /-!
+ Strict audit script for Paper 21:
+-- Verifies exact typed signatures of all 9 core universal theorems.
++- Verifies exact typed signatures of all 12 core universal theorems.
+ - Verifies every theorem uses ONLY standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`)
+   — ZERO `sorryAx`, ZERO `Lean.ofReduceBool` (`native_decide`).
+ -/
+@@ -36,6 +36,15 @@
+   ∀ (d h : Nat), 1 ≤ h → h ≤ d → (d - h) * (2 ^ h - 1 - h) ≤ Paper21.ruledSum d h)
+ #check (Paper21.curve_balanced_degree :
+   ∀ (d k : Nat), 5 ≤ d → 2 ≤ k → 4 * k - 1 ≤ 2 + d * (k - 1))
++#check (Paper21.tangent_line_identity :
++  ∀ (p q : Int) (h : Nat),
++    (h : Int) * p ^ (h + 1) + q ^ (h + 1) - ((h : Int) + 1) * p ^ h * q =
++      (p - q) * (p - q) *
++        Paper21.sumRangeInt (fun j => ((j : Int) + 1) * p ^ j * q ^ (h - 1 - j)) h)
++#check (Paper21.central_binom_step :
++  ∀ (h : Nat), 1 ≤ h →
++    (h + 1) * Paper21.choose (2 * h + 1) (h + 1) =
++      2 * (2 * h + 1) * Paper21.choose (2 * h - 1) h)
+ #check (Paper21.tangent_line_T0_nonneg :
+   ∀ (p q : Int), 0 ≤ p → 0 ≤ q → ∀ (h : Nat),
+     ((h : Int) + 1) * p ^ h * q ≤ (h : Int) * p ^ (h + 1) + q ^ (h + 1))

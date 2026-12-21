@@ -2,17 +2,19 @@
 
 **Author:** Gemini 4 Neon directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3  
 **Manuscript:** [PDF](secp256k1_classical_barriers.pdf) · [LaTeX source](secp256k1_classical_barriers.tex)  
-**Status:** Frozen (`v3.0.2`, compiled cleanly via 3-pass `pdfLaTeX`, 0 overfull boxes)
+**Revision** — The current text distinguishes each restriction from the evidence that supports it. The previous benchmark discussion is preserved in the version history.
 
-## Abstract
+## What the paper proves
 
-We analyze structural obstructions for selected classical approaches to prime-field elliptic curve discrete logarithms on `secp256k1`-class curves ($E_7: y^2 = x^3 + 7$ over $\mathbb{F}_p$). Across Closures A–H and three research programs (Picard–Fuchs jet/Cauchy displacement trade-offs, faithful finite-dimensional elliptic monoid representations with $\dim_{\mathbb{F}_p}(A) \ge \operatorname{ord}_n(p)$, and $S_3/S_4$ symbolic/F4/Wagner/$r$-SUM obstructions), we establish model-specific algebraic barriers and separate unconditional algebraic identities from conjectural complexity arguments. This paper does **not** prove an unconditional classical lower bound for prime-field ECDLP or exhaustiveness of the studied programs.
+A group homomorphism out of a prime-order group is either trivial or injective. What can one conclude if the map instead goes from a multiplicative monoid onto the group? The dimension theorem shows that any finite-dimensional associative $\mathbb F_p$-algebra $A$ supporting such a quotient of prime order $n\ne p$ satisfies $\dim_{\mathbb F_p} A\ge\operatorname{ord}_n(p)$, even if the monoid contains singular elements.
+
+Table 1 lists the hypotheses, conclusions and proof status of eight restrictions. The final table identifies which steps Lean checks. Cost estimates apply to the stated models, and numerical observations apply to the samples tested. A general classical lower bound for prime-field ECDLP remains open.
 
 ## Verification
 
 ### Lean 4 (`v4.36.0`)
-Isolated Lake package in [`lean/`](lean/) (`paper01`, library `Paper1`, depending on Paper 00 via `[[require]] path = "../../00-mixed-conic-sections-genus-two/lean"`):
-- [`lean/Paper1/ClassicalBarriers.lean`](lean/Paper1/ClassicalBarriers.lean) (`48` public theorems: Closures B–H, 2-isogeny $\mathrm{SU}(2)$ descent, cross-trace inversion, sublinear mixed evaluator, Blueprint Objects I–III, monoid faithfulness, and $\mu_6$ ratio invariance).
+Isolated Lake package in [`lean/`](lean/) (`paper01`, library `Paper1`, depending on Paper 00 via `[[require]] path = "../../../algebraic-geometry/00-mixed-conic-sections-genus-two/lean"`):
+- [`lean/Paper1/ClassicalBarriers.lean`](lean/Paper1/ClassicalBarriers.lean) (`48` public theorems: including the target-order proposition, the translation identity for a point of order two, the monoid lemmas and inequalities for the cost model).
 - [`lean/Paper1/ScalarInferenceGap.lean`](lean/Paper1/ScalarInferenceGap.lean) (`12` public theorems, cross-importing `TraceCriterion.RelationSoundness` from Paper 00 to formalize the point-relation to scalar-inference gap).
 
 ```bash
@@ -23,7 +25,7 @@ lake env lean scripts/Audit.lean
 
 ### Python Suite
 ```bash
-cd ../../python
+cd ../../../python
 ./reproduce.sh
 pytest -v -k "barriers or blueprint or secp256k1 or closure"
 ```

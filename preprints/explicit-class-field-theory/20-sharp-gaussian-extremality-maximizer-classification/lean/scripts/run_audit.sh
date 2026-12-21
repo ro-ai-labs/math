@@ -21,7 +21,19 @@ COMBINED_AUDIT="$(mktemp --suffix=.lean)"
 trap 'rm -f "$BUILD_LOG" "$AUDIT_LOG" "$COMBINED_AUDIT"' EXIT
 
 cd "$LEAN_DIR"
-"$LAKE_BIN" build 2>&1 | tee "$BUILD_LOG"
+# Avoid running every kernel disk reduction at once on a clean build.
+# Keep the warning check over all stages, including cached build output.
+build_paper20_stage() {
+  "$LAKE_BIN" build "$@" 2>&1 | tee -a "$BUILD_LOG"
+}
+
+build_paper20_stage Paper20.SharpCases
+build_paper20_stage Paper20.DirectionalMaximum
+build_paper20_stage Paper20.OneFiniteDisks Paper20.ExactCover
+build_paper20_stage Paper20.ExactBatch0 Paper20.ExactBatch1 Paper20.ExactBatch2
+build_paper20_stage Paper20.ExactBatch3 Paper20.ExactBatch4 Paper20.ExactBatch5
+build_paper20_stage Paper20.ExactBatch6
+build_paper20_stage
 if grep -E "warning: Paper20(/|\.lean)" "$BUILD_LOG" >/dev/null 2>&1; then
   echo "AUDIT FAILURE: Paper20 Lean build emitted warnings!" >&2
   exit 1
@@ -54,7 +66,7 @@ if grep -E "warning:" "$AUDIT_LOG" >/dev/null 2>&1; then
   exit 1
 fi
 
-EXPECTED_INV="AUDIT INVENTORY OK: 133/133 mechanically-linked named theorems, 46/46 mechanically-linked pinned public definitions, 29/29 compiler-aux defs, 24/24 compiler-aux thms (526 namespace theorems, 1022 imported Paper20 declarations; axioms subset of [propext, Classical.choice, Quot.sound])."
+EXPECTED_INV="AUDIT INVENTORY OK: 483/483 mechanically-linked named theorems, 160/160 mechanically-linked pinned public definitions, 56/56 compiler-aux defs, 145/145 compiler-aux thms (1413 namespace theorems, 4159 imported Paper20 declarations; axioms subset of [propext, Classical.choice, Quot.sound])."
 OK_COUNT="$(grep -Fx -c "$EXPECTED_INV" "$AUDIT_LOG" || true)"
 if [[ "$OK_COUNT" -ne 1 ]]; then
   echo "AUDIT FAILURE: expected exactly 1 exact AUDIT INVENTORY OK record in Audit.lean output, got $OK_COUNT!" >&2
@@ -66,4 +78,4 @@ if [[ "$FINAL_COUNT" -ne 1 ]]; then
   exit 1
 fi
 
-echo "AUDIT PASS: 133/133 mechanically-linked named theorems, 46/46 mechanically-linked pinned public definitions, 29/29 compiler-aux defs, 24/24 compiler-aux thms (526 namespace theorems, 1022 imported Paper20 declarations; 0 Paper20 warnings; axioms subset of [propext, Classical.choice, Quot.sound])."
+echo "AUDIT PASS: 483/483 mechanically-linked named theorems, 160/160 mechanically-linked pinned public definitions, 56/56 compiler-aux defs, 145/145 compiler-aux thms (1413 namespace theorems, 4159 imported Paper20 declarations; 0 Paper20 warnings; axioms subset of [propext, Classical.choice, Quot.sound])."

@@ -1,5 +1,4 @@
-"""Regression tests for Paper 09: Overconvergent p-adic Eisenstein Sczech Cocycles,
-Nebentypus Splitting, and 16 Certified Non-Abelian Projected Gross-Stark p-Units."""
+"""Regression tests for Paper 09, From Sczech Cocycles to Projected Gross–Stark Units."""
 from __future__ import annotations
 
 import copy
@@ -26,6 +25,7 @@ from ecdlp_barriers.overconvergent_eisenstein_gs import (
     nth_roots_unit_qpquad,
     orient_form_B_mod_4,
     palindromic_from_trace_poly,
+    period_gcd,
 )
 from ecdlp_barriers.overconvergent_sczech import QpQuad, fundamental_pell_unit, narrow_class_forms
 
@@ -305,3 +305,93 @@ def test_package_version_synchronization() -> None:
     )
     assert proc.stdout.strip() == f"ecdlp-barriers {ecdlp_barriers.__version__}"
 
+
+def test_reduced_cycles_and_direct_winding_sign() -> None:
+    from ecdlp_barriers.gross_stark_residues import direct_ratio, reduced_cycles
+
+    gamma = ((-1171, 312), (-6144, 1637))
+    form = (-256, 117, -13)
+    for p, k, b in [(3, 1, 6), (5, 3, 15), (7, 4, 14)]:
+        h = gamma
+        for _ in range(k - 1):
+            h = mat_mul(h, gamma)
+        assert direct_ratio(p, 377, form, h) == (1, b)
+        with pytest.raises(ValueError):
+            direct_ratio(p, 377, (form[0], -form[1], form[2]), h)
+    assert sorted(reduced_cycles(377).values()) == [4, 4, 6, 6]
+    assert list(reduced_cycles(817).values()) == [6]*10
+    assert list(reduced_cycles(905).values()) == [6]*8
+
+
+def test_two_further_inert_primes_at_305() -> None:
+    """Check the two trace polynomials, choice of roots and direct products in §5."""
+    from ecdlp_barriers.gross_stark_residues import direct_ratio
+
+    D, form = 305, (-196, 65, -5)
+    gamma = ((-1331, 280), (-10976, 2309))
+    assert fundamental_pell_unit(D) == (978, 56)
+    for p, k, r, a, b, root, value in [
+        (11, 3, 12, -9, -1, (69, 45), (1, 33)),
+        (13, 7, 14, -29, 15, (35, 3), (1, 78)),
+    ]:
+        h = gamma
+        for _ in range(k - 1):
+            assert h[1][0] % p
+            h = mat_mul(h, gamma)
+        assert h[1][0] % (2*p) == 0
+        assert 24*k == r*period_gcd(p)
+        field = QpQuad(p, D, 2)
+        assert field.mul(root, field.conj(root)) == (1, 0)
+        t = 2*root[0]
+        assert (p*t*t + a*t + b) % (p*p) == 0
+        assert direct_ratio(p, D, form, h) == field.pow(root, r) == value
+        assert field.pow(root, -r) != value
+
+
+def test_action_recurrence_against_series_expansion() -> None:
+    from math import comb
+
+    for p in (3, 5, 7):
+        coc = OverconvergentEisensteinCocycle(p, 5)
+        moments = [i*i + 3*i + 1 for i in range(coc.K)]
+        for h in list(coc.gen_mat.values()) + [((1, p-1), (0, p))]:
+            (a, b), (c, d) = h
+            inv = pow(a, -1, coc.mod)
+            expected = [moments[0]]
+            for j in range(1, coc.K):
+                # (b+dz)^j a^{-j} (1+cz/a)^{-j} by the two binomial formulas.
+                expected.append(sum(
+                    comb(j, i) * b**(j-i) * d**i * inv**j
+                    * comb(j+k-1, k) * (-c*inv)**k * moments[i+k]
+                    for i in range(j+1) for k in range(coc.K-i)
+                ) % coc.mod)
+            assert coc.act(moments, h) == expected
+            assert coc.act(moments, h) == expected
+
+
+def test_orbit_lattices_and_torsion_corrections() -> None:
+    report = json.loads((ROOT / "python/results/overconvergent_eisenstein_gross_stark_audit.json").read_text())
+    rows = report["act3_projected_gross_stark_units"]
+    orbits = [r["class_indexed_valuation_certificate"]["orbit"] for r in rows]
+    assert sum(o["rank"] for o in orbits) == 40
+    assert sum(o["projected_rank"] for o in orbits) == 20
+    assert sum(len(o["classes"]) for o in orbits) == 96
+    for row, orbit in zip(rows, orbits, strict=True):
+        direct = row["direct_products"]
+        assert len(direct["ratios_mod_p2"]) == row["h_plus"] == len(orbit["classes"])
+        assert orbit["min_relative_precision"] >= orbit["comparison_precision"]
+        assert orbit["projected_smith"] == [
+            24*direct["stabilizer_exponent"] // period_gcd(row["p"])
+        ] * orbit["projected_rank"]
+        denominators = [c["original_denominator"] for c in orbit["classes"]]
+        corrections = [c["relation_exponent"] for c in orbit["classes"]]
+        if row["D"] == 905:
+            assert orbit["smith"] == [1, 1, 7, 7] and orbit["basis_unit"] == "z"
+            assert sorted(denominators) == [1, 1] + [7]*6
+        else:
+            assert set(denominators) == {1}
+        if row["D"] == 897:
+            assert orbit["relation_order"] == 6 and orbit["relation_mod_p"] == [3, 3]
+            assert corrections == [2, -2, 0, 0, -2, 2, 0, 0]
+        else:
+            assert not any(corrections)

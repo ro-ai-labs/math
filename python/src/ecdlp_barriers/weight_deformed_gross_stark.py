@@ -1,5 +1,4 @@
-"""Paper 10: First-Order Weight-(2+eps) Overconvergent Eisenstein Sczech Cocycles,
-Bruhat-Tits Measure Comparison, and Unprojected Gross-Stark p-Units.
+"""Paper 10. Recovering Gross–Stark Units from a Weight Derivative.
 
 Authorship & Review Attribution:
     Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3.
@@ -65,7 +64,8 @@ from ecdlp_barriers.overconvergent_eisenstein_gs import (
     eval_poly_mod,
     exp_p_exact,
     lift_algebraic_unit_from_trace,
-    nth_roots_unit_qpquad,
+    period_gcd,
+    dr_d,
     orient_form_B_mod_4,
     palindromic_from_trace_poly,
     phi_dd_ell2,
@@ -357,7 +357,7 @@ class WeightDeformedEisensteinCocycle:
         self._lifted: bool = False
         self.obstruction_e1_rho_b_zero_mod_pM: bool = False
 
-        # Exact order-2 elliptic seed lift: mu1[E] = -(1/2) * (mu0 |_eps E) (Theorem 3.2)
+        # Exact order-2 elliptic seed lift: mu1[E] = -(1/2) * (mu0 |_eps E)
         # Checked in the exact Sigma_0(p)-stable mixed quotient D_{2+eps}(Z_p)/F^{K,M}:
         # base component kappa0 mod Fil^K (K = work_M), derivative component kappa1 mod Fil^M.
         inv2 = pow(2, -1, self.mod)
@@ -409,6 +409,23 @@ class WeightDeformedEisensteinCocycle:
                 obs_ok = False
         _check(obs_ok, f"Intrinsic weight-(2+eps) obstruction (pI - U_{p})*rho(b) != 0 mod p^{self.M}")
         self.obstruction_e1_rho_b_zero_mod_pM = obs_ok
+
+        # Transfer computes the canonical derivative sum before iteration.
+        # b is a homomorphism, so a word only needs the signed letter counts.
+        self._seed_derivative = {k: v.copy() for k, v in self.kappa1.items()}
+        self._mass_defect = dict(zip(inf_gens, rho_b, strict=True))
+        self._period = (self._defect(conj_Wp(p, self.gen_mat["T"]))
+                        * pow(1-p, -1, mod_M)) % mod_M
+
+    def _defect(self, h: Mat2) -> int:
+        return sum(-self._mass_defect.get(t[:-1], 0) if t.endswith("i")
+                   else self._mass_defect.get(t, 0) for t in self.factor_word(h))
+
+    def derivative_sum_from_seed(self, h: Mat2) -> int:
+        """Evaluate the two derivative masses using only the initial seed."""
+        t = self.eval_word(self.factor_word(h), self._seed_derivative)[1][0]
+        tw = self.eval_word(self.factor_word(conj_Wp(self.p, h)), self._seed_derivative)[1][0]
+        return (t + tw + self._defect(h) + self._period*dr_d(2, h)) % self.p**self.M
 
     def _s_coeffs(self, gamma: Mat2) -> list[int]:
         if gamma in self._s_cache:
@@ -541,7 +558,9 @@ class WeightDeformedEisensteinCocycle:
     def eval_gamma0(self, G: Mat2) -> list[int]:
         return self.eval_word0(self.factor_word(G))
 
-    def eval_word(self, word: list[str]) -> tuple[list[int], list[int]]:
+    def eval_word(self, word: list[str], derivative: dict[str, list[int]] | None = None) -> tuple[list[int], list[int]]:
+        if derivative is None:
+            derivative = self.kappa1
         mod = self.mod
         acc0 = [0] * self.K
         acc1 = [0] * self.K
@@ -549,11 +568,11 @@ class WeightDeformedEisensteinCocycle:
             g = self.gen_mat[tok]
             if tok.endswith("i") and tok[:-1] in self.kappa0:
                 base = tok[:-1]
-                v0, v1 = self.act_pair((self.kappa0[base], self.kappa1[base]), g)
+                v0, v1 = self.act_pair((self.kappa0[base], derivative[base]), g)
                 v0 = [(-x) % mod for x in v0]
                 v1 = [(-x) % mod for x in v1]
             else:
-                v0, v1 = self.kappa0[tok], self.kappa1[tok]
+                v0, v1 = self.kappa0[tok], derivative[tok]
             a0, a1 = self.act_pair((acc0, acc1), g)
             acc0 = [(x + y) % mod for x, y in zip(a0, v0)]
             acc1 = [(x + y) % mod for x, y in zip(a1, v1)]
@@ -1249,6 +1268,18 @@ def _form_genus_char(form: tuple[int, int, int], d_split: int) -> int:
     raise ValueError(f"Could not find coprime value for form {form} and disc {d_split}")
 
 
+# Paper 09, Table 2. Choose the root independently of the integral.
+ROOTS_MOD_P4 = {(3,305):(17,6),(3,377):(10,66),(3,545):(36,31),(3,689):(1,27),(3,905):(10,21),
+       (5,377):(476,315),(5,473):(601,505),(5,777):(362,28),(5,793):(526,65),
+       (5,817):(226,385),(5,897):(177,382),(5,993):(351,180),(7,321):(2329,1524),
+       (7,377):(1358,680),(7,545):(978,593),(7,745):(1077,2093)}
+
+
+def _quadratic_L_zero(d: int) -> Fraction:
+    """Value at zero by the generalized Bernoulli formula."""
+    return Fraction(-sum(i * kronecker_symbol(d, i) for i in range(1, -d)), -d)
+
+
 def certify_paper10_full(
     prec_3: int = 28,
     prec_5: int = 22,
@@ -1268,6 +1299,11 @@ def certify_paper10_full(
                and 45/48 literal (48/48 mod mu_{(p-1)/2}) sigma_infty norm-inversion pairs."""
     import sympy as sp
 
+    from .gross_stark_characters import certify_character, character
+    from .gross_stark_calibration import certify_calibration
+    from .gross_stark_saturation import certify_saturation
+    from .gross_stark_residues import _masses
+
     # --- Act I ---
     act1 = certify_act1_measure_comparison()
 
@@ -1283,6 +1319,7 @@ def certify_paper10_full(
         w2e = WeightDeformedEisensteinCocycle(p, prec=work_precs[p], guard=6)
         w2e.lift(max_iters=80)
         rel = w2e.check_relations()
+        rel["norm_correction"] = certify_character(w2e)
         rel["advertised_prec"] = adv_precs[p]
         act2_lifts[f"Gamma0_{2*p}_p{p}"] = rel
         cocycles[p] = w2e
@@ -1313,12 +1350,13 @@ def certify_paper10_full(
     for spec in CERTIFIED_GROSS_STARK_SPECS:
         p = spec["p"]
         D = spec["D"]
-        g_p = 12 if p == 5 else 6
+        g_p = period_gcd(p)
         w2e = cocycles[p]
         prec = adv_precs[p]
         prec_work = work_precs[p]
         mod = p ** prec
         mod_work = p ** prec_work
+        theta = act2_lifts[f"Gamma0_{2*p}_p{p}"]["norm_correction"]["generators"]
         Kq_full = QpQuad(p, D, w2e.M)
         Kq_work = QpQuad(p, D, prec_work)
         Kq = QpQuad(p, D, prec)
@@ -1344,7 +1382,6 @@ def certify_paper10_full(
         # Integrate ALL h^+(D) oriented classes with WeightDeformedEisensteinCocycle!
         c09 = p09_cocycles[p]
         Kq_09 = QpQuad(p, D, c09.M)
-        w_seed: tuple[int, tuple[int, int]] | None = None
         class_rows: list[dict[str, Any]] = []
         for idx_c, ((A, B, C), gam) in enumerate(oriented):
             inv2A = pow((2 * A) % mod_full, -1, mod_full)
@@ -1367,27 +1404,23 @@ def certify_paper10_full(
 
             nu_full_work = Kq_work.norm(u_inv_full_work)
             nu_full = nu_full_work % mod
+            _check(w2e.derivative_sum_from_seed(gpow) % mod_work == m1_sum_work % mod_work,
+                   "Derivative mass from transfer differs from iteration")
             nu_raw = Kq.norm(u_inv)
+            beta = character(w2e, theta, gpow, prec_work)
+            norm_star = beta * pow(nu_full_work, -1, mod_work) % mod_work
+            # Single-level reduction independent of both logarithm series.
+            raw_norm = pow((p+1)//2, -2*phi_dd_ell2(p, gpow), p)
+            for b, mass in enumerate(_masses(p, p, gpow)):
+                raw_norm = raw_norm * pow((b+tau[0])**2 - D*tau[1]**2, mass, p) % p
+            theta_h = beta * pow(w2e.eval_teichmuller_cochain(gpow, p), -2, p) % p
+            _check(norm_star * raw_norm % p == theta_h, "Wrong direct norm residue")
             z_a = zagier_partial_zeta0(A, B, C, D)
             z_p2a = zagier_partial_zeta0(A // 2, B, 2 * C, D)
             two_v = int(2 * Fraction(12 * kp, g_p) * (z_p2a - 2 * z_a))
             _check(2 * Fraction(12 * kp, g_p) * (z_p2a - 2 * z_a) == two_v, "Non-integer 2*v_0")
             if two_v % 2 != 0:
                 total_half_integral_v0 += 1
-
-            if w_seed is None:
-                for r_deg in range(1, 33):
-                    if math.gcd(r_deg, p) != 1:
-                        continue
-                    for w_cand in ([u_proj] if r_deg == 1 else nth_roots_unit_qpquad(Kq, u_proj, r_deg)):
-                        if Kq.norm(w_cand) != 1:
-                            continue
-                        t_val = (2 * w_cand[0]) % mod
-                        if eval_poly_mod(P_desc, t_val, mod) == 0:
-                            w_seed = (t_val % p, w_cand)
-                            break
-                    if w_seed is not None:
-                        break
 
             class_rows.append({
                 "idx": idx_c,
@@ -1406,9 +1439,10 @@ def certify_paper10_full(
                 "nu_raw": nu_raw,
                 "two_v": two_v,
                 "m1_sum": m1_sum_work % mod,
+                "beta": beta,
+                "norm_star": norm_star,
             })
 
-        _check(w_seed is not None, f"Failed to seed Paper 09 w for {spec['id']}")
 
         # Verify sigma_infty norm inversion: track BOTH literal (prod_n == 1) and mod mu_{(p-1)/2}
         sigma_pairs_ok = True
@@ -1421,6 +1455,8 @@ def certify_paper10_full(
             prod_n = (row["nu_full"] * class_rows[neg_idx]["nu_full"]) % mod
             if pow(prod_n, (p - 1) // 2, mod) != 1 or row["two_v"] + class_rows[neg_idx]["two_v"] != 0:
                 sigma_pairs_ok = False
+            _check(row["norm_star"] * class_rows[neg_idx]["norm_star"] % mod_work == 1,
+                   "Corrected norm inversion failed")
             if row["idx"] < neg_idx:
                 pair_ct += 1
                 if prod_n == 1:
@@ -1471,6 +1507,9 @@ def certify_paper10_full(
                     f"Gamma_0(2) invariance (mod mu_{{(p-1)/2}}) failed for {spec['id']} under {g2}",
                 )
                 g02_mod_teich_ok += 1
+                beta_n = character(w2e, theta, gpow_n, prec_work)
+                _check(Kq_work.norm(u_n_full_w) * r0["norm_star"] % mod_work == beta_n,
+                       "Corrected norm descent failed")
                 if u_n_full == r0["u_inv_full"]:
                     g02_literal_ok += 1
         _check(g02_mod_teich_ok == 2, f"Expected 2 direct Gamma_0(2) checks for {spec['id']}, got {g02_mod_teich_ok}")
@@ -1510,6 +1549,11 @@ def certify_paper10_full(
             _check(sum_2v < 0 and (-sum_2v) % k_pow == 0, f"Expected negative sum_2v divisible by k_pow={k_pow}, got {sum_2v}")
             r_exp = (-sum_2v) // k_pow
 
+            Ls = _quadratic_L_zero(d_split)
+            Li = _quadratic_L_zero(d_inert)
+            expected = 2 * Fraction(12*class_rows[0]["kp"], g_p) * (kronecker_symbol(d_split, 2)-2) * Ls * Li
+            _check(expected == sum_2v and r_exp % 2 == 0, "Genus factorization failed")
+
             # Independent algebraic Hensel lift of a_q X^2 + b_q X + a_q = 0 (eta_alg = p^k * u_alg, v_p(eta_alg) = +k)
             u_alg_work, k_chk, v_df = lift_genus_unit_qp(p, a_q, b_q, prec_work)
             u_alg = u_alg_work % mod
@@ -1534,6 +1578,8 @@ def certify_paper10_full(
                 "h_Q_sqrt_d_split": h_sp,
                 "ord_p_in_Cl_d_split": ord_p,
                 "class_order_valuation_law_verified": True,
+                "L_split_zero": str(Ls),
+                "L_inert_zero": str(Li),
                 "sum_chi_2v0": sum_2v,
                 "signed_exponent_minus_r": -r_exp,
                 "exact_power_r": r_exp,
@@ -1609,7 +1655,9 @@ def certify_paper10_full(
             }
 
         # --- Certify ALL h^+(D) oriented narrow ideal classes via exact Artin action & denominator-compensated matching ---
-        w_hi, _, _, _ = lift_algebraic_unit_from_trace(p, D, P_desc, Q_desc, w_seed[0], w_seed[1], prec_work + 26)
+        root = ROOTS_MOD_P4[p, D]
+        w_hi, _, _, _ = lift_algebraic_unit_from_trace(p, D, P_desc, Q_desc, (2*root[0]) % p, root, prec_work + 26)
+        _check(tuple(t % (p**4) for t in w_hi) == root, "Unexpected root of the trace polynomial")
         act, artin_cert = _reconstruct_galois_action_on_w(D, Q_desc, classes_sorted)
         total_artin_closures += artin_cert["exact_poly_closures_verified"]
         total_artin_fresh_frob += artin_cert["fresh_frobenius_witnesses_verified"]
@@ -1644,12 +1692,13 @@ def certify_paper10_full(
         p2_inv_form = (2, -1, (1 - D) // 8)
 
         field_class_certs: list[dict[str, Any]] = []
+        unprojected, projected, norms = [], [], []
         for row in class_rows:
             a_form = row["form"]
             kp = row["kp"]
             nu_full_work = row["nu_full_work"]
             a_inv = (a_form[0], -a_form[1], a_form[2])
-            target_vec = []
+            target_vec, full_vec = [], []
             for b_cl in classes_sorted:
                 b_inv = (b_cl[0], -b_cl[1], b_cl[2])
                 ab = _gauss_reduce_cycle_id(*compose_indefinite_forms(a_form, b_inv, D), D)
@@ -1660,7 +1709,11 @@ def certify_paper10_full(
                     (canon_to_zeta0[p2mab] - 2 * canon_to_zeta0[ab])
                     + (canon_to_zeta0[p2painvb] - 2 * canon_to_zeta0[ainvb])
                 )
+                full_vec.append(sp.Rational(12*kp, g_p) * (canon_to_zeta0[p2mab] - 2*canon_to_zeta0[ab]))
                 target_vec.append(sp.Rational(val_p.numerator, val_p.denominator))
+            unprojected.append(full_vec)
+            norms.append(target_vec)
+            projected.append([2*f-n for f, n in zip(full_vec, target_vec, strict=True)])
 
             sol = B_sp.LUsolve(sp.Matrix(target_vec)) if B_sp.rows == B_sp.cols else B_sp.gauss_jordan_solve(sp.Matrix(target_vec))[0]
             _check(B_sp * sol == sp.Matrix(target_vec), f"Shintani (1+Frob_p) target outside Q-span for {spec['id']}")
@@ -1693,10 +1746,27 @@ def certify_paper10_full(
                 "torsion_test_exponent": tors_exp,
                 "sol_rational": [[int(qv.p), int(qv.q)] for qv in sol],
                 "nu_full_mod_p4": (nu_full_work % (p ** 4)),
+                "norm_character_mod_p": row["beta"] % p,
+                "derivative_sum_mod_p4": row["m1_sum"] % (p**4),
+                "corrected_norm_unit_mod_p4": row["norm_star"] % (p**4),
                 "torsion_order": tors_ord,
             })
 
+        ranks = {k: sp.Matrix(rows).rank() for k, rows in
+                 (("projected", projected), ("norm", norms), ("full", unprojected))}
+        t = len(genus_gens)
+        _check(ranks["full"] == h_plus//2 and ranks["projected"] == (h_plus//2-t)//2
+               and ranks["norm"] == (h_plus//2+t)//2, "Rank formula failed")
+
+        corrected = [dict(r, nu_full_work=pow(r["norm_star"], -1, mod_work),
+                          nu_full=pow(r["norm_star"], -1, mod)) for r in class_rows]
+        saturation = certify_saturation(p, D, prec, classes_sorted, sigma_vals, sigma_units_work,
+                                        genus_gens, basis_meta, field_class_certs, corrected, act, prec_work)
         certified_all_16_entries.append({
+            "ranks": ranks,
+            "corrected_norm_checks": {"seed_formula": len(class_rows), "direct_residues": len(class_rows),
+                                      "inversion": pair_ct, "change_of_representative": g02_mod_teich_ok},
+            "saturation": saturation,
             "id": spec["id"],
             "p": p,
             "D": D,
@@ -1732,7 +1802,10 @@ def certify_paper10_full(
     _check(d905_comp_cert is not None, "Missing D=905 complementary unit cert")
 
     return {
-        "paper": "Paper 10 (v4.7.0)",
+        "paper": "Paper 10. Recovering Gross–Stark Units from a Weight Derivative",
+        "sign_calibration": certify_calibration(),
+        "ranks": {k: sum(e["ranks"][k] for e in certified_all_16_entries)
+                  for k in ("projected", "norm", "full")},
         "attribution": "Gemini 4 Neon, directed by Mihai Cvasnievschi and reviewed by OpenAI GPT Astra 6.3",
         "advertised_precisions": {"p3": prec_3, "p5": prec_5, "p7": prec_7},
         "working_precisions": {"p3": work_precs[3], "p5": work_precs[5], "p7": work_precs[7]},

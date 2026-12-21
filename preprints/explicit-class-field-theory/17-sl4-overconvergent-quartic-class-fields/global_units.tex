@@ -1,0 +1,212 @@
+\subsection{Which quartics admit the required unit?}\label{sec:global-units}
+
+A search through fields in order of discriminant leaves open how
+many examples the recognition step could ever find. The condition
+$e=1$ allows a different search. Multiplying the unit by $3$
+produces an algebraic integer of absolute value three at every
+embedding, so we can bound the coefficients before choosing a field.
+
+\begin{theorem}[Global classification at $e=1$]\label{thm:global-units}
+Up to $\Q$-isomorphism there are exactly $168$ totally real quartic
+fields $K$ with normal closure of group $S_4$ and $3$ inert, for
+which $H=K(i)$ admits an element $u$ with
+\[
+ u\,c(u)=1,\qquad (u)=\fP^{1-c},\qquad \fP\mid 3.
+\]
+There is no discriminant restriction. For each such field all
+solutions, allowing either choice of $\fP$, are $\eta u^{\pm1}$
+with $\eta\in\mu_4$. The finite conductor of $H/K$ has distribution
+\[
+\begin{array}{c|rrrrr}
+ \Nm\ff_{\rm fin}&1&4&16&64&256\\\hline
+ \#K&52&50&51&14&1 .
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{The Gaussian polynomial.}
+The point stabilizer $S_3$ is maximal in $S_4$, so $K$ has no
+proper nontrivial subfields. A second quadratic subfield of $H$
+besides $\Q(i)$ would give a real quadratic subfield in $K$.
+Also $\mu(H)=\mu_4$, as the maximal real subfield of any cyclotomic
+subfield must be abelian and hence rational. Two units with the
+same divisor differ by a global unit of absolute value one at
+every embedding, giving the asserted uniqueness by Kronecker.
+
+Put $v=3u$ and $t=v+c(v)=v+9/v$. The two valuations of $v$
+above $3$ are $0,2$, so $v$ is integral. For every $m\ge1$,
+$v^m+c(v^m)$ generates $K$. Indeed, if it were rational, $v^m$
+would have degree at most two and would lie in $\Q(i)$, where
+there is just one prime above $3$. Its two valuations in $H$ would
+then agree. Thus $\Q(v^m)=H$, since $c(v^m)=9^m/v^m$ and
+$v^m\notin K$.
+
+The minimal polynomial of $v$ over $\Q(i)$ has the form
+\[
+ G(Y)=Y^4+aY^3+bY^2+9\zeta\bar aY+81\zeta,\qquad
+ \begin{gathered}
+ \zeta\in\mu_4,\quad a,b\in\Z[i],\quad b=\zeta\bar b,\\
+ |a|\le12,\quad |b|\le54,\quad b\notin 3\Z[i].
+ \end{gathered}
+\]
+In fact $\Nm_{H/\Q(i)}v$ is supported over $3$ and has absolute
+value $81$. All four roots have absolute value three, giving
+the bounds and the relations between complementary elementary
+symmetric functions by inversion. Modulo $3$ the characteristic
+polynomial of multiplication by $v$ is the product of those on the
+two residue fields $\F_{81}$, each of dimension two over $\F_9$.
+One endomorphism is zero and one is invertible, giving $3\nmid b$.
+
+\emph{Isomorphism classes.}
+Multiplication by $\eta\in\mu_4$ acts on the triple by
+$(\zeta,a,b)\mapsto(\zeta,\eta a,\eta^2b)$, and inversion of $u$
+conjugates it. A $\Q$-isomorphism of real fields extends fixing $i$.
+The uniqueness just proved shows that a field yields a single
+orbit of triples. Conversely $G$ determines $K$ by the trace $t$.
+In detail, define the monic quartic $R\in\Z[X]$ by
+\[
+           G(Y)\bar G(Y)=Y^4 R(Y+9/Y).
+\]
+Here the bar acts on coefficients. The identity follows by reciprocity
+and is checked as a polynomial identity for every triple.
+For a triple arising from a solution, $R$ is the minimal polynomial
+of $t$ and has four roots in $(-6,6)$. Conversely suppose $R$ is
+irreducible with this root condition and Galois group $S_4$. For
+any root $v$ of $G$, $t=v+9/v$ is real with $|t|<6$, so $|v|=3$.
+Now $K=\Q(t)$ is totally real and
+$4=[\Q(i,t):\Q(i)]\le[\Q(i,v):\Q(i)]\le4$. Hence $G$ is irreducible
+over $\Q(i)$ and $v\in K(i)$. Rotating $v$ by $\mu_4$ or conjugating
+it preserves $K$ whenever the valuation condition holds. This proves
+both directions of the orbit correspondence once the local test is imposed.
+
+\emph{The local test at three.}
+Write $q(Y)=Y^2+aY+b$ over $\F_9$. If $q$ is irreducible, then
+$R\bmod3=q\bar q$ is irreducible over $\F_3$ since a root of $q$
+has degree four there. Thus $3$ is inert in $K$ and splits in $H/K$.
+Since $G\bmod3=Y^2q$, $v$ is a unit at one of the two primes and
+has valuation two at the other by $vc(v)=9$. Its divisor is
+supported over $3$, so $u=v/3$ works. If $q$ splits with distinct
+roots, inertness is impossible by the residue-field description
+above. The characteristic polynomial of an element of
+$\F_{81}/\F_9$ is irreducible or a square. For every remaining
+triple with a repeated root of $q$ the calculation below checks
+$v_3(a^2-4b)=1$. At an unramified prime where $v$ is a unit,
+dividing $G(v)=0$ by $v^2$ would give
+$(2v+a)^2\equiv a^2-4b\bmod9$, impossible at valuation one.
+
+\emph{The finite computation.}
+The script \texttt{verify\_global\_units.py} enumerates the two
+Gaussian disks above, keeping the lexicographically least triple
+of each orbit, with real part before imaginary part in each entry.
+Of $14{,}458$ triples, $256$ pass the tests on $R$ by Sturm
+counting, irreducibility of $R$ and its cubic resolvent, and
+nonsquareness of the discriminant. Of these $256$, precisely
+$70$ give a split quadratic with distinct roots, $18$ a repeated
+root and $168$ an irreducible quadratic. The records in
+\texttt{results/global\_units.json} are sorted by the same
+lexicographic order. The six fields in Theorem~\ref{thm:stickelberger}
+occur in its table order at rows $32,33,20,11,48,69$, counting
+from one. This identification compares the characteristic
+polynomial of multiplication by $3(u+u^{-1})$ in each given order
+with the trace polynomials across each orbit.
+
+\emph{Conductors.}
+Let $m=[\OO_H:\OO_K[i]]$. Taking relative traces of $x$ and $ix$
+for $x\in\OO_H$ shows that $2x\in\OO_K[i]$. Trace and norm then
+give
+\[
+ m=\#\{(d,e)\in(\OO_K/2\OO_K)^2 : d^2+e^2\equiv0\bmod4\OO_K\},
+ \qquad \Nm\ff_{\rm fin}=4^4/m^2 .
+\]
+Indeed the pair represents $(d+ie)/2$ modulo $\OO_K[i]$, and
+the second equality uses the relative discriminant $-4$ of the
+basis $1,i$ and the conductor--discriminant formula. To compute
+the residue products, start at $\Z[t]$ and test all $15$ nonzero
+half-lattice classes for integrality by their characteristic
+polynomials. Whenever a class is integral, adjoin its representative
+by row Hermite reduction, doubling the lattice index over $\Z[t]$.
+When the test fails for every class, the remaining index in $\OO_K$
+is odd, since any finite abelian group of even order has an element
+of order two. This gives a basis maximal at two. The verifier
+checks the multiplication matrices in this basis and counts the
+$16^2$ residue pairs, yielding the stated distribution.
+\end{proof}
+
+\begin{proposition}[The dyadic character in Taylor coordinates]\label{prop:global-taylor}
+Of the $168$ fields, precisely $116$ admit a monogenic order
+$\OO=\Z[\alpha]$ of index prime to $3$ with a repeated root $r$
+modulo two as in Theorem~\ref{thm:miracle}(3) such that
+\begin{equation}\label{eq:taylor-local-norm}
+  (-1)^{g'(r)}=\chi_{-4}\big(\Nm_{K_2/\Q_2} g(\alpha)\big)
+ \qquad \big(g(\alpha)\in(\OO\otimes\Z_2)^\times\big).
+\end{equation}
+Here $K_2=K\otimes\Q_2$, $g\in\Z_2[X]$, and $\chi_{-4}$ takes
+the values $1,-1$ on $1,3$ modulo four. If the order must also be
+maximal at two, the count is $50$.
+\end{proposition}
+
+\begin{proof}
+By norm compatibility of local reciprocity, the right hand side is
+the product of the dyadic characters of $K(i)/K$ on units.
+The Taylor character is nontrivial. Indeed, prescribe
+$g=1+X-r$ modulo the full $(X-r)$-primary factor of the defining
+polynomial modulo two, and $g=1$ on the other factors.
+Thus some dyadic place must ramify in $H/K$.
+
+Conversely, at such a place $\fp$ the conductor exponent $a$ is
+at least two since the residue unit group has odd order. Take
+$y\in\fp^{a-1}\OO_{K_\fp}$ with the character nontrivial on $1+y$,
+and put $y=0$ at the other dyadic places. Choose
+$\alpha\in\OO_K$ congruent to this tuple modulo $4\OO_{K_2}$,
+where $\OO_{K_2}=\OO_K\otimes\Z_2$, and generating
+$\OO_K/3\OO_K$ over $\F_3$ by the Chinese remainder theorem.
+This guarantees degree four and index prime to three.
+The image of $\alpha$ in $\OO_K/2\OO_K$ is nilpotent, so its
+characteristic polynomial reduces to $X^4$. Consequently
+\[
+  \OO/2\OO=\F_2[X]/(X^4),\qquad r=0 .
+\]
+For $z\in\OO\otimes\Z_2$ multiplication on this last quotient
+has constant diagonal in the power basis, so $\Tr(z)$ is even.
+In particular $\Nm(1+2z)\equiv1+2\Tr(z)\equiv1\bmod4$.
+This step uses the chosen order and makes no trace assumption on
+the maximal order. Both characters therefore factor through
+$(\OO/2\OO)^\times$, generated by $1+X^j$ for $j=1,2,3$ by
+successively clearing coefficients. The norm on $1+\alpha^j$
+modulo four equals that on $1+y^j$. The corresponding signs are
+$-1,1,1$, since $2(a-1)\ge a$. These agree with the Taylor
+character, proving the first count $168-52=116$.
+
+If the order is maximal at two, Taylor reduction
+$\alpha\mapsto r+\epsilon$ gives a surjection
+$\OO_{K_2}\to\F_2[\epsilon]/(\epsilon^2)$. This local quotient
+comes from one prime of residue degree one, with kernel its square
+in that component. Thus the Taylor character has conductor norm
+four. Conversely, if $\Nm\ff_{\rm fin}=4$, there is just one
+ramified dyadic prime of $H/K$, of residue degree one in $K$ and
+conductor exponent two. Every other dyadic prime of $K$ has even
+absolute ramification index since $2=-i(1+i)^2$ in $H$ and $H/K$
+is unramified there. The degree sum forces the selected prime to
+have index four, or index two with one other prime of index two
+and residue degree one. Each local ring modulo $2$ is thus
+$\F_2[T]/(T^e)$ for its ramification index $e$, generated by a
+uniformizer. Take $\alpha$ reducing to a uniformizer in the selected
+component and to one plus a uniformizer in the other, if present.
+The distinct residual roots give generation of the product modulo
+two. We may prescribe generation modulo three simultaneously.
+The resulting order is maximal at two, and Taylor reduction at zero
+gives the unique nontrivial character on units modulo the square
+of the selected prime. This proves the second count.
+\end{proof}
+
+Equation~\eqref{eq:taylor-local-norm} puts every norm-one unit of
+the chosen order in $\ker\varepsilon$ under the Taylor embedding.
+It is a condition on all local units and is stronger than testing
+only the global totally positive units. The verifier checks the
+equation in each of the six given presentations by enumerating the
+$4^4$ coefficient vectors modulo four and testing those of odd norm.
+The conductor norms are $4,16,4,4,4,4$, respectively.
+The index-four order of \texttt{D99584} illustrates the effect of
+allowing a nonmaximal order. The counts impose no additional
+signature, class number or cellular period conditions.

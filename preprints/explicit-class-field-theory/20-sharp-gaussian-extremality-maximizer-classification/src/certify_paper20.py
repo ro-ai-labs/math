@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact zero-float certificate generator for Paper 20:
-Sharp Extremality and Maximizer Classification for Gaussian Elliptic Reciprocity Symbols.
+Maxima and Limiting Laws for Gaussian Elliptic Reciprocity Symbols.
 
 Pure standard-library Python 3 (zero third-party dependencies, zero floating-point
 arithmetic, zero `assert` statements — every invariant is enforced via `require()`
@@ -12,7 +12,7 @@ Certifies:
    including exact real-valuedness, 32-divisibility (1/4-integrality of W_g),
    48-column slope dependence, odd-odd vanishing of L_g, D_u vanishing, and the
    8-element left symmetry group collapsing 384 states into 48 orbits.
-2. Exact normalized remainder base-case bound |F_g(P)| <= |c| across all
+2. Exact normalized remainder base-case bound |F_g(P)| <= 3|c|/4 across all
    296,448 triples (g, a, c) with g in SL_2(Z[i]/(2+2i)), 1 <= N(c) <= 20,
    gcd(a, c) = 1, and 2*N(a) <= N(c), plus exact sharp norm-by-norm maxima
    (in particular 1/4 at N=1, 3/4 at N=2, 3/2 at N=4, 6/5 at N=5).
@@ -27,6 +27,7 @@ Certifies:
      having any maximizer outside S_5 = {-1, i, -i, (2i)^{-1}, (-2i)^{-1}},
    - exact match against the 5-regime analytical maximizer-set classification
      across all 1,541 primary moduli in 289 < N(c) < 4225,
+   - the uniform remainder, its signed equality classes and the tail maxima,
    - exact second-tier spectral gap statistics max_{k not in S_5} |K_+(k, c)| / M(c).
 """
 
@@ -552,7 +553,7 @@ def f4n_g(eng, g_idx, a, b, c, d):
 
 
 def certify_base_case_1_to_20(eng):
-    """Exhaustively certify |F_g(P)| <= |c| across ALL 296,448 reduced triples with 1 <= N(c) <= 20."""
+    """Exhaustively certify |F_g(P)| <= 3|c|/4 across ALL 296,448 reduced triples with 1 <= N(c) <= 20."""
     norm_max = defaultdict(int)
     norm_counts = defaultdict(int)
     nearest_exact_count = 0
@@ -583,10 +584,10 @@ def certify_base_case_1_to_20(eng):
                         val = abs(f4n_g(eng, gi, a, b, c, d))
                         total_triples += 1
                         norm_counts[nc] += 1
-                        # Exact integer check: (4*N(c)*|F_g(P)|)^2 <= 16 * N(c)^3
+                        # Exact integer check: (4*N(c)*|F_g(P)|)^2 <= 9 * N(c)^3
                         require(
-                            val * val <= 16 * nc * nc * nc,
-                            f"|F_g(P)| > |c| at c={c}, a={a}, gi={gi}: 4*N(c)*|F|={val}",
+                            val * val <= 9 * nc * nc * nc,
+                            f"|F_g(P)| > 3|c|/4 at c={c}, a={a}, gi={gi}: 4*N(c)*|F|={val}",
                         )
                         if val > norm_max[nc]:
                             norm_max[nc] = val
@@ -789,6 +790,18 @@ def tag_in_s5(x: int, y: int, r: int, s: int, nc: int):
     return tags
 
 
+def check_tail_maxima(best_by_norm: dict[int, Fraction], nmax: int) -> None:
+    """Compare suffix maxima with Corollary 1.4 wherever a record lies in the census."""
+    best = Fraction(0)
+    for cutoff in range(nmax, -1, -1):
+        best = max(best, best_by_norm.get(cutoff, 0))
+        # Least t >= 0 with (17 + 20t)^2 >= cutoff, including perfect squares.
+        t = 0 if cutoff <= 289 else (isqrt(cutoff - 1) - 17) // 20 + 1
+        if (17 + 20 * t) ** 2 <= nmax:
+            expected = Fraction(4 * (t + 1), 5 * t + 4)
+            require(best == expected, f"Tail at {cutoff}: observed {best}, expected {expected}")
+
+
 def certify_finite_census(eng, nmax: int = 4224, sub_nmax: int = 2400):
     """Exhaustively certify ALL primary Gaussian moduli in 5 <= N(c) <= nmax."""
     idx8_tab = IDX8_TAB
@@ -814,7 +827,8 @@ def certify_finite_census(eng, nmax: int = 4224, sub_nmax: int = 2400):
     # Exact rational tracking of max_{k not in S_5} |K_+(k, c)| / M(c) for N(c) > 289
     max_second_ratio = Fraction(0, 1)
     max_second_witness = None
-    # Exact check of |K_+(k, c)| <= (4/5)*M(c) + 1 or exact max excess |K_+(k,c)| - (4/5)*M(c) for N(c) > 289
+    best_by_norm = {}
+    # Track the exact excess over (4/5)M for N(c) > 289.
     max_excess_over_four_fifths_M = Fraction(-1000, 1)
     max_excess_witness = None
 
@@ -842,6 +856,7 @@ def certify_finite_census(eng, nmax: int = 4224, sub_nmax: int = 2400):
             in5_max_tags = set()
             extra_max_list = []
             local_classes = 0
+            sharp_rows = set()
 
             for x in range(xlim):
                 for y in range(ylim):
@@ -881,19 +896,34 @@ def certify_finite_census(eng, nmax: int = 4224, sub_nmax: int = 2400):
                         aval <= M,
                         f"VIOLATION |K_+|={aval} > M={M} at c=({r},{s}), k=({x},{y})",
                     )
+                    if aval != M and aval <= best_outside_s5 and 5 * aval < 4 * M + 4:
+                        continue
+                    tags = tag_in_s5(x, y, r, s, nc)
                     if aval == M:
-                        tags = tag_in_s5(x, y, r, s, nc)
                         if tags:
                             for t in tags:
                                 in5_max_tags.add(t)
                         else:
                             extra_max_list.append({"k": [x, y], "K": kval})
-                    elif nc > 289 and aval > best_outside_s5:
-                        tags = tag_in_s5(x, y, r, s, nc)
-                        if not tags:
+                    if not tags:
+                        if aval > best_outside_s5:
                             best_outside_s5 = aval
                             best_outside_k = [x, y]
+                        if 5 * aval >= 4 * M + 4:
+                            require(5 * aval == 4 * M + 4, f"Sharp bound failed at {(r, s)}, {(x, y)}")
+                            sharp_rows.add((x, y, kval))
 
+            # For these real moduli the enumeration rectangle is [0,r) x [0,r).
+            expected = set()
+            if s == 0 and r >= 17 and r % 20 == 17:
+                inv = pow(5, -1, r)
+                for sign in (-1, 1):
+                    value = sign * ((r + 3) // 5)
+                    expected.add((1, (2 * sign) % r, value))
+                    expected.add((inv, (-2 * sign * inv) % r, value))
+            require(sharp_rows == expected, f"Sharp equality at {(r, s)}: {sharp_rows} != {expected}")
+            if best_outside_s5 >= 0:
+                best_by_norm[nc] = max(best_by_norm.get(nc, 0), Fraction(best_outside_s5, M))
             class_count += local_classes
             if in_sub:
                 sub_class_count += local_classes
@@ -947,6 +977,7 @@ def certify_finite_census(eng, nmax: int = 4224, sub_nmax: int = 2400):
                             "excess_exact": f"{exc.numerator}/{exc.denominator}",
                         }
 
+    check_tail_maxima(best_by_norm, nmax)
     sporadic_catalog.sort(key=lambda d: (d["norm"], d["c"][0], d["c"][1]))
     require(len(sporadic_catalog) == 13, f"Expected 13 sporadic moduli, got {len(sporadic_catalog)}")
 

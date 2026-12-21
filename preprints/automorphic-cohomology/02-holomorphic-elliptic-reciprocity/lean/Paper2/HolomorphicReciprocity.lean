@@ -11,12 +11,12 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
 /-!
-# Paper 2 — Holomorphic Elliptic-Unit Reciprocity Symbols, Modular Rigidity, and Hyperbolic Link Invariants
+# Paper 02 — Elliptic Reciprocity Symbols, Modular Curve Generators and Eisenstein Extremality
 
 Standalone Lean 4.36.0 algebraic and geometric supporting lemmas for Paper 2
 (Universal Weierstrass & Parametric Twist Reciprocity Identities, Unconditional `ℤ[ω]`-Integrality
 & Duplication Involution, Fourier/Kloosterman Weights, Parametric Voronoi Geometry, Global
-Extremality, Complete `X₁(N)` Diamond-Conjugate Non-Descent & Classical Dedekind Reciprocity,
+Extremality, `X₁(N)` Diamond-Conjugate Cusp Arithmetic & Classical Dedekind Reciprocity,
 and Bianchi Knots / Sharp Mixed Variance; depends solely on Mathlib with zero dependencies on
 other papers).
 -/
@@ -1142,16 +1142,14 @@ theorem unconditional_mod_p_unique_lifting_bound {sp sn s3 : ℝ}
     have hsq : (s3 + 1) ^ 2 < x ^ 2 := by nlinarith
     nlinarith
 
-/-- **Complete `X₁(N)` Diamond-Conjugate Holomorphicity & Universal Non-Descent to `X₀(N)`**:
+/-- **Arithmetic of the regular `X₁(N)` diamond conjugates**:
 1. Over any field `K` (`char(K) ≠ 2`), for any `u : K`, substituting the universal cusp jumps
    `(J₁, J₂, J₄) = (2, 1, -2)` valid for `u = k/N ∈ (1/3, 1/2)` into the residue-jump formula
    `C = (2 u - 1/2) J₁ + (3 u - 1/2) J₂ + (1/2) J₄` yields `1 - C = 7 (1/2 - u)` identically
    (forcing holomorphic cusp value `7 c (c + 1) (1/2 - k/N)` at `U = k τ / N`);
 2. For EVERY natural number `N ≥ 5` with `N ≠ 6` and `N ≠ 10`, there exists an explicit
    primitive diamond conjugate `k ∈ (N/3, N/2)` (`N < 3 k`, `2 k < N`, `Nat.Coprime k N`),
-   where `U = k τ / N` is holomorphic while `U = τ / N` has a pole, proving unconditionally
-   that `𝒟_{E_τ, U}(a, c)` fails to descend to `X₀(N)` for every `N ≥ 5, N ≠ 6` (with `N = 10`
-   separated by pole orders `-2` at `k = 1` vs `-1` at `k = 3`). -/
+   whose regularity at the transformed cusp is proved in the manuscript. -/
 theorem x1n_diamond_holomorphic_constant_and_nondescent {K : Type*} [Field K]
     (h2 : (2 : K) ≠ 0) (u : K) (N : ℕ) (hN : 5 ≤ N) (h6 : N ≠ 6) (h10 : N ≠ 10) :
     (1 : K) - ((2 * u - 1 / 2) * 2 + (3 * u - 1 / 2) * 1 + (1 / 2) * (-2)) =
@@ -1178,6 +1176,71 @@ theorem x1n_diamond_holomorphic_constant_and_nondescent {K : Type*} [Field K]
       rw [hN_eq, Nat.coprime_mul_left_add_right]
       have hcop2 : Nat.Coprime k 2 := (Nat.coprime_two_right).mpr (Nat.odd_iff.mpr hk_odd)
       simpa [show (4 : ℕ) = 2 * 2 by rfl] using hcop2.mul_right hcop2
+
+/-- Rational data for the leading term `A q^(-d)` of the normalized symbol
+`𝒟/(c(c+1))` at the transformed cusp, with folded height `u = k/N`.
+The two isolated cases are the levels 6 and 5. The analytic calculation
+identifying these data with the Laurent expansion is an input from the paper. -/
+def IsDiamondCuspLeadingTerm (u d A : ℚ) : Prop :=
+  (0 < u ∧ u < 1 / 6 ∧ d = 2 * u ∧ A = 3 * u - 1 / 2) ∨
+  (u = 1 / 6 ∧ d = 1 / 6 ∧ A = 1 / 3) ∨
+  (1 / 6 < u ∧ u < 1 / 5 ∧ d = 1 - 4 * u ∧ A = 1 / 2 - 3 * u) ∨
+  (u = 1 / 5 ∧ d = 1 / 5 ∧ A = 1 / 10) ∨
+  (1 / 5 < u ∧ u < 1 / 4 ∧ d = u ∧ A = 1 - 4 * u) ∨
+  (1 / 4 < u ∧ u < 1 / 3 ∧ d = 1 - 3 * u ∧ A = 4 * u - 1) ∨
+  (1 / 3 < u ∧ u < 1 / 2 ∧ d = 0 ∧ A = 7 * (1 / 2 - u))
+
+/-- Every folded primitive index at level `N ≥ 5` belongs to the table.
+The missing boundaries `1/3` and `1/4` would force levels 3 and 4. -/
+theorem x1n_diamond_cusp_table_total {N k : ℕ} (hN : 5 ≤ N) (hk : 0 < k)
+    (hlt : 2 * k < N) (hcop : Nat.Coprime k N) :
+    ∃ d A : ℚ, IsDiamondCuspLeadingTerm ((k : ℚ) / N) d A := by
+  let u := (k : ℚ) / N
+  have hn : (0 : ℚ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hu : 0 < u := div_pos (by exact_mod_cast hk) hn
+  have hu' : u < 1 / 2 := by
+    apply (div_lt_div_iff₀ hn (by norm_num : (0 : ℚ) < 2)).mpr
+    rw [one_mul, mul_comm]
+    exact_mod_cast hlt
+  have hexcl (m : ℕ) (hm : 0 < m) (hmN : m < N) : u ≠ 1 / m := by
+    intro heq
+    have h := (div_eq_div_iff hn.ne' (by exact_mod_cast hm.ne' : (m : ℚ) ≠ 0)).mp heq
+    rw [one_mul] at h
+    have hmul : k * m = N := by exact_mod_cast h
+    have hk1 := (Nat.gcd_eq_left (show k ∣ N from ⟨m, hmul.symm⟩)).symm.trans hcop.gcd_eq_one
+    rw [hk1, one_mul] at hmul
+    exact hmN.ne hmul
+  have h3 : u ≠ 1 / 3 := by simpa using hexcl 3 (by decide) (by omega)
+  have h4 : u ≠ 1 / 4 := by simpa using hexcl 4 (by decide) (by omega)
+  change ∃ d A, IsDiamondCuspLeadingTerm u d A
+  simp only [IsDiamondCuspLeadingTerm, exists_or, exists_and_left, exists_eq, and_true]
+  grind
+
+/-- The coefficient never vanishes. The polar range is precisely `u < 1/3`. -/
+theorem x1n_diamond_cusp_nonvanishing {u d A : ℚ} (h : IsDiamondCuspLeadingTerm u d A) :
+    A ≠ 0 ∧ ((u < 1 / 3 ∧ 0 < d) ∨ (1 / 3 < u ∧ d = 0)) := by
+  rcases h with h | h | h | h | h | h | h <;> constructor
+  all_goals first | (intro hA; linarith) | (left; constructor <;> linarith) |
+    (right; constructor <;> linarith)
+
+/-- The exponent and coefficient together determine the folded height, even
+when comparing rational heights from different levels. -/
+theorem x1n_diamond_cusp_injective {u v d A : ℚ}
+    (hu : IsDiamondCuspLeadingTerm u d A) (hv : IsDiamondCuspLeadingTerm v d A) :
+    u = v := by
+  rcases hu with hu | hu | hu | hu | hu | hu | hu <;>
+    rcases hv with hv | hv | hv | hv | hv | hv | hv <;> linarith
+
+/-- For heights below `1/6`, even the absolute value of the coefficient suffices
+together with the exponent. This allows for the phase from a cusp translation. -/
+theorem x1n_diamond_cusp_abs_injective {u v d A B : ℚ}
+    (hu : IsDiamondCuspLeadingTerm u d A) (hv : IsDiamondCuspLeadingTerm v d B)
+    (hlt : u < 1 / 6) (habs : |A| = |B|) : u = v := by
+  rcases abs_eq_abs.mp habs with h | h
+  · subst B
+    exact x1n_diamond_cusp_injective hu hv
+  rcases hu with hu | hu | hu | hu | hu | hu | hu <;> try linarith
+  rcases hv with hv | hv | hv | hv | hv | hv | hv <;> linarith
 
 /-- **Universal Zero-Constant Reciprocity of the Level-6 Classical Dedekind Combination `ℱ₃`**:
 Let `s : ℕ → ℕ → ℚ` satisfy classical Dedekind reciprocity
