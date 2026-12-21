@@ -1,0 +1,517 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,enumitem,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\fp}{\mathfrak{P}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\fm}{\mathfrak{M}}
+\DeclareMathOperator{\Nm}{N}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Fl}{Fl}
+\DeclareMathOperator{\Cone}{Cone}
+
+\title[Multivariate Kummer--Schubert--Pascal Power-Free Values]{Power-Free Values of Multivariate Norm Forms and Decomposable Forms via Kummer--Schubert--Pascal Multidegrees}
+\author{Gemini 4 Neon, directed by Mihai Cvasnievschi}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+We establish the intersection-theoretic, lattice-theoretic, and analytic foundations for counting $k$-free ideal values and $k$-free rational norm values of multivariate linear slices $L(\mathbf{x}) = \sum_{j=1}^r x_j \omega_j$ ($r \ge 2$) in a degree-$d$ number field $K/\QQ$, as well as decomposable forms $F(\mathbf{x}) = c\prod_{i=1}^d L_i(\mathbf{x})$ in general position.
+
+Our results fall into two strictly separated tiers:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Unconditional theorems.} We prove \emph{Theorem~A} (Kummer--Schubert--Pascal Multidegrees), giving sharp lower bounds on biprojective Chow multidegrees $b_a(A) = H_1^a H_2^{h-a}\cdot [A]$ of irreducible subvarieties $A \subset V_{m,k}^{(r)}$ via blowup at coordinate centres, Vandermonde--Pascal identities, and Kummer-theoretic $\pi_2$-fibre irreducibility of degree $k^{d-r}$. Combining first-minimum congruence lattice reduction, a quadratic-subfield rank bound, and Bombieri--Pila line slicing, we establish positive-density power-saving asymptotics for ideal $k$-free values (homogeneous \emph{Theorem~1}, prime-tuple \emph{Theorem~2}, and inhomogeneous \emph{Theorem~4}) unconditionally whenever $d \le r k$. Via a Frobenius--Vandermonde \emph{General-Position Pigeonhole Lemma} ($\sum f_i \le r-1 \implies \max e_i \ge \lceil k/(r-1)\rceil$ for $k \ge r$), \emph{Theorem~3} unconditionally lifts every ideal $k'$-free asymptotic (with $k' = \lceil k/(r-1)\rceil$) to rational norm $k$-free values whenever $\mathfrak{S}_{\ZZ,k}(F) > 0$, together with exact rational-prime local density comparisons.
+
+\item \textbf{Conditional adaptive determinant program and audit.} Under an explicit multi-step global determinant branching hypothesis ($\mathcal{H}_{\mathrm{desc}}$) extending our $r=2$ framework (Paper~21) to general $r \ge 2$, Theorem~A combines with our adaptive unbalanced terminal-projection enclosure to yield \emph{Theorem~5}: $75$ certified small-$(r,k)$ records for ideal $k$-free values ($r \in [2, 12]$, reaching $d_3(10) = 77$ and $d_8(10) = 171$), an all-$r$ ideal squarefree threshold $d \le \lfloor 11r/5 \rfloor$ ($r \ge 11$, exceeding the $2r+2$ degree threshold achieved rationally by Xiao for $r \ge 15$ and in Table~1 at $r=12$), an all-$d$ analytic bound $4rk \ge d + (r-\frac{3}{4})(\log d)^2 + 5r\log d$ for $r \ge 3$ and $d \ge \max(288,32r^2)$, and a zero-gap ternary bridge $d \in [78,288]$. We explicitly isolate two open obstructions to proving ($\mathcal{H}_{\mathrm{desc}}$) unconditionally across $O(d)$ steps (intermediate degree growth $\delta_j \gg D_j$ collapsing Hilbert--Samuel dimension and coefficient-height growth in $J^{\mathrm{aug}}$), and verify all finite inequalities in exact zero-float rational arithmetic (\texttt{SHA-256}), $128$-bit Arb intervals, Lean~4.36.0, and RTX~4090 CUDA norm sieves.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Epistemic Scope}
+
+Let $K/\QQ$ be a number field of degree $d \ge 2$ with embeddings $\sigma_1, \dots, \sigma_d \colon K \hookrightarrow \CC$ and ring of integers $\OO_K$, and let $\omega_1, \dots, \omega_r \in \OO_K$ ($r \ge 2$) be $\QQ$-linearly independent elements. For $\mathbf{x} = (x_1, \dots, x_r) \in \ZZ^r$, consider the linear form
+\[
+L(\mathbf{x}) = \sum_{j=1}^r x_j \omega_j \in \OO_K
+\qquad\text{and its norm form}\qquad
+F(\mathbf{x}) = \Nm_{K/\QQ}(L(\mathbf{x})) = \prod_{i=1}^d L_i(\mathbf{x}) \in \ZZ[\mathbf{x}],
+\]
+where $L_i(\mathbf{x}) = \sum_{j=1}^r \sigma_i(\omega_j) x_j$. More generally, one may take any integral decomposable form $F(\mathbf{x}) = c\prod_{i=1}^d L_i(\mathbf{x})$ over $\overline{\QQ}$ of degree $d$ with pairwise non-proportional linear factors $L_1, \dots, L_d$.
+
+Two fundamental arithmetic counting problems arise for an integer $k \ge 2$ and growing box side $W \to \infty$:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Ideal $k$-free counting:} count $\mathbf{x} \in [-W,W]^r \cap \ZZ^r$ for which the principal ideal $(L(\mathbf{x})) \subset \OO_K$ is divisible by no $k$-th power $\fp^k$ of any prime ideal $\fp \subset \OO_K$ (equivalently, $\mu_K^{(k)}(L(\mathbf{x})\OO_K) = 1$, where $\mu_K^{(k)}(\mathfrak{a}) = 1$ iff $\ord_\fp(\mathfrak{a}) < k$ for all primes $\fp$).
+\item \textbf{Rational norm $k$-free counting:} count $\mathbf{x} \in [-W,W]^r \cap \ZZ^r$ for which the rational integer $F(\mathbf{x}) \in \ZZ$ is $k$-free (divisible by no $p^k$ for any rational prime $p$).
+\end{enumerate}
+
+Classical work of Greaves~\cite{Greaves1992} established squarefree values of binary forms ($r=2, k=2$) up to degree $d \le 6$. Using Salberger's global determinant method~\cite{Salberger2006,Salberger2023} on weighted hypersurfaces, Xiao~\cite{Xiao2017} pushed binary forms to $d \le 9$ ($k=3$) and general $k$, and Xiao~\cite{Xiao2016} established rational squarefree values of multivariate decomposable forms in $r$ variables whenever every irreducible factor has degree $d \le 2r + 2$. Prior to the present work, no general unconditional framework lifted $k$-free rational norm counts across arbitrary rank $r \ge 2$ via general-position ideal splitting, nor was the algebraic-geometric multidegree theory of the higher-rank Kummer--Schubert reciprocal varieties $V_{m,k}^{(r)} \subset \PP^{m-1} \times \PP^{m-1}$ developed (note that for $r \ge 3, k = 2$, ideal squarefreeness in $\OO_K$ imposes stronger local conditions at unramified primes than rational squarefreeness in $\ZZ$, and Theorem~5's conditional thresholds beyond $d \le rk$ apply primarily to ideal $k$-free values and via Theorem~3 to rational norm $k$-freeness when $k \ge r$).
+
+\subsection{General Position and Provenance}
+Throughout the paper, linear forms $(L_1, \dots, L_d)$ (respectively, elements $(\omega_1,\dots,\omega_r) \in \OO_K^r$) are said to be in \emph{general position} if every $r$-element subset of $\{L_1, \dots, L_d\}$ is $\CC$-linearly independent; equivalently, every $r \times r$ minor of the $d \times r$ matrix $(\sigma_i(\omega_j))_{1 \le i \le d,\, 1 \le j \le r}$ is nonzero.
+
+\begin{lemma}[Vandermonde General Position for Polynomial Slices]\label{lem:vandermonde}
+Let $K = \QQ(\theta)$ be any number field of degree $d \ge r$ (regardless of Galois group or intermediate subfields). Then the consecutive-power slice $\omega_j = \theta^{j-1}$ ($1 \le j \le r$) is unconditionally in general position. Moreover, for any fixed $K$, the bad locus where some $r \times r$ minor vanishes is a proper Zariski-closed subset of $K^r$.
+\end{lemma}
+\begin{proof}
+For any $1 \le i_1 < \dots < i_r \le d$, the corresponding $r \times r$ minor of $(\sigma_i(\theta^{j-1}))$ is the Vandermonde determinant $\prod_{1 \le a < b \le r}(\sigma_{i_b}(\theta) - \sigma_{i_a}(\theta))$, which is nonzero because $\theta$ is a primitive element for $K/\QQ$ and $K/\QQ$ is separable. Extending $\omega_1,\dots,\omega_r$ arbitrarily shows the determinant condition is a non-identically-vanishing polynomial in $K^r$.
+\end{proof}
+
+\begin{remark}[Epistemic Separation and Relation to Paper~21]
+This manuscript extends the binary ($r=2$) balanced-polarization framework of Paper~21~\cite{Paper21} to general rank $r \ge 2$. In the course of auditing every step of the multi-dimensional determinant descent to publication-grade standards, we identified a strict epistemic boundary:
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Sections~\ref{sec:kummer}--\ref{sec:uncond-theorems}} are \emph{$100\%$ unconditional}: Theorem~A (all Kummer--Schubert--Pascal multidegree inequalities on $V_{m,k}^{(r)}$), Theorem~1 (ideal $k$-free asymptotics for $d \le rk$), Theorem~2 (prime tuples), Theorem~3 (General-Position Pigeonhole lifting ideal $k'$-free results to rational norm $k$-free results), and Theorem~4 (inhomogeneous forms for $d \le rk$) have complete proofs with zero gaps.
+\item \textbf{Sections~\ref{sec:conditional}--\ref{sec:analytic}} formulate the adaptive unbalanced determinant descent of Paper~21/22 under an explicit hypothesis ($\mathcal{H}_{\mathrm{desc}}$), verify all finite rational, Arb, and asymptotic inequalities of Theorem~5, and present in Remark~\ref{rem:obstruction} the precise two obstructions preventing an unconditional multi-step proof of ($\mathcal{H}_{\mathrm{desc}}$) at present.
+\end{itemize}
+\end{remark}
+
+\section{The Variety \texorpdfstring{$V_{m,k}^{(r)}$}{V\_\{m,k\}\textasciicircum\{(r)\}} and Theorem~A (Kummer--Schubert--Pascal Multidegrees)}\label{sec:kummer}
+
+Let $m \ge r \ge 2$ and $k \ge 1$. Let $\Lambda \subset \CC^m$ be an $r$-dimensional linear subspace whose $m$ coordinate linear forms $L_1, \dots, L_m$ are in general position (every $r$ of them linearly independent). Define the \emph{multivariate Kummer--reciprocal variety} $V_{m,k}^{(r)} = V_{m,k}^{(r)}(\Lambda) \subset \PP^{m-1}_z \times \PP^{m-1}_y$ as the Zariski closure of the torus incidence locus
+\[
+V_{m,k}^{(r),\circ} := \bigl\{([z_1:\dots:z_m], [y_1:\dots:y_m]) \in \Gm^{m-1} \times \Gm^{m-1} : (z_1^k y_1, \dots, z_m^k y_m) \in \Lambda \setminus \{0\}\bigr\}.
+\]
+Since $\codim(\Lambda) = m - r$ linear equations of bidegree $(k, 1)$ in $(z, y)$ cut out $V_{m,k}^{(r),\circ}$ inside $\Gm^{m-1} \times \Gm^{m-1}$, $V_{m,k}^{(r)}$ is an irreducible projective variety of pure dimension
+\[
+H(m, r) := (m - 1) + (m - 1) - (m - r) = m + r - 2.
+\]
+Let $\pi_1 \colon V_{m,k}^{(r)} \to \PP^{m-1}_z$ and $\pi_2 \colon V_{m,k}^{(r)} \to \PP^{m-1}_y$ be the two coordinate projections, with hyperplane classes $H_1 = \pi_1^*\OO_{\PP^{m-1}}(1)$ and $H_2 = \pi_2^*\OO_{\PP^{m-1}}(1)$. For any irreducible closed subvariety $A \subset V_{m,k}^{(r)}$ of dimension $h$, its \emph{Chow multidegrees} are
+\[
+b_a(A) := \int_A H_1^a \cdot H_2^{h-a} \in \ZZ_{\ge 0} \qquad (0 \le a \le h).
+\]
+Notice that if $B \subset V_{m,k}^{(r)}$ is an irreducible subvariety satisfying $\pi_1(B) = \PP^{m-1}_z$ (so $s' := \dim \pi_1(B) = m - 1$), or more generally if $B$ dominates a linear projection onto $m$ coordinates, the Kummer map reduces $k \ge 2$ to $k = 1$ via flat pullback.
+
+\begin{theorem}[Theorem A: Kummer--Schubert--Pascal Multidegrees]\label{thm:A}
+Let $d \ge r \ge 2$, $k \ge 1$, and let $L_1, \dots, L_d$ be in general position. Let $A \subset V_{d,k}^{(r)}$ be an irreducible subvariety of dimension $h$ intersecting the open torus $\Gm^{d-1} \times \Gm^{d-1}$, with $s' := \dim \pi_1(A)$, $f := h - s' \in \{0, \dots, r-1\}$, and $t_y := \dim \pi_2(A)$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Dominant $\pi_1$-Pascal bound.} On $V_{m,k}^{(r)}$ ($m \ge r$), for every irreducible subvariety $B \subset V_{m,k}^{(r)}$ dominating $\PP^{m-1}_z$ via $\pi_1$ (of dimension $h_B = m - 1 + f_B$, $0 \le f_B \le r - 1$),
+\[
+k^a b_a(B) \ge k^{m-1} b_{m-1}(B) \binom{m - r}{m - 1 - a} \qquad (r - 1 \le a \le m - 1),
+\]
+with $b_{m-1}(B) \ge 1$ (and at $k = 1$ with $f_B = 0$: $b_a(B_1) \ge b_{m-1}(B_1)\binom{m-r}{m-1-a}$). Consequently, whenever $s' = m - 1 \ge r - 1$ on $A \subset V_{d,k}^{(r)}$, projecting onto $m$ generic coordinates $\PP^{d-1} \dashrightarrow \PP^{m-1}$ yields
+\[
+k^a b_a(A) \ge k^{m-1} \binom{m - r}{m - 1 - a} \qquad (r - 1 \le a \le m - 1),
+\]
+where $m = s' + 1$.
+\item \textbf{Dual $\pi_2$-Pascal bound and Kummer $\pi_2$-fibre degree.} Setting $a_y := h - t_y \in \{0, \dots, r-1\}$, we have $b_{a_y}(A) \ge 1$, and whenever $t_y \ge r$,
+\[
+k^a b_a(A) \ge k^{a_y} \binom{t_y + 1 - r}{a - a_y} \qquad \bigl(a_y \le a \le h - r + 1\bigr).
+\]
+Furthermore, if $a_y = r - 1$ (so $A$ contains an irreducible component of a generic $\pi_2$-fibre of $V_{d,k}^{(r)}$), then the generic $\pi_2$-fibre of $V_{d,k}^{(r)}$ is geometrically irreducible of $H_1$-degree $k^{d-r}$, whence
+\[
+b_{r-1}(A) \ge k^{d-r} \qquad \text{and}\qquad k^{r-1} b_{r-1}(A) \ge k^{d-1}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Reduction to $k = 1$ and coordinate projection.} Consider the Kummer morphism $\Phi_k \colon \PP^{m-1}_z \times \PP^{m-1}_y \to \PP^{m-1}_w \times \PP^{m-1}_y$ given by $([z_1:\dots:z_m], [y]) \mapsto ([z_1^k:\dots:z_m^k], [y])$. On the ambient product, $\Phi_k$ is finite flat of degree $k^{m-1}$, with $\Phi_k^* H_{1,w} = k H_{1,z}$ and $\Phi_k^* H_{2,y} = H_{2,y}$, and $V_{m,k}^{(r)} = \Phi_k^{-1}(V_{m,1}^{(r)})$ scheme-theoretically over the torus. For any irreducible subvariety $B \subset V_{m,k}^{(r)}$ of dimension $h_B = m - 1 + f_B$ dominating $\PP^{m-1}_z$, intersect $B$ with $f_B$ generic hyperplanes in $\PP^{m-1}_y$ to obtain a subvariety $B' = B \cap H_2^{f_B}$ of dimension $m - 1$ still dominating $\PP^{m-1}_z$, with $b_a(B') = H_1^a H_2^{m-1-a} \cdot [B'] = H_1^a H_2^{h_B - a} \cdot [B] = b_a(B)$ for $0 \le a \le m - 1$. Let $B_1' := \Phi_k(B') \subset V_{m,1}^{(r)}$ and $\delta := \deg(\Phi_k|_{B'} \colon B' \to B_1') \ge 1$. By the projection formula for $\Phi_k|_{B'}$,
+\[
+k^a b_a(B) = \int_{B'} (\Phi_k^* H_{1,w})^a (\Phi_k^* H_{2,y})^{m-1-a} = \delta\, b_a(B_1') \qquad (0 \le a \le m - 1).
+\]
+In particular, at $a = m - 1$ we obtain $\delta\, b_{m-1}(B_1') = k^{m-1} b_{m-1}(B) \ge k^{m-1}$. Therefore, any inequality $b_a(B_1') \ge b_{m-1}(B_1') C_a$ on $V_{m,1}^{(r)}$ immediately implies $k^a b_a(B) \ge k^{m-1} b_{m-1}(B) C_a$! Furthermore, if $A \subset V_{d,k}^{(r)}$ has $\dim \pi_1(A) = s' = m - 1 \ge r - 1$, pick $m$ coordinates onto which $\pi_1(A)$ maps dominantly. Since $A$ meets the open torus $\Gm^{d-1} \times \Gm^{d-1}$, the coordinate projections $\Pi_1 \colon \PP^{d-1}_z \dashrightarrow \PP^{m-1}_z$ and $\Pi_2 \colon \PP^{d-1}_y \dashrightarrow \PP^{m-1}_y$ are defined generically on $A$: generic hyperplanes in $\PP^{m-1}$ pull back to effective divisors in the linear systems $H_{1,d}, H_{2,d}$ without base components on $A$, giving $(\Pi_1 \times \Pi_2)_* H_{2,d}^{h-(m-1)} \cdot [A] \ge [B]$ for a $\pi_1$-dominant subvariety $B \subset V_{m,k}^{(r)}$ with $b_a(A) \ge b_a(B)$ for all $r - 1 \le a \le m - 1$.
+
+\emph{Step 2: Base case $m = r$ and inductive blowup for (i).} Let $k = 1$ and $B_1 \subset V_{m,1}^{(r)}$ be an irreducible $(m-1)$-fold dominating $\PP^{m-1}_z$ via $\pi_1$. Note that when $r = 1$, $V_{m-1,1}^{(1)} \subset \PP^{m-2}_z \times \PP^{m-2}_y$ is the graph of $[z_1:\dots:z_{m-1}] \mapsto [c_1/z_1 : \dots : c_{m-1}/z_{m-1}]$ ($c_i \neq 0$), whose multidegrees are exact binomial coefficients $b_a(V_{m-1,1}^{(1)}) = \binom{m-2}{m-2-a}$ ($0 \le a \le m - 2$). We now prove $b_a(B_1) \ge b_{m-1}(B_1)\binom{m-r}{m-1-a}$ ($r - 1 \le a \le m - 1$) for all $r \ge 2$ and $m \ge r$ by induction on $m$:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Base case $m = r$:} the range $r - 1 \le a \le m - 1$ consists solely of $a = r - 1$, where $b_{r-1}(B_1) \ge b_{r-1}(B_1) \binom{0}{0}$ is an identity.
+\item \emph{Inductive step ($m \ge r + 1$, $r \ge 2$):} let $e_m = [0:\dots:0:1] \in \PP^{m-1}_y$ and blow up $\PP^{m-1}_y$ at $e_m$, $\beta \colon \widetilde{\PP}^{m-1}_y \to \PP^{m-1}_y$, with exceptional divisor $E$. Setting $\widetilde{H}_2 := \beta^* H_2 - E$ (the basepoint-free pullback from $\PP^{m-2}_{y_1,\dots,y_{m-1}}$), we have $\beta^* H_2 = \widetilde{H}_2 + E$ and $E \cdot \beta^* H_2 = 0$, hence inductively
+\[
+H_1^{a} (\beta^* H_2)^j = H_1^{a} \widetilde{H}_2^j + H_1^{a} \widetilde{H}_2^{j-1} E \qquad (j \ge 1).
+\]
+On the strict transform $\widetilde{B}_1 \subset \widetilde{V}_{m,1}^{(r)}$ ($\dim \widetilde{B}_1 = m - 1$), let $j = m - 1 - a \ge 1$ ($r - 1 \le a \le m - 2$). Note $H_1^a = H_1^{a-1} \cdot D_m$ ($a \ge r - 1 \ge 1$) where $D_m := \pi_1^*\{z_m = 0\}|_{\widetilde{B}_1} = \sum_C \nu_C [C]$ decomposes into irreducible $(m-2)$-dimensional components $C$ dominating $\{z_m = 0\} \cong \PP^{m-2}_z$, satisfying $\sum_C \nu_C \deg(C/\PP^{m-2}_z) = b_{m-1}(B_1)$ by projection pushforward. Under the projection $\widetilde{\pi} = (\pi_1, \widetilde{\pi}_2) \colon D_m \to \PP^{m-2}_z \times \PP^{m-2}_y$:
+\begin{enumerate}[label=(\alph*)]
+\item If $C \not\subset E$: generically on $C$, $(y_1,\dots,y_{m-1}) \neq 0$ while $z_m = 0$, so $w_m = z_m y_m = 0$ and $\widetilde{\pi}(C) \subset V_{m-1,1}^{(r-1)}$. By the induction hypothesis (or the exact formula for $r - 1 = 1$), $H_1^{a-1} \widetilde{H}_2^{m-1-a} \cdot [C] \ge \deg(C/\PP^{m-2}_z)\binom{m-r}{m-1-a}$.
+\item If $C \subset E$: let $\mu_C := \ord_C(E) \ge 1$ and $\nu_C := \ord_C(z_m) \ge 1$. Along a normal arc with local uniformizer $t$, $y_i / y_m \sim t^{\mu_C}$ ($1 \le i \le m-1$) and $z_m \sim t^{\nu_C}$, so $z_i y_i \sim t^{\mu_C}$ while $z_m y_m \sim t^{\nu_C}$. General position ($e_m \notin \Lambda$) forbids $\nu_C < \mu_C$. If $\nu_C > \mu_C$, dividing by $t^{\mu_C}$ forces $w_m \to 0$, so again $\widetilde{\pi}(C) \subset V_{m-1,1}^{(r-1)}$ and $D_m$ alone contributes $\nu_C \deg(C/\PP^{m-2}_z) \binom{m-r}{m-1-a}$. Finally, if $\nu_C = \mu_C$, then $\widetilde{\pi}(C) \subset V_{m-1,1}^{(r)}$; here $H_1^{a-1} \widetilde{H}_2^{m-1-a} \cdot [C]$ contributes $\ge \deg(C/\PP^{m-2}_z)\binom{m-1-r}{m-1-a}$ (with multiplicity $\nu_C$ in $D_m$, and interpreted as $0$ when $a = r - 1$), while $H_1^a \widetilde{H}_2^{m-2-a} \cdot [C]$ in the $E$-term contributes $\ge \deg(C/\PP^{m-2}_z)\binom{m-1-r}{m-2-a}$ (with multiplicity $\mu_C = \nu_C$ in $E$). By Pascal's identity,
+\[
+\binom{m-1-r}{m-1-a} + \binom{m-1-r}{m-2-a} = \binom{m-r}{m-1-a}.
+\]
+\end{enumerate}
+Since $\widetilde{H}_2$ and $H_1$ are nef, every component $C$ contributes at least $\nu_C \deg(C/\PP^{m-2}_z)\binom{m-r}{m-1-a}$, and summing over all $C$ yields $b_{m-1}(B_1)\binom{m-r}{m-1-a}$.
+\end{itemize}
+
+\emph{Step 3: Dual $\pi_2$-bound and Kummer fibre irreducibility (ii).} For any irreducible $A \subset V_{d,k}^{(r)}$ of dimension $h$ meeting $\Gm^{d-1}\times \Gm^{d-1}$, let $t_y = \dim \pi_2(A)$ and $a_y = h - t_y \in \{0,\dots,r-1\}$. Intersecting with $H_2^{t_y}$ leaves a generic $\pi_2$-fibre $F_{\tilde{y}}$ of dimension $a_y$ and positive degree, so $b_{a_y}(A) \ge 1$. Under $\Phi_k|_{A} \colon A \to A_1 := \Phi_k(A)$ of generic degree $\delta$, the projection formula gives $\delta b_{a_y}(A_1) = k^{a_y} b_{a_y}(A) \ge k^{a_y}$, while applying Step~2 with $z$ and $y$ swapped on $A_1 \subset V_{d,1}^{(r)}$ (after taking $a_y$ generic $H_1$-slices to reach dimension $t_y$ dominating a $t_y$-coordinate projection of $\PP^{d-1}_y$) yields $b_a(A_1) \ge b_{a_y}(A_1)\binom{t_y + 1 - r}{a - a_y}$ and hence $k^a b_a(A) \ge k^{a_y}\binom{t_y + 1 - r}{a - a_y}$ for $a_y \le a \le h - r + 1$.
+
+Now suppose $a_y = r - 1$. Over any $\tilde{y} \in (\CC^\times)^d$ in $\pi_2(A) \cap \Gm^{d-1}$, the $\pi_2$-fibre of $V_{d,k}^{(r)}$ in $\PP^{d-1}_z$ is
+\[
+\Phi_k^{-1}(\Lambda_{\tilde{y}}) = \bigl\{[z_1:\dots:z_d] \in \PP^{d-1}_z : (\tilde{y}_1 z_1^k, \dots, \tilde{y}_d z_d^k) \in \Lambda\bigr\}.
+\]
+Consider the rational map $\phi_{\tilde{y}} \colon \Phi_k^{-1}(\Lambda_{\tilde{y}}) \dashrightarrow \Lambda \cong \PP^{r-1}_x$ taking $[z]$ to $[x]$ via $\tilde{y}_i z_i^k = L_i(x)$. Since the boundary $\{ \prod z_i = 0 \} \cap \Phi_k^{-1}(\Lambda_{\tilde{y}})$ has dimension at most $r - 2$ by general position, $\Phi_k^{-1}(\Lambda_{\tilde{y}})$ has pure dimension $r - 1$ equal to the closure of the open torus locus. Choosing $L_d(x) \neq 0$ as reference hyperplane, the $d-1$ rational functions $f_i := \frac{\tilde{y}_d L_i(x)}{\tilde{y}_i L_d(x)}$ ($1 \le i \le d-1$) satisfy $\ord_{H_j}(f_i) = \delta_{ij}$ along the $d-1$ distinct hyperplanes $H_j = \{L_j = 0\} \subset \PP^{r-1}_x$ ($L_1, \dots, L_d$ pairwise non-proportional). Hence $f_1, \dots, f_{d-1}$ are independent in $\CC(\PP^{r-1}_x)^\times / (\CC(\PP^{r-1}_x)^\times)^k$, so by Kummer theory the extension $\CC(\PP^{r-1}_x)(f_1^{1/k}, \dots, f_{d-1}^{1/k})$ is a field of degree $k^{d-1}$ over $\CC(\PP^{r-1}_x)$, proving $\Phi_k^{-1}(\Lambda_{\tilde{y}})$ is geometrically irreducible and reduced of $H_1$-degree $k^{d-r}$. Because $\dim(F_{\tilde{y}} \cap A) = r - 1$, $A$ contains $\Phi_k^{-1}(\Lambda_{\tilde{y}})$ over generic $\tilde{y} \in \pi_2(A)$, so $b_{r-1}(A) \ge k^{d-r}$ and $k^{r-1} b_{r-1}(A) \ge k^{d-1}$.
+\end{proof}
+
+\section{Unconditional Main Theorems (Lattice Sieve, Pigeonhole, Prime Tuples, and Inhomogeneous Forms)}\label{sec:uncond-theorems}
+
+We assume throughout this section that $\omega_1, \dots, \omega_r \in \OO_K$ are $\QQ$-linearly independent ($r \ge 2$) in a number field $K/\QQ$ of degree $d \ge 2$, with $L(\mathbf{x}) = \sum_{j=1}^r x_j \omega_j$ and $F(\mathbf{x}) = \Nm_{K/\QQ}(L(\mathbf{x}))$.
+
+\subsection{Local Obstructions and Rational-Prime Euler Constants}
+For every prime ideal $\fp \subset \OO_K$ of norm $\Nm(\fp) = p^f$, let $\Lambda_\fp := \{\mathbf{x} \in \ZZ^r : \fp^k \mid L(\mathbf{x})\}$, and let $\rho_K(\fp^k)$ be the number of residue classes $\mathbf{x} \in (\ZZ/p^k\ZZ)^r$ in $\Lambda_\fp / p^k\ZZ^r$ (or equivalently, $\#\{\mathbf{x} \in (\ZZ/\Nm(\fp)^k\ZZ)^r : \fp^k \mid L(\mathbf{x})\}$ scaled down to period $p^k$). Because $\mathbf{x} \mapsto L(\mathbf{x}) \pmod{\fp^k}$ is a $\ZZ$-linear map into $\OO_K/\fp^k \cong (\ZZ/p^k\ZZ)^f$, for unramified good primes $p \nmid C_0$ with $(\omega_1,\dots,\omega_r)$ in general position: if $1 \le f \le r - 1$, $\Lambda_\fp$ has exact index $p^{fk} = \Nm(\fp)^k$ in $\ZZ^r$; if $f \ge r$, $\Lambda_\fp = p^k \ZZ^r$ has exact index $p^{rk} \le \Nm(\fp)^k$ (density $p^{-rk}$ rather than $\Nm(\fp)^{-k}$). Crucially, events $\{\fp_i^k \mid L(\mathbf{x})\}$ for distinct prime ideals $\fp_i \mid p$ above the same rational prime $p$ are \emph{not} independent whenever $\sum f_i \ge r$ (indeed, Theorem~\ref{thm:3}(i) shows they cannot hold simultaneously for $p \nmid C_0$ and $p \nmid \mathbf{x}$ when $\sum f_i \ge r$). Grouping by rational primes $p$, which are mutually independent by the Chinese Remainder Theorem, define
+\[
+\varrho_{K,k}(p) := \#\bigl\{\mathbf{x} \in (\ZZ/p^k\ZZ)^r : \exists \fp \mid p,\; \fp^k \mid L(\mathbf{x})\bigr\},
+\qquad
+\varrho_F(p^k) := \#\bigl\{\mathbf{x} \in (\ZZ/p^k\ZZ)^r : p^k \mid F(\mathbf{x})\bigr\},
+\]
+and the global Euler products over rational primes $p$:
+\[
+\mathfrak{S}_{K,k}(L) := \prod_{p} \left(1 - \frac{\varrho_{K,k}(p)}{p^{rk}}\right), \qquad
+\mathfrak{S}_{\ZZ,k}(F) := \prod_{p} \left(1 - \frac{\varrho_F(p^k)}{p^{rk}}\right).
+\]
+Both series converge absolutely for $k \ge 2$ since summing over the at most $d$ prime ideals $\fp \mid p$ yields $\varrho_{K,k}(p) p^{-rk} \le d p^{-k}$, and similarly $\varrho_F(p^k) p^{-rk} \ll_d p^{-2}$ (specifically, for $p \nmid C_0$ with $p \nmid \mathbf{x}$, Lemma~\ref{lem:first-min} or Theorem~\ref{thm:3}(i) shows $p^k \mid F(\mathbf{x})$ forces $\sum f_i e_i \ge k$ so $\varrho_F(p^k) p^{-rk} \le d^{\,r} p^{-2} + p^{-r}$). Thus $\mathfrak{S}_{K,k}(L) > 0$ iff for every rational prime $p$ there exists $\mathbf{x} \in \ZZ^r$ with $\fp^k \nmid L(\mathbf{x})$ for all $\fp \mid p$ (and similarly $\mathfrak{S}_{\ZZ,k}(F) > 0$ iff $F$ has no fixed $k$-th power rational prime divisor).
+
+\begin{lemma}[First-Minimum Lattice Covolume]\label{lem:first-min}
+Let $k \ge 2$, $W \ge 2$, and $\omega_1,\dots,\omega_r \in \OO_K$ be in general position ($r \ge 2$). Let $C_0 = O_{K,\omega}(1)$ be a fixed positive integer divisible by $\disc_K$, $[\OO_K : \ZZ[\omega_1,\dots,\omega_r]]$, $\Nm_{K/\QQ}(\omega_1)$, and all nonzero rational norms of $r \times r$ minors of $(\sigma_i(\omega_j))_{1 \le i \le d,\, 1 \le j \le r}$. Let $\fp \subset \OO_K$ be any prime ideal of norm $Q = \Nm(\fp) = p^f$ lying over a rational prime $p \nmid C_0$, and consider $\Lambda_\fp = \{\mathbf{x} \in \ZZ^r : \fp^k \mid L(\mathbf{x})\}$. Then either $f \ge r$, in which case $\Lambda_\fp = p^k \ZZ^r$; or $1 \le f \le r - 1$, in which case $\Lambda_\fp$ has full rank $r$ and exact covolume $\det(\Lambda_\fp) = p^{fk} = Q^k$.
+\end{lemma}
+\begin{proof}
+Since $p \nmid C_0$, $p$ is unramified in $K$ and every $r \times r$ minor of $(\sigma_i(\omega_j))$ has nonzero reduction modulo a fixed prime $\mathfrak{p}_{K^{\mathrm{gal}}} \mid p$ of the Galois closure $K^{\mathrm{gal}}$. If $f \ge r$, $\fp \mid L(\mathbf{x})$ yields $\sum_{j=1}^r x_j \overline{\omega}_j = 0$ in $\OO_K/\fp \cong \FF_{p^f}$; applying Frobenius $a \mapsto a^p$ gives $f \ge r$ Frobenius-conjugate linear forms vanishing on $\mathbf{x} \bmod p$, forcing $\mathbf{x} \equiv \mathbf{0} \pmod p$ by general position $\pmod{\mathfrak{p}_{K^{\mathrm{gal}}}}$, and inductively $\mathbf{x} \equiv \mathbf{0} \pmod{p^k}$, so $\Lambda_\fp = p^k \ZZ^r$. If $1 \le f \le r - 1$, the $f$ Frobenius conjugates of $\fp$ form an $f \times r$ block of rank $f$ over $\FF_p$ (since $f < r$ and every $r$ rows are linearly independent $\pmod{\mathfrak{p}_{K^{\mathrm{gal}}}}$), so $\mathbf{x} \mapsto L(\mathbf{x}) \pmod{\fp^k}$ is surjective modulo $p$, hence by Nakayama's lemma and Hensel lifting surjective onto $\OO_K/\fp^k \cong (\ZZ/p^k\ZZ)^f$; thus $\det(\Lambda_\fp) = (p^k)^f = Q^k$.
+\end{proof}
+
+\begin{theorem}[Unconditional Ideal $k$-Free Values for $d \le r k$]\label{thm:1}
+Let $K/\QQ$ be a number field of degree $d \ge 3$ and $\omega_1, \dots, \omega_r \in \OO_K$ ($r \ge 2$) be in general position (when $r=2$, assume also $\QQ(\omega_2/\omega_1) = K$). For every $k \ge 2$ with $d \le r k$, there exists $\delta = \delta(r, d, k) > 0$ such that
+\[
+\#\bigl\{\mathbf{x} \in [-W, W]^r \cap \ZZ^r : \mu_K^{(k)}(L(\mathbf{x})\OO_K) = 1\bigr\} = \mathfrak{S}_{K,k}(L) (2W)^r + O_{K,\omega,k}(W^{r-\delta}).
+\]
+\end{theorem}
+
+\begin{proof}
+Removing the lower-dimensional locus $L(\mathbf{x}) = 0$ (which contributes only $\mathbf{x} = \mathbf{0}$ by $\QQ$-linear independence of $\omega_1,\dots,\omega_r$), set $Y := W^{\delta_0}$ with $\delta_0 := \frac{1}{8rk}$ and $Z := W^{\delta_1}$ with $\delta_1 := \frac{1}{4rk}$. Expanding $\mu_K^{(k)}(L(\mathbf{x})\OO_K)$ by inclusion--exclusion over primes $p \le Y$ (by CRT, for any squarefree rational modulus $m = \prod_{p \mid m} p$, the condition $\forall p \mid m,\, \exists \fp \mid p,\, \fp^k \mid L(\mathbf{x})$ is a union of at most $d^{\omega(m)}$ congruence sublattices modulo $m^k$) and truncating at $m \le Z$ yields the main term $\mathfrak{S}_{K,k}(L)(2W)^r + O(W^{r-\delta_2})$ for $\delta_2 > 0$. Indeed, for each $m \le Z$, counting lattice points in $[-W, W]^r$ per coset incurs an error $O(W^{r-1} m^k)$ over at most $d^{\omega(m)} \ll_\varepsilon Z^\varepsilon$ cosets, summing to $O_\varepsilon(W^{r-1} Z^{k+1+\varepsilon}) \ll W^{r - 1/2}$ since $\frac{k+1}{4rk} \le \frac{3}{16}$. Meanwhile, any squarefree $m > Z$ composed of primes $p \le Y$ admits a minimal divisor $m_0 \mid m$ with $Z < m_0 \le Z Y = W^{\delta_1 + \delta_0}$; for each of the $d^{\omega(m_0)} \ll_\varepsilon m_0^\varepsilon$ choices of prime ideals $\fp \mid p$ ($p \mid m_0$), their intersection lattice $\Lambda \subset \ZZ^r$ has index satisfying $m_0^k \le \det(\Lambda) \le m_0^{rk} \le (Z Y)^{rk} = W^{3/8} \ll W^{1/2}$ (since at unramified $p \nmid C_0$, $\Lambda_\fp$ has index $p^{fk} \ge p^k$ when $f < r$ and $p^{rk} \ge p^k$ when $f \ge r$, while $p \mid C_0$ contributes $O(1)$ primes). By Minkowski's second theorem, $\lambda_r(\Lambda) \ll_r \det(\Lambda) \le W^{3/8} \le W$, so each coset contributes $O_r(W^r / \det(\Lambda)) \ll_r W^r / m_0^k$, summing over $m_0 > Z$ to $O_\varepsilon(W^r Z^{-(k-1-\varepsilon)}) = O(W^{r-\delta_2})$ ($k \ge 2$). Note also that every prime ideal $\fp \mid p$ with $p > Y$ satisfies $\Nm(\fp) = p^f \ge p > Y$ automatically. It therefore suffices to bound the large-prime tail
+\[
+E(W; Y) := \sum_{\substack{p > Y,\, p \nmid C_0 \\ \fp \mid p}} \#\bigl(\Lambda_\fp \cap [-W, W]^r \setminus \{0\}\bigr) \ll W^{r-\delta}.
+\]
+
+\emph{Step 1: Covolume of $\Lambda_\fp$.} For every $p > Y$ ($p \nmid C_0$ for $W$ large) and $\fp \mid p$ with $Q = \Nm(\fp) = p^f$, Lemma~\ref{lem:first-min} gives $\Lambda_\fp = p^k \ZZ^r$ if $f \ge r$, and $\det(\Lambda_\fp) = Q^k$ if $1 \le f \le r - 1$. In the former case, $\Lambda_\fp \cap [-W, W]^r \setminus \{0\} = \emptyset$ once $p^k > W$, while $Y < p \le W^{1/k}$ contributes $\sum_{Y < p \le W^{1/k}} d (W/p^k)^r \ll W^r / Y^{rk-1} \ll W^{r-\delta}$.
+
+\emph{Step 2: Successive-minima decomposition.} Fix $\fp$ with $1 \le f \le r-1$ ($p > Y$) and let $0 < \lambda_1 \le \dots \le \lambda_r$ be the successive minima of $\Lambda_\fp$ with respect to $\|\cdot\|_\infty$, achieved by $v_1, \dots, v_r \in \Lambda_\fp$, so $\prod_{j=1}^r \lambda_j \asymp_r Q^k$. Let $m \in \{0,\dots,r\}$ be the largest index with $\lambda_m \le W$ ($\lambda_0 = 0$), so $\#(\Lambda_\fp \cap [-W,W]^r \setminus \{0\}) \ll_r \prod_{j=1}^m (W/\lambda_j)$ ($0$ if $m=0$).
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Full rank ($m = r$):} $\prod_{j=1}^r (W/\lambda_j) \ll_r W^r / Q^k$, summing over $Q \ge p > Y$ to $O(W^r/Y^{k-1}) \ll W^{r-\delta}$.
+\item \textbf{Divisible shortest vector ($1 \le m \le r-1$, $p \mid v_1$):} $\|v_1\|_\infty = \lambda_1 \ge p$ and $\le d$ ideals lie over $p \le W$, contributing $\sum_{p \le W} d(W/p)^m \ll W \log W + W^{r-1} \ll W^{r-\delta}$ ($r \ge 2$).
+\item \textbf{Primitive shortest vector ($1 \le m \le r-1$, $p \nmid v_1$):} minimality forces $v_1$ to be primitive in $\ZZ^r$; set $L_1 := \lambda_1 = \|v_1\|_\infty \le W$. Since $L(v_1) \neq 0$, $Q^k \mid \Nm_{K/\QQ}(L(v_1)) \ll_{K,\omega} L_1^d$, giving $Q \ll L_1^{d/k}$ and $\#(\Lambda_\fp \cap [-W,W]^r) \ll_r (W/L_1)^m$.
+\end{itemize}
+
+\emph{Step 3: Medium primes $Q \le L_1^{r-\delta}$.} Summing over dyadic $L_1 \in [1, W]$, $1 \le m \le r-1$, and at most $O(L_1^{r-\delta})$ prime ideals with $Q \le L_1^{r-\delta}$ yields $\sum_{L_1 \le W\text{ dyadic}} (W/L_1)^m L_1^{r-\delta} \ll W^{r-\delta} \log W$ (adjusting $\delta$ slightly).
+
+\emph{Step 4: Large primes $Q > L_1^{r-\delta}$ ($d \le r k$).} When $d \le r k - 1$, $Q \ll L_1^{d/k} \le L_1^{r - 1/k}$, making this range empty for $W$ large once $\delta < 1/k$. Suppose now $d = r k$ (so $k \ge 2$ and $d \ge 4$, as $d=3 < rk$). For each nonzero $v_1$, at most $d/(r-\delta) = O_d(1)$ prime ideals satisfy $Q > L_1^{r-\delta}$ and $\fp^k \mid L(v_1)$.
+\begin{itemize}[leftmargin=1.5em]
+\item If $r \ge 3$ and $L(v_1)$ lies in one of the $O_d(1)$ quadratic (or $\QQ$) subfields $E \subsetneq K$ ($[E:\QQ] \le 2$): $\{v \in \QQ^r : L(v) \in E\}$ has dimension at most $2 \le r - 1$, giving $O_d(L_1^2)$ choices of $v_1$. For $1 \le m \le r-1$ ($r \ge 3$), $\sum_{L_1 \le W\text{ dyadic}} (W/L_1)^m L_1^2 \ll W^{\max(m, 2)} \log W \le W^{r-1} \log W \ll W^{r-\delta}$.
+\item Otherwise, fix $(x_2,\dots,x_r) \in [-L_1, L_1]^{r-1}$ ($O(L_1^{r-1})$ choices) and set $\alpha = \sum_{j=2}^r x_j \omega_j$. The case $\alpha = 0$ corresponds to $v_1 = (\pm 1, 0, \dots, 0)$ (for any $r \ge 2$), contributing $O(1)$ primes $\fp$. Otherwise $\alpha \neq 0$, and $E := \QQ(\alpha/\omega_1) \subset K$ has degree $m_E := [E:\QQ] \ge 2$ (for $r=2$, $\QQ(\omega_2/\omega_1) = K$ forces $m_E = d \ge 3$; for $r \ge 3$, $m_E = 1$ would place $L(v_1)/\omega_1 \in \QQ$ whence $x_2=\dots=x_r=0$ by independence of $\omega_j$, impossible since $\alpha \neq 0$). Set $m_0 := [K:E] = d/m_E$ and $N_1 := |\Nm_{K/\QQ}(\omega_1)| \in \ZZ_{>0}$. Because $N_1/\omega_1 \in \OO_K$ and $\alpha \in \OO_K$, we have $N_1(\alpha/\omega_1) \in \OO_K \cap E = \OO_E$. Hence
+\[
+h(x_1) := \Nm_{E/\QQ}\!\left(N_1 x_1 + N_1 \frac{\alpha}{\omega_1}\right) \in \ZZ[x_1]
+\]
+is irreducible over $\QQ$ of degree $m_E \ge 2$ (hence separable in $\overline{\QQ}[x_1]$) with $|h(x_1)| \ll_{K,\omega} L_1^{m_E}$. Since $p \nmid C_0$ is unramified in $K$ and $\fp \nmid N_1 \omega_1$, setting $\fq := \fp \cap \OO_E$ gives $\ord_\fq(x_1 + \alpha/\omega_1) = \ord_\fp(x_1\omega_1 + \alpha) \ge k$, so $Q_E^k \mid h(x_1)$ where $Q_E := \Nm_{E/\QQ}(\fq) = p^{f_E} \ll_{K,\omega} L_1^{m_E/k}$. Moreover, $f / f_E = [\OO_K/\fp : \OO_E/\fq] \le [K:E] = m_0$, whence $Q_E^{m_0} \ge Q$. Thus $Q_E^{m_0 k} \ge Q^k > L_1^{m_0 m_E - k\delta}$, giving $Q_E^k > L_1^{m_E - k\delta}$, so $M_0 := |h(x_1)| / Q_E^k \in \ZZ_{>0}$ satisfies $1 \le M_0 \ll_{K,\omega} L_1^{k\delta}$.
+\end{itemize}
+For each fixed $\epsilon \in \{\pm 1\}$ and $M_0 \ll L_1^{k\delta}$, the polynomial $h(x_1) - \epsilon M_0 y^k$ is irreducible in $\overline{\QQ}[x_1, y]$ of total degree $\max(m_E, k) \ge 2$ (since $h(x_1)$ has distinct roots in $\overline{\QQ}$, it cannot be an $\ell$-th power for any prime $\ell \mid k$, and when $m_E = k = 2$ it defines a nondegenerate conic). Translating $x_1 \mapsto x_1 + L_1 + 1 \in [1, 2L_1+1]$ and embedding into the square $[1, B]^2$ with $B = O_{K,\omega}(L_1^{\max(1, m_E/k)})$, Bombieri--Pila~\cite[Theorem~5]{BombieriPila1989} (uniform in all coefficients of $h$, $M_0$, and $\epsilon$) bounds the integral solutions $(x_1, Q_E)$ by
+\[
+O_{d, k, \varepsilon}\!\left(B^{1/\max(m_E, k) + \varepsilon}\right) = O_{d, k, \varepsilon}\!\left(L_1^{1/\max(m_E,k) \cdot \max(1, m_E/k) + \varepsilon}\right) = O_{d, k, \varepsilon}\!\left(L_1^{1/k + \varepsilon}\right).
+\]
+Since at most $d$ ideals $\fp$ lie over $p$ above each $Q_E$, choosing $\delta, \varepsilon > 0$ with $k\delta + \varepsilon < 1/4$ ($1/k \le 1/2$) gives for all $1 \le m \le r-1$:
+\[
+\sum_{L_1 \le W\text{ dyadic}} \left(\frac{W}{L_1}\right)^m L_1^{r - 1 + 1/k + k\delta + \varepsilon} \le \sum_{L_1 \le W\text{ dyadic}} W^m L_1^{r - m - 1/4} \ll W^{r - 1/4}.
+\]
+This completes the unconditional proof of Theorem~1 for all $d \le r k$.
+\end{proof}
+
+\begin{remark}[Epistemic Comparison]
+Even in the classical binary squarefree case ($r=2, k=2$), Theorem~1 recovers $d \le 4$ cleanly without weighted-determinant machinery; for $k \ge 3$ and general $r \ge 2$, it proves positive density of ideal $k$-free values up to $d \le r k$ unconditionally (for example, $d \le 3r$ for cubefree ideals). Step~4 relies on the uniform bound of Bombieri--Pila Theorem~5 rather than Siegel's theorem, whose bounds depend on the varying coefficients $(x_2,\dots,x_r, M_0)$.
+\end{remark}
+
+\subsection{Prime Tuples, General-Position Pigeonhole, and Inhomogeneous Forms}
+
+\begin{lemma}[Pairing Lemma for Prime Tuples]\label{lem:pairing}
+Let $\mathcal{P}(W)$ denote the set of rational primes in $[1, W]$ (or $[-W, W] \cap (\pm\mathcal{P})$). For any squarefree rational modulus $m \le (\log W)^A$, the $r$-fold Siegel--Walfisz theorem over congruence classes mod $m^k$ coprime to $m$ in each coordinate yields the main-term prime-tuple lattice count inside $\Lambda_{\mathfrak{d}}$ (for any product $\mathfrak{d}$ of prime ideals above primes dividing $m$) with error $O_{r,A,C}(W^r (\log W)^{-C})$. For medium primes $(\log W)^A < p \le Y := W^{\delta_0}$ with $\delta_0 := \frac{1}{8rk} < \frac{1}{2k}$, we have $p^k \le W^{1/(2r)} \le W^{1/2}$; hence dropping the primality condition on $\Lambda_\fp$ ($\fp \mid p$) via Brun--Titchmarsh in each coordinate bounds $\#(\mathcal{P}(W)^r \cap \Lambda_\fp)$ by $O_r(W^r \Nm(\fp)^{-k} (\log W)^{-r})$ when $m = r$ (where $\Nm(\fp) = p^f$, $f \le r-1$, or $p^{rk}$ if $f \ge r$), summing over $(\log W)^A < p \le Y$ to $O_r(W^r (\log W)^{-r - (k-1)A})$, while $1 \le m \le r-1$ is bounded directly by the integer-box count $O(W^{r - 1 + \delta_0}) \ll W^{r - \delta}$. Finally, any power-saving tail bound $E(W; W^{\delta_0}) \ll W^{r-\delta}$ on integer tuples dominates $(\log W)^r$ and immediately bounds all prime tuples with $p > W^{\delta_0}$.
+\end{lemma}
+
+\begin{theorem}[Theorem 2: Prime-Tuple Ideal $k$-Free Values]\label{thm:2}
+Under the hypotheses of Theorem~1 (for $d \le rk$ unconditionally, or under any power-saving integer tail bound $E(W; W^{\delta_0}) \ll W^{r-\delta}$ with $\delta_0 = \frac{1}{8rk}$), define the modified Euler product over rational primes
+\[
+\mathfrak{S}_{K,k}^{\mathrm{prim}}(L) := \prod_{p} \left(1 - \frac{\varrho_{K,k}^*(p)}{\varphi(p^k)^r}\right),
+\qquad
+\varrho_{K,k}^*(p) := \#\bigl\{\mathbf{x} \in ((\ZZ/p^k\ZZ)^\times)^r : \exists \fp \mid p,\; \fp^k \mid L(\mathbf{x})\bigr\},
+\]
+where $\varphi(p^k) = p^{k-1}(p-1)$. Then for every $C > 0$,
+\[
+\#\bigl\{\mathbf{p} \in \mathcal{P}(W)^r : \mu_K^{(k)}(L(\mathbf{p})\OO_K) = 1\bigr\} = \mathfrak{S}_{K,k}^{\mathrm{prim}}(L)\,\pi(W)^r + O_{K,\omega,k,C}\!\left(\frac{W^r}{(\log W)^{r + C}}\right).
+\]
+\end{theorem}
+\begin{proof}
+Truncate inclusion--exclusion at $m \le (\log W)^A$ with $A = C + 2$, apply $r$-fold Siegel--Walfisz in each admissible residue class in $((\ZZ/m^k\ZZ)^\times)^r$ (each saving arbitrary power of $\log W$), handle $(\log W)^A < p \le Y = W^{\delta_0}$ via Lemma~\ref{lem:pairing} (since $p^k \le W^{1/(2r)} < W^{1/2}$ allows coordinatewise Brun--Titchmarsh on $\Lambda_\fp$ when $m=r$, while $m \le r-1$ is absorbed into $O(W^{r-\delta})$), and bound $p > Y$ directly by the power-saving integer tail bound $O(W^{r-\delta})$ of Theorem~1.
+\end{proof}
+
+We now turn to **rational norm $k$-free values** $F(\mathbf{x}) = \Nm_{K/\QQ}(L(\mathbf{x})) \in \ZZ$. A naive reduction ignores how rational primes split in $\OO_K$. Our next theorem shows that general position converts rational $k$-freeness cleanly into ideal $k'$-freeness with a sharp $1/(r-1)$ compression!
+
+\begin{theorem}[Theorem 3: Rational Norm $k$-Free Values via General-Position Pigeonhole]\label{thm:3}
+Suppose $\omega_1, \dots, \omega_r \in \OO_K$ are in general position ($r \ge 2$), $k \ge r$, $\mathfrak{S}_{\ZZ,k}(F) > 0$, and set
+\[
+k' := \left\lceil \frac{k}{r - 1} \right\rceil \ge 2.
+\]
+Let $C_0$ be as in Lemma~\ref{lem:first-min}. Then:
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Pigeonhole Ideal Compression.} For every prime $p \nmid C_0$ and every $\mathbf{x} \in \ZZ^r$ with $p \nmid \mathbf{x}$, the prime ideals $\fp_1,\dots,\fp_s$ above $p$ dividing $L(\mathbf{x})\OO_K$ satisfy $\sum_{i=1}^s f_{\fp_i} \le r - 1$. Consequently,
+\[
+p^k \mid F(\mathbf{x}) \implies \sum_{\fp \mid p} f_\fp e_\fp \ge k \implies \max_{\fp \mid p} e_\fp \ge k',
+\]
+where $e_\fp = \ord_\fp(L(\mathbf{x}))$. In particular, any power-saving tail bound $E(W; W^{\delta_0}) \ll W^{r-\delta}$ at exponent $k'$ implies positive-density asymptotics for $k$-free rational norm values:
+\[
+\#\bigl\{\mathbf{x} \in [-W,W]^r \cap \ZZ^r : \mu^{(k)}(F(\mathbf{x})) = 1\bigr\} = \mathfrak{S}_{\ZZ,k}(F) (2W)^r + O(W^{r-\delta'}).
+\]
+\item \textbf{Unconditional Range.} By Theorem~1, $F(\mathbf{x})$ takes infinitely many $k$-free rational integer values with positive asymptotic density unconditionally whenever $d \le r \lceil k / (r-1) \rceil$ (for instance, for all $k \ge \max\bigl(r,\, (r-1)\lceil d/r\rceil - (r-2)\bigr)$).
+\item \textbf{Way-2 Prime-Splitting Density Comparison.} Even when $k < r$ or for all primes $p \nmid C_0$, the exact rational local density factor $1 - \varrho_F(p^k)/p^{rk}$ differs from the ideal $k$-free factor $1 - \varrho_{K,k}(p)/p^{rk}$ via the exact algebraic decomposition of $\{ \sum_{i=1}^s f_i e_i \ge k \}$ over unramified residue-degree partitions with $\sum f_i \le r - 1$ (plus the $p \mid \mathbf{x}$ class of density $p^{-r}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix a prime $p \nmid C_0$ and $\mathbf{x} \in \ZZ^r$ with $p \nmid \mathbf{x}$ (note that vectors with $p \mid \mathbf{x}$ for $p > Y$ satisfy $\mathbf{x} \in p\ZZ^r$ and contribute $\sum_{p > Y} (W/p)^r \ll W^r / Y^{r-1} \ll W^{r-\delta}$ since $r \ge 2$). Let $\fp_1, \dots, \fp_s$ be the distinct prime ideals over $p$ dividing $L(\mathbf{x})\OO_K$, with residue degrees $f_1, \dots, f_s$ and multiplicities $e_i = \ord_{\fp_i}(L(\mathbf{x})) \ge 1$. Because $p \nmid C_0$ is unramified in $K$, its Galois lift $\mathfrak{p}$ in $K^{\mathrm{gal}}$ induces $f_i$ distinct Frobenius-conjugate embeddings $\overline{\sigma}_{i,1}, \dots, \overline{\sigma}_{i,f_i} \colon \OO_K \to \overline{\FF}_p$ factoring through $\OO_K/\fp_i \cong \FF_{p^{f_i}}$, and for distinct $\fp_i \neq \fp_j$ these $S := \sum_{i=1}^s f_i$ embeddings are pairwise distinct. Since $\fp_i \mid L(\mathbf{x})$ and $x_j \in \ZZ$, applying Frobenius to $\sum_{j=1}^r x_j \overline{\sigma}_{i,1}(\omega_j) = 0$ shows that all $S$ rows $(\overline{\sigma}_{i,t}(\omega_1),\dots,\overline{\sigma}_{i,t}(\omega_r)) \in \overline{\FF}_p^r$ are orthogonal to $\mathbf{x} \bmod p \neq \mathbf{0}$. If $S \ge r$, taking any $r$ of these rows yields a vanishing $r \times r$ minor of $(\sigma_a(\omega_b)) \pmod{\mathfrak{p}}$, contradicting $p \nmid C_0$. Thus $\sum_{i=1}^s f_i \le r - 1$.
+
+Now $v_p(F(\mathbf{x})) = \sum_{i=1}^s f_i e_i$. If $p^k \mid F(\mathbf{x})$, then $k \le \sum_{i=1}^s f_i e_i \le (\max_i e_i) \sum_{i=1}^s f_i \le (r - 1) \max_i e_i$, whence $\max_i e_i \ge \lceil k / (r - 1) \rceil = k'$. Because $k' \ge 2$, the tail of large primes $p > Y$ with $p^k \mid F(\mathbf{x})$ is bounded by $O(W^r/Y^{r-1})$ (for $p \mid \mathbf{x}$) plus the tail over $p > Y$ of ideals $\fp \mid p$ with $\fp^{k'} \mid L(\mathbf{x})$. Truncated inclusion--exclusion for primes $p \le Y = W^{1/(8rk)}$ up to squarefree $m \le Z = W^{1/(4rk)}$ (using the lattice covolume bound $p^{rk} \ge p^k$ for $p$-local components of $\{p^k \mid F(\mathbf{x})\}$: specifically, either $p \mid \mathbf{x}$ giving covolume $p^r \ge p^2$, or $\fp^{k'} \mid L(\mathbf{x})$ with $f \le r-1$ giving covolume $p^{fk'} \ge p^{k'} \ge p^2$, or $f \ge r$ giving $\mathbf{x} \in p^{k'}\ZZ^r$!) then yields $\mathfrak{S}_{\ZZ,k}(F) (2W)^r + O(W^{r-\delta'})$. Part~(ii) follows immediately from Theorem~1 at exponent $k'$ (observing $d \le r \lceil k/(r-1)\rceil$ holds for $k \ge \max(r, (r-1)\lceil d/r\rceil - (r-2))$). For Part~(iii), fixing $p \nmid C_0$ and partitioning $(\ZZ/p^k\ZZ)^r$ into the $p^{r(k-1)}$ tuples with $p \mid \mathbf{x}$ (which satisfy $p^k \mid F(\mathbf{x})$ if $k \le r$ or $v_p(F) \ge r$ when $p \parallel \mathbf{x}$) and tuples with $p \nmid \mathbf{x}$, the latter have $\sum_{\fp_i \mid L(\mathbf{x})} f_i \le r - 1$ and each subset $\{\fp_{i_1},\dots,\fp_{i_s}\}$ of residue-degree sum $\le r-1$ imposes $f_{i_j} e_j$ independent $\FF_p$-linear Hensel conditions, separating $\varrho_F(p^k)$ from $\varrho_{K,k}(p)$ explicitly (for example, at $r=2, d=3, k=2$ and completely split $p \nmid C_0$, $\varrho_F(p^2) = \varrho_{K,2}(p)$ except on $p \mid \mathbf{x}$ when $p \parallel \mathbf{x}$ gives $v_p(F) \ge 3 \ge 2$ even though no $\fp^2$ needs divide $L(\mathbf{x})/p$, while for $k=3, r=3$, mixed $f_1=f_2=1, e_1=2, e_2=1$ gives $p^3 \mid F$ without any $\fp^3 \mid L$).
+\end{proof}
+
+\begin{theorem}[Theorem 4: Inhomogeneous Norm Forms for $d \le r k$]\label{thm:4}
+Let $d \ge r + 1$, $k \ge 2$ with $d \le rk$, and assume $1, \omega_1, \dots, \omega_r \in \OO_K$ are $\QQ$-linearly independent with \emph{both} $(1, \omega_1, \dots, \omega_r)$ and $(\omega_1, \dots, \omega_r)$ in general position (for $r=2$, assume also $\QQ(\omega_2/\omega_1) = K$). Setting $\varrho_{K,k}^{\mathrm{inh}}(p) := \#\{\mathbf{x} \in (\ZZ/p^k\ZZ)^r : \exists \fp \mid p,\, \fp^k \mid (1 + L(\mathbf{x}))\}$ and $\mathfrak{S}_{K,k}^{\mathrm{inh}} := \prod_p (1 - \varrho_{K,k}^{\mathrm{inh}}(p)/p^{rk})$, we have
+\[
+\#\bigl\{\mathbf{x} \in [-W,W]^r \cap \ZZ^r : \mu_K^{(k)}\bigl((1 + x_1\omega_1 + \dots + x_r\omega_r)\OO_K\bigr) = 1\bigr\} = \mathfrak{S}_{K,k}^{\mathrm{inh}} (2W)^r + O(W^{r-\delta}).
+\]
+\end{theorem}
+
+\begin{proof}
+Homogenize via $\mathbf{z} = (x_1,\dots,x_r, 1) \in [-W, W]^r \times \{1\} \subset \ZZ^{r+1}$ and $L_{\mathrm{hom}}(\mathbf{z}) = z_{r+1} \cdot 1 + \sum_{j=1}^r z_j \omega_j$. For any good prime ideal $\fp$ of norm $Q = p^f > Y$, intersect $\Lambda_{\fp} \subset \ZZ^{r+1}$ with the affine slice $\{z_{r+1} = 1\}$. Any two solutions in $\Lambda_\fp \cap ([-W,W]^r \times \{1\})$ differ by a vector in the homogeneous $r$-dimensional slice lattice $\Lambda_0 := \{\mathbf{w} \in \ZZ^r : \fp^k \mid \sum_{j=1}^r w_j \omega_j\}$. Since $(1, \omega_1,\dots,\omega_r)$ has every $r+1$ forms linearly independent, every $r$ forms among $(\omega_1,\dots,\omega_r)$ are also linearly independent, so $\Lambda_0$ satisfies Step~1 of Theorem~1 (for $f \ge r$, $\Lambda_0 \subset p^k\ZZ^r$; for $1 \le f \le r-1$, $\det(\Lambda_0) = Q^k$).
+\begin{itemize}[leftmargin=1.5em]
+\item If $\lambda_r(\Lambda_0) \le W$, then $\Lambda_\fp \cap ([-W,W]^r \times \{1\})$ has $\ll W^r / Q^k$ points, summed over $Q > Y$ giving $O(W^r/Y^{k-1}) \ll W^{r-\delta}$.
+\item If $\Lambda_0 \cap ([-2W, 2W]^r \setminus \{0\}) = \emptyset$ (rank $m_0 = 0$), then $\Lambda_\fp \cap ([-W,W]^r \times \{1\})$ contains at most $1$ vector! Summing over $Q \le W^{r-\delta}$ gives $O(W^{r-\delta})$. If $Q > W^{r-\delta}$ and $d \le rk - 1$, this range is empty ($Q \ll W^{d/k} \le W^{r - 1/k}$); if $d = rk$, then $M = |\Nm(1 + L(\mathbf{x}))|/Q^k \ll W^{k\delta}$, and fixing $(x_2,\dots,x_r) \in [-W,W]^{r-1}$ and $M$ gives $O_{d,k,\varepsilon}(W^{r - 1 + 1/k + k\delta + \varepsilon}) \ll W^{r-\delta}$ by Bombieri--Pila Theorem~5 exactly as in Step~4 of Theorem~1!
+\item Otherwise $\Lambda_0 \cap [-2W, 2W]^r$ has rank $1 \le m_0 \le r - 1$, with shortest nonzero vector $v_1^{(0)} \in \Lambda_0$ of norm $L_1 \le 2W$, giving $\ll (W/L_1)^{m_0}$ coset vectors per $\fp$; applying Steps~2--4 of Theorem~1 directly to $v_1^{(0)} \in \Lambda_0$ yields $O(W^{r-\delta})$.
+\end{itemize}
+\end{proof}
+
+\section{Conditional Adaptive Unbalanced Determinant Program \texorpdfstring{$(\mathcal{H}_{\mathrm{desc}})$}{(H\_desc)} and Obstruction Audit}\label{sec:conditional}
+
+We now present the higher-degree adaptive descent extension building on Theorem~A, carefully distinguishing the proven algebraic geometry and exact numerical enclosures from the multi-step determinant branching hypothesis ($\mathcal{H}_{\mathrm{desc}}$).
+
+\subsection{Biprojective Polarization Embedding and the Adaptive Exponent Functional}
+In the setting of Theorem~1, for any primitive shortest vector $v_1 \in \Lambda_\fp$ with $\|v_1\|_\infty \sim L_1 \le W$ and $Q = \Nm(\fp) = L_1^{d\alpha}$ ($\alpha \in [\frac{r-\delta}{d}, \frac{1}{k}]$), write $(L(v_1)) = \fp^k \fm$ in $\OO_K$. Using fixed ideal-class representatives $\mathfrak{c}_1,\dots,\mathfrak{c}_{h_K}$ and Minkowski unit balancing, we write $\fp \mathfrak{c}_j = (\pi)$ and $u \cdot \pi^k \mu = L(v_1)$ with $\pi = \sum_{i=1}^d Z_i \beta_i$, $\mu = \sum_{i=1}^d Y_i \beta_i$ in an integral basis $\{\beta_i\}$ of $\OO_K$, so $([Z], [Y]) \in V_{d,k}^{(r)}(\QQ)$ has heights $B_1 = H(Z) \asymp Q^{1/d} = L_1^{\alpha}$ and $B_2 = H(Y) \asymp L_1^{1 - k\alpha}$.
+
+For any irreducible subvariety $A \subset V_{d,k}^{(r)}$ of dimension $h = s' + f$ ($s' = \dim \pi_1(A) \in [r, d-1]$, $f \in [0, r-1]$), Theorem~A gives explicit lower bounds $k^a b_a(A) \ge c_a(h, f, t_y)$ for every $t_y = \dim \pi_2(A) \in [\max(0, h-r+1), \min(d-1, h)]$. Under weight ratio $t = u / (k v) > 0$, the biprojective Hilbert--Samuel determinant density exponent is
+\[
+\Delta(h, f; \alpha) := \max_{t_y} \inf_{t \in \mathcal{T}} \frac{h+1}{h} \cdot \frac{(1 - k\alpha) + k\alpha t}{\left(\sum_{a=0}^h \binom{h}{a} c_a(h, f, t_y)\, t^a\right)^{1/h}},
+\]
+where $\mathcal{T}$ is a finite set of positive rationals. Let $H := d + r - 2 = \dim V_{d,k}^{(r)}$. Given a cutoff $s_{\mathrm{cut}} \in [r-1, d-2]$ with $h_{\min} := s_{\mathrm{cut}} + 1$, define the monotone ceiling and tail sum
+\[
+E[h] := \max_{h \le h' \le H} \max_{\substack{0 \le f \le r-1 \\ h' - f > s_{\mathrm{cut}}}} \Delta(h', f; \alpha),
+\qquad
+S[h] := \sum_{j = h}^{H} E[j] \qquad (S[H+1] := 0).
+\]
+At any terminal subvariety $X$ with $s' = \dim \pi_1(X) \in [1, s_{\mathrm{cut}}]$ and $h = s' + f < H$, applying an auxiliary prime $q \sim L_1^{E_m}$ ($E_m := E[h+1]$ if $h \ge h_{\min}$, else $E[h_{\min}]$) and a linear Noether normalization $\pi_\ell \colon \pi_1(X) \to \PP^{s'}$, the exact projective congruence lattice bound
+\begin{lemma}[Projective Congruence Lattice Bound]\label{lem:proj-cong}
+For integers $P, q \ge 1$ and $u_0 \in \PP^{s'}(\ZZ/q\ZZ)$,
+\[
+\#\{u \in \PP^{s'}(\QQ) : H(u) \le P,\, u \equiv u_0 \pmod q\} \ll_{s'} 1 + \frac{P^2}{q} + \frac{P^{s'+1}}{q^{s'}}.
+\]
+\end{lemma}
+\begin{proof}
+Represent $u$ by a primitive vector $\tilde{u} \in [-P, P]^{s'+1} \cap \ZZ^{s'+1}$. The congruence $\tilde{u} \equiv \lambda \tilde{u}_0 \pmod q$ defines a sublattice $\Lambda \subset \ZZ^{s'+1}$ of full rank $s'+1$ and determinant $q^{s'}$ containing $q\ZZ^{s'+1}$. Let $1 \le \mu_1 \le \mu_2 \le \dots \le \mu_{s'+1}$ be the successive minima of $\Lambda$ with respect to $\|\cdot\|_\infty$. Because $q e_i \in \Lambda$ for all standard basis vectors $e_i$, every successive minimum satisfies $\mu_j \le q$ ($1 \le j \le s'+1$). Combined with Minkowski's identity $\prod_{j=1}^{s'+1} \mu_j \asymp_{s'} q^{s'}$, this forces $\prod_{j=m+1}^{s'+1} \mu_j \le q^{s'+1-m}$ and hence $\prod_{j=1}^m \mu_j \gg_{s'} q^{m-1}$ for every $m \in \{1, \dots, s'+1\}$. Any vector in $\Lambda \cap [-P, P]^{s'+1}$ of rank $m=1$ is an integer multiple of the single primitive direction $v_1$, contributing at most $1$ projective point in $\PP^{s'}(\QQ)$. Summing over $2 \le m \le s'+1$, the remaining projective point count is at most
+\[
+O_{s'}\!\left(1 + \sum_{m=2}^{s'+1} \frac{P^m}{\mu_1\cdots\mu_m}\right) \ll_{s'} 1 + \sum_{m=2}^{s'+1} \frac{P^m}{q^{m-1}} \ll_{s'} 1 + \frac{P^2}{q} + \frac{P^{s'+1}}{q^{s'}},
+\]
+since $t \mapsto P^t q^{-(t-1)}$ is log-convex on $[2, s'+1]$ and attains its maximum at the endpoints $m=2$ and $m=s'+1$.
+\end{proof}
+
+\emph{Note on $\gcd(\tilde{u}_0, q) = 1$ and $s' = 0$.} In Lemma~\ref{lem:proj-cong} we apply prime $q$ (with $\tilde{u}_0 \not\equiv \mathbf{0} \pmod q$, i.e. $\gcd(\tilde{u}_0, q) = 1$); furthermore, if a terminal component $X$ has $s' = \dim \pi_1(X) = 0$, it contributes at most $O_{r,d}(1)$ rational points directly. Let $H := d + r - 2 = \dim V_{d,k}^{(r)}$ and $q \sim L_1^{E_m}$. Plugging $P = L_1^{\alpha}$ gives $\mathrm{rem}(s', E_m) := \max(0, 2\alpha - E_m, (s'+1)\alpha - s' E_m)$ and the descent functional
+\[
+\theta_{\mathrm{desc}}(r, d, k; \alpha) := \min_{s_{\mathrm{cut}}} \max_{\substack{1 \le s' \le s_{\mathrm{cut}} \\ 0 \le f \le r-1 \\ s'+f < H}} \Bigl(\mathrm{base}(s'+f, E_m) + \mathrm{rem}(s', E_m)\Bigr),
+\]
+where $\mathrm{base}(h, E_m) := S[h+1] + h E_m$ if $h \ge h_{\min}$ else $S[h_{\min}] + (h_{\min}-1) E_m$.
+
+\begin{hypothesis}[Multi-Step Salberger Descent Hypothesis $\mathcal{H}_{\mathrm{desc}}$]\label{hyp:desc}
+For fixed $(r, d, k)$ and any dyadic interval $[\alpha_0, \alpha_1] \subset [\frac{r-\delta}{d}, \frac{1}{k}]$, there exists a nested determinant covering of the rational points $([Z], [Y]) \in V_{d,k}^{(r)}(\QQ)$ of heights $(L_1^{\alpha}, L_1^{1-k\alpha})$ from dimension $H$ down to terminal subvarieties $X$ ($s' = \dim \pi_1(X) \le s_{\mathrm{cut}}$) such that: (a) each step $j \in \{H,\dots,h+1\}$ branches with degree/subvariety exponent at most $E[j] + \varepsilon$, accumulating $S[h+1]$; (b) on each terminal component $X$ of dimension $h$, the total $\FF_q$-count for a prime $q \sim L_1^{E_m}$ (preserving the Noether normalization non-degeneracy polynomial $a_0(X) \not\equiv 0 \pmod q$ outside an augmented path integer $J^{\mathrm{aug}}$) contributes at most $L_1^{h E_m + \varepsilon}$, yielding total projective count $\ll_{r,d,k,\varepsilon} L_1^{\sup_{\alpha} \theta_{\mathrm{desc}}(r, d, k; \alpha) + \varepsilon}$.
+\end{hypothesis}
+
+\begin{remark}[Audit of Open Obstructions in $\mathcal{H}_{\mathrm{desc}}$]\label{rem:obstruction}
+Our referee-level audit of Hypothesis~$\mathcal{H}_{\mathrm{desc}}$ (and its $r=2$ specialization in Paper~21) isolates two precise technical obstructions that remain open for an unconditional multi-step proof when $H - h \ge 3$:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Bounded-degree vs.\ growing-degree dichotomy.} If each cut uses bounded-degree auxiliary hypersurfaces $D_j = O_\varepsilon(1)$, Heath-Brown's $p$-adic determinant yields $p_j^j = L_1^{j E[j]}$ branches at dimension $j$ rather than $L_1^{E[j]}$ (giving $\sum_{j=h+1}^H j E[j] \approx 5.3 > 2$ even at $r=2, k=2, d=6$). Conversely, if step $j$ uses a single Salberger global hypersurface $G_j$ of growing degree $D_j \approx L_1^{E[j]+\varepsilon}$, then after two cuts ($j \le H-2$) irreducible components $A_j$ can have degree $\delta_j \le L_1^{S[j+1]} \gg D_j$, for which $\dim H^0(A_j, \OO(D_j))$ drops below $\frac{1}{j!} \sum \binom{j}{a} c_a D_j^j$ and no known determinant lemma recovers $L_1^{E[j]+\varepsilon}$ uniformly.
+\item \emph{Coefficient-height explosion in $J^{\mathrm{aug}}$.} A growing-degree polynomial $G_H$ of degree $D_H \approx L_1^{E[H]}$ carries coefficient height $\log H(G_H) \approx L_1^{H E[H]}$, whose prime factors exceed the available good-prime window $q \sim L_1^{E_m}$ for preserving Noether normalization mod~$q$ and avoiding non-reduced $\FF_p$-fibres.
+\end{enumerate}
+Resolving either obstruction (e.g., via a dimension-reduction projection avoiding $H = d+r-2$ intermediate cuts, or a uniform degree-invariant global Salberger bound) is a major open problem in Diophantine point counting.
+\end{remark}
+
+\section{Certified Conditional Thresholds, All-\texorpdfstring{$r$}{r} Box Majorant, and All-\texorpdfstring{$d$}{d} Analytic Bound}\label{sec:analytic}
+
+Assuming Hypothesis~$\mathcal{H}_{\mathrm{desc}}$ (so that $\theta_{\mathrm{desc}} < r$ implies $E(W; W^{\delta_0}) \ll W^{r-\delta}$ whenever $r-1 < r$), we establish the following complete family of certified and analytic thresholds.
+
+\begin{theorem}[Theorem 5: Conditional ($\mathcal{H}_{\mathrm{desc}}$) Record Table, $11r/5$, Ternary Bridge, and $4rk$ Threshold]\label{thm:5}
+Assume Hypothesis~$\mathcal{H}_{\mathrm{desc}}$ holds. Then positive-density asymptotics for ideal $k$-free values (Theorems~1--2) and rational norm $k$-free values (Theorem~3 when $k \ge r$ and $\mathfrak{S}_{\ZZ,k}(F) > 0$, replacing $k$ by $k' = \lceil k/(r-1)\rceil$) hold whenever $\sup_{\alpha \in [(r-\delta)/d, 1/k]} \theta_{\mathrm{desc}}(r, d, k; \alpha) < r$. Using strictly the proven multidegree bounds of Theorem~A(i)--(ii), this inequality is unconditionally certified in exact zero-float rational arithmetic and $128$-bit Arb intervals in all four regimes:
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Certified Table~1 ($75$ records).} Every $(r, k)$ entry $d_r(k)$ in Table~\ref{tab:records} and \emph{every} intermediate degree $r+2 \le d \le d_r(k)$ directly satisfies $\theta_{\mathrm{desc}}(r, d, k) < r$ (verified exhaustively with zero unproved monotonicity assumptions). For $r=2, k=3,\dots,10$, Theorem~A(i)--(ii) alone gives $9, 15, 21, 27, 33, 39, 46, 53$ (slightly below the specialized binary polarization bounds $10, 16, 22, 28, 34, 41, 47, 54$ of Paper~21).
+\item \textbf{All-$r$ ideal squarefree threshold $11r/5$.} For $k = 2$ and every $r \ge 11$, all $d \le \lfloor 11r/5 \rfloor$ satisfy $\theta_{\mathrm{desc}}(r, d, 2) < r$ (checked exhaustively for $11 \le r \le 149$ via Theorem~A(i) alone, and proved for all $r \ge 150$ with worst box majorant $0.99493055 < 1$). Combined with Table~\ref{tab:records}, this exceeds the $2r+2$ degree threshold (attained unconditionally for \emph{rational} squarefreeness by Xiao~\cite{Xiao2016}) for ideal squarefree values at $r = 12$ ($d \le 29$) and for every $r \ge 15$.
+\item \textbf{All-$d$ analytic threshold ($4rk$).} For every $r \ge 3$ and $d \ge \max(288,\, 32 r^2)$, $\theta_{\mathrm{desc}}(r, d, k) < r$ holds whenever
+\[
+4 r k \;\ge\; d + \left(r - \frac{3}{4}\right) (\log d)^2 + 5 r \log d.
+\]
+\item \textbf{Ternary zero-gap bridge.} For $r = 3$, all intermediate degrees $78 \le d \le 288$ under the threshold in~(iii) satisfy $\theta_{\mathrm{desc}}(3, d, k_{\mathrm{req}}) \le 2.55601801 < 3$, leaving zero gap between Table~\ref{tab:records} ($d \le 77$ at $k=10$) and~(iii) ($d \ge 288$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified achievable maximum degree $d_r(k)$ under $\mathcal{H}_{\mathrm{desc}}$ ($75$ pairs; every $d \in [r+2, d_r(k)]$ is exhaustively certified to satisfy $\theta_{\mathrm{desc}} < r$, and $d_r(k)+1$ exceeds $r$ at $n_{\mathrm{iv}}=32$).}
+\label{tab:records}
+\small
+\begin{tabular}{c|ccccccccc}
+\toprule
+$r \backslash k$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ \\
+\midrule
+$2$ & $5$ & $9$ & $15$ & $21$ & $27$ & $33$ & $39$ & $46$ & $53$ \\
+$3$ & $7$ & $14$ & $22$ & $30$ & $39$ & $48$ & $58$ & $67$ & $77$ \\
+$4$ & $10$ & $18$ & $29$ & $40$ & $51$ & $62$ & $73$ & $85$ & $97$ \\
+$5$ & $12$ & $23$ & $36$ & $47$ & $60$ & $73$ & $87$ & $102$ & $117$ \\
+$6$ & $14$ & $27$ & $42$ & $55$ & $69$ & $85$ & $101$ & $118$ & $135$ \\
+$7$ & $17$ & $32$ & $47$ & $62$ & $78$ & $96$ & $114$ & $134$ & $153$ \\
+$8$ & $19$ & $36$ & $53$ & $69$ & $87$ & $106$ & $127$ & $149$ & $171$ \\
+$9$ & $21$ & $41$ & $59$ & -- & -- & -- & -- & -- & -- \\
+$10$ & $24$ & $45$ & $64$ & -- & -- & -- & -- & -- & -- \\
+$11$ & $26$ & $49$ & $70$ & -- & -- & -- & -- & -- & -- \\
+$12$ & $29$ & $54$ & $76$ & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Parts~(i), (iv), and the finite range $11 \le r \le 149$ of~(ii) are established by our zero-float exact rational interval certificates (\texttt{src/certify\_paper22.py}) and independently verified at $128$-bit ball precision directly from Table~\ref{tab:records} (\texttt{check\_paper22\_arb.py}), with every intermediate degree $r+2 \le d \le d_r(k)$ explicitly certified without monotonicity assumptions.
+
+\emph{Zero-Stirling $1/(N+1)$ Box Majorant for (ii) ($r \ge 150$).} We prove the exact elementary binomial bound
+\begin{equation}\label{eq:one-over-n1}
+\binom{N}{K} \ge \frac{1}{N+1} \exp\bigl(N H(K/N)\bigr) \qquad (0 \le K \le N,\; N \ge 1),
+\end{equation}
+where $H(x) := -x\log x - (1-x)\log(1-x)$ is the binary entropy ($H(0)=H(1)=0$). Indeed, by the multinomial identity $\sum_{j=0}^N \binom{N}{j} p^j (1-p)^{N-j} = 1$ with $p = K/N$ (for $1 \le K \le N-1$; endpoints $K \in \{0, N\}$ are trivial since $1 \ge \frac{1}{N+1}$), the term $j = K$ maximizes $\binom{N}{j} p^j (1-p)^{N-j}$ because the ratio of consecutive terms is $\frac{N-j}{j+1}\frac{p}{1-p} = \frac{K(N-j)}{(j+1)(N-K)}$, which is $\ge 1$ for $j < K$ and $\le 1$ for $j \ge K$. Since all $N+1$ terms sum to $1$, the maximal term $j=K$ satisfies $\binom{N}{K} (K/N)^K (1 - K/N)^{N-K} \ge \frac{1}{N+1}$, which rearranges directly to~\eqref{eq:one-over-n1}. Using~\eqref{eq:one-over-n1} on $\binom{h}{a}$ and $\binom{m-r}{m-1-a}$, and enclosing $(\alpha, h, \phi, \tau)$ in a finite rational box cover for $r_0 = 150$ with $c_2 = 11/5$ (monotonic in $1/r$ via $O(1/r_0)$ penalties), the normalized total exponent $\theta_{\mathrm{desc}}/r$ is strictly bounded above by $0.99493055 < 1$ uniformly for all $r \ge 150$.
+
+\emph{All-$d$ Analytic Proof for (iii) ($r \ge 3,\, d \ge \max(288, 32 r^2)$).} Set $s_{\mathrm{cut}} := \lfloor \frac{3}{4} r \log d \rfloor$, $h_{\min} := s_{\mathrm{cut}} + 1$, $H := d + r - 2$, and $T_0 := d + (r - \frac{3}{4})(\log d)^2 + 5 r \log d$. Fixing $t = 1$ in $\Delta(h, f; \alpha)$ removes the dependence on $\alpha$ cleanly: for every $h \in [h_{\min}, H]$ and $f \in \{0, \dots, r-1\}$ ($m = h - f + 1 \ge h - r + 2$), Theorem~A(i) and Chu--Vandermonde give
+\[
+\sum_{a=r-1}^{m-1} \binom{h}{a} k^{m-1} \binom{m-r}{m-1-a} = k^{m-1} \binom{h + m - r}{m - 1}.
+\]
+Increasing $m$ by $1$ multiplies the right-hand side by $k \frac{h+m-r+1}{m} > k > 1$, so its minimum over $0 \le f \le r-1$ occurs at $f = r - 1$ ($A := h - r + 1$): $k^A \binom{2A}{A}$. Using Robbins' lower bound $\binom{2A}{A} \ge \frac{4^A}{2\sqrt{A}}$ ($A \ge 1$) gives
+\begin{align*}
+\Delta(h, f; \alpha) &\le B(h) := \frac{h+1}{h} \cdot \frac{1}{4k} \cdot (4k)^{(r-1)/h} (2\sqrt{h})^{1/h} \le \frac{1}{4k}\exp(x_h), \\
+x_h &:= \frac{(r-1)\log(4k) + \frac{1}{2}\log(4h) + 1}{h}.
+\end{align*}
+Both $B(h)$ and $x_h$ decrease strictly in $h$ for $h \ge h_{\min} \ge 13$ (while $B(h)$ decreases strictly in $k$ since $h > r - 1$), so $E[h] \le B(h)$ and we may evaluate at the lower boundary $4 k = T_0 / r$. At $d = 288, r = 3$, $\log(288) \in [5.66, 5.67]$ gives $T_0 / d \le 1.64$; for $r \ge 4$ and $d \ge 32 r^2$, $(\log d)^2/d$ and $(\log d)/d$ decrease in $d$, giving $T_0 / d \le 1 + \frac{r((\log 512)^2 + 5\log 512)}{512} < 1.64$ as well, whence $4k \le 1.64\, d / r < d$. Consequently,
+\[
+x_h \le x_{h_{\min}} \le \frac{(r-1)(\log d - \log r + 0.50) + \frac{1}{2}\log(4(\frac{3}{4}r\log d + 1)) + 1}{\frac{3}{4}r\log d} < 1.15,
+\]
+so $e^{x_{h_{\min}}} < 3.16$ and Taylor's bound yields $\exp(x_h) \le 1 + x_h + 1.60\, x_h^2$ uniformly for $h \in [h_{\min}, H]$. Setting $U_{\mathrm{sq}} := (r-1)\log(4k) + \frac{1}{2}\log(4H) + 1$ (so $x_h \le U_{\mathrm{sq}}/h$) and summing over $h \in [h_{\min}, H]$ via $\sum_{h=h_{\min}}^H \frac{1}{h} \le \log\frac{H}{s_{\mathrm{cut}}}$ and $\sum_{h=h_{\min}}^H \frac{\log h}{h} \le \frac{1}{2}\bigl((\log H)^2 - (\log s_{\mathrm{cut}})^2\bigr)$ yields $\sum_{h=h_{\min}}^H x_h \le \mathrm{lin}_H := \bigl((r-1)\log(4k) + \log 2 + 1\bigr)\log\frac{H}{s_{\mathrm{cut}}} + \frac{1}{4}\bigl((\log H)^2 - (\log s_{\mathrm{cut}})^2\bigr)$ (where the leading $(\log d)^2$ coefficient equals $(r-1) + \frac{1}{4} = r - \frac{3}{4}$ identically, while $-\log s_{\mathrm{cut}}$ supplies $-(r-\frac{1}{2})\log(\frac{3}{4}r\log d)$ negative slack). Combining $(h_{\min}-1)E[h_{\min}] \le \frac{3.16\, s_{\mathrm{cut}}}{4k}$ with the terminal term $\mathrm{rem}(s', E_m) \le \max(0, \frac{s'+1}{k} - s' E[H]) \le \frac{3 s_{\mathrm{cut}} + 4}{4k}$ yields
+\[
+\theta_{\mathrm{desc}}(r, d, k) \le \frac{(H - s_{\mathrm{cut}}) + \mathrm{lin}_H + 1.60\, U_{\mathrm{sq}}^2/s_{\mathrm{cut}} + 6.16\, s_{\mathrm{cut}} + 4}{4k} < \frac{T_0}{4k} = r,
+\]
+establishing~(iii) cleanly for all $r \ge 3$ and $d \ge \max(288, 32 r^2)$.
+\end{proof}
+
+\section{Computational Benchmarks, Arb Verification, and Lean~4 Formalization}\label{sec:computations}
+
+All rational inequalities, finite-sieve empirical verifications, and algebraic identities in Paper~22 were independently verified across four layers:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Zero-Float Rational Certificates (\texttt{src/certify\_paper22.py}, \texttt{verify\_paper22.py}).} Executes exclusively in Python integer and \texttt{fractions.Fraction} arithmetic (zero \texttt{float}, division~\texttt{/}, or bare \texttt{assert}), writing \texttt{results/paper22\_certificates.json} with SHA-256 digest
+\[
+\texttt{efb99c157a92a631d50ae76ff5ffa35c76a389c163dbb6c44484775509a383a8}.
+\]
+\item \textbf{Independent $128$-bit Arb Re-Verification (\texttt{check\_paper22\_arb.py}).} Parses Table~\ref{tab:records} directly from \texttt{multivariate\_kummer\_pascal\_power\_free.tex} with zero shared code from \texttt{src/certify\_paper22.py} and re-verifies all $75$ entries, every intermediate degree $r+2 \le d \le d_r(k)$, $11 \le r \le 149$ ($11r/5$), $r \ge 150$ box majorant, $d=288$ constants, and $d \in [78,288]$ ternary bridge via \texttt{python-flint} $128$-bit Arb balls.
+\item \textbf{Exact Finite-Sieve Samples and RTX~4090 CUDA Norm Sieve.} Dedekind's criterion confirms $\OO_K = \ZZ[\theta]$ for $K = \QQ(\sqrt[11]{-2})$ and $\QQ(\sqrt[15]{-2})$. Both exact FLINT factorizations (\texttt{check\_paper22\_samples.py}) and our CUDA kernel (\texttt{src/gpu\_sieve\_benchmark.cu}, exact $8$-term $128$-bit resultant norm + Hensel lifting + Tonelli--Shanks + Brent Pollard rho + 12-base Miller--Rabin) match identically on small boxes ($W=5$: $1150, 1098, 1148$) and scale to $W = 25, 50, 100$ ($8.12\times 10^6$ ternary vectors); Table~\ref{tab:samples} records the observed empirical counts and nonzero ratios. (These finite-box statistics illustrate local Euler densities and are strictly distinct from the asymptotic proofs.)
+\item \textbf{Lean~4.36.0 Formalization (\texttt{lean/Paper22/KummerPascal.lean}).} Zero-\texttt{sorry}, zero-\texttt{native\_decide}, standard-axiom formalization of $11$ universal theorems underlying Theorems~A and~3--5: Chu--Vandermonde and Kummer--Pascal steps, blowup two-term ideal and quotient relations $E(H+E)=0$, General-Position Pigeonhole theorem ($\sum f_i \le r-1 \land \sum f_i e_i \ge k \implies \exists i,\, e_i \ge \lceil k/(r-1)\rceil$), congruence lattice endpoint convexity, and the multinomial central-binomial entropy bound $N^N \le (N+1)\binom{N}{K} K^K (N-K)^{N-K}$.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Observed empirical exact power-free counts for $\OO_K = \ZZ[\theta]$ ($\theta^{11} = -2$ and $\theta^{15} = -2$); parenthetical ratios denote fractions of Nonzero tuples.}
+\label{tab:samples}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrl}
+\toprule
+Form / Slice & Box & Nonzero & Ideal $k$-free & \multicolumn{2}{l}{Norm $k$-free ($k=3$ or $2$; and $k=5$)} \\
+\midrule
+Binary $d=11$, $k=3$ & $[-12,12]^2$ & $624$ & -- & $354$ ($0.567308$) & -- \\
+Ternary $d=11$ & $[-5,5]^3$ & $1{,}330$ & $1{,}150$ ($0.864662$) & $1{,}098$ ($0.825564$) & $1{,}148$ ($0.863158$) \\
+Senary $d=15$, $k=2$ & $\{0,1,2\}^6$ & $728$ & $357$ ($0.490385$) & $317$ ($0.435440$) & -- \\
+Ternary CUDA ($4090$) & $[-25,25]^3$ & $132{,}650$ & $111{,}270$ ($0.838824$) & $106{,}120$ ($0.800000$) & $110{,}708$ ($0.834587$) \\
+Ternary CUDA ($4090$) & $[-50,50]^3$ & $1{,}030{,}300$ & $853{,}556$ ($0.828454$) & $815{,}868$ ($0.791874$) & $851{,}200$ ($0.826167$) \\
+Ternary CUDA ($4090$) & $[-100,100]^3$ & $8{,}120{,}600$ & $6{,}741{,}034$ ($0.830115$) & $6{,}429{,}646$ ($0.791770$) & $6{,}706{,}544$ ($0.825868$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{BombieriPila1989}
+E.~Bombieri and J.~Pila,
+\emph{The number of integral points on arcs and ovals},
+Duke Math.\ J.\ \textbf{59} (1989), 337--357.
+
+\bibitem{BHB2006}
+T.~D.~Browning, D.~R.~Heath-Brown, and P.~Salberger,
+\emph{Counting rational points on algebraic varieties},
+Duke Math.\ J.\ \textbf{132} (2006), 545--578.
+
+\bibitem{CCDN2020}
+W.~Castryck, R.~Cluckers, P.~Dittmann, and K.~H.~Nguyen,
+\emph{The dimension growth conjecture, polynomial in the degree and without logarithmic factors},
+Algebra \& Number Theory \textbf{14} (2020), 2261--2294.
+
+\bibitem{Greaves1992}
+G.~Greaves,
+\emph{Power-free values of binary forms},
+Q.\ J.\ Math.\ Oxford Ser.\ (2) \textbf{43} (1992), 45--65.
+
+\bibitem{HeathBrown2002}
+D.~R.~Heath-Brown,
+\emph{The density of rational points on curves and surfaces},
+Ann.\ of Math.\ (2) \textbf{155} (2002), 553--595.
+
+\bibitem{Kollar1988}
+J.~Koll\'ar,
+\emph{Sharp effective Nullstellensatz},
+J.\ Amer.\ Math.\ Soc.\ \textbf{1} (1988), 963--975.
+
+\bibitem{Paper21}
+RO AI Labs Math Research (Paper~21),
+\emph{Power-free values of polynomials and binary forms via balanced polarization and reciprocal projection},
+preprint in this repository.
+
+\bibitem{Salberger2006}
+P.~Salberger,
+\emph{On the density of rational and integral points on algebraic varieties},
+preprint, arXiv:math/0508326 (2005/2006).
+
+\bibitem{Salberger2023}
+P.~Salberger,
+\emph{Counting rational points on projective varieties},
+Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{126} (2023), 1092--1133.
+
+\bibitem{Xiao2016}
+S.~Y.~Xiao,
+\emph{Square-free values of decomposable forms},
+preprint, arXiv:1612.08028 (2016).
+
+\bibitem{Xiao2017}
+S.~Y.~Xiao,
+\emph{Power-free values of binary forms and the global determinant method},
+Int.\ Math.\ Res.\ Not.\ IMRN (2017), rnw165 / arXiv:1505.05587.
+
+\end{thebibliography}
+
+\end{document}

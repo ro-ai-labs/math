@@ -6,7 +6,7 @@
 [![CI](https://github.com/ro-ai-labs/math/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ro-ai-labs/math/actions/workflows/ci.yml)
 
 <!-- begin manuscript inventory -->
-**22 numbered papers** · **86 companion manuscripts**
+**23 numbered papers** · **86 companion manuscripts**
 
 Companions by paper — [02 (3)](preprints/automorphic-cohomology/02-holomorphic-elliptic-reciprocity/companions/) · [07 (1)](preprints/explicit-class-field-theory/07-modular-curve-reciprocity-tower/companions/) · [11 (1)](preprints/explicit-class-field-theory/11-all-orders-weight-deformed-sczech-hida/companions/) · [14 (73)](preprints/explicit-class-field-theory/14-complex-cubic-class-fields-coleman/companions/) · [16 (1)](preprints/automorphic-cohomology/16-unitary-galois-tower-iwahori-sl3/companions/) · [19 (7)](preprints/explicit-class-field-theory/19-sl3-primitive-eisenstein-periods-gaussian-denominator/companions/)
 <!-- end manuscript inventory -->
@@ -98,6 +98,7 @@ The titles link to each paper’s guide. [CONTENTS.md](CONTENTS.md) and [formali
 | # | Manuscript and guide | Files | Lean package | Lake dependency | Selected checks |
 | :-: | :--- | :--- | :--- | :--- | :--- |
 | **21** | [**Power-Free Values of Polynomials and Binary Forms via Balanced Polarization and Reciprocal Projection**](preprints/analytic-number-theory/21-power-free-values-divisor-projection/README.md) | [PDF](preprints/analytic-number-theory/21-power-free-values-divisor-projection/power_free_values_divisor_projection.pdf) · [TeX](preprints/analytic-number-theory/21-power-free-values-divisor-projection/power_free_values_divisor_projection.tex) | [Lean](preprints/analytic-number-theory/21-power-free-values-divisor-projection/lean/lakefile.toml) | `mathlib` *(standalone)* | [`verify_paper21.py`](preprints/analytic-number-theory/21-power-free-values-divisor-projection/verify_paper21.py) · [`check_power_free_arb.py`](preprints/analytic-number-theory/21-power-free-values-divisor-projection/check_power_free_arb.py) |
+| **22** | [**Power-Free Values of Multivariate Norm Forms and Decomposable Forms via Kummer–Schubert–Pascal Multidegrees**](preprints/analytic-number-theory/22-multivariate-kummer-pascal-power-free/README.md) | [PDF](preprints/analytic-number-theory/22-multivariate-kummer-pascal-power-free/multivariate_kummer_pascal_power_free.pdf) · [TeX](preprints/analytic-number-theory/22-multivariate-kummer-pascal-power-free/multivariate_kummer_pascal_power_free.tex) | [Lean](preprints/analytic-number-theory/22-multivariate-kummer-pascal-power-free/lean/lakefile.toml) | *(standalone)* | [`verify_paper22.py`](preprints/analytic-number-theory/22-multivariate-kummer-pascal-power-free/verify_paper22.py) · [`check_paper22_arb.py`](preprints/analytic-number-theory/22-multivariate-kummer-pascal-power-free/check_paper22_arb.py) · CUDA |
 
 ---
 
