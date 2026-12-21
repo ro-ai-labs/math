@@ -66,34 +66,34 @@ The `companions/` directory contains 73 companion research drafts extending thes
 
 Let $L/K$ be cyclic of even degree $n$ and tame at every finite prime. Let $j$ be the involution and let $W$ be a unit satisfying $jW=W^{-1}$ and $\mathcal O_K[gW:g\in G]=\mathcal O_L$. Write $N_d$ for the $\mathcal O_K$-span of products of at most $d$ conjugates, including $1$.
 
-**Sharp range.** Write $n=2^h m$ with $m$ odd. For each fixed $h\ge1$ and all sufficiently large $m$, the maximum possible length is exactly $(m-1)/2$. For $h\ge3$, [Theorem 11](companions/reciprocal_orbit_length.pdf#page=13) gives this equality whenever $m\ge2C(h)+1$, where
+**Sharp range.** Write $n=2^h m$ with $m$ odd. The worst-case length $D(n)$ is the maximum over all such extensions and units, allowing the base to vary. [Theorem 1](companions/reciprocal_orbit_length.pdf) gives $D(n)=(m-1)/2$ when $m\ge\max(7,4h+1)$. The examples can be unramified at every finite prime, with $j$ complex conjugation at a real place of the base.
 
-$C(r)=\min\{5\cdot2^r,20(r+1)(r+3)^2+5+r\}.$
+For all $h\ge1$ put $L_0=\lfloor\log_2 m\rfloor$. Theorem 1 and [Theorem 18](companions/reciprocal_orbit_length.pdf#page=14) together give
 
-The theorem applies to each power of two dividing $n$. Take the smallest applicable upper bound below. In particular, degree $2^h$ requires at most $O(h^3)$ factors.
+$$
+D(2^h m)\le\max\left\{(m-1)/2,\ h+\min\left(\max\{L_0,\lceil(m-1)/4\rceil\},2L_0\right)\right\}.
+$$
 
-| Degree | Sufficient $d$ for $N_d=\mathcal O_L$ |
-| --- | --- |
-| All even $n$ | $\max(3,\lfloor n/4\rfloor)$ |
-| $4\mid n$, $16\le n<32$ | $\lceil(n-1)/5\rceil$ |
-| $4\mid n$, $32\le n\le128$ | $\lceil(n-1)/6\rceil$ |
-| $4\mid n$, $n>128$ | $\lfloor n/8\rfloor$ |
-| $2^r\mid n$, $r\ge3$ | $\max(\lfloor n/2^{r+1}\rfloor,C(r))$ |
+For $h\ge2$ we also have $D(2^h m)\le\max\{(m-1)/2,2h\}$. Another sufficient condition for the sharp formula is $m\ge2h+4\lfloor\log_2 h\rfloor+9$. The smallest threshold remains open.
 
-[Theorem 1](companions/reciprocal_orbit_length.pdf) and [Theorem 9](companions/reciprocal_orbit_length.pdf#page=10) attain the first bound at every $n\equiv2\bmod 4$ from 14 and the $\lfloor n/8\rfloor$ bound at every $n\equiv4\bmod 8$ above 128. The examples are unramified at every finite prime. The base fields can vary, and the involution can be taken to be complex conjugation at a real place of the base. The proofs use products of linear codes, integer relations among character indices and a logarithmic bound for the extra factors needed at tame primes.
+**Why four factors suffice in degree 36.** [Section 6](companions/reciprocal_orbit_length.pdf#page=11) proves $D(36)=4$ without enumerating supports. The key input is a bound for finite-dimensional standard graded algebras with pairs of linear forms whose products vanish and have no common projective zero. [Theorems 5 and 6](companions/reciprocal_orbit_length.pdf#page=3) give the Kruskal–Katona inequalities and a sharp gap. A Gorenstein algebra in this class with socle degree $d\ge2$ and more than $d$ generators in degree one has dimension at least $5\cdot2^{d-2}$. At $d=5$ this is $40$, too large for a quotient of dimension at most $36$.
+
+**Powers of two.** [Theorem 2](companions/reciprocal_orbit_length.pdf) gives $\min\{d\ge1:2^h+d<2\cdot3^d\}\le D(2^h)\le h$, with upper bound $h-1$ for $h\ge4$. In particular $D(16)=3$. The [ramified construction](companions/reciprocal_orbit_length.pdf#page=19) has exact local rank in degree $d\ge1$ equal to the count of $0\le i<2^h$ with ternary digit sum $s_3(i+d)\le2d$. Its local length gives the lower bound for the global maximum.
+
+**Ramified fibres.** [Theorems 23 and 24](companions/reciprocal_orbit_length.pdf#page=23) realize the allowed truncated reciprocal series over number fields for a single component of even inertia order and two components of odd inertia order. For odd $e$, [Corollary 25](companions/reciprocal_orbit_length.pdf#page=26) gives the worst **local** length at inertia order $e$ in degree $2e$ as $\log_2 e-\log_2\log_2 e+O(1)$. The global maximum is $(e-1)/2$ for $e\ge7$.
 
 In degree twelve with wild ramification, four factors always suffice. An infinite family has $[\mathcal O_L:N_3]=9^4$ and $\mathcal O_L=N_3+\mathcal O_K W^4$.
 
-[Theorem 17](companions/reciprocal_orbit_length.pdf#page=17) extends the local calculation below to **every** residue field for tame inertia of order three in degree twelve. There are two types of quadratic defect. In either case $(\sigma W)^2/W$ fills the missing residue line for the generator $\sigma$ in the theorem.
+[Theorem 26](companions/reciprocal_orbit_length.pdf#page=27) extends the local calculation below to **every** residue field for tame inertia of order three in degree twelve. There are two types of quadratic defect. In either case $(\sigma W)^2/W$ fills the missing residue line for the generator $\sigma$ in the theorem.
 
 These are draft proofs over the base integers, independent of the Stark unit identifications and hypothesis (L). The following section treats the separate question of generation over $\mathbb Z$. The exact checks use only the Python standard library. Run them from `companions`.
 
 ```bash
 python3 -BO check_orbit_length.py
-python3 -BO check_orbit_length.py --m 9 15 21 --four 65 67 --family 3 81 --family 5 321
+python3 -BO check_orbit_length.py --m 9 15 21 --four 65 67 --family 5 321 --ternary 1 20 --binary 15
 ```
 
-Use `--m` and `--four` for odd parameters in degrees $2m$ and $4m$. The repeatable `--family H M` option constructs the fibre at degree $2^h m$ for $h\ge2$ and odd $m\ge7$. The program computes span dimensions by separating the two frequencies, compares them with direct elimination in smaller cases, checks both local corrections modulo $p^2$, and tests all 64 sign words above three in the wild family. The existence of number fields in the second tame family uses Hilbert irreducibility. The script checks the prescribed reductions.
+Use `--m` and `--four` for odd parameters in degrees $2m$ and $4m$. The repeatable `--family H M` option constructs the fibre at degree $2^h m$ for $h\ge2$ and odd $m\ge3$. Use `--ternary FIRST LAST` to compare the series expansion and every product support with the digit formula through saturation for an inclusive range of exponents. Use `--binary D` to check the first gap and every exponent up to the last gap through product degree $D$. The default run independently checks the degree-36 result by enumerating Fourier supports for a single orbit in characteristic prime to 36. The program computes span dimensions by separating the two frequencies, compares them with direct elimination in smaller cases, checks both local corrections modulo $p^2$, and tests all 64 sign words above three in the wild family. The existence of number fields in the second tame family uses Hilbert irreducibility. The script checks the prescribed reductions.
 
 ## How many factors of a Stark unit do we need?
 
